@@ -254,6 +254,15 @@ describe('mx-divider visual contract', () => {
       expect(lineBox(divider).height).toBe(await thickness());
     });
 
+    it("should keep a start line's page size under a page's border-box reset", () => {
+      addPageStyle('* { box-sizing: border-box; }');
+      const divider = createDivider({ inset: 'start' });
+      divider.style.inlineSize = '200px';
+      createContainer(divider);
+
+      expect(lineBox(divider).width).toBe(200);
+    });
+
     it.each(INSETS)(
       "should keep a %s line under a page's padding on the divider",
       (_, attributes, start, end) => {
@@ -283,6 +292,165 @@ describe('mx-divider visual contract', () => {
         );
       },
     );
+  });
+
+  describe('in a flex or grid container', () => {
+    /** A 320px-wide container with `style`, holding `content`. */
+    function createLayout(
+      style: Readonly<Record<string, string>>,
+      ...content: readonly Node[]
+    ): HTMLDivElement {
+      const container = createContainer(...content);
+      for (const [property, value] of Object.entries(style)) {
+        container.style.setProperty(property, value);
+      }
+      return container;
+    }
+
+    /** A span with `text`, and `style`. */
+    function createItem(
+      text: string,
+      style: Readonly<Record<string, string>> = {},
+    ): HTMLSpanElement {
+      const item = document.createElement('span');
+      item.textContent = text;
+      for (const [property, value] of Object.entries(style)) {
+        item.style.setProperty(property, value);
+      }
+      return item;
+    }
+
+    it('should keep its thickness in a scrolling mx-list whose items overflow it', async () => {
+      const list = document.createElement('mx-list');
+      list.style.blockSize = '120px';
+      list.style.overflow = 'auto';
+      const divider = createDivider();
+      const items = Array.from({ length: 6 }, () => {
+        const item = document.createElement('mx-list-item');
+        item.textContent = 'Item';
+        return item;
+      });
+      list.append(...items.slice(0, 3), divider, ...items.slice(3));
+      createContainer(list);
+
+      expect(lineBox(divider).height).toBe(await thickness());
+    });
+
+    it('should keep its thickness in a flex row whose items are wider than it', async () => {
+      const divider = createDivider({ orientation: 'vertical' });
+      createLayout(
+        { display: 'flex', 'block-size': '48px', 'inline-size': '200px' },
+        createItem('A', { flex: 'none', 'inline-size': '150px' }),
+        divider,
+        createItem('B', { flex: 'none', 'inline-size': '150px' }),
+      );
+
+      expect(lineBox(divider).width).toBe(await thickness());
+    });
+
+    it('should take the height of a flex row with align-items: center', () => {
+      const divider = createDivider({ orientation: 'vertical' });
+      const row = createLayout(
+        { display: 'flex', 'block-size': '32px', 'align-items': 'center' },
+        createItem('A'),
+        divider,
+        createItem('B'),
+      );
+
+      expect(blockExtentIn(divider, row)).toStrictEqual(extent(32, 0, 0));
+    });
+
+    it('should measure a start inset from the top of a flex row with align-items: center', () => {
+      const divider = createDivider({
+        orientation: 'vertical',
+        inset: 'start',
+      });
+      const row = createLayout(
+        {
+          display: 'flex',
+          'block-size': `${ROW_HEIGHT}px`,
+          'align-items': 'center',
+        },
+        createItem('A'),
+        divider,
+        createItem('B'),
+      );
+
+      expect(blockExtentIn(divider, row)).toStrictEqual(
+        extent(ROW_HEIGHT, INSET, 0),
+      );
+    });
+
+    it('should take the width of a flex column with align-items: center', () => {
+      const divider = createDivider();
+      const column = createLayout(
+        {
+          display: 'flex',
+          'flex-direction': 'column',
+          'align-items': 'center',
+        },
+        createItem('A'),
+        divider,
+        createItem('B'),
+      );
+
+      expect(extentIn(divider, column)).toStrictEqual(extent(WIDTH, 0, 0));
+    });
+
+    it('should take the height of a grid row with align-items: center', () => {
+      const divider = createDivider({ orientation: 'vertical' });
+      const grid = createLayout(
+        {
+          display: 'grid',
+          'grid-template-columns': 'auto auto auto',
+          'block-size': '32px',
+          'align-items': 'center',
+        },
+        createItem('A'),
+        divider,
+        createItem('B'),
+      );
+
+      expect(blockExtentIn(divider, grid)).toStrictEqual(extent(32, 0, 0));
+    });
+
+    it('should take the width of a grid area with justify-items: center', () => {
+      const divider = createDivider();
+      const grid = createLayout(
+        { display: 'grid', 'justify-items': 'center' },
+        createItem('A'),
+        divider,
+        createItem('B'),
+      );
+
+      expect(extentIn(divider, grid)).toStrictEqual(extent(WIDTH, 0, 0));
+    });
+
+    it("should apply the page's align-self on a vertical divider in a flex row", () => {
+      const divider = createDivider({ orientation: 'vertical' });
+      divider.style.alignSelf = 'center';
+      createLayout(
+        { display: 'flex', 'block-size': '32px' },
+        createItem('A'),
+        divider,
+        createItem('B'),
+      );
+
+      expect(lineBox(divider).height).toBe(0);
+    });
+
+    it("should apply the page's block-size on a vertical divider in a flex row", () => {
+      const divider = createDivider({ orientation: 'vertical' });
+      divider.style.blockSize = '20px';
+      createLayout(
+        { display: 'flex', 'block-size': '32px', 'align-items': 'center' },
+        createItem('A'),
+        divider,
+        createItem('B'),
+      );
+
+      expect(lineBox(divider).height).toBe(20);
+    });
   });
 
   describe('custom properties', () => {
@@ -470,6 +638,24 @@ describe('mx-divider visual contract', () => {
         top: CARD_PADDING,
         bottom: CARD_PADDING,
       });
+    });
+
+    it('should place a vertical direct child between its siblings', () => {
+      const divider = createDivider({ orientation: 'vertical' });
+      const card = createCard(divider, {
+        display: 'flex',
+        'block-size': '80px',
+      });
+      const after = document.createElement('p');
+      after.textContent = 'After';
+      card.append(after);
+      const before = card.firstElementChild!.getBoundingClientRect();
+      const line = lineBox(divider);
+
+      expect({
+        fromBefore: line.left - before.right,
+        toAfter: after.getBoundingClientRect().left - line.right,
+      }).toStrictEqual({ fromBefore: 0, toAfter: 0 });
     });
 
     it('should leave a divider in a child of the card as it is outside a card', () => {

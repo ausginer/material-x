@@ -61,9 +61,11 @@ const DividerConstructor: Composed<
  * in `mx-list`, where only list items are valid. A vertical separator is
  * announced as vertical, and an `aria-orientation` set on the divider stands.
  *
- * A horizontal divider is as wide as its container. A vertical divider is as
- * high as the layout makes it: a flex row or a grid stretches it, and
- * elsewhere the page gives it a height. The divider has no margin of its own.
+ * A horizontal divider is as wide as its container. A vertical divider takes
+ * a flex row's or a grid row's height, whatever the row's alignment, and
+ * elsewhere the page gives it a height. In a flex container, the divider keeps
+ * its thickness when the items need more room than the container has. The
+ * divider has no margin of its own.
  *
  * A horizontal divider that is a direct child of `mx-card` reaches the card's
  * edges, and its inset is measured from the card's edge. Its inline margin

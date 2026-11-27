@@ -61,7 +61,7 @@ Omit `inset` for a full-width divider. `inset="start"` indents the line by 16px 
 
 ## Vertical
 
-`orientation="vertical"` draws a vertical line. A vertical divider is as high as the layout makes it: a flex row or a grid stretches it, and elsewhere give it a height. Its insets apply along the line, from its block start.
+`orientation="vertical"` draws a vertical line. A vertical divider takes a flex row's or a grid row's height, whatever the row's alignment, and elsewhere give it a height. In a flex container, the divider keeps its thickness when the items need more room than the container has. Its insets apply along the line, from its block start.
 
 <Canvas of={Stories.Vertical} />
 

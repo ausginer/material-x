@@ -8,10 +8,19 @@
  * page's universal reset or `padding` on the divider moves neither the line nor
  * its insets. A page's `margin` on the divider applies.
  *
+ * In a flex or grid container, the divider keeps its thickness when the
+ * container has less room than its items need, and it spans its flex line or
+ * its grid area whatever the container's `align-items` or `justify-items`.
+ * These declarations aren't `!important`, so a page's own `flex-shrink`,
+ * `align-self`, `justify-self` or size on the divider applies.
+ *
  * The 16px inset is M3's _Measurements_, which no token gives.
  */
 :host {
   display: block;
+  flex-shrink: 0;
+  align-self: stretch;
+  justify-self: stretch;
   box-sizing: content-box !important;
   padding: 0 !important;
   block-size: var(--md-divider-thickness, var(--_thickness));
@@ -28,8 +37,8 @@
 }
 
 /*
- * A vertical divider is as high as the layout makes it: a flex row or a grid
- * stretches it, and elsewhere the page gives it a height. Its insets apply
+ * A vertical divider takes a flex row's or a grid row's height, whatever the
+ * row's alignment, and elsewhere the page gives it a height. Its insets apply
  * along the line, from its block start.
  */
 :host(:state(vertical)) {
