@@ -55,6 +55,7 @@ const { ButtonGroupLike } =
   await import('../src/button-group/ButtonGroupCore.ts');
 const { CardLike } = await import('../src/card/card.ts');
 const { Indeterminable } = await import('../src/checkbox/checkbox.ts');
+const { DividerLike } = await import('../src/divider/divider.ts');
 const { TextFieldLike } = await import('../src/text-field/TextFieldCore.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
@@ -77,6 +78,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   ButtonGroupLike,
   CardLike,
   Indeterminable,
+  DividerLike,
   TextFieldLike,
   FocusForwarding,
 };

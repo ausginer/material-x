@@ -1,0 +1,58 @@
+# findings.md at f89a0e9a6 against RD-63's patch (checks/stage-3-documents.patch.txt, findings.md part) applied to b8b21286f's findings.md with git apply, which passes.
+# Every difference below is item 1's or ruling 5's.
+--- b8b21286f+patch: .agents/docs/findings.md	2026-11-29 13:21:47.972739265 +0000
++++ /workspaces/worktrees/c/.agents/docs/findings.md	2026-11-29 12:58:03.107415227 +0000
+@@ -1,8 +1,8 @@
+ # Findings on GitHub
+ 
+-> Retrieved before reading a finding that a prompt pins as `#N rM`, and before writing one, a prompt about one, or anything else about its issue to GitHub.
++> Retrieved before reading a finding that a prompt pins as `#N rM`, and before writing one, a prompt about one or about an open frozen entry, or anything else about its issue to GitHub.
+ 
+-An issue with a `tier:` label is a finding, and its body is the finding's contract. Only the finding that the trial of `repo:RD-56` names has the label. Every other finding is registered in its scope's register, as [review findings](review-findings.md) says. [`work-queue.md`](work-queue.md) governs the finding's place in the queue. Where another document says otherwise of such an issue, this one applies.
++An issue with a `tier:` label is a finding, and its body is the finding's contract. Every new finding is such an issue. The registers' findings and questions are frozen, and [A frozen entry](#a-frozen-entry) says how an open one is read and changed. [`work-queue.md`](work-queue.md) governs the finding's place in the queue. Where another document says otherwise of such an issue, this one applies.
+ 
+ A finding with the label is one issue, from its observation to its closure.
+ 
+@@ -70,7 +70,7 @@
+ 
+ ## A finding with a decision
+ 
+-A decision here is a decision or an invariant that the repository numbers, in a register or a plan. Each text has one place:
++A decision here is a decision or an invariant that the repository numbers: a decision in its file in the scope's `.plan/decisions/`, an invariant in its scope's contract, or either in a plan. Each text has one place:
+ 
+ | Text | Its place |
+ | --- | --- |
+@@ -112,9 +112,9 @@
+ 
+ ## Registering
+ 
+-The main slot's architect registers.
++Any slot's architect registers a finding, because GitHub allocates its number.
+ 
+-1. Compare the subject with every issue that the command in [Searching](#searching) lists, unfiltered and of every state, and with the scope's register.
++1. Compare the subject with every issue that the command in [Searching](#searching) lists, unfiltered and of every state, and with the open entries of the scope's frozen register.
+ 2. Create the issue from [the body's form](#the-body) with `Revision 0` and the `tier:` label.
+ 3. Lock it with `gh issue lock`.
+ 4. Run the tool.
+@@ -172,9 +172,20 @@
+ 
+ The issue's state is the finding's status. A finding that comes back is the same issue: the coordinator reopens it, and the architect amends it.
+ 
++## A frozen entry
++
++The registers' `RF-`, `DRF-` and `RQ-` entries are frozen. Each register's frozen paragraph, the first paragraph of its findings, names the register's last numbers, and no entry is added to it. `.scripts/entry.sh` prints a frozen entry with that paragraph after it. A closed entry is the archive and doesn't change. An open one:
++
++- **Its issue** is the open issue whose title opens with the entry's address, as [`work-queue.md`](work-queue.md#issues) titles one. The title keeps the address.
++- **At revision 0, the entry's text on `main` is the contract.** A prompt names the address and the issue, and the role reads the entry with `.scripts/entry.sh`. When the issue has a `tier:` label, the issue's body is the contract and the prompt pins no revision of it, so the role stops and reports it.
++- **The first change of its contract** writes the whole contract into the issue's body as `Revision 1`, in [the body's form](#the-body), with the `tier:` label and the lock. Amendment 1 quotes the queue body that it replaces. From then the issue is a finding, as this document says.
++- **A closure isn't a change of the contract.** The architect's acceptance is a comment on the issue, as [Closing](#closing) says, the pull request says `Closes #N`, and the register isn't edited.
++- **A closed entry that comes back** is a new finding, whose body names the entry.
++
+ ## What isn't a finding
+ 
+-- **A ruling that changes a public surface or a package's contract** is a decision in its register, and [its text stays there](#a-finding-with-a-decision).
++- **A ruling that changes a public surface or a package's contract** is a decision, in its scope's `.plan/decisions/`, and [its text stays there](#a-finding-with-a-decision).
++- **A question** is in the decision that answers it. A question that no decision answers yet is asked in a proposed decision, and a question about a finding alone is in the finding's body. No `RQ-` is minted.
+ - **A plan** stays in `.plan/`. The body of a finding that needs one names it.
+ 
+ ## Searching

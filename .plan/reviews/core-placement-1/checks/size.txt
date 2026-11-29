@@ -1,0 +1,31 @@
+# Size rows at bc7336894, slot h, 2026-11-29: `aube exec just size --json` in packages/material-x and packages/core, each building first.
+# Brotli bytes. Columns: reviewer, the implementer's after column in .plan/core-placement-1/checks/size.txt, comparison. No row is over its limit.
+
+## @ydinjs/material-x
+button/button                            4956   4956   same
+button/icon-button                       5222   5222   same
+button/link-button                       4927   4927   same
+button/switch-button                     5511   5511   same
+button/switch-icon-button                5902   5902   same
+button/split-button                      7837   7837   same
+button-group/button-group                3101   3101   same
+button-group/connected-button-group      4140   4140   same
+card/card                                1354   1354   same
+checkbox/checkbox                        4340   4340   same
+fab/fab                                  4221   4221   same
+icon/icon                                 712    712   same
+list/list                                 584    584   same
+list/list-item                           2855   2855   same
+list/list-button-item                    5014   5014   same
+list/list-link-item                      5242   5242   same
+list/sortable-list                      10042  10042   same
+radio/radio                              3818   3818   same
+slider/slider                            4037   4037   same
+text-field/multiline-text-field          4512   4512   same
+text-field/text-field                    8563   8563   same
+top-app-bar/top-app-bar                  1391   1391   same
+complete                                26931  26931   same
+
+## @ydinjs/core (.size-limit.json)
+element                                   277    277   same
+emitter                                   198    198   same

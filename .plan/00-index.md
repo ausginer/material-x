@@ -16,6 +16,8 @@ The decisions are in [`decisions/`](decisions/), one file each, named by the ide
 
 ## Findings
 
+**Frozen by `repo:RD-56`: no entry is added here, and `RF-160` and `RQ-3` are the last numbers.** A new finding is an issue with a `tier:` label, addressed as `#N`, as [`findings.md`](../.agents/docs/findings.md) says. A question that a decision answers is in that decision. An open entry's text here is revision 0 of its issue, the open issue whose title opens with the entry's address, and a change to the entry goes into that issue. Once the issue has a `tier:` label, its body is the contract, and this text isn't. The issue's state is the entry's status. A closed entry is the archive.
+
 **Allocated by the `test-execution-1` closure consolidation.** Twenty-two, spanning the full review chain: the four-pass Review Swarm consolidated at `e618e5677`, the focused supersession review at `c63269e5a`, the focused lifecycle/budget/formatter review at `30f6ff2e8`, and two derived at closure. Each row keeps its pass-local name so the artefact it came from stays citable, and its `TE-` name where the architecture record carries one.
 
 **This allocation is bounded, and the boundary is stated rather than left to be inferred.** It covers findings **produced by a review pass**. It does not cover `TE-F1`…`TE-F35`, which are the design and challenge passes' own findings, nor `TE-D12`…`TE-D21`, which are decisions — RD-1 keeps the kind letter precisely because only the architect mints one. Both sets remain `Canonical: unassigned` in that document's local register, and their registration is RQ-1.
@@ -328,7 +330,7 @@ Tier C, **closed 2026-11-17** (below). Before closure: open. Registered on 2026-
 
 #### RF-36 — In Safari, `useReorderable` intermittently keeps the landed visual in the top layer past its rows' wait
 
-Tier C, **open**. Registered on 2026-11-16 by the CI verification unit ([report](ci-verification-1/ci-verification-report.md) §Safari's inventory over three runs), under `RD-8` properties 1 and 4. **Skipped in Safari only** (`it.skipIf`), and the marking cites this address.
+Tier C, **closed 2026-11-29** (below). Before closure: open. Registered on 2026-11-16 by the CI verification unit ([report](ci-verification-1/ci-verification-report.md) §Safari's inventory over three runs), under `RD-8` properties 1 and 4. **Skipped in Safari only** (`it.skipIf`), and the marking cites this address.
 
 - **The rows,** in `packages/core/tests/traits/reorderable.browser.test.ts`, `useReorderable`:
   - "should take the visual out of the top layer once the drag lands";
@@ -380,6 +382,8 @@ Tier C, **open**. Registered on 2026-11-16 by the CI verification unit ([report]
 **Dated 2026-11-20 by the architect: `RD-31` deletes the code this finding is about.** Core's `reorderable` trait and both skipped rows are deleted when `RD-31` property 1 is implemented, and the finding then closes with its cause unknown. Its required property doesn't carry over to the list's new rows. A Safari stall in one of those rows is `drag:DRF-49` or a new finding. **Until then the finding stays open,** and the rows and their diagnostic stay as they are.
 
 **Dated 2026-11-21 by the implementer: the code and both skipped rows are deleted** in `88801757e`, with core's `reorderable` trait (`RD-31` property 1), and so is the third row of 2026-11-17. The finding closes with its cause unknown when #90 merges, and #44 closes with it. No row of the sortable list carries its required property. A Safari stall in such a row is `drag:DRF-49` or a new finding.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #90 (`73f081dc4`), read at `b8b21286f`: The entry: _"The finding closes with its cause unknown when #90 merges, and #44 closes with it."_ #90 deleted core's reorderable trait and its rows, and #44 is closed. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-37 — At a browser run's start, Vite warns that it can't analyze a dynamic import in the pre-bundled `vite/module-runner`
 
@@ -641,7 +645,7 @@ Tier C, **open**. Registered on 2026-11-17 by the architect, from the [findings 
 
 #### RF-46 — The deployed docs site doesn't load: Vite's build under the forced `rolldown` 1.3.2 writes a malformed `__vitePreload` call
 
-Tier B, **open**. Registered on 2026-11-17 by the architect, on the owner's report relayed by the coordinator. **It blocks nothing already merged, and the [docs-gate handoff](docs-gate-1/docs-gate-handoff.md) repairs it.**
+Tier B, **closed 2026-11-29** (below). Before closure: open. Registered on 2026-11-17 by the architect, on the owner's report relayed by the coordinator. **It blocks nothing already merged, and the [docs-gate handoff](docs-gate-1/docs-gate-handoff.md) repairs it.**
 
 - **What the owner saw.** _Publish Docs_ 44013920978 built and deployed `4e85ac046` green, but <https://ausginer.github.io/material-x/> doesn't load its preview iframe. The console reports _"Uncaught SyntaxError: identifier starts immediately after numeric literal"_ at `vite-inject-mocker-entry.js:2:9198` and `iframe-DyV7uOsB.js:1026:649`. At each position, a 32-hex-digit token follows the preload call's dependency array: `[]2d7e7e1a443a24f2869c40dcb56dd1a2)` and `__vite__mapDeps([0,1,2,3,4,5])2658f4b9db9ad6bc0ae41c8f1ddbdb67)`.
 - **The cause, read by the architect** ([reading](docs-gate-1/checks/rf46-rolldown-probe.txt)). A Vite app of two lines reproduces it outside Storybook. Every `__vitePreload` call comes out as `[]<32 hex>)`.
@@ -655,9 +659,11 @@ Tier B, **open**. Registered on 2026-11-17 by the architect, on the owner's repo
   - the built docs site loads every story and docs entry with no uncaught error, and a gate check proves it (`RD-14` property 6).
 - **The repair, decided 2026-11-17 by the owner,** relayed by the coordinator: adopt `vite@8.4.0-beta.1`. It declares `rolldown` `~1.3.2`, so the whole tree stays on one `rolldown`, 1.3.2, inside every consumer's range. A separate install of the beta writes correct preload calls, and the repository's lockfile resolves with it ([reading](docs-gate-1/checks/rf46-rolldown-probe.txt) D and E). The [docs-gate handoff](docs-gate-1/docs-gate-handoff.md) item 1 says what the implementer checks, and when to stop. **The fallback,** if the beta stops, is the owner's: Vite 8.3.8 with a nested override that pins its own `rolldown` to `~1.2.18`. When the stable `vite@8.4.0` ships, the pin moves to it as an ordinary update.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #30 (`21392e738`), read at `b8b21286f`: The catalog pins `vite` 8.4.0-beta.1, and `verify`'s `docs` job builds and loads the site. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-47 — The committed lockfile installs nested versions that the workspace manifests no longer name
 
-Tier B, **open**. Registered on 2026-11-17 by the architect on `repo/ci-speed-1` at `4136c0eea`, from the CI-speed report's item 4.
+Tier B, **closed 2026-11-29** (below). Before closure: open. Registered on 2026-11-17 by the architect on `repo/ci-speed-1` at `4136c0eea`, from the CI-speed report's item 4.
 
 - **What:** `package-lock.json` keeps three nested entries that are out of date with the manifests:
   - lightningcss 1.32.0, with its 12 platform packages, under `packages/vite-custom-element-assets`, whose `package.json` names `1.33.0`;
@@ -680,6 +686,8 @@ Tier B, **open**. Registered on 2026-11-17 by the architect on `repo/ci-speed-1`
   (This bullet said: _"`aube install --fix-lockfile`, which re-resolves only the drifted entries, in its own commit. The diff is limited to those entries, and the report lists it."_ It assumed that `--fix-lockfile` touches only drifted entries. On 2.10.0 it rewrites the layout.)
 
 - **Routed** to the implementer, in the CI-speed unit.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #31 (`8cf9781fa`), read at `b8b21286f`: #31 doesn't name the entry. `git log -S` finds that its commit removed `ansi-regex` 6.6.0 and `@types/node` 26.1.1 from `package-lock.json`, and the lockfile has no lightningcss 1.32.0. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-48 — After one `aube add`, the main checkout's `node_modules/@ydinjs` links were gone, and `aube install` reported nothing to do
 
@@ -1108,7 +1116,7 @@ Tier C, **closed 2026-11-20** on `repo/rolldown-peer-1` (below). Before closure:
 
 #### RF-56 — In a connected button group, a selected button isn't a full pill, and a pressed button's inner corners grow instead of shrinking
 
-Tier C, **open**. Registered on 2026-11-18 by the architect, from `RF-43`'s stop at `7667a2a5a` and the owner's rejection of the new `button-group-connected-selected` baseline, relayed by the coordinator. `RF-51` to `RF-55` are allocated on `repo/aube-isolated-1`. **No row is disabled.**
+Tier C, **closed 2026-11-29** (below). Before closure: open. Registered on 2026-11-18 by the architect, from `RF-43`'s stop at `7667a2a5a` and the owner's rejection of the new `button-group-connected-selected` baseline, relayed by the coordinator. `RF-51` to `RF-55` are allocated on `repo/aube-isolated-1`. **No row is disabled.**
 
 - **The tokens,** read through tproc. For each size, `md.comp.button-group.connected.<size>.*`:
 
@@ -1130,6 +1138,8 @@ Tier C, **open**. Registered on 2026-11-18 by the architect, from `RF-43`'s stop
 - **Since when:** the rule was never drawn for a selection until `RF-43`'s R2. Before it, the group's `value` set only the custom state `checked`, and `[checked]` didn't match. `button-group/spec-consistency.md:35` records the morph as matching the spec, and it doesn't.
 - **Required property:** a connected group's buttons have the shapes that the group's tokens define, at every size. The [host-invariant handoff](host-invariant-1/host-invariant-handoff.md)'s item 8 states them.
 - **Routed** to the host-invariant unit, item 8.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #35 (`377ca72df`), read at `b8b21286f`: The connected group's styles give a selected or pressed button the group's corner shapes. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-57 — A transformer trait's class field shadows a subclass's accessor at runtime, and TypeScript doesn't report the override
 
@@ -1429,7 +1439,7 @@ Tier B, **open**. Registered on 2026-11-20 by the architect, on `tproc/tokens-so
 
 #### RF-68 — `mx-list` is exposed as a list whose items aren't list items
 
-Tier A, **open**. Registered on 2026-11-20 by the architect, on `repo/list-sortable-1`, while answering the owner's question about focus for `RD-31`. `RF-67` is the highest `RF-` on any branch on `origin`, so this is the next free number.
+Tier A, **closed 2026-11-29** (below). Before closure: open. Registered on 2026-11-20 by the architect, on `repo/list-sortable-1`, while answering the owner's question about focus for `RD-31`. `RF-67` is the highest `RF-` on any branch on `origin`, so this is the next free number.
 
 - **What happens:** `mx-list` sets `role="list"` through its internals (`src/list/list.ts`). No list item sets a role: `mx-list-item`, `mx-list-button-item` and `mx-list-link-item` set none, and their hosts are `display: contents`. In Chromium 158, the list is `list`, and each item is `generic`, with its text, `button` or `link` inside ([reading](list-sortable-1/checks/list-a11y.txt), [probe](list-sortable-1/probes/list-a11y.ts)). WAI-ARIA requires a `list` to contain `listitem` elements. A screen reader that counts the items of a list, or moves from item to item, gets nothing from this one.
 - **What is established:** the roles in Chromium's tree, by that reading. Firefox, WebKit and the screen readers themselves aren't read.
@@ -1471,6 +1481,8 @@ Tier A, **open**. Registered on 2026-11-20 by the architect, on `repo/list-sorta
 - **Read in the code, not run:** drag's lift writes `transition: none` inline, so with the host lifted, the item's elevation wouldn't rise over the drag's duration. The re-plan restores that one transition for the lift, after a reading.
 
 **Dated 2026-11-25 by the architect: the handoff's property 6 is amended for `RF-129`** (#230), on `material-x/reorder-tokens-1`. In a pointer drag an `mx-list-item` host takes the reorder colors in place of its own. The [handoff](list-roles-1/list-roles-handoff.md#what-rf-129-replaces) has what it replaces. The entry's status isn't changed by this note.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #99 (`ce3ce5176`), read at `b8b21286f`: `ListItemCore.ts` gives every item's host the `listitem` role. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-69 — A context consumer that connects before its provider is defined never resolves it
 
@@ -1537,7 +1549,7 @@ Tier A, **closed 2026-11-22** (below). Before closure: open. Registered on 2026-
 
 #### RF-71 — The interactive list items' selected, disabled and press styles are built but adopted by no item
 
-Tier A, **open**. Registered on 2026-11-22 by the architect, on `repo/register-observations-1`, from [#104](https://github.com/ausginer/material-x/issues/104), relayed by the coordinator. The architect saw it while re-ruling the list item for `RF-68` (the [handoff](list-roles-1/list-roles-handoff.md#seen-not-registered)'s second item). `RF-70` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the code and in the sheets' text at `b46b840d8` ([reading](observations-1/checks/list-item-sheets.txt), [probe](observations-1/probes/render-sheet.ts)).
+Tier A, **closed 2026-11-29** (below). Before closure: open. Registered on 2026-11-22 by the architect, on `repo/register-observations-1`, from [#104](https://github.com/ausginer/material-x/issues/104), relayed by the coordinator. The architect saw it while re-ruling the list item for `RF-68` (the [handoff](list-roles-1/list-roles-handoff.md#seen-not-registered)'s second item). `RF-70` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the code and in the sheets' text at `b46b840d8` ([reading](observations-1/checks/list-item-sheets.txt), [probe](observations-1/probes/render-sheet.ts)).
 
 - **What happens:** `src/list/styles/item/interactive.css.ts` builds one sheet from two sources. One is `interactive.styles.css`: a `border-radius` transition on `.host` for the press, and, while the item is disabled, `cursor: default` and `pointer-events: none` on `.host` and the label text's opacity on each slot. The other is the item's tokens rendered for `selected` and `unselected`. No module imports it. `useInteractiveListItemCore` adopted it until `b140ce683` (2026-05-25, _"refactor: many improvements"_), which removed the import.
 - **What the items show:** `selected` documents _"Applies selected visual state"_ on `mx-list-button-item` and `mx-list-link-item`, and the selected container and text colors are rendered only by this sheet. The sheet that every item adopts gives a selected item the focused state's shape and nothing else. A disabled item gets the disabled colors from that sheet, and not the press transition, the cursor, the pointer events or the label opacity.
@@ -1599,6 +1611,8 @@ Tier A, **open**. Registered on 2026-11-22 by the architect, on `repo/register-o
 - **`reviewer-3`:** the _Size_ bullet of the implementer's paragraph above gives the cause that the proof establishes, and its sentence on which name moves each row is gone.
 - **Verification:** the material-x browser, spec and node projects pass in the three engines on the repaired tree, 1911 passed, 1 expected fail, 4 skipped ([reading](list-states-1/checks/tests-material-x-after-repair.txt)). After that run, the node row's `select` call took an optional chain for the typecheck, and its own file passes again. Format, lint and `just typecheck` pass for the changed files. The lint tools ignore the `.css` file. Safari isn't run: it needs macOS.
 - **Size,** Brotli bytes, `just size-reading` against the earlier [after reading](list-states-1/checks/size-after-fix.json) ([reading](list-states-1/checks/size-after-repair.json)): `list/list-button-item` 4822 → 4820 (−2), `list/list-link-item` 5039 → 5035 (−4), `complete` 22392 → 22386 (−6). The deleted rule names no private custom property, so the name map doesn't change, and no other row moves.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #151 (`4936e77b9`), read at `b8b21286f`: The entry stays open _"until #151 merges"_. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-72 — The button groups treat every slotted node as a button, so whitespace between buttons throws
 
@@ -1737,7 +1751,7 @@ Tier A, **closed 2026-11-27** by the pull request of `material-x/link-item-drag-
 
 #### RF-77 — The elevated button and the list items draw their shadows in surface tint
 
-Tier A, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `repo/register-observations-3`, relayed by the coordinator. The implementer of #120 saw it on the button, and the feature proof of #120 found it on the list items too, as `reviewer-2` in [`feature-proof-claude.md`](reviews/elevation-penumbra-1/feature-proof-claude.md#reviewer-2--the-elevated-button-and-the-dragged-list-items-draw-their-shadows-in-surface-tint) at `a2663c481`, on `main` through #120 (merged as `0128548ff`). `RF-76` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the code and in the token store at `c08dbd7fc` ([reading](observations-3/checks/shadow-color-tokens.txt), [probe](observations-3/probes/shadow-color-tokens.ts)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-22 by the architect, on `repo/register-observations-3`, relayed by the coordinator. The implementer of #120 saw it on the button, and the feature proof of #120 found it on the list items too, as `reviewer-2` in [`feature-proof-claude.md`](reviews/elevation-penumbra-1/feature-proof-claude.md#reviewer-2--the-elevated-button-and-the-dragged-list-items-draw-their-shadows-in-surface-tint) at `a2663c481`, on `main` through #120 (merged as `0128548ff`). `RF-76` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the code and in the token store at `c08dbd7fc` ([reading](observations-3/checks/shadow-color-tokens.txt), [probe](observations-3/probes/shadow-color-tokens.ts)).
 
 - **What happens:** the elevation package, `src/core/styles/elevation/tokens.ts`, sets `shadow-color` to `md.sys.color.surface-tint`. Its stylesheet renders that as `--_shadow-color` on `:host`, and the three layers mix their colours from it. Under the fixture's theme, the review read `#3f6900` for an elevated `mx-button`, `mx-list-item`, `mx-list-button-item` and `mx-list-link-item`, and `#000` for `mx-fab`, on the base and the head of #120.
   - **The button:** its own token package gives `shadow.color` as its `container.shadow-color`, which is `md.sys.color.shadow`. `ButtonCore` adopts the elevation stylesheet after the button's own, so the elevation package's value wins. The FAB adopts the elevation stylesheet first, so the FAB's own value wins.
@@ -1786,9 +1800,11 @@ Tier A, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `r
 - **`reviewer-5`:** `RF-78`'s size paragraph names every material-x row that doesn't move: `list/list`, `icon/icon` and `button-group/button-group`. The remediation changes no source, so no size row moves.
 - **Verification:** on the merged tree, the elevation rows pass in the three engines, 17 per engine. The material-x browser and spec projects pass in the three engines: 1765 passed, 1 expected fail, 4 skipped ([reading](elevation-shadow-color-1/checks/tests-material-x-after-remediation.txt)). Format, lint and `just typecheck` pass for the changed test. The visual project isn't run locally, and its six baselines stay stale until the owner re-records them. Safari isn't run: it needs macOS.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #152 (`986ad3719`), read at `b8b21286f`: The entry: _"`RF-77` and `RF-78` stay open until #152 merges."_ The elevation tokens take the component's shadow colour. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-78 — In Firefox, a component at level 0 paints its zero-size elevation layers at its rounded corners
 
-Tier A, **open**, pre-existing. #120 adds the penumbra's share on the list items. Registered on 2026-11-22 by the architect, on `repo/register-observations-3`, relayed by the coordinator. The feature proof of #120 found it as `reviewer-3` in [`feature-proof-claude.md`](reviews/elevation-penumbra-1/feature-proof-claude.md#reviewer-3--in-firefox-the-resting-list-items-paint-their-zero-size-layers-at-the-rounded-corners-and-the-penumbra-adds-a-third) at `a2663c481`, on `main` through #120 (merged as `0128548ff`). `RF-77` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the review's screenshots, and in an engine probe at `c08dbd7fc` in Chromium 158, Firefox 159 and Playwright's WebKit 27.2 ([reading](observations-3/checks/zero-layer-paint.txt), [probe](observations-3/probes/zero-layer-paint.mjs)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. #120 adds the penumbra's share on the list items. Registered on 2026-11-22 by the architect, on `repo/register-observations-3`, relayed by the coordinator. The feature proof of #120 found it as `reviewer-3` in [`feature-proof-claude.md`](reviews/elevation-penumbra-1/feature-proof-claude.md#reviewer-3--in-firefox-the-resting-list-items-paint-their-zero-size-layers-at-the-rounded-corners-and-the-penumbra-adds-a-third) at `a2663c481`, on `main` through #120 (merged as `0128548ff`). `RF-77` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the review's screenshots, and in an engine probe at `c08dbd7fc` in Chromium 158, Firefox 159 and Playwright's WebKit 27.2 ([reading](observations-3/checks/zero-layer-paint.txt), [probe](observations-3/probes/zero-layer-paint.mjs)).
 
 - **What happens:** at level 0, each layer that the elevation stylesheet draws is `0 0 0 0` in its mixed shadow colour. Chromium and WebKit paint nothing for it. Firefox paints it at a rounded box's corners. The review read the resting list against the same list with every layer set to `none`: 84 px differ, by up to 19 per channel, on the base of #120 with two layers. The head's penumbra changes 48 px more, by up to 3 per channel. The probe reproduces it on plain rounded boxes outside material-x, so it is how Firefox paints a zero-size shadow, and not a rule of one component.
 - **Affected, by reading:** every component that adopts the elevation stylesheet and rests at level 0 with rounded corners. That is the list items, and every button but the elevated one: `md.comp.button.filled.container.elevation` is 0, for example. The buttons aren't run. The FAB rests above 0.
@@ -1810,9 +1826,11 @@ Tier A, **open**, pre-existing. #120 adds the penumbra's share on the list items
 
 **Ruled 2026-11-22 by the architect,** with `RF-77`, on #152's feature proof: the ruling and the remediation are under `RF-77`.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #152 (`986ad3719`), read at `b8b21286f`: `RF-77`'s note says that the two stay open until #152 merges. Each elevation layer is transparent at level 0. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-79 — A disabled text field draws its input text at full opacity, and its active indicator at the container's opacity
 
-Tier A, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `repo/visual-contract-coverage-1`, from the [coverage map](visual-contract-coverage-1/coverage-map.md#candidate-differences-from-static-reading-not-rendered-not-in-the-queue)'s candidates (`RD-34`), relayed by the coordinator. `RF-78` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the stylesheets and in the token store at `00fd35592` ([reading](visual-contract-coverage-1/checks/text-field-tokens.txt), [probe](visual-contract-coverage-1/probes/text-field-tokens.ts)), not run.
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-22 by the architect, on `repo/visual-contract-coverage-1`, from the [coverage map](visual-contract-coverage-1/coverage-map.md#candidate-differences-from-static-reading-not-rendered-not-in-the-queue)'s candidates (`RD-34`), relayed by the coordinator. `RF-78` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read in the stylesheets and in the token store at `00fd35592` ([reading](visual-contract-coverage-1/checks/text-field-tokens.txt), [probe](visual-contract-coverage-1/probes/text-field-tokens.ts)), not run.
 
 - **What happens:** under `:host(:disabled)`, the field's tokens emit `--_input-text-opacity`, `--_active-indicator-opacity`, `--_supporting-text-opacity`, `--_leading-icon-opacity` and `--_trailing-icon-opacity`, and no rule reads any of them.
   - **The input text** keeps `color: var(--_input-text-color)` and has no opacity. `disabled.styles.css` dims the lead, the trail, the support row, the label and the counter, and not `.input`. So a disabled field draws its value as an enabled field does.
@@ -1829,6 +1847,8 @@ Tier A, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `r
 - **Before the fix, the outlined field's outline took the container's 0.04** from the filled stylesheet's `:host(:disabled)` block, which isn't scoped to the filled field. That settles this entry's _not established_.
 - **Witness:** `RF-82`'s disabled colour rows. Before the fix, eight fail in Chromium, Firefox and WebKit, 24 in all: the input text of both variants (alpha 1 against 0.38), the filled field's active indicator (0.04 against 0.38), and the outlined field's outline (the package had no `outline.opacity`), each for `mx-text-field` and `mx-multiline-text-field`. Nothing else fails. The container, label, supporting text and icon rows pass before and after. After the fix all pass ([before](text-field-contracts-1/checks/tests-before-fix.txt), [after](text-field-contracts-1/checks/tests-after-fix.txt)).
 - **Size:** with `RF-82`, below.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #160 (`c7eb23da1`), read at `b8b21286f`: The disabled text field's indicator and outline use their own opacity. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-80 — A press in a standard button group changes no button's width
 
@@ -1872,7 +1892,7 @@ Tier C, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `r
 
 #### RF-82 — No visual contract covers the text fields beyond their spacing
 
-Tier B, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `repo/visual-contract-coverage-1`, from the [coverage map](visual-contract-coverage-1/coverage-map.md#text-fields)'s reviewer's task 1 (`RD-34`), relayed by the coordinator. `RF-81` is the highest `RF-` on any branch on `origin`, so this is the next free number.
+Tier B, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-22 by the architect, on `repo/visual-contract-coverage-1`, from the [coverage map](visual-contract-coverage-1/coverage-map.md#text-fields)'s reviewer's task 1 (`RD-34`), relayed by the coordinator. `RF-81` is the highest `RF-` on any branch on `origin`, so this is the next free number.
 
 - **The gap:** the filled fields, `mx-text-field` and `mx-multiline-text-field`, have rows for the lead, trail, prefix and suffix spacing and the support row's gap. Nothing else is covered. The outlined field has no row. The outlined, error and disabled packages aren't registered with the bridge.
 - **Rows,** for the filled and the outlined field, at rest, hover, focus, error and disabled: the container's height and colour, its corner shapes, the typography of the label, the input, the supporting text and the populated label, the active indicator's thickness and colour, and the outlined field's outline width and colour. The packages are registered.
@@ -1917,6 +1937,8 @@ Tier B, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `r
 - **The populated label's centre** is the line box's 15 px below the container's top in Chromium, Firefox and WebKit, for both fields, against the tokens' 16 px (the architect's [reading](text-field-contracts-1/checks/rulings-readings.txt)). The 14.625 px in the implementer's paragraph above is the slotted span's content area in Chromium.
 - **Proof:** the material-x browser and spec projects pass in the three engines on the merged tree: 2658 passed, 7 expected fail, 20 skipped ([reading](text-field-contracts-1/checks/tests-material-x-remediation.txt)). The typecheck passes. Safari isn't run: it needs macOS.
 - **Size,** Brotli bytes, read with `just size-reading` on the merged tree, and on the same tree with this branch's four `src/text-field` files at `origin/main` ([main](text-field-contracts-1/checks/size-remediation-main.json), [head](text-field-contracts-1/checks/size-remediation-head.json)). `text-field/text-field` 8440 → 8535 (+95), `text-field/multiline-text-field` 4366 → 4455 (+89), `complete` 22651 → 22692 (+41). Rows that import no text-field stylesheet move by −12 to +17, and `core`, `box-quad` and `drag` don't move. No row is over its limit. The remediation changes only a test, so these are the branch's figures over the new base. Why the text-field rows move more than the implementer's +17 and +44 over `6a67badfd` isn't read.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #160 (`c7eb23da1`), read at `b8b21286f`: #160 carries the text fields' visual contracts. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-83 — No visual contract covers the FAB
 
@@ -2008,7 +2030,7 @@ Tier B, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `r
 
 #### RF-92 — No visual contract covers letter-spacing, and three packages' tracking isn't read
 
-Tier B, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `repo/visual-contract-coverage-1`, from the [coverage map](visual-contract-coverage-1/coverage-map.md#ordered-tasks-likelihood--visibility)'s reviewer's task 11 (`RD-34`), relayed by the coordinator. `RF-91` is the highest `RF-` on any branch on `origin`, so this is the next free number.
+Tier B, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-22 by the architect, on `repo/visual-contract-coverage-1`, from the [coverage map](visual-contract-coverage-1/coverage-map.md#ordered-tasks-likelihood--visibility)'s reviewer's task 11 (`RD-34`), relayed by the coordinator. `RF-91` is the highest `RF-` on any branch on `origin`, so this is the next free number.
 
 - **The gap:** no row reads a `letter-spacing`. The button, the FAB and the text field's input don't read their tracking tokens (`RF-81`).
 - **Rows:** the letter-spacing of the button's and the FAB's labels, the text field's label and input, and the list item's texts, compared with their tracking tokens, with the `normal` against `0px` adapter (`RD-34`).
@@ -2027,6 +2049,8 @@ Tier B, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `r
 - **Readers:** the button's and the FAB's labels; the text field's input, prefix and suffix; its supporting text and counter.
 - **Rows:** the button's five sizes, the extended FAB's three, the text field's typography rows with letter spacing and a counter, and the list item's five texts. The FAB's three size packages are registered with the bridge. The expected value is resolved in a probe in the same engine, which serializes 0 px as the rendered element does. The button's and the FAB's rows set a letter spacing on the host, so that a 0 px label that reads no token fails too.
 - **Witness:** with the readers removed, 28 rows fail. With the list item's rules removed, its 10 rows fail ([reading](typescale-selection-1/checks/implementation.txt)).
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #196 (`0cac74e57`), read at `b8b21286f`: The button and the extended FAB apply `letter-spacing` from their tracking token. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-93 — Eleven relative links in this index resolve to nothing
 
@@ -2231,7 +2255,7 @@ Tier A, **open**, pre-existing. Registered on 2026-11-22 by the architect, on `r
 
 #### RF-103 — `mx-sortable-list` announces moves that didn't happen, and its live region can add page scroll
 
-Tier A, **open**, pre-existing since `73f081dc4` (#90). Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, from [#178](https://github.com/ausginer/material-x/issues/178), relayed by the coordinator. An architect session that explained the element to the owner saw both defects, and the owner asked for the registration. `RF-102` is the highest `RF-` on any branch on `origin`, so this is the next free number. The architect confirmed both at `fa056ff71` ([readings](observations-6/checks/announcements.txt), and the probes [uncommitted move](observations-6/probes/uncommitted-move.browser.test.ts.txt), [scroll overflow](observations-6/probes/scroll-overflow.ts.txt) and [both on the real element](observations-6/probes/announcement-and-overflow.browser.test.ts.txt)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing since `73f081dc4` (#90). Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, from [#178](https://github.com/ausginer/material-x/issues/178), relayed by the coordinator. An architect session that explained the element to the owner saw both defects, and the owner asked for the registration. `RF-102` is the highest `RF-` on any branch on `origin`, so this is the next free number. The architect confirmed both at `fa056ff71` ([readings](observations-6/checks/announcements.txt), and the probes [uncommitted move](observations-6/probes/uncommitted-move.browser.test.ts.txt), [scroll overflow](observations-6/probes/scroll-overflow.ts.txt) and [both on the real element](observations-6/probes/announcement-and-overflow.browser.test.ts.txt)).
 
 - **What happens, the announcement:** `onEnd` announces `request.to`, the proposed slot, and doesn't read where the item is. After the 500 ms bound the verdict is accepted even when the slot doesn't show the move, and the item lands where the DOM has it. In Chromium, Firefox and WebKit, <kbd>ArrowDown</kbd> on A in A, B, C, D announces _"Item 2 of 4."_ in each of these:
   - the consumer never commits, and A is still item 1;
@@ -2324,6 +2348,8 @@ Tier A, **open**, pre-existing since `73f081dc4` (#90). Registered on 2026-11-23
 - **The merge** of `origin/main` at `5259fe368` conflicted only in drag's register, where `DRF-54` and `DRF-55` both stay.
 - **Run:** `tests/list` and `tests/core/polyfills` in the three engines, 610 passed and 4 skipped. The rest of material-x's suites is CI's.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #197 (`e37343f3a`), read at `b8b21286f`: #197's title names the sortable list's announcements and its live region. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-104 — Eleven relative links in box-quad's record resolve to nothing
 
 Tier C, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, from [#176](https://github.com/ausginer/material-x/issues/176), relayed by the coordinator. The architect saw it while registering the Storybook decisions on `box-quad/storybook-2` (#177). `RF-103` is the entry before this one, so this is the next free number. Read at `fa056ff71` ([reading](observations-6/checks/box-quad-links.txt), [probe](observations-4/probes/index-links.mjs)).
@@ -2342,7 +2368,7 @@ Tier C, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `r
 
 #### RF-105 — `mx-sortable-list` parses its landing timing by hand instead of through `useCSSProps`
 
-Tier C, **open**, pre-existing since `73f081dc4` (#90). Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, on the owner's direction to the explainer session, relayed by the coordinator. `RF-104` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `a225b7dde` ([readings](observations-6/checks/landing-timing.txt), [probe](observations-6/probes/hidden-iframe.browser.test.ts.txt)).
+Tier C, **closed 2026-11-29** (below). Before closure: open, pre-existing since `73f081dc4` (#90). Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, on the owner's direction to the explainer session, relayed by the coordinator. `RF-104` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `a225b7dde` ([readings](observations-6/checks/landing-timing.txt), [probe](observations-6/probes/hidden-iframe.browser.test.ts.txt)).
 
 - **What happens:** `sortable-list.ts`'s `timing` calls `getComputedStyle(this)` and parses `--_drag-duration` and `--_drag-easing` at each landing. Until #90, `mx-list` read both through core's `useCSSProps`, as `ripple.ts` does for its own.
 - **The owner approves the change:** _"Да, приватные переменные пользователь трогать не должен. […] Да, отправляем."_ ("Yes, a user shouldn't touch the private variables. […] Yes, let's send it.") The two are private, and only `list/styles/default/tokens.ts` sets them.
@@ -2363,9 +2389,11 @@ Tier C, **open**, pre-existing since `73f081dc4` (#90). Registered on 2026-11-23
 - **Sizes,** Brotli ([reading](css-props-1/checks/size.txt)): `list/sortable-list` 8,701 → 8,772 B (+71), because its graph now contains the hook, and `complete` 22,733 → 22,653 B (−80). No other row differs from `RF-109`'s reading.
 - **Not checked:** Safari.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #199 (`04047237e`), read at `b8b21286f`: `useSortable.ts` reads its landing timing with `useCSSProps`. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-106 — `useCSSProps` declares its parsed values as strings
 
-Tier C, **open**, pre-existing since `71a516e92` (#106). Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, on the owner's direction to the explainer session, relayed by the coordinator: _"И про врущий тип тоже"_ ("And about the lying type too"). `RF-105` is the entry before this one, so this is the next free number. Read at `a225b7dde` ([readings](observations-6/checks/landing-timing.txt)).
+Tier C, **closed 2026-11-29** (below). Before closure: open, pre-existing since `71a516e92` (#106). Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, on the owner's direction to the explainer session, relayed by the coordinator: _"И про врущий тип тоже"_ ("And about the lying type too"). `RF-105` is the entry before this one, so this is the next free number. Read at `a225b7dde` ([readings](observations-6/checks/landing-timing.txt)).
 
 - **What happens:** `packages/core/src/controllers/useCSSProps.ts` has `let result: Partial<Record<keyof T, string>>`, and the parsers return any type, numbers included. It compiles because the constraint of `T` is `CSSPropDescription<any>`. `71a516e92` replaced `CSSPropsResult<T>`, which was true of the value. There is no effect at run time.
 - **Required property:** the local's type says what it holds. This entry changes neither the runtime nor the public signature.
@@ -2375,6 +2403,8 @@ Tier C, **open**, pre-existing since `71a516e92` (#106). Registered on 2026-11-2
 - **Size:** _small_.
 
 **Dated 2026-11-23 by the implementer: implemented on `core/css-props-1`, in `RF-109`'s commit, for #182, and not closed.** The local is `Partial<Record<keyof T, unknown>> | null`. core and material-x typecheck.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #199 (`04047237e`), read at `b8b21286f`: `useCSSProps.ts` no longer declares its parsed values as strings. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-107 — material-x animates motion under `prefers-reduced-motion: reduce`
 
@@ -2431,7 +2461,7 @@ Tier A, **open**, pre-existing since `4f25be60b` (#2). Registered on 2026-11-23 
 
 #### RF-109 — In Firefox, `useCSSProps` throws at connect in a hidden iframe, and the host's later controllers don't start
 
-Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, from the owner's answer to `RF-105`'s question, relayed by the coordinator. `RF-108` is the entry before this one, so this is the next free number. Read at `0c0e8527e` ([readings](observations-6/checks/css-props-lazy.txt), [probe](observations-6/probes/hidden-iframe-ripple.browser.test.ts.txt)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-23 by the architect, on `repo/register-observations-6`, from the owner's answer to `RF-105`'s question, relayed by the coordinator. `RF-108` is the entry before this one, so this is the next free number. Read at `0c0e8527e` ([readings](observations-6/checks/css-props-lazy.txt), [probe](observations-6/probes/hidden-iframe-ripple.browser.test.ts.txt)).
 
 - **What happens:** `useCSSProps` reads at connect. In Firefox a computed custom property of an element in a `display: none` iframe is empty, so `parseMs` throws. The error ends the host's `connectedCallback`, and the controllers registered after the hook don't connect.
 - **What it shows:** `mx-button`, `mx-fab`, `mx-checkbox`, `mx-radio` and `mx-list-button-item` that connect in a `display: none` iframe report a `CSSVariableError`, and a press has no ripple after the iframe is shown. Clicks still arrive. Chromium and WebKit aren't affected. `mx-sortable-list` would join them with `RF-105`, and wouldn't sort.
@@ -2496,6 +2526,8 @@ Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `r
 - **Witnesses,** in each of the three engines: without the state's reset, the row of the touch that is removed within the delay fails; without the moved clear, the put-back delay row and `RF-115`'s two fail.
 - **Sizes,** Brotli, against `main` at `e37343f3a`, in place of the earlier figures against `35ea25892`: `list/sortable-list` 8,846 → 8,906 B, `complete` 22,751 → 22,746 B, `text-field/text-field` 8,443 → 8,417 B, and the other rows that contain the ripple change by −22 to +30 B. The rows without the ripple or the hook don't move.
 - **Suites,** on the merge, in three engines: core's browser project, 690 passed; material-x's browser and spec projects, 2,934 passed, 7 expected failures, 20 skipped. material-x's node project, 35 passed. Not checked: Safari, a real touch, and the visual project outside CI.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #199 (`04047237e`), read at `b8b21286f`: `useCSSProps.ts` reads at the first call, not at connect. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-110 — tproc selects a token's first entry with a matching tag, so it renders iOS, 1P and tallest-script values
 
@@ -2641,7 +2673,7 @@ Tier C, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `r
 
 #### RF-114 — A new press during the ripple's fade leaves an unhandled rejection
 
-Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `core/css-props-1`, from the architect's reading for the rulings on #199's feature proof. `RF-113` is on `main` and is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `071048978` ([reading](css-props-1/checks/ripple-lifecycle.txt), [probe](css-props-1/probes/ripple-lifecycle.browser.test.ts.txt)). `ripple.ts` isn't in #199's diff, so the base has it.
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-23 by the architect, on `core/css-props-1`, from the architect's reading for the rulings on #199's feature proof. `RF-113` is on `main` and is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `071048978` ([reading](css-props-1/checks/ripple-lifecycle.txt), [probe](css-props-1/probes/ripple-lifecycle.browser.test.ts.txt)). `ripple.ts` isn't in #199's diff, so the base has it.
 
 - **What happens:** a press during the 150 ms exit fade of the previous one cancels the fade's animation. `endAnimation` awaits that animation's `finished`, which rejects with an `AbortError`. Nothing handles it, so the page gets an unhandled rejection, on `mx-button` in the three engines. A double click, or a key repeat, can reach it. No later behavior changes.
 - **Required property:** a press during the fade reports no error, and the new press has its ripple.
@@ -2652,9 +2684,11 @@ Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `c
 
 **Dated 2026-11-23 by the implementer: implemented on `core/css-props-1`, in #199, for #202, and not closed.** The fade's `finished` handles its rejection. Two rows per engine press during the fade: no unhandled rejection, which fails before the repair in the three engines with the `AbortError`, and the new press's ripple, which passes before too ([readings](css-props-1/checks/ripple-rows.txt)). The row waits for the fade to start in place of 290 ms, so it doesn't depend on the host's speed.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #199 (`04047237e`), read at `b8b21286f`: `ripple.ts` catches the canceled opacity animation. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-115 — A touch soon after a short touch starts its ripple early
 
-Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `core/css-props-1`, from the [recheck](reviews/css-props-1/feature-proof-claude.md#observed-and-not-introduced-here) of #199, relayed by the coordinator. `RF-114` is on this branch and is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `c933bfd7b` ([reading](css-props-1/checks/ripple-recheck.txt), [probe](css-props-1/probes/ripple-recheck.browser.test.ts.txt)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-23 by the architect, on `core/css-props-1`, from the [recheck](reviews/css-props-1/feature-proof-claude.md#observed-and-not-introduced-here) of #199, relayed by the coordinator. `RF-114` is on this branch and is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `c933bfd7b` ([reading](css-props-1/checks/ripple-recheck.txt), [probe](css-props-1/probes/ripple-recheck.browser.test.ts.txt)).
 
 - **What happens:** a touch waits 150 ms before its ripple starts, so that a swipe shows none. The timer of a touch that ended earlier isn't cleared, and the next touch's state is the one it checks. So a second touch, 90 ms after the first began, shows its ripple about 65 ms later instead of 150 ms. It happens after a `pointercancel`, as a scroll gives, and after a tap, on `mx-button` in the three engines, with the ripple of `07943db4a` too, which is the base's.
 - **Why it is a problem:** two swipes in a row over an element, or a double tap that becomes a scroll, show a ripple the delay exists to hide.
@@ -2666,6 +2700,8 @@ Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `c
 - **Size:** _small_.
 
 **Dated 2026-11-23 by the implementer: implemented on `core/css-props-1`, in #199, for #204, and not closed.** A touch clears the earlier timer when it arms its own. The two rows per engine, after a `pointercancel` and after a tap, fail before the repair in the three engines, with two animations in place of none, and pass after it ([readings](css-props-1/checks/ripple-115.txt)). They use fake timers, and count only the second touch's own ripple, because the fade of the first touch and the ripple of the tap still run.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #199 (`04047237e`), read at `b8b21286f`: `ripple.ts` clears the touch delay timer. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-116 — Core's `moved` hook never runs, because browsers call `connectedMoveCallback`
 
@@ -2858,7 +2894,7 @@ Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `m
 
 #### RF-121 — `hidden` doesn't hide any material-x element
 
-Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `material-x/slider-1`, relayed by the coordinator. The architect saw it by reading while planning `mx-card` (#171). `RF-120` is the entry before this one, so this is the next free number. Same [reading](observations-9/checks/form-and-hidden.txt) and [probe](observations-9/probes/form-and-hidden.mjs).
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-23 by the architect, on `material-x/slider-1`, relayed by the coordinator. The architect saw it by reading while planning `mx-card` (#171). `RF-120` is the entry before this one, so this is the next free number. Same [reading](observations-9/checks/form-and-hidden.txt) and [probe](observations-9/probes/form-and-hidden.mjs).
 
 - **What happens:** every element with the `hidden` attribute is still rendered, in Chromium, Firefox and WebKit: all 19 entries of `files.json`, from `mx-button` to `mx-sortable-list`.
 - **The cause:** each component declares a `display` on `:host`, and an author declaration beats the user agent's `[hidden] { display: none }`.
@@ -2983,6 +3019,8 @@ Tier A, **open**, pre-existing. Registered on 2026-11-23 by the architect, on `m
   | `text-field/text-field`               | 8585   | 8618   | +33    |
   | `top-app-bar/top-app-bar`             | 1354   | 1391   | +37    |
   | `complete`                            | 25813  | 25825  | +12    |
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #270 (`2485fb2df`), read at `b8b21286f`: #270: _"hidden hides each element"_. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-122 — Slotted content inherits a container's private custom properties, and a few components read them
 
@@ -3971,7 +4009,7 @@ Tier A, **open**, pre-existing. Registered on 2026-11-24 by the architect, on `r
 
 #### RF-134 — In right-to-left text, a connected group's and a split button's outer corners are on the inner side, and no test covers the groups
 
-Tier A, **open**, pre-existing. Until the last note, of 2026-11-24, it was Tier B, with the title _No test covers the button groups in right-to-left text_. Registered on 2026-11-24 by the architect, on `repo/accessibility-findings-1`, from Mx Architect Explainer, relayed by the coordinator. The owner approved the registration (`RD-57` has his words). `RF-133` is the entry before this one, so this is the next free number. Read at `eddf39e7b`, by searching `packages/material-x/tests` for `rtl` and `direction`.
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Until the last note, of 2026-11-24, it was Tier B, with the title _No test covers the button groups in right-to-left text_. Registered on 2026-11-24 by the architect, on `repo/accessibility-findings-1`, from Mx Architect Explainer, relayed by the coordinator. The owner approved the registration (`RD-57` has his words). `RF-133` is the entry before this one, so this is the next free number. Read at `eddf39e7b`, by searching `packages/material-x/tests` for `rtl` and `direction`.
 
 - **What is missing:** no row in material-x observes `mx-button-group`, `mx-connected-button-group` or `mx-split-button` under RTL. The sortable list is the only element with one. Core's `useRovingTabindex` has rows for the arrow keys, and no row reads them through a group.
 - **What could break and not be seen:** the connected group's end shapes, the standard group's neighbors that widen when one is pressed, and the roving order. By reading, the standard group's `padding-inline` follows the direction, and `LEADING`/`TRAILING` props are logical.
@@ -4027,6 +4065,8 @@ Tier A, **open**, pre-existing. Until the last note, of 2026-11-24, it was Tier 
 - **Witnesses** ([reading](group-rtl-1/checks/witnesses.txt), [program](group-rtl-1/probes/mutate.mjs), which now carries the two mutations), of 74 rows: `[data-first]` out of the RTL first-button rule fails the middle member's row alone, and `:not([data-first])` out of the RTL last-button rule fails the only member's row alone. The other mutations fail what they failed before, and none fails without a mutation.
 - **Text:** a **Direction** bullet in the lists of `connected-button-group.mdx` and `split-button.mdx`, with the triage's substance.
 - **Not run:** Firefox, WebKit and Safari; the recheck reads them.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #291 (`b523011b6`), read at `b8b21286f`: The right-to-left rows in `button-group-rtl.spec.browser.test.ts`, and the _Direction_ text on both component pages. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-135 — A list item's trail slot clips the focus indicator of what is in it, and in Firefox all of it
 
@@ -4134,7 +4174,7 @@ Tier A, **closed on 2026-11-25** (the last note), pre-existing. Before closure: 
 
 #### RF-137 — An `mx-icon`'s ligature text is part of the name of the control that it is in
 
-Tier A, **open**, **ready** (the last note), pre-existing. Registered on 2026-11-24 by the architect, on `repo/records-batch-1`, from the reading that `RF-136` asked for. `RF-136` is the entry before this one. Read as `RF-136`, with the same probe.
+Tier A, **closed 2026-11-29** (below). Before closure: open, **ready** (the last note), pre-existing. Registered on 2026-11-24 by the architect, on `repo/records-batch-1`, from the reading that `RF-136` asked for. `RF-136` is the entry before this one. Read as `RF-136`, with the same probe.
 
 - **What happens:** with `<mx-icon>edit</mx-icon>` and the label _Save_, in Chromium, Firefox and WebKit:
 
@@ -4251,6 +4291,8 @@ Tier A, **open**, **ready** (the last note), pre-existing. Registered on 2026-11
 
 **Dated 2026-11-26 by the architect: the _Not read_ line on `RD-57`'s check is read, and it is false.** It said that after the repair, _"its `button-name` and `link-name` would then report an icon-only control with no label."_ They don't. axe-core 4.14.1 doesn't apply the `aria-hidden` that this repair sets on the icon's slot, and names the control by the icon's text, read by `RD-57`'s feature proof (`reviewer-1`, [reading](reviews/axe-checks-1/checks/icon-names-chromium.txt), on `repo/axe-checks-1` until it merges). This entry's property is held by its own rows over each engine's tree, which is what `RD-57` property 1 asks of a component's contract. No property changes. `RD-57` and `RD-58` have notes.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #292 (`ef84f3c0f`), read at `b8b21286f`: `icon.ts` sets `aria-hidden` on the icon's slot. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-138 — A disabled split button isn't disabled
 
 Tier A, **closed on 2026-11-25** (the last note), pre-existing. Before closure: open. Registered on 2026-11-24 by the architect, on `repo/records-batch-1`, from `RF-136`'s reading, whose rows for a disabled split button differed between the engines. `RF-137` is the entry before this one. Run at `4e2972514`, on the built elements, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 ([reading](records-batch-1/checks/split-disabled.txt), [probe](records-batch-1/probes/split-disabled.mjs)).
@@ -4280,7 +4322,7 @@ Tier A, **closed on 2026-11-25** (the last note), pre-existing. Before closure: 
 
 #### RF-139 — A list item's long texts run out of it, and two trailing children stack
 
-Tier A, **open**, **remediation owed** (the architect's note of 2026-11-26), with properties 1 to 4 narrowed, pre-existing. Registered on 2026-11-24 by the architect, on `repo/records-batch-1`, from [#254](https://github.com/ausginer/material-x/issues/254), relayed by the coordinator. It was seen in `RF-128`'s reading of the trail slot's clip, on `material-x/handle-focus-1`. `RF-138` is the entry before this one. Read at `4e2972514`, on the built elements, in a 300 px list, on static and button items, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 ([reading](records-batch-1/checks/trail-long.txt), [probe](records-batch-1/probes/trail-long.mjs)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, **remediation owed** (the architect's note of 2026-11-26), with properties 1 to 4 narrowed, pre-existing. Registered on 2026-11-24 by the architect, on `repo/records-batch-1`, from [#254](https://github.com/ausginer/material-x/issues/254), relayed by the coordinator. It was seen in `RF-128`'s reading of the trail slot's clip, on `material-x/handle-focus-1`. `RF-138` is the entry before this one. Read at `4e2972514`, on the built elements, in a 300 px list, on static and button items, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 ([reading](records-batch-1/checks/trail-long.txt), [probe](records-batch-1/probes/trail-long.mjs)).
 
 - **What happens,** in each engine. The widths differ by the fallback font:
   - **Long trailing text** stays on one line and runs out of the item: 35 px past its end in Chromium, 57 px in Firefox and WebKit, with a text that is 268 to 289 px wide. Nothing shortens it. The slot's `text-overflow: ellipsis` never applies, because the slot is as wide as its content.
@@ -4428,6 +4470,8 @@ Tier A, **open**, **remediation owed** (the architect's note of 2026-11-26), wit
 - **Rows:** 9 in `tests/button/button-label-breaks.browser.test.ts`, three on each of `mx-button`, `mx-link-button` and `mx-switch-button`. _Download_ is in a 60px container. With `overflow-wrap: anywhere` on the container, and with it on the element, the label has one line, and the element is wider than 60px and at least as wide as the label's text without a container. With it on `::part(impl)`, the label has more than one line, and the element is at most 60px wide.
 - **Witness** ([reading](item-overflow-1/checks/label-breaks-witness.txt)): unmutated, 9 of 9 pass. With `overflow-wrap: inherit` on `.host`, the six rows on the container and on the element fail, and the three on `::part(impl)` pass.
 - **No source change,** so the size gate is unchanged.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #286 (`4919f548b`), read at `b8b21286f`: `button-label-breaks.browser.test.ts`, and the text on the button's page. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-140 — The list's documentation names slots that the templates don't have
 
@@ -4587,7 +4631,7 @@ Bytes are of `connected-button-group` as the review reads them. The H and I numb
 
 #### RF-142 — A disabled list item dims the focus indicator of the controls in it, which still work
 
-Tier A, **open**, **ready** after #267 and #268 (the last note), pre-existing. Registered on 2026-11-25 by the architect, on `material-x/split-button-names-1`, from [#271](https://github.com/ausginer/material-x/issues/271), requested by the coordinator. It was seen by `RF-128`'s feature proof, on `material-x/handle-focus-1`. `RF-141` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `c7db9e65a`, with `main` at `e57c9f074`, on the built elements, by Tab and from screenshots, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 ([reading](disabled-handle-1/checks/ring.txt), [probe](disabled-handle-1/probes/ring.mjs)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, **ready** after #267 and #268 (the last note), pre-existing. Registered on 2026-11-25 by the architect, on `material-x/split-button-names-1`, from [#271](https://github.com/ausginer/material-x/issues/271), requested by the coordinator. It was seen by `RF-128`'s feature proof, on `material-x/handle-focus-1`. `RF-141` is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `c7db9e65a`, with `main` at `e57c9f074`, on the built elements, by Tab and from screenshots, in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 ([reading](disabled-handle-1/checks/ring.txt), [probe](disabled-handle-1/probes/ring.mjs)).
 
 - **The cause.** `:host(:state(disabled)) slot` in `interactive-box.styles.css` has the disabled opacity, 0.38. An opacity of the slot dims all that is painted in it, the outline of a control included.
 - **What happens,** in `mx-list-button-item` and `mx-list-link-item` with `disabled`, in `lead`, in the three engines. The contrasts are of the indicator's darkest changed pixel with what was there before:
@@ -4700,9 +4744,11 @@ Tier A, **open**, **ready** after #267 and #268 (the last note), pre-existing. R
 - **Size, Brotli** ([sizes](disabled-item-1/checks/remediation-sizes.txt)): the condition is +5 in `list/sortable-list` and -19 in `complete`. Against `main`, `list/sortable-list` 9117 to 9203 (+86) and `complete` 25924 to 25988 (+64). No other row moves, and the gate passes.
 - **Checks,** on the merged tree, Chromium: material-x without the visual project (2079 rows and 2 expected failures), and the root format check, typecheck, lint and the size gate. **Not run:** Firefox and WebKit, the visual project, publint, the docs build. No baseline file changes.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #278 (`d20c47bda`), read at `b8b21286f`: `sortable-item.ts`'s handling of a disabled item. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-143 — A member that can't take focus keeps a connected group's tab stop
 
-Tier A, **open**, pre-existing. Registered on 2026-11-25 by the architect, on `core/hidden-1`, from `reviewer-1` of `RF-121`'s [feature proof](reviews/hidden-1/feature-proof-claude.md), requested by the coordinator. `RF-142` is the highest `RF-` on any branch on `origin`, so this is the next free number. No entry covers it: `RF-141` is about a member that isn't in the order. Read on the head of `RF-121`, built, in Playwright's Chromium, Firefox and WebKit, with the same result ([reading](hidden-1/checks/ruling.txt), [probe](hidden-1/probes/ruling.mjs)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, pre-existing. Registered on 2026-11-25 by the architect, on `core/hidden-1`, from `reviewer-1` of `RF-121`'s [feature proof](reviews/hidden-1/feature-proof-claude.md), requested by the coordinator. `RF-142` is the highest `RF-` on any branch on `origin`, so this is the next free number. No entry covers it: `RF-141` is about a member that isn't in the order. Read on the head of `RF-121`, built, in Playwright's Chromium, Firefox and WebKit, with the same result ([reading](hidden-1/checks/ruling.txt), [probe](hidden-1/probes/ruling.mjs)).
 
 - **What happens,** in `mx-connected-button-group`, the only user of `useRovingTabindex`:
   - **The tab stop's member is hidden or disabled after the slot change:** Tab passes the whole group. `hidden` in the markup does the same. `disabled` there doesn't.
@@ -4837,6 +4883,8 @@ Tier A, **open**, pre-existing. Registered on 2026-11-25 by the architect, on `c
 
 **Ready for the recheck** by the same reviewer, as the ruling says, with this property for the cost.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #287 (`6aa5330e3`), read at `b8b21286f`: `useRovingTabindex.ts`'s rule for a member that can't take focus. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-144 — A control in a slot of `mx-list-button-item` or `mx-list-link-item` is inside the item's button or link
 
 Tier A, **open**, pre-existing. Registered on 2026-11-25 by the architect, on `repo/axe-checks-1`, from the readings of `RD-57`'s plan. `RF-143` is the highest `RF-` on any branch on `origin` (`core/hidden-1`), so this is the next free number. Read at `8bed561de` in Chromium, Firefox and WebKit ([readings](axe-checks-1/checks/nested.txt), [probe](axe-checks-1/probes/nested.browser.test.ts.txt)).
@@ -4852,7 +4900,7 @@ Tier A, **open**, pre-existing. Registered on 2026-11-25 by the architect, on `r
 
 #### RF-145 — In Chromium, touch doesn't reorder an item by most handles, `mx-icon` among them
 
-Tier A, **open**, **ready**, pre-existing. Registered on 2026-11-25 by the architect, on `material-x/disabled-item-1`, from an observation of #278's feature proof, requested by the coordinator. `RF-144` is the highest `RF-` on any branch on `origin` (`repo/axe-checks-1`), so this is the next free number. Read in Chromium 158 by CDP touch, on the built elements of `754e2089f`, an enabled item, static and button, in `lead` and `trail` ([reading](inline-handle-1/checks/touch.txt), [probe](inline-handle-1/probes/touch.mjs)), and without the package ([reading](inline-handle-1/checks/slot-text.txt), [probe](inline-handle-1/probes/slot-text.mjs)). `main` wasn't run; its `touch-action` line is the same.
+Tier A, **closed 2026-11-29** (below). Before closure: open, **ready**, pre-existing. Registered on 2026-11-25 by the architect, on `material-x/disabled-item-1`, from an observation of #278's feature proof, requested by the coordinator. `RF-144` is the highest `RF-` on any branch on `origin` (`repo/axe-checks-1`), so this is the next free number. Read in Chromium 158 by CDP touch, on the built elements of `754e2089f`, an enabled item, static and button, in `lead` and `trail` ([reading](inline-handle-1/checks/touch.txt), [probe](inline-handle-1/probes/touch.mjs)), and without the package ([reading](inline-handle-1/checks/slot-text.txt), [probe](inline-handle-1/probes/slot-text.mjs)). `main` wasn't run; its `touch-action` line is the same.
 
 - **What happens:** the item is lifted, and then the finger pans: the browser sends `pointercancel`, which ends the drag. The handle has `touch-action: none` in its inline style in each case.
 
@@ -4942,9 +4990,11 @@ Tier A, **open**, **ready**, pre-existing. Registered on 2026-11-25 by the archi
 - **Witness** ([reading](touch-handle-1/checks/bare-icon-witness.txt)): unmutated, the file passes 184 of 184. With `.lead::slotted([data-handle])` in place of `[data-handle]:not(mx-icon)`, the row fails at 0 above and −4 below, and the other 183, property 3's and 4's among them, pass.
 - No other text or code changes.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #296 (`7ac961122`), read at `b8b21286f`: The handle rule in the list item's styles, and the row in `sortable-list.browser.test.ts`. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-146 — By touch, an item without a handle isn't reordered
 
-Tier A, **open**, **ready, with `RF-145`'s unit** (the last note), pre-existing. Until that note: waiting on the owner (Q1). Registered on 2026-11-25 by the architect, on `material-x/disabled-item-1`, from the same check by the owner, relayed by the coordinator: _"Без ручки: вообще ничего не происходит, браузер пытается текст выделить вместо перетаскивания"_ ("Without a handle: nothing happens at all, the browser tries to select text instead of dragging"). Read in Chromium 158, by CDP touch, on the built elements of `754e2089f` ([reading](inline-handle-1/checks/no-handle.txt), [probe](inline-handle-1/probes/no-handle.mjs)).
+Tier A, **closed 2026-11-29** (below). Before closure: open, **ready, with `RF-145`'s unit** (the last note), pre-existing. Until that note: waiting on the owner (Q1). Registered on 2026-11-25 by the architect, on `material-x/disabled-item-1`, from the same check by the owner, relayed by the coordinator: _"Без ручки: вообще ничего не происходит, браузер пытается текст выделить вместо перетаскивания"_ ("Without a handle: nothing happens at all, the browser tries to select text instead of dragging"). Read in Chromium 158, by CDP touch, on the built elements of `754e2089f` ([reading](inline-handle-1/checks/no-handle.txt), [probe](inline-handle-1/probes/no-handle.mjs)).
 
 - **What happens, emulated:** on a static, a button and a link item the finger's move lifts the item, the pan sends `pointercancel`, and nothing is proposed. A press held for 800 ms before the move gives the same. With `touch-action: none` on the item each of them is proposed. The mouse works throughout. Emulation never selected text, which the phone does, and the phone shows no lift.
 - **On the phone, the same in Firefox and in Chrome on Android,** by the owner, relayed by the coordinator on the same day: in Firefox only text is selected, and nothing moves.
@@ -4985,9 +5035,11 @@ Tier A, **open**, **ready, with `RF-145`'s unit** (the last note), pre-existing.
 
 **Dated 2026-11-26 by the architect: property 3 is amended by `RF-151`'s repair,** on `material-x/drag-selection-1`. It is now: _"No code changes for (a). `touch-action` isn't written on an item, and `user-select` is written on an item only while the item is in a drag, by `RF-151`."_ The text that it replaces is _"No code changes for (a). `touch-action` and `user-select` aren't written on an item."_ (a) doesn't change: a finger on an item without a handle still scrolls, and its text is selectable outside a drag.
 
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #296 (`7ac961122`), read at `b8b21286f`: The text on the list's page. The question that the owner deferred is `repo:RQ-3`, which has its issue. The closure rests on that merge and the list's reading, and no review read the entry again for it.
+
 #### RF-147 — An `mx-icon` inline in a page's text stands on the text's baseline, off its center
 
-Tier C, **open**, **ready** (the last note), pre-existing. Registered on 2026-11-26 by the architect, on `repo/axe-checks-1`, from #299, which the owner asked to register, relayed by the coordinator. The observation is `RF-145`'s note of 2026-11-26 on the focused handles (`material-x/touch-handle-1`, #296). `RF-146` is the highest `RF-` on any branch on `origin`, so this is the next free number.
+Tier C, **closed 2026-11-29** (below). Before closure: open, **ready** (the last note), pre-existing. Registered on 2026-11-26 by the architect, on `repo/axe-checks-1`, from #299, which the owner asked to register, relayed by the coordinator. The observation is `RF-145`'s note of 2026-11-26 on the focused handles (`material-x/touch-handle-1`, #296). `RF-146` is the highest `RF-` on any branch on `origin`, so this is the next free number.
 
 - **What happens:** `mx-icon`'s host is `display: inline-block` with `overflow: hidden` (`icon.ctr.css`), so by CSS its baseline is its bottom margin edge. Inline in a line of text, its bottom stands on the text's baseline, and the space of the text's descenders is below it: the icon sits higher than the text around it. Read in Chromium on #296's branch, `material-x/touch-handle-1`, in its `.plan/touch-handle-1/checks/remedy-boxes.txt`, which merges with it: in a `span` of 11 px text with a 16 px line, an 11 px icon has 0 px above it and 5 below. In a native button with its own text styles, a 13 px icon has 3 above and 6 below, on `main` too.
 - **Where it shows:** wherever a page puts an `mx-icon` in its own text or in an inline element of its own. **Where it doesn't:** in the package's own elements, where the icon is a flex or grid item, which `vertical-align` doesn't move: `RF-145`'s boxes reading has `mx-button`, `mx-icon-button` and `mx-fab` unchanged. A sortable handle centers its content by `RF-145`'s remedy.
@@ -5033,6 +5085,8 @@ Tier C, **open**, **ready** (the last note), pre-existing. Registered on 2026-11
 **Dated 2026-11-26 by the implementer: the probe is read again after `#296`, and no handle moves.** On `main` at `7ac961122`, merged into the branch, in Chromium. `checks/boxes-after-296.txt` compares `main`'s `icon.ctr.css` with the branch's: the rects of every handle, of each slotted `mx-icon` and of the buttons, FABs and text field are the same. Only the icon inline in a `span` of text and the icon in a page's `trail` span move, as the ruling above accepts. The ruling sat under _Questions_ at `8bfbc7927`, where `entry.sh` doesn't read it as part of this entry, and it is moved here unchanged.
 
 **Dated 2026-11-26 by the architect: the implementer's _Visual baselines_ bullet is corrected, for the feature proof's `reviewer-1`** ([proof](reviews/icon-middle-1/feature-proof-claude.md), of `7ef948b2e`). Requested by the coordinator. The bullet said: _"The only `mx-icon`s in the visual suites are in `mx-top-app-bar`'s `lead` and `trail`, which are flex containers, so the icons are flex items."_ **What is so:** the visual suites have `mx-icon`s in three places: in `mx-top-app-bar`'s `lead` and `trail`, as flex items, and in the shadow roots of `mx-checkbox` and `mx-radio` (`checkbox.tpl.html`, `radio.tpl.html`), as grid items of their `inline-grid` hosts. `vertical-align` moves none of them. The proof reads their rects and pixels unchanged in the three engines, and the visual rows pass in CI. The conclusion stands: no visual baseline changes. The split button's `mx-icon` is in no visual suite. Nothing else in the note changes.
+
+**Closed 2026-11-29 by the architect** on `repo/findings-cutover-1` (#353), on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md), relayed by the coordinator. Its last owed work is on `main` through #307 (`52badbfca`), read at `b8b21286f`: `icon.ctr.css` sets `vertical-align: middle`. The closure rests on that merge and the list's reading, and no review read the entry again for it.
 
 #### RF-148 — A button's label that wraps is drawn outside the button, which keeps its height
 
@@ -5288,6 +5342,55 @@ Tier A, **open**, **ready**, pre-existing. Registered on 2026-11-27 by the archi
 - **Not read:** the radio. Its extension graph has the same shape, and its `allowedTokensSelector` lists `icon.color` but no outline. Whether it draws the same way isn't read. States other than those that the proof probed: hover and press in each selection, and disabled.
 - **Plan needed:** no. The property and the rows are stated, and the mechanism is local to the checkbox's two style modules. **Size:** _medium_: the change alters the compiled sheet, the rows cover four states in three engines, and a baseline changes through `RD-13`'s workflow.
 
+#### RF-159 — A visual row that focuses, hovers or presses its fixture renders differently when the page paints before the input lands
+
+Tier B, **closed 2026-11-29** by #346, on `material-x/visual-paint-first-1`, at its merge (the last note). Before closure: open, ready. Pre-existing. Registered on 2026-11-27 by the architect, on `material-x/visual-paint-first-1`, from #336, requested by the coordinator. #336 is an `unregistered` issue and not a `tier:` finding, so the finding is registered here. `RF-158`, on `material-x/checkbox-colors-1`, is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `bec75d638`, from the four failing runs' artifacts, the gate's job logs, and a local probe. **Implemented** by #346, whose baselines are re-recorded on it through `RD-13`'s workflow.
+
+- **What happens:**
+  - The gate's `chromium` job fails `tests/button/button.visual.browser.test.ts`'s _"should match the keyboard-focused button"_ (`button-focused.png`) by one pixel. That happened in four runs on 2026-11-27, on branches that don't touch the button: 46050447313, 46053371988, 46059678175 and 46063933872. Other runs at the same hours pass.
+  - **The four failures are one image** ([pixels](visual-paint-first-1/checks/pixels.txt), [actual and diff](visual-paint-first-1/checks/ci-images/)). Their actual and diff images are byte-identical, and their reference is `main`'s baseline.
+  - Two pixels on the focus ring's left apex differ: (11, 35) from 78 to 82 in red, which pixelmatch excludes as antialiased, and (14, 35) from 249 to 254, which `RD-23`'s threshold of 0.01 counts.
+- **It isn't the processor** ([processors](visual-paint-first-1/checks/ci-processors.txt)). `RD-13` property 9's step logs each job's processor.
+  - Failures ran on an AMD EPYC 7763, an AMD EPYC 9V45 and an Intel Xeon Platinum 8370C.
+  - Passes ran on all of those families too, and on Intel Xeon 6975P-C, 8573C and AMD EPYC 9V74.
+- **It isn't a transition caught midway.** The image is the same in four runs, and it held through the matcher's retries until _"Matcher did not succeed in time"_. The ring is an `outline` with no transition, and the fixture's own rule turns off transitions and animations.
+- **The cause, reproduced off the runner** ([probe](visual-paint-first-1/probes/paint-order.browser.test.ts.txt), [reading](visual-paint-first-1/checks/paint-order.txt)). Chromium draws the ring's curved edge in one of two ways, decided by the order of painting:
+  - When the ring is in the button's first paint, it draws the reference's 78 and 249. That holds for the row's own steps, for a focus before the first paint, and after the hovered row.
+  - When Tab adds the ring to a button that the page has already painted, it draws CI's failing 82 and 254, exactly.
+  - Each condition gave one image in 10 of 10 repeats, in two runs.
+  - **The row's steps leave the order to timing.** They append the fixture, await `document.fonts.ready`, and call `userEvent.tab()`, which is a round trip to the browser provider. Whether a frame is painted before Tab lands depends on how long that trip takes. Locally the row lands on the reference every time. In CI it sometimes lands on the other.
+  - Why the order changes the edge isn't read. A raster of only the invalidated area is a plausible reason, and it is inferred.
+- **Why it is a problem:** the gate fails on changes that don't touch the button, and it blocks auto-merges. A rerun may pass, which teaches readers to rerun a red visual job instead of reading it. Tier B: no consumer sees a difference, but an instrument that the repository relies on is unsound.
+- **The ruling on the fix: a deterministic order.** The fixture is painted before the input that gives it its state.
+  - **Not adopted: a tolerance.** `RD-23` is the owner's. It sets one threshold, allows no mismatched pixel and no per-row override, and lists both of those as not adopted. A tolerance would amend it to hide a cause that is known and removable.
+  - **Not adopted: turning off a transition.** None is involved.
+  - **Not adopted: focusing before the first paint** with `focus({ focusVisible: true })`, although it would keep today's baseline. It isn't the keyboard input that the row names. A hover can't be applied before the first paint, so the rows wouldn't share one rule.
+  - **A wait for paint, not for time.** The order holds once a frame has been painted after the append. A timeout would only make one order more likely.
+- **Required property:**
+  1. Each visual row whose state comes from input applies that input to a fixture that the page has already painted. So its screenshot is the same however long the input's round trip takes. On `main` these are eight rows:
+     - the button's hovered and keyboard-focused rows;
+     - the checkbox's hovered and keyboard-focused rows;
+     - the radio's hovered and keyboard-focused rows;
+     - the slider's held and keyboard-focused rows.
+  2. Each baseline that changes is re-recorded by `RD-13`'s workflow, and the owner reviews it. `button-focused.png` is expected to change to CI's failing actual. For each other image that changes, the unit names it and says why.
+  3. No threshold, allowance or other comparator setting changes.
+- **Witness:**
+  - In the probe's reading, painting first draws the other edge than not painting first does. So the wait decides the order, and a wait that does nothing would be seen.
+  - With the new steps, the button's focused fixture, read as the probe reads it, is one image in 10 local repeats, and that image is the probe's _frame-then-tab_ image.
+  - In CI, the re-recorded baselines pass in the pull request's `chromium` job and in one rerun of it.
+- **`RD-9` property 4 doesn't stop this unit for the owner.** That clause stops a unit when the visual suite turns intermittent. It is about runner variables that the environment doesn't pin. Here the cause is the row's own order: it is reproduced off the runner, and every processor family both passes and fails. The owner still reviews the re-recorded images under `RD-13`.
+- **The rule's sentence in `test-architecture.md`** (§What screenshots prove — and don't) is a change to project documentation, so it is its own unit after this one merges.
+- **Not read:**
+  - Whether the other seven rows draw differently by paint order. None of them has failed.
+  - Firefox and WebKit, which have no visual project.
+  - Why Chromium's raster depends on the order.
+- **Plan needed:** no. **Size:** _medium_: eight rows in four files, and baselines that change through `RD-13`'s workflow.
+
+**Dated 2026-11-29 by the implementer: the CI witness holds, on `material-x/visual-paint-first-1`,** at `d53984bde`, which merges `main` into the branch after #349's baselines, requested by the coordinator. The [feature proof](reviews/visual-paint-first-1/feature-proof-claude.md) found properties 1 and 3 met, and `reviewer-1` is fixed in #346's description.
+
+- **Property 2:** #349, recorded by `RD-13`'s workflow on the runner at `0da57e88d` and merged by the owner, changes one image, `button-focused.png`. The other seven rows' images don't change.
+- **Witness** ([reading](visual-paint-first-1/checks/ci-witness.txt)): `verify` run 46264275714 passes on `d53984bde`, and so does one rerun of its `chromium` job. The first attempt ran on an Intel Xeon 6975P-C and the rerun on an AMD EPYC 9V74. Each passes the seven visual files, 33 rows, the keyboard-focused button among them.
+
 ## Questions
 
 #### RQ-1 — The `TE-` local register's decisions and design-pass findings have no canonical assignment
@@ -5295,6 +5398,8 @@ Tier A, **open**, **ready**, pre-existing. Registered on 2026-11-27 by the archi
 `architect-test-execution-model-r4.md` §The local register carries forty-odd rows whose `Canonical` column reads `unassigned`. This closure assigns `RF-1`…`RF-22` over the findings a **review pass** produced, and stops there for a reason that is not arbitrary: `TE-D12`…`TE-D21` are decisions, and RD-1 keeps the kind letter separate precisely because **only the architect mints one**; `TE-F1`…`TE-F35` are the design and challenge passes' own findings, which no review pass owns and which a consolidator numbering them would be allocating on someone else's behalf.
 
 **What is owed** is one architect pass that mints `RD-` over the decision rows and `RF-` over the design-pass findings, continuing from the `RF-22` high-water mark this entry sets (**`RF-23` to `RF-25` were minted separately 2026-11-04 and `RF-26` to `RF-30` 2026-11-05, `RF-31` 2026-11-13, and `RF-32` 2026-11-14, so the next is `RF-33`**), and fills the `Canonical` column in that document's table. Until it is taken, a citation of any of those rows is document-local and resolves through the file rather than through `entry.ts`.
+
+**Dated 2026-11-29 by the architect, on stage 4's [list of the open entries without an issue](findings-on-github-1/stage-4-open-entries.md)** (#353), relayed by the coordinator. After the cut-over no `RF-` is minted (`RD-56` property 1), so `TE-F1` to `TE-F35` can't take the numbers that _What is owed_ names. They stay local, and a citation of one resolves through the file. What stays open is whether `TE-D12` to `TE-D21` take `RD-` numbers or stay local too. The `Canonical` column then records the answer. The entry stays open, and its issue is opened from the list.
 
 #### RQ-2 — Does a switch in a button group follow the group's `value` when the switch's own `value` changes, through a reactive value?
 

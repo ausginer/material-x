@@ -1,0 +1,69 @@
+# python3 .plan/divider-1/probes/mutate-remediation.py <engine>, for each of chromium, firefox and webkit, on material-x/divider-1 at 80fec3409 with the remediation's source and rows, local, 2026-11-27.
+# Unmutated: divider.spec.browser.test.ts passes 56 of 56 in Chromium and Firefox, and 55 with 1 skipped (forced colors) in WebKit.
+
+== no-flex-shrink [chromium]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep its thickness in a scrolling mx-list whose items overflow it
+  × should keep its thickness in a flex row whose items are wider than it
+  Tests  2 failed | 54 passed (56)
+== no-align-self [chromium]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should take the height of a flex row with align-items: center
+  × should measure a start inset from the top of a flex row with align-items: center
+  × should take the width of a flex column with align-items: center
+  × should take the height of a grid row with align-items: center
+  Tests  4 failed | 52 passed (56)
+== no-justify-self [chromium]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should take the width of a grid area with justify-items: center
+  Tests  1 failed | 55 passed (56)
+== card-rule-all [chromium]: packages/material-x/src/card/styles/default/main.styles.css
+  × should place a vertical direct child between its siblings
+  Tests  1 failed | 55 passed (56)
+== no-box-sizing [chromium]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep a start line's page size under a page's border-box reset
+  Tests  1 failed | 55 passed (56)
+== box-sizing-not-important [chromium]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep a start line's page size under a page's border-box reset
+  Tests  1 failed | 55 passed (56)
+== no-flex-shrink [firefox]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep its thickness in a scrolling mx-list whose items overflow it
+  × should keep its thickness in a flex row whose items are wider than it
+  Tests  2 failed | 54 passed (56)
+== no-align-self [firefox]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should take the height of a flex row with align-items: center
+  × should measure a start inset from the top of a flex row with align-items: center
+  × should take the width of a flex column with align-items: center
+  × should take the height of a grid row with align-items: center
+  Tests  4 failed | 52 passed (56)
+== no-justify-self [firefox]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should take the width of a grid area with justify-items: center
+  Tests  1 failed | 55 passed (56)
+== card-rule-all [firefox]: packages/material-x/src/card/styles/default/main.styles.css
+  × should place a vertical direct child between its siblings
+  Tests  1 failed | 55 passed (56)
+== no-box-sizing [firefox]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep a start line's page size under a page's border-box reset
+  Tests  1 failed | 55 passed (56)
+== box-sizing-not-important [firefox]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep a start line's page size under a page's border-box reset
+  Tests  1 failed | 55 passed (56)
+== no-flex-shrink [webkit]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep its thickness in a scrolling mx-list whose items overflow it
+  × should keep its thickness in a flex row whose items are wider than it
+  Tests  2 failed | 53 passed | 1 skipped (56)
+== no-align-self [webkit]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should take the height of a flex row with align-items: center
+  × should measure a start inset from the top of a flex row with align-items: center
+  × should take the width of a flex column with align-items: center
+  × should take the height of a grid row with align-items: center
+  Tests  4 failed | 51 passed | 1 skipped (56)
+== no-justify-self [webkit]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should take the width of a grid area with justify-items: center
+  Tests  1 failed | 54 passed | 1 skipped (56)
+== card-rule-all [webkit]: packages/material-x/src/card/styles/default/main.styles.css
+  × should place a vertical direct child between its siblings
+  Tests  1 failed | 54 passed | 1 skipped (56)
+== no-box-sizing [webkit]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep a start line's page size under a page's border-box reset
+  Tests  1 failed | 54 passed | 1 skipped (56)
+== box-sizing-not-important [webkit]: packages/material-x/src/divider/styles/default/main.styles.css
+  × should keep a start line's page size under a page's border-box reset
+  Tests  1 failed | 54 passed | 1 skipped (56)

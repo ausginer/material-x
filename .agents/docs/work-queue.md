@@ -2,7 +2,7 @@
 
 > Retrieved before reading an issue's text, except the finding that a prompt pins, for which [`findings.md`](findings.md) is read instead; before writing to GitHub (an issue, a comment, a label, the `Work queue` board or a pull request description that names an issue); and when the coordinator recovers its state.
 
-GitHub Issues, shown on one Projects board, are the repository's work queue: what is next, in what order, and whom it waits on. The `.plan/` records stay the only record: decisions, findings, reasons and evidence. An issue says what the item is, in a few plain sentences, and the board's `Status` says where it is in the queue. Neither says why. The decision and its reasons are `repo:RD-22`.
+GitHub Issues, shown on one Projects board, are the repository's work queue: what is next, in what order, and whom it waits on. The `.plan/` records stay the only record: decisions, reasons and evidence. A finding is an issue, which [`findings.md`](findings.md) governs. An issue says what the item is, in a few plain sentences, and the board's `Status` says where it is in the queue. Neither says why. The decision and its reasons are `repo:RD-22`.
 
 **An issue with a `tier:` label is a finding.** [`findings.md`](findings.md) governs what it contains and who writes it, and applies where the two documents differ. The other rules here apply to it. Read it before writing a prompt about such an issue, and before any other act on one.
 
@@ -16,7 +16,7 @@ GitHub Issues, shown on one Projects board, are the repository's work queue: wha
 
 **One subject, named by address.** An issue names its record entry by qualified address. It copies no decision, reason, evidence or tier from the entry, and its title and description say in plain words what the item is.
 
-- **The title** is the address, a space, an em dash and a space, and then what the item is in plain words: for a finding, what goes wrong; for an owed decision, what is missing; for a task, what it delivers. A reader who doesn't know the identifiers must understand it. Example: `repo:RF-59 — material-x fails when imported from <head>`. The entry's own title isn't copied, because records retitle entries. An item with no entry has a title without an address.
+- **The title** is the address, a space, an em dash and a space, and then what the item is in plain words: for a frozen finding, what goes wrong; for an owed decision, what is missing; for a task, what it delivers. A reader who doesn't know the identifiers must understand it. Example: `repo:RF-59 — material-x fails when imported from <head>`. The entry's own title isn't copied, because records retitle entries. An item with no entry, a finding's issue among them, has a title without an address ([`findings.md`](findings.md#address)).
 - **At most one open issue has a given address as its subject.** One entry can produce several issues in sequence, such as a reading and then a repair, but only one is open at a time. Before creating an issue, list the open issues and filter their titles for the exact address locally. The filter matches the address followed by anything but a digit. So it also finds a title whose separator was edited by hand, and `repo:RF-5` doesn't match `repo:RF-59`:
 
   ```sh
@@ -42,7 +42,7 @@ Step: <only when the issue is one step of the entry, one sentence>
 - When the entry is on an unmerged branch, the `Record:` line names that branch or its pull request, because a link to `main`'s file resolves only after the merge. When it is on `main`, the line names the address alone.
 - For an item in _Waiting on owner_, the question and its options follow the `Record:` line (see [Waiting on the owner](#waiting-on-the-owner)).
 - **A roadmap item,** a task with no decision or finding behind it: `Record: none yet. The unit that takes it plans it in .plan/.`
-- **An observation not yet registered** gets the `unregistered` label, and its description states the observation. The architect registers it. Then the coordinator puts the address in the title and removes the label.
+- **An observation not yet registered** gets the `unregistered` label, and its description states the observation. The architect registers it as [`findings.md`](findings.md#registering) says, and the title gets no address. The coordinator then removes the label.
 
 **The description** lets the owner judge an item from the issue alone, without knowing the identifiers. In at most three sentences, it says:
 

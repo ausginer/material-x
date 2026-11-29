@@ -1,0 +1,20 @@
+# fp-1 of the feature proof of #353 (6b8d00b32): the two rows that tell a per-series frozen limit from a shared one, and their mutations.
+# Slot c, from 6b8d00b32, 2026-11-29. Each mutation edits .scripts/entry.ts's checkFrozen, runs `aube exec vitest run .scripts/entry.node.test.ts`, and restores the file.
+
+## The rows, in `entry.sh --frozen`, on a fixture paragraph naming `RF-4` and `RQ-1`
+- "should name an entry above its own series' number and below another's": `RQ-2` beside `RF-4`. Fails and names `repo:RQ-2`.
+- "should refuse an entry of a series that the frozen paragraph doesn't name": the paragraph names `RF-4` only, and the register claims `RQ-1`. Fails and names `repo:RQ-1`.
+
+## Unmutated
+      Tests  33 passed (33)
+
+## k3, each entry is checked against the highest number of any series
+#   const limit = last.size > 0 ? Math.max(...last.values()) : undefined;
+     × should name an entry above its own series' number and below another's
+     × should refuse an entry of a series that the frozen paragraph doesn't name
+      Tests  2 failed | 31 passed (33)
+
+## k4, a paragraph that names other series passes the entry
+#   an unnamed series is reported only when the paragraph names no series at all (last.size === 0)
+     × should refuse an entry of a series that the frozen paragraph doesn't name
+      Tests  1 failed | 32 passed (33)

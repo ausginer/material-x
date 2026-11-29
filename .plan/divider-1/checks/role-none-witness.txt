@@ -1,0 +1,24 @@
+# RD-70's fourth amendment: the row's witness. packages/material-x/src/divider/divider.ts with `innards.role = 'none';` removed,
+# then tests/divider/divider.browser.test.ts in Chromium (MX_TEST_ENGINES=chromium aube exec just test <file>), on material-x/divider-1
+# at 808cb25e5 with the amendment's source and row, local, 2026-11-29. The source was restored after.
+# Unmutated: 22 of 22 pass.
+
+   ❯ mx-divider (22)
+     ❯ accessibility tree (8)
+       × should leave only list items in mx-list when it has an id
+AssertionError: expected [ 'listitem', 'generic', 'listitem' ] to deeply equal [ 'listitem', 'listitem' ]
+- Expected
++ Received
+  [
+    "listitem",
+    "listitem",
+  ]
+    159|       const { children } = await readTree('#list');
+    160|
+    161|       expect(children.map(({ role }) => role)).toEqual([
+       |                                                ^
+    162|         'listitem',
+    163|         'listitem',
+      Tests  1 failed | 21 passed (22)
+   Start at  13:18:31
+   Duration  2.54s (tests 70%, worker 15%, import 14%, setup 1%)

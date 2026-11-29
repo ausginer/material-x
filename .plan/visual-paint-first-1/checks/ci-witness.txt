@@ -1,0 +1,31 @@
+# RF-159's CI witness: verify run 46264275714, pull_request, on d53984bdebac8405e277a14de5fd075622255c3a
+# (material-x/visual-paint-first-1, origin/main merged after #349's baselines), and one rerun of its chromium job.
+# Read with: gh run view 46264275714 --attempt <n> --log, the chromium job's lines, ANSI removed; 2026-11-29.
+
+== attempt 1
+ImageOS: ubuntu24, ImageVersion: 20261122.23.1
+Model name:                              Intel(R) Xeon(R) 6975P-C
+✓ visual/material-x (chromium) tests/checkbox/checkbox.visual.browser.test.ts (5 tests)
+✓ visual/material-x (chromium) tests/button/button.visual.browser.test.ts (7 tests)
+✓ visual/material-x (chromium) tests/button-group/button-group.visual.browser.test.ts (4 tests)
+✓ visual/material-x (chromium) tests/radio/radio.visual.browser.test.ts (4 tests)
+✓ visual/material-x (chromium) tests/slider/slider.visual.browser.test.ts (10 tests)
+✓ visual/material-x (chromium) tests/card/card.visual.browser.test.ts (1 test)
+✓ visual/material-x (chromium) tests/top-app-bar/top-app-bar.visual.browser.test.ts (2 tests)
+ Test Files  194 passed (194)
+      Tests  5610 passed | 2 expected fail | 12 skipped (5624)
+
+== attempt 2
+ImageOS: ubuntu24, ImageVersion: 20261122.23.1
+Model name:                              AMD EPYC 9V74 80-Core Processor
+✓ visual/material-x (chromium) tests/checkbox/checkbox.visual.browser.test.ts (5 tests)
+✓ visual/material-x (chromium) tests/button/button.visual.browser.test.ts (7 tests)
+✓ visual/material-x (chromium) tests/button-group/button-group.visual.browser.test.ts (4 tests)
+✓ visual/material-x (chromium) tests/radio/radio.visual.browser.test.ts (4 tests)
+✓ visual/material-x (chromium) tests/slider/slider.visual.browser.test.ts (10 tests)
+✓ visual/material-x (chromium) tests/card/card.visual.browser.test.ts (1 test)
+✓ visual/material-x (chromium) tests/top-app-bar/top-app-bar.visual.browser.test.ts (2 tests)
+ Test Files  194 passed (194)
+      Tests  5610 passed | 2 expected fail | 12 skipped (5624)
+
+# Both attempts: job chromium success (141350912401, then 141354577702), verify success (141354158586, then 141357204160).
