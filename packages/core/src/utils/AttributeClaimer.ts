@@ -15,7 +15,10 @@
  *
  * @remarks Create one instance per element, and call {@link release} when the
  * claims end. Another writer's change made earlier in the same task as a
- * {@link set} or {@link release} is seen before the instance writes.
+ * {@link set} or {@link release} is seen before the instance writes. So is a
+ * change that the element makes in reaction to one of the instance's writes,
+ * such as a custom element's `attributeChangedCallback`, before the
+ * instance's next write.
  */
 export class AttributeClaimer {
   readonly #element: Element;
@@ -56,6 +59,7 @@ export class AttributeClaimer {
         ) {
           this.#element.setAttribute(name, value);
           this.#owned.add(name);
+          this.#disownReactions();
         }
       }
     });
@@ -88,17 +92,25 @@ export class AttributeClaimer {
   #remove(name: string): void {
     if (this.#owned.delete(name)) {
       this.#element.removeAttribute(name);
+      this.#disownReactions();
     }
   }
 
   /**
+   * Called after each of the instance's own writes and removals. The first
+   * pending record is that write's own. Any other is a write that the element
+   * made in reaction to it, which another writer's write is.
+   */
+  #disownReactions(): void {
+    this.#disown(this.#observer.takeRecords().slice(1));
+  }
+
+  /**
    * Runs the instance's own writes and removals. The pending records are
-   * another writer's, so they are applied first, and the records of the
-   * instance's own writes are dropped.
+   * another writer's, so they are applied first.
    */
   #write(run: () => void): void {
     this.#disown(this.#observer.takeRecords());
     run();
-    this.#observer.takeRecords();
   }
 }

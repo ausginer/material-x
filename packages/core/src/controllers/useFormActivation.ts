@@ -10,9 +10,13 @@ import { useEvents } from './useEvents.ts';
  * default) requests submission and attributes it to the host as the submitter,
  * `type="reset"` resets the form, and `type="button"` does nothing. The
  * internal native control lives in the shadow tree and cannot reach the outer
- * form on its own, so the host drives the form explicitly. A click whose
- * default was prevented does nothing: that includes the host click that
- * `useClickActivation` cancels and replaces with its control's click.
+ * form on its own, so the host drives the form explicitly.
+ *
+ * The host click that `useClickActivation` cancels doesn't reach this
+ * listener, because `useClickActivation` stops it at the host, and the
+ * control's click that replaces it does. A click whose default was already
+ * prevented when it reaches the host's listener, such as a consumer's cancel,
+ * does nothing.
  *
  * @param host - Form-associated custom-element host. Its optional `type` field
  *   selects the behavior and defaults to `"submit"`.
@@ -22,8 +26,8 @@ export function useFormActivation(host: ControlledElement & Typeable): void {
 
   useEvents(host, {
     click(event) {
-      // Skip the suppressed host-origin click (see `useClickActivation`) and any
-      // activation a consumer already cancelled.
+      // Skip a click that a consumer already cancelled. The host click that
+      // `useClickActivation` cancels never gets here: it is stopped at the host.
       if (event.defaultPrevented) {
         return;
       }

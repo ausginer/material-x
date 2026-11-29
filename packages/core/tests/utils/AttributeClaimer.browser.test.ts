@@ -6,11 +6,41 @@ async function observed(): Promise<void> {
   await Promise.resolve();
 }
 
-function setup(): readonly [element: HTMLElement, claimer: AttributeClaimer] {
-  const element = document.createElement('div');
+/** An element that becomes a note, in its own reaction, when it is disabled. */
+class ReactingElement extends HTMLElement {
+  static readonly observedAttributes = ['aria-disabled'];
+
+  attributeChangedCallback(
+    _name: string,
+    _old: string | null,
+    value: string | null,
+  ): void {
+    if (value === 'true') {
+      this.setAttribute('role', 'note');
+    }
+  }
+}
+
+customElements.define('attribute-claimer-reacting', ReactingElement);
+
+function setup(
+  tag = 'div',
+): readonly [element: HTMLElement, claimer: AttributeClaimer] {
+  const element = document.createElement(tag);
   document.body.append(element);
 
   return [element, new AttributeClaimer(element)];
+}
+
+/** A reacting element whose `role` the claimer holds as `button`. */
+async function setupReacting(): Promise<
+  readonly [element: HTMLElement, claimer: AttributeClaimer]
+> {
+  const [element, claimer] = setup('attribute-claimer-reacting');
+  claimer.set({ role: 'button' });
+  await observed();
+
+  return [element, claimer];
 }
 
 describe('AttributeClaimer', () => {
@@ -143,6 +173,36 @@ describe('AttributeClaimer', () => {
       claimer.release();
 
       expect(element.getAttribute('role')).toBe('tab');
+    });
+  });
+
+  describe('when the element writes a claimed attribute in reaction to a write', () => {
+    it("should keep the element's value on a later set", async () => {
+      const [element, claimer] = await setupReacting();
+      claimer.set({ 'aria-disabled': 'true' });
+      await observed();
+
+      claimer.set({ role: 'button' });
+
+      expect(element.getAttribute('role')).toBe('note');
+    });
+
+    it("should keep the element's value on release", async () => {
+      const [element, claimer] = await setupReacting();
+      claimer.set({ 'aria-disabled': 'true' });
+      await observed();
+
+      claimer.release();
+
+      expect(element.getAttribute('role')).toBe('note');
+    });
+
+    it("should keep the element's value later in the same set", async () => {
+      const [element, claimer] = await setupReacting();
+
+      claimer.set({ 'aria-disabled': 'true', role: 'button' });
+
+      expect(element.getAttribute('role')).toBe('note');
     });
   });
 

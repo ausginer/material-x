@@ -166,6 +166,14 @@ On this branch, by an implementer. **Ready since 2026-11-27,** when the owner ac
 - **Checks:** core's suite and material-x's `sortable-list`, `button` and `icon-button` rows in Chromium, the three witnesses, `size` before and after for `complete` and `list/sortable-list`, and format, lint and typecheck in core. The proof's recheck reads the new rows in the three engines.
 - **Stopping boundary:** the implementer stops and returns if a material-x row needs an edit, if property 4's reaction can't hold in an engine at the floor, or if the fix changes `AttributeClaimer`'s signature.
 
+**Dated 2026-11-29 by the implementer: the ruling is implemented,** on `repo/core-placement-1`, from `d18c65456`, requested by the coordinator ([readings](checks/feature-proof-remediation.txt)). No stop applied: no material-x row changed, the reaction holds in Chromium, Firefox and WebKit, and `AttributeClaimer`'s signature is unchanged.
+
+- **`fp-2`:** after each of its own writes and removals, `AttributeClaimer` takes the pending records. The first is the write's own, and each other is the element's reaction, which ends that attribute's claim before the next write. The three rows are in `tests/utils/AttributeClaimer.browser.test.ts`, and each fails with `bc7336894`'s `AttributeClaimer.ts` in the three engines, the third included. The 13 rows before them pass unedited.
+- **`fp-1`:** `useFormActivation`'s JSDoc and its comment on the guard say what `RD-74` property 1 says.
+- **`fp-3`:** the row is in `tests/controllers/useFormActivation.browser.test.ts`, and it fails without the `defaultPrevented` guard in the three engines.
+- **Checks,** in Chromium: core's suite, 427 rows, and material-x's `sortable-list` and `button` files, with the icon-button rows, 374 rows. Format, lint and typecheck in core.
+- **Size,** Brotli: `list/sortable-list` 10042 → 10051 (+9), `complete` 26931 → 26975 (+44). No row is over its limit.
+
 ### Unit 2 — the rule in `architecture.md`
 
 On its own branch from `origin/main`, by the architect, after Q1's answer, with its own pull request. **Size: small,** Markdown only. It writes `CP-D2` and mints it. It may merge before or after unit 1. **Done 2026-11-27:** `repo/core-placement-rule-1`, #342, which mints `CP-D2` as `RD-75`.

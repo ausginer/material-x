@@ -16,8 +16,16 @@ type Fixture = Readonly<{
   submitters: Array<HTMLElement | null>;
 }>;
 
-function setup(type: string | null): Fixture {
+/**
+ * A host of `type` in a form. `beforeConnect` runs on the host before it
+ * connects, so a listener that it adds runs before the host's own.
+ */
+function setup(
+  type: string | null,
+  beforeConnect?: (element: FormButton) => void,
+): Fixture {
   const element = host<FormButton>(useFormActivation, FormButton);
+  beforeConnect?.(element);
   const form = document.createElement('form');
   const input = document.createElement('input');
   const submitters: Array<HTMLElement | null> = [];
@@ -64,5 +72,17 @@ describe('useFormActivation', () => {
       value: 'changed',
       submits: 0,
     });
+  });
+
+  it('should not submit the form for a click that a consumer cancelled first', () => {
+    const { element, submitters } = setup(null, (target) => {
+      target.addEventListener('click', (event) => {
+        event.preventDefault();
+      });
+    });
+
+    element.click();
+
+    expect(submitters).toStrictEqual([]);
   });
 });
