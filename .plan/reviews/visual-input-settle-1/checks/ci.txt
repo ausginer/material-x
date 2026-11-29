@@ -1,0 +1,25 @@
+# verify on #364's head, read by the reviewer on 2026-11-29.
+# gh pr checks 364; gh api repos/ausginer/material-x/actions/jobs/<id>/logs, escape sequences stripped.
+
+run 46271301439, event pull_request, head 5bd9165978ec8079239a21a34f27ffbd9849b674: success
+  chromium  pass  job 141372717338  (AMD EPYC 9V74 80-Core Processor)
+  firefox   pass  job 141372717363
+  webkit    pass  job 141372717348
+  verify    pass  job 141376469271
+
+chromium, the affected files (visual project):
+  ✓  visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts (5 tests) 962ms
+  ✓  visual/material-x (chromium)  tests/button/button.visual.browser.test.ts (7 tests) 1141ms
+  ✓  visual/material-x (chromium)  tests/slider/slider.visual.browser.test.ts (10 tests) 1712ms
+  ✓  visual/material-x (chromium)  tests/radio/radio.visual.browser.test.ts (4 tests) 768ms
+  Test Files  197 passed (197)
+       Tests  5709 passed | 2 expected fail | 12 skipped (5723)
+
+firefox:
+  Test Files  139 passed | 1 skipped (140)
+       Tests  4471 passed | 3 expected fail | 215 skipped (4689)
+webkit:
+  Test Files  139 passed | 1 skipped (140)
+       Tests  4471 passed | 2 expected fail | 216 skipped (4689)
+
+No line of the firefox or webkit log names a *.visual.browser.test.ts file: those engines have no visual project, and the unit's three changed files are visual only.

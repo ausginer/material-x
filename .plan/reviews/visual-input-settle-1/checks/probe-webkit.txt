@@ -1,0 +1,119 @@
+# The reviewer's probe (../probes/zz-review-rf160.browser.test.ts.txt), in webkit, local, slot g at 5bd916597, 2026-11-29, one engine at a time.
+#   MX_TEST_ENGINES=webkit aube exec just test tests/zz-review-rf160.browser.test.ts
+# Inventory: every animation under the fixture, in the light tree, each child's shadow root (d1) and every nested shadow root (d2+).
+# NOT-REACHED would mark one that the child's shadowRoot.getAnimations(), which settleAnimations reads, doesn't report. 'Unfinished' lists exclude finished ones.
+# Hashes: SHA-1 prefix of the fixture's RGBA, as in the implementer's reading. 'head' is the row's new steps, 'main' is main's steps.
+
+# nested-root: outer shadowRoot.getAnimations() includes nested animation: false; nested root: true; document: false; host.getAnimations({subtree:true}): false
+
+## button-hovered
+after input, before any settle:
+  [mx-button d1] CSSTransition opacity on div.ripple::before: running t=0/15
+after head's settle (what the matcher sees):
+  (none)
+main steps + 400 ms, unfinished:
+  (none)
+
+## button-focused
+after input, before any settle:
+  [mx-button d1] CSSTransition opacity on div.ripple::before: running t=0/15
+after head's settle (what the matcher sees):
+  (none)
+main steps + 400 ms, unfinished:
+  (none)
+
+## checkbox-hovered
+after input, before any settle:
+  [mx-checkbox d1] CSSTransition background-color on div.ripple::before: running t=0/15
+  [mx-checkbox d1] CSSTransition opacity on div.ripple::before: running t=0/15
+  [mx-checkbox d1] CSSAnimation check-reveal on mx-icon.icon: finished t=200/200
+after head's settle (what the matcher sees):
+  (none)
+main steps + 400 ms, unfinished:
+  (none)
+
+## checkbox-focused
+after input, before any settle:
+  [mx-checkbox d1] CSSTransition background-color on div.ripple::before: running t=0/15
+  [mx-checkbox d1] CSSTransition opacity on div.ripple::before: running t=0/15
+after head's settle (what the matcher sees):
+  (none)
+main steps + 400 ms, unfinished:
+  (none)
+
+## radio-hovered
+after input, before any settle:
+  [mx-radio d1] CSSTransition background-color on div.ripple::before: running t=0/15
+  [mx-radio d1] CSSTransition opacity on div.ripple::before: running t=0/15
+after head's settle (what the matcher sees):
+  (none)
+main steps + 400 ms, unfinished:
+  (none)
+
+## radio-focused
+after input, before any settle:
+  [mx-radio d1] CSSTransition color on mx-icon.off: running t=0/200
+  [mx-radio d1] CSSTransition opacity on div.ripple::before: running t=0/15
+after head's settle (what the matcher sees):
+  (none)
+main steps + 400 ms, unfinished:
+  (none)
+
+# hashes, 10 reads each, no wait after the steps unless named
+button-hovered head: x10 51f8ba87
+button-hovered main: x10 51f8ba87
+button-hovered main+400ms: x10 51f8ba87
+button-focused head: x10 85f6c8b8
+button-focused main: x10 85f6c8b8
+button-focused main+400ms: x10 85f6c8b8
+checkbox-hovered head: x10 8dcd996c
+checkbox-hovered main: x10 8dcd996c
+checkbox-hovered main+400ms: x10 8dcd996c
+checkbox-focused head: x10 7b48e728
+checkbox-focused main: x10 7b48e728
+checkbox-focused main+400ms: x10 7b48e728
+radio-hovered head: x10 28bc94d4
+radio-hovered main: x10 28bc94d4
+radio-hovered main+400ms: x10 28bc94d4
+radio-focused head: x10 0e6cd9da
+radio-focused main: x1 9ba7f7a5, x1 d6ecf909, x3 b8b33852, x3 01742811, x1 8e147eff, x1 9bcbd0fe
+radio-focused main+400ms: x10 0e6cd9da
+
+# mutations
+radio-focused head: x10 0e6cd9da
+radio-focused no-settle: x5 b8b33852, x2 9ba7f7a5, x2 d6ecf909, x1 01742811
+radio-focused no-frame: x10 0e6cd9da
+radio-focused no-await-finished: x10 0e6cd9da
+radio-focused await-without-finish: x10 0e6cd9da
+radio-focused fixture-not-children: x2 4ce77931, x2 9bcbd0fe, x1 c45fc59d, x2 b8b33852, x1 1e7dcfd7, x1 d6ecf909, x1 2e24bd2d
+radio-focused document-animations: x2 c45fc59d, x4 2e24bd2d, x3 4ce77931, x1 b8b33852
+radio-focused frame-only: x2 9bcbd0fe, x1 2e24bd2d, x1 4ce77931, x4 b8b33852, x2 c45fc59d
+checkbox-focused head: x10 7b48e728
+checkbox-focused no-settle: x10 7b48e728
+checkbox-focused no-frame: x10 7b48e728
+checkbox-focused no-await-finished: x10 7b48e728
+checkbox-focused await-without-finish: x10 7b48e728
+checkbox-focused fixture-not-children: x10 7b48e728
+checkbox-focused document-animations: x10 7b48e728
+checkbox-focused frame-only: x10 7b48e728
+radio-hovered head: x10 28bc94d4
+radio-hovered no-settle: x10 28bc94d4
+radio-hovered no-frame: x10 28bc94d4
+radio-hovered no-await-finished: x10 28bc94d4
+radio-hovered await-without-finish: x10 28bc94d4
+radio-hovered fixture-not-children: x10 28bc94d4
+radio-hovered document-animations: x10 28bc94d4
+radio-hovered frame-only: x10 28bc94d4
+
+# Pixels over the threshold, radio-focused images, against this engine's head image:
+radio-focused-01742811.b64 pixels over threshold 118 worst delta 465.6 limit 3.52
+radio-focused-0e6cd9da.b64 pixels over threshold 0 worst delta 0.0 limit 3.52
+radio-focused-1e7dcfd7.b64 pixels over threshold 109 worst delta 135.5 limit 3.52
+radio-focused-2e24bd2d.b64 pixels over threshold 107 worst delta 119.5 limit 3.52
+radio-focused-4ce77931.b64 pixels over threshold 108 worst delta 124.3 limit 3.52
+radio-focused-8e147eff.b64 pixels over threshold 117 worst delta 447.4 limit 3.52
+radio-focused-9ba7f7a5.b64 pixels over threshold 114 worst delta 228.6 limit 3.52
+radio-focused-9bcbd0fe.b64 pixels over threshold 116 worst delta 287.8 limit 3.52
+radio-focused-b8b33852.b64 pixels over threshold 114 worst delta 264.2 limit 3.52
+radio-focused-c45fc59d.b64 pixels over threshold 109 worst delta 125.9 limit 3.52
+radio-focused-d6ecf909.b64 pixels over threshold 114 worst delta 241.6 limit 3.52

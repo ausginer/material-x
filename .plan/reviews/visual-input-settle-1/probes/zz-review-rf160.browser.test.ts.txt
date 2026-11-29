@@ -1,0 +1,242 @@
+// RF-160 feature-proof probe, not a row. Reproduces the six changed rows'
+// steps, inventories every animation in the composed tree under each fixture,
+// and hashes the fixture's raster under the old steps, the new steps and
+// mutations of the new steps' mechanism.
+import { it } from 'vitest';
+import { commands, page, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/radio/radio.ts';
+import { nextFrame, nextPaint, settleAnimations, whenFontsReady } from './browser.ts';
+
+const OUT = 'zz-review-rf160';
+const saved = new Set<string>();
+
+async function hash(f: HTMLElement, tag: string): Promise<string> {
+  const base64 = (await page.screenshot({ element: f, base64: true, save: false })) as unknown as string;
+  const blob = new Blob([Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0))], { type: 'image/png' });
+  const bmp = await createImageBitmap(blob);
+  const c = new OffscreenCanvas(bmp.width, bmp.height);
+  const ctx = c.getContext('2d')!;
+  ctx.drawImage(bmp, 0, 0);
+  const d = ctx.getImageData(0, 0, bmp.width, bmp.height);
+  const h = await crypto.subtle.digest('SHA-1', d.data);
+  const hex = [...new Uint8Array(h)].slice(0, 4).map((x) => x.toString(16).padStart(2, '0')).join('');
+  const key = `${tag}-${hex}`;
+  if (!saved.has(key)) {
+    saved.add(key);
+    await commands.writeFile(`${OUT}/${key}.b64`, base64);
+  }
+  return hex;
+}
+
+async function park(): Promise<void> {
+  const c = document.createElement('div');
+  c.style.cssText = 'position: fixed; top: 0; left: 0; width: 1px; height: 1px;';
+  document.body.append(c);
+  await userEvent.hover(c);
+  c.remove();
+}
+
+function reset(): void {
+  document.body.replaceChildren();
+  (document.activeElement as HTMLElement | null)?.blur();
+}
+
+function createFixture(name: string): HTMLDivElement {
+  const fixture = document.createElement('div');
+  fixture.className = 'mx-test-fixture';
+  fixture.dataset['testid'] = name;
+  document.body.append(fixture);
+  return fixture;
+}
+
+// The rows' own fixture builders, copied from the three visual files at 5bd916597.
+function appendButton(fixture: HTMLElement, attributes: Record<string, string>): HTMLElement {
+  const button = document.createElement('mx-button');
+  button.append(document.createTextNode('Button'));
+  for (const [n, v] of Object.entries(attributes)) button.setAttribute(n, v);
+  fixture.append(button);
+  return button;
+}
+function appendTag(tag: string, fixture: HTMLElement, attributes: Record<string, string>): HTMLElement {
+  const el = document.createElement(tag);
+  for (const [n, v] of Object.entries(attributes)) el.setAttribute(n, v);
+  fixture.append(el);
+  return el;
+}
+
+// The settle step as each file writes it after the input.
+type Settle = (fixture: HTMLElement) => Promise<void>;
+const settleHead: Settle = async (fixture) => {
+  await whenFontsReady();
+  await Promise.all([...fixture.children].map((child) => settleAnimations(child as HTMLElement)));
+  await nextFrame();
+};
+
+// Mutations of the mechanism.
+async function finishRoot(root: { getAnimations(): Animation[] } | null, wait = true, doFinish = true): Promise<void> {
+  if (!root) return;
+  await Promise.all(
+    root.getAnimations().map(async (a) => {
+      if (a.effect?.getComputedTiming().iterations === Infinity) return;
+      if (doFinish) a.finish();
+      if (wait) await a.finished;
+    }),
+  );
+}
+const MUTATIONS: Record<string, Settle | null> = {
+  head: settleHead,
+  'no-settle': null, // main's steps
+  'no-frame': async (f) => {
+    await whenFontsReady();
+    await Promise.all([...f.children].map((c) => settleAnimations(c as HTMLElement)));
+  },
+  'no-await-finished': async (f) => {
+    await Promise.all([...f.children].map((c) => finishRoot((c as HTMLElement).shadowRoot, false)));
+    await nextFrame();
+  },
+  'await-without-finish': async (f) => {
+    await Promise.all([...f.children].map((c) => finishRoot((c as HTMLElement).shadowRoot, true, false)));
+    await nextFrame();
+  },
+  'fixture-not-children': async (f) => {
+    await settleAnimations(f);
+    await nextFrame();
+  },
+  'document-animations': async () => {
+    await finishRoot(document);
+    await nextFrame();
+  },
+  'frame-only': async () => {
+    await nextFrame();
+  },
+};
+
+type Row = { name: string; build: (f: HTMLElement) => HTMLElement; input: 'hover' | 'tab'; preSettle: boolean };
+const ROWS: Row[] = [
+  { name: 'button-hovered', build: (f) => appendButton(f, { color: 'elevated' }), input: 'hover', preSettle: false },
+  { name: 'button-focused', build: (f) => appendButton(f, { color: 'elevated' }), input: 'tab', preSettle: false },
+  { name: 'checkbox-hovered', build: (f) => appendTag('mx-checkbox', f, { checked: '' }), input: 'hover', preSettle: true },
+  { name: 'checkbox-focused', build: (f) => appendTag('mx-checkbox', f, {}), input: 'tab', preSettle: true },
+  { name: 'radio-hovered', build: (f) => appendTag('mx-radio', f, { checked: '' }), input: 'hover', preSettle: true },
+  { name: 'radio-focused', build: (f) => appendTag('mx-radio', f, {}), input: 'tab', preSettle: true },
+];
+
+// Runs a row's steps up to and including the input; returns the fixture.
+async function stepsToInput(row: Row): Promise<HTMLElement> {
+  reset();
+  await park();
+  const f = createFixture(row.name);
+  const el = row.build(f);
+  if (row.preSettle) await settleHead(f);
+  else await whenFontsReady();
+  await nextPaint();
+  if (row.input === 'hover') await userEvent.hover(el);
+  else await userEvent.tab();
+  return f;
+}
+
+type Found = { where: string; depth: number; kind: string; what: string; target: string; state: string; reached: boolean };
+function describe(a: Animation, where: string, depth: number, reached: Set<Animation>): Found {
+  const eff = a.effect as KeyframeEffect | null;
+  const t = eff?.target as Element | null;
+  const kind = a.constructor.name;
+  const what = (a as any).transitionProperty ?? (a as any).animationName ?? a.id ?? '?';
+  const target = t ? `${t.localName}${t.className ? '.' + String(t.className).split(' ').join('.') : ''}${eff?.pseudoElement ?? ''}` : '?';
+  const ct = eff?.getComputedTiming();
+  const state = `${a.playState} t=${Math.round(Number(a.currentTime ?? -1))}/${Math.round(Number(ct?.endTime ?? -1))}`;
+  return { where, depth, kind, what, target, state, reached: reached.has(a) };
+}
+
+// Every animation in the composed tree under the fixture: the light tree, each
+// child's shadow root, and every nested shadow root below them.
+function inventory(f: HTMLElement): Found[] {
+  const reached = new Set<Animation>();
+  for (const c of f.children) for (const a of (c as HTMLElement).shadowRoot?.getAnimations() ?? []) reached.add(a);
+  const out: Found[] = [];
+  const seen = new Set<Animation>();
+  const visit = (root: ShadowRoot, where: string, depth: number) => {
+    for (const a of root.getAnimations()) {
+      if (seen.has(a)) continue;
+      seen.add(a);
+      out.push(describe(a, where, depth, reached));
+    }
+    for (const el of root.querySelectorAll('*')) if (el.shadowRoot) visit(el.shadowRoot, `${where}>${el.localName}${el.className ? '.' + el.className : ''}`, depth + 1);
+  };
+  for (const a of f.getAnimations({ subtree: true })) {
+    if (seen.has(a)) continue;
+    seen.add(a);
+    out.push(describe(a, 'light', 0, reached));
+  }
+  for (const el of [f, ...f.querySelectorAll('*')]) if (el.shadowRoot) visit(el.shadowRoot, el.localName, 1);
+  return out;
+}
+const fmt = (xs: Found[]) =>
+  xs.length === 0 ? '  (none)' : xs.map((x) => `  [${x.where} d${x.depth}] ${x.kind} ${x.what} on ${x.target}: ${x.state}${x.reached ? '' : '  NOT-REACHED'}`).join('\n');
+
+it('inventories, hashes and mutates', { timeout: 1_200_000 }, async () => {
+  document.body.className = 'mx-test-body';
+  const lines: string[] = [];
+
+  // 1. Does ShadowRoot.getAnimations() report a nested shadow root's animation?
+  {
+    reset();
+    const outer = document.createElement('div');
+    document.body.append(outer);
+    const r1 = outer.attachShadow({ mode: 'open' });
+    const inner = document.createElement('span');
+    r1.append(inner);
+    const r2 = inner.attachShadow({ mode: 'open' });
+    const leaf = document.createElement('b');
+    leaf.textContent = 'x';
+    r2.append(leaf);
+    const a = leaf.animate([{ opacity: 0 }, { opacity: 1 }], 10_000);
+    const outerSees = r1.getAnimations().includes(a);
+    const innerSees = r2.getAnimations().includes(a);
+    const docSees = document.getAnimations().includes(a);
+    const subtreeSees = outer.getAnimations({ subtree: true }).includes(a);
+    lines.push(`# nested-root: outer shadowRoot.getAnimations() includes nested animation: ${outerSees}; nested root: ${innerSees}; document: ${docSees}; host.getAnimations({subtree:true}): ${subtreeSees}`);
+    a.cancel();
+  }
+
+  // 2. Inventory per row: right after the input, after head's settle, and after 400 ms with no settle.
+  for (const row of ROWS) {
+    lines.push(`\n## ${row.name}`);
+    let f = await stepsToInput(row);
+    lines.push('after input, before any settle:', fmt(inventory(f)));
+    await settleHead(f);
+    lines.push("after head's settle (what the matcher sees):", fmt(inventory(f).filter((x) => !x.state.startsWith('finished'))));
+    f = await stepsToInput(row);
+    await new Promise((r) => setTimeout(r, 400));
+    lines.push('main steps + 400 ms, unfinished:', fmt(inventory(f).filter((x) => !x.state.startsWith('finished'))));
+  }
+
+  // 3. Hashes: 10 reads per row per variant, no wait after the steps.
+  lines.push('\n# hashes, 10 reads each, no wait after the steps unless named');
+  const reads = async (row: Row, settle: Settle | null, waitMs = 0, tag = row.name) => {
+    const seen = new Map<string, number>();
+    for (let i = 0; i < 10; i++) {
+      const f = await stepsToInput(row);
+      if (settle) await settle(f);
+      if (waitMs) await new Promise((r) => setTimeout(r, waitMs));
+      const k = await hash(f, tag);
+      seen.set(k, (seen.get(k) ?? 0) + 1);
+    }
+    return [...seen].map(([k, n]) => `x${n} ${k}`).join(', ');
+  };
+  for (const row of ROWS) {
+    lines.push(`${row.name} head: ${await reads(row, settleHead)}`);
+    lines.push(`${row.name} main: ${await reads(row, null)}`);
+    lines.push(`${row.name} main+400ms: ${await reads(row, null, 400)}`);
+  }
+
+  // 4. Mutations of the mechanism, read on the radio's focused row (the witness) and the checkbox's focused row.
+  lines.push('\n# mutations');
+  for (const name of ['radio-focused', 'checkbox-focused', 'radio-hovered']) {
+    const row = ROWS.find((r) => r.name === name)!;
+    for (const [m, s] of Object.entries(MUTATIONS)) lines.push(`${name} ${m}: ${await reads(row, s)}`);
+  }
+
+  await commands.writeFile(`${OUT}/report.txt`, lines.join('\n') + '\n');
+});
