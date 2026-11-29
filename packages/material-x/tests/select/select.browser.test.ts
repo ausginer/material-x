@@ -1364,26 +1364,3 @@ describe('mx-select popup', () => {
     expect([isOpen(first), isOpen(second)]).toEqual([false, true]);
   });
 });
-
-describe('mx-select reduced motion', () => {
-  it('should open with no duration', async () => {
-    await commands.emulateReducedMotion(true);
-    onTestFinished(() => commands.emulateReducedMotion(false));
-    const select = createSelect();
-
-    await focusAndOpen(select);
-
-    expect(getComputedStyle(menuOf(select)).animationDuration).toBe('0s');
-  });
-
-  it('should close with no duration', async () => {
-    await commands.emulateReducedMotion(true);
-    onTestFinished(() => commands.emulateReducedMotion(false));
-    const select = createSelect();
-
-    await focusAndOpen(select);
-    await userEvent.keyboard('{Escape}');
-
-    expect(getComputedStyle(menuOf(select)).transitionDuration).toBe('0s');
-  });
-});

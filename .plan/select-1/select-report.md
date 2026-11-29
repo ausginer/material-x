@@ -112,12 +112,24 @@ Brotli bytes, from `just size-reading`, at the base `6ab33d4d9` and at the head:
 | Chromium | `tests/select/`, `axe`, `traits-baseline`, `browser` and `spec` | 330 passed and 1 skipped |
 | Chromium | core, every project | 471 passed, in 33 files |
 | Chromium | material-x `node` | 41 passed, in 3 files |
-| WebKit | `select.browser.test.ts` | 104 passed, 3 expected fails, 1 skipped, and 2 failed: the reduced-motion rows |
+| WebKit | `select.browser.test.ts` | 104 passed, 3 expected fails, 1 skipped, and 2 failed: the reduced-motion rows, which the next section moves |
+| WebKit, twice | `select.browser.test.ts` and `select-motion.browser.test.ts`, after the move | 106 passed, 3 expected fails and 1 skipped; then the same, with the End row failed |
+| Chromium | the same two files | 109 passed and 1 skipped |
 | Firefox | `select.browser.test.ts`'s RTL rows | 2 passed |
 | Firefox | `traits-baseline` | 1 passed |
 
-- **WebKit's reduced-motion rows fail before this work too.** CI's `webkit` job failed them at `6e7f1c338`, along with _should scroll the active option into the menu's view after End_, which passes here. Locally, they fail in the whole file with the new rows and without them, and pass when run alone, so an earlier row's state reaches them. Not read further.
+- **WebKit's reduced-motion rows fail before this work too.** CI's `webkit` job failed them at `6e7f1c338`, along with _should scroll the active option into the menu's view after End_, which passes here. Locally, they fail in the whole file with the new rows and without them, and pass when run alone. The next section reads them.
 - **The visual rows** have no baselines on the branch. Nothing here changes what they draw.
+
+### The reduced-motion rows and the End row
+
+**Written by the implementer on 2026-11-29,** on the coordinator's task, after `b2115d850`. Readings: [`checks/reduced-motion-after-animation.txt`](checks/reduced-motion-after-animation.txt), probe [`probes/reduced-motion-after-animation.browser.ts`](probes/reduced-motion-after-animation.browser.ts).
+
+- **No one row leaks.** Run with any one of the file's other `describe` blocks, the label block's single row included, the two rows fail. In a minimal file they fail after a row that opens a select's menu, whether it ends open, closed by `Escape` or by blur, and pass after a row that only connects a select with no value. Which of a closed select's own transitions does the same isn't read.
+- **What carries over is WebKit's.** Once a popover's keyframe animation has run in a document, a popover that the same sheet styles and that is created after `prefers-reduced-motion` starts to match keeps the animation's duration. The probe shows it with a plain popover and no `mx-select`: `0.15s` in WebKit, `0s` in Chromium. A select that was open before the change reads `0s` when it opens again. It isn't a defect of `select.ts`.
+- **The fix: the two rows are in a file of their own,** `tests/select/select-motion.browser.test.ts`, unchanged, and leave `select.browser.test.ts`. Vitest runs each file in its own document. With the animating file first, the reduced-motion row passes in WebKit. **Witness:** with the select's `@media (prefers-reduced-motion: reduce)` made never to match, both rows fail in WebKit and in Chromium.
+- **Not read:** whether a real change of the system setting, rather than Playwright's emulation, does the same in Safari. A WebKit bug report: none is filed.
+- **The End row isn't fixed. It is #365's loss, and it is flaky in WebKit.** CI read `Item 29`'s bottom at 1238.4 against the menu's 592, so the list was back at the top. The select is at the page's top with 30 options, so its menu is shrunk. With the keyboard only and the pointer in the page's corner, a reveal is lost in WebKit and not every time: 15 `ArrowDown` revealed 144 and were back at 0 600 ms later, while `End` after them kept 816. Settling the opening's animations before `End` doesn't keep it. As written, the row passes in one local WebKit run and fails in the next. #365's body says that with the pointer away from the menu, the reveal of `ArrowDown` holds after the opening. These readings contradict it.
 
 **Size,** Brotli bytes from `just size-reading`, on the merged tree, without and with the switch:
 
