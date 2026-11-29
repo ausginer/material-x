@@ -1,0 +1,15 @@
+# Recheck 2 of #338 at f6d6eb521, 2026-11-29: probes/recheck-2/zz-proof-active.browser.test.ts.txt, run by active.sh.txt. head, and the head without unselected.pressed's outline append (mutate.sh's no-upressed-outline).
+# outline is the host's ::after border-top-color; rest is an untouched unselected checkbox's. on-surface = rgb(25, 29, 19), on-surface-variant = rgb(66, 73, 55). The touch case is Chromium only.
+
+active head chromium exit 0
+  { "press, moved out": {  "matches": ":focus-within :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, moved out": {  "matches": ":active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, held": {  "matches": ":hover :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "touch held": {  "matches": "-",  "outline": "rgb(66, 73, 55)",  "rest": "rgb(66, 73, 55)" }}
+active no-upressed-outline chromium exit 0
+  { "press, moved out": {  "matches": ":focus-within :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, moved out": {  "matches": ":active",  "outline": "rgb(66, 73, 55)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, held": {  "matches": ":hover :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "touch held": {  "matches": "-",  "outline": "rgb(66, 73, 55)",  "rest": "rgb(66, 73, 55)" }}
+active head firefox exit 0
+  { "press, moved out": {  "matches": ":focus-within :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, moved out": {  "matches": ":active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, held": {  "matches": ":hover :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }}
+active no-upressed-outline firefox exit 0
+  { "press, moved out": {  "matches": ":focus-within :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, moved out": {  "matches": ":active",  "outline": "rgb(66, 73, 55)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, held": {  "matches": ":hover :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }}
+active head webkit exit 0
+  { "press, moved out": {  "matches": ":focus-within :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, moved out": {  "matches": ":active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, held": {  "matches": ":hover :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }}
+active no-upressed-outline webkit exit 0
+  { "press, moved out": {  "matches": ":focus-within :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, moved out": {  "matches": ":active",  "outline": "rgb(66, 73, 55)",  "rest": "rgb(66, 73, 55)" }, "press with mousedown prevented, held": {  "matches": ":hover :active",  "outline": "rgb(25, 29, 19)",  "rest": "rgb(66, 73, 55)" }}

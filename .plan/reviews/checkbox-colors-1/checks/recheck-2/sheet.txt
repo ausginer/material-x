@@ -1,0 +1,88 @@
+# Recheck 2 of #338: the compiled checkbox sheet (.scripts/css/debug.ts on src/checkbox/styles/default/main.css.ts), each commit's utils.ts, default/tokens.ts and default/main.styles.css in the head's tree.
+
+## 3b823addd (round 2's head) -> f6d6eb521
+34c34
+<   --_state-layer-color: var(--md-sys-color-primary, #3e6700);
+---
+>   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+45,47c45
+< :host(:state(indeterminate):hover),
+< :host(:state(checked):focus-within),
+< :host(:state(indeterminate):focus-within) {
+---
+> :host(:state(indeterminate):hover) {
+
+## aca446b94 (main's checkbox styles; origin/main b8b21286f changes no file under packages/material-x/src) -> f6d6eb521
+@@ -15,26 +15,35 @@
+   --_check-duration: 0.2s;
+   --_focus-layer-color: var(--md-sys-color-on-surface, #191d13);
+   --_focus-layer-opacity: 0.1;
++  --_press-layer-color: var(--md-sys-color-primary, #3e6700);
++  --_press-layer-opacity: 0.1;
+ }
+ 
+ :host(:hover) {
+   --_state-layer-opacity: 0.08;
+   --_state-layer-color: var(--md-sys-color-on-surface, #191d13);
++  --_outline-color: var(--md-sys-color-on-surface, #191d13);
+ }
+ 
+ :host(:focus-within) {
+   --_state-layer-color: var(--md-sys-color-on-surface, #191d13);
++  --_outline-color: var(--md-sys-color-on-surface, #191d13);
++}
++
++:host(:active) {
++  --_outline-color: var(--md-sys-color-on-surface, #191d13);
+ }
+ 
+ :host(:state(checked)),
+ :host(:state(indeterminate)) {
+   --_container-color: var(--md-sys-color-primary, #3e6700);
+   --_focus-layer-color: var(--md-sys-color-primary, #3e6700);
++  --_press-layer-color: var(--md-sys-color-on-surface, #191d13);
+ }
+ 
+ :host(:state(checked):hover),
+ :host(:state(indeterminate):hover) {
+-  --_state-layer-opacity: 0.08;
++  --_state-layer-color: var(--md-sys-color-primary, #3e6700);
+ }
+ 
+ :host(:state(checked):active),
+@@ -45,6 +54,8 @@
+ :host(:state(error):not(:disabled)) {
+   --_focus-layer-color: var(--md-sys-color-error, #ba1a1a);
+   --_focus-layer-opacity: 0.1;
++  --_press-layer-color: var(--md-sys-color-error, #ba1a1a);
++  --_press-layer-opacity: 0.1;
+ }
+ 
+ :host(:state(error):not(:disabled):hover) {
+@@ -70,12 +81,14 @@
+ 
+ :host(:disabled) {
+   --_container-opacity: 0.38;
++  --_outline-color: var(--md-sys-color-on-surface, #191d13);
+ }
+ 
+ :host(:state(checked):disabled),
+ :host(:state(indeterminate):disabled) {
+   --_container-opacity: 0.38;
+   --_container-color: var(--md-sys-color-on-surface, #191d13);
++  --_icon-color: var(--md-sys-color-surface, #f7fbea);
+ }
+ 
+ :host {
+@@ -131,6 +144,11 @@
+   opacity: var(--_focus-layer-opacity);
+ }
+ 
++:host .ripple:after {
++  background-color: var(--_press-layer-color);
++  opacity: var(--_press-layer-opacity);
++}
++
+ .indicator {
+   border-radius: inherit;
+   pointer-events: none;

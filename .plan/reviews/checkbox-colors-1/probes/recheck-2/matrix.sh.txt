@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# matrix.sh <variant> <engine>: runs the previous recheck's matrix probe in the temporary worktree of
+# f6d6eb521. variant is head, or a commit whose checkbox utils.ts, default/tokens.ts and
+# default/main.styles.css replace the head's. Restores them and removes the probe afterwards.
+set -uo pipefail
+S=/tmp/claude-1000/-workspaces-material-x/a424b490-0ecd-437e-9d58-cb8c92e76f33/scratchpad
+W="${S:?}/wt"
+variant=${1:?}; engine=${2:?}
+st=packages/material-x/src/checkbox/styles
+cd "${W:?}" || exit 1
+if [[ $variant != head ]]; then
+  for f in utils.ts default/tokens.ts default/main.styles.css; do git show "$variant:$st/$f" > "$st/$f"; done
+fi
+cp "${S:?}/probes/zz-proof-matrix.browser.test.ts" packages/material-x/tests/checkbox/
+cd packages/material-x
+MX_TEST_ENGINES=$engine timeout 600 aube exec just test tests/checkbox/zz-proof-matrix.browser.test.ts > "${S:?}/out/run-matrix-$variant-$engine.log" 2>&1
+echo "matrix $variant $engine exit $?"
+mv "zz-matrix-$engine.json" "${S:?}/out/matrix-$variant-$engine.json" 2>/dev/null || echo "  no json"
+rm -f "${W:?}/packages/material-x/tests/checkbox/zz-proof-matrix.browser.test.ts"
+cd "${W:?}" && git checkout -q -- "$st" && git status --short

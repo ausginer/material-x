@@ -1,0 +1,16 @@
+# RF-160's witness: the radio's keyboard-focused fixture, read with no wait after the row's steps, 10 times per variant.
+# Chromium, local, slot g, material-x/visual-input-settle-1 after merging origin/main (a33d16e22), 2026-11-29.
+# Probe: probes/witness.browser.test.ts.txt, placed in packages/material-x/tests/ while it ran:
+#   aube exec vitest run -c vitest.config.ts --project browser tests/zz-rf160-witness.browser.test.ts
+# 'new steps' are the row's: settle, paint, Tab, then settle the fixture's shadow roots again. 'old steps' are main's, with no settle after Tab.
+# Per distinct image: its count and the SHA-1 prefix of the fixture's RGBA, as in focused-radio.txt.
+
+new steps, no wait: x10 3377e0b9
+old steps, no wait: x6 200fdb08, x4 50aa540b
+old steps, 400 ms: x10 711b664f
+
+# Pixels over pixelmatch's threshold 0.01, without its antialiasing exemption (probes/threshold-count.mjs.txt), against 711b664f,
+# the image that the transitions end in by themselves (old steps, 400 ms):
+zz-160-3377e0b9.b64 pixels over threshold 0 worst delta 2.0 limit 3.52
+zz-160-200fdb08.b64 pixels over threshold 38 worst delta 17.6 limit 3.52
+zz-160-50aa540b.b64 pixels over threshold 76 worst delta 48.4 limit 3.52
