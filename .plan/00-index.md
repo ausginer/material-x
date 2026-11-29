@@ -5290,7 +5290,7 @@ Tier A, **open**, **ready**, pre-existing. Registered on 2026-11-27 by the archi
 
 #### RF-159 — A visual row that focuses, hovers or presses its fixture renders differently when the page paints before the input lands
 
-Tier B, **open**, **ready**, pre-existing. Registered on 2026-11-27 by the architect, on `material-x/visual-paint-first-1`, from #336, requested by the coordinator. #336 is an `unregistered` issue and not a `tier:` finding, so the finding is registered here. `RF-158`, on `material-x/checkbox-colors-1`, is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `bec75d638`, from the four failing runs' artifacts, the gate's job logs, and a local probe. **Implemented** by #346, whose baselines are re-recorded on it through `RD-13`'s workflow.
+Tier B, **closed 2026-11-29** by #346, on `material-x/visual-paint-first-1`, at its merge (the last note). Before closure: open, ready. Pre-existing. Registered on 2026-11-27 by the architect, on `material-x/visual-paint-first-1`, from #336, requested by the coordinator. #336 is an `unregistered` issue and not a `tier:` finding, so the finding is registered here. `RF-158`, on `material-x/checkbox-colors-1`, is the highest `RF-` on any branch on `origin`, so this is the next free number. Read at `bec75d638`, from the four failing runs' artifacts, the gate's job logs, and a local probe. **Implemented** by #346, whose baselines are re-recorded on it through `RD-13`'s workflow.
 
 - **What happens:**
   - The gate's `chromium` job fails `tests/button/button.visual.browser.test.ts`'s _"should match the keyboard-focused button"_ (`button-focused.png`) by one pixel. That happened in four runs on 2026-11-27, on branches that don't touch the button: 46050447313, 46053371988, 46059678175 and 46063933872. Other runs at the same hours pass.
@@ -5331,6 +5331,11 @@ Tier B, **open**, **ready**, pre-existing. Registered on 2026-11-27 by the archi
   - Firefox and WebKit, which have no visual project.
   - Why Chromium's raster depends on the order.
 - **Plan needed:** no. **Size:** _medium_: eight rows in four files, and baselines that change through `RD-13`'s workflow.
+
+**Dated 2026-11-29 by the implementer: the CI witness holds, on `material-x/visual-paint-first-1`,** at `d53984bde`, which merges `main` into the branch after #349's baselines, requested by the coordinator. The [feature proof](reviews/visual-paint-first-1/feature-proof-claude.md) found properties 1 and 3 met, and `reviewer-1` is fixed in #346's description.
+
+- **Property 2:** #349, recorded by `RD-13`'s workflow on the runner at `0da57e88d` and merged by the owner, changes one image, `button-focused.png`. The other seven rows' images don't change.
+- **Witness** ([reading](visual-paint-first-1/checks/ci-witness.txt)): `verify` run 46264275714 passes on `d53984bde`, and so does one rerun of its `chromium` job. The first attempt ran on an Intel Xeon 6975P-C and the rerun on an AMD EPYC 9V74. Each passes the seven visual files, 33 rows, the keyboard-focused button among them.
 
 ## Questions
 
