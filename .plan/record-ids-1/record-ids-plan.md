@@ -1,6 +1,6 @@
 # A script that hands out record identifiers — plan
 
-**Status: proposed, with two questions for the owner ([below](#questions-for-the-owner)).** Written by an architect on 2026-11-29, on the coordinator's task, on `repo/record-ids-1` from `origin/main` at `b8b21286f`. Nothing is minted: [the last section](#proposed-record-entry) proposes one decision, to be minted on the owner's answers. The labels `ID-…` are local to this plan. The owner's second change, the `record-baselines` label, is a unit of its own, on `repo/baselines-label-1`.
+**Status: answered, and decided as [`repo:RD-76`](../decisions/RD-76.md).** The owner answered Q1 and Q2 with (a) on 2026-11-29 ([below](#questions-for-the-owner)). The unit is ready for an implementer, and merges after stage 4 ([Unit](#the-unit)). The paragraph below is as first written. Written by an architect on 2026-11-29, on the coordinator's task, on `repo/record-ids-1` from `origin/main` at `b8b21286f`. Nothing is minted: [the last section](#proposed-record-entry) proposes one decision, to be minted on the owner's answers. The labels `ID-…` are local to this plan. The owner's second change, the `record-baselines` label, is a unit of its own, on `repo/baselines-label-1`.
 
 **The owner's words,** 2026-11-29, translated by the coordinator: _"The architect leads only because he's the one who hands out numbers. I think that's wrong, and we should write a script that hands out IDs in sequence, so the problem doesn't come up at all."_ And his direction: _"Rules exist so that everything works briskly and doesn't break… If rules get in the way, we remove them."_
 
@@ -85,7 +85,7 @@ Applied to `main`'s text after stage 4 merges:
 - **`coordinator.md`,** the paragraph on several units: _"Route every record-identifier change to the main slot's architect, and count each index conflict that neither the single minter nor the stack order prevented"_ is removed. The count was `RD-17` property 6's condition for a split, which `RD-64` superseded, and no document reads it.
 - **`findings.md`'s** _"The main slot's architect registers"_ is stage 4's, which changes it.
 - **`CONTRIBUTING.md`'s** _Reading one entry of a record_ gains the command beside `entry.sh`, with a row in its change record.
-- **`RD-64` property 8** gets a dated note: the decision that mints this plan supersedes _"The single minter stays"_.
+- **`RD-64` property 8** gets a dated note: the decision that mints this plan supersedes _"The single minter stays"_. Written by the architect with `RD-76`, on this branch, so the implementer owes no edit to it.
 
 ## The unit
 
@@ -125,4 +125,5 @@ No finding is proposed.
 
 ## Revisions
 
-- **2026-11-29, this revision:** the first plan, with Q1 and Q2 open.
+- **2026-11-29:** the first plan, with Q1 and Q2 open.
+- **2026-11-29, this revision:** the owner answered _"ID Q1-Q2 (a)"_, relayed by the coordinator, and the proposed entry is minted as `RD-76` in slot `b`, under the coordinator's reservation. `RD-64` property 8's dated note is written with it. Nothing that landed on `main` after `b8b21286f` touches the plan: `7495d2b5f` (#340) is `tproc`'s token tables.
