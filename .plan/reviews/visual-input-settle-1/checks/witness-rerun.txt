@@ -1,0 +1,11 @@
+# RF-160's witness, rerun by the reviewer: the implementer's probe (.plan/visual-input-settle-1/probes/witness.browser.test.ts.txt), unchanged.
+# Chromium, local, slot g at 5bd916597, 2026-11-29, nothing else running:
+#   aube exec vitest run -c vitest.config.ts --project browser tests/zz-rf160-witness.browser.test.ts
+new steps, no wait: x10 3377e0b9
+old steps, no wait: x8 200fdb08, x2 50aa540b
+old steps, 400 ms: x10 711b664f
+# Pixels over pixelmatch's threshold 0.01, without its antialiasing exemption (.plan/visual-input-settle-1/probes/threshold-count.mjs.txt), against 711b664f:
+zz-160-200fdb08.b64 pixels over threshold 38 worst delta 17.6 limit 3.52
+zz-160-3377e0b9.b64 pixels over threshold 0 worst delta 2.0 limit 3.52
+zz-160-50aa540b.b64 pixels over threshold 76 worst delta 48.4 limit 3.52
+zz-160-711b664f.b64 pixels over threshold 0 worst delta 0.0 limit 3.52
