@@ -31,10 +31,10 @@ function appendRadio(
 }
 
 /**
- * Radio reveals its selected dot through a `clip-path` transition to a value
- * declared in a real rule, so the end state applies even with transitions
- * suppressed. Animations are still settled for symmetry with the checkbox
- * fixture and to stay correct if the reveal ever becomes a keyframe animation.
+ * Finishes the animations in each radio's shadow root, which the fixture's
+ * rule doesn't reach. A row runs it before its input, and again after the
+ * input, whose focus or hover starts the icon's color transition and the focus
+ * layer's opacity transition.
  */
 async function settleFixture(fixture: HTMLElement): Promise<void> {
   await whenFontsReady();
@@ -76,6 +76,7 @@ describe('radio visual regression', () => {
     await settleFixture(fixture);
     await nextPaint();
     await userEvent.hover(element);
+    await settleFixture(fixture);
 
     await expect
       .element(page.getByTestId('radio-hovered'))
@@ -89,6 +90,7 @@ describe('radio visual regression', () => {
     await settleFixture(fixture);
     await nextPaint();
     await userEvent.tab();
+    await settleFixture(fixture);
 
     await expect
       .element(page.getByTestId('radio-focused'))

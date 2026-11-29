@@ -90,6 +90,7 @@ describe('checkbox visual regression', () => {
     await settleFixture(fixture);
     await nextPaint();
     await userEvent.hover(element);
+    await settleFixture(fixture);
 
     await expect
       .element(page.getByTestId('checkbox-hovered'))
@@ -103,6 +104,7 @@ describe('checkbox visual regression', () => {
     await settleFixture(fixture);
     await nextPaint();
     await userEvent.tab();
+    await settleFixture(fixture);
 
     await expect
       .element(page.getByTestId('checkbox-focused'))

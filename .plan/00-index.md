@@ -5378,6 +5378,13 @@ Tier B, **open**, **ready**, pre-existing. Registered on 2026-11-27 by the archi
   - The local images against the committed baselines. They differ from the baseline in 142 and 151 pixels, with colour fringes on its glyph, which is the environment.
 - **Plan needed:** no. **Size:** _small_: a few lines in three visual test files, with no baseline expected to change.
 
+**Dated 2026-11-29 by the implementer: each input-driven row finishes its fixture's shadow-root animations after the input,** on `material-x/visual-input-settle-1`, after merging `origin/main` at `a33d16e22`, in Chromium, requested by the coordinator.
+
+- **The mechanism is the slider's `capture`:** after the input, `settleAnimations` on each of the fixture's children, then a frame. The radio's and the checkbox's rows call their file's `settleFixture` again after the hover or the Tab. The button's file gets the same steps in a `settleFixture` of its own. The slider's two rows already did this. These are the button's, the checkbox's and the radio's hovered and focused rows, and the slider's held and focused rows.
+- **Not changed:** the comparator settings and the baselines. #338 doesn't change `checkbox.visual.browser.test.ts`, so its focused row is covered here. Once #338 merges, its outline transition is settled by the same step.
+- **Witness** ([reading](visual-input-settle-1/checks/witness.txt), [probe](visual-input-settle-1/probes/witness.browser.test.ts.txt)): with the row's new steps and no wait, the radio's focused fixture is `3377e0b9` in 10 of 10 reads, 0 pixels over the threshold of `711b664f`, the image that the transitions end in by themselves. With `main`'s steps and no wait it is `200fdb08` or `50aa540b`, 38 and 76 pixels over.
+- **Not run here:** the visual project, which runs on GitHub's runner only. Firefox and WebKit have no visual project.
+
 ## Questions
 
 #### RQ-1 — The `TE-` local register's decisions and design-pass findings have no canonical assignment
