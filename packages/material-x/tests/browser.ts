@@ -11,11 +11,26 @@
  * conversion.
  */
 
+import { page } from 'vitest/browser';
+
 /** Resolves after the next animation frame, so slot/layout updates settle. */
 export async function nextFrame(): Promise<void> {
   await new Promise<void>((resolve) => {
     requestAnimationFrame(() => resolve());
   });
+}
+
+/**
+ * Resolves once the page has painted a frame since the call: the second
+ * frame's callback runs after the first frame's paint. A visual row awaits it
+ * before the input that gives its fixture a state, because Chromium rasterizes
+ * a focus ring's curved edge differently when the ring is in an element's
+ * first paint and when input adds it to an element already painted. Without
+ * the wait, the order depends on how long the input's round trip takes.
+ */
+export async function nextPaint(): Promise<void> {
+  await nextFrame();
+  await nextFrame();
 }
 
 /** Parses a CSS pixel string (`"40px"`) into its numeric value. */
@@ -115,4 +130,22 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
  */
 export async function contextResolved(): Promise<void> {
   await Promise.resolve();
+}
+
+/**
+ * The pixels that `frame` paints, from a screenshot of it after two frames, so
+ * a row can read what the engine painted rather than a box it laid out.
+ */
+export async function capture(frame: HTMLElement): Promise<ImageData> {
+  await nextFrame();
+  await nextFrame();
+  const image = new Image();
+  image.src = `data:image/png;base64,${await page.screenshot({ element: frame, save: false })}`;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext('2d')!;
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, image.width, image.height);
 }
