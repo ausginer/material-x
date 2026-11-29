@@ -68,3 +68,23 @@ for (const order of ['click-first', 'form-first'] as const) {
     });
   });
 }
+
+// The guard's remaining path: a consumer's click listener, added before the
+// host connects, cancels the click before useFormActivation's listener runs.
+// Passes unmutated; f5 (no defaultPrevented guard) makes it fail.
+it('a click that a consumer cancelled before the form listener submits nothing', () => {
+  const element = host<FormButton>(useFormActivation, FormButton);
+  const form = document.createElement('form');
+  let submits = 0;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submits += 1;
+  });
+  element.addEventListener('click', (event) => event.preventDefault());
+  form.append(element);
+  document.body.append(form);
+
+  element.click();
+
+  expect(submits).toBe(0);
+});
