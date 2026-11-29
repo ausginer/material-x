@@ -5436,6 +5436,20 @@ Tier A, **open**, **ready**, pre-existing. #338 implements the implementer's thr
 - **Checks:** material-x's projects pass in Chromium, with 2,902 passed and 2 expected failures. Format, lint and typecheck are clean. Firefox and WebKit are read from CI.
 - **Baselines:** unchanged from the earlier notes. The three images named there change, and no image draws a pressed host.
 
+**Dated 2026-11-29 by the architect: the pressed outline row presses a host that matches `:active` alone, and so fails without `unselected.pressed`'s own outline append,** on `material-x/checkbox-colors-1`, read at `089b28928`, requested by the coordinator. It rules on `reviewer-5` of #338's [second recheck](reviews/checkbox-colors-1/feature-proof-recheck-2-claude.md#reviewer-5--the-pressed-outlines-own-append-is-no-longer-equivalent), at `f6d6eb521`.
+
+- **The recheck's reading holds, by reading its sheet and its probe.** The last note removed `unselected.pressed`'s parents, so its `on-surface` outline is no longer deduplicated against `unselected.hover`'s and `unselected.focus`'s, and the append now emits `:host(:active) { --_outline-color }`. A host that matches `:active` without `:hover` or `:focus-within` draws `on-surface` with it and `on-surface-variant` without it, in each engine ([probe](reviews/checkbox-colors-1/checks/recheck-2/active.txt)). The pressed row's press also hovers and focuses the host, so the hover and focus rules give it `on-surface` either way.
+- **The ruling: that host is a pressed state that the table names, and the row proves it.** A consumer reaches it by preventing `mousedown`'s default, which keeps focus out of the input, and moving a held press outside the checkbox. The table's _"Unselected, hovered, focused or pressed"_ row names it. The last note's witness clause rested on the first recheck's sheet, which that note's own removal changed.
+- **Required property:** in `tests/checkbox/checkbox.spec.browser.test.ts`, the _pressed_ case of the unselected outline rows presses an unselected checkbox that prevents `mousedown`'s default, by a real pointer, and moves the held pointer outside it. Before it reads, the row asserts that the host matches `:active` and matches neither `:hover` nor `:focus-within`, so a press that reaches another state fails the row and doesn't pass it. It compares the outline with `md.comp.checkbox.unselected.pressed.outline.color` through the bridge, as the last note says. It replaces the current pressed case: the hovered and focused rows prove the states that the current press also reaches.
+- **Witness,** in each engine:
+  - the pressed row fails without `unselected.pressed`'s outline append alone, on `on-surface-variant` for `on-surface`;
+  - it fails with `29f5597d6`'s styles, on the same colour;
+  - the hovered and focused rows, the disabled rows, the hover-layer rows and the two earlier notes' witnesses still hold.
+- **What it replaces,** in the last note's witness: _"the pressed row fails without the three outline appends. Its own append alone is equivalent, as the recheck found"_.
+- **Not changed:** the sheet, the table, the graph and the bridge. What is drawn already meets the table. No image draws a pressed host, so the three baselines that the earlier notes name stand.
+- **Not ruled:** the recheck's touch case, read in Chromium only, where a held touch matches none of the three states and draws the resting outline. It isn't a finding of the recheck, and this note doesn't rule on touch.
+- **Size:** still _medium_.
+
 #### RF-158 — `mx-radio`'s press wave doesn't draw its pressed tokens: the keyboard's takes the resting or focus colour, and a pointer's the hover opacity
 
 Tier A, **open**, pre-existing. **Ready** once #338 merges, so that the radio takes the checkbox's mechanism.
