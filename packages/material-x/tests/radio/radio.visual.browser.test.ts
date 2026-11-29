@@ -33,8 +33,9 @@ function appendRadio(
 /**
  * Finishes the animations in each radio's shadow root, which the fixture's
  * rule doesn't reach. A row runs it before its input, and again after the
- * input, whose focus or hover starts the icon's color transition and the focus
- * layer's opacity transition.
+ * input. Hover on a checked radio starts the hover layer's `background-color`
+ * and `opacity` transitions on `.ripple::before`. Tab starts the unchecked
+ * icon's `color` transition and the focus layer's `opacity` transition.
  */
 async function settleFixture(fixture: HTMLElement): Promise<void> {
   await whenFontsReady();
