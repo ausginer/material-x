@@ -1,0 +1,104 @@
+// Mutation runner for the feature proof of #345 at bc7336894.
+// node mutate.ts <engine> <group>   group: core | mx
+// Each mutation is an exact-once replacement, followed by a Vitest run of the
+// affected files in one engine, the failing rows printed, and the file restored.
+import { execSync } from 'node:child_process';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+
+const ROOT = '/workspaces/worktrees/h/packages';
+const OUT = process.env.OUT!;
+const [engine, group] = process.argv.slice(2);
+const AC = `${ROOT}/core/src/utils/AttributeClaimer.ts`;
+const UCA = `${ROOT}/core/src/controllers/useClickActivation.ts`;
+const UFA = `${ROOT}/core/src/controllers/useFormActivation.ts`;
+const CSS = `${ROOT}/core/src/controllers/useCSSProps.ts`;
+const SI = `${ROOT}/material-x/src/list/sortable-item.ts`;
+
+type M = readonly [name: string, file: string, from: string, to: string];
+const CORE: M[] = [
+  ['c1 the observer disowns nothing', AC, 'this.#disown(records);\n    });', 'void records;\n    });'],
+  ['c2 set and release take no pending records first', AC, 'this.#disown(this.#observer.takeRecords());\n    run();', 'run();'],
+  ['c3 own records reach the observer', AC, 'run();\n    this.#observer.takeRecords();', 'run();'],
+  ['c4 a value present before the claim is written over', AC, ': !this.#element.hasAttribute(name)', ': true'],
+  ["c5 null removes another writer's value", AC, 'if (this.#owned.delete(name)) {\n      this.#element.removeAttribute(name);\n    }', 'this.#owned.delete(name);\n    this.#element.removeAttribute(name);'],
+  ['c6 an own value is not rewritten', AC, '? this.#element.getAttribute(name) !== value', '? false'],
+  ['c7 set removes the own names that values does not list', AC, '      for (const [name, value] of Object.entries(values)) {', '      for (const name of [...this.#owned]) {\n        if (!(name in values)) this.#remove(name);\n      }\n      for (const [name, value] of Object.entries(values)) {'],
+  ['c8 release does not stop observing', AC, '    this.#observer.disconnect();\n', ''],
+  ['a1 no stopImmediatePropagation', UCA, '        event.stopImmediatePropagation();\n', ''],
+  ['a2 no preventDefault', UCA, '        event.preventDefault();\n', ''],
+  ['a3 no host-origin check', UCA, 'if (event.composedPath()[0] !== host) {', 'if (false) {'],
+  ['a4 the target is not clicked', UCA, '        target.click();\n', ''],
+  ['f1 no requestSubmit', UFA, '      form.requestSubmit();\n', ''],
+  ['f2 the host is not the submitter', UFA, '            value: host,', '            value: null,'],
+  ['f3 no reset', UFA, '        form.reset();\n', ''],
+  ['f4 type button submits', UFA, "      if (type === 'button') {\n        return;\n      }\n", ''],
+  ['f5 no defaultPrevented guard', UFA, '      if (event.defaultPrevented) {\n        return;\n      }\n', ''],
+  ['f6 the default type is button', UFA, "host.type ?? 'submit'", "host.type ?? 'button'"],
+  ['p1 the ms suffix is case-sensitive', CSS, "value.slice(-2).toLowerCase() === 'ms'", "value.slice(-2) === 'ms'"],
+];
+const MX: M[] = [
+  ['s1 aria-label is not claimed while the handle has aria-labelledby (2c6a65ad3)', SI, "'aria-label': handle.hasAttribute('aria-labelledby') ? null : 'Reorder',", "...(handle.hasAttribute('aria-labelledby') ? {} : { 'aria-label': 'Reorder' }),"],
+  ['s2 aria-label ignores aria-labelledby', SI, "handle.hasAttribute('aria-labelledby') ? null : 'Reorder'", "'Reorder'"],
+  ["s3 touch-action is removed whatever its value", SI, "if (handle!.style.touchAction === 'none') {", 'if (true) {'],
+  ["s4 touch-action is written over the page's", SI, '} else if (!handle.style.touchAction) {', '} else {'],
+  ['s5 a disabled handle keeps touch-action', SI, '      if (disabled) {\n        releaseTouchAction();\n      } else if', '      if (disabled) {\n      } else if'],
+  ["s6 a new handle doesn't release the old one", SI, '      handleClaims?.release();\n      releaseTouchAction();\n      handle = next;', '      handle = next;'],
+  ["s7 a handle doesn't end the control's claims", SI, "      controlClaims.set({ tabindex: null, 'aria-description': null });\n", ''],
+  ["s8 release doesn't release the control", SI, '      controlClaims.release();\n', ''],
+  ["s9 release doesn't release the handle", SI, '      handleClaims?.release();\n      releaseTouchAction();\n      controlClaims.release();', '      releaseTouchAction();\n      controlClaims.release();'],
+];
+
+const runs = {
+  core: {
+    cwd: `${ROOT}/core`,
+    cmd: 'aube exec just test tests/utils/AttributeClaimer.browser.test.ts tests/controllers/useClickActivation.browser.test.ts tests/controllers/useFormActivation.browser.test.ts tests/controllers/useCSSProps.browser.test.ts',
+    list: CORE,
+  },
+  mx: {
+    cwd: `${ROOT}/material-x`,
+    cmd: 'aube exec just test --project "browser*" tests/list/sortable-list.browser.test.ts',
+    list: MX,
+  },
+}[group as 'core' | 'mx'];
+
+function run(label: string): void {
+  const report = `${OUT}/report.json`;
+  rmSync(report, { force: true });
+  let tail = '';
+  try {
+    execSync(`${runs.cmd} --reporter=json --outputFile=${report}`, {
+      cwd: runs.cwd,
+      env: { ...process.env, MX_TEST_ENGINES: engine },
+      stdio: 'pipe',
+      timeout: 400000,
+    });
+  } catch (x: any) {
+    tail = `status=${x.status} signal=${x.signal} ` + String(x.stdout).slice(-1500) + String(x.stderr).slice(-1500);
+  }
+  try {
+    const j = JSON.parse(readFileSync(report, 'utf8'));
+    const failed = j.testResults.flatMap((t: any) =>
+      t.assertionResults.filter((a: any) => a.status === 'failed').map((a: any) => a.title),
+    );
+    console.log(`## ${label} | ${engine} | ${failed.length} failed of ${j.numTotalTests}` + failed.map((f: string) => `\n     × ${f}`).join(''));
+  } catch {
+    console.log(`## ${label} | ${engine} | NO REPORT ${tail}`);
+  }
+}
+
+const only = process.env.ONLY;
+if (!only) run('unmutated');
+for (const [name, file, from, to] of runs.list) {
+  if (only && !name.startsWith(only)) continue;
+  const src = readFileSync(file, 'utf8');
+  if (src.split(from).length !== 2) {
+    console.log(`## ${name} | NOT APPLIED (${src.split(from).length - 1} matches)`);
+    continue;
+  }
+  writeFileSync(file, src.replace(from, () => to));
+  try {
+    run(name);
+  } finally {
+    writeFileSync(file, src);
+  }
+}

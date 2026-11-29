@@ -1,0 +1,16 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+const o = { encoding: 'utf8' as const, maxBuffer: 1 << 28 };
+const md = readFileSync('.plan/findings-on-github-1/stage-4-open-entries.md', 'utf8');
+const done = md.slice(md.indexOf('## Done'), md.indexOf('## Obsolete'));
+const rows = [...done.matchAll(/^\| `repo:(RF-\d+)` \| #(\d+), `([0-9a-f]+)` \|/gm)].map((m) => ({ id: m[1]!, pr: m[2]!, sha: m[3]! }));
+console.log('rows', rows.length);
+for (const r of rows) {
+  const t = execFileSync('.scripts/entry.sh', [`repo:${r.id}`], o).split('\n\n**Frozen by')[0]!;
+  const tail = t.trim().split('\n').at(-1)!;
+  let anc = 'anc';
+  try { execFileSync('git', ['merge-base', '--is-ancestor', r.sha, 'b8b21286f']); } catch { anc = 'NOT-ANC'; }
+  const pr = JSON.parse(execFileSync('gh', ['pr', 'view', r.pr, '--json', 'state,mergeCommit'], o));
+  const m = /\*\*Closed[^*]*\*\*/.exec(tail)?.[0] ?? 'NO-CLOSED-IN-LAST-PARA';
+  console.log(r.id.padEnd(7), `#${r.pr}`, r.sha, anc, pr.state, pr.mergeCommit?.oid.slice(0, 9) === r.sha ? 'sha=merge' : `merge=${pr.mergeCommit?.oid.slice(0, 9)}`, tail.includes(`#${r.pr}`) ? 'names-PR' : 'NO-PR', m.slice(0, 50));
+}

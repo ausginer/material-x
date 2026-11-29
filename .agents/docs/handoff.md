@@ -60,7 +60,7 @@ A finalized handoff identifies:
 - unresolved findings, obligations and pending acceptance;
 - one bounded next task and its recipient, or the stopping boundary.
 
-Use the existing scoped record vocabulary from [review-findings.md](review-findings.md); do not add another identifier register. Reviews preserve the commit actually read and their independent scope.
+Use the existing scoped record vocabulary from [review-findings.md](review-findings.md); do not add another identifier register. A finding that outlives the unit is proposed in the closing message, and the architect opens its issue ([findings.md](findings.md#registering)). No role other than the architect writes a finding's number. Reviews preserve the commit actually read and their independent scope.
 
 The closing message is normally three to five short lines: status, resulting commit or reviewed revision, record path, and next action or blocker. State missing verification plainly. The message returns to the coordinator as [coordinator-setup.md](coordinator-setup.md) describes: the owner relays it, or you send it with `SendMessage` when a `coordinator` session sent the task.
 
@@ -80,6 +80,8 @@ For a runnable prototype in an assigned isolated worktree, follow [Architecture 
 ## Publish the branch
 
 **A finalized handoff is pushed, not only committed.** Once the unit's last commit is in, `git push` the current work branch to `origin`, and push nothing else; the next role needs the finished state, not the intermediate ones.
+
+**A pull request whose unit changes what a visual row draws opens with the `record-baselines` label,** unless its branch changes `.github/`, as [test-architecture.md](test-architecture.md#what-screenshots-prove--and-dont) says.
 
 **A pull request names its issue in its description:** `Closes #N` when it completes the work item, `Refs #N` when it only advances it. Never put a closing keyword in a commit message: a squash merge's message is made of the commit messages, so the keyword closes the issue when the commit reaches `main`. A role writes to the queue only this way, and [work-queue.md](work-queue.md) owns the rest.
 

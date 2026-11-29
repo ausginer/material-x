@@ -1,0 +1,149 @@
+# Mutations of @ydinjs/core, slot h, bc7336894, from packages/core: probes/mutate.ts.txt `node mutate.ts <engine> core`,
+# in Chromium, then Firefox, then WebKit, one engine at a time. Each run: the four core rows files that the unit adds or changes.
+## unmutated | chromium | 0 failed of 47
+## c1 the observer disowns nothing | chromium | 2 failed of 47
+     × should keep that writer's value on a later set
+     × should keep that writer's value on release
+## c2 set and release take no pending records first | chromium | 2 failed of 47
+     × should keep that writer's value on set
+     × should keep that writer's value on release
+## c3 own records reach the observer | chromium | 4 failed of 47
+     × should rewrite a value while it is still its own
+     × should remove its own value for null
+     × should remove only its own values on release
+     × should keep the claim after its own writes
+## c4 a value present before the claim is written over | chromium | 4 failed of 47
+     × should keep a value that the element has before the claim
+     × should remove only its own values on release
+     × should keep that writer's value on a later set
+     × should keep that writer's value on set
+## c5 null removes another writer's value | chromium | 1 failed of 47
+     × should keep another writer's value for null
+## c6 an own value is not rewritten | chromium | 1 failed of 47
+     × should rewrite a value while it is still its own
+## c7 set removes the own names that values does not list | chromium | 1 failed of 47
+     × should leave an attribute that the values do not name
+## c8 release does not stop observing | chromium | 0 failed of 47
+## a1 no stopImmediatePropagation | chromium | 1 failed of 47
+     × should let the host's parent receive only the target's click
+## a2 no preventDefault | chromium | 1 failed of 47
+     × should cancel a click on the host
+## a3 no host-origin check | chromium | 3 failed of 47
+     × should click the target once for a click on the host
+     × should let the host's parent receive only the target's click
+     × should pass a click on the target unchanged
+## a4 the target is not clicked | chromium | 2 failed of 47
+     × should click the target once for a click on the host
+     × should let the host's parent receive only the target's click
+## f1 no requestSubmit | chromium | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## f2 the host is not the submitter | chromium | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## f3 no reset | chromium | 1 failed of 47
+     × should reset the form when the type is reset
+## f4 type button submits | chromium | 1 failed of 47
+     × should neither submit nor reset the form when the type is button
+## f5 no defaultPrevented guard | chromium | 0 failed of 47
+## f6 the default type is button | chromium | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## p1 the ms suffix is case-sensitive | chromium | 2 failed of 47
+     × should read 250MS as 250 ms
+     × should read 250Ms as 250 ms
+## unmutated | firefox | 0 failed of 47
+## c1 the observer disowns nothing | firefox | 2 failed of 47
+     × should keep that writer's value on a later set
+     × should keep that writer's value on release
+## c2 set and release take no pending records first | firefox | 2 failed of 47
+     × should keep that writer's value on set
+     × should keep that writer's value on release
+## c3 own records reach the observer | firefox | 4 failed of 47
+     × should rewrite a value while it is still its own
+     × should remove its own value for null
+     × should remove only its own values on release
+     × should keep the claim after its own writes
+## c4 a value present before the claim is written over | firefox | 4 failed of 47
+     × should keep a value that the element has before the claim
+     × should remove only its own values on release
+     × should keep that writer's value on a later set
+     × should keep that writer's value on set
+## c5 null removes another writer's value | firefox | 1 failed of 47
+     × should keep another writer's value for null
+## c6 an own value is not rewritten | firefox | 1 failed of 47
+     × should rewrite a value while it is still its own
+## c7 set removes the own names that values does not list | firefox | 1 failed of 47
+     × should leave an attribute that the values do not name
+## c8 release does not stop observing | firefox | 0 failed of 47
+## a1 no stopImmediatePropagation | firefox | 1 failed of 47
+     × should let the host's parent receive only the target's click
+## a2 no preventDefault | firefox | 1 failed of 47
+     × should cancel a click on the host
+## a3 no host-origin check | firefox | 3 failed of 47
+     × should click the target once for a click on the host
+     × should let the host's parent receive only the target's click
+     × should pass a click on the target unchanged
+## a4 the target is not clicked | firefox | 2 failed of 47
+     × should click the target once for a click on the host
+     × should let the host's parent receive only the target's click
+## f1 no requestSubmit | firefox | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## f2 the host is not the submitter | firefox | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## f3 no reset | firefox | 1 failed of 47
+     × should reset the form when the type is reset
+## f4 type button submits | firefox | 1 failed of 47
+     × should neither submit nor reset the form when the type is button
+## f5 no defaultPrevented guard | firefox | 0 failed of 47
+## f6 the default type is button | firefox | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## p1 the ms suffix is case-sensitive | firefox | 2 failed of 47
+     × should read 250MS as 250 ms
+     × should read 250Ms as 250 ms
+## unmutated | webkit | 0 failed of 47
+## c1 the observer disowns nothing | webkit | 2 failed of 47
+     × should keep that writer's value on a later set
+     × should keep that writer's value on release
+## c2 set and release take no pending records first | webkit | 2 failed of 47
+     × should keep that writer's value on set
+     × should keep that writer's value on release
+## c3 own records reach the observer | webkit | 4 failed of 47
+     × should rewrite a value while it is still its own
+     × should remove its own value for null
+     × should remove only its own values on release
+     × should keep the claim after its own writes
+## c4 a value present before the claim is written over | webkit | 4 failed of 47
+     × should keep a value that the element has before the claim
+     × should remove only its own values on release
+     × should keep that writer's value on a later set
+     × should keep that writer's value on set
+## c5 null removes another writer's value | webkit | 1 failed of 47
+     × should keep another writer's value for null
+## c6 an own value is not rewritten | webkit | 1 failed of 47
+     × should rewrite a value while it is still its own
+## c7 set removes the own names that values does not list | webkit | 1 failed of 47
+     × should leave an attribute that the values do not name
+## c8 release does not stop observing | webkit | 0 failed of 47
+## a1 no stopImmediatePropagation | webkit | 1 failed of 47
+     × should let the host's parent receive only the target's click
+## a2 no preventDefault | webkit | 1 failed of 47
+     × should cancel a click on the host
+## a3 no host-origin check | webkit | 3 failed of 47
+     × should click the target once for a click on the host
+     × should let the host's parent receive only the target's click
+     × should pass a click on the target unchanged
+## a4 the target is not clicked | webkit | 2 failed of 47
+     × should click the target once for a click on the host
+     × should let the host's parent receive only the target's click
+## f1 no requestSubmit | webkit | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## f2 the host is not the submitter | webkit | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## f3 no reset | webkit | 1 failed of 47
+     × should reset the form when the type is reset
+## f4 type button submits | webkit | 1 failed of 47
+     × should neither submit nor reset the form when the type is button
+## f5 no defaultPrevented guard | webkit | 0 failed of 47
+## f6 the default type is button | webkit | 1 failed of 47
+     × should submit the form with the host as the submitter by default
+## p1 the ms suffix is case-sensitive | webkit | 2 failed of 47
+     × should read 250MS as 250 ms
+     × should read 250Ms as 250 ms
