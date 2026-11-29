@@ -1,0 +1,45 @@
+# #365 r2 property 3's rows in WebKit, with their skip removed: alone and in the file
+# Playwright 1.65, headless, Linux, on material-x/select-1 at b4bef0e06, by the reviewer, 2026-11-29
+# From packages/material-x, with `const itSkippedInWebKit = it;` in tests/select/select.browser.test.ts,
+# and @ydinjs/core built at b4bef0e06. One process per run.
+
+== The ArrowDown row alone, as checks/keyboard-reveal-20.txt runs it
+#   MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --project browser/webkit \
+#     tests/select/select.browser.test.ts -t 'with the pointer away from the menu \(#365\)'
+1 | 1 failed | 108 skipped | expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+2 | 1 failed | 108 skipped | expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+3 | 1 failed | 108 skipped | expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+4 | 1 failed | 108 skipped | expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+5 | 1 failed | 108 skipped | expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+# ArrowDown row: 0 passed, 5 failed. This agrees with the implementer's 0 of 20.
+
+== The whole file, as CI runs it
+#   MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --project browser/webkit \
+#     tests/select/select.browser.test.ts
+# Each line: the file's tally, then the #365 rows that failed.
+1 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+2 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+3 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+4 | 2 failed | 103 passed | 3 expected fail | 1 skipped | End; ArrowDown
+5 | 2 failed | 103 passed | 3 expected fail | 1 skipped | End; ArrowDown
+6 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+7 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+8 | 2 failed | 103 passed | 3 expected fail | 1 skipped | End; ArrowDown
+9 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+10 | 1 failed | 104 passed | 3 expected fail | 1 skipped | End
+# ArrowDown row: 1 passed (run 10), 9 failed. End row: 6 passed, 4 failed (runs 4, 5, 8, 10).
+
+== The whole file, with the pointer moved to the page's corner at the ArrowDown row's start
+# As above, with this line after `const select = createShrunkSelect();` in the ArrowDown row:
+#   await commands.pointerMove(1, 1, 1);
+1 | 2 failed | 103 passed | 3 expected fail | 1 skipped | End; ArrowDown
+2 | 1 failed | 104 passed | 3 expected fail | 1 skipped | End
+3 | 2 failed | 103 passed | 3 expected fail | 1 skipped | End; ArrowDown
+4 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+5 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+6 | 1 failed | 104 passed | 3 expected fail | 1 skipped | End
+7 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+8 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+9 | 2 failed | 103 passed | 3 expected fail | 1 skipped | End; ArrowDown
+10 | 1 failed | 104 passed | 3 expected fail | 1 skipped | ArrowDown
+# ArrowDown row: 2 passed (runs 2, 6), 8 failed. End row: 6 passed, 4 failed (runs 1, 3, 6, 9).
