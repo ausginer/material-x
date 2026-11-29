@@ -568,6 +568,30 @@ describe('entry.sh --frozen', () => {
     });
   });
 
+  it("should name an entry above its own series' number and below another's", async () => {
+    const root = await fixture({
+      '.plan/00-index.md': `## Findings\n\n${FROZEN}\n\n#### RF-4 — Last\n\n## Questions\n\n#### RQ-2 — Above\n`,
+    });
+
+    expect(await run(root, ['--frozen'])).toEqual({
+      code: 1,
+      out: '',
+      err: 'findings above the frozen numbers: a new finding is an issue\nrepo:RQ-2\n  .plan/00-index.md:10\n',
+    });
+  });
+
+  it("should refuse an entry of a series that the frozen paragraph doesn't name", async () => {
+    const root = await fixture({
+      '.plan/00-index.md': `## Findings\n\n${FROZEN.replace(' and `RQ-1`', '')}\n\n#### RF-4 — Last\n\n## Questions\n\n#### RQ-1 — Question\n`,
+    });
+
+    expect(await run(root, ['--frozen'])).toEqual({
+      code: 1,
+      out: '',
+      err: "findings in a register whose frozen paragraph doesn't name their series\nrepo:RQ-1\n  .plan/00-index.md:10\n",
+    });
+  });
+
   it('should refuse a register that claims a frozen series with no frozen paragraph', async () => {
     const root = await fixture({
       'packages/drag/.plan/00-index.md': '#### DRF-1 — Finding\n',
