@@ -1,0 +1,335 @@
+{
+ "file": "/tmp/claude-1000/-workspaces-worktrees-b/e6d1c590-cb42-4aed-b23d-d90aab416648/scratchpad/r353/frozen.mutations.ts",
+ "commit": "f89a0e9a61d1bf4fc2e59f9b17b9b331f27cd509",
+ "legs": [
+  {
+   "engine": "chromium",
+   "shard": [
+    1,
+    1
+   ],
+   "rows": [
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should print a titleless entry",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should print a titled entry with its title",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should match the local id exactly rather than by prefix",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should keep a sub-clause inside the entry that owns it",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should resolve a multi-letter family through the same syntax",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should resolve an entry of the repository record",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should resolve an entry of the drag contract",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should print a retired entry as the resolver printed it at its commit",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should refuse an unknown scope",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should refuse an unknown local id",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should refuse an unqualified id and offer the qualified form",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh should tell the three refusals apart",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh in a fixture repository should refuse a local id the record defines twice",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh in a fixture repository should name the commit when the clone does not hold a retired scope",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --duplicates should name both lines of a number that two entries take",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --duplicates should refuse an id claimed in two documents of one scope",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --duplicates should pass when a sub-clause or a mention repeats an id",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --duplicates should read the documents at a commit when one is given",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --duplicates should refuse a commit the clone does not hold as a failed read",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --duplicates should name the duplicates that the merge 1cf222c32 left",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh with a decisions directory should resolve an entry of a decisions file in each scope",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh with a decisions directory should refuse an id claimed in an index and in a decisions file",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh with a decisions directory should read the index alone at a commit without the directory",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh with a decisions directory should refuse a decision heading in an index once a decisions file exists",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh with a decisions directory should refuse only drag's decision families outside its decisions files",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh with a decisions directory should read the index alone in a working tree without the directory",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --frozen should pass a register whose entries reach the frozen numbers",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --frozen should name an entry above the frozen number",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --frozen should refuse a register that claims a frozen series with no frozen paragraph",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --frozen should print a frozen entry with its register’s frozen paragraph after it",
+     "status": "passed"
+    },
+    {
+     "file": ".scripts/entry.node.test.ts",
+     "name": "entry.sh --frozen should print a frozen entry of the repository record with the paragraph it reads there",
+     "status": "passed"
+    }
+   ],
+   "mutations": [
+    {
+     "name": "k1 the check reads the real registers numbers as constants",
+     "group": "mechanism",
+     "expect": {
+      "fails": [
+       {
+        "file": ".scripts/entry.node.test.ts",
+        "row": "should name an entry above the frozen number"
+       },
+       {
+        "file": ".scripts/entry.node.test.ts",
+        "row": "should refuse a register that claims a frozen series with no frozen paragraph"
+       }
+      ]
+     },
+     "outcome": "as expected",
+     "failed": [
+      ".scripts/entry.node.test.ts > entry.sh --frozen should name an entry above the frozen number",
+      ".scripts/entry.node.test.ts > entry.sh --frozen should refuse a register that claims a frozen series with no frozen paragraph"
+     ],
+     "missed": [],
+     "voided": [],
+     "unrun": {},
+     "messages": {
+      ".scripts/entry.node.test.ts > entry.sh --frozen should name an entry above the frozen number": [
+       "AssertionError: expected { code: +0, …(2) } to deeply equal { code: 1, out: '', …(1) }",
+       "    at /tmp/mutator-T6kq3Y/copy/.scripts/entry.node.test.ts:564:43",
+       "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+       "    at async file:///tmp/mutator-T6kq3Y/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+      ],
+      ".scripts/entry.node.test.ts > entry.sh --frozen should refuse a register that claims a frozen series with no frozen paragraph": [
+       "AssertionError: expected { code: +0, …(2) } to deeply equal { code: 1, out: '', …(1) }",
+       "    at /tmp/mutator-T6kq3Y/copy/.scripts/entry.node.test.ts:576:43",
+       "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+       "    at async file:///tmp/mutator-T6kq3Y/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+      ]
+     }
+    },
+    {
+     "name": "k2 an entry at the frozen number fails",
+     "group": "mechanism",
+     "expect": {
+      "fails": [
+       {
+        "file": ".scripts/entry.node.test.ts",
+        "row": "should pass a register whose entries reach the frozen numbers"
+       }
+      ]
+     },
+     "outcome": "as expected",
+     "failed": [
+      ".scripts/entry.node.test.ts > entry.sh --frozen should pass a register whose entries reach the frozen numbers",
+      ".scripts/entry.node.test.ts > entry.sh --frozen should name an entry above the frozen number"
+     ],
+     "missed": [],
+     "voided": [],
+     "unrun": {},
+     "messages": {
+      ".scripts/entry.node.test.ts > entry.sh --frozen should pass a register whose entries reach the frozen numbers": [
+       "AssertionError: expected { code: 1, out: '', …(1) } to deeply equal { code: +0, …(2) }",
+       "    at /tmp/mutator-T6kq3Y/copy/.scripts/entry.node.test.ts:552:43",
+       "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+       "    at async file:///tmp/mutator-T6kq3Y/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+      ],
+      ".scripts/entry.node.test.ts > entry.sh --frozen should name an entry above the frozen number": [
+       "AssertionError: expected { code: 1, out: '', …(1) } to deeply equal { code: 1, out: '', …(1) }",
+       "    at /tmp/mutator-T6kq3Y/copy/.scripts/entry.node.test.ts:564:43",
+       "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+       "    at async file:///tmp/mutator-T6kq3Y/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+      ]
+     }
+    },
+    {
+     "name": "k3 an entry is checked against the highest number of any series",
+     "group": "doubted",
+     "expect": {
+      "survives": "no row has an entry above its own series' last number and at or below another series' last number"
+     },
+     "outcome": "as expected",
+     "failed": [],
+     "missed": [],
+     "voided": [],
+     "unrun": {},
+     "messages": {}
+    },
+    {
+     "name": "k4 a paragraph that names another series passes the entry",
+     "group": "doubted",
+     "expect": {
+      "survives": "the only row for an unnamed series has no paragraph at all; none has a paragraph that names other series"
+     },
+     "outcome": "as expected",
+     "failed": [],
+     "missed": [],
+     "voided": [],
+     "unrun": {},
+     "messages": {}
+    },
+    {
+     "name": "k5 a frozen entry is printed without the paragraph",
+     "group": "mechanism",
+     "expect": {
+      "fails": [
+       {
+        "file": ".scripts/entry.node.test.ts",
+        "row": "should print a frozen entry with its register’s frozen paragraph after it"
+       },
+       {
+        "file": ".scripts/entry.node.test.ts",
+        "row": "should print a frozen entry of the repository record with the paragraph it reads there"
+       }
+      ]
+     },
+     "outcome": "as expected",
+     "failed": [
+      ".scripts/entry.node.test.ts > entry.sh --frozen should print a frozen entry with its register’s frozen paragraph after it",
+      ".scripts/entry.node.test.ts > entry.sh --frozen should print a frozen entry of the repository record with the paragraph it reads there"
+     ],
+     "missed": [],
+     "voided": [],
+     "unrun": {},
+     "messages": {
+      ".scripts/entry.node.test.ts > entry.sh --frozen should print a frozen entry with its register’s frozen paragraph after it": [
+       "AssertionError: expected { code: +0, …(2) } to deeply equal { code: +0, …(2) }",
+       "    at /tmp/mutator-T6kq3Y/copy/.scripts/entry.node.test.ts:588:44",
+       "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+       "    at async file:///tmp/mutator-T6kq3Y/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+      ],
+      ".scripts/entry.node.test.ts > entry.sh --frozen should print a frozen entry of the repository record with the paragraph it reads there": [
+       "AssertionError: expected false to be true // Object.is equality",
+       "    at /tmp/mutator-T6kq3Y/copy/.scripts/entry.node.test.ts:605:49",
+       "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+       "    at async file:///tmp/mutator-T6kq3Y/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+      ]
+     }
+    },
+    {
+     "name": "k6 the paragraph is its first line only",
+     "group": "other",
+     "expect": {
+      "fails": [
+       {
+        "file": ".scripts/entry.node.test.ts",
+        "row": "should print a frozen entry with its register’s frozen paragraph after it"
+       }
+      ]
+     },
+     "outcome": "as expected",
+     "failed": [
+      ".scripts/entry.node.test.ts > entry.sh --frozen should print a frozen entry with its register’s frozen paragraph after it"
+     ],
+     "missed": [],
+     "voided": [],
+     "unrun": {},
+     "messages": {
+      ".scripts/entry.node.test.ts > entry.sh --frozen should print a frozen entry with its register’s frozen paragraph after it": [
+       "AssertionError: expected { code: +0, …(2) } to deeply equal { code: +0, …(2) }",
+       "    at /tmp/mutator-T6kq3Y/copy/.scripts/entry.node.test.ts:588:44",
+       "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+       "    at async file:///tmp/mutator-T6kq3Y/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

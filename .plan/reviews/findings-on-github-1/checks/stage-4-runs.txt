@@ -1,0 +1,14 @@
+# Slot c at f89a0e9a6, 2026-11-29, read-only, from the repository's root.
+$ .scripts/entry.sh --frozen
+no finding above the frozen numbers in drag, repo
+$ .scripts/entry.sh --duplicates
+no duplicated address in drag, repo
+$ .scripts/entry.sh repo:RF-157 | tail -1  (cut to 120 columns)
+**Frozen by `repo:RD-56`: no entry is added here, and `RF-160` and `RQ-3` are the last numbers.** A new finding is an is
+$ .scripts/entry.sh drag:DRF-58 | tail -1  (cut to 120 columns)
+**Frozen by `repo:RD-56`: no entry is added here, and `DRF-58` is the last number.** A new finding is an issue with a `t
+$ .scripts/entry.sh repo:RD-56 | tail -1  (a decision: no paragraph after it; cut to 120 columns)
+- **This entry's supersessions are written** in `RD-1`, `RD-22` and `drag:DRD-23`, as dated notes on stage 4's branch.
+$ aube exec vitest run --project repo .scripts/entry.node.test.ts
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
