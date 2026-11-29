@@ -521,3 +521,111 @@ describe('entry.sh with a decisions directory', () => {
     ]);
   });
 });
+
+const FROZEN =
+  '**Frozen by `repo:RD-56`: `RF-4` and `RQ-1` are the last numbers.**\nA later text is in the issue.';
+
+describe('entry.sh --frozen', () => {
+  const roots: string[] = [];
+
+  const fixture = async (
+    documents: Readonly<Record<string, string>>,
+  ): Promise<string> => {
+    const root = await createFixture(documents);
+    roots.push(root);
+    return root;
+  };
+
+  afterAll(async () => {
+    await Promise.all(
+      roots.map(
+        async (root) => await rm(root, { recursive: true, force: true }),
+      ),
+    );
+  });
+
+  it('should pass a register whose entries reach the frozen numbers', async () => {
+    const root = await fixture({
+      '.plan/00-index.md': `## Findings\n\n${FROZEN}\n\n#### RF-1 — First\n\n#### RF-4 — Last\n\n## Questions\n\n#### RQ-1 — Question\n`,
+    });
+
+    expect(await run(root, ['--frozen'])).toEqual({
+      code: 0,
+      out: 'no finding above the frozen numbers in drag, repo\n',
+      err: '',
+    });
+  });
+
+  it('should name an entry above the frozen number', async () => {
+    const root = await fixture({
+      '.plan/00-index.md': `## Findings\n\n${FROZEN.replace('RF-4', 'RF-2')}\n\n#### RF-2 — Last\n\n#### RF-3 — Above\n`,
+    });
+
+    expect(await run(root, ['--frozen'])).toEqual({
+      code: 1,
+      out: '',
+      err: 'findings above the frozen numbers: a new finding is an issue\nrepo:RF-3\n  .plan/00-index.md:8\n',
+    });
+  });
+
+  it("should name an entry above its own series' number and below another's", async () => {
+    const root = await fixture({
+      '.plan/00-index.md': `## Findings\n\n${FROZEN}\n\n#### RF-4 — Last\n\n## Questions\n\n#### RQ-2 — Above\n`,
+    });
+
+    expect(await run(root, ['--frozen'])).toEqual({
+      code: 1,
+      out: '',
+      err: 'findings above the frozen numbers: a new finding is an issue\nrepo:RQ-2\n  .plan/00-index.md:10\n',
+    });
+  });
+
+  it("should refuse an entry of a series that the frozen paragraph doesn't name", async () => {
+    const root = await fixture({
+      '.plan/00-index.md': `## Findings\n\n${FROZEN.replace(' and `RQ-1`', '')}\n\n#### RF-4 — Last\n\n## Questions\n\n#### RQ-1 — Question\n`,
+    });
+
+    expect(await run(root, ['--frozen'])).toEqual({
+      code: 1,
+      out: '',
+      err: "findings in a register whose frozen paragraph doesn't name their series\nrepo:RQ-1\n  .plan/00-index.md:10\n",
+    });
+  });
+
+  it('should refuse a register that claims a frozen series with no frozen paragraph', async () => {
+    const root = await fixture({
+      'packages/drag/.plan/00-index.md': '#### DRF-1 — Finding\n',
+    });
+
+    expect(await run(root, ['--frozen'])).toEqual({
+      code: 1,
+      out: '',
+      err: "findings in a register whose frozen paragraph doesn't name their series\ndrag:DRF-1\n  .plan/00-index.md:1\n",
+    });
+  });
+
+  it('should print a frozen entry with its register’s frozen paragraph after it', async () => {
+    const root = await fixture({
+      '.plan/00-index.md': `## Findings\n\n${FROZEN}\n\n#### RF-1 — First\n\nOne.\n`,
+    });
+
+    expect(await run(root, ['repo:RF-1'])).toEqual({
+      code: 0,
+      out: `#### RF-1 — First\n\nOne.\n\n${FROZEN}\n`,
+      err: '',
+    });
+  });
+
+  it('should print a frozen entry of the repository record with the paragraph it reads there', async () => {
+    const index = await readFile(join(REPOSITORY, '.plan/00-index.md'), 'utf8');
+    const paragraph = index
+      .split('\n\n')
+      .find((block) => block.startsWith('**Frozen by '));
+
+    const { code, out } = await read('repo:RF-1');
+
+    expect(code).toBe(0);
+    expect(paragraph).toBeDefined();
+    expect(out.endsWith(`\n\n${paragraph!}\n`)).toBe(true);
+  });
+});

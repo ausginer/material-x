@@ -1,0 +1,35 @@
+# Open frozen entries without an open issue, at f89a0e9a6, with the open issues listed on 2026-11-29 (83). probes/stage-4-open-entries.ts.txt, from the repository's root:
+{ total: 218, withIssue: 50, noIssue: 168, openIssues: 83 }
+no closing phrase, no issue: none
+an open phrase after the last closing one: repo:RF-76 repo:RF-95 repo:RF-132 repo:RF-149 repo:RF-151 repo:RF-152 repo:RF-153 repo:RF-156 drag:DRF-48 drag:DRF-53 drag:DRF-54
+
+# The 11 flagged entries were read by hand: each one's last status statement closes it (RF-95's status line reads 'closed 2026-11-27', and its last note corrects a witness).
+
+# The 26 done rows, at f89a0e9a6. probes/stage-4-done-closures.ts.txt: the entry's last paragraph, ancestry of the row's commit in b8b21286f, the pull request's state and merge commit.
+rows 26
+RF-36   #90 73f081dc4 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-46   #30 21392e738 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-47   #31 8cf9781fa anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-56   #35 377ca72df anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-68   #99 ce3ce5176 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-71   #151 4936e77b9 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-77   #152 986ad3719 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-78   #152 986ad3719 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-79   #160 c7eb23da1 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-82   #160 c7eb23da1 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-92   #196 0cac74e57 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-103  #197 e37343f3a anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-105  #199 04047237e anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-106  #199 04047237e anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-109  #199 04047237e anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-114  #199 04047237e anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-115  #199 04047237e anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-121  #270 2485fb2df anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-134  #291 b523011b6 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-137  #292 ef84f3c0f anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-139  #286 4919f548b anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-142  #278 d20c47bda anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-143  #287 6aa5330e3 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-145  #296 7ac961122 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-146  #296 7ac961122 anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
+RF-147  #307 52badbfca anc MERGED sha=merge names-PR **Closed 2026-11-29 by the architect**
