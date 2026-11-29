@@ -1,0 +1,89 @@
+# Recheck of #345 at fd3212b16, slot h, 2026-11-29. From packages/core, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec just test <files>
+# Each mutation was applied to the one source file and restored with git checkout after the run; the tree was clean after each.
+# Another session (slot d) was running material-x's suites in parallel; the rows read are DOM-order rows, not timing.
+# Files: T1 = tests/utils/AttributeClaimer.browser.test.ts, T3 = tests/controllers/useFormActivation.browser.test.ts.
+# W-fp2: src/utils/AttributeClaimer.ts as at bc7336894, T1. W-fp3 (f5): the 'if (event.defaultPrevented) return;' block removed, T3.
+
+## 1. Unmutated (T1 + T3) and the ruling's two witnesses
+== unmutated [chromium]:  Tests 20 passed (20)
+== W-fp2-bc7336894 [chromium]:  Tests 3 failed | 13 passed (16)
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:180 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on a later set
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:190 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on release
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:200 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value later in the same set
+== W-fp3-f5-no-guard [chromium]:  Tests 1 failed | 3 passed (4)
+|browser (chromium)| tests/controllers/useFormActivation.browser.test.ts:77 > useFormActivation > should not submit the form for a click that a consumer cancelled first
+== unmutated [firefox]:  Tests 20 passed (20)
+== W-fp2-bc7336894 [firefox]:  Tests 3 failed | 13 passed (16)
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:180 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on a later set
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:190 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on release
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:200 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value later in the same set
+== W-fp3-f5-no-guard [firefox]:  Tests 1 failed | 3 passed (4)
+|browser/firefox (firefox)| tests/controllers/useFormActivation.browser.test.ts:77 > useFormActivation > should not submit the form for a click that a consumer cancelled first
+== unmutated [webkit]:  Tests 20 passed (20)
+== W-fp2-bc7336894 [webkit]:  Tests 3 failed | 13 passed (16)
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:180 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on a later set
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:190 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on release
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:200 > AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value later in the same set
+== W-fp3-f5-no-guard [webkit]:  Tests 1 failed | 3 passed (4)
+|browser/webkit (webkit)| tests/controllers/useFormActivation.browser.test.ts:77 > useFormActivation > should not submit the form for a click that a consumer cancelled first
+
+## 2. Mutations of the reaction mechanism, T1
+# M1: the #disownReactions() call after set's setAttribute removed.
+# M2: the #disownReactions() call after #remove's removeAttribute removed.
+# M3: #disownReactions takes every pending record (no .slice(1)), so the write's own record ends its claim.
+== M1-no-disown-after-set [chromium]:  Tests 4 failed | 12 passed (16)
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:115 > AttributeClaimer > should remove only its own values on release
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:209 > AttributeClaimer > should keep the claim after its own writes
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:55 > AttributeClaimer > should rewrite a value while it is still its own
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:86 > AttributeClaimer > should remove its own value for null
+== M2-no-disown-after-remove [chromium]:  Tests 16 passed (16)
+== M3-disown-own-record-too [chromium]:  Tests 4 failed | 12 passed (16)
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:115 > AttributeClaimer > should remove only its own values on release
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:209 > AttributeClaimer > should keep the claim after its own writes
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:55 > AttributeClaimer > should rewrite a value while it is still its own
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:86 > AttributeClaimer > should remove its own value for null
+== M1-no-disown-after-set [firefox]:  Tests 4 failed | 12 passed (16)
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:115 > AttributeClaimer > should remove only its own values on release
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:209 > AttributeClaimer > should keep the claim after its own writes
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:55 > AttributeClaimer > should rewrite a value while it is still its own
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:86 > AttributeClaimer > should remove its own value for null
+== M2-no-disown-after-remove [firefox]:  Tests 16 passed (16)
+== M3-disown-own-record-too [firefox]:  Tests 4 failed | 12 passed (16)
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:115 > AttributeClaimer > should remove only its own values on release
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:209 > AttributeClaimer > should keep the claim after its own writes
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:55 > AttributeClaimer > should rewrite a value while it is still its own
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:86 > AttributeClaimer > should remove its own value for null
+== M1-no-disown-after-set [webkit]:  Tests 4 failed | 12 passed (16)
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:115 > AttributeClaimer > should remove only its own values on release
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:209 > AttributeClaimer > should keep the claim after its own writes
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:55 > AttributeClaimer > should rewrite a value while it is still its own
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:86 > AttributeClaimer > should remove its own value for null
+== M2-no-disown-after-remove [webkit]:  Tests 16 passed (16)
+== M3-disown-own-record-too [webkit]:  Tests 4 failed | 12 passed (16)
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:115 > AttributeClaimer > should remove only its own values on release
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:209 > AttributeClaimer > should keep the claim after its own writes
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:55 > AttributeClaimer > should rewrite a value while it is still its own
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:86 > AttributeClaimer > should remove its own value for null
+
+## 3. The probe ../probes/claimer-removal.browser.test.ts.txt, copied to tests/utils/ for the run and deleted after, unmutated and under M2
+== probe-unmutated [chromium]:  Tests 2 passed (2)
+== probe-M2-no-disown-after-remove [chromium]:  Tests 2 failed (2)
+|browser (chromium)| tests/utils/claimer-removal.probe.browser.test.ts:27 > probe: AttributeClaimer after its own removal > P1: a write after a removal in the same set stays its own
+|browser (chromium)| tests/utils/claimer-removal.probe.browser.test.ts:41 > probe: AttributeClaimer after its own removal > P2: the element's reaction to a removal ends the claim later in the same set
+== probe-unmutated [firefox]:  Tests 2 passed (2)
+== probe-M2-no-disown-after-remove [firefox]:  Tests 2 failed (2)
+|browser/firefox (firefox)| tests/utils/claimer-removal.probe.browser.test.ts:27 > probe: AttributeClaimer after its own removal > P1: a write after a removal in the same set stays its own
+|browser/firefox (firefox)| tests/utils/claimer-removal.probe.browser.test.ts:41 > probe: AttributeClaimer after its own removal > P2: the element's reaction to a removal ends the claim later in the same set
+== probe-unmutated [webkit]:  Tests 2 passed (2)
+== probe-M2-no-disown-after-remove [webkit]:  Tests 2 failed (2)
+|browser/webkit (webkit)| tests/utils/claimer-removal.probe.browser.test.ts:27 > probe: AttributeClaimer after its own removal > P1: a write after a removal in the same set stays its own
+|browser/webkit (webkit)| tests/utils/claimer-removal.probe.browser.test.ts:41 > probe: AttributeClaimer after its own removal > P2: the element's reaction to a removal ends the claim later in the same set
+
+## 4. Size, Brotli bytes, just size-reading from the repository root: d18c65456's two core sources, then fd3212b16's. Rows that differ:
+  material-x list/sortable-list 10042 -> 10051 (limit null)
+  material-x complete 26931 -> 26975 (limit null)
+  No other of the 36 rows differs.
+
+## 5. Chromium, unmutated: packages/core 'aube exec just test': 31 files, 427 passed.
+##    packages/material-x 'vitest run --project browser --project spec tests/list/sortable-list tests/button/button.': 6 files, 374 passed.
