@@ -34,6 +34,12 @@ The workspace also contains build-time packages: the public `@ydinjs/vite-traits
 
 ## Core runtime: `@ydinjs/core`
 
+**`@ydinjs/core` holds universal utilities, which anyone building a design system can use,** whatever the number of their users in this repository. **material-x's `src/core/` holds the code that material-x's components share and that means nothing without material-x,** such as its styles, its ripple and its token-bound helpers. So _"it has no second user"_ is a reason against `src/core/`, and never against `@ydinjs/core`.
+
+**A workaround with a deletion condition stays where its users are until the condition holds,** and is deleted with it, even when it would be universal. In `@ydinjs/core` it would be a public export, and deleting one breaks the consumers that import it ([`CONTRIBUTING.md` §4](../../CONTRIBUTING.md#4-public-runtime-vocabulary-is-governed-by-surface-and-permanence)). Today these are material-x's `FocusForwarding`, `useHasSlottedPolyfill` and `useAriaNotifyPolyfill`.
+
+The owner stated what each package is for on 2026-11-26, and decided the workarounds on 2026-11-27 ([`repo:RD-75`](../../.plan/decisions/RD-75.md)).
+
 ### Base element
 
 `ControlledElement` from `@ydinjs/core/element.js` extends `HTMLElement` and provides the small component lifecycle:
@@ -78,7 +84,7 @@ Each component combines the core runtime and token processor:
 - **The focus target can't be a container.** A component whose semantics need a native element that can't hold the component's other parts — an `<input>` or a `<textarea>` — makes that element its focus target and has no `.host`. Today these are `mx-checkbox`, `mx-radio`, `mx-text-field` and `mx-multiline-text-field`. They draw their focus indicator and focus layer from the element's `:focus-visible` through later siblings. A container that can give the same semantics, such as a `<button>` with a role, takes precedence: the exception doesn't apply when a component chooses such an element.
 - **Only a slot.** `mx-icon`, `mx-list`, `mx-button-group` and `mx-connected-button-group` render their children through one `<slot>`, take no focus of their own, and have no `.host`.
 - **A composite.** `mx-split-button`'s `.host` is the root and doesn't take focus. Its focus stops are nested material-x components that meet the invariant.
-- **The host is the box.** A component whose box would be a plain container, with no native element whose behavior it needs, has no `.host` and no part `impl`. Its host is its box, carries its layout and its styles on `:host`, and is the element that takes focus when the component does. Today this is `mx-list-item`.
+- **The host is the box.** A component whose box would be a plain container, with no native element whose behavior it needs, has no `.host` and no part `impl`. Its host is its box, carries its layout and its styles on `:host`, and is the element that takes focus when the component does. Today this is `mx-list-item` and `mx-divider`.
 
 A new component meets the invariant, or the record states which exception it falls under.
 
@@ -115,7 +121,7 @@ The placeholder and the lift hold until the verdict settles. A landing starts af
 
 ## Extension points
 
-- **Core capability:** add an `@ydinjs/core` controller or trait and export it through that package's `files.json`.
+- **Core capability:** a universal controller, trait or utility, by the rule in [_Core runtime_](#core-runtime-ydinjscore). Add it to `@ydinjs/core` and export it through that package's `files.json`. Code that only material-x's components can use goes in `packages/material-x/src/core/`.
 - **Token capability:** add or adjust an `@ydinjs/tproc` token-processing primitive or upstream table source.
 - **Material component:** create a `packages/material-x/src/<component>/` implementation, consume core and tproc through their `@ydinjs/*` imports, add public entrypoints to `packages/material-x/files.json`, and add mirrored tests under `packages/material-x/tests/<component>/`.
 - **Trait lowering:** extend `@ydinjs/vite-traits-plugin`; a composition it can't carry is a build error.
