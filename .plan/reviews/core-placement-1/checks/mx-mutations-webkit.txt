@@ -1,0 +1,29 @@
+# Mutations of packages/material-x/src/list/sortable-item.ts, slot h, bc7336894, Webkit, from packages/material-x, 2026-11-29:
+# probes/mutate.ts.txt `node mutate.ts webkit mx`, each run: tests/list/sortable-list.browser.test.ts (--project "browser*"). The failing rows of each run.
+## unmutated | webkit | 0 failed of 225
+## s1 aria-label is not claimed while the handle has aria-labelledby (2c6a65ad3) | webkit | 1 failed of 225
+     × should remove its Reorder label at an update after the handle gains aria-labelledby
+## s2 aria-label ignores aria-labelledby | webkit | 1 failed of 225
+     × should remove its Reorder label at an update after the handle gains aria-labelledby
+## s3 touch-action is removed whatever its value | webkit | 1 failed of 225
+     × should keep the touch-action that the page writes on a handle after the claim
+## s4 touch-action is written over the page's | webkit | 2 failed of 225
+     × should keep the values that the page set on a handle
+     × should keep the touch-action that the page writes on a handle after the claim
+## s5 a disabled handle keeps touch-action | webkit | 2 failed of 225
+     × should write the semantics of a disabled handle after it is disabled
+     × should write the semantics of a disabled handle after it is disabled
+## s6 a new handle doesn't release the old one | webkit | 2 failed of 225
+     × should move the description back to the button once the handle is removed
+     × should keep a consumer's aria-label on a handle once the handle leaves
+## s7 a handle doesn't end the control's claims | webkit | 3 failed of 225
+     × should remove the tab stop once the item has a handle
+     × should move the description from the button to a handle added later
+     × should keep a consumer's tabindex of the item's value on the host once it gains a handle
+## s8 release doesn't release the control | webkit | 4 failed of 225
+     × should remove the tab stop once the item leaves the list
+     × should remove the tab stop once the item moves into mx-list
+     × should keep a consumer's write made in the same task as the release
+     × should not write again an attribute the consumer removed, before or at the release
+## s9 release doesn't release the handle | webkit | 1 failed of 225
+     × should remove what it wrote and keep the consumer values in mx-list

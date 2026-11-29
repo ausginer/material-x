@@ -1,0 +1,16 @@
+# Recheck 2 of #345 at 873242d7a, slot h, 2026-11-29. From packages/core, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec just test tests/utils/AttributeClaimer.browser.test.ts
+# M2: the #disownReactions() call after #remove's removeAttribute removed from src/utils/AttributeClaimer.ts, restored with git checkout after each run. The tree was clean after.
+
+== unmutated [chromium]:  Tests 18 passed (18)
+== M2-no-disown-after-remove [chromium]:  Tests 2 failed | 16 passed (18)
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:242 > AttributeClaimer > should keep a write after its own removal as its own
+|browser (chromium)| tests/utils/AttributeClaimer.browser.test.ts:255 > AttributeClaimer > when the element writes a claimed attribute in reaction to a removal > should keep the element's value later in the same set
+== unmutated [firefox]:  Tests 18 passed (18)
+== M2-no-disown-after-remove [firefox]:  Tests 2 failed | 16 passed (18)
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:242 > AttributeClaimer > should keep a write after its own removal as its own
+|browser/firefox (firefox)| tests/utils/AttributeClaimer.browser.test.ts:255 > AttributeClaimer > when the element writes a claimed attribute in reaction to a removal > should keep the element's value later in the same set
+== unmutated [webkit]:  Tests 18 passed (18)
+== M2-no-disown-after-remove [webkit]:  Tests 2 failed | 16 passed (18)
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:242 > AttributeClaimer > should keep a write after its own removal as its own
+|browser/webkit (webkit)| tests/utils/AttributeClaimer.browser.test.ts:255 > AttributeClaimer > when the element writes a claimed attribute in reaction to a removal > should keep the element's value later in the same set
