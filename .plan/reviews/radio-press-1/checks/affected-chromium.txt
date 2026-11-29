@@ -1,0 +1,5 @@
+# The affected files, unmutated, in Chromium: MX_TEST_ENGINES=chromium aube exec just test tests/radio/radio.spec.browser.test.ts tests/radio/radio.browser.test.ts tests/core/elements/CheckableCore.spec.browser.test.ts tests/core/elements/CheckableCore.browser.test.ts
+# Slot h, detached at dcc646180, 2026-11-29, one engine at a time. Another session's Chromium suite ran in slot d during part of these runs.
+
+ Test Files  4 passed (4)
+      Tests  65 passed | 1 skipped (66)
