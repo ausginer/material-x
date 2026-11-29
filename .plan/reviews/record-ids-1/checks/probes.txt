@@ -1,0 +1,40 @@
+# Output of probes/probes.sh, run locally on 2026-11-29 with Node v26.13.1, in fixture repositories under a
+# temporary directory (never this repository's ledger). `head` is .scripts/{entry,next-id}.ts and next-id.sh
+# from 2be5cc151; r1, r2 and r3 are copies with that mutation of ../next-id.mutations.ts applied by probes/apply.ts.
+#
+#   bash probes/probes.sh <scripts-dir> <label>
+#
+# P1: a run in the main worktree, then a run in a second worktree of the same repository.
+# P2: a run held in its critical section (NEXT_ID_TEST_HOLD_MS=60000) is killed with SIGKILL; the next run is
+#     timed, under `timeout 15`.
+# P3: origin's remote.origin.uploadpack is a wrapper that exits 1 on its first call and runs git-upload-pack after.
+
+## head 2be5cc151, unmutated
+P1 main then slot: repo:RD-2, repo:RD-3
+P2 after SIGKILL of a holder: exit 0, repo:RD-2, 0.1 s
+P3 fetch fails once: exit 0, repo:RD-2; first failure seen: yes
+
+## mutation r1 (ledger-per-worktree)
+P1 main then slot: repo:RD-2, repo:RD-2
+P2 after SIGKILL of a holder: exit 0, repo:RD-2, 0.1 s
+P3 fetch fails once: exit 0, repo:RD-2; first failure seen: yes
+
+## mutation r2 (dead-run-holds)
+P1 main then slot: repo:RD-2, repo:RD-3
+P2 after SIGKILL of a holder: exit 124, (no output), 188.5 s
+P3 fetch fails once: exit 0, repo:RD-2; first failure seen: yes
+
+# P2 under r2 printed after 188 s, not 15: `timeout` killed the second run at 15 s, and its own detached flock,
+# still waiting for the lock and holding the command substitution's stderr, kept the probe waiting until the
+# reviewer killed the processes below. `ps` at that moment (scratch path shortened to $FIXTURE):
+#     PID    PPID ELAPSED COMMAND
+#  411527       1     188 flock --exclusive $FIXTURE/main/.git/record-ids.lock sh -c echo held && exec sleep 3600
+#  411530  411527     188 sleep 3600
+#  411889       1     188 flock --exclusive $FIXTURE/main/.git/record-ids.lock sh -c echo held && exec sleep 3600
+# 411527 and 411530 are the killed run's holder, which outlived it and still held the lock. 411889 is the second
+# run's, waiting.
+
+## mutation r3 (no-retry)
+P1 main then slot: repo:RD-2, repo:RD-3
+P2 after SIGKILL of a holder: exit 0, repo:RD-2, 0.1 s
+P3 fetch fails once: exit 1, (no output); first failure seen: yes

@@ -1,0 +1,16 @@
+# Reading every number in use, at origin/main b8b21286f, 2026-11-29T12:54:46Z
+refs read: 371 (refs/heads 347, refs/remotes/origin 24)
+worktrees: 9
+  /workspaces/material-x            d6f6cf60b [main]
+  /workspaces/worktrees/b           dd2726300 [tproc/component-tables-1] locked
+  /workspaces/worktrees/c           16a038f38 [repo/findings-cutover-1] locked
+  /workspaces/worktrees/d           6ab33d4d9 [material-x/select-1] locked
+  /workspaces/worktrees/e           fd3d2acc3 [material-x/checkbox-colors-1] locked
+  /workspaces/worktrees/f           808cb25e5 [material-x/divider-1] locked
+  /workspaces/worktrees/g           d53984bde [material-x/visual-paint-first-1] locked
+  /workspaces/worktrees/h           f8671a9dc [repo/core-placement-1] locked
+  /workspaces/worktrees/record-ids  b8b21286f [repo/record-ids-1]
+RD: highest on a ref RD-75, in a working tree RD-75, refs read in 229 ms
+DRD: highest on a ref DRD-72, in a working tree DRD-72, refs read in 146 ms
+DRO: highest on a ref DRO-21, in a working tree DRO-21, refs read in 164 ms
+DRI: highest on a ref DRI-22, in a working tree DRI-22, refs read in 51 ms
