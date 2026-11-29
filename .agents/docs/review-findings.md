@@ -26,7 +26,7 @@ A report carries three things, because the consolidator decides with each of the
 
 A null result is a result and is stated explicitly. _The forward pass found no surviving machinery_ is an outcome; silence is not.
 
-**A summary proposes canonical ids; the register that owns the family assigns them.** There is no collision-free allocator for a series the record numbers by hand, so parallel passes would race. Each pass numbers within itself, and the summary resolves that race by carrying a `Local → canonical` mapping. **That mapping is a proposal until the register carries the rows**, and the registered id wins a collision: a summary that mints canonical ids and writes them nowhere else creates a second allocation surface, which is how two rounds an hour apart once gave one id to six defects. So a pass that mints an id writes its entry into the owning register **in the same commit that first uses it**.
+**A number comes from its allocator, and no review allocates one.** A decision's number, and each number of a family that a scope's row in `entry.ts` names as `minted`, comes from `.scripts/next-id.sh`, which an architect runs when the entry is recorded (`repo:RD-76`). A finding's number is its issue's, which GitHub allocates. A summary proposes a decision without a number.
 
 **No pass or summary gives a finding a number.** A finding that the reviewed branch repairs keeps its local id in the review file. A finding that outlives the branch is an issue, which the architect opens as [`findings.md`](findings.md#registering) says. The summary maps it as `Local → #N`, filled in when the issue exists.
 
