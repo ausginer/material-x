@@ -693,7 +693,7 @@ Checks: `handoff.md`'s Markdown checks, and its checks for `entry.ts` with its t
 ### The order
 
 1. **The implementer** writes items 1 to 11 on this branch, pushes, and opens the pull request.
-2. **The architect** rules on item 11's list on this branch: closes in its register each entry that is done or obsolete, and keeps the others open. Before the merge, the register is still written.
+2. **The architect** rules on item 11's list on this branch: closes in its register each entry that is done or obsolete, and keeps the others open. Before the merge, the register is still written. **Done 2026-11-29:** the [ruling](stage-4-open-entries.md#the-architects-ruling) closes 26 entries and leaves 8 owed.
 3. **The coordinator** opens an issue for each owed entry from the list, as `work-queue.md` says.
 4. **A fresh reviewer** reads the head against this section: each rule is stated once and none is added, each document is true after the merge, and item 10's witnesses discriminate.
 5. **The architect** reads the numbers again (ruling 1) and accepts.
