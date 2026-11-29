@@ -1,6 +1,6 @@
 # mx-select — plan
 
-**Status: accepted on 2026-11-29 as [`repo:RD-72`](../decisions/RD-72.md), and ready for an implementer.** The owner answered Q1 to Q4 with (a) ([below](#questions-for-the-owner)). `RD-72` changes one row of `SE-D11`: typeahead and active-descendant navigation are `@ydinjs/core`'s in this unit, by `RD-75`. On 2026-11-29 the architect ruled on the implementation's departures ([Rulings](#rulings-on-the-implementation)), and `RD-72` is amended before merge. Written by an architect on 2026-11-27, on the coordinator's task for [#334](https://github.com/ausginer/material-x/issues/334), on `material-x/select-1` from `origin/main` at `e7fa0d5f8`. The labels `SE-…` are local to this plan.
+**Status: accepted on 2026-11-29 as [`repo:RD-72`](../decisions/RD-72.md), and ready for an implementer.** The owner answered Q1 to Q4 with (a) ([below](#questions-for-the-owner)). `RD-72` changes one row of `SE-D11`: typeahead and active-descendant navigation are `@ydinjs/core`'s in this unit, by `RD-75`. On 2026-11-29 the architect ruled on the implementation's departures ([Rulings](#rulings-on-the-implementation)), and `RD-72` is amended before merge. A WebKit finding read after the rulings is the owner's [Q5](#questions-for-the-owner), open. Written by an architect on 2026-11-27, on the coordinator's task for [#334](https://github.com/ausginer/material-x/issues/334), on `material-x/select-1` from `origin/main` at `e7fa0d5f8`. The labels `SE-…` are local to this plan.
 
 **The unit:** two elements, `mx-select` and its option `mx-option`, filled and outlined, with a single value. The select's menu is a popover listbox in its own shadow tree. No `mx-menu` is published ([`SE-D11`](#se-d11--what-goes-where)).
 
@@ -345,6 +345,16 @@ No limit applies before the first release (`RD-24`). The implementer reports Bro
 - **(a) The select's own sets, recommended** (`SE-D10`): M3's tokens for the select's menu, in the store today, with literals for padding, state layers and motion.
 - **(b) A standalone menu's set,** if the owner wants the select's menu to follow M3 Expressive's menus: the store adds the menus table first, by its own update, and this unit waits for it.
 
+**Q5 — Where does a menu taller than one side of its field open?** Asked on 2026-11-29, after the rulings ([ruling 9](#rulings-on-the-implementation)).
+
+- **(a) Below, shrunk, whenever below has room for three items, and above, shrunk, when it hasn't. Recommended.** The menu is sized on its base place: its `max-block-size` is the space on its side, and its minimum is three items, or the whole menu when it has fewer. The flips stay, and no fallback sets a size, except `--fit` for a viewport where neither side has room for three items. It holds in the three engines (`base shrunk` and `base shrunk flipped` in the reading). It changes `SE-D5` in every engine: a menu that fits whole above and not below opens below, shrunk and scrolling, wherever below has room for three items. WebKit's limit stays only where `--fit` applies, as a `[Docs]` limit.
+- **(b) `SE-D5`'s place as it is, with WebKit's limit documented.** Chromium and Firefox don't change. In WebKit, a menu taller than both sides of its field loses its position as ruling 9 reads, which is most long lists on a phone. A WebKit row reads the defect and fails when it is fixed, and the defect is reported to WebKit.
+- **(c) A script that chooses the side at each opening,** with the menu sized on that side's place. It keeps `SE-D5`'s order in the three engines. It is the positioning script that `SE-D5` excludes, and the side doesn't follow a scroll or a resize while the menu is open.
+
+**Why (a).** A select whose long list can't hold a scroll position in one engine of `RD-20`'s floor isn't usable there. (a) costs only the menu that fits whole above and not below, which then opens below with at least three items in view.
+
+**Rows owed with either answer,** in the three engines: a selected option far down a list taller than the viewport is in view after the opening's animations end; a position the select reveals by `ArrowDown`, and one set before `error` changes, are kept 500 ms later. Each fails in WebKit today. With (b), the WebKit rows read the defect instead.
+
 ## Proposed record entries
 
 **Minted on 2026-11-29 as [`repo:RD-72`](../decisions/RD-72.md),** with Q1 to Q4 (a), so `architecture.md`'s controlled principle isn't amended. What this section proposed: `SE-D1` to `SE-D11`, with Q1 to Q4, pointing here. At this writing `RD-68` is the highest decision on `main`, and `RD-65` and `RD-66` are taken on open branches, so the next free number is `RD-69`. The architect who mints it checks every branch on `origin` again. With Q1 (b), Q2 (b) or both, the entry also amends `architecture.md`'s statement of the controlled principle in the documentation unit.
@@ -364,7 +374,12 @@ No finding is proposed. Reading 6 is an engine's defect that reaches only the se
 7. **`setsize` and `posinset`: the row is withdrawn.** Chromium's CDP tree doesn't give them among its properties, by the report, and the browser computes them from the options, which are the listbox's children in its tree.
 8. **`tabindex`: no ruling needed.** It is `RD-72` property 6's case until `RD-73` is on `main`.
 
-**Work list for the implementer,** on this branch:
+9. **WebKit drops the scroll position of a menu that a fallback shrinks: the owner's Q5, not ruled.** Read on 2026-11-29 at `465987665`, after the report's item 6: [probe](probes/scroll-reset-cause.ts) and [reading](checks/scroll-reset-cause.txt), and on `mx-select` itself, [probe](probes/scroll-reset-interactions.browser.ts) and [reading](checks/scroll-reset-interactions.txt).
+   - **The cause.** While a `@position-try` fallback sizes the menu, WebKit 27.2 lays the menu out again in its base place: at an animation's or a transition's end, and at a style change in the select's shadow tree with no transition. The base place has no size, so the scroll container doesn't overflow there. Its position is clamped to 0 and stays 0 when the fallback applies again. With `max-block-size: 100dvh` on the base, a position of 850 comes back as 840, the base's limit. A menu sized on its base place keeps the position in the three engines, flipped or not, and so does a flip with no size. Chromium and Firefox keep it in every case with the slot as the scroll container.
+   - **On `mx-select`, in WebKit only,** the selected option is out of view after the opening. An `ArrowDown` that reveals the next option is undone about 100 ms later, with no transition or animation event. `error` undoes a position at once. So a menu taller than both sides of its field can't hold a position. A menu that fits one side whole isn't sized by a fallback, and isn't affected.
+   - **The implementer's options.** Revealing again once the select's animations end, and dropping the entry animation in WebKit, both fail on the reading: a style change with no event resets the position, and so does the select's own reveal. A script that sets the position back at each `transitionend` and `animationend` holds in the minimal probe, and fails on `mx-select` for the same reason. His second option, a menu sized without a fallback, is [Q5](#questions-for-the-owner) (a).
+
+**Work list for the implementer,** on this branch, from rulings 3 and 6, done at `465987665`:
 
 - **`select.mdx`, _Accessibility_:** one item saying that the menu's listbox has no accessible name, because a name on it would be read as part of the select's value while the menu is open.
 - **Ruling 6's probe** in `probes/`, and its reading in `checks/`, linked from the report's item 6.
@@ -376,3 +391,4 @@ The Markdown checks of `handoff.md` apply. The `.mdx` file is formatted by the p
 - **2026-11-27:** the first plan, with Q1 to Q4 open.
 - **2026-11-29, this revision:** the owner's answers, all (a), and `RD-72` minted. `SE-D11`'s typeahead row changed by `RD-72` property 9, with a core test bullet and core's entries in the size report. The merge of `main` stated in _Units and order_. `SE-D3`'s and `SE-D4`'s conditions written as the answers.
 - **2026-11-29:** the rulings on the implementation, and `RD-72`'s amendment before merge.
+- **2026-11-29:** ruling 9 and the owner's Q5, on WebKit's scroll reset, read after the rulings.
