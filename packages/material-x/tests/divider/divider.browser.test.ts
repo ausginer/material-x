@@ -108,9 +108,9 @@ describe('mx-divider', () => {
 
     // The command reports the node that it is asked for even when the tree
     // ignores it, so a row without a role reads the divider's parent. Chromium
-    // gives any element with an `id` a node, so only the separator rows set
-    // one. Chromium updates its tree after layout, so each row reads it two
-    // frames later.
+    // gives any element with an `id` a node unless its role is presentational,
+    // so a divider's `id` is a row of its own. Chromium updates its tree after
+    // layout, so each row reads it two frames later.
     it('should add no node directly in the body', async () => {
       createDivider();
 
@@ -139,6 +139,21 @@ describe('mx-divider', () => {
       list.id = 'list';
       list.innerHTML =
         '<mx-list-item>One</mx-list-item><mx-divider></mx-divider><mx-list-item>Two</mx-list-item>';
+      document.body.append(list);
+
+      const { children } = await readTree('#list');
+
+      expect(children.map(({ role }) => role)).toEqual([
+        'listitem',
+        'listitem',
+      ]);
+    });
+
+    it('should leave only list items in mx-list when it has an id', async () => {
+      const list = document.createElement('mx-list');
+      list.id = 'list';
+      list.innerHTML =
+        '<mx-list-item>One</mx-list-item><mx-divider id="divider"></mx-divider><mx-list-item>Two</mx-list-item>';
       document.body.append(list);
 
       const { children } = await readTree('#list');

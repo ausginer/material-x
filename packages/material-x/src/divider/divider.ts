@@ -54,7 +54,7 @@ const DividerConstructor: Composed<
  * @summary Dividers are thin lines that group content in lists or other
  * containers.
  *
- * The divider is decorative: it has no role, adds no tab stop and isn't in the
+ * The divider is decorative: it is presentational, adds no tab stop and isn't in the
  * accessibility tree. Don't give a decorative divider an `aria-label`, which
  * makes it a node. Set `role="separator"` on a
  * divider that assistive technology should announce. Don't set it on a divider
@@ -86,6 +86,7 @@ export default class Divider extends DividerConstructor {
     useCore(this, [], {}, [defaultStyles]);
 
     const innards = internals(this);
+    innards.role = 'none';
 
     useAttributes(this, {
       inset: (oldValue, newValue) => switchState(innards, oldValue, newValue),
