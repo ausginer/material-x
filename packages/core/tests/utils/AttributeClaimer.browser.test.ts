@@ -23,6 +23,29 @@ class ReactingElement extends HTMLElement {
 
 customElements.define('attribute-claimer-reacting', ReactingElement);
 
+/**
+ * An element that becomes a note, in its own reaction, when its `aria-disabled`
+ * is removed.
+ */
+class RemovalReactingElement extends HTMLElement {
+  static readonly observedAttributes = ['aria-disabled'];
+
+  attributeChangedCallback(
+    _name: string,
+    old: string | null,
+    value: string | null,
+  ): void {
+    if (old !== null && value === null) {
+      this.setAttribute('role', 'note');
+    }
+  }
+}
+
+customElements.define(
+  'attribute-claimer-removal-reacting',
+  RemovalReactingElement,
+);
+
 function setup(
   tag = 'div',
 ): readonly [element: HTMLElement, claimer: AttributeClaimer] {
@@ -214,5 +237,29 @@ describe('AttributeClaimer', () => {
     claimer.set({ role: null });
 
     expect(element.hasAttribute('role')).toBe(false);
+  });
+
+  it('should keep a write after its own removal as its own', async () => {
+    const [element, claimer] = setup();
+    claimer.set({ 'aria-disabled': 'true' });
+    await observed();
+    claimer.set({ 'aria-disabled': null, role: 'button' });
+    await observed();
+
+    claimer.set({ role: 'link' });
+
+    expect(element.getAttribute('role')).toBe('link');
+  });
+
+  describe('when the element writes a claimed attribute in reaction to a removal', () => {
+    it("should keep the element's value later in the same set", async () => {
+      const [element, claimer] = setup('attribute-claimer-removal-reacting');
+      claimer.set({ 'aria-disabled': 'true', role: 'button' });
+      await observed();
+
+      claimer.set({ 'aria-disabled': null, role: 'link' });
+
+      expect(element.getAttribute('role')).toBe('note');
+    });
   });
 });
