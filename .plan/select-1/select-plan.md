@@ -1,6 +1,6 @@
 # mx-select — plan
 
-**Status: proposed, with four questions for the owner ([below](#questions-for-the-owner)).** Written by an architect on 2026-11-27, on the coordinator's task for [#334](https://github.com/ausginer/material-x/issues/334), on `material-x/select-1` from `origin/main` at `e7fa0d5f8`. Nothing is minted yet: [the last section](#proposed-record-entries) proposes one decision entry, to be minted on the owner's answers. The labels `SE-…` are local to this plan.
+**Status: accepted on 2026-11-29 as [`repo:RD-72`](../decisions/RD-72.md), and ready for an implementer.** The owner answered Q1 to Q4 with (a) ([below](#questions-for-the-owner)). `RD-72` changes one row of `SE-D11`: typeahead and active-descendant navigation are `@ydinjs/core`'s in this unit, by `RD-75`. Written by an architect on 2026-11-27, on the coordinator's task for [#334](https://github.com/ausginer/material-x/issues/334), on `material-x/select-1` from `origin/main` at `e7fa0d5f8`. The labels `SE-…` are local to this plan.
 
 **The unit:** two elements, `mx-select` and its option `mx-option`, filled and outlined, with a single value. The select's menu is a popover listbox in its own shadow tree. No `mx-menu` is published ([`SE-D11`](#se-d11--what-goes-where)).
 
@@ -11,12 +11,12 @@
 - **The popup is the platform's** (`SE-D5`): `popover="auto"` for the top layer, light dismiss and `Escape`, and CSS anchor positioning for the place, flips and scroll tracking, with no positioning script. Each feature is Baseline, and each behavior was read in the three engines ([`popup.txt`](checks/popup.txt), [`placement.txt`](checks/placement.txt)).
 - **The field is the text field's,** its styles shared and its class not (`SE-D9`). `TextFieldCore` is built around a native `<input>`, and the select's control is its host.
 - **The select's token sets cover its menu** (`SE-D10`, Q4). No `md.comp.menu` set is needed first.
-- **Nothing goes into `@ydinjs/core` in this unit** (`SE-D11`). A typeahead matcher and an active-descendant navigator are core's when a second consumer exists.
+- **Typeahead and active-descendant navigation go into `@ydinjs/core` in this unit,** with `useValidatable`'s form for a control that is its host (`SE-D11`, as `RD-72` amends it).
 - **One implementation unit, then one documentation unit** ([Units](#units-and-order)).
 
 ## Inputs
 
-`repo:RD-20`, `RD-24`, `RD-47`, `RD-52`, `RD-55`, `RF-50`, `RF-94`, `RF-119`, `RF-120`; `CONTRIBUTING.md` (Part I _Language and platform_, _Parent and child components_, _Shadow tree structure_; Part II §1, §2, §4, §15); `architecture.md` §Components; `accessibility.md`; `test-architecture.md` §Engines in development and in review; core's `element.ts`, `useARIA.ts`, `useRovingTabindex.ts` and the traits `Valuable`, `Disableable`, `Validatable`, `Nameable`; material-x's `TextFieldCore.ts`, its template and styles, `ListItemCore.ts`, `ListInteractiveItemCore.ts`, `CheckableCore.ts`, `split-button.ts`; the token sets `md.comp.filled-select`, `md.comp.outlined-select`, `md.comp.filled-autocomplete`, `md.comp.outlined-autocomplete`, `md.comp.filled-text-field`, `md.comp.outlined-text-field`, read through the store's reader; the slider plan's probe harness for the accessibility trees. The WAI-ARIA Authoring Practices' _select-only combobox_ is the keyboard model.
+`repo:RD-20`, `RD-24`, `RD-47`, `RD-52`, `RD-55`, `RD-71`, `RD-73`, `RD-75` (the last three added at acceptance), `RF-50`, `RF-94`, `RF-119`, `RF-120`; `CONTRIBUTING.md` (Part I _Language and platform_, _Parent and child components_, _Shadow tree structure_; Part II §1, §2, §4, §15); `architecture.md` §Components; `accessibility.md`; `test-architecture.md` §Engines in development and in review; core's `element.ts`, `useARIA.ts`, `useRovingTabindex.ts` and the traits `Valuable`, `Disableable`, `Validatable`, `Nameable`; material-x's `TextFieldCore.ts`, its template and styles, `ListItemCore.ts`, `ListInteractiveItemCore.ts`, `CheckableCore.ts`, `split-button.ts`; the token sets `md.comp.filled-select`, `md.comp.outlined-select`, `md.comp.filled-autocomplete`, `md.comp.outlined-autocomplete`, `md.comp.filled-text-field`, `md.comp.outlined-text-field`, read through the store's reader; the slider plan's probe harness for the accessibility trees. The WAI-ARIA Authoring Practices' _select-only combobox_ is the keyboard model.
 
 **Platform status, read 2026-11-27.** CSS anchor positioning became Baseline with Firefox 147 on 2026-01-13 ([web.dev, January 2026](https://web.dev/blog/web-platform-01-2026); [Firefox 147 notes](https://developer.mozilla.org/en-US/Firefox/Releases/147)). The popover API and `@starting-style` are Baseline 2024, and ARIA element reflection Baseline 2025 ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaActiveDescendantElement)). Customizable `<select>` (`appearance: base-select`) is in Chrome 135 and Safari 27 and isn't Baseline ([WWDC 2026 session 315](https://developer.apple.com/videos/play/wwdc2026/315/)). The readings below check each property the plan relies on, not only these tables.
 
@@ -110,7 +110,7 @@ This is `architecture.md`'s exception _the host is the box_: no native element i
 
 ## SE-D3 — The value and the selection
 
-**Decision, if Q1 is answered (a): the select is controlled,** as `architecture.md` §Components states for every component but the text fields and the slider.
+**Decision, Q1 (a): the select is controlled,** as `architecture.md` §Components states for every component but the text fields and the slider.
 
 - **`value` is the consumer's.** The selected option is the first `mx-option` whose `value` equals it. The field shows that option's label, `:state(populated)` follows, and so do `aria-selected` and `:state(selected)`. A `value` that no option has selects none, and the field is empty.
 - **Choosing an option changes no state.** It fires, at that `mx-option`, `input` and then `change`, both plain `Event`s (`RD-52`), both bubbling, `input` composed and `change` not, as a native select's, and neither cancelable. The consumer reads `event.target.value` and sets the select's `value`. Choosing the selected option fires nothing, as on a native select.
@@ -121,11 +121,11 @@ This is `architecture.md`'s exception _the host is the box_: no native element i
 
 ## SE-D4 — The menu's open state is the select's own
 
-**Decision, if Q2 is answered (a).** The menu opens and closes on the user's input and changes no consumer state: `:state(open)` and `aria-expanded` follow it, and no attribute or property sets it.
+**Decision, Q2 (a).** The menu opens and closes on the user's input and changes no consumer state: `:state(open)` and `aria-expanded` follow it, and no attribute or property sets it.
 
 **Why.** The platform closes an `auto` popover by itself, on light dismiss, `Escape`, a close request on Android, or another `auto` popover opening, and the `beforetoggle` event can't cancel a close. A controlled `open` would need a `manual` popover and every one of those behaviors written by hand, for a state nothing outside the select reads. A native `<select>`'s picker has no such property either. The split button's `open` is the consumer's because its menu is the consumer's element. Here the menu is the select's own part.
 
-**If Q2 is answered (b),** `open` is a boolean attribute that only the consumer sets, the select fires `toggle`-like plain events for each request, and `SE-D5`'s popover becomes `manual` with light dismiss, `Escape` and focus loss written in the select. That adds code and a public event, and isn't recommended.
+**Not adopted, Q2 (b):** `open` is a boolean attribute that only the consumer sets, the select fires `toggle`-like plain events for each request, and `SE-D5`'s popover becomes `manual` with light dismiss, `Escape` and focus loss written in the select. That adds code and a public event, and isn't recommended.
 
 ## SE-D5 — The popup layer
 
@@ -238,7 +238,7 @@ The owner's rule: `@ydinjs/core` holds what anyone building a design system can 
 | The popover, its anchoring and its place | the select's stylesheet | CSS and two attributes. Nothing is left to share as code |
 | The field's shared styles | `material-x/src/core/styles/field/` | material-x's tokens and anatomy (`SE-D9`) |
 | The menu's surface styles | the select's styles | one consumer. They move to `material-x/src/core/styles/` with a second one, such as `mx-menu` |
-| Typeahead, active-descendant navigation | the select | one consumer (`CONTRIBUTING.md` §2). **Each is core's when a second consumer exists**, such as a menu or an autocomplete: both are universal, and `useRovingTabindex` is the precedent |
+| Typeahead, active-descendant navigation | `@ydinjs/core` | **Changed at acceptance by `RD-72` property 9.** Both are universal, and `useRovingTabindex` is the precedent, so they pass `RD-75` property 1, and one consumer is no reason against core (`RD-75` property 3). Each is public core API: `files.json`, `docs/api.ts`, the README, JSDoc and core rows. Their shape is the implementer's. This row said: _the select; one consumer (`CONTRIBUTING.md` §2). **Each is core's when a second consumer exists**, such as a menu or an autocomplete_ |
 | `required` and `error` on the internals | core's `useValidatable` | universal to a form-associated element that is its own control. Today `useValidatable` writes through `setOwnARIA`, which takes an `HTMLElement` and sets its attribute (`useARIA.ts:41`), and registers that element as the validation anchor. So it needs a form that writes the internals' `ariaInvalid` and `ariaRequired` and takes the anchor separately. The change is core's and belongs to this unit, with a core row and a rebuild of core before material-x's typecheck |
 
 **Not published: `mx-menu`.** A menu is `role="menu"` with `menuitem`s, actions and no value, and a select's popup is a `listbox` with `option`s. One element for both would carry two sets of semantics. A menu is its own plan, with `md.comp.menu` in the store first.
@@ -248,7 +248,7 @@ The owner's rule: `@ydinjs/core` holds what anyone building a design system can 
 1. **`material-x/select-1`, this branch: the select.** The shared field styles, `useValidatable`'s form for a control that is its host (`SE-D11`), `mx-select`, `mx-option`, their tokens, tests, JSDoc, stories and component page, `files.json` (`select/select` and `select/option`, the first importing the second), `react.ts`, `package.json`'s `files`, the runtime-shape snapshot of `traits-baseline`. One pull request with this plan, `Closes #334`. It is one unit because half a select isn't usable: the keyboard, the popup and the form are each required by the others' rows.
 2. **A documentation unit after the merge,** with its own pull request: `architecture.md` (the component list, `mx-select` and `mx-option` under _the host is the box_, and Q2's answer beside the controlled principle), `accessibility.md`'s section for the select from `SE-D6` with its `[Docs]` limits, and the README's list. It can carry another component's documentation unit too.
 
-The branch starts at `e7fa0d5f8`. `main` has moved to `fe101808b`, which removes core's event helper (`RF-117`), so the implementer merges `main` first and dispatches plain `Event`s (`RD-52`).
+The branch starts at `e7fa0d5f8`, and merged `origin/main` at `b8b21286f` on 2026-11-29, with `fe101808b`, which removes core's event helper (`RF-117`). So the select dispatches plain `Event`s (`RD-52`).
 
 ### Stopping boundary
 
@@ -286,12 +286,13 @@ The rows name no engine. CI runs each in Chromium, Firefox and WebKit, and a row
 - **`select/select.spec.browser.test.ts`,** a visual contract against the select's token sets, through the bridge: the field's colors in each state (rest, hover, focus, disabled, error, filled and outlined), from `md.comp.*-select` and not the text field's sets; the outlined field unfilled; the menu's color, shape, elevation's shadow and shadow color; the item's height, label type and color; the selected item's container color; the icons' size and colors; the state layers' opacities; each literal with its provenance. **Witness:** rendering the filled text field's set fails a row whose token differs between the sets, if one does, and the outlined fill row otherwise.
 - **`select/select.visual.browser.test.ts`:** the filled and the outlined field, empty, populated and with an error; and an open menu with a selected, an active and a disabled option. The owner records the baselines (`RD-13`).
 - **The text fields' existing rows, spec rows and visual baselines pass unchanged** after the field styles move. **Witness:** removing the shared stylesheet from the text field fails its spec rows.
+- **Core, typeahead and active-descendant navigation:** rows of their own in core's browser project, for `SE-D7`'s behavior: a string, a repeated character, the 500 ms pause, `Space` inside a string, the match from after the active item with wrap, disabled items skipped, no wrap in navigation, ten items for a page. **Witness:** each mechanism removed fails its rows.
 - **Core, `validatable.browser.test.ts`:** with the internals as the target, `error` and `required` are the element's `aria-invalid` and `aria-required` in Chromium's tree, the host's attributes are unchanged, and `reportValidity()` points at the given anchor. The rows for the other elements pass unchanged.
 - **Node:** `package-entries` with the two entries, and `traits-baseline`'s snapshot.
 
 ## Size
 
-No limit applies before the first release (`RD-24`). The implementer reports Brotli for `select/select`, `select/option`, `text-field/text-field`, `text-field/multiline-text-field` and `complete`, measured by composition (`CONTRIBUTING.md` §15): with the select, and with its entries taken out of `files.json`.
+No limit applies before the first release (`RD-24`). The implementer reports Brotli for `select/select`, `select/option`, `text-field/text-field`, `text-field/multiline-text-field` and `complete`, measured by composition (`CONTRIBUTING.md` §15), and core's new entries: with the select, and with its entries taken out of `files.json`.
 
 - **Expected, unmeasured:** `select/select` about the slider's 3.9 KB to 6 KB, because it carries the field's styles, two token packages and the keyboard. `complete` grows by less than `select/select`, because the field's styles are shared with the text fields there.
 - **The text field rows stay within a few bytes.** A move that grows them by more is reported with its cause.
@@ -322,32 +323,35 @@ No limit applies before the first release (`RD-24`). The implementer reports Bro
 
 ## Questions for the owner
 
-**Q1 — Whose is the value?**
+**Answered 2026-11-29 by the owner, all four (a):** _"select: всё (a)"_ ("select: all (a)"), relayed by the coordinator. Recorded as [`repo:RD-72`](../decisions/RD-72.md).
+
+**Q1 — Whose is the value?** Answered (a).
 
 - **(a) The consumer's, recommended.** The select is controlled, as the checkbox and the radio are: choosing an option fires `input` and `change` at it, and the field changes when the consumer sets `value` (`SE-D3`). The slider and the text fields are exceptions because the user's input is continuous and a controlled rewrite would run on every move. A select's choice is one discrete event.
 - **(b) The user's,** as a native `<select>`'s: choosing sets `value`, then fires the events at the select. A bare `<mx-select>` in a form works without a script. It is a third exception in `architecture.md`.
 
-**Q2 — Whose is the menu's open state?**
+**Q2 — Whose is the menu's open state?** Answered (a).
 
 - **(a) The select's own, recommended** (`SE-D4`). It is the presentation of an input in progress, as focus is, and the platform's popover closes it by itself.
 - **(b) The consumer's,** as the split button's `open`: a `manual` popover, with light dismiss, `Escape` and focus loss written in the select, and events for each request.
 
-**Q3 — The option's tag name.**
+**Q3 — The option's tag name.** Answered (a).
 
 - **(a) `mx-option`, recommended:** a later listbox, such as an autocomplete's, uses the same element.
 - **(b) `mx-select-option`:** names its one container. A later listbox has its own element or reuses this one under a narrower name.
 
-**Q4 — Which tokens draw the menu?**
+**Q4 — Which tokens draw the menu?** Answered (a).
 
 - **(a) The select's own sets, recommended** (`SE-D10`): M3's tokens for the select's menu, in the store today, with literals for padding, state layers and motion.
 - **(b) A standalone menu's set,** if the owner wants the select's menu to follow M3 Expressive's menus: the store adds the menus table first, by its own update, and this unit waits for it.
 
 ## Proposed record entries
 
-**One decision entry, to be minted on the owner's answers:** `SE-D1` to `SE-D11`, with Q1 to Q4, pointing here. At this writing `RD-68` is the highest decision on `main`, and `RD-65` and `RD-66` are taken on open branches, so the next free number is `RD-69`. The architect who mints it checks every branch on `origin` again. With Q1 (b), Q2 (b) or both, the entry also amends `architecture.md`'s statement of the controlled principle in the documentation unit.
+**Minted on 2026-11-29 as [`repo:RD-72`](../decisions/RD-72.md),** with Q1 to Q4 (a), so `architecture.md`'s controlled principle isn't amended. What this section proposed: `SE-D1` to `SE-D11`, with Q1 to Q4, pointing here. At this writing `RD-68` is the highest decision on `main`, and `RD-65` and `RD-66` are taken on open branches, so the next free number is `RD-69`. The architect who mints it checks every branch on `origin` again. With Q1 (b), Q2 (b) or both, the entry also amends `architecture.md`'s statement of the controlled principle in the documentation unit.
 
 No finding is proposed. Reading 6 is an engine's defect that reaches only the select, which doesn't exist yet: it is the select's documented limit and its Firefox row. Reading 14 is evidence for `RF-119` and changes nothing there: the select isn't one of the elements it lists.
 
 ## Revisions
 
-- **2026-11-27, this revision:** the first plan, with Q1 to Q4 open.
+- **2026-11-27:** the first plan, with Q1 to Q4 open.
+- **2026-11-29, this revision:** the owner's answers, all (a), and `RD-72` minted. `SE-D11`'s typeahead row changed by `RD-72` property 9, with a core test bullet and core's entries in the size report. The merge of `main` stated in _Units and order_. `SE-D3`'s and `SE-D4`'s conditions written as the answers.
