@@ -352,7 +352,6 @@ describe('mx-checkbox unselected outline visual contract', () => {
         element.focus();
       },
     ],
-    ['pressed', 'md.comp.checkbox.unselected.pressed.outline.color', press],
   ] as const;
 
   it.each(INTERACTIONS)(
@@ -365,6 +364,32 @@ describe('mx-checkbox unselected outline visual contract', () => {
       expect(getBox(element).borderTopColor).toBe(await namedColor(token));
     },
   );
+
+  /*
+   * A press that prevents `mousedown`'s default keeps focus out of the input,
+   * and moving the held pointer outside ends the hover, so the host matches
+   * `:active` alone. Only the pressed state's own outline colors it there.
+   */
+  it('should draw the unselected outline color when pressed', async () => {
+    const element = createCheckbox();
+    element.addEventListener('mousedown', (event) => {
+      event.preventDefault();
+    });
+    await press(element);
+    const { right, bottom } = element.getBoundingClientRect();
+    await commands.pointerMove(right + 200, bottom + 200, 5);
+    await nextFrame();
+    await settleBox(element);
+
+    expect(
+      [':active', ':hover', ':focus-within'].filter((state) =>
+        element.matches(state),
+      ),
+    ).toEqual([':active']);
+    expect(getBox(element).borderTopColor).toBe(
+      await namedColor('md.comp.checkbox.unselected.pressed.outline.color'),
+    );
+  });
 });
 
 describe('mx-checkbox disabled visual contract', () => {

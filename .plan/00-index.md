@@ -5450,6 +5450,15 @@ Tier A, **open**, **ready**, pre-existing. #338 implements the implementer's thr
 - **Not ruled:** the recheck's touch case, read in Chromium only, where a held touch matches none of the three states and draws the resting outline. It isn't a finding of the recheck, and this note doesn't rule on touch.
 - **Size:** still _medium_.
 
+**Dated 2026-11-29 by the implementer: the pressed outline row presses a host that matches `:active` alone,** on `material-x/checkbox-colors-1`, from `fd3d2acc3`, in Chromium, Firefox and WebKit, requested by the coordinator. It implements the architect's ruling above.
+
+- **The row,** in `tests/checkbox/checkbox.spec.browser.test.ts`: _"should draw the unselected outline color when pressed"_ gives an unselected checkbox a `mousedown` listener that prevents the default, presses its center with a real pointer, and moves the held pointer 200 px past its corner. It asserts that the host matches `:active` and neither `:hover` nor `:focus-within`, and then compares the outline with `md.comp.checkbox.unselected.pressed.outline.color` through the bridge. It replaces the pressed case of the outline rows, which keep the hovered and focused cases. Nothing else changes.
+- **Rows:** the spec file's 31 rows pass in each engine, 93 in all.
+- **Witness** ([reading](checkbox-colors-1/checks/active-witness.txt), [probe](checkbox-colors-1/probes/mutate.sh), run in the three engines), each on `on-surface-variant` for `on-surface`:
+  - without `unselected.pressed`'s outline append alone, the pressed row fails, and no other row;
+  - with `29f5597d6`'s styles, the pressed row fails, with the same eight rows as before;
+  - the hovered and focused rows, the disabled rows, the hover-layer rows and the earlier notes' mutations still fail as they did, and with `aca446b94`'s styles the same twelve rows fail.
+
 #### RF-158 — `mx-radio`'s press wave doesn't draw its pressed tokens: the keyboard's takes the resting or focus colour, and a pointer's the hover opacity
 
 Tier A, **open**, pre-existing. **Ready** once #338 merges, so that the radio takes the checkbox's mechanism.
