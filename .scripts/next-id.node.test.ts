@@ -47,12 +47,13 @@ const run = async (
   cwd: string,
   args: readonly string[],
   env: Readonly<Record<string, string>> = {},
+  timeout = 0,
 ): Promise<Result> =>
   await new Promise<Result>((done) => {
     execFile(
       join(cwd, '.scripts/next-id.sh'),
       [...args],
-      { cwd, env: { ...process.env, ...env } },
+      { cwd, env: { ...process.env, ...env }, timeout },
       (error, stdout, stderr) => {
         done({
           code: (error as Readonly<{ code?: number }> | null)?.code ?? 0,
@@ -85,10 +86,13 @@ const commit = async (
   await git(root, ['commit', '-q', '-m', message]);
 };
 
-const ledger = async (main: string): Promise<string> => {
-  const common = (
+const commonDir = async (main: string): Promise<string> =>
+  (
     await git(main, ['rev-parse', '--path-format=absolute', '--git-common-dir'])
   ).trim();
+
+const ledger = async (main: string): Promise<string> => {
+  const common = await commonDir(main);
 
   try {
     return await readFile(join(common, 'record-ids'), 'utf8');
@@ -108,6 +112,14 @@ afterAll(async () => {
     ),
   );
 });
+
+/** Whether another process holds `path`'s `flock(1)` lock. */
+const locked = async (path: string): Promise<boolean> =>
+  await new Promise((done) => {
+    execFile('flock', ['--nonblock', path, 'true'], (error) => {
+      done(error !== null);
+    });
+  });
 
 /**
  * A directory holding a bare `origin` and its clone `main`, on `main`, with the
@@ -302,6 +314,38 @@ describe('next-id.sh', () => {
     ).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 
+  it('should give a run in another worktree the number after one that a run in the main worktree reserved', async () => {
+    const { base, main } = await createFixture();
+    const slot = join(base, 'slot');
+    await git(main, ['worktree', 'add', '-q', '-b', 'slot', slot]);
+
+    const first = await run(main, ['repo:RD']);
+    const second = await run(slot, ['repo:RD']);
+
+    expect([first.out, second.out]).toEqual(['repo:RD-2\n', 'repo:RD-3\n']);
+  });
+
+  it('should not keep the next run waiting after a run dies while it holds the lock', async () => {
+    const { main } = await createFixture();
+    const lockPath = join(await commonDir(main), 'record-ids.lock');
+    const held = execFile(join(main, '.scripts/next-id.sh'), ['repo:RD'], {
+      cwd: main,
+      env: { ...process.env, NEXT_ID_TEST_HOLD_MS: '60000' },
+    });
+    const exited = new Promise((done) => held.once('exit', done));
+
+    while (!(await locked(lockPath))) {
+      await new Promise((done) => setTimeout(done, 20));
+    }
+
+    held.kill('SIGKILL');
+    await exited;
+
+    const { out } = await run(main, ['repo:RD'], {}, 3000);
+
+    expect(out).toBe('repo:RD-2\n');
+  });
+
   it('should skip and name a worktree whose path is missing', async () => {
     const { base, main } = await createFixture();
     const gone = join(base, 'gone');
@@ -327,6 +371,22 @@ describe('next-id.sh', () => {
       'git fetch origin failed twice, so nothing is reserved',
     );
     expect(await ledger(main)).toBe('');
+  });
+
+  it('should reserve a number when the fetch fails once and then succeeds', async () => {
+    const { base, main } = await createFixture();
+    const uploadPack = join(base, 'upload-pack');
+    const failed = join(base, 'failed-once');
+    await writeFile(
+      uploadPack,
+      `#!/bin/sh\nif [ ! -e '${failed}' ]; then touch '${failed}'; exit 1; fi\nexec git-upload-pack "$@"\n`,
+      { mode: 0o755 },
+    );
+    await git(main, ['config', 'remote.origin.uploadpack', uploadPack]);
+
+    const { code, out } = await run(main, ['repo:RD']);
+
+    expect({ code, out }).toEqual({ code: 0, out: 'repo:RD-2\n' });
   });
 
   describe('refusals', () => {
