@@ -47,13 +47,15 @@ import { join, relative, resolve } from 'node:path';
  * Where one scope's record lives, relative to the repository, and the
  * current-state documents or directories of Markdown inside it. A retired scope
  * names the commit it is read at. A scope with decision files names the
- * families whose entries belong in `DECISIONS`.
+ * families whose entries belong in `DECISIONS`. `minted` names the families
+ * whose numbers `next-id.sh` hands out; a family absent from it is frozen.
  */
-type Scope = Readonly<{
+export type Scope = Readonly<{
   root: string;
   currentState: readonly string[];
   commit?: string;
   decisionFamilies?: readonly string[];
+  minted?: readonly string[];
 }>;
 
 /** The directory of a scope's decisions, one file each, relative to its root. */
@@ -63,13 +65,14 @@ const DECISIONS = '.plan/decisions';
  * The scopes this build resolves. A new package is a row here. The first row is
  * the example the unqualified-address hint offers.
  */
-const SCOPES: ReadonlyMap<string, Scope> = new Map([
+export const SCOPES: ReadonlyMap<string, Scope> = new Map([
   [
     'drag',
     {
       root: 'packages/drag',
       currentState: ['.plan/00-index.md', '.plan/contract.md', DECISIONS],
       decisionFamilies: ['DRD', 'DRO'],
+      minted: ['DRD', 'DRO', 'DRI'],
     },
   ],
   [
@@ -78,6 +81,7 @@ const SCOPES: ReadonlyMap<string, Scope> = new Map([
       root: '.',
       currentState: ['.plan/00-index.md', DECISIONS],
       decisionFamilies: ['RD'],
+      minted: ['RD'],
     },
   ],
   [
@@ -125,20 +129,20 @@ const fail = (message: string): never => {
   process.exit(1);
 };
 
-type Document = Readonly<{ path: string; source: string }>;
+export type Document = Readonly<{ path: string; source: string }>;
 
 /**
- * The scope's current-state documents from the working tree, in path order. A
- * path that doesn't exist holds no documents, as `ls-tree` lists nothing for it
- * at a commit.
+ * The scope's current-state documents from the working tree at `repository`, in
+ * path order. A path that doesn't exist holds no documents, as `ls-tree` lists
+ * nothing for it at a commit.
  */
-async function workingTree({
-  root,
-  currentState,
-}: Scope): Promise<readonly Document[]> {
+export async function workingTree(
+  { root, currentState }: Scope,
+  repository: string = REPOSITORY,
+): Promise<readonly Document[]> {
   const paths = await Promise.all(
     currentState.map(async (entry) => {
-      const path = join(REPOSITORY, root, entry);
+      const path = join(repository, root, entry);
       let directory: boolean;
 
       try {
@@ -164,7 +168,7 @@ async function workingTree({
 
   return await Promise.all(
     paths.flat().map(async (path) => ({
-      path: relative(join(REPOSITORY, root), path),
+      path: relative(join(repository, root), path),
       source: await readFile(path, 'utf8'),
     })),
   );
@@ -206,10 +210,10 @@ async function holds(commit: string): Promise<boolean> {
   }
 }
 
-type Heading = Readonly<{ local: string; title?: string; at: number }>;
+export type Heading = Readonly<{ local: string; title?: string; at: number }>;
 
 /** Every entry heading in `lines`, with its 0-based line index. */
-function headings(lines: readonly string[]): Heading[] {
+export function headings(lines: readonly string[]): Heading[] {
   return lines.flatMap((line, at) => {
     const match = ENTRY.exec(line);
 
@@ -314,69 +318,76 @@ async function checkHeadings(commit: string | undefined): Promise<void> {
   );
 }
 
-const [address, ...rest] = process.argv.slice(2);
-const example = [...SCOPES.keys()][0]!;
+/** Prints the entry that the command line names, or checks every register. */
+async function main(): Promise<void> {
+  const [address, ...rest] = process.argv.slice(2);
+  const example = [...SCOPES.keys()][0]!;
 
-if (address === '--duplicates' && rest.length <= 1) {
-  await checkHeadings(rest[0]);
-  process.exit(0);
-}
+  if (address === '--duplicates' && rest.length <= 1) {
+    await checkHeadings(rest[0]);
+    process.exit(0);
+  }
 
-if (address === undefined || rest.length > 0) {
-  fail(
-    `usage: .scripts/entry.sh <scope>:<local-id>    e.g. ${example}:DRD-13\n` +
-      `       .scripts/entry.sh --duplicates [<commit>]`,
+  if (address === undefined || rest.length > 0) {
+    fail(
+      `usage: .scripts/entry.sh <scope>:<local-id>    e.g. ${example}:DRD-13\n` +
+        `       .scripts/entry.sh --duplicates [<commit>]`,
+    );
+  }
+
+  const parsed = ADDRESS.exec(address!);
+
+  if (parsed === null) {
+    fail(
+      `not a qualified address: ${address!}\n` +
+        `an address is <scope>:<local-id>, so write ${example}:${address!} rather than a bare identifier`,
+    );
+  }
+
+  const [, scope, local] = parsed!;
+  const resolved = SCOPES.get(scope!);
+
+  if (resolved === undefined) {
+    fail(
+      `unknown scope: ${scope!}\n` +
+        `this build resolves ${[...SCOPES.keys()].join(', ')}`,
+    );
+  }
+
+  const { commit } = resolved!;
+
+  if (commit !== undefined && !(await holds(commit))) {
+    fail(
+      `${scope!} is retired and read at ${commit}, which this clone does not hold\n` +
+        `fetch the history that contains ${commit}`,
+    );
+  }
+
+  const documents =
+    commit === undefined
+      ? await workingTree(resolved!)
+      : await atCommit(resolved!, commit);
+  const found = documents.flatMap(({ path, source }) =>
+    matching(source, local!).map((text) => ({ path, text })),
   );
+
+  if (found.length === 0) {
+    fail(`unknown local id in ${scope!}: ${local!}`);
+  }
+
+  if (found.length > 1) {
+    fail(
+      `duplicated local id in ${scope!}: ${local!}\n${found
+        .map(({ path }) => `  ${path}`)
+        .join(
+          '\n',
+        )}\nthe record defines it more than once, which is a defect in the record rather than in this address`,
+    );
+  }
+
+  process.stdout.write(`${found[0]!.text}\n`);
 }
 
-const parsed = ADDRESS.exec(address!);
-
-if (parsed === null) {
-  fail(
-    `not a qualified address: ${address!}\n` +
-      `an address is <scope>:<local-id>, so write ${example}:${address!} rather than a bare identifier`,
-  );
+if (import.meta.main) {
+  await main();
 }
-
-const [, scope, local] = parsed!;
-const resolved = SCOPES.get(scope!);
-
-if (resolved === undefined) {
-  fail(
-    `unknown scope: ${scope!}\n` +
-      `this build resolves ${[...SCOPES.keys()].join(', ')}`,
-  );
-}
-
-const { commit } = resolved!;
-
-if (commit !== undefined && !(await holds(commit))) {
-  fail(
-    `${scope!} is retired and read at ${commit}, which this clone does not hold\n` +
-      `fetch the history that contains ${commit}`,
-  );
-}
-
-const documents =
-  commit === undefined
-    ? await workingTree(resolved!)
-    : await atCommit(resolved!, commit);
-const found = documents.flatMap(({ path, source }) =>
-  matching(source, local!).map((text) => ({ path, text })),
-);
-
-if (found.length === 0) {
-  fail(`unknown local id in ${scope!}: ${local!}`);
-}
-
-if (found.length > 1) {
-  fail(
-    `duplicated local id in ${scope!}: ${local!}\n${found
-      .map(({ path }) => `  ${path}`)
-      .join(
-        '\n',
-      )}\nthe record defines it more than once, which is a defect in the record rather than in this address`,
-  );
-}
-
-process.stdout.write(`${found[0]!.text}\n`);
