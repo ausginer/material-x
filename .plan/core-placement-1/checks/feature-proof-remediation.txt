@@ -1,0 +1,48 @@
+# The remediation of the feature proof of #345, slot h, from d18c65456, 2026-11-29. Engines run with MX_TEST_ENGINES; witnesses in chromium, firefox and webkit.
+
+## 1. AttributeClaimer, the three reaction rows, with bc7336894's src/utils/AttributeClaimer.ts (unchanged until d18c65456), from packages/core:
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test tests/utils/AttributeClaimer.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on a later set
+AssertionError: expected 'button' to be 'note' // Object.is equality
+ FAIL  |browser (chromium)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on release
+AssertionError: expected null to be 'note' // Object.is equality
+ FAIL  |browser (chromium)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value later in the same set
+AssertionError: expected 'button' to be 'note' // Object.is equality
+ FAIL  |browser/firefox (firefox)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on a later set
+AssertionError: expected 'button' to be 'note' // Object.is equality
+ FAIL  |browser/firefox (firefox)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on release
+AssertionError: expected null to be 'note' // Object.is equality
+ FAIL  |browser/firefox (firefox)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value later in the same set
+AssertionError: expected 'button' to be 'note' // Object.is equality
+ FAIL  |browser/webkit (webkit)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on a later set
+AssertionError: expected 'button' to be 'note' // Object.is equality
+ FAIL  |browser/webkit (webkit)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value on release
+AssertionError: expected null to be 'note' // Object.is equality
+ FAIL  |browser/webkit (webkit)| AttributeClaimer > when the element writes a claimed attribute in reaction to a write > should keep the element's value later in the same set
+AssertionError: expected 'button' to be 'note' // Object.is equality
+      Tests  9 failed | 39 passed (48)
+  With this commit's AttributeClaimer.ts:
+  Tests  48 passed (48)
+
+## 3. useFormActivation, the consumer-cancel row, without the defaultPrevented guard (f5), from packages/core:
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec just test tests/controllers/useFormActivation.browser.test.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| useFormActivation > should not submit the form for a click that a consumer cancelled first
+AssertionError: expected [ <test-4></test-4> ] to strictly equal []
+ FAIL  |browser/firefox (firefox)| useFormActivation > should not submit the form for a click that a consumer cancelled first
+AssertionError: expected [ <test-4></test-4> ] to strictly equal []
+ FAIL  |browser/webkit (webkit)| useFormActivation > should not submit the form for a click that a consumer cancelled first
+AssertionError: expected [ <test-4></test-4> ] to strictly equal []
+      Tests  3 failed | 9 passed (12)
+  With the guard: Tests  12 passed (12)
+
+## Rows, Chromium
+  packages/core, aube exec just test: Test Files  31 passed (31), Tests  427 passed (427)
+  packages/material-x, vitest run --project browser --project spec tests/list/sortable-list tests/button/button. :
+    browser: button.browser.test.ts (button and icon-button rows), sortable-list.browser.test.ts; spec: button.spec, button.color.spec, button.override.spec, sortable-list.spec
+    Test Files  6 passed (6), Tests  374 passed (374)
+
+## Size, Brotli bytes, aube exec just size --json in packages/material-x after building core. Before: d18c65456's two core sources; after: this commit's. No row is over its limit, and no other row changes.
+  list/sortable-list   10042   10051   +9
+  complete             26931   26975   +44
