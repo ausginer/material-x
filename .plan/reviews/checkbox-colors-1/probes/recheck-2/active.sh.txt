@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# active.sh <variant> <engine>: runs zz-proof-active in the temporary worktree of f6d6eb521, variant
+# head or no-upressed-outline (mutate.sh's edit), restores the sources and removes the probe.
+set -uo pipefail
+S=/tmp/claude-1000/-workspaces-material-x/a424b490-0ecd-437e-9d58-cb8c92e76f33/scratchpad
+W="${S:?}/wt/packages/material-x"
+variant=${1:?}; engine=${2:?}
+cd "${W:?}" || exit 1
+if [[ $variant == no-upressed-outline ]]; then
+  python3 -I "${S:?}/probes/edit.py" src/checkbox/styles/default/tokens.ts "    .append('unselected.pressed', {\n      'outline.color': \`\${SET_NAME}.unselected.pressed.outline.color\`,\n    })\n" || exit 1
+fi
+cp "${S:?}/probes/zz-proof-active.browser.test.ts" tests/checkbox/
+MX_TEST_ENGINES=$engine timeout 600 aube exec just test tests/checkbox/zz-proof-active.browser.test.ts > "${S:?}/out/run-active-$variant-$engine.log" 2>&1
+echo "active $variant $engine exit $?"
+if [[ -f zz-active-$engine.json ]]; then echo "  $(tr -d '\n' < "zz-active-$engine.json")"; mv "zz-active-$engine.json" "${S:?}/out/active-$variant-$engine.json"; else echo "  no json"; fi
+rm -f "${W:?}/tests/checkbox/zz-proof-active.browser.test.ts"
+git checkout -q -- src && git -C "${W:?}" status --short

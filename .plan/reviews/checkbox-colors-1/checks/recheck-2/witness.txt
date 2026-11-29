@@ -1,0 +1,26 @@
+# Recheck 2 of #338 at f6d6eb521, 2026-11-29, Chromium: .plan/checkbox-colors-1/probes/witness.sh <commit>, in the temporary worktree.
+
+== aca446b94
+  × should draw the selected hovered state layer color when checked
+  × should draw the selected hovered state layer color when indeterminate
+  × should color the press ripple with the unselected pressed state layer
+  × should draw the keyboard press wave as the pressed state layer when unselected
+  × should draw the pointer press wave at the pressed state layer opacity when unselected
+  × should draw the pointer press wave at the pressed state layer opacity when checked
+  × should draw the unselected outline color when hovered
+  × should draw the unselected outline color when focused
+  × should draw the unselected outline color when pressed
+  × should draw the disabled outline color when unselected
+  × should draw the disabled icon color when checked
+  × should draw the disabled icon color when indeterminate
+  Tests  12 failed | 19 passed (31)
+== 29f5597d6
+  × should draw the keyboard press wave as the pressed state layer when unselected
+  × should draw the keyboard press wave as the pressed state layer when checked
+  × should draw the keyboard press wave as the pressed state layer when indeterminate
+  × should draw the pointer press wave at the pressed state layer opacity when unselected
+  × should draw the pointer press wave at the pressed state layer opacity when checked
+  × should draw the unselected outline color when hovered
+  × should draw the unselected outline color when focused
+  × should draw the unselected outline color when pressed
+  Tests  8 failed | 23 passed (31)

@@ -1,0 +1,60 @@
+// Recheck 2 of #338 (RF-157) at f6d6eb521, a probe and not a row: the unselected outline of a host
+// that matches `:active` without `:hover` or `:focus-within`, which only `unselected.pressed`'s own
+// `:host(:active)` block colours. Written to zz-active-<engine>.json beside the package.
+import { afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/checkbox/checkbox.ts';
+import { nextFrame } from '../browser.ts';
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  await commands.pointerMove(1, 1, 1).catch(() => {});
+});
+
+async function read(element: HTMLElement): Promise<Record<string, string>> {
+  await nextFrame();
+  getComputedStyle(element, '::after').borderTopColor;
+  await Promise.all(element.getAnimations({ subtree: true }).map(async (a) => { a.finish(); await a.finished; }));
+  await nextFrame();
+  return {
+    matches: [':hover', ':focus-within', ':active'].filter((s) => element.matches(s)).join(' ') || '-',
+    outline: getComputedStyle(element, '::after').borderTopColor,
+    rest: getComputedStyle(document.querySelector('#rest')!, '::after').borderTopColor,
+  };
+}
+
+it('reads the outline of an :active-only host', async () => {
+  const rows: Record<string, Record<string, string>> = {};
+  const rest = document.createElement('mx-checkbox');
+  rest.id = 'rest';
+  document.body.append(rest);
+  for (const [name, preventFocus, touch] of [
+    ['press, moved out', false, false],
+    ['press with mousedown prevented, moved out', true, false],
+    ['press with mousedown prevented, held', true, false],
+    ['touch held', false, true],
+  ] as const) {
+    if (touch && server.browser !== 'chromium') continue;
+    const element = document.createElement('mx-checkbox');
+    if (preventFocus) element.addEventListener('mousedown', (e) => e.preventDefault());
+    document.body.append(element);
+    await nextFrame();
+    const { left, top, width, height } = element.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    if (touch) {
+      await commands.touch('touchStart', [x, y]);
+    } else {
+      await commands.pointerPress(x, y);
+      if (name.endsWith('moved out')) await commands.pointerMove(x + 300, y + 300, 5);
+    }
+    rows[name] = await read(element);
+    if (touch) await commands.touch('touchEnd');
+    else await commands.pointerRelease();
+    await commands.pointerMove(1, 1, 1);
+    element.blur();
+    element.remove();
+    await nextFrame();
+  }
+  await commands.writeFile(`zz-active-${server.browser}.json`, JSON.stringify(rows, null, 1));
+}, 60000);

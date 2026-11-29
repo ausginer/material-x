@@ -1,0 +1,30 @@
+# verify run 46266667926, pull_request, head 33b8bca1b00abcd7fa523916ad64079ba4c415fa: conclusion failure.
+# The affected files' lines, and each job's totals and FAIL lines, from gh run view --job <id> --log.
+
+## firefox (job 141358251691): success
+  Test Files  137 passed | 1 skipped (138)
+  Tests  4408 passed | 3 expected fail | 203 skipped (4614)
+  ✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (15 tests) 768ms
+  ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple.browser.test.ts (30 tests) 17935ms
+  ✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2268ms
+  ✓  spec/material-x/firefox (firefox)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 6798ms
+
+## webkit (job 141358251697): success
+  Test Files  137 passed | 1 skipped (138)
+  Tests  4409 passed | 2 expected fail | 203 skipped (4614)
+  ✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (15 tests) 774ms
+  ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests) 19678ms
+  ✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2410ms
+  ✓  spec/material-x/webkit (webkit)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 6673ms
+
+## chromium (job 141358251712): failure
+  FAIL   visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts > checkbox visual regression > should match the disabled state matrix
+  FAIL   visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts > checkbox visual regression > should match the hovered checkbox
+  FAIL   visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts > checkbox visual regression > should match the keyboard-focused checkbox
+  Test Files  1 failed | 193 passed (194)
+  Tests  3 failed | 5631 passed | 2 expected fail | 12 skipped (5648)
+  ✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (15 tests) 768ms
+  ✓  browser/material-x (chromium)  tests/core/animations/ripple.browser.test.ts (30 tests) 18300ms
+  ✓  node/material-x  tests/support/visual-contracts.node.test.ts (7 tests) 824ms
+  ✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2929ms
+  ✓  spec/material-x (chromium)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 7512ms
