@@ -143,6 +143,21 @@ Brotli bytes, from `just size-reading`, at the base `6ab33d4d9` and at the head:
 - **`complete` shrinks,** because the sortable list item already brings `AttributeClaimer` there, and the select's own write goes.
 - **No other row moves.**
 
+## After ruling 10
+
+**Written by the implementer on 2026-11-29,** on the coordinator's task, from `9616ce37e`: the plan's [work list after ruling 10](select-plan.md#rulings-on-the-implementation), for [#365](https://github.com/ausginer/material-x/issues/365) at r2.
+
+- **The rows of property 3,** each skipped in WebKit by `itSkippedInWebKit`, with `#365` in its title:
+  - _should scroll the active option into the menu's view after End (#365)_, in `mx-select active option in view`. Its body doesn't change.
+  - _should keep the position that ArrowDown reveals with the pointer away from the menu (#365)_, new, beside the other #365 rows. A shrunk menu opens with no selection, and its opening's animations settle. The pointer stays in the page's corner. It presses `ArrowDown` once for each option in the list's view, so the last press makes the first option below the view active. The row reads that option in the view, a position above 0, and the same position 500 ms later.
+- **Property 3's witness** ([reading](checks/keyboard-reveal-20.txt)): with the skip removed, each row ran 20 times in a row in WebKit, one process per run.
+  - The `End` row passed 15 times and failed 5, at runs 4, 7, 8 and 19.
+  - The `ArrowDown` row failed all 20, with the position back at 0 from a reveal of 20.
+  - Neither passes all 20, so each tells today's WebKit from the repair. **But the `ArrowDown` row never passes,** where property 4 skips the rows of property 3 _"because today's WebKit passes them on some runs and fails them on others"_. On this reading, it could be an expected failure like the rows of properties 1 and 2. The skip stays, as the work list says.
+- **The limit** on `select.mdx` is property 4's sentence, with the keyboard clause.
+- **Rows:** in WebKit, `select.browser.test.ts` and `select-motion.browser.test.ts` read 105 passed, 3 expected fails and 3 skipped: the two property 3 rows and the Firefox-only row. In Chromium, 110 passed and 1 skipped.
+- **The next `verify`** is the run on the push of this section's commit. Its result goes to the coordinator.
+
 ## Not done
 
 - **The documentation unit,** unit 2 of the plan, after the merge.

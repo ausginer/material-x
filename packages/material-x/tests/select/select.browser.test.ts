@@ -7,6 +7,8 @@ import { nextFrame, settleAnimations } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
+// WebKit keeps a reveal by the keyboard on some runs and loses it on others.
+const itSkippedInWebKit = it.skipIf(server.browser === 'webkit');
 
 const FRUITS = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'] as const;
 
@@ -780,18 +782,21 @@ describe('mx-select typeahead', () => {
 });
 
 describe('mx-select active option in view', () => {
-  it('should scroll the active option into the menu’s view after End', async () => {
-    const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
-    const select = createSelect({ options: labels });
+  itSkippedInWebKit(
+    'should scroll the active option into the menu’s view after End (#365)',
+    async () => {
+      const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
+      const select = createSelect({ options: labels });
 
-    await focusAndOpen(select);
-    await userEvent.keyboard('{End}');
+      await focusAndOpen(select);
+      await userEvent.keyboard('{End}');
 
-    const menu = menuOf(select).getBoundingClientRect();
-    const option = optionNamed(select, 'Item 29').getBoundingClientRect();
+      const menu = menuOf(select).getBoundingClientRect();
+      const option = optionNamed(select, 'Item 29').getBoundingClientRect();
 
-    expect(option.bottom).toBeLessThanOrEqual(menu.bottom);
-  });
+      expect(option.bottom).toBeLessThanOrEqual(menu.bottom);
+    },
+  );
 
   it('should not scroll the page', async () => {
     addPageRule('body { block-size: 3000px; }');
@@ -1236,6 +1241,34 @@ describe('mx-select popup', () => {
       await wait(500);
 
       expect(slot.scrollTop).toBe(500);
+    },
+  );
+
+  itSkippedInWebKit(
+    'should keep the position that ArrowDown reveals with the pointer away from the menu (#365)',
+    async () => {
+      const select = createShrunkSelect();
+
+      await open(select);
+      const slot = menuOf(select).querySelector('slot')!;
+
+      // From the first option, one press per option in view makes the first
+      // option below the view active, so the last press is the reveal.
+      const inView = Math.floor(
+        slot.clientHeight / optionNamed(select, 'Item 0').offsetHeight,
+      );
+      await userEvent.keyboard('{ArrowDown}'.repeat(inView));
+
+      const view = slot.getBoundingClientRect();
+      const active = activeOf(select)!.getBoundingClientRect();
+      const revealed = slot.scrollTop;
+      await wait(500);
+
+      expect([
+        active.top >= view.top && active.bottom <= view.bottom,
+        revealed > 0,
+        slot.scrollTop,
+      ]).toEqual([true, true, revealed]);
     },
   );
 

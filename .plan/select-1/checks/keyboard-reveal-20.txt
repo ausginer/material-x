@@ -1,0 +1,57 @@
+# #365 r2 property 3's witness: each row with its WebKit skip removed, run 20 times in a row in WebKit
+# Playwright 1.65, headless, Linux, on material-x/select-1 at 9616ce37e plus the rows
+#
+# From packages/material-x, with `const itSkippedInWebKit = it;` in tests/select/select.browser.test.ts:
+#
+#   for i in $(seq 1 20); do
+#     MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts --project browser/webkit \
+#       tests/select/select.browser.test.ts -t '<row> \(#365\)'
+#   done
+#
+# with <row> `after End` and `with the pointer away from the menu`. One process per run.
+#
+# End row: 15 passed, 5 failed (runs 4, 7, 8, 19).
+# ArrowDown row: 0 passed, 20 failed.
+
+== after End (#365)
+1 | Tests  1 passed | 108 skipped (109) | 
+2 | Tests  1 passed | 108 skipped (109) | 
+3 | Tests  1 passed | 108 skipped (109) | 
+4 | Tests  1 failed | 108 skipped (109) | AssertionError: expected 1291.071533203125 to be less than or equal to 615.2802124023438
+5 | Tests  1 passed | 108 skipped (109) | 
+6 | Tests  1 passed | 108 skipped (109) | 
+7 | Tests  1 failed | 108 skipped (109) | AssertionError: expected 1284.4888916015625 to be less than or equal to 612.3707885742188
+8 | Tests  1 failed | 108 skipped (109) | AssertionError: expected 1291.071533203125 to be less than or equal to 615.2802124023438
+9 | Tests  1 passed | 108 skipped (109) | 
+10 | Tests  1 passed | 108 skipped (109) | 
+11 | Tests  1 passed | 108 skipped (109) | 
+12 | Tests  1 passed | 108 skipped (109) | 
+13 | Tests  1 passed | 108 skipped (109) | 
+14 | Tests  1 passed | 108 skipped (109) | 
+15 | Tests  1 passed | 108 skipped (109) | 
+16 | Tests  1 passed | 108 skipped (109) | 
+17 | Tests  1 passed | 108 skipped (109) | 
+18 | Tests  1 passed | 108 skipped (109) | 
+19 | Tests  1 failed | 108 skipped (109) | AssertionError: expected 1291.071533203125 to be less than or equal to 615.2802124023438
+20 | Tests  1 passed | 108 skipped (109) | 
+== with the pointer away from the menu (#365)
+1 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+2 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+3 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+4 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+5 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+6 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+7 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+8 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+9 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+10 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+11 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+12 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+13 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+14 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+15 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+16 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+17 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+18 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+19 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
+20 | Tests  1 failed | 108 skipped (109) | AssertionError: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]
