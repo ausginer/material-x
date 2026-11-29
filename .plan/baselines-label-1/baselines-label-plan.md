@@ -1,6 +1,6 @@
 # The `record-baselines` label, added with the pull request — plan
 
-**Status: proposed, with one question for the owner ([below](#questions-for-the-owner)).** Written by an architect on 2026-11-29, on the coordinator's task, on `repo/baselines-label-1` from `origin/main` at `b8b21286f`. Nothing is minted: [the last section](#proposed-record-entry) proposes one decision, to be minted on the owner's answer. The labels `BL-…` are local to this plan. The owner's other change, a script for record identifiers, is a unit of its own, on `repo/record-ids-1`.
+**Status: decided as [`RD-77`](../decisions/RD-77.md) on 2026-11-29, on the owner's answer to Q1, (a) ([below](#questions-for-the-owner)).** Written by an architect on 2026-11-29, on the coordinator's task, on `repo/baselines-label-1` from `origin/main` at `b8b21286f`. Nothing is minted: [the last section](#proposed-record-entry) proposes one decision, to be minted on the owner's answer. The labels `BL-…` are local to this plan. The owner's other change, a script for record identifiers, is a unit of its own, on `repo/record-ids-1`.
 
 **The owner's words,** 2026-11-29, translated by the coordinator: _"I propose setting the baseline label as soon as the PR is created, or as soon as it's clear it's needed. Me setting it adds nothing. I'll still look at it and merge."_
 
@@ -63,7 +63,7 @@ A labeled run uses the workflow files of the branch's merge commit. A branch tha
 
 ## Questions for the owner
 
-**Q1 — Who adds the label to a branch that changes `.github/`?**
+**Q1 — Who adds the label to a branch that changes `.github/`?** **Answered (a)** by the owner on 2026-11-29, relayed by the coordinator: _"Да, согласен с (а)"_ ("Yes, I agree with (a)").
 
 - **(a) The owner, after reading those changes, recommended** (`BL-3`). It keeps `RD-13`'s only protection against a branch's own workflow with a write token, for the few branches that touch `.github/`. On every other branch, the agent adds the label.
 - **(b) The role that opens the pull request, always.** No branch waits for him. A branch's workflow then runs with the write token before anyone has read it, and his review of the proposal can't undo that.
@@ -76,4 +76,5 @@ No finding is proposed.
 
 ## Revisions
 
-- **2026-11-29, this revision:** the first plan, with Q1 open.
+- **2026-11-29:** the first plan, with Q1 open.
+- **2026-11-29, this revision:** Q1 answered (a), and `RD-77` minted. The status line said _"proposed, with one question for the owner"_.
