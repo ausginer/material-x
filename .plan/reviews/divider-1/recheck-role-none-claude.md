@@ -1,0 +1,21 @@
+# Recheck: `mx-divider`'s internals role `none` (`RD-70`'s fourth amendment)
+
+**Read at `434e20c7a`** on `material-x/divider-1`, pull request [#343](https://github.com/ausginer/material-x/pull/343). The reviewed commits are `7bf32b73d` (the source, the row, the docs and the readings) and `434e20c7a` (the status), against the amendment at `808cb25e5`. Reviewed by the `reviewer`, on the coordinator's request, in slot `f`, whose tree was clean before and after.
+
+**Verdict: `7bf32b73d` and `434e20c7a` implement the fourth amendment, and there is no finding.** The constructor sets the internals' role to `none`. The new row fails without it, with the witness the report gives, and it is the only row that fails. The wording follows the amendment. The status sentences follow `documentation.md` §6. The size reading reproduces byte for byte.
+
+## Evidence
+
+- **Source.** `divider.ts:89`, `innards.role = 'none';`, right after `internals(this)` in the constructor. No other source line changes. The host gets no `role` attribute, as property 3 says.
+- **Wording.** The JSDoc (`divider.ts:57`) and `divider.mdx:82` say _"it is presentational"_ where they said _"it has no role"_, which is the amendment's _The row_ bullet. The `aria-label` warning stays, and it matches the amendment's _What doesn't change_. No other current text about the divider says that it has no role: `git grep` of `src/`, `tests/divider/` and `.agents/docs/` found only the card's and the top app bar's own sentences. The test comment at `divider.browser.test.ts:111` now gives the `id` reading.
+- **The row,** _"should leave only list items in mx-list when it has an id"_, is in `describe.runIf(server.browser === 'chromium')('accessibility tree')`. It reads `#list`'s children and expects `['listitem', 'listitem']`, with the divider's `id` set. That is the amendment's row.
+- **Unmutated, Chromium:** `divider.browser` (22), `divider.spec.browser` (56), `axe.browser` (75) and `traits-baseline.browser` (1) pass, 154 rows. These are the files that use the divider, apart from its visual file.
+- **Witness, Chromium:** with the line removed, `divider.browser` and `axe.browser` give 1 failed and 96 passed. The failure is the new row: _"expected [ 'listitem', 'generic', 'listitem' ] to deeply equal [ 'listitem', 'listitem' ]"_. This matches [`role-none-witness.txt`](../../divider-1/checks/role-none-witness.txt). `axe.browser` doesn't catch the mutation, and it isn't required to. The source was restored with `git checkout`.
+- **Other engines.** The row runs only in Chromium, so its witness has no Firefox or WebKit form. The amendment says that the property holds there by ARIA's rule for `none`, not by a reading. The divider's other files are CI's to read in `firefox` and `webkit`: they are pending in `verify` run [46266903849](https://github.com/ausginer/material-x/actions/runs/46266903849) on `434e20c7a`, a full run. In that run, `static`, `docs`, `measurements` and `scope` pass. No other mutation is owed: the amendment has one mechanism, and its row is the one witness.
+- **Size.** `just size-reading` at `434e20c7a`, written to a scratch file, matches [`head-role-none.json`](../../divider-1/checks/size/head-role-none.json) in all 37 rows. Against `head-remediation.json`, only `divider/divider` (1066 → 1076) and `complete` (27235 → 27245) move, +10 bytes each, as the report says.
+- **Status sentences.** The fourth amendment's paragraph ends _"**Unimplemented.** **Implemented** by #343."_, written in `434e20c7a`, a `[noci]` commit that changes only the record, after #343 opened. The third amendment's _"**Unimplemented.**"_, which `808cb25e5` had dropped, is back, so its sentence reads _"**Unimplemented.** **Implemented** by #343."_ too. It now comes after the ruling's sentence, where before `808cb25e5` it came before it. The sentence is the same, and §6 asks only that it stays.
+- **CI before this head.** `verify` on `808cb25e5` failed in `chromium` only, on the visual row _"should match the insets, a vertical divider, a list and a card"_. That is the baseline that the label is recording: `baselines` run 46266905360 on `434e20c7a` succeeded, and proposal #344 is open.
+
+## Next
+
+**Coordinator:** read `firefox` and `webkit` in run 46266903849, and the visual row after #344 merges into the branch. Nothing is left for the implementer or the architect.
