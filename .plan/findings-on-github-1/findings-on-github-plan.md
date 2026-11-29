@@ -1,6 +1,6 @@
 # Findings on GitHub — plan
 
-**Status: accepted by the owner on 2026-11-24, as `repo:RD-56`, with [his answers](#owners-answers). He approved the start of stages 1 and 2 the same day,** relayed by the coordinator, with three clarifications that the plan has: the GraphQL check, a separate `findings.md`, and the longer trial. **He approved stage 3, the trial, on 2026-11-25,** relayed by the coordinator: _"да на этап 3"_ ("yes to stage 3"). The status said until then: _"Stage 3 isn't approved. It waits for stages 1 and 2 on `main` and for his word."_ The labels exist, and the trial's finding is #265 (it said _"no finding is named yet"_). **The trial ended on 2026-11-26,** when #265 closed with #275. Its [corrections](#stage-3-the-trials-corrections) are `RD-63`, accepted by the owner, and in force at the cut-over (it said _"are proposed, and not in force"_). **Next is `RD-64`'s unit, a file per decision, and then stage 4,** in the owner's order. Neither is approved to start. Stage 1 is on `main` as `8663d722b` (#244), with the rulings on [the review](#stage-1-the-reviews-rulings) and on [its recheck](#stage-1-the-rechecks-rulings). Stage 2 is on `main` as `855990331` (#250), by [its closure](#stage-2-closed). The architect proposed the plan on 2026-11-24 on `repo/findings-on-github-1` from `ee7d838cc`, and the proposal is this file at `87c55405f`. `RD-56` states what holds [before and after the cut-over](../decisions/RD-56.md).
+**Status: accepted by the owner on 2026-11-24, as `repo:RD-56`, with [his answers](#owners-answers). He approved the start of stages 1 and 2 the same day,** relayed by the coordinator, with three clarifications that the plan has: the GraphQL check, a separate `findings.md`, and the longer trial. **He approved stage 3, the trial, on 2026-11-25,** relayed by the coordinator: _"да на этап 3"_ ("yes to stage 3"). The status said until then: _"Stage 3 isn't approved. It waits for stages 1 and 2 on `main` and for his word."_ The labels exist, and the trial's finding is #265 (it said _"no finding is named yet"_). **The trial ended on 2026-11-26,** when #265 closed with #275. Its [corrections](#stage-3-the-trials-corrections) are `RD-63`, accepted by the owner, and in force at the cut-over (it said _"are proposed, and not in force"_). **`RD-64`'s unit, a file per decision, is on `main` (#302), and the owner approved [stage 4](#stage-4-the-cut-over), the cut-over, on 2026-11-29.** The status said until then: _"Next is `RD-64`'s unit, a file per decision, and then stage 4, in the owner's order. Neither is approved to start."_ Stage 1 is on `main` as `8663d722b` (#244), with the rulings on [the review](#stage-1-the-reviews-rulings) and on [its recheck](#stage-1-the-rechecks-rulings). Stage 2 is on `main` as `855990331` (#250), by [its closure](#stage-2-closed). The architect proposed the plan on 2026-11-24 on `repo/findings-on-github-1` from `ee7d838cc`, and the proposal is this file at `87c55405f`. `RD-56` states what holds [before and after the cut-over](../decisions/RD-56.md).
 
 ## The direction
 
@@ -610,6 +610,94 @@ In the owner's order, each waiting for his word:
 
 1. **`RD-64`'s unit, a file per decision.** Its own branch and pull request. The architect writes its plan there, from `RD-64`'s properties, and reads first what `RD-64` hasn't: the docs site and Storybook as readers of the indexes. An implementer makes the move by a script, and a reviewer reads it against property 2's witness. It merges when no open branch changes a decision entry, as `RD-64` property 7 says.
 2. **Stage 4,** after that unit is on `main`. It applies `RD-63`'s patch to `main`'s text, with decisions linked under `.plan/decisions/`. The patch's words name no index. One line of its context in `agent-workflow.md` links the repository index, so if the move changes that line, stage 4 applies the patch's words by hand.
+
+## Stage 4: the cut-over
+
+**Approved by the owner on 2026-11-29,** relayed by the coordinator: _"Да на этап 4"_ ("Yes to stage 4"). Its other gate holds: `RD-64`'s unit is on `main` (#302). Written by the architect on `repo/findings-cutover-1` from `origin/main` at `b8b21286f`. The branch carries the architect's part, below, and the implementer's starts on the owner's checkpoint. **The cut-over is this branch's merge,** and until then the second row of `RD-56`'s table is in force.
+
+### What the architect wrote
+
+- **The frozen paragraphs,** the first paragraph of `## Findings` in [`.plan/00-index.md`](../00-index.md) and in [`packages/drag/.plan/00-index.md`](../../packages/drag/.plan/00-index.md). Each opens with _Frozen by `repo:RD-56`_, in bold, and names its register's last numbers as code spans: `RF-160` and `RQ-3`, and `DRF-58`. The check of item 10 reads the numbers there, and no code or current-state document copies them.
+- **The supersessions** that `RD-56` names, as dated notes: `RD-1`, `RD-22` and `drag:DRD-23`'s first bullet.
+- **`RD-56`'s status and its note of 2026-11-29,** with the rulings below, and `RD-63`'s note of the same day.
+
+### Readings
+
+Read on 2026-11-29 from `origin` after `git fetch`, `origin/main` at `b8b21286f`, 22 branches.
+
+| What | Read |
+| --- | --- |
+| The last numbers | `RF-160` on `material-x/visual-input-settle-1`, which has no pull request. `RF-159` on `material-x/visual-paint-first-1` (#346), `RF-158` on `material-x/checkbox-colors-1` (#338). `RF-157`, `RQ-3` and `DRF-58` on `main`. No branch has a higher one |
+| Registers with findings | `.plan/00-index.md` (`RF-`, `RQ-`) and `packages/drag/.plan/00-index.md` (`DRF-`). No other package has an index |
+| The open branches that the coordinator named | #338 and #346 change `.plan/00-index.md`. #340, #343 and #345 change only files in `.plan/decisions/`. None changes a document that stage 4 edits: #343 changes `.agents/docs/architecture.md`, which stage 4 doesn't |
+| The entries on those branches | Each has an open issue whose title opens with its address: `RF-157` #331, `RF-158` #339, `RF-159` #336, `RF-160` #347 |
+| `RD-63`'s patch | `git apply --check` passes for `findings.md` and fails for `agent-workflow.md`, whose line 123 `RD-64` rewrote |
+
+### The rulings
+
+`RD-56`'s note of 2026-11-29 records them. None changes a property.
+
+1. **The numbers move only up, and only before the merge.** An `RF-`, `DRF-` or `RQ-` that the main slot's architect mints before the merge raises its register's frozen paragraph on this branch in the same session. Before the owner merges, the architect reads the numbers again on every branch on `origin`, with the same reading. A number above the paragraph that reaches `main` after the merge fails stage 4's check on its branch, and the architect moves that finding into an issue.
+2. **No open branch lands first.** An entry that a branch carries merges as it is, before or after the cut-over. A ruling on it before its branch merges is written in the register on that branch. One after goes into its issue.
+3. **An open frozen entry,** from the cut-over:
+   - its issue is the open issue whose title opens with its address, and the title keeps the address;
+   - at revision 0 the entry's text on `main` is the contract. A prompt names the address and the issue, the role reads the entry with `.scripts/entry.sh`, and stops when the issue has a `tier:` label;
+   - the first change of its contract writes the whole contract into the issue's body as Revision 1, in `findings.md`'s form, with the `tier:` label and the lock. Amendment 1 quotes the queue body that it replaces. From then the issue is a finding as `findings.md` says;
+   - a closure isn't a change of the contract. The architect's acceptance is a comment on the issue, as `findings.md`'s _Closing_ says, the pull request says `Closes #N`, and the register isn't edited;
+   - a closed entry that comes back is a new finding, whose body names the entry.
+4. **A new question is in the decision that answers it** (`RD-63` property 1). A question that no decision answers yet is asked in a proposed decision, and one about a finding alone is in its body. No `RQ-` is minted.
+5. **`RD-63`'s words, applied to `main`'s text,** with three changes:
+   - `agent-workflow.md`: the patch's added sentence goes after the sentence that opens _"Use SHAs and ranges to pin prompts"_, unchanged, by hand;
+   - `findings.md`, _A finding with a decision_: _"in a register or a plan"_ says where a decision is after `RD-64`: its file in the scope's `.plan/decisions/`, an invariant in its scope's contract, or a plan;
+   - `findings.md`, _What isn't a finding_: _"is a decision in its register"_ says _a decision, in its scope's `.plan/decisions/`_.
+
+### Work list for the implementer
+
+The text is the implementer's, in [technical English](../../.agents/docs/technical-english.md). Each item says what the text states, and a rule that can't be written so comes back to the architect. Every document states the rule in force after the merge, because it reaches `main` only then. It says nothing about the trial's history, the dates or the alternatives, and the record keeps those.
+
+1. **`.agents/docs/findings.md`:**
+   - `RD-63`'s part of [`stage-3-documents.patch.txt`](checks/stage-3-documents.patch.txt), with ruling 5's two changes;
+   - the opening paragraph: every new finding is an issue with a `tier:` label. The sentences on the trial and on _"Every other finding is registered in its scope's register"_ go. The registers' findings are frozen, and the new section below says how such an entry is read;
+   - a section, _A frozen entry_, with ruling 3;
+   - _Registering_: any slot's architect registers a finding, because GitHub allocates the number. The search before creation also covers the open frozen entries of the scope's register;
+   - _What isn't a finding_: ruling 4.
+2. **`.agents/docs/agent-workflow.md`:**
+   - `RD-63`'s sentence, by ruling 5;
+   - _Who runs where_: the rule that only the main slot's architect mints, amends, supersedes or renumbers a record identifier names its exception: any slot's architect registers and amends a finding's issue;
+   - the paragraph that says which series the repository's record owns: `RF-` and `RQ-` are frozen, the register states the last numbers, and a new finding is an issue (`findings.md`).
+3. **`.agents/docs/review-findings.md`:**
+   - _A summary proposes canonical ids_: a finding that the reviewed branch repairs keeps its local id in the review file. One that outlives the branch is an issue, which the architect opens. The summary's mapping is `Local → #N`, filled when the issue exists, and no pass or summary mints a finding's number;
+   - _One series, one allocating register_: the repository's record allocates `RD-` and `RI-`, and its `RF-` and `RQ-` are frozen. The same holds for each scope's finding series. It names no number.
+4. **`.agents/docs/documentation.md`:**
+   - §5.2: the one bare pointer may be a finding's `(#N)`;
+   - §6: a finding is an issue. Its body is current-state text, and its amendments are append-only, so the issue keeps what the body used to say. The record keeps decisions, plans, readings and evidence;
+   - §8: the `.plan/` row says that the registers' findings are frozen. The GitHub Issues row stays true and doesn't change;
+   - §9: a row for each changed section, with `repo:RD-56` and `repo:RD-63`.
+5. **`.agents/docs/coordinator.md`:** the line that gives `.plan/00-index.md` the repository-level records says that it holds the repository's frozen findings, and that a new repository-level finding is an issue with the `repo` label. A prompt about a finding pins `#N rM`, with `decisions at <sha>` when its body names a decision. A prompt about an open frozen entry names its address and its issue.
+6. **`.agents/docs/work-queue.md`:**
+   - the opening's _"The `.plan/` records stay the only record: decisions, findings, reasons and evidence"_ leaves out findings, whose issue `findings.md` governs;
+   - the `unregistered` bullet: the architect registers the observation as `findings.md` says, and the title gets no address. The title rule's address stays for a decision, a task and a frozen entry.
+7. **`.agents/docs/handoff.md`:** a finding that outlives the unit is proposed in the closing message, and the architect opens its issue. No role other than the architect writes a finding's number.
+8. **`CONTRIBUTING.md`, _Reading one entry of a record_:** a finding is `#N`, read with `node .scripts/finding.ts`, as `findings.md` says. The `awk` idiom reads a frozen entry. A row in its change record.
+9. **`.claude/agents/consolidator.md`:** the canonical `F-`/`Q-`/`I-` ids and the per-prefix high-water marks: a summary proposes `I-` ids and decisions for the register, and proposes a finding that outlives the branch for an issue, mapped as item 3 says. No other role definition names a finding series, by a search at `b8b21286f`.
+10. **`.scripts/entry.ts` and `.scripts/entry.node.test.ts`:**
+    - an `RF-`, `DRF-` or `RQ-` entry is printed with its register's frozen paragraph after it, read from the register, with no copy in code;
+    - a check fails when a register claims an `RF-`, `DRF-` or `RQ-` above the last number that its frozen paragraph names, or when a register that claims such an entry has no frozen paragraph. It reads the numbers from the paragraph, and `verify` runs it beside `--duplicates`. `--duplicates` stays;
+    - witnesses: a register at the frozen number passes; one entry above it fails and names it; a register with such an entry and no paragraph fails; the printed entry ends with its register's paragraph. A mutation that lets the check read a constant in place of the paragraph fails a witness.
+11. **The open entries without an issue** (#60): a list in `.plan/findings-on-github-1/stage-4-open-entries.md` of each open `RF-`, `DRF-` and `RQ-` entry on `main` that has no open issue whose title opens with its address. Each row: the address, the commit read, and one of _owed_; _done_, with the commit or the pull request that did it; or _obsolete_, with why. An owed one has a title and a description in `work-queue.md`'s form. The implementer closes no entry and opens no issue.
+12. **The statuses,** after the pull request opens: _"**Implemented** by #N"_ after `RD-56`'s status sentence and after `RD-63`'s, as `documentation.md` §6 says.
+13. **Nothing else:** no workflow other than item 10's step, and no citation in code or tests. `AGENTS.md`'s sentence on `#N rM` stays true.
+
+Checks: `handoff.md`'s Markdown checks, and its checks for `entry.ts` with its tests. The pull request names `RD-56` and `RD-63`, and says `Closes #60` once item 11's issues exist.
+
+### The order
+
+1. **The implementer** writes items 1 to 11 on this branch, pushes, and opens the pull request.
+2. **The architect** rules on item 11's list on this branch: closes in its register each entry that is done or obsolete, and keeps the others open. Before the merge, the register is still written.
+3. **The coordinator** opens an issue for each owed entry from the list, as `work-queue.md` says.
+4. **A fresh reviewer** reads the head against this section: each rule is stated once and none is added, each document is true after the merge, and item 10's witnesses discriminate.
+5. **The architect** reads the numbers again (ruling 1) and accepts.
+6. **The owner merges,** and the merge is the cut-over. Stage 5 reads the counts two weeks after it.
 
 ## Questions for the owner
 

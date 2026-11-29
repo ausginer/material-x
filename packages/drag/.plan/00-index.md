@@ -1280,6 +1280,8 @@ The [report](size-acceptance-follow-up-report.md) at `db76672a3`, on `7763a67a1`
 
 ## Findings
 
+**Frozen by `repo:RD-56`: no entry is added here, and `DRF-58` is the last number.** A new finding is an issue with a `tier:` label and the `pkg:drag` label, addressed as `#N`, as [`findings.md`](../../../.agents/docs/findings.md) says. An open entry's text here is revision 0 of its issue, the open issue whose title opens with the entry's address, and a change to the entry goes into that issue. Once the issue has a `tier:` label, its body is the contract, and this text isn't. The issue's state is the entry's status. A closed entry is the archive.
+
 Findings for scope `drag`, under `DRD-23`'s first bullet. High-water mark: **`DRF-47`**.
 
 #### DRF-1 — `compare.ts`'s bytes rule selects the kernel by function name

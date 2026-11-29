@@ -16,6 +16,8 @@ The decisions are in [`decisions/`](decisions/), one file each, named by the ide
 
 ## Findings
 
+**Frozen by `repo:RD-56`: no entry is added here, and `RF-160` and `RQ-3` are the last numbers.** A new finding is an issue with a `tier:` label, addressed as `#N`, as [`findings.md`](../.agents/docs/findings.md) says. A question that a decision answers is in that decision. An open entry's text here is revision 0 of its issue, the open issue whose title opens with the entry's address, and a change to the entry goes into that issue. Once the issue has a `tier:` label, its body is the contract, and this text isn't. The issue's state is the entry's status. A closed entry is the archive.
+
 **Allocated by the `test-execution-1` closure consolidation.** Twenty-two, spanning the full review chain: the four-pass Review Swarm consolidated at `e618e5677`, the focused supersession review at `c63269e5a`, the focused lifecycle/budget/formatter review at `30f6ff2e8`, and two derived at closure. Each row keeps its pass-local name so the artefact it came from stays citable, and its `TE-` name where the architecture record carries one.
 
 **This allocation is bounded, and the boundary is stated rather than left to be inferred.** It covers findings **produced by a review pass**. It does not cover `TE-F1`…`TE-F35`, which are the design and challenge passes' own findings, nor `TE-D12`…`TE-D21`, which are decisions — RD-1 keeps the kind letter precisely because only the architect mints one. Both sets remain `Canonical: unassigned` in that document's local register, and their registration is RQ-1.
