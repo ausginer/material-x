@@ -1,0 +1,67 @@
+# The two probes of the feature proof of #345, slot h, bc7336894, 2026-11-29, from packages/core, one engine at a time.
+# Each probe copied from probes/ into packages/core/tests/, run with `MX_TEST_ENGINES=<engine> aube exec just test <file>`, then removed.
+# A probe row that fails is the defect it asks about; a row that passes is the reading it states.
+
+# 1. claimer-reaction (fp-2) and activation-sequence rows 1-2 (fp-1), together, 5 rows. Failing rows and totals:
+######## chromium
+   × keeps the role that the element's reaction wrote on a later set 59ms
+   × keeps the role that the element's reaction wrote on release 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/claimer-reaction.browser.test.ts:28 > keeps the role that the element's reaction wrote on a later set
+AssertionError: expected [ 'note', 'button' ] to strictly equal [ 'note', 'note' ]
+- Expected
++ Received
+ FAIL  |browser (chromium)| tests/claimer-reaction.browser.test.ts:41 > keeps the role that the element's reaction wrote on release
+AssertionError: expected null to be 'note' // Object.is equality
+- Expected:
++ Received:
+      Tests  2 failed | 3 passed (5)
+######## firefox
+   × keeps the role that the element's reaction wrote on a later set 59ms
+   × keeps the role that the element's reaction wrote on release 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/claimer-reaction.browser.test.ts:28 > keeps the role that the element's reaction wrote on a later set
+AssertionError: expected [ 'note', 'button' ] to strictly equal [ 'note', 'note' ]
+- Expected
++ Received
+ FAIL  |browser/firefox (firefox)| tests/claimer-reaction.browser.test.ts:41 > keeps the role that the element's reaction wrote on release
+AssertionError: expected null to be 'note' // Object.is equality
+- Expected:
++ Received:
+      Tests  2 failed | 3 passed (5)
+######## webkit
+   × keeps the role that the element's reaction wrote on a later set 62ms
+   × keeps the role that the element's reaction wrote on release 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/claimer-reaction.browser.test.ts:28 > keeps the role that the element's reaction wrote on a later set
+AssertionError: expected [ 'note', 'button' ] to strictly equal [ 'note', 'note' ]
+- Expected
++ Received
+ FAIL  |browser/webkit (webkit)| tests/claimer-reaction.browser.test.ts:41 > keeps the role that the element's reaction wrote on release
+AssertionError: expected null to be 'note' // Object.is equality
+- Expected:
++ Received:
+      Tests  2 failed | 3 passed (5)
+
+# 2. activation-sequence with its third row (fp-3), unmutated, then with f5 (the defaultPrevented guard of useFormActivation removed, restored after):
+## unmutated | chromium
+      Tests  3 passed (3)
+## unmutated | firefox
+      Tests  3 passed (3)
+## unmutated | webkit
+      Tests  3 passed (3)
+## f5 | chromium
+   × a click that a consumer cancelled before the form listener submits nothing 52ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 1 to be +0 // Object.is equality
+      Tests  1 failed | 2 passed (3)
+## f5 | firefox
+   × a click that a consumer cancelled before the form listener submits nothing 61ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 1 to be +0 // Object.is equality
+      Tests  1 failed | 2 passed (3)
+## f5 | webkit
+   × a click that a consumer cancelled before the form listener submits nothing 60ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 1 to be +0 // Object.is equality
+      Tests  1 failed | 2 passed (3)

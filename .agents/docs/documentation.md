@@ -115,7 +115,7 @@ Length is proportional to what the caller must do — never to what it took to d
 They do not ship, so they are free of install weight and consumer confusion. They are not free of the current-state rule, because the reader is someone changing this code now.
 
 - **State a constraint that holds and the consequence of breaking it.** _Neither 12 nor 13 is reused: a stage constant is inlined into a consumer's build_ is a working comment. It stops a specific edit.
-- **One bare pointer is allowed** — `(D-74)` — as an index entry into the record. It carries no argument; it says where the argument is.
+- **One bare pointer is allowed** — `(D-74)`, or a finding's `(#228)` — as an index entry into the record or the finding's issue. It carries no argument; it says where the argument is.
 - **No dates, no phase numbers, no review-file narration, no vote counts.**
 - **Argue for what is, never about what was.** A comment may say why the current shape is the right one and what the obvious alternative gets wrong — that is a constraint on the next edit, stated where the edit happens. It may not narrate that the alternative was considered, by whom, or when. State the alternative's property, not the deliberation: _ignoring X is not an optimisation of the 2-D rule; it is a different and better answer for a list_ needs no history to do its work.
 - **Length is not the test.** A rationale is as long as the mistake it prevents is attractive. §5.3's first question decides these, and it decides them the same way whether the comment is one line or thirty.
@@ -156,6 +156,10 @@ A **substantive** amendment — one that changes what the decision requires of t
 The distinction is what lets a status be read per decision rather than per sentence. A decision amended in place is partly in force and partly not, and no instrument can tell a reader which half a given mechanism rests on.
 
 **Nothing may be deleted from a current-state document or a source comment into the record unless the record already carries it.** Where it does not, it is written there first, in the same change.
+
+### A finding is an issue
+
+A finding is a GitHub issue, as [`findings.md`](findings.md) says, and not a record entry. Its body is current-state text under §1: it states the contract in force and nothing about what it used to say. Its amendments are comments, and they are append-only, so the issue keeps what the body used to say. The record keeps the decisions, plans, readings and evidence that a finding names. The registers' findings are frozen: their entries are the archive, and an open one changes only in its issue.
 
 ### A decision's status
 
@@ -204,8 +208,8 @@ A convention with no instrument is a convention that decays, and the classes abo
 | Other files under `.agents/docs/` | Convention, operation, design reference or retired measurement record — consulted, not resident |
 | `.claude/agents/` | Operation — the role definitions, and the store of `role → chunk` edges |
 | `.claude/skills/` | Operation — task-scoped procedure |
-| `packages/*/.plan/` | Record — that package's |
-| `.plan/` | Record — the repository's, under the `repo` scope (`repo:RD-1`). Each decision is a file in `.plan/decisions/`, and the findings and questions are in `.plan/00-index.md` |
+| `packages/*/.plan/` | Record — that package's. A register's findings are frozen, and a new finding is an issue (`findings.md`) |
+| `.plan/` | Record — the repository's, under the `repo` scope (`repo:RD-1`). Each decision is a file in `.plan/decisions/`, and the frozen findings and questions are in `.plan/00-index.md`. A new finding is an issue (`findings.md`) |
 | `packages/*/README.md` | Consumer documentation for that package |
 
 This document is itself governed by the model it describes: §§1–8 state the rules in force, and §9 alone carries what the document used to say.
@@ -231,3 +235,6 @@ What this document used to say, and what changed it. Section numbers are permane
 | 2026-11-24 | §8 | **Added:** `findings.md`, and an issue with a `tier:` label as a finding whose body is its contract. Record: `repo:RD-56` |
 | 2026-11-26 | §8 | **Changed:** the `.plan/` row says that each decision is a file in `.plan/decisions/`. It used to say that the record is registered in `.plan/00-index.md`, which held every decision. Record: `repo:RD-64` |
 | 2026-11-27 | §6 | **Added:** _A decision's status_. The pull request that implements a decision names itself in its status sentence, and the implementing branch names no merge. Nothing said before who updated a status, or when. An audit found 28 status sentences in 18 decisions that called merged work unimplemented or unmerged. Record: `repo:RD-68` |
+| 2026-11-29 | §5.2 | **Changed:** the one bare pointer may be a finding's `(#228)`. It used to name only a record entry, `(D-74)`. Record: `repo:RD-56` |
+| 2026-11-29 | §6 | **Added:** _A finding is an issue_. Its body is current-state text, its amendments are append-only, and the record keeps decisions, plans, readings and evidence. No rule of §6 placed a finding outside the record before. Record: `repo:RD-56`, `repo:RD-63` |
+| 2026-11-29 | §8 | **Changed:** the `.plan/` and `packages/*/.plan/` rows say that the registers' findings are frozen and a new finding is an issue. The `.plan/` row used to say only that the findings and questions are in `.plan/00-index.md`. Record: `repo:RD-56` |

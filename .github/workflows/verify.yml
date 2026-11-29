@@ -43,8 +43,9 @@ jobs:
   # carries `[noci]` and every change since the last fully verified commit is a
   # record or Markdown; otherwise `full`. It installs nothing: the decision
   # script uses Node's built-in modules, `git` and `gh`. It also fails when a
-  # record register claims one address twice, because it is the job that every
-  # run of either mode requires (`.plan/duplicate-address-check-1`).
+  # record register claims one address twice, or a finding above the last number
+  # that its register's frozen paragraph names, because it is the job that every
+  # run of either mode requires (`.plan/duplicate-address-check-1`, `repo:RD-56`).
   scope:
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
@@ -68,6 +69,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node .scripts/ci-scope.ts
       - run: .scripts/entry.sh --duplicates
+      - run: .scripts/entry.sh --frozen
 
   # A reduced run's checks: the gate's checks that read records and Markdown.
   # `oxfmt` formats both, the record resolver's tests resolve entries in the

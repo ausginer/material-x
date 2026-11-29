@@ -34,6 +34,16 @@
  * A scope without the directory, as at a commit before the move, reads as
  * before.
  *
+ * **A frozen finding is printed with its register's frozen paragraph after it.**
+ * The registers' findings are frozen (`repo:RD-56`): the paragraph that opens
+ * with `**Frozen by ` names each series' last number as a code span, and says
+ * where the entry's later text is.
+ *
+ * **`--frozen` fails when a register claims a frozen series' entry above the last
+ * number that its frozen paragraph names, or claims one with no paragraph that
+ * names the series,** naming each place. It reads the numbers from the paragraph,
+ * so raising them is an edit of the register and of nothing here.
+ *
  * **A retired scope is read at the commit its row names, never from the working
  * tree.** Its record no longer changes, so that commit holds all of it. A clone
  * that does not hold the commit gets a fourth error, which names the commit,
@@ -47,13 +57,15 @@ import { join, relative, resolve } from 'node:path';
  * Where one scope's record lives, relative to the repository, and the
  * current-state documents or directories of Markdown inside it. A retired scope
  * names the commit it is read at. A scope with decision files names the
- * families whose entries belong in `DECISIONS`.
+ * families whose entries belong in `DECISIONS`, and a scope with a frozen
+ * finding series names the families that its frozen paragraph covers.
  */
 type Scope = Readonly<{
   root: string;
   currentState: readonly string[];
   commit?: string;
   decisionFamilies?: readonly string[];
+  frozenFamilies?: readonly string[];
 }>;
 
 /** The directory of a scope's decisions, one file each, relative to its root. */
@@ -70,6 +82,7 @@ const SCOPES: ReadonlyMap<string, Scope> = new Map([
       root: 'packages/drag',
       currentState: ['.plan/00-index.md', '.plan/contract.md', DECISIONS],
       decisionFamilies: ['DRD', 'DRO'],
+      frozenFamilies: ['DRF'],
     },
   ],
   [
@@ -78,6 +91,7 @@ const SCOPES: ReadonlyMap<string, Scope> = new Map([
       root: '.',
       currentState: ['.plan/00-index.md', DECISIONS],
       decisionFamilies: ['RD'],
+      frozenFamilies: ['RF', 'RQ'],
     },
   ],
   [
@@ -102,6 +116,12 @@ const ENTRY = /^#### ([A-Za-z][A-Za-z0-9]*-\d+)(?: — (.+))?$/u;
 
 /** A heading that closes an entry: four hashes or fewer, so `#####` stays inside. */
 const CLOSES = /^#{1,4} /u;
+
+/** The opening of a register's frozen paragraph. */
+const FROZEN = '**Frozen by ';
+
+/** A code span holding a bare local identifier, such as `` `RF-160` ``. */
+const LAST_NUMBER = /`([A-Za-z][A-Za-z0-9]*)-(\d+)`/gu;
 
 /** Runs `git` in the repository and resolves with its standard output. */
 const git = async (args: readonly string[]): Promise<string> =>
@@ -217,6 +237,27 @@ function headings(lines: readonly string[]): Heading[] {
   });
 }
 
+/** The family of a local identifier: `RF` for `RF-160`. */
+function family(local: string): string {
+  return local.slice(0, local.lastIndexOf('-'));
+}
+
+/**
+ * The paragraph of `lines` that opens with `FROZEN`, up to the next blank line,
+ * or `undefined` when the document has none.
+ */
+function frozenParagraph(lines: readonly string[]): string | undefined {
+  const start = lines.findIndex((line) => line.startsWith(FROZEN));
+
+  if (start < 0) {
+    return undefined;
+  }
+
+  const length = lines.slice(start).findIndex((line) => line.trim() === '');
+
+  return lines.slice(start, length < 0 ? undefined : start + length).join('\n');
+}
+
 /** Every entry in `source` whose identifier is exactly `local`, as printed text. */
 function matching(source: string, local: string): string[] {
   const lines = source.split('\n');
@@ -268,10 +309,7 @@ async function checkHeadings(commit: string | undefined): Promise<void> {
           places.push(place);
           claims.set(local, places);
 
-          if (
-            !decisionFile &&
-            families.includes(local.slice(0, local.lastIndexOf('-')))
-          ) {
+          if (!decisionFile && families.includes(family(local))) {
             const misplaced = outside.get(local) ?? [];
             misplaced.push(place);
             outside.set(local, misplaced);
@@ -314,6 +352,77 @@ async function checkHeadings(commit: string | undefined): Promise<void> {
   );
 }
 
+/**
+ * Fails when a current scope's document claims an entry of a frozen family
+ * above the last number that the document's frozen paragraph names, or claims
+ * one with no paragraph naming that family, and prints each such address with
+ * its `<path>:<line>`.
+ */
+async function checkFrozen(): Promise<void> {
+  const frozen = [...SCOPES].filter(
+    ([, scope]) =>
+      scope.commit === undefined && scope.frozenFamilies !== undefined,
+  );
+  const reports = await Promise.all(
+    frozen.map(async ([name, scope]) => {
+      const above: string[] = [];
+      const unnamed: string[] = [];
+
+      for (const { path, source } of await workingTree(scope)) {
+        const lines = source.split('\n');
+        const claims = headings(lines).filter(({ local }) =>
+          scope.frozenFamilies!.includes(family(local)),
+        );
+
+        if (claims.length === 0) {
+          continue;
+        }
+
+        const last = new Map(
+          [...(frozenParagraph(lines) ?? '').matchAll(LAST_NUMBER)].map(
+            ([, prefix, number]) => [prefix!, Number(number)],
+          ),
+        );
+
+        for (const { local, at } of claims) {
+          const limit = last.get(family(local));
+          const report = `${name}:${local}\n  ${path}:${at + 1}`;
+
+          if (limit === undefined) {
+            unnamed.push(report);
+          } else if (Number(local.slice(local.lastIndexOf('-') + 1)) > limit) {
+            above.push(report);
+          }
+        }
+      }
+
+      return { above, unnamed };
+    }),
+  );
+  const above = reports.flatMap((report) => report.above);
+  const unnamed = reports.flatMap((report) => report.unnamed);
+  const failures = [
+    ...(above.length > 0
+      ? [
+          `findings above the frozen numbers: a new finding is an issue\n${above.join('\n')}`,
+        ]
+      : []),
+    ...(unnamed.length > 0
+      ? [
+          `findings in a register whose frozen paragraph doesn't name their series\n${unnamed.join('\n')}`,
+        ]
+      : []),
+  ];
+
+  if (failures.length > 0) {
+    fail(failures.join('\n'));
+  }
+
+  process.stdout.write(
+    `no finding above the frozen numbers in ${frozen.map(([name]) => name).join(', ')}\n`,
+  );
+}
+
 const [address, ...rest] = process.argv.slice(2);
 const example = [...SCOPES.keys()][0]!;
 
@@ -322,10 +431,16 @@ if (address === '--duplicates' && rest.length <= 1) {
   process.exit(0);
 }
 
+if (address === '--frozen' && rest.length === 0) {
+  await checkFrozen();
+  process.exit(0);
+}
+
 if (address === undefined || rest.length > 0) {
   fail(
     `usage: .scripts/entry.sh <scope>:<local-id>    e.g. ${example}:DRD-13\n` +
-      `       .scripts/entry.sh --duplicates [<commit>]`,
+      `       .scripts/entry.sh --duplicates [<commit>]\n` +
+      `       .scripts/entry.sh --frozen`,
   );
 }
 
@@ -361,8 +476,18 @@ const documents =
   commit === undefined
     ? await workingTree(resolved!)
     : await atCommit(resolved!, commit);
+const frozenEntry = resolved!.frozenFamilies?.includes(family(local!)) ?? false;
 const found = documents.flatMap(({ path, source }) =>
-  matching(source, local!).map((text) => ({ path, text })),
+  matching(source, local!).map((text) => {
+    const paragraph = frozenEntry
+      ? frozenParagraph(source.split('\n'))
+      : undefined;
+
+    return {
+      path,
+      text: paragraph === undefined ? text : `${text}\n\n${paragraph}`,
+    };
+  }),
 );
 
 if (found.length === 0) {

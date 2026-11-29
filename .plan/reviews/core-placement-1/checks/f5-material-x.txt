@@ -1,0 +1,13 @@
+# f5 (no defaultPrevented guard in useFormActivation) against material-x, slot h, bc7336894, 2026-11-29.
+# The mutation applied to packages/core/src/controllers/useFormActivation.ts, core rebuilt (`aube exec just build`; the built
+# controllers/useFormActivation.js has no defaultPrevented), then from packages/material-x, one engine at a time:
+# `MX_TEST_ENGINES=<engine> aube exec just test --project "browser*" tests/button/button.browser.test.ts tests/button/SwitchCore.browser.test.ts`.
+# Restored and core rebuilt after. Firefox's expected fail is the RF-33 row (itFailsInFirefox), present unmutated:
+## f5 | chromium
+      Tests  73 passed (73)
+## f5 | firefox
+      Tests  72 passed | 1 expected fail (73)
+## f5 | webkit
+      Tests  73 passed (73)
+## unmutated | firefox
+      Tests  72 passed | 1 expected fail (73)

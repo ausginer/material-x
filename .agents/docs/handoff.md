@@ -60,7 +60,7 @@ A finalized handoff identifies:
 - unresolved findings, obligations and pending acceptance;
 - one bounded next task and its recipient, or the stopping boundary.
 
-Use the existing scoped record vocabulary from [review-findings.md](review-findings.md); do not add another identifier register. Reviews preserve the commit actually read and their independent scope.
+Use the existing scoped record vocabulary from [review-findings.md](review-findings.md); do not add another identifier register. A finding that outlives the unit is proposed in the closing message, and the architect opens its issue ([findings.md](findings.md#registering)). No role other than the architect writes a finding's number. Reviews preserve the commit actually read and their independent scope.
 
 The closing message is normally three to five short lines: status, resulting commit or reviewed revision, record path, and next action or blocker. State missing verification plainly. The message returns to the coordinator as [coordinator-setup.md](coordinator-setup.md) describes: the owner relays it, or you send it with `SendMessage` when a `coordinator` session sent the task.
 
