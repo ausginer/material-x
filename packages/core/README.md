@@ -135,6 +135,12 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 toggleState(internals, 'checked', true); // add/remove a custom state from ElementInternals.states
 ```
 
+| Import | Purpose |
+| --- | --- |
+| `@ydinjs/core/utils/DOM.js` | `toggleState` and `switchState` for the custom states of `ElementInternals`, and DOM helpers |
+| `@ydinjs/core/utils/ActiveDescendant.js` | The active item of a widget whose focus stays on one element: `aria-activedescendant`, clamped navigation and scrolling the item into view |
+| `@ydinjs/core/utils/Typeahead.js` | Find the item that the user's typing names, as a listbox's or a menu's typeahead |
+
 ## Building a Component
 
 ```ts

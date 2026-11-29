@@ -102,6 +102,18 @@ import type {
   RadioEvents,
   RadioProperties,
 } from './radio/radio.ts';
+import type Option from './select/option.ts';
+import type {
+  OptionCSSProperties,
+  OptionEvents,
+  OptionProperties,
+} from './select/option.ts';
+import type Select from './select/select.ts';
+import type {
+  SelectCSSProperties,
+  SelectEvents,
+  SelectProperties,
+} from './select/select.ts';
 import type Slider from './slider/slider.ts';
 import type {
   SliderCSSProperties,
@@ -184,6 +196,10 @@ type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
 type RadioJSX = JSXWrapper<Radio, RadioProperties, RadioEvents>;
 
+type SelectJSX = JSXWrapper<Select, SelectProperties, SelectEvents>;
+
+type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
+
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
 
 type ListJSX = JSXWrapper<List, ListProperties, ListEvents>;
@@ -237,6 +253,8 @@ declare module 'react' {
       'mx-list-link-item': ListLinkItemJSX;
       'mx-sortable-list': SortableListJSX;
       'mx-radio': RadioJSX;
+      'mx-select': SelectJSX;
+      'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
       'mx-icon': IconJSX;
       'mx-text-field': TextFieldJSX;
@@ -264,6 +282,8 @@ declare module 'react' {
       ListLinkItemCSSProperties,
       SortableListCSSProperties,
       RadioCSSProperties,
+      SelectCSSProperties,
+      OptionCSSProperties,
       SliderCSSProperties,
       TextFieldCSSProperties,
       TopAppBarCSSProperties {}

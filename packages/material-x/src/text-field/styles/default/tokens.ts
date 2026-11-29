@@ -11,7 +11,7 @@ import {
   notDisabledTokenSelector,
   notErrorTokenSelector,
   textFieldAllowedTokensSelector,
-} from '../utils.ts';
+} from '../../../core/styles/field/utils.ts';
 
 // While there are no tokens for the sizes in this set, they are defined in the
 // measurements section of https://m3.material.io/components/text-fields/specs.

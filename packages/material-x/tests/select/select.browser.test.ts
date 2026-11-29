@@ -1,0 +1,1309 @@
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import type Option from '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import type Select from '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+
+const FRUITS = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'] as const;
+
+type OptionInit = Readonly<{
+  label: string;
+  value?: string;
+  disabled?: boolean;
+}>;
+
+function createOption({ label, value, disabled }: OptionInit): Option {
+  const option = document.createElement('mx-option');
+  option.textContent = label;
+
+  if (value != null) {
+    option.setAttribute('value', value);
+  }
+
+  option.toggleAttribute('disabled', !!disabled);
+
+  return option;
+}
+
+type SelectInit = Readonly<{
+  options?: ReadonlyArray<string | OptionInit>;
+  value?: string;
+  label?: string;
+  parent?: HTMLElement;
+}>;
+
+function createSelect({
+  options = FRUITS,
+  value,
+  label = 'Fruit',
+  parent = document.body,
+}: SelectInit = {}): Select {
+  const select = document.createElement('mx-select');
+
+  if (label) {
+    const element = document.createElement('span');
+    element.slot = 'label';
+    element.textContent = label;
+    select.append(element);
+  }
+
+  select.append(
+    ...options.map((option) =>
+      createOption(typeof option === 'string' ? { label: option } : option),
+    ),
+  );
+
+  if (value != null) {
+    select.value = value;
+  }
+
+  parent.append(select);
+
+  return select;
+}
+
+function optionsOf(select: Select): Option[] {
+  return [...select.querySelectorAll('mx-option')];
+}
+
+function optionNamed(select: Select, name: string): Option {
+  return optionsOf(select).find((option) => option.textContent === name)!;
+}
+
+function menuOf(select: Select): HTMLElement {
+  return select.shadowRoot!.querySelector<HTMLElement>('[part=menu]')!;
+}
+
+function fieldOf(select: Select): HTMLElement {
+  return select.shadowRoot!.querySelector<HTMLElement>('[part=field]')!;
+}
+
+function containerOf(select: Select): HTMLElement {
+  return select.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
+}
+
+function isOpen(select: Select): boolean {
+  return menuOf(select).matches(':popover-open');
+}
+
+function activeOf(select: Select): Option | undefined {
+  return optionsOf(select).find((option) => option.matches(':state(active)'));
+}
+
+/** Records the `input` and `change` events that reach the document. */
+function recordChoices(): Array<readonly [string, EventTarget | null]> {
+  const events: Array<readonly [string, EventTarget | null]> = [];
+  const controller = new AbortController();
+
+  for (const type of ['input', 'change']) {
+    document.addEventListener(
+      type,
+      (event) => {
+        events.push([type, event.target]);
+      },
+      { signal: controller.signal },
+    );
+  }
+
+  onTestFinished(() => controller.abort());
+
+  return events;
+}
+
+/** Makes the select controlled: each `change` sets the chosen value. */
+function control(select: Select): void {
+  select.addEventListener('change', (event) => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    select.value = (event.target as Option).value;
+  });
+}
+
+async function focusAndOpen(
+  select: Select,
+  key = '{ArrowDown}',
+): Promise<void> {
+  select.focus();
+  await userEvent.keyboard(key);
+}
+
+/** The center of an element in the viewport. */
+function centerOf(element: Element): readonly [number, number] {
+  const { left, top, width, height } = element.getBoundingClientRect();
+
+  return [left + width / 2, top + height / 2];
+}
+
+async function press(element: Element): Promise<void> {
+  const [x, y] = centerOf(element);
+
+  await commands.pointerPress(x, y);
+  await commands.pointerRelease();
+}
+
+/** Adds a document stylesheet for the current test. */
+function addPageRule(css: string): void {
+  const style = document.createElement('style');
+  style.textContent = css;
+  document.head.append(style);
+  onTestFinished(() => style.remove());
+}
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+  window.scrollTo(0, 0);
+});
+
+describe('mx-select value', () => {
+  it('should show the label of the option whose value it has', () => {
+    const select = createSelect({ value: 'Banana' });
+
+    expect(fieldOf(select).textContent).toBe('Banana');
+  });
+
+  it('should be populated while an option is selected', () => {
+    const select = createSelect({ value: 'Banana' });
+
+    expect(select.matches(':state(populated)')).toBe(true);
+  });
+
+  it('should mark the selected option', () => {
+    const select = createSelect({ value: 'Banana' });
+    const banana = optionNamed(select, 'Banana');
+
+    expect(banana.matches(':state(selected)')).toBe(true);
+  });
+
+  it('should mark no other option', () => {
+    const select = createSelect({ value: 'Banana' });
+
+    expect(
+      optionsOf(select).filter((option) => option.matches(':state(selected)')),
+    ).toHaveLength(1);
+  });
+
+  it('should select none for a value that no option has', () => {
+    const select = createSelect({ value: 'Mango' });
+
+    expect([
+      fieldOf(select).textContent,
+      select.matches(':state(populated)'),
+      optionsOf(select).some((option) => option.matches(':state(selected)')),
+    ]).toEqual(['', false, false]);
+  });
+
+  it('should select none without a value', () => {
+    const select = createSelect();
+
+    expect(select.matches(':state(populated)')).toBe(false);
+  });
+
+  it('should select the first of the options with a duplicate value', () => {
+    const select = createSelect({
+      options: [
+        { label: 'First', value: 'same' },
+        { label: 'Second', value: 'same' },
+      ],
+      value: 'same',
+    });
+
+    expect(fieldOf(select).textContent).toBe('First');
+  });
+
+  it('should show options parsed with it, which upgrade after it connects', async () => {
+    document.body.innerHTML =
+      '<mx-select value="Banana"><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>';
+    await nextFrame();
+    const select = document.querySelector('mx-select')!;
+
+    expect(fieldOf(select).textContent).toBe('Banana');
+  });
+
+  it('should follow a change of value', () => {
+    const select = createSelect({ value: 'Banana' });
+
+    select.value = 'Cherry';
+
+    expect(fieldOf(select).textContent).toBe('Cherry');
+  });
+
+  it('should take an option’s value attribute over its label', () => {
+    const select = createSelect({
+      options: [{ label: 'Banana', value: 'b' }],
+      value: 'b',
+    });
+
+    expect(fieldOf(select).textContent).toBe('Banana');
+  });
+
+  it('should follow an option that is added', async () => {
+    const select = createSelect({ value: 'Mango' });
+
+    select.append(createOption({ label: 'Mango' }));
+    await nextFrame();
+
+    expect(fieldOf(select).textContent).toBe('Mango');
+  });
+
+  it('should follow the selected option’s removal', async () => {
+    const select = createSelect({ value: 'Banana' });
+
+    optionNamed(select, 'Banana').remove();
+    await nextFrame();
+
+    expect(select.matches(':state(populated)')).toBe(false);
+  });
+
+  it('should follow options that are reordered', async () => {
+    const select = createSelect({
+      options: [
+        { label: 'First', value: 'same' },
+        { label: 'Second', value: 'same' },
+      ],
+      value: 'same',
+    });
+
+    select.append(optionNamed(select, 'First'));
+    await nextFrame();
+
+    expect(fieldOf(select).textContent).toBe('Second');
+  });
+
+  it('should follow a change of an option’s value', async () => {
+    const select = createSelect({ value: 'x' });
+
+    optionNamed(select, 'Cherry').setAttribute('value', 'x');
+    await nextFrame();
+
+    expect(fieldOf(select).textContent).toBe('Cherry');
+  });
+
+  it('should follow a change of an option’s label', async () => {
+    const select = createSelect({ value: 'Banana' });
+
+    optionNamed(select, 'Banana').setAttribute('value', 'Banana');
+    optionNamed(select, 'Banana').textContent = 'Plantain';
+    await nextFrame();
+
+    expect(fieldOf(select).textContent).toBe('Plantain');
+  });
+
+  it('should follow a change of an option’s disabled state', async () => {
+    const select = createSelect();
+    const apple = optionNamed(select, 'Apple');
+
+    apple.disabled = true;
+    await nextFrame();
+    await focusAndOpen(select);
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Banana'));
+  });
+
+  it('should submit the selected option’s value under its name', () => {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const select = createSelect({
+      options: [{ label: 'Banana', value: 'b' }],
+      value: 'b',
+      parent: form,
+    });
+    select.name = 'fruit';
+
+    expect(new FormData(form).get('fruit')).toBe('b');
+  });
+
+  it('should submit nothing while no option is selected', () => {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const select = createSelect({ value: 'Mango', parent: form });
+    select.name = 'fruit';
+
+    expect(new FormData(form).has('fruit')).toBe(false);
+  });
+});
+
+describe('mx-select controlled choice', () => {
+  it('should fire input and then change at the option chosen by Enter', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    expect(events).toEqual([
+      ['input', optionNamed(select, 'Banana')],
+      ['change', optionNamed(select, 'Banana')],
+    ]);
+  });
+
+  it('should fire them at the option chosen by a press', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await press(optionNamed(select, 'Cherry'));
+
+    expect(events.map(([, target]) => target)).toEqual([
+      optionNamed(select, 'Cherry'),
+      optionNamed(select, 'Cherry'),
+    ]);
+  });
+
+  it('should fire them at the option chosen by Tab', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard(`{ArrowDown}${TAB}`);
+
+    expect(events.map(([type]) => type)).toEqual(['input', 'change']);
+  });
+
+  it('should fire input that bubbles and is composed', async () => {
+    const select = createSelect({ value: 'Apple' });
+    let event: Event | undefined;
+    select.addEventListener('input', (e) => {
+      event = e;
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    expect([event?.bubbles, event?.composed, event?.cancelable]).toEqual([
+      true,
+      true,
+      false,
+    ]);
+  });
+
+  it('should fire change that bubbles and isn’t composed', async () => {
+    const select = createSelect({ value: 'Apple' });
+    let event: Event | undefined;
+    select.addEventListener('change', (e) => {
+      event = e;
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    expect([event?.bubbles, event?.composed, event?.cancelable]).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it('should fire plain events', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const events: Event[] = [];
+    select.addEventListener('input', (e) => {
+      events.push(e);
+    });
+    select.addEventListener('change', (e) => {
+      events.push(e);
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    expect(events.map((event) => event.constructor)).toEqual([Event, Event]);
+  });
+
+  it('should change nothing until the consumer sets the value', async () => {
+    const select = createSelect({ value: 'Apple' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    expect([select.value, fieldOf(select).textContent]).toEqual([
+      'Apple',
+      'Apple',
+    ]);
+  });
+
+  it('should show the value that the consumer sets on change', async () => {
+    const select = createSelect({ value: 'Apple' });
+    control(select);
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    expect(fieldOf(select).textContent).toBe('Banana');
+  });
+
+  it('should fire nothing when the selected option is chosen', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{Enter}');
+
+    expect(events).toEqual([]);
+  });
+
+  it('should close the menu when an option is chosen', async () => {
+    const select = createSelect({ value: 'Apple' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+
+    expect(isOpen(select)).toBe(false);
+  });
+});
+
+describe('mx-select keyboard while closed', () => {
+  it.each([
+    '{ArrowDown}',
+    '{ArrowUp}',
+    '{Enter}',
+    ' ',
+    '{Alt>}{ArrowDown}{/Alt}',
+  ])('should open with the selected option active on %s', async (key) => {
+    const select = createSelect({ value: 'Cherry' });
+
+    await focusAndOpen(select, key);
+
+    expect([isOpen(select), activeOf(select)]).toEqual([
+      true,
+      optionNamed(select, 'Cherry'),
+    ]);
+  });
+
+  it('should open with the first enabled option active when none is selected', async () => {
+    const select = createSelect({
+      options: [{ label: 'Apple', disabled: true }, 'Banana', 'Cherry'],
+    });
+
+    await focusAndOpen(select);
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Banana'));
+  });
+
+  it('should open with the first enabled option active on Home', async () => {
+    const select = createSelect({
+      options: [{ label: 'Apple', disabled: true }, 'Banana', 'Cherry'],
+      value: 'Cherry',
+    });
+
+    await focusAndOpen(select, '{Home}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Banana'));
+  });
+
+  it('should open with the last enabled option active on End', async () => {
+    const select = createSelect({
+      options: ['Apple', 'Banana', { label: 'Cherry', disabled: true }],
+    });
+
+    await focusAndOpen(select, '{End}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Banana'));
+  });
+
+  it('should open with the typeahead’s match active on a character', async () => {
+    const select = createSelect();
+
+    await focusAndOpen(select, 'd');
+
+    expect([isOpen(select), activeOf(select)]).toEqual([
+      true,
+      optionNamed(select, 'Date'),
+    ]);
+  });
+
+  it.each(['{Escape}', TAB, '{Shift>}{Tab}{/Shift}', '{Control>}a{/Control}'])(
+    'should stay closed on %s',
+    async (key) => {
+      const select = createSelect();
+
+      await focusAndOpen(select, key);
+
+      expect(isOpen(select)).toBe(false);
+    },
+  );
+
+  it('should let a key it doesn’t handle go on', async () => {
+    const select = createSelect();
+    let event: KeyboardEvent | undefined;
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        event = e;
+      },
+      { once: true },
+    );
+
+    await focusAndOpen(select, '{Escape}');
+
+    expect(event?.defaultPrevented).toBe(false);
+  });
+});
+
+describe('mx-select keyboard while open', () => {
+  it('should make the next enabled option active on ArrowDown', async () => {
+    const select = createSelect({
+      options: ['Apple', { label: 'Banana', disabled: true }, 'Cherry'],
+      value: 'Apple',
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Cherry'));
+  });
+
+  it('should make the previous enabled option active on ArrowUp', async () => {
+    const select = createSelect({
+      options: ['Apple', { label: 'Banana', disabled: true }, 'Cherry'],
+      value: 'Cherry',
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowUp}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Apple'));
+  });
+
+  it('should not wrap at the last option', async () => {
+    const select = createSelect({ value: 'Elderberry' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Elderberry'));
+  });
+
+  it('should not wrap at the first option', async () => {
+    const select = createSelect({ value: 'Apple' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowUp}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Apple'));
+  });
+
+  it('should make the first option active on Home', async () => {
+    const select = createSelect({ value: 'Cherry' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{Home}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Apple'));
+  });
+
+  it('should make the last option active on End', async () => {
+    const select = createSelect({ value: 'Cherry' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{End}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Elderberry'));
+  });
+
+  it('should move ten enabled options on PageDown', async () => {
+    const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
+    const select = createSelect({ options: labels, value: 'Item 2' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{PageDown}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Item 12'));
+  });
+
+  it('should move to the first option on PageUp near it', async () => {
+    const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
+    const select = createSelect({ options: labels, value: 'Item 4' });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{PageUp}');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Item 0'));
+  });
+
+  it.each(['{Enter}', ' ', '{Alt>}{ArrowUp}{/Alt}'])(
+    'should choose the active option and close on %s',
+    async (key) => {
+      const select = createSelect({ value: 'Apple' });
+      const events = recordChoices();
+
+      await focusAndOpen(select);
+      await userEvent.keyboard(`{ArrowDown}${key}`);
+
+      expect([isOpen(select), events.length]).toEqual([false, 2]);
+    },
+  );
+
+  it('should choose the active option and move focus on Tab', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const after = document.createElement('button');
+    document.body.append(after);
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard(`{ArrowDown}${TAB}`);
+
+    expect([isOpen(select), events.length, document.activeElement]).toEqual([
+      false,
+      2,
+      after,
+    ]);
+  });
+
+  it('should choose the active option and move focus back on Shift+Tab', async () => {
+    const before = document.createElement('button');
+    document.body.append(before);
+    const select = createSelect({ value: 'Apple' });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Shift>}{Tab}{/Shift}');
+
+    expect([isOpen(select), events.length, document.activeElement]).toEqual([
+      false,
+      2,
+      before,
+    ]);
+  });
+
+  it('should close and choose nothing on Escape', async () => {
+    const select = createSelect({ value: 'Apple' });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{ArrowDown}{Escape}');
+
+    expect([isOpen(select), events]).toEqual([false, []]);
+  });
+
+  it('should close only the menu on the first Escape in a modal dialog', async () => {
+    const dialog = document.createElement('dialog');
+    document.body.append(dialog);
+    const select = createSelect({ parent: dialog });
+    dialog.showModal();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{Escape}');
+
+    expect([isOpen(select), dialog.open]).toEqual([false, true]);
+  });
+});
+
+describe('mx-select typeahead', () => {
+  it('should make the option that a string names active', async () => {
+    const select = createSelect({
+      options: ['Apple', 'Banana', 'Bandana', 'Cherry'],
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('band');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Bandana'));
+  });
+
+  it('should move through the options that start with a repeated character', async () => {
+    const select = createSelect({
+      options: ['Apple', 'Banana', 'Bandana', 'Blueberry'],
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('bbb');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Blueberry'));
+  });
+
+  it('should start a new string after a pause of 500 ms', async () => {
+    const select = createSelect({ options: ['Apple', 'Banana', 'Cherry'] });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('b');
+    // The pause is the behavior under test.
+    await new Promise((resolve) => {
+      setTimeout(resolve, 600);
+    });
+    await userEvent.keyboard('c');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Cherry'));
+  });
+
+  it('should match a space inside a string', async () => {
+    const select = createSelect({
+      options: ['Ice cream', 'Ice tea', 'Juice'],
+    });
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('ice t');
+
+    expect([activeOf(select), isOpen(select), events]).toEqual([
+      optionNamed(select, 'Ice tea'),
+      true,
+      [],
+    ]);
+  });
+
+  it('should match from the option after the active one', async () => {
+    const select = createSelect({
+      options: ['Banana', 'Apple', 'Blueberry'],
+      value: 'Banana',
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('b');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Blueberry'));
+  });
+
+  it('should skip disabled options', async () => {
+    const select = createSelect({
+      options: ['Apple', { label: 'Banana', disabled: true }, 'Blueberry'],
+    });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('b');
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Blueberry'));
+  });
+});
+
+describe('mx-select active option in view', () => {
+  it('should scroll the active option into the menu’s view after End', async () => {
+    const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
+    const select = createSelect({ options: labels });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{End}');
+
+    const menu = menuOf(select).getBoundingClientRect();
+    const option = optionNamed(select, 'Item 29').getBoundingClientRect();
+
+    expect(option.bottom).toBeLessThanOrEqual(menu.bottom);
+  });
+
+  it('should not scroll the page', async () => {
+    addPageRule('body { block-size: 3000px; }');
+    const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
+    const select = createSelect({ options: labels });
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{End}');
+
+    expect(window.scrollY).toBe(0);
+  });
+
+  it('should not scroll an ancestor', async () => {
+    const scroller = document.createElement('div');
+    scroller.style.cssText = 'block-size: 120px; overflow: auto;';
+    const spacer = document.createElement('div');
+    spacer.style.blockSize = '400px';
+    document.body.append(scroller);
+    const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
+    const select = createSelect({ options: labels, parent: scroller });
+    scroller.append(spacer);
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{End}');
+
+    expect(scroller.scrollTop).toBe(0);
+  });
+});
+
+describe('mx-select pointer', () => {
+  it('should open on a press on the field', async () => {
+    const select = createSelect();
+
+    await press(containerOf(select));
+
+    expect(isOpen(select)).toBe(true);
+  });
+
+  it('should focus itself on a press on the field', async () => {
+    const select = createSelect();
+
+    await press(containerOf(select));
+
+    expect(document.activeElement).toBe(select);
+  });
+
+  it('should close on a press on the field of an open menu and stay closed', async () => {
+    const select = createSelect();
+
+    await press(containerOf(select));
+    await press(containerOf(select));
+    await nextFrame();
+
+    expect(isOpen(select)).toBe(false);
+  });
+
+  it('should keep the menu open on a press on a disabled option', async () => {
+    const select = createSelect({
+      options: ['Apple', { label: 'Banana', disabled: true }],
+    });
+    const events = recordChoices();
+
+    await press(containerOf(select));
+    await press(optionNamed(select, 'Banana'));
+
+    expect([isOpen(select), events]).toEqual([true, []]);
+  });
+
+  it('should close and choose nothing on a press outside', async () => {
+    const select = createSelect();
+    const events = recordChoices();
+
+    await press(containerOf(select));
+    await commands.pointerPress(5, 590);
+    await commands.pointerRelease();
+
+    expect([isOpen(select), events]).toEqual([false, []]);
+  });
+
+  it('should not move the active option on hover', async () => {
+    const select = createSelect({ value: 'Apple' });
+
+    await focusAndOpen(select);
+    await userEvent.hover(optionNamed(select, 'Cherry'));
+
+    expect(activeOf(select)).toBe(optionNamed(select, 'Apple'));
+  });
+});
+
+describe('mx-select label', () => {
+  it('should focus the select and leave it closed on a label’s activation', async () => {
+    const label = document.createElement('label');
+    label.htmlFor = 'fruit';
+    label.textContent = 'Fruit';
+    document.body.append(label);
+    const select = createSelect({ label: '' });
+    select.id = 'fruit';
+
+    await userEvent.click(label);
+
+    expect([document.activeElement, isOpen(select)]).toEqual([select, false]);
+  });
+});
+
+describe('mx-select focus', () => {
+  it('should write tabindex 0 when it connects without one', () => {
+    const select = createSelect();
+
+    expect(select.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('should keep a tabindex that the consumer set', () => {
+    const select = document.createElement('mx-select');
+    select.tabIndex = -1;
+    document.body.append(select);
+
+    expect(select.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('should keep focus on the host through opening, navigation and choosing', async () => {
+    const select = createSelect();
+    const seen: Array<Element | null> = [];
+
+    await focusAndOpen(select);
+    seen.push(document.activeElement);
+    await userEvent.keyboard('{ArrowDown}');
+    seen.push(document.activeElement);
+    await userEvent.keyboard('{Enter}');
+    seen.push(document.activeElement);
+
+    expect(seen).toEqual([select, select, select]);
+  });
+
+  it('should keep focus on the host when an option is pressed', async () => {
+    const select = createSelect();
+
+    await press(containerOf(select));
+    await press(optionNamed(select, 'Cherry'));
+
+    expect(document.activeElement).toBe(select);
+  });
+
+  it('should close the menu when a script focuses elsewhere', async () => {
+    const select = createSelect();
+    const button = document.createElement('button');
+    document.body.append(button);
+    const events = recordChoices();
+
+    await focusAndOpen(select);
+    button.focus();
+
+    expect([isOpen(select), events]).toEqual([false, []]);
+  });
+});
+
+describe('mx-select disabled', () => {
+  it('should take no focus from a script while disabled', () => {
+    const select = createSelect();
+    select.disabled = true;
+
+    select.focus();
+
+    expect(document.activeElement).not.toBe(select);
+  });
+
+  it('should take no focus from Tab while disabled', async () => {
+    const before = document.createElement('button');
+    document.body.append(before);
+    const select = createSelect();
+    select.disabled = true;
+    const after = document.createElement('button');
+    document.body.append(after);
+
+    before.focus();
+    await userEvent.keyboard(TAB);
+
+    expect(document.activeElement).toBe(after);
+  });
+
+  it('should not open on a press while disabled', async () => {
+    const select = createSelect();
+    select.disabled = true;
+
+    await press(containerOf(select));
+
+    expect(isOpen(select)).toBe(false);
+  });
+
+  it('should take no focus in a disabled fieldset', () => {
+    const fieldset = document.createElement('fieldset');
+    fieldset.disabled = true;
+    document.body.append(fieldset);
+    const select = createSelect({ parent: fieldset });
+
+    select.focus();
+
+    expect(document.activeElement).not.toBe(select);
+  });
+
+  it('should not open on a press in a disabled fieldset', async () => {
+    const fieldset = document.createElement('fieldset');
+    fieldset.disabled = true;
+    document.body.append(fieldset);
+    const select = createSelect({ parent: fieldset });
+
+    await press(containerOf(select));
+
+    expect(isOpen(select)).toBe(false);
+  });
+
+  it('should close the menu when it becomes disabled', async () => {
+    const select = createSelect();
+
+    await focusAndOpen(select);
+    select.disabled = true;
+
+    expect(isOpen(select)).toBe(false);
+  });
+
+  it('should close the menu when its fieldset becomes disabled', async () => {
+    const fieldset = document.createElement('fieldset');
+    document.body.append(fieldset);
+    const select = createSelect({ parent: fieldset });
+
+    await focusAndOpen(select);
+    fieldset.disabled = true;
+
+    expect(isOpen(select)).toBe(false);
+  });
+});
+
+describe('mx-select forms', () => {
+  function createFormSelect(): readonly [HTMLFormElement, Select] {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const select = createSelect({ value: 'Banana', parent: form });
+    select.name = 'fruit';
+
+    return [form, select];
+  }
+
+  it('should make the select invalid by setCustomValidity', () => {
+    const [, select] = createFormSelect();
+
+    select.setCustomValidity('Pick another');
+
+    expect([select.validity.customError, select.validationMessage]).toEqual([
+      true,
+      'Pick another',
+    ]);
+  });
+
+  it('should fire invalid from checkValidity', () => {
+    const [, select] = createFormSelect();
+    let fired = false;
+    select.addEventListener('invalid', () => {
+      fired = true;
+    });
+
+    select.setCustomValidity('Pick another');
+
+    expect([select.checkValidity(), fired]).toEqual([false, true]);
+  });
+
+  it('should report its validity', () => {
+    const [, select] = createFormSelect();
+    select.addEventListener('invalid', (event) => event.preventDefault());
+
+    select.setCustomValidity('Pick another');
+
+    expect(select.reportValidity()).toBe(false);
+  });
+
+  it('should leave validity unchanged by required and error', () => {
+    const [, select] = createFormSelect();
+
+    select.required = true;
+    select.error = true;
+
+    expect(select.validity.valid).toBe(true);
+  });
+
+  it('should be in the error state while error is set', () => {
+    const [, select] = createFormSelect();
+
+    select.error = true;
+
+    expect(select.matches(':state(error)')).toBe(true);
+  });
+
+  it('should change nothing on a form reset', async () => {
+    const [form, select] = createFormSelect();
+
+    form.reset();
+    await nextFrame();
+
+    expect([select.value, new FormData(form).get('fruit')]).toEqual([
+      'Banana',
+      'Banana',
+    ]);
+  });
+});
+
+describe('mx-select popup', () => {
+  /** A select of `count` options placed at a fixed point of the viewport. */
+  function createPlacedSelect(
+    position: string,
+    count = 3,
+    parent: HTMLElement = document.body,
+  ): Select {
+    const labels = Array.from({ length: count }, (_, index) => `Item ${index}`);
+    const select = createSelect({ options: labels, parent });
+    select.style.cssText = `position: fixed; ${position} inline-size: 200px;`;
+
+    return select;
+  }
+
+  async function open(select: Select): Promise<void> {
+    await focusAndOpen(select);
+    await settleAnimations(select);
+  }
+
+  function rects(select: Select): readonly [DOMRect, DOMRect] {
+    return [
+      containerOf(select).getBoundingClientRect(),
+      menuOf(select).getBoundingClientRect(),
+    ];
+  }
+
+  it('should open below the field', async () => {
+    const select = createPlacedSelect('top: 40px; left: 20px;');
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect(menu.top).toBe(field.bottom);
+  });
+
+  it('should open above the field at the viewport’s bottom', async () => {
+    const select = createPlacedSelect(
+      `top: ${window.innerHeight - 80}px; left: 20px;`,
+    );
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect(menu.bottom).toBe(field.top);
+  });
+
+  it('should be shrunk and scroll with room on neither side', async () => {
+    const select = createPlacedSelect(
+      `top: ${window.innerHeight / 2 - 28}px; left: 20px;`,
+      60,
+    );
+
+    await open(select);
+    const [, menu] = rects(select);
+    const slot = menuOf(select).querySelector('slot')!;
+
+    expect([
+      menu.top >= 0 && menu.bottom <= window.innerHeight,
+      slot.scrollHeight > slot.clientHeight,
+    ]).toEqual([true, true]);
+  });
+
+  it('should show at least three options when shrunk', async () => {
+    const select = createPlacedSelect(
+      `top: ${window.innerHeight - 140}px; left: 20px;`,
+      60,
+    );
+
+    await open(select);
+    const slot = menuOf(select).querySelector('slot')!;
+    const option = optionNamed(select, 'Item 0');
+
+    expect(slot.clientHeight / option.offsetHeight).toBeGreaterThanOrEqual(3);
+  });
+
+  it('should be at least as wide as the field', async () => {
+    const select = createPlacedSelect('top: 40px; left: 20px;');
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect(menu.width).toBeGreaterThanOrEqual(field.width);
+  });
+
+  it('should align its start edge with the field’s', async () => {
+    const select = createPlacedSelect('top: 40px; left: 20px;');
+    optionNamed(select, 'Item 0').textContent = 'A label wider than the field';
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect(menu.left).toBe(field.left);
+  });
+
+  it('should flip to the end edges at the inline end', async () => {
+    const select = createPlacedSelect('top: 40px; right: 10px;');
+    optionNamed(select, 'Item 0').style.inlineSize = '300px';
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect(menu.right).toBe(field.right);
+  });
+
+  it('should mirror in an RTL document', async () => {
+    document.documentElement.dir = 'rtl';
+    onTestFinished(() => document.documentElement.removeAttribute('dir'));
+    const select = createPlacedSelect('top: 40px; right: 20px;');
+    optionNamed(select, 'Item 0').style.inlineSize = '300px';
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect(menu.right).toBe(field.right);
+  });
+
+  it.skipIf(server.browser === 'firefox')(
+    'should align an RTL select’s start edges in an LTR document',
+    async () => {
+      const select = createPlacedSelect('top: 40px; left: 400px;');
+      select.dir = 'rtl';
+      optionNamed(select, 'Item 0').style.inlineSize = '300px';
+
+      await open(select);
+      const [field, menu] = rects(select);
+
+      expect(menu.right).toBe(field.right);
+    },
+  );
+
+  // Firefox places the menu of an RTL select in an LTR document wrong. The row
+  // fails when Firefox fixes it, and the documented limit goes then.
+  it.runIf(server.browser === 'firefox')(
+    'should read Firefox’s misplaced menu of an RTL select in an LTR document',
+    async () => {
+      const select = createPlacedSelect('top: 40px; left: 400px;');
+      select.dir = 'rtl';
+      optionNamed(select, 'Item 0').style.inlineSize = '300px';
+
+      await open(select);
+      const [field, menu] = rects(select);
+
+      expect(menu.right).not.toBe(field.right);
+    },
+  );
+
+  it('should be whole and take the hit inside a clipping, transformed ancestor', async () => {
+    const clip = document.createElement('div');
+    clip.style.cssText =
+      'position: fixed; top: 40px; left: 20px; inline-size: 220px; block-size: 70px; overflow: hidden; transform: translateX(0);';
+    document.body.append(clip);
+    const select = createSelect({ parent: clip });
+    select.style.inlineSize = '200px';
+
+    await open(select);
+    const option = optionNamed(select, 'Cherry');
+    const [x, y] = centerOf(option);
+
+    expect(document.elementFromPoint(x, y)).toBe(option);
+  });
+
+  it('should stay under its field after the page scrolls', async () => {
+    addPageRule('body { block-size: 3000px; }');
+    const select = createSelect();
+    select.style.cssText = 'margin-block-start: 100px; inline-size: 200px;';
+
+    await open(select);
+    window.scrollTo(0, 30);
+    await nextFrame();
+    await nextFrame();
+    const [field, menu] = rects(select);
+
+    expect(menu.top).toBe(field.bottom);
+  });
+
+  it('should place each of two selects’ menus under its own field', async () => {
+    const first = createPlacedSelect('top: 40px; left: 20px;');
+    const second = createPlacedSelect('top: 40px; left: 400px;');
+
+    await open(first);
+    const [firstField, firstMenu] = rects(first);
+    await open(second);
+    const [secondField, secondMenu] = rects(second);
+
+    expect([firstMenu.left, secondMenu.left]).toEqual([
+      firstField.left,
+      secondField.left,
+    ]);
+  });
+
+  it('should close one select’s menu when another’s opens', async () => {
+    const first = createPlacedSelect('top: 40px; left: 20px;');
+    const second = createPlacedSelect('top: 40px; left: 400px;');
+
+    await open(first);
+    await open(second);
+
+    expect([isOpen(first), isOpen(second)]).toEqual([false, true]);
+  });
+});
+
+describe('mx-select reduced motion', () => {
+  it('should open with no duration', async () => {
+    await commands.emulateReducedMotion(true);
+    onTestFinished(() => commands.emulateReducedMotion(false));
+    const select = createSelect();
+
+    await focusAndOpen(select);
+
+    expect(getComputedStyle(menuOf(select)).animationDuration).toBe('0s');
+  });
+
+  it('should close with no duration', async () => {
+    await commands.emulateReducedMotion(true);
+    onTestFinished(() => commands.emulateReducedMotion(false));
+    const select = createSelect();
+
+    await focusAndOpen(select);
+    await userEvent.keyboard('{Escape}');
+
+    expect(getComputedStyle(menuOf(select)).transitionDuration).toBe('0s');
+  });
+});

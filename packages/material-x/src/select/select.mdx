@@ -1,0 +1,188 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './select.stories';
+
+export const TAG = 'mx-select';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = "import '@ydinjs/material-x/select/select.js';";
+export const usageSnippet = `<mx-select name="fruit" value="banana">
+  <span slot="label">Fruit</span>
+  <mx-option value="apple">Apple</mx-option>
+  <mx-option value="banana">Banana</mx-option>
+  <mx-option value="cherry" disabled>Cherry</mx-option>
+</mx-select>`;
+export const changeSnippet = `select.addEventListener('change', (event) => {
+  select.value = event.target.value;
+});`;
+export const resetSnippet = `form.addEventListener('reset', () => {
+  select.value = 'banana';
+});`;
+
+<Meta of={Stories} />
+
+# Select
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use to choose one option from a list of several, where the list would take too much room on the page.
+- Use in forms, beside text fields, which it looks like.
+
+## When not to use
+
+- For two or three options, which radios or a button group show at once.
+- For a choice with free text, which needs an autocomplete. It isn't available.
+- For several options at once, which a list of checkboxes takes. A multiple select isn't available.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+The import defines `mx-option` too.
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+### The value is yours
+
+Choosing an option changes nothing by itself. The select fires `input` and then `change` at the chosen `mx-option`, and shows the option whose value you then set:
+
+<Source code={changeSnippet} language="ts" />
+
+Choosing the selected option fires nothing. An option's `value` defaults to its label's text, as a native `<option>`'s.
+
+## Variants
+
+### Filled and outlined
+
+<Canvas of={Stories.FilledAndOutlined} />
+
+### Leading icon and disabled options
+
+<Canvas of={Stories.LeadingIconAndDisabledOptions} />
+
+### A long list
+
+The menu shrinks to the space on its side of the field and scrolls. Set `--md-select-menu-max-block-size` to bound it further.
+
+<Canvas of={Stories.LongList} />
+
+### Placement
+
+The menu opens below the field, at its start edge, and is at least as wide as it. Where there is no room below, it opens above. At the inline end of the page, it aligns with the field's end edge. It is in the top layer, so no container clips it, and it follows its field when the page scrolls.
+
+<Canvas of={Stories.AtTheBottom} />
+
+<Canvas of={Stories.InAClippingContainer} />
+
+### Right to left
+
+<Canvas of={Stories.RightToLeft} />
+
+**In Firefox, the menu of an RTL select in an LTR page is placed wrong,** and off the viewport near the page's left edge. A page whose own direction is RTL is placed right in every browser.
+
+## States
+
+<Canvas of={Stories.States} />
+
+Use the live example below to inspect interaction states:
+
+<LinkTo kind="Select" story="Playground">
+  Playground
+</LinkTo>
+
+## Forms and validation
+
+- **Form value:** the selected option's `value`, under `name`. Nothing is submitted while no option is selected.
+- `setCustomValidity(message)` makes the element invalid. It has no native validators, and `reportValidity()`'s message points at the field.
+- Set `error` and `required` rather than `aria-invalid` and `aria-required` on the host. `error` shows Material's error appearance and announces the select as invalid. `required` announces it as required and doesn't block submission. Put the error message in the `support` slot.
+- **A form reset changes nothing.** Reset the value in the form's `reset` listener:
+
+<Source code={resetSnippet} language="ts" />
+
+## Keyboard
+
+With the menu closed and focus on the select:
+
+| Key | Does |
+| --- | --- |
+| `ArrowDown`, `ArrowUp`, `Enter`, `Space`, `Alt+ArrowDown` | Opens, with the selected option active, or the first enabled one |
+| `Home`, `End` | Opens, with the first or the last enabled option active |
+| A character | Opens, with the option it names active |
+
+With the menu open:
+
+| Key | Does |
+| --- | --- |
+| `ArrowDown`, `ArrowUp` | Moves to the next or the previous enabled option, with no wrap |
+| `Home`, `End` | Moves to the first or the last enabled option |
+| `PageDown`, `PageUp` | Moves ten enabled options |
+| `Enter`, `Space`, `Alt+ArrowUp` | Chooses the active option and closes |
+| `Tab`, `Shift+Tab` | Chooses the active option, closes, and moves focus on |
+| `Escape` | Closes and chooses nothing |
+| Characters | Typeahead: the characters typed less than 500 ms apart name an option by the start of its label. A repeated character moves through the options that start with it |
+
+A press on the field opens and closes the menu. A press on an option chooses it. A `<label>`'s activation focuses the select and doesn't open it.
+
+## Accessibility
+
+- **The host is a combobox,** with a listbox popup of options. Focus stays on the host, and the active option is its active descendant.
+- **Name:** Use the `label` slot or a `<label>`. The order is a host `aria-labelledby`, a host `aria-label`, the slot, a `<label>`.
+- **Description:** the `support` slot, unless the host has `aria-describedby`.
+- **Value:** the selected option's label.
+- **Disabled:** a disabled select or one in a disabled `<fieldset>` takes no focus and no press.
+- **Focus:** the select writes `tabindex="0"` when it connects without one. A `tabindex` you set stands.
+
+## Anatomy
+
+- `label` slot: the label, which floats as a text field's does.
+- `lead` slot: a leading icon.
+- `support` slot: supporting text and the error message.
+- Default slot: the `mx-option` elements. An option has a default slot for its label, and `lead` and `trail` slots for icons or trailing text.
+- `field`, `label`, `lead`, `support` and `menu` CSS parts.
+
+## Theming
+
+- The field takes the text field's `--md-text-field-*` custom properties that apply to a field without an input.
+- `--md-select-menu-max-block-size` bounds the menu.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+<ApiTables tag="mx-option" />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/menus/overview](https://m3.material.io/components/menus/overview)
+- Material 3 specs: [https://m3.material.io/components/menus/specs](https://m3.material.io/components/menus/specs)
+- Deltas:
+  - One value, filled and outlined. Multiple selection, option groups and an autocomplete aren't available.
+  - The menu's padding, the item's padding and gap, its state layers and the menu's motion aren't tokens of the select's sets. They come from M3's menu specs and `md.sys` tokens.
+  - The menu grows from its top edge, also where it opens above the field.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}
