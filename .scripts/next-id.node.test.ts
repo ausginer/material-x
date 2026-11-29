@@ -4,6 +4,7 @@
  * so its runs read and write its own ledger and never this repository's.
  */
 import { execFile } from 'node:child_process';
+import { once } from 'node:events';
 import {
   copyFile,
   mkdir,
@@ -14,7 +15,7 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 
 type Result = Readonly<{ code: number; out: string; err: string }>;
 
@@ -332,11 +333,14 @@ describe('next-id.sh', () => {
       cwd: main,
       env: { ...process.env, NEXT_ID_TEST_HOLD_MS: '60000' },
     });
-    const exited = new Promise((done) => held.once('exit', done));
+    const exited = once(held, 'exit');
 
-    while (!(await locked(lockPath))) {
-      await new Promise((done) => setTimeout(done, 20));
-    }
+    await vi.waitFor(
+      async () => {
+        expect(await locked(lockPath)).toBe(true);
+      },
+      { timeout: 10_000, interval: 20 },
+    );
 
     held.kill('SIGKILL');
     await exited;
@@ -344,7 +348,7 @@ describe('next-id.sh', () => {
     const { out } = await run(main, ['repo:RD'], {}, 3000);
 
     expect(out).toBe('repo:RD-2\n');
-  });
+  }, 20_000);
 
   it('should skip and name a worktree whose path is missing', async () => {
     const { base, main } = await createFixture();
