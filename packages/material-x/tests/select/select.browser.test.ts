@@ -1248,6 +1248,8 @@ describe('mx-select popup', () => {
     'should keep the position that ArrowDown reveals with the pointer away from the menu (#365)',
     async () => {
       const select = createShrunkSelect();
+      // The page's corner, which no menu here covers.
+      await commands.pointerMove(1, 1, 1);
 
       await open(select);
       const slot = menuOf(select).querySelector('slot')!;
