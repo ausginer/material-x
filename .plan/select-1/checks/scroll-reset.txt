@@ -1,0 +1,18 @@
+# chromium 158.0.8127.18
+  fit                {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+  fit keyframes      {"set":100,"afterTwoFrames":0,"afterTheAnimation":0,"setAfterTheAnimation":200}
+  fit transition     {"set":100,"afterTwoFrames":0,"afterTheAnimation":0,"setAfterTheAnimation":200}
+  fit keyframes slot {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+  fixed keyframes    {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+# firefox 159.0
+  fit                {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+  fit keyframes      {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+  fit transition     {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+  fit keyframes slot {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+  fixed keyframes    {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+# webkit 27.2
+  fit                {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
+  fit keyframes      {"set":100,"afterTwoFrames":100,"afterTheAnimation":0,"setAfterTheAnimation":200}
+  fit transition     {"set":100,"afterTwoFrames":100,"afterTheAnimation":0,"setAfterTheAnimation":200}
+  fit keyframes slot {"set":100,"afterTwoFrames":100,"afterTheAnimation":0,"setAfterTheAnimation":200}
+  fixed keyframes    {"set":100,"afterTwoFrames":100,"afterTheAnimation":100,"setAfterTheAnimation":200}
