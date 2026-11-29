@@ -92,10 +92,10 @@ A targeted recheck may return to its original reviewer, but is identified as a r
 
 Several units may be open at once, one in each session slot ([coordinator-setup.md](coordinator-setup.md#slots)).
 
-- **Who runs where.** The coordinator runs in the main slot. **Only the main slot's architect mints, amends, supersedes or renumbers a record identifier.** The exception is a finding's issue: any slot's architect registers and amends one, because GitHub allocates its number ([findings.md](findings.md)). An architect in another slot, such as a challenge, proposes and doesn't record. Any other role may run in any slot, the consolidator and its passes included. A slot's role definitions are those of its branch.
+- **Who runs where.** The coordinator runs in the main slot. **Any architect, in any slot, mints, amends, supersedes or renumbers a record identifier, and takes a new number from `.scripts/next-id.sh`** (`repo:RD-76`). Any slot's architect also registers and amends a finding's issue, whose number GitHub allocates ([findings.md](findings.md)). An architect asked for a challenge proposes and doesn't record, because that task's boundary says so. Any other role may run in any slot, the consolidator and its passes included. A slot's role definitions are those of its branch.
 - **One unit per slot, and one open task per session.**
 - **No new slot or scratch worktree** without the owner's word: a unit reuses one of the existing slots ([coordinator-setup.md](coordinator-setup.md#slots)).
-- **A decision is a file.** Each decision of a record is its own file in the scope's `.plan/decisions/`, named by its identifier, and the index keeps the findings, the questions and the rest. Two units conflict only when they change one decision, and the stack order expresses that. Two units that mint one number add one file, which git reports as a conflict. The single minter prevents it.
+- **A decision is a file.** Each decision of a record is its own file in the scope's `.plan/decisions/`, named by its identifier, and the index keeps the findings, the questions and the rest. Two units conflict only when they change one decision, and the stack order expresses that. Two units that mint one number add one file, which git reports as a conflict. `.scripts/next-id.sh` prevents it: it hands out one more than the highest number on any branch, in any worktree on this machine and in its own ledger.
 
 ### Stacks
 

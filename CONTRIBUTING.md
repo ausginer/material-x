@@ -40,6 +40,14 @@ Both guards carry weight. `( —|$)` stops `DRF-1` answering for `DRF-13`, and t
 - `##### F-2 §Specification` is a named **sub-clause** of that entry. It goes below `####` and under the entry claiming the same identifier.
 - A heading that _mentions_ an identifier does not claim it. A document analysing an entry it does not own names it in a parenthesis — `### Part factory determinism (F-2)` — and opens with **Canonical entry: `F-2` — …**.
 
+**A new entry's number comes from a script,** which the architect who writes the entry runs, in any slot (`repo:RD-76`):
+
+```sh
+.scripts/next-id.sh repo:RD
+```
+
+It prints one address, such as `repo:RD-78`, and reserves it. The number is one more than the highest in use on any branch, in any worktree on this machine and in the numbers the script has handed out, so two slots never take one number. It writes no file. It hands out the families that a scope row in `.scripts/entry.ts` names as `minted`, and refuses a frozen one, such as `repo:RF`, because a new finding is an issue.
+
 **An entry's stable anchor is its qualified address, never a heading fragment.** A GitHub anchor is the slug of the whole rendered heading, so `00-index.md#f-2` addresses nothing on `#### F-2 — Part factories must be…` and breaks again on the next retitling. Link the document, or a section heading carrying no identifier; write `drag2:F-2` for the entry.
 
 ---
@@ -468,3 +476,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-11-26 | Reading one entry of a record | **Changed:** a decision is a file of its own in its scope's `.plan/decisions/`, read with `cat`, and a scope's decisions are listed by title with `grep`. The `awk` idiom reads an entry of an index, such as a finding. It used to read `drag:DRD-13` from drag's index, which held every decision. Record: `repo:RD-64` |
 | 2026-11-26 | Part I, Shape | **Added:** an event with data of its own is a named class extending `Event`, and every other event is a plain `Event`, each with its flags stated where it is dispatched or in its class. `@ydinjs/core`'s `createEventNotifier` and `DEFAULT_EVENT_INIT` were the shared factory and defaults, and they are deleted. No document stated it before. Record: `repo:RD-52`, `repo:RF-117` |
 | 2026-11-29 | Reading one entry of a record | **Changed:** a finding is an issue, `#N`, read with `.scripts/finding.ts`, and the registers' findings are frozen. The `awk` idiom reads a frozen finding. The section used to list a finding among a record's `####` entries. Record: `repo:RD-56` |
+| 2026-11-29 | Reading one entry of a record | **Added:** a new entry's number comes from `.scripts/next-id.sh`, which any architect runs in any slot. No document named how a number is chosen: the main slot's architect, the only one who minted, read the highest number by hand. Record: `repo:RD-76` |
