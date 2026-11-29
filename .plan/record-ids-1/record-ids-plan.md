@@ -86,6 +86,29 @@ Applied to `main`'s text after stage 4 merges:
 - **`findings.md`'s** _"The main slot's architect registers"_ is stage 4's, which changes it.
 - **`CONTRIBUTING.md`'s** _Reading one entry of a record_ gains the command beside `entry.sh`, with a row in its change record.
 - **`RD-64` property 8** gets a dated note: the decision that mints this plan supersedes _"The single minter stays"_. Written by the architect with `RD-76`, on this branch, so the implementer owes no edit to it.
+- **The review conventions,** added by `RD-76`'s amendment on `reviewer-6` of the [feature proof](../reviews/record-ids-1/feature-proof-claude.md) at `2be5cc151`. They are in [the words](#the-review-conventions-words) below.
+
+### The review conventions' words
+
+**What has to hold:** no document tells a pass, a summary or the consolidator to propose, mint or register a numbered id, or to keep a high-water mark for one. A number comes from `next-id.sh` or is an issue's, and a pass's ids stay in its review file. The words below meet it, and an implementer who finds a closer wording may use it if it meets the same property.
+
+- **`review-findings.md` §Artifacts,** the paragraph that opens _"A summary proposes canonical ids; the register that owns the family assigns them"_, is replaced whole by:
+
+  > **A number comes from its allocator, and no review allocates one.** A decision's number, and each number of a family that a scope's row in `entry.ts` names as `minted`, comes from `.scripts/next-id.sh`, which an architect runs when the entry is recorded (`repo:RD-76`). A finding's number is its issue's, which GitHub allocates. A summary proposes a decision without a number.
+
+  The next paragraph, _"No pass or summary gives a finding a number"_, stays. So does _"A summary's headings must not claim the ids they propose"_: a heading that opens with the grammar still claims an id, and this ruling doesn't read that rule further.
+
+- **`consolidator.md`, the paragraph _"Then consolidate"_:** from _"and propose canonical `I-` ids and decisions for the register"_ to the paragraph's end, the text becomes:
+
+  > and propose decisions without a number: the architect who records one takes it from `.scripts/next-id.sh`. A finding that outlives the branch is proposed for an issue, which the architect opens: the mapping is `Local → #N`, filled in when the issue exists, and no summary numbers a finding.
+
+- **`consolidator.md`, the paragraph _"Allocate each canonical prefix independently"_:** the first two sentences become one, and the third stays:
+
+  > **A mechanical witness you cite must prove every claim you attach to it.** Where it proves only part, say which part, and what remains unestablished.
+
+- **`agent-workflow.md` §Records and concise returns,** the paragraph on the repository's record: its last sentence, _"Allocation and local-to-canonical proposals follow `review-findings.md`"_, becomes _"How a number is given, and a review's local ids, follow `review-findings.md`."_
+
+None of the four has a change record of its own. `RD-76`'s amendment keeps what they said before.
 
 ## The unit
 
@@ -127,3 +150,4 @@ No finding is proposed.
 
 - **2026-11-29:** the first plan, with Q1 and Q2 open.
 - **2026-11-29, this revision:** the owner answered _"ID Q1-Q2 (a)"_, relayed by the coordinator, and the proposed entry is minted as `RD-76` in slot `b`, under the coordinator's reservation. `RD-64` property 8's dated note is written with it. Nothing that landed on `main` after `b8b21286f` touches the plan: `7495d2b5f` (#340) is `tproc`'s token tables.
+- **2026-11-29, on the feature proof:** `reviewer-6` is ruled in this unit. `ID-5` gains [the review conventions' words](#the-review-conventions-words), and `RD-76` property 6 lists them. The paragraph described canonical ids, which `RD-56` already ended, but its reason, that no allocator exists for a series numbered by hand, is false only after this unit. The four places are a few sentences, and no other open branch changes them.
