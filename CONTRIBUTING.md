@@ -8,7 +8,7 @@ The single source of truth for **how code is written here**: source conventions 
 
 ## Reading one entry of a record
 
-A record under `packages/*/.plan/` states each decision, finding, invariant, measurement, criterion, standing condition and obligation as a `####` entry (`drag2:D-171`, `drag2:D-173`). To read one back:
+A record under `packages/*/.plan/` states each decision, invariant, measurement, criterion, standing condition and obligation as a `####` entry (`drag2:D-171`, `drag2:D-173`). To read one back:
 
 ```sh
 .scripts/entry.sh drag:DRD-13
@@ -22,7 +22,9 @@ A record under `packages/*/.plan/` states each decision, finding, invariant, mea
 grep -h '^#### ' packages/drag/.plan/decisions/*.md | sort -V
 ```
 
-The headings themselves stay local, so with no toolchain to hand one entry of an index, such as a finding, extracts standalone:
+**A finding is an issue,** addressed as `#N` and read with `node .scripts/finding.ts <number>`, as [`findings.md`](.agents/docs/findings.md) says. The registers' `RF-`, `DRF-` and `RQ-` entries are frozen, and `entry.sh` prints one with its register's frozen paragraph after it.
+
+The headings themselves stay local, so with no toolchain to hand one entry of an index, such as a frozen finding, extracts standalone:
 
 ```sh
 awk -v re="^#### DRF-13( —|$)" \
@@ -465,3 +467,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-11-21 | Part I, Language and platform | **Changed:** on the owner's decisions, the floor and the source rule are current Baseline before a package's 1.0.0, whatever year a feature became Baseline. From 1.0.0, each major version pins the Baseline of an ended year, and source uses only what it includes. Each package whose code runs in a browser states this in its manifest's `browserslist` field by its first release. The rule used to say _Use **Baseline-2025** features_, which forbade `field-sizing` (Baseline since June 2026). The floor used to be _the current stable release of Chromium, Firefox and Safari_ for material-x only, and a browserslist was to replace it. Record: `repo:RD-20`, `repo:RD-27` |
 | 2026-11-26 | Reading one entry of a record | **Changed:** a decision is a file of its own in its scope's `.plan/decisions/`, read with `cat`, and a scope's decisions are listed by title with `grep`. The `awk` idiom reads an entry of an index, such as a finding. It used to read `drag:DRD-13` from drag's index, which held every decision. Record: `repo:RD-64` |
 | 2026-11-26 | Part I, Shape | **Added:** an event with data of its own is a named class extending `Event`, and every other event is a plain `Event`, each with its flags stated where it is dispatched or in its class. `@ydinjs/core`'s `createEventNotifier` and `DEFAULT_EVENT_INIT` were the shared factory and defaults, and they are deleted. No document stated it before. Record: `repo:RD-52`, `repo:RF-117` |
+| 2026-11-29 | Reading one entry of a record | **Changed:** a finding is an issue, `#N`, read with `.scripts/finding.ts`, and the registers' findings are frozen. The `awk` idiom reads a frozen finding. The section used to list a finding among a record's `####` entries. Record: `repo:RD-56` |

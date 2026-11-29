@@ -1,0 +1,31 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+const o = { encoding: 'utf8' as const, maxBuffer: 1 << 28 };
+const titles: string[] = JSON.parse(execFileSync('gh', ['issue', 'list', '--state', 'open', '--limit', '1000', '--json', 'title'], o)).map((i: { title: string }) => i.title);
+let total = 0, withIssue = 0; const noIssue: string[] = []; const noClose: string[] = [];
+for (const [f, sc] of [['.plan/00-index.md', 'repo'], ['packages/drag/.plan/00-index.md', 'drag']] as const) {
+  const src = readFileSync(f, 'utf8');
+  const parts = src.split(/^(?=#{1,4} )/m);
+  for (const p of parts) {
+    const m = /^#### ((?:RF|RQ|DRF)-\d+)/.exec(p); if (!m) continue;
+    total++; const addr = `${sc}:${m[1]}`;
+    const re = new RegExp(`^${addr}([^0-9]|$)`);
+    if (titles.some((t) => re.test(t))) { withIssue++; continue; }
+    noIssue.push(addr);
+    if (!/\*\*(Closed|Answered|Withdrawn|Superseded|Resolved|Obsolete)\b/i.test(p) && !/\*\*[^*]*\b(closed|answered|withdrawn)\b[^*]*\*\*/i.test(p)) noClose.push(addr);
+  }
+}
+console.log({ total, withIssue, noIssue: noIssue.length, openIssues: titles.length });
+console.log('no closing phrase, no issue:', noClose.join(' ') || 'none');
+const later: string[] = [];
+for (const [f, sc] of [['.plan/00-index.md', 'repo'], ['packages/drag/.plan/00-index.md', 'drag']] as const) {
+  for (const p of readFileSync(f, 'utf8').split(/^(?=#{1,4} )/m)) {
+    const m = /^#### ((?:RF|RQ|DRF)-\d+)/.exec(p); if (!m) continue;
+    const addr = `${sc}:${m[1]}`; if (!noIssue.includes(addr)) continue;
+    const text = p.replace(/~~[\s\S]*?~~/g, '');
+    const lastClose = Math.max(...[...text.matchAll(/\*\*[^*]*\b(Closed|closed|Answered|answered|Withdrawn|withdrawn)\b/g)].map((x) => x.index!), -1);
+    const lastOpen = Math.max(...[...text.matchAll(/\*\*(Open|Reopened|Still open|Stays open|Remains open)\b/gi)].map((x) => x.index!), -1);
+    if (lastOpen > lastClose) later.push(addr);
+  }
+}
+console.log('an open phrase after the last closing one:', later.join(' ') || 'none');

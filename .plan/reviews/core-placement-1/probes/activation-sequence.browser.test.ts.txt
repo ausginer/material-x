@@ -1,0 +1,90 @@
+// Probe for the feature proof of #345 at bc7336894: on a host that uses both
+// useClickActivation and useFormActivation, which click events reach
+// useFormActivation's listener, and with what defaultPrevented.
+// Copied into packages/core/tests/ to run, then removed:
+//   MX_TEST_ENGINES=<engine> aube exec just test tests/activation-sequence.browser.test.ts
+import { expect, it } from 'vitest';
+import { useClickActivation } from '../src/controllers/useClickActivation.ts';
+import { useFormActivation } from '../src/controllers/useFormActivation.ts';
+import { ControlledElement } from '../src/element.ts';
+import { host } from './browser.ts';
+
+class FormButton extends ControlledElement {
+  static readonly formAssociated = true;
+  type: string | null = null;
+}
+
+type Seen = { origin: 'host' | 'target'; prevented: boolean };
+
+function setup(order: 'click-first' | 'form-first') {
+  const seen: Seen[] = [];
+  let submits = 0;
+  let target!: HTMLButtonElement;
+  const element = host<FormButton>((instance) => {
+    target = instance
+      .attachShadow({ mode: 'open' })
+      .appendChild(document.createElement('button'));
+    const add = instance.addEventListener.bind(instance);
+    // Wraps useFormActivation's listener, the host's only non-capture click
+    // listener, to record each click it receives.
+    instance.addEventListener = ((type: string, listener: any, options?: any) => {
+      const capture = typeof options === 'boolean' ? options : options?.capture;
+      if (type === 'click' && !capture) {
+        return add(type, (event: Event) => {
+          seen.push({
+            origin: event.composedPath()[0] === instance ? 'host' : 'target',
+            prevented: event.defaultPrevented,
+          });
+          listener(event);
+        }, options);
+      }
+      return add(type, listener, options);
+    }) as typeof instance.addEventListener;
+    if (order === 'click-first') {
+      useClickActivation(instance, target);
+      useFormActivation(instance);
+    } else {
+      useFormActivation(instance);
+      useClickActivation(instance, target);
+    }
+  }, FormButton);
+  const form = document.createElement('form');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submits += 1;
+  });
+  form.append(element);
+  document.body.append(form);
+  return { element, seen, submits: () => submits };
+}
+
+for (const order of ['click-first', 'form-first'] as const) {
+  it(`host click, ${order}: the form listener receives only the target's click`, () => {
+    const { element, seen, submits } = setup(order);
+    element.click();
+    expect({ seen, submits: submits() }).toStrictEqual({
+      seen: [{ origin: 'target', prevented: false }],
+      submits: 1,
+    });
+  });
+}
+
+// The guard's remaining path: a consumer's click listener, added before the
+// host connects, cancels the click before useFormActivation's listener runs.
+// Passes unmutated; f5 (no defaultPrevented guard) makes it fail.
+it('a click that a consumer cancelled before the form listener submits nothing', () => {
+  const element = host<FormButton>(useFormActivation, FormButton);
+  const form = document.createElement('form');
+  let submits = 0;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submits += 1;
+  });
+  element.addEventListener('click', (event) => event.preventDefault());
+  form.append(element);
+  document.body.append(form);
+
+  element.click();
+
+  expect(submits).toBe(0);
+});

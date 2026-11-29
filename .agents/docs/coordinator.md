@@ -9,7 +9,7 @@ Read [agent-workflow.md](agent-workflow.md) in full and use [coordinator-setup.m
 - [AGENTS.md](../../AGENTS.md) governs branch safety, publication, evidence and role sessions. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns source conventions and the size and ownership policy.
 - [architecture.md](architecture.md) maps the Web Components system. Package manifests, `files.json` and source establish the current shipped surface.
 - `packages/<package>/.plan/` owns package decisions, reviews and measurements.
-- [.plan/00-index.md](../../.plan/00-index.md) owns repository-level records and obligations, including verification infrastructure. Do not book that work to a package's register.
+- [.plan/00-index.md](../../.plan/00-index.md) owns repository-level records and obligations, including verification infrastructure, and holds the repository's frozen findings. A new repository-level finding is an issue with the `repo` label ([findings.md](findings.md)). Do not book that work to a package's register or label.
 - [handoff.md](handoff.md) owns finalization, and [review-findings.md](review-findings.md) owns review artifacts and tiers.
 
 The workspace contains core, tproc, material-x, drag, box-quad and the three build-tool packages. `@ydinjs/drag` is the production drag package. Recover its status from `packages/drag/.plan/00-index.md` and source rather than assuming a merge or consumer migration has happened.
@@ -24,7 +24,7 @@ Put the summary before the next task prompt so the owner can spot an unwanted di
 
 ## Route one bounded task
 
-Route architectural, contract, parity and public-surface choices to `architect`, settled implementation to `implementer`, feature proof to `reviewer`, and an acceptance round to `consolidator`. The role definitions under [.claude/agents/](../../.claude/agents/) decide their exact authority and review cadence. Prepare one compact English prompt naming the input revision, governing records and completion boundary. The owner launches or resumes the session; do not launch or automatically resume top-level role sessions yourself. Check `verify` on the unit's head: route a failure to the implementer, and propose no acceptance or merge before it passes.
+Route architectural, contract, parity and public-surface choices to `architect`, settled implementation to `implementer`, feature proof to `reviewer`, and an acceptance round to `consolidator`. The role definitions under [.claude/agents/](../../.claude/agents/) decide their exact authority and review cadence. Prepare one compact English prompt naming the input revision, governing records and completion boundary. A prompt about a finding pins `#N rM`, with `decisions at <sha>` when its body names a decision. A prompt about an open frozen entry names its address and its issue ([findings.md](findings.md#a-frozen-entry)). The owner launches or resumes the session; do not launch or automatically resume top-level role sessions yourself. Check `verify` on the unit's head: route a failure to the implementer, and propose no acceptance or merge before it passes.
 
 For an authorized prototype in an isolated worktree, require committed runnable source there, as [Architecture prototypes](agent-workflow.md#architecture-prototypes) specifies. Keep the main checkout and adopted decisions unchanged; do not require the prototype branch's source to stay unchanged, which would leave the owner with only patches or scratch copies to inspect.
 

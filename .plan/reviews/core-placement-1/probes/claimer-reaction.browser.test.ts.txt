@@ -1,0 +1,63 @@
+// Probe for the feature proof of #345 at bc7336894: an element whose own
+// attributeChangedCallback writes an attribute that the claimer owns, as a
+// consumer's custom element does in reaction to the claimer's write. RD-73
+// property 4: the claim ends when anyone else writes the attribute.
+// Copied into packages/core/tests/ to run, then removed:
+//   MX_TEST_ENGINES=<engine> aube exec just test tests/claimer-reaction.browser.test.ts
+import { expect, it } from 'vitest';
+import { AttributeClaimer } from '../src/utils/AttributeClaimer.ts';
+
+class Reacting extends HTMLElement {
+  static readonly observedAttributes = ['aria-disabled'];
+
+  attributeChangedCallback(_: string, __: string | null, value: string | null): void {
+    // The element's own semantics: a disabled one is a note, not a button.
+    if (value === 'true') {
+      this.setAttribute('role', 'note');
+    }
+  }
+}
+customElements.define('x-reacting', Reacting);
+
+function setup(): readonly [HTMLElement, AttributeClaimer] {
+  const element = document.createElement('x-reacting');
+  document.body.append(element);
+  return [element, new AttributeClaimer(element)];
+}
+
+it("keeps the role that the element's reaction wrote on a later set", async () => {
+  const [element, claimer] = setup();
+  claimer.set({ role: 'button' });
+  await Promise.resolve();
+  claimer.set({ 'aria-disabled': 'true' });
+  await Promise.resolve();
+  const afterReaction = element.getAttribute('role');
+
+  claimer.set({ role: 'button' });
+
+  expect([afterReaction, element.getAttribute('role')]).toStrictEqual(['note', 'note']);
+});
+
+it("keeps the role that the element's reaction wrote on release", async () => {
+  const [element, claimer] = setup();
+  claimer.set({ role: 'button' });
+  await Promise.resolve();
+  claimer.set({ 'aria-disabled': 'true' });
+  await Promise.resolve();
+
+  claimer.release();
+
+  expect(element.getAttribute('role')).toBe('note');
+});
+
+it('control: the same write from outside the set ends the claim', async () => {
+  const [element, claimer] = setup();
+  claimer.set({ role: 'button' });
+  await Promise.resolve();
+  element.setAttribute('aria-disabled', 'true');
+  await Promise.resolve();
+
+  claimer.set({ role: 'button' });
+
+  expect(element.getAttribute('role')).toBe('note');
+});
