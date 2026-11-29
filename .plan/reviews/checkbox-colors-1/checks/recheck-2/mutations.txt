@@ -1,0 +1,196 @@
+# Recheck 2 of #338 at f6d6eb521, 2026-11-29: probes/recheck-2/mutate.sh.txt, in a temporary detached worktree of the head, one engine at a time.
+# 'sheet <' lines are the head's compiled sheet lines that the mutation removes, '>' those it adds. Rows are the spec file's (31) or, for bridge-raw, the spec and node files' (38); no-unknown-throw runs the node file (7).
+
+## chromium
+== no-uhover-outline (chromium)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the unselected outline color when hovered 181ms
+== no-ufocus-outline (chromium)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the unselected outline color when focused 172ms
+== no-upressed-outline (chromium)
+  sheet < :host(:active) {
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet < }
+  sheet < 
+  exit 0
+    Tests  31 passed (31)
+== no-outline-appends (chromium)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet < }
+  sheet < 
+  sheet < :host(:active) {
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  3 failed | 28 passed (31)
+    × should draw the unselected outline color when focused 100ms
+    × should draw the unselected outline color when hovered 172ms
+    × should draw the unselected outline color when pressed 132ms
+== no-udisabled-outline (chromium)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the disabled outline color when unselected 127ms
+== no-sdisabled-icon (chromium)
+  sheet <   --_icon-color: var(--md-sys-color-surface, #f7fbea);
+  exit 1
+    AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(4, 5, 6)' // Object.is equality
+    Tests  2 failed | 29 passed (31)
+    × should draw the disabled icon color when checked 123ms
+    × should draw the disabled icon color when indeterminate 80ms
+== sel-hover-no-uhover (chromium)
+  sheet <   --_state-layer-color: var(--md-sys-color-primary, #3e6700);
+  sheet >   --_state-layer-opacity: 0.08;
+  exit 1
+    AssertionError: expected 'rgb(25, 29, 19)' to be 'rgb(62, 103, 0)' // Object.is equality
+    Tests  2 failed | 29 passed (31)
+    × should draw the selected hovered state layer color when checked 185ms
+    × should draw the selected hovered state layer color when indeterminate 140ms
+== bridge-raw (chromium)
+  exit 1
+    AssertionError: expected '#191D13' to match /^var\(--md-sys-color-on-surface, #[…/iu
+    AssertionError: expected 'rgb(4, 5, 6)' to be 'rgb(247, 251, 234)' // Object.is equality
+    Tests  3 failed | 35 passed (38)
+    × should draw the disabled icon color when checked 123ms
+    × should draw the disabled icon color when indeterminate 63ms
+    × should resolve a system color as its custom property with a fallback 2ms
+== no-unknown-throw (chromium)
+  exit 1
+    AssertionError: promise resolved "{ values: {} }" instead of rejecting
+    Tests  1 failed | 6 passed (7)
+    × should reject an unknown token 3ms
+
+## firefox
+== no-uhover-outline (firefox)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the unselected outline color when hovered 220ms
+== no-ufocus-outline (firefox)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the unselected outline color when focused 155ms
+== no-upressed-outline (firefox)
+  sheet < :host(:active) {
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet < }
+  sheet < 
+  exit 0
+    Tests  31 passed (31)
+== no-outline-appends (firefox)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet < }
+  sheet < 
+  sheet < :host(:active) {
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  3 failed | 28 passed (31)
+    × should draw the unselected outline color when focused 166ms
+    × should draw the unselected outline color when hovered 213ms
+    × should draw the unselected outline color when pressed 141ms
+== no-udisabled-outline (firefox)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the disabled outline color when unselected 233ms
+== no-sdisabled-icon (firefox)
+  sheet <   --_icon-color: var(--md-sys-color-surface, #f7fbea);
+  exit 1
+    AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(4, 5, 6)' // Object.is equality
+    Tests  2 failed | 29 passed (31)
+    × should draw the disabled icon color when checked 247ms
+    × should draw the disabled icon color when indeterminate 168ms
+== sel-hover-no-uhover (firefox)
+  sheet <   --_state-layer-color: var(--md-sys-color-primary, #3e6700);
+  sheet >   --_state-layer-opacity: 0.08;
+  exit 1
+    AssertionError: expected 'rgb(25, 29, 19)' to be 'rgb(62, 103, 0)' // Object.is equality
+    Tests  2 failed | 29 passed (31)
+    × should draw the selected hovered state layer color when checked 215ms
+    × should draw the selected hovered state layer color when indeterminate 315ms
+== bridge-raw (firefox)
+  exit 1
+    AssertionError: expected '#191D13' to match /^var\(--md-sys-color-on-surface, #[…/iu
+    AssertionError: expected 'rgb(4, 5, 6)' to be 'rgb(247, 251, 234)' // Object.is equality
+    Tests  3 failed | 35 passed (38)
+    × should draw the disabled icon color when checked 135ms
+    × should draw the disabled icon color when indeterminate 129ms
+    × should resolve a system color as its custom property with a fallback 3ms
+
+## webkit
+== no-uhover-outline (webkit)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the unselected outline color when hovered 175ms
+== no-ufocus-outline (webkit)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the unselected outline color when focused 169ms
+== no-upressed-outline (webkit)
+  sheet < :host(:active) {
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet < }
+  sheet < 
+  exit 0
+    Tests  31 passed (31)
+== no-outline-appends (webkit)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  sheet < }
+  sheet < 
+  sheet < :host(:active) {
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  3 failed | 28 passed (31)
+    × should draw the unselected outline color when focused 78ms
+    × should draw the unselected outline color when hovered 177ms
+    × should draw the unselected outline color when pressed 115ms
+== no-udisabled-outline (webkit)
+  sheet <   --_outline-color: var(--md-sys-color-on-surface, #191d13);
+  exit 1
+    AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+    Tests  1 failed | 30 passed (31)
+    × should draw the disabled outline color when unselected 133ms
+== no-sdisabled-icon (webkit)
+  sheet <   --_icon-color: var(--md-sys-color-surface, #f7fbea);
+  exit 1
+    AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(4, 5, 6)' // Object.is equality
+    Tests  2 failed | 29 passed (31)
+    × should draw the disabled icon color when checked 122ms
+    × should draw the disabled icon color when indeterminate 58ms
+== sel-hover-no-uhover (webkit)
+  sheet <   --_state-layer-color: var(--md-sys-color-primary, #3e6700);
+  sheet >   --_state-layer-opacity: 0.08;
+  exit 1
+    AssertionError: expected 'rgb(25, 29, 19)' to be 'rgb(62, 103, 0)' // Object.is equality
+    Tests  2 failed | 29 passed (31)
+    × should draw the selected hovered state layer color when checked 219ms
+    × should draw the selected hovered state layer color when indeterminate 129ms
+== bridge-raw (webkit)
+  exit 1
+    AssertionError: expected '#191D13' to match /^var\(--md-sys-color-on-surface, #[…/iu
+    AssertionError: expected 'rgb(4, 5, 6)' to be 'rgb(247, 251, 234)' // Object.is equality
+    Tests  3 failed | 35 passed (38)
+    × should draw the disabled icon color when checked 137ms
+    × should draw the disabled icon color when indeterminate 65ms
+    × should resolve a system color as its custom property with a fallback 3ms

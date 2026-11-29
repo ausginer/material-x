@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Recheck 2 of #338 at f6d6eb521: mutations of the checkbox's style modules and of the bridge, in a
+# temporary detached worktree of the head. Each makes exact-once edits (edit.py), prints the compiled
+# sheet's diff from the head's for a style mutation, runs the spec file in $ENGINE (default chromium),
+# or the bridge's node file for a node-only mutation, and restores the files from HEAD.
+# Usage: ENGINE=<engine> mutate.sh <name>...
+set -uo pipefail
+S=/tmp/claude-1000/-workspaces-material-x/a424b490-0ecd-437e-9d58-cb8c92e76f33/scratchpad
+W="${S:?}/wt/packages/material-x"
+ENGINE=${ENGINE:-chromium}
+U=src/checkbox/styles/utils.ts
+K=src/checkbox/styles/default/tokens.ts
+B=tests/support/visual-contracts.node.ts
+e() { python3 -I "${S:?}/probes/edit.py" "$@"; }
+cd "${W:?}" || exit 1
+[[ -f "${S:?}/out/sheet-head.css" ]] || node ../../.scripts/css/debug.ts src/checkbox/styles/default/main.css.ts > "${S:?}/out/sheet-head.css"
+
+apply() {
+  case "$1" in
+    no-uhover-outline) e $K "    .append('unselected.hover', {\n      'outline.color': \`\${SET_NAME}.unselected.hover.outline.color\`,\n    })\n" ;;
+    no-ufocus-outline) e $K "    .append('unselected.focus', {\n      'outline.color': \`\${SET_NAME}.unselected.focus.outline.color\`,\n    })\n" ;;
+    no-upressed-outline) e $K "    .append('unselected.pressed', {\n      'outline.color': \`\${SET_NAME}.unselected.pressed.outline.color\`,\n    })\n" ;;
+    no-outline-appends) apply no-uhover-outline && apply no-ufocus-outline && apply no-upressed-outline ;;
+    no-udisabled-outline) e $K "    .append('unselected.disabled', {\n      'outline.color': \`\${SET_NAME}.unselected.disabled.outline.color\`,\n    })\n" ;;
+    no-sdisabled-icon) e $K "    .append('selected.disabled', {\n      'icon.color': \`\${SET_NAME}.selected.disabled.icon.color\`,\n    })\n" ;;
+    sel-hover-no-uhover) e $U 'selectedDefault,\n      unselectedHover,\n' 'selectedDefault,\n' ;;
+    bridge-raw) e $B '  return { values };\n' "  return {\n    values: Object.fromEntries(\n      Object.entries(values).map(([k, v]) => [\n        k,\n        String(v).replace(/^var\\\\(--[^,]+, (.*)\\\\)\$/u, '\$1'),\n      ]),\n    ),\n  };\n" ;;
+    no-unknown-throw) e $B '  for (const token of request.tokens) {\n    if (values[token] == null) {\n      throw new Error(`Unknown Material token "${token}"`);\n    }\n  }\n' ;;
+    *) echo "unknown $1"; return 1 ;;
+  esac
+}
+
+for name in "$@"; do
+  echo "== $name ($ENGINE)"
+  apply "$name" || { git checkout -q -- src tests; continue; }
+  if [[ $name != bridge-* && $name != no-unknown-throw ]]; then
+    node ../../.scripts/css/debug.ts src/checkbox/styles/default/main.css.ts > "${S:?}/out/sheet-m.css" 2>&1
+    diff "${S:?}/out/sheet-head.css" "${S:?}/out/sheet-m.css" | grep -E '^[<>]' | sed 's/^/  sheet /' | head -14
+    diff -q "${S:?}/out/sheet-head.css" "${S:?}/out/sheet-m.css" >/dev/null && echo "  sheet identical to the head's"
+  fi
+  if [[ $name == no-unknown-throw ]]; then files=tests/support/visual-contracts.node.test.ts
+  elif [[ $name == bridge-raw ]]; then files="tests/support/visual-contracts.node.test.ts tests/checkbox/checkbox.spec.browser.test.ts"
+  else files=tests/checkbox/checkbox.spec.browser.test.ts; fi
+  # shellcheck disable=SC2086
+  MX_TEST_ENGINES=$ENGINE timeout 600 aube exec just test $files > "${S:?}/out/mut-$name-$ENGINE.log" 2>&1; echo "  exit $?"
+  sed 's/\x1b\[[0-9;]*m//g' "${S:?}/out/mut-$name-$ENGINE.log" | grep -E '^ +(×|✗) |^ +Tests |AssertionError' | sed 's/^ */  /' | sort | uniq -c | sed 's/^ *1 /  /'
+  git checkout -q -- src tests
+done
+git -C "${W:?}" status --short

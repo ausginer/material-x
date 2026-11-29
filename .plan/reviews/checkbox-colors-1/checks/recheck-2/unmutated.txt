@@ -1,0 +1,5 @@
+# Recheck 2 of #338 at f6d6eb521, 2026-11-29, Chromium, in the temporary worktree, unmutated:
+# tests/checkbox/checkbox.spec.browser.test.ts tests/checkbox/checkbox.browser.test.ts tests/core/focus-layer.spec.browser.test.ts tests/core/animations/ripple.browser.test.ts tests/support/visual-contracts.node.test.ts
+
+ Test Files  5 passed (5)
+      Tests  157 passed (157)
