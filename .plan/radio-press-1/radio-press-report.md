@@ -26,7 +26,12 @@ The sheet gains three declarations in two blocks and one rule, and loses nothing
 - **Property 2:** under a pointer press, unselected and checked, the wave draws that selection's pressed state layer. All three engines.
 - **Property 3:** after Space on a focused checked radio, the wave runs and draws `selected.pressed`. Firefox only. The row's comment says that Chromium and WebKit fire no `click` and run no wave.
 
-The keyboard rows also assert that the wave's animation runs, so a row can't pass on the rule alone.
+Every row also asserts that the wave's animation runs, because the rule sets the `::after` style whether or not a wave runs. An `afterEach` releases the pointer, as the checkbox's spec does, so the next row and the next file start with no button down.
+
+**Remediation of the [feature proof](../reviews/radio-press-1/feature-proof-claude.md)** at `d5e4a7d50`:
+
+- **`reviewer-1`:** the pointer rows assert `waveRuns` too. Under the proof's `pointer-no-wave` mutation, in which the ripple's non-touch `pointerdown` starts no wave, both pointer rows fail in each engine on `runs: false` ([reading](checks/pointer-no-wave.txt), [script](probes/pointer-no-wave.sh)). The keyboard rows pass under it.
+- **`reviewer-2`:** the file releases the pointer in `afterEach`. Run before the proof's next-file probe, in one sequential run, the next file's first `pointermove` reads `buttons: 0` in each engine, as the probe's control does alone ([reading](checks/next-file.txt)).
 
 ## The probe
 
@@ -49,6 +54,8 @@ With `29f5597d6`'s radio styles ([reading](checks/witness.txt)), each row fails 
 
 With the change, the rows pass: 3 and 1 skipped in Chromium and WebKit, and 4 in Firefox ([reading](checks/change.txt)).
 
+After the remediation, the witness is run again at `29f5597d6`'s styles ([reading](checks/witness-2.txt)). Each row still fails in each engine that runs it, on the drawn values while its wave runs.
+
 ## Checks
 
 - material-x's suite in Chromium: 54 files, 2,984 passed, 2 expected failures, 1 skipped (the Firefox row).
@@ -68,4 +75,4 @@ No radio visual row draws a press: the hovered and focused rows don't run the wa
 
 ## What is left
 
-The pull request, and `verify` on its head.
+Nothing in the unit. The pull request is #367, and acceptance waits for `verify` on its head.

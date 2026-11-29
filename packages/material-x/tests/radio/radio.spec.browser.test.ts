@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/radio/radio.ts';
 import { nextFrame, resolveComputed } from '../browser.ts';
@@ -77,12 +77,19 @@ async function activateByKeyboard(element: HTMLElement): Promise<void> {
   await userEvent.keyboard('{Space}');
 }
 
+afterEach(async () => {
+  // A pointer row leaves the button down, and so does a row that fails mid-press.
+  await commands.pointerRelease().catch(() => {});
+});
+
 describe('mx-radio press wave visual contract', () => {
   /*
    * The press wave draws the pressed state layer of the host's selection for
    * every activation: a pointer press, which also hovers the host, and a
    * keyboard one, which neither hovers it nor makes it `:active`. The radio is
-   * controlled, so an activation doesn't change its selection.
+   * controlled, so an activation doesn't change its selection. Each row
+   * asserts that the wave runs, because the rule sets the `::after` style
+   * whether or not it does.
    */
   it('should draw the keyboard press wave as the unselected pressed state layer', async () => {
     const element = createRadio();
@@ -120,7 +127,10 @@ describe('mx-radio press wave visual contract', () => {
       const element = createRadio(...attributes);
       await press(element);
 
-      expect(waveOf(element)).toStrictEqual(await stateLayer(state));
+      expect({ runs: waveRuns(element), ...waveOf(element) }).toStrictEqual({
+        runs: true,
+        ...(await stateLayer(state)),
+      });
     },
   );
 });
