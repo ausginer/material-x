@@ -76,6 +76,8 @@ The rest of the remediation doesn't wait for Q3. When the owner answers:
 - **(a):** the constructor sets the internals' role to `none`. One row in Chromium: a divider with an `id` between `mx-list`'s items has no node, and the list's items stay `listitem`s. **Witness:** the role removed fails it. The JSDoc's and `divider.mdx`'s _"it has no role"_ becomes _"it is presentational"_. The `aria-label` warning stays. The architect amends `RD-70` property 3 before the implementer starts.
 - **(b):** the architect narrows property 3. The JSDoc and `divider.mdx`'s _Accessibility_ say that in Chromium an `id` makes the divider an unnamed `generic` node, and advise against an `id` on a divider in `mx-list`. No row: a row would read Chromium's rule for any element with an `id`, not the divider's.
 
+**Answered (a), dated 2026-11-29 by the architect:** the owner chose (a) on 2026-11-28, and `RD-70`'s fourth amendment changes property 3. The implementer's part is (a)'s, above.
+
 ## The implementer's list
 
 1. **Source:** the third amendment's property in `divider/styles/default/main.styles.css`, with its comment.

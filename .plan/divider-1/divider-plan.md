@@ -43,7 +43,7 @@
 
 ### Accessibility
 
-**Decorative by default, as M3 says:** no role, no tab stop, and no node in the accessibility tree. The simple box has no node in Chromium with no role ([reading](checks/simple-box.txt)). A host that holds an absolutely positioned line, or is a containing block for one, would be a `generic` ([reading](checks/host-role.txt)), which is why geometry 8 has none. Until `RD-70`'s second amendment, this said that the internals' role is `none`, which removed that node. That is also what makes it valid directly inside `mx-list`. A page that wants a separator announced sets `role="separator"` on a divider outside a list. `orientation` sets the internals' `ariaOrientation`, so a vertical separator is exposed as vertical without the page writing `aria-orientation`, and a page's `aria-orientation` stands. The docs say not to give a divider `role="separator"` in `mx-list`. **A divider with an `id` is a node in Chromium:** [Q3](#q3--a-divider-with-an-id), open.
+**Decorative by default, as M3 says:** the internals' role is `none`, and there is no tab stop and no node in the accessibility tree. The simple box has no node in Chromium with no role ([reading](checks/simple-box.txt)). A host that holds an absolutely positioned line, or is a containing block for one, would be a `generic` ([reading](checks/host-role.txt)), which is why geometry 8 has none. Until `RD-70`'s second amendment, the internals' role `none` was there to remove that node. That is also what makes it valid directly inside `mx-list`. A page that wants a separator announced sets `role="separator"` on a divider outside a list. `orientation` sets the internals' `ariaOrientation`, so a vertical separator is exposed as vertical without the page writing `aria-orientation`, and a page's `aria-orientation` stands. The docs say not to give a divider `role="separator"` in `mx-list`. **The role is for a divider with an `id`,** which Chromium otherwise makes a `generic` node: [Q3](#q3--a-divider-with-an-id), answered (a), and `RD-70`'s fourth amendment. Until that amendment, this paragraph began _"no role"_ and ended _"[Q3], open"_.
 
 ## Composition
 
@@ -120,7 +120,7 @@ Until the owner's second answer, this was A2's one rule, `position: static` on t
 
 ### Q3 — a divider with an `id`
 
-**Open.** Asked on 2026-11-27, on `reviewer-5` of #343's [feature proof](../reviews/divider-1/feature-proof-claude.md).
+**Answered (a) by the owner on 2026-11-28,** relayed by the coordinator: _"Тогда да, берём (а)"_ ("Then yes, we take (a)"). `RD-70`'s fourth amendment records it. Asked on 2026-11-27, on `reviewer-5` of #343's [feature proof](../reviews/divider-1/feature-proof-claude.md).
 
 **What was read,** in Chromium 158 ([proof's reading](../reviews/divider-1/checks/probe-layout-ax.txt), [with the internals' role `none`](../reviews/divider-1/checks/probe-internals-none.txt)):
 
@@ -149,7 +149,7 @@ A page sets an `id` for an anchor, a test hook or a script. A separator that a p
 
 The rows run in each engine at `RD-20`'s floor. A literal 16px carries its provenance: M3's specs page, _Measurements_, read 2026-11-27 ([reading](checks/m3-pages.txt)).
 
-- **`divider.browser.test.ts`:** both attributes reflect between attribute and property, and a change replaces the previous state. The divider isn't a tab stop. In Chromium's accessibility tree (the existing command), a divider has no node bare, in a container, in `mx-list` and as a horizontal direct child of `mx-card`, and the list's items stay `listitem`. The divider has no internals role. **Witness:** the `mx-list` row fails when the host is `position: relative`, because it is then a `generic`. With `role="separator"` it is a horizontal `separator`, and vertical with `orientation="vertical"` and no `aria-orientation`. **Witness:** the vertical row fails without the `ariaOrientation` mapping. A page's `aria-orientation="horizontal"` on a vertical divider stands.
+- **`divider.browser.test.ts`:** both attributes reflect between attribute and property, and a change replaces the previous state. The divider isn't a tab stop. In Chromium's accessibility tree (the existing command), a divider has no node bare, in a container, in `mx-list` and as a horizontal direct child of `mx-card`, and the list's items stay `listitem`. The divider's internals' role is `none`, and a divider with an `id` between `mx-list`'s items has no node ([Q3](#q3--a-divider-with-an-id)), a row whose witness is the role removed. **Witness:** the `mx-list` row fails when the host is `position: relative`, because it is then a `generic`. With `role="separator"` it is a horizontal `separator`, and vertical with `orientation="vertical"` and no `aria-orientation`. **Witness:** the vertical row fails without the `ariaOrientation` mapping. A page's `aria-orientation="horizontal"` on a vertical divider stands.
 - **`divider.spec.browser.test.ts`,** contract `divider`:
   - the line's color and thickness against the contract, horizontal and vertical, and the host's block size (horizontal) or inline size (vertical) equal to the thickness;
   - full-width spans its container; `start` starts 16px from the start edge and reaches the end edge; `middle` is 16px from both; both mirror under `dir="rtl"`; on a vertical divider in a 48px-high flex row, the line is 48px high, and the insets are measured from its block start;
