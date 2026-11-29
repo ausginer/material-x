@@ -144,7 +144,7 @@ On GitHub, read through the API: the repository is public and `Lodin` is its onl
 
 (a) keeps _"existing entries aren't migrated"_: nothing is moved, and only a change to one is written elsewhere.
 
-- **Branches open at the cut-over** that carry an entry merge as they are. At the moment these are `drag/command-signal-1` (`RF-127`, `RF-129`), `core/use-aria-1` (`RF-124`, `RF-130`), `material-x/slider-1` (`RF-119` to `RF-121`) and whatever opens before it. Their entries are frozen with the rest, when they reach `main`. The architect who rules on such an entry before then writes it in the register.
+- **Branches open at the cut-over** that carry an entry merge as they are (ruling 2 of [stage 4](#the-rulings) amends the last sentence of this bullet). At the moment these are `drag/command-signal-1` (`RF-127`, `RF-129`), `core/use-aria-1` (`RF-124`, `RF-130`), `material-x/slider-1` (`RF-119` to `RF-121`) and whatever opens before it. Their entries are frozen with the rest, when they reach `main`. The architect who rules on such an entry before then writes it in the register.
 - **The frozen section says so in its first lines,** with the date, the last numbers, and that a later text is in the issue. `entry.sh` prints that sentence with an `RF-` or `DRF-` entry.
 - **Closed entries** stay as the archive, unchanged.
 
@@ -638,7 +638,7 @@ Read on 2026-11-29 from `origin` after `git fetch`, `origin/main` at `b8b21286f`
 `RD-56`'s note of 2026-11-29 records them. None changes a property.
 
 1. **The numbers move only up, and only before the merge.** An `RF-`, `DRF-` or `RQ-` that the main slot's architect mints before the merge raises its register's frozen paragraph on this branch in the same session. Before the owner merges, the architect reads the numbers again on every branch on `origin`, with the same reading. A number above the paragraph that reaches `main` after the merge fails stage 4's check on its branch, and the architect moves that finding into an issue.
-2. **No open branch lands first.** An entry that a branch carries merges as it is, before or after the cut-over. A ruling on it before its branch merges is written in the register on that branch. One after goes into its issue.
+2. **No open branch lands first.** An entry that a branch carries merges as it is, before or after the cut-over. A ruling on it before the cut-over is written in the register on that branch. From the cut-over, a ruling on it goes into its issue, whether or not its branch has merged, and until the branch merges its revision 0 is its text on that branch. (Amended 2026-11-29, on the feature proof's `fp-2`, in `RD-56`'s note of that date. It said: _"A ruling on it before its branch merges is written in the register on that branch. One after goes into its issue."_)
 3. **An open frozen entry,** from the cut-over:
    - its issue is the open issue whose title opens with its address, and the title keeps the address;
    - at revision 0 the entry's text on `main` is the contract. A prompt names the address and the issue, the role reads the entry with `.scripts/entry.sh`, and stops when the issue has a `tier:` label;
