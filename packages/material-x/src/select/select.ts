@@ -32,6 +32,7 @@ import {
 } from '@ydinjs/core/traits/validatable.js';
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
+import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import { useNotchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
@@ -307,12 +308,11 @@ export default class Select extends SelectConstructor {
           : null;
     };
 
-    useConnected(this, () => {
-      // `RD-73`'s claim rule: the consumer's `tabindex` stands.
-      if (!this.hasAttribute('tabindex')) {
-        this.tabIndex = 0;
-      }
+    // The consumer's `tabindex` stands.
+    const claims = new AttributeClaimer(this);
 
+    useConnected(this, () => {
+      claims.set({ tabindex: '0' });
       sync();
     });
     useMutationObserver(this, sync, OBSERVED);

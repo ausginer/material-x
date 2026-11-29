@@ -6,6 +6,7 @@ import type Select from '../../src/select/select.ts';
 import { nextFrame, settleAnimations } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
 
 const FRUITS = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'] as const;
 
@@ -141,6 +142,16 @@ async function press(element: Element): Promise<void> {
 
   await commands.pointerPress(x, y);
   await commands.pointerRelease();
+}
+
+/**
+ * Resolves after `ms`. Only for a row whose property is a duration, such as a
+ * position that holds for a time.
+ */
+async function wait(ms: number): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 }
 
 /** Adds a document stylesheet for the current test. */
@@ -1158,6 +1169,75 @@ describe('mx-select popup', () => {
 
     expect(slot.clientHeight / option.offsetHeight).toBeGreaterThanOrEqual(3);
   });
+
+  /** A select whose menu is taller than the room on both sides of its field. */
+  function createShrunkSelect(value?: string): Select {
+    const select = createPlacedSelect(
+      `top: ${window.innerHeight / 2 - 28}px; left: 20px;`,
+      60,
+    );
+
+    if (value != null) {
+      select.value = value;
+    }
+
+    return select;
+  }
+
+  // WebKit loses a shrunk menu's scroll position. The rows fail when WebKit
+  // keeps it, and the documented limit goes then.
+  itFailsInWebKit(
+    'should keep the selected option in view after a shrunk menu’s opening animations (#365)',
+    async () => {
+      const select = createShrunkSelect('Item 50');
+
+      await open(select);
+      await nextFrame();
+      const slot = menuOf(select)
+        .querySelector('slot')!
+        .getBoundingClientRect();
+      const option = optionNamed(select, 'Item 50').getBoundingClientRect();
+
+      expect([option.top >= slot.top, option.bottom <= slot.bottom]).toEqual([
+        true,
+        true,
+      ]);
+    },
+  );
+
+  itFailsInWebKit(
+    'should keep the position that ArrowDown reveals while the pointer rests on an option (#365)',
+    async () => {
+      const select = createShrunkSelect('Item 30');
+
+      await open(select);
+      const slot = menuOf(select).querySelector('slot')!;
+      slot.scrollTop = 0;
+      await userEvent.hover(optionNamed(select, 'Item 1'));
+      await userEvent.keyboard('{ArrowDown}');
+      await nextFrame();
+      const revealed = slot.scrollTop;
+      await wait(500);
+
+      expect([revealed > 0, slot.scrollTop]).toEqual([true, revealed]);
+    },
+  );
+
+  itFailsInWebKit(
+    'should keep a set position while the pointer rests on an option (#365)',
+    async () => {
+      const select = createShrunkSelect();
+
+      await open(select);
+      const slot = menuOf(select).querySelector('slot')!;
+      await userEvent.hover(optionNamed(select, 'Item 1'));
+      slot.scrollTop = 500;
+      await nextFrame();
+      await wait(500);
+
+      expect(slot.scrollTop).toBe(500);
+    },
+  );
 
   it('should be at least as wide as the field', async () => {
     const select = createPlacedSelect('top: 40px; left: 20px;');

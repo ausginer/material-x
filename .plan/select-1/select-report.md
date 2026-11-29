@@ -88,6 +88,49 @@ Brotli bytes, from `just size-reading`, at the base `6ab33d4d9` and at the head:
 - **Core's new entries,** each bundled alone: `utils/Typeahead` 277 B, `utils/ActiveDescendant` 331 B. `traits/validatable` 788 → 810 B, +22, for the internals' branch.
 - **The other material-x rows move by −6 to +61 B.** In checkbox, radio, slider and the switch buttons, up to 44 B is `useValidatable`'s branch, read by rebuilding with the base's `validatable.ts`. The rest, in every row, is the build's private-property list: `.scripts/css/collect-props.ts` gives each `--_*` name in the tree its short name in order, so the select's new names rename the others.
 
+## After Q5
+
+**Written by the implementer on 2026-11-29,** on the coordinator's task, from `5dd75bf63`: the plan's [work list after Q5](select-plan.md#rulings-on-the-implementation), for the owner's Q5 (b) and [#365](https://github.com/ausginer/material-x/issues/365) at r1.
+
+- **The merge.** `23149fef4` merges `origin/main` at `3c6073894`, with `RD-73`'s `AttributeClaimer` (#345) and the cut-over (#353).
+  - Core's `README.md`, `docs/api.ts`, `files.json` and `package.json` conflicted, each with `utils/ActiveDescendant` beside `utils/AttributeClaimer`. Both entries are kept.
+  - `traits-baseline.json` merged with no conflict and didn't match what the row reads. The branch's `SelectLike` wasn't on main's divider, and main's `DividerLike` wasn't on the select and the option. The merge adds those three lines, and the row passes in Chromium and Firefox.
+  - The select imports none of `useClickActivation`, `useFormActivation` and `parseMs`, so no import moves.
+- **The switch.** `select.ts` creates an `AttributeClaimer` on the host and claims `tabindex="0"` at each connection, in place of its own write. The two `tabindex` rows pass, unchanged.
+- **The rows,** in `select.browser.test.ts`'s popup rows, each titled with `#365`, for a 60-option select in the middle of the viewport, whose menu is shrunk:
+  - _should keep the selected option in view after a shrunk menu's opening animations_, with `Item 50` selected (property 1);
+  - _should keep the position that ArrowDown reveals while the pointer rests on an option_ (property 2);
+  - _should keep a set position while the pointer rests on an option_, at 500 (property 2).
+  - In `webkit`, they are `it.fails` (`itFailsInWebKit`). Real Safari, outside the gate, runs them as plain rows, because #365 doesn't read it.
+  - **Witness:** run as plain rows in WebKit, each fails on its assertion, with the list's position at 0: `[true, false]` for the option's bottom edge, `0` for `1220`, and `0` for `500`. With the expected failure, the file reads 3 expected fails in WebKit.
+- **The limit** is on `select.mdx` in #365's property 3's words. It ends the menu's placement section, just above the Firefox RTL limit, which opens the _Right to left_ section, because this limit isn't about direction.
+
+**Rows,** Playwright 1.65 headless, on Linux:
+
+| Engine | Files | Rows |
+| --- | --- | --- |
+| Chromium | `tests/select/`, `axe`, `traits-baseline`, `browser` and `spec` | 330 passed and 1 skipped |
+| Chromium | core, every project | 471 passed, in 33 files |
+| Chromium | material-x `node` | 41 passed, in 3 files |
+| WebKit | `select.browser.test.ts` | 104 passed, 3 expected fails, 1 skipped, and 2 failed: the reduced-motion rows |
+| Firefox | `select.browser.test.ts`'s RTL rows | 2 passed |
+| Firefox | `traits-baseline` | 1 passed |
+
+- **WebKit's reduced-motion rows fail before this work too.** CI's `webkit` job failed them at `6e7f1c338`, along with _should scroll the active option into the menu's view after End_, which passes here. Locally, they fail in the whole file with the new rows and without them, and pass when run alone, so an earlier row's state reaches them. Not read further.
+- **The visual rows** have no baselines on the branch. Nothing here changes what they draw.
+
+**Size,** Brotli bytes from `just size-reading`, on the merged tree, without and with the switch:
+
+| Row             | Without | With   | Change |
+| --------------- | ------- | ------ | ------ |
+| `select/select` | 6,875   | 7,044  | +169   |
+| `select/option` | 1,566   | 1,566  | 0      |
+| `complete`      | 29,713  | 29,650 | −63    |
+
+- **`select/select` takes `AttributeClaimer`,** which it didn't import before.
+- **`complete` shrinks,** because the sortable list item already brings `AttributeClaimer` there, and the select's own write goes.
+- **No other row moves.**
+
 ## Not done
 
 - **The documentation unit,** unit 2 of the plan, after the merge.
