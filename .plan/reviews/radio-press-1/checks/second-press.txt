@@ -1,0 +1,18 @@
+# What the second pointer row presses. ../probes/zz-review-second-press.spec.browser.test.ts.txt repeats the file's createRadio and press, unselected then checked with no release between, as the file runs them, then a checked press after a release. Read while held.
+# Slot h, detached at dcc646180, 2026-11-29, one engine at a time. Another session's Chromium suite ran in slot d during part of these runs.
+
+== chromium
+PRESS {"row":"unselected","active":true,"waveAnimations":2,"waveBox":"4pxx4px"}
+PRESS {"row":"checked","active":false,"waveAnimations":2,"waveBox":"4pxx4px"}
+PRESS {"row":"checked, after a release","active":true,"waveAnimations":2,"waveBox":"4pxx4px"}
+      Tests  3 passed (3)
+== firefox
+PRESS {"row":"unselected","active":true,"waveAnimations":2,"waveBox":"4pxx4px"}
+PRESS {"row":"checked","active":true,"waveAnimations":2,"waveBox":"4pxx4px"}
+PRESS {"row":"checked, after a release","active":true,"waveAnimations":2,"waveBox":"4pxx4px"}
+      Tests  3 passed (3)
+== webkit
+PRESS {"row":"unselected","active":true,"waveAnimations":2,"waveBox":"4pxx4px"}
+PRESS {"row":"checked","active":true,"waveAnimations":0,"waveBox":"0pxx0px"}
+PRESS {"row":"checked, after a release","active":true,"waveAnimations":2,"waveBox":"4pxx4px"}
+      Tests  3 passed (3)

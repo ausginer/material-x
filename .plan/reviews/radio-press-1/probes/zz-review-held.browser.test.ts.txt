@@ -1,0 +1,39 @@
+// #367 feature-proof probe, not a row: whether radio.spec.browser.test.ts's
+// pointer rows leave the primary button down. The first two tests repeat that
+// file's `press` helper and its pointer rows' steps; the third then hovers a
+// fresh element, with no press of its own, and reads what it sees.
+import { expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/radio/radio.ts';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+
+async function press(element: HTMLElement): Promise<void> {
+  await nextFrame();
+  const { left, top, width, height } = element.getBoundingClientRect();
+  await commands.pointerPress(left + width / 2, top + height / 2);
+}
+
+for (const checked of [false, true]) {
+  it(`repeats the pointer row, checked=${checked}`, async () => {
+    const el = document.createElement('mx-radio');
+    el.toggleAttribute('checked', checked);
+    document.body.append(el);
+    await press(el);
+    expect(true).toBe(true);
+  });
+}
+
+it('reads the pointer in the next row', async () => {
+  const button = document.createElement('mx-button');
+  button.textContent = 'Next row';
+  document.body.append(button);
+  await nextFrame();
+  let buttons = -1;
+  button.addEventListener('pointermove', (e) => { buttons = e.buttons; }, { once: true });
+  await userEvent.hover(button);
+  await nextFrame();
+  const reading = { pointermoveButtons: buttons, hostActive: button.matches(':active') };
+  console.log('HELD', JSON.stringify(reading));
+  expect(true).toBe(true);
+});

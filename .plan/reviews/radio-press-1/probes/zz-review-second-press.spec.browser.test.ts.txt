@@ -1,0 +1,48 @@
+// #367 feature-proof probe, not a row: what the spec file's second pointer row
+// presses. Repeats the file's `createRadio` and `press`, in the file's order:
+// the unselected pointer row, then the checked one, with no release between,
+// as the file runs them. Each reads, while held, whether the host is `:active`
+// and whether the press wave's animations run.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/radio/radio.ts';
+import { nextFrame } from '../browser.ts';
+
+function createRadio(...attributes: readonly string[]): HTMLElement {
+  const element = document.createElement('mx-radio');
+  for (const name of attributes) element.toggleAttribute(name, true);
+  document.body.append(element);
+  return element;
+}
+
+async function press(element: HTMLElement): Promise<void> {
+  await nextFrame();
+  const { left, top, width, height } = element.getBoundingClientRect();
+  await commands.pointerPress(left + width / 2, top + height / 2);
+}
+
+function read(element: HTMLElement, row: string): void {
+  const waves = element.shadowRoot!
+    .getAnimations()
+    .filter((a) => (a.effect as KeyframeEffect | null)?.pseudoElement === '::after').length;
+  const after = getComputedStyle(element.shadowRoot!.querySelector('.ripple')!, '::after');
+  console.log('PRESS', JSON.stringify({ row, active: element.matches(':active'), waveAnimations: waves, waveBox: `${after.width}x${after.height}` }));
+}
+
+for (const [row, attributes] of [['unselected', []], ['checked', ['checked']]] as const) {
+  it(`reads the ${row} pointer row`, async () => {
+    const element = createRadio(...attributes);
+    await press(element);
+    read(element, row);
+    expect(true).toBe(true);
+  });
+}
+
+it('reads a checked press after a release', async () => {
+  await commands.pointerRelease();
+  const element = createRadio('checked');
+  await press(element);
+  read(element, 'checked, after a release');
+  await commands.pointerRelease();
+  expect(true).toBe(true);
+});

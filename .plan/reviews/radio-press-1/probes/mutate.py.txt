@@ -1,0 +1,25 @@
+# Applies one named mutation of #367's mechanism to slot h's radio styles.
+import sys
+name = sys.argv[1]
+root = '/workspaces/worktrees/h/packages/material-x/src/radio/styles/default/'
+css, tok = root + 'main.styles.css', root + 'tokens.ts'
+RULE = ':host .ripple::after {\n  background-color: var(--_press-layer-color);\n  opacity: var(--_press-layer-opacity);\n}\n'
+SEL_COLOR = "      'press-layer.color': `${SET_NAME}.selected.pressed.state-layer.color`,\n"
+UNSEL_COLOR = "      'press-layer.color': `${SET_NAME}.unselected.pressed.state-layer.color`,\n"
+OPAC = ["      'press-layer.opacity': `${SET_NAME}.unselected.pressed.state-layer.opacity`,\n",
+        "      'press-layer.opacity': `${SET_NAME}.selected.pressed.state-layer.opacity`,\n"]
+def edit(path, old, new):
+    s = open(path).read()
+    assert s.count(old) == 1, (name, old)
+    open(path, 'w').write(s.replace(old, new))
+if name == 'no-rule': edit(css, RULE, '')
+elif name == 'active-only': edit(css, ':host .ripple::after {', ':host(:active) .ripple::after {')
+elif name == 'low-specificity': edit(css, ':host .ripple::after {', '.ripple::after {')
+elif name == 'no-selected-color': edit(tok, SEL_COLOR, '')
+elif name == 'no-opacity':
+    for o in OPAC: edit(tok, o, '')
+elif name == 'hover-opacity':
+    for o in OPAC: edit(tok, o, o.replace('.pressed.state-layer.opacity', '.hover.state-layer.opacity'))
+elif name == 'swap-colors':
+    edit(tok, UNSEL_COLOR, '@@U@@'); edit(tok, SEL_COLOR, UNSEL_COLOR); edit(tok, '@@U@@', SEL_COLOR)
+else: raise SystemExit('unknown mutation ' + name)

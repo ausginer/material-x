@@ -1,0 +1,31 @@
+--- radio-main.css	2026-11-29 15:28:11.695285911 +0000
++++ radio-head.css	2026-11-29 15:28:11.086268765 +0000
+@@ -10,6 +10,8 @@
+   --_icon-color: var(--md-sys-color-on-surface-variant, #424937);
+   --_focus-layer-color: var(--md-sys-color-on-surface, #191d13);
+   --_focus-layer-opacity: 0.1;
++  --_press-layer-color: var(--md-sys-color-primary, #3e6700);
++  --_press-layer-opacity: 0.1;
+ }
+ 
+ :host(:hover) {
+@@ -29,6 +31,7 @@
+ :host(:state(checked)) {
+   --_icon-color: var(--md-sys-color-primary, #3e6700);
+   --_focus-layer-color: var(--md-sys-color-primary, #3e6700);
++  --_press-layer-color: var(--md-sys-color-on-surface, #191d13);
+ }
+ 
+ :host(:state(checked):hover) {
+@@ -94,6 +97,11 @@
+   opacity: var(--_focus-layer-opacity);
+ }
+ 
++:host .ripple:after {
++  background-color: var(--_press-layer-color);
++  opacity: var(--_press-layer-opacity);
++}
++
+ .input:focus-visible ~ .off {
+   outline: var(--_indicator-thickness) solid var(--_indicator-color);
+   outline-offset: var(--_indicator-outline-offset);

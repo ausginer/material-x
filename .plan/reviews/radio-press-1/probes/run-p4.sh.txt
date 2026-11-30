@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs the property-4 probe with the head's radio styles and 29f5597d6's, one engine at a time.
+set -u
+S=${1:?}
+cd /workspaces/worktrees/h/packages/material-x || exit 1
+mkdir -p "${S:?}/p4"
+for side in head base; do
+  [ "$side" = base ] && git checkout 29f5597d6 -- src/radio/styles
+  for e in chromium firefox webkit; do
+    echo "== $side $e"
+    MX_TEST_ENGINES=$e timeout 400 aube exec just test tests/radio/zz-review-p4.browser.test.ts 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "Tests |FAIL|Error" | head -3
+    for f in tests/radio/zz-review-p4-*.json zz-review-p4-*.json; do [ -e "$f" ] && mv "$f" "${S:?}/p4/$side-$e.json"; done
+  done
+  [ "$side" = base ] && git checkout HEAD -- src/radio/styles
+done
+git -C /workspaces/worktrees/h status --short
