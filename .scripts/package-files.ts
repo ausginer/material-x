@@ -73,31 +73,34 @@ export function packageFilesToTsdownEntries(files: PackageFiles): string[] {
   );
 }
 
+/**
+ * @param assets - Published files that aren't modules, such as a stylesheet,
+ * each exported at its own path.
+ */
 export function packageFilesToCustomExports(
   files: PackageFiles,
+  assets: readonly string[] = [],
 ): UserConfig['exports'] {
   return {
     customExports() {
       const runtime = new Set((files.runtime ?? []).map(normalizeEntryPath));
       const typeOnly = new Set((files.typeOnly ?? []).map(normalizeEntryPath));
 
-      return Object.fromEntries(
-        [...runtime, ...typeOnly, 'package.json'].map((entrypoint) => {
-          if (entrypoint === 'package.json') {
-            return ['./package.json', './package.json'];
-          }
-
-          return [
-            `./${entrypoint}.js`,
-            {
-              types: `./${entrypoint}.d.ts`,
-              ...(runtime.has(entrypoint)
-                ? { default: `./${entrypoint}.js` }
-                : {}),
-            },
-          ];
-        }),
-      );
+      return Object.fromEntries([
+        ...[...runtime, ...typeOnly].map((entrypoint) => [
+          `./${entrypoint}.js`,
+          {
+            types: `./${entrypoint}.d.ts`,
+            ...(runtime.has(entrypoint)
+              ? { default: `./${entrypoint}.js` }
+              : {}),
+          },
+        ]),
+        ...[...assets, 'package.json'].map((path) => [
+          `./${path}`,
+          `./${path}`,
+        ]),
+      ]);
     },
   };
 }

@@ -5,7 +5,13 @@ import type Divider from '../../src/divider/divider.ts';
 import '../../src/divider/divider.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list.ts';
-import { capture, pixels, resolveComputed } from '../browser.ts';
+import {
+  capture,
+  pixels,
+  resolveComputed,
+  restoredReset,
+  RESTORE_LAYERS,
+} from '../browser.ts';
 
 const CONTRACT = 'divider';
 
@@ -32,8 +38,8 @@ const WIDTH = 320;
 const ROW_HEIGHT = 48;
 
 /**
- * A universal reset as pages write it. A page rule beats the divider's `:host`
- * rules, except their `!important` declarations.
+ * A universal reset as pages write it. It beats the divider's `:host` rules,
+ * and the restore file gives them back.
  */
 const RESET =
   '*, *::before, *::after { margin: 0; padding: 0; border: 0 solid; }';
@@ -233,45 +239,53 @@ describe('mx-divider visual contract', () => {
       },
     );
 
-    it.each(INSETS)(
-      'should keep a %s line under a universal reset',
-      (_, attributes, start, end) => {
-        addPageStyle(RESET);
-        const divider = createDivider(attributes);
-        const container = createContainer(divider);
+    describe.each(RESTORE_LAYERS)(
+      'under a universal reset and the restore file %s',
+      (_where, layered) => {
+        it.each(INSETS)(
+          'should keep a %s line',
+          (_, attributes, start, end) => {
+            addPageStyle(restoredReset(RESET, layered));
+            const divider = createDivider(attributes);
+            const container = createContainer(divider);
 
-        expect(extentIn(divider, container)).toStrictEqual(
-          extent(WIDTH, start, end),
+            expect(extentIn(divider, container)).toStrictEqual(
+              extent(WIDTH, start, end),
+            );
+          },
         );
       },
     );
 
-    it('should keep the line thickness under a universal reset', async () => {
-      addPageStyle(RESET);
+    it('should keep the line thickness under a universal reset and the restore file', async () => {
+      addPageStyle(restoredReset(RESET));
       const divider = createDivider();
       createContainer(divider);
 
       expect(lineBox(divider).height).toBe(await thickness());
     });
 
-    it("should keep a start line's page size under a page's border-box reset", () => {
+    it("should include a start line's inset in its page size under a page's border-box reset", () => {
       addPageStyle('* { box-sizing: border-box; }');
       const divider = createDivider({ inset: 'start' });
       divider.style.inlineSize = '200px';
       createContainer(divider);
 
-      expect(lineBox(divider).width).toBe(200);
+      expect({
+        box: divider.getBoundingClientRect().width,
+        line: lineBox(divider).width,
+      }).toStrictEqual({ box: 200, line: 200 - INSET });
     });
 
     it.each(INSETS)(
-      "should keep a %s line under a page's padding on the divider",
-      (_, attributes, start, end) => {
+      "should replace a %s line's inset with a page's padding on the divider",
+      (_, attributes) => {
         const divider = createDivider(attributes);
         divider.style.padding = '8px 24px';
         const container = createContainer(divider);
 
         expect(extentIn(divider, container)).toStrictEqual(
-          extent(WIDTH, start, end),
+          extent(WIDTH, 24, 24),
         );
       },
     );
@@ -584,9 +598,9 @@ describe('mx-divider visual contract', () => {
     );
 
     it.each(INSETS)(
-      "should measure a %s inset from the card's edges under a universal reset",
+      "should measure a %s inset from the card's edges under a universal reset and the restore file",
       (_, attributes, start, end) => {
-        addPageStyle(RESET);
+        addPageStyle(restoredReset(RESET));
         const divider = createDivider(attributes);
         const card = createCard(divider);
 
@@ -596,12 +610,14 @@ describe('mx-divider visual contract', () => {
       },
     );
 
-    it("should ignore the page's margin-inline-start on the divider", () => {
+    it("should start the line at the page's margin-inline-start on the divider", () => {
       const divider = createDivider();
       divider.style.marginInlineStart = '56px';
       const card = createCard(divider);
 
-      expect(extentIn(divider, card)).toStrictEqual(extent(WIDTH, 0, 0));
+      expect(extentIn(divider, card)).toStrictEqual(
+        extent(WIDTH, CARD_PADDING + 56, 0),
+      );
     });
 
     it("should apply the page's margin-block on the divider", () => {

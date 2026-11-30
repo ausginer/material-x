@@ -22,6 +22,7 @@
     "fab",
     "icon",
     "list",
+    "preflight-restore.css",
     "radio",
     "react.d.ts",
     "slider",
@@ -125,6 +126,7 @@
     "./react.js": {
       "types": "./react.d.ts"
     },
+    "./preflight-restore.css": "./preflight-restore.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

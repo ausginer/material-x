@@ -65,11 +65,13 @@ const DividerConstructor: Composed<
  * a flex row's or a grid row's height, whatever the row's alignment, and
  * elsewhere the page gives it a height. In a flex container, the divider keeps
  * its thickness when the items need more room than the container has. The
- * divider has no margin of its own.
+ * divider has no margin of its own. The insets are the divider's padding, so a
+ * page's `padding` on the divider replaces them.
  *
  * A horizontal divider that is a direct child of `mx-card` reaches the card's
- * edges, and its inset is measured from the card's edge. Its inline margin
- * doesn't apply there. `mx-sortable-list`
+ * edges, and its inset is measured from the card's edge. A page's inline
+ * margin on it replaces the margin that pulls it to the card's edges.
+ * `mx-sortable-list`
  * doesn't support a divider, because it would sort the divider with its items.
  *
  * @attr {"start"|"middle"} inset - Indents the line by 16px at the start, or at
@@ -83,10 +85,9 @@ const DividerConstructor: Composed<
 export default class Divider extends DividerConstructor {
   constructor() {
     super();
-    useCore(this, [], {}, [defaultStyles]);
+    useCore(this, [], { role: 'none' }, [defaultStyles]);
 
     const innards = internals(this);
-    innards.role = 'none';
 
     useAttributes(this, {
       inset: (oldValue, newValue) => switchState(innards, oldValue, newValue),
