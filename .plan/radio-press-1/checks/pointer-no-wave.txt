@@ -1,0 +1,28 @@
+# pointer-no-wave at d5e4a7d50:  packages/material-x/src/core/animations/ripple/ripple.ts | 2 --
+## chromium
+ ✓ |spec (chromium)| tests/radio/radio.spec.browser.test.ts:94 > mx-radio press wave visual contract > should draw the keyboard press wave as the unselected pressed state layer
+ ↓ |spec (chromium)| tests/radio/radio.spec.browser.test.ts:109 > mx-radio press wave visual contract > should draw the keyboard press wave as the selected pressed state layer when checked
+ × |spec (chromium)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when unselected
+ × |spec (chromium)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when checked
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) }
+      Tests  2 failed | 1 passed | 1 skipped (4)
+## firefox
+ ✓ |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:94 > mx-radio press wave visual contract > should draw the keyboard press wave as the unselected pressed state layer
+ ✓ |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:109 > mx-radio press wave visual contract > should draw the keyboard press wave as the selected pressed state layer when checked
+ × |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when unselected
+ × |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when checked
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) }
+      Tests  2 failed | 2 passed (4)
+## webkit
+ ✓ |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:94 > mx-radio press wave visual contract > should draw the keyboard press wave as the unselected pressed state layer
+ ↓ |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:109 > mx-radio press wave visual contract > should draw the keyboard press wave as the selected pressed state layer when checked
+ × |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when unselected
+ × |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when checked
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) }
+      Tests  2 failed | 1 passed | 1 skipped (4)

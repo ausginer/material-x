@@ -1,0 +1,12 @@
+# What commands.pointerRelease() does with no button down, twice, then after a press, and once more: ../../probes/recheck/zz-recheck-release.spec.browser.test.ts.txt
+# Slot h, detached at 630ba8e60, 2026-11-29, one engine at a time.
+
+== chromium
+RELEASE ["nothing down: resolved","nothing down, again: resolved","after a press: resolved","after that release: resolved"]
+      Tests  1 passed (1)
+== firefox
+RELEASE ["nothing down: resolved","nothing down, again: resolved","after a press: resolved","after that release: resolved"]
+      Tests  1 passed (1)
+== webkit
+RELEASE ["nothing down: resolved","nothing down, again: resolved","after a press: resolved","after that release: resolved"]
+      Tests  1 passed (1)

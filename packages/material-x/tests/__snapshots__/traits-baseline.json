@@ -119,6 +119,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -324,6 +325,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
@@ -442,6 +444,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -627,6 +630,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -877,6 +881,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
@@ -1012,6 +1017,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1168,6 +1174,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": true,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1267,6 +1274,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1422,6 +1430,7 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1644,6 +1653,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1753,6 +1763,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1840,6 +1851,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -1914,6 +1926,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2035,6 +2048,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2279,6 +2293,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2444,6 +2459,117 @@
     ]
   },
   {
+    "tag": "mx-option",
+    "className": "Option",
+    "observedAttributes": [
+      "value",
+      "disabled"
+    ],
+    "reflection": [
+      {
+        "name": "value",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": "",
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": true,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Option"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Option",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Valuable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-radio",
     "className": "Radio",
     "observedAttributes": [
@@ -2563,6 +2689,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -2663,6 +2790,264 @@
           },
           {
             "key": "symbol:Nameable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Validatable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Valuable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "validationMessage",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "validity",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "willValidate",
+            "kind": "get",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-select",
+    "className": "Select",
+    "observedAttributes": [
+      "outlined",
+      "value",
+      "disabled",
+      "name",
+      "error",
+      "required"
+    ],
+    "reflection": [
+      {
+        "name": "outlined",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "value",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "name",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "error",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "required",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": true,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": true,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": true,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "formAssociated",
+        "value": true
+      },
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Select"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Select",
+        "keys": [
+          {
+            "key": "checkValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "error",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "form",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "labels",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "name",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "outlined",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "reportValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "required",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "setCustomValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Nameable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:SelectLike",
             "kind": "value",
             "enumerable": false
           },
@@ -2905,6 +3290,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": true,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3078,6 +3464,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3233,6 +3620,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": true,
       "ButtonGroupLike": false,
@@ -3474,6 +3862,7 @@
       "ButtonLike": true,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -3802,6 +4191,7 @@
       "ButtonLike": true,
       "IconButtonLike": true,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -4140,6 +4530,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
@@ -4320,6 +4711,7 @@
       "ButtonLike": false,
       "IconButtonLike": false,
       "FABLike": false,
+      "SelectLike": false,
       "SliderLike": false,
       "SplitButtonLike": false,
       "ButtonGroupLike": false,

@@ -1,0 +1,177 @@
+/*
+ * What the select adds to the field: the value's text in the input's cell,
+ * the dropdown arrow in the trailing column, and the menu.
+ *
+ * The host is the focus target, and the field draws the focus as the text
+ * field does, by `:focus-within`.
+ */
+:host {
+  --_trail-column-size: min-content;
+  --_padding-inline-end: var(
+    --md-text-field-container-icon-padding-inline,
+    var(--_container-icon-padding-inline)
+  );
+  --_trailing-icon-gap: var(
+    --md-text-field-container-padding-inline,
+    var(--_container-padding-inline)
+  );
+  /* The elevation's layers are computed where the level is set, and the menu
+   * draws them. */
+  --_level: var(--_menu-container-elevation);
+  --_shadow-color: var(--_menu-container-shadow-color);
+  --_menu-min-block-size: calc(
+    3 * var(--_menu-list-item-container-height) + 2 *
+      var(--_menu-container-padding-block)
+  );
+
+  outline: none;
+  cursor: default;
+  user-select: none;
+}
+
+/* The value's text. A value longer than the field is cut with an ellipsis. */
+.input {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The dropdown arrow: Material's `arrow_drop_down`, drawn in the trailing
+ * column with the trailing icon's color, and turned over while the menu is
+ * open. */
+:host::after {
+  content: '';
+  grid-area: T;
+  inline-size: var(
+    --md-text-field-trailing-icon-size,
+    var(--_trailing-icon-size)
+  );
+  block-size: var(
+    --md-text-field-trailing-icon-size,
+    var(--_trailing-icon-size)
+  );
+  margin-block: var(--_default-margin-block);
+  margin-inline-start: var(--_trailing-icon-gap);
+  background-color: var(--_trailing-icon-color);
+  clip-path: polygon(29.1667% 41.6667%, 50% 62.5%, 70.8333% 41.6667%);
+  transition: rotate var(--_menu-spatial-duration) var(--_menu-spatial-easing);
+}
+
+:host(:state(open))::after {
+  rotate: 180deg;
+}
+
+:host(:disabled)::after {
+  opacity: var(--_trailing-icon-opacity);
+}
+
+/* The field's container is the menu's anchor, so that the menu opens at the
+ * field and not at the supporting text. */
+.notched-outline {
+  anchor-name: --field;
+}
+
+/* =======================
+ * Menu
+ * ======================= */
+.menu {
+  box-sizing: border-box;
+  margin: 0;
+  border: none;
+  padding: var(--_menu-container-padding-block) 0;
+  inset: auto;
+  position-anchor: --field;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline,
+    --shrunk,
+    --shrunk flip-inline,
+    --shrunk flip-block,
+    --shrunk flip-block flip-inline,
+    --fit,
+    --fit flip-inline;
+  position-visibility: anchors-visible;
+  min-inline-size: anchor-size(width);
+  max-block-size: var(--md-select-menu-max-block-size, none);
+  border-radius: var(--_menu-container-shape);
+  background-color: var(--_menu-container-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  transform-origin: top;
+  transition:
+    opacity var(--_menu-effects-duration) var(--_menu-effects-easing),
+    scale var(--_menu-spatial-duration) var(--_menu-spatial-easing),
+    display var(--_menu-spatial-duration) allow-discrete,
+    overlay var(--_menu-spatial-duration) allow-discrete;
+}
+
+/* The menu's slot is its scroll container, because Chromium resets the scroll
+ * position of an anchored element while an animation runs on it. */
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu slot {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu:not(:popover-open) {
+  opacity: 0;
+  scale: 1 0.8;
+}
+
+/* The entry is an animation, because a transition from `@starting-style`
+ * resets the menu's scroll position after its first frame in Chromium, which
+ * would lose the active option's place. */
+.menu:popover-open {
+  animation:
+    menu-fade var(--_menu-effects-duration) var(--_menu-effects-easing),
+    menu-grow var(--_menu-spatial-duration) var(--_menu-spatial-easing);
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-grow {
+  from {
+    scale: 1 0.8;
+  }
+}
+
+/* In an RTL select, the logical area follows the document's direction, and
+ * the physical one the select's. */
+:host(:dir(rtl)) .menu {
+  position-area: bottom span-left;
+}
+
+/* Shrunk to the space on its side, with room for at least three items. A menu
+ * that would show fewer goes to the other side. */
+@position-try --shrunk {
+  min-block-size: var(--_menu-min-block-size);
+  max-block-size: min(100%, var(--md-select-menu-max-block-size, 100%));
+}
+
+/* Shrunk to the space below, when neither side has room for three items. */
+@position-try --fit {
+  max-block-size: min(100%, var(--md-select-menu-max-block-size, 100%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host::after,
+  .menu {
+    transition-duration: 0s;
+  }
+
+  .menu:popover-open {
+    animation-duration: 0s;
+  }
+}

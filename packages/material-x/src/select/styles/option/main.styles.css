@@ -1,0 +1,87 @@
+/*
+ * An option of a select's menu. Its values are the select's menu tokens, which
+ * the option inherits from the select's host through the menu.
+ */
+:host {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--_menu-list-item-gap);
+  min-block-size: var(--_menu-list-item-container-height);
+  padding-inline: var(--_menu-list-item-padding-inline);
+  font-family: var(--_menu-list-item-label-text-font);
+  font-weight: var(--_menu-list-item-label-text-weight);
+  font-size: var(--_menu-list-item-label-text-size);
+  line-height: var(--_menu-list-item-label-text-line-height);
+  letter-spacing: var(--_menu-list-item-label-text-tracking);
+  color: var(--_menu-list-item-label-text-color);
+  cursor: default;
+  user-select: none;
+}
+
+:host(:state(selected)) {
+  background-color: var(--_menu-list-item-selected-container-color);
+}
+
+/* The state layer. */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--_menu-list-item-state-layer-color);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:host(:hover)::before {
+  opacity: var(--_menu-list-item-hover-state-layer-opacity);
+}
+
+:host(:state(active))::before {
+  opacity: var(--_menu-list-item-focus-state-layer-opacity);
+}
+
+:host(:active)::before {
+  opacity: var(--_menu-list-item-pressed-state-layer-opacity);
+}
+
+:host([disabled]) {
+  color: color-mix(
+    in srgb,
+    var(--_menu-list-item-label-text-color)
+      calc(var(--_menu-list-item-disabled-opacity) * 100%),
+    transparent
+  );
+
+  &::before {
+    opacity: 0;
+  }
+}
+
+.label {
+  display: block;
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The icons and the trailing text are the slots' children, laid out as the
+ * label's siblings. */
+::slotted([slot='lead']) {
+  color: var(--_menu-list-item-with-leading-icon-leading-icon-color);
+}
+
+::slotted([slot='trail']) {
+  color: var(--_menu-list-item-with-trailing-icon-trailing-icon-color);
+}
+
+::slotted(mx-icon[slot='lead']) {
+  font-size: var(--_menu-list-item-with-leading-icon-leading-icon-size);
+}
+
+::slotted(mx-icon[slot='trail']) {
+  font-size: var(--_menu-list-item-with-trailing-icon-trailing-icon-size);
+}

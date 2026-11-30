@@ -1,0 +1,93 @@
+# Property 4: computed style of the host and of every element and pseudo-element in its shadow root, with 29f5597d6's radio styles (left) and the head's (right). Probe: ../probes/zz-review-p4.browser.test.ts.txt, run by ../probes/run-p4.sh.txt, diffed by ../probes/diff-p4.mjs.txt. Private custom properties are left out, and are compared by what they draw. 'wave box' is the ripple's ::after width x height.
+# Slot h, detached at dcc646180, 2026-11-29, one engine at a time. Another session's Chromium suite ran in slot d during part of these runs.
+
+## chromium
+unselected rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+unselected hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 2 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+  3:div.ripple::after opacity: 0.08 -> 0.1
+unselected keyboard focus: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+unselected after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+checked rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 2 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+  3:div.ripple::after opacity: 0.08 -> 0.1
+checked keyboard focus: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+checked after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+disabled rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled keyboard focus: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+checked-disabled rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled keyboard focus: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+## firefox
+unselected rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+unselected hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 2 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+  3:div.ripple::after opacity: 0.08 -> 0.1
+unselected keyboard focus: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+unselected after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+checked rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 2 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+  3:div.ripple::after opacity: 0.08 -> 0.1
+checked keyboard focus: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+checked after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+disabled rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled keyboard focus: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+checked-disabled rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled keyboard focus: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+## webkit
+unselected rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+unselected hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 2 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+  3:div.ripple::after opacity: 0.08 -> 0.1
+unselected keyboard focus: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+unselected after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+checked rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 2 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+  3:div.ripple::after opacity: 0.08 -> 0.1
+checked keyboard focus: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+checked after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused input -> input; 1 differing values
+  3:div.ripple::after background-color: rgb(62, 103, 0) -> rgb(25, 29, 19)
+disabled rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled keyboard focus: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+disabled after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused null -> null; 1 differing values
+  3:div.ripple::after background-color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+checked-disabled rest: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled hover: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled keyboard focus: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
+checked-disabled after a pointer press has ended: wave box 0pxx0px -> 0pxx0px; focused null -> null; 0 differing values
