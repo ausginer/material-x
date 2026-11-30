@@ -1,6 +1,8 @@
 # One `@attribute(converter)` per `accessor` — plan
 
-**Status: proposed, with [Q1](#questions-for-the-owner) open for the owner.** Written by an architect on 2026-11-30, on the coordinator's task for #370, on `core/attribute-per-accessor-1` from `origin/main` at `2b7141fc4`. No decision is minted until the owner answers. The unit starts after #371's unit merges, whose plan is `.plan/trait-modules-1/trait-modules-plan.md` on `material-x/trait-modules-1` ([The unit](#the-unit)).
+**Status: answered, and decided as [`repo:RD-80`](../decisions/RD-80.md).** The owner answered Q1 with (a), and named the intrinsic `converters`, on 2026-11-30 ([below](#questions-for-the-owner)). The unit starts after `RD-79`'s unit (#371) merges, as [The unit](#the-unit) says. The paragraph below is as first written.
+
+Written by an architect on 2026-11-30, on the coordinator's task for #370, on `core/attribute-per-accessor-1` from `origin/main` at `2b7141fc4`. No decision is minted until the owner answers. The unit starts after #371's unit merges, whose plan is `.plan/trait-modules-1/trait-modules-plan.md` on `material-x/trait-modules-1` ([The unit](#the-unit)).
 
 **The owner's choice,** 2026-11-30, as #370 states it, relayed by the coordinator: one `@attribute(converter)` decorator per `accessor` replaces `@attributes(TABLE)`, which amends `repo:RD-26`'s form. Of the explainer's two options, he chose **(b):** _"the flattener generates the trait's converter table as a static, runtime consumers read it, and every use migrates at once, with no coexistence period."_ He set aside **(a),** hand-written table constants beside the decorators, because they state each converter twice. His sketch, against `SliderLike`: `@attribute(Num) accessor value!: number | null;`, and the same for each member.
 
@@ -156,7 +158,7 @@ In the same pull request, with no period where both forms exist (`CONTRIBUTING.m
 
 ## Proposed record entry
 
-**One decision, minted on the owner's answer to Q1:** `AA-1` to `AA-6`, with Q1, pointing here. It supersedes `RD-26` property 6's first bullet as its second amendment of 2026-11-20 states it, the `@attributes(TABLE)` form. A dated note on `RD-26` names it. The rest of `RD-26` stays: layer (b) is still lowered in the trait's own build into a getter and setter pair per accessor and a static `observedAttributes`. The architect who records it mints its number with `.scripts/next-id.sh repo:RD` (`RD-76`).
+**Minted as [`RD-80`](../decisions/RD-80.md),** with `RD-26`'s dated note. As first written: **one decision, minted on the owner's answer to Q1:** `AA-1` to `AA-6`, with Q1, pointing here. It supersedes `RD-26` property 6's first bullet as its second amendment of 2026-11-20 states it, the `@attributes(TABLE)` form. A dated note on `RD-26` names it. The rest of `RD-26` stays: layer (b) is still lowered in the trait's own build into a getter and setter pair per accessor and a static `observedAttributes`. The architect who records it mints its number with `.scripts/next-id.sh repo:RD` (`RD-76`).
 
 No finding is proposed.
 
@@ -171,3 +173,4 @@ No finding is proposed.
 ## Revisions
 
 - **2026-11-30:** the first plan, with Q1 open.
+- **2026-11-30, this revision:** the owner answered Q1 with (a) and the name `converters`, relayed by the coordinator: _"(a), a good idea 😮 Even better than a plain static. Respect to the architect. As for the name, yes, let it be `converters`."_ The decision is minted as `RD-80` with `.scripts/next-id.sh`, and `RD-26` has a dated note. Read against `origin/main` at `f93a5641d`: #362, merged after the plan was written, adds `SelectLike` with an inline table, `@attributes({ outlined: Bool })`, in `select/select.ts`, and no reader of a table. So reading 1 counts 18 layer (b) traits, 9 of them in material-x with inline tables, and reading 2's four consumers stand. `RD-79`'s unit moves `SelectLike` to `select/select-like.ts` with the other six, before this unit starts.
