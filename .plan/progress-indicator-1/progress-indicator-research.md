@@ -109,10 +109,22 @@ Observed with [`spec-video/`](probes/spec-video/): per frame at 60 fps, the dark
 
 - **Determinate** is driven by the demo's own progress: 0 to 1 in ~1.7 s, a hold, then a reset, in a ~3.15 s cycle. It shows no timing of the component.
 - **Owner:** the linear timings in the video look strangely fast.
+- **The video's wave doesn't follow the tokens** (observed with [`spec-video/wave.mjs`](probes/spec-video/wave.mjs)). Per column, it takes the dark run's centre and thickness. The same measure on the prototype, at 3.7px per dp ([`checks/wave-proto.mjs`](probes/checks/wave-proto.mjs)), gives a 4dp stroke and a crest-to-trough height of 5.9dp against the tokens' 6dp. Relative to the stroke:
+
+  |  | Crest to trough | Wavelength |
+  | --- | --- | --- |
+  | Tokens, Compose and MDC-Android | 1.5 strokes (6dp) | 10 strokes (40dp); indeterminate 5 (20dp) |
+  | Video, determinate (1.3 s) | 0.43 strokes (6.4 of 14.8px) | 3.65 strokes (54px) |
+  | Video, indeterminate (1.3 s, 4.95 s) | 0.45 strokes (6.6px) | 2.1 strokes (31.6px) |
+
+  With a 4dp stroke, the video's wave is ~15dp long (~8.5dp indeterminate) and ±0.9dp high. No source has those values.
+
+- **Owner:** next to the video, the prototype's wave looks too long and too high.
 
 ## The owner's rulings, 2026-11-30
 
 - **Indeterminate linear follows Compose's known timings,** not the spec video's, and the prototype's comment says why. No overlay is built for it.
+- **The wave follows the tokens,** not the spec video: 40dp and 20dp long, 3dp high.
 
 ## The prototype
 
