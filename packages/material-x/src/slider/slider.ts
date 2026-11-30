@@ -1,10 +1,4 @@
-import {
-  Bool,
-  Num,
-  setAttribute,
-  Str,
-  type ConverterOf,
-} from '@ydinjs/core/attribute.js';
+import { Bool, Num, setAttribute } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import {
   transfer,
@@ -21,16 +15,7 @@ import {
   use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import {
-  compose,
-  trait,
-  type Composed,
-} from '@ydinjs/core/traits/composition.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Disableable,
   DisableableProps,
@@ -43,34 +28,12 @@ import {
 } from '@ydinjs/core/traits/validatable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import { useCore } from '../core/utils/useCore.ts';
+import type { SliderLike, SliderLikeProps } from './slider-like.ts';
 import sliderTemplate from './slider.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
 
-export type SliderSize = 'small' | 'medium' | 'large' | 'xlarge';
-
-@trait
-@attributes({
-  value: Num,
-  min: Num,
-  max: Num,
-  step: Num,
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  size: Str as ConverterOf<SliderSize>,
-  indicator: Bool,
-  valuetext: Str,
-})
-export class SliderLike extends AnyElement {
-  accessor value!: number | null;
-  accessor min!: number | null;
-  accessor max!: number | null;
-  accessor step!: number | null;
-  accessor size!: SliderSize | null;
-  accessor indicator!: boolean;
-  accessor valuetext!: string | null;
-}
-
-export type SliderLikeProps = Props<typeof SliderLike>;
+export type { SliderSize } from './slider-like.ts';
 
 export type SliderProperties = SliderLikeProps &
   DisableableProps &
