@@ -1,4 +1,4 @@
-import { Bool, Str } from '@ydinjs/core/attribute.js';
+import { Bool } from '@ydinjs/core/attribute.js';
 import {
   transfer,
   useAttributes,
@@ -9,16 +9,7 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import {
-  compose,
-  trait,
-  type Composed,
-} from '@ydinjs/core/traits/composition.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { DISABLEABLE_ATTRS } from '@ydinjs/core/traits/disableable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { Simplify } from 'type-fest';
@@ -33,17 +24,12 @@ import {
   type ButtonSharedCSSProperties,
 } from './ButtonCore.ts';
 import './icon-button.ts';
+import type {
+  SplitButtonLike,
+  SplitButtonLikeProps,
+} from './split-button-like.ts';
 import splitButtonTemplate from './split-button.tpl.html' with { type: 'html' };
 import splitButtonStyles from './styles/split/main.css.ts' with { type: 'css' };
-
-@trait
-@attributes({ open: Bool, secondarylabel: Str })
-export class SplitButtonLike extends AnyElement {
-  accessor open!: boolean;
-  accessor secondarylabel!: string | null;
-}
-
-export type SplitButtonLikeProps = Props<typeof SplitButtonLike>;
 
 export type SplitButtonProperties = Simplify<
   ButtonCoreProps & SplitButtonLikeProps
