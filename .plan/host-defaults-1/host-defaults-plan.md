@@ -2,7 +2,7 @@
 
 **For #369, by the architect, on `material-x/divider-2`,** at `2445bebb8`, which includes `main`. The decision is [`repo:RD-78`](../decisions/RD-78.md). It supersedes parts of [`RD-70`](../decisions/RD-70.md) and [`RD-53`](../decisions/RD-53.md), and the notes at their ends quote those parts. The rule is in [`CONTRIBUTING.md` §CSS](../../CONTRIBUTING.md#css), written with this plan. The plan and its implementation share this branch and one pull request (`RD-32`).
 
-**Status:** the rows, the divider's and the card's work, and the rule are ready for the implementer. The restore file's name ([Q1](#q1--the-restore-files-name)) and the README's words ([Q2](#q2--the-readmes-words)) are the owner's. Work items 5 and 6 wait for his answers, and the rest doesn't. [Q3](#q3--the-lists-important-against-drags-inline-styles) is outside this unit.
+**Status:** the whole work list is ready for the implementer. The owner answered [Q1](#q1--the-restore-files-name) (b), [Q2](#q2--the-readmes-words) (a) and [Q3](#q3--the-lists-important-against-drags-inline-styles) (a) on 2026-11-30 (`RD-78`'s note of that date). Q3's reading is outside this unit.
 
 ## Evidence
 
@@ -62,8 +62,8 @@ The rows _should let the page's focus indicator replace the outline_ and _should
 2. **`divider.ts`:** `useCore(this, [], { role: 'none' }, [defaultStyles])`, and `innards` stays for `useAttributes`. In the JSDoc, _"Its inline margin doesn't apply there."_ becomes _"A page's inline margin on it replaces the margin that pulls it to the card's edges."_. Add after the inset sentence: _"The insets are the divider's padding, so a page's `padding` on the divider replaces them."_. The `@attr inset` text is unchanged.
 3. **`divider.mdx`:** in line 76's paragraph, _"Its inline margin doesn't apply there, and its block margin does."_ becomes _"A page's margin on it applies there, and its inline margin replaces the margin that pulls it to the card's edges."_. In line 58's paragraph, add the padding sentence of item 2.
 4. **`card/styles/default/main.styles.css` and `card/styles/outlined/main.styles.css`:** no `!important`. The comments that begin _"A page rule such as a universal reset beats `:host`, but not its `!important` declarations"_ go. The outlined one keeps its sentence about `:focus-visible`. The `::slotted` comment ends at the contract and loses its last sentence. **`card.ts` JSDoc and `card.mdx`:** _"A `padding` that the page sets on the card doesn't apply."_ becomes _"A page's `padding` on the card replaces them."_. _"Its inline margin doesn't apply."_ becomes _"A page's inline margin on it replaces the margin that pulls it to the card's edges."_. _"On an outlined card, an `outline` that the page sets applies only while the card matches `:focus-visible`."_ becomes _"A page's `outline` on an outlined card replaces the card's."_. Search `src/` for _"doesn't apply"_, _"universal reset"_ and _"`!important`"_, and report each remaining hit that this list doesn't name.
-5. **The restore file (after Q1):** one CSS file in source, published at the package root. It is named in `package.json`'s `files`, with its own `exports` subpath, and holds the one rule of `RD-78` property 3 with a comment that says what it undoes and where the page places it. The implementer chooses whether the tag list is hand-written or generated at build, as long as R1 holds. A hand-written list with R1 needs no build step and is the default.
-6. **The README (after Q2):** a section after _Usage Notes_, in the words the owner approves.
+5. **The restore file, `@ydinjs/material-x/preflight-restore.css` (Q1 (b)):** one CSS file in source, published at the package root as `preflight-restore.css`. It is named in `package.json`'s `files`, with its own `exports` subpath, and holds the one rule of `RD-78` property 3 with a comment that says what it undoes and where the page places it. The implementer chooses whether the tag list is hand-written or generated at build, as long as R1 holds. A hand-written list with R1 needs no build step and is the default.
+6. **The README (Q2 (a)):** a section after _Usage Notes_, with the draft of Q2 as written.
 7. **The rows above,** with each witness read and reported as the mutation, the row that failed and the engine.
 8. **`RD-78`'s status sentence:** _"**Implemented** by #N"_, in a commit after the pull request opens. `RD-70`'s and `RD-53`'s notes of 2026-11-30 get the same.
 9. **Checks:** `handoff.md`'s `.ts`, `.css` and Markdown checks. The divider's, the card's, the checkbox's and the new rows in Chromium, and material-x without the visual project in Chromium. `publint`, `docs-build` and `docs-smoke`. The size gate, with `divider/divider`, `card/card` and `complete` before and after. **No visual baseline changes,** because no story has a reset: stop and return if one does.
@@ -82,9 +82,11 @@ The package exports no `.css` today, so this is a new kind of public file. It de
 - (b) `@ydinjs/material-x/preflight-restore.css`. It uses Tailwind's word, which Tailwind users search for, and it reads oddly next to a reset that isn't Tailwind's.
 - (c) `@ydinjs/material-x/tailwind.css`. It is short, and it suggests that the file is Tailwind's or for Tailwind only.
 
+**Answered 2026-11-30 by the owner: (b),** `@ydinjs/material-x/preflight-restore.css`. He found `reset-restore.css` hard to read.
+
 ### Q2 — The README's words
 
-The architect's draft, with the name of Q1 (a):
+The architect's draft, with Q1's name:
 
 > ## Page styles and resets
 >
@@ -94,7 +96,7 @@ The architect's draft, with the name of Q1 (a):
 >
 > ```css
 > @import 'tailwindcss';
-> @import '@ydinjs/material-x/reset-restore.css' layer(base);
+> @import '@ydinjs/material-x/preflight-restore.css' layer(base);
 > ```
 >
 > With a reset that isn't in a layer, import the file after it, without `layer()`. A rule of your own that names a component's element, such as `mx-card { … }`, still applies with the restore.
@@ -102,9 +104,13 @@ The architect's draft, with the name of Q1 (a):
 - **(a) The draft as written. Recommended.**
 - (b) The owner's own words or changes.
 
+**Answered 2026-11-30 by the owner: (a),** with Q1's name. Until the answer, the draft's import named `reset-restore.css`.
+
 ### Q3 — The list's `!important` against drag's inline styles
 
 `mx-list-item`'s `:host(:popover-open)` transition and `mx-sortable-list`'s dragged-item colors are `!important` against the inline styles that `@ydinjs/drag`'s lift writes. Those are its `transition: none`, and the `color` and `background-color` that it copies from the computed style so that the user agent's `[popover]` style doesn't change the visual. `RD-78` doesn't cover them, because no page rule is involved.
 
 - **(a) Register a reading,** separate from #369: can the lift leave those properties to the visual's own styles, or let the visual opt out of them, so that the list needs no `!important`? **Recommended,** because these `!important` declarations are a sign of the modelling problem that the owner names. Size _not known yet_.
 - (b) Leave them. They are the only way a stylesheet outranks an inline style, and the inline styles are the library's own.
+
+**Answered 2026-11-30 by the owner: (a).** The reading first finds out whether the lift's inline styles override the user agent's `[popover]` style, so that, for example, `all: unset` would be enough in place of `!important`, or whether they amount to another preflight. The coordinator creates its issue. #369 leaves the three declarations as they are.
