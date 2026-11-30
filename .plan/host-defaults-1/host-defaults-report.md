@@ -17,7 +17,6 @@
 | D1 | `divider.spec`: _should replace a %s line's inset with a page's padding on the divider_ |
 | D2 | `divider.spec`: _should include a start line's inset in its page size under a page's border-box reset_ (box 200, line 184) |
 | D3 | `divider.spec`: _under a universal reset and the restore file %s_ › _should keep a %s line_, in `@layer base` and unlayered |
-| D4 | `divider.spec`: _should keep the line thickness under a universal reset and the restore file_ |
 | D5 | `divider.spec`: _should start the line at the page's margin-inline-start on the divider_ (the line starts at 16 + 56px) |
 | D6 | `divider.spec`: _should measure a %s inset from the card's edges under a universal reset and the restore file_ |
 | C1 | `card.spec`: _should take the inset from a page's padding on the card_, each variant |
@@ -26,7 +25,7 @@
 | C4 | `card.spec`: _should apply a page's outline-offset on the outlined card_ |
 | C5 | `card.spec`: _should apply a page's outline on the outlined card_. The `outline` shorthand doesn't set `outline-offset`, so the card's offset stays |
 | C6 | `card.spec`: _should add the padding to its size under a page's box-sizing_ (232px) |
-| R1 | `tests/preflight-restore.node.test.ts`: each of the file's three `:where()` lists is the set of tags that the runtime entries of `files.json` define |
+| R1 | `tests/preflight-restore.node.test.ts`: the file's selectors are `:where(<tags>)`, `:where(<tags>)::before` and `:where(<tags>)::after`, in that order, and each `<tags>` is the set of tags that the runtime entries of `files.json` define |
 | R2 | `tests/preflight-restore.browser.test.ts`: the checkbox's `::after` border, 0 under the reset alone, is its own with the restore |
 | R3 | The same file: `mx-card { padding: 8px }` in `@layer base` before the restore applies |
 | R4 | The same file: a restore before the reset in `@layer base` leaves the card's inset at 0 |
@@ -37,12 +36,12 @@
 
 - **D1,** `!important` back on the `start` and `middle` padding: D1's `start` and `middle` rows fail. The full-width row has no inset to keep.
 - **D2,** `box-sizing: content-box !important` back: D2 fails, alone.
-- **D3, D4 and D6,** `mx-divider` removed from the file: D3's `start` and `middle` rows fail in both placements, and D6's full-width and `start` rows fail (6). **D4 doesn't fail:** the reset doesn't reach `block-size`, so the thickness stays with or without the restore. **D6's `middle` row doesn't fail** by coincidence: without the divider's restore the reset takes both its margin and its padding, and the line then runs from the card's content edges, 16px from each side, which is where a middle line is.
+- **D3 and D6,** `mx-divider` removed from the file: D3's `start` and `middle` rows fail in both placements, and D6's full-width and `start` rows fail (6). **D6's `middle` row doesn't fail** by coincidence: without the divider's restore the reset takes both its margin and its padding, and the line then runs from the card's content edges, 16px from each side, which is where a middle line is.
 - **D5,** `!important` back on the card's `::slotted` margin: D5 fails, alone.
 - **C1,** `!important` back on the card's padding: C1 fails for the three variants.
 - **C2 and C3,** `mx-card` removed from the file: C2 for the three variants and C3 fail (4).
 - **C4,** `!important` back on `outline-offset`: C4 fails, alone. **C5,** on `outline`: C5 fails, alone. **C6,** `box-sizing: border-box !important` back: C6 fails, alone.
-- **R1,** `mx-slider` removed, and `mx-nothing` added: R1 fails each time.
+- **R1,** `mx-slider` removed, `mx-nothing` added, and `::before` removed from its selector: R1 fails each time.
 - **R2,** the `::after` selector removed: R2 fails, alone.
 - **R3,** `:where()` replaced by the plain tag list: R3 fails, and so does R4, whose reset the plain list then outranks by specificity. R4 owes no witness.
 
@@ -50,7 +49,7 @@
 
 - **`publint`:** _All good_, on the tarball that `aube pack` writes. The tarball holds `package/preflight-restore.css`.
 - **Size,** Brotli bytes, `just size`, with `src/` at `6442389a1` and then at the implementation: `divider/divider` 1076 → 1052 (−24), `card/card` 1394 → 1393 (−1), `complete` 27291 → 27299 (+8). No other row moves. The joint figure is the one that governs (CONTRIBUTING §15): the two rows that shrink share their tokens with the rest of `complete`, and the restore file isn't in any row, since no module imports it.
-- **Rows,** Chromium: the divider's, the card's, the checkbox's and the restore file's files pass. material-x without the visual project: 55 files, 2989 passed and 2 expected failures. `docs-build` passes, and `docs-smoke` reads 136 of 136 pages. `typecheck` is clean once `@ydinjs/core` is rebuilt; this worktree's build of it was stale.
+- **Rows,** Chromium: the divider's, the card's, the checkbox's and the restore file's files pass. material-x without the visual project, after the merge of `main`: 61 files, 3260 passed, 2 expected failures and 2 skipped. `docs-build` passes, and `docs-smoke` reads 136 of 136 pages. `typecheck` is clean once `@ydinjs/core` is rebuilt; this worktree's build of it was stale.
 - **Visual baselines:** no story has a reset, so none changes. They are compared on GitHub's runner only.
 
 ## Remaining search hits in `src/` (item 4)
@@ -60,6 +59,13 @@
 - `button/split-button.tpl.html` and `list/sortable-list.ts` say _"doesn't apply"_ about axe-core's name computation and about a drag. Neither is about a page rule.
 - `list/styles/item` and `list/styles/sortable`: three `!important` declarations against `@ydinjs/drag`'s inline styles, left as they are for #373.
 
-## Not done
+## After the feature proof
 
-- **D4 has no failing witness.** A reset that reaches the line's thickness would need `block-size` in it, which no usual reset has. The row is kept as the plan states it.
+The [feature proof](../reviews/host-defaults-1/feature-proof-claude.md), read at `fb0b9280c`, and the plan's note _D4 and R1 after the feature proof_:
+
+- **`reviewer-1`:** `main` defines `mx-option` and `mx-select` since #362, and CI tests the merge with `main`, so R1 failed there. The branch merges `origin/main`, and the file names both tags: 25 tags.
+- **`reviewer-2`:** D4 is deleted, and no row replaces it. The rows on the tokenized thickness keep it.
+- **`reviewer-3`:** R1 reads each selector's pseudo-element as well as its tag list.
+- **`reviewer-4`:** the list item's comment is in _Remaining search hits_.
+
+The witnesses were read again after the merge, all of them, because the divider file lost a row.

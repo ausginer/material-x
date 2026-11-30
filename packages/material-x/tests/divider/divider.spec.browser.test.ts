@@ -257,14 +257,6 @@ describe('mx-divider visual contract', () => {
       },
     );
 
-    it('should keep the line thickness under a universal reset and the restore file', async () => {
-      addPageStyle(restoredReset(RESET));
-      const divider = createDivider();
-      createContainer(divider);
-
-      expect(lineBox(divider).height).toBe(await thickness());
-    });
-
     it("should include a start line's inset in its page size under a page's border-box reset", () => {
       addPageStyle('* { box-sizing: border-box; }');
       const divider = createDivider({ inset: 'start' });

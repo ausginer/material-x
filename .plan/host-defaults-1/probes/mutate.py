@@ -1,3 +1,5 @@
+# RD-78's witnesses: each mutation edits one file, runs one test file and reverts it with git checkout.
+# Run from packages/material-x: python3 <this file> [names].
 import re, subprocess, sys
 DIV='src/divider/styles/default/main.styles.css'
 CARD='src/card/styles/default/main.styles.css'
@@ -19,7 +21,7 @@ def rx(p,b):
 W={
  'D1':(DIV,rx(r'(padding-inline(?:-start)?: 16px);',r'\1 !important;'),DSPEC),
  'D2':(DIV,sub('  display: block;\n','  display: block;\n  box-sizing: content-box !important;\n',1),DSPEC),
- 'D3-D4-D6':(RES,sub('  mx-divider,\n',''),DSPEC),
+ 'D3-D6':(RES,sub('  mx-divider,\n',''),DSPEC),
  'D5':(CARD,sub('16px));\n}','16px)) !important;\n}'),DSPEC),
  'C1':(CARD,rx(r'(padding-(inline|block): var\(--md-card-padding-\w+, 16px\));',r'\1 !important;'),CSPEC),
  'C2-C3':(RES,sub('  mx-card,\n',''),CSPEC),
@@ -28,6 +30,7 @@ W={
  'C6':(CARD,sub('box-sizing: border-box;','box-sizing: border-box !important;'),CSPEC),
  'R1-removed':(RES,sub('  mx-slider,\n','',1),RN),
  'R1-added':(RES,sub('  mx-top-app-bar\n','  mx-top-app-bar,\n  mx-nothing\n'),RN),
+ 'R1-before':(RES,rx(r'\)::before,',r'),'),RN),
  'R2':(RES,rx(r',\n:where\([^)]*\)::after',''),RB),
  'R3':(RES,None,RB),
 }
