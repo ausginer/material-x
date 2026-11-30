@@ -2,7 +2,7 @@
 
 **For #369, by the architect, on `material-x/divider-2`,** at `2445bebb8`, which includes `main`. The decision is [`repo:RD-78`](../decisions/RD-78.md). It supersedes parts of [`RD-70`](../decisions/RD-70.md) and [`RD-53`](../decisions/RD-53.md), and the notes at their ends quote those parts. The rule is in [`CONTRIBUTING.md` §CSS](../../CONTRIBUTING.md#css), written with this plan. The plan and its implementation share this branch and one pull request (`RD-32`).
 
-**Status:** the whole work list is ready for the implementer. The owner answered [Q1](#q1--the-restore-files-name) (b), [Q2](#q2--the-readmes-words) (a) and [Q3](#q3--the-lists-important-against-drags-inline-styles) (a) on 2026-11-30 (`RD-78`'s note of that date). Q3's reading is outside this unit.
+**Status:** the whole work list is ready for the implementer. The owner answered [Q1](#q1--the-restore-files-name) (b), [Q2](#q2--the-readmes-words) (a) and [Q3](#q3--the-lists-important-against-drags-inline-styles) (a) on 2026-11-30 (`RD-78`'s note of that date). Q3's reading is outside this unit. The [architect's note of 2026-11-30](#d4-and-r1-after-the-feature-proof) removes D4 and widens R1, on the feature proof's `reviewer-2` and `reviewer-3`.
 
 ## Evidence
 
@@ -26,7 +26,7 @@ The rows name no engine. The implementer runs them, the witnesses included, in C
 | D1 | A page's `padding` on a divider replaces its inset, for each inset | _should keep a %s line under a page's padding on the divider_ | Fails with `!important` back on the inset padding |
 | D2 | Under a page's `* { box-sizing: border-box }`, a `start` divider with `inline-size: 200px` has a 200px box and a 184px line | _should keep a start line's page size under a page's border-box reset_ | Fails with `box-sizing: content-box !important` back |
 | D3 | With the restore, each inset's line is the line without a reset, in `@layer base` and unlayered | _should keep a %s line under a universal reset_ | Fails with `mx-divider` removed from the file |
-| D4 | With the restore, the line's thickness is the token's | _should keep the line thickness under a universal reset_ | The same |
+| D4 | **Removed** ([note](#d4-and-r1-after-the-feature-proof)). _should keep the line thickness under a universal reset_ is deleted, with no row in its place | — | — |
 | D5 | In `mx-card`, a page's `margin-inline-start` on a horizontal direct child applies, and the line starts there | _should ignore the page's margin-inline-start on the divider_ | Fails with `!important` back on the card's `::slotted` rule |
 | D6 | With the restore, a horizontal direct child of `mx-card` reaches the card's edges, for each inset | _should measure a %s inset from the card's edges under a universal reset_ | Fails with `mx-divider` removed from the file. The card's `::slotted` rule applies to the divider's element |
 
@@ -49,7 +49,7 @@ The rows _should let the page's focus indicator replace the outline_ and _should
 
 | # | Row | Witness |
 | --- | --- | --- |
-| R1 | The file names exactly the tags that the runtime entries of `files.json` define: a missing tag fails, and so does an extra one (node) | Fails with one tag removed, and with `mx-nothing` added |
+| R1 | The file's selectors are exactly `:where(<tags>)`, `:where(<tags>)::before` and `:where(<tags>)::after`, and each `<tags>` is exactly the tags that the runtime entries of `files.json` define: a missing tag fails, so does an extra one, and so does a selector whose pseudo-element is missing or another (node) | Fails with one tag removed, with `mx-nothing` added, and with `::before` removed from its selector |
 | R2 | With the restore, `mx-checkbox`'s container, its `::after`, has the border width it has without a reset, which the reset alone sets to 0 | Fails with the `::after` selector removed from the file |
 | R3 | With the restore, a page rule in the same layer that names the element, before the restore, still applies: `mx-card { padding: 8px }` | Fails with `:where()` replaced by the plain tag list |
 | R4 | A restore before the reset in the same layer leaves the reset in force. The row states the order that the README asks for | No witness owed: it reads the cascade, not the package's code |
@@ -114,3 +114,16 @@ The architect's draft, with Q1's name:
 - (b) Leave them. They are the only way a stylesheet outranks an inline style, and the inline styles are the library's own.
 
 **Answered 2026-11-30 by the owner: (a).** The reading first finds out whether the lift's inline styles override the user agent's `[popover]` style, so that, for example, `all: unset` would be enough in place of `!important`, or whether they amount to another preflight. The coordinator creates its issue. #369 leaves the three declarations as they are.
+
+## D4 and R1 after the feature proof
+
+**Dated 2026-11-30 by the architect,** on the [feature proof](../reviews/host-defaults-1/feature-proof-claude.md)'s `reviewer-2` and `reviewer-3`, read at `fb0b9280c` and relayed by the coordinator. `RD-78`'s properties are unchanged, so this note mints no id.
+
+- **D4 is removed.**
+  - **Why:** a horizontal line's thickness is the host's `block-size`, and the host has no block padding. No universal reset reaches either: the row's reset sets `margin`, `padding` and `border`, and Tailwind's preflight sets `height` only on `img`, `video` and `hr`. So under the reset alone the thickness is already the token's. `RD-78` property 2 doesn't list it among what a reset breaks.
+  - **What the row could witness:** the file's rule failing to reach the divider, which is D3's witness. A reset written to reach `block-size` would be one that no page writes, and it would read the same `all` declaration as D3.
+  - **What keeps the thickness:** the rows _should give the horizontal line the tokenized thickness_ and _should give the vertical line the tokenized thickness_, unedited.
+- **R1 reads each selector's pseudo-element,** as well as its tag list.
+  - **Why:** `RD-78` property 3 names the three selectors. R1 compared only the three lists, so a file with `::before` removed passed every check. On `main`, `mx-option` draws its state layer as `:host::before`, and the merge brings it into the file.
+  - **No browser row reads `::before`.** Under the rows' reset and Tailwind's preflight, `mx-option`'s state layer has `inset: 0` and no margin, padding or border of its own, so the reset changes nothing that it draws. `revert-layer` on a pseudo-element is the mechanism that R2 reads on `::after`.
+- **What this note changed:** D4 read _"With the restore, the line's thickness is the token's"_, replacing _should keep the line thickness under a universal reset_, with the witness _"The same"_ as D3. R1 read _"The file names exactly the tags that the runtime entries of `files.json` define: a missing tag fails, and so does an extra one (node)"_, with the witness _"Fails with one tag removed, and with `mx-nothing` added"_.
