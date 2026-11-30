@@ -126,6 +126,7 @@ Observed with [`spec-video/`](probes/spec-video/): per frame at 60 fps, the dark
 - **Indeterminate linear follows Compose's known timings,** not the spec video's, and the prototype's comment says why. No overlay is built for it.
 - **The wave follows the tokens,** not the spec video: 40dp and 20dp long, 3dp high.
 - **Where the sources differ, Compose is the base.** The owner's reason: Google's own products mix the implementations, so one has to be chosen. This answers open questions 1, 2, 4 and 8 below: the wave travels one wavelength per second; the wave flattens at progress ≤ 0.1 and ≥ 0.95; the plain circular indicator's indeterminate track is transparent and the wavy one's is visible; and the caps and the gap are Compose's. The prototype now draws the transparent track.
+- **Circular indeterminate follows MDC-Android's retreat,** an exception to the Compose base, because retreat is what Compose's own comment describes and its code doesn't do. See open question 3.
 
 ## The prototype
 
@@ -152,7 +153,7 @@ Untracked in the main checkout at `packages/material-x/src/progress-indicator-pr
 
 1. **Wave speed** — answered by the Compose base: one wavelength per second. MDC-Android's wave stands still.
 2. **The amplitude ramp's upper threshold** — answered by the Compose base: 0.95. MDC-Android's is 0.9.
-3. **Circular indeterminate motion,** still open under the Compose base, because Compose contradicts itself. Its comment says _"An additional rotation that moves by 90 degrees in 500ms and then rest for 1 second"_ (`ProgressIndicator.kt` L639). Its constant is 300 ms, and its keyframes make each step linear. MDC-Android's retreat is the comment exactly: 500 ms on standard, then a 1 s rest. The video matches retreat. The prototype offers retreat (`mdc`, its default) and Compose as it runs (`compose`).
+3. **Circular indeterminate motion** — answered by the owner: MDC-Android's retreat, as an exception to the Compose base. Compose contradicts itself here. Its comment says _"An additional rotation that moves by 90 degrees in 500ms and then rest for 1 second"_ (`ProgressIndicator.kt` L639), but its constant is 300 ms and its keyframes make each step linear. Retreat is exactly what the comment describes: 500 ms on standard, then a 1 s rest. The spec video matches retreat too.
 4. **The circular indeterminate track** — answered by the Compose base: transparent for the plain indicator, `secondary-container` for the wavy one. MDC-Android's Expressive style and the video show it on both.
 5. **Reduced motion.** MDC-Android draws a static icon for circular indeterminate and jumps determinate. material-web has no rule.
 6. **The circular wave without CSS `d`** for WebKit: SMIL, `clip-path: shape()`, or the wave always on and only scaled.
