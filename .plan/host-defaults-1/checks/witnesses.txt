@@ -1,0 +1,41 @@
+# RD-78's witnesses, read at 4911fa348 with probes/mutate.py, run from packages/material-x.
+# Each mutation edits one file, runs one test file in Chromium (R1 in Node), and git checkout reverts it.
+
+== D1: mutated src/divider/styles/default/main.styles.css; ran tests/divider/divider.spec.browser.test.ts (chromium): ['Tests  2 failed | 57 passed (59)']
+   failed: mx-divider visual contract > insets > should replace a middle line's inset with a page's padding on the divider
+   failed: mx-divider visual contract > insets > should replace a start line's inset with a page's padding on the divider
+== D2: mutated src/divider/styles/default/main.styles.css; ran tests/divider/divider.spec.browser.test.ts (chromium): ['Tests  1 failed | 58 passed (59)']
+   failed: mx-divider visual contract > insets > should include a start line's inset in its page size under a page's border-box reset
+== D3-D4-D6: mutated preflight-restore.css; ran tests/divider/divider.spec.browser.test.ts (chromium): ['Tests  6 failed | 53 passed (59)']
+   failed: mx-divider visual contract > in mx-card > should measure a full-width inset from the card's edges under a universal reset and the restore file
+   failed: mx-divider visual contract > in mx-card > should measure a start inset from the card's edges under a universal reset and the restore file
+   failed: mx-divider visual contract > insets > under a universal reset and the restore file in @layer base > should keep a middle line
+   failed: mx-divider visual contract > insets > under a universal reset and the restore file in @layer base > should keep a start line
+   failed: mx-divider visual contract > insets > under a universal reset and the restore file unlayered > should keep a middle line
+   failed: mx-divider visual contract > insets > under a universal reset and the restore file unlayered > should keep a start line
+== D5: mutated src/card/styles/default/main.styles.css; ran tests/divider/divider.spec.browser.test.ts (chromium): ['Tests  1 failed | 58 passed (59)']
+   failed: mx-divider visual contract > in mx-card > should start the line at the page's margin-inline-start on the divider
+== C1: mutated src/card/styles/default/main.styles.css; ran tests/card/card.spec.browser.test.ts (chromium): ['Tests  3 failed | 48 passed (51)']
+   failed: mx-card elevated container contract > should take the inset from a page's padding on the card
+   failed: mx-card filled container contract > should take the inset from a page's padding on the card
+   failed: mx-card outlined container contract > should take the inset from a page's padding on the card
+== C2-C3: mutated preflight-restore.css; ran tests/card/card.spec.browser.test.ts (chromium): ['Tests  4 failed | 47 passed (51)']
+   failed: mx-card elevated container contract > should keep the inset under a page's universal reset and the restore file
+   failed: mx-card filled container contract > should keep the inset under a page's universal reset and the restore file
+   failed: mx-card outline contract > should keep the outline under a page's universal reset and the restore file
+   failed: mx-card outlined container contract > should keep the inset under a page's universal reset and the restore file
+== C4: mutated src/card/styles/outlined/main.styles.css; ran tests/card/card.spec.browser.test.ts (chromium): ['Tests  1 failed | 50 passed (51)']
+   failed: mx-card outline contract > should apply a page's outline-offset on the outlined card
+== C5: mutated src/card/styles/outlined/main.styles.css; ran tests/card/card.spec.browser.test.ts (chromium): ['Tests  1 failed | 50 passed (51)']
+   failed: mx-card outline contract > should apply a page's outline on the outlined card
+== C6: mutated src/card/styles/default/main.styles.css; ran tests/card/card.spec.browser.test.ts (chromium): ['Tests  1 failed | 50 passed (51)']
+   failed: mx-card content > should add the padding to its size under a page's box-sizing
+== R1-removed: mutated preflight-restore.css; ran tests/preflight-restore.node.test.ts (node): ['Tests  1 failed (1)']
+   failed: preflight-restore.css > should name exactly the tags that the runtime entries define, for the element, ::before and ::after
+== R1-added: mutated preflight-restore.css; ran tests/preflight-restore.node.test.ts (node): ['Tests  1 failed (1)']
+   failed: preflight-restore.css > should name exactly the tags that the runtime entries define, for the element, ::before and ::after
+== R2: mutated preflight-restore.css; ran tests/preflight-restore.browser.test.ts (chromium): ['Tests  1 failed | 2 passed (3)']
+   failed: preflight-restore.css > should give back the checkbox container's border that the reset sets to 0
+== R3: mutated preflight-restore.css; ran tests/preflight-restore.browser.test.ts (chromium): ['Tests  2 failed | 1 passed (3)']
+   failed: preflight-restore.css > should leave a page rule that names the element before it in the same layer
+   failed: preflight-restore.css > should leave the reset in force when it comes before the reset in the same layer
