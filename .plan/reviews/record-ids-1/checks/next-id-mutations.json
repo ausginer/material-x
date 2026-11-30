@@ -1,0 +1,473 @@
+{
+  "file": "/tmp/claude-1000/-workspaces-worktrees-b/01fbaeec-f598-4f7f-9334-c253b4322317/scratchpad/review/next-id.mutations.ts",
+  "commit": "2be5cc151d8ab1c4254c43aae0041ff74c98b163",
+  "legs": [
+    {
+      "engine": "chromium",
+      "shard": [1, 1],
+      "rows": [
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should hand out one more than the highest number in the worktree",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read each family on its own",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only on origin",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only on a local branch that is not pushed",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only in another worktree's untracked file",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number in an index on a branch from before the move",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only in the ledger",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should not hand out a reserved number again when it is never written",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should record the address, the time, the worktree and the branch in the ledger",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should give ten runs started at once ten consecutive numbers",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should skip and name a worktree whose path is missing",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should reserve nothing when the fetch fails twice",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a frozen family of the repository with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a frozen question family with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a frozen family of drag's with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a family of a retired scope with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a family of an unknown scope with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse an unknown family with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a bare family with exit 64",
+          "status": "passed"
+        }
+      ],
+      "mutations": [
+        {
+          "name": "i1 no-lock the ledger is read and appended without the lock",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should give ten runs started at once"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should give ten runs started at once ten consecutive numbers"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should give ten runs started at once ten consecutive numbers": [
+              "AssertionError: expected [ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 ] to deeply equal [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ]",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:302:7",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "i2 no-ledger the ledger is not read",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should read a number that is only in the ledger"
+              },
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should not hand out a reserved number again"
+              },
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should give ten runs started at once"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only in the ledger",
+            ".scripts/next-id.node.test.ts > next-id.sh should not hand out a reserved number again when it is never written",
+            ".scripts/next-id.node.test.ts > next-id.sh should give ten runs started at once ten consecutive numbers"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only in the ledger": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-14\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:258:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ],
+            ".scripts/next-id.node.test.ts > next-id.sh should not hand out a reserved number again when it is never written": [
+              "AssertionError: expected [ 'repo:RD-2\\n', 'repo:RD-2\\n' ] to deeply equal [ 'repo:RD-2\\n', 'repo:RD-3\\n' ]",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:267:37",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ],
+            ".scripts/next-id.node.test.ts > next-id.sh should give ten runs started at once ten consecutive numbers": [
+              "AssertionError: expected [ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 ] to deeply equal [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ]",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:302:7",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "i3 no-fetch origin is not fetched",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should read a number that is only on origin"
+              },
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should reserve nothing when the fetch fails twice"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on origin",
+            ".scripts/next-id.node.test.ts > next-id.sh should reserve nothing when the fetch fails twice"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on origin": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-6\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:196:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ],
+            ".scripts/next-id.node.test.ts > next-id.sh should reserve nothing when the fetch fails twice": [
+              "AssertionError: expected +0 to be 1 // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:324:18",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "i4 no-refs no ref is read",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should read a number that is only on origin"
+              },
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should read a number that is only on a local branch"
+              },
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should read a number in an index on a branch from before"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on origin",
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on a local branch that is not pushed",
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number in an index on a branch from before the move"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on origin": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-6\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:196:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ],
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on a local branch that is not pushed": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-8\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:211:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ],
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number in an index on a branch from before the move": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-12\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:239:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "i5 no-worktrees no worktree's files are read",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "only in another worktree's untracked file"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only in another worktree's untracked file"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only in another worktree's untracked file": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-10\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:222:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "i6 missing-throws a missing worktree stops the run",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should skip and name a worktree"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should skip and name a worktree whose path is missing"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should skip and name a worktree whose path is missing": [
+              "AssertionError: expected 1 to be +0 // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:313:18",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "i7 rf-handed-out the frozen RF family is handed out",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should refuse a frozen family of the repository"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh refusals should refuse a frozen family of the repository with exit 64 and say where a finding goes"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh refusals should refuse a frozen family of the repository with exit 64 and say where a finding goes": [
+              "AssertionError: expected +0 to be 64 // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:348:22",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "r1 ledger-per-worktree the ledger is in the running worktree’s own git dir",
+          "group": "mechanism",
+          "expect": {
+            "survives": "every row runs the script in the main worktree, whose git dir is the common dir; no row runs it from a second worktree"
+          },
+          "outcome": "as expected",
+          "failed": [],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {}
+        },
+        {
+          "name": "r2 dead-run-holds the lock outlives a run that dies holding it",
+          "group": "mechanism",
+          "expect": {
+            "survives": "every row ends its runs normally, which release the lock; no row ends a run while it holds the lock"
+          },
+          "outcome": "as expected",
+          "failed": [],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {}
+        },
+        {
+          "name": "r3 no-retry a fetch that fails once reserves nothing",
+          "group": "doubted",
+          "expect": {
+            "survives": "the implementer records no row for a fetch that fails once and then succeeds"
+          },
+          "outcome": "as expected",
+          "failed": [],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {}
+        },
+        {
+          "name": "r4 ledger-before-lock the ledger is read before the lock is taken",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should give ten runs started at once"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should give ten runs started at once ten consecutive numbers"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should give ten runs started at once ten consecutive numbers": [
+              "AssertionError: expected [ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 ] to deeply equal [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ]",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:302:7",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "r5 no-origin-refs origin's branches are not read",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should read a number that is only on origin"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on origin"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number that is only on origin": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-6\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:196:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "r6 no-index the index is not read on refs",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should read a number in an index on a branch from before"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number in an index on a branch from before the move"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should read a number in an index on a branch from before the move": [
+              "AssertionError: expected 'repo:RD-2\\n' to be 'repo:RD-12\\n' // Object.is equality",
+              "    at /tmp/mutator-MsPuIW/copy/.scripts/next-id.node.test.ts:239:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-MsPuIW/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

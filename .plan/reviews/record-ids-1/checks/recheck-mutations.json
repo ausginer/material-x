@@ -1,0 +1,205 @@
+{
+  "file": "/tmp/claude-1000/-workspaces-worktrees-b/01fbaeec-f598-4f7f-9334-c253b4322317/scratchpad/review/recheck.mutations.ts",
+  "commit": "d69faeebc3ab6f10c5b694fe4b179dd4c43b83d9",
+  "legs": [
+    {
+      "engine": "chromium",
+      "shard": [1, 1],
+      "rows": [
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should hand out one more than the highest number in the worktree",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read each family on its own",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only on origin",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only on a local branch that is not pushed",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only in another worktree's untracked file",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number in an index on a branch from before the move",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should read a number that is only in the ledger",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should not hand out a reserved number again when it is never written",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should record the address, the time, the worktree and the branch in the ledger",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should give ten runs started at once ten consecutive numbers",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should give a run in another worktree the number after one that a run in the main worktree reserved",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should not keep the next run waiting after a run dies while it holds the lock",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should skip and name a worktree whose path is missing",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should reserve nothing when the fetch fails twice",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh should reserve a number when the fetch fails once and then succeeds",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a frozen family of the repository with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a frozen question family with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a frozen family of drag's with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a family of a retired scope with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a family of an unknown scope with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse an unknown family with exit 64 and say where a finding goes",
+          "status": "passed"
+        },
+        {
+          "file": ".scripts/next-id.node.test.ts",
+          "name": "next-id.sh refusals should refuse a bare family with exit 64",
+          "status": "passed"
+        }
+      ],
+      "mutations": [
+        {
+          "name": "r1 ledger-per-worktree the ledger is in the running worktree’s own git dir",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should give a run in another worktree the number after"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should give a run in another worktree the number after one that a run in the main worktree reserved"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should give a run in another worktree the number after one that a run in the main worktree reserved": [
+              "AssertionError: expected [ 'repo:RD-2\\n', 'repo:RD-2\\n' ] to deeply equal [ 'repo:RD-2\\n', 'repo:RD-3\\n' ]",
+              "    at /tmp/mutator-OeQawo/copy/.scripts/next-id.node.test.ts:326:37",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-OeQawo/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "r2 dead-run-holds the lock outlives a run that dies holding it",
+          "group": "mechanism",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should not keep the next run waiting after a run dies"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should not keep the next run waiting after a run dies while it holds the lock"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should not keep the next run waiting after a run dies while it holds the lock": [
+              "AssertionError: expected '' to be 'repo:RD-2\\n' // Object.is equality",
+              "    at /tmp/mutator-OeQawo/copy/.scripts/next-id.node.test.ts:350:17",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-OeQawo/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        },
+        {
+          "name": "r3 no-retry a fetch that fails once reserves nothing",
+          "group": "doubted",
+          "expect": {
+            "fails": [
+              {
+                "file": ".scripts/next-id.node.test.ts",
+                "row": "should reserve a number when the fetch fails once"
+              }
+            ]
+          },
+          "outcome": "as expected",
+          "failed": [
+            ".scripts/next-id.node.test.ts > next-id.sh should reserve a number when the fetch fails once and then succeeds"
+          ],
+          "missed": [],
+          "voided": [],
+          "unrun": {},
+          "messages": {
+            ".scripts/next-id.node.test.ts > next-id.sh should reserve a number when the fetch fails once and then succeeds": [
+              "AssertionError: expected { code: 1, out: '' } to deeply equal { code: +0, out: 'repo:RD-2\\n' }",
+              "    at /tmp/mutator-OeQawo/copy/.scripts/next-id.node.test.ts:393:27",
+              "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+              "    at async file:///tmp/mutator-OeQawo/copy/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

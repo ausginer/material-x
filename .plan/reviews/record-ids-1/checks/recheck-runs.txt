@@ -1,0 +1,21 @@
+# Slot b at d69faeebc, 2026-11-29, Node v26.13.1, read-only, from the repository's root.
+$ git diff --quiet 2be5cc151 d69faeebc -- .scripts/next-id.ts .scripts/next-id.sh .scripts/entry.ts && echo unchanged
+unchanged
+$ aube exec vitest run --project repo .scripts/next-id.node.test.ts .scripts/entry.node.test.ts   (three times)
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+$ aube exec oxfmt --check . '!packages/**'
+Finished in 67ms on 1076 files using 12 threads.
+$ aube exec mutator check <scratch>/recheck.mutations.ts --ref d69faeebc
+{"commit":"d69faeebc3ab6f10c5b694fe4b179dd4c43b83d9","engines":["chromium"]}
+$ aube exec mutator run <scratch>/recheck.mutations.ts --ref d69faeebc --report … --summary …
+exit 0; 22 rows unmutated; r1, r2 and r3 each as expected (recheck-mutations.md). The file is committed beside
+this report unchanged from the copy that ran.
+# After the run, r2's mutated holder had outlived its row, as r2 makes it: two `flock … exec sleep 3600` and one
+# `sleep 3600` on the row's fixture lock (/tmp/next-id-*/main/.git/record-ids.lock), whose directory the rows'
+# afterAll had already removed. The reviewer killed the three processes.
+# r1 to r3 in .plan/record-ids-1/next-id.mutations.ts: their edits are identical to this file's (compared as JSON).

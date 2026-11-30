@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import '../../src/button/button.ts';
 import '../../src/button/switch-button.ts';
-import { nextPaint, whenFontsReady } from '../browser.ts';
+import {
+  nextFrame,
+  nextPaint,
+  settleAnimations,
+  whenFontsReady,
+} from '../browser.ts';
 
 function createFixture(name: string): HTMLDivElement {
   const fixture = document.createElement('div');
@@ -50,6 +55,20 @@ function appendSwitch(
   }
 
   fixture.append(element);
+}
+
+/**
+ * Finishes the animations in each button's shadow root after an input, which
+ * the fixture's rule doesn't reach, so the screenshot is of the state that the
+ * input's transitions end in.
+ */
+async function settleFixture(fixture: HTMLElement): Promise<void> {
+  await Promise.all(
+    [...fixture.children].map(async (child) => {
+      await settleAnimations(child as HTMLElement);
+    }),
+  );
+  await nextFrame();
 }
 
 describe('mx-button visual regression', () => {
@@ -128,6 +147,7 @@ describe('mx-button visual regression', () => {
     await whenFontsReady();
     await nextPaint();
     await userEvent.hover(button);
+    await settleFixture(fixture);
 
     await expect
       .element(page.getByTestId('hovered'))
@@ -141,6 +161,7 @@ describe('mx-button visual regression', () => {
     await whenFontsReady();
     await nextPaint();
     await userEvent.tab();
+    await settleFixture(fixture);
 
     await expect
       .element(page.getByTestId('focused'))

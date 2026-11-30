@@ -1,0 +1,55 @@
+# Recheck 2 of #338 at f6d6eb521, 2026-11-29, Chromium: the previous recheck's matrix probe (probes/recheck/zz-proof-matrix.browser.test.ts.txt), run by probes/recheck-2/matrix.sh.txt, formatted by probes/recheck/fmt-matrix.py.txt, drawn values only.
+# These 46 lines are identical to .plan/checkbox-colors-1/checks/matrix.txt's origin/main -> head section.
+
+## aca446b94 -> f6d6eb521
+unselected hover                     drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected hover                     drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(62, 103, 0) @0.1
+unselected focus                     drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected focus                     drawn.press-wave         rgb(25, 29, 19) @0.1  ->  rgb(62, 103, 0) @0.1
+unselected hover+focus               drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected hover+focus               drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(62, 103, 0) @0.1
+unselected press                     drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected press                     drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(62, 103, 0) @0.1
+unselected space                     drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected space                     drawn.press-wave         rgb(25, 29, 19) @0.1  ->  rgb(62, 103, 0) @0.1
+unselected disabled rest             drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected disabled hover            drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected error rest                drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(186, 26, 26) @0.1
+unselected error hover               drawn.press-wave         rgb(186, 26, 26) @0.08  ->  rgb(186, 26, 26) @0.1
+unselected error disabled rest       drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+unselected error disabled hover      drawn.outline            rgb(66, 73, 55)  ->  rgb(25, 29, 19)
+checked rest                         drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+checked hover                        drawn.hover-layer        rgb(25, 29, 19) @0.08  ->  rgb(62, 103, 0) @0.08
+checked hover                        drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(25, 29, 19) @0.1
+checked hover+focus                  drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(25, 29, 19) @0.1
+checked press                        drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(25, 29, 19) @0.1
+checked disabled rest                drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+checked disabled rest                drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+checked disabled hover               drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+checked disabled hover               drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+checked error rest                   drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(186, 26, 26) @0.1
+checked error hover                  drawn.press-wave         rgb(186, 26, 26) @0.08  ->  rgb(186, 26, 26) @0.1
+checked error disabled rest          drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+checked error disabled rest          drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+checked error disabled hover         drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+checked error disabled hover         drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+indeterminate rest                   drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+indeterminate hover                  drawn.hover-layer        rgb(25, 29, 19) @0.08  ->  rgb(62, 103, 0) @0.08
+indeterminate hover                  drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(25, 29, 19) @0.1
+indeterminate hover+focus            drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(25, 29, 19) @0.1
+indeterminate press                  drawn.press-wave         rgb(25, 29, 19) @0.08  ->  rgb(25, 29, 19) @0.1
+indeterminate disabled rest          drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+indeterminate disabled rest          drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+indeterminate disabled hover         drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+indeterminate disabled hover         drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+indeterminate error rest             drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(186, 26, 26) @0.1
+indeterminate error hover            drawn.press-wave         rgb(186, 26, 26) @0.08  ->  rgb(186, 26, 26) @0.1
+indeterminate error disabled rest    drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+indeterminate error disabled rest    drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+indeterminate error disabled hover   drawn.icon               rgb(255, 255, 255)  ->  rgb(247, 251, 234)
+indeterminate error disabled hover   drawn.press-wave         rgb(62, 103, 0) @0.1  ->  rgb(25, 29, 19) @0.1
+# 46 differences in 48 states
+
+## 3b823addd -> f6d6eb521
+unselected press                     drawn.hover-layer        rgb(62, 103, 0) @0.08  ->  rgb(25, 29, 19) @0.08
+# 1 differences in 48 states

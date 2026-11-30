@@ -1,0 +1,129 @@
+# The pressed outline row on an :active-only host, read on material-x/checkbox-colors-1 from fd3d2acc3, with the row of this commit's test file.
+# Engines: chromium, firefox, webkit (MX_TEST_ENGINES=chromium,firefox,webkit), the spec file alone, from packages/material-x:
+#   aube exec vitest run -c vitest.config.ts tests/checkbox/checkbox.spec.browser.test.ts
+# on-surface = rgb(25, 29, 19), on-surface-variant = rgb(66, 73, 55).
+
+## The tree as committed
+  Tests  93 passed (93)
+
+## The mutations, by .plan/checkbox-colors-1/probes/mutate.sh with its run line set to the three engines and its filter to the FAIL lines
+== no-uhover-outline
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  Tests  3 failed | 90 passed (93)
+== no-ufocus-outline
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  Tests  3 failed | 90 passed (93)
+== no-upressed-outline
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  Tests  3 failed | 90 passed (93)
+== no-outline-appends
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  Tests  9 failed | 84 passed (93)
+== no-udisabled-outline
+  FAIL  |spec (chromium)| mx-checkbox disabled visual contract > should draw the disabled outline color when unselected
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox disabled visual contract > should draw the disabled outline color when unselected
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox disabled visual contract > should draw the disabled outline color when unselected
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  Tests  3 failed | 90 passed (93)
+== no-sdisabled-icon
+  FAIL  |spec (chromium)| mx-checkbox disabled visual contract > should draw the disabled icon color when checked
+  FAIL  |spec (chromium)| mx-checkbox disabled visual contract > should draw the disabled icon color when indeterminate
+  AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(4, 5, 6)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox disabled visual contract > should draw the disabled icon color when checked
+  FAIL  |spec/firefox (firefox)| mx-checkbox disabled visual contract > should draw the disabled icon color when indeterminate
+  AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(4, 5, 6)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox disabled visual contract > should draw the disabled icon color when checked
+  FAIL  |spec/webkit (webkit)| mx-checkbox disabled visual contract > should draw the disabled icon color when indeterminate
+  AssertionError: expected 'rgb(255, 255, 255)' to be 'rgb(4, 5, 6)' // Object.is equality
+  Tests  6 failed | 87 passed (93)
+== sel-hover-no-uhover
+  FAIL  |spec (chromium)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when checked
+  FAIL  |spec (chromium)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when indeterminate
+  AssertionError: expected 'rgb(25, 29, 19)' to be 'rgb(62, 103, 0)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when checked
+  FAIL  |spec/firefox (firefox)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when indeterminate
+  AssertionError: expected 'rgb(25, 29, 19)' to be 'rgb(62, 103, 0)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when checked
+  FAIL  |spec/webkit (webkit)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when indeterminate
+  AssertionError: expected 'rgb(25, 29, 19)' to be 'rgb(62, 103, 0)' // Object.is equality
+  Tests  6 failed | 87 passed (93)
+
+## src/checkbox/styles from 29f5597d6, the pressed row alone (-t 'outline color when pressed')
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  Tests  3 failed | 90 skipped (93)
+  The whole file with those styles: Tests  24 failed | 69 passed (93), the same eight rows in each engine as before: the three keyboard press waves, the two pointer press waves, and the hovered, focused and pressed outlines.
+
+## src/checkbox/styles from aca446b94 (origin/main)
+  FAIL  |spec (chromium)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when checked
+  FAIL  |spec (chromium)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when indeterminate
+  FAIL  |spec (chromium)| mx-checkbox state layer visual contract > should color the press ripple with the unselected pressed state layer
+  FAIL  |spec (chromium)| mx-checkbox press wave visual contract > should draw the keyboard press wave as the pressed state layer when unselected
+  FAIL  |spec (chromium)| mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when unselected
+  FAIL  |spec (chromium)| mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when checked
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  FAIL  |spec (chromium)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  FAIL  |spec (chromium)| mx-checkbox disabled visual contract > should draw the disabled outline color when unselected
+  FAIL  |spec (chromium)| mx-checkbox disabled visual contract > should draw the disabled icon color when checked
+  FAIL  |spec (chromium)| mx-checkbox disabled visual contract > should draw the disabled icon color when indeterminate
+  FAIL  |spec/firefox (firefox)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when checked
+  FAIL  |spec/firefox (firefox)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when indeterminate
+  FAIL  |spec/firefox (firefox)| mx-checkbox state layer visual contract > should color the press ripple with the unselected pressed state layer
+  FAIL  |spec/firefox (firefox)| mx-checkbox press wave visual contract > should draw the keyboard press wave as the pressed state layer when unselected
+  FAIL  |spec/firefox (firefox)| mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when unselected
+  FAIL  |spec/firefox (firefox)| mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when checked
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  FAIL  |spec/firefox (firefox)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  FAIL  |spec/firefox (firefox)| mx-checkbox disabled visual contract > should draw the disabled outline color when unselected
+  FAIL  |spec/firefox (firefox)| mx-checkbox disabled visual contract > should draw the disabled icon color when checked
+  FAIL  |spec/firefox (firefox)| mx-checkbox disabled visual contract > should draw the disabled icon color when indeterminate
+  FAIL  |spec/webkit (webkit)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when checked
+  FAIL  |spec/webkit (webkit)| mx-checkbox state layer visual contract > should draw the selected hovered state layer color when indeterminate
+  FAIL  |spec/webkit (webkit)| mx-checkbox state layer visual contract > should color the press ripple with the unselected pressed state layer
+  FAIL  |spec/webkit (webkit)| mx-checkbox press wave visual contract > should draw the keyboard press wave as the pressed state layer when unselected
+  FAIL  |spec/webkit (webkit)| mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when unselected
+  FAIL  |spec/webkit (webkit)| mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when checked
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  FAIL  |spec/webkit (webkit)| mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  FAIL  |spec/webkit (webkit)| mx-checkbox disabled visual contract > should draw the disabled outline color when unselected
+  FAIL  |spec/webkit (webkit)| mx-checkbox disabled visual contract > should draw the disabled icon color when checked
+  FAIL  |spec/webkit (webkit)| mx-checkbox disabled visual contract > should draw the disabled icon color when indeterminate
+       Tests  36 failed | 57 passed (93)

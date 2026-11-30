@@ -28,7 +28,7 @@ Route architectural, contract, parity and public-surface choices to `architect`,
 
 For an authorized prototype in an isolated worktree, require committed runnable source there, as [Architecture prototypes](agent-workflow.md#architecture-prototypes) specifies. Keep the main checkout and adopted decisions unchanged; do not require the prototype branch's source to stay unchanged, which would leave the owner with only patches or scratch copies to inspect.
 
-Several units may be open at once, one per session slot, as [Parallel units](agent-workflow.md#parallel-units) describes. Each session holds one open task. For each slot, its unit is the queue's _In progress_ item, and a comment on its issue names the slot, branch and base. Keep the pull request, state and next dependency in view from the queue and git. Route every record-identifier change to the main slot's architect, and count each index conflict that neither the single minter nor the stack order prevented.
+Several units may be open at once, one per session slot, as [Parallel units](agent-workflow.md#parallel-units) describes. Each session holds one open task. For each slot, its unit is the queue's _In progress_ item, and a comment on its issue names the slot, branch and base. Keep the pull request, state and next dependency in view from the queue and git.
 
 Use a separate architecture challenge sparingly, for a concrete architectural risk or material contract change. Give a fresh architect session an explicitly read-only challenge task and route its report to the authoring architect for disposition. A challenge is not phase acceptance.
 

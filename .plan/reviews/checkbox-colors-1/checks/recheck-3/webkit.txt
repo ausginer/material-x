@@ -1,0 +1,49 @@
+# webkit, at 33b8bca1b, by probes/recheck-3/run.sh and witness.sh, one engine at a time
+== unmutated (webkit)
+  Tests  31 passed (31)
+== no-upressed-outline (webkit)
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:373 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  Tests  1 failed | 30 passed (31)
+  × should draw the unselected outline color when pressed 190ms
+== styles from 29f5597d6, pressed row (webkit)
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:358 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:358 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:373 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  Tests  3 failed | 8 passed | 41 skipped (52)
+  × should draw the unselected outline color when focused 78ms
+  × should draw the unselected outline color when hovered 188ms
+  × should draw the unselected outline color when pressed 108ms
+== styles from 29f5597d6, whole file (webkit)
+  AssertionError: expected 'rgb(66, 73, 55)' to be 'rgb(25, 29, 19)' // Object.is equality
+  AssertionError: expected 0.08 to be 0.1 // Object.is equality
+  AssertionError: expected { color: 'rgb(25, 29, 19)', …(1) } to strictly equal { color: 'rgb(62, 103, 0)', …(1) }
+  AssertionError: expected { color: 'rgb(62, 103, 0)', …(1) } to strictly equal { color: 'rgb(25, 29, 19)', …(1) }
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:305 > mx-checkbox press wave visual contract > should draw the keyboard press wave as the pressed state layer when checked
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:305 > mx-checkbox press wave visual contract > should draw the keyboard press wave as the pressed state layer when indeterminate
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:305 > mx-checkbox press wave visual contract > should draw the keyboard press wave as the pressed state layer when unselected
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:322 > mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when checked
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:322 > mx-checkbox press wave visual contract > should draw the pointer press wave at the pressed state layer opacity when unselected
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:358 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when focused
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:358 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when hovered
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:373 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  Tests  8 failed | 23 passed (31)
+  × should draw the keyboard press wave as the pressed state layer when checked 163ms
+  × should draw the keyboard press wave as the pressed state layer when indeterminate 101ms
+  × should draw the keyboard press wave as the pressed state layer when unselected 235ms
+  × should draw the pointer press wave at the pressed state layer opacity when checked 100ms
+  × should draw the pointer press wave at the pressed state layer opacity when unselected 93ms
+  × should draw the unselected outline color when focused 94ms
+  × should draw the unselected outline color when hovered 109ms
+  × should draw the unselected outline color when pressed 119ms
+== row without the mousedown listener (webkit)
+  AssertionError: expected [ ':active', ':focus-within' ] to deeply equal [ ':active' ]
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:373 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  Tests  1 failed | 10 passed | 41 skipped (52)
+  × should draw the unselected outline color when pressed 202ms
+== row without the pointer move (webkit)
+  AssertionError: expected [ ':active', ':hover' ] to deeply equal [ ':active' ]
+  FAIL  |spec/webkit (webkit)| tests/checkbox/checkbox.spec.browser.test.ts:373 > mx-checkbox unselected outline visual contract > should draw the unselected outline color when pressed
+  Tests  1 failed | 10 passed | 41 skipped (52)
+  × should draw the unselected outline color when pressed 276ms

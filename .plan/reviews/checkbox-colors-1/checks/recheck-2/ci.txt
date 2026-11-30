@@ -1,0 +1,46 @@
+# Recheck 2 of #338: CI on f6d6eb521, read 2026-11-29 with gh.
+# verify run 46070770869 (pull_request, headSha f6d6eb5217bbadf7834519cffd64f5e3d9ce5ccd), conclusion failure.
+
+chromium	fail	9m35s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747167345	
+verify	fail	3s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140751671945	
+deploy	skipping	0	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747677199	
+codecov/patch	pass	0	https://app.codecov.io/gh/ausginer/material-x/pull/338	
+codecov/project	pass	0	https://app.codecov.io/gh/ausginer/material-x/pull/338	
+docs	pass	1m26s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747167318	
+firefox	pass	13m3s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747167372	
+measurements	pass	1m44s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747167383	
+static	pass	2m17s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747101342	
+system-deps (chromium)	pass	8s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747101376	
+system-deps (firefox)	pass	7s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747101417	
+system-deps (webkit)	pass	9s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747101398	
+webkit	pass	6m5s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747167348	
+records	skipping	0	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140747102964	
+scope	pass	19s	https://github.com/ausginer/material-x/actions/runs/46070770869/job/140746966856	
+
+## firefox job: the affected files
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple.browser.test.ts (30 tests) 18056ms
+ ✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (15 tests) 782ms
+ ✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2207ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 6787ms
+ Test Files  137 passed | 1 skipped (138)
+      Tests  4408 passed | 3 expected fail | 203 skipped (4614)
+## webkit job: the affected files
+ ✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (15 tests) 755ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests) 18716ms
+ ✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2187ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 6461ms
+ Test Files  137 passed | 1 skipped (138)
+      Tests  4409 passed | 2 expected fail | 203 skipped (4614)
+## chromium job: the affected files
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple.browser.test.ts (30 tests) 18263ms
+ ✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (15 tests) 773ms
+ ✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2776ms
+ ✓  spec/material-x (chromium)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 7522ms
+ ✓  node/material-x  tests/support/visual-contracts.node.test.ts (7 tests) 505ms
+ Test Files  1 failed | 193 passed (194)
+      Tests  3 failed | 5623 passed | 2 expected fail | 12 skipped (5640)
+
+## chromium job: the failing rows
+ FAIL   visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts > checkbox visual regression > should match the disabled state matrix
+ FAIL   visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts > checkbox visual regression > should match the hovered checkbox
+ FAIL   visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts > checkbox visual regression > should match the keyboard-focused checkbox
