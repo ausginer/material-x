@@ -1,0 +1,35 @@
+# Applies one named mutation for the recheck of #367 at 630ba8e60.
+import sys
+name = sys.argv[1]
+pkg = '/workspaces/worktrees/h/packages/material-x/'
+ripple = pkg + 'src/core/animations/ripple/ripple.ts'
+spec = pkg + 'tests/radio/radio.spec.browser.test.ts'
+def edit(path, old, new):
+    s = open(path).read()
+    assert s.count(old) == 1, (name, old)
+    open(path, 'w').write(s.replace(old, new))
+AFTER = """afterEach(async () => {
+  // A pointer row leaves the button down, and so does a row that fails mid-press.
+  await commands.pointerRelease().catch(() => {});
+});
+"""
+if name == 'pointer-no-wave':
+    edit(ripple, "      if (!isTouch(event)) {\n        state = WAITING_FOR_CLICK;\n        startAnimation();\n        return;\n      }\n",
+         "      if (!isTouch(event)) {\n        return;\n      }\n")
+elif name == 'no-after-each':
+    edit(spec, AFTER, '')
+elif name == 'no-catch':
+    edit(spec, 'await commands.pointerRelease().catch(() => {});', 'await commands.pointerRelease();')
+elif name == 'pointer-rows-no-runs':
+    edit(spec, """      expect({ runs: waveRuns(element), ...waveOf(element) }).toStrictEqual({
+        runs: true,
+        ...(await stateLayer(state)),
+      });
+    },
+  );
+});""", """      expect(waveOf(element)).toStrictEqual(await stateLayer(state));
+    },
+  );
+});""")
+else:
+    raise SystemExit('unknown mutation ' + name)

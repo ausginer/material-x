@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Runs radio.spec.browser.test.ts under each mutation, one engine at a time, and restores the files.
+set -u
+S=${1:?}
+cd /workspaces/worktrees/h/packages/material-x || exit 1
+for m in head pointer-no-wave no-after-each no-catch pointer-rows-no-runs; do
+  [ "$m" = head ] || python3 "${S:?}/mutate.py" "$m" || { git checkout HEAD -- src tests; continue; }
+  for e in chromium firefox webkit; do
+    p=spec; [ "$e" = chromium ] || p=spec/$e
+    r=$(MX_TEST_ENGINES=$e timeout 300 aube exec vitest run -c vitest.config.ts --project "$p" --reporter=verbose tests/radio/radio.spec.browser.test.ts 2>&1 | sed 's/\x1b\[[0-9;]*m//g')
+    sym=$(echo "$r" | grep -E '^ +[✓×↓] ' | sed -E 's/^ +(.) .*/\1/' | tr -d '\n')
+    why=$(echo "$r" | grep -E '^(AssertionError|Error|TypeError)' | sort | uniq -c | tr -s ' ' | tr '\n' ';')
+    echo "$m | $e | $sym |$(echo "$r" | grep -E '^ +Tests ' | tr -s ' ') | $why"
+  done
+  git checkout HEAD -- src/core/animations/ripple/ripple.ts tests/radio/radio.spec.browser.test.ts
+done
+git -C /workspaces/worktrees/h status --short --untracked-files=all

@@ -1,0 +1,78 @@
+// #367 feature-proof probe, not a row: property 4. Snapshots the computed
+// style of every element and pseudo-element in mx-radio's shadow root, and the
+// host's, in each state other than a press, and writes it as JSON. Run once
+// with the head's radio styles and once with 29f5597d6's, then diffed.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/radio/radio.ts';
+import { nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+
+function snapshot(el: HTMLElement): Record<string, Record<string, string>> {
+  const out: Record<string, Record<string, string>> = {};
+  const read = (key: string, target: Element, pseudo?: string) => {
+    const cs = getComputedStyle(target, pseudo);
+    const props: Record<string, string> = {};
+    for (let i = 0; i < cs.length; i++) {
+      const p = cs[i]!;
+      if (p.startsWith('--')) continue; // private custom properties: compared by what they draw
+      props[p] = cs.getPropertyValue(p);
+    }
+    out[key] = props;
+  };
+  read('host', el);
+  for (const [i, child] of [...el.shadowRoot!.querySelectorAll('*')].entries()) {
+    const name = `${i}:${child.localName}.${child.className}`;
+    read(name, child);
+    read(`${name}::before`, child, '::before');
+    read(`${name}::after`, child, '::after');
+  }
+  return out;
+}
+
+async function settle(el: HTMLElement): Promise<void> {
+  await nextFrame();
+  await Promise.all(el.shadowRoot!.getAnimations().map(async (a) => { a.finish(); await a.finished; }));
+  await nextFrame();
+}
+
+async function park(): Promise<void> {
+  const c = document.createElement('div');
+  c.style.cssText = 'position: fixed; top: 0; left: 0; width: 1px; height: 1px;';
+  document.body.append(c);
+  await userEvent.hover(c);
+  c.remove();
+}
+
+type Case = [name: string, attrs: string[], act: (el: HTMLElement) => Promise<void>];
+const CASES: Case[] = [];
+for (const [sel, attrs] of [['unselected', []], ['checked', ['checked']], ['disabled', ['disabled']], ['checked-disabled', ['checked', 'disabled']]] as const) {
+  CASES.push([`${sel} rest`, [...attrs], async () => {}]);
+  CASES.push([`${sel} hover`, [...attrs], async (el) => { await userEvent.hover(el, { force: true }); }]);
+  CASES.push([`${sel} keyboard focus`, [...attrs], async () => { await userEvent.keyboard(TAB); }]);
+  CASES.push([`${sel} after a pointer press has ended`, [...attrs], async (el) => {
+    const { left, top, width, height } = el.getBoundingClientRect();
+    await commands.pointerPress(left + width / 2, top + height / 2);
+    await commands.pointerRelease();
+    await park();
+    await new Promise((r) => setTimeout(r, 600));
+  }]);
+}
+
+it('snapshots the radio in each state other than a press', { timeout: 300_000 }, async () => {
+  const result: Record<string, unknown> = {};
+  for (const [name, attrs, act] of CASES) {
+    document.body.replaceChildren();
+    (document.activeElement as HTMLElement | null)?.blur();
+    await park();
+    const el = document.createElement('mx-radio');
+    for (const a of attrs) el.toggleAttribute(a, true);
+    document.body.append(el);
+    await settle(el);
+    await act(el);
+    await settle(el);
+    const after = getComputedStyle(el.shadowRoot!.querySelector('.ripple')!, '::after');
+    result[name] = { waveBox: `${after.width}x${after.height}`, focused: el.shadowRoot!.activeElement?.localName ?? null, style: snapshot(el) };
+  }
+  await commands.writeFile(`zz-review-p4-${server.browser}.json`, JSON.stringify(result));
+});

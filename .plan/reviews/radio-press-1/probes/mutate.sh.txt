@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Runs radio.spec.browser.test.ts under each mutation, one engine at a time, and restores the styles.
+set -u
+S=${1:?}
+cd /workspaces/worktrees/h/packages/material-x || exit 1
+for m in head no-rule active-only low-specificity no-selected-color no-opacity hover-opacity swap-colors; do
+  [ "$m" = head ] || python3 "${S:?}/mutate.py" "$m" || { git checkout HEAD -- src/radio/styles; continue; }
+  for e in chromium firefox webkit; do
+    p=spec; [ "$e" = chromium ] || p=spec/$e
+    r=$(MX_TEST_ENGINES=$e timeout 300 aube exec vitest run -c vitest.config.ts --project "$p" --reporter=verbose tests/radio/radio.spec.browser.test.ts 2>&1 | sed 's/\x1b\[[0-9;]*m//g')
+    rows=$(echo "$r" | grep -E '^ +[✓×↓] ' | sed -E 's/.*:([0-9]+) > mx-radio press wave visual contract > should draw the (.*)$/\1 \2/; s/ [0-9]+ms$//' | awk '{print}' ORS='; ')
+    sym=$(echo "$r" | grep -E '^ +[✓×↓] ' | sed -E 's/^ +(.) .*/\1/' | tr -d '\n')
+    tot=$(echo "$r" | grep -E '^ +Tests ' | tr -s ' ')
+    echo "$m | $e | $sym |$tot"
+  done
+  git checkout HEAD -- src/radio/styles
+done
+git -C /workspaces/worktrees/h status --short
