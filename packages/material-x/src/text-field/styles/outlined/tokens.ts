@@ -3,7 +3,6 @@ import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { t, type TokenPackage } from '@ydinjs/tproc/index.js';
 import { pseudoClass } from '@ydinjs/tproc/selector.js';
 import type { ProcessorAdjuster, TokenSet } from '@ydinjs/tproc/utils.js';
-import { defaultTokens } from '../default/tokens.ts';
 import {
   createTextFieldExtensions,
   createTextFieldScopedDeclarationRenderer,
@@ -13,7 +12,8 @@ import {
   notDisabledTokenSelector,
   notErrorTokenSelector,
   textFieldAllowedTokensSelector,
-} from '../utils.ts';
+} from '../../../core/styles/field/utils.ts';
+import { defaultTokens } from '../default/tokens.ts';
 
 const SPECIAL_OUTLINED_TOKENS: TokenSet = {
   'label.populated.padding': '4px',

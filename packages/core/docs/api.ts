@@ -22,6 +22,8 @@ export * as selectable from '../src/traits/selectable.ts';
 export * as piirre from '../src/traits/composition.ts';
 export * as traits from '../src/traits/attribute-traits.ts';
 export * as valuable from '../src/traits/valuable.ts';
+export * as ActiveDescendant from '../src/utils/ActiveDescendant.ts';
 export * as AttributeClaimer from '../src/utils/AttributeClaimer.ts';
 export * as DOM from '../src/utils/DOM.ts';
 export * as runtime from '../src/utils/runtime.ts';
+export * as Typeahead from '../src/utils/Typeahead.ts';

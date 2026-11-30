@@ -1,0 +1,17 @@
+# Mutations of #365 r2 property 3's mechanism, in the three engines
+# On material-x/select-1 at b4bef0e06, by the reviewer, 2026-11-29. Each mutation was applied to
+# packages/core/src/utils/ActiveDescendant.ts, core rebuilt (`aube exec just build`), the rows run, and the source
+# restored and core rebuilt. From packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project <browser|browser/firefox|browser/webkit> \
+#     tests/select/select.browser.test.ts -t '(after End|with the pointer away from the menu) \(#365\)'
+
+== M1: no reveal. `#reveal(item)` returns at once.
+chromium | 2 failed | End: expected 1293.37 to be <= 616.30; ArrowDown: expected [ false, false, +0 ] to deeply equal [ true, true, +0 ]
+firefox  | 2 failed | End: expected 1238.40 to be <= 592;    ArrowDown: expected [ false, false, +0 ] to deeply equal [ true, true, +0 ]
+webkit   | 2 skipped (itSkippedInWebKit)
+
+== M2: the reveal is lost. At the end of `#reveal`: `setTimeout(() => { container.scrollTop = 0; }, 200);`
+chromium | 1 failed, 1 passed | ArrowDown: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]; End passes
+firefox  | 1 failed, 1 passed | ArrowDown: expected [ true, true, +0 ] to deeply equal [ true, true, 20 ]; End passes
+webkit   | 2 skipped (itSkippedInWebKit)
+# The End row reads at once, so it doesn't read the 500 ms clause. The ArrowDown row does.

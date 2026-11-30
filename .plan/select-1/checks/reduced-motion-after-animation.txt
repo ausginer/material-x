@@ -1,0 +1,27 @@
+# Playwright 1.65, headless, Linux, on material-x/select-1 after 23149fef4
+
+## probes/reduced-motion-after-animation.browser.ts, the second row's reading
+
+  mode   webkit   chromium
+  none   0s       0s
+  open   0.15s    0s
+  close  0.15s    0s
+
+## The same, on mx-select, in one document
+
+  a select opened and closed before the change, reopened after it   webkit 0s     chromium 0s
+  a new select created after the change, opened                     webkit 0.15s, 0.35s   chromium 0s
+  a plain popover adopting that new select's five sheets, opened    webkit 0s     chromium 0s
+
+## Across documents: the animating row in one file, the reduced-motion row in another, the animating file first (seed 3)
+
+  webkit: the reduced-motion row passes
+
+## select.browser.test.ts's End row in WebKit: a 30-option select at the page's top, the pointer in the corner, keyboard only, opened, 600 ms, then
+
+  15 ArrowDown: 144, and 0 after 600 ms
+  End:          816, and 816 after 600 ms
+  chromium:     144 and 144; 816 and 816
+
+  The End row as written (End right after opening, read at once): run 1 passes, run 2 fails, in WebKit.
+  CI at 6e7f1c338: expected 1238.4 to be less than or equal to 592.

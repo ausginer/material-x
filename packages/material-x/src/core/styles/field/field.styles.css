@@ -213,9 +213,7 @@ slot:has-slotted {
  * Input
  * ======================= */
 .input {
-  all: unset;
   grid-area: I;
-  field-sizing: content;
   min-inline-size: 0;
   min-block-size: 1lh;
   inline-size: 100%;
@@ -229,16 +227,6 @@ slot:has-slotted {
   );
   letter-spacing: var(--_input-text-tracking);
   color: var(--_input-text-color);
-  caret-color: var(--_caret-color);
-}
-
-/* `all: unset` drops the textarea's UA `white-space: pre-wrap`, and WebKit
- * then collapses the line breaks of a value set from script. It also drops
- * `overflow-wrap: break-word`, without which a line with no break opportunity
- * runs past the field. */
-textarea.input {
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
 }
 
 /* =======================
