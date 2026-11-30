@@ -148,7 +148,7 @@ The prototype is a probe in [`probes/clip-path/`](probes/clip-path/README.md). I
 
 - **The indeterminate loop's fidelity work stops here.** The spec gives no algorithm, and the overlay shows the prototype following the video almost tick for tick.
 - **The tick is 4666 ms / 7,** as the video ticks, so seven shapes close one rotation. Either token curve, `expressive.fast-spatial` or `expressive.slow-spatial`, is acceptable over the tick.
-- **4666 ms becomes a token of the project's own, internal,** because no Material token carries it. The owner has made such a token before; where and how is for the plan.
+- **4666 ms becomes a token of the project's own, internal,** because no Material token carries it. The owner's precedent is `SPECIAL_FILLED_TOKENS` in `packages/material-x/src/text-field/styles/default/tokens.ts`: a component's own tokens, with values or references to Material's tokens, added to its token package with `.append('default', …)`, and a comment that names where the spec gives each value.
 - **The project's next work is an epic** for the loading indicator and the progress indicators, planned by an architect, with M3's names for its parts.
 
 ## Open questions
