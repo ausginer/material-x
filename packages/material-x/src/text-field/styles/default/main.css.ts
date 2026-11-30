@@ -1,6 +1,7 @@
-import { renderTextFieldStylesInOrder } from '../utils.ts';
-import cssDisabled from './disabled.styles.css';
-import css from './main.styles.css';
+import cssDisabled from '../../../core/styles/field/disabled.styles.css';
+import css from '../../../core/styles/field/field.styles.css';
+import { renderTextFieldStylesInOrder } from '../../../core/styles/field/utils.ts';
+import cssInput from './input.styles.css';
 import {
   defaultDisabledTokens,
   defaultErrorTokens,
@@ -14,6 +15,8 @@ const tokens = renderTextFieldStylesInOrder([
 
 const disabled = defaultDisabledTokens.value.render();
 
-const styles: string = [tokens, css, disabled, cssDisabled].join('\n\n');
+const styles: string = [tokens, cssInput, css, disabled, cssDisabled].join(
+  '\n\n',
+);
 
 export default styles;

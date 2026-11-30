@@ -27,9 +27,11 @@
     "traits/typeable",
     "traits/validatable",
     "traits/valuable",
+    "utils/ActiveDescendant",
     "utils/AttributeClaimer",
     "utils/DOM",
-    "utils/runtime"
+    "utils/runtime",
+    "utils/Typeahead"
   ],
   "clean": {
     "extras": ["_virtual"]

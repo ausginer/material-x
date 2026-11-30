@@ -121,14 +121,54 @@ function present(value: string | null): string | null {
  * to `"true"` while `required` is set. If `useARIA` mirrors the host to
  * `target`, a host's `aria-invalid` or `aria-required` comes first. Sets no
  * custom state.
+ *
+ * @param host - The form-associated element.
+ * @param target - The element's accessible control in its shadow tree.
  */
 export function useValidatable(
   host: Validatable & ControlledElement,
   target: HTMLElement,
+): void;
+/**
+ * For an element that is its own accessible control: sets its internals'
+ * `ariaInvalid` to `"true"` while `error` is set, and their `ariaRequired` to
+ * `"true"` while `required` is set. The host's `aria-invalid` and
+ * `aria-required` attributes come first, as the platform reads an attribute
+ * before the internals. Reported validation messages point at `anchor`. Sets
+ * no custom state.
+ *
+ * @param host - The form-associated element.
+ * @param target - The host's `ElementInternals`.
+ * @param anchor - The element in the host's shadow tree that reported
+ *   validation messages point at.
+ */
+export function useValidatable(
+  host: Validatable & ControlledElement,
+  target: ElementInternals,
+  anchor: HTMLElement,
+): void;
+export function useValidatable(
+  host: Validatable & ControlledElement,
+  target: HTMLElement | ElementInternals,
+  anchor?: HTMLElement,
 ): void {
-  anchors.set(host, target);
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  anchors.set(host, anchor ?? (target as HTMLElement));
+
   useAttributes(host, {
-    error: (_, value) => setOwnARIA(target, 'aria-invalid', present(value)),
-    required: (_, value) => setOwnARIA(target, 'aria-required', present(value)),
+    error(_, value) {
+      if (target instanceof HTMLElement) {
+        setOwnARIA(target, 'aria-invalid', present(value));
+      } else {
+        target.ariaInvalid = present(value);
+      }
+    },
+    required(_, value) {
+      if (target instanceof HTMLElement) {
+        setOwnARIA(target, 'aria-required', present(value));
+      } else {
+        target.ariaRequired = present(value);
+      }
+    },
   });
 }

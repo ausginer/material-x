@@ -1,0 +1,25 @@
+# Where the pointer is when the ArrowDown row of #365 property 3 runs
+# On material-x/select-1 at b4bef0e06, by the reviewer, 2026-11-29. Each probe line was added to
+# tests/select/select.browser.test.ts, run, and the file restored. It throws, so its row fails with the reading.
+
+== Is the menu or an option hovered after the opening? Inserted after `await open(select);` in the ArrowDown row:
+#   expect(['PROBE', menuOf(select).matches(':hover'),
+#     optionsOf(select).filter((o) => o.matches(':hover')).map((o) => o.textContent)]).toBe(0);
+chromium, whole file          | [ 'PROBE', false, [] ]
+chromium, row alone (-t)      | [ 'PROBE', false, [] ]
+webkit, whole file, no skip   | [ 'PROBE', false, [] ]
+webkit, row alone, no skip    | [ 'PROBE', false, [] ]
+
+== The same after `await wait(500);`, with the position first:
+#   expect(['PROBE', revealed, slot.scrollTop, menuOf(select).matches(':hover'), <hovered options>]).toBe(0);
+webkit, row alone, 3 runs     | [ 'PROBE', 20, +0, false, [] ] each time
+# A line with only `revealed, slot.scrollTop` read [ 'PROBE', 20, +0 ] in 3 of 3 runs alone.
+
+== Where the previous row leaves the pointer. In `should keep a set position while the pointer rests on an option (#365)`,
+# after its hover: `globalThis.PROBE_POINT = centerOf(optionNamed(select, 'Item 1'));`. In the ArrowDown row, after
+# the opening: whether that point is inside the new menu's rect.
+#   MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project browser \
+#     tests/select/select.browser.test.ts -t pointer
+chromium                      | [ 'PROBE', 120, 468, true ]
+# The ArrowDown row's menu is at the place of the previous row's menu (createShrunkSelect), so the pointer that the
+# previous row left at (120, 468) is inside it. Neither engine applies :hover there, because the pointer doesn't move.
