@@ -1,0 +1,46 @@
+// Probe for RF-158 (#339): what a keyboard activation and a pointer press do to
+// mx-radio's press wave, the ripple's ::after. Copied to
+// packages/material-x/tests/radio/zz-probe.spec.browser.test.ts by witness.sh.
+import { describe, expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/radio/radio.ts';
+import { nextFrame } from '../browser.ts';
+
+function wave(el: HTMLElement): string {
+  const s = getComputedStyle(el.shadowRoot!.querySelector('.ripple')!, '::after');
+  return `${s.backgroundColor} ${s.opacity}`;
+}
+
+describe('probe', () => {
+  for (const checked of [false, true]) {
+    it(`should read Space when checked=${checked}`, async () => {
+      const el = document.createElement('mx-radio');
+      el.toggleAttribute('checked', checked);
+      document.body.append(el);
+      await nextFrame();
+      el.focus();
+      await nextFrame();
+      let clicks = 0;
+      el.shadowRoot!.addEventListener('click', () => { clicks++; }, { capture: true });
+      await userEvent.keyboard('{Space}');
+      const input = el.shadowRoot!.querySelector('input')!;
+      console.log(JSON.stringify({
+        activation: 'Space', checked, clicks, wave: wave(el),
+        stillChecked: el.matches(':state(checked)'), inputChecked: input.checked,
+        focused: el.shadowRoot!.activeElement?.tagName,
+        animations: el.shadowRoot!.getAnimations().map((a) => (a.effect as KeyframeEffect).pseudoElement),
+      }));
+      expect(true).toBe(true);
+    });
+    it(`should read a pointer press when checked=${checked}`, async () => {
+      const el = document.createElement('mx-radio');
+      el.toggleAttribute('checked', checked);
+      document.body.append(el);
+      await nextFrame();
+      const { left, top, width, height } = el.getBoundingClientRect();
+      await commands.pointerPress(left + width / 2, top + height / 2);
+      console.log(JSON.stringify({ activation: 'pointer', checked, wave: wave(el), stillChecked: el.matches(':state(checked)') }));
+      expect(true).toBe(true);
+    });
+  }
+});

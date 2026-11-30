@@ -1,0 +1,45 @@
+# chromium 158.0.8127.18
+  supports position-try-order: most-block-size            true
+  supports max-block-size: anchor-size(height)            true
+  supports max-block-size: calc(100dvh - anchor(bottom))  false
+  supports top: anchor(bottom)                            true
+  try 100%, sibling                              {"set":100,"after":100,"menu":"56+544"}
+  try insets, sibling                            {"set":0,"after":0,"menu":"0+1440"}
+  try insets, style+                             {"set":0,"after":0,"menu":"0+1440"}
+  try anchor(), sibling                          {"set":0,"after":0,"menu":"0+1440"}
+  try anchor(), style+                           {"set":0,"after":0,"menu":"0+1440"}
+  try insets stretch, sibling                    {"set":0,"after":0,"menu":"0+1440"}
+  try anchor() stretch, sibling                  {"set":0,"after":0,"menu":"0+1440"}
+  order, sibling, at 0                           {"set":100,"after":100,"menu":"56+544"}
+  order, sibling, at 340                         {"set":100,"after":100,"menu":"0+340"}
+  visibility, sibling                            {"set":100,"after":100,"menu":"56+544"}
+# firefox 159.0
+  supports position-try-order: most-block-size            true
+  supports max-block-size: anchor-size(height)            true
+  supports max-block-size: calc(100dvh - anchor(bottom))  false
+  supports top: anchor(bottom)                            true
+  try 100%, sibling                              {"set":100,"after":100,"menu":"56+544"}
+  try insets, sibling                            {"set":0,"after":0,"menu":"56+1440"}
+  try insets, style+                             {"set":0,"after":0,"menu":"56+1440"}
+  try anchor(), sibling                          {"set":0,"after":0,"menu":"56+1440"}
+  try anchor(), style+                           {"set":0,"after":0,"menu":"56+1440"}
+  try insets stretch, sibling                    {"set":0,"after":0,"menu":"56+1440"}
+  try anchor() stretch, sibling                  {"set":0,"after":0,"menu":"56+1440"}
+  order, sibling, at 0                           {"set":100,"after":100,"menu":"56+544"}
+  order, sibling, at 340                         {"set":100,"after":100,"menu":"0+340"}
+  visibility, sibling                            {"set":100,"after":100,"menu":"56+544"}
+# webkit 27.2
+  supports position-try-order: most-block-size            true
+  supports max-block-size: anchor-size(height)            true
+  supports max-block-size: calc(100dvh - anchor(bottom))  false
+  supports top: anchor(bottom)                            true
+  try 100%, sibling                              {"set":100,"after":0,"menu":"56+544"}
+  try insets, sibling                            {"set":0,"after":0,"menu":"0+1440"}
+  try insets, style+                             {"set":0,"after":0,"menu":"0+1440"}
+  try anchor(), sibling                          {"set":0,"after":0,"menu":"0+1440"}
+  try anchor(), style+                           {"set":0,"after":0,"menu":"0+1440"}
+  try insets stretch, sibling                    {"set":0,"after":0,"menu":"0+1440"}
+  try anchor() stretch, sibling                  {"set":0,"after":0,"menu":"0+1440"}
+  order, sibling, at 0                           {"set":100,"after":100,"menu":"56+544"}
+  order, sibling, at 340                         {"set":100,"after":100,"menu":"396+204"}
+  visibility, sibling                            {"set":100,"after":0,"menu":"56+544"}

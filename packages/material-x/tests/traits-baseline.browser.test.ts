@@ -47,14 +47,15 @@ const { Typeable } = await import('@ydinjs/core/traits/typeable.js');
 const { Valuable } = await import('@ydinjs/core/traits/valuable.js');
 const { ButtonLike } = await import('../src/button/ButtonCore.ts');
 const { IconButtonLike } = await import('../src/button/IconButtonCore.ts');
-const { FABLike } = await import('../src/fab/fab.ts');
-const { SliderLike } = await import('../src/slider/slider.ts');
-const { SplitButtonLike } = await import('../src/button/split-button.ts');
+const { FABLike } = await import('../src/fab/fab-like.ts');
+const { SelectLike } = await import('../src/select/select-like.ts');
+const { SliderLike } = await import('../src/slider/slider-like.ts');
+const { SplitButtonLike } = await import('../src/button/split-button-like.ts');
 const { ButtonGroupLike } =
   await import('../src/button-group/ButtonGroupCore.ts');
-const { CardLike } = await import('../src/card/card.ts');
-const { Indeterminable } = await import('../src/checkbox/checkbox.ts');
-const { DividerLike } = await import('../src/divider/divider.ts');
+const { CardLike } = await import('../src/card/card-like.ts');
+const { Indeterminable } = await import('../src/checkbox/indeterminable.ts');
+const { DividerLike } = await import('../src/divider/divider-like.ts');
 const { TextFieldLike } = await import('../src/text-field/TextFieldCore.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
@@ -71,6 +72,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   ButtonLike,
   IconButtonLike,
   FABLike,
+  SelectLike,
   SliderLike,
   SplitButtonLike,
   ButtonGroupLike,

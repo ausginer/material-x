@@ -1,0 +1,18 @@
+# Recheck mutations, radio.spec.browser.test.ts, by ../../probes/recheck/mutate.sh.txt and mutate.py.txt. Row order: keyboard unselected, keyboard checked (Firefox only), pointer unselected, pointer checked. ✓ pass, × fail, ↓ skipped. The last column counts each failure's message.
+# Slot h, detached at 630ba8e60, 2026-11-29, one engine at a time.
+
+head | chromium | ✓↓✓✓ | Tests 3 passed | 1 skipped (4) | 
+head | firefox | ✓✓✓✓ | Tests 4 passed (4) | 
+head | webkit | ✓↓✓✓ | Tests 3 passed | 1 skipped (4) | 
+pointer-no-wave | chromium | ✓↓×× | Tests 2 failed | 1 passed | 1 skipped (4) |  2 AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) };
+pointer-no-wave | firefox | ✓✓×× | Tests 2 failed | 2 passed (4) |  2 AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) };
+pointer-no-wave | webkit | ✓↓×× | Tests 2 failed | 1 passed | 1 skipped (4) |  2 AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) };
+no-after-each | chromium | ✓↓✓✓ | Tests 3 passed | 1 skipped (4) | 
+no-after-each | firefox | ✓✓✓✓ | Tests 4 passed (4) | 
+no-after-each | webkit | ✓↓✓× | Tests 1 failed | 2 passed | 1 skipped (4) |  1 AssertionError: expected { runs: false, …(2) } to strictly equal { runs: true, …(2) };
+no-catch | chromium | ✓↓✓✓ | Tests 3 passed | 1 skipped (4) | 
+no-catch | firefox | ✓✓✓✓ | Tests 4 passed (4) | 
+no-catch | webkit | ✓↓✓✓ | Tests 3 passed | 1 skipped (4) | 
+pointer-rows-no-runs | chromium | ✓↓✓✓ | Tests 3 passed | 1 skipped (4) | 
+pointer-rows-no-runs | firefox | ✓✓✓✓ | Tests 4 passed (4) | 
+pointer-rows-no-runs | webkit | ✓↓✓✓ | Tests 3 passed | 1 skipped (4) | 

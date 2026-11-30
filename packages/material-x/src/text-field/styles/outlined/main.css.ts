@@ -1,5 +1,5 @@
-import { renderTextFieldStylesInOrder } from '../utils.ts';
-import css from './main.styles.css';
+import css from '../../../core/styles/field/outlined.styles.css';
+import { renderTextFieldStylesInOrder } from '../../../core/styles/field/utils.ts';
 import {
   outlinedDisabledTokens,
   outlinedErrorTokens,

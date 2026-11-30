@@ -1,40 +1,17 @@
-import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import {
-  compose,
-  trait,
-  type Composed,
-} from '@ydinjs/core/traits/composition.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import { useCore } from '../core/utils/useCore.ts';
+import type { DividerLike, DividerLikeProps } from './divider-like.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 
-export type DividerInset = 'start' | 'middle';
-
-export type DividerOrientation = 'horizontal' | 'vertical';
-
-@trait
-@attributes({
-  inset: Str as ConverterOf<DividerInset>,
-  orientation: Str as ConverterOf<DividerOrientation>,
-})
-export class DividerLike extends AnyElement {
-  accessor inset!: DividerInset | null;
-  accessor orientation!: DividerOrientation | null;
-}
-
-export type DividerLikeProps = Props<typeof DividerLike>;
+export type { DividerInset, DividerOrientation } from './divider-like.ts';
 
 export type DividerProperties = Readonly<DividerLikeProps>;
 export type DividerEvents = EmptyObject;

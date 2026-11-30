@@ -1,0 +1,25 @@
+// #367 recheck probe, not a row: whether `commands.pointerRelease()` rejects,
+// which is all that the spec's `.catch(() => {})` can catch. It releases with
+// no button down, twice, then after a press, and then once more.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+
+async function attempt(label: string, out: string[]): Promise<void> {
+  try {
+    await commands.pointerRelease();
+    out.push(`${label}: resolved`);
+  } catch (error) {
+    out.push(`${label}: rejected ${String(error).slice(0, 160)}`);
+  }
+}
+
+it('reads what pointerRelease does', async () => {
+  const out: string[] = [];
+  await attempt('nothing down', out);
+  await attempt('nothing down, again', out);
+  await commands.pointerPress(5, 5);
+  await attempt('after a press', out);
+  await attempt('after that release', out);
+  console.log('RELEASE', JSON.stringify(out));
+  expect(true).toBe(true);
+});

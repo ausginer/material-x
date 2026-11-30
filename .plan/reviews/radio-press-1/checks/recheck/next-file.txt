@@ -1,0 +1,25 @@
+# radio.spec.browser.test.ts, then ../../probes/zz-review-next-file.spec.browser.test.ts.txt, in one sequential run (--no-file-parallelism --sequence.shuffle=false). The control, alone, read buttons 0 in all three engines at dcc646180 (../held-button.txt).
+# Slot h, detached at 630ba8e60, 2026-11-29, one engine at a time.
+
+== chromium
+ ✓ |spec (chromium)| tests/radio/radio.spec.browser.test.ts:94 > should draw the keyboard press wave as the unselected pressed state layer
+ ✓ |spec (chromium)| tests/radio/radio.spec.browser.test.ts:125 > should draw the pointer press wave as the pressed state layer when unselected
+ ✓ |spec (chromium)| tests/radio/radio.spec.browser.test.ts:125 > should draw the pointer press wave as the pressed state layer when checked
+NEXT-FILE {"pointermoveButtons":0,"hostActive":false}
+ ✓ |spec (chromium)| tests/radio/zz-review-next-file.spec.browser.test.ts:8 > reads the pointer in the next row
+      Tests  4 passed | 1 skipped (5)
+== firefox
+ ✓ |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:94 > should draw the keyboard press wave as the unselected pressed state layer
+ ✓ |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:109 > should draw the keyboard press wave as the selected pressed state layer when checked
+ ✓ |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:125 > should draw the pointer press wave as the pressed state layer when unselected
+ ✓ |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:125 > should draw the pointer press wave as the pressed state layer when checked
+NEXT-FILE {"pointermoveButtons":0,"hostActive":false}
+ ✓ |spec/firefox (firefox)| tests/radio/zz-review-next-file.spec.browser.test.ts:8 > reads the pointer in the next row
+      Tests  5 passed (5)
+== webkit
+ ✓ |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:94 > should draw the keyboard press wave as the unselected pressed state layer
+ ✓ |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:125 > should draw the pointer press wave as the pressed state layer when unselected
+ ✓ |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:125 > should draw the pointer press wave as the pressed state layer when checked
+NEXT-FILE {"pointermoveButtons":0,"hostActive":false}
+ ✓ |spec/webkit (webkit)| tests/radio/zz-review-next-file.spec.browser.test.ts:8 > reads the pointer in the next row
+      Tests  4 passed | 1 skipped (5)

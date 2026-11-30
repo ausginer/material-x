@@ -112,6 +112,10 @@
       "types": "./traits/valuable.d.ts",
       "default": "./traits/valuable.js"
     },
+    "./utils/ActiveDescendant.js": {
+      "types": "./utils/ActiveDescendant.d.ts",
+      "default": "./utils/ActiveDescendant.js"
+    },
     "./utils/AttributeClaimer.js": {
       "types": "./utils/AttributeClaimer.d.ts",
       "default": "./utils/AttributeClaimer.js"
@@ -123,6 +127,10 @@
     "./utils/runtime.js": {
       "types": "./utils/runtime.d.ts",
       "default": "./utils/runtime.js"
+    },
+    "./utils/Typeahead.js": {
+      "types": "./utils/Typeahead.d.ts",
+      "default": "./utils/Typeahead.js"
     },
     "./package.json": "./package.json"
   },
