@@ -1,0 +1,20 @@
+// Diffs the property-4 snapshots, head against 29f5597d6, per engine and state.
+import { readFileSync } from 'node:fs';
+const dir = process.argv[2];
+for (const e of ['chromium', 'firefox', 'webkit']) {
+  const head = JSON.parse(readFileSync(`${dir}/head-${e}.json`, 'utf8'));
+  const base = JSON.parse(readFileSync(`${dir}/base-${e}.json`, 'utf8'));
+  console.log(`## ${e}`);
+  for (const state of Object.keys(base)) {
+    const h = head[state], b = base[state];
+    const diffs = [];
+    for (const target of new Set([...Object.keys(b.style), ...Object.keys(h.style)])) {
+      for (const p of new Set([...Object.keys(b.style[target] ?? {}), ...Object.keys(h.style[target] ?? {})])) {
+        const bv = b.style[target]?.[p], hv = h.style[target]?.[p];
+        if (bv !== hv) diffs.push(`${target} ${p}: ${bv} -> ${hv}`);
+      }
+    }
+    console.log(`${state}: wave box ${b.waveBox} -> ${h.waveBox}; focused ${b.focused} -> ${h.focused}; ${diffs.length} differing values`);
+    for (const d of diffs) console.log(`  ${d}`);
+  }
+}

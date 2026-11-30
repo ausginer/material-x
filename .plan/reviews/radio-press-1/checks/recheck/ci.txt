@@ -1,0 +1,25 @@
+# verify on #367's head after the remediation, read on 2026-11-29: gh pr checks 367; gh api repos/ausginer/material-x/actions/runs/46281384396; the jobs' logs, escape sequences stripped.
+
+run 46281384396, pull_request, head 630ba8e6036bee4dc1e692bf3727311c4d3e2073: success
+  verify https://github.com/ausginer/material-x/actions/runs/46281384396/job/141408369112
+  chromium https://github.com/ausginer/material-x/actions/runs/46281384396/job/141404343455
+  firefox https://github.com/ausginer/material-x/actions/runs/46281384396/job/141404343495
+  webkit https://github.com/ausginer/material-x/actions/runs/46281384396/job/141404343460
+
+## chromium
+Model name:                              Intel(R) Xeon(R) 6975P-C
+ ✓  browser/material-x (chromium)  tests/radio/radio.browser.test.ts (4 tests) 221ms
+ ✓  spec/material-x (chromium)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 370ms
+ ✓  visual/material-x (chromium)  tests/radio/radio.visual.browser.test.ts (4 tests) 738ms
+ Test Files  201 passed (201)
+      Tests  5785 passed | 2 expected fail | 13 skipped (5800)
+## firefox
+ ✓  browser/material-x/firefox (firefox)  tests/radio/radio.browser.test.ts (4 tests) 282ms
+ ✓  spec/material-x/firefox (firefox)  tests/radio/radio.spec.browser.test.ts (4 tests) 478ms
+ Test Files  142 passed | 1 skipped (143)
+      Tests  4517 passed | 3 expected fail | 215 skipped (4735)
+## webkit
+ ✓  browser/material-x/webkit (webkit)  tests/radio/radio.browser.test.ts (4 tests) 247ms
+ ✓  spec/material-x/webkit (webkit)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 356ms
+ Test Files  142 passed | 1 skipped (143)
+      Tests  4516 passed | 2 expected fail | 217 skipped (4735)
