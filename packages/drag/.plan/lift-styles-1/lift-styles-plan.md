@@ -1,6 +1,6 @@
 # The lift writes only what the user agent's `[popover]` style changed, and the list loses its `!important` — plan
 
-**Status: planned on 2026-11-30 by the architect, on `drag/lift-styles-1` from `main` at `bcc15498e`. Unimplemented. It waits for the owner's [Q1](#q1--what-the-lift-copies) and [Q2](#q2--which-transitions-keep-running).** The issue is [#373](https://github.com/ausginer/material-x/issues/373), `repo:RD-78`'s Q3 (a). The decision is [`DRD-73`](../decisions/DRD-73.md), whose reading answers the owner's question. The plan and its implementation share this branch and one pull request (`repo:RD-32`), which `Closes #373`.
+**Status: planned on 2026-11-30 by the architect, on `drag/lift-styles-1` from `main` at `bcc15498e`. Unimplemented. The owner answered [Q1](#q1--what-the-lift-copies) (a) and [Q2](#q2--which-transitions-keep-running) (a) the same day (`DRD-73`'s note of that date), so the whole work list is ready for the implementer.** The issue is [#373](https://github.com/ausginer/material-x/issues/373), `repo:RD-78`'s Q3 (a). The decision is [`DRD-73`](../decisions/DRD-73.md), whose reading answers the owner's question. The plan and its implementation share this branch and one pull request (`repo:RD-32`), which `Closes #373`.
 
 ## Readings
 
@@ -62,7 +62,7 @@ _should keep a page's background-color and color on a static item_ and _should k
 
 **No visual baseline should change.** The colors and the elevation the item draws while lifted are the ones it drew before, through its own rules. If a baseline changes, stop and return.
 
-**Size:** _large_. It changes two packages, and two answers come first. One branch, one pull request.
+**Size:** _large_. It changes two packages. One branch, one pull request.
 
 ## Questions for the owner
 
@@ -73,6 +73,8 @@ Today the lift copies the visual's `padding`, `border`, `overflow`, `color` and 
 - **(a) Only what promotion changed. Recommended.** The rendering at promotion is the same. A property that the visual's own rules set stays theirs during the lift, so the list's colors need no `!important`. It costs one more style read at activation.
 - (b) Everything, as today. The list keeps its `!important` on the reorder colors.
 
+**Answered 2026-11-30 by the owner: (a),** relayed by the coordinator.
+
 ### Q2 — Which transitions keep running
 
 Today the lift writes `transition: none`, so that no transition animates its own writes. That stops the list item's elevation transition too.
@@ -80,3 +82,5 @@ Today the lift writes `transition: none`, so that no transition animates its own
 - **(a) Custom properties keep their transitions. Recommended.** The lift never writes one, so none of its writes animates, and the test is one prefix per entry. Every other transition stops during the lift, as today.
 - (b) Every transition keeps running except those of the properties the lift writes, and `all`. A transition of `opacity` or `box-shadow` would run too. It needs a table of the lift's properties with their shorthands and logical forms, such as `inset-inline-start` and `inline-size`, which costs more code in every composition that lifts.
 - (c) `transition: none`, as today. The list item keeps its `!important`.
+
+**Answered 2026-11-30 by the owner: (a),** relayed by the coordinator.

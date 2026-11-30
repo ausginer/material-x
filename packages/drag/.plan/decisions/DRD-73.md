@@ -1,8 +1,8 @@
 #### DRD-73 — The lift writes against the user agent's `[popover]` style only what promotion changed, and keeps the visual's custom-property transitions
 
-**Status:** proposed on 2026-11-30 by the architect, on `drag/lift-styles-1`, for #373. Properties 1 and 2 wait for the owner's answers to the [plan](../lift-styles-1/lift-styles-plan.md)'s Q1 and Q2. Unimplemented.
+**Status:** decided on 2026-11-30 by the architect, on `drag/lift-styles-1`, for #373, with the owner's answers to the [plan](../lift-styles-1/lift-styles-plan.md)'s Q1 (a) and Q2 (a) the same day (the note at the end). Unimplemented.
 
-**Proposed on 2026-11-30 by the architect, on `drag/lift-styles-1` from `main` at `bcc15498e`.** For [#373](https://github.com/ausginer/material-x/issues/373), which is `repo:RD-78`'s Q3 (a): a reading of the three `!important` declarations in `mx-list-item` and `mx-sortable-list`, which outrank the inline styles that the lift writes. The owner, translated, relayed by the coordinator: _"first of all we need to understand whether we're overriding the UA (maybe `all: unset` instead of `!important` would be enough), or aiming at yet another preflight."_ `.scripts/next-id.sh` handed out the number.
+**Decided on 2026-11-30 by the architect, on `drag/lift-styles-1` from `main` at `bcc15498e`, on the owner's answers to Q1 and Q2.** For [#373](https://github.com/ausginer/material-x/issues/373), which is `repo:RD-78`'s Q3 (a): a reading of the three `!important` declarations in `mx-list-item` and `mx-sortable-list`, which outrank the inline styles that the lift writes. The owner, translated, relayed by the coordinator: _"first of all we need to understand whether we're overriding the UA (maybe `all: unset` instead of `!important` would be enough), or aiming at yet another preflight."_ `.scripts/next-id.sh` handed out the number.
 
 **The reading.** The user agent's style for `[popover]` sets `position: fixed`, `inset: 0`, `width` and `height` to `fit-content`, `margin: auto`, `border: solid`, `padding: 0.25em`, `overflow: auto`, `color: CanvasText` and `background-color: Canvas` (HTML's rendering section). The lift writes the geometry inline for its own positioning: position, inset, size, margin and `box-sizing`. Against the other five, `padding`, `border`, `overflow`, `color` and `background-color` (`UA_PROPS`), it copies each one's computed value from before promotion into the visual's inline style.
 
@@ -15,9 +15,9 @@
 
 **Properties.**
 
-1. **At promotion, the lift copies inline only the `UA_PROPS` whose computed value promotion changed,** with the value from before. It reads them before its first write, as today, and once more after `showPopover`, all in one read. A property that promotion didn't change gets no inline declaration, so the visual's own rules keep it for the whole lift. The rendering at promotion is the same as today's (Q1).
+1. **At promotion, the lift copies inline only the `UA_PROPS` whose computed value promotion changed,** with the value from before. It reads them before its first write, as today, and once more after `showPopover`, all in one read. A property that promotion didn't change gets no inline declaration, so the visual's own rules keep it for the whole lift. The rendering at promotion is the same as today's (Q1 (a)).
    - **Cost:** the second read takes one style recalculation at activation, and no sample reads more (`DRI-17` stands).
-2. **The lift's inline transition keeps the visual's own transitions of custom properties,** each with its duration, timing function, delay and behavior, and drops every other entry, `all` included. With none left, it is `none`, as today. The lift never writes a custom property, so none of its writes animates (Q2; the plan has the wider alternative).
+2. **The lift's inline transition keeps the visual's own transitions of custom properties,** each with its duration, timing function, delay and behavior, and drops every other entry, `all` included. With none left, it is `none`, as today. The lift never writes a custom property, so none of its writes animates (Q2 (a)).
 3. **`DRI-9`'s ownership stands:** the lift owns the inline declarations it writes, and the release restores them as today. The contract's list of what it writes changes: padding, border, overflow, `color` and `background-color` only where promotion changed them, and the transitions of everything but custom properties.
 4. **The visual's rendering is preserved** (the contract's _Lift_), as today, against the user agent's style and against a page rule that matches only while the visual is a popover, such as `[popover] { background: red }`.
 
@@ -33,7 +33,7 @@
 
 - **A page's rule that matches only popovers and sets `color` or `background-color`** reaches the lifted item, so the lift copies the resting colors inline, and that item shows no reorder colors. Today the `!important` shows them. The row _should keep a static item's own background-color and color with a page rule for popovers_ holds as before.
 - **The lift's code grows** by the second read and the filter, in every composition that lifts. The plan's size gate reads it.
-- **Under Q2 (a), a transition of a standard property that the lift doesn't write, such as `opacity`, still stops** during the lift, as today.
+- **A transition of a standard property that the lift doesn't write, such as `opacity`, still stops** during the lift, as today.
 
 **Not adopted.**
 
@@ -42,3 +42,9 @@
 - **Inline `unset` or `revert`,** for the reasons in the reading.
 - **Keeping the copies and the `!important`,** the state before this decision. The owner ruled against it.
 - **Moving the item's elevation transition into its shadow tree.** A static item's host draws its own `box-shadow` (`core/styles/elevation/host-box.styles.css`), so the transition is the host's.
+
+**Dated 2026-11-30 by the architect: the owner answers the plan's Q1 (a) and Q2 (a),** relayed by the coordinator. The questions were this decision's own, so the answers are part of `DRD-73` and mint no id. The decision is amended in place, because it isn't on `main`. The plan's work list is ready.
+
+- **Q1 (a):** the lift copies only the properties that promotion changed.
+- **Q2 (a):** the lift keeps the visual's transitions of custom properties and stops every other.
+- **What this note changed:** the status sentence said _"proposed … Properties 1 and 2 wait for the owner's answers to the plan's Q1 and Q2."_, and the second paragraph began _"Proposed on 2026-11-30"_. Property 1 ended _"(Q1)"_, and property 2 _"(Q2; the plan has the wider alternative)"_. The third cost began _"Under Q2 (a), a transition"_.
