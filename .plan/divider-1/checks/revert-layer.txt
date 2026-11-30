@@ -1,0 +1,31 @@
+Read by the Mx Architect Explainer session on 2026-11-30 at 19e72fd0c, after the owner's option A (no !important on hosts),
+for the docs' recipe: a page stylesheet that undoes a universal reset on the hosts without repeating the components' values.
+x-card's :host rule is in a shadow root's adopted sheet; the page's rules are in a <style>.
+
+== chromium 158.0.8127.18: padding / margin / box-sizing / border / color / --k (the :host rule says 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1)
+no reset | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+reset in @layer base (Tailwind 4) | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+reset unlayered (Tailwind 3) | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base: reset + all: revert-layer | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+unlayered: reset + all: revert-layer | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+layer base reset, restore in a later layer | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base reset, restore unlayered | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base: reset + revert-layer, page margin unlayered | 16px / 8px / content-box / 1px / rgb(1, 2, 3) / 1
+== firefox 159.0: padding / margin / box-sizing / border / color / --k (the :host rule says 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1)
+no reset | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+reset in @layer base (Tailwind 4) | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+reset unlayered (Tailwind 3) | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base: reset + all: revert-layer | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+unlayered: reset + all: revert-layer | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+layer base reset, restore in a later layer | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base reset, restore unlayered | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base: reset + revert-layer, page margin unlayered | 16px / 8px / content-box / 1px / rgb(1, 2, 3) / 1
+== webkit 27.2: padding / margin / box-sizing / border / color / --k (the :host rule says 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1)
+no reset | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+reset in @layer base (Tailwind 4) | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+reset unlayered (Tailwind 3) | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base: reset + all: revert-layer | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+unlayered: reset + all: revert-layer | 16px / 4px / content-box / 1px / rgb(1, 2, 3) / 1
+layer base reset, restore in a later layer | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base reset, restore unlayered | 0px / 0px / border-box / 0px / rgb(1, 2, 3) / 1
+layer base: reset + revert-layer, page margin unlayered | 16px / 8px / content-box / 1px / rgb(1, 2, 3) / 1
