@@ -125,6 +125,7 @@ Observed with [`spec-video/`](probes/spec-video/): per frame at 60 fps, the dark
 
 - **Indeterminate linear follows Compose's known timings,** not the spec video's, and the prototype's comment says why. No overlay is built for it.
 - **The wave follows the tokens,** not the spec video: 40dp and 20dp long, 3dp high.
+- **Where the sources differ, Compose is the base.** The owner's reason: Google's own products mix the implementations, so one has to be chosen. This answers open questions 1, 2, 4 and 8 below: the wave travels one wavelength per second; the wave flattens at progress ≤ 0.1 and ≥ 0.95; the plain circular indicator's indeterminate track is transparent and the wavy one's is visible; and the caps and the gap are Compose's. The prototype now draws the transparent track.
 
 ## The prototype
 
@@ -137,7 +138,7 @@ Untracked in the main checkout at `packages/material-x/src/progress-indicator-pr
   - linear: the indeterminate ends on Compose's keyframes. The wave's path moves by its phase and scales by its amplitude with a non-scaling stroke. Each line is clipped between its caps' centres, and each cap is a dot that CSS puts on the wave with `cos()`. The track is three pieces around the lines, a gap away. The stop indicator shrinks as the progress reaches it;
   - circular: SVG with `pathLength=100` and dash patterns of period 100, so a dash that the phase moves past the start wraps. The phase rotates the wave one way and moves the dash the other, so the arc stays and the waves travel. The amplitude change interpolates CSS `d`;
   - the amplitude: `data-flat` at progress ≤ 0.1 or ≥ 0.95, as Compose, with Compose's two easings;
-  - circular indeterminate: MDC-Android's retreat by default (`motion: mdc`), or Compose as it runs (`motion: compose`). The indeterminate track is visible in both, as MDC-Android's Expressive style draws it.
+  - circular indeterminate: MDC-Android's retreat by default (`motion: mdc`), or Compose as it runs (`motion: compose`). The indeterminate track is transparent on the plain indicator and visible on the wavy one, as Compose draws it.
 - **Observed in headless Chromium 158** ([`checks/`](probes/checks/)): typed arithmetic, `px / px` inside `cos()`, works. Paused screenshots at progress 0.05, 0.4 and 0.97 render as intended, with no console errors. Two defects were found and fixed:
   - a zero-size `<svg>` isn't rendered;
   - a singular `scale` hides a non-scaling stroke, so the flat wave keeps a scale of 0.001.
@@ -149,14 +150,14 @@ Untracked in the main checkout at `packages/material-x/src/progress-indicator-pr
 
 ## Open questions
 
-1. **Wave speed:** Compose's one wavelength per second, or MDC-Android's still wave.
-2. **The amplitude ramp's upper threshold:** Compose's 0.95 or MDC-Android's 0.9.
-3. **Circular indeterminate motion:** MDC-Android's retreat, which the video matches, or Compose as it runs. Compose's own comment suggests that it means retreat's 500 ms steps.
-4. **The circular indeterminate track:** visible, as MDC-Android's Expressive style and the video show, or transparent, as Compose's flat indicator draws it.
+1. **Wave speed** — answered by the Compose base: one wavelength per second. MDC-Android's wave stands still.
+2. **The amplitude ramp's upper threshold** — answered by the Compose base: 0.95. MDC-Android's is 0.9.
+3. **Circular indeterminate motion,** still open under the Compose base, because Compose contradicts itself. Its comment says _"An additional rotation that moves by 90 degrees in 500ms and then rest for 1 second"_ (`ProgressIndicator.kt` L639). Its constant is 300 ms, and its keyframes make each step linear. MDC-Android's retreat is the comment exactly: 500 ms on standard, then a 1 s rest. The video matches retreat. The prototype offers retreat (`mdc`, its default) and Compose as it runs (`compose`).
+4. **The circular indeterminate track** — answered by the Compose base: transparent for the plain indicator, `secondary-container` for the wavy one. MDC-Android's Expressive style and the video show it on both.
 5. **Reduced motion.** MDC-Android draws a static icon for circular indeterminate and jumps determinate. material-web has no rule.
 6. **The circular wave without CSS `d`** for WebKit: SMIL, `clip-path: shape()`, or the wave always on and only scaled.
 7. **Geometry fidelity:** port `RoundedPolygon.star` and `Morph`, shared with the loading indicator's open geometry question, or keep the cosine approximation.
-8. **Caps and gaps:** Compose's caps extend past the nominal span, and MDC-Android's sit inside it. Compose's gap is full from the first pixel, and MDC-Android's ramps in over 1%.
+8. **Caps and gaps** — answered by the Compose base: Compose's caps extend past the nominal span, and its gap is full from the first pixel. MDC-Android's caps sit inside the span, and its gap ramps in over 1%.
 9. **Indeterminate to determinate** handoff, and whether progress changes are animated by default.
 10. **Accessibility:** the role and values, and Compose's extra 10dp of semantics bounds for linear.
 11. **Engines:** typed arithmetic and every other observation here are Chromium only.

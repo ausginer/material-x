@@ -294,6 +294,11 @@ ${linearValue('tail2', 900, 850)}
   opacity: clamp(0, var(--_length) * 100000, 1);
 }
 
+/* Compose: the plain indicator's indeterminate track is transparent; the wavy one's isn't. */
+.circular-progress[data-indeterminate]:not([data-wavy]) .track {
+  stroke: transparent;
+}
+
 /*
  * Indeterminate, MDC-Android's "retreat" (Material3Expressive's default), which
  * the spec video matches: 1080°
