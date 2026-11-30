@@ -1,6 +1,6 @@
 # The `.host` invariant, restated as categories — plan
 
-**Status: waiting for the owner's answers to Q1 and Q2 ([below](#questions-for-the-owner)).** Written by the architect on 2026-11-30 for #376, on the coordinator's task, on `repo/host-categories-1` from `origin/main` at `f93a5641d`. No identifier is minted yet. [The last section](#proposed-record-entry) proposes one decision, to be minted when the owner answers. The unit changes only documents, and this plan and those documents share one pull request (`RD-32`).
+**Status: decided as [`RD-81`](../decisions/RD-81.md) on 2026-11-30, on the owner's answers Q1 (a) and Q2, the names proposed here ([below](#questions-for-the-owner)).** Written by the architect on 2026-11-30 for #376, on the coordinator's task, on `repo/host-categories-1` from `origin/main` at `f93a5641d`. [The last section](#proposed-record-entry) proposed one decision, minted on the owner's answers. The unit changes only documents, and this plan and those documents share one pull request (`RD-32`).
 
 **The owner's words,** 2026-11-30, translated by the coordinator: _"if we have roughly as many exceptions as non-exceptions, isn't that a reason to rethink the approach and make two categories?"_
 
@@ -92,7 +92,7 @@ Read on 2026-11-30 from the source at `f93a5641d`: the templates, the `:host` ru
   - one paragraph that names the question, cites `RF-43`, `RF-68` and the proposed decision, and says that the shared rules keyed on `.host` serve native containers only;
   - four bullets, one for each category, each with its promise and its elements. The elements follow reading 1. The bullets state each category's promise as `HC-1` to `HC-4` do, without the reasons;
   - the sentence on a new component, as `HC-6`.
-- **`CONTRIBUTING.md` §Shadow tree structure,** third bullet: _"These rules don't change the `.host` invariant"_ becomes _"These rules don't change the categories of [`architecture.md`](.agents/docs/architecture.md#components-ydinjsmaterial-x)"_. _"which case of the invariant the component is in"_ becomes _"the component's category"_. A row in the change record names the proposed decision.
+- **`CONTRIBUTING.md` §Shadow tree structure,** third bullet: _"These rules don't change the `.host` invariant"_ becomes _"These rules don't change the categories of material-x components"_, linking `architecture.md` §Components. _"which case of the invariant the component is in"_ becomes _"the component's category"_. A row in the change record names the proposed decision.
 - **Unchanged:** `accessibility.md` and the `test-component` skill say `.host` only of native containers, and stay true.
 - **Checks:** `oxfmt` on both files, the changed links and anchors, and `git diff --check`.
 - **Size:** _small_. One unit with this plan, on this branch, after #375 is on `main` and `main` is merged into this branch.
