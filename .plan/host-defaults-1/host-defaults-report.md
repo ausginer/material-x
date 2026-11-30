@@ -56,6 +56,7 @@
 ## Remaining search hits in `src/` (item 4)
 
 - `top-app-bar/styles/default/main.styles.css`: _"a page rule such as a universal reset beats `:host` and none reaches the shadow tree"_, on why the insets are the slots' margins. `RD-78` property 1 keeps that structure, which has its own reason, so the comment stays.
+- `list/styles/item/static-box.styles.css:28`: the same sentence, on why the item's spacing is margins of its shadow children. `RD-78` property 1 keeps that structure too (`RF-68`), so the comment stays.
 - `button/split-button.tpl.html` and `list/sortable-list.ts` say _"doesn't apply"_ about axe-core's name computation and about a drag. Neither is about a page rule.
 - `list/styles/item` and `list/styles/sortable`: three `!important` declarations against `@ydinjs/drag`'s inline styles, left as they are for #373.
 
