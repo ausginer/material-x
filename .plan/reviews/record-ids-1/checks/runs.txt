@@ -1,0 +1,17 @@
+# Slot b at 2be5cc151, 2026-11-29, Node v26.13.1, read-only, from the repository's root.
+$ aube exec vitest run --project repo .scripts/next-id.node.test.ts .scripts/entry.node.test.ts   (three times)
+ Test Files  2 passed (2)
+      Tests  52 passed (52)
+ Test Files  2 passed (2)
+      Tests  52 passed (52)
+ Test Files  2 passed (2)
+      Tests  52 passed (52)
+$ aube exec mutator check <scratch>/next-id.mutations.ts --ref 2be5cc151
+{"commit":"2be5cc151d8ab1c4254c43aae0041ff74c98b163","engines":["chromium"]}
+$ aube exec mutator run <scratch>/next-id.mutations.ts --ref 2be5cc151 --report … --summary …
+exit 0; every outcome as expected (next-id-mutations.md, next-id-mutations.json). The file is committed
+beside this report unchanged from the copy that ran.
+$ aube exec oxfmt --check . '!packages/**'
+.plan/record-ids-1/record-ids-report.md (0ms)
+Format issues found in above 1 files. Run without `--check` to fix.
+$ oxfmt on a copy of that file, diffed with the file: the only change is the final newline, which oxfmt drops.

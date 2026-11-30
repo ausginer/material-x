@@ -1,0 +1,30 @@
+# Output of probes/mutate.py, on repo/record-ids-1 at 6dfb4e9be with next-id.ts, next-id.sh, next-id.node.test.ts and entry.ts's exports and rows,
+# Node v26.13.1, local, 2026-11-29. Each mutation edits .scripts/next-id.ts once and runs next-id.node.test.ts in the repo project; the file is restored after.
+# Unmutated: 19 of 19 pass, in four runs of the file.
+
+== no-lock
+  × should give ten runs started at once ten consecutive numbers
+  Tests  1 failed | 18 passed (19)
+== no-ledger
+  × should read a number that is only in the ledger
+  × should not hand out a reserved number again when it is never written
+  × should give ten runs started at once ten consecutive numbers
+  Tests  3 failed | 16 passed (19)
+== no-fetch
+  × should read a number that is only on origin
+  × should reserve nothing when the fetch fails twice
+  Tests  2 failed | 17 passed (19)
+== no-refs
+  × should read a number that is only on origin
+  × should read a number that is only on a local branch that is not pushed
+  × should read a number in an index on a branch from before the move
+  Tests  3 failed | 16 passed (19)
+== no-worktrees
+  × should read a number that is only in another worktree's untracked file
+  Tests  1 failed | 18 passed (19)
+== missing-throws
+  × should skip and name a worktree whose path is missing
+  Tests  1 failed | 18 passed (19)
+== rf-handed-out
+  × should refuse a frozen family of the repository with exit 64 and say where a finding goes
+  Tests  1 failed | 18 passed (19)
