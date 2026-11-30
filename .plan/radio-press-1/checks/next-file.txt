@@ -1,0 +1,10 @@
+# radio.spec.browser.test.ts, then the feature proof's next-file probe (../../reviews/radio-press-1/probes/zz-review-next-file.spec.browser.test.ts.txt), in one sequential run, at the working tree on d5e4a7d50 with the afterEach release. The control there reads {"pointermoveButtons":0,...} for a fresh pointer.
+== chromium
+NEXT-FILE {"pointermoveButtons":0,"hostActive":false}
+      Tests  4 passed | 1 skipped (5)
+== firefox
+NEXT-FILE {"pointermoveButtons":0,"hostActive":false}
+      Tests  5 passed (5)
+== webkit
+NEXT-FILE {"pointermoveButtons":0,"hostActive":false}
+      Tests  4 passed | 1 skipped (5)

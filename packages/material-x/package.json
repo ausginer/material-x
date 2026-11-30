@@ -25,6 +25,7 @@
     "preflight-restore.css",
     "radio",
     "react.d.ts",
+    "select",
     "slider",
     "text-field",
     "top-app-bar"
@@ -106,6 +107,14 @@
     "./radio/radio.js": {
       "types": "./radio/radio.d.ts",
       "default": "./radio/radio.js"
+    },
+    "./select/option.js": {
+      "types": "./select/option.d.ts",
+      "default": "./select/option.js"
+    },
+    "./select/select.js": {
+      "types": "./select/select.d.ts",
+      "default": "./select/select.js"
     },
     "./slider/slider.js": {
       "types": "./slider/slider.d.ts",

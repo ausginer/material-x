@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { ControlledElement } from '../../src/element.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ControlledElement, internals } from '../../src/element.ts';
 import { compose, type Composed } from '../../src/traits/composition.ts';
 import {
   useValidatable,
@@ -172,5 +172,91 @@ describe('useValidatable', () => {
     field.error = true;
 
     expect(field.validity.valid).toBe(true);
+  });
+});
+
+const OwnControlBase: Composed<typeof ControlledElement, [typeof Validatable]> =
+  compose(ControlledElement);
+
+class OwnControl extends OwnControlBase {
+  static formAssociated = true;
+
+  readonly anchor: HTMLElement;
+
+  constructor() {
+    super();
+    this.anchor = document.createElement('div');
+    this.attachShadow({ mode: 'open' }).append(this.anchor);
+    useValidatable(this, internals(this), this.anchor);
+  }
+}
+
+const ownControlTag = nameCE();
+defineCE(ownControlTag, OwnControl);
+
+function createOwnControl(): OwnControl {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  const control = document.createElement(ownControlTag) as OwnControl;
+  control.tabIndex = 0;
+  document.body.append(control);
+  return control;
+}
+
+describe('useValidatable with the internals as the target', () => {
+  it('should set the internals ariaInvalid while error is set', () => {
+    const control = createOwnControl();
+
+    control.error = true;
+
+    expect(internals(control).ariaInvalid).toBe('true');
+  });
+
+  it('should clear the internals ariaInvalid when error is cleared', () => {
+    const control = createOwnControl();
+
+    control.error = true;
+    control.error = false;
+
+    expect(internals(control).ariaInvalid).toBeNull();
+  });
+
+  it('should set the internals ariaRequired while required is set', () => {
+    const control = createOwnControl();
+
+    control.required = true;
+
+    expect(internals(control).ariaRequired).toBe('true');
+  });
+
+  it('should clear the internals ariaRequired when required is cleared', () => {
+    const control = createOwnControl();
+
+    control.required = true;
+    control.required = false;
+
+    expect(internals(control).ariaRequired).toBeNull();
+  });
+
+  it('should leave the host without aria-invalid and aria-required', () => {
+    const control = createOwnControl();
+
+    control.error = true;
+    control.required = true;
+
+    expect(control).not.toHaveAttribute('aria-invalid');
+    expect(control).not.toHaveAttribute('aria-required');
+  });
+
+  it('should give the anchor to the validity that reportValidity reports', () => {
+    const control = createOwnControl();
+    const setValidity = vi.spyOn(internals(control), 'setValidity');
+
+    control.setCustomValidity('m');
+
+    expect(setValidity).toHaveBeenCalledWith(
+      { customError: true },
+      'm',
+      control.anchor,
+    );
   });
 });

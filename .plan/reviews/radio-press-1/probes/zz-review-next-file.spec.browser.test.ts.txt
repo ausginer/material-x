@@ -1,0 +1,20 @@
+// #367 feature-proof probe, not a row: the pointer as the next file sees it,
+// with no press of its own. Run in one sequential run after radio.spec.browser.test.ts.
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+
+it('reads the pointer in the next row', async () => {
+  const button = document.createElement('mx-button');
+  button.textContent = 'Next row';
+  document.body.append(button);
+  await nextFrame();
+  let buttons = -1;
+  button.addEventListener('pointermove', (e) => { buttons = e.buttons; }, { once: true });
+  await userEvent.hover(button);
+  await nextFrame();
+  const reading = { pointermoveButtons: buttons, hostActive: button.matches(':active') };
+  console.log('NEXT-FILE', JSON.stringify(reading));
+  expect(true).toBe(true);
+});

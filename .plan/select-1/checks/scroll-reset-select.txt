@@ -1,0 +1,4 @@
+# mx-select at 24cc9b56f, Playwright 1.65, headless, Linux
+  chromium: in view
+  firefox: in view
+  webkit: out of view: scroll 864 | open at 0 | scroll 0 | end menu-fade at 0 | end menu-grow at 0 | after 30 frames at 0
