@@ -2,6 +2,8 @@
 
 **Status: research, with no plan and no decision.** Written on 2026-11-30 by the architect explainer session, from a conversation with the owner, for the epic on the loading and progress indicators. Nothing here is a `D-*`. The record is on the branch `material-x/loading-indicator-1`, beside [the loading indicator's research](../loading-indicator-1/loading-indicator-research.md).
 
+**Planned on 2026-11-30** in [the epic's plan](../loading-indicator-1/loading-indicator-plan.md), with `repo:RD-82` and `repo:RD-83`. Its [table](../loading-indicator-1/loading-indicator-plan.md#the-researchs-open-questions) says where each open question below is answered.
+
 Labels used below: **observed** is read in a source or measured; **inferred** is reasoned from observations; **owner** is the owner's statement or preference in the conversation.
 
 M3 calls the component _progress indicators_, with two kinds: **linear** and **circular**. Each is **determinate** or **indeterminate**. M3 Expressive adds a **wavy** shape, a gap between the active indicator and the track, and a **stop indicator** at the linear track's end.

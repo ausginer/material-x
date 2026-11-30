@@ -2,6 +2,8 @@
 
 **Status: research, closed by the owner on 2026-11-30, with no plan and no decision.** Written on 2026-11-27 and 2026-11-30 by the architect explainer session, from a conversation with the owner. Nothing here is a `D-*`. The record and its probes are on the branch `material-x/loading-indicator-1`. The owner's rulings that close it are in [The owner's rulings](#the-owners-rulings-2026-11-30); the questions left for the epic's plan are in [Open questions](#open-questions).
 
+**Planned on 2026-11-30** in [the epic's plan](loading-indicator-plan.md), with `repo:RD-82` and `repo:RD-83`. Its [table](loading-indicator-plan.md#the-researchs-open-questions) says where each open question below is answered.
+
 Labels used below: **observed** is read in a source or measured; **inferred** is reasoned from observations; **owner** is the owner's statement or preference in the conversation.
 
 ## Sources
