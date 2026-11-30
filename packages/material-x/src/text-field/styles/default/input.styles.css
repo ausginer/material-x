@@ -1,0 +1,18 @@
+/*
+ * The native input's own rules. They come before the field's styles, which
+ * set the input's cell, type and color after `all: unset`.
+ */
+.input {
+  all: unset;
+  field-sizing: content;
+  caret-color: var(--_caret-color);
+}
+
+/* `all: unset` drops the textarea's UA `white-space: pre-wrap`, and WebKit
+ * then collapses the line breaks of a value set from script. It also drops
+ * `overflow-wrap: break-word`, without which a line with no break opportunity
+ * runs past the field. */
+textarea.input {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}

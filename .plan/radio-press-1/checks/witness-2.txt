@@ -1,0 +1,56 @@
+# radio styles: 29f5597d6
+## chromium
+{"activation":"Space","checked":false,"clicks":1,"wave":"rgb(25, 29, 19) 0.1","stillChecked":false,"inputChecked":false,"focused":"INPUT","animations":[null,"::after","::after"]}
+{"activation":"pointer","checked":false,"wave":"rgb(62, 103, 0) 0.08","stillChecked":false}
+ ✓ |spec (chromium)| tests/radio/zz-probe.spec.browser.test.ts:16 > probe > should read Space when checked=false
+ ✓ |spec (chromium)| tests/radio/zz-probe.spec.browser.test.ts:35 > probe > should read a pointer press when checked=false
+ × |spec (chromium)| tests/radio/radio.spec.browser.test.ts:94 > mx-radio press wave visual contract > should draw the keyboard press wave as the unselected pressed state layer
+ ↓ |spec (chromium)| tests/radio/radio.spec.browser.test.ts:109 > mx-radio press wave visual contract > should draw the keyboard press wave as the selected pressed state layer when checked
+{"activation":"Space","checked":true,"clicks":0,"wave":"rgb(62, 103, 0) 0.1","stillChecked":true,"inputChecked":true,"focused":"INPUT","animations":["::before"]}
+ ✓ |spec (chromium)| tests/radio/zz-probe.spec.browser.test.ts:16 > probe > should read Space when checked=true
+{"activation":"pointer","checked":true,"wave":"rgb(62, 103, 0) 0.08","stillChecked":true}
+ × |spec (chromium)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when unselected
+ ✓ |spec (chromium)| tests/radio/zz-probe.spec.browser.test.ts:35 > probe > should read a pointer press when checked=true
+ × |spec (chromium)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when checked
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+      Tests  3 failed | 4 passed | 1 skipped (8)
+## firefox
+ × |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:94 > mx-radio press wave visual contract > should draw the keyboard press wave as the unselected pressed state layer
+ × |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:109 > mx-radio press wave visual contract > should draw the keyboard press wave as the selected pressed state layer when checked
+ × |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when unselected
+ × |spec/firefox (firefox)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when checked
+{"activation":"Space","checked":false,"clicks":1,"wave":"rgb(25, 29, 19) 0.1","stillChecked":false,"inputChecked":false,"focused":"INPUT","animations":[null,"::after","::after"]}
+{"activation":"pointer","checked":false,"wave":"rgb(62, 103, 0) 0.08","stillChecked":false}
+ ✓ |spec/firefox (firefox)| tests/radio/zz-probe.spec.browser.test.ts:16 > probe > should read Space when checked=false
+ ✓ |spec/firefox (firefox)| tests/radio/zz-probe.spec.browser.test.ts:35 > probe > should read a pointer press when checked=false
+{"activation":"Space","checked":true,"clicks":1,"wave":"rgb(62, 103, 0) 0.1","stillChecked":true,"inputChecked":true,"focused":"INPUT","animations":["::after","::after"]}
+{"activation":"pointer","checked":true,"wave":"rgb(62, 103, 0) 0.08","stillChecked":true}
+ ✓ |spec/firefox (firefox)| tests/radio/zz-probe.spec.browser.test.ts:16 > probe > should read Space when checked=true
+ ✓ |spec/firefox (firefox)| tests/radio/zz-probe.spec.browser.test.ts:35 > probe > should read a pointer press when checked=true
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+      Tests  4 failed | 4 passed (8)
+## webkit
+{"activation":"Space","checked":false,"clicks":1,"wave":"rgb(25, 29, 19) 0.1","stillChecked":false,"inputChecked":false,"focused":"INPUT","animations":[null,"::after","::after"]}
+ ✓ |spec/webkit (webkit)| tests/radio/zz-probe.spec.browser.test.ts:16 > probe > should read Space when checked=false
+{"activation":"pointer","checked":false,"wave":"rgb(62, 103, 0) 0.08","stillChecked":false}
+ ✓ |spec/webkit (webkit)| tests/radio/zz-probe.spec.browser.test.ts:35 > probe > should read a pointer press when checked=false
+{"activation":"Space","checked":true,"clicks":0,"wave":"rgb(62, 103, 0) 0.1","stillChecked":true,"inputChecked":true,"focused":"INPUT","animations":["::before"]}
+ × |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:94 > mx-radio press wave visual contract > should draw the keyboard press wave as the unselected pressed state layer
+ ↓ |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:109 > mx-radio press wave visual contract > should draw the keyboard press wave as the selected pressed state layer when checked
+{"activation":"pointer","checked":true,"wave":"rgb(62, 103, 0) 0.08","stillChecked":true}
+ ✓ |spec/webkit (webkit)| tests/radio/zz-probe.spec.browser.test.ts:16 > probe > should read Space when checked=true
+ ✓ |spec/webkit (webkit)| tests/radio/zz-probe.spec.browser.test.ts:35 > probe > should read a pointer press when checked=true
+ × |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when unselected
+ × |spec/webkit (webkit)| tests/radio/radio.spec.browser.test.ts:125 > mx-radio press wave visual contract > should draw the pointer press wave as the pressed state layer when checked
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+AssertionError: expected { runs: true, …(2) } to strictly equal { runs: true, …(2) }
+      Tests  3 failed | 4 passed | 1 skipped (8)

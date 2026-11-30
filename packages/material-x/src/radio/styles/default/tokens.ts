@@ -29,13 +29,21 @@ export const defaultTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .group(groupTokens)
     .select(allowedTokensSelector)
     .append('default', specialTokens)
+    // The press wave draws its selection's pressed state layer for every
+    // activation. No engine gives the host `:active` for a keyboard
+    // activation, so the wave doesn't take the state layer that the host's
+    // pseudo-classes select.
     .append('unselected.default', {
       'focus-layer.color': `${SET_NAME}.unselected.focus.state-layer.color`,
       'focus-layer.opacity': `${SET_NAME}.unselected.focus.state-layer.opacity`,
+      'press-layer.color': `${SET_NAME}.unselected.pressed.state-layer.color`,
+      'press-layer.opacity': `${SET_NAME}.unselected.pressed.state-layer.opacity`,
     })
     .append('selected.default', {
       'focus-layer.color': `${SET_NAME}.selected.focus.state-layer.color`,
       'focus-layer.opacity': `${SET_NAME}.selected.focus.state-layer.opacity`,
+      'press-layer.color': `${SET_NAME}.selected.pressed.state-layer.color`,
+      'press-layer.opacity': `${SET_NAME}.selected.pressed.state-layer.opacity`,
     })
     .extend(createExtensions())
     .renderDeclarations(renderer)

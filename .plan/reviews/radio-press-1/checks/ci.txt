@@ -1,0 +1,31 @@
+# verify on #367's head, read on 2026-11-29: gh pr checks 367; gh api repos/ausginer/material-x/actions/jobs/<id>/logs, escape sequences stripped.
+
+run 46279088737, pull_request, head dcc646180ea372e60749c1ad3f60efd62f94ce6f: chromium pass (job 141397168841), firefox pass (141397168787), webkit pass (141397168799), verify pass (141400910443).
+record-baselines run 46279107969: record, propose and unlabel succeed. No baselines/material-x/radio-press-1 pull request exists, so no baseline changed.
+
+## chromium
+Model name:                              Intel(R) Xeon(R) 6975P-C
+ ✓  browser/material-x (chromium)  tests/core/elements/CheckableCore.browser.test.ts (52 tests) 2795ms
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple.browser.test.ts (30 tests) 18262ms
+ ✓  browser/material-x (chromium)  tests/radio/radio.browser.test.ts (4 tests) 224ms
+ ✓  spec/material-x (chromium)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 323ms
+ ✓  spec/material-x (chromium)  tests/core/elements/CheckableCore.spec.browser.test.ts (6 tests) 324ms
+ ✓  visual/material-x (chromium)  tests/radio/radio.visual.browser.test.ts (4 tests) 736ms
+ Test Files  200 passed (200)
+      Tests  5763 passed | 2 expected fail | 13 skipped (5778)
+## firefox
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple.browser.test.ts (30 tests) 18311ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/elements/CheckableCore.browser.test.ts (52 tests) 2908ms
+ ✓  browser/material-x/firefox (firefox)  tests/radio/radio.browser.test.ts (4 tests) 234ms
+ ✓  spec/material-x/firefox (firefox)  tests/radio/radio.spec.browser.test.ts (4 tests) 414ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/elements/CheckableCore.spec.browser.test.ts (6 tests) 325ms
+ Test Files  142 passed | 1 skipped (143)
+      Tests  4517 passed | 3 expected fail | 215 skipped (4735)
+## webkit
+ ✓  browser/material-x/webkit (webkit)  tests/core/elements/CheckableCore.browser.test.ts (52 tests) 2622ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests) 18583ms
+ ✓  browser/material-x/webkit (webkit)  tests/radio/radio.browser.test.ts (4 tests) 217ms
+ ✓  spec/material-x/webkit (webkit)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 303ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/elements/CheckableCore.spec.browser.test.ts (6 tests) 348ms
+ Test Files  142 passed | 1 skipped (143)
+      Tests  4516 passed | 2 expected fail | 217 skipped (4735)

@@ -356,6 +356,60 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-sortable-list><mx-list-button-item>A</mx-list-button-item><mx-list-button-item disabled>B</mx-list-button-item></mx-sortable-list>',
     },
   ],
+  'mx-select': [
+    {
+      state: 'with a label',
+      html: `<mx-select value="Banana">${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+    },
+    {
+      state: 'with aria-label',
+      html: '<mx-select aria-label="Fruit"><mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>',
+    },
+    {
+      state: 'outlined, with supporting text',
+      html: `<mx-select outlined value="Banana">${LABEL_SLOT}<span slot="support">Support</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+    },
+    {
+      state: 'open',
+      // axe doesn't see the options' role, which their internals give. The
+      // listbox has no name of its own: Chromium takes a listbox's name into
+      // the combobox's value while open.
+      violations: [
+        {
+          rule: 'aria-input-field-name',
+          target: 'mx-select > .menu',
+          owner: 'repo:RD-72',
+        },
+        {
+          rule: 'aria-required-children',
+          target: 'mx-select > .menu',
+          owner: 'repo:RD-72',
+        },
+      ],
+      html: `<mx-select value="Banana">${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+      change(fixture) {
+        const select = fixture.querySelector('mx-select')!;
+        select.focus();
+        select.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }),
+        );
+      },
+    },
+    {
+      state: 'disabled',
+      html: `<mx-select value="Banana" disabled>${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+    },
+    {
+      state: 'with an error',
+      html: `<mx-select value="Banana" error required>${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+    },
+  ],
+  'mx-option': [
+    {
+      state: 'in a select',
+      html: `<mx-select value="Banana">${LABEL_SLOT}<mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option disabled>Cherry</mx-option></mx-select>`,
+    },
+  ],
   'mx-slider': [
     {
       state: 'with a label',
