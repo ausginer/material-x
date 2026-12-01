@@ -1,4 +1,4 @@
-import { Bool, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
@@ -11,7 +11,6 @@ import {
 import { trait, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   Disableable,
-  useDisableable,
   type DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
@@ -71,16 +70,32 @@ export type ButtonSharedCSSProperties = Readonly<{
   '--md-button-press-easing'?: string;
 }>;
 
-export type ButtonCoreResult<T extends HTMLButtonElement> = readonly [
+export type ButtonCoreResult<T extends HTMLElement> = readonly [
   root: ShadowRoot,
   target: T,
 ];
 
-export function useButtonCore<T extends HTMLButtonElement>(
+/** Turns the disabled treatment of a button's target on and off. */
+export type DisabledTreatment = (disabled: boolean) => void;
+
+/**
+ * Sets up a button's shadow root and its `.host` target.
+ *
+ * A button's disabled state has two sources, its own `disabled` and its
+ * group's, and the button is disabled when either is set. One function writes
+ * the `disabled` custom state and the target's treatment from both.
+ * `createDisabledTreatment` gives the treatment, and by default toggles the
+ * target's `disabled` attribute, which disables a `<button>`.
+ */
+export function useButtonCore<T extends HTMLElement = HTMLButtonElement>(
   host: ButtonCore & FocusForwarding,
   template: HTMLTemplateElement,
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
+  createDisabledTreatment: (target: T) => DisabledTreatment = (target) =>
+    (disabled) => {
+      target.toggleAttribute('disabled', disabled);
+    },
 ): ButtonCoreResult<T> {
   const shadowInit = { delegatesFocus: true, ...init };
 
@@ -102,8 +117,6 @@ export function useButtonCore<T extends HTMLButtonElement>(
 
   const target = root.querySelector<T>('.host')!;
 
-  useDisableable(host, target);
-
   useARIA(host, target);
 
   useFocusForwarding(host, target);
@@ -111,6 +124,15 @@ export function useButtonCore<T extends HTMLButtonElement>(
   useRipple(host, target, target);
 
   const innards = internals(host);
+  const setDisabledTreatment = createDisabledTreatment(target);
+  let isGroupDisabled = false;
+
+  const updateDisabled = () => {
+    const disabled = host.disabled || isGroupDisabled;
+    toggleState(innards, 'disabled', disabled);
+    setDisabledTreatment(disabled);
+  };
+
   const switcher = (oldValue: string | null, newValue: string | null) =>
     switchState(innards, oldValue, newValue);
 
@@ -118,8 +140,7 @@ export function useButtonCore<T extends HTMLButtonElement>(
     color: switcher,
     size: switcher,
     shape: switcher,
-    disabled: (_, newValue) =>
-      toggleState(innards, 'disabled', Bool.from(newValue)),
+    disabled: updateDisabled,
   });
 
   useContext(
@@ -129,8 +150,8 @@ export function useButtonCore<T extends HTMLButtonElement>(
     { ...converters(ButtonLike), ...converters(Disableable) },
     (attr, oldValue, newValue) => {
       if (attr === 'disabled') {
-        target.disabled = host.disabled || (newValue as boolean);
-        toggleState(innards, 'disabled', newValue as boolean);
+        isGroupDisabled = newValue as boolean;
+        updateDisabled();
       } else {
         switchState(
           innards,

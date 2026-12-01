@@ -41,8 +41,9 @@ export function useLinkable(
 }
 
 /**
- * Manages `disabled` state on a shadow-DOM anchor, keeping `href` and focus
- * in sync with the host's disabled attribute.
+ * Gives a shadow-DOM anchor a disabled treatment, and returns the function that
+ * turns it on and off. The caller calls it with the host's disabled state, read
+ * from each of its sources.
  *
  * @remarks
  * Call after {@link useLinkable}. While disabled: clears `href`, sets
@@ -51,28 +52,20 @@ export function useLinkable(
  * A host's `aria-disabled` is `useARIA`'s. Also blocks click propagation while
  * disabled.
  *
- * @param host - Host element that owns navigation and disabled attributes.
+ * @param host - Host element that owns the navigation attributes.
  * @param target - Shadow-DOM anchor that performs native navigation.
+ * @returns The function that disables or re-enables the anchor.
  */
 export function useDisableableLinkable(
   host: ControlledElement,
   target: HTMLAnchorElement,
-): void {
+): (disabled: boolean) => void {
+  let isDisabled = false;
+
   useAttributes(host, {
     href() {
-      if (host.hasAttribute('disabled')) {
+      if (isDisabled) {
         setAttribute(target, 'href', null);
-      }
-    },
-    disabled(_, value) {
-      if (value != null) {
-        setOwnARIA(target, 'aria-disabled', 'true');
-        target.tabIndex = -1;
-        setAttribute(target, 'href', null);
-      } else {
-        setOwnARIA(target, 'aria-disabled', null);
-        setAttribute(target, 'tabindex', host.getAttribute('tabindex'));
-        setAttribute(target, 'href', host.getAttribute('href'));
       }
     },
   });
@@ -81,7 +74,7 @@ export function useDisableableLinkable(
     host,
     {
       click: (event) => {
-        if (host.hasAttribute('disabled')) {
+        if (isDisabled) {
           event.preventDefault();
           event.stopPropagation();
         }
@@ -89,4 +82,22 @@ export function useDisableableLinkable(
     },
     target,
   );
+
+  return (disabled) => {
+    if (disabled === isDisabled) {
+      return;
+    }
+
+    isDisabled = disabled;
+
+    if (disabled) {
+      setOwnARIA(target, 'aria-disabled', 'true');
+      target.tabIndex = -1;
+      setAttribute(target, 'href', null);
+    } else {
+      setOwnARIA(target, 'aria-disabled', null);
+      setAttribute(target, 'tabindex', host.getAttribute('tabindex'));
+      setAttribute(target, 'href', host.getAttribute('href'));
+    }
+  };
 }

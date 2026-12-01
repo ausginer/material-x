@@ -1,3 +1,4 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -61,7 +62,10 @@ export default class ListLinkItem extends ListLinkItemConstructor {
       'page',
     ) as HTMLAnchorElement;
     useLinkable(this, target);
-    useDisableableLinkable(this, target);
+    const setDisabledTreatment = useDisableableLinkable(this, target);
+    useAttributes(this, {
+      disabled: (_, value) => setDisabledTreatment(value != null),
+    });
   }
 }
 
