@@ -114,6 +114,7 @@ Follow the [technical English guide](.agents/docs/technical-english.md). Choose 
 
 - Prefer CSS classes over inline styles.
 - Files with a `.css.ts` extension are compiled to CSS for browser use rather than executed as modules.
+- **A component's `:host` styles are defaults that a page rule overrides,** as a native element's user-agent styles are. A page rule is any rule of the document that reaches a component's element or its `::before` or `::after`, a universal reset such as Tailwind's preflight included. A component's stylesheet declares nothing `!important` against one, and it doesn't add an element, a `display: contents` host or a pseudo-element only to keep page rules out. A page undoes its universal reset on the components with the package's restore file. Record: `repo:RD-78`.
 
 ## Shadow tree structure
 
@@ -477,4 +478,5 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-11-26 | Part I, Shape | **Added:** an event with data of its own is a named class extending `Event`, and every other event is a plain `Event`, each with its flags stated where it is dispatched or in its class. `@ydinjs/core`'s `createEventNotifier` and `DEFAULT_EVENT_INIT` were the shared factory and defaults, and they are deleted. No document stated it before. Record: `repo:RD-52`, `repo:RF-117` |
 | 2026-11-29 | Reading one entry of a record | **Changed:** a finding is an issue, `#N`, read with `.scripts/finding.ts`, and the registers' findings are frozen. The `awk` idiom reads a frozen finding. The section used to list a finding among a record's `####` entries. Record: `repo:RD-56` |
 | 2026-11-29 | Reading one entry of a record | **Added:** a new entry's number comes from `.scripts/next-id.sh`, which any architect runs in any slot. No document named how a number is chosen: the main slot's architect, the only one who minted, read the highest number by hand. Record: `repo:RD-76` |
+| 2026-11-30 | Part I, CSS | **Added:** a component's `:host` styles are defaults that a page rule overrides, with no `!important` against the page and no element added only to keep page rules out, and a page undoes its universal reset with the package's restore file. No document stated it before. `mx-divider` and `mx-card` declared `!important` against a page's universal reset (`repo:RD-70`, `repo:RD-53`). Record: `repo:RD-78` |
 | 2026-11-30 | Part I, Shadow tree structure | **Changed:** the third bullet names `architecture.md`'s categories of material-x components, which replace the `.host` invariant and its exceptions. It said that these rules don't change the `.host` invariant, and that a template change states which case of the invariant the component is in. Record: `repo:RD-81` |

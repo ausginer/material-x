@@ -73,7 +73,7 @@ Set `--md-card-padding-inline` and `--md-card-padding-block` to `0` for content 
 
 ### With a divider
 
-A horizontal `mx-divider` that is a direct child of the card reaches the card's edges, and its inset is measured from the card's edge. Its inline margin doesn't apply.
+A horizontal `mx-divider` that is a direct child of the card reaches the card's edges, and its inset is measured from the card's edge. A page's inline margin on it replaces the margin that pulls it to the card's edges.
 
 <Canvas of={Stories.WithADivider} />
 
@@ -83,7 +83,7 @@ A card may be smaller than its content, or scroll it: the container, the outline
 
 ### Outline
 
-On an outlined card, an `outline` that the page sets applies only while the card matches `:focus-visible`. Set `--md-card-outline-color` to change the outline's color.
+A page's `outline` on an outlined card replaces the card's. Set `--md-card-outline-color` to change the outline's color.
 
 ## Accessibility
 

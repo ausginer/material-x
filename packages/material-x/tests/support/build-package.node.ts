@@ -2,9 +2,11 @@
  * The one build of this package per Vitest run, as the node project's global
  * setup, for the tests that read the published files.
  *
- * It runs what `just build-prepare` and `just build-lib` run: it collects the
- * sheets' private properties, which mangling reads, from the tree under test,
- * then runs `tsdown`, which writes the package root.
+ * It runs what `just build` runs: it collects the sheets' private properties,
+ * which mangling reads, from the tree under test, runs `tsdown`, which writes the
+ * package root, and then generates `custom-elements.json` from the same tree, so
+ * a test reads the manifest of the tree under test and never one that an
+ * earlier build left.
  * Vitest runs every project's global setup before any file starts, so no test
  * reads the tree during the build. A project evaluates this module in its own
  * module runner, so the first one to run it starts the build and keeps it on the
@@ -64,13 +66,27 @@ async function build(): Promise<string | null> {
     return failure;
   }
 
-  return await run([
+  const libraryFailure = await run([
     'aube',
     'exec',
     '--',
     'tsdown',
     '--config',
     'tsdown.config.ts',
+  ]);
+
+  if (libraryFailure) {
+    return libraryFailure;
+  }
+
+  return await run([
+    'aube',
+    'exec',
+    '--',
+    'custom-elements-manifest',
+    'analyze',
+    '--config',
+    'cem.config.ts',
   ]);
 }
 

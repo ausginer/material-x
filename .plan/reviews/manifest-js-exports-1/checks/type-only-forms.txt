@@ -1,0 +1,3 @@
+# node .plan/manifest-js-exports-1/probes/type-only-forms.ts at 88e5b4c40
+without the plugins: [["*","*"],["*","typesNs"],["*","valuesNs"],["*","*"],["v","v"],["B","A"],["local","local"],["L","L"],["M","M"]]
+with the plugins: [["*","valuesNs"],["*","*"],["v","v"],["local","local"]]

@@ -23,6 +23,7 @@
     "icon",
     "list",
     "loading-indicator",
+    "preflight-restore.css",
     "radio",
     "react.d.ts",
     "select",
@@ -139,6 +140,7 @@
     "./react.js": {
       "types": "./react.d.ts"
     },
+    "./preflight-restore.css": "./preflight-restore.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

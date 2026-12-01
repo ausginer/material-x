@@ -1,0 +1,179 @@
+Read by the Mx Architect Explainer session on 2026-11-30 at 2b7141fc4 (origin/main), on the owner's question whether
+mx-divider's !important declarations model the divider wrongly. A `display: contents` host with a shadow
+`<hr class="host" part="impl" role="none">`; x-card is mx-card's host rule with its own !important padding, and
+hands the divider its inline padding as `--_bleed` through `::slotted()`. The reset is
+`*, *::before, *::after { margin: 0; padding: 0; border: 0; box-sizing: border-box; }`.
+Not adopted: the owner chose not to defend the hosts against page rules at all (option A), so no shadow element is needed.
+This file: LINE=border, the hr's border is the line and the insets its margins.
+
+LINE=border
+== chromium 158.0.8127.18: the hr's start / end / top / bottom from the container's border box, px; then its width x height
+card, full-width | 0 / 0 / 66 / 66; 320x1
+card, start | 16 / 0 / 66 / 66; 304x1
+card, middle | 16 / 16 / 66 / 66; 288x1
+card, inline 24px | 0 / 0 / 66 / 66; 320x1
+card, inline 24px, start | 16 / 0 / 66 / 66; 304x1
+card, inline 0px, start | 16 / 0 / 66 / 66; 304x1
+card, inline 0 (unitless), start | 0 / 0 / 66 / 66; 320x1
+card rtl, start | 16 / 0 / 66 / 66; 304x1
+card, divider in a child div | 16 / 16 / 16 / 16; 288x1
+card, vertical direct child in a page flex row | 27.6 / 291.4 / 16 / 16; 1x16
+div, full-width | 0 / 0 / 0 / 0; 320x1
+div, start | 16 / 0 / 0 / 0; 304x1
+div, middle | 16 / 16 / 0 / 0; 288x1
+div rtl, start | 16 / 0 / 0 / 0; 304x1
+div, page margin-inline-start 56px on the host | 0 / 0 / 0 / 0; 320x1
+div, page ::part(impl) margin-block 8px | 0 / 0 / 8 / 8; 320x1
+div, --md-divider-thickness 4px | 0 / 0 / 0 / 0; 320x4
+flex row 48px, vertical | 11.6 / 307.4 / 0 / 0; 1x48
+flex row 48px, vertical middle | 11.6 / 307.4 / 16 / 16; 1x16
+flex row 48px align-items:center, vertical start | 11.6 / 307.4 / 16 / 0; 1x32
+flex row 100px overflowing, vertical | 80 / 19 / 0 / 0; 1x48
+grid justify-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+flex column align-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+list, start | 16 / 0 / 18 / 18; 304x1
+list scrolling 40px, middle | 16 / 16 / 36 / 3; 288x1
+reset card, full-width | 0 / 0 / 34 / 34; 320x1
+reset card, start | 16 / 0 / 34 / 34; 304x1
+reset card, middle | 16 / 16 / 34 / 34; 288x1
+reset card, inline 24px | 0 / 0 / 34 / 34; 320x1
+reset card, inline 24px, start | 16 / 0 / 34 / 34; 304x1
+reset card, inline 0px, start | 16 / 0 / 34 / 34; 304x1
+reset card, inline 0 (unitless), start | 0 / 0 / 34 / 34; 320x1
+reset card rtl, start | 16 / 0 / 34 / 34; 304x1
+reset card, divider in a child div | 16 / 16 / 16 / 16; 288x1
+reset card, vertical direct child in a page flex row | 27.6 / 291.4 / 16 / 16; 1x16
+reset div, full-width | 0 / 0 / 0 / 0; 320x1
+reset div, start | 16 / 0 / 0 / 0; 304x1
+reset div, middle | 16 / 16 / 0 / 0; 288x1
+reset div rtl, start | 16 / 0 / 0 / 0; 304x1
+reset div, page margin-inline-start 56px on the host | 0 / 0 / 0 / 0; 320x1
+reset div, page ::part(impl) margin-block 8px | 0 / 0 / 8 / 8; 320x1
+reset div, --md-divider-thickness 4px | 0 / 0 / 0 / 0; 320x4
+reset flex row 48px, vertical | 11.6 / 307.4 / 0 / 0; 1x48
+reset flex row 48px, vertical middle | 11.6 / 307.4 / 16 / 16; 1x16
+reset flex row 48px align-items:center, vertical start | 11.6 / 307.4 / 16 / 0; 1x32
+reset flex row 100px overflowing, vertical | 80 / 19 / 0 / 0; 1x48
+reset grid justify-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+reset flex column align-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+reset list, start | 16 / 0 / 18 / 18; 304x1
+reset list scrolling 40px, middle | 16 / 16 / 36 / 3; 288x1
+forced colors: border rgb(0, 0, 0) solid 1px, background rgba(255, 255, 255, 0), CanvasText rgb(0, 0, 0)
+accessibility tree, bare | (nothing)
+accessibility tree, div | paragraph,paragraph
+accessibility tree, div, id | paragraph,paragraph
+accessibility tree, list | list,listitem,listitem
+accessibility tree, list, id | list,listitem,listitem
+accessibility tree, list, id, no internals role | list,listitem,generic,listitem
+accessibility tree, list, no internals role | list,listitem,listitem
+accessibility tree, list, hr native separator | list,listitem,separator(horizontal),listitem
+accessibility tree, card | generic,paragraph,paragraph
+accessibility tree, flex row, vertical | (nothing)
+accessibility tree, div, page role=separator on the host | paragraph,separator(horizontal),paragraph
+accessibility tree, flex row, page role=separator, vertical | separator(vertical)
+accessibility tree, div, page role=separator, forwarded to the hr | paragraph,separator(horizontal),separator(horizontal),paragraph
+accessibility tree, flex row, page role=separator forwarded, vertical | separator(vertical),separator(vertical)
+accessibility tree, div, page aria-label on the host | paragraph,generic"Section",paragraph
+== firefox 159.0: the hr's start / end / top / bottom from the container's border box, px; then its width x height
+card, full-width | 0 / 0 / 69 / 69; 320x1
+card, start | 16 / 0 / 69 / 69; 304x1
+card, middle | 16 / 16 / 69 / 69; 288x1
+card, inline 24px | 0 / 0 / 69 / 69; 320x1
+card, inline 24px, start | 16 / 0 / 69 / 69; 304x1
+card, inline 0px, start | 16 / 0 / 69 / 69; 304x1
+card, inline 0 (unitless), start | 0 / 0 / 69 / 69; 320x1
+card rtl, start | 16 / 0 / 69 / 69; 304x1
+card, divider in a child div | 16 / 16 / 16 / 16; 288x1
+card, vertical direct child in a page flex row | 24.9 / 294.1 / 16 / 16; 1x16
+div, full-width | 0 / 0 / 0 / 0; 320x1
+div, start | 16 / 0 / 0 / 0; 304x1
+div, middle | 16 / 16 / 0 / 0; 288x1
+div rtl, start | 16 / 0 / 0 / 0; 304x1
+div, page margin-inline-start 56px on the host | 0 / 0 / 0 / 0; 320x1
+div, page ::part(impl) margin-block 8px | 0 / 0 / 8 / 8; 320x1
+div, --md-divider-thickness 4px | 0 / 0 / 0 / 0; 320x4
+flex row 48px, vertical | 8.9 / 310.1 / 0 / 0; 1x48
+flex row 48px, vertical middle | 8.9 / 310.1 / 16 / 16; 1x16
+flex row 48px align-items:center, vertical start | 8.9 / 310.1 / 16 / 0; 1x32
+flex row 100px overflowing, vertical | 80 / 19 / 0 / 0; 1x48
+grid justify-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+flex column align-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+list, start | 16 / 0 / 21 / 21; 304x1
+list scrolling 40px, middle | 16 / 16 / 42 / -3; 288x1
+reset card, full-width | 0 / 0 / 37 / 37; 320x1
+reset card, start | 16 / 0 / 37 / 37; 304x1
+reset card, middle | 16 / 16 / 37 / 37; 288x1
+reset card, inline 24px | 0 / 0 / 37 / 37; 320x1
+reset card, inline 24px, start | 16 / 0 / 37 / 37; 304x1
+reset card, inline 0px, start | 16 / 0 / 37 / 37; 304x1
+reset card, inline 0 (unitless), start | 0 / 0 / 37 / 37; 320x1
+reset card rtl, start | 16 / 0 / 37 / 37; 304x1
+reset card, divider in a child div | 16 / 16 / 16 / 16; 288x1
+reset card, vertical direct child in a page flex row | 24.9 / 294.1 / 16 / 16; 1x16
+reset div, full-width | 0 / 0 / 0 / 0; 320x1
+reset div, start | 16 / 0 / 0 / 0; 304x1
+reset div, middle | 16 / 16 / 0 / 0; 288x1
+reset div rtl, start | 16 / 0 / 0 / 0; 304x1
+reset div, page margin-inline-start 56px on the host | 0 / 0 / 0 / 0; 320x1
+reset div, page ::part(impl) margin-block 8px | 0 / 0 / 8 / 8; 320x1
+reset div, --md-divider-thickness 4px | 0 / 0 / 0 / 0; 320x4
+reset flex row 48px, vertical | 8.9 / 310.1 / 0 / 0; 1x48
+reset flex row 48px, vertical middle | 8.9 / 310.1 / 16 / 16; 1x16
+reset flex row 48px align-items:center, vertical start | 8.9 / 310.1 / 16 / 0; 1x32
+reset flex row 100px overflowing, vertical | 80 / 19 / 0 / 0; 1x48
+reset grid justify-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+reset flex column align-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+reset list, start | 16 / 0 / 21 / 21; 304x1
+reset list scrolling 40px, middle | 16 / 16 / 42 / -3; 288x1
+forced colors: border rgb(0, 0, 0) solid 1px, background rgba(0, 0, 0, 0), CanvasText rgb(0, 0, 0)
+== webkit 27.2: the hr's start / end / top / bottom from the container's border box, px; then its width x height
+card, full-width | 0 / 0 / 69 / 69; 320x1
+card, start | 16 / 0 / 69 / 69; 304x1
+card, middle | 16 / 16 / 69 / 69; 288x1
+card, inline 24px | 0 / 0 / 69 / 69; 320x1
+card, inline 24px, start | 16 / 0 / 69 / 69; 304x1
+card, inline 0px, start | 16 / 0 / 69 / 69; 304x1
+card, inline 0 (unitless), start | 0 / 0 / 69 / 69; 320x1
+card rtl, start | 16 / 0 / 69 / 69; 304x1
+card, divider in a child div | 16 / 16 / 16 / 16; 288x1
+card, vertical direct child in a page flex row | 25 / 294 / 16 / 16; 1x16
+div, full-width | 0 / 0 / 0 / 0; 320x1
+div, start | 16 / 0 / 0 / 0; 304x1
+div, middle | 16 / 16 / 0 / 0; 288x1
+div rtl, start | 16 / 0 / 0 / 0; 304x1
+div, page margin-inline-start 56px on the host | 0 / 0 / 0 / 0; 320x1
+div, page ::part(impl) margin-block 8px | 0 / 0 / 8 / 8; 320x1
+div, --md-divider-thickness 4px | 0 / 0 / 0 / 0; 320x4
+flex row 48px, vertical | 9 / 310 / 0 / 0; 1x48
+flex row 48px, vertical middle | 9 / 310 / 16 / 16; 1x16
+flex row 48px align-items:center, vertical start | 9 / 310 / 16 / 0; 1x32
+flex row 100px overflowing, vertical | 80 / 19 / 0 / 0; 1x48
+grid justify-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+flex column align-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+list, start | 16 / 0 / 21 / 21; 304x1
+list scrolling 40px, middle | 16 / 16 / 42 / -3; 288x1
+reset card, full-width | 0 / 0 / 37 / 37; 320x1
+reset card, start | 16 / 0 / 37 / 37; 304x1
+reset card, middle | 16 / 16 / 37 / 37; 288x1
+reset card, inline 24px | 0 / 0 / 37 / 37; 320x1
+reset card, inline 24px, start | 16 / 0 / 37 / 37; 304x1
+reset card, inline 0px, start | 16 / 0 / 37 / 37; 304x1
+reset card, inline 0 (unitless), start | 0 / 0 / 37 / 37; 320x1
+reset card rtl, start | 16 / 0 / 37 / 37; 304x1
+reset card, divider in a child div | 16 / 16 / 16 / 16; 288x1
+reset card, vertical direct child in a page flex row | 25 / 294 / 16 / 16; 1x16
+reset div, full-width | 0 / 0 / 0 / 0; 320x1
+reset div, start | 16 / 0 / 0 / 0; 304x1
+reset div, middle | 16 / 16 / 0 / 0; 288x1
+reset div rtl, start | 16 / 0 / 0 / 0; 304x1
+reset div, page margin-inline-start 56px on the host | 0 / 0 / 0 / 0; 320x1
+reset div, page ::part(impl) margin-block 8px | 0 / 0 / 8 / 8; 320x1
+reset div, --md-divider-thickness 4px | 0 / 0 / 0 / 0; 320x4
+reset flex row 48px, vertical | 9 / 310 / 0 / 0; 1x48
+reset flex row 48px, vertical middle | 9 / 310 / 16 / 16; 1x16
+reset flex row 48px align-items:center, vertical start | 9 / 310 / 16 / 0; 1x32
+reset flex row 100px overflowing, vertical | 80 / 19 / 0 / 0; 1x48
+reset grid justify-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+reset flex column align-items:center, horizontal | 0 / 0 / 0 / 0; 320x1
+reset list, start | 16 / 0 / 21 / 21; 304x1
+reset list scrolling 40px, middle | 16 / 16 / 42 / -3; 288x1

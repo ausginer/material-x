@@ -1,0 +1,103 @@
+/*
+ * Gives the components their own styles back under a page's universal reset,
+ * such as Tailwind's preflight, which sets `margin`, `padding`, `border` and
+ * `box-sizing` on every element and on its `::before` and `::after`.
+ *
+ * Import this file after the reset, in the reset's own layer:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@ydinjs/material-x/preflight-restore.css' layer(base);
+ *
+ * With a reset that isn't in a layer, import it after the reset, without
+ * `layer()`. `revert-layer` reverts only the layer it is in, so in a later
+ * layer, or before the reset, the reset stays.
+ *
+ * `:where()` keeps the rule's specificity 0, so a page's own rule that names a
+ * component's element, such as `mx-card { padding: 8px; }`, still applies.
+ */
+:where(
+  mx-button,
+  mx-button-group,
+  mx-card,
+  mx-checkbox,
+  mx-connected-button-group,
+  mx-divider,
+  mx-fab,
+  mx-icon,
+  mx-icon-button,
+  mx-link-button,
+  mx-list,
+  mx-list-button-item,
+  mx-list-item,
+  mx-list-link-item,
+  mx-loading-indicator,
+  mx-multiline-text-field,
+  mx-option,
+  mx-radio,
+  mx-select,
+  mx-slider,
+  mx-sortable-list,
+  mx-split-button,
+  mx-switch-button,
+  mx-switch-icon-button,
+  mx-text-field,
+  mx-top-app-bar
+),
+:where(
+  mx-button,
+  mx-button-group,
+  mx-card,
+  mx-checkbox,
+  mx-connected-button-group,
+  mx-divider,
+  mx-fab,
+  mx-icon,
+  mx-icon-button,
+  mx-link-button,
+  mx-list,
+  mx-list-button-item,
+  mx-list-item,
+  mx-list-link-item,
+  mx-loading-indicator,
+  mx-multiline-text-field,
+  mx-option,
+  mx-radio,
+  mx-select,
+  mx-slider,
+  mx-sortable-list,
+  mx-split-button,
+  mx-switch-button,
+  mx-switch-icon-button,
+  mx-text-field,
+  mx-top-app-bar
+)::before,
+:where(
+  mx-button,
+  mx-button-group,
+  mx-card,
+  mx-checkbox,
+  mx-connected-button-group,
+  mx-divider,
+  mx-fab,
+  mx-icon,
+  mx-icon-button,
+  mx-link-button,
+  mx-list,
+  mx-list-button-item,
+  mx-list-item,
+  mx-list-link-item,
+  mx-loading-indicator,
+  mx-multiline-text-field,
+  mx-option,
+  mx-radio,
+  mx-select,
+  mx-slider,
+  mx-sortable-list,
+  mx-split-button,
+  mx-switch-button,
+  mx-switch-icon-button,
+  mx-text-field,
+  mx-top-app-bar
+)::after {
+  all: revert-layer;
+}
