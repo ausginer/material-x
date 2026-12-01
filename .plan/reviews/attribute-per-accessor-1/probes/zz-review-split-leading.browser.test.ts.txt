@@ -1,0 +1,38 @@
+// The reviewer's probe for reviewer-1: copied to packages/material-x/tests/button/ as
+// zz-review-split-leading.browser.test.ts, run with split-button.ts mutated (M3), then removed.
+// It reads the leading native button's state and the events that a click and the row's keys give.
+import { expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import { nextFrame } from '../browser.ts';
+
+function leading(split: HTMLElement): HTMLButtonElement {
+  return split.shadowRoot!.querySelector<HTMLElement>('[part="leading"]')!
+    .shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
+}
+
+it('probe: the leading part of a disabled split button', async () => {
+  const split = document.createElement('mx-split-button');
+  split.textContent = 'Save';
+  split.setAttribute('disabled', '');
+  document.body.append(split);
+  await nextFrame();
+  const events: string[] = [];
+  for (const type of ['click', 'secondaryaction']) {
+    split.addEventListener(type, () => events.push(type));
+  }
+  const button = leading(split);
+  const state = { disabled: button.disabled, hostDisabled: split.disabled };
+  button.focus();
+  const focused = split.shadowRoot!.activeElement?.getAttribute('part') ?? null;
+  const deep = (split.shadowRoot!.activeElement as HTMLElement | null)?.shadowRoot?.activeElement === button;
+  await userEvent.keyboard('{Enter}');
+  await userEvent.keyboard(' ');
+  const afterKeys = [...events];
+  const { left, top, width, height } = button.getBoundingClientRect();
+  await commands.pointerPress(left + width / 2, top + height / 2);
+  await commands.pointerRelease();
+  const afterClick = [...events];
+  split.remove();
+  expect({ ...state, focused, deep, afterKeys, afterClick }).toBe('report');
+});

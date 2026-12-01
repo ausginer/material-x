@@ -1,20 +1,15 @@
-import { Str, type ConverterOf } from '../attribute.ts';
+import { Str } from '../attribute.ts';
 import { transfer, useAttributes } from '../controllers/useAttributes.ts';
 import type { ControlledElement } from '../element.ts';
-import { AnyElement, attributes, type Props } from './attribute-traits.ts';
+import { AnyElement, attribute, type Props } from './attribute-traits.ts';
 import { trait } from './composition.ts';
-
-export const VALUABLE_ATTRS: Readonly<{ value: ConverterOf<string> }> = {
-  value: Str,
-};
 
 /**
  * Element trait that exposes a string-backed nullable `value` field.
  */
 @trait
-@attributes(VALUABLE_ATTRS)
 export class Valuable extends AnyElement {
-  accessor value!: string | null;
+  @attribute(Str) accessor value!: string | null;
 }
 
 /**

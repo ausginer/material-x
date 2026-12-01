@@ -1,0 +1,603 @@
+# Built output: root 'aube exec just build' at main's merge base 50abedc89 and at f6e440c80 in slot d (probes/snap.sh), every ignored file of packages/core and packages/material-x compared.
+# custom-elements.json: identical. Files that differ:
+core/traits/attribute-traits.d.ts
+core/traits/attribute-traits.js
+core/traits/attribute-traits.js.map
+core/traits/checkable.d.ts
+core/traits/checkable.js
+core/traits/checkable.js.map
+core/traits/disableable.d.ts
+core/traits/disableable.js
+core/traits/disableable.js.map
+core/traits/linkable.d.ts
+core/traits/linkable.js
+core/traits/linkable.js.map
+core/traits/nameable.d.ts
+core/traits/nameable.js
+core/traits/nameable.js.map
+core/traits/selectable.d.ts
+core/traits/selectable.js
+core/traits/selectable.js.map
+core/traits/typeable.d.ts
+core/traits/typeable.js
+core/traits/typeable.js.map
+core/traits/validatable.d.ts
+core/traits/validatable.js
+core/traits/validatable.js.map
+core/traits/valuable.d.ts
+core/traits/valuable.js
+core/traits/valuable.js.map
+material-x/button/ButtonCore.d.ts
+material-x/button/ButtonCore.js
+material-x/button/ButtonCore.js.map
+material-x/button/IconButtonCore.js.map
+material-x/button/SwitchCore.js
+material-x/button/SwitchCore.js.map
+material-x/button/button.js
+material-x/button/icon-button.js
+material-x/button/link-button.js
+material-x/button/split-button.js
+material-x/button/split-button.js.map
+material-x/button/switch-button.js
+material-x/button/switch-icon-button.js
+material-x/button-group/ButtonGroupCore.js
+material-x/button-group/ButtonGroupCore.js.map
+material-x/button-group/button-group.js
+material-x/button-group/connected-button-group.js
+material-x/checkbox/checkbox.js
+material-x/core/elements/CheckableCore.d.ts
+material-x/core/elements/CheckableCore.js
+material-x/fab/fab.d.ts
+material-x/fab/fab.js
+material-x/list/ListInteractiveItemCore.d.ts
+material-x/list/ListInteractiveItemCore.js
+material-x/list/list-button-item.js
+material-x/list/list-link-item.js
+material-x/radio/radio.js
+material-x/select/option.d.ts
+material-x/select/option.js
+material-x/select/select.d.ts
+material-x/select/select.js
+material-x/slider/slider.d.ts
+material-x/slider/slider.js
+material-x/text-field/TextFieldCore.d.ts
+material-x/text-field/TextFieldCore.js
+material-x/text-field/TextFieldCore.js.map
+
+# Every changed line of the 26 .js files outside attribute-traits.js and the four consumers (other-diffs below) matches one of: a getter or setter reading its converter in place of X_ATTRS.k, a deleted X_ATTRS constant, a converter table constant, an import or export line whose names differ only by those constants and the converters they import.
+core/traits/checkable.js: -const CHECKABLE_ATTRS = { checked: Bool };
+core/traits/checkable.js: -		return CHECKABLE_ATTRS.checked.from(this.getAttribute("checked"));
+core/traits/checkable.js: +		return Bool.from(this.getAttribute("checked"));
+core/traits/checkable.js: -		setAttribute(this, "checked", CHECKABLE_ATTRS.checked.to(value));
+core/traits/checkable.js: +		setAttribute(this, "checked", Bool.to(value));
+core/traits/checkable.js: +const __mxflat_converters_Checkable__6a106753 = { checked: Bool };
+core/traits/checkable.js: -export { $checkable, CHECKABLE_ATTRS, Checkable, __mxflat_Checkable_observedAttributes_cad06aa5, useCheckable };
+core/traits/checkable.js: +export { $checkable, Checkable, __mxflat_Checkable_observedAttributes_cad06aa5, __mxflat_converters_Checkable__6a106753, useCheckable };
+core/traits/disableable.js: -const DISABLEABLE_ATTRS = { disabled: Bool };
+core/traits/disableable.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+core/traits/disableable.js: +		return Bool.from(this.getAttribute("disabled"));
+core/traits/disableable.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+core/traits/disableable.js: +		setAttribute(this, "disabled", Bool.to(value));
+core/traits/disableable.js: +const __mxflat_converters_Disableable__7a166c96 = { disabled: Bool };
+core/traits/disableable.js: -export { $disableable, DISABLEABLE_ATTRS, Disableable, __mxflat_Disableable_observedAttributes_e2af3a58, useDisableable };
+core/traits/disableable.js: +export { $disableable, Disableable, __mxflat_Disableable_observedAttributes_e2af3a58, __mxflat_converters_Disableable__7a166c96, useDisableable };
+core/traits/linkable.js: -const LINKABLE_ATTRS = {
+core/traits/linkable.js: -	href: Str,
+core/traits/linkable.js: -	target: Str
+core/traits/linkable.js: -};
+core/traits/linkable.js: -		return LINKABLE_ATTRS.href.from(this.getAttribute("href"));
+core/traits/linkable.js: +		return Str.from(this.getAttribute("href"));
+core/traits/linkable.js: -		setAttribute(this, "href", LINKABLE_ATTRS.href.to(value));
+core/traits/linkable.js: +		setAttribute(this, "href", Str.to(value));
+core/traits/linkable.js: -		return LINKABLE_ATTRS.target.from(this.getAttribute("target"));
+core/traits/linkable.js: +		return Str.from(this.getAttribute("target"));
+core/traits/linkable.js: -		setAttribute(this, "target", LINKABLE_ATTRS.target.to(value));
+core/traits/linkable.js: +		setAttribute(this, "target", Str.to(value));
+core/traits/linkable.js: +const __mxflat_converters_Linkable__5fd08a1e = {
+core/traits/linkable.js: +	href: Str,
+core/traits/linkable.js: +	target: Str
+core/traits/linkable.js: +};
+core/traits/linkable.js: -export { $linkable, LINKABLE_ATTRS, Linkable, __mxflat_Linkable_observedAttributes_1274d6eb, useDisableableLinkable, useLinkable };
+core/traits/linkable.js: +export { $linkable, Linkable, __mxflat_Linkable_observedAttributes_1274d6eb, __mxflat_converters_Linkable__5fd08a1e, useDisableableLinkable, useLinkable };
+core/traits/nameable.js: -const NAMEABLE_ATTRS = { name: Str };
+core/traits/nameable.js: -		return NAMEABLE_ATTRS.name.from(this.getAttribute("name"));
+core/traits/nameable.js: +		return Str.from(this.getAttribute("name"));
+core/traits/nameable.js: -		setAttribute(this, "name", NAMEABLE_ATTRS.name.to(value));
+core/traits/nameable.js: +		setAttribute(this, "name", Str.to(value));
+core/traits/nameable.js: +const __mxflat_converters_Nameable__a244d125 = { name: Str };
+core/traits/nameable.js: -export { $nameable, NAMEABLE_ATTRS, Nameable, __mxflat_Nameable_observedAttributes_67a1e6b9, useNameable };
+core/traits/nameable.js: +export { $nameable, Nameable, __mxflat_Nameable_observedAttributes_67a1e6b9, __mxflat_converters_Nameable__a244d125, useNameable };
+core/traits/selectable.js: -const SELECTABLE_ATTRS = { selected: Bool };
+core/traits/selectable.js: -		return SELECTABLE_ATTRS.selected.from(this.getAttribute("selected"));
+core/traits/selectable.js: +		return Bool.from(this.getAttribute("selected"));
+core/traits/selectable.js: -		setAttribute(this, "selected", SELECTABLE_ATTRS.selected.to(value));
+core/traits/selectable.js: +		setAttribute(this, "selected", Bool.to(value));
+core/traits/selectable.js: -export { $selectable, SELECTABLE_ATTRS, Selectable, __mxflat_Selectable_observedAttributes_a569caaf };
+core/traits/selectable.js: +const __mxflat_converters_Selectable__b06ba8ee = { selected: Bool };
+core/traits/selectable.js: +export { $selectable, Selectable, __mxflat_Selectable_observedAttributes_a569caaf, __mxflat_converters_Selectable__b06ba8ee };
+core/traits/typeable.js: -const TYPEABLE_ATTRS = { type: Str };
+core/traits/typeable.js: -		return TYPEABLE_ATTRS.type.from(this.getAttribute("type"));
+core/traits/typeable.js: +		return Str.from(this.getAttribute("type"));
+core/traits/typeable.js: -		setAttribute(this, "type", TYPEABLE_ATTRS.type.to(value));
+core/traits/typeable.js: +		setAttribute(this, "type", Str.to(value));
+core/traits/typeable.js: +const __mxflat_converters_Typeable__e863d67c = { type: Str };
+core/traits/typeable.js: -export { $typeable, TYPEABLE_ATTRS, Typeable, __mxflat_Typeable_observedAttributes_d307d547, useTypeable };
+core/traits/typeable.js: +export { $typeable, Typeable, __mxflat_Typeable_observedAttributes_d307d547, __mxflat_converters_Typeable__e863d67c, useTypeable };
+core/traits/validatable.js: -const VALIDATABLE_ATTRS = {
+core/traits/validatable.js: -	error: Bool,
+core/traits/validatable.js: -	required: Bool
+core/traits/validatable.js: -};
+core/traits/validatable.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+core/traits/validatable.js: +		return Bool.from(this.getAttribute("error"));
+core/traits/validatable.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+core/traits/validatable.js: +		setAttribute(this, "error", Bool.to(value));
+core/traits/validatable.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+core/traits/validatable.js: +		return Bool.from(this.getAttribute("required"));
+core/traits/validatable.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+core/traits/validatable.js: +		setAttribute(this, "required", Bool.to(value));
+core/traits/validatable.js: +const __mxflat_converters_Validatable__92cebf9a = {
+core/traits/validatable.js: +	error: Bool,
+core/traits/validatable.js: +	required: Bool
+core/traits/validatable.js: +};
+core/traits/validatable.js: -export { $validatable, VALIDATABLE_ATTRS, Validatable, __mxflat_Validatable_observedAttributes_52822859, anchors as __mxflat_anchors_e61e00f8, anchors, useValidatable };
+core/traits/validatable.js: +export { $validatable, Validatable, __mxflat_Validatable_observedAttributes_52822859, anchors as __mxflat_anchors_e61e00f8, anchors, __mxflat_converters_Validatable__92cebf9a, useValidatable };
+core/traits/valuable.js: -const VALUABLE_ATTRS = { value: Str };
+core/traits/valuable.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+core/traits/valuable.js: +		return Str.from(this.getAttribute("value"));
+core/traits/valuable.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+core/traits/valuable.js: +		setAttribute(this, "value", Str.to(value));
+core/traits/valuable.js: +const __mxflat_converters_Valuable__58ca06bd = { value: Str };
+core/traits/valuable.js: -export { $valuable, VALUABLE_ATTRS, Valuable, __mxflat_Valuable_observedAttributes_624f2c17, useValuable };
+core/traits/valuable.js: +export { $valuable, Valuable, __mxflat_Valuable_observedAttributes_624f2c17, __mxflat_converters_Valuable__58ca06bd, useValuable };
+material-x/button/button.js: -import { $buttonLike, BUTTON_ATTRS, __mxflat_ButtonLike_observedAttributes_e9387e19, useButtonCore } from "./ButtonCore.js";
+material-x/button/button.js: +import { $buttonLike, __mxflat_ButtonLike_observedAttributes_e9387e19, useButtonCore } from "./ButtonCore.js";
+material-x/button/button.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/button.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/button.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/button.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/button.js: -import { $nameable, NAMEABLE_ATTRS, __mxflat_Nameable_observedAttributes_67a1e6b9, useNameable } from "@ydinjs/core/traits/nameable.js";
+material-x/button/button.js: -import { $typeable, TYPEABLE_ATTRS, __mxflat_Typeable_observedAttributes_d307d547, useTypeable } from "@ydinjs/core/traits/typeable.js";
+material-x/button/button.js: +import { $nameable, __mxflat_Nameable_observedAttributes_67a1e6b9, useNameable } from "@ydinjs/core/traits/nameable.js";
+material-x/button/button.js: +import { $typeable, __mxflat_Typeable_observedAttributes_d307d547, useTypeable } from "@ydinjs/core/traits/typeable.js";
+material-x/button/button.js: -		return BUTTON_ATTRS.color.from(this.getAttribute("color"));
+material-x/button/button.js: +		return Str.from(this.getAttribute("color"));
+material-x/button/button.js: -		setAttribute(this, "color", BUTTON_ATTRS.color.to(value));
+material-x/button/button.js: +		setAttribute(this, "color", Str.to(value));
+material-x/button/button.js: -		return BUTTON_ATTRS.size.from(this.getAttribute("size"));
+material-x/button/button.js: +		return Str.from(this.getAttribute("size"));
+material-x/button/button.js: -		setAttribute(this, "size", BUTTON_ATTRS.size.to(value));
+material-x/button/button.js: +		setAttribute(this, "size", Str.to(value));
+material-x/button/button.js: -		return BUTTON_ATTRS.shape.from(this.getAttribute("shape"));
+material-x/button/button.js: +		return Str.from(this.getAttribute("shape"));
+material-x/button/button.js: -		setAttribute(this, "shape", BUTTON_ATTRS.shape.to(value));
+material-x/button/button.js: +		setAttribute(this, "shape", Str.to(value));
+material-x/button/button.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/button/button.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/button/button.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/button/button.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/button/button.js: -		return NAMEABLE_ATTRS.name.from(this.getAttribute("name"));
+material-x/button/button.js: +		return Str.from(this.getAttribute("name"));
+material-x/button/button.js: -		setAttribute(this, "name", NAMEABLE_ATTRS.name.to(value));
+material-x/button/button.js: +		setAttribute(this, "name", Str.to(value));
+material-x/button/button.js: -		return TYPEABLE_ATTRS.type.from(this.getAttribute("type"));
+material-x/button/button.js: +		return Str.from(this.getAttribute("type"));
+material-x/button/button.js: -		setAttribute(this, "type", TYPEABLE_ATTRS.type.to(value));
+material-x/button/button.js: +		setAttribute(this, "type", Str.to(value));
+material-x/button/icon-button.js: -import { $buttonLike, BUTTON_ATTRS, __mxflat_ButtonLike_observedAttributes_e9387e19, useButtonCore } from "./ButtonCore.js";
+material-x/button/icon-button.js: +import { $buttonLike, __mxflat_ButtonLike_observedAttributes_e9387e19, useButtonCore } from "./ButtonCore.js";
+material-x/button/icon-button.js: -import { Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/icon-button.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/icon-button.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/icon-button.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/icon-button.js: -import { $typeable, TYPEABLE_ATTRS, __mxflat_Typeable_observedAttributes_d307d547 } from "@ydinjs/core/traits/typeable.js";
+material-x/button/icon-button.js: +import { $typeable, __mxflat_Typeable_observedAttributes_d307d547 } from "@ydinjs/core/traits/typeable.js";
+material-x/button/icon-button.js: -		return BUTTON_ATTRS.color.from(this.getAttribute("color"));
+material-x/button/icon-button.js: +		return Str.from(this.getAttribute("color"));
+material-x/button/icon-button.js: -		setAttribute(this, "color", BUTTON_ATTRS.color.to(value));
+material-x/button/icon-button.js: +		setAttribute(this, "color", Str.to(value));
+material-x/button/icon-button.js: -		return BUTTON_ATTRS.size.from(this.getAttribute("size"));
+material-x/button/icon-button.js: +		return Str.from(this.getAttribute("size"));
+material-x/button/icon-button.js: -		setAttribute(this, "size", BUTTON_ATTRS.size.to(value));
+material-x/button/icon-button.js: +		setAttribute(this, "size", Str.to(value));
+material-x/button/icon-button.js: -		return BUTTON_ATTRS.shape.from(this.getAttribute("shape"));
+material-x/button/icon-button.js: +		return Str.from(this.getAttribute("shape"));
+material-x/button/icon-button.js: -		setAttribute(this, "shape", BUTTON_ATTRS.shape.to(value));
+material-x/button/icon-button.js: +		setAttribute(this, "shape", Str.to(value));
+material-x/button/icon-button.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/button/icon-button.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/button/icon-button.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/button/icon-button.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/button/icon-button.js: -		return TYPEABLE_ATTRS.type.from(this.getAttribute("type"));
+material-x/button/icon-button.js: +		return Str.from(this.getAttribute("type"));
+material-x/button/icon-button.js: -		setAttribute(this, "type", TYPEABLE_ATTRS.type.to(value));
+material-x/button/icon-button.js: +		setAttribute(this, "type", Str.to(value));
+material-x/button/link-button.js: -import { $buttonLike, BUTTON_ATTRS, __mxflat_ButtonLike_observedAttributes_e9387e19, useButtonCore } from "./ButtonCore.js";
+material-x/button/link-button.js: +import { $buttonLike, __mxflat_ButtonLike_observedAttributes_e9387e19, useButtonCore } from "./ButtonCore.js";
+material-x/button/link-button.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/link-button.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/link-button.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/link-button.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/link-button.js: -import { $linkable, LINKABLE_ATTRS, __mxflat_Linkable_observedAttributes_1274d6eb, useDisableableLinkable, useLinkable } from "@ydinjs/core/traits/linkable.js";
+material-x/button/link-button.js: +import { $linkable, __mxflat_Linkable_observedAttributes_1274d6eb, useDisableableLinkable, useLinkable } from "@ydinjs/core/traits/linkable.js";
+material-x/button/link-button.js: -		return BUTTON_ATTRS.color.from(this.getAttribute("color"));
+material-x/button/link-button.js: +		return Str.from(this.getAttribute("color"));
+material-x/button/link-button.js: -		setAttribute(this, "color", BUTTON_ATTRS.color.to(value));
+material-x/button/link-button.js: +		setAttribute(this, "color", Str.to(value));
+material-x/button/link-button.js: -		return BUTTON_ATTRS.size.from(this.getAttribute("size"));
+material-x/button/link-button.js: +		return Str.from(this.getAttribute("size"));
+material-x/button/link-button.js: -		setAttribute(this, "size", BUTTON_ATTRS.size.to(value));
+material-x/button/link-button.js: +		setAttribute(this, "size", Str.to(value));
+material-x/button/link-button.js: -		return BUTTON_ATTRS.shape.from(this.getAttribute("shape"));
+material-x/button/link-button.js: +		return Str.from(this.getAttribute("shape"));
+material-x/button/link-button.js: -		setAttribute(this, "shape", BUTTON_ATTRS.shape.to(value));
+material-x/button/link-button.js: +		setAttribute(this, "shape", Str.to(value));
+material-x/button/link-button.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/button/link-button.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/button/link-button.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/button/link-button.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/button/link-button.js: -		return LINKABLE_ATTRS.href.from(this.getAttribute("href"));
+material-x/button/link-button.js: +		return Str.from(this.getAttribute("href"));
+material-x/button/link-button.js: -		setAttribute(this, "href", LINKABLE_ATTRS.href.to(value));
+material-x/button/link-button.js: +		setAttribute(this, "href", Str.to(value));
+material-x/button/link-button.js: -		return LINKABLE_ATTRS.target.from(this.getAttribute("target"));
+material-x/button/link-button.js: +		return Str.from(this.getAttribute("target"));
+material-x/button/link-button.js: -		setAttribute(this, "target", LINKABLE_ATTRS.target.to(value));
+material-x/button/link-button.js: +		setAttribute(this, "target", Str.to(value));
+material-x/button/switch-button.js: -import { $buttonLike, BUTTON_ATTRS, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "./ButtonCore.js";
+material-x/button/switch-button.js: +import { $buttonLike, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "./ButtonCore.js";
+material-x/button/switch-button.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/switch-button.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/switch-button.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/switch-button.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/switch-button.js: -import { $checkable, CHECKABLE_ATTRS, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/button/switch-button.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button/switch-button.js: -import { $validatable, VALIDATABLE_ATTRS, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/button/switch-button.js: +import { $checkable, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/button/switch-button.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button/switch-button.js: +import { $validatable, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/button/switch-button.js: -		return BUTTON_ATTRS.color.from(this.getAttribute("color"));
+material-x/button/switch-button.js: +		return Str.from(this.getAttribute("color"));
+material-x/button/switch-button.js: -		setAttribute(this, "color", BUTTON_ATTRS.color.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "color", Str.to(value));
+material-x/button/switch-button.js: -		return BUTTON_ATTRS.size.from(this.getAttribute("size"));
+material-x/button/switch-button.js: +		return Str.from(this.getAttribute("size"));
+material-x/button/switch-button.js: -		setAttribute(this, "size", BUTTON_ATTRS.size.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "size", Str.to(value));
+material-x/button/switch-button.js: -		return BUTTON_ATTRS.shape.from(this.getAttribute("shape"));
+material-x/button/switch-button.js: +		return Str.from(this.getAttribute("shape"));
+material-x/button/switch-button.js: -		setAttribute(this, "shape", BUTTON_ATTRS.shape.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "shape", Str.to(value));
+material-x/button/switch-button.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/button/switch-button.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/button/switch-button.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/button/switch-button.js: -		return CHECKABLE_ATTRS.checked.from(this.getAttribute("checked"));
+material-x/button/switch-button.js: +		return Bool.from(this.getAttribute("checked"));
+material-x/button/switch-button.js: -		setAttribute(this, "checked", CHECKABLE_ATTRS.checked.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "checked", Bool.to(value));
+material-x/button/switch-button.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/button/switch-button.js: +		return Str.from(this.getAttribute("value"));
+material-x/button/switch-button.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "value", Str.to(value));
+material-x/button/switch-button.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+material-x/button/switch-button.js: +		return Bool.from(this.getAttribute("error"));
+material-x/button/switch-button.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "error", Bool.to(value));
+material-x/button/switch-button.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+material-x/button/switch-button.js: +		return Bool.from(this.getAttribute("required"));
+material-x/button/switch-button.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+material-x/button/switch-button.js: +		setAttribute(this, "required", Bool.to(value));
+material-x/button/switch-icon-button.js: -import { $buttonLike, BUTTON_ATTRS, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "./ButtonCore.js";
+material-x/button/switch-icon-button.js: +import { $buttonLike, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "./ButtonCore.js";
+material-x/button/switch-icon-button.js: -import { Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/switch-icon-button.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/switch-icon-button.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button/switch-icon-button.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button/switch-icon-button.js: -import { $checkable, CHECKABLE_ATTRS, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/button/switch-icon-button.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button/switch-icon-button.js: -import { $validatable, VALIDATABLE_ATTRS, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/button/switch-icon-button.js: +import { $checkable, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/button/switch-icon-button.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button/switch-icon-button.js: +import { $validatable, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/button/switch-icon-button.js: -		return BUTTON_ATTRS.color.from(this.getAttribute("color"));
+material-x/button/switch-icon-button.js: +		return Str.from(this.getAttribute("color"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "color", BUTTON_ATTRS.color.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "color", Str.to(value));
+material-x/button/switch-icon-button.js: -		return BUTTON_ATTRS.size.from(this.getAttribute("size"));
+material-x/button/switch-icon-button.js: +		return Str.from(this.getAttribute("size"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "size", BUTTON_ATTRS.size.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "size", Str.to(value));
+material-x/button/switch-icon-button.js: -		return BUTTON_ATTRS.shape.from(this.getAttribute("shape"));
+material-x/button/switch-icon-button.js: +		return Str.from(this.getAttribute("shape"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "shape", BUTTON_ATTRS.shape.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "shape", Str.to(value));
+material-x/button/switch-icon-button.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/button/switch-icon-button.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/button/switch-icon-button.js: -		return CHECKABLE_ATTRS.checked.from(this.getAttribute("checked"));
+material-x/button/switch-icon-button.js: +		return Bool.from(this.getAttribute("checked"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "checked", CHECKABLE_ATTRS.checked.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "checked", Bool.to(value));
+material-x/button/switch-icon-button.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/button/switch-icon-button.js: +		return Str.from(this.getAttribute("value"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "value", Str.to(value));
+material-x/button/switch-icon-button.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+material-x/button/switch-icon-button.js: +		return Bool.from(this.getAttribute("error"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "error", Bool.to(value));
+material-x/button/switch-icon-button.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+material-x/button/switch-icon-button.js: +		return Bool.from(this.getAttribute("required"));
+material-x/button/switch-icon-button.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+material-x/button/switch-icon-button.js: +		setAttribute(this, "required", Bool.to(value));
+material-x/button-group/button-group.js: -import { $buttonLike, BUTTON_ATTRS, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "../button/ButtonCore.js";
+material-x/button-group/button-group.js: +import { $buttonLike, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "../button/ButtonCore.js";
+material-x/button-group/button-group.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button-group/button-group.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button-group/button-group.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button-group/button-group.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button-group/button-group.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button-group/button-group.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button-group/button-group.js: -		return BUTTON_ATTRS.color.from(this.getAttribute("color"));
+material-x/button-group/button-group.js: +		return Str.from(this.getAttribute("color"));
+material-x/button-group/button-group.js: -		setAttribute(this, "color", BUTTON_ATTRS.color.to(value));
+material-x/button-group/button-group.js: +		setAttribute(this, "color", Str.to(value));
+material-x/button-group/button-group.js: -		return BUTTON_ATTRS.size.from(this.getAttribute("size"));
+material-x/button-group/button-group.js: +		return Str.from(this.getAttribute("size"));
+material-x/button-group/button-group.js: -		setAttribute(this, "size", BUTTON_ATTRS.size.to(value));
+material-x/button-group/button-group.js: +		setAttribute(this, "size", Str.to(value));
+material-x/button-group/button-group.js: -		return BUTTON_ATTRS.shape.from(this.getAttribute("shape"));
+material-x/button-group/button-group.js: +		return Str.from(this.getAttribute("shape"));
+material-x/button-group/button-group.js: -		setAttribute(this, "shape", BUTTON_ATTRS.shape.to(value));
+material-x/button-group/button-group.js: +		setAttribute(this, "shape", Str.to(value));
+material-x/button-group/button-group.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/button-group/button-group.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/button-group/button-group.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/button-group/button-group.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/button-group/button-group.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/button-group/button-group.js: +		return Str.from(this.getAttribute("value"));
+material-x/button-group/button-group.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/button-group/button-group.js: +		setAttribute(this, "value", Str.to(value));
+material-x/button-group/connected-button-group.js: -import { $buttonLike, BUTTON_ATTRS, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "../button/ButtonCore.js";
+material-x/button-group/connected-button-group.js: +import { $buttonLike, __mxflat_ButtonLike_observedAttributes_e9387e19 } from "../button/ButtonCore.js";
+material-x/button-group/connected-button-group.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button-group/connected-button-group.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button-group/connected-button-group.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/button-group/connected-button-group.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/button-group/connected-button-group.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button-group/connected-button-group.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/button-group/connected-button-group.js: -		return BUTTON_ATTRS.color.from(this.getAttribute("color"));
+material-x/button-group/connected-button-group.js: +		return Str.from(this.getAttribute("color"));
+material-x/button-group/connected-button-group.js: -		setAttribute(this, "color", BUTTON_ATTRS.color.to(value));
+material-x/button-group/connected-button-group.js: +		setAttribute(this, "color", Str.to(value));
+material-x/button-group/connected-button-group.js: -		return BUTTON_ATTRS.size.from(this.getAttribute("size"));
+material-x/button-group/connected-button-group.js: +		return Str.from(this.getAttribute("size"));
+material-x/button-group/connected-button-group.js: -		setAttribute(this, "size", BUTTON_ATTRS.size.to(value));
+material-x/button-group/connected-button-group.js: +		setAttribute(this, "size", Str.to(value));
+material-x/button-group/connected-button-group.js: -		return BUTTON_ATTRS.shape.from(this.getAttribute("shape"));
+material-x/button-group/connected-button-group.js: +		return Str.from(this.getAttribute("shape"));
+material-x/button-group/connected-button-group.js: -		setAttribute(this, "shape", BUTTON_ATTRS.shape.to(value));
+material-x/button-group/connected-button-group.js: +		setAttribute(this, "shape", Str.to(value));
+material-x/button-group/connected-button-group.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/button-group/connected-button-group.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/button-group/connected-button-group.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/button-group/connected-button-group.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/button-group/connected-button-group.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/button-group/connected-button-group.js: +		return Str.from(this.getAttribute("value"));
+material-x/button-group/connected-button-group.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/button-group/connected-button-group.js: +		setAttribute(this, "value", Str.to(value));
+material-x/checkbox/checkbox.js: -import { Bool, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/checkbox/checkbox.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/checkbox/checkbox.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/checkbox/checkbox.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/checkbox/checkbox.js: -import { $nameable, NAMEABLE_ATTRS, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/checkbox/checkbox.js: -import { $checkable, CHECKABLE_ATTRS, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/checkbox/checkbox.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/checkbox/checkbox.js: -import { $validatable, VALIDATABLE_ATTRS, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/checkbox/checkbox.js: +import { $nameable, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/checkbox/checkbox.js: +import { $checkable, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/checkbox/checkbox.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/checkbox/checkbox.js: +import { $validatable, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/checkbox/checkbox.js: -		return CHECKABLE_ATTRS.checked.from(this.getAttribute("checked"));
+material-x/checkbox/checkbox.js: +		return Bool.from(this.getAttribute("checked"));
+material-x/checkbox/checkbox.js: -		setAttribute(this, "checked", CHECKABLE_ATTRS.checked.to(value));
+material-x/checkbox/checkbox.js: +		setAttribute(this, "checked", Bool.to(value));
+material-x/checkbox/checkbox.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/checkbox/checkbox.js: +		return Str.from(this.getAttribute("value"));
+material-x/checkbox/checkbox.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/checkbox/checkbox.js: +		setAttribute(this, "value", Str.to(value));
+material-x/checkbox/checkbox.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/checkbox/checkbox.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/checkbox/checkbox.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/checkbox/checkbox.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/checkbox/checkbox.js: -		return NAMEABLE_ATTRS.name.from(this.getAttribute("name"));
+material-x/checkbox/checkbox.js: +		return Str.from(this.getAttribute("name"));
+material-x/checkbox/checkbox.js: -		setAttribute(this, "name", NAMEABLE_ATTRS.name.to(value));
+material-x/checkbox/checkbox.js: +		setAttribute(this, "name", Str.to(value));
+material-x/checkbox/checkbox.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+material-x/checkbox/checkbox.js: +		return Bool.from(this.getAttribute("error"));
+material-x/checkbox/checkbox.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+material-x/checkbox/checkbox.js: +		setAttribute(this, "error", Bool.to(value));
+material-x/checkbox/checkbox.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+material-x/checkbox/checkbox.js: +		return Bool.from(this.getAttribute("required"));
+material-x/checkbox/checkbox.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+material-x/checkbox/checkbox.js: +		setAttribute(this, "required", Bool.to(value));
+material-x/core/elements/CheckableCore.js: +import { useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/core/elements/CheckableCore.js: -import { useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/fab/fab.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58, useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/fab/fab.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58, useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/fab/fab.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/fab/fab.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/fab/fab.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/fab/fab.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/list/ListInteractiveItemCore.js: +import { useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/list/ListInteractiveItemCore.js: -import { useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/list/list-button-item.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/list/list-button-item.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/list/list-button-item.js: +import { Bool, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/list/list-button-item.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/list/list-button-item.js: -import { $selectable, SELECTABLE_ATTRS, __mxflat_Selectable_observedAttributes_a569caaf } from "@ydinjs/core/traits/selectable.js";
+material-x/list/list-button-item.js: +import { $selectable, __mxflat_Selectable_observedAttributes_a569caaf } from "@ydinjs/core/traits/selectable.js";
+material-x/list/list-button-item.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/list/list-button-item.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/list/list-button-item.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/list/list-button-item.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/list/list-button-item.js: -		return SELECTABLE_ATTRS.selected.from(this.getAttribute("selected"));
+material-x/list/list-button-item.js: +		return Bool.from(this.getAttribute("selected"));
+material-x/list/list-button-item.js: -		setAttribute(this, "selected", SELECTABLE_ATTRS.selected.to(value));
+material-x/list/list-button-item.js: +		setAttribute(this, "selected", Bool.to(value));
+material-x/list/list-link-item.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/list/list-link-item.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/list/list-link-item.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/list/list-link-item.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/list/list-link-item.js: -import { $linkable, LINKABLE_ATTRS, __mxflat_Linkable_observedAttributes_1274d6eb, useDisableableLinkable, useLinkable } from "@ydinjs/core/traits/linkable.js";
+material-x/list/list-link-item.js: -import { $selectable, SELECTABLE_ATTRS, __mxflat_Selectable_observedAttributes_a569caaf } from "@ydinjs/core/traits/selectable.js";
+material-x/list/list-link-item.js: +import { $linkable, __mxflat_Linkable_observedAttributes_1274d6eb, useDisableableLinkable, useLinkable } from "@ydinjs/core/traits/linkable.js";
+material-x/list/list-link-item.js: +import { $selectable, __mxflat_Selectable_observedAttributes_a569caaf } from "@ydinjs/core/traits/selectable.js";
+material-x/list/list-link-item.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/list/list-link-item.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/list/list-link-item.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/list/list-link-item.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/list/list-link-item.js: -		return SELECTABLE_ATTRS.selected.from(this.getAttribute("selected"));
+material-x/list/list-link-item.js: +		return Bool.from(this.getAttribute("selected"));
+material-x/list/list-link-item.js: -		setAttribute(this, "selected", SELECTABLE_ATTRS.selected.to(value));
+material-x/list/list-link-item.js: +		setAttribute(this, "selected", Bool.to(value));
+material-x/list/list-link-item.js: -		return LINKABLE_ATTRS.href.from(this.getAttribute("href"));
+material-x/list/list-link-item.js: +		return Str.from(this.getAttribute("href"));
+material-x/list/list-link-item.js: -		setAttribute(this, "href", LINKABLE_ATTRS.href.to(value));
+material-x/list/list-link-item.js: +		setAttribute(this, "href", Str.to(value));
+material-x/list/list-link-item.js: -		return LINKABLE_ATTRS.target.from(this.getAttribute("target"));
+material-x/list/list-link-item.js: +		return Str.from(this.getAttribute("target"));
+material-x/list/list-link-item.js: -		setAttribute(this, "target", LINKABLE_ATTRS.target.to(value));
+material-x/list/list-link-item.js: +		setAttribute(this, "target", Str.to(value));
+material-x/radio/radio.js: -import { setAttribute } from "@ydinjs/core/attribute.js";
+material-x/radio/radio.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/radio/radio.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/radio/radio.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/radio/radio.js: -import { $nameable, NAMEABLE_ATTRS, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/radio/radio.js: -import { $checkable, CHECKABLE_ATTRS, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/radio/radio.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/radio/radio.js: -import { $validatable, VALIDATABLE_ATTRS, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/radio/radio.js: +import { $nameable, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/radio/radio.js: +import { $checkable, __mxflat_Checkable_observedAttributes_cad06aa5 } from "@ydinjs/core/traits/checkable.js";
+material-x/radio/radio.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/radio/radio.js: +import { $validatable, __mxflat_Validatable_observedAttributes_52822859, anchors } from "@ydinjs/core/traits/validatable.js";
+material-x/radio/radio.js: -		return CHECKABLE_ATTRS.checked.from(this.getAttribute("checked"));
+material-x/radio/radio.js: +		return Bool.from(this.getAttribute("checked"));
+material-x/radio/radio.js: -		setAttribute(this, "checked", CHECKABLE_ATTRS.checked.to(value));
+material-x/radio/radio.js: +		setAttribute(this, "checked", Bool.to(value));
+material-x/radio/radio.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/radio/radio.js: +		return Str.from(this.getAttribute("value"));
+material-x/radio/radio.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/radio/radio.js: +		setAttribute(this, "value", Str.to(value));
+material-x/radio/radio.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/radio/radio.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/radio/radio.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/radio/radio.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/radio/radio.js: -		return NAMEABLE_ATTRS.name.from(this.getAttribute("name"));
+material-x/radio/radio.js: +		return Str.from(this.getAttribute("name"));
+material-x/radio/radio.js: -		setAttribute(this, "name", NAMEABLE_ATTRS.name.to(value));
+material-x/radio/radio.js: +		setAttribute(this, "name", Str.to(value));
+material-x/radio/radio.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+material-x/radio/radio.js: +		return Bool.from(this.getAttribute("error"));
+material-x/radio/radio.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+material-x/radio/radio.js: +		setAttribute(this, "error", Bool.to(value));
+material-x/radio/radio.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+material-x/radio/radio.js: +		return Bool.from(this.getAttribute("required"));
+material-x/radio/radio.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+material-x/radio/radio.js: +		setAttribute(this, "required", Bool.to(value));
+material-x/select/option.js: -import { Bool, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/select/option.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/select/option.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/select/option.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/select/option.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/select/option.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/select/option.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/select/option.js: +		return Str.from(this.getAttribute("value"));
+material-x/select/option.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/select/option.js: +		setAttribute(this, "value", Str.to(value));
+material-x/select/option.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/select/option.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/select/option.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/select/option.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/select/select.js: -import { Bool, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/select/select.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/select/select.js: +import { Bool, Str, setAttribute } from "@ydinjs/core/attribute.js";
+material-x/select/select.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/select/select.js: -import { $nameable, NAMEABLE_ATTRS, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/select/select.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/select/select.js: -import { $validatable, VALIDATABLE_ATTRS, __mxflat_Validatable_observedAttributes_52822859, anchors, useValidatable } from "@ydinjs/core/traits/validatable.js";
+material-x/select/select.js: +import { $nameable, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/select/select.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/select/select.js: +import { $validatable, __mxflat_Validatable_observedAttributes_52822859, anchors, useValidatable } from "@ydinjs/core/traits/validatable.js";
+material-x/select/select.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/select/select.js: +		return Str.from(this.getAttribute("value"));
+material-x/select/select.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/select/select.js: +		setAttribute(this, "value", Str.to(value));
+material-x/select/select.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/select/select.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/select/select.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/select/select.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/select/select.js: -		return NAMEABLE_ATTRS.name.from(this.getAttribute("name"));
+material-x/select/select.js: +		return Str.from(this.getAttribute("name"));
+material-x/select/select.js: -		setAttribute(this, "name", NAMEABLE_ATTRS.name.to(value));
+material-x/select/select.js: +		setAttribute(this, "name", Str.to(value));
+material-x/select/select.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+material-x/select/select.js: +		return Bool.from(this.getAttribute("error"));
+material-x/select/select.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+material-x/select/select.js: +		setAttribute(this, "error", Bool.to(value));
+material-x/select/select.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+material-x/select/select.js: +		return Bool.from(this.getAttribute("required"));
+material-x/select/select.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+material-x/select/select.js: +		setAttribute(this, "required", Bool.to(value));
+material-x/slider/slider.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/slider/slider.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58 } from "@ydinjs/core/traits/disableable.js";
+material-x/slider/slider.js: -import { $nameable, NAMEABLE_ATTRS, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/slider/slider.js: -import { $validatable, VALIDATABLE_ATTRS, __mxflat_Validatable_observedAttributes_52822859, anchors, useValidatable } from "@ydinjs/core/traits/validatable.js";
+material-x/slider/slider.js: +import { $nameable, __mxflat_Nameable_observedAttributes_67a1e6b9 } from "@ydinjs/core/traits/nameable.js";
+material-x/slider/slider.js: +import { $validatable, __mxflat_Validatable_observedAttributes_52822859, anchors, useValidatable } from "@ydinjs/core/traits/validatable.js";
+material-x/slider/slider.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/slider/slider.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/slider/slider.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/slider/slider.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/slider/slider.js: -		return NAMEABLE_ATTRS.name.from(this.getAttribute("name"));
+material-x/slider/slider.js: +		return Str.from(this.getAttribute("name"));
+material-x/slider/slider.js: -		setAttribute(this, "name", NAMEABLE_ATTRS.name.to(value));
+material-x/slider/slider.js: +		setAttribute(this, "name", Str.to(value));
+material-x/slider/slider.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+material-x/slider/slider.js: +		return Bool.from(this.getAttribute("error"));
+material-x/slider/slider.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+material-x/slider/slider.js: +		setAttribute(this, "error", Bool.to(value));
+material-x/slider/slider.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+material-x/slider/slider.js: +		return Bool.from(this.getAttribute("required"));
+material-x/slider/slider.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+material-x/slider/slider.js: +		setAttribute(this, "required", Bool.to(value));
+material-x/text-field/TextFieldCore.js: +import { $disableable, __mxflat_Disableable_observedAttributes_e2af3a58, useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/text-field/TextFieldCore.js: -import { $disableable, DISABLEABLE_ATTRS, __mxflat_Disableable_observedAttributes_e2af3a58, useDisableable } from "@ydinjs/core/traits/disableable.js";
+material-x/text-field/TextFieldCore.js: -import { $nameable, NAMEABLE_ATTRS, __mxflat_Nameable_observedAttributes_67a1e6b9, useNameable } from "@ydinjs/core/traits/nameable.js";
+material-x/text-field/TextFieldCore.js: -import { $valuable, VALUABLE_ATTRS, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/text-field/TextFieldCore.js: -import { $validatable, VALIDATABLE_ATTRS, __mxflat_Validatable_observedAttributes_52822859, anchors, useValidatable } from "@ydinjs/core/traits/validatable.js";
+material-x/text-field/TextFieldCore.js: +import { $nameable, __mxflat_Nameable_observedAttributes_67a1e6b9, useNameable } from "@ydinjs/core/traits/nameable.js";
+material-x/text-field/TextFieldCore.js: +import { $valuable, __mxflat_Valuable_observedAttributes_624f2c17 } from "@ydinjs/core/traits/valuable.js";
+material-x/text-field/TextFieldCore.js: +import { $validatable, __mxflat_Validatable_observedAttributes_52822859, anchors, useValidatable } from "@ydinjs/core/traits/validatable.js";
+material-x/text-field/TextFieldCore.js: -		return DISABLEABLE_ATTRS.disabled.from(this.getAttribute("disabled"));
+material-x/text-field/TextFieldCore.js: +		return Bool.from(this.getAttribute("disabled"));
+material-x/text-field/TextFieldCore.js: -		setAttribute(this, "disabled", DISABLEABLE_ATTRS.disabled.to(value));
+material-x/text-field/TextFieldCore.js: +		setAttribute(this, "disabled", Bool.to(value));
+material-x/text-field/TextFieldCore.js: -		return VALUABLE_ATTRS.value.from(this.getAttribute("value"));
+material-x/text-field/TextFieldCore.js: +		return Str.from(this.getAttribute("value"));
+material-x/text-field/TextFieldCore.js: -		setAttribute(this, "value", VALUABLE_ATTRS.value.to(value));
+material-x/text-field/TextFieldCore.js: +		setAttribute(this, "value", Str.to(value));
+material-x/text-field/TextFieldCore.js: -		return NAMEABLE_ATTRS.name.from(this.getAttribute("name"));
+material-x/text-field/TextFieldCore.js: +		return Str.from(this.getAttribute("name"));
+material-x/text-field/TextFieldCore.js: -		setAttribute(this, "name", NAMEABLE_ATTRS.name.to(value));
+material-x/text-field/TextFieldCore.js: +		setAttribute(this, "name", Str.to(value));
+material-x/text-field/TextFieldCore.js: -		return VALIDATABLE_ATTRS.error.from(this.getAttribute("error"));
+material-x/text-field/TextFieldCore.js: +		return Bool.from(this.getAttribute("error"));
+material-x/text-field/TextFieldCore.js: -		setAttribute(this, "error", VALIDATABLE_ATTRS.error.to(value));
+material-x/text-field/TextFieldCore.js: +		setAttribute(this, "error", Bool.to(value));
+material-x/text-field/TextFieldCore.js: -		return VALIDATABLE_ATTRS.required.from(this.getAttribute("required"));
+material-x/text-field/TextFieldCore.js: +		return Bool.from(this.getAttribute("required"));
+material-x/text-field/TextFieldCore.js: -		setAttribute(this, "required", VALIDATABLE_ATTRS.required.to(value));
+material-x/text-field/TextFieldCore.js: +		setAttribute(this, "required", Bool.to(value));

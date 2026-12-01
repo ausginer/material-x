@@ -1,0 +1,23 @@
+# kind "js" exports: manifest generated without the plugin (= main 79d8e5da3's config; src identical) -> with it, at 88e5b4c40
+without: 44, with: 27, modules: 25
+# removed (module name):
+src/card/card.ts CardVariant
+src/divider/divider.ts DividerInset
+src/divider/divider.ts DividerOrientation
+src/fab/fab.ts FABColor
+src/fab/fab.ts FABExtended
+src/fab/fab.ts FABSize
+src/list/sortable-list.ts ReorderEventInit
+src/select/select.ts OptionCSSProperties
+src/select/select.ts OptionEvents
+src/select/select.ts OptionProperties
+src/slider/slider.ts SliderSize
+src/text-field/multiline-text-field.ts TextFieldCSSProperties
+src/text-field/multiline-text-field.ts TextFieldEvents
+src/text-field/multiline-text-field.ts TextFieldProperties
+src/text-field/text-field.ts TextFieldCSSProperties
+src/text-field/text-field.ts TextFieldEvents
+src/text-field/text-field.ts TextFieldProperties
+# added: none
+# manifest with every module's exports deleted: identical (cmp)
+# non-js exports: identical; remaining js exports, in order: identical (md5 of the filtered lists)

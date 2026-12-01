@@ -4,13 +4,13 @@ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
   AnyElement,
-  attributes,
+  attribute,
+  converters,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
-  type Disableable,
-  DISABLEABLE_ATTRS,
+  Disableable,
   useDisableable,
   type DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
@@ -38,21 +38,15 @@ export type ButtonColor = 'outlined' | 'elevated' | 'text' | 'tonal';
 export type ButtonSize = 'xsmall' | 'medium' | 'large' | 'xlarge';
 export type ButtonShape = 'square';
 
-export const BUTTON_ATTRS = {
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  color: Str as ConverterOf<ButtonColor>,
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  size: Str as ConverterOf<ButtonSize>,
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  shape: Str as ConverterOf<ButtonShape>,
-} as const;
-export type BUTTON_ATTRS = typeof BUTTON_ATTRS;
-
 @trait
-@attributes(BUTTON_ATTRS)
 export class ButtonLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<ButtonColor>)
   accessor color!: ButtonColor | null;
-  accessor size!: ButtonSize | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<ButtonSize>) accessor size!: ButtonSize | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<ButtonShape>)
   accessor shape!: ButtonShape | null;
 }
 
@@ -76,8 +70,6 @@ export type ButtonSharedCSSProperties = Readonly<{
   '--md-button-press-duration'?: string;
   '--md-button-press-easing'?: string;
 }>;
-
-const BUTTON_CORE_ATTRS = { ...BUTTON_ATTRS, ...DISABLEABLE_ATTRS };
 
 export function useButtonCore(
   host: ButtonCore & FocusForwarding,
@@ -129,7 +121,7 @@ export function useButtonCore(
     host,
     BUTTON_GROUP_CTX,
     BUTTON_GROUP_ELEMENTS,
-    BUTTON_CORE_ATTRS,
+    { ...converters(ButtonLike), ...converters(Disableable) },
     (attr, oldValue, newValue) => {
       if (attr === 'disabled') {
         target.disabled = host.disabled || (newValue as boolean);

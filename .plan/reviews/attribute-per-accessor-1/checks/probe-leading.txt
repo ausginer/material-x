@@ -1,0 +1,14 @@
+# probes/zz-review-split-leading.browser.test.ts.txt at f6e440c80, copied into tests/button/ and removed after; each engine alone; at the head and with M3.
+# Fields: the leading native button's disabled, the host's disabled, the host's focused part, whether the leading native button is focused, the events at the host after Enter and Space, and after a pointer click as well.
+== head, chromium
+{ "afterClick": [], "afterKeys": [], "deep": false, "disabled": true, "focused": null, "hostDisabled": true,}
+== head, firefox
+{ "afterClick": [], "afterKeys": [], "deep": false, "disabled": true, "focused": null, "hostDisabled": true,}
+== head, webkit
+{ "afterClick": [], "afterKeys": [], "deep": false, "disabled": true, "focused": null, "hostDisabled": true,}
+== M3, chromium
+{ "afterClick": [ "click", "click", ], "afterKeys": [ "click", "click", ], "deep": true, "disabled": false, "focused": "leading", "hostDisabled": true,}
+== M3, firefox
+{ "afterClick": [], "afterKeys": [], "deep": true, "disabled": false, "focused": "leading", "hostDisabled": true,}
+== M3, webkit
+{ "afterClick": [], "afterKeys": [], "deep": true, "disabled": false, "focused": "leading", "hostDisabled": true,}
