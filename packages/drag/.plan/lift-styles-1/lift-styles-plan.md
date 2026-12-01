@@ -91,9 +91,13 @@ Today the lift writes `transition: none`, so that no transition animates its own
 
 | # | Row, in `@ydinjs/drag`'s tests | Witness |
 | --- | --- | --- |
-| T3 | A visual with `transition: --a 1s cubic-bezier(0.2, 0, 0, 1), translate 1s linear` on a registered `--a`. During the lift, a change of `--a` starts a transition whose easing is `cubic-bezier(0.2, 0, 0, 1)`, and the visual has no running `translate` transition | Fails with `LIST_SEPARATOR` splitting on every comma |
+| T3 | A visual at rest at `translate: 1px 0`, so that the lift's `translate: none` is a change, with `transition: --a 1s cubic-bezier(0.2, 0, 0, 1), translate 1s linear` on a registered `--a`. During the lift, a change of `--a` starts a transition whose easing is `cubic-bezier(0.2, 0, 0, 1)`, and the visual has no running `translate` transition | Fails with `LIST_SEPARATOR` splitting on every comma |
 | T4 | A visual with `transition-property: --a, --b, opacity` on registered `--a` and `--b`, `transition-duration: 1s` and `transition-delay: 0s, 0.25s`. During the lift, a change of `--b` starts a transition of 1s with a delay of 0.25s, and a change of `--a` one of 1s with none | Fails with `list[i]` in place of `list[i % list.length]` |
 
 **`packages/material-x/src/list/sortable-list.ts`, the _Lift_ bullet:** _"…takes Material's reorder colors. A page's `color` and `background-color` on an `mx-list-item` replace them."_ becomes _"…takes Material's reorder colors. A page's `color` and `background-color` on an `mx-list-item` replace them, and a page's popover rule that sets either keeps that one at the color the item had before the lift."_ The bullet's sentences on `--md-list-item-container-color` and on other popover rules stay. Under Q3 (b), _"sets either keeps that one"_ becomes _"sets `background-color` keeps it"_.
 
 **Checks:** T3 and T4 with their witnesses in Chromium. Drag's `just size` doesn't change, because no source changes.
+
+**Amended 2026-12-01 by the architect.** T3 names its resting `translate: 1px 0`, which the implementer's [report](lift-styles-report.md) adds as a case the row didn't name. The lift writes `translate: none`, so without a resting value the row has no `translate` transition to observe, and its witness passes. The row's text before: _"A visual with `transition: --a 1s …`"_.
+
+**Q3 answered 2026-12-01 by the owner: (a),** with a condition, in `DRD-73`'s note of that date. It adds nothing to this work list: the architect writes the cost and the contract's _Lift_. The Q3 (b) wording of the _Lift_ bullet above doesn't apply.
