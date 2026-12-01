@@ -1,20 +1,15 @@
-import { Bool, type ConverterOf } from '../attribute.ts';
+import { Bool } from '../attribute.ts';
 import { transfer, useAttributes } from '../controllers/useAttributes.ts';
 import type { ControlledElement } from '../element.ts';
-import { AnyElement, attributes, type Props } from './attribute-traits.ts';
+import { AnyElement, attribute, type Props } from './attribute-traits.ts';
 import { trait } from './composition.ts';
-
-export const DISABLEABLE_ATTRS: Readonly<{ disabled: ConverterOf<boolean> }> = {
-  disabled: Bool,
-};
 
 /**
  * Element trait that exposes a presence-based `disabled` boolean field.
  */
 @trait
-@attributes(DISABLEABLE_ATTRS)
 export class Disableable extends AnyElement {
-  accessor disabled!: boolean;
+  @attribute(Bool) accessor disabled!: boolean;
 }
 
 /**

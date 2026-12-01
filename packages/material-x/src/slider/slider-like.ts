@@ -1,7 +1,7 @@
 import { Bool, Num, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import {
   AnyElement,
-  attributes,
+  attribute,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
@@ -9,24 +9,15 @@ import { trait } from '@ydinjs/core/traits/composition.js';
 export type SliderSize = 'small' | 'medium' | 'large' | 'xlarge';
 
 @trait
-@attributes({
-  value: Num,
-  min: Num,
-  max: Num,
-  step: Num,
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  size: Str as ConverterOf<SliderSize>,
-  indicator: Bool,
-  valuetext: Str,
-})
 export class SliderLike extends AnyElement {
-  accessor value!: number | null;
-  accessor min!: number | null;
-  accessor max!: number | null;
-  accessor step!: number | null;
-  accessor size!: SliderSize | null;
-  accessor indicator!: boolean;
-  accessor valuetext!: string | null;
+  @attribute(Num) accessor value!: number | null;
+  @attribute(Num) accessor min!: number | null;
+  @attribute(Num) accessor max!: number | null;
+  @attribute(Num) accessor step!: number | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<SliderSize>) accessor size!: SliderSize | null;
+  @attribute(Bool) accessor indicator!: boolean;
+  @attribute(Str) accessor valuetext!: string | null;
 }
 
 export type SliderLikeProps = Props<typeof SliderLike>;

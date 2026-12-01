@@ -1,20 +1,15 @@
-import { Bool, type ConverterOf } from '../attribute.ts';
+import { Bool } from '../attribute.ts';
 import { useAttributes, via } from '../controllers/useAttributes.ts';
 import type { ControlledElement } from '../element.ts';
-import { AnyElement, attributes, type Props } from './attribute-traits.ts';
+import { AnyElement, attribute, type Props } from './attribute-traits.ts';
 import { trait } from './composition.ts';
-
-export const CHECKABLE_ATTRS: Readonly<{ checked: ConverterOf<boolean> }> = {
-  checked: Bool,
-};
 
 /**
  * Element trait that exposes a presence-based `checked` boolean field.
  */
 @trait
-@attributes(CHECKABLE_ATTRS)
 export class Checkable extends AnyElement {
-  accessor checked!: boolean;
+  @attribute(Bool) accessor checked!: boolean;
 }
 
 /**

@@ -657,7 +657,7 @@ export async function normalizeTraitClass(
       case 'AccessorProperty':
         return fail(
           CODE.TRAIT_MEMBER,
-          `${name}: an accessor field; @attributes(TABLE) declares it`,
+          `${name}: an accessor field; @attribute(Converter) declares it`,
           element.start,
         );
       case 'TSAbstractAccessorProperty':
