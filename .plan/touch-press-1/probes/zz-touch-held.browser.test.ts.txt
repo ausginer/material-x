@@ -1,0 +1,109 @@
+// #350, a probe and not a row: what a resting finger gives a press-layer
+// control and a bare native control in Chromium, by the suite's `touch`
+// command (CDP `Input.dispatchTouchEvent`, no touch emulation), sampled while
+// the finger rests. Copy into packages/material-x/tests/checkbox/ and run
+// `MX_TEST_ENGINES=chromium aube exec just test tests/checkbox/zz-touch-held.browser.test.ts`;
+// it writes zz-touch-chromium.json beside the package (../checks/components-chromium.json).
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/checkbox/checkbox.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/radio/radio.ts';
+import { nextFrame } from '../browser.ts';
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** The ripple's animations and its `::after`'s opacity, as #338's wave probe reads it. */
+function wave(element: HTMLElement): string {
+  const ripple = element.shadowRoot?.querySelector<HTMLElement>('.ripple');
+  if (!ripple) return 'no ripple';
+  const running = ripple
+    .getAnimations({ subtree: true })
+    .filter((a) => a.playState === 'running').length;
+  return `${running} running @${Number(getComputedStyle(ripple, '::after').opacity).toFixed(3)}`;
+}
+
+function sample(element: HTMLElement, t0: number) {
+  const target =
+    element.shadowRoot?.querySelector<HTMLElement>('button.host') ?? element;
+  return {
+    at: Math.round(performance.now() - t0),
+    matches:
+      [':hover', ':focus-within', ':active']
+        .filter((s) => target.matches(s))
+        .join(' ') || '-',
+    wave: wave(element),
+    outline:
+      element.localName === 'mx-checkbox'
+        ? getComputedStyle(element, '::after').borderTopColor
+        : '',
+  };
+}
+
+it('reads a resting finger', async () => {
+  if (server.browser !== 'chromium') return;
+  const out: Record<string, unknown> = {};
+  const fixtures: Array<[string, string]> = [
+    ['mx-checkbox', '<mx-checkbox></mx-checkbox>'],
+    ['mx-radio', '<mx-radio name=r value=a></mx-radio>'],
+    ['mx-button', '<mx-button>Go</mx-button>'],
+    [
+      'mx-list-button-item',
+      '<mx-list><mx-list-button-item>Item</mx-list-button-item></mx-list>',
+    ],
+    ['button', '<button style="inline-size:80px;block-size:40px">Go</button>'],
+    [
+      'input checkbox',
+      '<input type=checkbox style="inline-size:40px;block-size:40px">',
+    ],
+  ];
+  for (const [name, html] of fixtures) {
+    const box = document.createElement('div');
+    box.style.padding = '40px';
+    box.innerHTML = html;
+    document.body.append(box);
+    const element = (box.querySelector('mx-list-button-item') ??
+      box.firstElementChild) as HTMLElement;
+    await nextFrame();
+    await nextFrame();
+    const log: string[] = [];
+    let t0 = performance.now();
+    for (const type of [
+      'touchstart',
+      'pointerdown',
+      'pointercancel',
+      'pointerup',
+      'click',
+    ]) {
+      element.addEventListener(type, () =>
+        log.push(`${type} ${Math.round(performance.now() - t0)}`),
+      );
+    }
+    // mx-button's host is `display: contents`; its inner button is what a
+    // finger touches and what matches the pseudo-classes.
+    const target =
+      element.shadowRoot?.querySelector<HTMLElement>('button.host') ?? element;
+    const { left, top, width, height } = target.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    t0 = performance.now();
+    await commands.touch('touchStart', [x, y]);
+    const samples = [sample(element, t0)];
+    for (const wait of [100, 150, 300]) {
+      await sleep(wait);
+      samples.push(sample(element, t0));
+    }
+    await commands.touch('touchEnd');
+    await sleep(50);
+    samples.push(sample(element, t0));
+    out[name] = { samples, log };
+    box.remove();
+    await sleep(400);
+  }
+  await commands.writeFile(
+    `zz-touch-${server.browser}.json`,
+    JSON.stringify(out, null, 1),
+  );
+}, 60000);

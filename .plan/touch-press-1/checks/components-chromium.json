@@ -1,0 +1,212 @@
+{
+  "mx-checkbox": {
+    "samples": [
+      {
+        "at": 120,
+        "matches": "-",
+        "wave": "0 running @0.100",
+        "outline": "rgb(66, 73, 55)"
+      },
+      {
+        "at": 221,
+        "matches": "-",
+        "wave": "2 running @0.100",
+        "outline": "rgb(66, 73, 55)"
+      },
+      {
+        "at": 371,
+        "matches": "-",
+        "wave": "1 running @0.100",
+        "outline": "rgb(66, 73, 55)"
+      },
+      {
+        "at": 672,
+        "matches": "-",
+        "wave": "1 running @0.100",
+        "outline": "rgb(66, 73, 55)"
+      },
+      {
+        "at": 750,
+        "matches": ":hover :focus-within :active",
+        "wave": "0 running @0.100",
+        "outline": "rgb(42, 47, 34)"
+      }
+    ],
+    "log": ["pointerdown 19", "touchstart 19", "pointerup 684", "click 693"]
+  },
+  "mx-radio": {
+    "samples": [
+      {
+        "at": 118,
+        "matches": "-",
+        "wave": "0 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 218,
+        "matches": "-",
+        "wave": "2 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 368,
+        "matches": "-",
+        "wave": "1 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 669,
+        "matches": "-",
+        "wave": "0 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 750,
+        "matches": ":hover :focus-within :active",
+        "wave": "0 running @0.100",
+        "outline": ""
+      }
+    ],
+    "log": ["pointerdown 17", "touchstart 17", "pointerup 684", "click 686"]
+  },
+  "mx-button": {
+    "samples": [
+      {
+        "at": 119,
+        "matches": "-",
+        "wave": "0 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 219,
+        "matches": "-",
+        "wave": "2 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 369,
+        "matches": "-",
+        "wave": "1 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 670,
+        "matches": "-",
+        "wave": "0 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 751,
+        "matches": ":hover :focus-within :active",
+        "wave": "0 running @0.080",
+        "outline": ""
+      }
+    ],
+    "log": ["pointerdown 18", "touchstart 18", "pointerup 684", "click 688"]
+  },
+  "mx-list-button-item": {
+    "samples": [
+      {
+        "at": 118,
+        "matches": "-",
+        "wave": "0 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 218,
+        "matches": "-",
+        "wave": "2 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 368,
+        "matches": "-",
+        "wave": "1 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 669,
+        "matches": "-",
+        "wave": "0 running @0.100",
+        "outline": ""
+      },
+      {
+        "at": 751,
+        "matches": ":hover :focus-within :active",
+        "wave": "0 running @0.100",
+        "outline": ""
+      }
+    ],
+    "log": ["pointerdown 17", "touchstart 17", "pointerup 684", "click 691"]
+  },
+  "button": {
+    "samples": [
+      {
+        "at": 117,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 218,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 368,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 668,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 734,
+        "matches": ":hover :focus-within :active",
+        "wave": "no ripple",
+        "outline": ""
+      }
+    ],
+    "log": ["pointerdown 17", "touchstart 17", "pointerup 670", "click 671"]
+  },
+  "input checkbox": {
+    "samples": [
+      {
+        "at": 118,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 218,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 368,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 668,
+        "matches": "-",
+        "wave": "no ripple",
+        "outline": ""
+      },
+      {
+        "at": 734,
+        "matches": ":hover :focus-within :active",
+        "wave": "no ripple",
+        "outline": ""
+      }
+    ],
+    "log": ["pointerdown 17", "touchstart 17", "pointerup 670", "click 670"]
+  }
+}

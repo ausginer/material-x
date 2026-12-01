@@ -1,0 +1,2 @@
+# firefox 159.0
+rests 600 ms, lifts: [- 163], pointerdown 0, touchstart 0, pointerup 618
