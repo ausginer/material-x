@@ -342,12 +342,12 @@ describe('mx-split-button disabled', () => {
     return splitButton;
   }
 
-  /** The names of the events that reach the host from now on. */
-  function recordEvents(splitButton: HTMLElement): readonly string[] {
+  /** The names of the events that reach `target` from now on. */
+  function recordEvents(target: EventTarget): readonly string[] {
     const events: string[] = [];
 
     for (const type of ['click', 'secondaryaction']) {
-      splitButton.addEventListener(type, () => {
+      target.addEventListener(type, () => {
         events.push(type);
       });
     }
@@ -430,14 +430,23 @@ describe('mx-split-button disabled', () => {
       expect(await tabStops(splitButton, 1)).toEqual([null]);
     });
 
+    // A disabled form-associated host stops a click from user input before
+    // the click reaches the host: a pointer's click in Chromium, Firefox and
+    // WebKit, and a key's click in Firefox and WebKit. So the host's events
+    // alone don't show whether the part's native button is disabled. These
+    // rows also observe the native button, which is first in the click's
+    // path (#393).
     it.each(PARTS)(
       'should fire no event for a click on the %s button',
       async (part) => {
         const splitButton = await create(way);
-        const events = recordEvents(splitButton);
+        const events = {
+          host: recordEvents(splitButton),
+          nativeButton: recordEvents(getNativeButton(splitButton, part)),
+        };
         await clickPart(splitButton, part);
 
-        expect(events).toEqual([]);
+        expect(events).toEqual({ host: [], nativeButton: [] });
       },
     );
 
@@ -445,10 +454,13 @@ describe('mx-split-button disabled', () => {
       'should fire no event for a key on the %s button',
       async (part) => {
         const splitButton = await create(way);
-        const events = recordEvents(splitButton);
+        const events = {
+          host: recordEvents(splitButton),
+          nativeButton: recordEvents(getNativeButton(splitButton, part)),
+        };
         await pressKeysOnPart(splitButton, part);
 
-        expect(events).toEqual([]);
+        expect(events).toEqual({ host: [], nativeButton: [] });
       },
     );
 

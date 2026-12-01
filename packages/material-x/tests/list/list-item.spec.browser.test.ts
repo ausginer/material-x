@@ -72,6 +72,20 @@ async function resolveTokens(
 }
 
 /**
+ * The content's disabled opacity. The package names this Material token by
+ * hand, so the rows compare with the token and not with the package's value.
+ */
+const DISABLED_OPACITY = 'md.comp.list.list-item.disabled.label-text.opacity';
+
+async function resolveDisabledOpacity(): Promise<number> {
+  const { values } = await commands.resolveMaterialTokens({
+    tokens: [DISABLED_OPACITY],
+  });
+
+  return Number(values[DISABLED_OPACITY]);
+}
+
+/**
  * A computed colour as 8-bit sRGB channels and an alpha, whichever of the
  * `rgb()` and `color(srgb …)` serializations the engine gives it.
  */
@@ -165,11 +179,11 @@ describe.each(INTERACTIVE_ITEMS)('%s disabled contract', (tag) => {
   it.each(CONTENT_SLOTS)(
     'should render the %s content at the disabled opacity',
     async (slot) => {
-      const values = await resolveTokens('disabled', ['opacity']);
+      const opacity = await resolveDisabledOpacity();
       const item = await createItem(tag, { disabled: true });
 
       expect(Number(getComputedStyle(getSlot(item, slot)).opacity)).toBe(
-        Number(values['opacity']),
+        opacity,
       );
     },
   );
@@ -201,11 +215,11 @@ describe.each(INTERACTIVE_ITEMS)('%s selected and disabled contract', (tag) => {
   it.each(CONTENT_SLOTS)(
     'should render the %s content at the disabled opacity',
     async (slot) => {
-      const values = await resolveTokens('disabled', ['opacity']);
+      const opacity = await resolveDisabledOpacity();
       const item = await createItem(tag, { selected: true, disabled: true });
 
       expect(Number(getComputedStyle(getSlot(item, slot)).opacity)).toBe(
-        Number(values['opacity']),
+        opacity,
       );
     },
   );

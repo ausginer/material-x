@@ -1,0 +1,74 @@
+// Review probe for #402, run untracked as tests/button/zz-review-probe.spec.browser.test.ts in Chromium.
+// Each row list is printed through a deliberately failing toEqual([]) diff; checks §7 has the rows.
+
+import { describe, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+
+const SIZES = [null, 'xsmall', 'medium', 'large', 'xlarge'] as const;
+
+function frame(): Promise<void> {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+}
+
+function hostOf(element: Element): Element {
+  return element.shadowRoot!.querySelector('.host')!;
+}
+
+describe('review probe', () => {
+  it('split button outlined widths', async () => {
+    const rows: string[] = [];
+    for (const size of SIZES) {
+      const split = document.createElement('mx-split-button');
+      split.setAttribute('color', 'outlined');
+      split.setAttribute('secondarylabel', 'More');
+      if (size) split.setAttribute('size', size);
+      split.textContent = 'Label';
+      document.body.append(split);
+      await frame();
+      await frame();
+      const leading = split.shadowRoot!.querySelector('mx-button')!;
+      const trailing = split.shadowRoot!.querySelector('mx-icon-button')!;
+      const l = getComputedStyle(hostOf(leading));
+      const t = getComputedStyle(hostOf(trailing));
+      rows.push(
+        `split size=${size} leading[size=${leading.getAttribute('size')} color=${leading.getAttribute('color')}] ${l.borderTopWidth} ${l.borderTopStyle} | trailing ${t.borderTopWidth} ${t.borderTopStyle}`,
+      );
+    }
+    console.log(`PROBE\n${rows.join('\n')}`);
+    expect(rows).toEqual([]);
+  });
+
+  it('checked outlined switch buttons', async () => {
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: [
+        'md.sys.color.outline-variant',
+        'md.sys.color.inverse-surface',
+      ],
+    });
+    const rows: string[] = [
+      `outline-variant=${values['md.sys.color.outline-variant']} inverse-surface=${values['md.sys.color.inverse-surface']}`,
+    ];
+    for (const tag of ['mx-switch-button', 'mx-switch-icon-button']) {
+      for (const size of SIZES) {
+        for (const checked of [false, true]) {
+          const el = document.createElement(tag);
+          el.setAttribute('color', 'outlined');
+          if (size) el.setAttribute('size', size);
+          if (checked) el.setAttribute('checked', '');
+          el.textContent = 'x';
+          document.body.append(el);
+          await frame();
+          const s = getComputedStyle(hostOf(el));
+          rows.push(
+            `${tag} size=${size} checked=${checked} width=${s.borderTopWidth} border=${s.borderTopColor} bg=${s.backgroundColor}`,
+          );
+        }
+      }
+    }
+    console.log(`PROBE\n${rows.join('\n')}`);
+    expect(rows).toEqual([]);
+  });
+});

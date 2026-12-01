@@ -102,6 +102,16 @@ async function resolveTokens(
   return values;
 }
 
+// The package names these Material tokens by hand, so the rows compare with
+// the tokens themselves and not with the package's effective values.
+const CONTAINER_HEIGHT = 'md.comp.app-bar.small.container.height';
+const TITLE_FONT = 'md.comp.app-bar.small.title.font';
+
+async function resolveMaterialToken(token: string): Promise<string | number> {
+  const { values } = await commands.resolveMaterialTokens({ tokens: [token] });
+  return values[token]!;
+}
+
 /** The distances along the inline axis, from the bar's start to its end. */
 function readInsets({ bar, heading, lead, trail }: Fixture) {
   const rtl = getComputedStyle(bar).direction === 'rtl';
@@ -168,12 +178,10 @@ describe('mx-top-app-bar container contract', () => {
   });
 
   it('should render the container height', async () => {
-    const values = await resolveTokens(['container.height']);
+    const height = await resolveMaterialToken(CONTAINER_HEIGHT);
     const { bar } = await createBar();
 
-    expect(bar.getBoundingClientRect().height).toBe(
-      pixels(values['container.height']!),
-    );
+    expect(bar.getBoundingClientRect().height).toBe(pixels(height));
   });
 
   it('should draw no shadow when scrolled', async () => {
@@ -244,13 +252,29 @@ describe('mx-top-app-bar CSS properties', () => {
   });
 });
 
+/** Each property of the headline, and the value it takes. */
 const TEXT_STYLE = [
-  ['color', 'title.color'],
-  ['font-family', 'title.font.font-name'],
-  ['font-size', 'title.font.font-size'],
-  ['font-weight', 'title.font.font-weight'],
-  ['line-height', 'title.font.line-height'],
-  ['letter-spacing', 'title.font.font-tracking'],
+  ['color', async () => (await resolveTokens(['title.color']))['title.color']!],
+  [
+    'font-family',
+    async () => await resolveMaterialToken(`${TITLE_FONT}.font-name`),
+  ],
+  [
+    'font-size',
+    async () => await resolveMaterialToken(`${TITLE_FONT}.font-size`),
+  ],
+  [
+    'font-weight',
+    async () => await resolveMaterialToken(`${TITLE_FONT}.font-weight`),
+  ],
+  [
+    'line-height',
+    async () => await resolveMaterialToken(`${TITLE_FONT}.line-height`),
+  ],
+  [
+    'letter-spacing',
+    async () => await resolveMaterialToken(`${TITLE_FONT}.font-tracking`),
+  ],
 ] as const;
 
 describe('mx-top-app-bar headline contract', () => {
@@ -260,9 +284,9 @@ describe('mx-top-app-bar headline contract', () => {
   const SURROUNDINGS =
     'body.mx-test-body { font: italic 900 9px/99px serif; letter-spacing: 3px; color: red; }';
 
-  describe.each(TEXT_STYLE)('%s', (property, token) => {
+  describe.each(TEXT_STYLE)('%s', (property, resolveExpected) => {
     it('should apply to text', async () => {
-      const values = await resolveTokens([token]);
+      const expected = await resolveExpected();
       addPageRule(SURROUNDINGS);
       const { bar } = await createBar();
       const text = document.createElement('span');
@@ -270,17 +294,17 @@ describe('mx-top-app-bar headline contract', () => {
       bar.replaceChildren(text);
 
       expect(getComputedStyle(text).getPropertyValue(property)).toBe(
-        resolveComputed(property, String(values[token])),
+        resolveComputed(property, String(expected)),
       );
     });
 
     it('should apply to a slotted h1', async () => {
-      const values = await resolveTokens([token]);
+      const expected = await resolveExpected();
       addPageRule(SURROUNDINGS);
       const { heading } = await createBar();
 
       expect(getComputedStyle(heading).getPropertyValue(property)).toBe(
-        resolveComputed(property, String(values[token])),
+        resolveComputed(property, String(expected)),
       );
     });
   });
@@ -302,7 +326,7 @@ describe('mx-top-app-bar headline contract', () => {
     ['words', 'A headline that takes more than one line of a narrow bar'],
     ['one long word', 'Donaudampfschifffahrtselektrizitätenhauptbetriebswerk'],
   ])('should wrap a long headline of %s without a cut', async (_, headline) => {
-    const values = await resolveTokens(['container.height']);
+    const height = await resolveMaterialToken(CONTAINER_HEIGHT);
     const { bar, heading, trail } = await createBar({ headline });
     bar.style.inlineSize = '240px';
     await nextFrame();
@@ -312,7 +336,7 @@ describe('mx-top-app-bar headline contract', () => {
     const text = range.getBoundingClientRect();
 
     expect({
-      grows: box.height > pixels(values['container.height']!),
+      grows: box.height > pixels(height),
       within:
         text.top >= box.top &&
         text.bottom <= box.bottom &&

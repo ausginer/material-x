@@ -1,0 +1,671 @@
+# Feature proof of #393 r1 (PR #396): the reviewer's runs
+# Tree: material-x/split-leading-key-1 at 2ae21127f, detached in slot d, clean before and after every run.
+# Command, from packages/material-x, one engine at a time with nothing else running:
+#   MX_TEST_ENGINES=<engine> aube exec -- just test --project 'browser*' --reporter=verbose tests/button/split-button.browser.test.ts
+# Kept: the summary, each row of `mx-split-button disabled` with its line, and the assertion diffs of the
+# `as a property` event rows. The `as an initial attribute` and `as an attribute set later` diffs are the same.
+# ANSI codes are stripped. Firefox and WebKit skip the 4 rows of the Chromium-only describe at :199.
+
+== §1 Unmutated, Chromium
+Test Files  1 passed (1)
+Tests  59 passed (59)
+
+== §2 CI, verify run 46636035625 on b13b4dbbb (the last commit before 2ae21127f that changed more than records)
+# Jobs: chromium 142603064468, firefox 142603064593, webkit 142603064611; all success; verify success.
+# The file's line in each engine job's log:
+firefox: ✓ browser/material-x/firefox (firefox) tests/button/split-button.browser.test.ts (59 tests | 4 skipped)
+webkit:  ✓ browser/material-x/webkit (webkit) tests/button/split-button.browser.test.ts (59 tests | 4 skipped)
+
+== §3 M3: split-button.ts doesn't transfer `disabled` to its group (reverted after the runs)
+#   @@ -121,7 +121,7 @@ export default class SplitButton extends SplitButtonConstructor {
+#        useAttributes(
+#          this,
+#          Object.fromEntries(
+#   -        Object.keys({ ...BUTTON_ATTRS, ...DISABLEABLE_ATTRS }).map((attr) => [
+#   +        Object.keys({ ...BUTTON_ATTRS }).map((attr) => [
+#              attr,
+#              transfer(group, attr),
+#            ]),
+
+-- chromium
+Tests  24 failed | 35 passed (59)
+
+× :419 as an initial attribute > should disable both native buttons
+× :427 as an initial attribute > should leave no tab stop
+× :440 as an initial attribute > should fire no event for a click on the leading button
+× :440 as an initial attribute > should fire no event for a click on the trailing button
+× :454 as an initial attribute > should fire no event for a key on the leading button
+× :454 as an initial attribute > should fire no event for a key on the trailing button
+× :467 as an initial attribute > should draw the leading button as disabled
+× :467 as an initial attribute > should draw the trailing button as disabled
+× :419 as an attribute set later > should disable both native buttons
+× :427 as an attribute set later > should leave no tab stop
+× :440 as an attribute set later > should fire no event for a click on the leading button
+× :440 as an attribute set later > should fire no event for a click on the trailing button
+× :454 as an attribute set later > should fire no event for a key on the leading button
+× :454 as an attribute set later > should fire no event for a key on the trailing button
+× :467 as an attribute set later > should draw the leading button as disabled
+× :467 as an attribute set later > should draw the trailing button as disabled
+× :419 as a property > should disable both native buttons
+× :427 as a property > should leave no tab stop
+× :440 as a property > should fire no event for a click on the leading button
+× :440 as a property > should fire no event for a click on the trailing button
+× :454 as a property > should fire no event for a key on the leading button
+× :454 as a property > should fire no event for a key on the trailing button
+× :467 as a property > should draw the leading button as disabled
+× :467 as a property > should draw the trailing button as disabled
+✓ :477 removed as an attribute > should enable both native buttons
+✓ :485 removed as an attribute > should leave both buttons as tab stops
+✓ :495 removed as an attribute > should fire the event of a click on the leading button
+✓ :495 removed as an attribute > should fire the event of a click on the trailing button
+✓ :509 removed as an attribute > should fire the events of two keys on the leading button
+✓ :509 removed as an attribute > should fire the events of two keys on the trailing button
+✓ :519 removed as an attribute > should draw the leading button as enabled
+✓ :519 removed as an attribute > should draw the trailing button as enabled
+✓ :477 removed as a property > should enable both native buttons
+✓ :485 removed as a property > should leave both buttons as tab stops
+✓ :495 removed as a property > should fire the event of a click on the leading button
+✓ :495 removed as a property > should fire the event of a click on the trailing button
+✓ :509 removed as a property > should fire the events of two keys on the leading button
+✓ :509 removed as a property > should fire the events of two keys on the trailing button
+✓ :519 removed as a property > should draw the leading button as enabled
+✓ :519 removed as a property > should draw the trailing button as enabled
+
+-- as a property > should fire no event for a click on the leading button
+AssertionError: expected { host: [], nativeButton: [ 'click' ] } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+    "host": [],
+-   "nativeButton": [],
++   "nativeButton": [
++     "click",
++   ],
+  }
+    447|         await clickPart(splitButton, part);
+    448|
+    449|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    450|       },
+    451|     );
+-- as a property > should fire no event for a click on the trailing button
+AssertionError: expected { host: [ 'secondaryaction' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++   ],
+  }
+    447|         await clickPart(splitButton, part);
+    448|
+    449|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    450|       },
+    451|     );
+-- as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [ 'click', 'click' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "click",
++     "click",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+-- as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+
+-- firefox
+Tests  24 failed | 31 passed | 4 skipped (59)
+
+× :419 as an initial attribute > should disable both native buttons
+× :427 as an initial attribute > should leave no tab stop
+× :440 as an initial attribute > should fire no event for a click on the leading button
+× :440 as an initial attribute > should fire no event for a click on the trailing button
+× :454 as an initial attribute > should fire no event for a key on the leading button
+× :454 as an initial attribute > should fire no event for a key on the trailing button
+× :467 as an initial attribute > should draw the leading button as disabled
+× :467 as an initial attribute > should draw the trailing button as disabled
+× :419 as an attribute set later > should disable both native buttons
+× :427 as an attribute set later > should leave no tab stop
+× :440 as an attribute set later > should fire no event for a click on the leading button
+× :440 as an attribute set later > should fire no event for a click on the trailing button
+× :454 as an attribute set later > should fire no event for a key on the leading button
+× :454 as an attribute set later > should fire no event for a key on the trailing button
+× :467 as an attribute set later > should draw the leading button as disabled
+× :467 as an attribute set later > should draw the trailing button as disabled
+× :419 as a property > should disable both native buttons
+× :427 as a property > should leave no tab stop
+× :440 as a property > should fire no event for a click on the leading button
+× :440 as a property > should fire no event for a click on the trailing button
+× :454 as a property > should fire no event for a key on the leading button
+× :454 as a property > should fire no event for a key on the trailing button
+× :467 as a property > should draw the leading button as disabled
+× :467 as a property > should draw the trailing button as disabled
+✓ :477 removed as an attribute > should enable both native buttons
+✓ :485 removed as an attribute > should leave both buttons as tab stops
+✓ :495 removed as an attribute > should fire the event of a click on the leading button
+✓ :495 removed as an attribute > should fire the event of a click on the trailing button
+✓ :509 removed as an attribute > should fire the events of two keys on the leading button
+✓ :509 removed as an attribute > should fire the events of two keys on the trailing button
+✓ :519 removed as an attribute > should draw the leading button as enabled
+✓ :519 removed as an attribute > should draw the trailing button as enabled
+✓ :477 removed as a property > should enable both native buttons
+✓ :485 removed as a property > should leave both buttons as tab stops
+✓ :495 removed as a property > should fire the event of a click on the leading button
+✓ :495 removed as a property > should fire the event of a click on the trailing button
+✓ :509 removed as a property > should fire the events of two keys on the leading button
+✓ :509 removed as a property > should fire the events of two keys on the trailing button
+✓ :519 removed as a property > should draw the leading button as enabled
+✓ :519 removed as a property > should draw the trailing button as enabled
+
+-- as a property > should fire no event for a click on the leading button
+AssertionError: expected { host: [], nativeButton: [ 'click' ] } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+    "host": [],
+-   "nativeButton": [],
++   "nativeButton": [
++     "click",
++   ],
+  }
+    447|         await clickPart(splitButton, part);
+    448|
+    449|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    450|       },
+    451|     );
+-- as a property > should fire no event for a click on the trailing button
+AssertionError: expected { host: [ 'secondaryaction' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++   ],
+  }
+    447|         await clickPart(splitButton, part);
+    448|
+    449|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    450|       },
+    451|     );
+-- as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [], nativeButton: [ …(2) ] } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+    "host": [],
+-   "nativeButton": [],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+-- as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+
+-- webkit
+Tests  24 failed | 31 passed | 4 skipped (59)
+
+× :419 as an initial attribute > should disable both native buttons
+× :427 as an initial attribute > should leave no tab stop
+× :440 as an initial attribute > should fire no event for a click on the leading button
+× :440 as an initial attribute > should fire no event for a click on the trailing button
+× :454 as an initial attribute > should fire no event for a key on the leading button
+× :454 as an initial attribute > should fire no event for a key on the trailing button
+× :467 as an initial attribute > should draw the leading button as disabled
+× :467 as an initial attribute > should draw the trailing button as disabled
+× :419 as an attribute set later > should disable both native buttons
+× :427 as an attribute set later > should leave no tab stop
+× :440 as an attribute set later > should fire no event for a click on the leading button
+× :440 as an attribute set later > should fire no event for a click on the trailing button
+× :454 as an attribute set later > should fire no event for a key on the leading button
+× :454 as an attribute set later > should fire no event for a key on the trailing button
+× :467 as an attribute set later > should draw the leading button as disabled
+× :467 as an attribute set later > should draw the trailing button as disabled
+× :419 as a property > should disable both native buttons
+× :427 as a property > should leave no tab stop
+× :440 as a property > should fire no event for a click on the leading button
+× :440 as a property > should fire no event for a click on the trailing button
+× :454 as a property > should fire no event for a key on the leading button
+× :454 as a property > should fire no event for a key on the trailing button
+× :467 as a property > should draw the leading button as disabled
+× :467 as a property > should draw the trailing button as disabled
+✓ :477 removed as an attribute > should enable both native buttons
+✓ :485 removed as an attribute > should leave both buttons as tab stops
+✓ :495 removed as an attribute > should fire the event of a click on the leading button
+✓ :495 removed as an attribute > should fire the event of a click on the trailing button
+✓ :509 removed as an attribute > should fire the events of two keys on the leading button
+✓ :509 removed as an attribute > should fire the events of two keys on the trailing button
+✓ :519 removed as an attribute > should draw the leading button as enabled
+✓ :519 removed as an attribute > should draw the trailing button as enabled
+✓ :477 removed as a property > should enable both native buttons
+✓ :485 removed as a property > should leave both buttons as tab stops
+✓ :495 removed as a property > should fire the event of a click on the leading button
+✓ :495 removed as a property > should fire the event of a click on the trailing button
+✓ :509 removed as a property > should fire the events of two keys on the leading button
+✓ :509 removed as a property > should fire the events of two keys on the trailing button
+✓ :519 removed as a property > should draw the leading button as enabled
+✓ :519 removed as a property > should draw the trailing button as enabled
+
+-- as a property > should fire no event for a click on the leading button
+AssertionError: expected { host: [], nativeButton: [ 'click' ] } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+    "host": [],
+-   "nativeButton": [],
++   "nativeButton": [
++     "click",
++   ],
+  }
+    447|         await clickPart(splitButton, part);
+    448|
+    449|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    450|       },
+    451|     );
+-- as a property > should fire no event for a click on the trailing button
+AssertionError: expected { host: [ 'secondaryaction' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++   ],
+  }
+    447|         await clickPart(splitButton, part);
+    448|
+    449|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    450|       },
+    451|     );
+-- as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [], nativeButton: [ …(2) ] } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+    "host": [],
+-   "nativeButton": [],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+-- as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+
+== §4 R1 (the reviewer's): the member doesn't set its native button's `disabled` from the group's context (reverted after the runs)
+# The split button and its group stay disabled, and each member gets :state(disabled). The native buttons stay enabled.
+# :state(disabled) gives `.host` pointer-events: none (src/button/styles/default/disabled.styles.css:1-16),
+# so a pointer can't reach the native button in any engine: the click rows pass in all three.
+#   @@ -132,7 +132,7 @@ export function useButtonCore(
+#        BUTTON_CORE_ATTRS,
+#        (attr, oldValue, newValue) => {
+#          if (attr === 'disabled') {
+#   -        target.disabled = host.disabled || (newValue as boolean);
+#   +        void target;
+#            toggleState(innards, 'disabled', newValue as boolean);
+#          } else {
+#            switchState(
+
+-- chromium
+Tests  12 failed | 47 passed (59)
+
+× :419 as an initial attribute > should disable both native buttons
+× :427 as an initial attribute > should leave no tab stop
+✓ :440 as an initial attribute > should fire no event for a click on the leading button
+✓ :440 as an initial attribute > should fire no event for a click on the trailing button
+× :454 as an initial attribute > should fire no event for a key on the leading button
+× :454 as an initial attribute > should fire no event for a key on the trailing button
+✓ :467 as an initial attribute > should draw the leading button as disabled
+✓ :467 as an initial attribute > should draw the trailing button as disabled
+× :419 as an attribute set later > should disable both native buttons
+× :427 as an attribute set later > should leave no tab stop
+✓ :440 as an attribute set later > should fire no event for a click on the leading button
+✓ :440 as an attribute set later > should fire no event for a click on the trailing button
+× :454 as an attribute set later > should fire no event for a key on the leading button
+× :454 as an attribute set later > should fire no event for a key on the trailing button
+✓ :467 as an attribute set later > should draw the leading button as disabled
+✓ :467 as an attribute set later > should draw the trailing button as disabled
+× :419 as a property > should disable both native buttons
+× :427 as a property > should leave no tab stop
+✓ :440 as a property > should fire no event for a click on the leading button
+✓ :440 as a property > should fire no event for a click on the trailing button
+× :454 as a property > should fire no event for a key on the leading button
+× :454 as a property > should fire no event for a key on the trailing button
+✓ :467 as a property > should draw the leading button as disabled
+✓ :467 as a property > should draw the trailing button as disabled
+✓ :477 removed as an attribute > should enable both native buttons
+✓ :485 removed as an attribute > should leave both buttons as tab stops
+✓ :495 removed as an attribute > should fire the event of a click on the leading button
+✓ :495 removed as an attribute > should fire the event of a click on the trailing button
+✓ :509 removed as an attribute > should fire the events of two keys on the leading button
+✓ :509 removed as an attribute > should fire the events of two keys on the trailing button
+✓ :519 removed as an attribute > should draw the leading button as enabled
+✓ :519 removed as an attribute > should draw the trailing button as enabled
+✓ :477 removed as a property > should enable both native buttons
+✓ :485 removed as a property > should leave both buttons as tab stops
+✓ :495 removed as a property > should fire the event of a click on the leading button
+✓ :495 removed as a property > should fire the event of a click on the trailing button
+✓ :509 removed as a property > should fire the events of two keys on the leading button
+✓ :509 removed as a property > should fire the events of two keys on the trailing button
+✓ :519 removed as a property > should draw the leading button as enabled
+✓ :519 removed as a property > should draw the trailing button as enabled
+
+-- as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [ 'click', 'click' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "click",
++     "click",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+-- as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+
+-- firefox
+Tests  12 failed | 43 passed | 4 skipped (59)
+
+× :419 as an initial attribute > should disable both native buttons
+× :427 as an initial attribute > should leave no tab stop
+✓ :440 as an initial attribute > should fire no event for a click on the leading button
+✓ :440 as an initial attribute > should fire no event for a click on the trailing button
+× :454 as an initial attribute > should fire no event for a key on the leading button
+× :454 as an initial attribute > should fire no event for a key on the trailing button
+✓ :467 as an initial attribute > should draw the leading button as disabled
+✓ :467 as an initial attribute > should draw the trailing button as disabled
+× :419 as an attribute set later > should disable both native buttons
+× :427 as an attribute set later > should leave no tab stop
+✓ :440 as an attribute set later > should fire no event for a click on the leading button
+✓ :440 as an attribute set later > should fire no event for a click on the trailing button
+× :454 as an attribute set later > should fire no event for a key on the leading button
+× :454 as an attribute set later > should fire no event for a key on the trailing button
+✓ :467 as an attribute set later > should draw the leading button as disabled
+✓ :467 as an attribute set later > should draw the trailing button as disabled
+× :419 as a property > should disable both native buttons
+× :427 as a property > should leave no tab stop
+✓ :440 as a property > should fire no event for a click on the leading button
+✓ :440 as a property > should fire no event for a click on the trailing button
+× :454 as a property > should fire no event for a key on the leading button
+× :454 as a property > should fire no event for a key on the trailing button
+✓ :467 as a property > should draw the leading button as disabled
+✓ :467 as a property > should draw the trailing button as disabled
+✓ :477 removed as an attribute > should enable both native buttons
+✓ :485 removed as an attribute > should leave both buttons as tab stops
+✓ :495 removed as an attribute > should fire the event of a click on the leading button
+✓ :495 removed as an attribute > should fire the event of a click on the trailing button
+✓ :509 removed as an attribute > should fire the events of two keys on the leading button
+✓ :509 removed as an attribute > should fire the events of two keys on the trailing button
+✓ :519 removed as an attribute > should draw the leading button as enabled
+✓ :519 removed as an attribute > should draw the trailing button as enabled
+✓ :477 removed as a property > should enable both native buttons
+✓ :485 removed as a property > should leave both buttons as tab stops
+✓ :495 removed as a property > should fire the event of a click on the leading button
+✓ :495 removed as a property > should fire the event of a click on the trailing button
+✓ :509 removed as a property > should fire the events of two keys on the leading button
+✓ :509 removed as a property > should fire the events of two keys on the trailing button
+✓ :519 removed as a property > should draw the leading button as enabled
+✓ :519 removed as a property > should draw the trailing button as enabled
+
+-- as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [], nativeButton: [ …(2) ] } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+    "host": [],
+-   "nativeButton": [],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+-- as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+
+-- webkit
+Tests  12 failed | 43 passed | 4 skipped (59)
+
+× :419 as an initial attribute > should disable both native buttons
+× :427 as an initial attribute > should leave no tab stop
+✓ :440 as an initial attribute > should fire no event for a click on the leading button
+✓ :440 as an initial attribute > should fire no event for a click on the trailing button
+× :454 as an initial attribute > should fire no event for a key on the leading button
+× :454 as an initial attribute > should fire no event for a key on the trailing button
+✓ :467 as an initial attribute > should draw the leading button as disabled
+✓ :467 as an initial attribute > should draw the trailing button as disabled
+× :419 as an attribute set later > should disable both native buttons
+× :427 as an attribute set later > should leave no tab stop
+✓ :440 as an attribute set later > should fire no event for a click on the leading button
+✓ :440 as an attribute set later > should fire no event for a click on the trailing button
+× :454 as an attribute set later > should fire no event for a key on the leading button
+× :454 as an attribute set later > should fire no event for a key on the trailing button
+✓ :467 as an attribute set later > should draw the leading button as disabled
+✓ :467 as an attribute set later > should draw the trailing button as disabled
+× :419 as a property > should disable both native buttons
+× :427 as a property > should leave no tab stop
+✓ :440 as a property > should fire no event for a click on the leading button
+✓ :440 as a property > should fire no event for a click on the trailing button
+× :454 as a property > should fire no event for a key on the leading button
+× :454 as a property > should fire no event for a key on the trailing button
+✓ :467 as a property > should draw the leading button as disabled
+✓ :467 as a property > should draw the trailing button as disabled
+✓ :477 removed as an attribute > should enable both native buttons
+✓ :485 removed as an attribute > should leave both buttons as tab stops
+✓ :495 removed as an attribute > should fire the event of a click on the leading button
+✓ :495 removed as an attribute > should fire the event of a click on the trailing button
+✓ :509 removed as an attribute > should fire the events of two keys on the leading button
+✓ :509 removed as an attribute > should fire the events of two keys on the trailing button
+✓ :519 removed as an attribute > should draw the leading button as enabled
+✓ :519 removed as an attribute > should draw the trailing button as enabled
+✓ :477 removed as a property > should enable both native buttons
+✓ :485 removed as a property > should leave both buttons as tab stops
+✓ :495 removed as a property > should fire the event of a click on the leading button
+✓ :495 removed as a property > should fire the event of a click on the trailing button
+✓ :509 removed as a property > should fire the events of two keys on the leading button
+✓ :509 removed as a property > should fire the events of two keys on the trailing button
+✓ :519 removed as a property > should draw the leading button as enabled
+✓ :519 removed as a property > should draw the trailing button as enabled
+
+-- as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [], nativeButton: [ …(2) ] } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+    "host": [],
+-   "nativeButton": [],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
+-- as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+- Expected
++ Received
+  {
+-   "host": [],
+-   "nativeButton": [],
++   "host": [
++     "secondaryaction",
++     "secondaryaction",
++   ],
++   "nativeButton": [
++     "click",
++     "click",
++   ],
+  }
+    461|         await pressKeysOnPart(splitButton, part);
+    462|
+    463|         expect(events).toEqual({ host: [], nativeButton: [] });
+       |                        ^
+    464|       },
+    465|     );
