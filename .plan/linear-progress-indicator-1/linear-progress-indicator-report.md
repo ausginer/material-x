@@ -45,13 +45,13 @@ Only `clip-path`, `translate`, `scale` and `opacity` change while it moves.
 10. **The surface.** The `max` property returns `null` when the attribute is absent, as every attribute-backed number here does, and the core reads it as 1. `ariaValueNow` is the `value` as given, unclamped, as `RD-87` property 2 says.
 11. **Forced colours.** The rule sets `forced-color-adjust: none` on `.indicator` and names the system colors, so the SVG stroke isn't left to the engine's forcing.
 12. **`preflight-restore.css`** lists the element, which the plan doesn't name.
-13. **The documentation entries collide with #407,** which is still open. #407 adds the loading indicator's entries on the same lines of `architecture.md` and the README, and next to the same heading of `accessibility.md`. Whichever pull request merges second has a small conflict there.
+13. **The documentation entries collided with #407,** which added the loading indicator's entries on the same lines of `architecture.md` and the README, and next to the same heading of `accessibility.md`. The merge of `main` at `76d414a5d` keeps both: the loading indicator's section, then this one.
 
 ## Verification
 
 All in Chromium, Playwright's build, on this branch:
 
-- `tests/progress-indicator/`: behaviour, 43 rows; accessibility, 7; the visual contract, 27; and the node test of the template, 1. All pass.
+- `tests/progress-indicator/`: behaviour, 44 rows; accessibility, 7; the visual contract, 27; and the node test of the template, 1. All pass.
 - `axe`, `traits-baseline`, `package-entries`, `manifest-exports` and `preflight-restore` pass. The `traits-baseline` snapshot was updated, and it gains only the element and the trait's column.
 - The material-x suite in Chromium: [`checks/material-x-chromium.txt`](checks/material-x-chromium.txt).
 - `fmt`, `lint-fix`, `fmt` and `lint` are clean on every changed file. `typecheck` is clean.
@@ -67,13 +67,23 @@ All in Chromium, Playwright's build, on this branch:
 | LP-T3 | a 2000 ms travel | after 1000 ms, after 250 ms, 20px indeterminate |
 | LP-T4 | standard for both changes | the flattening |
 | LP-T5 | the travel left running | after a change to 0.05, and to 0.97 |
-| LP-T6 | no reduced-motion rule | the instant change, the still wave, #401's row |
+| LP-T6 | no reduced-motion rule | the instant change, the still wave, and LP-T7's two rows |
+| LP-T7 | no `transition: none` under reduced motion | the #401 row, once it has a value |
 | LP-T8 | no mirroring | right to left |
 | LP-T10 | the wavy shape takes the flat spring | the wavy row |
 | LP-T10 | `ease` for both shapes | both rows |
 | a11y | the value left set when `value` is removed | the removal row |
 
-**LP-T7, #401:** the row is `itFailsInWebKit`. It passes in Chromium, and it fails when the reduced-motion rule is removed (LP-T6's mutation).
+**LP-T7, #401:** two rows, as the [ruling on `LP-D5`](linear-progress-indicator-plan.md#ruling-on-lp-d5-the-limit-is-the-indeterminate-indicators) says. Each removes the indicators already connected, draws one like it and removes it, turns reduced motion on, and connects a new one. The indeterminate row, `itFailsInWebKit` and named #401, asserts that only the lines run: `head1`, `head2`, `tail1` and `tail2`, with no `phase`. It then sets `value` to 0.5, waits two frames, and asserts that no CSS animation or transition runs, as the [amendment](linear-progress-indicator-plan.md#amendment-to-the-ruling-the-indicator-first-drawn-indeterminate) asks. The determinate row is plain and asserts that no animation runs. Both pass in Chromium, the indeterminate one is an expected fail in WebKit and the determinate one passes there, and both fail under LP-T6's mutation, read again after the ruling. With only the reduced-motion rule's `transition: none` removed, the indeterminate row fails on its second assertion in Chromium.
+
+## #401, after the ruling on `LP-D5`
+
+**Dated 2026-12-01 by the implementer,** on the [ruling](linear-progress-indicator-plan.md#ruling-on-lp-d5-the-limit-is-the-indeterminate-indicators) at `ac9bc933c` and its [amendment](linear-progress-indicator-plan.md#amendment-to-the-ruling-the-indicator-first-drawn-indeterminate) at `7b9b2e6d6`, relayed by the coordinator. On `a2e3dbfa6`, `verify` failed in WebKit because the #401 row, built from determinate indicators, passed.
+
+- **The probe** that the ruling read is committed: [`probes/r401.txt`](probes/r401.txt) and its source, [`probes/r401.browser.test.ts.txt`](probes/r401.browser.test.ts.txt).
+- **The rows** are LP-T7's two, above: `99ce17877` for the ruling, and the next commit for the amendment's value step. Locally, the file passes in Chromium, 44 rows, and in WebKit, 43 rows and one expected fail, the indeterminate row.
+- **The component page and the `accessibility.md` entry** carry the amendment's sentence: the indicators added afterwards without a value keep the motion from before the change, also once they are given one.
+- **`main` at `76d414a5d` is merged** as `56be782f3`, with the three documentation conflicts of item 13. `verify` 46702987697 there failed only on Chromium's visual row, which has no baseline until #411 records it. Firefox and WebKit passed.
 
 ## Main-thread cost (`LP-D7`)
 
@@ -99,5 +109,4 @@ What takes the bytes, read module by module from the built files in Brotli: the 
 ## Not done here
 
 - **The status sentences** of `RD-87` and `RD-84` name the pull request, in a commit after it opens.
-- **#401's property 3:** the architect amends it to name this page's sentence and LP-T7, when the coordinator asks.
 - Firefox, WebKit and Safari locally, and a screen reader.

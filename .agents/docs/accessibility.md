@@ -95,7 +95,7 @@ None known.
 ### Missing requirements
 
 - **No automated check reports an unnamed indicator.** axe's `aria-progressbar-name` doesn't see a role set through `ElementInternals`, so the component page's instruction is the consumer's only guard.
-- **Safari can miss a change to reduced motion:** if an indicator was shown earlier on the page and none is on it when the setting changes, the indeterminate indicators added afterwards keep their wave's motion from before the change ([#401](https://github.com/ausginer/material-x/issues/401)).
+- **Safari can miss a change to reduced motion:** if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards without a value keep the motion from before the change, also once they are given one ([#401](https://github.com/ausginer/material-x/issues/401)).
 - The trees were read in Playwright's builds of Chromium, Firefox and WebKit, not in Safari or with a screen reader.
 
 ## Drag (`@ydinjs/drag` sortable)

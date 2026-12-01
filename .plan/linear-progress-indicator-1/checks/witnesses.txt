@@ -66,3 +66,9 @@
        × should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
       Tests  4 failed | 3 passed | 37 skipped (44)
+
+# 2026-12-01, Chromium, after the amendment to the ruling on LP-D5: the reduced-motion rule's `transition: none` removed, read with LP-T7's #401 row, which fails on its second assertion.
+== LP-T7: the value's transition left under reduced motion
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 43 skipped (44)

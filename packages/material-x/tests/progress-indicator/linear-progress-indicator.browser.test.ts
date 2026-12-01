@@ -406,10 +406,12 @@ describe('mx-linear-progress-indicator', () => {
 
     // #401's sequence: an earlier indicator is drawn without reduced motion,
     // which it takes while connected, and is removed, so no indicator is
-    // connected when the setting changes. In WebKit, the determinate indicator
-    // takes the change and the indeterminate one keeps the wave's travel.
+    // connected when the setting changes. In WebKit, an indicator first drawn
+    // determinate takes the change. One first drawn indeterminate keeps the
+    // wave's travel, and keeps it and the value's transition after it gets a
+    // value.
     itFailsInWebKit(
-      'should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)',
+      'should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)',
       async () => {
         const indicator = await createAfterReducedMotionChange({ wavy: '' });
 
@@ -419,6 +421,12 @@ describe('mx-linear-progress-indicator', () => {
           'tail1',
           'tail2',
         ]);
+
+        indicator.setAttribute('value', '0.5');
+        await nextFrame();
+        await nextFrame();
+
+        expect(runningAnimations(indicator)).toStrictEqual([]);
       },
     );
 
