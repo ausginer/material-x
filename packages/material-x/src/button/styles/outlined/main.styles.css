@@ -1,6 +1,6 @@
 :host(:state(outlined)) {
   .host {
-    border: var(--_outline-width) solid var(--_outline-color);
+    border: var(--_outlined-outline-width) solid var(--_outline-color);
   }
 }
 

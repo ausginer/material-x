@@ -1,0 +1,395 @@
+# Feature-proof checks, #402 at 02758cde3, slot g
+# 2026-12-01T14:17:45Z
+
+## §1 Affected files, unmutated, Chromium
+$ aube exec just test tests/button-group/button-group-focus.spec.browser.test.ts tests/button-group/button-group-late-switch.browser.test.ts tests/button-group/button-group-order.browser.test.ts tests/button-group/button-group-rtl.browser.test.ts tests/button-group/button-group-rtl.spec.browser.test.ts tests/button-group/button-group-switch-order.browser.test.ts tests/button-group/button-group.browser.test.ts tests/button-group/button-group.spec.browser.test.ts tests/button/SwitchCore.browser.test.ts tests/button/button-label-breaks.browser.test.ts tests/button/button.browser.test.ts tests/button/button.color.spec.browser.test.ts tests/button/button.override.spec.browser.test.ts tests/button/button.spec.browser.test.ts tests/button/outline-width.spec.browser.test.ts tests/button/split-button.browser.test.ts  tests/axe.browser.test.ts
+ Test Files  17 passed (17)
+      Tests  545 passed (545)
+
+## §2 The witness against the pre-repair source (ac06b84c6's three changed files), Chromium
+ packages/material-x/src/button/styles/outlined/main.styles.css | 2 +-
+ packages/material-x/src/button/styles/outlined/tokens.ts       | 1 +
+ packages/material-x/src/button/styles/utils.ts                 | 1 -
+ 3 files changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  10 failed | 15 passed (25)
+      1   FAIL [spec (chromium)] mx-button outline width contract > size=large
+      1   FAIL [spec (chromium)] mx-button outline width contract > size=xlarge
+      1   FAIL [spec (chromium)] mx-icon-button outline width contract > size=large
+      1   FAIL [spec (chromium)] mx-icon-button outline width contract > size=xlarge
+      1   FAIL [spec (chromium)] mx-link-button outline width contract > size=large
+      1   FAIL [spec (chromium)] mx-link-button outline width contract > size=xlarge
+      1   FAIL [spec (chromium)] mx-switch-button outline width contract > size=large
+      1   FAIL [spec (chromium)] mx-switch-button outline width contract > size=xlarge
+      1   FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=large
+      1   FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=xlarge
+      1  Test Files  1 failed (1)
+      1 Expected: "2px"
+      1 Expected: "3px"
+      2 Received: "1px"
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+## §3 Mutation fixed
+### fixed, MX_TEST_ENGINES=chromium
+-    border: var(--_outlined-outline-width) solid var(--_outline-color);
++    border: 1px solid var(--_outline-color);
+      Tests  10 failed | 15 passed (25)
+  FAIL [spec (chromium)] mx-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-icon-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-icon-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=xlarge
+ Test Files  1 failed (1)
+Expected: "2px"
+Expected: "3px"
+Received: "1px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+### fixed, MX_TEST_ENGINES=firefox
+-    border: var(--_outlined-outline-width) solid var(--_outline-color);
++    border: 1px solid var(--_outline-color);
+      Tests  10 failed | 15 passed (25)
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-icon-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-icon-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-switch-icon-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-switch-icon-button outline width contract > size=xlarge
+ Test Files  1 failed (1)
+Expected: "2px"
+Expected: "3px"
+Received: "1px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+### fixed, MX_TEST_ENGINES=webkit
+-    border: var(--_outlined-outline-width) solid var(--_outline-color);
++    border: 1px solid var(--_outline-color);
+      Tests  10 failed | 15 passed (25)
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-icon-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-icon-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-switch-icon-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-switch-icon-button outline width contract > size=xlarge
+ Test Files  1 failed (1)
+Expected: "2px"
+Expected: "3px"
+Received: "1px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+
+## §4 Mutation size
+### size, MX_TEST_ENGINES=chromium
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  15 failed | 10 passed (25)
+  FAIL [spec (chromium)] mx-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-button outline width contract > size=xsmall
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=xsmall
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=xsmall
+ Test Files  1 failed (1)
+Expected: "1px"
+Expected: "2px"
+Expected: "3px"
+Received: "0px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+### size, MX_TEST_ENGINES=firefox
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  15 failed | 10 passed (25)
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=xsmall
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=xsmall
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=xsmall
+ Test Files  1 failed (1)
+Expected: "1px"
+Expected: "2px"
+Expected: "3px"
+Received: "0px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+### size, MX_TEST_ENGINES=webkit
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  15 failed | 10 passed (25)
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=xsmall
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=xsmall
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=xsmall
+ Test Files  1 failed (1)
+Expected: "1px"
+Expected: "2px"
+Expected: "3px"
+Received: "0px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+
+## §5 Mutation icon
+### icon, MX_TEST_ENGINES=chromium
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  25 passed (25)
+ Test Files  1 passed (1)
+after revert: 0 changed source files
+### icon, MX_TEST_ENGINES=firefox
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  25 passed (25)
+ Test Files  1 passed (1)
+after revert: 0 changed source files
+### icon, MX_TEST_ENGINES=webkit
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  25 passed (25)
+ Test Files  1 passed (1)
+after revert: 0 changed source files
+
+## §6 Mutation both
+### both, MX_TEST_ENGINES=chromium
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  25 failed (25)
+  FAIL [spec (chromium)] mx-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-button outline width contract > size=xsmall
+  FAIL [spec (chromium)] mx-icon-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-icon-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-icon-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-icon-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-icon-button outline width contract > size=xsmall
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-link-button outline width contract > size=xsmall
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-switch-button outline width contract > size=xsmall
+  FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=large
+  FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=medium
+  FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=null
+  FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=xlarge
+  FAIL [spec (chromium)] mx-switch-icon-button outline width contract > size=xsmall
+ Test Files  1 failed (1)
+Expected: "1px"
+Expected: "2px"
+Expected: "3px"
+Received: "0px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+### both, MX_TEST_ENGINES=firefox
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  25 failed (25)
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-button outline width contract > size=xsmall
+  FAIL [spec/firefox (firefox)] mx-icon-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-icon-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-icon-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-icon-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-icon-button outline width contract > size=xsmall
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-link-button outline width contract > size=xsmall
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-switch-button outline width contract > size=xsmall
+  FAIL [spec/firefox (firefox)] mx-switch-icon-button outline width contract > size=large
+  FAIL [spec/firefox (firefox)] mx-switch-icon-button outline width contract > size=medium
+  FAIL [spec/firefox (firefox)] mx-switch-icon-button outline width contract > size=null
+  FAIL [spec/firefox (firefox)] mx-switch-icon-button outline width contract > size=xlarge
+  FAIL [spec/firefox (firefox)] mx-switch-icon-button outline width contract > size=xsmall
+ Test Files  1 failed (1)
+Expected: "1px"
+Expected: "2px"
+Expected: "3px"
+Received: "0px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+### both, MX_TEST_ENGINES=webkit
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+-      .select(buttonAllowedTokensSelector)
++      .select(buttonAllowedTokensSelector, (_path, name) => name !== 'outlined.outline.width')
+      Tests  25 failed (25)
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-button outline width contract > size=xsmall
+  FAIL [spec/webkit (webkit)] mx-icon-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-icon-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-icon-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-icon-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-icon-button outline width contract > size=xsmall
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-link-button outline width contract > size=xsmall
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-switch-button outline width contract > size=xsmall
+  FAIL [spec/webkit (webkit)] mx-switch-icon-button outline width contract > size=large
+  FAIL [spec/webkit (webkit)] mx-switch-icon-button outline width contract > size=medium
+  FAIL [spec/webkit (webkit)] mx-switch-icon-button outline width contract > size=null
+  FAIL [spec/webkit (webkit)] mx-switch-icon-button outline width contract > size=xlarge
+  FAIL [spec/webkit (webkit)] mx-switch-icon-button outline width contract > size=xsmall
+ Test Files  1 failed (1)
+Expected: "1px"
+Expected: "2px"
+Expected: "3px"
+Received: "0px"
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+after revert: 0 changed source files
+
+## §7 Review probe (untracked, saved as probes/review-probe.spec.browser.test.ts.txt), Chromium
+split size=null leading[size=null color=null] 1px solid | trailing 1px solid
+split size=xsmall leading[size=null color=null] 1px solid | trailing 1px solid
+split size=medium leading[size=null color=null] 1px solid | trailing 1px solid
+split size=large leading[size=null color=null] 2px solid | trailing 2px solid
+split size=xlarge leading[size=null color=null] 3px solid | trailing 3px solid
+outline-variant=var(--md-sys-color-outline-variant, #C2CAB2) inverse-surface=var(--md-sys-color-inverse-surface, #2E3227)
+mx-switch-button size=null checked=false width=1px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-button size=null checked=true width=1px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-button size=xsmall checked=false width=1px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-button size=xsmall checked=true width=1px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-button size=medium checked=false width=1px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-button size=medium checked=true width=1px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-button size=large checked=false width=2px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-button size=large checked=true width=2px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-button size=xlarge checked=false width=3px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-button size=xlarge checked=true width=3px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-icon-button size=null checked=false width=1px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-icon-button size=null checked=true width=1px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-icon-button size=xsmall checked=false width=1px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-icon-button size=xsmall checked=true width=1px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-icon-button size=medium checked=false width=1px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-icon-button size=medium checked=true width=1px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-icon-button size=large checked=false width=2px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-icon-button size=large checked=true width=2px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+mx-switch-icon-button size=xlarge checked=false width=3px border=rgb(194, 202, 178) bg=rgba(0, 0, 0, 0)
+mx-switch-icon-button size=xlarge checked=true width=3px border=rgb(194, 202, 178) bg=rgb(46, 50, 39)
+
+## §8 CI: verify run 46661184989 on 02758cde3 (pull_request), read with gh
+headSha=02758cde321aaef4286b19842a0b0f7970f629e2 conclusion=success
+  scope: success (job 142690851774)
+  static: success (job 142691059865)
+  system-deps (firefox): success (job 142691060047)
+  system-deps (chromium): success (job 142691060374)
+  system-deps (webkit): success (job 142691060482)
+  records: skipped (job 142691063987)
+  firefox: success (job 142691291867)
+  measurements: success (job 142691292021)
+  docs: success (job 142691292026)
+  webkit: success (job 142691292040)
+  chromium: success (job 142691292642)
+  deploy: skipped (job 142692541300)
+  verify: success (job 142700397961)
+### job 142691291867, affected files
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (82 tests | 82 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/button/split-button.browser.test.ts (59 tests | 4 skipped) 4877ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (30 tests) 2063ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/SwitchCore.browser.test.ts (46 tests) 2494ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/button.browser.test.ts (27 tests) 1545ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-label-breaks.browser.test.ts (9 tests) 721ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 209ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-order.browser.test.ts (2 tests) 163ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-rtl.browser.test.ts (6 tests) 475ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 92ms
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 7003ms
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4697ms
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6554ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.color.spec.browser.test.ts (21 tests) 1126ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.spec.browser.test.ts (55 tests) 2843ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.override.spec.browser.test.ts (5 tests) 282ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/outline-width.spec.browser.test.ts (25 tests) 1277ms
+ Test Files  153 passed | 1 skipped (154)
+### job 142691292040, affected files
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (82 tests | 82 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/button/split-button.browser.test.ts (59 tests | 4 skipped) 4637ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (30 tests) 2025ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/SwitchCore.browser.test.ts (46 tests) 2468ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/button.browser.test.ts (27 tests) 1419ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-label-breaks.browser.test.ts (9 tests) 695ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 249ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-order.browser.test.ts (2 tests) 161ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-rtl.browser.test.ts (6 tests) 477ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 97ms
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 6765ms
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4688ms
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6631ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.color.spec.browser.test.ts (21 tests) 1164ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.override.spec.browser.test.ts (5 tests) 268ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.spec.browser.test.ts (55 tests) 2811ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/outline-width.spec.browser.test.ts (25 tests) 1263ms
+ Test Files  153 passed | 1 skipped (154)
+
+## §9 Baselines run 46661189266 on 02758cde3
+headSha=02758cde321aaef4286b19842a0b0f7970f629e2 conclusion=success
+  record: success
+  propose: success
+  unlabel: success

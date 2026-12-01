@@ -133,6 +133,7 @@ export const buttonAllowedTokensSelector: GroupSelector =
     'trailing-space',
     'outline.color',
     'outline.width',
+    'outlined.outline.width',
     'press.duration',
     'press.easing',
     'ripple.color',
