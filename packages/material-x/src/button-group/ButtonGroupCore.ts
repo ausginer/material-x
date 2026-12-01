@@ -2,19 +2,16 @@ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
   Controlled,
+  converters,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait, type Composed } from '@ydinjs/core/traits/composition.js';
-import { DISABLEABLE_ATTRS } from '@ydinjs/core/traits/disableable.js';
-import {
-  type Valuable,
-  VALUABLE_ATTRS,
-  type ValuableProps,
-} from '@ydinjs/core/traits/valuable.js';
+import { Disableable } from '@ydinjs/core/traits/disableable.js';
+import { Valuable, type ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import {
-  BUTTON_ATTRS,
+  ButtonLike,
   type ButtonCoreTraits,
   type ButtonCoreProps,
 } from '../button/ButtonCore.ts';
@@ -52,12 +49,6 @@ export type ButtonGroupCoreCSSProperties = Readonly<{
   '--md-button-group-inner-corner-size'?: string;
 }>;
 
-const BUTTON_CORE_ATTR_NAMES = Object.keys({
-  ...BUTTON_ATTRS,
-  ...DISABLEABLE_ATTRS,
-  ...VALUABLE_ATTRS,
-});
-
 export function useButtonGroupCore(
   host: ButtonGroupCore,
   template: HTMLTemplateElement,
@@ -77,5 +68,13 @@ export function useButtonGroupCore(
     size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
   });
 
-  useButtonGroupProvider(host, BUTTON_GROUP_CTX, BUTTON_CORE_ATTR_NAMES);
+  useButtonGroupProvider(
+    host,
+    BUTTON_GROUP_CTX,
+    Object.keys({
+      ...converters(ButtonLike),
+      ...converters(Disableable),
+      ...converters(Valuable),
+    }),
+  );
 }

@@ -9,8 +9,9 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { converters } from '@ydinjs/core/traits/attribute-traits.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { DISABLEABLE_ATTRS } from '@ydinjs/core/traits/disableable.js';
+import { Disableable } from '@ydinjs/core/traits/disableable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { Simplify } from 'type-fest';
 import '../button-group/connected-button-group.ts';
@@ -18,7 +19,7 @@ import { useCore } from '../core/utils/useCore.ts';
 import '../icon/icon.ts';
 import './button.ts';
 import {
-  BUTTON_ATTRS,
+  ButtonLike,
   type ButtonCoreTraits,
   type ButtonCoreProps,
   type ButtonSharedCSSProperties,
@@ -121,10 +122,10 @@ export default class SplitButton extends SplitButtonConstructor {
     useAttributes(
       this,
       Object.fromEntries(
-        Object.keys({ ...BUTTON_ATTRS, ...DISABLEABLE_ATTRS }).map((attr) => [
-          attr,
-          transfer(group, attr),
-        ]),
+        Object.keys({
+          ...converters(ButtonLike),
+          ...converters(Disableable),
+        }).map((attr) => [attr, transfer(group, attr)]),
       ),
     );
   }

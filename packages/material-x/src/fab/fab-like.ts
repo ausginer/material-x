@@ -1,7 +1,7 @@
 import { Bool, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import {
   AnyElement,
-  attributes,
+  attribute,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
@@ -11,17 +11,15 @@ export type FABColor = 'primary' | 'secondary';
 export type FABExtended = 'open' | 'closed';
 
 @trait
-@attributes({
-  size: Str as ConverterOf<FABSize>,
-  color: Str as ConverterOf<FABColor>,
-  extended: Str as ConverterOf<FABExtended>,
-  tonal: Bool,
-})
 export class FABLike extends AnyElement {
-  accessor size!: FABSize | null;
-  accessor color!: FABColor | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<FABSize>) accessor size!: FABSize | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<FABColor>) accessor color!: FABColor | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<FABExtended>)
   accessor extended!: FABExtended | null;
-  accessor tonal!: boolean;
+  @attribute(Bool) accessor tonal!: boolean;
 }
 
 export type FABLikeProps = Props<typeof FABLike>;

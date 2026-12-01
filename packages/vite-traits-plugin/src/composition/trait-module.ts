@@ -43,6 +43,7 @@ import {
   importedLocals,
   addImportRemovals,
   type ImportRemovals,
+  type LocalImport,
   syntheticExportName,
   unwrapTS,
   walk,
@@ -51,6 +52,9 @@ import {
 
 /** The specifier of core's layer (a), `traits/composition`. */
 const COMPOSITION_MODULE = /(?:^|\/)composition(?:\.[cm]?[jt]sx?)?$/u;
+
+/** The specifier of core's layer (b), `traits/attribute-traits`. */
+const ATTRIBUTE_TRAITS_MODULE = /(?:^|\/)attribute-traits(?:\.[cm]?[jt]sx?)?$/u;
 
 /**
  * How a trait class installs its brand: the `@trait` decorator in its source,
@@ -145,11 +149,10 @@ function checkTraitReferences(
         decorator.start,
       );
     }
-    // Layer (b) has already removed `@attributes(TABLE)`.
     if (node.decorators.length !== 1) {
       fail(
         CODE.TRAIT_DECORATOR,
-        `@${reference.name} is the class's first decorator, and the only other is @attributes(TABLE)`,
+        `@${reference.name} is the class's only decorator`,
         decorator.start,
       );
     }
@@ -416,6 +419,28 @@ export function brandName(
 /** The name of a trait static's hoisted value. */
 export function staticValueName(className: string, key: string): string {
   return syntheticExportName(`${className}.${key}`);
+}
+
+/**
+ * The name of a layer (b) trait's converter table, the module constant that
+ * `converters(Trait)` links to. The trait's own build and a consumer reading
+ * the same class name agree.
+ */
+export function converterTableName(className: string): string {
+  return syntheticExportName(`converters(${className})`);
+}
+
+/** Whether `specifier` names core's layer (b), `traits/attribute-traits`. */
+export function isAttributeTraitsModule(specifier: string): boolean {
+  return ATTRIBUTE_TRAITS_MODULE.test(specifier);
+}
+
+/** The local names bound to `name` imported from core's layer (b). */
+export function attributeTraitsLocals(
+  imports: ReadonlyMap<string, LocalImport>,
+  name: string,
+): ReadonlySet<string> {
+  return importedLocals(imports, name, ATTRIBUTE_TRAITS_MODULE);
 }
 
 /** Whether `specifier` names core's layer (a), `traits/composition`. */

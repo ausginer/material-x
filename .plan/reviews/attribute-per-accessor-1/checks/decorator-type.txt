@@ -1,0 +1,41 @@
+# The plan's reading-4 decorator type in place of attribute()'s exact one (probes/naive.py), core's declaration project, at f6e440c80.
+# Unmutated: Tests 64 passed (64). reading4 is the plan's form word for word; reading4-ctx keeps the context's static: false and private: false.
+== reading4
+-type AttributeDecorator<C> = <This extends HTMLElement, M>(
+-  target: [C] extends [ConverterFor<M>]
+-    ? ClassAccessorDecoratorTarget<This, M>
+-    : ConverterDoesNotFit<C, M>,
+-  context: ClassAccessorDecoratorContext<This, M> & {
+-    readonly static: false;
+-    readonly private: false;
+-  },
++type AttributeDecorator<V> = <This extends HTMLElement>(
++  target: ClassAccessorDecoratorTarget<This, V>,
++  context: ClassAccessorDecoratorContext<This, V>,
+-export function attribute<C>(_converter: C): AttributeDecorator<C> {
++export function attribute<V>(_converter: ConverterFor<V>): AttributeDecorator<V> {
+     × should reject a converter that reads null into an accessor that cannot be null
+     × should reject a converter wider than a literal union accessor
+     × should reject the decorator on a private accessor
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+TypeCheckError: Unused '@ts-expect-error' directive.
+TypeCheckError: Unused '@ts-expect-error' directive.
+TypeCheckError: Unused '@ts-expect-error' directive.
+      Tests  3 failed | 61 passed (64)
+== reading4-ctx
+-type AttributeDecorator<C> = <This extends HTMLElement, M>(
+-  target: [C] extends [ConverterFor<M>]
+-    ? ClassAccessorDecoratorTarget<This, M>
+-    : ConverterDoesNotFit<C, M>,
+-  context: ClassAccessorDecoratorContext<This, M> & {
++type AttributeDecorator<V> = <This extends HTMLElement>(
++  target: ClassAccessorDecoratorTarget<This, V>,
++  context: ClassAccessorDecoratorContext<This, V> & {
+-export function attribute<C>(_converter: C): AttributeDecorator<C> {
++export function attribute<V>(_converter: ConverterFor<V>): AttributeDecorator<V> {
+     × should reject a converter that reads null into an accessor that cannot be null
+     × should reject a converter wider than a literal union accessor
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+TypeCheckError: Unused '@ts-expect-error' directive.
+TypeCheckError: Unused '@ts-expect-error' directive.
+      Tests  2 failed | 62 passed (64)

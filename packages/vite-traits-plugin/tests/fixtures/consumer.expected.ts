@@ -1,8 +1,8 @@
 // oxlint-disable typescript/no-unsafe-call, typescript/no-unsafe-member-access -- the build-only export has no declaration
-import { setAttribute, Str } from '@ydinjs/core/attribute.js';
+import { Bool, setAttribute, Str } from '@ydinjs/core/attribute.js';
 import { impl } from '@ydinjs/core/traits/composition.js';
 import { Base } from './base.ts';
-import { $checkable, CHECKABLE_ATTRS } from './checkable.ts';
+import { $checkable } from './checkable.ts';
 import {
   $forwarding,
   __mxflat_targets_4683e789 as targets,
@@ -24,11 +24,11 @@ export default class Foo extends Base {
   ];
 
   get checked(): boolean {
-    return CHECKABLE_ATTRS.checked.from(this.getAttribute('checked'));
+    return Bool.from(this.getAttribute('checked'));
   }
 
   set checked(value: boolean) {
-    setAttribute(this, 'checked', CHECKABLE_ATTRS.checked.to(value));
+    setAttribute(this, 'checked', Bool.to(value));
   }
 
   get name(): string | null {

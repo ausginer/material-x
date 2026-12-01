@@ -1,27 +1,31 @@
 // oxlint-disable typescript/no-unsafe-type-assertion, max-classes-per-file, eslint/class-methods-use-this
 import { describe, expectTypeOf, it } from 'vitest';
-import { Bool, Str, type ConverterOf } from '../../src/attribute.ts';
+import { Bool, Num, Str, type ConverterOf } from '../../src/attribute.ts';
 import {
   AnyElement,
-  attributes,
+  attribute,
+  converters,
+  type ConverterFor,
   type Props,
 } from '../../src/traits/attribute-traits.ts';
 import { trait } from '../../src/traits/composition.ts';
 
-// Each attribute member is a `declare` field rather than `accessor name!: T`:
-// Vitest's typecheck collector can't walk an `accessor` member. The table's
-// type reads a member's type, which is the same in both forms.
+type Size = 'small' | 'large';
 
 @trait
-@attributes({ disabled: Bool })
 class Disableable extends AnyElement {
-  declare disabled: boolean;
+  @attribute(Bool) accessor disabled!: boolean;
 }
 
 @trait
-@attributes({ href: Str })
 class Linkable extends AnyElement {
-  declare href: string | null;
+  @attribute(Str) accessor href!: string | null;
+}
+
+@trait
+class Sized extends AnyElement {
+  @attribute(Str as ConverterOf<Size>) accessor size!: Size | null;
+  @attribute(Num) accessor count!: number | null;
 }
 
 @trait
@@ -29,178 +33,163 @@ class Focusing extends AnyElement {
   override focus(_options?: FocusOptions): void {}
 }
 
-const SHARED_ATTRS: Readonly<{ href: ConverterOf<string> }> = { href: Str };
 declare const NARROW: ConverterOf<'a' | 'b'>;
-const WRONG_ATTRS: Readonly<{ href: ConverterOf<boolean> }> = { href: Bool };
-const EXTRA_ATTRS: Readonly<{
-  href: ConverterOf<string>;
-  label: ConverterOf<string>;
-}> = { href: Str, label: Str };
 
-describe('attributes', () => {
-  it('should accept a converter that reads the member', () => {
+describe('attribute', () => {
+  it('should accept a converter that reads the accessor', () => {
     @trait
-    @attributes({ checked: Bool })
     class Checked extends AnyElement {
-      declare checked: boolean;
+      @attribute(Bool) accessor checked!: boolean;
     }
 
     expectTypeOf<Checked['checked']>().toEqualTypeOf<boolean>();
   });
 
-  it("should reject a converter of another member's type", () => {
+  it('should accept a narrowed converter that reads a literal union accessor', () => {
+    expectTypeOf<Sized['size']>().toEqualTypeOf<Size | null>();
+  });
+
+  it("should reject a converter of another type than the accessor's", () => {
     @trait
-    // @ts-expect-error: a string converter on a boolean
-    @attributes({ disabled: Str })
     class WrongConverter extends AnyElement {
-      declare disabled: boolean;
+      // @ts-expect-error: a string converter on a boolean
+      @attribute(Str) accessor disabled!: boolean;
     }
 
     expectTypeOf<WrongConverter>().toExtend<HTMLElement>();
   });
 
-  it('should reject a converter that reads null into a member that cannot be null', () => {
+  it('should reject a converter that reads null into an accessor that cannot be null', () => {
     @trait
-    // @ts-expect-error: Str reads null
-    @attributes({ label: Str })
     class WrongNullability extends AnyElement {
-      declare label: string;
+      // @ts-expect-error: Str reads null
+      @attribute(Str) accessor label!: string;
     }
 
     expectTypeOf<WrongNullability>().toExtend<HTMLElement>();
   });
 
-  it('should reject a converter narrower than the member', () => {
+  it('should reject a converter narrower than the accessor', () => {
     @trait
-    // @ts-expect-error: it couldn't write every value of the member
-    @attributes({ href: NARROW })
     class NarrowConverter extends AnyElement {
-      declare href: string | null;
+      // @ts-expect-error: it couldn't write every value of the accessor
+      @attribute(NARROW) accessor href!: string | null;
     }
 
     expectTypeOf<NarrowConverter>().toExtend<HTMLElement>();
   });
 
-  it('should reject a key that names no member', () => {
+  it('should reject a converter wider than a literal union accessor', () => {
     @trait
-    // @ts-expect-error: no member is named `disabld`
-    @attributes({ disabld: Bool })
-    class UnknownKey extends AnyElement {
-      declare disabled: boolean;
+    class WideConverter extends AnyElement {
+      // @ts-expect-error: Str reads any string into a Size
+      @attribute(Str) accessor size!: Size | null;
     }
 
-    expectTypeOf<UnknownKey>().toExtend<HTMLElement>();
+    expectTypeOf<WideConverter>().toExtend<HTMLElement>();
   });
 
-  it('should reject a key that names a method', () => {
+  it('should reject the decorator on a field', () => {
     @trait
-    // @ts-expect-error: a method isn't an attribute
-    @attributes({ disabled: Bool, toggle: Bool })
-    class MethodKey extends AnyElement {
-      declare disabled: boolean;
-
-      toggle(): void {}
+    class OnField extends AnyElement {
+      // @ts-expect-error: a field isn't an accessor
+      @attribute(Bool) disabled = false;
     }
 
-    expectTypeOf<MethodKey>().toExtend<HTMLElement>();
+    expectTypeOf<OnField>().toExtend<HTMLElement>();
   });
 
-  it('should reject a key that names a getter', () => {
+  it('should reject the decorator on a method', () => {
     @trait
-    // @ts-expect-error: a getter with no setter isn't an attribute
-    @attributes({ disabled: Bool, active: Bool })
-    class GetterKey extends AnyElement {
-      declare disabled: boolean;
+    class OnMethod extends AnyElement {
+      // @ts-expect-error: a method isn't an accessor
+      @attribute(Bool) toggle(): void {}
+    }
 
-      get active(): boolean {
+    expectTypeOf<OnMethod>().toExtend<HTMLElement>();
+  });
+
+  it('should reject the decorator on a getter', () => {
+    @trait
+    class OnGetter extends AnyElement {
+      // @ts-expect-error: a getter isn't an accessor
+      @attribute(Bool) get active(): boolean {
         return this.isConnected;
       }
     }
 
-    expectTypeOf<GetterKey>().toExtend<HTMLElement>();
+    expectTypeOf<OnGetter>().toExtend<HTMLElement>();
   });
 
-  it("should reject a key that names the base's member", () => {
+  it('should reject the decorator on a static accessor', () => {
     @trait
-    // @ts-expect-error: `hidden` is HTMLElement's
-    @attributes({ disabled: Bool, hidden: Bool })
-    class ElementKey extends AnyElement {
-      declare disabled: boolean;
+    class OnStatic extends AnyElement {
+      // @ts-expect-error: a static accessor isn't an instance's
+      @attribute(Bool) static accessor shared = false;
     }
 
-    expectTypeOf<ElementKey>().toExtend<HTMLElement>();
+    expectTypeOf<OnStatic>().toExtend<HTMLElement>();
   });
 
-  it('should reject every key for a class with no attribute member', () => {
+  it('should reject the decorator on a private accessor', () => {
     @trait
-    // @ts-expect-error: the class has no attribute member
-    @attributes({ hidden: Bool })
-    class NoAttributes extends AnyElement {
-      toggle(): void {}
+    class OnPrivate extends AnyElement {
+      // @ts-expect-error: a private accessor has no attribute
+      @attribute(Bool) accessor #open!: boolean;
+
+      get open(): boolean {
+        return this.#open;
+      }
     }
 
-    expectTypeOf<NoAttributes>().toExtend<HTMLElement>();
+    expectTypeOf<OnPrivate>().toExtend<HTMLElement>();
   });
 
-  it('should accept a shared table constant whose converters fit', () => {
-    @trait
-    @attributes(SHARED_ATTRS)
-    class SharedTable extends AnyElement {
-      declare href: string | null;
-    }
+  it('should reject the decorator on a class', () => {
+    // @ts-expect-error: a class isn't an accessor
+    @attribute(Bool)
+    class OnClass extends AnyElement {}
 
-    expectTypeOf<SharedTable['href']>().toEqualTypeOf<string | null>();
+    expectTypeOf<OnClass>().toExtend<HTMLElement>();
   });
 
-  it('should reject a shared table constant whose converters do not fit', () => {
+  it('should reject the decorator without a converter', () => {
     @trait
-    // @ts-expect-error: a boolean converter on a string
-    @attributes(WRONG_ATTRS)
-    class SharedWrong extends AnyElement {
-      declare href: string | null;
-    }
-
-    expectTypeOf<SharedWrong>().toExtend<HTMLElement>();
-  });
-
-  it('should reject a shared table constant with a key that names no member', () => {
-    @trait
-    // @ts-expect-error: no member is named `label`
-    @attributes(EXTRA_ATTRS)
-    class SharedExtra extends AnyElement {
-      declare href: string | null;
-    }
-
-    expectTypeOf<SharedExtra>().toExtend<HTMLElement>();
-  });
-
-  it('should reject the decorator without a table', () => {
-    @trait
-    // @ts-expect-error: TS1270, `attributes` takes the table
-    @attributes
     class Bare extends AnyElement {
-      declare disabled: boolean;
+      // @ts-expect-error: TS1240, `attribute` takes the converter
+      @attribute accessor disabled!: boolean;
     }
 
     expectTypeOf<Bare>().toExtend<HTMLElement>();
   });
 
-  it('should reject a call with the class and the table', () => {
-    @trait
-    class Called extends AnyElement {
-      static {
-        // @ts-expect-error: TS2554, `attributes` takes the table alone
-        attributes(this, { disabled: Bool });
-      }
+  it("should leave a decorated accessor's type its declared one", () => {
+    expectTypeOf<Linkable['href']>().toEqualTypeOf<string | null>();
+  });
+});
 
-      declare disabled: boolean;
-    }
-
-    expectTypeOf<Called>().toExtend<HTMLElement>();
+describe('converters', () => {
+  it("should give a trait's converter of each attribute accessor", () => {
+    expectTypeOf(converters(Sized)).toEqualTypeOf<{
+      readonly size: ConverterFor<Size | null>;
+      readonly count: ConverterFor<number | null>;
+    }>();
   });
 
-  it("should leave a decorated class's member types its declared ones", () => {
-    expectTypeOf<Linkable['href']>().toEqualTypeOf<string | null>();
+  it('should give no key for a trait without attribute members', () => {
+    const table = converters(Focusing);
+
+    expectTypeOf<keyof typeof table>().toBeNever();
+  });
+
+  it('should spread the tables of several traits', () => {
+    expectTypeOf({
+      ...converters(Disableable),
+      ...converters(Linkable),
+    }).toEqualTypeOf<{
+      disabled: ConverterFor<boolean>;
+      href: ConverterFor<string | null>;
+    }>();
   });
 });
 
@@ -217,9 +206,8 @@ describe('Props', () => {
 
   it('should give no props for a getter', () => {
     @trait
-    @attributes({ disabled: Bool })
     class WithGetter extends AnyElement {
-      declare disabled: boolean;
+      @attribute(Bool) accessor disabled!: boolean;
 
       get active(): boolean {
         return this.isConnected;

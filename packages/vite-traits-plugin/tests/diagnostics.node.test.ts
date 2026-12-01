@@ -9,7 +9,7 @@ import { lowerForAnalysis, viteTraitsPlugin } from '../src/plugin.ts';
 import { FIXTURES, fixtureId, transform } from './helpers.ts';
 
 const HEADER = `import { compose, trait, bound, type Composed, type Bound } from '@ydinjs/core/traits/composition.js';
-import { AnyElement, attributes } from '@ydinjs/core/traits/attribute-traits.js';
+import { AnyElement, attribute, converters } from '@ydinjs/core/traits/attribute-traits.js';
 import { Bool, Str } from '@ydinjs/core/attribute.js';
 import { Base } from './base.ts';
 import { Checkable } from './checkable.ts';
@@ -143,24 +143,14 @@ describe('build errors', () => {
       ),
     ],
     [
-      'an attribute table key with no accessor',
-      CODE.ATTRIBUTE_TABLE,
-      '@trait\n@attributes({ open: Bool, label: Str })\nexport class Extra extends AnyElement {\n  accessor open!: boolean;\n}\n',
-    ],
-    [
-      'an accessor with no table entry',
-      CODE.ATTRIBUTE_TABLE,
-      '@trait\n@attributes({ open: Bool })\nexport class Missing extends AnyElement {\n  accessor open!: boolean;\n  accessor label!: string | null;\n}\n',
-    ],
-    [
-      'a converter that is a call',
-      CODE.ATTRIBUTE_TABLE,
-      '@trait\n@attributes({ open: make() })\nexport class Called extends AnyElement {\n  accessor open!: boolean;\n}\n',
+      'an accessor without @attribute in an attribute trait',
+      CODE.ATTRIBUTE_ACCESSOR,
+      '@trait\nexport class Missing extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n  accessor label!: string | null;\n}\n',
     ],
     [
       'an accessor with an initializer',
       CODE.ATTRIBUTE_ACCESSOR,
-      '@trait\n@attributes({ open: Bool })\nexport class Initialized extends AnyElement {\n  accessor open = false;\n}\n',
+      '@trait\nexport class Initialized extends AnyElement {\n  @attribute(Bool) accessor open = false;\n}\n',
     ],
   ];
 
@@ -225,70 +215,104 @@ describe('build errors', () => {
     );
   });
 
-  describe('attributes-decorator', () => {
-    const TABLE = '({ open: Bool })';
-    const ACCESSOR = ' extends AnyElement {\n  accessor open!: boolean;\n}\n';
+  describe('attribute-decorator', () => {
+    const TRAIT = '@trait\nexport class Open extends AnyElement {\n';
     const misuses: ReadonlyArray<readonly [string, string, string]> = [
       [
         'the decorator not called',
-        `@trait\n@attributes\nexport class Bare${ACCESSOR}`,
-        '@attributes',
+        `${TRAIT}  @attribute accessor open!: boolean;\n}\n`,
+        '@attribute',
       ],
       [
-        'the decorator called with no table',
-        `@trait\n@attributes()\nexport class Empty${ACCESSOR}`,
-        '@attributes',
+        'the decorator called with no converter',
+        `${TRAIT}  @attribute() accessor open!: boolean;\n}\n`,
+        '@attribute',
       ],
       [
         'the decorator called with two arguments',
-        `@trait\n@attributes({ open: Bool }, {})\nexport class Two${ACCESSOR}`,
-        '@attributes',
+        `${TRAIT}  @attribute(Bool, Str) accessor open!: boolean;\n}\n`,
+        '@attribute',
       ],
       [
         'the decorator called with a spread',
-        `const TABLES = [{ open: Bool }];\n@trait\n@attributes(...TABLES)\nexport class Spread${ACCESSOR}`,
-        '@attributes',
+        `const CONVERTERS = [Bool];\n${TRAIT}  @attribute(...CONVERTERS) accessor open!: boolean;\n}\n`,
+        '@attribute',
       ],
       [
-        'the decorator on a class that @trait does not decorate',
-        `@attributes${TABLE}\nexport class Plain${ACCESSOR}`,
-        '@attributes',
+        'a converter that is a call',
+        `${TRAIT}  @attribute(make()) accessor open!: boolean;\n}\n`,
+        'make()',
       ],
       [
-        'the decorator above @trait',
-        `@attributes${TABLE}\n@trait\nexport class Reversed${ACCESSOR}`,
-        '@attributes',
+        'the decorator on a class',
+        '@trait\n@attribute(Bool)\nexport class Open extends AnyElement {}\n',
+        '@attribute',
       ],
       [
-        'the decorator twice',
-        `@trait\n@attributes${TABLE}\n@attributes${TABLE}\nexport class Twice${ACCESSOR}`,
-        `@attributes${TABLE}\nexport`,
+        'the decorator on a field',
+        `${TRAIT}  @attribute(Bool) open!: boolean;\n}\n`,
+        '@attribute',
       ],
       [
-        'the decorator on a class expression',
-        `export const Expressed = @trait @attributes${TABLE} class extends AnyElement {};\n`,
-        '@attributes',
+        'the decorator on a method',
+        `${TRAIT}  @attribute(Bool) open(): void {}\n}\n`,
+        '@attribute',
       ],
       [
-        'the decorator on a nested class',
-        `export function make(): unknown {\n  @trait\n  @attributes${TABLE}\n  class Inner${ACCESSOR}  return Inner;\n}\n`,
-        '@attributes',
+        'the decorator on a getter',
+        `${TRAIT}  @attribute(Bool) get open(): boolean { return true; }\n}\n`,
+        '@attribute',
       ],
       [
-        'the decorator on a member',
-        `export class Host {\n  @attributes${TABLE}\n  run(): void {}\n}\n`,
-        '@attributes',
+        'the decorator on a static accessor',
+        `${TRAIT}  @attribute(Bool) static accessor open: boolean;\n}\n`,
+        '@attribute',
       ],
       [
-        'a call of attributes in a static block',
-        `@trait\nexport class Old extends AnyElement {\n  static {\n    attributes(this, { open: Bool });\n  }\n\n  accessor open!: boolean;\n}\n`,
-        'attributes(this',
+        'the decorator on a private accessor',
+        `${TRAIT}  @attribute(Bool) accessor #open!: boolean;\n}\n`,
+        '@attribute',
       ],
-      ['a re-export of attributes', 'export { attributes };\n', 'attributes }'],
       [
-        'attributes passed as a value',
-        'export const declare = attributes;\n',
-        'attributes;',
+        'the decorator in a class that @trait does not decorate',
+        'export class Plain extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n}\n',
+        '@attribute',
+      ],
+      [
+        'the decorator in a class with a second class decorator',
+        `const sealed = (_value: unknown, _context: unknown): void => {};\n@sealed\n${TRAIT}  @attribute(Bool) accessor open!: boolean;\n}\n`,
+        '@attribute',
+      ],
+      [
+        'the decorator in a class expression',
+        'export const Expressed = @trait class extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n};\n',
+        '@attribute',
+      ],
+      [
+        'the decorator in a nested class',
+        'export function make(): unknown {\n  @trait\n  class Inner extends AnyElement {\n    @attribute(Bool) accessor open!: boolean;\n  }\n  return Inner;\n}\n',
+        '@attribute',
+      ],
+      [
+        'the decorator twice on one accessor',
+        `${TRAIT}  @attribute(Bool) @attribute(Bool) accessor open!: boolean;\n}\n`,
+        '@attribute',
+      ],
+      [
+        'the decorator beside another decorator on the accessor',
+        `const sealed = (_value: unknown, _context: unknown): void => {};\n${TRAIT}  @sealed @attribute(Bool) accessor open!: boolean;\n}\n`,
+        '@attribute',
+      ],
+      [
+        'a call of attribute in a static block',
+        `${TRAIT}  static {\n    attribute(Bool);\n  }\n}\n`,
+        'attribute(Bool);',
+      ],
+      ['a re-export of attribute', 'export { attribute };\n', 'attribute }'],
+      [
+        'attribute passed as a value',
+        'export const declare = attribute;\n',
+        'attribute;',
       ],
     ];
 
@@ -296,32 +320,21 @@ describe('build errors', () => {
       'should fail the build at the decorator for %s',
       async (_, body, marker) => {
         await expect(run(body)).rejects.toMatchObject({
-          code: CODE.ATTRIBUTES_DECORATOR,
+          code: CODE.ATTRIBUTE_DECORATOR,
           pos: HEADER.length + body.indexOf(marker),
         });
       },
     );
 
-    it('should fail the build for a third decorator beside @trait and @attributes', async () => {
-      const body = `const sealed = (_value: unknown, _context: unknown): void => {};\n@trait\n@attributes${TABLE}\n@sealed\nexport class Third${ACCESSOR}`;
+    const BARE = `${TRAIT}  @attribute accessor open!: boolean;\n}\n`;
 
-      // The trait module's transform reads layer (b)'s output, so the
-      // position is an offset in that text.
-      await expect(run(body)).rejects.toMatchObject({
-        code: CODE.TRAIT_DECORATOR,
-      });
-    });
-
-    it("should reach a bare @attributes through the flattener's loader", () => {
+    it("should reach a bare @attribute through the flattener's loader", () => {
       expect(() =>
-        lowerForAnalysis(
-          fixtureId('virtual-bare.ts'),
-          `${HEADER}@trait\n@attributes\nexport class Bare${ACCESSOR}`,
-        ),
-      ).toThrow(expect.objectContaining({ code: CODE.ATTRIBUTES_DECORATOR }));
+        lowerForAnalysis(fixtureId('virtual-bare.ts'), `${HEADER}${BARE}`),
+      ).toThrow(expect.objectContaining({ code: CODE.ATTRIBUTE_DECORATOR }));
     });
 
-    it("should reach a bare @attributes through layer (b)'s transform", () => {
+    it("should reach a bare @attribute through layer (b)'s transform", () => {
       const [attributesPlugin] = viteTraitsPlugin();
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       const hook = attributesPlugin!.transform as (
@@ -336,13 +349,60 @@ describe('build errors', () => {
       };
 
       expect(() =>
-        hook.call(
-          context,
-          `${HEADER}@trait\n@attributes\nexport class Bare${ACCESSOR}`,
-          fixtureId('virtual-bare.ts'),
-        ),
-      ).toThrow(CODE.ATTRIBUTES_DECORATOR);
+        hook.call(context, `${HEADER}${BARE}`, fixtureId('virtual-bare.ts')),
+      ).toThrow(CODE.ATTRIBUTE_DECORATOR);
     });
+  });
+
+  describe('attribute-converters', () => {
+    const misuses: ReadonlyArray<readonly [string, string, string]> = [
+      [
+        'converters not called',
+        'export const read = converters;\n',
+        'converters;',
+      ],
+      [
+        'converters called with no argument',
+        'export const table = converters();\n',
+        'converters()',
+      ],
+      [
+        'converters called with two arguments',
+        'export const table = converters(Checkable, Checkable);\n',
+        'converters(',
+      ],
+      [
+        'converters called with a member expression',
+        'export const table = converters(Checkable.prototype);\n',
+        'converters(',
+      ],
+      ['a re-export of converters', 'export { converters };\n', 'converters }'],
+      [
+        'a class that is not a trait',
+        'class Plain {}\nexport const table = converters(Plain);\n',
+        'Plain);',
+      ],
+      [
+        'a trait with no @attribute accessor',
+        `${traitClass('Plain', '')}export const table = converters(Plain);\n`,
+        'Plain);',
+      ],
+      [
+        'a name the module neither declares nor imports',
+        'export const table = converters(Missing);\n',
+        'Missing);',
+      ],
+    ];
+
+    it.each(misuses)(
+      'should fail the build at the use for %s',
+      async (_, body, marker) => {
+        await expect(run(body)).rejects.toMatchObject({
+          code: CODE.ATTRIBUTE_CONVERTERS,
+          pos: HEADER.length + body.indexOf(marker),
+        });
+      },
+    );
   });
 
   it('should fail the build for a trait member that parses to another tree in TypeScript', async () => {
@@ -984,7 +1044,7 @@ describe('composition-shape and value references', () => {
 
 describe('diagnostics through the load stage', () => {
   const IMPORTS = `import { Bool, Str } from '@ydinjs/core/attribute.js';
-import { AnyElement, attributes } from '@ydinjs/core/traits/attribute-traits.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 `;
   // Each module is a documented class with its decorators above `export`,
@@ -996,14 +1056,14 @@ import { trait } from '@ydinjs/core/traits/composition.js';
       `const sealed = (_value: unknown, _context: unknown): void => {};\n\n/** Doc. */\n@trait\n@sealed\nexport class Sealed extends AnyElement {}\n`,
     ],
     [
-      'attributes-decorator',
-      'reversed.ts',
-      '/** Doc. */\n@attributes({ open: Bool })\n@trait\nexport class Reversed extends AnyElement {\n  accessor open!: boolean;\n}\n',
+      'attribute-decorator',
+      'sealed-attribute.ts',
+      'const sealed = (_value: unknown, _context: unknown): void => {};\n\n/** Doc. */\n@trait\n@sealed\nexport class Sealed extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n}\n',
     ],
     [
-      'attribute-table',
-      'extra.ts',
-      '/** Doc. */\n@trait\n@attributes({ open: Bool, label: Str })\nexport class Extra extends AnyElement {\n  accessor open!: boolean;\n}\n',
+      'attribute-accessor',
+      'missing.ts',
+      '/** Doc. */\n@trait\nexport class Missing extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n  accessor label!: string | null;\n}\n',
     ],
     [
       'trait-decorator',

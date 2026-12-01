@@ -1,0 +1,19 @@
+# .plan/manifest-js-exports-1/probes/js-exports.ts on the build of origin/main e36ded7a8, 2026-12-01
+js exports checked: 44; not exported by the built module: 17
+src/card/card.ts	CardVariant	./card-like.ts
+src/divider/divider.ts	DividerInset	./divider-like.ts
+src/divider/divider.ts	DividerOrientation	./divider-like.ts
+src/fab/fab.ts	FABColor	./fab-like.ts
+src/fab/fab.ts	FABExtended	./fab-like.ts
+src/fab/fab.ts	FABSize	./fab-like.ts
+src/list/sortable-list.ts	ReorderEventInit	./reorder-event.ts
+src/select/select.ts	OptionCSSProperties	./option.ts
+src/select/select.ts	OptionEvents	./option.ts
+src/select/select.ts	OptionProperties	./option.ts
+src/slider/slider.ts	SliderSize	./slider-like.ts
+src/text-field/multiline-text-field.ts	TextFieldProperties	./TextFieldCore.ts
+src/text-field/multiline-text-field.ts	TextFieldEvents	./TextFieldCore.ts
+src/text-field/multiline-text-field.ts	TextFieldCSSProperties	./TextFieldCore.ts
+src/text-field/text-field.ts	TextFieldProperties	./TextFieldCore.ts
+src/text-field/text-field.ts	TextFieldEvents	./TextFieldCore.ts
+src/text-field/text-field.ts	TextFieldCSSProperties	./TextFieldCore.ts

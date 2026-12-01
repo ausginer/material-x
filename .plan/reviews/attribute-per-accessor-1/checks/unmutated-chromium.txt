@@ -1,0 +1,11 @@
+# Unmutated at f6e440c80, Chromium, after the root build at the head.
+### plugin
+ Test Files  12 passed (12)
+      Tests  280 passed (280)
+### core
+ Test Files  33 passed (33)
+      Tests  476 passed (476)
+Type Errors  no errors
+### material-x
+ Test Files  59 passed (59)
+      Tests  3253 passed | 2 expected fail | 2 skipped (3257)

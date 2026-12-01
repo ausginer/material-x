@@ -1,0 +1,10 @@
+# vitest --project node in packages/material-x, with the plugin, 2026-12-01
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+
+
+ Test Files  5 passed (5)
+      Tests  69 passed (69)
+   Start at  10:19:37
+   Duration  5.30s (import 51%, tests 43%, setup 3%, worker 2%, transform 2%)
+

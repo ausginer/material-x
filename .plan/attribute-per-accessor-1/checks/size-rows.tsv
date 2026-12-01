@@ -1,0 +1,40 @@
+package	row	before	after	delta	limit
+box-quad	index	1182	1182	0	1182
+core	element	277	277	0	340
+core	emitter	198	198	0	210
+material-x	button/button	4965	4920	-45	
+material-x	button/icon-button	5220	5197	-23	
+material-x	button/link-button	4926	4898	-28	
+material-x	button/switch-button	5534	5471	-63	
+material-x	button/switch-icon-button	5938	5866	-72	
+material-x	button/split-button	7802	7740	-62	
+material-x	button-group/button-group	3104	3065	-39	
+material-x	button-group/connected-button-group	4133	4104	-29	
+material-x	card/card	1303	1303	0	
+material-x	checkbox/checkbox	4327	4246	-81	
+material-x	divider/divider	980	980	0	
+material-x	fab/fab	4129	4115	-14	
+material-x	icon/icon	712	712	0	
+material-x	list/list	584	584	0	
+material-x	list/list-item	2853	2853	0	
+material-x	list/list-button-item	5035	5025	-10	
+material-x	list/list-link-item	5250	5198	-52	
+material-x	list/sortable-list	10056	10056	0	
+material-x	radio/radio	3870	3794	-76	
+material-x	select/option	1566	1548	-18	
+material-x	select/select	6940	6880	-60	
+material-x	slider/slider	3981	3936	-45	
+material-x	text-field/multiline-text-field	4516	4442	-74	
+material-x	text-field/text-field	8631	8527	-104	
+material-x	top-app-bar/top-app-bar	1391	1391	0	
+material-x	complete	29804	29590	-214	
+drag	draggable alone	2189	2189	0	2189
+drag	draggable + lift	3932	3932	0	3932
+drag	example: resize handle	3265	3265	0	3265
+drag	example: drop zone	4570	4570	0	4570
+drag	example: canvas group	3261	3261	0	3261
+drag	freeDrag	4984	4984	0	4984
+drag	freeDrag + bounds + landing	5465	5465	0	5465
+drag	sortable + y	6695	6695	0	6698
+drag	sortable + xy	6649	6649	0	6651
+drag	complete	7552	7552	0	7554
