@@ -84,3 +84,16 @@ Today the lift writes `transition: none`, so that no transition animates its own
 - (c) `transition: none`, as today. The list item keeps its `!important`.
 
 **Answered 2026-11-30 by the owner: (a),** relayed by the coordinator.
+
+## Dated 2026-12-01 by the architect: rows and text for #387's review
+
+`DRD-73`'s note of this date rules on the [feature proof](../reviews/lift-styles-1/feature-proof-claude.md). This is its work list, after which Q3's answer may add more. The rows name no engine, and observe the transition that runs, not the inline text the lift wrote.
+
+| # | Row, in `@ydinjs/drag`'s tests | Witness |
+| --- | --- | --- |
+| T3 | A visual with `transition: --a 1s cubic-bezier(0.2, 0, 0, 1), translate 1s linear` on a registered `--a`. During the lift, a change of `--a` starts a transition whose easing is `cubic-bezier(0.2, 0, 0, 1)`, and the visual has no running `translate` transition | Fails with `LIST_SEPARATOR` splitting on every comma |
+| T4 | A visual with `transition-property: --a, --b, opacity` on registered `--a` and `--b`, `transition-duration: 1s` and `transition-delay: 0s, 0.25s`. During the lift, a change of `--b` starts a transition of 1s with a delay of 0.25s, and a change of `--a` one of 1s with none | Fails with `list[i]` in place of `list[i % list.length]` |
+
+**`packages/material-x/src/list/sortable-list.ts`, the _Lift_ bullet:** _"…takes Material's reorder colors. A page's `color` and `background-color` on an `mx-list-item` replace them."_ becomes _"…takes Material's reorder colors. A page's `color` and `background-color` on an `mx-list-item` replace them, and a page's popover rule that sets either keeps that one at the color the item had before the lift."_ The bullet's sentences on `--md-list-item-container-color` and on other popover rules stay. Under Q3 (b), _"sets either keeps that one"_ becomes _"sets `background-color` keeps it"_.
+
+**Checks:** T3 and T4 with their witnesses in Chromium. Drag's `just size` doesn't change, because no source changes.
