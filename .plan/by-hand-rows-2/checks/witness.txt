@@ -1,5 +1,5 @@
-# .plan/by-hand-rows-2/probes/witness.ts on repo/by-hand-rows-2 at 96b9a022c with the 18 settled rows changed in the working tree, Chromium, 2026-12-01
-# Each section: the mutation, the replacement in the production package, whether any line names a bridge throw, and each failed row with the assertion messages.
+# .plan/by-hand-rows-2/probes/witness.ts on repo/by-hand-rows-2 at 2ab3da871 with OD-1's and OD-3's 11 rows changed in the working tree, Chromium, 2026-12-01
+# Each section: the mutation, the replacement in the production package, whether any line names a bridge throw, and each failed row with the assertion messages. Vitest prints a message once for rows that share it. The first 15 sections reproduce the reading at 96b9a022c line for line.
 
 == slider focus indicator colour
 packages/material-x/src/core/styles/focus/tokens.ts: 'focus.indicator.color': 'md.sys.color.secondary' -> 'focus.indicator.color': 'md.sys.color.tertiary'
@@ -197,3 +197,64 @@ exit 1; bridge throw: no
       Tests  1 failed | 20 passed (21)
  FAIL  |spec (chromium)| tests/button/button.color.spec.browser.test.ts:105 > mx-button text colour contract > should render the tokenized container colour
 AssertionError: expected 'rgb(255, 0, 0)' to be 'rgba(0, 0, 0, 0)' // Object.is equality
+
+== select menu block padding
+packages/material-x/src/select/styles/utils.ts: 'menu.container.padding.block': '8px' -> 'menu.container.padding.block': '4px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:493 > select filled menu contract > should pad the menu in its block axis
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:493 > select outlined menu contract > should pad the menu in its block axis
+AssertionError: expected 4 to be 8 // Object.is equality
+
+== select menu item inline padding
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.padding.inline': '12px' -> 'menu.list-item.padding.inline': '16px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:514 > select filled menu contract > should pad each item in its inline axis
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:514 > select outlined menu contract > should pad each item in its inline axis
+AssertionError: expected [ '16px', '16px' ] to deeply equal [ '12px', '12px' ]
+
+== select menu item gap
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.gap': '12px' -> 'menu.list-item.gap': '16px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:525 > select filled menu contract > should separate an item’s parts by its gap
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:525 > select outlined menu contract > should separate an item’s parts by its gap
+AssertionError: expected 16 to be 12 // Object.is equality
+
+== select menu item disabled opacity
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.disabled.opacity': '0.38' -> 'menu.list-item.disabled.opacity': '0.5'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:603 > select filled menu contract > should draw a disabled item’s label at its opacity
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:603 > select outlined menu contract > should draw a disabled item’s label at its opacity
+AssertionError: expected [ 25, 29, 19, 0.5 ] to deeply equal [ 25, 29, 19, 0.38 ]
+
+== select container height
+packages/material-x/src/select/styles/default/tokens.ts: 'container.height': '56px' -> 'container.height': '48px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:365 > select filled field geometry contract > should render the container height
+AssertionError: expected 52 to be 56 // Object.is equality
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:365 > select outlined field geometry contract > should render the container height
+AssertionError: expected 48 to be 56 // Object.is equality
+
+== text field populated label row as it, unmutated
+packages/material-x/tests/text-field/text-field.spec.browser.test.ts: it.fails('should centre the populated label -> it('should centre the populated label
+exit 1; bridge throw: no
+      Tests  2 failed | 156 passed (158)
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-multiline-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+AssertionError: expected 15 to be 16 // Object.is equality
+
+== text field focus block padding, with the populated label row as it
+packages/material-x/src/text-field/styles/default/tokens.ts: 'container.focus.padding.block': '8px' -> 'container.focus.padding.block': '12px'
+packages/material-x/tests/text-field/text-field.spec.browser.test.ts: it.fails('should centre the populated label -> it('should centre the populated label
+exit 1; bridge throw: no
+      Tests  4 failed | 154 passed (158)
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:495 > mx-text-field filled container contract > should render the container height
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:495 > mx-multiline-text-field filled container contract > should render the container height
+AssertionError: expected 64 to be 56 // Object.is equality
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-multiline-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+AssertionError: expected 19 to be 16 // Object.is equality

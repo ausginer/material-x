@@ -1,24 +1,13 @@
-# .plan/by-hand-rows-1/probes/by-hand.ts and .plan/by-name-rows-1/probes/by-name.ts over .plan/by-name-rows-1/probes/reads.sh's log, on repo/by-hand-rows-2 at 96b9a022c with the 18 settled rows changed in the working tree, Chromium, 2026-12-01
+# .plan/by-hand-rows-1/probes/by-hand.ts and .plan/by-name-rows-1/probes/by-name.ts over .plan/by-name-rows-1/probes/reads.sh's log, on repo/by-hand-rows-2 at 2ab3da871 with OD-1's and OD-3's 11 rows changed in the working tree, Chromium, 2026-12-01
 # spec project: Tests  1573 passed | 2 expected fail | 1 skipped (1576)
 
 ## by-hand.ts
-reads: 751 requests, 1628 token reads
-by hand: 12 distinct (kind, file, contract, state, token): {"literal":12}
+reads: 743 requests, 1616 token reads
+by hand: 1 distinct (kind, file, contract, state, token): {"literal":1}
 kind	file	contract	state	token	channel	value given
 literal	packages/material-x/tests/core/elements/CheckableCore.spec.browser.test.ts	checkbox.default	default	icon.size	append	"24px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.filled	default	container.height	append	"56px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.container.padding.block	append	"8px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.list-item.disabled.opacity	append	"0.38"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.list-item.gap	append	"12px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.list-item.padding.inline	append	"12px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined	default	container.height	append	"56px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.container.padding.block	append	"8px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.list-item.disabled.opacity	append	"0.38"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.list-item.gap	append	"12px"
-literal	packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.list-item.padding.inline	append	"12px"
-literal	packages/material-x/tests/text-field/text-field.spec.browser.test.ts	text-field.default	default	container.focus.padding.block	append	"8px"
 
 ## by-name.ts
-reads: 751 requests, 1628 token reads
+reads: 743 requests, 1616 token reads
 by-name: 0 distinct (file, contract, state, token)
 file	contract	state	token	named token

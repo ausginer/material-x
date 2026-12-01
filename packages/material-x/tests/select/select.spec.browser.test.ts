@@ -350,14 +350,24 @@ describe('select outlined field', () => {
   });
 });
 
+/**
+ * The field's container height, in px.
+ *
+ * source: https://m3.material.io/components/text-fields/specs, section
+ *   Measurements, the text table, row "Default container height 56dp", read
+ *   by the owner, 2026-12-01.
+ * reviewed: 2026-12-01
+ * reason: the store's container height tokens of both selects are deprecated.
+ */
+const CONTAINER_HEIGHT = 56;
+
 describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
   it('should render the container height', async () => {
-    const values = await resolveTokens(variant, 'rest', ['container.height']);
     const select = await createSelect(variant.outlined);
 
     expect(
       getPart(select, '.notched-outline').getBoundingClientRect().height,
-    ).toBe(pixels(values['container.height']!));
+    ).toBe(CONTAINER_HEIGHT);
   });
 
   it('should draw the dropdown arrow at the trailing icon’s size', async () => {
@@ -397,6 +407,33 @@ describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
     });
   });
 });
+
+/*
+ * The baseline menu's measurements, in px, which both variants draw.
+ *
+ * source: https://m3.material.io/components/menus/specs, section
+ *   Measurements, read by the owner, 2026-12-01:
+ *   - the block padding: the "Menu (baseline)" redline, alt text "Diagram of a
+ *     baseline menu's padding, text alignment, height, and width", which marks
+ *     8 at the container's top and bottom;
+ *   - the inline padding: the text table "Baseline menu padding and size
+ *     measurements", rows "Left/right padding 12dp" and "Left/right padding
+ *     with-icon 12dp";
+ *   - the gap: the same table, row "Padding between elements within a list
+ *     item 12dp".
+ * reviewed: 2026-12-01
+ * reason: no current token gives the baseline menu's measurements.
+ */
+const MENU_PADDING_BLOCK = 8;
+const MENU_ITEM_PADDING_INLINE = 12;
+const MENU_ITEM_GAP = 12;
+
+/**
+ * A disabled item's opacity. The package gives the value by hand, so the row
+ * compares with this Material token and not with the package's value.
+ */
+const MENU_ITEM_DISABLED_OPACITY =
+  'md.comp.menus.standard.menu-item.disabled.label-text.opacity';
 
 describe.each(VARIANTS)('select $name menu contract', (variant) => {
   it('should draw the menu container in its colour', async () => {
@@ -454,17 +491,12 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
   });
 
   it('should pad the menu in its block axis', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.container.padding.block',
-    ]);
     const select = await createSelect(variant.outlined);
     await openMenu(select);
     const menu = getPart(select, '[part=menu]').getBoundingClientRect();
     const first = getOption(select, 0).getBoundingClientRect();
 
-    expect(first.top - menu.top).toBe(
-      pixels(values['menu.container.padding.block']!),
-    );
+    expect(first.top - menu.top).toBe(MENU_PADDING_BLOCK);
   });
 
   it('should render each item at its height', async () => {
@@ -480,21 +512,17 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
   });
 
   it('should pad each item in its inline axis', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.list-item.padding.inline',
-    ]);
     const select = await createSelect(variant.outlined);
     await openMenu(select);
     const style = getComputedStyle(getOption(select, 1));
 
     expect([style.paddingInlineStart, style.paddingInlineEnd]).toEqual([
-      values['menu.list-item.padding.inline'],
-      values['menu.list-item.padding.inline'],
+      `${MENU_ITEM_PADDING_INLINE}px`,
+      `${MENU_ITEM_PADDING_INLINE}px`,
     ]);
   });
 
   it('should separate an item’s parts by its gap', async () => {
-    const values = await resolveMenuTokens(variant, ['menu.list-item.gap']);
     const select = await createSelect(variant.outlined);
     await openMenu(select);
     const option = getOption(select, 0);
@@ -503,7 +531,7 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
       .shadowRoot!.querySelector('.label')!
       .getBoundingClientRect();
 
-    expect(label.left - icon.right).toBe(pixels(values['menu.list-item.gap']!));
+    expect(label.left - icon.right).toBe(MENU_ITEM_GAP);
   });
 
   it('should set each item’s label in its typeface and colour', async () => {
@@ -573,9 +601,9 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
   );
 
   it('should draw a disabled item’s label at its opacity', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.list-item.label-text.color',
-      'menu.list-item.disabled.opacity',
+    const [values, { values: named }] = await Promise.all([
+      resolveMenuTokens(variant, ['menu.list-item.label-text.color']),
+      commands.resolveMaterialTokens({ tokens: [MENU_ITEM_DISABLED_OPACITY] }),
     ]);
     const select = await createSelect(variant.outlined);
     await openMenu(select);
@@ -583,7 +611,7 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
     expect(paintedColor(getOption(select, 2), 'color')).toEqual(
       expectedColor(
         values['menu.list-item.label-text.color']!,
-        values['menu.list-item.disabled.opacity'],
+        named[MENU_ITEM_DISABLED_OPACITY],
       ),
     );
   });
