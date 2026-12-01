@@ -59,11 +59,12 @@ const SortableListConstructor: Composed<
  *   where it was, so the next press moves the item again. A focused handle, or
  *   item without one, is described as _Use the arrow keys to move_.
  * - **Lift.** During a drag, the item element carries `popover="manual"` and
- *   matches `[popover]` and `:popover-open`. The lift keeps the item's size,
- *   position, padding, border, overflow, color and background color. In a
- *   pointer drag, an item that isn't disabled takes Material's reorder colors,
- *   and they replace a page's `color` and `background-color` on an
- *   `mx-list-item`. `--md-list-item-container-color` still overrides the
+ *   matches `[popover]` and `:popover-open`. The lift keeps the item's size and
+ *   position, and its padding, border, overflow, color and background color
+ *   against the user agent's popover style. In a pointer drag, an item that
+ *   isn't disabled takes Material's reorder colors. A page's `color` and
+ *   `background-color` on an `mx-list-item` replace them.
+ *   `--md-list-item-container-color` still overrides the
  *   container color. A page's popover rule that sets other properties, such as
  *   `box-shadow`, applies to the item while it is lifted.
  * - **Neighbors.** The items that a move pushes aside slide to their new
