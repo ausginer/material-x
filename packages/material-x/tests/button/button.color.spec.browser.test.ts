@@ -103,15 +103,15 @@ describe.each(COLOR_CASES)('mx-button $name colour contract', (testCase) => {
 });
 
 describe('mx-button outlined contract', () => {
-  it('should render the tokenized outline width and colour', async () => {
+  // The outline's width is the size's, which outline-width.spec covers.
+  it('should render the tokenized outline colour', async () => {
     const expected = await commands.resolveTokenContract({
       contract: 'button.color.outlined',
       state: 'default',
-      tokens: ['outline.width', 'outline.color'],
+      tokens: ['outline.color'],
     });
     const style = getComputedStyle(getImplementation(createButton('outlined')));
 
-    expect(style.borderInlineStartWidth).toBe(expected.values['outline.width']);
     expect(style.borderInlineStartColor).toBe(
       resolveComputed('color', String(expected.values['outline.color'])),
     );
