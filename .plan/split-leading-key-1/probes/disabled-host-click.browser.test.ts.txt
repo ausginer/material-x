@@ -1,0 +1,149 @@
+// Copied into packages/material-x/tests/button/ to run, and removed after.
+// Where a click that an enabled native button makes stops, when an ancestor
+// host across a shadow boundary is disabled.
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+
+class Face extends HTMLElement {
+  static formAssociated = true;
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = '<button>x</button>';
+  }
+}
+
+class Plain extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = '<button>x</button>';
+  }
+}
+
+customElements.define('probe-face', Face);
+customElements.define('probe-plain', Plain);
+
+const frame = async () =>
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+
+type Stop = Readonly<{ name: string; target: EventTarget }>;
+
+/** Records, per action, which of `stops` a `click` reached, in order. */
+async function run(stops: readonly Stop[], button: HTMLButtonElement) {
+  const seen: string[] = [];
+
+  for (const { name, target } of stops) {
+    target.addEventListener('click', () => seen.push(name));
+  }
+
+  const take = () => seen.splice(0).join(' ') || '-';
+  const result: Record<string, string> = {};
+
+  button.focus();
+  await userEvent.keyboard('{Enter}');
+  await frame();
+  result.enter = take();
+  await userEvent.keyboard(' ');
+  await frame();
+  result.space = take();
+
+  const { left, top, width, height } = button.getBoundingClientRect();
+  await commands.pointerPress(left + width / 2, top + height / 2);
+  await commands.pointerRelease();
+  await frame();
+  result.pointer = take();
+
+  button.click();
+  result.clickMethod = take();
+
+  button.dispatchEvent(
+    new MouseEvent('click', { bubbles: true, composed: true }),
+  );
+  result.dispatched = take();
+
+  // The next case starts with nothing focused and no earlier element.
+  document.body.replaceChildren();
+
+  return result;
+}
+
+async function minimal(tag: string, disabled: boolean) {
+  const host = document.createElement(tag);
+
+  if (disabled) {
+    host.setAttribute('disabled', '');
+  }
+
+  document.body.append(host);
+  await frame();
+  const button = host.shadowRoot!.querySelector('button')!;
+
+  return {
+    hostDisabled: host.matches(':disabled'),
+    ...(await run(
+      [
+        { name: 'button', target: button },
+        { name: 'root', target: host.shadowRoot! },
+        { name: 'host', target: host },
+        { name: 'body', target: document.body },
+      ],
+      button,
+    )),
+  };
+}
+
+/**
+ * The split button disabled, as it is; or, with `m3`, in M3's state: the host
+ * disabled, and its group and leading member not.
+ */
+async function split(m3: boolean) {
+  const host = document.createElement('mx-split-button');
+  host.textContent = 'Save';
+  host.setAttribute('disabled', '');
+  document.body.append(host);
+  await frame();
+  const group = host.shadowRoot!.querySelector<HTMLElement>('[part~="group"]')!;
+  const leading = host.shadowRoot!.querySelector<HTMLElement>(
+    '[part="leading"]',
+  )!;
+
+  if (m3) {
+    group.removeAttribute('disabled');
+    leading.removeAttribute('disabled');
+    await frame();
+  }
+
+  const button = leading.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
+
+  return {
+    nativeDisabled: button.disabled,
+    hostDisabled: host.matches(':disabled'),
+    leadingDisabled: leading.matches(':disabled'),
+    ...(await run(
+      [
+        { name: 'button', target: button },
+        { name: 'leading', target: leading },
+        { name: 'group', target: group },
+        { name: 'host', target: host },
+        { name: 'body', target: document.body },
+      ],
+      button,
+    )),
+  };
+}
+
+it('probe', async () => {
+  const result = {
+    engine: server.browser,
+    faceEnabled: await minimal('probe-face', false),
+    faceDisabled: await minimal('probe-face', true),
+    plainDisabled: await minimal('probe-plain', true),
+    splitHead: await split(false),
+    splitM3: await split(true),
+  };
+
+  // The test config drops console output, so the reading is the failure's
+  // message.
+  expect.fail(`PROBE ${JSON.stringify(result)}`);
+});

@@ -1,0 +1,112 @@
+# M3 on packages/material-x/tests/button/split-button.browser.test.ts
+# Base: material-x/split-leading-key-1 at 1da621391, with the test change of this unit.
+# Mutation (reverted after the runs):
+#   packages/material-x/src/button/split-button.ts, in the transfer of the group's attributes:
+#   -        Object.keys({ ...BUTTON_ATTRS, ...DISABLEABLE_ATTRS }).map((attr) => [
+#   +        Object.keys({ ...BUTTON_ATTRS }).map((attr) => [
+# Command, from packages/material-x, per engine:
+#   MX_TEST_ENGINES=<engine> aube exec -- just test --project 'browser*' --reporter=verbose tests/button/split-button.browser.test.ts
+# Kept: the summary, each failed row, and each assertion message, in the order vitest prints them.
+
+== chromium
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as an initial attribute > should disable both native buttons
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as an attribute set later > should disable both native buttons
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as a property > should disable both native buttons
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as an initial attribute > should leave no tab stop
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as an attribute set later > should leave no tab stop
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as a property > should leave no tab stop
+AssertionError: expected [ 'leading' ] to deeply equal [ null ]
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an attribute set later > should fire no event for a click on the leading button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as a property > should fire no event for a click on the leading button
+AssertionError: expected { host: [], nativeButton: [ 'click' ] } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+AssertionError: expected { host: [ 'secondaryaction' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [ 'click', 'click' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as a property > should draw the leading button as disabled
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as a property > should draw the trailing button as disabled
+AssertionError: expected { Object (background, color) } to deeply equal { …(2) }
+      Tests  24 failed | 35 passed (59)
+
+== firefox
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as an initial attribute > should disable both native buttons
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as an attribute set later > should disable both native buttons
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as a property > should disable both native buttons
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as an initial attribute > should leave no tab stop
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as an attribute set later > should leave no tab stop
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as a property > should leave no tab stop
+AssertionError: expected [ 'leading' ] to deeply equal [ null ]
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as a property > should fire no event for a click on the leading button
+AssertionError: expected { host: [], nativeButton: [ 'click' ] } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+AssertionError: expected { host: [ 'secondaryaction' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [], nativeButton: [ …(2) ] } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as a property > should draw the leading button as disabled
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as a property > should draw the trailing button as disabled
+AssertionError: expected { Object (background, color) } to deeply equal { …(2) }
+ FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an attribute set later > should fire no event for a click on the leading button
+AssertionError: expected { host: [], nativeButton: [ 'click' ] } to deeply equal { host: [], nativeButton: [] }
+      Tests  24 failed | 31 passed | 4 skipped (59)
+
+== webkit
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as an initial attribute > should disable both native buttons
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as an attribute set later > should disable both native buttons
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:419 > mx-split-button disabled > as a property > should disable both native buttons
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as an initial attribute > should leave no tab stop
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as an attribute set later > should leave no tab stop
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:427 > mx-split-button disabled > as a property > should leave no tab stop
+AssertionError: expected [ 'leading' ] to deeply equal [ null ]
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an attribute set later > should fire no event for a click on the leading button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as a property > should fire no event for a click on the leading button
+AssertionError: expected { host: [], nativeButton: [ 'click' ] } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:440 > mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+AssertionError: expected { host: [ 'secondaryaction' ], …(1) } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as a property > should fire no event for a key on the leading button
+AssertionError: expected { host: [], nativeButton: [ …(2) ] } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:454 > mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+AssertionError: expected { …(2) } to deeply equal { host: [], nativeButton: [] }
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as a property > should draw the leading button as disabled
+ FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:467 > mx-split-button disabled > as a property > should draw the trailing button as disabled
+AssertionError: expected { Object (background, color) } to deeply equal { …(2) }
+      Tests  24 failed | 31 passed | 4 skipped (59)

@@ -1,0 +1,20 @@
+# probes/disabled-host-click.browser.test.ts.txt at origin/main b065504db, copied into packages/material-x/tests/button/ and removed after; MX_TEST_ENGINES=<engine>, one engine per run.
+# Per case and action, the listeners that a click reached, in path order; '-' is none. splitHead: mx-split-button with disabled. splitM3: the same, then its group's and leading member's disabled removed (M3's state).
+== chromium
+{"faceEnabled":{"hostDisabled":false,"enter":"button root host body","space":"button root host body","pointer":"button root host body","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"faceDisabled":{"hostDisabled":true,"enter":"button root host body","space":"button root host body","pointer":"button root","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"plainDisabled":{"hostDisabled":false,"enter":"button root host body","space":"button root host body","pointer":"button root host body","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"splitHead":{"nativeDisabled":true,"hostDisabled":true,"leadingDisabled":false,"enter":"-","space":"-","pointer":"group","clickMethod":"-","dispatched":"button leading group host body"}}
+{"splitM3":{"nativeDisabled":false,"hostDisabled":true,"leadingDisabled":false,"enter":"button leading group host body","space":"button leading group host body","pointer":"button leading group","clickMethod":"button leading group host body","dispatched":"button leading group host body"}}
+== firefox
+{"faceEnabled":{"hostDisabled":false,"enter":"button root host body","space":"button root host body","pointer":"button root host body","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"faceDisabled":{"hostDisabled":true,"enter":"button root","space":"button root","pointer":"button root","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"plainDisabled":{"hostDisabled":false,"enter":"button root host body","space":"button root host body","pointer":"button root host body","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"splitHead":{"nativeDisabled":true,"hostDisabled":true,"leadingDisabled":false,"enter":"-","space":"-","pointer":"group","clickMethod":"-","dispatched":"button leading group host body"}}
+{"splitM3":{"nativeDisabled":false,"hostDisabled":true,"leadingDisabled":false,"enter":"button leading group","space":"button leading group","pointer":"button leading group","clickMethod":"button leading group host body","dispatched":"button leading group host body"}}
+== webkit
+{"faceEnabled":{"hostDisabled":false,"enter":"button root host body","space":"button root host body","pointer":"button root host body","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"faceDisabled":{"hostDisabled":true,"enter":"button root","space":"button root","pointer":"button root","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"plainDisabled":{"hostDisabled":false,"enter":"button root host body","space":"button root host body","pointer":"button root host body","clickMethod":"button root host body","dispatched":"button root host body"}}
+{"splitHead":{"nativeDisabled":true,"hostDisabled":true,"leadingDisabled":false,"enter":"-","space":"-","pointer":"body","clickMethod":"-","dispatched":"button leading group host body"}}
+{"splitM3":{"nativeDisabled":false,"hostDisabled":true,"leadingDisabled":false,"enter":"button leading group","space":"button leading group","pointer":"button leading group","clickMethod":"button leading group host body","dispatched":"button leading group host body"}}
