@@ -1,6 +1,6 @@
 # A grouped button's two disabled sources (#404) — implementation report
 
-The implementer's report for #404 at revision 0, on `material-x/button-disabled-sources-1` from `origin/main` `5b151e932`. The finding names no decision: its required properties are the plan. The coordinator added the owner's patch to the unit, with the architect's one adaptation.
+The implementer's report for #404 at revision 1, on `material-x/button-disabled-sources-1` from `origin/main` `5b151e932`. The finding names no decision: its required properties are the plan. The coordinator added the owner's patch to the unit, with the architect's one adaptation.
 
 ## What was built
 
@@ -13,9 +13,9 @@ The implementer's report for #404 at revision 0, on `material-x/button-disabled-
 
 ## Rows
 
-`packages/material-x/tests/button-group/button-group-disabled.browser.test.ts`, 44 rows, each in `mx-button-group` and in `mx-connected-button-group`. The sequences are the finding's: own on, group on, own off, group off; and group on, own on, group off, own off. A row reads after each step, and the element is disabled after the first three steps of either sequence.
+`packages/material-x/tests/button-group/button-group-disabled.browser.test.ts`, 50 rows, each in `mx-button-group` and in `mx-connected-button-group`. The sequences are the finding's: own on, group on, own off, group off; and group on, own on, group off, own off. A row reads after each step, and the element is disabled after the first three steps of either sequence.
 
-- **Property 1:** a link button with an `href` in a disabled group. One row reads the anchor's `aria-disabled`, `tabindex` and `href`. One dispatches a cancelable, bubbling, composed click on the anchor, and reads whether its default was prevented and whether it reached the group.
+- **Property 1,** as #404 r1's Amendment 1 names its witness: a link button with an `href` in a disabled group, in two shapes. In the first, the group has `disabled` before the link button connects, so the button reads it from the context's first delivery. In the second, the group gets `disabled` after the link button connects, through the context's emitter. For each shape, one row reads the anchor's `aria-disabled`, `tabindex` and `href`. Another dispatches a cancelable, bubbling, composed click on the anchor, and reads whether its default was prevented and whether it reached the group. A fifth row sets a new `href` on a link button connected in a disabled group, and reads that the anchor has none.
 - **Property 2:** the link button's anchor after each step of both sequences.
 - **Property 3:** the `disabled` custom state of all five elements, and the native button's `disabled` of the four whose target is a `<button>`, after each step of both sequences.
 
@@ -23,14 +23,17 @@ Property 4 has no rows of its own. Its witness is the rows of properties 2 and 3
 
 ## Witnesses
 
-All in Chromium.
+In Chromium, except the mutations of #404 r1's rows.
 
-- **Before the repair** ([reading](checks/before.txt)), with the rows over the owner's patch: 36 rows fail and 8 pass.
+- **Before the repair** ([reading](checks/before.txt)), with the rows over the owner's patch: 36 rows fail and 8 pass. #404 r1's six added rows, against the source before the repair ([reading](checks/before-r1.txt)), fail too: 42 fail and 8 pass. The rows connected in a disabled group and the changed `href` fail on the `href`, as the others do.
   - The link button's anchor in a disabled group keeps its `href`, has no `aria-disabled` or `tabindex`, and the click reaches the group with its default not prevented.
   - Its anchor sequences fail at the step where the group is the only source.
   - The `disabled` state fails both sequences for all five elements. It reads `true, true, false, false` in both orders: each writer sets it from its own source alone, so the third step removes it while the other source still disables the element.
   - The native button fails the own-first order for the four elements, `true, true, false, false`: removing the own attribute removes the native `disabled` while the group disables the button. The 8 passing rows are the four native buttons in the group-first order, where the context's write already reads the own attribute.
-- **After the repair** ([reading](checks/after.txt)): the 44 rows pass.
+- **After the repair** ([reading](checks/after.txt)): the 44 rows pass. With #404 r1's rows, the 50 pass.
+- **The feature proof's M5 and M6 against #404 r1's rows** ([probe](probes/mutate.ts), [reading](checks/mutations-r1.txt)), in Chromium, Firefox and WebKit, one engine at a time. Custom element timing differs by engine, so this reading runs in the three. Each fails committed link-button rows in each engine, and the other rows pass:
+  - **M5,** the `href` callback reads the host's own attribute: the two rows that change the `href` fail, 2 of 50.
+  - **M6,** the context's first delivery skips `disabled`: the four rows of a link button connected in a disabled group fail, and so do the two `href` rows, whose link button connects in a disabled group too: 6 of 50.
 - **Whole suites:** `@ydinjs/core`, 477 passed. `@ydinjs/material-x`'s browser, spec and node projects: 3458 passed, 2 expected fail, 2 skipped. `core`'s `linkable.browser.test.ts` calls the returned function from the host's own attribute in its existing rows, and adds a row that disables the anchor through the function with no `disabled` attribute.
 - **Firefox and WebKit** are CI's: `verify` on the pushed head.
 
@@ -55,5 +58,5 @@ Brotli, `node .scripts/size-reading.ts` ([reading](checks/size.txt)), at `origin
 
 ## Read beyond the finding
 
-- **A button moved out of a disabled group stays disabled.** The material-x `useContext` wrapper runs its effect only when a provider answers, and nothing resets the group's value on disconnect. A probe in Chromium, a `mx-button` moved from a disabled `mx-button-group` to `document.body`, read the `disabled` state and the native `disabled` as `true, true`. The code on `main` behaves the same: its context write stays too. The finding's properties cover buttons inside a group, so this unit doesn't change it.
+- **A button moved out of a disabled group stays disabled, which is #413.** The material-x `useContext` wrapper runs its effect only when a provider answers, and nothing resets the group's value on disconnect. A probe in Chromium, a `mx-button` moved from a disabled `mx-button-group` to `document.body`, read the `disabled` state and the native `disabled` as `true, true`. On `main`, the button is also disabled right after the move, but setting and removing its own `disabled` re-enables it. That happens only through the two writers overwriting each other, which this unit removes. With the repair, the group's value stays, so the button stays disabled after that sequence too. The feature proof found the change (`reviewer-1`). #404's properties cover a button inside a group, and #413 is a separate unit.
 - **`mx-split-button`'s parts,** whose group is in the split button's shadow root, take the group's `disabled` through the same writer. No row of this unit reads them, as the finding's _Not read_ says.

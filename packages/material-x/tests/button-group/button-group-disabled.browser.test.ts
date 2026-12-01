@@ -63,12 +63,19 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
+/**
+ * Connects the element in a group. With `groupDisabled`, the group has
+ * `disabled` before the element connects, so the element reads it from the
+ * context's first delivery.
+ */
 async function createFixture(
   groupName: string,
   elementName: string,
+  groupDisabled = false,
 ): Promise<Fixture> {
   const group = document.createElement(groupName);
   const element = document.createElement(elementName);
+  group.toggleAttribute('disabled', groupDisabled);
 
   if (elementName === 'mx-link-button') {
     element.setAttribute('href', HREF);
@@ -117,30 +124,60 @@ function expectedAnchor(disabled: boolean) {
     : ([null, null, HREF] as const);
 }
 
-describe.each(GROUPS)('mx-link-button in a disabled %s', (groupName) => {
-  it('should remove its anchor from navigation and the tab order', async () => {
-    const fixture = await createFixture(groupName, 'mx-link-button');
-    fixture.group.toggleAttribute('disabled', true);
-
-    expect(readAnchor(fixture.target)).toEqual(expectedAnchor(true));
+/** Clicks the anchor, and reads whether it was prevented and reached the group. */
+function clickAnchor({ group, target }: Fixture): readonly [boolean, boolean] {
+  let propagated = false;
+  group.addEventListener('click', () => {
+    propagated = true;
+  });
+  const click = new MouseEvent('click', {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
   });
 
-  it('should prevent the default of a click on its anchor and stop it', async () => {
-    const fixture = await createFixture(groupName, 'mx-link-button');
-    let propagated = false;
-    fixture.group.addEventListener('click', () => {
-      propagated = true;
-    });
-    fixture.group.toggleAttribute('disabled', true);
-    const click = new MouseEvent('click', {
-      bubbles: true,
-      cancelable: true,
-      composed: true,
+  target.dispatchEvent(click);
+
+  return [click.defaultPrevented, propagated];
+}
+
+const DISABLED_GROUP_CASES: ReadonlyArray<
+  readonly [name: string, connect: (groupName: string) => Promise<Fixture>]
+> = [
+  [
+    'connected in a disabled group',
+    async (groupName) => await createFixture(groupName, 'mx-link-button', true),
+  ],
+  [
+    'disabled by its group after it connected',
+    async (groupName) => {
+      const fixture = await createFixture(groupName, 'mx-link-button');
+      fixture.group.toggleAttribute('disabled', true);
+      return fixture;
+    },
+  ],
+];
+
+describe.each(GROUPS)('mx-link-button in a disabled %s', (groupName) => {
+  describe.each(DISABLED_GROUP_CASES)('%s', (_, connect) => {
+    it('should remove its anchor from navigation and the tab order', async () => {
+      const fixture = await connect(groupName);
+
+      expect(readAnchor(fixture.target)).toEqual(expectedAnchor(true));
     });
 
-    fixture.target.dispatchEvent(click);
+    it('should prevent the default of a click on its anchor and stop it', async () => {
+      const fixture = await connect(groupName);
 
-    expect([click.defaultPrevented, propagated]).toEqual([true, false]);
+      expect(clickAnchor(fixture)).toEqual([true, false]);
+    });
+  });
+
+  it('should keep a changed href off its anchor', async () => {
+    const fixture = await createFixture(groupName, 'mx-link-button', true);
+    fixture.element.setAttribute('href', '#changed');
+
+    expect(fixture.target.getAttribute('href')).toBeNull();
   });
 });
 
