@@ -16,7 +16,7 @@
 
 - **Spec project,** in Chromium: 1573 passed, 2 expected fail, 1 skipped, the same as the plan's reading. The bridge's node test passes 9 of 9.
 - **Reads:** `reads.sh` reports `by-name: 0` ([reading](checks/by-name-after.txt)). It counts `resolveTokenContract` requests only.
-- **Witness,** in Chromium, with [`probes/witness.ts`](probes/witness.ts) ([reading](checks/witness.txt)). Each of the 16 named tokens, replaced in its production package by a Material token that draws a different value, fails the rows that read it, on the drawn value. No output names a bridge throw. Each run restores the file.
+- **Witness,** in Chromium, with [`probes/witness.ts`](probes/witness.ts) ([reading](checks/witness.txt)). Each of the 16 named tokens, replaced in its production package by a Material token that draws a different value, fails the rows that read it, on the drawn value. So does the title font's `font-name`, in a 17th mutation. No output names a bridge throw. Each run restores the file.
 
   | Named token | Replacement | Rows failed | Drawn, expected |
   | --- | --- | --- | --- |
@@ -36,10 +36,11 @@
   | `md.comp.filled-text-field.active-indicator.height` | `….focus.active-indicator.height` | 2 | `2px`, `1px` |
   | `md.comp.app-bar.small.container.height` | `md.comp.app-bar.medium.container.height` | 1 | `112`, `64` |
   | `md.comp.app-bar.small.title.font` | `md.sys.typescale.label-large` | 10 | size `14px`, `22px`; weight `500`, `400`; line height `20px`, `28px`; tracking `0.1px`, `normal` |
+  | `md.comp.app-bar.small.title.font`, its `font-name` | `md.sys.typescale.variable.title-large` | 2 | family `"Roboto Flex"`, `Roboto` |
 
   The button group's square-group pill row and the app bar's two wrap rows aren't by-name reads. They fail because they observe the same drawn corner or line height.
 
-- **Undiscriminated: `font-name` of `md.comp.app-bar.small.title.font`.** Material's typescales give `md.ref.typeface.brand` or `md.ref.typeface.plain`, and both resolve to `"Roboto"` in the default theme. So no other typescale draws a different family in the fixture, and the `font-family` rows passed under the mutation. The row compares with the named sub-token, so a change of typeface reference that draws another family would fail it.
+- **`font-name` of `md.comp.app-bar.small.title.font`** has its own mutation, the table's last row. `md.sys.typescale.label-large` draws Roboto like the title font, so the `font-family` rows passed under the title font's first mutation. `md.sys.typescale.variable.title-large` differs from the title font only in `font-name`, which draws `"Roboto Flex"`. Under it, the two `font-family` rows fail on the drawn family, and no other row fails. The [review](reviews/feature-proof-claude.md) found this mutation and repeated it in Firefox and WebKit ([reading](reviews/checks/font-name.txt)).
 - **BN-1's witness:** the bridge without the composite's resolution fails the node test's composite row with _"Unknown Material token"_, in the same reading.
 - **Format, lint and typecheck** pass for the changed test files. Lint doesn't reach `.plan/`, so the probe is formatted only.
 - **CI:** `verify` passed on `662317e93`, in run [46640823940](https://github.com/ausginer/material-x/actions/runs/46640823940).

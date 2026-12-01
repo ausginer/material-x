@@ -123,6 +123,15 @@ const MUTATIONS: readonly Mutation[] = [
     to: "'title.font': 'md.sys.typescale.label-large'",
     spec: 'tests/top-app-bar/top-app-bar.spec.browser.test.ts',
   },
+  // The variable title-large typescale differs from the title font only in
+  // font-name: "Roboto Flex" for "Roboto".
+  {
+    token: 'md.comp.app-bar.small.title.font (font-name)',
+    file: `${SRC}/top-app-bar/styles/default/tokens.ts`,
+    from: "'title.font': 'md.comp.app-bar.small.title.font'",
+    to: "'title.font': 'md.sys.typescale.variable.title-large'",
+    spec: 'tests/top-app-bar/top-app-bar.spec.browser.test.ts',
+  },
 ];
 
 const ANSI = /\x1b\[[0-9;]*m/gu;

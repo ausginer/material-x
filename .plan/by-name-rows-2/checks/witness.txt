@@ -1,5 +1,6 @@
 # .plan/by-name-rows-2/probes/witness.ts at repo/by-name-token-rows-2 60d70c8aa, Chromium, 2026-12-01
 # Each section: the named token, the replacement in the production package, whether any line names a bridge throw, and each failed row with the assertion messages.
+# The font-name section was added at 5064b9825 with its mutation in the probe, Chromium, 2026-12-01. The other sections reproduced there line for line.
 
 == md.comp.button-group.connected.<size>.container.shape
 packages/material-x/src/button-group/styles/connected/tokens.ts: 'outer-corner.corner-size': `${setName}.container.shape` -> 'outer-corner.corner-size': `${setName}.inner-corner.corner-size`
@@ -193,6 +194,15 @@ AssertionError: expected '0.1px' to be 'normal' // Object.is equality
  FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:328 > mx-top-app-bar headline contract > should wrap a long headline of words without a cut
  FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:328 > mx-top-app-bar headline contract > should wrap a long headline of one long word without a cut
 AssertionError: expected { grows: false, within: true, …(2) } to deeply equal { grows: true, within: true, …(2) }
+
+== md.comp.app-bar.small.title.font (font-name)
+packages/material-x/src/top-app-bar/styles/default/tokens.ts: 'title.font': 'md.comp.app-bar.small.title.font' -> 'title.font': 'md.sys.typescale.variable.title-large'
+exit 1; bridge throw: no
+      Tests  2 failed | 46 passed (48)
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > font-family > should apply to text
+AssertionError: expected '"Roboto Flex"' to be 'Roboto' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > font-family > should apply to a slotted h1
+AssertionError: expected '"Roboto Flex"' to be 'Roboto' // Object.is equality
 
 == BN-1: resolveMaterialTokens without the composite's resolution
 packages/material-x/tests/support/visual-contracts.node.ts: each requested name is resolved alone, without the name one segment shorter
