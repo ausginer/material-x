@@ -7,9 +7,9 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 ### Fulfilled requirements
 
 - `mx-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button` render a native `<button>` as `.host`, so keyboard activation, `disabled` and removal from the tab order are built in (`src/button/button.tpl.html`, `src/button/icon-button.tpl.html`, `src/button/switch-button.tpl.html`, `src/button/switch-icon-button.tpl.html`).
-- `disabled` is transferred to the internal button by `useDisableable`, so native `disabled` behavior is preserved on the button-based variants (`packages/core/src/traits/disableable.ts`, called from `src/button/ButtonCore.ts`).
+- A button is disabled when its own `disabled` or its group's is set. One function in `useButtonCore` reads both and sets the internal button's native `disabled`, so native `disabled` behavior is preserved on the button-based variants (`src/button/ButtonCore.ts`).
 - `aria-*` attributes on the host are mirrored to the internal control by `useARIA`, enabling accessible names and descriptions through `aria-label`, `aria-labelledby` and `aria-describedby` (`packages/core/src/controllers/useARIA.ts`, called from `src/button/ButtonCore.ts`).
-- `mx-link-button` removes `href`, applies `aria-disabled` and sets `tabindex="-1"` when disabled, which prevents focus and activation (`useDisableableLinkable` in `packages/core/src/traits/linkable.ts`, called from `src/button/link-button.ts`).
+- `mx-link-button` removes `href`, applies `aria-disabled` and sets `tabindex="-1"` when disabled, by its own `disabled` or its group's, which prevents focus and activation (`useDisableableLinkable` in `packages/core/src/traits/linkable.ts`, passed to `useButtonCore` from `src/button/link-button.ts`).
 - A visible focus indicator is drawn on `.host:focus-visible` with the focus-indicator tokens (`src/core/styles/focus/focus.styles.css`, `src/button/styles/default/main.styles.css`).
 - The switch variants' `.host` is a `<button type="button" role="switch">`. Its accessible name comes from its content, so `<mx-switch-button>Enabled</mx-switch-button>` is named _"Enabled"_. `aria-checked` is `"false"` from the first render and follows the host's `checked` (`src/button/switch-button.tpl.html`, `src/button/switch-icon-button.tpl.html`, `src/button/SwitchCore.ts`).
 - The switch variants are controlled, as `mx-checkbox` and `mx-radio` are. `Space`, `Enter`, a pointer click and a `<label>` that names the host fire `click`, then `input`, then `change`, and change no state. `aria-checked`, the `checked` custom state and the form value change only when the consumer sets `checked`, so assistive technology never announces a state that the switch doesn't draw (`src/button/SwitchCore.ts`). An application that wants the switch to toggle sets `checked` in a `change` handler.
@@ -62,6 +62,23 @@ None known.
 
 ### Missing requirements
 
+- The trees were read in Playwright's builds of Chromium, Firefox and WebKit, not in Safari or with a screen reader.
+
+## Loading Indicator
+
+### Fulfilled requirements
+
+- `mx-loading-indicator` is a `progressbar` with no value, through `ElementInternals`: `ariaValueNow`, `ariaValueMin` and `ariaValueMax` are `null` (`src/loading-indicator/loading-indicator.ts`).
+- It has no name of its own. The consumer names it with `aria-label` or `aria-labelledby` on the host, as its JSDoc and `src/loading-indicator/loading-indicator.mdx` say ([`repo:RD-84`](../../.plan/decisions/RD-84.md) property 2).
+- It isn't a live region and doesn't set `aria-busy`. The region that is loading carries `aria-busy`, which the component page shows.
+- It adds no tab stop.
+- Under `prefers-reduced-motion: reduce`, the shape stops morphing and pulsing, and only turns slowly, which still shows activity.
+- `tests/loading-indicator/loading-indicator-a11y.browser.test.ts` reads the role and the missing values through the internals in every engine of the gate, and Chromium's own tree through CDP: one `progressbar` node, named by `aria-label` and by `aria-labelledby`.
+
+### Missing requirements
+
+- **No automated check reports an unnamed indicator.** axe's `aria-progressbar-name` doesn't see a role set through `ElementInternals`, so the component page's instruction is the consumer's only guard.
+- **Safari can miss a change to reduced motion:** if an indicator was shown earlier on the page and none is on it when the setting changes, an indicator added afterwards keeps the motion from before the change ([#401](https://github.com/ausginer/material-x/issues/401)).
 - The trees were read in Playwright's builds of Chromium, Firefox and WebKit, not in Safari or with a screen reader.
 
 ## Linear Progress Indicator

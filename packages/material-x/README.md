@@ -19,6 +19,7 @@ Project status: early-stage / pre-release.
 - `mx-fab`
 - `mx-icon`
 - `mx-linear-progress-indicator`
+- `mx-loading-indicator`
 - `mx-text-field`
 - `mx-multiline-text-field`
 

@@ -1,0 +1,47 @@
+# node .plan/button-disabled-sources-1/probes/mutate.ts M5 and M6, the feature proof's mutations, on material-x/button-disabled-sources-1 at 4e515897b with #404 r1's added rows in the working tree, one engine at a time, 2026-12-01
+
+== M5: packages/core/src/traits/linkable.ts
+
+chromium:
+ × 176 > mx-link-button in a disabled mx-button-group > should keep a changed href off its anchor
+ × 176 > mx-link-button in a disabled mx-connected-button-group > should keep a changed href off its anchor
+      Tests  2 failed | 48 passed (50)
+
+firefox:
+ × 176 > mx-link-button in a disabled mx-button-group > should keep a changed href off its anchor
+ × 176 > mx-link-button in a disabled mx-connected-button-group > should keep a changed href off its anchor
+      Tests  2 failed | 48 passed (50)
+
+webkit:
+ × 176 > mx-link-button in a disabled mx-button-group > should keep a changed href off its anchor
+ × 176 > mx-link-button in a disabled mx-connected-button-group > should keep a changed href off its anchor
+      Tests  2 failed | 48 passed (50)
+
+== M6: packages/material-x/src/core/utils/useContext.ts
+
+chromium:
+ × 163 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ × 169 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+ × 176 > mx-link-button in a disabled mx-button-group > should keep a changed href off its anchor
+ × 163 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ × 169 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+ × 176 > mx-link-button in a disabled mx-connected-button-group > should keep a changed href off its anchor
+      Tests  6 failed | 44 passed (50)
+
+firefox:
+ × 163 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ × 169 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+ × 176 > mx-link-button in a disabled mx-button-group > should keep a changed href off its anchor
+ × 163 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ × 169 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+ × 176 > mx-link-button in a disabled mx-connected-button-group > should keep a changed href off its anchor
+      Tests  6 failed | 44 passed (50)
+
+webkit:
+ × 163 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ × 169 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+ × 176 > mx-link-button in a disabled mx-button-group > should keep a changed href off its anchor
+ × 163 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ × 169 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+ × 176 > mx-link-button in a disabled mx-connected-button-group > should keep a changed href off its anchor
+      Tests  6 failed | 44 passed (50)

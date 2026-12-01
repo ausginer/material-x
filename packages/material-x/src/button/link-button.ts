@@ -67,16 +67,16 @@ const LinkButtonConstructor: Composed<
 export default class LinkButton extends LinkButtonConstructor {
   constructor() {
     super();
-    useButtonCore(
+    useButtonCore<HTMLAnchorElement>(
       this,
       linkButtonTemplate,
       [mainElevatedStyles, mainOutlinedStyles, mainTextStyles, mainTonalStyles],
       { delegatesFocus: true },
+      (anchor) => {
+        useLinkable(this, anchor);
+        return useDisableableLinkable(this, anchor);
+      },
     );
-
-    const anchor = this.shadowRoot!.querySelector<HTMLAnchorElement>('.host')!;
-    useLinkable(this, anchor);
-    useDisableableLinkable(this, anchor);
   }
 }
 
