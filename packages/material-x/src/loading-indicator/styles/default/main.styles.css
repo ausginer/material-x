@@ -10,7 +10,9 @@
   border-radius: var(--_container-shape);
 }
 
+/* The contained shape's color is the same variable's, so one rule colors the shape. */
 :host(:state(contained)) {
+  --_active-indicator-color: var(--_contained-active-indicator-color);
   background-color: var(
     --md-loading-indicator-container-color,
     var(--_contained-container-color)
@@ -37,13 +39,6 @@
     turn calc(4 * var(--_tick)) var(--_morph-easing) infinite,
     morph calc(7 * var(--_tick)) var(--_morph-easing) infinite,
     pulse var(--_tick) var(--_pulse-easing) infinite;
-}
-
-:host(:state(contained))::before {
-  background-color: var(
-    --md-loading-indicator-color,
-    var(--_contained-active-indicator-color)
-  );
 }
 
 /* Only the rotation shows activity. The shape rests as the first one. */

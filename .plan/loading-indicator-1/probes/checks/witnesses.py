@@ -1,6 +1,7 @@
 # The witnesses of unit 1's rows: each mutation edits one source file, runs one
-# test file in Chromium and reverts the file with git checkout.
-# Run from packages/material-x: python3 <this file> [names].
+# test file in one engine and writes the file's text back.
+# Run from packages/material-x: python3 <this file> <engine> [names].
+import os
 import re
 import subprocess
 import sys
@@ -44,18 +45,31 @@ W = {
     'LI-T7 a linear pulse': (CSS, sub('pulse var(--_tick) var(--_pulse-easing) infinite;', 'pulse var(--_tick) linear infinite;'), T),
     'a11y no internals role': (EL, sub("{ role: 'progressbar' }", '{}'), A11Y),
     'spec no scale factor': (GEO, sub('const unit = 100 * fit * activeScale;', 'const unit = 100 * activeScale;'), SPEC),
+    'LI-T6 a focusable host': (EL, sub('const innards = internals(this);', 'const innards = internals(this);\n    queueMicrotask(() => {\n      this.tabIndex = 0;\n    });'), T),
+    'spec no forced-colors rule': (CSS, drop_block('@media (forced-colors: active)'), SPEC),
+    'spec a contained shape rule over the forced-colors rule': (CSS, sub('/* Only the rotation', ':host(:state(contained))::before {\n  background-color: var(--_contained-active-indicator-color);\n}\n\n/* Only the rotation'), SPEC),
+    'spec no contained shape color': (CSS, sub('  --_active-indicator-color: var(--_contained-active-indicator-color);\n', ''), SPEC),
+    'spec no shape color override': (CSS, sub('--md-loading-indicator-color,\n    var(--_active-indicator-color)', '--x-unused,\n    var(--_active-indicator-color)'), SPEC),
+    'spec no container color override': (CSS, sub('--md-loading-indicator-container-color,\n    var(--_contained-container-color)', '--x-unused,\n    var(--_contained-container-color)'), SPEC),
 }
 
-for name in sys.argv[1:] or list(W):
+engine = sys.argv[1]
+env = dict(os.environ)
+if engine != 'chromium':
+    env['MX_TEST_ENGINES'] = engine
+
+for name in sys.argv[2:] or list(W):
     path, mutate, test = W[name]
     source = open(path).read()
-    open(path, 'w').write(mutate(source))
-    run = subprocess.run(['aube', 'exec', 'just', 'test', test], capture_output=True, text=True)
-    subprocess.run(['git', 'checkout', '--', path], check=True)
-    out = run.stdout + run.stderr
+    try:
+        open(path, 'w').write(mutate(source))
+        run = subprocess.run(['aube', 'exec', 'just', 'test', test], capture_output=True, text=True, env=env)
+    finally:
+        open(path, 'w').write(source)
+    out = re.sub(r'\x1b\[[0-9;]*m', '', run.stdout + run.stderr)
     failed = sorted({line.split(' > ', 1)[1].strip() for line in out.splitlines() if line.startswith(' FAIL ') and ' > ' in line})
     totals = [line.strip() for line in out.splitlines() if line.strip().startswith('Tests ')]
-    print(f'== {name}: mutated {path}; ran {test} (chromium): {totals}')
+    print(f'== {name}: mutated {path}; ran {test} ({engine}): {totals}')
     for row in failed:
         print('   failed:', row)
     sys.stdout.flush()

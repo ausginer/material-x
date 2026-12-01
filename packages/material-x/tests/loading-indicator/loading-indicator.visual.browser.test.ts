@@ -40,6 +40,9 @@ describe('mx-loading-indicator visual regression', () => {
     // An indicator has animations once it is connected.
     document.body.append(fixture);
 
+    // A tick's morph reaches the next shape before the pulse rests, so column
+    // `i` rests at tick `i` as shape `i + 1`: the columns are shapes 1 to 6,
+    // then shape 0.
     for (const [i, indicator] of Array.from(fixture.children).entries()) {
       pauseAt(indicator as LoadingIndicator, (i % SHAPES.length) * TICK + REST);
     }

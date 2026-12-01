@@ -1,6 +1,6 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it } from 'vitest';
-import { commands } from 'vitest/browser';
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
 import type LoadingIndicator from '../../src/loading-indicator/loading-indicator.ts';
 import '../../src/loading-indicator/loading-indicator.ts';
 import { capture, pixels, resolveComputed } from '../browser.ts';
@@ -40,9 +40,16 @@ const MID_TICK = 257;
 /**
  * Anti-aliasing: an edge pixel is partly covered, and a pixel is read at its
  * centre, so a shape whose edge is at the limit can colour a pixel whose
- * centre is up to about one pixel past it.
+ * centre is up to half a pixel's diagonal past it.
  */
-const TOLERANCE = 1.5;
+const TOLERANCE = Math.SQRT1_2;
+
+/** A color that no token of the set resolves to. */
+const OVERRIDE = 'rgb(1, 2, 3)';
+
+afterEach(async () => {
+  await commands.emulateForcedColors(false);
+});
 
 async function resolveTokens(...tokens: readonly string[]) {
   const { values } = await commands.resolveTokenContract({
@@ -62,6 +69,16 @@ function createIndicator(contained = false): LoadingIndicator {
   const indicator = document.createElement('mx-loading-indicator');
   indicator.toggleAttribute('contained', contained);
   document.body.append(indicator);
+  return indicator;
+}
+
+/** An indicator with the custom property `name` set to `OVERRIDE`. */
+function createOverriddenIndicator(
+  name: string,
+  contained = false,
+): LoadingIndicator {
+  const indicator = createIndicator(contained);
+  indicator.style.setProperty(name, OVERRIDE);
   return indicator;
 }
 
@@ -154,6 +171,17 @@ describe('mx-loading-indicator visual contract', () => {
       );
     });
 
+    it('should draw the contained container in --md-loading-indicator-container-color', () => {
+      expect(
+        getComputedStyle(
+          createOverriddenIndicator(
+            '--md-loading-indicator-container-color',
+            true,
+          ),
+        ).backgroundColor,
+      ).toBe(OVERRIDE);
+    });
+
     // `full` is half the box's side, which 50% is on the square box.
     it('should give the contained container the full shape', () => {
       const indicator = createIndicator(true);
@@ -188,16 +216,53 @@ describe('mx-loading-indicator visual contract', () => {
         ),
       );
     });
+
+    it.each([false, true])(
+      'should draw the shape in --md-loading-indicator-color when contained is %s',
+      (contained) => {
+        expect(
+          getComputedStyle(
+            createOverriddenIndicator(
+              '--md-loading-indicator-color',
+              contained,
+            ),
+            '::before',
+          ).backgroundColor,
+        ).toBe(OVERRIDE);
+      },
+    );
+  });
+
+  // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
+  describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+    // The indicator connects first: WebKit keeps a shared stylesheet's media
+    // result when no connected shadow root uses it at the change, and the
+    // other rows connect first for the same reason.
+    it.each([false, true])(
+      'should draw the shape in CanvasText when contained is %s',
+      async (contained) => {
+        const indicator = createIndicator(contained);
+        await commands.emulateForcedColors(true);
+
+        expect(getComputedStyle(indicator, '::before').backgroundColor).toBe(
+          resolveComputed('color', 'CanvasText'),
+        );
+      },
+    );
   });
 
   describe('active size', () => {
     const SHAPES = [0, 1, 2, 3, 4, 5, 6] as const;
 
+    // A tick's morph reaches the next shape before the pulse rests, so shape
+    // `k` rests in the tick before the `k`th.
     it.each(SHAPES)(
       'should keep shape %i at rest within the tokenized active size',
       async (k) => {
         const limit = pixels(await token('active-indicator.size')) / 2;
-        const found = await redPixels(k * TICK + REST);
+        const found = await redPixels(
+          ((k + SHAPES.length - 1) % SHAPES.length) * TICK + REST,
+        );
 
         expect({
           drawn: found.length > 0,
