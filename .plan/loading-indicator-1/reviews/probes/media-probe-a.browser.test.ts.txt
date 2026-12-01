@@ -1,0 +1,26 @@
+// Reviewer's recheck probe for #392: scenario A alone, first in a fresh file.
+// The page has had no indicator since it loaded; reduced motion is turned on,
+// then the first indicator connects. Copied into tests/loading-indicator/ only
+// while it runs.
+import { afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/loading-indicator/loading-indicator.ts';
+
+afterEach(async () => {
+  await commands.emulateReducedMotion(false);
+});
+
+const names = (el: Element): string =>
+  getComputedStyle(el, '::before').animationName;
+
+it('A first', async () => {
+  await commands.emulateReducedMotion(true);
+  const first = document.createElement('mx-loading-indicator');
+  document.body.append(first);
+  await new Promise((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+  );
+  throw new Error(
+    `PROBE ${server.browser} reduce ${matchMedia('(prefers-reduced-motion: reduce)').matches}, the first indicator since load: ${names(first)}`,
+  );
+});
