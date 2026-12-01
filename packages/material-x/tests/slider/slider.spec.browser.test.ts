@@ -344,24 +344,53 @@ describe('mx-slider stop indicator shape', () => {
   });
 });
 
+/**
+ * The Material tokens that the package names by hand for the disabled stop
+ * indicator, by the path the rows read. The rows compare with the tokens and
+ * not with the package's values.
+ */
+const DISABLED_STOP_INDICATOR: Readonly<Record<string, string>> = {
+  'stop-indicator.color':
+    'md.comp.slider.disabled.inactive.stop-indicator.container.color',
+  'stop-indicator.opacity': 'md.comp.slider.disabled.handle.opacity',
+};
+
 describe.each(['default', 'focus', 'pressed', 'disabled'] as const)(
   'mx-slider %s color contract',
   (state) => {
     async function resolveColors(): Promise<Values> {
-      return await resolveTokens('slider.default', state, [
-        'handle.color',
-        'active.track.color',
-        'inactive.track.color',
-        'stop-indicator.color',
-        ...(state === 'disabled'
-          ? [
-              'handle.opacity',
-              'active.track.opacity',
-              'inactive.track.opacity',
-              'stop-indicator.opacity',
-            ]
-          : []),
+      if (state !== 'disabled') {
+        return await resolveTokens('slider.default', state, [
+          'handle.color',
+          'active.track.color',
+          'inactive.track.color',
+          'stop-indicator.color',
+        ]);
+      }
+
+      const [selected, { values: named }] = await Promise.all([
+        resolveTokens('slider.default', state, [
+          'handle.color',
+          'active.track.color',
+          'inactive.track.color',
+          'handle.opacity',
+          'active.track.opacity',
+          'inactive.track.opacity',
+        ]),
+        commands.resolveMaterialTokens({
+          tokens: Object.values(DISABLED_STOP_INDICATOR),
+        }),
       ]);
+
+      return {
+        ...selected,
+        ...Object.fromEntries(
+          Object.entries(DISABLED_STOP_INDICATOR).map(([path, token]) => [
+            path,
+            named[token]!,
+          ]),
+        ),
+      };
     }
 
     it.each([

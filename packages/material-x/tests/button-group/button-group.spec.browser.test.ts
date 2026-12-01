@@ -77,13 +77,23 @@ async function readCorners(element: HTMLElement): Promise<readonly number[]> {
   ].map(pixels);
 }
 
-/** The group's full shape, which a corner token names by reference. */
-const FULL_SHAPE = 'var(--_shape-full)';
+/**
+ * The full shape: the group's reference in a package's value, and Material's
+ * value in a token that the bridge resolves by name.
+ */
+const FULL_SHAPES: readonly string[] = ['var(--_shape-full)', 'full'];
 
 /**
- * The radius a corner token draws on `element`. Full is half the button's own
+ * The radius a corner value draws on `element`. Full is half the button's own
  * rendered height, and any other value is a length.
  */
+function radiusOf(value: string | number, element: HTMLElement): number {
+  return FULL_SHAPES.includes(String(value))
+    ? getImplementation(element).getBoundingClientRect().height / 2
+    : pixels(value);
+}
+
+/** The radius a corner token of a package's state draws on `element`. */
 async function expectedRadius(
   contract: string,
   state: string,
@@ -95,11 +105,21 @@ async function expectedRadius(
     state,
     tokens: [token],
   });
-  const value = String(values[token]!);
 
-  return value === FULL_SHAPE
-    ? getImplementation(element).getBoundingClientRect().height / 2
-    : pixels(value);
+  return radiusOf(values[token]!, element);
+}
+
+/**
+ * The radius that a Material token, named by hand in the package, draws on
+ * `element`. The row compares with the token and not with the package's value.
+ */
+async function namedRadius(
+  token: string,
+  element: HTMLElement,
+): Promise<number> {
+  const { values } = await commands.resolveMaterialTokens({ tokens: [token] });
+
+  return radiusOf(values[token]!, element);
 }
 
 /** Holds a real pointer press on the element's centre. */
@@ -172,10 +192,8 @@ describe.each(GROUP_SIZE_CASES)(
           'inner-corner.corner-size',
           selected,
         );
-        const outer = await expectedRadius(
-          contract,
-          'selected',
-          'outer-corner.corner-size',
+        const outer = await namedRadius(
+          `md.comp.button-group.connected.${testCase.name}.container.shape`,
           selected,
         );
         const full =
