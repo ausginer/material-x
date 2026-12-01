@@ -1,0 +1,84 @@
+# The circular carrier probe, carrier.browser.test.ts.txt, run on 2026-12-01 by the architect
+# on material-x/circular-progress-indicator-1 at db8399899, copied into
+# packages/material-x/tests/zz-probe/ while it ran and removed after:
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts \
+#     --project 'browser/*' tests/zz-probe/circular-carrier.browser.test.ts   (and --project browser)
+# Playwright's builds: chromium-1254, firefox-1572, webkit-2388.
+# The ring is r(θ) = 22 − a × 1.6 × (1 − cos 9θ) in a 48 box, drawn at 10px per unit;
+# radii are the stroke's centre along a ray, in box units. 20° is a trough.
+
+PROBE chromium
+expected trough (20°) radius: flat 22, wave 18.8; at x=0.5 linear 20.4, standard 19.19, emphasized accelerate from the wave 19.29
+C1 CSS.supports('d', path): true
+C1 d transition: 1 animation(s); at 250/500 ms 0°:21.94 20°:20.36
+C2 SMIL in shadow root: beginElement is function
+C2 grow at 250/500 ms: 0°:21.94 20°:19.11
+C2 grow after its end (frozen): 0°:21.94 20°:18.73
+C2 shrink from the wave at 250/500 ms: 0°:21.94 20°:19.21
+C2 shrink after its end: 0°:21.96 20°:21.93
+C2 grow interrupted at 250 ms (20°:19.11) by shrink: at its start 20°:19.11; after its end 20°:21.93
+C3 computed: stroke-dasharray 25px, 75px; stroke-dashoffset -90px
+C3 ring, s 0.25 from 0.9 (on 324°..54°): 300°:- 330°:21.94 350°:21.94 10°:21.94 40°:21.94 60°:- 90°:- 180°:-
+C3 wave, the same: 300°:- 330°:20.26 350°:20.32 10°:20.25 40°:21.94 60°:- 90°:- 180°:-
+C3 ring in a <g> rotated 90° by a number (on 54°..144°): 40°:- 60°:21.94 90°:21.94 140°:21.99 150°:- 350°:-
+C3 zero dash, round caps, opacity 0: 324°:- 0°:- 90°:-
+C4 unitless calc(): stroke-dasharray calc(25px), calc(75px); stroke-dashoffset calc(-90px)
+C5 dash on the SMIL-animated wave (on 324°..54°): 300°:- 330°:20.26 350°:20.32 10°:20.25 40°:21.94 60°:- 90°:- 180°:-
+
+PROBE firefox
+expected trough (20°) radius: flat 22, wave 18.8; at x=0.5 linear 20.4, standard 19.19, emphasized accelerate from the wave 19.29
+C1 CSS.supports('d', path): true
+C1 d transition: 1 animation(s); at 250/500 ms 0°:21.94 20°:20.36
+C2 SMIL in shadow root: beginElement is function
+C2 grow at 250/500 ms: 0°:21.94 20°:19.11
+C2 grow after its end (frozen): 0°:21.94 20°:18.73
+C2 shrink from the wave at 250/500 ms: 0°:21.94 20°:19.21
+C2 shrink after its end: 0°:21.96 20°:21.93
+C2 grow interrupted at 250 ms (20°:19.11) by shrink: at its start 20°:19.11; after its end 20°:21.93
+C3 computed: stroke-dasharray 25px, 75px; stroke-dashoffset -90px
+C3 ring, s 0.25 from 0.9 (on 324°..54°): 300°:- 330°:21.94 350°:21.94 10°:21.94 40°:21.94 60°:- 90°:- 180°:-
+C3 wave, the same: 300°:- 330°:20.26 350°:20.32 10°:20.25 40°:21.94 60°:- 90°:- 180°:-
+C3 ring in a <g> rotated 90° by a number (on 54°..144°): 40°:- 60°:21.94 90°:21.94 140°:21.99 150°:- 350°:-
+C3 zero dash, round caps, opacity 0: 324°:- 0°:- 90°:-
+C4 unitless calc(): stroke-dasharray none; stroke-dashoffset 0px
+C5 dash on the SMIL-animated wave (on 324°..54°): 300°:- 330°:20.26 350°:20.32 10°:20.25 40°:21.94 60°:- 90°:- 180°:-
+
+PROBE webkit
+expected trough (20°) radius: flat 22, wave 18.8; at x=0.5 linear 20.4, standard 19.19, emphasized accelerate from the wave 19.29
+C1 CSS.supports('d', path): false
+C1 d transition: 0 animation(s); at 250/500 ms 0°:21.96 20°:21.93
+C2 SMIL in shadow root: beginElement is function
+C2 grow at 250/500 ms: 0°:21.94 20°:19.11
+C2 grow after its end (frozen): 0°:21.94 20°:18.73
+C2 shrink from the wave at 250/500 ms: 0°:21.94 20°:19.21
+C2 shrink after its end: 0°:21.96 20°:21.93
+C2 grow interrupted at 250 ms (20°:19.11) by shrink: at its start 20°:19.11; after its end 20°:21.93
+C3 computed: stroke-dasharray 25px, 75px; stroke-dashoffset -90px
+C3 ring, s 0.25 from 0.9 (on 324°..54°): 300°:- 330°:21.94 350°:21.94 10°:21.94 40°:21.94 60°:- 90°:- 180°:-
+C3 wave, the same: 300°:- 330°:20.26 350°:20.32 10°:20.25 40°:21.94 60°:- 90°:- 180°:-
+C3 ring in a <g> rotated 90° by a number (on 54°..144°): 40°:- 60°:21.94 90°:21.94 140°:21.99 150°:- 350°:-
+C3 zero dash, round caps, opacity 0: 324°:- 0°:- 90°:-
+C4 unitless calc(): stroke-dasharray 25px, 75px; stroke-dashoffset -90px
+C5 dash on the SMIL-animated wave (on 324°..54°): 300°:- 330°:20.26 350°:20.32 10°:20.25 40°:21.94 60°:- 90°:- 180°:-
+
+# An earlier run of C3 wrote the dashes as unitless calc(), C4's form, and Firefox drew
+# no dash: its computed stroke-dasharray was `none`. C3 now writes px lengths.
+
+# Reading:
+# C1: CSS `d` is unsupported in WebKit (CSS.supports is false, no transition runs, the
+#     path keeps its attribute). Chromium and Firefox interpolate it: 20.36 at 250/500 ms
+#     on linear, against 20.4.
+# C2: SMIL <animate attributeName="d">, begun with beginElement() in a shadow root,
+#     interpolates in each engine and applies keySplines: 19.11 at 250/500 ms on
+#     standard, against 19.19 expected and 20.4 for linear; the drawn wave reads
+#     18.73 against 18.8, so the measure reads about 0.07 low. The shrink on emphasized
+#     accelerate reads 19.21 against 19.29. A shrink begun 250 ms into a grow starts at
+#     the grow's current value, 19.11, and ends on the ring: a `to` animation starts
+#     from the value under it. pauseAnimations() and setCurrentTime() seek it.
+# C3: stroke-dasharray and stroke-dashoffset from registered numbers, as px lengths, with
+#     pathLength="100": the dash covers 324°..54°, across the path's start, on the
+#     ring and on the wave alike. A <g> rotated by a registered number turns it.
+#     A zero dash with round caps, at opacity clamp(0, s × 100000, 1), draws nothing.
+# C4: unitless calc() in the dash properties is `none` in Firefox, and accepted in
+#     Chromium and WebKit. The dash values are lengths.
+# C5: a dash with pathLength="100" on a path whose d SMIL animated keeps its share.
