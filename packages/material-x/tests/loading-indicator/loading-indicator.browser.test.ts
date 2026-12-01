@@ -3,8 +3,10 @@ import { commands, server, userEvent } from 'vitest/browser';
 import type LoadingIndicator from '../../src/loading-indicator/loading-indicator.ts';
 import '../../src/loading-indicator/loading-indicator.ts';
 import { shapePolygons } from '../../src/loading-indicator/styles/default/geometry.ts';
+import { nextFrame } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
 
 /**
  * A full rotation, in ms: Compose's `GlobalRotationDurationMillis`, which the
@@ -38,6 +40,21 @@ async function createReducedMotionIndicator(): Promise<LoadingIndicator> {
   const indicator = createIndicator();
   await commands.emulateReducedMotion(true);
   return indicator;
+}
+
+/**
+ * The names of the indicator's running animations, two frames after it
+ * connects, so a late style update would show.
+ */
+async function animationNames(
+  indicator: LoadingIndicator,
+): Promise<readonly string[]> {
+  await nextFrame();
+  await nextFrame();
+
+  return indicator
+    .getAnimations({ subtree: true })
+    .map((animation) => (animation as CSSAnimation).animationName);
 }
 
 /** Pauses every animation of the indicator's shape at `time` ms. */
@@ -245,6 +262,38 @@ describe('mx-loading-indicator', () => {
         1,
       );
     });
+
+    // In each row, an earlier indicator has used the stylesheet and gone, so
+    // no indicator is connected when the setting changes.
+    itFailsInWebKit(
+      'should keep only the rotation in an indicator connected after reduced motion was turned on with none connected (#401)',
+      async () => {
+        createIndicator().remove();
+        await commands.emulateReducedMotion(true);
+
+        expect(await animationNames(createIndicator())).toStrictEqual([
+          'rotation',
+        ]);
+      },
+    );
+
+    itFailsInWebKit(
+      'should run every motion in an indicator connected after reduced motion was turned off with none connected (#401)',
+      async () => {
+        const earlier = createIndicator();
+        await commands.emulateReducedMotion(true);
+        await animationNames(earlier);
+        earlier.remove();
+        await commands.emulateReducedMotion(false);
+
+        expect(await animationNames(createIndicator())).toStrictEqual([
+          'rotation',
+          'turn',
+          'morph',
+          'pulse',
+        ]);
+      },
+    );
   });
 
   describe('focus', () => {
