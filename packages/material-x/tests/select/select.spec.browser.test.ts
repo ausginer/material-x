@@ -422,18 +422,25 @@ describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
  *   - the gap: the same table, row "Padding between elements within a list
  *     item 12dp".
  * reviewed: 2026-12-01
- * reason: no current token gives the baseline menu's measurements.
+ * reason: neither the select's sets, `md.comp.filled-select` and
+ *   `md.comp.outlined-select`, nor the baseline menu's, `md.comp.menu`, give
+ *   them. `md.comp.menus` is the expressive menus' set.
  */
 const MENU_PADDING_BLOCK = 8;
 const MENU_ITEM_PADDING_INLINE = 12;
 const MENU_ITEM_GAP = 12;
 
 /**
- * A disabled item's opacity. The package gives the value by hand, so the row
- * compares with this Material token and not with the package's value.
+ * A disabled item's opacity.
+ *
+ * source: `md.comp.menu.list-item.disabled.label-text.opacity`, set "Menu
+ *   (baseline)", store release 2026-11-19_06-20-01.
+ * reviewed: 2026-12-01
+ * reason: that token is deprecated, the select's own sets give no disabled
+ *   opacity for the menu's item, and `md.comp.menus.standard` is the
+ *   expressive menu's set.
  */
-const MENU_ITEM_DISABLED_OPACITY =
-  'md.comp.menus.standard.menu-item.disabled.label-text.opacity';
+const MENU_ITEM_DISABLED_OPACITY = 0.38;
 
 describe.each(VARIANTS)('select $name menu contract', (variant) => {
   it('should draw the menu container in its colour', async () => {
@@ -601,9 +608,8 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
   );
 
   it('should draw a disabled item’s label at its opacity', async () => {
-    const [values, { values: named }] = await Promise.all([
-      resolveMenuTokens(variant, ['menu.list-item.label-text.color']),
-      commands.resolveMaterialTokens({ tokens: [MENU_ITEM_DISABLED_OPACITY] }),
+    const values = await resolveMenuTokens(variant, [
+      'menu.list-item.label-text.color',
     ]);
     const select = await createSelect(variant.outlined);
     await openMenu(select);
@@ -611,7 +617,7 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
     expect(paintedColor(getOption(select, 2), 'color')).toEqual(
       expectedColor(
         values['menu.list-item.label-text.color']!,
-        named[MENU_ITEM_DISABLED_OPACITY],
+        MENU_ITEM_DISABLED_OPACITY,
       ),
     );
   });

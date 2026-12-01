@@ -21,10 +21,11 @@ The 30 reads compare with expectations that the packages don't produce. Each row
   - **The outlined and the text cases' container colour** compare with `NO_CONTAINER_COLOR`, `transparent`, with the plan's provenance. The other three cases still read `container.color` through `effective`. The label and icon rows now request only their own token, so no row reads either button's `container.color` from the package.
 - **OD-1, the select's menu ×8** (`select/select.spec.browser.test.ts`), for the filled and the outlined select, which draw the same baseline menu:
   - the block padding (8), the item's inline padding (12) and the gap (12) are literals in px, cited to the menus spec page's Measurements section: the "Menu (baseline)" redline for the padding, and the table "Baseline menu padding and size measurements" for the other two, each with its quoted row and "read by the owner, 2026-12-01";
-  - the disabled opacity compares with `md.comp.menus.standard.menu-item.disabled.label-text.opacity` through `resolveMaterialTokens`, because the store has that token, current and at 0.38, as RD-86 property 2 requires. That is the coordinator's direction, which departs from the plan's option (a) for that read: (a) made it a literal cited to the page.
+  - the three measurements' `reason` names the sets consulted: neither the select's sets, `md.comp.{filled,outlined}-select`, nor the baseline menu's, `md.comp.menu`, give them, and `md.comp.menus` is the expressive menus' set;
+  - the disabled opacity is a literal, `0.38`, that the row states. Its `source` is `md.comp.menu.list-item.disabled.label-text.opacity`, set "Menu (baseline)", store release 2026-11-19_06-20-01, cited and not read; its `reason` is that this token is deprecated, that the select's own sets give no disabled opacity for the menu's item, and that `md.comp.menus.standard` is the expressive menu's set. The row doesn't call `resolveMaterialTokens`. This is the plan's [ruling on #406's `reviewer-1`](by-hand-rows-plan.md#ruling-on-406s-reviewer-1-the-select-menus-sets). Before it, in `ac4c5a1ca`, the row compared with `md.comp.menus.standard.menu-item.disabled.label-text.opacity`, on the coordinator's direction, which took the expressive menus' set for the baseline menu's.
 - **OD-3, the field measurements ×3:** the select's container height (56) and the text field's `container.focus.padding.block` (8) are literals in px, cited to the text fields spec page's Measurements table, rows "Default container height 56dp" and "Top/bottom padding 8dp". The text field's row is the `it.fails` row of `repo:RF-97`, and it stays expected-fail.
 - **OD-2, the checkbox's icon size** (`core/elements/CheckableCore.spec.browser.test.ts`): the checkbox's row compares with `CHECKBOX_ICON_SIZE`, `24px`. Its source, as the coordinator relayed it: _"Figma, the owner's copy of 'Material 3 Design Kit (Community)', component `check`, 24 × 24, read by the owner, 2026-12-01. The kit's version is unknown; the file was last edited about 8 months before the reading. Node not recorded."_ The store's `md.comp.checkbox.icon.size`, 18dp, is deliberately not used. The radio's row still reads its selected `icon.size` through `effective`, and each row requests only its own token.
-- **`createSpecialMenuTokens`'s comment** (`src/select/styles/utils.ts`) said that no token gives a disabled item's opacity. It now names `md.comp.menus.standard.menu-item.disabled.label-text.opacity`. The change is a comment only: the size reading (`just size-reading`) is byte-identical before and after it.
+- **`createSpecialMenuTokens`'s comment** (`src/select/styles/utils.ts`) names no `md.comp.menus` token. It says that the three measurements are from the baseline menu's specs, and that no current token of the select's or the baseline menu's sets gives them. It says that a disabled item's opacity is the baseline menu's, which `md.comp.menu.list-item.disabled.label-text.opacity` gave before its deprecation. The change is a comment only: the size reading (`node .scripts/size-reading.ts`) is byte-identical before and after it, in all 40 rows.
 - **No production value changes,** and no `record-baselines`: no drawn value changes.
 
 No m3.material.io page is saved in this record. The rows hold only the quoted text that the coordinator relayed.
@@ -70,14 +71,10 @@ All in Chromium.
 - **Format, lint and typecheck** pass for `CheckableCore.spec.browser.test.ts` too.
 - **CI:** `verify` run [46656390191](https://github.com/ausginer/material-x/actions/runs/46656390191) on `2ab3da871`, dispatched by hand because the branch had no pull request, passed.
 
-## For the architect
+## The ruling on `reviewer-1`, applied
 
-`RD-86` property 5 says that no store token for the literal rows' states and parts is both present and not deprecated, except the outlined button's outline width. Since #402, the outlined package doesn't give that width by hand. The sentence is also false for the select menu's disabled opacity: `md.comp.menus.standard.menu-item.disabled.label-text.opacity` is current, and its row compares with it. The property also names "the M3 specs page" as the menu literals' source, which is still true of the other three. Correcting the sentence is a decision edit, which this unit doesn't make.
-
-## Not in this unit yet
-
-- **RD-86's status sentence** waits for the pull request, as `documentation.md` §6 says.
+The architect corrected `RD-86` property 5 with the ruling. This unit's change applies it to the opacity row, the measurements' `reason` and the comment, as listed above. In Chromium, `select/select.spec.browser.test.ts` passes unmutated, 97 rows. The opacity mutation, `0.38` → `0.5`, fails the filled and the outlined select's opacity rows with `expected [ 25, 29, 19, 0.5 ] to deeply equal [ 25, 29, 19, 0.38 ]`, and no bridge throw ([reading](checks/witness.txt)). No drawn value changes.
 
 ## Pending
 
-The pull request with `Closes #395`, and its review.
+PR #406's review.

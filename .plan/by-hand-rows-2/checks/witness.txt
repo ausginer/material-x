@@ -1,4 +1,4 @@
-# .plan/by-hand-rows-2/probes/witness.ts on repo/by-hand-rows-2 at 490b39730 (origin/main 5b151e932 merged), Chromium, 2026-12-01; the checkbox section re-run after its citation's comment change
+# .plan/by-hand-rows-2/probes/witness.ts on repo/by-hand-rows-2 at 490b39730 (origin/main 5b151e932 merged), Chromium, 2026-12-01; the checkbox section re-run after its citation's comment change; the select menu's disabled opacity section re-run on aac04b97f with the ruling on reviewer-1 applied in the working tree
 
 == slider focus indicator colour
 packages/material-x/src/core/styles/focus/tokens.ts: 'focus.indicator.color': 'md.sys.color.secondary' -> 'focus.indicator.color': 'md.sys.color.tertiary'
@@ -218,8 +218,8 @@ AssertionError: expected 16 to be 12 // Object.is equality
 packages/material-x/src/select/styles/utils.ts: 'menu.list-item.disabled.opacity': '0.38' -> 'menu.list-item.disabled.opacity': '0.5'
 exit 1; bridge throw: no
       Tests  2 failed | 95 passed (97)
- FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:603 > select filled menu contract > should draw a disabled item’s label at its opacity
- FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:603 > select outlined menu contract > should draw a disabled item’s label at its opacity
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:610 > select filled menu contract > should draw a disabled item’s label at its opacity
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:610 > select outlined menu contract > should draw a disabled item’s label at its opacity
 AssertionError: expected [ 25, 29, 19, 0.5 ] to deeply equal [ 25, 29, 19, 0.38 ]
 
 == select container height
