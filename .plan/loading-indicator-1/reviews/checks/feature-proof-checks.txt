@@ -1,0 +1,404 @@
+# Feature proof of #392 at c3acb3081: the reviewer's runs, in slot d, detached at c3acb3081, clean before and after each run.
+
+## §1 Affected files, unmutated, Chromium (local)
+aube exec just test <the three loading-indicator files> tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/preflight-restore.browser.test.ts tests/preflight-restore.node.test.ts tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts
+ Test Files  9 passed (9)
+      Tests  214 passed (214)
+
+## §2 CI: verify run 46649751679 on c3acb30813bab15aefc8acd4efaacdacd189b6e0 (pull_request), conclusion failure
+jobs: firefox success (142650778237), webkit success (142650778249), chromium failure (142650778272), static success, docs success, measurements success, verify failure
+### firefox
+✓  browser/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator.browser.test.ts (45 tests) 2382ms
+✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test) 117ms
+✓  browser/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests | 2 skipped) 126ms
+✓  browser/material-x/firefox (firefox)  tests/preflight-restore.browser.test.ts (3 tests) 168ms
+✓  spec/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (23 tests) 2127ms
+firefox: the morph's mean progress at the peak is 1.092
+ Test Files  155 passed | 1 skipped (156)
+### webkit
+✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.browser.test.ts (45 tests) 2668ms
+✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test) 199ms
+✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests | 2 skipped) 157ms
+✓  browser/material-x/webkit (webkit)  tests/preflight-restore.browser.test.ts (3 tests) 239ms
+✓  spec/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (23 tests) 2786ms
+webkit: the morph's mean progress at the peak is 1.092
+ Test Files  155 passed | 1 skipped (156)
+### chromium
+✓  browser/material-x (chromium)  tests/axe.browser.test.ts (85 tests) 8006ms
+✓  browser/material-x (chromium)  tests/loading-indicator/loading-indicator.browser.test.ts (45 tests) 2380ms
+✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test) 134ms
+✓  browser/material-x (chromium)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests) 294ms
+✓  browser/material-x (chromium)  tests/preflight-restore.browser.test.ts (3 tests) 177ms
+✓  spec/material-x (chromium)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (23 tests) 2580ms
+❯  visual/material-x (chromium)  tests/loading-indicator/loading-indicator.visual.browser.test.ts (1 test | 1 failed) 286ms
+❯ mx-loading-indicator visual regression (1)
+✓  node/material-x  tests/preflight-restore.node.test.ts (1 test) 6ms
+ ❯ tests/loading-indicator/loading-indicator.visual.browser.test.ts:51:8
+❯ tests/loading-indicator/loading-indicator.visual.browser.test.ts:51:8
+chromium: the morph's mean progress at the peak is 1.092
+ Test Files  1 failed | 218 passed (219)
+The chromium job's only failure: visual/material-x tests/loading-indicator/loading-indicator.visual.browser.test.ts > should match the seven rest shapes, uncontained and contained (toMatchScreenshot, no baseline).
+
+## §3 Mutations, each in Chromium, Firefox and WebKit, one engine at a time (probes/mutate.py, run from packages/material-x)
+### chromium
+== [chromium] T1-tick-650: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  15 failed | 30 passed (45)']
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 7 ticks
+   failed: mx-loading-indicator > rotation > should start over after 28 ticks
+   failed: mx-loading-indicator > shapes > should draw shape 1 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 2 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 3 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 4 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 5 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 6 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 7 of the generator at that many ticks
+== [chromium] T2-rotation-ease: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  7 failed | 38 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+== [chromium] T3-turn-linear: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+== [chromium] T3-turn-ease: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+== [chromium] T4-no-state: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > contained > should match :state(contained) while the attribute is present
+== [chromium] T5-no-reduced-motion-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  14 failed | 31 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [chromium] T7-no-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  2 failed | 43 passed (45)']
+   failed: mx-loading-indicator > pulse > should dip below rest 327 ms into a tick
+   failed: mx-loading-indicator > pulse > should peak at the pulse scale 110 ms into a tick
+== [chromium] T7-linear-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  7 failed | 38 passed (45)']
+   failed: mx-loading-indicator > pulse > should dip below rest 327 ms into a tick
+   failed: mx-loading-indicator > pulse > should peak at the pulse scale 110 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 411 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 450 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 500 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 550 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 600 ms into a tick
+== [chromium] a11y-no-internals-role: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator-a11y.browser.test.ts: ['Tests  3 failed | 1 passed (4)']
+   failed: mx-loading-indicator accessibility > accessibility tree > should be one progressbar node named by aria-label
+   failed: mx-loading-indicator accessibility > accessibility tree > should be one progressbar node named by aria-labelledby
+   failed: mx-loading-indicator accessibility > internals > should be a progressbar
+== [chromium] spec-no-scale-factor: mutated src/loading-indicator/styles/default/geometry.ts; ran loading-indicator.spec.browser.test.ts: ['Tests  3 failed | 20 passed (23)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+== [chromium] T6-host-focusable: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > focus > should not be a tab stop
+== [chromium] morph-linear: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 71 passed (72)']
+   failed: mx-loading-indicator visual contract > internal tokens > should ease the turn and the morph on expressive.fast-spatial's curve
+== [chromium] reduced-motion-keeps-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  8 failed | 37 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [chromium] reduced-motion-keeps-morph: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  8 failed | 37 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [chromium] no-forced-colors-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  72 passed (72)']
+== [chromium] no-container-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  72 passed (72)']
+== [chromium] no-contained-shape-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  72 passed (72)']
+### firefox
+== [firefox] T1-tick-650: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  15 failed | 30 passed (45)']
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 7 ticks
+   failed: mx-loading-indicator > rotation > should start over after 28 ticks
+   failed: mx-loading-indicator > shapes > should draw shape 1 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 2 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 3 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 4 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 5 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 6 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 7 of the generator at that many ticks
+== [firefox] T2-rotation-ease: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  7 failed | 38 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+== [firefox] T3-turn-linear: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+== [firefox] T3-turn-ease: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+== [firefox] T4-no-state: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > contained > should match :state(contained) while the attribute is present
+== [firefox] T5-no-reduced-motion-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  14 failed | 31 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [firefox] T7-no-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  2 failed | 43 passed (45)']
+   failed: mx-loading-indicator > pulse > should dip below rest 327 ms into a tick
+   failed: mx-loading-indicator > pulse > should peak at the pulse scale 110 ms into a tick
+== [firefox] T7-linear-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  7 failed | 38 passed (45)']
+   failed: mx-loading-indicator > pulse > should dip below rest 327 ms into a tick
+   failed: mx-loading-indicator > pulse > should peak at the pulse scale 110 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 411 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 450 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 500 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 550 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 600 ms into a tick
+== [firefox] a11y-no-internals-role: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator-a11y.browser.test.ts: ['Tests  1 failed | 1 passed | 2 skipped (4)']
+   failed: mx-loading-indicator accessibility > internals > should be a progressbar
+== [firefox] spec-no-scale-factor: mutated src/loading-indicator/styles/default/geometry.ts; ran loading-indicator.spec.browser.test.ts: ['Tests  2 failed | 21 passed (23)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+== [firefox] T6-host-focusable: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > focus > should not be a tab stop
+== [firefox] morph-linear: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 69 passed | 2 skipped (72)']
+   failed: mx-loading-indicator visual contract > internal tokens > should ease the turn and the morph on expressive.fast-spatial's curve
+== [firefox] reduced-motion-keeps-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  8 failed | 37 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [firefox] reduced-motion-keeps-morph: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  8 failed | 37 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [firefox] no-forced-colors-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  70 passed | 2 skipped (72)']
+== [firefox] no-container-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  70 passed | 2 skipped (72)']
+== [firefox] no-contained-shape-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  70 passed | 2 skipped (72)']
+### webkit
+== [webkit] T1-tick-650: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  15 failed | 30 passed (45)']
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 7 ticks
+   failed: mx-loading-indicator > rotation > should start over after 28 ticks
+   failed: mx-loading-indicator > shapes > should draw shape 1 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 2 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 3 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 4 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 5 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 6 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 7 of the generator at that many ticks
+== [webkit] T2-rotation-ease: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  7 failed | 38 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+== [webkit] T3-turn-linear: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+== [webkit] T3-turn-ease: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+== [webkit] T4-no-state: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > contained > should match :state(contained) while the attribute is present
+== [webkit] T5-no-reduced-motion-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  14 failed | 31 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [webkit] T7-no-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  2 failed | 43 passed (45)']
+   failed: mx-loading-indicator > pulse > should dip below rest 327 ms into a tick
+   failed: mx-loading-indicator > pulse > should peak at the pulse scale 110 ms into a tick
+== [webkit] T7-linear-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  7 failed | 38 passed (45)']
+   failed: mx-loading-indicator > pulse > should dip below rest 327 ms into a tick
+   failed: mx-loading-indicator > pulse > should peak at the pulse scale 110 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 411 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 450 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 500 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 550 ms into a tick
+   failed: mx-loading-indicator > pulse > should rest at scale 1 at 600 ms into a tick
+== [webkit] a11y-no-internals-role: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator-a11y.browser.test.ts: ['Tests  1 failed | 1 passed | 2 skipped (4)']
+   failed: mx-loading-indicator accessibility > internals > should be a progressbar
+== [webkit] spec-no-scale-factor: mutated src/loading-indicator/styles/default/geometry.ts; ran loading-indicator.spec.browser.test.ts: ['Tests  2 failed | 21 passed (23)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+== [webkit] T6-host-focusable: mutated src/loading-indicator/loading-indicator.ts; ran loading-indicator.browser.test.ts: ['Tests  1 failed | 44 passed (45)']
+   failed: mx-loading-indicator > focus > should not be a tab stop
+== [webkit] morph-linear: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 69 passed | 2 skipped (72)']
+   failed: mx-loading-indicator visual contract > internal tokens > should ease the turn and the morph on expressive.fast-spatial's curve
+== [webkit] reduced-motion-keeps-pulse: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  8 failed | 37 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [webkit] reduced-motion-keeps-morph: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  8 failed | 37 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+== [webkit] no-forced-colors-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  70 passed | 2 skipped (72)']
+== [webkit] no-container-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  70 passed | 2 skipped (72)']
+== [webkit] no-contained-shape-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts, loading-indicator-a11y.browser.test.ts, loading-indicator.spec.browser.test.ts: ['Tests  70 passed | 2 skipped (72)']
+
+## §4 Rest frames of the active-size rows: shape drawn, polygon reach and furthest red pixel (probes/reach-probe.spec.browser.test.ts.txt)
+### unmutated
+chromium row 0: nearest shape 1 (max diff 0.03), polygon reach 16.29 px, furthest red pixel 16.81 px, scale 1.00041, image 80x80, dpr 1
+chromium row 1: nearest shape 2 (max diff 0.01), polygon reach 16.90 px, furthest red pixel 17.33 px, scale 1.00041, image 80x80, dpr 1
+chromium row 2: nearest shape 3 (max diff 0.02), polygon reach 16.72 px, furthest red pixel 17.10 px, scale 1.00041, image 80x80, dpr 1
+chromium row 3: nearest shape 4 (max diff 0.02), polygon reach 15.84 px, furthest red pixel 16.14 px, scale 1.00041, image 80x80, dpr 1
+chromium row 4: nearest shape 5 (max diff 0.03), polygon reach 19.00 px, furthest red pixel 19.61 px, scale 1.00041, image 80x80, dpr 1
+chromium row 5: nearest shape 6 (max diff 0.04), polygon reach 18.87 px, furthest red pixel 19.30 px, scale 1.00041, image 80x80, dpr 1
+chromium row 6: nearest shape 0 (max diff 0.04), polygon reach 15.85 px, furthest red pixel 16.32 px, scale 1.00041, image 80x80, dpr 1
+firefox row 0: nearest shape 1 (max diff 0.03), polygon reach 16.29 px, furthest red pixel 16.45 px, scale 1.00041, image 80x80, dpr 1
+firefox row 1: nearest shape 2 (max diff 0.01), polygon reach 16.90 px, furthest red pixel 17.10 px, scale 1.00041, image 80x80, dpr 1
+firefox row 2: nearest shape 3 (max diff 0.02), polygon reach 16.72 px, furthest red pixel 16.87 px, scale 1.00041, image 80x80, dpr 1
+firefox row 3: nearest shape 4 (max diff 0.02), polygon reach 15.84 px, furthest red pixel 15.95 px, scale 1.00041, image 80x80, dpr 1
+firefox row 4: nearest shape 5 (max diff 0.03), polygon reach 19.00 px, furthest red pixel 19.30 px, scale 1.00041, image 80x80, dpr 1
+firefox row 5: nearest shape 6 (max diff 0.04), polygon reach 18.87 px, furthest red pixel 19.04 px, scale 1.00041, image 80x80, dpr 1
+firefox row 6: nearest shape 0 (max diff 0.04), polygon reach 15.85 px, furthest red pixel 15.95 px, scale 1.00041, image 80x80, dpr 1
+webkit row 0: nearest shape 1 (max diff 0.03), polygon reach 16.29 px, furthest red pixel 16.51 px, scale 1.000411, image 80x80, dpr 1
+webkit row 1: nearest shape 2 (max diff 0.01), polygon reach 16.90 px, furthest red pixel 17.10 px, scale 1.000411, image 80x80, dpr 1
+webkit row 2: nearest shape 3 (max diff 0.02), polygon reach 16.72 px, furthest red pixel 16.87 px, scale 1.000411, image 80x80, dpr 1
+webkit row 3: nearest shape 4 (max diff 0.02), polygon reach 15.84 px, furthest red pixel 15.95 px, scale 1.000411, image 80x80, dpr 1
+webkit row 4: nearest shape 5 (max diff 0.03), polygon reach 19.00 px, furthest red pixel 19.30 px, scale 1.000411, image 80x80, dpr 1
+webkit row 5: nearest shape 6 (max diff 0.04), polygon reach 18.87 px, furthest red pixel 19.04 px, scale 1.000411, image 80x80, dpr 1
+webkit row 6: nearest shape 0 (max diff 0.04), polygon reach 15.85 px, furthest red pixel 15.95 px, scale 1.000411, image 80x80, dpr 1
+### spec-no-scale-factor (geometry.ts: const unit = 100 * activeScale)
+chromium row 0: nearest shape 1 (max diff 0.03), polygon reach 19.57 px, furthest red pixel 20.11 px, scale 1.00041, image 80x80, dpr 1
+chromium row 1: nearest shape 2 (max diff 0.02), polygon reach 20.27 px, furthest red pixel 20.41 px, scale 1.00041, image 80x80, dpr 1
+chromium row 2: nearest shape 3 (max diff 0.03), polygon reach 20.03 px, furthest red pixel 20.55 px, scale 1.00041, image 80x80, dpr 1
+chromium row 3: nearest shape 4 (max diff 0.02), polygon reach 19.01 px, furthest red pixel 19.56 px, scale 1.00041, image 80x80, dpr 1
+chromium row 4: nearest shape 5 (max diff 0.03), polygon reach 22.80 px, furthest red pixel 23.16 px, scale 1.00041, image 80x80, dpr 1
+chromium row 5: nearest shape 6 (max diff 0.05), polygon reach 22.61 px, furthest red pixel 23.16 px, scale 1.00041, image 80x80, dpr 1
+chromium row 6: nearest shape 0 (max diff 0.04), polygon reach 19.01 px, furthest red pixel 19.14 px, scale 1.00041, image 80x80, dpr 1
+firefox row 0: nearest shape 1 (max diff 0.03), polygon reach 19.57 px, furthest red pixel 19.66 px, scale 1.00041, image 80x80, dpr 1
+firefox row 1: nearest shape 2 (max diff 0.02), polygon reach 20.27 px, furthest red pixel 20.41 px, scale 1.00041, image 80x80, dpr 1
+firefox row 2: nearest shape 3 (max diff 0.03), polygon reach 20.03 px, furthest red pixel 20.26 px, scale 1.00041, image 80x80, dpr 1
+firefox row 3: nearest shape 4 (max diff 0.02), polygon reach 19.01 px, furthest red pixel 19.04 px, scale 1.00041, image 80x80, dpr 1
+firefox row 4: nearest shape 5 (max diff 0.03), polygon reach 22.80 px, furthest red pixel 22.77 px, scale 1.00041, image 80x80, dpr 1
+firefox row 5: nearest shape 6 (max diff 0.05), polygon reach 22.61 px, furthest red pixel 22.77 px, scale 1.00041, image 80x80, dpr 1
+firefox row 6: nearest shape 0 (max diff 0.04), polygon reach 19.01 px, furthest red pixel 19.14 px, scale 1.00041, image 80x80, dpr 1
+webkit row 0: nearest shape 1 (max diff 0.03), polygon reach 19.57 px, furthest red pixel 19.66 px, scale 1.000411, image 80x80, dpr 1
+webkit row 1: nearest shape 2 (max diff 0.02), polygon reach 20.27 px, furthest red pixel 20.41 px, scale 1.000411, image 80x80, dpr 1
+webkit row 2: nearest shape 3 (max diff 0.03), polygon reach 20.03 px, furthest red pixel 20.26 px, scale 1.000411, image 80x80, dpr 1
+webkit row 3: nearest shape 4 (max diff 0.02), polygon reach 19.01 px, furthest red pixel 19.04 px, scale 1.000411, image 80x80, dpr 1
+webkit row 4: nearest shape 5 (max diff 0.03), polygon reach 22.80 px, furthest red pixel 22.77 px, scale 1.000411, image 80x80, dpr 1
+webkit row 5: nearest shape 6 (max diff 0.05), polygon reach 22.61 px, furthest red pixel 22.77 px, scale 1.000411, image 80x80, dpr 1
+webkit row 6: nearest shape 0 (max diff 0.04), polygon reach 19.01 px, furthest red pixel 19.14 px, scale 1.000411, image 80x80, dpr 1
+### reach of each shape, from the generator (probes/reach.ts.txt)
+0 SoftBurst shipped 15.85 px; without the scale factor 19.01 px; the row allows 20.50 px
+1 Cookie9Sided shipped 16.30 px; without the scale factor 19.58 px; the row allows 20.50 px
+2 Pentagon shipped 16.91 px; without the scale factor 20.28 px; the row allows 20.50 px
+3 Pill shipped 16.72 px; without the scale factor 20.03 px; the row allows 20.50 px
+4 Sunny shipped 15.84 px; without the scale factor 19.01 px; the row allows 20.50 px
+5 Cookie4Sided shipped 19.01 px; without the scale factor 22.81 px; the row allows 20.50 px
+6 Oval shipped 18.87 px; without the scale factor 22.60 px; the row allows 20.50 px
+
+## §5 The shipped polygons against the prototype's (probes/geo-compare.ts.txt)
+names SoftBurst,Cookie9Sided,Pentagon,Pill,Sunny,Cookie4Sided,Oval
+SoftBurst identical 1448
+Cookie9Sided identical 1448
+Pentagon identical 1448
+Pill identical 1448
+Sunny identical 1448
+Cookie4Sided identical 1448
+Oval identical 1448
+
+## §6 prefers-reduced-motion changed while no indicator is connected
+### probes/media-probe.browser.test.ts.txt: scenarios A to D in one file, in order. Each line: engine, scenario, animation names before | matchMedia, animation names after
+chromium A true rotation
+chromium B rotation, turn, morph, pulse | true rotation
+chromium C rotation | false rotation, turn, morph, pulse
+chromium D true rotation | rotation
+firefox A true rotation
+firefox B rotation, turn, morph, pulse | true rotation
+firefox C rotation | false rotation, turn, morph, pulse
+firefox D true rotation | rotation
+webkit A true rotation
+webkit B rotation | true rotation
+webkit C rotation | false rotation
+webkit D true rotation | rotation
+### probes/media-probe-b.browser.test.ts.txt: scenario B alone, first in a fresh file
+PROBE chromium before: rotation, turn, morph, pulse | reduce true, new one: rotation | two frames later: rotation | another: rotation
+PROBE firefox before: rotation, turn, morph, pulse | reduce true, new one: rotation | two frames later: rotation | another: rotation
+PROBE webkit before: rotation, turn, morph, pulse | reduce true, new one: rotation, turn, morph, pulse | two frames later: rotation, turn, morph, pulse | another: rotation, turn, morph, pulse
+
+## §7 Forced colors, emulated, Chromium and Firefox (probes/forced-probe.spec.browser.test.ts.txt); no-rule = the @media (forced-colors: active) block removed
+[unmutated] chromium contained=false: matches true; ::before bg rgb(0, 0, 0); host bg rgba(255, 255, 255, 0); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×5546 0,0,0×637 254,254,254×8
+[unmutated] chromium contained=true: matches true; ::before bg rgb(255, 255, 255); host bg rgb(255, 255, 255); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×6400
+[unmutated] firefox contained=false: matches true; ::before bg rgb(0, 0, 0); host bg rgba(0, 0, 0, 0); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×5608 0,0,0×695 136,136,136×3
+[unmutated] firefox contained=true: matches true; ::before bg rgb(255, 255, 255); host bg rgb(255, 255, 255); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×6400
+[no-rule] chromium contained=false: matches true; ::before bg rgb(255, 255, 255); host bg rgba(255, 255, 255, 0); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×6400
+[no-rule] chromium contained=true: matches true; ::before bg rgb(255, 255, 255); host bg rgb(255, 255, 255); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×6400
+[no-rule] firefox contained=false: matches true; ::before bg rgb(255, 255, 255); host bg rgba(0, 0, 0, 0); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×6400
+[no-rule] firefox contained=true: matches true; ::before bg rgb(255, 255, 255); host bg rgb(255, 255, 255); CanvasText rgb(0, 0, 0); Canvas rgb(255, 255, 255); pixels 255,255,255×6400
+
+## §8 Size, Brotli, node .scripts/size-reading.ts at c3acb3081, with and without the entry in files.json (files.json and the package.json that the build rewrote restored after)
+material-x loading-indicator/loading-indicator: 3964
+material-x complete: without the entry 29639, with it 33070 (+3431)
+No other row moves.

@@ -1,0 +1,60 @@
+# Second recheck of #392 at f5ebe17cf: the reviewer's runs, in slot d, detached at f5ebe17cf, clean before and after each run.
+
+## §1 The two #401 rows of tests/loading-indicator/loading-indicator.browser.test.ts. 'Expected fail removed' = itFailsInWebKit = it, a local edit, reverted. -t takes a regex: turned.on and turned.off each select one row.
+### chromium, unmodified, -t 401
+      Tests  2 passed | 45 skipped (47)
+### chromium, unmodified, -t turned.on
+      Tests  1 passed | 46 skipped (47)
+### chromium, unmodified, -t turned.off
+      Tests  1 passed | 46 skipped (47)
+### chromium, unmodified, whole file
+      Tests  47 passed (47)
+### firefox, unmodified, -t 401
+      Tests  2 passed | 45 skipped (47)
+### firefox, unmodified, -t turned.on
+      Tests  1 passed | 46 skipped (47)
+### firefox, unmodified, -t turned.off
+      Tests  1 passed | 46 skipped (47)
+### firefox, unmodified, whole file
+      Tests  47 passed (47)
+### webkit, unmodified, -t 401
+      Tests  2 expected fail | 45 skipped (47)
+### webkit, unmodified, -t turned.on
+      Tests  1 expected fail | 46 skipped (47)
+### webkit, unmodified, -t turned.off
+      Tests  1 expected fail | 46 skipped (47)
+### webkit, unmodified, whole file
+      Tests  45 passed | 2 expected fail (47)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+### webkit, expected fail removed, -t turned.on
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:270 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+AssertionError: expected [ Array(4) ] to strictly equal [ 'rotation' ]
+      Tests  1 failed | 46 skipped (47)
+### webkit, expected fail removed, -t turned.off
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:285 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+AssertionError: expected [ 'rotation' ] to strictly equal [ Array(4) ]
+      Tests  1 failed | 46 skipped (47)
+### webkit, expected fail removed, whole file
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:270 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+AssertionError: expected [ Array(4) ] to strictly equal [ 'rotation' ]
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:285 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+AssertionError: expected [ 'rotation' ] to strictly equal [ Array(4) ]
+      Tests  2 failed | 45 passed (47)
+
+## §2 The reduced-motion rule removed (main.styles.css, reverted), -t 401
+### chromium, no reduced-motion rule, -t 401
+ FAIL  |browser (chromium)| tests/loading-indicator/loading-indicator.browser.test.ts:269 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+AssertionError: expected [ Array(4) ] to strictly equal [ 'rotation' ]
+      Tests  1 failed | 1 passed | 45 skipped (47)
+### firefox, no reduced-motion rule, -t 401
+ FAIL  |browser/firefox (firefox)| tests/loading-indicator/loading-indicator.browser.test.ts:270 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+AssertionError: expected [ Array(4) ] to strictly equal [ 'rotation' ]
+      Tests  1 failed | 1 passed | 45 skipped (47)
+### webkit, no reduced-motion rule, -t 401
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:285 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+Error: Expect test to fail
+      Tests  1 failed | 1 expected fail | 45 skipped (47)
+
+## §3 CI: verify run 46664701908 on f5ebe17cfe60b33b1bec45dfbb903f51e941f455, conclusion success; every job success (records and deploy skipped). WebKit job 142704163607:
+ ✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 2675ms
+      Tests  4890 passed | 7 expected fail | 257 skipped (5154)

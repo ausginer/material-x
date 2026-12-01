@@ -160,12 +160,6 @@ const MUTATIONS: readonly Mutation[] = [
     ['tests/core/elevation.spec.browser.test.ts'],
   ),
   mutation(
-    'outlined button outline width',
-    `${SRC}/button/styles/outlined/tokens.ts`,
-    [["'outline.width': '1px'", "'outline.width': '2px'"]],
-    ['tests/button/button.color.spec.browser.test.ts'],
-  ),
-  mutation(
     'outlined button container colour',
     `${SRC}/button/styles/outlined/tokens.ts`,
     [["'container.color': 'transparent'", "'container.color': 'red'"]],

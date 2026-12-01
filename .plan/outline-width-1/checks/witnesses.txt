@@ -1,0 +1,28 @@
+# #400's witness: tests/button/outline-width.spec.browser.test.ts, run from packages/material-x.
+# Before the repair: the file at this unit's head, with src/button/styles/utils.ts, outlined/tokens.ts and outlined/main.styles.css checked out at ac06b84c6 (origin/main), in Chromium 158.
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-button outline width contract > should draw the outline width of its size when size is large
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-link-button outline width contract > should draw the outline width of its size when size is large
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-switch-button outline width contract > should draw the outline width of its size when size is large
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-icon-button outline width contract > should draw the outline width of its size when size is large
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-switch-icon-button outline width contract > should draw the outline width of its size when size is large
+AssertionError: expected '1px' to be '2px' // Object.is equality
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-button outline width contract > should draw the outline width of its size when size is xlarge
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-link-button outline width contract > should draw the outline width of its size when size is xlarge
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-switch-button outline width contract > should draw the outline width of its size when size is xlarge
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-icon-button outline width contract > should draw the outline width of its size when size is xlarge
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:63 > mx-switch-icon-button outline width contract > should draw the outline width of its size when size is xlarge
+AssertionError: expected '1px' to be '3px' // Object.is equality
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:80 > mx-split-button mx-button outline width contract > should draw the outline width of its size when size is large
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:80 > mx-split-button mx-icon-button outline width contract > should draw the outline width of its size when size is large
+AssertionError: expected '1px' to be '2px' // Object.is equality
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:80 > mx-split-button mx-button outline width contract > should draw the outline width of its size when size is xlarge
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:80 > mx-split-button mx-icon-button outline width contract > should draw the outline width of its size when size is xlarge
+AssertionError: expected '1px' to be '3px' // Object.is equality
+      Tests  14 failed | 21 passed (35)
+
+# After the repair, unmodified, MX_TEST_ENGINES=<engine>:
+chromium: Tests 35 passed (35)
+firefox: Tests 35 passed (35)
+webkit: Tests 35 passed (35)

@@ -1,0 +1,11 @@
+# main-thread.mjs, five runs on 2026-12-01, headless Chromium in the dev container, built from the unit's source.
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 84.4 ms over 5 s, 0.280 ms per frame; inclusive ms by event: FireAnimationFrame 24, Commit 15, FunctionCall 13, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 327.7 ms over 5 s, 1.089 ms per frame; inclusive ms by event: PrePaint 122, UpdateLayoutTree 46, FireAnimationFrame 22, Layerize 21, Commit 19, Paint 17
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 84.6 ms over 5 s, 0.280 ms per frame; inclusive ms by event: FireAnimationFrame 25, Commit 15, FunctionCall 13, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 368.0 ms over 5 s, 1.223 ms per frame; inclusive ms by event: PrePaint 143, UpdateLayoutTree 51, Layerize 24, FireAnimationFrame 23, Commit 22, Paint 20
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 87.9 ms over 5 s, 0.291 ms per frame; inclusive ms by event: FireAnimationFrame 25, Commit 16, FunctionCall 13, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 440.5 ms over 5 s, 1.463 ms per frame; inclusive ms by event: PrePaint 174, UpdateLayoutTree 59, Layerize 29, Commit 27, FireAnimationFrame 26, Paint 24
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 96.5 ms over 5 s, 0.320 ms per frame; inclusive ms by event: FireAnimationFrame 28, Commit 18, FunctionCall 15, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 480.8 ms over 5 s, 1.597 ms per frame; inclusive ms by event: PrePaint 189, UpdateLayoutTree 62, Layerize 33, Commit 29, FireAnimationFrame 29, Paint 27
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 95.2 ms over 5 s, 0.315 ms per frame; inclusive ms by event: FireAnimationFrame 27, Commit 17, FunctionCall 15, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 454.4 ms over 5 s, 1.510 ms per frame; inclusive ms by event: PrePaint 175, UpdateLayoutTree 56, Layerize 32, Commit 30, Paint 26, FireAnimationFrame 25

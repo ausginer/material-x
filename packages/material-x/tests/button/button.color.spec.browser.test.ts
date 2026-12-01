@@ -39,13 +39,6 @@ const COLOR_CASES: readonly ColorCase[] = [
   },
 ];
 
-/**
- * The outline width of the fixture's button, which has no `size`, so small.
- * The package gives the width by hand, so the row compares with the Material
- * token and not with the package's value.
- */
-const OUTLINE_WIDTH = 'md.comp.button.small.outlined.outline.width';
-
 type CreateOptions = Readonly<{ disabled?: boolean }>;
 
 function createButton(
@@ -133,18 +126,15 @@ describe.each(COLOR_CASES)('mx-button $name colour contract', (testCase) => {
 });
 
 describe('mx-button outlined contract', () => {
-  it('should render the tokenized outline width and colour', async () => {
-    const [{ values: named }, expected] = await Promise.all([
-      commands.resolveMaterialTokens({ tokens: [OUTLINE_WIDTH] }),
-      commands.resolveTokenContract({
-        contract: 'button.color.outlined',
-        state: 'default',
-        tokens: ['outline.color'],
-      }),
-    ]);
+  // The outline's width is the size's, which outline-width.spec covers.
+  it('should render the tokenized outline colour', async () => {
+    const expected = await commands.resolveTokenContract({
+      contract: 'button.color.outlined',
+      state: 'default',
+      tokens: ['outline.color'],
+    });
     const style = getComputedStyle(getImplementation(createButton('outlined')));
 
-    expect(style.borderInlineStartWidth).toBe(named[OUTLINE_WIDTH]);
     expect(style.borderInlineStartColor).toBe(
       resolveComputed('color', String(expected.values['outline.color'])),
     );

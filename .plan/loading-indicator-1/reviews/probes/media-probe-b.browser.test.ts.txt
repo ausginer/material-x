@@ -1,0 +1,27 @@
+// Reviewer's probe for #392, scenario B alone in a fresh file: reduced motion is
+// turned on while no indicator is connected, after one has been.
+import { afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/loading-indicator/loading-indicator.ts';
+
+afterEach(async () => {
+  await commands.emulateReducedMotion(false);
+});
+
+const names = (el: Element): string => getComputedStyle(el, '::before').animationName;
+
+it('B first', async () => {
+  const first = document.createElement('mx-loading-indicator');
+  document.body.append(first);
+  const before = names(first);
+  first.remove();
+  await commands.emulateReducedMotion(true);
+  const second = document.createElement('mx-loading-indicator');
+  document.body.append(second);
+  const after = names(second);
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const later = names(second);
+  const third = document.createElement('mx-loading-indicator');
+  document.body.append(third);
+  throw new Error(`PROBE ${server.browser} before: ${before} | reduce ${matchMedia('(prefers-reduced-motion: reduce)').matches}, new one: ${after} | two frames later: ${later} | another: ${names(third)}`);
+});
