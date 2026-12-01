@@ -65,12 +65,9 @@ export const selectMenuAllowedTokensSelector: GroupSelector =
 
 /**
  * The menu's values that the select's sets don't give. The container's block
- * padding, the item's inline padding and the gap between its parts are from the
- * specs of M3's baseline menu, https://m3.material.io/components/menus/specs,
- * and no current token of the select's or the baseline menu's sets gives them.
- * A disabled item's opacity is the baseline menu's, which
- * `md.comp.menu.list-item.disabled.label-text.opacity` gave before its
- * deprecation. The state layers are `md.sys.state` opacities over the item's
+ * padding, the item's inline padding, the gap between its parts and a disabled
+ * item's opacity are the baseline menu's, which the select's menu draws until
+ * it draws the expressive menu (#414). The state layers are `md.sys.state` opacities over the item's
  * label color, as the list's items draw them. The motion is `md.sys.motion`'s
  * expressive fast spatial curve for the size and its fast effects curve for
  * the fade.

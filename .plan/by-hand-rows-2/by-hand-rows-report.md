@@ -6,11 +6,13 @@
 - OD-1's and OD-3's 11, whose sources the owner confirmed on m3.material.io on 2026-12-01, in `ac4c5a1ca`;
 - OD-2's, whose source the owner read in Figma on 2026-12-01, in `2e193c10a`.
 
+The owner withdrew OD-1's confirmation on 2026-12-01, so 22 reads are changed and OD-1's 8 are removed ([plan](by-hand-rows-plan.md#od-1-withdrawn-the-select-menus-reads-are-removed)).
+
 `origin/main` `5b151e932`, with #402 and #392, is merged at `490b39730`. #402 removed the outlined button's hand-given outline width, so that read is now #402's `outline-width.spec` row, which compares with the size's `md.comp.button.<size>.outlined.outline.width`.
 
 ## Outcome
 
-The 30 reads compare with expectations that the packages don't produce. Each row keeps its observation and its normalization.
+The 22 reads that stand compare with expectations that the packages don't produce, and the select menu's 8 have no row. Each row keeps its observation and its normalization.
 
 - **Slider focus ×3** (`slider/slider.spec.browser.test.ts`): `FOCUS_INDICATOR` names `md.sys.state.focus-indicator.{thickness,outer-offset}` and `md.sys.color.secondary`, through `resolveMaterialTokens`.
 - **List item handle ×3** (`list/list-item.spec.browser.test.ts`), as the plan's reading 4 corrects it. The offset compares with `md.sys.state.focus-indicator.outer-offset` through `resolveMaterialTokens`. The width and the colour compare with `focus.indicator.{thickness,color}` of `list-item.default` at `default`, the tokens that the list item's package selects, through `resolveTokenContract`. No row reads `focus.default` any more.
@@ -19,13 +21,10 @@ The 30 reads compare with expectations that the packages don't produce. Each row
 - **Button literals ×3** (`button/button.color.spec.browser.test.ts`):
   - **The outline width** compared with `md.comp.button.small.outlined.outline.width` through `resolveMaterialTokens` in `2ab3da871`. #402 then removed the width from the outlined package. The buttons now draw their size's width, and `button/outline-width.spec.browser.test.ts` compares each size with its Material token. The merge takes #402's row in `button.color.spec`, which reads only the outline colour, and drops `OUTLINE_WIDTH`.
   - **The outlined and the text cases' container colour** compare with `NO_CONTAINER_COLOR`, `transparent`, with the plan's provenance. The other three cases still read `container.color` through `effective`. The label and icon rows now request only their own token, so no row reads either button's `container.color` from the package.
-- **OD-1, the select's menu ×8** (`select/select.spec.browser.test.ts`), for the filled and the outlined select, which draw the same baseline menu:
-  - the block padding (8), the item's inline padding (12) and the gap (12) are literals in px, cited to the menus spec page's Measurements section: the "Menu (baseline)" redline for the padding, and the table "Baseline menu padding and size measurements" for the other two, each with its quoted row and "read by the owner, 2026-12-01";
-  - the three measurements' `reason` names the sets consulted: neither the select's sets, `md.comp.{filled,outlined}-select`, nor the baseline menu's, `md.comp.menu`, give them, and `md.comp.menus` is the expressive menus' set;
-  - the disabled opacity is a literal, `0.38`, that the row states. Its `source` is `md.comp.menu.list-item.disabled.label-text.opacity`, set "Menu (baseline)", store release 2026-11-19_06-20-01, cited and not read; its `reason` is that this token is deprecated, that the select's own sets give no disabled opacity for the menu's item, and that `md.comp.menus.standard` is the expressive menu's set. The row doesn't call `resolveMaterialTokens`. This is the plan's [ruling on #406's `reviewer-1`](by-hand-rows-plan.md#ruling-on-406s-reviewer-1-the-select-menus-sets). Before it, in `ac4c5a1ca`, the row compared with `md.comp.menus.standard.menu-item.disabled.label-text.opacity`, on the coordinator's direction, which took the expressive menus' set for the baseline menu's.
+- **OD-1, the select's menu ×8** (`select/select.spec.browser.test.ts`): **removed.** The owner withdrew OD-1's confirmation on 2026-12-01: the block padding, the item's inline padding and the gap came from the baseline menu's specs, and material-x implements Material 3 Expressive. The rows _"should pad the menu in its block axis"_, _"should pad each item in its inline axis"_, _"should separate an item’s parts by its gap"_ and _"should draw a disabled item’s label at its opacity"_ are removed for the filled and the outlined select, with `MENU_PADDING_BLOCK`, `MENU_ITEM_PADDING_INLINE`, `MENU_ITEM_GAP`, `MENU_ITEM_DISABLED_OPACITY` and their provenance blocks. No helper or import was left unused. One comment where the constants were says that these four values have no row until the select's menu draws the expressive menu (#414), whose rows replace them. Before the withdrawal, in `ac4c5a1ca` and `41290c78f`, the three measurements were literals cited to the menus spec page, and the disabled opacity a literal cited to the deprecated `md.comp.menu.list-item.disabled.label-text.opacity`, by the plan's [ruling on `reviewer-1`](by-hand-rows-plan.md#ruling-on-406s-reviewer-1-the-select-menus-sets).
 - **OD-3, the field measurements ×3:** the select's container height (56) and the text field's `container.focus.padding.block` (8) are literals in px, cited to the text fields spec page's Measurements table, rows "Default container height 56dp" and "Top/bottom padding 8dp". The text field's row is the `it.fails` row of `repo:RF-97`, and it stays expected-fail.
 - **OD-2, the checkbox's icon size** (`core/elements/CheckableCore.spec.browser.test.ts`): the checkbox's row compares with `CHECKBOX_ICON_SIZE`, `24px`. Its source, as the coordinator relayed it: _"Figma, the owner's copy of 'Material 3 Design Kit (Community)', component `check`, 24 × 24, read by the owner, 2026-12-01. The kit's version is unknown; the file was last edited about 8 months before the reading. Node not recorded."_ The store's `md.comp.checkbox.icon.size`, 18dp, is deliberately not used. The radio's row still reads its selected `icon.size` through `effective`, and each row requests only its own token.
-- **`createSpecialMenuTokens`'s comment** (`src/select/styles/utils.ts`) names no `md.comp.menus` token. It says that the three measurements are from the baseline menu's specs, and that no current token of the select's or the baseline menu's sets gives them. It says that a disabled item's opacity is the baseline menu's, which `md.comp.menu.list-item.disabled.label-text.opacity` gave before its deprecation. The change is a comment only: the size reading (`node .scripts/size-reading.ts`) is byte-identical before and after it, in all 40 rows.
+- **`createSpecialMenuTokens`'s comment** (`src/select/styles/utils.ts`) cites no source as the requirement of the four values. It says that they are the baseline menu's, which the select's menu draws until it draws the expressive menu (#414). The change is a comment only.
 - **No production value changes,** and no `record-baselines`: no drawn value changes.
 
 No m3.material.io page is saved in this record. The rows hold only the quoted text that the coordinator relayed.
@@ -37,7 +36,7 @@ All in Chromium.
 - **Before** ([reading](checks/by-hand.txt)): at `96b9a022c`, the probe finds the plan's 30 reads, and no others. The spec project then had 2 failures in `list/sortable-list.spec.browser.test.ts`, which these changes don't touch. Their cause was this worktree's build of `@ydinjs/drag`, which predated #387. After `aube exec just build` in `packages/drag`, the file passes 41 of 41.
 - **Spec project,** at the merge `490b39730`: 1636 passed, 2 expected fail, 1 skipped ([reading](checks/by-hand-after.txt)).
 - **Reads:** `by-hand.ts` reports 0, and `by-name.ts` reports 0 ([reading](checks/by-hand-after.txt)).
-- **Witness,** with [`probes/witness.ts`](probes/witness.ts) ([reading](checks/witness.txt)), at the merge. The outline width's mutation is gone with the value; #402's report witnesses its rows. Each given value, changed in its production package to another that draws differently, fails the rows that read it, on the drawn value. No output names a bridge throw. Each run restores each file's content.
+- **Witness,** with [`probes/witness.ts`](probes/witness.ts) ([reading](checks/witness.txt)), at the merge. The outline width's mutation is gone with the value; #402's report witnesses its rows. Each given value, changed in its production package to another that draws differently, fails the rows that read it, on the drawn value. No output names a bridge throw. Each run restores each file's content. The select menu's four mutations are kept, in the table and the reading, only as a record of what they showed before OD-1's rows were removed. No row reads those values now.
 
   | Mutation | Replacement | Rows failed | Drawn, expected |
   | --- | --- | --- | --- |
@@ -55,10 +54,10 @@ All in Chromium.
   | elevation ambient colour 12 | 16 | 10 | the three layers |
   | outlined button `container.color` `transparent` | `red` | 1 | `rgb(255, 0, 0)`, `rgba(0, 0, 0, 0)` |
   | text button `container.color` `transparent` | `red` | 1 | `rgb(255, 0, 0)`, `rgba(0, 0, 0, 0)` |
-  | select menu `menu.container.padding.block` `8px` | `4px` | 2 | `4`, `8` |
-  | select menu `menu.list-item.padding.inline` `12px` | `16px` | 2 | `16px`, `12px` |
-  | select menu `menu.list-item.gap` `12px` | `16px` | 2 | `16`, `12` |
-  | select menu `menu.list-item.disabled.opacity` `0.38` | `0.5` | 2 | alpha `0.5`, `0.38` |
+  | select menu `menu.container.padding.block` `8px` | `4px` | 2, before the removal | `4`, `8` |
+  | select menu `menu.list-item.padding.inline` `12px` | `16px` | 2, before the removal | `16px`, `12px` |
+  | select menu `menu.list-item.gap` `12px` | `16px` | 2, before the removal | `16`, `12` |
+  | select menu `menu.list-item.disabled.opacity` `0.38` | `0.5` | 2, before the removal | alpha `0.5`, `0.38` |
   | select `container.height` `56px` | `48px` | 2 | filled `52`, outlined `48`; `56` |
   | text field `container.focus.padding.block` `8px` | `12px` | 2, and 2 others below | `19`, `16` |
   | checkbox `icon.size` `24px` | `18px` | 1 | `18px`, `24px` |
@@ -73,7 +72,13 @@ All in Chromium.
 
 ## The ruling on `reviewer-1`, applied
 
+**Superseded** by [OD-1's withdrawal](#od-1s-withdrawal-applied), which removes the rows this section changed.
+
 The architect corrected `RD-86` property 5 with the ruling. This unit's change applies it to the opacity row, the measurements' `reason` and the comment, as listed above. In Chromium, `select/select.spec.browser.test.ts` passes unmutated, 97 rows. The opacity mutation, `0.38` → `0.5`, fails the filled and the outlined select's opacity rows with `expected [ 25, 29, 19, 0.5 ] to deeply equal [ 25, 29, 19, 0.38 ]`, and no bridge throw ([reading](checks/witness.txt)). No drawn value changes.
+
+## OD-1's withdrawal, applied
+
+The architect recorded the owner's withdrawal in the plan and corrected `RD-86` property 5 in `1a4d7c7e1`. This unit's change removes the select menu's 8 rows and rewrites the comment, as listed above. In Chromium, `select/select.spec.browser.test.ts` passes, 89 rows: the 97 before, less the 8. No row's expectation changes and no read is added, so the probe isn't run again. No drawn value changes. The size reading isn't taken again: the source change is a comment, which the build doesn't emit. Format, lint and typecheck pass for both changed files.
 
 ## Pending
 
