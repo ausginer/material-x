@@ -1,0 +1,191 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import '../../src/button-group/button-group.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import { contextResolved } from '../browser.ts';
+
+// A button in a group has two sources of its disabled state, its own
+// `disabled` and its group's. It's disabled exactly when either is set.
+
+const GROUPS = ['mx-button-group', 'mx-connected-button-group'] as const;
+
+const NATIVE_BUTTON_ELEMENTS = [
+  'mx-button',
+  'mx-icon-button',
+  'mx-switch-button',
+  'mx-switch-icon-button',
+] as const;
+
+const ELEMENTS = [...NATIVE_BUTTON_ELEMENTS, 'mx-link-button'] as const;
+
+const HREF = '#button-group-disabled';
+
+type Source = 'own' | 'group';
+type Step = readonly [source: Source, disabled: boolean];
+
+const SEQUENCES: ReadonlyArray<
+  readonly [name: string, steps: readonly Step[]]
+> = [
+  [
+    'own on, group on, own off, group off',
+    [
+      ['own', true],
+      ['group', true],
+      ['own', false],
+      ['group', false],
+    ],
+  ],
+  [
+    'group on, own on, group off, own off',
+    [
+      ['group', true],
+      ['own', true],
+      ['group', false],
+      ['own', false],
+    ],
+  ],
+];
+
+/** Whether the element is disabled after each step of either sequence. */
+const DISABLED_AFTER_EACH_STEP = [true, true, true, false];
+
+type Fixture = Readonly<{
+  group: HTMLElement;
+  element: HTMLElement;
+  target: HTMLElement;
+}>;
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+async function createFixture(
+  groupName: string,
+  elementName: string,
+): Promise<Fixture> {
+  const group = document.createElement(groupName);
+  const element = document.createElement(elementName);
+
+  if (elementName === 'mx-link-button') {
+    element.setAttribute('href', HREF);
+  }
+
+  element.textContent = 'Button';
+  group.append(element);
+  document.body.append(group);
+  await contextResolved();
+
+  return {
+    group,
+    element,
+    target: element.shadowRoot!.querySelector<HTMLElement>('.host')!,
+  };
+}
+
+/** Runs each step and reads the fixture after it. */
+function readAfterEachStep<T>(
+  fixture: Fixture,
+  steps: readonly Step[],
+  read: (fixture: Fixture) => T,
+): T[] {
+  return steps.map(([source, disabled]) => {
+    (source === 'own' ? fixture.element : fixture.group).toggleAttribute(
+      'disabled',
+      disabled,
+    );
+
+    return read(fixture);
+  });
+}
+
+/** The anchor's link treatment: `aria-disabled`, `tabindex` and `href`. */
+function readAnchor(anchor: HTMLElement) {
+  return [
+    anchor.getAttribute('aria-disabled'),
+    anchor.getAttribute('tabindex'),
+    anchor.getAttribute('href'),
+  ] as const;
+}
+
+function expectedAnchor(disabled: boolean) {
+  return disabled
+    ? (['true', '-1', null] as const)
+    : ([null, null, HREF] as const);
+}
+
+describe.each(GROUPS)('mx-link-button in a disabled %s', (groupName) => {
+  it('should remove its anchor from navigation and the tab order', async () => {
+    const fixture = await createFixture(groupName, 'mx-link-button');
+    fixture.group.toggleAttribute('disabled', true);
+
+    expect(readAnchor(fixture.target)).toEqual(expectedAnchor(true));
+  });
+
+  it('should prevent the default of a click on its anchor and stop it', async () => {
+    const fixture = await createFixture(groupName, 'mx-link-button');
+    let propagated = false;
+    fixture.group.addEventListener('click', () => {
+      propagated = true;
+    });
+    fixture.group.toggleAttribute('disabled', true);
+    const click = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+    });
+
+    fixture.target.dispatchEvent(click);
+
+    expect([click.defaultPrevented, propagated]).toEqual([true, false]);
+  });
+});
+
+describe.each(GROUPS)('mx-link-button in %s', (groupName) => {
+  it.each(SEQUENCES)(
+    'should give its anchor the link treatment of its disabled state after each step: %s',
+    async (_, steps) => {
+      const fixture = await createFixture(groupName, 'mx-link-button');
+      const anchors = readAfterEachStep(fixture, steps, ({ target }) =>
+        readAnchor(target),
+      );
+
+      expect(anchors).toEqual(DISABLED_AFTER_EACH_STEP.map(expectedAnchor));
+    },
+  );
+});
+
+describe.each(GROUPS)('%s', (groupName) => {
+  describe.each(ELEMENTS)('%s', (elementName) => {
+    it.each(SEQUENCES)(
+      'should have the disabled state exactly when disabled after each step: %s',
+      async (_, steps) => {
+        const fixture = await createFixture(groupName, elementName);
+        const states = readAfterEachStep(fixture, steps, ({ element }) =>
+          element.matches(':state(disabled)'),
+        );
+
+        expect(states).toEqual(DISABLED_AFTER_EACH_STEP);
+      },
+    );
+  });
+
+  describe.each(NATIVE_BUTTON_ELEMENTS)('%s', (elementName) => {
+    it.each(SEQUENCES)(
+      'should disable its native button exactly when disabled after each step: %s',
+      async (_, steps) => {
+        const fixture = await createFixture(groupName, elementName);
+        const disabled = readAfterEachStep(
+          fixture,
+          steps,
+          ({ target }) => (target as HTMLButtonElement).disabled,
+        );
+
+        expect(disabled).toEqual(DISABLED_AFTER_EACH_STEP);
+      },
+    );
+  });
+});
