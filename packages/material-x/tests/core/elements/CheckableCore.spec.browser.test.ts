@@ -19,8 +19,10 @@ import {
 /**
  * The checkbox's icon size.
  *
- * source: Figma component `check`, 24 × 24, read by the owner, 2026-12-01;
- *   file and node not recorded.
+ * source: Figma, the owner's copy of 'Material 3 Design Kit (Community)',
+ *   component `check`, 24 × 24, read by the owner, 2026-12-01. The kit's
+ *   version is unknown; the file was last edited about 8 months before the
+ *   reading. Node not recorded.
  * reviewed: 2026-12-01
  * reason: the store's `md.comp.checkbox.icon.size`, 18dp, is the container's
  *   size, and the `check_small` and `check_indeterminate_small` Material
