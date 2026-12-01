@@ -1,0 +1,13 @@
+# 781adf1c9, 2026-12-01. Unmutated: the eight spec files in Chromium, and the bridge's node test.
+MX_TEST_ENGINES=chromium aube exec just test-spec <the eight spec files of the plan's table>
+ Test Files  8 passed (8)
+      Tests  634 passed | 2 expected fail (636)
+
+aube exec vitest run -c vitest.config.ts tests/support/visual-contracts.node.test.ts
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+## BN-1 mutation: in resolveMaterialTokens, each requested name resolved alone ([[token, token]]), without the name one segment shorter
+ FAIL  |node| tests/support/visual-contracts.node.test.ts:99 > resolveMaterialTokens > should resolve a composite's sub-token as a package's append of the composite gives it
+Error: Unknown Material token "md.comp.app-bar.small.title.font.font-size"
+      Tests  1 failed | 8 passed (9)
