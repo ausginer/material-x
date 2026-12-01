@@ -1,0 +1,5 @@
+# R1's mutations, rerun by the reviewer at eaece627b with mutate.py R1-removed R1-added, in Node.
+== R1-removed: mutated preflight-restore.css; ran tests/preflight-restore.node.test.ts (node): ['Tests  1 failed (1)']
+   failed: preflight-restore.css > should name exactly the tags that the runtime entries define, for the element, ::before and ::after
+== R1-added: mutated preflight-restore.css; ran tests/preflight-restore.node.test.ts (node): ['Tests  1 failed (1)']
+   failed: preflight-restore.css > should name exactly the tags that the runtime entries define, for the element, ::before and ::after

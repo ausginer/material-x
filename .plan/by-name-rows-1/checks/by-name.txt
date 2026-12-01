@@ -1,0 +1,33 @@
+# .plan/by-name-rows-1/probes/reads.sh at origin/main e36ded7a8, Chromium, 2026-12-01
+# spec project: Tests  1570 passed | 2 expected fail | 1 skipped (1573)
+reads: 843 requests, 1792 token reads
+by-name: 28 distinct (file, contract, state, token)
+file	contract	state	token	named token
+packages/material-x/tests/button-group/button-group.spec.browser.test.ts	button-group.connected.large	selected	outer-corner.corner-size	md.comp.button-group.connected.large.container.shape
+packages/material-x/tests/button-group/button-group.spec.browser.test.ts	button-group.connected.medium	selected	outer-corner.corner-size	md.comp.button-group.connected.medium.container.shape
+packages/material-x/tests/button-group/button-group.spec.browser.test.ts	button-group.connected.small	selected	outer-corner.corner-size	md.comp.button-group.connected.small.container.shape
+packages/material-x/tests/button-group/button-group.spec.browser.test.ts	button-group.connected.xlarge	selected	outer-corner.corner-size	md.comp.button-group.connected.xlarge.container.shape
+packages/material-x/tests/button-group/button-group.spec.browser.test.ts	button-group.connected.xsmall	selected	outer-corner.corner-size	md.comp.button-group.connected.xsmall.container.shape
+packages/material-x/tests/checkbox/checkbox.spec.browser.test.ts	checkbox.default	default	icon.color	md.comp.checkbox.selected.pressed.icon.color
+packages/material-x/tests/checkbox/checkbox.spec.browser.test.ts	checkbox.default	default	outline.color	md.comp.checkbox.unselected.outline.color
+packages/material-x/tests/checkbox/checkbox.spec.browser.test.ts	checkbox.default	default	outline.width	md.comp.checkbox.unselected.outline.width
+packages/material-x/tests/core/elevation.spec.browser.test.ts	fab.color.default	default	elevation.default	md.comp.fab.tertiary.container.elevation
+packages/material-x/tests/core/elevation.spec.browser.test.ts	list-item.default	default	shadow.color	md.comp.list.reorder.list-item.shadow-color
+packages/material-x/tests/list/list-item.spec.browser.test.ts	list-item.default	disabled	opacity	md.comp.list.list-item.disabled.label-text.opacity
+packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.list-item.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.list-item.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.list-item.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+packages/material-x/tests/select/select.spec.browser.test.ts	select.filled.menu	default	menu.list-item.state-layer.color	md.comp.filled-select.menu.list-item.label-text.color
+packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.list-item.focus.state-layer.opacity	md.sys.state.focus.state-layer-opacity
+packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.list-item.hover.state-layer.opacity	md.sys.state.hover.state-layer-opacity
+packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.list-item.pressed.state-layer.opacity	md.sys.state.pressed.state-layer-opacity
+packages/material-x/tests/select/select.spec.browser.test.ts	select.outlined.menu	default	menu.list-item.state-layer.color	md.comp.outlined-select.menu.list-item.label-text.color
+packages/material-x/tests/slider/slider.spec.browser.test.ts	slider.default	disabled	stop-indicator.color	md.comp.slider.disabled.inactive.stop-indicator.container.color
+packages/material-x/tests/slider/slider.spec.browser.test.ts	slider.default	disabled	stop-indicator.opacity	md.comp.slider.disabled.handle.opacity
+packages/material-x/tests/text-field/text-field.spec.browser.test.ts	text-field.default	default	active-indicator.thickness	md.comp.filled-text-field.active-indicator.height
+packages/material-x/tests/top-app-bar/top-app-bar.spec.browser.test.ts	top-app-bar.default	default	container.height	md.comp.app-bar.small.container.height
+packages/material-x/tests/top-app-bar/top-app-bar.spec.browser.test.ts	top-app-bar.default	default	title.font.font-name	md.comp.app-bar.small.title.font (font-name)
+packages/material-x/tests/top-app-bar/top-app-bar.spec.browser.test.ts	top-app-bar.default	default	title.font.font-size	md.comp.app-bar.small.title.font (font-size)
+packages/material-x/tests/top-app-bar/top-app-bar.spec.browser.test.ts	top-app-bar.default	default	title.font.font-tracking	md.comp.app-bar.small.title.font (font-tracking)
+packages/material-x/tests/top-app-bar/top-app-bar.spec.browser.test.ts	top-app-bar.default	default	title.font.font-weight	md.comp.app-bar.small.title.font (font-weight)
+packages/material-x/tests/top-app-bar/top-app-bar.spec.browser.test.ts	top-app-bar.default	default	title.font.line-height	md.comp.app-bar.small.title.font (line-height)

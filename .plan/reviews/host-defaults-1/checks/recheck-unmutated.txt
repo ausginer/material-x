@@ -1,0 +1,14 @@
+# At 029e275cd, after nx build of @ydinjs/material-x; git status stayed clean.
+$ aube exec just publint
+Running publint v0.3.25 for <tmp>/ydinjs-material-x-0.1.0.tgz...
+Unpacking tarball...
+Linting...
+All good!
+$ tarball: preflight-restore.css and select/
+package/preflight-restore.css
+package/select/select.js
+tarball file identical to source
+
+$ affected files, Chromium, unmutated
+ Test Files  4 passed (4)
+      Tests  113 passed (113)

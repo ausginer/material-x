@@ -55,7 +55,7 @@ export const usageSnippet = `<mx-list>
 
 ## Insets
 
-Omit `inset` for a full-width divider. `inset="start"` indents the line by 16px at the start, and `inset="middle"` by 16px at both ends. The insets are logical, so they mirror in a right-to-left container. The divider has no margin of its own: the space around it is the layout's.
+Omit `inset` for a full-width divider. `inset="start"` indents the line by 16px at the start, and `inset="middle"` by 16px at both ends. The insets are logical, so they mirror in a right-to-left container. The insets are the divider's padding, so a page's `padding` on the divider replaces them. The divider has no margin of its own: the space around it is the layout's.
 
 <Canvas of={Stories.Insets} />
 
@@ -73,7 +73,7 @@ Put the divider directly in `mx-list`, between items. `inset="start"` lines the 
 
 ## In a card
 
-A horizontal divider that is a direct child of `mx-card` reaches the card's edges, and its inset is measured from the card's edge. Its inline margin doesn't apply there, and its block margin does. A divider inside another element of the card spans that element.
+A horizontal divider that is a direct child of `mx-card` reaches the card's edges, and its inset is measured from the card's edge. A page's margin on it applies there, and its inline margin replaces the margin that pulls it to the card's edges. A divider inside another element of the card spans that element.
 
 <Canvas of={Stories.InACard} />
 

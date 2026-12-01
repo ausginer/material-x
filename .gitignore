@@ -56,6 +56,9 @@ storybook-static
 
 !.storybook/preview-frame.css
 
+# A stylesheet that material-x publishes as it is, with no build step.
+!/packages/material-x/preflight-restore.css
+
 .agents/codex
 .claude/worktrees
 .codex-attachments
