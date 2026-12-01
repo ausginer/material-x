@@ -7,15 +7,44 @@ type ColorCase = Readonly<{
   name: string;
   color: string | null;
   contract: string;
+  /** The container colour, when the package gives it by hand. */
+  containerColor?: string;
 }>;
+
+/**
+ * source: `md.comp.button.outlined` and `md.comp.button.text`, store release
+ *   2026-11-19_06-20-01: neither set gives a resting button a
+ *   `container.color`.
+ * reviewed: 2026-12-01
+ * reason: Material gives these buttons no container, which CSS draws as
+ *   `transparent`.
+ */
+const NO_CONTAINER_COLOR = 'transparent';
 
 const COLOR_CASES: readonly ColorCase[] = [
   { name: 'filled', color: null, contract: 'button.color.filled' },
   { name: 'elevated', color: 'elevated', contract: 'button.color.elevated' },
   { name: 'tonal', color: 'tonal', contract: 'button.color.tonal' },
-  { name: 'outlined', color: 'outlined', contract: 'button.color.outlined' },
-  { name: 'text', color: 'text', contract: 'button.color.text' },
+  {
+    name: 'outlined',
+    color: 'outlined',
+    contract: 'button.color.outlined',
+    containerColor: NO_CONTAINER_COLOR,
+  },
+  {
+    name: 'text',
+    color: 'text',
+    contract: 'button.color.text',
+    containerColor: NO_CONTAINER_COLOR,
+  },
 ];
+
+/**
+ * The outline width of the fixture's button, which has no `size`, so small.
+ * The package gives the width by hand, so the row compares with the Material
+ * token and not with the package's value.
+ */
+const OUTLINE_WIDTH = 'md.comp.button.small.outlined.outline.width';
 
 type CreateOptions = Readonly<{ disabled?: boolean }>;
 
@@ -62,56 +91,60 @@ function getSlottedIcon(button: HTMLElement): HTMLElement {
   return icon;
 }
 
-function colorTokens(contract: string, state = 'default') {
-  return commands.resolveTokenContract({
+async function colorToken(contract: string, token: string): Promise<string> {
+  const { values } = await commands.resolveTokenContract({
     contract,
-    state,
-    tokens: ['container.color', 'label-text.color', 'icon.color'],
+    state: 'default',
+    tokens: [token],
   });
+
+  return String(values[token]!);
 }
 
 describe.each(COLOR_CASES)('mx-button $name colour contract', (testCase) => {
   it('should render the tokenized container colour', async () => {
-    const expected = await colorTokens(testCase.contract);
+    const expected =
+      testCase.containerColor ??
+      (await colorToken(testCase.contract, 'container.color'));
     const implementation = getImplementation(createButton(testCase.color));
 
     expect(getComputedStyle(implementation).backgroundColor).toBe(
-      resolveComputed(
-        'background-color',
-        String(expected.values['container.color']),
-      ),
+      resolveComputed('background-color', expected),
     );
   });
 
   it('should render the tokenized label colour', async () => {
-    const expected = await colorTokens(testCase.contract);
+    const expected = await colorToken(testCase.contract, 'label-text.color');
     const implementation = getImplementation(createButton(testCase.color));
 
     expect(getComputedStyle(implementation).color).toBe(
-      resolveComputed('color', String(expected.values['label-text.color'])),
+      resolveComputed('color', expected),
     );
   });
 
   it('should render the tokenized icon colour', async () => {
-    const expected = await colorTokens(testCase.contract);
+    const expected = await colorToken(testCase.contract, 'icon.color');
     const icon = getSlottedIcon(createButton(testCase.color));
 
     expect(getComputedStyle(icon).color).toBe(
-      resolveComputed('color', String(expected.values['icon.color'])),
+      resolveComputed('color', expected),
     );
   });
 });
 
 describe('mx-button outlined contract', () => {
   it('should render the tokenized outline width and colour', async () => {
-    const expected = await commands.resolveTokenContract({
-      contract: 'button.color.outlined',
-      state: 'default',
-      tokens: ['outline.width', 'outline.color'],
-    });
+    const [{ values: named }, expected] = await Promise.all([
+      commands.resolveMaterialTokens({ tokens: [OUTLINE_WIDTH] }),
+      commands.resolveTokenContract({
+        contract: 'button.color.outlined',
+        state: 'default',
+        tokens: ['outline.color'],
+      }),
+    ]);
     const style = getComputedStyle(getImplementation(createButton('outlined')));
 
-    expect(style.borderInlineStartWidth).toBe(expected.values['outline.width']);
+    expect(style.borderInlineStartWidth).toBe(named[OUTLINE_WIDTH]);
     expect(style.borderInlineStartColor).toBe(
       resolveComputed('color', String(expected.values['outline.color'])),
     );

@@ -1,3 +1,4 @@
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
@@ -225,12 +226,15 @@ describe.each(INTERACTIVE_ITEMS)('%s selected and disabled contract', (tag) => {
   );
 });
 
+/**
+ * The press's entry in tproc's motion table. The package gives the entry's
+ * value by hand, so the row compares with the entry and not with the package's
+ * value.
+ */
+const PRESS_MOTION = 'expressive.fast-spatial';
+
 describe.each(INTERACTIVE_ITEMS)('%s press transition contract', (tag) => {
   it('should transition the container shape over the press duration and easing', async () => {
-    const values = await resolveTokens('default', [
-      'press.duration',
-      'press.easing',
-    ]);
     const style = getComputedStyle(getControl(await createItem(tag)));
 
     expect({
@@ -241,11 +245,11 @@ describe.each(INTERACTIVE_ITEMS)('%s press transition contract', (tag) => {
       property: 'border-radius',
       duration: resolveComputed(
         'transition-duration',
-        String(values['press.duration']),
+        motionEffects[`${PRESS_MOTION}.duration`],
       ),
       easing: resolveComputed(
         'transition-timing-function',
-        String(values['press.easing']),
+        motionEffects[PRESS_MOTION],
       ),
     });
   });
@@ -418,27 +422,52 @@ function createHandle(tag: string): HTMLElement {
 const HANDLES = ['mx-icon', 'span', 'button'] as const;
 const SORTABLE_ITEMS = ['mx-list-item', 'mx-list-button-item'] as const;
 
+/**
+ * The handle's outline offset. The list item's package names this Material
+ * token by hand, so the rows compare with the token and not with the package's
+ * value.
+ */
+const HANDLE_OUTLINE_OFFSET = 'md.sys.state.focus-indicator.outer-offset';
+
+/**
+ * The expectation for the handle's outline `property`. The width and the
+ * colour are the list item's own indicator tokens, which its package selects.
+ */
+async function resolveHandleIndicator(
+  property: string,
+): Promise<string | number> {
+  if (property === 'outline-offset') {
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: [HANDLE_OUTLINE_OFFSET],
+    });
+
+    return values[HANDLE_OUTLINE_OFFSET]!;
+  }
+
+  const token =
+    property === 'outline-width'
+      ? 'focus.indicator.thickness'
+      : 'focus.indicator.color';
+  const values = await resolveTokens('default', [token]);
+
+  return values[token]!;
+}
+
 describe.each(SORTABLE_ITEMS)('handle focus indicator in %s', (tag) => {
   describe.each(CONTROL_SLOTS)('in the %s slot', (slot) => {
     describe.each(HANDLES)('of %s', (handleTag) => {
       it.each([
-        ['thickness', 'focus.indicator.thickness', 'outline-width'],
-        ['offset', 'focus.indicator.outline.offset', 'outline-offset'],
-        ['colour', 'focus.indicator.color', 'outline-color'],
-      ])('should render the indicator %s', async (_, token, property) => {
-        const { values } = await commands.resolveTokenContract({
-          contract: 'focus.default',
-          state: 'default',
-          tokens: [token],
-        });
+        ['thickness', 'outline-width'],
+        ['offset', 'outline-offset'],
+        ['colour', 'outline-color'],
+      ])('should render the indicator %s', async (_, property) => {
+        const expected = String(await resolveHandleIndicator(property));
         const handle = createHandle(handleTag);
 
         await focusControl(
           await createListWithControl('mx-sortable-list', tag, handle, slot),
           handle,
         );
-
-        const expected = String(values[token]!);
 
         expect(getComputedStyle(handle).getPropertyValue(property)).toBe(
           property === 'outline-color'
