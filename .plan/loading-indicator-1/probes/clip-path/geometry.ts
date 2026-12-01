@@ -15,7 +15,11 @@ type Vertex = Readonly<{ x: number; y: number; r: number }>;
 
 const DEG = Math.PI / 180;
 
-const rotate = (p: Point, degrees: number, c: Point = { x: 0, y: 0 }): Point => {
+const rotate = (
+  p: Point,
+  degrees: number,
+  c: Point = { x: 0, y: 0 },
+): Point => {
   const a = degrees * DEG;
   const dx = p.x - c.x;
   const dy = p.y - c.y;
@@ -102,7 +106,8 @@ function roundedOutline(vertices: readonly Vertex[], arcSteps = 24): Point[] {
     const theta = Math.acos(
       Math.max(-1, Math.min(1, u1.x * u2.x + u1.y * u2.y)),
     );
-    const cut = p.r > 0 && theta < Math.PI - 1e-6 ? p.r / Math.tan(theta / 2) : 0;
+    const cut =
+      p.r > 0 && theta < Math.PI - 1e-6 ? p.r / Math.tan(theta / 2) : 0;
     return { u1, u2, theta, cut };
   });
   // The share of each cut that fits on the edge after the vertex.
@@ -135,7 +140,10 @@ function roundedOutline(vertices: readonly Vertex[], arcSteps = 24): Point[] {
     if (delta < -Math.PI) delta += 2 * Math.PI;
     for (let s = 0; s <= arcSteps; s++) {
       const a = a1 + (delta * s) / arcSteps;
-      out.push({ x: c.x + Math.cos(a) * radius, y: c.y + Math.sin(a) * radius });
+      out.push({
+        x: c.x + Math.cos(a) * radius,
+        y: c.y + Math.sin(a) * radius,
+      });
     }
   });
   return out;

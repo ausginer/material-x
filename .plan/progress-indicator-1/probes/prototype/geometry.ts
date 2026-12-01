@@ -26,8 +26,15 @@ export function linearWavePath(
 }
 
 /** Compose's wave count: `max(5, round(2πr / wavelength))`, r on the stroke's centre line. */
-export function circularWaveCount(size: number, stroke: number, wavelength: number): number {
-  return Math.max(5, Math.round((2 * Math.PI * ((size - stroke) / 2)) / wavelength));
+export function circularWaveCount(
+  size: number,
+  stroke: number,
+  wavelength: number,
+): number {
+  return Math.max(
+    5,
+    Math.round((2 * Math.PI * ((size - stroke) / 2)) / wavelength),
+  );
 }
 
 /**

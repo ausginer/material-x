@@ -2,9 +2,20 @@
 // the stylesheet that `loading-indicator.css.ts` generates at build time. The
 // story's controls for layers, rate and time are for looking only.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useEffect, useRef, useState, type CSSProperties, type JSX } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type JSX,
+} from 'react';
 import styles from './loading-indicator.css.ts' with { type: 'css' };
-import { SHAPE_NAMES, scaleFactor, shapePoints, toPolygon } from './geometry.ts';
+import {
+  SHAPE_NAMES,
+  scaleFactor,
+  shapePoints,
+  toPolygon,
+} from './geometry.ts';
 
 // The plugin turns the `.css.ts` string into a sheet, as `useShadowDOM` reads it.
 const sheet = styles as unknown as CSSStyleSheet;
@@ -107,10 +118,15 @@ type IndeterminateArgs = Readonly<{
 
 function IndeterminateDemo(args: IndeterminateArgs): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
-  const off = { morph: !args.morph, turn: !args.turn, rotation: !args.rotation };
+  const off = {
+    morph: !args.morph,
+    turn: !args.turn,
+    rotation: !args.rotation,
+  };
   const pulse = args.pulse ? args.pulseScale : null;
   useEffect(() => {
-    for (const animation of ref.current?.getAnimations({ subtree: true }) ?? []) {
+    for (const animation of ref.current?.getAnimations({ subtree: true }) ??
+      []) {
       if (args.paused) {
         animation.pause();
         animation.currentTime = args.timeMs;
@@ -124,12 +140,24 @@ function IndeterminateDemo(args: IndeterminateArgs): JSX.Element {
   return (
     <div
       ref={ref}
-      key={JSON.stringify([off, args.reducedMotion, args.tick, args.curve, pulse])}
+      key={JSON.stringify([
+        off,
+        args.reducedMotion,
+        args.tick,
+        args.curve,
+        pulse,
+      ])}
       style={STAGE}
     >
       <Indicator {...args} pulse={pulse} off={off} />
       <Indicator {...args} pulse={pulse} off={off} size={48} />
-      <Indicator {...args} pulse={pulse} off={off} size={48} contained={!args.contained} />
+      <Indicator
+        {...args}
+        pulse={pulse}
+        off={off}
+        size={48}
+        contained={!args.contained}
+      />
     </div>
   );
 }
@@ -169,7 +197,10 @@ export const Indeterminate: StoryObj<IndeterminateArgs> = {
       description:
         "The curve of each tick's morph and turn, over the tick. fast-spatial's curve has the damping of Compose's spring (0.6): ~9% overshoot against slow-spatial's ~2%",
     },
-    pulse: { control: 'boolean', description: 'The scale pulse measured in the spec video' },
+    pulse: {
+      control: 'boolean',
+      description: 'The scale pulse measured in the spec video',
+    },
     pulseScale: {
       control: { type: 'range', min: 1, max: 1.15, step: 0.005 },
       description: 'The pulse peak, ~27% into the tick; the video reads +2…6%',
@@ -178,7 +209,10 @@ export const Indeterminate: StoryObj<IndeterminateArgs> = {
       control: 'boolean',
       description: 'Shape morph, one shape per tick. Off also stops the pulse',
     },
-    turn: { control: 'boolean', description: '+90° per tick, on the same curve' },
+    turn: {
+      control: 'boolean',
+      description: '+90° per tick, on the same curve',
+    },
     rotation: { control: 'boolean', description: '360° per 4666 ms, linear' },
     rate: { control: { type: 'range', min: 0.05, max: 1, step: 0.05 } },
     paused: { control: 'boolean' },
@@ -190,7 +224,11 @@ export const Indeterminate: StoryObj<IndeterminateArgs> = {
   render: (args) => <IndeterminateDemo {...args} />,
 };
 
-type DeterminateArgs = Readonly<{ progress: number; size: number; contained: boolean }>;
+type DeterminateArgs = Readonly<{
+  progress: number;
+  size: number;
+  contained: boolean;
+}>;
 
 export const Determinate: StoryObj<DeterminateArgs> = {
   args: { progress: 0.4, size: 192, contained: false },
@@ -214,7 +252,15 @@ export const Shapes: StoryObj = {
     return (
       <div style={STAGE}>
         {sequence.map((name, i) => (
-          <figure key={name} style={{ margin: 0, display: 'grid', justifyItems: 'center', gap: 8 }}>
+          <figure
+            key={name}
+            style={{
+              margin: 0,
+              display: 'grid',
+              justifyItems: 'center',
+              gap: 8,
+            }}
+          >
             <div
               style={{
                 inlineSize: 72,
@@ -317,7 +363,8 @@ function OverlayDemo(args: OverlayArgs): JSX.Element {
       );
       const image = g.getImageData(0, 0, n, n);
       const d = image.data;
-      const [r, gr, b] = a.mode === 'difference' ? [255, 255, 255] : [0, 140, 255];
+      const [r, gr, b] =
+        a.mode === 'difference' ? [255, 255, 255] : [0, 140, 255];
       for (let i = 0; i < d.length; i += 4) {
         const on =
           Math.abs(d[i]! - VIDEO.background[0]) +
@@ -332,7 +379,9 @@ function OverlayDemo(args: OverlayArgs): JSX.Element {
       g.putImageData(image, 0, 0);
 
       const t = v.currentTime * 1000 - a.offsetMs;
-      for (const animation of prototype.current?.getAnimations({ subtree: true }) ?? []) {
+      for (const animation of prototype.current?.getAnimations({
+        subtree: true,
+      }) ?? []) {
         animation.pause();
         animation.currentTime = t + LOOP_MS;
       }
@@ -349,7 +398,14 @@ function OverlayDemo(args: OverlayArgs): JSX.Element {
   const difference = args.mode === 'difference';
   const layer: CSSProperties = { position: 'absolute', inset: 0 };
   return (
-    <div style={{ ...STAGE, flexDirection: 'column', alignItems: 'flex-start', gap: 16 }}>
+    <div
+      style={{
+        ...STAGE,
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap: 16,
+      }}
+    >
       <label>
         Spec video (stays in this browser):{' '}
         <input
@@ -370,7 +426,13 @@ function OverlayDemo(args: OverlayArgs): JSX.Element {
         muted
         loop
         playsInline
-        style={{ position: 'absolute', inlineSize: 1, blockSize: 1, opacity: 0, pointerEvents: 'none' }}
+        style={{
+          position: 'absolute',
+          inlineSize: 1,
+          blockSize: 1,
+          opacity: 0,
+          pointerEvents: 'none',
+        }}
       />
       <div
         style={{
@@ -448,10 +510,14 @@ export const Overlay: StoryObj<OverlayArgs> = {
     mode: {
       control: 'inline-radio',
       options: ['colors', 'difference'],
-      description: 'colors: two translucent colours. difference: only the mismatch is white',
+      description:
+        'colors: two translucent colours. difference: only the mismatch is white',
     },
     tick: { control: 'inline-radio', options: ['video', 'slow-spatial'] },
-    curve: { control: 'inline-radio', options: ['fast-spatial', 'slow-spatial'] },
+    curve: {
+      control: 'inline-radio',
+      options: ['fast-spatial', 'slow-spatial'],
+    },
     pulse: { control: 'boolean' },
     pulseScale: { control: { type: 'range', min: 1, max: 1.15, step: 0.005 } },
     videoOpacity: {

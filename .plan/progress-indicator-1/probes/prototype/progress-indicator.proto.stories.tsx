@@ -2,7 +2,13 @@
 // stylesheet that `progress-indicator.css.ts` generates at build time. The
 // story's controls for rate, time and the progress loop are for looking only.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useEffect, useRef, useState, type CSSProperties, type JSX } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type JSX,
+} from 'react';
 import styles from './progress-indicator.css.ts' with { type: 'css' };
 import { linearWavePath } from './geometry.ts';
 
@@ -62,7 +68,8 @@ function LinearProgress(props: IndicatorProps): JSX.Element {
       style={
         {
           '--progress-indicator-progress': progress,
-          '--progress-indicator-width': width == null ? undefined : `${width}px`,
+          '--progress-indicator-width':
+            width == null ? undefined : `${width}px`,
         } as CSSProperties
       }
     >
@@ -149,7 +156,8 @@ function Overview(args: OverviewArgs): JSX.Element {
   }, [args.loopProgress]);
 
   useEffect(() => {
-    for (const animation of ref.current?.getAnimations({ subtree: true }) ?? []) {
+    for (const animation of ref.current?.getAnimations({ subtree: true }) ??
+      []) {
       if (args.paused) {
         animation.pause();
         animation.currentTime = args.timeMs;
@@ -169,10 +177,25 @@ function Overview(args: OverviewArgs): JSX.Element {
         <b>Determinate</b>
         <b>Indeterminate</b>
         <span>Linear</span>
-        <LinearProgress {...common} width={args.width} wavy={false} indeterminate={false} />
-        <LinearProgress {...common} width={args.width} wavy={false} indeterminate />
+        <LinearProgress
+          {...common}
+          width={args.width}
+          wavy={false}
+          indeterminate={false}
+        />
+        <LinearProgress
+          {...common}
+          width={args.width}
+          wavy={false}
+          indeterminate
+        />
         <span>Linear, wavy</span>
-        <LinearProgress {...common} width={args.width} wavy indeterminate={false} />
+        <LinearProgress
+          {...common}
+          width={args.width}
+          wavy
+          indeterminate={false}
+        />
         <LinearProgress {...common} width={args.width} wavy indeterminate />
         <span>Circular</span>
         <CircularProgress {...common} wavy={false} indeterminate={false} />
@@ -181,7 +204,12 @@ function Overview(args: OverviewArgs): JSX.Element {
         <CircularProgress {...common} wavy indeterminate={false} />
         <CircularProgress {...common} wavy indeterminate />
       </div>
-      <p style={{ font: '12px system-ui', color: 'var(--md-sys-color-on-surface-variant)' }}>
+      <p
+        style={{
+          font: '12px system-ui',
+          color: 'var(--md-sys-color-on-surface-variant)',
+        }}
+      >
         progress {progress.toFixed(2)}
       </p>
     </div>
@@ -202,9 +230,15 @@ export const Overview_: StoryObj<OverviewArgs> = {
   },
   argTypes: {
     progress: { control: { type: 'range', min: 0, max: 1, step: 0.005 } },
-    loopProgress: { control: 'boolean', description: 'Runs the progress from 0 to 1 every 6 s' },
+    loopProgress: {
+      control: 'boolean',
+      description: 'Runs the progress from 0 to 1 every 6 s',
+    },
     width: { control: { type: 'range', min: 40, max: 600, step: 8 } },
-    scale: { control: { type: 'range', min: 1, max: 6, step: 0.5 }, description: 'Zoom, to look closely' },
+    scale: {
+      control: { type: 'range', min: 1, max: 6, step: 0.5 },
+      description: 'Zoom, to look closely',
+    },
     motion: {
       control: 'inline-radio',
       options: ['mdc', 'compose'],

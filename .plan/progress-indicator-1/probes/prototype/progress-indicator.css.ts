@@ -19,7 +19,8 @@ const RING_40 = circularPath(FLAT_SIZE, STROKE, WAVE_COUNT, 0);
 const RING_48 = circularPath(WAVY_SIZE, STROKE, WAVE_COUNT, 0);
 const WAVE_48 = circularPath(WAVY_SIZE, STROKE, WAVE_COUNT, 1.6);
 // Compose's gap on the circle, `(gap + stroke) / (π × size)`, as a share of it.
-const gapShare = (size: number): string => ((4 + STROKE) / (Math.PI * size)).toFixed(4);
+const gapShare = (size: number): string =>
+  ((4 + STROKE) / (Math.PI * size)).toFixed(4);
 
 /** Compose's linear indeterminate value: 0 until `delay`, then to 1 over `duration`, of 1750 ms. */
 const linearValue = (name: string, delay: number, duration: number): string => {
@@ -30,7 +31,18 @@ const linearValue = (name: string, delay: number, duration: number): string => {
 }`;
 };
 
-const numbers = ['progress', 'amplitude', 'phase', 'head1', 'tail1', 'head2', 'tail2', 'sweep', 'rotation', 'step'];
+const numbers = [
+  'progress',
+  'amplitude',
+  'phase',
+  'head1',
+  'tail1',
+  'head2',
+  'tail2',
+  'sweep',
+  'rotation',
+  'step',
+];
 
 const styles: string = `
 ${numbers

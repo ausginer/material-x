@@ -46,8 +46,13 @@ function keyframes(mode: SpringMode): string {
   const shapes = [...SEQUENCE, SEQUENCE[0]!].map((name) =>
     shapePoints(name, INDETERMINATE_SCALE),
   );
-  const offsets = shapes.map((_, i) => `${((100 * i) / SHAPE_COUNT).toFixed(4)}%`);
-  const morphFrames = (format: (p: (typeof shapes)[number]) => string, prop: string) =>
+  const offsets = shapes.map(
+    (_, i) => `${((100 * i) / SHAPE_COUNT).toFixed(4)}%`,
+  );
+  const morphFrames = (
+    format: (p: (typeof shapes)[number]) => string,
+    prop: string,
+  ) =>
     shapes
       .map(
         (p, i) =>
@@ -60,7 +65,10 @@ function keyframes(mode: SpringMode): string {
 @keyframes li-${mode}-clip { ${morphFrames(toPolygon, 'clip-path')} }
 @keyframes li-${mode}-turn {
   ${[0, 1, 2, 3, 4]
-    .map((i) => `${i * 25}% { rotate: ${i * 90}deg; animation-timing-function: ${turn}; }`)
+    .map(
+      (i) =>
+        `${i * 25}% { rotate: ${i * 90}deg; animation-timing-function: ${turn}; }`,
+    )
     .join('\n')}
 }`;
 }
@@ -107,7 +115,9 @@ function animations(mode: SpringMode, carrier: 'd' | 'clip', layers: Layers) {
     morph: layers.morph
       ? `li-${mode}-${carrier} ${MORPH_INTERVAL_MS * SHAPE_COUNT}ms infinite`
       : 'none',
-    turn: layers.turn ? `li-${mode}-turn ${MORPH_INTERVAL_MS * 4}ms infinite` : 'none',
+    turn: layers.turn
+      ? `li-${mode}-turn ${MORPH_INTERVAL_MS * 4}ms infinite`
+      : 'none',
     global: layers.global ? undefined : 'none',
   };
 }
@@ -120,7 +130,13 @@ type IndicatorProps = Readonly<{
   contained: boolean;
 }>;
 
-function Indicator({ carrier, mode, layers, size, contained }: IndicatorProps): JSX.Element {
+function Indicator({
+  carrier,
+  mode,
+  layers,
+  size,
+  contained,
+}: IndicatorProps): JSX.Element {
   const a = animations(mode, carrier, layers);
   const style = { '--size': `${size}px` } as CSSProperties;
   return carrier === 'd' ? (
@@ -130,7 +146,9 @@ function Indicator({ carrier, mode, layers, size, contained }: IndicatorProps): 
           <g className="li-turn" style={{ animation: a.turn }}>
             <path
               className="li-morph"
-              style={{ animation: a.morph, d: toPath(staticShape) } as CSSProperties}
+              style={
+                { animation: a.morph, d: toPath(staticShape) } as CSSProperties
+              }
             />
           </g>
         </g>
@@ -211,7 +229,11 @@ function IndeterminateDemo(args: IndeterminateArgs): JSX.Element {
           </figure>
         ))}
         {cells.map(([carrier, label]) => (
-          <figure className="li-cell" key={`${carrier}-48`} style={{ margin: 0 }}>
+          <figure
+            className="li-cell"
+            key={`${carrier}-48`}
+            style={{ margin: 0 }}
+          >
             <Indicator carrier={carrier} {...args} layers={layers} size={48} />
             <figcaption>{label}, 48 px</figcaption>
           </figure>
@@ -238,24 +260,39 @@ export const Indeterminate: StoryObj<IndeterminateArgs> = {
       control: 'inline-radio',
       options: SPRING_MODES,
       description:
-        'compose: as Compose draws it, with the jump at the spring\'s estimated end. settled: the spring runs out the tick. clamped: the morph stops at 1, as Compose\'s comment intends. spatial: the motion scheme\'s expressive default-spatial (cubic-bezier from tproc, 500 ms) in place of the spring.',
+        "compose: as Compose draws it, with the jump at the spring's estimated end. settled: the spring runs out the tick. clamped: the morph stops at 1, as Compose's comment intends. spatial: the motion scheme's expressive default-spatial (cubic-bezier from tproc, 500 ms) in place of the spring.",
     },
     size: { control: { type: 'range', min: 24, max: 320, step: 8 } },
     contained: { control: 'boolean' },
-    morph: { control: 'boolean', description: 'Shape morph, one shape per 650 ms tick' },
-    turn: { control: 'boolean', description: '+90° per tick, on the same spring' },
+    morph: {
+      control: 'boolean',
+      description: 'Shape morph, one shape per 650 ms tick',
+    },
+    turn: {
+      control: 'boolean',
+      description: '+90° per tick, on the same spring',
+    },
     global: { control: 'boolean', description: '360° per 4666 ms, linear' },
     rate: { control: { type: 'range', min: 0.05, max: 1, step: 0.05 } },
     paused: { control: 'boolean' },
     timeMs: {
-      control: { type: 'range', min: 0, max: MORPH_INTERVAL_MS * SHAPE_COUNT, step: 10 },
+      control: {
+        type: 'range',
+        min: 0,
+        max: MORPH_INTERVAL_MS * SHAPE_COUNT,
+        step: 10,
+      },
       description: 'The time that a paused indicator shows',
     },
   },
   render: (args) => <IndeterminateDemo {...args} />,
 };
 
-type DeterminateArgs = Readonly<{ progress: number; size: number; contained: boolean }>;
+type DeterminateArgs = Readonly<{
+  progress: number;
+  size: number;
+  contained: boolean;
+}>;
 
 export const Determinate: StoryObj<DeterminateArgs> = {
   args: { progress: 0.4, size: 192, contained: false },
@@ -277,7 +314,11 @@ export const Determinate: StoryObj<DeterminateArgs> = {
           return (
             <figure className="li-cell" key={carrier} style={{ margin: 0 }}>
               {carrier === 'd' ? (
-                <div className="li li-det" style={style} data-contained={contained || undefined}>
+                <div
+                  className="li li-det"
+                  style={style}
+                  data-contained={contained || undefined}
+                >
                   <svg viewBox="0 0 100 100" aria-hidden="true">
                     <g className="li-turn">
                       <path className="li-morph" />
@@ -285,22 +326,28 @@ export const Determinate: StoryObj<DeterminateArgs> = {
                   </svg>
                 </div>
               ) : (
-                <div className="li li-det" style={style} data-contained={contained || undefined}>
+                <div
+                  className="li li-det"
+                  style={style}
+                  data-contained={contained || undefined}
+                >
                   <div className="li-layer li-turn">
                     <div className="li-fill li-morph" />
                   </div>
                 </div>
               )}
               <figcaption>
-                {carrier === 'd' ? 'Animated SVG: <path> d' : 'clip-path: polygon()'}
+                {carrier === 'd'
+                  ? 'Animated SVG: <path> d'
+                  : 'clip-path: polygon()'}
               </figcaption>
             </figure>
           );
         })}
       </div>
       <p className="li-controls-note">
-        A paused CSS animation, its delay set from the progress: circle to SoftBurst, and 0° to
-        −180°.
+        A paused CSS animation, its delay set from the progress: circle to
+        SoftBurst, and 0° to −180°.
       </p>
     </div>
   ),
@@ -314,18 +361,62 @@ function SpringPlot({ mode }: Readonly<{ mode: SpringMode }>): JSX.Element {
     }).join(' ');
   const end = motionEnd(mode);
   return (
-    <svg viewBox="-10 0 320 130" style={{ inlineSize: 320, maxInlineSize: '100%' }}>
-      <line x1="0" x2="300" y1="30" y2="30" stroke="currentColor" opacity="0.3" />
-      <line x1="0" x2="300" y1="110" y2="110" stroke="currentColor" opacity="0.3" />
+    <svg
+      viewBox="-10 0 320 130"
+      style={{ inlineSize: 320, maxInlineSize: '100%' }}
+    >
+      <line
+        x1="0"
+        x2="300"
+        y1="30"
+        y2="30"
+        stroke="currentColor"
+        opacity="0.3"
+      />
+      <line
+        x1="0"
+        x2="300"
+        y1="110"
+        y2="110"
+        stroke="currentColor"
+        opacity="0.3"
+      />
       {mode !== 'settled' && (
-        <line x1={end * 300} x2={end * 300} y1="10" y2="120" stroke="currentColor" opacity="0.3" strokeDasharray="3 3" />
+        <line
+          x1={end * 300}
+          x2={end * 300}
+          y1="10"
+          y2="120"
+          stroke="currentColor"
+          opacity="0.3"
+          strokeDasharray="3 3"
+        />
       )}
-      <polyline points={points('turn')} fill="none" stroke="var(--md-sys-color-tertiary)" strokeWidth="2" />
-      <polyline points={points('morph')} fill="none" stroke="var(--md-sys-color-primary)" strokeWidth="2" strokeDasharray={mode === 'clamped' ? '5 3' : undefined} />
-      <text x="0" y="126" fontSize="9" fill="currentColor">0 ms</text>
-      <text x="270" y="126" fontSize="9" fill="currentColor">650 ms</text>
-      <text x="304" y="33" fontSize="9" fill="currentColor">1</text>
-      <text x="304" y="113" fontSize="9" fill="currentColor">0</text>
+      <polyline
+        points={points('turn')}
+        fill="none"
+        stroke="var(--md-sys-color-tertiary)"
+        strokeWidth="2"
+      />
+      <polyline
+        points={points('morph')}
+        fill="none"
+        stroke="var(--md-sys-color-primary)"
+        strokeWidth="2"
+        strokeDasharray={mode === 'clamped' ? '5 3' : undefined}
+      />
+      <text x="0" y="126" fontSize="9" fill="currentColor">
+        0 ms
+      </text>
+      <text x="270" y="126" fontSize="9" fill="currentColor">
+        650 ms
+      </text>
+      <text x="304" y="33" fontSize="9" fill="currentColor">
+        1
+      </text>
+      <text x="304" y="113" fontSize="9" fill="currentColor">
+        0
+      </text>
     </svg>
   );
 }
@@ -335,7 +426,11 @@ export const Anatomy: StoryObj<Readonly<{ mode: SpringMode }>> = {
   argTypes: { mode: { control: 'inline-radio', options: SPRING_MODES } },
   render: ({ mode }) => {
     const shapes = useMemo(
-      () => SEQUENCE.map((name) => [name, toPath(shapePoints(name, INDETERMINATE_SCALE))] as const),
+      () =>
+        SEQUENCE.map(
+          (name) =>
+            [name, toPath(shapePoints(name, INDETERMINATE_SCALE))] as const,
+        ),
       [],
     );
     return (
@@ -358,8 +453,8 @@ export const Anatomy: StoryObj<Readonly<{ mode: SpringMode }>> = {
         <div>
           <SpringPlot mode={mode} />
           <p className="li-controls-note">
-            One tick. Solid primary: the morph's progress. Tertiary: the turn's, times 90°. The
-            dashed line is where the motion ends:{' '}
+            One tick. Solid primary: the morph's progress. Tertiary: the turn's,
+            times 90°. The dashed line is where the motion ends:{' '}
             {mode === 'spatial'
               ? `default-spatial's ${SPATIAL_DURATION_MS} ms, then a rest`
               : `Compose's spring, ~${Math.round(SPRING_END_S * 1000)} ms, where both jump to 1`}
