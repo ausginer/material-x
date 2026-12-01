@@ -1,6 +1,6 @@
 # Loading and progress indicators — plan
 
-**Status: planned on 2026-11-30; the owner answered its four questions on 2026-12-01, and unit 1 is implemented by #392.** Written by an architect on the coordinator's task for the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/loading-indicator-1` after it merged `origin/main` at `f343b7ba7`. The epic's split and the owner's rulings of 2026-11-30 are [`repo:RD-82`](../decisions/RD-82.md). The loading indicator's drawing and motion are [`repo:RD-83`](../decisions/RD-83.md). Both were decided on this branch. The owner's answers to Q1 and Q3 are [`repo:RD-84`](../decisions/RD-84.md), for the three elements. On 2026-12-01 he also overruled `LI-D3`'s omission of the scale pulse, and `RD-83` is amended for it and for Q2. The labels `IN-…` and `LI-…` are local to this plan.
+**Status: planned on 2026-11-30; the owner answered its five questions on 2026-12-01, and unit 1 is implemented by #392.** Written by an architect on the coordinator's task for the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/loading-indicator-1` after it merged `origin/main` at `f343b7ba7`. The epic's split and the owner's rulings of 2026-11-30 are [`repo:RD-82`](../decisions/RD-82.md). The loading indicator's drawing and motion are [`repo:RD-83`](../decisions/RD-83.md). Both were decided on this branch. The owner's answers to Q1 and Q3 are [`repo:RD-84`](../decisions/RD-84.md), for the three elements. On 2026-12-01 he also overruled `LI-D3`'s omission of the scale pulse, and `RD-83` is amended for it and for Q2. The labels `IN-…` and `LI-…` are local to this plan.
 
 **What this plan covers:** the epic's split into M3's components and their units ([The epic](#the-epic)), and the first unit, `mx-loading-indicator`, far enough for an implementer ([Unit 1](#unit-1-mx-loading-indicator)). Each progress indicator unit has its own plan, which starts from `RD-82` and the [progress indicators' research](../progress-indicator-1/progress-indicator-research.md).
 
@@ -137,7 +137,7 @@ It implements `RD-83` and, for this element, `RD-84`. The owner's answers of 202
 Q3 (a), answered on 2026-12-01 and recorded as `RD-84` properties 1 to 3:
 
 - **The host's internals set the role `progressbar`,** and no value: an indeterminate progress bar has none.
-- **No default name.** The consumer names it with `aria-label` or `aria-labelledby` on the host, which a host box takes directly. The JSDoc and the component page say so, and that axe's `aria-progressbar-name` reports an unnamed one.
+- **No default name.** The consumer names it with `aria-label` or `aria-labelledby` on the host, which a host box takes directly. The JSDoc and the component page say so. _(Amended 2026-12-01 with `RD-84` property 2: they don't say that axe reports an unnamed one, because axe doesn't.)_
 - **No live region and no `aria-busy`:** the region that is loading is the consumer's, and so is its `aria-busy`. The component page shows that.
 
 ### LI-D6 — Reduced motion (Q1)
@@ -198,7 +198,7 @@ On this branch, one pull request with this plan, `Closes` the unit's issue:
 
 ### Not measured
 
-- **The cost of a running indicator.** One element repaints a 48px box each frame while its `clip-path` animates. The implementer records one Chromium performance trace of five seconds with one indicator and reports the main thread's time per frame. It decides nothing unless it is over 1 ms.
+- **The cost of a running indicator.** One element repaints a 48px box each frame while its `clip-path` animates. The implementer records one Chromium performance trace of five seconds with one indicator and reports the main thread's time per frame. It decides nothing unless it is over 1 ms. _It was, and the owner accepted it: Q5 (a)._
 - **Firefox and WebKit,** for the extrapolation of `LI-D3` and the live-playback phase difference that the research saw only in Chromium. The rows read the first. The second was between two carriers, and only one is left.
 - **A screen reader.** The trees are read, not heard.
 
@@ -219,7 +219,7 @@ On this branch, one pull request with this plan, `Closes` the unit's issue:
 
 ## Questions for the owner
 
-**Q1 to Q4 answered 2026-12-01 by the owner, all four (a),** relayed by the coordinator. Q5, asked after the unit's measurement, is open. Q1 and Q3 are `RD-84`, and Q2 is `RD-83` property 1. Q4's answer is the queue's order. On Q2 the owner asked whether the determinate form meant the circular progress indicator, and answered _"if so, (a)"_. It didn't: Compose's determinate `LoadingIndicator(progress)` is a loading indicator whose shape grows from a circle into SoftBurst, and the circular progress indicator is a separate component, an arc that sweeps around a track. (a) is the answer either way.
+**Answered 2026-12-01 by the owner, all five (a),** relayed by the coordinator. The questions are closed. Q5 was asked after the unit's measurement and answered the same day. Q1 and Q3 are `RD-84`, and Q2 is `RD-83` property 1. Q4's answer is the queue's order. On Q2 the owner asked whether the determinate form meant the circular progress indicator, and answered _"if so, (a)"_. It didn't: Compose's determinate `LoadingIndicator(progress)` is a loading indicator whose shape grows from a circle into SoftBurst, and the circular progress indicator is a separate component, an arc that sweeps around a track. (a) is the answer either way.
 
 ### Q1 — What does reduced motion change?
 
@@ -261,13 +261,15 @@ For the three elements:
 - **(b) Keep the drawing, and stop its animations while the indicator can't be seen,** such as off-screen. A unit first measures whether engines already skip an unseen indicator's frames. Stopping them needs a script, which `RD-83` property 6 rules out, so it amends `RD-83`.
 - **(c) Redraw it on compositor-only properties:** the seven shapes drawn ahead and cross-faded on `opacity`, with the rotation on `transform`. No main-thread work per frame, but the shapes fade into one another instead of morphing. It needs a new plan and the owner's look again.
 
+**Answered 2026-12-01 by the owner: (a),** relayed by the coordinator. In his words, translated: _"some day I'll try it on a real site and see whether it lags, or we'll wait for an issue from users."_ The cost is accepted, and the unit doesn't change. Nothing is opened for it now: a later trial on a real site, or a user's issue, reopens it with (b) and (c) as its options. No decision number records it, because nothing changes; this answer is its record.
+
 ## Record entries
 
 - **[`repo:RD-82`](../decisions/RD-82.md)** — the epic: `IN-D1` to `IN-D3` and the owner's rulings.
 - **[`repo:RD-83`](../decisions/RD-83.md)** — the loading indicator: `LI-D1` to `LI-D4`, with no determinate form. Amended on 2026-12-01, before merge, for the pulse and Q2 (a).
 - **[`repo:RD-84`](../decisions/RD-84.md)** — Q1 (a) and Q3 (a) for the three elements, which `LI-D5` and `LI-D6` implement in unit 1.
 
-Each number came from `.scripts/next-id.sh`: `RD-82` and `RD-83` on 2026-11-30, `RD-84` on 2026-12-01. Q4's answer is the queue's order, which the record doesn't hold.
+Each number came from `.scripts/next-id.sh`: `RD-82` and `RD-83` on 2026-11-30, `RD-84` on 2026-12-01. Q4's answer is the queue's order, which the record doesn't hold. Q5's answer changes nothing and is recorded under Q5.
 
 ## Proposed queue items
 
@@ -289,3 +291,7 @@ Items 2 and 3 have no address of their own yet: `RD-82` is the epic's, and `work
   - **`RD-84` property 2** is amended before merge: the pages don't say that axe reports an unnamed indicator, because axe doesn't.
   - **The main-thread cost** is Q5, for the owner.
   - **`LI-T3`:** each engine extrapolates the morph, at a mean progress of 1.092, so `LI-D3`'s branch _"if an engine clamps"_ doesn't arise. The report records the reading, and nothing in the plan or the decisions changes.
+- **2026-12-01, the owner's answer to Q5 and #401,** by the architect, on the coordinator's relay:
+  - **Q5 (a):** the main-thread cost is accepted, and the plan's questions are closed.
+  - **#392 carries the loading-indicator half of #401's P3,** on the owner's decision: `loading-indicator.mdx` gets the Safari sentence, and the scenario-B row is a WebKit expected-fail that names #401. The implementer makes both, and the pull request says `Refs #401`.
+  - **`LI-D5`** no longer says that axe reports an unnamed indicator, as `RD-84` property 2 was amended to say.
