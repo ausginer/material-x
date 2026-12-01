@@ -54,21 +54,29 @@ export const CODE = {
    */
   COMPONENT_FIELD: 'component-field',
   /**
-   * `trait` is used other than as the first decorator of a module-scope class
-   * declaration whose only other is `@attributes(TABLE)`: called, on another
-   * node, beside another decorator, or as a value.
+   * `trait` is used other than as the only decorator of a module-scope class
+   * declaration: called, on another node, beside another decorator, or as a
+   * value.
    */
   TRAIT_DECORATOR: 'trait-decorator',
-  /** Layer (b): the attribute table can't be read or doesn't match. */
-  ATTRIBUTE_TABLE: 'attribute-table',
-  /** Layer (b): an `accessor` line isn't `accessor name!: T`. */
+  /**
+   * Layer (b): an `accessor` of an attribute trait isn't
+   * `@attribute(C) accessor name!: T`: it has an initializer, another form,
+   * or no `@attribute`.
+   */
   ATTRIBUTE_ACCESSOR: 'attribute-accessor',
   /**
-   * Layer (b): `attributes` is used other than as `@attributes(TABLE)`, the
-   * second decorator of a module-scope class declaration whose first is
-   * `@trait`.
+   * Layer (b): `attribute` is used other than as `@attribute(C)` with one
+   * converter, an identifier or a member expression, as the only decorator of
+   * an instance `accessor` in a module-scope class declaration whose only
+   * decorator is `@trait`.
    */
-  ATTRIBUTES_DECORATOR: 'attributes-decorator',
+  ATTRIBUTE_DECORATOR: 'attribute-decorator',
+  /**
+   * `converters` is used other than as a call with one identifier that
+   * resolves to a layer (b) trait.
+   */
+  ATTRIBUTE_CONVERTERS: 'attribute-converters',
   /** Two traits supply one key that doesn't merge; the last trait wins. */
   TRAIT_MEMBER_CONFLICT: 'trait-member-conflict',
 } as const;

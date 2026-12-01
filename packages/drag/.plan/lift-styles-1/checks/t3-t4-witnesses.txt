@@ -1,0 +1,69 @@
+# T3 and T4 of the plan's note of 2026-12-01, in packages/drag: vitest run --project 'browser (chromium)' tests/lift.browser.test.ts, on 46f9d6a49 with the two rows added, 2026-12-01.
+# Each mutation edits packages/drag/src/lift.ts alone, and is reverted before the next run.
+
+## unmutated
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/drag
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:41:49
+   Duration  1.45s (tests 65%, worker 32%, import 2%, setup 1%)
+
+## split-plain: LIST_SEPARATOR = /,\s*/u
+-const LIST_SEPARATOR = /,\s*(?![^(]*\))/u;
++const LIST_SEPARATOR = /,\s*/u;
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/drag
+ ❯ |browser (chromium)| tests/lift.browser.test.ts (5 tests | 1 failed) 785ms
+   ❯ drag:DRD-73 lift styles (5)
+     × should keep a custom property's transition with its function timing beside a standard property's transition 190ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/lift.browser.test.ts:132 > drag:DRD-73 lift styles > should keep a custom property's transition with its function timing beside a standard property's transition
+AssertionError: expected [ 'translate', '--lift-test-a' ] to deeply equal [ '--lift-test-a' ]
+- Expected
++ Received
+  [
++   "translate",
+    "--lift-test-a",
+  ]
+ ❯ tests/lift.browser.test.ts:147:33
+    145|     const running = transitions(await liftAndHold());
+    146|
+    147|     expect([...running.keys()]).toEqual(['--lift-test-a']);
+       |                                 ^
+    148|     expect(running.get('--lift-test-a')!.effect!.getTiming().easing).t…
+    149|       'cubic-bezier(0.2, 0, 0, 1)',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  10:41:52
+   Duration  1.43s (tests 69%, worker 28%, import 2%, setup 2%)
+
+## no-repeat: list[i] in place of list[i % list.length]
+-                  [prop, ...timings.map((list) => list[i % list.length])].join(
++                  [prop, ...timings.map((list) => list[i])].join(
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/drag
+ ❯ |browser (chromium)| tests/lift.browser.test.ts (5 tests | 1 failed) 768ms
+   ❯ drag:DRD-73 lift styles (5)
+     × should repeat a shorter transition longhand list for each custom property 188ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/lift.browser.test.ts:154 > drag:DRD-73 lift styles > should repeat a shorter transition longhand list for each custom property
+AssertionError: expected { duration: 250, delay: +0 } to deeply equal { duration: 1000, delay: 250 }
+- Expected
++ Received
+  {
+-   "delay": 250,
+-   "duration": 1000,
++   "delay": 0,
++   "duration": 250,
+  }
+ ❯ tests/lift.browser.test.ts:174:37
+    172|     };
+    173|
+    174|     expect(timing('--lift-test-b')).toEqual({ duration: 1000, delay: 2…
+       |                                     ^
+    175|     expect(timing('--lift-test-a')).toEqual({ duration: 1000, delay: 0…
+    176|     await commands.keyPress('Escape');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  10:41:54
+   Duration  1.50s (tests 66%, worker 31%, import 2%, setup 1%)

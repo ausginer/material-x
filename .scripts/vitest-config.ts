@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { playwright } from '@vitest/browser-playwright';
 import { webdriverio } from '@vitest/browser-webdriverio';
-import type { ConfigEnv, UserConfig } from 'vite';
+import type { ConfigEnv, Plugin, UserConfig } from 'vite';
 import {
   mergeConfig,
   type TestProjectInlineConfiguration,
@@ -467,10 +467,36 @@ function createNodeTestProject(options: NodeTestProjectOptions): UserConfig {
   });
 }
 
+/**
+ * Lets Vitest's typecheck collector read a test file with an `accessor`
+ * member. The collector walks the file's transform to find `describe` and
+ * `it`, and its walker fails on an `AccessorProperty`. `tsc` reads the file
+ * itself, so the keyword is blanked for the collector alone, at the same
+ * offsets.
+ */
+function collectableAccessors(): Plugin {
+  return {
+    name: 'declaration-collectable-accessors',
+    enforce: 'pre',
+    transform(code, id) {
+      return id.endsWith('.declaration.test.ts') && code.includes('accessor')
+        ? {
+            code: code.replace(
+              /\baccessor(?=\s+#?[\w$]+!?\s*[:=;])/gu,
+              ' '.repeat(8),
+            ),
+            map: null,
+          }
+        : null;
+    },
+  };
+}
+
 function createDeclarationTestProject(
   options: DeclarationTestProjectOptions,
 ): UserConfig {
   return mergeConfig(createTestBaseConfig(options.root), {
+    plugins: [collectableAccessors()],
     test: {
       name: options.name,
       typecheck: {

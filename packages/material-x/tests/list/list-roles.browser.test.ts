@@ -278,6 +278,7 @@ describe('mx-list item roles', () => {
             next: next.getBoundingClientRect().top,
             rect: item.getBoundingClientRect().toJSON() as unknown,
             styles: LIFT_STYLES.map((name) => style.getPropertyValue(name)),
+            colors: [style.backgroundColor, style.color],
           };
         };
         const before = read();
@@ -333,26 +334,35 @@ describe('mx-list item roles', () => {
       );
 
       if (tag === 'mx-list-item') {
-        it.each(RULE_CASES)(
-          'should take the reorder container and label colors with %s',
-          async (_, rule) => {
-            if (rule) {
-              addPageRule(rule);
-            }
-            const { item } = await lift();
-            const { values } = await commands.resolveTokenContract({
-              contract: 'list.reorder',
-              state: 'lifted',
-              tokens: ['container.color', 'label-text.color'],
-            });
-            const { backgroundColor, color } = getComputedStyle(item);
+        it('should take the reorder container and label colors with no page rule', async () => {
+          const { lifted } = await lift();
+          const { values } = await commands.resolveTokenContract({
+            contract: 'list.reorder',
+            state: 'lifted',
+            tokens: ['container.color', 'label-text.color'],
+          });
 
-            expect([backgroundColor, color]).toEqual([
-              resolveComputed('color', String(values['container.color'])),
-              resolveComputed('color', String(values['label-text.color'])),
-            ]);
-          },
-        );
+          expect(lifted.colors).toEqual([
+            resolveComputed('color', String(values['container.color'])),
+            resolveComputed('color', String(values['label-text.color'])),
+          ]);
+        });
+
+        // The page's rule outranks the host's own, so promotion changes the
+        // colors, and the lift keeps the resting ones.
+        it('should keep the resting colors with a page rule for popovers', async () => {
+          addPageRule(POPOVER_RULE);
+          const { before, lifted } = await lift();
+
+          expect(lifted.colors).toEqual(before.colors);
+        });
+
+        it("should take the page's background-color with the consumer's rule on the item", async () => {
+          addPageRule('#s { background-color: rgb(0, 0, 255); }');
+          const { lifted } = await lift();
+
+          expect(lifted.colors[0]).toBe('rgb(0, 0, 255)');
+        });
 
         it("should have the page's background-color after the drop", async () => {
           addPageRule('#s { background-color: rgb(0, 0, 255); }');

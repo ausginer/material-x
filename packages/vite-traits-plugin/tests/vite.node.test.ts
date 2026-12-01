@@ -59,18 +59,19 @@ globalThis.result = [({ tag: true }) instanceof Tagged, new Tagged().describe()]
 
 /** A layer (b) trait from source. */
 const OPENED = `import { Bool } from '@ydinjs/core/attribute.js';
-import { AnyElement, attributes } from '@ydinjs/core/traits/attribute-traits.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
 @trait
-@attributes({ open: Bool })
 export class Opened extends AnyElement {
-  accessor open!: boolean;
+  @attribute(Bool) accessor open!: boolean;
 }
 `;
 
-/** A component that composes the layer (b) trait. */
-const OPEN = `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+/** A component that composes the layer (b) trait and reads its table. */
+const OPEN = `import { Bool } from '@ydinjs/core/attribute.js';
+import { converters } from '@ydinjs/core/traits/attribute-traits.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { Opened } from './opened.ts';
 
 class Base {}
@@ -83,6 +84,7 @@ globalThis.result = [
   Open.observedAttributes,
   typeof Object.getOwnPropertyDescriptor(Open.prototype, 'open')?.get,
   new Open() instanceof Opened,
+  converters(Opened).open === Bool,
 ];
 `;
 
@@ -201,6 +203,7 @@ describe('the plugin in Vite', () => {
       ['open'],
       'function',
       true,
+      true,
     ]);
   });
 
@@ -213,7 +216,10 @@ describe('the plugin in Vite', () => {
     try {
       const result = await server.transformRequest('/open.ts');
 
-      expect(result?.code).toMatch(/get open\(\) \{/u);
+      expect([
+        result?.code.includes('get open() {'),
+        result?.code.includes('converters('),
+      ]).toEqual([true, false]);
     } finally {
       await server.close();
     }

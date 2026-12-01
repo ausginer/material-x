@@ -1,0 +1,129 @@
+== webkit none
+-- drag lift.browser (L1 L2 T1)
+      Tests  3 passed (3)
+ Test Files  1 passed (1)
+-- drag sortable authored transitions (T2)
+      Tests  2 passed | 54 skipped (56)
+ Test Files  1 passed (1)
+-- mx spec container colors (M1)
+      Tests  8 passed | 33 skipped (41)
+ Test Files  1 passed (1)
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  4 passed | 223 skipped (227)
+ Test Files  1 passed (1)
+== webkit all-copied
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag lift.browser (L1 L2 T1)
+      Tests  1 failed | 2 passed (3)
+ FAIL  |browser/webkit (webkit)| tests/lift.browser.test.ts:53 > drag:DRD-73 lift styles > should let the visual's own rules change its color and background-color during the lift
+ Test Files  1 failed (1)
+AssertionError: expected [ 'rgb(1, 1, 1)', 'rgb(2, 2, 2)' ] to deeply equal [ 'rgb(9, 9, 9)', 'rgb(8, 8, 8)' ]
+-- drag sortable authored transitions (T2)
+      Tests  2 passed | 54 skipped (56)
+ Test Files  1 passed (1)
+-- mx spec container colors (M1)
+      Tests  2 failed | 6 passed | 33 skipped (41)
+ FAIL  |spec/webkit (webkit)| tests/list/sortable-list.spec.browser.test.ts:139 > mx-sortable-list reorder contract > of a static item by its handle in a pointer drag > should render the container and content colors at once
+ FAIL  |spec/webkit (webkit)| tests/list/sortable-list.spec.browser.test.ts:139 > mx-sortable-list reorder contract > of a static item in a pointer drag > should render the container and content colors at once
+ Test Files  1 failed (1)
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  4 passed | 223 skipped (227)
+ Test Files  1 passed (1)
+== webkit no-copy
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag lift.browser (L1 L2 T1)
+      Tests  1 failed | 2 passed (3)
+ FAIL  |browser/webkit (webkit)| tests/lift.browser.test.ts:69 > drag:DRD-73 lift styles > should keep the values that promotion would change on a visual with no author style
+ Test Files  1 failed (1)
+AssertionError: expected { 'padding-top': '4px', …(7) } to deeply equal { 'padding-top': '0px', …(7) }
+-- drag sortable authored transitions (T2)
+      Tests  2 passed | 54 skipped (56)
+ Test Files  1 passed (1)
+-- mx spec container colors (M1)
+      Tests  8 passed | 33 skipped (41)
+ Test Files  1 passed (1)
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  4 passed | 223 skipped (227)
+ Test Files  1 passed (1)
+== webkit transition-none
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag lift.browser (L1 L2 T1)
+      Tests  1 failed | 2 passed (3)
+ FAIL  |browser/webkit (webkit)| tests/lift.browser.test.ts:83 > drag:DRD-73 lift styles > should start the transition of a custom property that changes during the lift
+ Test Files  1 failed (1)
+AssertionError: expected [] to deeply equal [ '--lift-test-level' ]
+-- drag sortable authored transitions (T2)
+      Tests  2 passed | 54 skipped (56)
+ Test Files  1 passed (1)
+-- mx spec container colors (M1)
+      Tests  8 passed | 33 skipped (41)
+ Test Files  1 passed (1)
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  3 failed | 1 passed | 223 skipped (227)
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1173 > mx-sortable-list lifted item in a pointer drag > should raise its elevation through a running transition
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:3194 > mx-sortable-list neighbors > timing > should time the landing and the lifted item's elevation by the landing's pair, with the neighbors' private properties set
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:3194 > mx-sortable-list neighbors > timing > should time the landing and the lifted item's elevation by the landing's pair, without a page rule
+ Test Files  1 failed (1)
+AssertionError: expected [ …(2) ] to deeply equal [ { duration: '0.65s', …(1) }, …(1) ]
+AssertionError: expected [] to include '--_level'
+== webkit whole-list
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag lift.browser (L1 L2 T1)
+      Tests  3 passed (3)
+ Test Files  1 passed (1)
+-- drag sortable authored transitions (T2)
+      Tests  1 failed | 1 passed | 54 skipped (56)
+ FAIL  |browser/webkit (webkit)| tests/sortable.browser.test.ts:1295 > drag:DRI-9 authored transitions > should keep the lifted visual under the pointer with a transition on the item
+ Test Files  1 failed (1)
+AssertionError: expected 4.901666641235352 to be close to 80, received difference is 75.09833335876465, but expected 0.5
+-- mx spec container colors (M1)
+      Tests  8 passed | 33 skipped (41)
+ Test Files  1 passed (1)
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  4 passed | 223 skipped (227)
+ Test Files  1 passed (1)
+== webkit list-rule
+ 1 file changed, 8 insertions(+)
+-- drag lift.browser (L1 L2 T1)
+      Tests  3 passed (3)
+ Test Files  1 passed (1)
+-- drag sortable authored transitions (T2)
+      Tests  2 passed | 54 skipped (56)
+ Test Files  1 passed (1)
+-- mx spec container colors (M1)
+      Tests  8 passed | 33 skipped (41)
+ Test Files  1 passed (1)
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  1 failed | 3 passed | 223 skipped (227)
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1186 > mx-sortable-list lifted item in a pointer drag > should apply a page's background-color and color on an mx-list-item
+ Test Files  1 failed (1)
+AssertionError: expected [ 'rgb(0, 133, 100)', …(1) ] to deeply equal [ 'rgb(0, 0, 255)', 'rgb(255, 0, 0)' ]
+== webkit split-plain
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag lift.browser (L1 L2 T1)
+      Tests  3 passed (3)
+ Test Files  1 passed (1)
+-- drag sortable authored transitions (T2)
+      Tests  2 passed | 54 skipped (56)
+ Test Files  1 passed (1)
+-- mx spec container colors (M1)
+      Tests  8 passed | 33 skipped (41)
+ Test Files  1 passed (1)
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  4 passed | 223 skipped (227)
+ Test Files  1 passed (1)
+== webkit no-repeat
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag lift.browser (L1 L2 T1)
+      Tests  3 passed (3)
+ Test Files  1 passed (1)
+-- drag sortable authored transitions (T2)
+      Tests  2 passed | 54 skipped (56)
+ Test Files  1 passed (1)
+-- mx spec container colors (M1)
+      Tests  8 passed | 33 skipped (41)
+ Test Files  1 passed (1)
+-- mx lifted item in a pointer drag (M2 M3) + landing pair rows
+      Tests  4 passed | 223 skipped (227)
+ Test Files  1 passed (1)

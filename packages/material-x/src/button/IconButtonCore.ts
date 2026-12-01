@@ -3,7 +3,7 @@ import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
   AnyElement,
-  attributes,
+  attribute,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
@@ -32,8 +32,9 @@ export type IconButtonColor = Exclude<ButtonColor, 'text'> | 'standard';
  * share, which is the type an icon button's `color` has.
  */
 @trait
-@attributes({ width: Str as ConverterOf<IconButtonWidth> })
 export class IconButtonLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<IconButtonWidth>)
   accessor width!: IconButtonWidth | null;
   declare color: Extract<IconButtonColor, ButtonColor> | null;
 }

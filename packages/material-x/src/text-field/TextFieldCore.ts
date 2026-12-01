@@ -21,7 +21,7 @@ import {
 } from '@ydinjs/core/element.js';
 import {
   AnyElement,
-  attributes,
+  attribute,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import {
@@ -71,19 +71,15 @@ export type TextFieldInputMode =
 type InputElement = HTMLInputElement | HTMLTextAreaElement;
 
 @trait
-@attributes({
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  type: Str as ConverterOf<TextFieldType>,
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  inputmode: Str as ConverterOf<TextFieldInputMode>,
-  outlined: Bool,
-  readonly: Bool,
-})
 export class TextFieldLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<TextFieldType>)
   accessor type!: TextFieldType | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<TextFieldInputMode>)
   accessor inputmode!: TextFieldInputMode | null;
-  accessor outlined!: boolean;
-  accessor readonly!: boolean;
+  @attribute(Bool) accessor outlined!: boolean;
+  @attribute(Bool) accessor readonly!: boolean;
 }
 
 export type TextFieldLikeProps = Props<typeof TextFieldLike>;

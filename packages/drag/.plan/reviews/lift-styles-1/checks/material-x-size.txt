@@ -1,0 +1,7 @@
+# material-x size-limit --json, Brotli bytes, rows that differ: a20aa1ed3 -> c16d9255b
+complete                  29715  29851 +136
+list/list-button-item      5035   5022 -13
+list/list-item             2853   2832 -21
+list/list-link-item        5250   5204 -46
+list/sortable-list        10056  10162 +106
+# rows compared: 26

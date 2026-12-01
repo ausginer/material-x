@@ -66,8 +66,10 @@ const BOX_HEIGHT = 7;
 const SPACE_ANCESTOR_ZOOM = 4;
 
 /**
- * UA popover properties that would change the visual's box or appearance,
- * written again from the authored computed value so promotion is transparent.
+ * UA popover properties that would change the visual's box or appearance. The
+ * lift writes one inline, with its computed value from before promotion, only
+ * where promotion changed it: an inline declaration outranks the visual's own
+ * rules too, and a property they set keeps following them during the lift.
  */
 const UA_PROPS: readonly string[] = [
   'padding',
@@ -78,6 +80,18 @@ const UA_PROPS: readonly string[] = [
   'color',
   'background-color',
 ];
+
+/** The transition longhands, `transition-property` first. */
+const TRANSITION_PROPS: readonly string[] = [
+  'transition-property',
+  'transition-duration',
+  'transition-timing-function',
+  'transition-delay',
+  'transition-behavior',
+];
+
+/** A comma between two items of a computed list, not inside a function. */
+const LIST_SEPARATOR = /,\s*(?![^(]*\))/u;
 
 /**
  * Every inline property the lift overwrites, as longhands. A shorthand does not
@@ -263,9 +277,28 @@ export class Lifter {
       }
 
       const style = this.#window.getComputedStyle(visual);
-      // Every UA value is read before the first write: interleaving them would
+      // Every value is read before the first write: interleaving them would
       // force a style recalculation per property.
       const values = UA_PROPS.map((prop) => style.getPropertyValue(prop));
+      const [properties, ...timings] = TRANSITION_PROPS.map((prop) =>
+        style.getPropertyValue(prop).split(LIST_SEPARATOR),
+      );
+      // The lift writes no custom property, so a transition of one animates
+      // none of its writes and stays, such as an elevation that rises during
+      // the lift. Every other transition could animate a write and move the
+      // visual from under the pointer. A shorter list repeats, as in CSS.
+      const transition =
+        properties!
+          .flatMap((prop, i) =>
+            prop.startsWith('--')
+              ? [
+                  [prop, ...timings.map((list) => list[i % list.length])].join(
+                    ' ',
+                  ),
+                ]
+              : [],
+          )
+          .join(', ') || 'none';
       const restoreStyles = captureInlineStyles(visual);
       const restoreTopLayer = captureTopLayer(visual);
       const base = `matrix(${measured[BOX_A]!}, ${measured[BOX_B]!}, ${measured[BOX_C]!}, ${measured[BOX_D]!}, ${measured[BOX_E]!}, ${measured[BOX_F]!})`;
@@ -334,12 +367,7 @@ export class Lifter {
 
       visual.style.boxSizing = 'border-box';
       visual.style.margin = '0';
-
-      for (let i = 0; i < UA_PROPS.length; i += 1) {
-        visual.style.setProperty(UA_PROPS[i]!, values[i]!);
-      }
-
-      visual.style.transition = 'none';
+      visual.style.transition = transition;
       visual.style.position = 'fixed';
       visual.style.inset = 'auto';
       visual.style.width = `${measured[BOX_WIDTH]!}px`;
@@ -363,6 +391,17 @@ export class Lifter {
 
       if (!visual.matches(':popover-open')) {
         showKeepingFocus(visual);
+      }
+
+      // Read in one batch, so that promotion costs one style recalculation.
+      const promotedValues = UA_PROPS.map((prop) =>
+        style.getPropertyValue(prop),
+      );
+
+      for (let i = 0; i < UA_PROPS.length; i += 1) {
+        if (promotedValues[i] !== values[i]) {
+          visual.style.setProperty(UA_PROPS[i]!, values[i]!);
+        }
       }
 
       return lift;
