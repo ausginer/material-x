@@ -64,3 +64,45 @@
    failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
    failed: mx-loading-indicator visual contract > active size > should keep shape 4 at rest within the tokenized active size
    failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+
+# Read again on the rows' changes after CI's first run: the reduced-motion rows connect the indicator before they emulate, and the 28-tick row and the first-shape rows compare with a tolerance.
+
+== LI-T1 a tick of 650 ms: mutated src/loading-indicator/styles/default/main.styles.css; ran tests/loading-indicator/loading-indicator.browser.test.ts (chromium): ['Tests  15 failed | 30 passed (45)']
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 7 ticks
+   failed: mx-loading-indicator > rotation > should start over after 28 ticks
+   failed: mx-loading-indicator > shapes > should draw shape 1 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 2 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 3 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 4 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 5 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 6 of the generator at that many ticks
+   failed: mx-loading-indicator > shapes > should draw shape 7 of the generator at that many ticks
+== LI-T2 a rotation that eases: mutated src/loading-indicator/styles/default/main.styles.css; ran tests/loading-indicator/loading-indicator.browser.test.ts (chromium): ['Tests  7 failed | 38 passed (45)']
+   failed: mx-loading-indicator > curve > should turn past its quarter turn at the curve peak
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 1 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 2 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 3 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 4 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 5 ticks
+   failed: mx-loading-indicator > rotation > should have turned 360/7 and 90 degrees per tick at 6 ticks
+== LI-T5 no reduced-motion rule: mutated src/loading-indicator/styles/default/main.styles.css; ran tests/loading-indicator/loading-indicator.browser.test.ts (chromium): ['Tests  14 failed | 31 passed (45)']
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks

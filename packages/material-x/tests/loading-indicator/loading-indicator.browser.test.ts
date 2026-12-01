@@ -28,6 +28,18 @@ function createIndicator(): LoadingIndicator {
   return indicator;
 }
 
+/**
+ * An indicator under `prefers-reduced-motion: reduce`. The indicator connects
+ * first: WebKit doesn't apply a changed media feature to a shared stylesheet
+ * that no connected shadow root uses at the change, and the rows before this
+ * one have removed theirs.
+ */
+async function createReducedMotionIndicator(): Promise<LoadingIndicator> {
+  const indicator = createIndicator();
+  await commands.emulateReducedMotion(true);
+  return indicator;
+}
+
 /** Pauses every animation of the indicator's shape at `time` ms. */
 function pauseAt(indicator: LoadingIndicator, time: number): void {
   for (const animation of indicator.getAnimations({ subtree: true })) {
@@ -127,19 +139,21 @@ describe('mx-loading-indicator', () => {
       const indicator = createIndicator();
       pauseAt(indicator, 0);
       const start = {
-        rotate: shapeStyle(indicator).rotate,
-        transform: shapeStyle(indicator).transform,
+        angle: rotation(indicator),
         clipPath: shapeStyle(indicator).clipPath,
-        scale: shapeStyle(indicator).scale,
+        scale: scale(indicator),
       };
       pauseAt(indicator, 28 * TICK);
 
+      // An engine reads the end of a cycle with a rounding error, such as
+      // Firefox's 0.0003deg.
       expect({
-        rotate: shapeStyle(indicator).rotate,
-        transform: shapeStyle(indicator).transform,
-        clipPath: shapeStyle(indicator).clipPath,
-        scale: shapeStyle(indicator).scale,
-      }).toStrictEqual(start);
+        angle:
+          Math.abs(normalize(rotation(indicator) - start.angle + 180) - 180) <
+          0.01,
+        shape: distance(shapeStyle(indicator).clipPath, start.clipPath) < 0.01,
+        scale: Math.abs(scale(indicator) - start.scale) < 0.001,
+      }).toStrictEqual({ angle: true, shape: true, scale: true });
     });
   });
 
@@ -205,23 +219,23 @@ describe('mx-loading-indicator', () => {
     it.each(TICKS)(
       'should rest as the first shape at scale 1 at %i ticks',
       async (k) => {
-        await commands.emulateReducedMotion(true);
-        const indicator = createIndicator();
+        const indicator = await createReducedMotionIndicator();
         pauseAt(indicator, k * TICK + 110);
 
+        // WebKit reads the polygon with a rounding error of 0.000003.
         expect({
-          shape: distance(
-            shapeStyle(indicator).clipPath,
-            expectedPolygons(indicator)[0]!,
-          ),
+          shape:
+            distance(
+              shapeStyle(indicator).clipPath,
+              expectedPolygons(indicator)[0]!,
+            ) < 0.01,
           scale: scale(indicator),
-        }).toStrictEqual({ shape: 0, scale: 1 });
+        }).toStrictEqual({ shape: true, scale: 1 });
       },
     );
 
     it.each(TICKS)('should keep the steady rotation at %i ticks', async (k) => {
-      await commands.emulateReducedMotion(true);
-      const indicator = createIndicator();
+      const indicator = await createReducedMotionIndicator();
       pauseAt(indicator, 0);
       const start = rotation(indicator);
       pauseAt(indicator, k * TICK);

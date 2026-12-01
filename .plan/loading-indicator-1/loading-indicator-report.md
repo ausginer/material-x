@@ -45,7 +45,16 @@ Brotli, `just size`, in Chromium's build. `loading-indicator/loading-indicator`:
 
 **The cost of a running indicator** ([probe](probes/checks/main-thread.mjs), [reading](probes/checks/main-thread.txt)): five runs of a five-second trace in headless Chromium 158. With one indicator, 1.09 to 1.60 ms of main-thread tasks per frame. The control page, with no indicator, has 0.28 to 0.32 ms. So the indicator costs about 0.8 to 1.3 ms per frame, mostly `PrePaint` and `UpdateLayoutTree`: `clip-path` and its interpolation run on the main thread. **This is over the plan's 1 ms,** so it is reported for the architect, and the unit doesn't change for it.
 
+## Engines
+
+CI's first run on the merged branch failed in Firefox and WebKit, and each row was read again in that engine locally, the file only:
+
+- **Firefox** reads the angle after 28 ticks as 0.000264°, and WebKit reads the first polygon with an error of 0.000003. The 28-tick row and the reduced-motion shape rows compare with a tolerance.
+- **WebKit doesn't apply a changed media feature to a constructed stylesheet that no connected shadow root uses at the change.** A later adopter of the sheet keeps the old result, though `matchMedia` matches. Chromium and Firefox apply it. The reading: a shared sheet with an `@media (prefers-reduced-motion: reduce)` rule, adopted by a new host after each change and removed before the next, keeps the first result in WebKit and follows each change in the other two. The rows hit it because the setup empties the body between rows, so each reduced-motion row connects its indicator before it emulates. **For a page,** an indicator that connects after the user turns on reduced motion, while no indicator was on the page, keeps every motion in Safari. Every material-x component's `@media` rules in an adopted sheet have the same exposure.
+
 ## Open for the architect
+
+- **The WebKit media-feature behaviour** above, proposed as a finding: it is the package's, not this unit's.
 
 - **axe doesn't report an unnamed indicator.** `RD-84` property 2 asks the JSDoc and the component page to say that axe's `aria-progressbar-name` reports an indicator with no name. axe doesn't see a role set through `ElementInternals`, as `axe.browser.test.ts`'s header says, and its row for an unnamed indicator applies no rule. So the sentence would be false, and the JSDoc and the page leave it out.
 - **The main thread's cost** above.
