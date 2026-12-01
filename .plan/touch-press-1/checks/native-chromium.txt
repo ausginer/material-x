@@ -1,0 +1,4 @@
+# chromium 158.0.8127.18
+no emulation: rests 600 ms, lifts: [- 138], pointerdown 0, pointerup 611, click 613, [:hover :active 627], [:hover 779]
+hasTouch: rests 600 ms, lifts: [- 56], pointerdown 0, pointerup 617, click 620, [:hover :active 632], [:hover 783]
+hasTouch + isMobile: rests 600 ms, lifts: [- 211], pointerdown 0, pointerup 612, click 614, [:hover :active 631], [:hover 777]
