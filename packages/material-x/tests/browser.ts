@@ -12,6 +12,7 @@
  */
 
 import { page } from 'vitest/browser';
+import preflightRestore from '../preflight-restore.css?raw';
 
 /** Resolves after the next animation frame, so slot/layout updates settle. */
 export async function nextFrame(): Promise<void> {
@@ -149,3 +150,20 @@ export async function capture(frame: HTMLElement): Promise<ImageData> {
   context.drawImage(image, 0, 0);
   return context.getImageData(0, 0, image.width, image.height);
 }
+
+/**
+ * A page's `reset`, then the restore file that the package publishes. Layered,
+ * both are in `@layer base`, as a Tailwind 4 page imports the file with
+ * `layer(base)`. Unlayered, both are outside any layer.
+ */
+export function restoredReset(reset: string, layered = true): string {
+  return layered
+    ? `@layer base { ${reset} } @layer base { ${preflightRestore} }`
+    : `${reset} ${preflightRestore}`;
+}
+
+/** Where a page places its reset and the restore file. */
+export const RESTORE_LAYERS = [
+  ['in @layer base', true],
+  ['unlayered', false],
+] as const;

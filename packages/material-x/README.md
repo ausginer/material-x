@@ -82,6 +82,19 @@ All components are designed as controlled: they reflect state through attributes
 
 Form-participating components (`mx-button`, `mx-icon-button`, `mx-split-button`, `mx-switch-button`, `mx-switch-icon-button`, `mx-text-field`, `mx-multiline-text-field`) use `formAssociated = true` and integrate natively with `<form>` — no wrappers needed.
 
+## Page styles and resets
+
+A component's own styles are defaults. A page's rule on a component's element, such as `mx-card { padding: 8px; }`, overrides them, as it overrides a native element's.
+
+A universal reset is such a rule. Tailwind's preflight, for example, sets `margin`, `padding`, `border` and `box-sizing` on every element and on its `::before` and `::after`, and so on the components' elements too. A card loses its padding, a divider its insets and a checkbox its outline. To give the components their own styles back, import the package's restore file after the reset, in the reset's layer:
+
+```css
+@import 'tailwindcss';
+@import '@ydinjs/material-x/preflight-restore.css' layer(base);
+```
+
+With a reset that isn't in a layer, import the file after it, without `layer()`. A rule of your own that names a component's element, such as `mx-card { … }`, still applies with the restore.
+
 ## License
 
 Apache-2.0

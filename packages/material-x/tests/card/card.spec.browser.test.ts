@@ -4,7 +4,7 @@ import type Card from '../../src/card/card.ts';
 import type { CardVariant } from '../../src/card/card.ts';
 import '../../src/card/card.ts';
 import '../../src/checkbox/checkbox.ts';
-import { pixels, resolveComputed } from '../browser.ts';
+import { pixels, resolveComputed, restoredReset } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
@@ -143,9 +143,16 @@ function addPageRule(css: string): void {
   onTestFinished(() => style.remove());
 }
 
-/** A page's universal reset, as consumers write it, for the current test. */
-function addUniversalReset(): void {
-  addPageRule('*, *::before, *::after { padding: 0; border: 0; outline: 0; }');
+/**
+ * A page's universal reset, as consumers write it, and the restore file that
+ * the package publishes, for the current test.
+ */
+function addRestoredReset(): void {
+  addPageRule(
+    restoredReset(
+      '*, *::before, *::after { padding: 0; border: 0; outline: 0; }',
+    ),
+  );
 }
 
 /** An outlined card that the consumer made a tab stop, focused by the keyboard. */
@@ -183,16 +190,16 @@ describe.each(CASES)('mx-card $name container contract', (testCase) => {
     expect(contentInset(createCard(testCase))).toEqual(insetOf(PADDING));
   });
 
-  it("should keep the inset under a page's universal reset", () => {
-    addUniversalReset();
+  it("should keep the inset under a page's universal reset and the restore file", () => {
+    addRestoredReset();
 
     expect(contentInset(createCard(testCase))).toEqual(insetOf(PADDING));
   });
 
-  it("should keep the inset under a page's padding on the card", () => {
+  it("should take the inset from a page's padding on the card", () => {
     addPageRule('mx-card { padding: 40px; }');
 
-    expect(contentInset(createCard(testCase))).toEqual(insetOf(PADDING));
+    expect(contentInset(createCard(testCase))).toEqual(insetOf(40));
   });
 });
 
@@ -201,16 +208,31 @@ describe('mx-card outline contract', () => {
     expect(outlineOf(createCard(OUTLINED))).toEqual(await expectedOutline());
   });
 
-  it("should keep the outline under a page's universal reset", async () => {
-    addUniversalReset();
+  it("should keep the outline under a page's universal reset and the restore file", async () => {
+    addRestoredReset();
 
     expect(outlineOf(createCard(OUTLINED))).toEqual(await expectedOutline());
   });
 
-  it("should keep the outline's offset under a page's outline-offset", async () => {
+  it("should apply a page's outline-offset on the outlined card", async () => {
     addPageRule('mx-card { outline-offset: 4px; }');
 
-    expect(outlineOf(createCard(OUTLINED))).toEqual(await expectedOutline());
+    expect(outlineOf(createCard(OUTLINED))).toEqual({
+      ...(await expectedOutline()),
+      offset: '4px',
+    });
+  });
+
+  it("should apply a page's outline on the outlined card", async () => {
+    addPageRule('mx-card { outline: 2px dotted rgb(1, 2, 3); }');
+
+    // The `outline` shorthand doesn't set the offset, so the card's stays.
+    expect(outlineOf(createCard(OUTLINED))).toEqual({
+      color: 'rgb(1, 2, 3)',
+      style: 'dotted',
+      width: '2px',
+      offset: (await expectedOutline())['offset'],
+    });
   });
 
   it('should keep the outline when a click focuses the card', async () => {
@@ -477,13 +499,13 @@ describe('mx-card content', () => {
     expect(card.getBoundingClientRect().width).toBe(400);
   });
 
-  it("should include the padding in its size under a page's box-sizing", () => {
+  it("should add the padding to its size under a page's box-sizing", () => {
     addPageRule('* { box-sizing: content-box !important; }');
     const card = createCard(FILLED);
 
     card.style.inlineSize = '200px';
 
-    expect(card.getBoundingClientRect().width).toBe(200);
+    expect(card.getBoundingClientRect().width).toBe(200 + 2 * PADDING);
   });
 
   it('should be the containing block of positioned content', () => {
