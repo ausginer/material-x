@@ -220,6 +220,7 @@ On this branch, after it merges `main` with #383's implementation, one pull requ
 - `packages/material-x/src/progress-indicator/`: the element, its styles, its token package and internal tokens, its geometry, its runtime module, the JSDoc, `circular-progress-indicator.mdx` and `circular-progress-indicator.stories.tsx`;
 - `files.json`, `react.ts`, `package.json`'s `files`, and the visual-contract registry;
 - the tests above;
+- the element's entries in `.agents/docs/architecture.md`'s host box category, in `.agents/docs/accessibility.md`, and in `packages/material-x/README.md`'s component list, as #407 adds the loading indicator's for #385;
 - `RD-88`'s and `RD-84`'s status sentences.
 
 **Docs and Storybook.**
@@ -283,3 +284,4 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 ## Revisions
 
 - **2026-12-01** — written, with `RD-88`, and the carrier probe in three engines.
+- **2026-12-01** — _What the unit delivers_ gained the element's entries in `architecture.md`, `accessibility.md` and the README, so that #385 closes with the loading indicator's.
