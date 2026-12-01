@@ -1,0 +1,53 @@
+# Antialiased pixels in the visual comparator — plan
+
+**Written by the architect on 2026-12-01,** on the coordinator's task, in slot d, on `repo/screenshot-aa-1` from `origin/main` `5b151e932`. It plans the repair of #409, read at revision 0, whose decisions were read at `5b151e932`. That prompt named no commit for the decisions, so the architect read them at the commit that #409's _Evidence_ names for `main`. The decision is [`repo:RD-89`](../decisions/RD-89.md), minted by `.scripts/next-id.sh` on this branch. It supersedes `repo:RD-23` property 1's clause on antialiased pixels. The architect amends #409 to name RD-89 and to add Q1's option (c). Size: large. Tier B.
+
+## Readings
+
+Read by the architect at `5b151e932`, unless a line names another commit:
+
+- **The setting.** `.scripts/vitest-config.ts` gives the visual project `comparatorName: 'pixelmatch'` and `comparatorOptions: { threshold: 0.01 }`, and nothing else, so `includeAA` is `false` by Vitest's default. The project draws at `deviceScaleFactor: 1`.
+- **The comparator.** `package-lock.json` pins `@vitest/browser` 5.1.0 and `@blazediff/core` 1.10.0. Vitest's `pixelmatch` comparator calls `@blazediff/core`'s `diff` with Vitest's defaults under the project's options. The architect read both in their installed copies in slot b at `eb834dda5`, whose lock pins the same two versions. The classifier is pixelmatch's: a pixel with more than two of its eight neighbours of its own colour isn't antialiased. Otherwise, it is antialiased when its darkest and brightest neighbours each lie in an area of one colour. So a straight line one device pixel wide between two such areas is antialiased, and a line two pixels wide isn't.
+- **The stability loop.** Vitest's `getStableScreenshot` takes screenshots until two consecutive ones match by the same comparator and options. Counting antialiased pixels applies there too.
+- **The rows.** 39 baselines in ten visual files. The outlined button in _should match the color variant matrix_, the outlined card and the lines in _should match the insets, a vertical divider, a list and a card_, the checkbox's and radio's outlines, the outlined select and the switch ring are lines 1px or 2px wide in CSS. Which of them the comparator classes as antialiased isn't read. The reading's mutations read two of them.
+- **The record.** RD-23's [threshold reading](../state-layer-visual-1/checks/threshold-reading.md) shows every pixel that it counted identical across five processors and two image builds. It excluded antialiased pixels. `RD-13`'s reading found the devcontainer's images 2 to 1,014 pixels away from the runner's, on antialiased edges.
+- **#405's case,** on `material-x/checked-outline-1` at `6796eb6cd`: the architect's [ruling](https://github.com/ausginer/material-x/blob/material-x/checked-outline-1/.plan/checked-outline-1/reviews/architect-ruling.md) and its probe. 136 ring pixels recoloured, 0 counted with antialiased pixels excluded, and 136 with them counted.
+- **The workflows and the repository's rules.** `verify.yml` runs on a push to `main`, a pull request and `workflow_dispatch`. `baselines.yml` runs on `workflow_dispatch` and on the `record-baselines` label. No workflow runs on a push to another branch. The rulesets protect `main`, `backup/**`, `proto/**` and the release tags. Actions require every action to be pinned by SHA. `origin` is SSH, so a push can add a workflow file.
+
+## How the runner reading is taken
+
+**By a scratch workflow that runs on a push to this branch.** It needs no dispatch, no tag and no label, and the owner does nothing. `repo:RD-23`'s reading did the same: `state-layer-reading.yml` at `e29c54651`, run 44276375207.
+
+- **The trigger** is `push` to `repo/screenshot-aa-1`, filtered to the workflow's own path. So the plan's commits and later commits don't run it, and only a commit that changes the workflow file does. A commit that adds or changes the file doesn't carry `[noci]`. `[noci]` affects only `verify`'s mode, and no `verify` run starts on this branch until its pull request opens.
+- **The setting reaches the tests** through a scratch hook in `.scripts/vitest-config.ts` that reads `includeAA` from an environment variable, as RD-23's `MX_VISUAL_THRESHOLD` did. The threshold stays 0.01.
+- **Its form** is RD-23's: `permissions: contents: read`, the same SHA-pinned actions as `baselines.yml`, `.github/actions/browser` for Chromium's system packages, `MX_TEST_VISUAL=1`, the JSON reporter, and the attachments uploaded as artifacts. A step that applies a mutation fails when the mutation changes nothing.
+- **A second run,** when the unmutated jobs didn't land on both processor makers (RD-89 property 1), is a commit that changes only the workflow file, such as a run counter in a comment. The tested tree doesn't change.
+- **It is removed** in one commit before the setting is committed, with the hook. Then the branch changes no `.github/` file, so the role that opens the pull request may add `record-baselines` itself after the check in `test-architecture.md` §What screenshots prove — and don't.
+
+The second run of the gate that RD-89 property 4 asks for is a re-run of the `chromium` job of the pull request's `verify` run, as RD-23's unit did with run 44279730764. It dispatches nothing.
+
+## Q1: if the runs disagree
+
+#409's Q1, with the options as amended. RD-89 property 5 applies the answer. **The architect asks the owner to answer it now,** so that a disagreement doesn't stop the unit.
+
+- **(a) Keep antialiased pixels excluded, and say so. Recommended.** `test-architecture.md` says that a screenshot doesn't witness the colour of a line one device pixel wide. It says that the spec rows of each line's component witness its colour and width against its tokens. A unit that changes what such a line draws deletes the baselines of the rows that draw it, so that the recording workflow records them and the owner reviews them, as #405's ruling does. The unit lists each visual row that draws such a line and the spec rows that cover it, and proposes a finding for any line that no spec row covers.
+- **(b) Count them, with an allowance of mismatched pixels read on the runner.** A change smaller than the allowance passes, so a short line is still missed. RD-23 rejected an allowance.
+- **(c) Draw the visual project at device scale 2, with antialiased pixels still excluded.** A line 1px wide in CSS is two device pixels wide and isn't classed as antialiased, so a screenshot sees its colour. It changes `repo:RD-9`'s pinned environment. Every baseline, 39 today, is re-recorded and goes to the owner's review. RD-23's reading is repeated at the new scale, because its witnesses were read at scale 1. The baselines take about four times their 208 KiB.
+
+**Why (a).** The spec rows already compare these lines' colours with their tokens: in the button, card, checkbox and divider spec files, among others. In `test-architecture.md`'s oracle hierarchy, tproc is the oracle of a tokenized colour, and a screenshot is only a regression oracle. What a screenshot adds is the image for the owner. With (a), the deletion rule gives him that image for every change a unit makes on purpose. What (a) misses is an accidental change to a line that no spec row covers, and the inventory finds those. (c) closes that gap too, at the cost of one more reading and a full re-recording. It is the right choice if the owner wants the screenshot itself to see every line.
+
+## Implementation
+
+**Unit 1, on this branch,** by an implementer, after this plan is pushed:
+
+1. **The reading** (RD-89 property 1): the scratch hook and workflow, one push, and the tables generated from the jobs' JSON reports by a committed probe in `.plan/screenshot-aa-1/probes/`. The result goes in `.plan/screenshot-aa-1/checks/aa-reading.md`, in the form of RD-23's reading: the runners, one table per job group, and the reading. For each failing row, the diff images are read, and the record says which part of the image is counted.
+2. **The switch ring** (the second witness of #409): #405's review probe, re-run on `button-switch-variants-chromium-linux.png` at `456dd60a0` with RD-89 property 4's options and with antialiased pixels excluded. Its output is saved in `checks/`.
+3. **Stops.** When property 3 doesn't hold, the unit stops and reports to the architect. When the reading doesn't agree and Q1 is unanswered, it stops and reports to the coordinator.
+4. **Under property 4:** remove the scratch workflow and hook. Set `includeAA: true` with its comment. Open the pull request with `Refs #409` and `record-baselines`. Each proposed baseline goes to the owner. After the proposal merges into the branch, `verify` passes at the head, and the `chromium` job passes once more on a re-run.
+5. **Under property 5:** remove the scratch workflow and hook, and change only the comment. Under Q1 (a), the inventory of lines and spec rows goes in `.plan/screenshot-aa-1/checks/line-coverage.md`, and each uncovered line is a proposed finding in the closing message. The pull request says `Refs #409`, with no label, because no row draws differently. Under Q1 (c), the unit stops for the architect's new decision.
+6. **RD-89's status sentence** names the pull request in a commit after it opens.
+7. **Review:** a feature proof against RD-89 properties 1 to 5 and #409's witnesses. The owner's review of each re-recorded baseline under `RD-13` is separate.
+
+**Unit 2, documentation, a pull request of its own:** a branch stacked on unit 1's, opened after unit 1's outcome is pushed, so that the guide changes at the next merge after the setting. It changes `test-architecture.md` §What screenshots prove — and don't as RD-89 property 6 says. The sentence _"Antialiased pixels are excluded, no mismatched pixel is allowed, and no row overrides the value."_ is what it replaces. A dated note in RD-89 quotes it, because `test-architecture.md` has no change record. The pull request says `Closes #409`.
+
+**Nearest consumers.** #405 deletes the switch variant baseline, so that the recording workflow records it again. Either order works: a baseline recorded on the runner before this unit's setting is compared again by this unit's reading. `RD-23`'s threshold and its focus and hover witnesses don't change. The [state-layer visual plan](../state-layer-visual-1/state-layer-visual-plan.md)'s property 1 quotes the old clause. It is a record of its date, and RD-23's dated note points to RD-89.
