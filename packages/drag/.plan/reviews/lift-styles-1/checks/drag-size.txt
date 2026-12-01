@@ -1,0 +1,11 @@
+# aube exec just size in packages/drag at c16d9255b (built from 5304cf4de's source); exit 0
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21820 min   7534 gz   6822 br  20 modules
+sortable + xy                   21513 min   7496 gz   6768 br  19 modules
+complete                        24343 min   8500 gz   7678 br  22 modules

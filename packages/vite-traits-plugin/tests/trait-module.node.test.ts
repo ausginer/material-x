@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { staticValueName } from '../src/composition/trait-module.ts';
+import {
+  converterTableName,
+  staticValueName,
+} from '../src/composition/trait-module.ts';
 import { transformTrait } from './helpers.ts';
 
 const SOURCE = `import { trait } from '@ydinjs/core/traits/composition.js';
@@ -168,7 +171,7 @@ describe('transformTraitModule on each form of @trait', () => {
   });
 
   it("should put the method after a layer (b) trait's observedAttributes", () => {
-    const source = `${IMPORT}import { AnyElement, attributes } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\n\n@trait\n@attributes({ open: Bool })\nexport class Open extends AnyElement {\n  accessor open!: boolean;\n}\n`;
+    const source = `${IMPORT}import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool } from '@ydinjs/core/attribute.js';\n\n@trait\nexport class Open extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n}\n`;
     const hoisted = staticValueName('Open', 'observedAttributes');
 
     expect(transformTrait('open.ts', source)).toBe(
@@ -189,6 +192,7 @@ describe('transformTraitModule on each form of @trait', () => {
         '  get open() { return Bool.from(this.getAttribute("open")); }',
         '  set open(value) { __mxflat_setAttribute(this, "open", Bool.to(value)); }',
         '}',
+        `export const ${converterTableName('Open')} = { open: Bool };`,
         '',
         `export { ${hoisted} };`,
         '',

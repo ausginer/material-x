@@ -1,7 +1,7 @@
 import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import {
   AnyElement,
-  attributes,
+  attribute,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
@@ -11,12 +11,12 @@ export type DividerInset = 'start' | 'middle';
 export type DividerOrientation = 'horizontal' | 'vertical';
 
 @trait
-@attributes({
-  inset: Str as ConverterOf<DividerInset>,
-  orientation: Str as ConverterOf<DividerOrientation>,
-})
 export class DividerLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<DividerInset>)
   accessor inset!: DividerInset | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<DividerOrientation>)
   accessor orientation!: DividerOrientation | null;
 }
 

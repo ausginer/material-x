@@ -15,7 +15,7 @@ bridge="packages/material-x/tests/support/visual-contracts.node.ts"
 mkdir -p "${out:?}"
 : > "${out:?}/reads.jsonl"
 
-git -C "${root:?}" apply "${probes:?}/reads.patch"
+git -C "${root:?}" apply "${probes:?}/reads.diff"
 trap 'git -C "${root:?}" checkout -- "${bridge:?}"' EXIT
 
 (

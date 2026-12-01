@@ -1,0 +1,8 @@
+# core's declaration project at f6e440c80 with .scripts/vitest-config.ts's plugins: [collectableAccessors()] made plugins: [], then restored.
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯⎯ Test Run Error ⎯⎯⎯⎯⎯⎯⎯
+Error: No walker function defined for node type AccessorProperty
+ Test Files  no tests
+      Tests  no tests
+Type Errors  no errors
+     Errors  1 error
