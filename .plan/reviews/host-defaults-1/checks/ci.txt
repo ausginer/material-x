@@ -1,0 +1,65 @@
+# verify run 46486069878 on eaece627b, a pull_request run: it tests refs/pull/380/merge, 01fec0d61, whose parents are main at dd43766a3 and eaece627b. Result: failure.
+scope	success
+static	success
+system-deps (firefox)	success
+system-deps (webkit)	success
+system-deps (chromium)	success
+records	skipped
+firefox	success
+docs	success
+chromium	failure
+webkit	success
+measurements	success
+deploy	skipped
+verify	failure
+
+## chromium job 142086261189: affected files and totals
+ ✓  browser/material-x (chromium)  tests/divider/divider.browser.test.ts (22 tests) 1439ms
+ ✓  browser/material-x (chromium)  tests/card/card.browser.test.ts (12 tests) 654ms
+ ✓  browser/material-x (chromium)  tests/preflight-restore.browser.test.ts (3 tests) 175ms
+ ✓  spec/material-x (chromium)  tests/divider/divider.spec.browser.test.ts (59 tests) 3236ms
+ ✓  spec/material-x (chromium)  tests/card/card.spec.browser.test.ts (51 tests) 2647ms
+ ❯  node/material-x  tests/preflight-restore.node.test.ts (1 test | 1 failed) 19ms
+ FAIL   node/material-x  tests/preflight-restore.node.test.ts > preflight-restore.css > should name exactly the tags that the runtime entries define, for the element, ::before and ::after
+ ❯ tests/preflight-restore.node.test.ts:45:38
+ Test Files  1 failed | 210 passed (211)
+      Tests  1 failed | 6107 passed | 2 expected fail | 14 skipped (6124)
+❯ tests/preflight-restore.node.test.ts:45:38
+
+## firefox job 142086261176: affected files and totals
+ ✓  browser/material-x/firefox (firefox)  tests/divider/divider.browser.test.ts (22 tests | 8 skipped) 739ms
+ ✓  browser/material-x/firefox (firefox)  tests/card/card.browser.test.ts (12 tests | 3 skipped) 505ms
+ ✓  browser/material-x/firefox (firefox)  tests/preflight-restore.browser.test.ts (3 tests) 194ms
+ ✓  spec/material-x/firefox (firefox)  tests/divider/divider.spec.browser.test.ts (59 tests) 3650ms
+ ✓  spec/material-x/firefox (firefox)  tests/card/card.spec.browser.test.ts (51 tests) 2737ms
+ Test Files  150 passed | 1 skipped (151)
+      Tests  4803 passed | 3 expected fail | 246 skipped (5052)
+
+## webkit job 142086261289: affected files and totals
+ ✓  browser/material-x/webkit (webkit)  tests/divider/divider.browser.test.ts (22 tests | 8 skipped) 706ms
+ ✓  browser/material-x/webkit (webkit)  tests/card/card.browser.test.ts (12 tests | 3 skipped) 461ms
+ ✓  browser/material-x/webkit (webkit)  tests/preflight-restore.browser.test.ts (3 tests) 172ms
+ ✓  spec/material-x/webkit (webkit)  tests/divider/divider.spec.browser.test.ts (59 tests | 1 skipped) 3038ms
+ ✓  spec/material-x/webkit (webkit)  tests/card/card.spec.browser.test.ts (51 tests) 2526ms
+ Test Files  150 passed | 1 skipped (151)
+      Tests  4797 passed | 5 expected fail | 250 skipped (5052)
+
+## chromium job: R1's failure
+ FAIL   node/material-x  tests/preflight-restore.node.test.ts > preflight-restore.css > should name exactly the tags that the runtime entries define, for the element, ::before and ::after
+AssertionError: expected [ [ 'mx-button', …(22) ], …(2) ] to strictly equal [ [ 'mx-button', …(24) ], …(2) ]
+
+- Expected
++ Received
+
+@@ -13,13 +13,11 @@
+      "mx-list",
+      "mx-list-button-item",
+      "mx-list-item",
+      "mx-list-link-item",
+      "mx-multiline-text-field",
+-     "mx-option",
+      "mx-radio",
+-     "mx-select",
+      "mx-slider",
+      "mx-sortable-list",
+      "mx-split-button",

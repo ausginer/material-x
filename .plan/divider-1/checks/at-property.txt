@@ -1,0 +1,22 @@
+Read by the Mx Architect Explainer session on 2026-11-30 at 2b7141fc4 (origin/main). Whether @property in a shadow root's
+adopted sheet types --_bleed as a <length>, so that mx-card's documented unitless `--md-card-padding-inline: 0` works in
+calc(16px - var(--_bleed)). It doesn't in any engine; a document-level registration does.
+
+== chromium 158.0.8127.18 (start inset expected 16)
+none: 0 → start 0, 0px → start 16, 24px → start 16
+card sheet: 0 → start 0, 0px → start 16, 24px → start 16
+divider sheet: 0 → start 0, 0px → start 16, 24px → start 16
+document: 0 → start 16, 0px → start 16, 24px → start 16
+registerProperty: 0 → start 16, 0px → start 16, 24px → start 16
+== firefox 159.0 (start inset expected 16)
+none: 0 → start 0, 0px → start 16, 24px → start 16
+card sheet: 0 → start 0, 0px → start 16, 24px → start 16
+divider sheet: 0 → start 0, 0px → start 16, 24px → start 16
+document: 0 → start 16, 0px → start 16, 24px → start 16
+registerProperty: 0 → start 16, 0px → start 16, 24px → start 16
+== webkit 27.2 (start inset expected 16)
+none: 0 → start 0, 0px → start 16, 24px → start 16
+card sheet: 0 → start 0, 0px → start 16, 24px → start 16
+divider sheet: 0 → start 0, 0px → start 16, 24px → start 16
+document: 0 → start 16, 0px → start 16, 24px → start 16
+registerProperty: 0 → start 16, 0px → start 16, 24px → start 16

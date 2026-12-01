@@ -1,0 +1,7 @@
+# R1's three witnesses, rerun by the reviewer at 029e275cd with .plan/host-defaults-1/probes/mutate.py R1-removed R1-added R1-before, in Node.
+== R1-removed: mutated preflight-restore.css; ran tests/preflight-restore.node.test.ts (node): ['Tests  1 failed (1)']
+   failed: preflight-restore.css > should select exactly the element, its ::before and its ::after, each over the tags that the runtime entries define
+== R1-added: mutated preflight-restore.css; ran tests/preflight-restore.node.test.ts (node): ['Tests  1 failed (1)']
+   failed: preflight-restore.css > should select exactly the element, its ::before and its ::after, each over the tags that the runtime entries define
+== R1-before: mutated preflight-restore.css; ran tests/preflight-restore.node.test.ts (node): ['Tests  1 failed (1)']
+   failed: preflight-restore.css > should select exactly the element, its ::before and its ::after, each over the tags that the runtime entries define

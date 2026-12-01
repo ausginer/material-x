@@ -55,14 +55,13 @@ const CardConstructor: Composed<
  * is positioned, or has an `opacity` or a `transform`, paints over the outline.
  *
  * `--md-card-padding-inline` and `--md-card-padding-block` set the padding,
- * each one length. A `padding` that the page sets on the card doesn't apply.
+ * each one length. A page's `padding` on the card replaces them.
  *
  * A horizontal `mx-divider` that is a direct child of the card reaches the
- * card's edges, and its inset is measured from the card's edge. Its inline
- * margin doesn't apply.
+ * card's edges, and its inset is measured from the card's edge. A page's
+ * inline margin on it replaces the margin that pulls it to the card's edges.
  *
- * On an outlined card, an `outline` that the page sets applies only while the
- * card matches `:focus-visible`.
+ * A page's `outline` on an outlined card replaces the card's.
  *
  * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
  * default.

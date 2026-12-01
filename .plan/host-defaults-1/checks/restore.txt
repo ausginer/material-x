@@ -1,0 +1,42 @@
+Read by the architect on 2026-11-30 at 2445bebb8 (material-x/divider-2), with ../probes/restore.mjs, for repo:RD-78's restore file.
+The reset is Tailwind 4's preflight's box declarations on *, ::before and ::after; the restore is `:where(<tags>), :where(<tags>)::before, :where(<tags>)::after { all: revert-layer; }`.
+
+== chromium 158.0.8127.18: x-check: padding / ::after border / ::after padding; x-card: padding-inline-start / box-sizing; x-div in x-card: margin-inline-start / padding-inline-start
+   expected without a reset: 4px / 2px / 3px; 16px / border-box; -16px / 16px (the shadow rules alone)
+no reset | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+reset in @layer base (Tailwind 4) | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+reset unlayered (Tailwind 3) | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, then restore | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+layer base: reset, then the file imported with layer(base) | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+unlayered: reset, then restore | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+layer base: restore, then reset | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+unlayered: restore, then reset | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, restore in a later layer | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, restore; page base-layer x-div rule before the restore | 4px / 2px / 3px; 16px / border-box; 8px / 24px
+layer base: reset, restore; page unlayered x-div and x-check::after rules | 4px / 5px / 3px; 16px / border-box; 8px / 24px
+== firefox 159.0: x-check: padding / ::after border / ::after padding; x-card: padding-inline-start / box-sizing; x-div in x-card: margin-inline-start / padding-inline-start
+   expected without a reset: 4px / 2px / 3px; 16px / border-box; -16px / 16px (the shadow rules alone)
+no reset | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+reset in @layer base (Tailwind 4) | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+reset unlayered (Tailwind 3) | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, then restore | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+layer base: reset, then the file imported with layer(base) | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+unlayered: reset, then restore | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+layer base: restore, then reset | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+unlayered: restore, then reset | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, restore in a later layer | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, restore; page base-layer x-div rule before the restore | 4px / 2px / 3px; 16px / border-box; 8px / 24px
+layer base: reset, restore; page unlayered x-div and x-check::after rules | 4px / 5px / 3px; 16px / border-box; 8px / 24px
+== webkit 27.2: x-check: padding / ::after border / ::after padding; x-card: padding-inline-start / box-sizing; x-div in x-card: margin-inline-start / padding-inline-start
+   expected without a reset: 4px / 2px / 3px; 16px / border-box; -16px / 16px (the shadow rules alone)
+no reset | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+reset in @layer base (Tailwind 4) | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+reset unlayered (Tailwind 3) | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, then restore | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+layer base: reset, then the file imported with layer(base) | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+unlayered: reset, then restore | 4px / 2px / 3px; 16px / border-box; -16px / 16px
+layer base: restore, then reset | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+unlayered: restore, then reset | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, restore in a later layer | 0px / 0px / 0px; 0px / border-box; 0px / 0px
+layer base: reset, restore; page base-layer x-div rule before the restore | 4px / 2px / 3px; 16px / border-box; 8px / 24px
+layer base: reset, restore; page unlayered x-div and x-check::after rules | 4px / 5px / 3px; 16px / border-box; 8px / 24px
