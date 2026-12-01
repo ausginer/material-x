@@ -3,8 +3,9 @@
 // mutation at a time in the working tree. Runs the spec files whose rows read
 // it, in Chromium, and restores each file's content.
 //
-//     node .plan/by-hand-rows-2/probes/witness.ts > <reading>
+//     node .plan/by-hand-rows-2/probes/witness.ts [<name>…] > <reading>
 //
+// With names, it runs only the mutations that they name.
 // Run from the repository root. The text field's expected-fail row runs as `it`
 // in two sections, without and with its value's mutation, so that the reading
 // shows its expected and drawn values in both.
@@ -221,6 +222,12 @@ const MUTATIONS: readonly Mutation[] = [
     [["'container.height': '56px'", "'container.height': '48px'"]],
     [SELECT],
   ),
+  mutation(
+    'checkbox icon size',
+    `${SRC}/checkbox/styles/default/tokens.ts`,
+    [["'icon.size': '24px'", "'icon.size': '18px'"]],
+    ['tests/core/elements/CheckableCore.spec.browser.test.ts'],
+  ),
   {
     name: 'text field populated label row as it, unmutated',
     changes: [POPULATED_LABEL_AS_IT],
@@ -252,7 +259,11 @@ function oneLine(text: string): string {
   return text.replace(/\s+/gu, ' ');
 }
 
-for (const { name, changes, specs } of MUTATIONS) {
+const only = process.argv.slice(2);
+
+for (const { name, changes, specs } of MUTATIONS.filter(
+  (mutation) => only.length === 0 || only.includes(mutation.name),
+)) {
   const originals = new Map<string, string>();
 
   try {
