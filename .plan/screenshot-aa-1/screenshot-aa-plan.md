@@ -36,15 +36,17 @@ The second run of the gate that RD-89 property 4 asks for is a re-run of the `ch
 
 **Why (a).** The spec rows already compare these lines' colours with their tokens: in the button, card, checkbox and divider spec files, among others. In `test-architecture.md`'s oracle hierarchy, tproc is the oracle of a tokenized colour, and a screenshot is only a regression oracle. What a screenshot adds is the image for the owner. With (a), the deletion rule gives him that image for every change a unit makes on purpose. What (a) misses is an accidental change to a line that no spec row covers, and the inventory finds those. (c) closes that gap too, at the cost of one more reading and a full re-recording. It is the right choice if the owner wants the screenshot itself to see every line.
 
+**The owner's answer, 2026-12-01,** relayed by the coordinator: _"Q1: (a)"_. If the runs disagree with antialiased pixels counted, they stay excluded, and the testing guide says what option (a) says. #409 records the answer at revision 2. Before the answer, step 3 also stopped the unit when the reading didn't agree and Q1 was unanswered, and step 5 stopped it under option (c).
+
 ## Implementation
 
 **Unit 1, on this branch,** by an implementer, after this plan is pushed:
 
 1. **The reading** (RD-89 property 1): the scratch hook and workflow, one push, and the tables generated from the jobs' JSON reports by a committed probe in `.plan/screenshot-aa-1/probes/`. The result goes in `.plan/screenshot-aa-1/checks/aa-reading.md`, in the form of RD-23's reading: the runners, one table per job group, and the reading. For each failing row, the diff images are read, and the record says which part of the image is counted.
 2. **The switch ring** (the second witness of #409): #405's review probe, re-run on `button-switch-variants-chromium-linux.png` at `456dd60a0` with RD-89 property 4's options and with antialiased pixels excluded. Its output is saved in `checks/`.
-3. **Stops.** When property 3 doesn't hold, the unit stops and reports to the architect. When the reading doesn't agree and Q1 is unanswered, it stops and reports to the coordinator.
+3. **Stops.** When property 3 doesn't hold, the unit stops and reports to the architect. A reading that doesn't agree no longer stops the unit, because the owner answered Q1 (above).
 4. **Under property 4:** remove the scratch workflow and hook. Set `includeAA: true` with its comment. Open the pull request with `Refs #409` and `record-baselines`. Each proposed baseline goes to the owner. After the proposal merges into the branch, `verify` passes at the head, and the `chromium` job passes once more on a re-run.
-5. **Under property 5:** remove the scratch workflow and hook, and change only the comment. Under Q1 (a), the inventory of lines and spec rows goes in `.plan/screenshot-aa-1/checks/line-coverage.md`, and each uncovered line is a proposed finding in the closing message. The pull request says `Refs #409`, with no label, because no row draws differently. Under Q1 (c), the unit stops for the architect's new decision.
+5. **Under property 5:** remove the scratch workflow and hook, and change only the comment. As Q1's answer (a) requires, the inventory of lines and spec rows goes in `.plan/screenshot-aa-1/checks/line-coverage.md`, and each uncovered line is a proposed finding in the closing message. The pull request says `Refs #409`, with no label, because no row draws differently.
 6. **RD-89's status sentence** names the pull request in a commit after it opens.
 7. **Review:** a feature proof against RD-89 properties 1 to 5 and #409's witnesses. The owner's review of each re-recorded baseline under `RD-13` is separate.
 
