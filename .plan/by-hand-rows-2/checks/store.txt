@@ -1,0 +1,26 @@
+# store release 2026-11-19_06-20-01, database 41.1.12
+md.comp.outlined-button.outline.width	md.comp.outlined-button	{"length":{"value":1,"unit":"DIPS"}}	{"length":{"value":1,"unit":"DIPS"}}	DEPRECATED: This token is deprecated. Use the corresponding token from either the md.comp.button.outlined or md.comp.button.(size) set instead.
+md.comp.button.xsmall.outlined.outline.width	md.comp.button.xsmall	{"length":{"value":1,"unit":"DIPS"}}	{"length":{"value":1,"unit":"DIPS"}}	current
+md.comp.button.small.outlined.outline.width	md.comp.button.small	{"length":{"value":1,"unit":"DIPS"}}	{"length":{"value":1,"unit":"DIPS"}}	current
+md.comp.button.medium.outlined.outline.width	md.comp.button.medium	{"length":{"value":1,"unit":"DIPS"}}	{"length":{"value":1,"unit":"DIPS"}}	current
+md.comp.button.large.outlined.outline.width	md.comp.button.large	{"length":{"value":2,"unit":"DIPS"}}	{"length":{"value":2,"unit":"DIPS"}}	current
+md.comp.button.xlarge.outlined.outline.width	md.comp.button.xlarge	{"length":{"value":3,"unit":"DIPS"}}	{"length":{"value":3,"unit":"DIPS"}}	current
+md.comp.button.outlined.selected.container.color	md.comp.button.outlined	{"tokenName":"md.sys.color.inverse-surface"}	{"color":{"red":0.19607843,"green":0.18431373,"blue":0.20784314,"alpha":1}}	current
+md.comp.button.text.disabled.container.color	md.comp.button.text	{"tokenName":"md.sys.color.on-surface"}	{"color":{"red":0.11372549,"green":0.105882354,"blue":0.1254902,"alpha":1}}	current
+md.comp.checkbox.icon.size	md.comp.checkbox	{"length":{"value":18,"unit":"DIPS"}}	{"length":{"value":18,"unit":"DIPS"}}	current
+md.comp.filled-select.text-field.container.height	md.comp.filled-select	{"length":{"value":56,"unit":"DIPS"}}	{"length":{"value":56,"unit":"DIPS"}}	DEPRECATED: Removing fixed height token due to conflicts with text fields variants requiring dynamic height (multi-line, text area). Use height of internal elements and paddings to control component height.
+md.comp.outlined-select.text-field.container.height	md.comp.outlined-select	{"length":{"value":56,"unit":"DIPS"}}	{"length":{"value":56,"unit":"DIPS"}}	DEPRECATED: Removing fixed height token due to conflicts with text fields variants requiring dynamic height (multi-line, text area). Use height of internal elements and paddings to control component height.
+md.comp.filled-text-field.container.height	md.comp.filled-text-field	{"length":{"value":56,"unit":"DIPS"}}	{"length":{"value":56,"unit":"DIPS"}}	DEPRECATED: Removing fixed height token due to conflicts with text fields variants requiring dynamic height (multi-line, text area). Use height of internal elements and paddings to control component height.
+md.comp.filled-select.menu.list-item.container.height	md.comp.filled-select	{"length":{"value":48,"unit":"DIPS"}}	{"length":{"value":48,"unit":"DIPS"}}	current
+md.comp.menu.list-item.disabled.label-text.opacity	md.comp.menu	{"opacity":0.38}	{"opacity":0.38}	DEPRECATED: Deprecated to reduce reliance on embedded component tokens. Please use standalone list component tokens instead.
+md.comp.list.list-item.disabled.label-text.opacity	md.comp.list	{"opacity":0.38}	{"opacity":0.38}	current
+md.comp.list.list-item.between-space	md.comp.list	{"tokenName":"md.sys.measurement.space150"}	{"length":{"value":12,"unit":"DIPS"}}	current
+md.comp.list.list-item.leading-space	md.comp.list	{"tokenName":"md.sys.measurement.space200"}	{"length":{"value":16,"unit":"DIPS"}}	current
+md.comp.list.list-item.trailing-space	md.comp.list	{"tokenName":"md.sys.measurement.space200"}	{"length":{"value":16,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.between-space	md.comp.menus	{"tokenName":"md.sys.measurement.space150"}	{"length":{"value":12,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.leading-space	md.comp.menus	{"tokenName":"md.sys.measurement.space200"}	{"length":{"value":16,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.height	md.comp.menus	{"length":{"value":44,"unit":"DIPS"}}	{"length":{"value":44,"unit":"DIPS"}}	current
+md.comp.menus.standard.menu-item.disabled.label-text.opacity	md.comp.menus.standard	{"opacity":0.38}	{"opacity":0.38}	current
+md.comp.list.focus.indicator.outline.offset	md.comp.list	{"tokenName":"md.sys.state.focus-indicator.inner-offset"}	{"length":{"value":-3,"unit":"DIPS"}}	current
+md.comp.button.outlined.container.color	ABSENT
+md.comp.button.text.container.color	ABSENT
