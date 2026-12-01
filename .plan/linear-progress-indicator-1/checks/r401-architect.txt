@@ -1,0 +1,57 @@
+# The architect's #401 probes, 2026-12-01, in slot h. Each probe was copied into
+# packages/material-x/tests/zz-probe/ while it ran, and removed after:
+#   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/zz-probe/<file>
+# Playwright's emulation of prefers-reduced-motion, not the system setting.
+# Names are the new instance's running CSS animations, read from its shadow root.
+
+## probes/r401-variants.browser.test.ts.txt, at 1a4d7c7e1 (no material-x code is used).
+# A custom element per variant, each with its own constructed sheet whose
+# reduced-motion rule sets `.inner { animation: none }`, run through #401's
+# sequence: an instance drawn two frames and removed, the setting changed,
+# a new instance drawn two frames.
+PROBE webkit
+A plain false->true: earlier [a] new [a]
+A plain true->false: earlier [a] new [a]
+B state selector false->true: earlier [a] new [a]
+B state selector true->false: earlier [a] new [a]
+C inline style false->true: earlier [a] new []
+C inline style true->false: earlier [] new [a]
+D svg false->true: earlier [a] new [a]
+D svg true->false: earlier [a] new [a]
+E registered inline false->true: earlier [a] new []
+E registered inline true->false: earlier [] new [a]
+F registered keyframes false->true: earlier [a reg] new [a reg]
+F registered keyframes true->false: earlier [a reg] new [a reg]
+# An earlier version of the same probe, with one element whose sheet has the
+# rule for `:host`, `:host::before` and `.inner`: WebKit keeps the stale result
+# for all three; Chromium and Firefox apply the change to all three.
+
+## probes/r401-modes.browser.test.ts.txt, at a2e3dbfa6 (#410's pushed head).
+# mx-linear-progress-indicator, wavy, determinate (value 0.5) or indeterminate,
+# for the earlier and the new instance, in one page in this order.
+# inline-style-attr: whether the new instance's `.indicator` has a style attribute.
+PROBE webkit
+det->det false->true: earlier [phase] new [] inline-style-attr true
+det->det true->false: earlier [] new [phase] inline-style-attr true
+ind->ind false->true: earlier [head1 head2 phase tail1 tail2] new [head1 head2 phase tail1 tail2] inline-style-attr false
+ind->ind true->false: earlier [head1 head2 phase tail1 tail2] new [head1 head2 phase tail1 tail2] inline-style-attr false
+det->ind false->true: earlier [phase] new [head1 head2 phase tail1 tail2] inline-style-attr false
+det->ind true->false: earlier [] new [head1 head2 phase tail1 tail2] inline-style-attr false
+ind->det false->true: earlier [head1 head2 phase tail1 tail2] new [] inline-style-attr true
+ind->det true->false: earlier [head1 head2 phase tail1 tail2] new [phase] inline-style-attr true
+PROBE chromium
+det->det false->true: earlier [phase] new [] inline-style-attr true
+det->det true->false: earlier [] new [phase] inline-style-attr true
+ind->ind false->true: earlier [head1 head2 phase tail1 tail2] new [head1 head2 tail1 tail2] inline-style-attr false
+ind->ind true->false: earlier [head1 head2 tail1 tail2] new [head1 head2 phase tail1 tail2] inline-style-attr false
+det->ind false->true: earlier [phase] new [head1 head2 tail1 tail2] inline-style-attr false
+det->ind true->false: earlier [] new [head1 head2 phase tail1 tail2] inline-style-attr false
+ind->det false->true: earlier [head1 head2 phase tail1 tail2] new [] inline-style-attr true
+ind->det true->false: earlier [head1 head2 tail1 tail2] new [phase] inline-style-attr true
+
+# Reading: in Playwright's WebKit, a shadow tree in which an element has an
+# inline style takes a change of reduced motion in #401's sequence, and one in
+# which none has keeps the result from before it. The determinate linear
+# indicator sets `--_progress-indicator-progress` on `.indicator`, so it takes
+# the change. The indeterminate one sets nothing, and keeps the wave's `phase`
+# under reduced motion. The cause inside WebKit wasn't read.
