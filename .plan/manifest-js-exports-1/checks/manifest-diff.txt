@@ -1,0 +1,30 @@
+# The kind: "js" exports in packages/material-x/custom-elements.json, as <module> <name> <declaration.module>, built from be3deb14b's src (= origin/main 79d8e5da3) without and with the plugin, 2026-12-01
+## removed by the plugin
+9d8
+< src/card/card.ts CardVariant ./card-like.ts
+12,13d10
+< src/divider/divider.ts DividerInset ./divider-like.ts
+< src/divider/divider.ts DividerOrientation ./divider-like.ts
+15,17d11
+< src/fab/fab.ts FABColor ./fab-like.ts
+< src/fab/fab.ts FABExtended ./fab-like.ts
+< src/fab/fab.ts FABSize ./fab-like.ts
+25d18
+< src/list/sortable-list.ts ReorderEventInit ./reorder-event.ts
+30,32d22
+< src/select/select.ts OptionCSSProperties ./option.ts
+< src/select/select.ts OptionEvents ./option.ts
+< src/select/select.ts OptionProperties ./option.ts
+34d23
+< src/slider/slider.ts SliderSize ./slider-like.ts
+36,38d24
+< src/text-field/multiline-text-field.ts TextFieldProperties ./TextFieldCore.ts
+< src/text-field/multiline-text-field.ts TextFieldEvents ./TextFieldCore.ts
+< src/text-field/multiline-text-field.ts TextFieldCSSProperties ./TextFieldCore.ts
+40,42d25
+< src/text-field/text-field.ts TextFieldProperties ./TextFieldCore.ts
+< src/text-field/text-field.ts TextFieldEvents ./TextFieldCore.ts
+< src/text-field/text-field.ts TextFieldCSSProperties ./TextFieldCore.ts
+## rest of the manifest: jq -S diff without the exports arrays
+identical
+## js exports: 44 without, 27 with
