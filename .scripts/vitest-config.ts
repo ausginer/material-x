@@ -446,7 +446,13 @@ function createVisualTestProjects(
               expect: {
                 toMatchScreenshot: {
                   comparatorName: 'pixelmatch',
-                  comparatorOptions: { threshold: 0.01 },
+                  // Scratch, for `repo:RD-89`'s reading: whether antialiased
+                  // pixels are counted comes from the environment. The unit
+                  // removes this hook before it commits the setting.
+                  comparatorOptions: {
+                    threshold: 0.01,
+                    includeAA: process.env['MX_VISUAL_INCLUDE_AA'] === '1',
+                  },
                 },
               },
             },
