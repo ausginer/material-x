@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { Bool, Num, Str } from '../../src/attribute.ts';
 import { ControlledElement } from '../../src/element.ts';
 import * as attributeTraits from '../../src/traits/attribute-traits.ts';
-import { AnyElement, attributes } from '../../src/traits/attribute-traits.ts';
+import {
+  AnyElement,
+  attribute,
+  converters,
+} from '../../src/traits/attribute-traits.ts';
 import { compose, trait, type Composed } from '../../src/traits/composition.ts';
 import { defineCE, nameCE } from '../browser.ts';
 
@@ -12,21 +16,18 @@ class BaseElement extends ControlledElement {
 }
 
 @trait
-@attributes({ checked: Bool })
 class Checked extends AnyElement {
-  accessor checked!: boolean;
+  @attribute(Bool) accessor checked!: boolean;
 }
 
 @trait
-@attributes({ value: Str })
 class Valued extends AnyElement {
-  accessor value!: string | null;
+  @attribute(Str) accessor value!: string | null;
 }
 
 @trait
-@attributes({ count: Num })
 class Counted extends AnyElement {
-  accessor count!: number | null;
+  @attribute(Num) accessor count!: number | null;
 }
 
 const CheckedBase: Composed<typeof BaseElement, [typeof Checked]> =
@@ -59,12 +60,12 @@ function createElement<T extends CustomElementConstructor>(
   return document.createElement(tag) as InstanceType<T>;
 }
 
-describe('attributes', () => {
-  // Called through the namespace: the build rejects any use of `attributes`
-  // but `@attributes(TABLE)`, and this case calls it unbuilt.
+describe('attribute', () => {
+  // Called through the namespace: the build rejects any use of `attribute`
+  // but `@attribute(Converter)`, and this case calls it unbuilt.
   it('should throw when the decorator is created unbuilt', () => {
-    expect(() => attributeTraits.attributes({ checked: Bool })).toThrow(
-      '@attributes is compiled by @ydinjs/vite-traits-plugin',
+    expect(() => attributeTraits.attribute(Bool)).toThrow(
+      '@attribute is compiled by @ydinjs/vite-traits-plugin',
     );
   });
 
@@ -122,6 +123,44 @@ describe('attributes', () => {
     expect([element instanceof Checked, element instanceof Valued]).toEqual([
       true,
       true,
+    ]);
+  });
+});
+
+describe('converters', () => {
+  // Called through the namespace, which the build leaves as it is.
+  it('should throw when it is called unbuilt', () => {
+    expect(() => attributeTraits.converters(Checked)).toThrow(
+      'converters() is compiled by @ydinjs/vite-traits-plugin',
+    );
+  });
+
+  it("should give a trait's converter of each attribute", () => {
+    expect(converters(Valued)).toEqual({ value: Str });
+  });
+
+  it("should give the converters of several traits' tables spread together, in order", () => {
+    const table = {
+      ...converters(Checked),
+      ...converters(Counted),
+      ...converters(Valued),
+    };
+
+    const expected: Readonly<Record<string, unknown>> = {
+      checked: Bool,
+      count: Num,
+      value: Str,
+    };
+
+    expect(
+      Object.entries(table).map(([key, value]) => [
+        key,
+        value === expected[key],
+      ]),
+    ).toEqual([
+      ['checked', true],
+      ['count', true],
+      ['value', true],
     ]);
   });
 });

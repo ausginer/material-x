@@ -1,27 +1,18 @@
-import { setAttribute, Str, type ConverterOf } from '../attribute.ts';
+import { setAttribute, Str } from '../attribute.ts';
 import { setOwnARIA } from '../controllers/useARIA.ts';
 import { useAttributes } from '../controllers/useAttributes.ts';
 import { useEvents } from '../controllers/useEvents.ts';
 import type { ControlledElement } from '../element.ts';
-import { AnyElement, attributes, type Props } from './attribute-traits.ts';
+import { AnyElement, attribute, type Props } from './attribute-traits.ts';
 import { trait } from './composition.ts';
-
-export const LINKABLE_ATTRS: Readonly<{
-  href: ConverterOf<string>;
-  target: ConverterOf<string>;
-}> = {
-  href: Str,
-  target: Str,
-};
 
 /**
  * Element trait that exposes `href` and `target` navigation fields.
  */
 @trait
-@attributes(LINKABLE_ATTRS)
 export class Linkable extends AnyElement {
-  accessor href!: string | null;
-  accessor target!: string | null;
+  @attribute(Str) accessor href!: string | null;
+  @attribute(Str) accessor target!: string | null;
 }
 
 /**

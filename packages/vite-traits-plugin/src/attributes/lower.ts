@@ -1,67 +1,65 @@
 /**
  * Layer (b), lowered in the trait's own build. In each module-scope class
- * declaration decorated `@trait` and then `@attributes(TABLE)`, with
- * `attributes` imported from core's `traits/attribute-traits` and `trait` from
- * its `traits/composition`:
+ * declaration decorated `@trait` whose accessors are decorated
+ * `@attribute(Converter)`, with `attribute` imported from core's
+ * `traits/attribute-traits` and `trait` from its `traits/composition`:
  *
- * - each `accessor name!: T` line becomes a getter that reads the attribute
- *   through the table's converter, and a setter that writes it through the
- *   converter and core's `setAttribute`;
- * - the `@attributes(TABLE)` decorator is removed, and `@trait` stays for the
- *   trait module's transform;
- * - a static `observedAttributes` lists the table's keys.
+ * - each `@attribute(C) accessor name!: T` becomes a getter that reads the
+ *   attribute through `C`, and a setter that writes it through `C` and core's
+ *   `setAttribute`;
+ * - a static `observedAttributes`, first in the class body, lists the
+ *   accessors' names in source order;
+ * - an exported module constant with a build-only name, after the class, maps
+ *   each name to its converter, in the same order. `converters(Trait)` links
+ *   to it;
+ * - `@trait` stays for the trait module's transform.
  *
- * The result is a plain layer (a) trait. TABLE is an object literal, whose
- * converters are identifiers or member expressions, or a module-scope `const`
- * bound to one, whose entries the accessors read as `TABLE.name`.
+ * The result is a plain layer (a) trait.
  */
 import type {
   AccessorProperty,
-  CallExpression,
   Class,
+  ClassElement,
   Decorator,
-  Expression,
-  ObjectExpression,
   Program,
 } from '@oxc-project/types';
 import { RolldownMagicString } from 'rolldown';
-import { traitLocalsOf } from '../composition/trait-module.ts';
+import {
+  attributeTraitsLocals,
+  converterTableName,
+  isAttributeTraitsModule,
+  traitLocalsOf,
+} from '../composition/trait-module.ts';
 import { CODE, fail } from '../diagnostics.ts';
 import {
   collectImports,
-  collectTopBindings,
   collectTopClasses,
   forEachValueReference,
-  importedLocals,
   addImportRemovals,
   removeImports,
   type ImportRemovals,
-  staticKeyName,
   unwrapTS,
   walk,
 } from '../syntax.ts';
-
-/** The specifier of core's layer (b), `traits/attribute-traits`. */
-const ATTRIBUTE_TRAITS_MODULE = /(?:^|\/)attribute-traits(?:\.[cm]?[jt]sx?)?$/u;
 
 /** The local name the lowered module binds core's `setAttribute` to. */
 const SET_ATTRIBUTE_LOCAL = '__mxflat_setAttribute';
 
 /**
  * The specifier of core's `attribute` module, beside the module that
- * `attributes` is imported from: `…/traits/attribute-traits.js` gives
+ * `attribute` is imported from: `…/traits/attribute-traits.js` gives
  * `…/attribute.js`, and core's own `./attribute-traits.ts` gives
  * `../attribute.ts`.
  */
-export function attributeModuleSpecifier(attributesSpecifier: string): string {
+export function attributeModuleSpecifier(attributeSpecifier: string): string {
   const inPackage = /^(.*)traits\/attribute-traits(\.[cm]?[jt]sx?)?$/u.exec(
-    attributesSpecifier,
+    attributeSpecifier,
   );
   if (inPackage) {
     return `${inPackage[1]}attribute${inPackage[2] ?? ''}`;
   }
   const sibling = /^\.\/attribute-traits(\.[cm]?[jt]sx?)?$/u.exec(
-    attributesSpecifier,
+    attributeSpecifier,
   );
 
   return sibling
@@ -69,19 +67,25 @@ export function attributeModuleSpecifier(attributesSpecifier: string): string {
     : '@ydinjs/core/attribute.js';
 }
 
-/** Whether a module imports `attributes` from core's layer (b). */
-export function importsAttributes(program: Program): boolean {
-  return (
-    importedLocals(
-      collectImports(program),
-      'attributes',
-      ATTRIBUTE_TRAITS_MODULE,
-    ).size > 0
-  );
+/** Whether a module imports `attribute` from core's layer (b). */
+export function importsAttribute(program: Program): boolean {
+  return attributeTraitsLocals(collectImports(program), 'attribute').size > 0;
 }
 
-/** A class's `@attributes(TABLE)` decorator and its table. */
-type TableDecorator = Readonly<{ decorator: Decorator; table: Expression }>;
+/** One `@attribute(C) accessor name!: T` line. */
+type AttributeAccessor = Readonly<{
+  element: AccessorProperty;
+  name: string;
+  /** The converter's source, without a type assertion. */
+  converter: string;
+}>;
+
+/** Where a decorator stands: on a class, or on one of its elements. */
+type DecoratorSite = Readonly<{
+  decorator: Decorator;
+  node: Class;
+  element: ClassElement | null;
+}>;
 
 /** Whether `decorator` is `@trait`, bare. */
 function isTraitDecorator(
@@ -94,174 +98,48 @@ function isTraitDecorator(
   );
 }
 
-/**
- * Checks that the module uses `attributes` only as `@attributes(TABLE)`, the
- * second decorator of a module-scope class declaration whose first is
- * `@trait`, and fails with `attributes-decorator` otherwise. Returns each
- * such class's decorator and table. A decorator after the two is left to the
- * trait module's transform, which refuses it.
- */
-function tableDecorators(
-  program: Program,
-  locals: ReadonlySet<string>,
-  traitLocals: ReadonlySet<string>,
-): Map<Class, TableDecorator> {
-  const moduleScope = new Map<Decorator, Class>();
-  for (const { node } of collectTopClasses(program).values()) {
-    if (node.type === 'ClassDeclaration') {
-      for (const decorator of node.decorators) {
-        moduleScope.set(decorator, node);
-      }
-    }
-  }
-  // The decorator each identifier is the expression or the callee of.
-  const decorated = new Map<
-    object,
-    Readonly<{ decorator: Decorator; call: CallExpression | null }>
-  >();
-  walk(program, (node) => {
-    if (node.type !== 'Decorator') {
-      return;
-    }
-    const { expression } = node;
+/** The site of each decorator's identifier or callee. */
+function decoratorSites(program: Program): Map<object, DecoratorSite> {
+  const sites = new Map<object, DecoratorSite>();
+  const add = (
+    decorator: Decorator,
+    node: Class,
+    element: ClassElement | null,
+  ): void => {
+    const { expression } = decorator;
     if (expression.type === 'Identifier') {
-      decorated.set(expression, { decorator: node, call: null });
+      sites.set(expression, { decorator, node, element });
     } else if (
       expression.type === 'CallExpression' &&
       expression.callee.type === 'Identifier'
     ) {
-      decorated.set(expression.callee, { decorator: node, call: expression });
+      sites.set(expression.callee, { decorator, node, element });
     }
-  });
-
-  const tables = new Map<Class, TableDecorator>();
-  forEachValueReference(program, (reference) => {
-    const { name } = reference;
-    if (!locals.has(name)) {
+  };
+  walk(program, (node) => {
+    if (node.type !== 'ClassDeclaration' && node.type !== 'ClassExpression') {
       return;
     }
-    const use = decorated.get(reference);
-    if (!use) {
-      fail(
-        CODE.ATTRIBUTES_DECORATOR,
-        `${name} is used only as @${name}(TABLE) above a class`,
-        reference.start,
-      );
+    for (const decorator of node.decorators) {
+      add(decorator, node, null);
     }
-    const { decorator, call } = use;
-    const [table, ...rest] = call?.arguments ?? [];
-    if (!table || table.type === 'SpreadElement' || rest.length > 0) {
-      fail(
-        CODE.ATTRIBUTES_DECORATOR,
-        `the decorator takes one table: @${name}(TABLE)`,
-        decorator.start,
-      );
+    for (const element of node.body.body) {
+      if ('decorators' in element) {
+        for (const decorator of element.decorators) {
+          add(decorator, node, element);
+        }
+      }
     }
-    const node = moduleScope.get(decorator);
-    if (!node) {
-      fail(
-        CODE.ATTRIBUTES_DECORATOR,
-        `@${name} decorates a module-scope class declaration`,
-        decorator.start,
-      );
-    }
-    const [first, second] = node.decorators;
-    if (
-      !node.decorators.some((other) => isTraitDecorator(other, traitLocals))
-    ) {
-      fail(
-        CODE.ATTRIBUTES_DECORATOR,
-        `@${name} decorates a @trait class`,
-        decorator.start,
-      );
-    }
-    if (!isTraitDecorator(first, traitLocals) || second !== decorator) {
-      fail(
-        CODE.ATTRIBUTES_DECORATOR,
-        `@trait comes first, then one @${name}(TABLE)`,
-        decorator.start,
-      );
-    }
-    tables.set(node, { decorator, table });
   });
 
-  return tables;
-}
-
-/** Each table key's converter expression, in table order. */
-function readTable(
-  code: string,
-  program: Program,
-  table: Expression,
-): Map<string, string> {
-  const node = unwrapTS(table);
-  let object: ObjectExpression;
-  let prefix: string | null = null;
-  if (node.type === 'ObjectExpression') {
-    object = node;
-  } else if (node.type === 'Identifier') {
-    const init = collectTopBindings(program).get(node.name)?.declarator.init;
-    const literal = init ? unwrapTS(init) : null;
-    if (literal?.type !== 'ObjectExpression') {
-      return fail(
-        CODE.ATTRIBUTE_TABLE,
-        `${node.name} isn't a module-scope const bound to an object literal`,
-        table.start,
-      );
-    }
-    object = literal;
-    prefix = node.name;
-  } else {
-    return fail(
-      CODE.ATTRIBUTE_TABLE,
-      'the table is an object literal or a module-scope const bound to one',
-      table.start,
-    );
-  }
-
-  const converters = new Map<string, string>();
-  for (const property of object.properties) {
-    const key =
-      property.type === 'Property' && !property.computed
-        ? staticKeyName(property.key, false)
-        : undefined;
-    if (property.type !== 'Property' || key === undefined) {
-      return fail(
-        CODE.ATTRIBUTE_TABLE,
-        'a table key is static',
-        property.start,
-      );
-    }
-    if (prefix !== null) {
-      converters.set(
-        key,
-        /^[A-Za-z_$][\w$]*$/u.test(key)
-          ? `${prefix}.${key}`
-          : `${prefix}[${JSON.stringify(key)}]`,
-      );
-      continue;
-    }
-    const value = unwrapTS(property.value);
-    if (value.type !== 'Identifier' && value.type !== 'MemberExpression') {
-      return fail(
-        CODE.ATTRIBUTE_TABLE,
-        `the converter of ${key} is an identifier or a member expression`,
-        property.value.start,
-      );
-    }
-    converters.set(key, code.slice(value.start, value.end));
-  }
-
-  return converters;
+  return sites;
 }
 
 /** An `accessor name!: T` line's name. */
 function accessorName(element: AccessorProperty): string {
-  const name = element.computed ? undefined : staticKeyName(element.key, false);
   if (
-    name === undefined ||
+    element.computed ||
     element.key.type !== 'Identifier' ||
-    element.static ||
     element.value !== null ||
     !element.definite
   ) {
@@ -272,12 +150,128 @@ function accessorName(element: AccessorProperty): string {
     );
   }
 
-  return name;
+  return element.key.name;
+}
+
+/**
+ * Checks that the module uses `attribute` only as `@attribute(C)`, the only
+ * decorator of an instance `accessor` in a module-scope class declaration
+ * whose only decorator is `@trait`, and fails with `attribute-decorator`
+ * otherwise. Returns each such class's attribute accessors, in source order,
+ * and fails with `attribute-accessor` for an accessor of the class without
+ * one.
+ */
+function attributeAccessors(
+  code: string,
+  program: Program,
+  locals: ReadonlySet<string>,
+  traitLocals: ReadonlySet<string>,
+): Map<Class, AttributeAccessor[]> {
+  const moduleScope = new Set<Class>();
+  for (const { node } of collectTopClasses(program).values()) {
+    if (node.type === 'ClassDeclaration') {
+      moduleScope.add(node);
+    }
+  }
+  const sites = decoratorSites(program);
+
+  const found = new Map<AccessorProperty, AttributeAccessor>();
+  const classes = new Set<Class>();
+  forEachValueReference(program, (reference) => {
+    const { name } = reference;
+    if (!locals.has(name)) {
+      return;
+    }
+    const site = sites.get(reference);
+    if (!site) {
+      fail(
+        CODE.ATTRIBUTE_DECORATOR,
+        `${name} is used only as @${name}(Converter) on an accessor`,
+        reference.start,
+      );
+    }
+    const { decorator, node, element } = site;
+    const { expression } = decorator;
+    const [converter, ...rest] =
+      expression.type === 'CallExpression' ? expression.arguments : [];
+    if (!converter || converter.type === 'SpreadElement' || rest.length > 0) {
+      fail(
+        CODE.ATTRIBUTE_DECORATOR,
+        `the decorator takes one converter: @${name}(Converter)`,
+        decorator.start,
+      );
+    }
+    if (
+      element?.type !== 'AccessorProperty' ||
+      element.static ||
+      element.key.type === 'PrivateIdentifier'
+    ) {
+      fail(
+        CODE.ATTRIBUTE_DECORATOR,
+        `@${name} decorates an instance accessor`,
+        decorator.start,
+      );
+    }
+    if (
+      !moduleScope.has(node) ||
+      node.decorators.length !== 1 ||
+      !isTraitDecorator(node.decorators[0], traitLocals)
+    ) {
+      fail(
+        CODE.ATTRIBUTE_DECORATOR,
+        `@${name} decorates an accessor of a module-scope class declaration whose only decorator is @trait`,
+        decorator.start,
+      );
+    }
+    if (element.decorators.length !== 1) {
+      fail(
+        CODE.ATTRIBUTE_DECORATOR,
+        `@${name}(Converter) is the accessor's only decorator`,
+        decorator.start,
+      );
+    }
+    const value = unwrapTS(converter);
+    if (value.type !== 'Identifier' && value.type !== 'MemberExpression') {
+      fail(
+        CODE.ATTRIBUTE_DECORATOR,
+        'the converter is an identifier or a member expression',
+        converter.start,
+      );
+    }
+    found.set(element, {
+      element,
+      name: accessorName(element),
+      converter: code.slice(value.start, value.end),
+    });
+    classes.add(node);
+  });
+
+  const accessors = new Map<Class, AttributeAccessor[]>();
+  for (const node of classes) {
+    const list: AttributeAccessor[] = [];
+    for (const element of node.body.body) {
+      if (element.type !== 'AccessorProperty') {
+        continue;
+      }
+      const accessor = found.get(element);
+      if (!accessor) {
+        fail(
+          CODE.ATTRIBUTE_ACCESSOR,
+          'an accessor of an attribute trait is declared @attribute(Converter) accessor name!: T',
+          element.start,
+        );
+      }
+      list.push(accessor);
+    }
+    accessors.set(node, list);
+  }
+
+  return accessors;
 }
 
 /**
  * Lowers each attribute trait of a module. Returns `null` when the module
- * doesn't import `attributes` or decorates no class with it.
+ * doesn't import `attribute` or decorates no accessor with it.
  *
  * @param createMagic - Gives the magic string of `code` that the edits go to.
  */
@@ -287,34 +281,29 @@ export function lowerAttributes(
   createMagic: () => RolldownMagicString = () => new RolldownMagicString(code),
 ): RolldownMagicString | null {
   const imports = collectImports(program);
-  const locals = importedLocals(imports, 'attributes', ATTRIBUTE_TRAITS_MODULE);
+  const locals = attributeTraitsLocals(imports, 'attribute');
   if (locals.size === 0) {
     return null;
   }
-  const tables = tableDecorators(program, locals, traitLocalsOf(program));
-  if (tables.size === 0) {
+  const traits = attributeAccessors(
+    code,
+    program,
+    locals,
+    traitLocalsOf(program),
+  );
+  if (traits.size === 0) {
     return null;
   }
   const magic = createMagic();
+  const statements = new Map(
+    [...collectTopClasses(program).values()].map(({ node, statement }) => [
+      node,
+      statement,
+    ]),
+  );
 
-  for (const [node, { decorator, table }] of tables) {
-    const converters = readTable(code, program, table);
-    const accessors = node.body.body.filter(
-      (element): element is AccessorProperty =>
-        element.type === 'AccessorProperty',
-    );
-    const names = new Set<string>();
-    for (const element of accessors) {
-      const name = accessorName(element);
-      const converter = converters.get(name);
-      if (converter === undefined) {
-        fail(
-          CODE.ATTRIBUTE_TABLE,
-          `the table has no entry for accessor ${name}`,
-          element.start,
-        );
-      }
-      names.add(name);
+  for (const [node, accessors] of traits) {
+    for (const { element, name, converter } of accessors) {
       const attribute = JSON.stringify(name);
       magic.overwrite(
         element.start,
@@ -322,24 +311,21 @@ export function lowerAttributes(
         `get ${name}() { return ${converter}.from(this.getAttribute(${attribute})); }\n  set ${name}(value) { ${SET_ATTRIBUTE_LOCAL}(this, ${attribute}, ${converter}.to(value)); }`,
       );
     }
-    for (const key of converters.keys()) {
-      if (!names.has(key)) {
-        fail(
-          CODE.ATTRIBUTE_TABLE,
-          `the table's ${key} has no accessor`,
-          table.start,
-        );
-      }
-    }
-    const [space] = /^\s*/u.exec(code.slice(decorator.end))!;
-    magic.remove(decorator.start, decorator.end + space.length);
     magic.appendRight(
       node.body.start + 1,
-      `\n  static observedAttributes = ${JSON.stringify([...converters.keys()])};`,
+      `\n  static observedAttributes = ${JSON.stringify(accessors.map(({ name }) => name))};`,
+    );
+    // After the class, so that the class's JSDoc stays in front of it.
+    const entries = accessors
+      .map(({ name, converter }) => `${name}: ${converter}`)
+      .join(', ');
+    magic.appendLeft(
+      statements.get(node)!.end,
+      `\nexport const ${converterTableName(node.id!.name)} = { ${entries} };`,
     );
   }
 
-  // Every other use of `attributes` is an error, so the lowered module has
+  // Every other use of `attribute` is an error, so the lowered module has
   // none left.
   const removals: ImportRemovals = new Map();
   for (const node of program.body) {
@@ -350,7 +336,7 @@ export function lowerAttributes(
   removeImports(magic, code, removals);
   const { specifier } = [...imports.values()].find(
     ({ imported, specifier: from }) =>
-      imported === 'attributes' && ATTRIBUTE_TRAITS_MODULE.test(from),
+      imported === 'attribute' && isAttributeTraitsModule(from),
   )!;
   magic.prepend(
     `import { setAttribute as ${SET_ATTRIBUTE_LOCAL} } from ${JSON.stringify(attributeModuleSpecifier(specifier))};\n`,

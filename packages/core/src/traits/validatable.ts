@@ -1,17 +1,9 @@
-import { Bool, type ConverterOf } from '../attribute.ts';
+import { Bool } from '../attribute.ts';
 import { setOwnARIA } from '../controllers/useARIA.ts';
 import { useAttributes } from '../controllers/useAttributes.ts';
 import { internals, type ControlledElement } from '../element.ts';
-import { attributes, Controlled, type Props } from './attribute-traits.ts';
+import { attribute, Controlled, type Props } from './attribute-traits.ts';
 import { trait } from './composition.ts';
-
-export const VALIDATABLE_ATTRS: Readonly<{
-  error: ConverterOf<boolean>;
-  required: ConverterOf<boolean>;
-}> = {
-  error: Bool,
-  required: Bool,
-};
 
 const anchors = new WeakMap<HTMLElement, HTMLElement>();
 
@@ -35,20 +27,19 @@ const anchors = new WeakMap<HTMLElement, HTMLElement>();
  * `aria-required` on the host: the element's control carries those states.
  */
 @trait
-@attributes(VALIDATABLE_ATTRS)
 export class Validatable extends Controlled {
   /**
    * Whether the element shows its error display. Its accessible control is
    * announced as invalid while it is set.
    */
-  accessor error!: boolean;
+  @attribute(Bool) accessor error!: boolean;
   /**
    * Whether the element's accessible control is announced as required. It
    * doesn't change validity, doesn't block submission and doesn't make
    * `:required` match: select `[required]` in styles, and validate in the
    * consumer's code.
    */
-  accessor required!: boolean;
+  @attribute(Bool) accessor required!: boolean;
 
   /** The element's validity state, as a native control's `validity`. */
   get validity(): ValidityState {
