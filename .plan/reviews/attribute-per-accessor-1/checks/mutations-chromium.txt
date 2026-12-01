@@ -1,0 +1,60 @@
+# probes/mutate.py M1-M4 at f6e440c80 with MX_TEST_ENGINES=chromium, from the repository root of slot d.
+== M1-button-core: packages/material-x/src/button/ButtonCore.ts: '{ ...converters(ButtonLike), ...converters(Disableable) }' -> '{ ...converters(ButtonLike) }'; ['Test Files  4 failed | 4 passed (8)', 'Tests  25 failed | 148 passed (173)']
+   failed: mx-button in a button group > should derive disabled state from the group context
+   failed: mx-button-group context forwarding > should forward disabled to the native child buttons
+   failed: mx-button-group defined after its buttons > should apply its disabled state and size to buttons that upgraded first
+   failed: mx-connected-button-group defined after its buttons > should apply its disabled state and size to buttons that upgraded first
+   failed: mx-split-button disabled > as a property > should disable both native buttons
+   failed: mx-split-button disabled > as a property > should draw the leading button as disabled
+   failed: mx-split-button disabled > as a property > should draw the trailing button as disabled
+   failed: mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+   failed: mx-split-button disabled > as a property > should fire no event for a key on the leading button
+   failed: mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+   failed: mx-split-button disabled > as a property > should leave no tab stop
+   failed: mx-split-button disabled > as an attribute set later > should disable both native buttons
+   failed: mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+   failed: mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+   failed: mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+   failed: mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+   failed: mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+   failed: mx-split-button disabled > as an attribute set later > should leave no tab stop
+   failed: mx-split-button disabled > as an initial attribute > should disable both native buttons
+   failed: mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+   failed: mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+   failed: mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+   failed: mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+   failed: mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+   failed: mx-split-button disabled > as an initial attribute > should leave no tab stop
+== M2-group-names: packages/material-x/src/button-group/ButtonGroupCore.ts: '...converters(Valuable),' -> ''; ['Test Files  2 failed | 6 passed (8)', 'Tests  4 failed | 169 passed (173)']
+   failed: mx-connected-button-group selection > should check the child whose value matches the group value
+   failed: mx-switch-button in a connected button group > should check the switch whose value matches the group value
+   failed: mx-switch-button in a connected button group > should uncheck only the selected switch when the group value is removed
+   failed: mx-switch-button in a connected button group > should uncheck the previous switch when the group value changes
+== M3-split-names: packages/material-x/src/button/split-button.ts: '...converters(Disableable),' -> ''; ['Test Files  1 failed | 7 passed (8)', 'Tests  21 failed | 152 passed (173)']
+   failed: mx-split-button disabled > as a property > should disable both native buttons
+   failed: mx-split-button disabled > as a property > should draw the leading button as disabled
+   failed: mx-split-button disabled > as a property > should draw the trailing button as disabled
+   failed: mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+   failed: mx-split-button disabled > as a property > should fire no event for a key on the leading button
+   failed: mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+   failed: mx-split-button disabled > as a property > should leave no tab stop
+   failed: mx-split-button disabled > as an attribute set later > should disable both native buttons
+   failed: mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+   failed: mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+   failed: mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+   failed: mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+   failed: mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+   failed: mx-split-button disabled > as an attribute set later > should leave no tab stop
+   failed: mx-split-button disabled > as an initial attribute > should disable both native buttons
+   failed: mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+   failed: mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+   failed: mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+   failed: mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+   failed: mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+   failed: mx-split-button disabled > as an initial attribute > should leave no tab stop
+== M4-switch-core: packages/material-x/src/button/SwitchCore.ts: 'converters(Valuable),' -> '{},'; ['Test Files  3 failed | 5 passed (8)', 'Tests  5 failed | 168 passed (173)']
+   failed: mx-connected-button-group defined after its switches > should select the switch whose value equals the group value
+   failed: mx-connected-button-group selection > should check the child whose value matches the group value
+   failed: mx-switch-button in a connected button group > should check only the matching switch when a checked switch joins a group with a value
+   failed: mx-switch-button in a connected button group > should check the switch whose value matches the group value
+   failed: mx-switch-button in a connected button group > should uncheck the previous switch when the group value changes

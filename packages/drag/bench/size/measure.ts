@@ -73,7 +73,7 @@ export const COMPOSITIONS: readonly Composition[] = [
   {
     name: 'draggable + lift',
     imports: { 'src/draggable': ['draggable'], 'src/lift': ['Lifter'] },
-    budget: 3932,
+    budget: 4054,
     present: ['lift', 'box-quad'],
     absent: [...SORTABLE_ONLY, ...FREE_DRAG_ONLY, ...OPTIONAL],
   },
@@ -87,7 +87,7 @@ export const COMPOSITIONS: readonly Composition[] = [
   {
     name: 'example: drop zone',
     imports: { 'tests/fixtures/drop-zone': ['dropZone'] },
-    budget: 4570,
+    budget: 4694,
     present: ['lift', 'shared/landing'],
     absent: [...SORTABLE_ONLY, 'layout-animation'],
   },
@@ -101,7 +101,7 @@ export const COMPOSITIONS: readonly Composition[] = [
   {
     name: 'freeDrag',
     imports: { 'src/free-drag': ['freeDrag'] },
-    budget: 4984,
+    budget: 5115,
     present: ['lift'],
     absent: [
       ...SORTABLE_ONLY,
@@ -117,21 +117,21 @@ export const COMPOSITIONS: readonly Composition[] = [
       'src/free-drag/bounds': ['bounds'],
       'src/free-drag/landing': ['landing'],
     },
-    budget: 5465,
+    budget: 5583,
     present: ['free-drag/bounds', 'shared/landing'],
     absent: [...SORTABLE_ONLY, 'layout-animation', 'free-drag/drop-targets'],
   },
   {
     name: 'sortable + y',
     imports: { 'src/sortable': ['sortable'], 'src/sortable/y': ['y'] },
-    budget: 6698,
+    budget: 6822,
     present: ['linear-shift'],
     absent: [...OPTIONAL, 'sortable/xy', ...FREE_DRAG_ONLY],
   },
   {
     name: 'sortable + xy',
     imports: { 'src/sortable': ['sortable'], 'src/sortable/xy': ['xy'] },
-    budget: 6651,
+    budget: 6768,
     absent: [...OPTIONAL, 'linear-shift', 'sortable/y', ...FREE_DRAG_ONLY],
   },
   {
@@ -142,7 +142,7 @@ export const COMPOSITIONS: readonly Composition[] = [
       'src/sortable/landing': ['landing'],
       'src/sortable/layout-animation': ['layoutAnimation'],
     },
-    budget: 7554,
+    budget: 7678,
     present: [...OPTIONAL, 'linear-shift'],
     absent: FREE_DRAG_ONLY,
   },

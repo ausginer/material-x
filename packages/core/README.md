@@ -69,10 +69,7 @@ A trait is a plain class. It adds attribute-backed properties, or methods and ac
 ```ts
 import { Bool, Str } from '@ydinjs/core/attribute.js';
 import { ControlledElement } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-} from '@ydinjs/core/traits/attribute-traits.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
 import {
   compose,
   trait,
@@ -80,10 +77,9 @@ import {
 } from '@ydinjs/core/traits/composition.js';
 
 @trait
-@attributes({ disabled: Bool, label: Str })
 export class Labelled extends AnyElement {
-  accessor disabled!: boolean;
-  accessor label!: string | null;
+  @attribute(Bool) accessor disabled!: boolean;
+  @attribute(Str) accessor label!: string | null;
 }
 
 const MyCore: Composed<typeof ControlledElement, [typeof Labelled]> =
@@ -98,7 +94,7 @@ class MyElement extends MyCore {
 }
 ```
 
-`@ydinjs/vite-traits-plugin` is a required build step. In a trait's own build it compiles `@trait`, and turns each `accessor` line that `@attributes(TABLE)` declares into a getter and a setter that read and write the attribute through the table's converter. In a component's build it copies each trait's members into the class, in list order, merges `observedAttributes` with the base's, and brands the class, so `element instanceof Labelled` is `true`. Without the plugin, a trait's or a component's module fails when it is evaluated: `@trait`, `@attributes()` and `compose()` throw.
+`@ydinjs/vite-traits-plugin` is a required build step. In a trait's own build it compiles `@trait`, and turns each `@attribute(Converter) accessor` line into a getter and a setter that read and write the attribute through the converter. In a component's build it copies each trait's members into the class, in list order, merges `observedAttributes` with the base's, and brands the class, so `element instanceof Labelled` is `true`. A module that needs a trait's converters, such as one forwarding its attributes, reads them as `converters(Labelled)`, which the plugin compiles into the trait's generated table. Without the plugin, a trait's or a component's module fails when it is evaluated: `@trait`, `@attribute()`, `converters()` and `compose()` throw.
 
 Pre-built traits:
 
@@ -148,10 +144,7 @@ toggleState(internals, 'checked', true); // add/remove a custom state from Eleme
 
 ```ts
 import { ControlledElement } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-} from '@ydinjs/core/traits/attribute-traits.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
 import {
   compose,
   trait,
@@ -166,9 +159,8 @@ import {
 import { Str } from '@ydinjs/core/attribute.js';
 
 @trait
-@attributes({ color: Str })
 class Colored extends AnyElement {
-  accessor color!: string | null;
+  @attribute(Str) accessor color!: string | null;
 }
 
 const MyButtonCore: Composed<

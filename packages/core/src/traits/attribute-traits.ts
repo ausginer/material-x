@@ -36,63 +36,76 @@ export type ConverterFor<M> = ConverterOf<
   readonly from: (value: string | null) => M;
 };
 
+declare const converterDoesNotFit: unique symbol;
+
 /**
- * A trait's attribute table: one optional converter per attribute member,
- * checked against the member's type. A class with no attribute member accepts
- * no entry.
+ * The target type that a converter that doesn't read its accessor's type
+ * gives.
+ */
+type ConverterDoesNotFit<C, M> = {
+  readonly [converterDoesNotFit]: readonly [converter: C, member: M];
+};
+
+/**
+ * The accessor decorator that `attribute(C)` returns. It accepts an instance
+ * accessor of a type `M` only when `C` is a {@link ConverterFor} `M`: `M` is
+ * read from the accessor, never from the converter.
  *
- * @typeParam T - The trait's instance type.
+ * @typeParam C - The converter's type.
  */
-export type AttributeTable<T> = [AttributeKeys<T>] extends [never]
-  ? Readonly<Record<string, never>>
-  : { readonly [K in AttributeKeys<T>]?: ConverterFor<T[K]> };
-
-/**
- * Whether `Table` fits instances `I`: every key names an attribute member, and
- * every converter reads exactly that member's type.
- */
-type Fits<Table, I> = [Exclude<keyof Table, AttributeKeys<I>>] extends [never]
-  ? [Table] extends [AttributeTable<I>]
-    ? true
-    : false
-  : false;
-
-declare const tableDoesNotFit: unique symbol;
-
-/** The parameter type that a table that doesn't fit the class gives. */
-type TableDoesNotFit<Table> = { readonly [tableDoesNotFit]: Table };
-
-/**
- * The class decorator that `attributes(TABLE)` returns. It accepts the class
- * only when the table fits the class's instances.
- *
- * @typeParam Table - The attribute table.
- */
-export type AttributesDecorator<Table> = <
-  C extends AbstractConstructor<object>,
->(
-  value: Fits<Table, InstanceType<C>> extends true ? C : TableDoesNotFit<Table>,
-  context: ClassDecoratorContext<C>,
+type AttributeDecorator<C> = <This extends HTMLElement, M>(
+  target: [C] extends [ConverterFor<M>]
+    ? ClassAccessorDecoratorTarget<This, M>
+    : ConverterDoesNotFit<C, M>,
+  context: ClassAccessorDecoratorContext<This, M> & {
+    readonly static: false;
+    readonly private: false;
+  },
 ) => void;
 
 /**
- * Declares a trait's attributes, written `@attributes(TABLE)` below `@trait`:
- * `@trait @attributes({ disabled: Bool }) class Disableable`, with each
- * attribute declared as `accessor disabled!: boolean`. The trait's build
- * turns each `accessor` line into a getter and a setter that read and write
- * the attribute through the table's converter, and adds the table's keys to a
- * static `observedAttributes`. The table is an object literal, or a module
- * `const` bound to one, and every converter reads exactly its member's type.
+ * Declares one attribute of a trait, written on the trait's accessor:
+ * `@attribute(Bool) accessor disabled!: boolean`, in a class whose only
+ * decorator is `@trait`. The trait's build turns the accessor into a getter
+ * and a setter that read and write the attribute through the converter, and
+ * lists the trait's accessors in a static `observedAttributes`, in source
+ * order. The converter reads exactly the accessor's type, and is an
+ * identifier or a member expression, under a type assertion or not.
  *
- * @param _table - The converter of each attribute member.
+ * @param _converter - The attribute's converter.
  * @throws {Error} Always: a trait module runs only once the build has
  *   replaced the decorator.
  */
-export function attributes<const Table extends object>(
-  _table: Table,
-): AttributesDecorator<Table> {
+export function attribute<C>(_converter: C): AttributeDecorator<C> {
   throw new Error(
-    '@attributes is compiled by @ydinjs/vite-traits-plugin; build the trait module',
+    '@attribute is compiled by @ydinjs/vite-traits-plugin; build the trait module',
+  );
+}
+
+/**
+ * A trait's converter table: the converter of each attribute member.
+ *
+ * @typeParam I - The trait's instance type.
+ */
+type Converters<I> = {
+  readonly [K in AttributeKeys<I>]: ConverterFor<I[K]>;
+};
+
+/**
+ * Reads a trait's converter table, which maps each `@attribute` accessor's
+ * name to its converter, in source order. Spread the tables of several traits
+ * to read them together. `Trait` is declared in the module, or imported from
+ * the module that declares it.
+ *
+ * @param _trait - A trait class whose accessors are declared `@attribute`.
+ * @throws {Error} Always: a module runs only once the build has replaced the
+ *   call with the table.
+ */
+export function converters<T extends AbstractConstructor<object>>(
+  _trait: T,
+): Converters<InstanceType<T>> {
+  throw new Error(
+    'converters() is compiled by @ydinjs/vite-traits-plugin; build the module',
   );
 }
 

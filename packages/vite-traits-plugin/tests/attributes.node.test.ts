@@ -3,27 +3,28 @@ import {
   attributeModuleSpecifier,
   lowerAttributes,
 } from '../src/attributes/lower.ts';
-import { staticValueName } from '../src/composition/trait-module.ts';
+import {
+  converterTableName,
+  staticValueName,
+} from '../src/composition/trait-module.ts';
 import { parseModule } from '../src/syntax.ts';
 import { transformTrait } from './helpers.ts';
 
-const SOURCE = `import { Bool, Str } from '@ydinjs/core/attribute.js';
-import { AnyElement, attributes } from '@ydinjs/core/traits/attribute-traits.js';
+const SOURCE = `import { Bool, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
+import * as converters from './converters.ts';
 
-const TABLE = { open: Bool, 'label': Str };
+type Size = 'small' | 'large';
 
 @trait
-@attributes(TABLE)
 export class Opened extends AnyElement {
-  accessor open!: boolean;
+  @attribute(Bool) accessor open!: boolean;
+  /** The label. */
+  @attribute(Str)
   accessor label!: string | null;
-}
-
-@trait
-@attributes({ checked: Bool })
-export class Inline extends AnyElement {
-  accessor checked!: boolean;
+  @attribute(Str as ConverterOf<Size>) accessor size!: Size | null;
+  @attribute(converters.Num) accessor count!: number | null;
 }
 `;
 
@@ -34,24 +35,47 @@ function lower(code: string): string {
 }
 
 describe('lowerAttributes', () => {
-  it('should turn an accessor line into a getter and a setter through the converter', () => {
+  it('should turn an accessor line into a getter and a setter through its converter', () => {
     expect(lower(SOURCE)).toContain(
-      'get open() { return TABLE.open.from(this.getAttribute("open")); }\n  set open(value) { __mxflat_setAttribute(this, "open", TABLE.open.to(value)); }',
+      'get open() { return Bool.from(this.getAttribute("open")); }\n  set open(value) { __mxflat_setAttribute(this, "open", Bool.to(value)); }',
     );
   });
 
-  it("should read an inline table's converter as it is written", () => {
-    expect(lower(SOURCE)).toContain('Bool.from(this.getAttribute("checked"))');
-  });
-
-  it("should list the table's keys in a static observedAttributes", () => {
+  it('should read a converter under a type assertion without the assertion', () => {
     expect(lower(SOURCE)).toContain(
-      'static observedAttributes = ["open","label"];',
+      'get size() { return Str.from(this.getAttribute("size")); }',
     );
   });
 
-  it('should remove the @attributes decorator', () => {
-    expect(lower(SOURCE)).not.toContain('@attributes');
+  it('should read a member expression converter as it is written', () => {
+    expect(lower(SOURCE)).toContain(
+      'converters.Num.from(this.getAttribute("count"))',
+    );
+  });
+
+  it("should keep an accessor's JSDoc in front of its getter", () => {
+    expect(lower(SOURCE)).toContain(
+      '/** The label. */\n  get label() { return Str.from(',
+    );
+  });
+
+  it("should list the accessors' names in source order in a static observedAttributes", () => {
+    expect(lower(SOURCE)).toContain(
+      'export class Opened extends AnyElement {\n  static observedAttributes = ["open","label","size","count"];',
+    );
+  });
+
+  it('should export the converter table in source order after the class', () => {
+    expect(lower(SOURCE)).toMatch(
+      new RegExp(
+        `\\n\\}\\nexport const ${converterTableName('Opened')} = \\{ open: Bool, label: Str, size: Str, count: converters\\.Num \\};\\n$`,
+        'u',
+      ),
+    );
+  });
+
+  it('should remove every @attribute decorator', () => {
+    expect(lower(SOURCE)).not.toContain('@attribute');
   });
 
   it("should import core's setAttribute", () => {
@@ -60,7 +84,7 @@ describe('lowerAttributes', () => {
     );
   });
 
-  it('should leave a module that does not import attributes unchanged', () => {
+  it('should leave a module that does not import attribute unchanged', () => {
     expect(
       lowerAttributes(
         'export const x = 1;',
@@ -68,77 +92,77 @@ describe('lowerAttributes', () => {
       ),
     ).toBeNull();
   });
+
+  it('should leave a module that imports attribute and decorates nothing unchanged', () => {
+    const code =
+      "import { attribute } from '@ydinjs/core/traits/attribute-traits.js';\n";
+
+    expect(lowerAttributes(code, parseModule('unused.ts', code))).toBeNull();
+  });
 });
 
-describe('lowerAttributes on each form of @attributes', () => {
+describe('lowerAttributes on each import form', () => {
   const SET_ATTRIBUTE =
     'import { setAttribute as __mxflat_setAttribute } from "@ydinjs/core/attribute.js";\n';
   const BOOL = "import { Bool } from '@ydinjs/core/attribute.js';\n";
   const TRAIT = "import { trait } from '@ydinjs/core/traits/composition.js';\n";
-  const ACCESSOR = '  accessor open!: boolean;\n}\n';
+  const TABLE = `\nexport const ${converterTableName('Open')} = { open: Bool };`;
   const OBSERVED = '  static observedAttributes = ["open"];\n';
   const HOISTED = staticValueName('Open', 'observedAttributes');
-  /** The lowered `open` accessor pair, reading `converter`. */
-  const pair = (converter: string): string =>
-    `  get open() { return ${converter}.from(this.getAttribute("open")); }\n  set open(value) { __mxflat_setAttribute(this, "open", ${converter}.to(value)); }\n}\n`;
+  /** The lowered `open` accessor pair, the class's end and the table. */
+  const PAIR = `  get open() { return Bool.from(this.getAttribute("open")); }\n  set open(value) { __mxflat_setAttribute(this, "open", Bool.to(value)); }\n}${TABLE}\n`;
   /** The trait module's transform of class `Open` after layer (b). */
-  const built = (heritage: string, converter: string): string =>
-    `export const $open = Symbol("Open");\nconst ${HOISTED} = ["open"];\nexport class Open${heritage} {\n  static observedAttributes = ${HOISTED};\n  static [Symbol.hasInstance](o) {\n    return o != null && o[$open] === true;\n  }\n\n${pair(converter)}`;
+  const built = (heritage: string): string =>
+    `export const $open = Symbol("Open");\nconst ${HOISTED} = ["open"];\nexport class Open${heritage} {\n  static observedAttributes = ${HOISTED};\n  static [Symbol.hasInstance](o) {\n    return o != null && o[$open] === true;\n  }\n\n${PAIR}`;
 
-  describe('an inline table', () => {
-    const source = `${BOOL}import { AnyElement, attributes } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\n@trait\n@attributes({ open: Bool })\nexport class Open extends AnyElement {\n${ACCESSOR}`;
+  describe('an import with another name', () => {
+    const source = `${BOOL}import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\n@trait\nexport class Open extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n}\n`;
 
-    it('should remove @attributes, keep @trait, and keep the import of another name', () => {
+    it('should remove @attribute, keep @trait, and keep the import of another name', () => {
       expect(lower(source)).toBe(
-        `${SET_ATTRIBUTE}${BOOL}import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\n@trait\nexport class Open extends AnyElement {\n${OBSERVED}${pair('Bool')}`,
+        `${SET_ATTRIBUTE}${BOOL}import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\n@trait\nexport class Open extends AnyElement {\n${OBSERVED}${PAIR}`,
       );
     });
 
     it('should put the method after observedAttributes in the trait module', () => {
       expect(transformTrait('inline.ts', source)).toBe(
-        `${SET_ATTRIBUTE}${BOOL}import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n\n\n${built(' extends AnyElement', 'Bool')}\nexport { ${HOISTED} };\n`,
-      );
-    });
-  });
-
-  describe('a module constant', () => {
-    const source = `${BOOL}import { attributes } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\nconst OPEN_ATTRS = { open: Bool };\n\n@trait\n@attributes(OPEN_ATTRS)\nexport class Open {\n${ACCESSOR}`;
-
-    it('should read the constant and remove the unused import', () => {
-      expect(lower(source)).toBe(
-        `${SET_ATTRIBUTE}${BOOL}\n${TRAIT}\nconst OPEN_ATTRS = { open: Bool };\n\n@trait\nexport class Open {\n${OBSERVED}${pair('OPEN_ATTRS.open')}`,
-      );
-    });
-
-    it('should put the method after observedAttributes in the trait module', () => {
-      expect(transformTrait('constant.ts', source)).toBe(
-        `${SET_ATTRIBUTE}${BOOL}\n\n\nconst OPEN_ATTRS = { open: Bool };\n\n${built('', 'OPEN_ATTRS.open')}\nexport { ${HOISTED}, OPEN_ATTRS as __mxflat_OPEN_ATTRS_c042a339, OPEN_ATTRS };\n`,
+        `${SET_ATTRIBUTE}${BOOL}import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';\n\n\n${built(' extends AnyElement')}\nexport { ${HOISTED} };\n`,
       );
     });
   });
 
   describe('an import left with an inline type', () => {
-    const source = `${BOOL}import { attributes, type AttributeTable } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\n@trait\n@attributes({ open: Bool })\nexport class Open {\n${ACCESSOR}`;
+    const source = `${BOOL}import { attribute, type Props } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\n@trait\nexport class Open {\n  @attribute(Bool) accessor open!: boolean;\n}\n`;
 
     it('should remove the import whole', () => {
       expect(lower(source)).toBe(
-        `${SET_ATTRIBUTE}${BOOL}\n${TRAIT}\n@trait\nexport class Open {\n${OBSERVED}${pair('Bool')}`,
+        `${SET_ATTRIBUTE}${BOOL}\n${TRAIT}\n@trait\nexport class Open {\n${OBSERVED}${PAIR}`,
       );
     });
   });
 
   describe('aliased imports', () => {
-    const source = `${BOOL}import { attributes as attrs } from '@ydinjs/core/traits/attribute-traits.js';\nimport { trait as brand } from '@ydinjs/core/traits/composition.js';\n\n@brand\n@attrs({ open: Bool })\nexport class Open {\n${ACCESSOR}`;
+    const source = `${BOOL}import { attribute as attr } from '@ydinjs/core/traits/attribute-traits.js';\nimport { trait as brand } from '@ydinjs/core/traits/composition.js';\n\n@brand\nexport class Open {\n  @attr(Bool) accessor open!: boolean;\n}\n`;
 
     it('should lower the aliased decorator and keep the aliased @trait', () => {
       expect(lower(source)).toBe(
-        `${SET_ATTRIBUTE}${BOOL}\nimport { trait as brand } from '@ydinjs/core/traits/composition.js';\n\n@brand\nexport class Open {\n${OBSERVED}${pair('Bool')}`,
+        `${SET_ATTRIBUTE}${BOOL}\nimport { trait as brand } from '@ydinjs/core/traits/composition.js';\n\n@brand\nexport class Open {\n${OBSERVED}${PAIR}`,
       );
     });
 
     it('should put the method after observedAttributes in the trait module', () => {
       expect(transformTrait('alias.ts', source)).toBe(
-        `${SET_ATTRIBUTE}${BOOL}\n\n\n${built('', 'Bool')}\nexport { ${HOISTED} };\n`,
+        `${SET_ATTRIBUTE}${BOOL}\n\n\n${built('')}\nexport { ${HOISTED} };\n`,
+      );
+    });
+  });
+
+  describe('export before the decorator', () => {
+    const source = `${BOOL}import { attribute } from '@ydinjs/core/traits/attribute-traits.js';\n${TRAIT}\nexport @trait class Open {\n  @attribute(Bool) accessor open!: boolean;\n}\n`;
+
+    it('should put the table after the statement', () => {
+      expect(lower(source)).toBe(
+        `${SET_ATTRIBUTE}${BOOL}\n${TRAIT}\nexport @trait class Open {\n${OBSERVED}${PAIR}`,
       );
     });
   });

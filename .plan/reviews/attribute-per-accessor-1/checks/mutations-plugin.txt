@@ -1,0 +1,16 @@
+# probes/mutate.py P1-P3 at f6e440c80, the plugin's node tests.
+== P1-table-order: packages/vite-traits-plugin/src/attributes/lower.ts: 'const entries = accessors' -> 'const entries = [...accessors].reverse()'; ['Test Files  1 failed | 11 passed (12)', 'Tests  1 failed | 279 passed (280)']
+   failed: lowerAttributes > should export the converter table in source order after the class
+== P2-table-last: packages/vite-traits-plugin/src/attributes/lower.ts: 'const entries = accessors' -> 'const entries = accessors.slice(0, -1)'; ['Test Files  4 failed | 8 passed (12)', 'Tests  10 failed | 270 passed (280)']
+   failed: converters(Trait) at runtime > should give each trait's converters in source order, from source and from built JavaScript
+   failed: lowerAttributes > should export the converter table in source order after the class
+   failed: lowerAttributes on each import form > aliased imports > should lower the aliased decorator and keep the aliased @trait
+   failed: lowerAttributes on each import form > aliased imports > should put the method after observedAttributes in the trait module
+   failed: lowerAttributes on each import form > an import left with an inline type > should remove the import whole
+   failed: lowerAttributes on each import form > an import with another name > should put the method after observedAttributes in the trait module
+   failed: lowerAttributes on each import form > an import with another name > should remove @attribute, keep @trait, and keep the import of another name
+   failed: lowerAttributes on each import form > export before the decorator > should put the table after the statement
+   failed: the plugin in Vite > should flatten a component of a layer (b) trait from source in a build
+   failed: transformTraitModule on each form of @trait > should put the method after a layer (b) trait's observedAttributes
+== P3-keep-import: packages/vite-traits-plugin/src/composition/converters.ts: 'if (uses === read && ctx.imports.has(trait)) {' -> 'if (false) {'; ['Test Files  1 failed | 11 passed (12)', 'Tests  1 failed | 279 passed (280)']
+   failed: converters(Trait) > should remove the imports that only the calls read

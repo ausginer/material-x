@@ -1,0 +1,178 @@
+# vitest --project node tests/manifest-exports.node.test.ts in packages/material-x, on be3deb14b with the row and the build step and without the plugin, 2026-12-01
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+
+ ❯ |node| tests/manifest-exports.node.test.ts (25 tests | 8 failed) 38ms
+   ❯ custom-elements.json (25)
+     × should list as JavaScript exports of card/card only the names its built module exports (#379) 4ms
+     × should list as JavaScript exports of divider/divider only the names its built module exports (#379) 1ms
+     × should list as JavaScript exports of fab/fab only the names its built module exports (#379) 1ms
+     × should list as JavaScript exports of list/sortable-list only the names its built module exports (#379) 1ms
+     × should list as JavaScript exports of select/select only the names its built module exports (#379) 2ms
+     × should list as JavaScript exports of slider/slider only the names its built module exports (#379) 3ms
+     × should list as JavaScript exports of text-field/multiline-text-field only the names its built module exports (#379) 1ms
+     × should list as JavaScript exports of text-field/text-field only the names its built module exports (#379) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of card/card only the names its built module exports (#379)
+AssertionError: expected [ 'CardVariant' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "CardVariant",
++ ]
+
+ ❯ tests/manifest-exports.node.test.ts:60:9
+     58|           .filter(({ kind, name }) => kind === 'js' && !names.has(name…
+     59|           .map(({ name }) => name),
+     60|       ).toEqual([]);
+       |         ^
+     61|     },
+     62|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of divider/divider only the names its built module exports (#379)
+AssertionError: expected [ Array(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "DividerInset",
++   "DividerOrientation",
++ ]
+
+ ❯ tests/manifest-exports.node.test.ts:60:9
+     58|           .filter(({ kind, name }) => kind === 'js' && !names.has(name…
+     59|           .map(({ name }) => name),
+     60|       ).toEqual([]);
+       |         ^
+     61|     },
+     62|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of fab/fab only the names its built module exports (#379)
+AssertionError: expected [ Array(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "FABColor",
++   "FABExtended",
++   "FABSize",
++ ]
+
+ ❯ tests/manifest-exports.node.test.ts:60:9
+     58|           .filter(({ kind, name }) => kind === 'js' && !names.has(name…
+     59|           .map(({ name }) => name),
+     60|       ).toEqual([]);
+       |         ^
+     61|     },
+     62|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of list/sortable-list only the names its built module exports (#379)
+AssertionError: expected [ 'ReorderEventInit' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ReorderEventInit",
++ ]
+
+ ❯ tests/manifest-exports.node.test.ts:60:9
+     58|           .filter(({ kind, name }) => kind === 'js' && !names.has(name…
+     59|           .map(({ name }) => name),
+     60|       ).toEqual([]);
+       |         ^
+     61|     },
+     62|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of select/select only the names its built module exports (#379)
+AssertionError: expected [ 'OptionCSSProperties', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "OptionCSSProperties",
++   "OptionEvents",
++   "OptionProperties",
++ ]
+
+ ❯ tests/manifest-exports.node.test.ts:60:9
+     58|           .filter(({ kind, name }) => kind === 'js' && !names.has(name…
+     59|           .map(({ name }) => name),
+     60|       ).toEqual([]);
+       |         ^
+     61|     },
+     62|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of slider/slider only the names its built module exports (#379)
+AssertionError: expected [ 'SliderSize' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "SliderSize",
++ ]
+
+ ❯ tests/manifest-exports.node.test.ts:60:9
+     58|           .filter(({ kind, name }) => kind === 'js' && !names.has(name…
+     59|           .map(({ name }) => name),
+     60|       ).toEqual([]);
+       |         ^
+     61|     },
+     62|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of text-field/multiline-text-field only the names its built module exports (#379)
+ FAIL  |node| tests/manifest-exports.node.test.ts:45 > custom-elements.json > should list as JavaScript exports of text-field/text-field only the names its built module exports (#379)
+AssertionError: expected [ 'TextFieldProperties', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "TextFieldProperties",
++   "TextFieldEvents",
++   "TextFieldCSSProperties",
++ ]
+
+ ❯ tests/manifest-exports.node.test.ts:60:9
+     58|           .filter(({ kind, name }) => kind === 'js' && !names.has(name…
+     59|           .map(({ name }) => name),
+     60|       ).toEqual([]);
+       |         ^
+     61|     },
+     62|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 17 passed (25)
+   Start at  10:18:31
+   Duration  4.21s (tests 45%, import 29%, setup 10%, transform 10%, worker 4%)
+

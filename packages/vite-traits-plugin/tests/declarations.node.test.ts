@@ -13,14 +13,17 @@ import { FIXTURES } from './helpers.ts';
  * plugin's `load` hook comes earlier.
  */
 const TRAIT = `import { Bool } from '@ydinjs/core/attribute.js';
-import { AnyElement, attributes } from '@ydinjs/core/traits/attribute-traits.js';
+import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait } from '@ydinjs/core/traits/composition.js';
 
 /** An element with an \`open\` attribute. */
 @trait
-@attributes({ open: Bool })
 export class Opened extends AnyElement {
-  accessor open!: boolean;
+  /** Whether it is open. */
+  @attribute(Bool) accessor open!: boolean;
+  /** Whether it is shut. */
+  @attribute(Bool)
+  accessor shut!: boolean;
 }
 
 /** An element that is only a trait. */
@@ -163,9 +166,21 @@ afterAll(async () => {
 });
 
 describe("a trait's declarations through tsdown", () => {
-  it('should keep the JSDoc in front of @trait and @attributes', () => {
+  it('should keep the JSDoc in front of a trait with @attribute accessors', () => {
     expect(declarations).toContain(
       '/** An element with an `open` attribute. */\nexport declare class Opened',
+    );
+  });
+
+  it("should keep the JSDoc in front of @attribute on the accessor's line", () => {
+    expect(declarations).toContain(
+      '/** Whether it is open. */\n  accessor open: boolean;',
+    );
+  });
+
+  it('should keep the JSDoc in front of @attribute on its own line', () => {
+    expect(declarations).toContain(
+      '/** Whether it is shut. */\n  accessor shut: boolean;',
     );
   });
 
@@ -270,7 +285,7 @@ describe("the plugin's load stage", () => {
     const result = await loadHook('build')(join(dir, 'opened.ts'));
 
     expect(result?.code).toContain(
-      '/** An element with an `open` attribute. */\nexport @trait\n@attributes({ open: Bool })\nclass Opened',
+      '/** An element with an `open` attribute. */\nexport @trait\nclass Opened',
     );
   });
 

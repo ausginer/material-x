@@ -10,18 +10,6 @@
 }
 
 /*
- * A static item's host is its container, and drag's lift writes the host's
- * resting colors inline. An important rule of the list's tree outranks them.
- */
-:host(:not(:state(command))) ::slotted(mx-list-item:state(drag)) {
-  background-color: var(
-    --md-list-item-container-color,
-    var(--_container-color)
-  ) !important;
-  color: var(--_label-text-color) !important;
-}
-
-/*
  * WebKit extends the press's text selection as a held mouse moves, after drag
  * cleared it when the drag started. Only a dragged item is unselectable, so a
  * press that never drags still selects text. Older Safari reads only the
