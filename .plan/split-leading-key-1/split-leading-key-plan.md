@@ -1,6 +1,6 @@
 # The split button's disabled event rows observe the part's native button — plan
 
-**Planned 2026-12-01 by the architect, on `material-x/split-leading-key-1`,** for #393, requested by the coordinator. Read at `origin/main` `b065504db`. The finding's body is the contract. This plan holds the readings and the work list, and restates no property or witness. No decision is minted: the repair changes one test file, and no public surface or package contract.
+**Planned 2026-12-01 by the architect, on `material-x/split-leading-key-1`,** for #393 r1, requested by the coordinator. Read at `origin/main` `b065504db`. The finding's body is the contract. This plan holds the readings and the work list, and restates no property or witness. No decision is minted: the repair changes one test file, and no public surface or package contract.
 
 ## Readings
 
@@ -18,8 +18,7 @@
 
 ## Design
 
-- **SL-1, where the rows observe.** In each `disabled` block, the four rows _should fire no event for a click on the %s button_ and _should fire no event for a key on the %s button_ also record `click` at the part's native button, the one that `getNativeButton(splitButton, part)` returns. They expect no event there, and none at the host, as now. The host's events stay, because they are what a consumer sees. Whether the helper takes the part, or the rows add the listener, is the implementer's choice.
-- **SL-2, the comment.** Above the rows, a comment states why the native button is observed. A disabled form-associated host stops a click from user input before itself: a pointer's in the three engines, and a key's in Firefox and WebKit. So the host's events alone don't show whether the part's native button is disabled. It names #393.
+#393's properties 1 and 2 are what the rows and their comment must say. The native button is the one that `getNativeButton(splitButton, part)` returns. The host's events stay observed, because they are what a consumer sees. Whether `recordEvents` takes the part, or the rows add the listener, is the implementer's choice.
 
 ## Rejected
 
@@ -34,7 +33,7 @@
 
 ## Work list
 
-1. SL-1 and SL-2 in `packages/material-x/tests/button/split-button.browser.test.ts`.
+1. #393's properties 1 and 2 in `packages/material-x/tests/button/split-button.browser.test.ts`.
 2. The witness that #393 names, run in Chromium, Firefox and WebKit, with its reading committed in this directory. The other rows of the file pass unedited.
 3. A note on the unit in this directory, and `Closes #393` in the pull request.
 
