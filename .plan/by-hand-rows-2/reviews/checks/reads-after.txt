@@ -1,0 +1,12 @@
+# .plan/by-name-rows-1/probes/reads.sh, then by-name.ts and .plan/by-hand-rows-1/probes/by-hand.ts over its log, on 21db44bde detached in slot d, Chromium, 2026-12-01. The probes' 'Token is deprecated: md.sys.color.surface-tint' warnings are left out.
+# spec project: Tests  1636 passed | 2 expected fail | 1 skipped (1639)
+
+## by-hand.ts
+reads: 753 requests, 1623 token reads
+by hand: 0 distinct (kind, file, contract, state, token): {}
+kind	file	contract	state	token	channel	value given
+
+## by-name.ts
+reads: 753 requests, 1623 token reads
+by-name: 0 distinct (file, contract, state, token)
+file	contract	state	token	named token
