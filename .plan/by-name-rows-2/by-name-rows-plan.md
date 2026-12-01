@@ -4,7 +4,7 @@ Written by an architect on 2026-12-01, on the coordinator's task for #389, on `r
 
 ## The answer in short
 
-- **One unit, medium:** the bridge gains composite names, and the 28 reads in nine spec files change to compare with the Material token that their requirement names. No production source changes, and no row's drawn value changes.
+- **One unit, medium:** the bridge gains composite names, and the 28 reads in eight spec files change to compare with the Material token that their requirement names. No production source changes, and no row's drawn value changes.
 - **Each row's binding names its token,** and the token is the one the package names today, except the checkbox's icon row, which names `md.comp.checkbox.selected.icon.color` ([BN-2](#bn-2--the-rows)).
 - **The witness is a mutation per named token:** each one, replaced in the package by a Material token that draws a different value, fails the rows that read it on the drawn value. `reads.sh` then reports no by-name read.
 - **RD-85's probe couldn't run from the record,** because git ignores the `reads.patch` it applied. This branch commits it as `reads.diff` and re-reads at `origin/main` ([reading 1](#readings)).
@@ -14,7 +14,7 @@ Written by an architect on 2026-12-01, on the coordinator's task for #389, on `r
 Taken on 2026-12-01 at `origin/main` `b065504db`, in Chromium.
 
 1. **RD-85's probe, repaired.** `.gitignore` ignores `*.patch`, so `reads.sh`'s `reads.patch` was never committed, and the script failed on `git apply` from any checkout. The record's other probe diffs are `.diff` files. This branch writes [`reads.diff`](../by-name-rows-1/probes/reads.diff), which logs each `resolveTokenContract` request with its test file when `BY_NAME_READS` names a file, and points `reads.sh` at it. The repair changes no text of RD-85.
-2. **The reads,** re-run with the repaired probe: [`checks/by-name.txt`](checks/by-name.txt). The same 28 reads as RD-85's reading, in the same nine files; the spec project passes with 1573 tests.
+2. **The reads,** re-run with the repaired probe: [`checks/by-name.txt`](checks/by-name.txt). The same 28 reads as RD-85's reading, in the same eight files; the spec project passes with 1573 tests.
 3. **The bridge throws on a composite name.** `resolveMaterialTokens` calls `resolveSet({ [name]: name })`. For a name whose value is a composite, `resolveSet` returns the sub-tokens under `<name>.<sub>` and no entry under `<name>`, so the bridge's check reports _"Unknown Material token"_. A package's `append` of the same name gives the same sub-paths under its own path: `title.font.font-size` and the rest, as reading 2 shows.
 4. **Rows read by-name and selected tokens in one request.** The FAB's elevation rows read `elevation.default` with `container.shadow-color`, and the slider's disabled color rows read `stop-indicator.*` with the handle's and tracks' tokens. Each such request splits: the by-name token from `resolveMaterialTokens`, the rest from `resolveTokenContract` as today.
 
@@ -57,7 +57,7 @@ Each read in [reading 2](#readings) compares with the token below, through `reso
 
 ## The unit
 
-**Files:** `tests/support/visual-contracts.node.ts` and its node test, and the nine spec files above. No production source, story, page or record other than this plan's `checks/` and RD-85's status sentence changes. The rows' screenshots don't change, so the pull request opens without `record-baselines`.
+**Files:** `tests/support/visual-contracts.node.ts` and its node test, and the eight spec files above. No production source, story, page or record other than this plan's `checks/` and RD-85's status sentence changes. The rows' screenshots don't change, so the pull request opens without `record-baselines`.
 
 **Proofs before the pull request opens,** in Chromium, saved under `.plan/by-name-rows-2/checks/`:
 
