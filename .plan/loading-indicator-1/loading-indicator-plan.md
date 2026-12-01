@@ -295,3 +295,4 @@ Items 2 and 3 have no address of their own yet: `RD-82` is the epic's, and `work
   - **Q5 (a):** the main-thread cost is accepted, and the plan's questions are closed.
   - **#392 carries the loading-indicator half of #401's P3,** on the owner's decision: `loading-indicator.mdx` gets the Safari sentence, and the scenario-B row is a WebKit expected-fail that names #401. The implementer makes both, and the pull request says `Refs #401`.
   - **`LI-D5`** no longer says that axe reports an unnamed indicator, as `RD-84` property 2 was amended to say.
+- **2026-12-01, the recheck's recheck-2,** by the architect, on the coordinator's relay: #401's stale result needs an indicator drawn earlier on the page, and none connected at the change. With no indicator drawn since load, WebKit applies the change. #401 is amended to revision 1 to state that condition, and so are `RD-84`'s status and the component page's Safari sentence.
