@@ -436,8 +436,14 @@ function createVisualTestProjects(
   // checkbox whose baseline shows the hover layer instead of the focus layer.
   // 0.01 is the largest value in the reading on GitHub's runner that meets
   // those conditions with no difference between runs (`repo:RD-23`). Every row
-  // uses this one value. Antialiased pixels stay excluded, and no mismatched
-  // pixel is allowed.
+  // uses this one value, and no mismatched pixel is allowed.
+  //
+  // Antialiased pixels are counted (`repo:RD-89`). The comparator classes a
+  // pixel as antialiased when it has a darker and a brighter neighbour, so a
+  // line one device pixel wide between a darker and a brighter area, such as a
+  // ring around a filled container, would otherwise be excluded, and a change
+  // of its colour would pass. Eight runs on GitHub's runner agree with them
+  // counted.
   return isVisual && engines.includes('chromium')
     ? [
         mergeConfig(createBrowserTestProject(options, 'chromium'), {
@@ -446,7 +452,7 @@ function createVisualTestProjects(
               expect: {
                 toMatchScreenshot: {
                   comparatorName: 'pixelmatch',
-                  comparatorOptions: { threshold: 0.01 },
+                  comparatorOptions: { threshold: 0.01, includeAA: true },
                 },
               },
             },
