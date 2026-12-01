@@ -42,12 +42,39 @@ function readProps(element: Element): Record<string, string> {
 }
 
 // Registered once for the file: a registration can't be undone.
-CSS.registerProperty({
-  name: '--lift-test-level',
-  syntax: '<number>',
-  inherits: false,
-  initialValue: '0',
-});
+for (const name of ['--lift-test-level', '--lift-test-a', '--lift-test-b']) {
+  CSS.registerProperty({
+    name,
+    syntax: '<number>',
+    inherits: false,
+    initialValue: '0',
+  });
+}
+
+/** The visual's running transitions, by the property each animates. */
+function transitions(element: Element): ReadonlyMap<string, CSSTransition> {
+  return new Map(
+    element
+      .getAnimations()
+      .map((animation) => [
+        (animation as CSSTransition).transitionProperty,
+        animation as CSSTransition,
+      ]),
+  );
+}
+
+/**
+ * Grabs `#r0`, then adds the `held` class to it once its style in the top
+ * layer is computed, so that the class's change is a style change of its own.
+ */
+async function liftAndHold(): Promise<HTMLElement> {
+  await grab('#r0');
+  expect(row('r0').matches(':popover-open')).toBe(true);
+  getComputedStyle(row('r0')).getPropertyValue('transition');
+  row('r0').classList.add('held');
+
+  return row('r0');
+}
 
 describe('drag:DRD-73 lift styles', () => {
   it("should let the visual's own rules change its color and background-color during the lift", async () => {
@@ -99,6 +126,53 @@ describe('drag:DRD-73 lift styles', () => {
         .getAnimations()
         .map((animation) => (animation as CSSTransition).transitionProperty),
     ).toEqual(['--lift-test-level']);
+    await commands.keyPress('Escape');
+  });
+
+  it("should keep a custom property's transition with its function timing beside a standard property's transition", async () => {
+    // The lift writes `translate: none`, so a resting `translate` makes that
+    // write a change, which the visual's `translate` transition would animate.
+    addStyle(`
+      .row {
+        --lift-test-a: 0;
+        translate: 1px 0;
+        transition: --lift-test-a 1s cubic-bezier(0.2, 0, 0, 1), translate 1s linear;
+      }
+      .row.held { --lift-test-a: 1; }
+    `);
+    basicSortable(makeList(3));
+
+    const running = transitions(await liftAndHold());
+
+    expect([...running.keys()]).toEqual(['--lift-test-a']);
+    expect(running.get('--lift-test-a')!.effect!.getTiming().easing).toBe(
+      'cubic-bezier(0.2, 0, 0, 1)',
+    );
+    await commands.keyPress('Escape');
+  });
+
+  it('should repeat a shorter transition longhand list for each custom property', async () => {
+    addStyle(`
+      .row {
+        --lift-test-a: 0;
+        --lift-test-b: 0;
+        transition-property: --lift-test-a, --lift-test-b, opacity;
+        transition-duration: 1s;
+        transition-delay: 0s, 0.25s;
+      }
+      .row.held { --lift-test-a: 1; --lift-test-b: 1; }
+    `);
+    basicSortable(makeList(3));
+
+    const running = transitions(await liftAndHold());
+    const timing = (name: string) => {
+      const { duration, delay } = running.get(name)!.effect!.getTiming();
+
+      return { duration, delay };
+    };
+
+    expect(timing('--lift-test-b')).toEqual({ duration: 1000, delay: 250 });
+    expect(timing('--lift-test-a')).toEqual({ duration: 1000, delay: 0 });
     await commands.keyPress('Escape');
   });
 });

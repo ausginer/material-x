@@ -24,6 +24,8 @@ Each witness is the mutation, the row that failed and the engine. Material X's w
 | L2 | › _should keep the values that promotion would change on a visual with no author style_ | no copy | L2 | Chromium |
 | T1 | › _should start the transition of a custom property that changes during the lift_ | `transition: none` | T1 | Chromium |
 | T2 | `drag:DRI-9 authored transitions`, unedited | the visual's whole transition list kept | _should keep the lifted visual under the pointer with a transition on the item_ | Chromium |
+| T3 | › _should keep a custom property's transition with its function timing beside a standard property's transition_ | `LIST_SEPARATOR` splits on every comma | T3 | Chromium |
+| T4 | › _should repeat a shorter transition longhand list for each custom property_ | `list[i]` in place of `list[i % list.length]` | T4 | Chromium |
 | M1 | `sortable-list.spec.browser.test.ts` › _should render the container and content colors at once_, unedited | drag copies every `UA_PROPS` | that row, for _a static item_ and _a static item by its handle_ | Chromium |
 | M2 | `mx-sortable-list lifted item in a pointer drag` › _should raise its elevation through a running transition_ | drag writes `transition: none` | M2, and both _should time the landing and the lifted item's elevation by the landing's pair_ rows | Chromium |
 | M3 | › _should apply a page's background-color and color on an mx-list-item_ | the deleted list rule back, with its `!important` | M3 | Chromium |
@@ -73,3 +75,12 @@ Promotion now computes the visual's style once with the user agent's values, bef
 - Drag `just test`, Chromium: 1262 tests across 70 files. All pass once the ceilings moved.
 - Material X `just test tests/list/`, Chromium: 993 tests across 8 files, all passing.
 - **Visual baselines.** No visual row draws a list, so none can change. `record-baselines` doesn't apply.
+
+## Dated 2026-12-01 by the implementer: the remediation of `reviewer-2` and `reviewer-3`
+
+On `46f9d6a49`, against `DRD-73`'s note of 2026-12-01 and the plan's note of the same date. `lift.ts` and the contract don't change: `reviewer-1` waits on the owner's Q3.
+
+- **`reviewer-2`:** T3 and T4, in the table above, are in `packages/drag/tests/lift.browser.test.ts`. Each reads the visual's running transitions with `getAnimations()`, not the inline text. T3 expects `--lift-test-a` alone to run, with `cubic-bezier(0.2, 0, 0, 1)` as its effect's easing. T4 expects `--lift-test-b` to run for 1000 ms after a 250 ms delay, and `--lift-test-a` for 1000 ms with none. Each mutation failed its own row and no other, in Chromium ([`checks/t3-t4-witnesses.txt`](checks/t3-t4-witnesses.txt)). Both rows also pass in drag's `consumer (chromium)` project.
+- **A case the plan's T3 doesn't name:** T3's row rests at `translate: 1px 0`. The lift writes `translate: none`, so that write is a change only when the row rests at another value. Without the resting value, the mutation left no `translate` transition to observe, and T3 passed under it.
+- **`reviewer-3`:** the _Lift_ bullet of `packages/material-x/src/list/sortable-list.ts` reads as the plan's note gives it.
+- **Checks:** `fmt`, `lint-fix`, `fmt` and `lint` on the two changed `.ts` files are clean, and `tsc` passes in drag and Material X. Drag's `just size` doesn't change, because no source changes.
