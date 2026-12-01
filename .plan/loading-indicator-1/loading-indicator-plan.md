@@ -219,7 +219,7 @@ On this branch, one pull request with this plan, `Closes` the unit's issue:
 
 ## Questions for the owner
 
-**Answered 2026-12-01 by the owner, all four (a),** relayed by the coordinator. Q1 and Q3 are `RD-84`, and Q2 is `RD-83` property 1. Q4's answer is the queue's order. On Q2 the owner asked whether the determinate form meant the circular progress indicator, and answered _"if so, (a)"_. It didn't: Compose's determinate `LoadingIndicator(progress)` is a loading indicator whose shape grows from a circle into SoftBurst, and the circular progress indicator is a separate component, an arc that sweeps around a track. (a) is the answer either way.
+**Q1 to Q4 answered 2026-12-01 by the owner, all four (a),** relayed by the coordinator. Q5, asked after the unit's measurement, is open. Q1 and Q3 are `RD-84`, and Q2 is `RD-83` property 1. Q4's answer is the queue's order. On Q2 the owner asked whether the determinate form meant the circular progress indicator, and answered _"if so, (a)"_. It didn't: Compose's determinate `LoadingIndicator(progress)` is a loading indicator whose shape grows from a circle into SoftBurst, and the circular progress indicator is a separate component, an arc that sweeps around a track. (a) is the answer either way.
 
 ### Q1 — What does reduced motion change?
 
@@ -253,6 +253,14 @@ For the three elements:
 - **(b) Linear, circular, loading indicator.** The progress indicators are the commoner components. Each needs a plan first, so the first implementation starts later.
 - **(c) Loading indicator, circular, linear.** The circular indicator is the loading indicator's closer neighbour on a page, and its WebKit question is answered sooner.
 
+### Q5 — Is a running indicator's main-thread cost accepted?
+
+**Asked 2026-12-01 by the architect,** after the unit's measurement, which _Not measured_ above made a decision once it was over 1 ms. In headless Chromium, one running indicator costs 0.8 to 1.3 ms of main-thread time per frame over a control page, mostly `PrePaint` and `UpdateLayoutTree`, because `clip-path` and its interpolation run on the main thread ([report](loading-indicator-report.md#not-measured-now-measured), [reading](probes/checks/main-thread.txt)). `CONTRIBUTING.md` §0 puts a runtime cost to the owner's review.
+
+- **(a) Accept it. Recommended.** The cost is that of the morph the owner chose, build-time `polygon()` keyframes animated on `clip-path`, and every way off the main thread changes how the indicator looks. A page usually shows one indicator at a time. The figure is one engine's, headless.
+- **(b) Keep the drawing, and stop its animations while the indicator can't be seen,** such as off-screen. A unit first measures whether engines already skip an unseen indicator's frames. Stopping them needs a script, which `RD-83` property 6 rules out, so it amends `RD-83`.
+- **(c) Redraw it on compositor-only properties:** the seven shapes drawn ahead and cross-faded on `opacity`, with the rotation on `transform`. No main-thread work per frame, but the shapes fade into one another instead of morphing. It needs a new plan and the owner's look again.
+
 ## Record entries
 
 - **[`repo:RD-82`](../decisions/RD-82.md)** — the epic: `IN-D1` to `IN-D3` and the owner's rulings.
@@ -276,3 +284,8 @@ Items 2 and 3 have no address of their own yet: `RD-82` is the epic's, and `work
 
 - **2026-11-30** — written, with `RD-82` and `RD-83`.
 - **2026-12-01** — the owner's answers, all (a): `RD-84` for Q1 and Q3, and `RD-83` amended for Q2. On his word the scale pulse is required: `LI-D3` gained the pulse and its table, `LI-D4` a third internal token, `LI-D6` the pulse's stop, the tests `LI-T7`, and the spec row's rest frames the pulse's rest. Until then `LI-D3` said: _"**No scale pulse** (the research's open questions 1 and 3). No implementation has it, it was measured on one tick only, and the owner closed the fidelity work. It would add a fourth animation and a `linear()` easing of about 50 stops. If the owner wants it after seeing the element, it is an addition to the stylesheet alone."_
+- **2026-12-01, after #392's feature proof,** by the architect, on the coordinator's relay:
+  - **The WebKit reduced-motion staleness** (the proof's proof-2) is the package's, not this unit's: it is #401, and `RD-84`'s status says that property 4 doesn't hold in WebKit for that sequence. The unit owns no repair.
+  - **`RD-84` property 2** is amended before merge: the pages don't say that axe reports an unnamed indicator, because axe doesn't.
+  - **The main-thread cost** is Q5, for the owner.
+  - **`LI-T3`:** each engine extrapolates the morph, at a mean progress of 1.092, so `LI-D3`'s branch _"if an engine clamps"_ doesn't arise. The report records the reading, and nothing in the plan or the decisions changes.
