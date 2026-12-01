@@ -13,7 +13,7 @@
 | **Step** | One unit inside a pass. The library reads requests only between steps |
 | **Request** | `requestStep`, `requestCancel` or `requestDestroy`. A request does not change the running step |
 | **Decision** | The operation's first cancel, fault or verdict |
-| **Lift** | Top-layer promotion of the visual, with the visual's rendering preserved |
+| **Lift** | Top-layer promotion of the visual, with the visual's rendering preserved, except a descendant's transition of a property that promotion changed |
 | **Landing** | The animation from the drop position to the visual's target. It outlives the operation |
 | **Host** | A built-in behavior or the lift, which declares a closed set of named slots |
 | **Capability** | A value imported on its own that fills one slot of a host, such as `landing()`, `bounds()` or `dropTargets()`. It holds no controller or operation state |
@@ -230,7 +230,7 @@ When a decision is applied, the order is:
 7. `end` runs as the next step, in the same task as the decision. A landing does not delay it.
 8. Focus is restored under DRI-12 when `end` returns or throws, in the same step. Without `start`, it is restored right after step 4.
 
-**The lift owns what it writes.** From activation to release the lift owns the visual's inline declarations of every property it writes: position and inset, size, margin, padding, border, `zoom`, `box-sizing`, `transform` and the individual transforms, `transform-origin`, transitions, overflow, `color` and `background-color`. Step 5 restores them over any write made during the lift. **A commit to one of those properties is made after release, in `end`.** A commit the lift doesn't own, such as DOM order, attributes, classes, custom properties, another element or a model, may be made in the verdict.
+**The lift owns what it writes.** From activation to release the lift owns the visual's inline declarations of every property it writes: position and inset, size, margin, `zoom`, `box-sizing`, `transform` and the individual transforms, `transform-origin`, the transitions of every property but custom properties, and padding, border, overflow, `color` and `background-color` where promotion changed them. Step 5 restores them over any write made during the lift. **A commit to one of those properties is made after release, in `end`.** A commit the lift doesn't own, such as DOM order, attributes, classes, custom properties, another element or a model, may be made in the verdict.
 
 Every disposer runs, whatever another one throws. A disposer added after release runs at once, on its receiver, with the operation's outcome, or `null` if destruction released it. After an operation, no placeholder, listener, capture or inline style from the library remains. The only exceptions are a running landing and the click guard, under DRI-11.
 
@@ -388,6 +388,8 @@ With `targets: dropTargets({ targets })`:
 
 | Date | Entry | Change |
 | --- | --- | --- |
+| 2026-12-01 | Vocabulary | **Changed:** the _Lift_ preserves the visual's rendering except a descendant's transition of a property that promotion changed. A descendant's `color` transition that is running at the grab restarts when the visual's own rules don't set `color`. It used to say that the lift preserves the visual's rendering, with no exception. `DRD-73`, #373 |
+| 2026-11-30 | `DRI-9` | **Changed:** the lift writes padding, border, overflow, `color` and `background-color` only where promotion changed them, and keeps the visual's transitions of custom properties. It used to write all five from their values before promotion, and `transition: none`. `DRD-73`, #373 |
 | 2026-11-25 | Public surface, `DRI-14`, `DRI-17`, `DRI-22` | **Added:** `DRI-22`, that every row move that the library makes is reported with `displacement`, that `layoutAnimation` takes a `timing` and honors reduced motion, the rows that the operation keeps, and what a command and a return measure. **Changed:** `layoutAnimation`'s options are `timing` alone. They used to be `duration` and `easing`, and its animations didn't change with reduced motion. A command, a drop whose last resolution moved the gap, and a return used to report nothing. `DRD-72`, #265 |
 | 2026-11-25 | `DRI-22` | **Added,** after the feature proof: a commit that moves the rows around the placeholder, the limit of the placeholder's footprint, and what a throw of `timing` shows. `DRD-72`, #265 |
 | 2026-11-24 | Public surface | **Added:** `sortable`'s `onStart` takes a second argument, the operation's kind, and `sortable.js` exports its type `SortableOperationKind`. It used to take the item alone. The row of `sortable.js` also names the types it already exported. `DRD-71` |

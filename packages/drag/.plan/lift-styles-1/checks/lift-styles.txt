@@ -1,0 +1,132 @@
+Read by the architect on 2026-11-30 at bcc15498e (main), with ../probes/lift-styles.mjs, for #373.
+Each target is lifted as packages/drag/src/lift.ts lifts it, with two variants of the UA_PROPS copies (copy-all, today's; diff) and two of the transition (none, today's; filtered). After promotion, the drag state is set and a sample's transform written.
+
+== chromium 158.0.8127.18
+div | copy-all | none
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | copy-all | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | diff | none
+   promotion changes, without the lift's copies: padding-top: 0px -> 4px; border-top-width: 0px -> 3px; border-top-style: none -> solid; border-top-color: rgb(5, 5, 5) -> rgb(0, 0, 0); overflow-x: visible -> auto; overflow-y: visible -> auto; color: rgb(5, 5, 5) -> rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0) -> rgb(255, 255, 255)
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | diff | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+item | copy-all | none
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(1, 1, 1) / rgb(2, 2, 2)
+   running transitions: none
+item | copy-all | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(1, 1, 1) / rgb(2, 2, 2)
+   running transitions: --_level
+item | diff | none
+   promotion changes, without the lift's copies: padding-top: 0px -> 4px; border-top-width: 0px -> 3px; border-top-style: none -> solid; overflow-x: visible -> auto; overflow-y: visible -> auto
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, overflow-x, overflow-y
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(9, 9, 9) / rgb(8, 8, 8)
+   running transitions: none
+item | diff | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, overflow-x, overflow-y
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(9, 9, 9) / rgb(8, 8, 8)
+   running transitions: --_level
+== firefox 159.0
+div | copy-all | none
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | copy-all | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | diff | none
+   promotion changes, without the lift's copies: padding-top: 0px -> 4px; border-top-width: 0px -> 3px; border-top-style: none -> solid; border-top-color: rgb(5, 5, 5) -> rgb(0, 0, 0); overflow-x: visible -> auto; overflow-y: visible -> auto; color: rgb(5, 5, 5) -> rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0) -> rgb(255, 255, 255)
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | diff | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+item | copy-all | none
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(1, 1, 1) / rgb(2, 2, 2)
+   running transitions: none
+item | copy-all | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(1, 1, 1) / rgb(2, 2, 2)
+   running transitions: --_level
+item | diff | none
+   promotion changes, without the lift's copies: padding-top: 0px -> 4px; border-top-width: 0px -> 3px; border-top-style: none -> solid; overflow-x: visible -> auto; overflow-y: visible -> auto
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, overflow-x, overflow-y
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(9, 9, 9) / rgb(8, 8, 8)
+   running transitions: none
+item | diff | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, overflow-x, overflow-y
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(9, 9, 9) / rgb(8, 8, 8)
+   running transitions: --_level
+== webkit 27.2
+div | copy-all | none
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | copy-all | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | diff | none
+   promotion changes, without the lift's copies: padding-top: 0px -> 4px; border-top-width: 0px -> 3px; border-top-style: none -> solid; border-top-color: rgb(5, 5, 5) -> rgb(0, 0, 0); overflow-x: visible -> auto; overflow-y: visible -> auto; color: rgb(5, 5, 5) -> rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0) -> rgb(255, 255, 255)
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+div | diff | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgba(0, 0, 0, 0) / rgb(5, 5, 5)
+   running transitions: none
+item | copy-all | none
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(1, 1, 1) / rgb(2, 2, 2)
+   running transitions: none
+item | copy-all | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, border-top-color, overflow-x, overflow-y, color, background-color
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(1, 1, 1) / rgb(2, 2, 2)
+   running transitions: --_level
+item | diff | none
+   promotion changes, without the lift's copies: padding-top: 0px -> 4px; border-top-width: 0px -> 3px; border-top-style: none -> solid; overflow-x: visible -> auto; overflow-y: visible -> auto
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, overflow-x, overflow-y
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(9, 9, 9) / rgb(8, 8, 8)
+   running transitions: none
+item | diff | filtered
+   inline UA_PROPS: padding-top, border-top-width, border-top-style, overflow-x, overflow-y
+   rendered differs from before the lift: none
+   colors after the drag state (want 9 / 8 for item): rgb(9, 9, 9) / rgb(8, 8, 8)
+   running transitions: --_level

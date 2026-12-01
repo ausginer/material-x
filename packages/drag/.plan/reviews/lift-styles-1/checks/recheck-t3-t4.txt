@@ -1,0 +1,46 @@
+# recheck at c0aadfaf3 (code of 2a1792652): probes/recheck-t3-t4.sh, one engine at a time
+== chromium none 
+      Tests  10 passed (10)
+ Test Files  2 passed (2)
+== chromium split-plain  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 8 passed (10)
+ FAIL  |browser (chromium)| tests/lift.browser.test.ts:132 > drag:DRD-73 lift styles > should keep a custom property's transition with its function timing beside a standard property's transition
+ FAIL  |consumer (chromium)| tests/lift.browser.test.ts:132 > drag:DRD-73 lift styles > should keep a custom property's transition with its function timing beside a standard property's transition
+ Test Files  2 failed (2)
+AssertionError: expected [ 'translate', '--lift-test-a' ] to deeply equal [ '--lift-test-a' ]
+== chromium no-repeat  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 8 passed (10)
+ FAIL  |browser (chromium)| tests/lift.browser.test.ts:154 > drag:DRD-73 lift styles > should repeat a shorter transition longhand list for each custom property
+ FAIL  |consumer (chromium)| tests/lift.browser.test.ts:154 > drag:DRD-73 lift styles > should repeat a shorter transition longhand list for each custom property
+ Test Files  2 failed (2)
+AssertionError: expected { duration: 250, delay: +0 } to deeply equal { duration: 1000, delay: 250 }
+== firefox none 
+      Tests  10 passed (10)
+ Test Files  2 passed (2)
+== firefox split-plain  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 8 passed (10)
+ FAIL  |browser/firefox (firefox)| tests/lift.browser.test.ts:132 > drag:DRD-73 lift styles > should keep a custom property's transition with its function timing beside a standard property's transition
+ FAIL  |consumer/firefox (firefox)| tests/lift.browser.test.ts:132 > drag:DRD-73 lift styles > should keep a custom property's transition with its function timing beside a standard property's transition
+ Test Files  2 failed (2)
+AssertionError: expected [ 'translate', '--lift-test-a' ] to deeply equal [ '--lift-test-a' ]
+== firefox no-repeat  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 8 passed (10)
+ FAIL  |browser/firefox (firefox)| tests/lift.browser.test.ts:154 > drag:DRD-73 lift styles > should repeat a shorter transition longhand list for each custom property
+ FAIL  |consumer/firefox (firefox)| tests/lift.browser.test.ts:154 > drag:DRD-73 lift styles > should repeat a shorter transition longhand list for each custom property
+ Test Files  2 failed (2)
+AssertionError: expected { duration: 250, delay: +0 } to deeply equal { duration: 1000, delay: 250 }
+== webkit none 
+      Tests  10 passed (10)
+ Test Files  2 passed (2)
+== webkit split-plain  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 8 passed (10)
+ FAIL  |browser/webkit (webkit)| tests/lift.browser.test.ts:132 > drag:DRD-73 lift styles > should keep a custom property's transition with its function timing beside a standard property's transition
+ FAIL  |consumer/webkit (webkit)| tests/lift.browser.test.ts:132 > drag:DRD-73 lift styles > should keep a custom property's transition with its function timing beside a standard property's transition
+ Test Files  2 failed (2)
+AssertionError: expected [ 'translate', '--lift-test-a' ] to deeply equal [ '--lift-test-a' ]
+== webkit no-repeat  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 8 passed (10)
+ FAIL  |browser/webkit (webkit)| tests/lift.browser.test.ts:154 > drag:DRD-73 lift styles > should repeat a shorter transition longhand list for each custom property
+ FAIL  |consumer/webkit (webkit)| tests/lift.browser.test.ts:154 > drag:DRD-73 lift styles > should repeat a shorter transition longhand list for each custom property
+ Test Files  2 failed (2)
+AssertionError: expected { duration: 250, delay: +0 } to deeply equal { duration: 1000, delay: 250 }

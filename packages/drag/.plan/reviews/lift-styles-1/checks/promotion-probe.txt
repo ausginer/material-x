@@ -1,0 +1,60 @@
+== chromium head
+PROBE idle {"events":["transitionrun:color","transitionstart:color","transitioncancel:color"],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitionstart:color","transitioncancel:color","transitionrun:color","transitionstart:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"--probe-a 1s cubic-bezier(0.2, 0, 0, 1)","computed":"--probe-a"},"r1":{"inline":"--probe-a 1s linear, --probe-b 1s linear","computed":"--probe-a, --probe-b","durations":"1s, 1s"}}
+      Tests  3 passed (3)
+== chromium base
+PROBE idle {"events":[],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitionstart:color"],"sameAnimation":true,"count":1,"runningState":"running"}
+PROBE lists {"r0":{"inline":"none","computed":"none"},"r1":{"inline":"none","computed":"none","durations":"0s"}}
+      Tests  3 passed (3)
+== chromium split-plain
+PROBE idle {"events":["transitionrun:color","transitionstart:color","transitioncancel:color"],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitionstart:color","transitioncancel:color","transitionrun:color","transitionstart:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"","computed":"--probe-a, translate"},"r1":{"inline":"--probe-a 1s linear, --probe-b 1s linear","computed":"--probe-a, --probe-b","durations":"1s, 1s"}}
+      Tests  3 passed (3)
+== chromium no-repeat
+PROBE idle {"events":["transitionrun:color","transitionstart:color","transitioncancel:color"],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitionstart:color","transitioncancel:color","transitionrun:color","transitionstart:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"--probe-a 1s cubic-bezier(0.2, 0, 0, 1)","computed":"--probe-a"},"r1":{"inline":"--probe-a 1s linear, --probe-b","computed":"--probe-a, --probe-b","durations":"1s, 0s"}}
+      Tests  3 passed (3)
+== firefox head
+PROBE idle {"events":["transitionrun:color","transitionstart:color","transitionend:color"],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"--probe-a 1s cubic-bezier(0.2, 0, 0, 1)","computed":"--probe-a"},"r1":{"inline":"--probe-a 1s linear, --probe-b 1s linear","computed":"--probe-a, --probe-b","durations":"1s, 1s"}}
+      Tests  3 passed (3)
+== firefox base
+PROBE idle {"events":[],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitionstart:color"],"sameAnimation":true,"count":1,"runningState":"running"}
+PROBE lists {"r0":{"inline":"none","computed":"none"},"r1":{"inline":"none","computed":"none","durations":"0s"}}
+      Tests  3 passed (3)
+== firefox split-plain
+PROBE idle {"events":["transitionrun:color","transitionstart:color","transitionend:color"],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"","computed":"--probe-a, translate"},"r1":{"inline":"--probe-a 1s linear, --probe-b 1s linear","computed":"--probe-a, --probe-b","durations":"1s, 1s"}}
+      Tests  3 passed (3)
+== firefox no-repeat
+PROBE idle {"events":["transitionrun:color","transitionstart:color","transitionend:color"],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitionstart:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"--probe-a 1s cubic-bezier(0.2, 0, 0, 1)","computed":"--probe-a"},"r1":{"inline":"--probe-a 1s linear, --probe-b","computed":"--probe-a, --probe-b","durations":"1s, 0s"}}
+      Tests  3 passed (3)
+== webkit head
+PROBE idle {"events":[],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"--probe-a 1s cubic-bezier(0.2, 0, 0, 1)","computed":"--probe-a"},"r1":{"inline":"","computed":"--probe-a, --probe-b, opacity","durations":"1s"}}
+      Tests  3 passed (3)
+== webkit base
+PROBE idle {"events":[],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitionstart:color"],"sameAnimation":true,"count":1,"runningState":"running"}
+PROBE lists {"r0":{"inline":"none","computed":"none"},"r1":{"inline":"","computed":"--probe-a, --probe-b, opacity","durations":"1s"}}
+      Tests  3 passed (3)
+== webkit split-plain
+PROBE idle {"events":[],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"","computed":"--probe-a, translate"},"r1":{"inline":"","computed":"--probe-a, --probe-b, opacity","durations":"1s"}}
+      Tests  3 passed (3)
+== webkit no-repeat
+PROBE idle {"events":[],"color":"rgb(5, 5, 5)","animations":0}
+PROBE running {"events":["transitionrun:color","transitioncancel:color","transitionrun:color","transitionstart:color"],"sameAnimation":false,"count":1,"runningState":"idle"}
+PROBE lists {"r0":{"inline":"--probe-a 1s cubic-bezier(0.2, 0, 0, 1)","computed":"--probe-a"},"r1":{"inline":"","computed":"--probe-a, --probe-b, opacity","durations":"1s"}}
+      Tests  3 passed (3)
