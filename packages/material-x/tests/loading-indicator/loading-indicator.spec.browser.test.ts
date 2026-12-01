@@ -1,3 +1,4 @@
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
 import { commands } from 'vitest/browser';
 import type LoadingIndicator from '../../src/loading-indicator/loading-indicator.ts';
@@ -5,6 +6,24 @@ import '../../src/loading-indicator/loading-indicator.ts';
 import { capture, pixels, resolveComputed } from '../browser.ts';
 
 const CONTRACT = 'loading-indicator';
+
+/**
+ * The rotation, in ms. No token of `md.comp.loading-indicator` carries it.
+ *
+ * Source: Jetpack Compose's `LoadingIndicator.kt`,
+ * `GlobalRotationDurationMillis`, kept for the rotation by the owner's ruling
+ * of 2026-11-30 (`repo:RD-82`). Reviewed: 2026-12-01. It can't come from tproc,
+ * because the store has no token for it.
+ */
+const ROTATION = 4666;
+
+/**
+ * The scale at the pulse's peak. Source: the spec video's measurement in the
+ * loading indicator research, which the owner required on 2026-12-01
+ * (`repo:RD-83` property 7). Reviewed: 2026-12-01. It can't come from tproc,
+ * because the store has no token for it.
+ */
+const PULSE_SCALE = 1.04;
 
 /** The frame around an indicator, so a shape outside its box would show. */
 const MARGIN = 16;
@@ -46,15 +65,8 @@ function createIndicator(contained = false): LoadingIndicator {
   return indicator;
 }
 
-/** A CSS duration in ms, as the browser computes it. */
-function milliseconds(value: string): number {
-  return Number.parseFloat(resolveComputed('animation-duration', value)) * 1000;
-}
-
-/** The ms of a tick: the rotation token over the seven shapes. */
-async function tick(): Promise<number> {
-  return milliseconds(await token('rotation.duration')) / 7;
-}
+/** A tick, in ms: the seven shapes close one rotation. */
+const TICK = ROTATION / 7;
 
 /** The computed timing function of the shape's animation `name`. */
 function timingOf(indicator: LoadingIndicator, name: string): string {
@@ -185,7 +197,7 @@ describe('mx-loading-indicator visual contract', () => {
       'should keep shape %i at rest within the tokenized active size',
       async (k) => {
         const limit = pixels(await token('active-indicator.size')) / 2;
-        const found = await redPixels(k * (await tick()) + REST);
+        const found = await redPixels(k * TICK + REST);
 
         expect({
           drawn: found.length > 0,
@@ -198,7 +210,7 @@ describe('mx-loading-indicator visual contract', () => {
     it.each(SHAPES)(
       'should keep shape %i inside the box in the middle of a tick',
       async (k) => {
-        const found = await redPixels(k * (await tick()) + MID_TICK);
+        const found = await redPixels(k * TICK + MID_TICK);
 
         expect({
           drawn: found.length > 0,
@@ -209,9 +221,7 @@ describe('mx-loading-indicator visual contract', () => {
   });
 
   describe('internal tokens', () => {
-    // Compose's `GlobalRotationDurationMillis`, which the owner kept for the
-    // rotation; no token of the set carries it.
-    it('should rotate once per rotation.duration', async () => {
+    it('should rotate once per the rotation duration', () => {
       const indicator = createIndicator();
       const rotation = indicator
         .getAnimations({ subtree: true })
@@ -221,17 +231,18 @@ describe('mx-loading-indicator visual contract', () => {
         )!;
 
       expect(rotation.effect!.getComputedTiming().duration).toBeCloseTo(
-        milliseconds(await token('rotation.duration')),
+        ROTATION,
         3,
       );
     });
 
-    // `expressive.fast-spatial`'s curve, chosen for the turn and the morph.
-    it('should ease the turn and the morph on morph.easing', async () => {
+    // `repo:RD-83` chooses `expressive.fast-spatial`'s curve for the turn and
+    // the morph.
+    it("should ease the turn and the morph on expressive.fast-spatial's curve", () => {
       const indicator = createIndicator();
       const easing = resolveComputed(
         'animation-timing-function',
-        await token('morph.easing'),
+        motionEffects['expressive.fast-spatial'],
       );
 
       expect([
@@ -240,17 +251,14 @@ describe('mx-loading-indicator visual contract', () => {
       ]).toStrictEqual([easing, easing]);
     });
 
-    // The peak of the pulse measured in the spec video.
-    it('should pulse to pulse.scale at its peak, 110 ms into a tick', async () => {
+    it('should pulse to its peak scale 110 ms into a tick', () => {
       const indicator = createIndicator();
       pauseAt(indicator, 110);
       const scale = Number.parseFloat(
         getComputedStyle(indicator, '::before').scale,
       );
 
-      expect(Math.abs(scale - Number(await token('pulse.scale')))).toBeLessThan(
-        0.005,
-      );
+      expect(Math.abs(scale - PULSE_SCALE)).toBeLessThan(0.005);
     });
   });
 });
