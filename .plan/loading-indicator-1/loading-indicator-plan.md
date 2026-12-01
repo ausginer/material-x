@@ -1,17 +1,17 @@
 # Loading and progress indicators — plan
 
-**Status: planned on 2026-11-30, waiting on the owner's four questions ([below](#questions-for-the-owner)).** Written by an architect on the coordinator's task for the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/loading-indicator-1` after it merged `origin/main` at `f343b7ba7`. The epic's split and the owner's rulings of 2026-11-30 are [`repo:RD-82`](../decisions/RD-82.md). The loading indicator's drawing and motion are [`repo:RD-83`](../decisions/RD-83.md). Both were decided on this branch. The owner's answers to Q1 and Q3 will be one more decision, for the three elements. The labels `IN-…` and `LI-…` are local to this plan.
+**Status: planned on 2026-11-30; the owner answered its four questions on 2026-12-01, and unit 1 is ready for an implementer.** Written by an architect on the coordinator's task for the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/loading-indicator-1` after it merged `origin/main` at `f343b7ba7`. The epic's split and the owner's rulings of 2026-11-30 are [`repo:RD-82`](../decisions/RD-82.md). The loading indicator's drawing and motion are [`repo:RD-83`](../decisions/RD-83.md). Both were decided on this branch. The owner's answers to Q1 and Q3 are [`repo:RD-84`](../decisions/RD-84.md), for the three elements. On 2026-12-01 he also overruled `LI-D3`'s omission of the scale pulse, and `RD-83` is amended for it and for Q2. The labels `IN-…` and `LI-…` are local to this plan.
 
-**What this plan covers:** the epic's split into M3's components and their units ([The epic](#the-epic)), and the first unit, `mx-loading-indicator`, far enough for an implementer once the owner answers ([Unit 1](#unit-1-mx-loading-indicator)). Each progress indicator unit has its own plan, which starts from `RD-82` and the [progress indicators' research](../progress-indicator-1/progress-indicator-research.md).
+**What this plan covers:** the epic's split into M3's components and their units ([The epic](#the-epic)), and the first unit, `mx-loading-indicator`, far enough for an implementer ([Unit 1](#unit-1-mx-loading-indicator)). Each progress indicator unit has its own plan, which starts from `RD-82` and the [progress indicators' research](../progress-indicator-1/progress-indicator-research.md).
 
 ## The answer in short
 
 - **Three elements, named as M3 names the components** (`IN-D1`): `mx-loading-indicator`, `mx-linear-progress-indicator` and `mx-circular-progress-indicator`. Each is a host box. Each is one unit with its own branch and pull request.
 - **The owner's rulings of 2026-11-30 are the epic's rules** (`IN-D2`): Compose is the base where the sources differ, linear indeterminate has Compose's timings, the wave has the tokens' sizes, and circular indeterminate is MDC-Android's `retreat`.
 - **Both token blockers are gone.** The store has `md.comp.loading-indicator` and the three current `md.comp.progress-indicator*` sets since #340 (`repo:RD-69`), which also settled the `goog.ref.brand-color.*` references that #335 was about. No unit waits on tproc.
-- **The loading indicator is the research's `clip-path` prototype, made production code** (`LI-D2`, `LI-D3`): seven shapes as `polygon()` keyframes generated at build time from radial samples, a tick of 4666 ms / 7 on `expressive.fast-spatial`'s curve, and 4666 ms as an internal token. No `Morph` port, no scale pulse, no script.
+- **The loading indicator is the research's `clip-path` prototype, made production code** (`LI-D2`, `LI-D3`): seven shapes as `polygon()` keyframes generated at build time from radial samples, a tick of 4666 ms / 7 on `expressive.fast-spatial`'s curve, the spec video's scale pulse, and 4666 ms as an internal token. No `Morph` port and no script. _(The pulse was added on 2026-12-01, on the owner's word.)_
 - **No shared geometry module.** With no `Morph` port, the loading indicator's shapes and the circular wave share no code worth a module. Each component's geometry is build-time code beside its styles (`LI-D2`).
-- **Four questions are the owner's:** reduced motion, accessibility, a determinate loading indicator, and the order of the units.
+- **The owner answered (a) to the four questions** on 2026-12-01: under reduced motion only the motion that shows activity stays; each indicator is a `progressbar` that the consumer names (`RD-84`); there is no determinate loading indicator (`RD-83`); and the order is loading, linear, circular.
 
 ## Inputs
 
@@ -64,14 +64,14 @@ Recorded in `RD-82` from the researches' sections _The owner's rulings, 2026-11-
 
 ## Unit 1: `mx-loading-indicator`
 
-The owner's answers to Q1, Q2 and Q3 complete it. Each section below says what an answer changes. With the recommended answers, the unit is ready for an implementer as written.
+It implements `RD-83` and, for this element, `RD-84`. The owner's answers of 2026-12-01 are in each section, and the unit is ready for an implementer as written.
 
 ### LI-D1 — The element and its surface
 
 - **A host box** (`IN-D1`). The host is the 48 × 48 container, the shadow tree holds the parts that draw the shape, and the host has no `.host` and no part `impl`. It takes no focus and fires no event.
 - **One attribute: `contained`,** a boolean. Absent, the shape is drawn in `active-indicator.color` on no container. Present, the container is drawn in `contained.container.color` with `container.shape`, and the shape in `contained.active-indicator.color`. It sets `:state(contained)`, by `useAttributes` and `switchState` as `mx-divider` does.
 - **CSS custom properties:** `--md-loading-indicator-color` and `--md-loading-indicator-container-color`, each overriding its token, as `mx-divider`'s two do. Size has no property: a page sets the element's `inline-size` and `block-size`, which beat `:host`, and the drawing scales with the box. The JSDoc says the box should be square.
-- **No determinate form,** unless the owner answers Q2 (b).
+- **No determinate form** (Q2 (a), `RD-83` property 1). A wait whose progress is known uses a progress indicator. Compose's `LoadingIndicator(progress)`, a shape that grows from a circle into SoftBurst, isn't the circular progress indicator, which is an arc that sweeps around a track.
 - **Parts:** none is public. The drawing's elements are the implementer's.
 
 **Not adopted:** an `mx-loading-indicator` that sizes itself from an attribute, such as `size="small"`. M3 gives one size, and a page's CSS on the element already sizes it.
@@ -97,21 +97,32 @@ The owner's answers to Q1, Q2 and Q3 complete it. Each section below says what a
 
 ### LI-D3 — Motion
 
-**Decision.** Three motions, each a CSS animation that repeats forever, with no script:
+**Decision.** Four motions, each a CSS animation that repeats forever, with no script:
 
 | Motion | Period | Timing |
 | --- | --- | --- |
 | Rotation, 360° clockwise | the rotation token, 4666 ms | linear |
 | Turn, a further 90° per tick | 4 ticks | `expressive.fast-spatial`'s curve, per tick |
 | Morph to the next shape | 7 ticks, one rotation | `expressive.fast-spatial`'s curve, per tick |
+| Scale pulse | 1 tick | the spec video's measurement, as one `linear()` |
 
 - **The tick is the rotation token divided by 7,** 666.6 ms, written as a division in the stylesheet so that there is one value. The shapes go SoftBurst, Cookie9Sided, Pentagon, Pill, Sunny, Cookie4Sided, Oval and back to SoftBurst.
 - **The rotation and the turn add.** Whether they are two nested elements or one element with `animation-composition: add` is the implementer's, by bytes. `animation-composition` is Baseline 2023.
-- **The internal token:** the loading indicator's token package appends `'rotation.duration': '4666ms'` and `'morph.easing': motionEffects['expressive.fast-spatial']` with `.append('default', …)`, as `SPECIAL_FILLED_TOKENS` does. Each has a comment that names its source: Compose's `GlobalRotationDurationMillis` and the spec video, which closes seven shapes in one rotation, for the duration; `RD-83` for the curve. They render as private custom properties, with no public override.
+- **The internal tokens:** the loading indicator's token package appends `'rotation.duration': '4666ms'`, `'morph.easing': motionEffects['expressive.fast-spatial']` and `'pulse.scale': '1.04'` with `.append('default', …)`, as `SPECIAL_FILLED_TOKENS` does. Each has a comment that names its source: Compose's `GlobalRotationDurationMillis` and the spec video, which closes seven shapes in one rotation, for the duration; `RD-83` for the curve; the research's measurement of the spec video for the pulse. They render as private custom properties, with no public override. The token names are the implementer's, within the set's style.
 
 **Why fast-spatial's curve.** The owner accepted either. fast-spatial's spring has Compose's damping ratio, 0.6, so its curve over the tick overshoots as Compose's spring does: a peak of 1.092 against 1.091, about 8° past each 90° turn, and an RMS error of 0.044 against 0.073 for slow-spatial's ([`checks/curve-fit.mjs`](probes/checks/curve-fit.mjs)). The overlay doesn't separate them: mean mismatch 3.09% against 2.93%. So the curve that keeps both implementations' bounce is chosen.
 
-**No scale pulse** (the research's open questions 1 and 3). No implementation has it, it was measured on one tick only, and the owner closed the fidelity work. It would add a fourth animation and a `linear()` easing of about 50 stops. If the owner wants it after seeing the element, it is an addition to the stylesheet alone.
+**The scale pulse** (the research's open questions 1 and 3; `RD-83` property 7). _Corrected 2026-12-01 on the owner's word: this paragraph said there was no pulse ([Revisions](#revisions))._ The owner: _"the pulse is mandatory, it's in the video, I added it on purpose."_ It is the prototype's, which matches the [measured table](loading-indicator-research.md#the-spec-video-measured) within 0.2 percentage points in Chromium:
+
+- **The keyframes** go from `scale: 1` to `scale` at the `pulse.scale` token, 1.04. The first keyframe's timing function is one `linear()` that maps the time in the tick to the share of the peak, so the scale is 1 + share × 0.04.
+- **The `linear()` is generated at build time,** as [`loading-indicator.css.ts`](probes/clip-path/loading-indicator.css.ts)'s `PULSE_EASING` does: a Catmull-Rom curve through the points below, sampled four times per segment, with each time as a percentage of the tick. The points are a constant of the generator, with a comment that names the research's table.
+
+  | ms into the 666.7 ms tick | 0 | 44 | 77 | 110 | 177 | 211 | 244 | 277 | 327 | 377 | 411 | 610 | 644 | 666.7 |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | share of the peak | 0 | 0.46 | 0.97 | 1 | 0.78 | 0.59 | 0.23 | −0.05 | −0.17 | −0.07 | 0 | 0 | −0.11 | 0 |
+
+- **Its period is the tick,** and it starts with the turn and the morph. It is the shape's `scale`, about the shape's centre, so it composes with the rotation and the turn, which are `rotate`. A contained indicator's container doesn't pulse.
+- **The curve stays fast-spatial's.** The owner, 2026-12-01: _"the curves don't differ much overall; the timing is what matters, and we settled that with the 4666 token."_
 
 **The morph's overshoot.** With an easing above 1, Chromium extrapolates `clip-path` past the last keyframe, so the shape overshoots too. Firefox and WebKit weren't read. The unit reads them (`LI-T3` below). If an engine clamps, the shape stops at its target while the turn still overshoots. That difference isn't a stop: the implementer reports it, and the component page doesn't need to state it.
 
@@ -119,19 +130,19 @@ The owner's answers to Q1, Q2 and Q3 complete it. Each section below says what a
 
 ### LI-D4 — Tokens
 
-`md.comp.loading-indicator` without `container.color`, which is deprecated, and with `LI-D3`'s two appended tokens. Every value the drawing uses is a token or derived from one: the container's 48 × 48 and full shape, the 38dp active size as its ratio to the container, and the three colours. No literal is owed besides the internal tokens.
+`md.comp.loading-indicator` without `container.color`, which is deprecated, and with `LI-D3`'s three appended tokens. Every value the drawing uses is a token or derived from one: the container's 48 × 48 and full shape, the 38dp active size as its ratio to the container, and the three colours. No literal is owed besides the internal tokens.
 
 ### LI-D5 — Accessibility (Q3)
 
-With Q3 (a), recommended:
+Q3 (a), answered on 2026-12-01 and recorded as `RD-84` properties 1 to 3:
 
-- **The host's internals set the role `progressbar`,** and no value: an indeterminate progress bar has none. With Q2 (b), determinate sets `ariaValueNow`, `ariaValueMin` and `ariaValueMax`.
+- **The host's internals set the role `progressbar`,** and no value: an indeterminate progress bar has none.
 - **No default name.** The consumer names it with `aria-label` or `aria-labelledby` on the host, which a host box takes directly. The JSDoc and the component page say so, and that axe's `aria-progressbar-name` reports an unnamed one.
 - **No live region and no `aria-busy`:** the region that is loading is the consumer's, and so is its `aria-busy`. The component page shows that.
 
 ### LI-D6 — Reduced motion (Q1)
 
-With Q1 (a), recommended: under `prefers-reduced-motion: reduce`, the turn and the morph stop and the rotation stays. The shape rests as SoftBurst and turns at 360° per 4666 ms, linear. The motion that says _still working_ stays; the bounce and the change of shape stop. The other answers are in [Q1](#q1--what-does-reduced-motion-change).
+Q1 (a), answered on 2026-12-01 and recorded as `RD-84` property 4: under `prefers-reduced-motion: reduce`, the turn, the morph and the pulse stop, and the rotation stays. The shape rests as SoftBurst at scale 1 and turns at 360° per 4666 ms, linear. **The pulse is decorative:** it is a bounce on top of the morph, and the rotation alone says _still working_.
 
 ### Stopping boundary
 
@@ -151,10 +162,11 @@ The rows name no engine. CI runs each in Chromium, Firefox and WebKit. Each witn
   - **LI-T2, the rotation:** at _k_ ticks, the shape has turned 360 × _k_ / 7 + 90 × _k_ degrees from where it was at time 0, and after 28 ticks every animation is where it started. **Witness:** a rotation that isn't linear fails it.
   - **LI-T3, the curve:** at fast-spatial's peak, about 251/650 of a tick, the turn is past its 90° by more than 5°. The row also reports whether the shape at that time is past its target, which is the extrapolation of `LI-D3`, and doesn't fail on it. **Witness:** a `linear` or `ease` timing function fails the turn's assertion.
   - **LI-T4, `contained`:** `:state(contained)` follows the attribute, both ways.
-  - **LI-T5, reduced motion,** per Q1: under an emulated `prefers-reduced-motion: reduce`, with (a), the shape is SoftBurst at every time and the rotation is unchanged. **Witness:** without the media rule, the shape changes.
+  - **LI-T5, reduced motion** (`RD-84` property 4): under an emulated `prefers-reduced-motion: reduce`, the shape is SoftBurst at scale 1 at every time, and the rotation is unchanged. **Witness:** without the media rule, the shape changes.
   - **LI-T6, focus:** no tab stop, and `focus()` doesn't focus it.
-- **`loading-indicator/loading-indicator-a11y.browser.test.ts`,** per Q3, in Chromium's tree by CDP, as `list-roles.browser.test.ts` does, and in the three engines through the internals: with (a), one `progressbar` node with no value, named by a host `aria-label` and by `aria-labelledby`, with no `generic` between it and its parent. **Witness:** a `role` set on a shadow element instead of the internals fails it.
-- **`loading-indicator/loading-indicator.spec.browser.test.ts`,** a visual contract through the bridge (`test-visual-contract`): the host's size is the container tokens'; uncontained, the shape's colour is `active-indicator.color` and there is no container colour; contained, the container's colour and full shape and the shape's colour are the contained tokens'. **The active size,** observed independently: at seven rest frames and seven mid-tick frames, no pixel of the shape's colour is further than 19px plus the anti-aliasing tolerance from the centre of the 48px box. **Witness:** the shapes without `calculateScaleFactor` fail it. The two internal tokens are rows with their provenance.
+  - **LI-T7, the pulse:** paused at 110 ms into a tick, the shape's computed `scale` is 1.04 within 0.005; at 327 ms it is below 1; from 411 ms to 600 ms it is 1 within 0.002. **Witness:** without the pulse animation, the 110 ms assertion fails; with a `linear` timing function, the 327 ms one does.
+- **`loading-indicator/loading-indicator-a11y.browser.test.ts`,** per Q3, in Chromium's tree by CDP, as `list-roles.browser.test.ts` does, and in the three engines through the internals: one `progressbar` node with no value, named by a host `aria-label` and by `aria-labelledby`, with no `generic` between it and its parent. **Witness:** a `role` set on a shadow element instead of the internals fails it.
+- **`loading-indicator/loading-indicator.spec.browser.test.ts`,** a visual contract through the bridge (`test-visual-contract`): the host's size is the container tokens'; uncontained, the shape's colour is `active-indicator.color` and there is no container colour; contained, the container's colour and full shape and the shape's colour are the contained tokens'. **The active size,** observed independently: at seven rest frames, taken between 411 ms and 600 ms into each tick where the pulse rests, no pixel of the shape's colour is further than 19px plus the anti-aliasing tolerance from the centre of the 48px box; at seven mid-tick frames, none is outside the 48px box. **Witness:** the shapes without `calculateScaleFactor` fail the rest frames. The three internal tokens are rows with their provenance.
 - **`loading-indicator/loading-indicator.visual.browser.test.ts`:** the seven rest shapes, uncontained and contained, at paused times. The owner records the baselines (`RD-13`).
 - **Node:** `package-entries` with the new entry, and the runtime-shape snapshot of `traits-baseline`.
 
@@ -162,7 +174,7 @@ The rows name no engine. CI runs each in Chromium, Firefox and WebKit. Each witn
 
 No limit applies before the first release (`RD-24`). The implementer reports Brotli for `loading-indicator/loading-indicator` and `complete`, by composition (`CONTRIBUTING.md` §15).
 
-- **Expected, unmeasured:** about 3 KB for the entry, of which about 2.2 KB is the shapes' keyframes.
+- **Expected, unmeasured:** about 3.3 KB for the entry, of which about 2.2 KB is the shapes' keyframes and about 0.3 KB the pulse's `linear()` (inferred from its 53 stops).
 - **Over 5 KB** returns to the architect with what takes the bytes ([Stopping boundary](#stopping-boundary)).
 
 ### What the unit delivers
@@ -176,11 +188,11 @@ On this branch, one pull request with this plan, `Closes` the unit's issue:
 
 **Docs and Storybook.** The JSDoc gives the attribute, the state, the two custom properties, the name, the square box and reduced motion. The component page gives the usage with a name, `contained`, the region's `aria-busy`, sizes, reduced motion, and when to use a progress indicator instead, as MDC-Android's documentation says: a wait over five seconds, or a process whose progress is known. The stories are a playground with `contained`, the two forms side by side, sizes, and the element in a loading region.
 
-**The prototype's files aren't copied as they are.** Its switches for the tick, the curve, the pulse and reduced motion, its determinate form and its `Overlay` story are research tools. The probes stay in this record.
+**The prototype's files aren't copied as they are.** Its switches for the tick, the curve, the pulse and reduced motion, its determinate form and its `Overlay` story are research tools. The pulse itself is kept, always on. The probes stay in this record.
 
 ### Out of scope
 
-- **A determinate loading indicator,** unless Q2 (b).
+- **A determinate loading indicator** (Q2 (a)).
 - **The loading indicator inside a button,** or as a pull-to-refresh: a later composition with its own plan.
 - **`shape()` and a `Morph` port** (`LI-D2`).
 
@@ -194,18 +206,20 @@ On this branch, one pull request with this plan, `Closes` the unit's issue:
 
 | Research | Question | Where it is answered |
 | --- | --- | --- |
-| Loading 1, 3 | The pulse and its form | `LI-D3`: no pulse |
-| Loading 4, progress 5 | Reduced motion | Q1, the owner's |
+| Loading 1, 3 | The pulse and its form | `LI-D3`: the owner's pulse, the prototype's points |
+| Loading 4, progress 5 | Reduced motion | Q1 (a), `RD-84` |
 | Loading 5, progress 7 | Geometry fidelity | `LI-D2`, `IN-D2`: no port |
 | Loading 6 | Where the geometry lives | `LI-D2` |
 | Loading 7 | Tokens | the store has them, `RD-69` |
-| Loading 8 | Determinate loading indicator | Q2, the owner's |
+| Loading 8 | Determinate loading indicator | Q2 (a), `RD-83` |
 | Loading 9, progress 11 | Engines | the rows; each progress plan |
 | Progress 6 | Circular wave without CSS `d` | the circular unit's plan (`IN-D2`) |
 | Progress 9 | Handoff and animated value | the progress units' plans |
-| Progress 10 | Accessibility | Q3, the owner's |
+| Progress 10 | Accessibility | Q3 (a), `RD-84` |
 
 ## Questions for the owner
+
+**Answered 2026-12-01 by the owner, all four (a),** relayed by the coordinator. Q1 and Q3 are `RD-84`, and Q2 is `RD-83` property 1. Q4's answer is the queue's order. On Q2 the owner asked whether the determinate form meant the circular progress indicator, and answered _"if so, (a)"_. It didn't: Compose's determinate `LoadingIndicator(progress)` is a loading indicator whose shape grows from a circle into SoftBurst, and the circular progress indicator is a separate component, an arc that sweeps around a track. (a) is the answer either way.
 
 ### Q1 — What does reduced motion change?
 
@@ -242,16 +256,16 @@ For the three elements:
 ## Record entries
 
 - **[`repo:RD-82`](../decisions/RD-82.md)** — the epic: `IN-D1` to `IN-D3` and the owner's rulings.
-- **[`repo:RD-83`](../decisions/RD-83.md)** — the loading indicator: `LI-D1` to `LI-D4`, with no determinate form.
-- **When the owner answers:** Q1 and Q3 mint one decision for the three elements, which `LI-D5` and `LI-D6` implement in unit 1. Q2 (b) supersedes `RD-83` with a decision that adds the determinate form, and (a) and (c) change nothing in it. Q4's answer is the queue's order, which the record doesn't hold.
+- **[`repo:RD-83`](../decisions/RD-83.md)** — the loading indicator: `LI-D1` to `LI-D4`, with no determinate form. Amended on 2026-12-01, before merge, for the pulse and Q2 (a).
+- **[`repo:RD-84`](../decisions/RD-84.md)** — Q1 (a) and Q3 (a) for the three elements, which `LI-D5` and `LI-D6` implement in unit 1.
 
-Both numbers came from `.scripts/next-id.sh` on 2026-11-30.
+Each number came from `.scripts/next-id.sh`: `RD-82` and `RD-83` on 2026-11-30, `RD-84` on 2026-12-01. Q4's answer is the queue's order, which the record doesn't hold.
 
 ## Proposed queue items
 
 For the coordinator, under the epic #368. Each title and description is a proposal in [`work-queue.md`](../../.agents/docs/work-queue.md)'s form.
 
-1. **`repo:RD-83 — material-x: mx-loading-indicator`.** _material-x has no loading indicator. When done, `mx-loading-indicator` shows M3 Expressive's seven-shape loop, uncontained and contained, with its tests, component page and stories. Size: medium._ It waits on the owner's Q1 to Q3.
+1. **`repo:RD-83 — material-x: mx-loading-indicator`.** _material-x has no loading indicator. When done, `mx-loading-indicator` shows M3 Expressive's seven-shape loop, uncontained and contained, with its tests, component page and stories. Size: medium._ The owner's answers are recorded, so it is ready for an implementer.
 2. **`material-x: mx-linear-progress-indicator`.** _material-x has no linear progress indicator. When done, `mx-linear-progress-indicator` shows determinate and indeterminate progress, flat and wavy, with the stop indicator. Size: large._
 3. **`material-x: mx-circular-progress-indicator`.** _material-x has no circular progress indicator. When done, `mx-circular-progress-indicator` shows determinate and indeterminate progress, flat and wavy, in every supported browser. Size: large._
 4. **A documentation item,** after the first merge: _`architecture.md`, `accessibility.md` and the README don't list the new indicators. When done, each lists the merged ones. Size: small._ `Record: none yet.`
@@ -261,3 +275,4 @@ Items 2 and 3 have no address of their own yet: `RD-82` is the epic's, and `work
 ## Revisions
 
 - **2026-11-30** — written, with `RD-82` and `RD-83`.
+- **2026-12-01** — the owner's answers, all (a): `RD-84` for Q1 and Q3, and `RD-83` amended for Q2. On his word the scale pulse is required: `LI-D3` gained the pulse and its table, `LI-D4` a third internal token, `LI-D6` the pulse's stop, the tests `LI-T7`, and the spec row's rest frames the pulse's rest. Until then `LI-D3` said: _"**No scale pulse** (the research's open questions 1 and 3). No implementation has it, it was measured on one tick only, and the owner closed the fidelity work. It would add a fourth animation and a `linear()` easing of about 50 stops. If the owner wants it after seeing the element, it is an addition to the stylesheet alone."_
