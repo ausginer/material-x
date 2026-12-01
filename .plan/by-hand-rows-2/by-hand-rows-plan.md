@@ -1,6 +1,6 @@
 # Rows that read a value given by hand through `effective` — plan
 
-Written by an architect on 2026-12-01, on the coordinator's task for #395, on `repo/by-hand-rows-2` from `origin/main` at `c2090094c`. It plans the implementation of [`repo:RD-86`](../decisions/RD-86.md) property 5 and mints no decision. It corrects one reading of RD-86 ([below](#the-outlined-buttons-outline-width)), and leaves three questions to the owner ([§Owner decisions](#owner-decisions)). It later rules on #406's feature proof ([§Ruling](#ruling-on-406s-reviewer-1-the-select-menus-sets)).
+Written by an architect on 2026-12-01, on the coordinator's task for #395, on `repo/by-hand-rows-2` from `origin/main` at `c2090094c`. It plans the implementation of [`repo:RD-86`](../decisions/RD-86.md) property 5 and mints no decision. It corrects one reading of RD-86 ([below](#the-outlined-buttons-outline-width)), and leaves three questions to the owner ([§Owner decisions](#owner-decisions)). It later rules on #406's feature proof ([§Ruling](#ruling-on-406s-reviewer-1-the-select-menus-sets)) and on the owner's withdrawal of OD-1 ([§OD-1 withdrawn](#od-1-withdrawn-the-select-menus-reads-are-removed)).
 
 ## The answer in short
 
@@ -89,6 +89,8 @@ Each of these 12 reads has a candidate source that this environment can't confir
 
 ### OD-1 — The select's menu: the menus spec page, or the list's tokens
 
+**Withdrawn by the owner on 2026-12-01.** Its reads are removed from this unit ([below](#od-1-withdrawn-the-select-menus-reads-are-removed)).
+
 **Reads:** `menu.container.padding.block` 8px, `menu.list-item.padding.inline` 12px, `menu.list-item.gap` 12px and `menu.list-item.disabled.opacity` 0.38, for the filled and the outlined select: 8 reads in `select/select.spec.browser.test.ts`. The package cites `https://m3.material.io/components/menus/specs` in `src/select/styles/utils.ts`.
 
 - **(a) The menus spec page, as the package cites it. Recommended.** Each row states its literal with that page as `source`, once someone who can read the page confirms the value and names the section it's under. If the page now shows only the expressive menu, a value that it doesn't show falls to (b) or (c). Why: the select's own current set still gives its menu item 48 dp and label-large text, which are the baseline menu's, so the list's and the expressive menus' metrics describe another item.
@@ -138,7 +140,7 @@ Each of these 12 reads has a candidate source that this environment can't confir
 
 ## Ruling on #406's `reviewer-1`: the select menu's sets
 
-**Ruled 2026-12-01 by the architect,** on the [feature proof](reviews/feature-proof-claude.md#reviewer-1--the-select-menus-gap-and-disabled-opacity-apply-rd-86-property-2-to-the-mdcompmenus-family-differently)'s `reviewer-1`, relayed by the coordinator, read at `29084e064`. **The gap row is right, and the disabled-opacity row changes to a literal.** No drawn value changes.
+**Ruled 2026-12-01 by the architect,** on the [feature proof](reviews/feature-proof-claude.md#reviewer-1--the-select-menus-gap-and-disabled-opacity-apply-rd-86-property-2-to-the-mdcompmenus-family-differently)'s `reviewer-1`, relayed by the coordinator, read at `29084e064`. **The gap row is right, and the disabled-opacity row changes to a literal.** No drawn value changes. **Superseded** in its outcome by the [withdrawal of OD-1](#od-1-withdrawn-the-select-menus-reads-are-removed), which removes these rows.
 
 **`md.comp.menus` isn't the set of the select's menu,** and neither is `md.comp.menus.standard`. The store says so in the sets' own descriptions ([`probes/menu-sets.ts`](probes/menu-sets.ts), [`checks/menu-sets.txt`](checks/menu-sets.txt), release `2026-11-19_06-20-01`):
 
@@ -168,6 +170,27 @@ So RD-86 property 2 gives a literal for each of the four. The gap's `reason` hol
 - **`createSpecialMenuTokens`'s comment** (`src/select/styles/utils.ts`) names no `md.comp.menus` token. It says that the opacity is the baseline menu's, which `md.comp.menu.list-item.disabled.label-text.opacity` gave before its deprecation, and that no current token of the select's or the baseline menu's sets gives the three measurements.
 - **The report's OD-1 bullet and the comment bullet** say the same, and the report records this ruling.
 - **Witness,** in Chromium: the select spec file passes unmutated, and the opacity mutation (`0.38` → `0.5`) fails the two opacity rows on the drawn value, as before. The size reading stays byte-identical. CI's `verify` covers the other engines.
+
+**RD-86 property 5** is corrected on this branch, in the same commit as this ruling.
+
+## OD-1 withdrawn: the select menu's reads are removed
+
+**Ruled 2026-12-01 by the architect,** on the owner's ruling relayed by the coordinator, read at `41290c78f`. **The owner withdrew OD-1's confirmation.** The 8, 12 and 12 came from the baseline menu's redline and table, and material-x implements Material 3 Expressive. OD-3 stands. This supersedes the [ruling above](#ruling-on-406s-reviewer-1-the-select-menus-sets) in what it concluded: the requirement of the select's menu is the expressive menu, and the ruling's reading of the store still holds, since it described the menu that the select draws today.
+
+**The four reads have no requirement that today's drawn values meet.** The expressive menu gives the item's inline space as 16 and draws the container, the item and the icons differently ([#414](https://github.com/ausginer/material-x/issues/414)). Which expressive token, if any, gives the container's block padding is #414's to decide. So:
+
+- **Not a literal cited to the baseline menu.** Its source is the requirement's own, by RD-86 property 2, and the owner has withdrawn the baseline menu as the requirement. A row citing it would assert a requirement that no record holds.
+- **Not the expressive tokens now.** Two of the four rows would fail on today's drawn values, and the block padding's token isn't chosen. #414 changes the package and these rows together.
+- **Not the package's values.** RD-86 property 2 rejects the package as a literal's source.
+
+**So #406 removes the four reads** (8 rows, for the two variants), and #414's rows replace them. #406 still meets RD-86 property 5 for the other 22 reads, and property 5 now says so. The menu's other rows read tokens that the package selects, through `effective`, as RD-86 property 3 says, and stay until #414 changes the selection.
+
+**The implementer changes, in #406:**
+
+- **`select.spec.browser.test.ts`:** remove the rows _"should pad the menu in its block axis"_, _"should pad each item in its inline axis"_, _"should separate an item's parts by its gap"_ and _"should draw a disabled item's label at its opacity"_, with `MENU_PADDING_BLOCK`, `MENU_ITEM_PADDING_INLINE`, `MENU_ITEM_GAP`, `MENU_ITEM_DISABLED_OPACITY` and their provenance blocks, and any helper or import left unused. One comment where they were says that the menu's block padding, the item's inline padding, the gap and a disabled item's opacity have no row until the menu draws the expressive menu (#414).
+- **`createSpecialMenuTokens`'s comment** (`src/select/styles/utils.ts`) cites no source as the requirement of these four values. It says that they are the baseline menu's, which the select's menu draws until it draws the expressive menu (#414). No value changes.
+- **The report:** OD-1's bullet says that the owner withdrew its confirmation on 2026-12-01, and that its 8 reads are removed for #414. The counts become 22 reads changed and 8 removed. The witness table and `checks/witness.txt` keep the select menu's four mutations only as a record of what they showed before the removal, or drop them, and say which.
+- **Witness,** in Chromium: the select spec file passes. No row's expectation changes, and no read is added, so the probe isn't run again. The size reading stays byte-identical. CI's `verify` covers the other engines.
 
 **RD-86 property 5** is corrected on this branch, in the same commit as this ruling.
 
