@@ -1,6 +1,6 @@
 #### DRD-73 — The lift writes against the user agent's `[popover]` style only what promotion changed, and keeps the visual's custom-property transitions
 
-**Status:** decided on 2026-11-30 by the architect, on `drag/lift-styles-1`, for #373, with the owner's answers to the [plan](../lift-styles-1/lift-styles-plan.md)'s Q1 (a) and Q2 (a) the same day (the note at the end). Unimplemented.
+**Status:** decided on 2026-11-30 by the architect, on `drag/lift-styles-1`, for #373, with the owner's answers to the [plan](../lift-styles-1/lift-styles-plan.md)'s Q1 (a) and Q2 (a) the same day (the note at the end). **Implemented** by [#387](https://github.com/ausginer/material-x/pull/387).
 
 **Decided on 2026-11-30 by the architect, on `drag/lift-styles-1` from `main` at `bcc15498e`, on the owner's answers to Q1 and Q2.** For [#373](https://github.com/ausginer/material-x/issues/373), which is `repo:RD-78`'s Q3 (a): a reading of the three `!important` declarations in `mx-list-item` and `mx-sortable-list`, which outrank the inline styles that the lift writes. The owner, translated, relayed by the coordinator: _"first of all we need to understand whether we're overriding the UA (maybe `all: unset` instead of `!important` would be enough), or aiming at yet another preflight."_ `.scripts/next-id.sh` handed out the number.
 
