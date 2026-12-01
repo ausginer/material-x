@@ -222,6 +222,7 @@ On this branch, one pull request with this plan, `Closes #383`:
 - `packages/material-x/src/progress-indicator/`: the element, the trait module, the core, the runtime module, the styles, the token packages and the geometry, the JSDoc, `linear-progress-indicator.mdx` and `linear-progress-indicator.stories.tsx`;
 - `files.json`, `react.ts`, `package.json`'s `files`, and the visual-contract registry;
 - the tests above;
+- the element's entries in `.agents/docs/architecture.md`'s host box category, in `.agents/docs/accessibility.md`, and in `packages/material-x/README.md`'s component list, as #407 adds the loading indicator's for #385;
 - `RD-87`'s and `RD-84`'s status sentences.
 
 **Docs and Storybook.**
@@ -273,3 +274,4 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 
 - **2026-12-01** — written, with `RD-87`, and the carrier probe in three engines.
 - **2026-12-01, the owner's answer to Q1: (a).** `LP-D3` gained _The value's change_, `LP-T10` its values, and `LP-D5` lost _"(whatever Q1 answers)"_. The status line records the merge of `main` at `5b151e932`. Until then the status line said _"one question for the owner (Q1)"_ and _"It merges `main` once #392 merges."_, and `LP-T10` said _"per Q1's answer, the line's head halfway through the change. Under (c), a change takes no time."_
+- **2026-12-01** — _What the unit delivers_ gained the element's entries in `architecture.md`, `accessibility.md` and the README, so that #385 closes with the loading indicator's.
