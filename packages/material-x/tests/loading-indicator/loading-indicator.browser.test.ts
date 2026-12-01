@@ -263,12 +263,16 @@ describe('mx-loading-indicator', () => {
       );
     });
 
-    // In each row, an earlier indicator has used the stylesheet and gone, so
-    // no indicator is connected when the setting changes.
+    // In each row, an earlier indicator is drawn under the other setting, which
+    // it takes while connected, and is removed, so no indicator is connected
+    // when the setting changes.
     itFailsInWebKit(
-      'should keep only the rotation in an indicator connected after reduced motion was turned on with none connected (#401)',
+      'should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)',
       async () => {
-        createIndicator().remove();
+        const earlier = createIndicator();
+        await commands.emulateReducedMotion(false);
+        await animationNames(earlier);
+        earlier.remove();
         await commands.emulateReducedMotion(true);
 
         expect(await animationNames(createIndicator())).toStrictEqual([
@@ -278,7 +282,7 @@ describe('mx-loading-indicator', () => {
     );
 
     itFailsInWebKit(
-      'should run every motion in an indicator connected after reduced motion was turned off with none connected (#401)',
+      'should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)',
       async () => {
         const earlier = createIndicator();
         await commands.emulateReducedMotion(true);
