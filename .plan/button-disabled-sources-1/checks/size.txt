@@ -1,0 +1,27 @@
+# node .scripts/size-reading.ts, Brotli bytes, 2026-12-01. main: origin/main 5b151e932; patch: 7340c3a8e, the owner's patch; repair: the repair in the working tree over aeedf9ca1. Rows whose three figures are equal are left out: box-quad, core element and emitter, select/option, top-app-bar, and every drag row.
+row	main	patch	repair	patch-main	repair-patch	total
+material-x button/button	4916	4933	4931	+17	-2	+15
+material-x button/icon-button	5221	5222	5194	+1	-28	-27
+material-x button/link-button	4899	4905	4877	+6	-28	-22
+material-x button/switch-button	5467	5489	5475	+22	-14	+8
+material-x button/switch-icon-button	5886	5897	5882	+11	-15	-4
+material-x button/split-button	7717	7711	7735	-6	+24	+18
+material-x button-group/button-group	3086	3084	3084	-2	0	-2
+material-x button-group/connected-button-group	4102	4111	4111	+9	0	+9
+material-x card/card	1299	1302	1302	+3	0	+3
+material-x checkbox/checkbox	4249	4263	4263	+14	0	+14
+material-x divider/divider	962	965	965	+3	0	+3
+material-x fab/fab	4117	4111	4111	-6	0	-6
+material-x icon/icon	712	725	725	+13	0	+13
+material-x loading-indicator/loading-indicator	3967	3975	3975	+8	0	+8
+material-x list/list	584	587	587	+3	0	+3
+material-x list/list-item	2840	2838	2838	-2	0	-2
+material-x list/list-button-item	4963	5005	5005	+42	0	+42
+material-x list/list-link-item	5163	5195	5202	+32	+7	+39
+material-x list/sortable-list	10170	10191	10191	+21	0	+21
+material-x radio/radio	3805	3809	3809	+4	0	+4
+material-x select/select	6879	6888	6888	+9	0	+9
+material-x slider/slider	3936	3931	3931	-5	0	-5
+material-x text-field/multiline-text-field	4440	4483	4483	+43	0	+43
+material-x text-field/text-field	8536	8550	8565	+14	+15	+29
+material-x complete	33157	33153	33176	-4	+23	+19

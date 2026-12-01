@@ -57,12 +57,7 @@ export function useSwitchCore(
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
 ): void {
-  const target = useButtonCore(
-    host,
-    template,
-    styles,
-    init,
-  ) as HTMLButtonElement;
+  const [, target] = useButtonCore(host, template, styles, init);
   const innards = internals(host);
 
   useValidatable(host, target);

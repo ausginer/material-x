@@ -18,11 +18,13 @@ export function useShadowDOM(
   templates: readonly HTMLTemplateElement[],
   styles: readonly CSSStyleSheet[],
   init?: Partial<ShadowRootInit>,
-): void {
+): ShadowRoot {
   const root = host.attachShadow({ mode: 'open', ...init });
   root.adoptedStyleSheets = styles as CSSStyleSheet[];
 
   for (const template of templates) {
     root.append(template.content.cloneNode(true));
   }
+
+  return root;
 }

@@ -90,9 +90,9 @@ export default class SplitButton extends SplitButtonConstructor {
 
   constructor() {
     super();
-    useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
+    const root = useCore(this, [splitButtonTemplate], {}, [splitButtonStyles]);
 
-    const trailing = this.shadowRoot!.querySelector('mx-icon-button')!;
+    const trailing = root.querySelector('mx-icon-button')!;
 
     useEvents(
       this,

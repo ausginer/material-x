@@ -76,7 +76,7 @@ export default class Button extends ButtonConstructor {
   constructor() {
     super();
 
-    const target = useButtonCore(
+    const [, target] = useButtonCore(
       this,
       buttonTemplate,
       [elevatedStyles, outlinedStyles, textStyles, tonalStyles],
