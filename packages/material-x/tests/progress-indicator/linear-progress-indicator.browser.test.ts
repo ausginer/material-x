@@ -139,6 +139,26 @@ async function createReducedMotionIndicator(
   return indicator;
 }
 
+/**
+ * An indicator connected after #401's sequence: the earlier rows' indicators
+ * removed, then one like it drawn and removed without reduced motion, then
+ * reduced motion turned on.
+ */
+async function createAfterReducedMotionChange(
+  attributes: Readonly<Record<string, string>>,
+): Promise<LinearProgressIndicator> {
+  for (const connected of document.querySelectorAll(
+    'mx-linear-progress-indicator',
+  )) {
+    connected.remove();
+  }
+
+  const earlier = await createRendered(attributes);
+  earlier.remove();
+  await commands.emulateReducedMotion(true);
+  return await createRendered(attributes);
+}
+
 describe('mx-linear-progress-indicator', () => {
   describe('surface', () => {
     it('should match :state(indeterminate) while it has no value', () => {
@@ -384,24 +404,32 @@ describe('mx-linear-progress-indicator', () => {
       },
     );
 
-    // An earlier indicator is drawn without reduced motion, which it takes
-    // while connected, and is removed, so no indicator is connected when the
-    // setting changes.
+    // #401's sequence: an earlier indicator is drawn without reduced motion,
+    // which it takes while connected, and is removed, so no indicator is
+    // connected when the setting changes. In WebKit, the determinate indicator
+    // takes the change and the indeterminate one keeps the wave's travel.
     itFailsInWebKit(
-      'should not move the wave of an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)',
+      'should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)',
       async () => {
-        const earlier = await createRendered({ value: '0.5', wavy: '' });
-        earlier.remove();
-        await commands.emulateReducedMotion(true);
-        const indicator = await createRendered({ value: '0.5', wavy: '' });
+        const indicator = await createAfterReducedMotionChange({ wavy: '' });
 
-        expect(
-          indicator
-            .shadowRoot!.getAnimations()
-            .map((animation) => (animation as CSSAnimation).animationName),
-        ).toStrictEqual([]);
+        expect(runningAnimations(indicator).toSorted()).toStrictEqual([
+          'head1',
+          'head2',
+          'tail1',
+          'tail2',
+        ]);
       },
     );
+
+    it('should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed', async () => {
+      const indicator = await createAfterReducedMotionChange({
+        value: '0.5',
+        wavy: '',
+      });
+
+      expect(runningAnimations(indicator)).toStrictEqual([]);
+    });
   });
 
   describe('right to left', () => {

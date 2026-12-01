@@ -79,7 +79,7 @@ The indicator isn't a live region and doesn't set `aria-busy`. Set `aria-busy="t
 - **Role:** The indicator is a `progressbar`. While determinate, its value is `value`, from 0 to `max`. While indeterminate, it has no value.
 - **Name:** It has no name of its own. Name it with `aria-label` or `aria-labelledby`, such as _Uploading photos_.
 - **Keyboard:** The indicator adds no tab stop.
-- **Reduced motion:** Under `prefers-reduced-motion: reduce`, a change of the value or of the wave takes no time, and the wave doesn't travel. The indeterminate lines keep their motion, so the indicator still shows that the page is working. In Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards keep the motion from before the change ([#401](https://github.com/ausginer/material-x/issues/401)).
+- **Reduced motion:** Under `prefers-reduced-motion: reduce`, a change of the value or of the wave takes no time, and the wave doesn't travel. The indeterminate lines keep their motion, so the indicator still shows that the page is working. In Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indeterminate indicators added afterwards keep their wave's motion from before the change ([#401](https://github.com/ausginer/material-x/issues/401)).
 - **Forced colors:** The line and the stop indicator are drawn in `CanvasText`, and the track in `GrayText`.
 
 ## Anatomy

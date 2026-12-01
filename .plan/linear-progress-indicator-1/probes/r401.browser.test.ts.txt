@@ -1,0 +1,38 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { createIndicator } from '../progress-indicator/drawing.ts';
+import '../../src/loading-indicator/loading-indicator.ts';
+import { nextFrame } from '../browser.ts';
+
+const names = (root: ShadowRoot | Element) => (('getAnimations' in root) ? (root as ShadowRoot).getAnimations() : []).map((a) => (a as CSSAnimation).animationName);
+async function frames() { await nextFrame(); await nextFrame(); }
+
+it('probe', async () => {
+  const out: string[] = [];
+  for (const [first, second] of [[false, true], [true, false]] as const) {
+    for (const el of document.querySelectorAll('mx-linear-progress-indicator,mx-loading-indicator')) el.remove();
+    await commands.emulateReducedMotion(first);
+    const e = createIndicator({ value: '0.5', wavy: '' });
+    await frames();
+    const before = names(e.shadowRoot!).join(' ');
+    e.remove();
+    await commands.emulateReducedMotion(second);
+    const n = createIndicator({ value: '0.5', wavy: '' });
+    await frames();
+    out.push(`linear ${first}->${second}: earlier [${before}] new [${names(n.shadowRoot!).join(' ')}]`);
+  }
+  for (const [first, second] of [[false, true], [true, false]] as const) {
+    for (const el of document.querySelectorAll('mx-linear-progress-indicator,mx-loading-indicator')) el.remove();
+    await commands.emulateReducedMotion(first);
+    const e = document.createElement('mx-loading-indicator'); document.body.append(e);
+    await frames();
+    const before = e.getAnimations({ subtree: true }).map((a) => (a as CSSAnimation).animationName).join(' ');
+    e.remove();
+    await commands.emulateReducedMotion(second);
+    const n = document.createElement('mx-loading-indicator'); document.body.append(n);
+    await frames();
+    out.push(`loading ${first}->${second}: earlier [${before}] new [${n.getAnimations({ subtree: true }).map((a) => (a as CSSAnimation).animationName).join(' ')}]`);
+  }
+  await commands.emulateReducedMotion(false);
+  throw new Error(`PROBE ${server.browser}\n${out.join('\n')}`);
+});

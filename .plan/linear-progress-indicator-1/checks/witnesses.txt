@@ -57,3 +57,12 @@
        × should have no value once the value is removed
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
       Tests  1 failed | 4 passed | 2 skipped (7)
+
+# 2026-12-01, Chromium, after the ruling on LP-D5: LP-T6's mutation, read with LP-T7's two rows.
+== LP-T6/LP-T7: no reduced-motion rule
+       × should change the value and the amplitude at once
+       × should not move the wave between 0 and 250 ms
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+       × should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 3 passed | 37 skipped (44)
