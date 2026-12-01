@@ -1,0 +1,8 @@
+# packages/material-x at 88e5b4c40, one at a time, wall ms
+cem analyze --config cem.config.ts: 906, 677, 920
+tsdown --config tsdown.config.ts:   3119, 1950, 2336
+vitest --project node, head:                         6437, 5711, 5970, 5815, 5418, 4909
+vitest --project node, build without the cem step:   4260, 4873, 6132
+# custom-elements.json mtime after `--project 'browser*' tests/card/card.browser.test.ts`: unchanged
+# custom-elements.json mtime after all projects filtered to tests/card/card.browser.test.ts: unchanged
+# (the global setup runs only when the node project has files in the run)
