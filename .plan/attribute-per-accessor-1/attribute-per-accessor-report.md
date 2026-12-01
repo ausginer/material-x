@@ -65,5 +65,5 @@ Base: `origin/main` at `50abedc89`, built with the root `aube exec just build` i
 
 ## Status
 
-- `RD-80`'s status sentence names the pull request in the commit after it opens.
+- The pull request is #386. `RD-80`'s status sentence names it, in the commit after the one that opened it.
 - Next: the coordinator, for the feature proof.
