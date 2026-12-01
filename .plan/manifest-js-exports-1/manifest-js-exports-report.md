@@ -1,6 +1,6 @@
 # The manifest lists only the names a module exports when it runs — implementation report
 
-**Implemented 2026-12-01 by the implementer** on `material-x/manifest-js-exports-1`, at the [plan](manifest-js-exports-plan.md) at `be3deb14b`, against #379 r1. The branch's `src` and `cem.config.ts` are those of `origin/main` `79d8e5da3`.
+**Implemented 2026-12-01 by the implementer** on `material-x/manifest-js-exports-1`, at the [plan](manifest-js-exports-plan.md) at `be3deb14b`, against #379 r1. The branch's `src` and `cem.config.ts` are those of `origin/main` `79d8e5da3`. **Implemented** by #391.
 
 ## What changed
 
