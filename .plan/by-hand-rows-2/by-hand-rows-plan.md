@@ -1,6 +1,6 @@
 # Rows that read a value given by hand through `effective` — plan
 
-Written by an architect on 2026-12-01, on the coordinator's task for #395, on `repo/by-hand-rows-2` from `origin/main` at `c2090094c`. It plans the implementation of [`repo:RD-86`](../decisions/RD-86.md) property 5 and mints no decision. It corrects one reading of RD-86 ([below](#the-outlined-buttons-outline-width)), and leaves three questions to the owner ([§Owner decisions](#owner-decisions)).
+Written by an architect on 2026-12-01, on the coordinator's task for #395, on `repo/by-hand-rows-2` from `origin/main` at `c2090094c`. It plans the implementation of [`repo:RD-86`](../decisions/RD-86.md) property 5 and mints no decision. It corrects one reading of RD-86 ([below](#the-outlined-buttons-outline-width)), and leaves three questions to the owner ([§Owner decisions](#owner-decisions)). It later rules on #406's feature proof ([§Ruling](#ruling-on-406s-reviewer-1-the-select-menus-sets)).
 
 ## The answer in short
 
@@ -135,6 +135,41 @@ Each of these 12 reads has a candidate source that this environment can't confir
 **RD-86's status sentence** gets _"Property 5 is **implemented** by #N"_ in a commit after the pull request opens, as `documentation.md` §6 says.
 
 **The pull request** says `Closes #395`.
+
+## Ruling on #406's `reviewer-1`: the select menu's sets
+
+**Ruled 2026-12-01 by the architect,** on the [feature proof](reviews/feature-proof-claude.md#reviewer-1--the-select-menus-gap-and-disabled-opacity-apply-rd-86-property-2-to-the-mdcompmenus-family-differently)'s `reviewer-1`, relayed by the coordinator, read at `29084e064`. **The gap row is right, and the disabled-opacity row changes to a literal.** No drawn value changes.
+
+**`md.comp.menus` isn't the set of the select's menu,** and neither is `md.comp.menus.standard`. The store says so in the sets' own descriptions ([`probes/menu-sets.ts`](probes/menu-sets.ts), [`checks/menu-sets.txt`](checks/menu-sets.txt), release `2026-11-19_06-20-01`):
+
+- `md.comp.menu`, _"Menu (baseline)"_: _"Tokens for baseline GM3 menus. For expressive menus, use `md.comp.menus` instead."_
+- `md.comp.menus`, _"Menus - Common"_: _"Common tokens for expressive menus. For baseline menus, use "Menu (baseline)" tokens `md.comp.menu`."_
+- `md.comp.menus.standard`: _"Color tokens for the standard expressive menu."_
+
+The select draws the baseline menu, as OD-1 found and the owner's source confirms: its rows cite the page's "Menu (baseline)" redline and "Baseline menu padding and size measurements" table. The requirement's sets for it are the select's own `md.comp.{filled,outlined}-select` (`menu.*`) and the baseline `md.comp.menu`. The expressive sets describe another menu: their item is 44 dp with 16 dp inline spaces, where the select's own set gives a 48 dp item. Where an expressive token's value equals the baseline's, as `between-space` and the disabled opacity do, the equality is a coincidence that a later release can break, and not a statement of this menu's requirement.
+
+**What the requirement's sets give for the four menu reads:**
+
+| Read | `md.comp.{filled,outlined}-select` | `md.comp.menu` | Row |
+| --- | --- | --- | --- |
+| `menu.container.padding.block` 8 | none | none | literal, the page (unchanged) |
+| `menu.list-item.padding.inline` 12 | none | none | literal, the page (unchanged) |
+| `menu.list-item.gap` 12 | none | none | literal, the page (unchanged) |
+| `menu.list-item.disabled.opacity` 0.38 | none | `list-item.disabled.label-text.opacity`, 0.38, **deprecated** | literal, the baseline set's token |
+
+So RD-86 property 2 gives a literal for each of the four. The gap's `reason` holds. The opacity row's token reading doesn't: the coordinator's direction took `md.comp.menus.standard` for the baseline menu's set, and `ef7a35855` carried that reading into RD-86 property 5.
+
+**The opacity literal's source is the baseline set's token, cited, not read.** `md.comp.menu.list-item.disabled.label-text.opacity` is Material's own statement of the baseline menu's value, at a pinned release, as the buttons' `transparent` literals cite their sets. Its deprecation redirects to the list's tokens, which OD-1 already set aside: the owner chose the menus page over them. It needs no owner reading, because the store is in the repository.
+
+**The implementer changes, in #406:**
+
+- **The opacity row** (`select.spec.browser.test.ts`) compares with a literal `0.38` that the row states, with `source`: `md.comp.menu.list-item.disabled.label-text.opacity`, set "Menu (baseline)", store release `2026-11-19_06-20-01`; `reviewed`: the change's date; `reason`: that token is deprecated, the select's own sets give no disabled opacity for the menu's item, and `md.comp.menus.standard` is the expressive menu's set. It no longer calls `resolveMaterialTokens`.
+- **The measurements' `reason`** says which sets were consulted: neither the select's sets nor the baseline menu's give them, and `md.comp.menus` is the expressive menus' set.
+- **`createSpecialMenuTokens`'s comment** (`src/select/styles/utils.ts`) names no `md.comp.menus` token. It says that the opacity is the baseline menu's, which `md.comp.menu.list-item.disabled.label-text.opacity` gave before its deprecation, and that no current token of the select's or the baseline menu's sets gives the three measurements.
+- **The report's OD-1 bullet and the comment bullet** say the same, and the report records this ruling.
+- **Witness,** in Chromium: the select spec file passes unmutated, and the opacity mutation (`0.38` → `0.5`) fails the two opacity rows on the drawn value, as before. The size reading stays byte-identical. CI's `verify` covers the other engines.
+
+**RD-86 property 5** is corrected on this branch, in the same commit as this ruling.
 
 ## Risks
 
