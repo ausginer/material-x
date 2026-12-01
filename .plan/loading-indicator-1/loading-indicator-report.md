@@ -1,0 +1,51 @@
+# `mx-loading-indicator` — implementation report
+
+**Canonical entries: `repo:RD-83` — the loading indicator's drawing and motion; `repo:RD-84` — its role, name and reduced motion.** This report is the implementer's for the [plan](loading-indicator-plan.md)'s unit 1, on `material-x/loading-indicator-1` from `f41ae120b` after a merge of `origin/main`, for #382.
+
+## What was built
+
+- **The element,** `src/loading-indicator/loading-indicator.ts`, with `LoadingIndicatorLike` in `loading-indicator-like.ts` (`RD-79`). The host is the 48px container. Its internals' role is `progressbar`, set through `useCore`'s `aria` argument, with no value. `contained` sets `:state(contained)` with `toggleState`, as `mx-fab`'s `tonal` does: `contained` is a boolean, so `switchState`, which the plan names after `mx-divider`, would add the attribute's empty value as the state.
+- **No shadow element.** The shape is the host's `::before`: its background, clipped to the shape's `polygon()`. The contained container is the host's own background. `CONTRIBUTING.md` §Shadow tree structure prefers a pseudo-element to an element that CSS can replace.
+- **The geometry,** `styles/default/geometry.ts`, a port of the prototype to the source conventions, without its circle. It keeps `MaterialShapes.kt`'s Apache-2.0 notice, _Copyright 2024 The Android Open Source Project_, read from the file's header in `androidx-main` on 2026-12-01, and names what it changes. It runs at build time only.
+- **The stylesheet:** `main.styles.css` holds the rules and the rotation, turn and pulse keyframes. `main.css.ts` adds the generated parts: the rest polygon, the morph's eight keyframes and the pulse's `linear()`, from the plan's points. The active size's ratio is read from the store's two length tokens at build time.
+- **The motion.** Each motion is an animation of the `::before`. The rotation animates `transform` and the turn `rotate`, so the two add with no `animation-composition`: two `rotate` animations composed with `add` read 154.3° in Chromium where the sum is 231.4°. The tick is `calc(var(--_rotation-duration) / 7)`, and the turn, the morph and the pulse are counted in ticks, so the tick is the one value.
+- **Tokens,** `styles/default/tokens.ts`: `md.comp.loading-indicator` without `container.color`, and the three internal tokens `rotation.duration`, `morph.easing` and `pulse.scale`, each with a comment that names its source. `full` becomes `var(--_shape-full)`, which is 50%, so the circle follows a resized box.
+- **Forced colors** draw the shape in `CanvasText`, as `mx-divider` draws its line. Without it, the shape takes the forced `Canvas` background and disappears. The plan doesn't name this rule.
+- **Overrides:** `--md-loading-indicator-color` overrides the shape's colour in both forms, and `--md-loading-indicator-container-color` the contained container's.
+- **Registered** in `files.json`, `package.json`'s `files`, `react.ts`, the visual-contract registry (`loading-indicator`), `traits-baseline`'s traits and snapshot, and `axe.browser.test.ts`'s rows.
+- **Docs:** the JSDoc, `loading-indicator.mdx` and `loading-indicator.stories.tsx` (_Playground_, _Forms_, _Sizes_, _In a loading region_).
+
+## Rows
+
+- **`loading-indicator.browser.test.ts`** (45): LI-T1, the shape at 0 to 7 ticks is the generator's polygon within 0.15 percentage points; LI-T2, the angle at 0 to 7 ticks and the start over after 28 ticks; LI-T3, the turn past 95° at the curve's peak, with the morph's mean progress at that time as an annotation: 1.092 in Chromium, so Chromium extrapolates the `clip-path`; LI-T4, the state and the property's reflection; LI-T5, under emulated reduced motion, the first shape at scale 1 and the steady rotation at 0 to 7 ticks; LI-T6, no tab stop and no focus from `focus()`; LI-T7, the pulse at 110 ms, 327 ms and 411 to 600 ms.
+- **`loading-indicator-a11y.browser.test.ts`** (4): the internals' role and absent value, and in Chromium's tree one `progressbar` node in its group, named by `aria-label` and by `aria-labelledby`, with no node between.
+- **`loading-indicator.spec.browser.test.ts`** (23): the container's size, no container colour uncontained, the contained colour and full shape, both shape colours, the active size at seven rest frames (19px plus 1.5px of anti-aliasing from the centre) and the box at seven mid-tick frames, and the three internal tokens.
+- **`loading-indicator.visual.browser.test.ts`:** the seven rest frames, uncontained and contained. It doesn't use `.mx-test-fixture`, whose `!important` rule stops every animation in it, and it passes `screenshotOptions: { animations: 'allow' }`, because Playwright's screenshot cancels infinite animations by default. Both would leave every indicator on its first shape. No baseline is committed (`RD-13`).
+- **`axe.browser.test.ts`:** unnamed, named and contained.
+
+## Witnesses
+
+[Reading](probes/checks/witnesses.txt), [script](probes/checks/witnesses.py), Chromium.
+
+- **LI-T1,** a tick of 650 ms: the shapes at 1 to 7 ticks fail, and so do the rotation rows.
+- **LI-T2,** a rotation that eases: the angle at 1 to 6 ticks fails, and so does LI-T3. At 7 ticks the rotation is whole again.
+- **LI-T3,** a `linear` or an `ease` turn: the row fails, alone, each time.
+- **LI-T4,** no `toggleState`: the state row fails, alone.
+- **LI-T5,** no reduced-motion rule: the shape fails at 0 to 7 ticks, and the rotation at every tick but 4, where the turn is whole.
+- **LI-T7,** no pulse: the 110 ms and 327 ms rows fail. A `linear` pulse fails those and the rest rows.
+- **Accessibility,** no internals role: the three role rows fail. The element has no shadow element on which a role could be set instead.
+- **Active size,** the shapes without the scale factor: the rest frames of shapes 2, 4 and 5 fail.
+- **LI-T6** has no witness in the plan, and none was run.
+
+## Size
+
+Brotli, `just size`, in Chromium's build. `loading-indicator/loading-indicator`: **3964 B** (new). `complete`: 29747 → 33166 (+3419), measured with and without the entry in `files.json`. No other row moves.
+
+## Not measured, now measured
+
+**The cost of a running indicator** ([probe](probes/checks/main-thread.mjs), [reading](probes/checks/main-thread.txt)): five runs of a five-second trace in headless Chromium 158. With one indicator, 1.09 to 1.60 ms of main-thread tasks per frame. The control page, with no indicator, has 0.28 to 0.32 ms. So the indicator costs about 0.8 to 1.3 ms per frame, mostly `PrePaint` and `UpdateLayoutTree`: `clip-path` and its interpolation run on the main thread. **This is over the plan's 1 ms,** so it is reported for the architect, and the unit doesn't change for it.
+
+## Open for the architect
+
+- **axe doesn't report an unnamed indicator.** `RD-84` property 2 asks the JSDoc and the component page to say that axe's `aria-progressbar-name` reports an indicator with no name. axe doesn't see a role set through `ElementInternals`, as `axe.browser.test.ts`'s header says, and its row for an unnamed indicator applies no rule. So the sentence would be false, and the JSDoc and the page leave it out.
+- **The main thread's cost** above.
