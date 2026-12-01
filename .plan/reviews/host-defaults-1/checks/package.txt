@@ -1,0 +1,13 @@
+# At eaece627b, after nx build of @ydinjs/material-x (git status clean afterwards: tsdown wrote the committed exports).
+$ aube exec just publint
+Running publint v0.3.25 for <tmp>/ydinjs-material-x-0.1.0.tgz...
+Unpacking tarball...
+Linting...
+All good!
+$ tar -tzf <pack> | grep -E "preflight|^package/package.json$"
+package/package.json
+package/preflight-restore.css
+$ tar -xzOf <pack> package/package.json | jq ".exports[\"./preflight-restore.css\"]"
+"./preflight-restore.css"
+$ cmp <pack>/preflight-restore.css preflight-restore.css
+identical

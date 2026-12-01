@@ -10,16 +10,7 @@ import {
   use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import {
-  compose,
-  trait,
-  type Composed,
-} from '@ydinjs/core/traits/composition.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Disableable,
   DisableableProps,
@@ -42,6 +33,7 @@ import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { t
 import { useCore } from '../core/utils/useCore.ts';
 import Option, { label } from './option.ts';
 import { SELECT_CTX } from './select-context.ts';
+import type { SelectLike, SelectLikeProps } from './select-like.ts';
 import selectTemplate from './select.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
@@ -51,14 +43,6 @@ export type {
   OptionEvents,
   OptionProperties,
 } from './option.ts';
-
-@trait
-@attributes({ outlined: Bool })
-export class SelectLike extends AnyElement {
-  accessor outlined!: boolean;
-}
-
-export type SelectLikeProps = Props<typeof SelectLike>;
 
 export type SelectProperties = SelectLikeProps &
   ValuableProps &

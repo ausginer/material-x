@@ -1,4 +1,4 @@
-import { Bool, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { Bool } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
@@ -6,16 +6,7 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import {
-  compose,
-  trait,
-  type Composed,
-} from '@ydinjs/core/traits/composition.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Disableable,
   useDisableable,
@@ -32,6 +23,7 @@ import {
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import type { FABLike, FABLikeProps } from './fab-like.ts';
 import template from './fab.tpl.html' with { type: 'html' };
 import colorStyles from './styles/color/main.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -39,25 +31,7 @@ import extendedStyles from './styles/extended/main.css.ts' with { type: 'css' };
 import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
 import tonalStyles from './styles/tonal/main.css.ts' with { type: 'css' };
 
-export type FABSize = 'medium' | 'large';
-export type FABColor = 'primary' | 'secondary';
-export type FABExtended = 'open' | 'closed';
-
-@trait
-@attributes({
-  size: Str as ConverterOf<FABSize>,
-  color: Str as ConverterOf<FABColor>,
-  extended: Str as ConverterOf<FABExtended>,
-  tonal: Bool,
-})
-export class FABLike extends AnyElement {
-  accessor size!: FABSize | null;
-  accessor color!: FABColor | null;
-  accessor extended!: FABExtended | null;
-  accessor tonal!: boolean;
-}
-
-export type FABLikeProps = Props<typeof FABLike>;
+export type { FABColor, FABExtended, FABSize } from './fab-like.ts';
 
 export type FABProperties = Readonly<FABLikeProps & DisableableProps>;
 export type FABEvents = EmptyObject;

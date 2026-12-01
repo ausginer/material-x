@@ -1,0 +1,38 @@
+// #350: does a resting finger give a bare native control `:active` in Chromium,
+// under CDP touch, with the context's touch and mobile emulation off and on?
+// Run from packages/material-x: node <this file>. Output: ../checks/native-chromium.txt
+import { createRequire } from 'node:module';
+const require = createRequire(`${process.cwd()}/package.json`);
+const { chromium } = require('playwright');
+const browser = await chromium.launch();
+console.log(`# chromium ${browser.version()}`);
+for (const [label, opts] of [
+  ['no emulation', {}],
+  ['hasTouch', { hasTouch: true }],
+  ['hasTouch + isMobile', { hasTouch: true, isMobile: true }],
+] as const) {
+  const page = await (await browser.newContext({ viewport: { width: 400, height: 300 }, ...opts })).newPage();
+  const cdp = await page.context().newCDPSession(page);
+  await page.setContent('<!doctype html><meta name=viewport content="width=device-width"><button id=b style="margin:60px;width:120px;height:48px">Go</button>');
+  await page.evaluate(() => {
+    const b = document.querySelector('#b')!;
+    const log: string[] = ((globalThis as any).log = []);
+    let t0 = 0, was = '';
+    addEventListener('pointerdown', () => { t0 = performance.now(); }, true);
+    for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'click']) addEventListener(t, () => log.push(`${t} ${Math.round(performance.now() - t0)}`), true);
+    const read = () => {
+      const m = [':hover', ':active'].filter((s) => b.matches(s)).join(' ') || '-';
+      if (m !== was) { log.push(`[${m} ${Math.round(performance.now() - t0)}]`); was = m; }
+      requestAnimationFrame(read);
+    };
+    read();
+  });
+  const at = { x: 120, y: 84 };
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] });
+  await page.waitForTimeout(600);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(300);
+  console.log(`${label}: rests 600 ms, lifts: ${await page.evaluate(() => (globalThis as any).log.join(', '))}`);
+  await page.context().close();
+}
+await browser.close();

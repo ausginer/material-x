@@ -6,16 +6,7 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import {
-  compose,
-  trait,
-  type Composed,
-} from '@ydinjs/core/traits/composition.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import {
@@ -27,19 +18,13 @@ import {
 import '../icon/icon.ts';
 import type Icon from '../icon/icon.ts';
 import checkboxTemplate from './checkbox.tpl.html' with { type: 'html' };
+import type { Indeterminable, IndeterminableProps } from './indeterminable.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 
 const CHECKED_ICON = 'check_small';
 const INDETERMINATE_ICON = 'check_indeterminate_small';
 
-@trait
-@attributes({ indeterminate: Bool })
-export class Indeterminable extends AnyElement {
-  accessor indeterminate!: boolean;
-}
-export type IndeterminatableProps = Props<typeof Indeterminable>;
-
-export type CheckboxProperties = CheckableCoreProps & IndeterminatableProps;
+export type CheckboxProperties = CheckableCoreProps & IndeterminableProps;
 export type CheckboxEvents = Readonly<{
   change: Event;
   input: Event;

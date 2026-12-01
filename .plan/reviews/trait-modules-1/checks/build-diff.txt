@@ -1,0 +1,80 @@
+# diff -rq base(0ffe1c8cb) branch(4b1e99814), material-x build output
+Only in branch/button: split-button-like.d.ts
+Only in branch/button: split-button-like.js
+Only in branch/button: split-button-like.js.map
+Files base/button/split-button.d.ts and branch/button/split-button.d.ts differ
+Files base/button/split-button.js and branch/button/split-button.js differ
+Files base/button/split-button.js.map and branch/button/split-button.js.map differ
+Only in branch/card: card-like.d.ts
+Only in branch/card: card-like.js
+Only in branch/card: card-like.js.map
+Files base/card/card.d.ts and branch/card/card.d.ts differ
+Files base/card/card.js and branch/card/card.js differ
+Files base/card/card.js.map and branch/card/card.js.map differ
+Files base/checkbox/checkbox.d.ts and branch/checkbox/checkbox.d.ts differ
+Files base/checkbox/checkbox.js and branch/checkbox/checkbox.js differ
+Files base/checkbox/checkbox.js.map and branch/checkbox/checkbox.js.map differ
+Only in branch/checkbox: indeterminable.d.ts
+Only in branch/checkbox: indeterminable.js
+Only in branch/checkbox: indeterminable.js.map
+Files base/custom-elements.json and branch/custom-elements.json differ
+Only in branch/divider: divider-like.d.ts
+Only in branch/divider: divider-like.js
+Only in branch/divider: divider-like.js.map
+Files base/divider/divider.d.ts and branch/divider/divider.d.ts differ
+Files base/divider/divider.js and branch/divider/divider.js differ
+Files base/divider/divider.js.map and branch/divider/divider.js.map differ
+Only in branch/fab: fab-like.d.ts
+Only in branch/fab: fab-like.js
+Only in branch/fab: fab-like.js.map
+Files base/fab/fab.d.ts and branch/fab/fab.d.ts differ
+Files base/fab/fab.js and branch/fab/fab.js differ
+Files base/fab/fab.js.map and branch/fab/fab.js.map differ
+Only in branch/select: select-like.d.ts
+Only in branch/select: select-like.js
+Only in branch/select: select-like.js.map
+Files base/select/select.d.ts and branch/select/select.d.ts differ
+Files base/select/select.js and branch/select/select.js differ
+Files base/select/select.js.map and branch/select/select.js.map differ
+Only in branch/slider: slider-like.d.ts
+Only in branch/slider: slider-like.js
+Only in branch/slider: slider-like.js.map
+Files base/slider/slider.d.ts and branch/slider/slider.d.ts differ
+Files base/slider/slider.js and branch/slider/slider.js differ
+Files base/slider/slider.js.map and branch/slider/slider.js.map differ
+
+## button/split-button.js hunk headers
+1a2
+13d13
+18,37d17
+152c132
+## card/card.js hunk headers
+0a1
+13d13
+16,29d15
+101c87
+## checkbox/checkbox.js hunk headers
+0a1
+9d9
+20,33d19
+188c174
+## divider/divider.js hunk headers
+0a1
+7d7
+10,29d9
+94c74
+## fab/fab.js hunk headers
+0a1
+18d18
+22,58d21
+159c122
+## select/select.js hunk headers
+0a1
+15d15
+29,42d28
+418c404
+## slider/slider.js hunk headers
+0a1
+10d10
+20,77d19
+475c417

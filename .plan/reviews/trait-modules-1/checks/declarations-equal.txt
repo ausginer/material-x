@@ -1,0 +1,17 @@
+# aube exec tsc -p .review-rd79/tsconfig.json at 4b1e99814, TS2717 filtered out
+.review-rd79/check.ts(58,21): error TS2344: Type 'false' does not satisfy the constraint 'true'.
+.review-rd79/check.ts(62,6): error TS2694: Namespace '".review-rd79/after/button/split-button"' has no exported member 'SplitButtonLike'.
+.review-rd79/check.ts(63,6): error TS2694: Namespace '".review-rd79/after/button/split-button"' has no exported member 'SplitButtonLikeProps'.
+.review-rd79/check.ts(64,6): error TS2694: Namespace '".review-rd79/after/card/card"' has no exported member 'CardLike'.
+.review-rd79/check.ts(65,6): error TS2694: Namespace '".review-rd79/after/card/card"' has no exported member 'CardLikeProps'.
+.review-rd79/check.ts(66,6): error TS2694: Namespace '".review-rd79/after/checkbox/checkbox"' has no exported member 'Indeterminable'.
+.review-rd79/check.ts(67,6): error TS2694: Namespace '".review-rd79/after/checkbox/checkbox"' has no exported member 'IndeterminableProps'.
+.review-rd79/check.ts(68,6): error TS2694: Namespace '".review-rd79/after/checkbox/checkbox"' has no exported member 'IndeterminatableProps'.
+.review-rd79/check.ts(69,6): error TS2694: Namespace '".review-rd79/after/divider/divider"' has no exported member 'DividerLike'.
+.review-rd79/check.ts(70,6): error TS2694: Namespace '".review-rd79/after/divider/divider"' has no exported member 'DividerLikeProps'.
+.review-rd79/check.ts(71,6): error TS2694: Namespace '".review-rd79/after/fab/fab"' has no exported member 'FABLike'.
+.review-rd79/check.ts(72,6): error TS2694: Namespace '".review-rd79/after/fab/fab"' has no exported member 'FABLikeProps'.
+.review-rd79/check.ts(73,6): error TS2694: Namespace '".review-rd79/after/select/select"' has no exported member 'SelectLike'.
+.review-rd79/check.ts(74,6): error TS2694: Namespace '".review-rd79/after/select/select"' has no exported member 'SelectLikeProps'.
+.review-rd79/check.ts(75,6): error TS2724: '".review-rd79/after/slider/slider"' has no exported member named 'SliderLike'. Did you mean 'SliderSize'?
+.review-rd79/check.ts(76,6): error TS2694: Namespace '".review-rd79/after/slider/slider"' has no exported member 'SliderLikeProps'.

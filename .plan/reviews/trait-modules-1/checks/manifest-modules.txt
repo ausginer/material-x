@@ -1,0 +1,35 @@
+src/button/split-button.ts 
+  decl - [ 'SplitButtonLike' ] + [] 
+  exp - [ 'js:SplitButtonLike<-src/button/split-button.ts' ] + []
+  other declarations equal: true
+src/card/card.ts 
+  decl - [ 'CardLike' ] + [] 
+  exp - [ 'js:CardLike<-src/card/card.ts' ] + [ 'js:CardVariant<-./card-like.ts' ]
+  other declarations equal: true
+src/checkbox/checkbox.ts 
+  decl - [ 'Indeterminable' ] + [] 
+  exp - [ 'js:Indeterminable<-src/checkbox/checkbox.ts' ] + []
+  other declarations equal: true
+src/divider/divider.ts 
+  decl - [ 'DividerLike' ] + [] 
+  exp - [ 'js:DividerLike<-src/divider/divider.ts' ] + [
+  'js:DividerInset<-./divider-like.ts',
+  'js:DividerOrientation<-./divider-like.ts'
+]
+  other declarations equal: true
+src/fab/fab.ts 
+  decl - [ 'FABLike' ] + [] 
+  exp - [ 'js:FABLike<-src/fab/fab.ts' ] + [
+  'js:FABColor<-./fab-like.ts',
+  'js:FABExtended<-./fab-like.ts',
+  'js:FABSize<-./fab-like.ts'
+]
+  other declarations equal: true
+src/select/select.ts 
+  decl - [ 'SelectLike' ] + [] 
+  exp - [ 'js:SelectLike<-src/select/select.ts' ] + []
+  other declarations equal: true
+src/slider/slider.ts 
+  decl - [ 'SliderLike' ] + [] 
+  exp - [ 'js:SliderLike<-src/slider/slider.ts' ] + [ 'js:SliderSize<-./slider-like.ts' ]
+  other declarations equal: true

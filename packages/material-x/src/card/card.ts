@@ -1,42 +1,23 @@
-import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attributes,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import {
-  compose,
-  trait,
-  type Composed,
-} from '@ydinjs/core/traits/composition.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
 import hostBoxStyles from '../core/styles/elevation/host-box.css.ts' with { type: 'css' };
 import { useCore } from '../core/utils/useCore.ts';
+import type { CardLike, CardLikeProps } from './card-like.ts';
 import template from './card.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import elevatedStyles from './styles/elevated/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
 
-export type CardVariant = 'elevated' | 'outlined';
-
-@trait
-@attributes({
-  variant: Str as ConverterOf<CardVariant>,
-})
-export class CardLike extends AnyElement {
-  accessor variant!: CardVariant | null;
-}
-
-export type CardLikeProps = Props<typeof CardLike>;
+export type { CardVariant } from './card-like.ts';
 
 export type CardProperties = Readonly<CardLikeProps>;
 export type CardEvents = EmptyObject;
@@ -74,14 +55,13 @@ const CardConstructor: Composed<
  * is positioned, or has an `opacity` or a `transform`, paints over the outline.
  *
  * `--md-card-padding-inline` and `--md-card-padding-block` set the padding,
- * each one length. A `padding` that the page sets on the card doesn't apply.
+ * each one length. A page's `padding` on the card replaces them.
  *
  * A horizontal `mx-divider` that is a direct child of the card reaches the
- * card's edges, and its inset is measured from the card's edge. Its inline
- * margin doesn't apply.
+ * card's edges, and its inset is measured from the card's edge. A page's
+ * inline margin on it replaces the margin that pulls it to the card's edges.
  *
- * On an outlined card, an `outline` that the page sets applies only while the
- * card matches `:focus-visible`.
+ * A page's `outline` on an outlined card replaces the card's.
  *
  * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
  * default.

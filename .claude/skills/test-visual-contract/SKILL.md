@@ -36,7 +36,7 @@ Prefer, in order: `DOMRect` geometry → computed CSS properties on the rendered
 tproc is Node-only (top-level async DB load). Browser tests reach it through a Vitest Browser command, **not** by importing the DB.
 
 - Node side: `packages/material-x/tests/support/visual-contracts.node.ts` — defines `resolveTokenContract` and the contract registry (`BUTTON_SIZE_CONTRACTS`, …). This is the live source of truth for **which contract IDs exist** — read it; do not maintain a list of IDs anywhere else.
-- Browser side: `commands.resolveTokenContract({ contract, state, tokens })` from `vitest/browser`, typed in `tests/support/browser-commands.ts`.
+- Browser side: `commands.resolveTokenContract({ contract, state, tokens })` and `commands.resolveMaterialTokens({ tokens })` from `vitest/browser`, typed in `tests/support/browser-commands.ts`. The first reads a registered package; the second resolves Material tokens by name, for the rows in [Where a row's expectation comes from](#where-a-rows-expectation-comes-from).
 
 ```ts
 import { commands } from 'vitest/browser';
@@ -51,12 +51,15 @@ const expected = await commands.resolveTokenContract({
 
 ### Adding a new contract
 
-Register the component's production `ReadonlySignal<TokenPackage>` under a stable ID in the registry. Use the **same signal that generates the component's CSS** (import it from the component's `styles/**/tokens.ts`), so `append`, `adjust`, and inheritance are part of the expected contract. Do not rebuild a package for tests. The registry MUST reject unknown contracts, states, and tokens — the existing `resolveTokenContract` already throws on each.
+Register the component's production `ReadonlySignal<TokenPackage>` under a stable ID in the registry. Use the **same signal that generates the component's CSS** (import it from the component's `styles/**/tokens.ts`), so the package's selection, `adjust` and inheritance are part of the expected contract. Do not rebuild a package for tests. The registry MUST reject unknown contracts, states, and tokens — the existing `resolveTokenContract` already throws on each.
 
-## effective vs. state
+## Where a row's expectation comes from
 
-- Read `TokenPackage.effective(path)` — the fully inherited state. This is the default.
+- **A token that the package selects** — by its grouping and selectors — is read with `TokenPackage.effective(path)`, the fully inherited state, through `resolveTokenContract`. This is the default.
+- **A value that the package names by hand** — an `append` entry whose value is a Material token name (`md.…`), read at its own state or inherited from a parent state — is compared with **the Material token that the requirement names**, resolved by `resolveMaterialTokens`, and never with `effective`. For such a value the naming is the mechanism under test, and `effective` is its output: a row that reads it back passes whatever token the package names. The row's binding names the token, and the bridge gives its value in the form the package's values take, so the row's normalization applies. The package's `adjustTokens` aren't applied, so a value they rewrite, such as a full shape, is mapped by the row's [normalization](#normalization-centralize-when-shared-inline-when-local). That isn't the raw store refused [below](#validating-or-debugging-the-upstream-source): the requirement gives the name, and tproc resolves it as the package's `append` resolves the same name. A composite name's sub-tokens (`title.font.font-size` of a typescale) are named values too.
 - Read `state(path)` only when the unit under test _is_ deduplication or exact CSS emission (it may omit inherited values).
+
+An `append` that gives a literal or a `CSSVariable.ref` isn't a named value: a literal follows [Non-token literals need provenance](#non-token-literals-need-provenance), and a reference is a derived value.
 
 ## Fail loudly — never let a missing oracle become a skipped assertion
 
@@ -87,10 +90,10 @@ If no tproc token represents a requirement, a literal is allowed only with `sour
 
 ## What a passing contract does and does not prove
 
-It proves the component selected the intended production package and effective state, that runtime state + selectors applied it to the right element, and that the observable rendering agrees. It does **not** prove upstream Material data is correct — that is the job of the tproc node tests and source review. Do not claim conformance from this layer alone.
+It proves that the component selected the intended production package and effective state (or, for a value the package names by hand, that the package names the token the requirement names), that runtime state + selectors applied it to the right element, and that the observable rendering agrees. It does **not** prove upstream Material data is correct — that is the job of the tproc node tests and source review. Do not claim conformance from this layer alone.
 
 ## Validating or debugging the upstream source
 
 When you suspect the _input_ is wrong — a token resolves to an unexpected value, a token is deprecated, or you need to see what upstream tokens exist — inspect the raw M3 DB with the **use-tokens-db** skill (`db.getValue`, reference trees, deprecation, tag enumeration).
 
-Use it for investigation only. The raw DB is **not** an independent oracle for a contract: tproc reads that same DB, so asserting a rendered value against `db.getValue` is as circular as reading back the generated custom property. Contract expectations come from the bridge (`resolveTokenContract` → `effective`); raw-DB queries help you decide whether a _disagreement_ is an upstream/tproc problem or a runtime/CSS one.
+Use it for investigation only. The raw DB is **not** an independent oracle for a contract: tproc reads that same DB, so asserting a rendered value against `db.getValue` is as circular as reading back the generated custom property. Contract expectations come from the bridge: `resolveTokenContract` → `effective` for a selected token, and `resolveMaterialTokens` for a value the package names by hand. Raw-DB queries help you decide whether a _disagreement_ is an upstream/tproc problem or a runtime/CSS one.

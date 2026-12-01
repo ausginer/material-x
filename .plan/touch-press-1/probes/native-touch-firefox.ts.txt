@@ -1,0 +1,43 @@
+// #350: does a resting finger give a bare native control `:active` in Firefox?
+// Touch comes from Firefox's own synthesizeTouchEvent through Marionette, as in
+// .plan/slider-1/probes/held-press-firefox.ts. Run from packages/material-x.
+// Output: ../checks/native-firefox.txt
+import { spawn } from 'node:child_process';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { createConnection } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+const require = createRequire(`${process.cwd()}/package.json`);
+const { firefox } = require('playwright');
+const dir = await mkdtemp(join(tmpdir(), 'p350-ff-'));
+await writeFile(join(dir, 'user.js'), 'user_pref("marionette.port", 2833);\nuser_pref("dom.w3c_touch_events.enabled", 1);\n');
+const proc = spawn(firefox.executablePath(), ['--marionette', '--remote-allow-system-access', '-headless', '-no-remote', '-profile', dir], { stdio: ['ignore', 'pipe', 'pipe'] });
+await new Promise<void>((resolve) => { const on = (d: Buffer) => { if (d.toString().includes('Listening on port')) resolve(); }; proc.stdout.on('data', on); proc.stderr.on('data', on); });
+const sock = createConnection(2833, '127.0.0.1');
+let buf = Buffer.alloc(0);
+const pending = new Map<number, (v: [unknown, any]) => void>();
+sock.on('data', (d: Buffer) => { buf = Buffer.concat([buf, d]); for (;;) { const c = buf.indexOf(':'); if (c < 0) return; const len = Number(buf.subarray(0, c).toString()); if (buf.length < c + 1 + len) return; const msg = JSON.parse(buf.subarray(c + 1, c + 1 + len).toString()); buf = buf.subarray(c + 1 + len); if (Array.isArray(msg)) pending.get(msg[1])?.([msg[2], msg[3]]); } });
+let seq = 0;
+const send = (name: string, params: object = {}) => new Promise<any>((resolve, reject) => { const id = ++seq; pending.set(id, ([err, res]) => err ? reject(new Error(JSON.stringify(err).slice(0, 400))) : resolve(res && typeof res === 'object' && 'value' in res ? res.value : res)); const s = JSON.stringify([0, id, name, params]); sock.write(`${Buffer.byteLength(s)}:${s}`); });
+try {
+  await new Promise((r) => setTimeout(r, 300));
+  const session = await send('WebDriver:NewSession', { capabilities: {} });
+  console.log(`# firefox ${session.capabilities?.browserVersion}`);
+  const content = (script: string) => send('WebDriver:ExecuteScript', { script, args: [] });
+  const touch = (type: string, x: number, y: number) => send('WebDriver:ExecuteScript', { sandbox: 'system', newSandbox: true, script: `window.synthesizeTouchEvent(${JSON.stringify(type)}, [{ identifier: 0, offsetX: ${x}, offsetY: ${y}, radiusX: 1, radiusY: 1, rotationAngle: 0, force: 1, tiltX: 0, tiltY: 0, twist: 0 }], 0, {});`, args: [] });
+  const file = join(dir, 'page.html');
+  await writeFile(file, `<!doctype html><button id=b style="margin:60px;width:120px;height:48px">Go</button><script>
+    const b = document.querySelector('#b'); window.log = []; let t0 = 0, was = '';
+    addEventListener('pointerdown', () => { t0 = performance.now(); }, true);
+    for (const t of ['touchstart', 'pointerdown', 'pointerup', 'pointercancel', 'mousedown', 'click']) addEventListener(t, () => log.push(t + ' ' + Math.round(performance.now() - t0)), true);
+    const read = () => { const m = [':hover', ':active'].filter((s) => b.matches(s)).join(' ') || '-'; if (m !== was) { log.push('[' + m + ' ' + Math.round(performance.now() - t0) + ']'); was = m; } requestAnimationFrame(read); }; read();
+  </script>`);
+  await send('WebDriver:Navigate', { url: pathToFileURL(file).href });
+  await touch('touchstart', 120, 84);
+  await new Promise((r) => setTimeout(r, 600));
+  await touch('touchend', 120, 84);
+  await new Promise((r) => setTimeout(r, 300));
+  console.log(`rests 600 ms, lifts: ${(JSON.parse(await content('return JSON.stringify(log)')) as string[]).join(', ')}`);
+} finally { sock.destroy(); proc.kill(); }
