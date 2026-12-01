@@ -320,6 +320,11 @@ describe('text field colour contract', () => {
 type Edge = Readonly<{
   name: string;
   token: string;
+  /**
+   * The Material token that the package names by hand for the edge at rest.
+   * The row at rest compares with it, and not with the package's value.
+   */
+  restToken?: string;
   element: (field: HTMLElement) => HTMLElement;
   variants: 'filled' | 'outlined';
 }>;
@@ -328,6 +333,7 @@ const EDGES: readonly Edge[] = [
   {
     name: 'active indicator',
     token: 'active-indicator.thickness',
+    restToken: 'md.comp.filled-text-field.active-indicator.height',
     element: (field) => getPart(field, '.notched-outline'),
     variants: 'filled',
   },
@@ -353,16 +359,23 @@ describe('text field edge contract', () => {
   it.each(EDGE_ROWS)(
     'should draw the $tag $name $edge.name at its $state width',
     async ({ tag, outlined, edge, state, ...variant }) => {
-      const values = await resolveTokens({ ...variant, outlined }, state, [
-        edge.token,
-      ]);
+      const expected =
+        state === 'rest' && edge.restToken
+          ? (
+              await commands.resolveMaterialTokens({
+                tokens: [edge.restToken],
+              })
+            ).values[edge.restToken]
+          : (
+              await resolveTokens({ ...variant, outlined }, state, [edge.token])
+            )[edge.token];
       const field = await createField(tag, outlined, {
         disabled: state === 'disabled',
       });
       await enter(field, state);
 
       expect(getComputedStyle(edge.element(field)).borderBlockEndWidth).toBe(
-        values[edge.token],
+        expected,
       );
     },
   );

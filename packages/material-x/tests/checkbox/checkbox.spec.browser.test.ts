@@ -225,25 +225,28 @@ describe('mx-checkbox container visual contract', () => {
   });
 
   it('should render the tokenized outline width', async () => {
-    const expected = await checkboxTokens(['outline.width']);
+    const token = 'md.comp.checkbox.unselected.outline.width';
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: [token],
+    });
     const box = getBox(createCheckbox());
 
-    expect(box.borderTopWidth).toBe(expected.values['outline.width']);
+    expect(box.borderTopWidth).toBe(values[token]);
   });
 
   it('should render the tokenized outline color when unselected', async () => {
-    const expected = await checkboxTokens(['outline.color']);
+    const expected = await namedColor(
+      'md.comp.checkbox.unselected.outline.color',
+    );
     const box = getBox(createCheckbox());
 
-    expect(box.borderTopColor).toBe(
-      resolveComputed('color', String(expected.values['outline.color'])),
-    );
+    expect(box.borderTopColor).toBe(expected);
   });
 });
 
 describe('mx-checkbox icon visual contract', () => {
   it('should render the tokenized icon color', async () => {
-    const expected = await checkboxTokens(['icon.color']);
+    const expected = await namedColor('md.comp.checkbox.selected.icon.color');
     const element = createCheckbox();
     const icon = element.shadowRoot?.querySelector('.icon');
 
@@ -251,9 +254,7 @@ describe('mx-checkbox icon visual contract', () => {
       throw new Error('Missing internal icon');
     }
 
-    expect(getComputedStyle(icon).color).toBe(
-      resolveComputed('color', String(expected.values['icon.color'])),
-    );
+    expect(getComputedStyle(icon).color).toBe(expected);
   });
 });
 

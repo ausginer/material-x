@@ -1,0 +1,7 @@
+# font-name of each composite in tproc's store that has one, by drawn value, at 781adf1c9; probes/typefaces.ts, node
+14	var(--md-ref-typeface-variable-brand, "Roboto Flex")	e.g. md.sys.typescale.variable.headline-medium, md.sys.typescale.variable.title-large, md.sys.typescale.variable.headline-small
+16	var(--md-ref-typeface-variable-plain, "Roboto Flex")	e.g. md.sys.typescale.variable.body-medium, md.sys.typescale.variable.title-medium, md.sys.typescale.variable.label-small
+39	var(--md-ref-typeface-brand, "Roboto")	e.g. md.sys.typescale.emphasized.display-small, md.sys.typescale.emphasized.headline-large, md.sys.typescale.emphasized.headline-medium
+115	var(--md-ref-typeface-plain, "Roboto")	e.g. md.sys.typescale.emphasized.title-medium, md.sys.typescale.emphasized.title-small, md.sys.typescale.emphasized.body-large
+md.ref.typeface.brand {"md.ref.typeface.brand":"var(--md-ref-typeface-brand, \"Roboto\")"}
+md.ref.typeface.plain {"md.ref.typeface.plain":"var(--md-ref-typeface-plain, \"Roboto\")"}

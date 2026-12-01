@@ -1,3 +1,4 @@
+import { t } from '@ydinjs/tproc/index.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
   resolveMaterialTokens,
@@ -92,6 +93,33 @@ describe('resolveMaterialTokens', () => {
       resolveMaterialTokens({ tokens: ['md.comp.checkbox.unknown.color'] }),
     ).rejects.toThrow(
       'Unknown Material token "md.comp.checkbox.unknown.color"',
+    );
+  });
+
+  it("should resolve a composite's sub-token as a package's append of the composite gives it", async () => {
+    const composite = 'md.comp.app-bar.small.title.font';
+    const appended = t
+      .set({})
+      .append('default', { 'title.font': composite })
+      .build()
+      .effective('default')!;
+    const { values } = await resolveMaterialTokens({
+      tokens: [`${composite}.font-size`, `${composite}.font-name`],
+    });
+
+    expect(values).toEqual({
+      [`${composite}.font-size`]: appended['title.font.font-size'],
+      [`${composite}.font-name`]: appended['title.font.font-name'],
+    });
+  });
+
+  it("should reject a sub-token that the composite doesn't have", async () => {
+    await expect(
+      resolveMaterialTokens({
+        tokens: ['md.comp.app-bar.small.title.font.unknown'],
+      }),
+    ).rejects.toThrow(
+      'Unknown Material token "md.comp.app-bar.small.title.font.unknown"',
     );
   });
 });
