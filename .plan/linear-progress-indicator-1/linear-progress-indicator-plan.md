@@ -1,8 +1,8 @@
 # `mx-linear-progress-indicator` — plan
 
-**Status: planned on 2026-12-01; one question for the owner (Q1).** Written by the architect on the coordinator's task for #383, the second unit of the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/linear-progress-indicator-1`. The branch starts from `b034113d4`, the head of #392 (`mx-loading-indicator`), which hadn't merged yet. It merges `main` once #392 merges. The element's decision is [`repo:RD-87`](../decisions/RD-87.md). The epic's rules are [`RD-82`](../decisions/RD-82.md), and the role, name and reduced motion are [`RD-84`](../decisions/RD-84.md). The labels `LP-…` are local to this plan.
+**Status: planned on 2026-12-01; the owner answered Q1 (a) the same day, and the unit is ready for an implementer.** Written by the architect on the coordinator's task for #383, the second unit of the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/linear-progress-indicator-1`. The branch starts from `b034113d4`, the head of #392 (`mx-loading-indicator`), which hadn't merged yet. It merged `main` at `5b151e932`, #392's merge, in `670ea4a39`. The element's decision is [`repo:RD-87`](../decisions/RD-87.md). The epic's rules are [`RD-82`](../decisions/RD-82.md), and the role, name and reduced motion are [`RD-84`](../decisions/RD-84.md). The labels `LP-…` are local to this plan.
 
-**What this plan covers:** `mx-linear-progress-indicator`, determinate and indeterminate, flat and wavy, with the stop indicator. It is one unit, on this branch, far enough for an implementer once Q1 is answered.
+**What this plan covers:** `mx-linear-progress-indicator`, determinate and indeterminate, flat and wavy, with the stop indicator. It is one unit, on this branch, far enough for an implementer.
 
 ## The answer in short
 
@@ -14,8 +14,8 @@
   - The caps sit on the wave through `cos()`, with the box's width as a number from `tan(atan2())`.
   - No typed arithmetic and no CSS `d`.
 - **Reused from the loading indicator:** the host-box category, `progressbar` with no default name, reduced motion's rule, a forced-colours rule in both shapes, the visual fixture's constraints, #401's WebKit limit, and the main-thread stance of Q5 (a).
-- **Q1, for the owner:** is a change of the value animated, and how? The recommendation is Compose's recommended specs: a critically damped spring for the flat shape, and 500 ms linear for the wavy one.
-- **Size: large.** It is one unit, as the issue says. The implementation waits for Q1.
+- **A change of the value is animated with Compose's recommended specs** (Q1 (a), the owner, 2026-12-01): a critically damped spring of about 1.3 s for the flat shape, and 500 ms linear for the wavy one (`LP-D3`).
+- **Size: large.** It is one unit, as the issue says.
 
 ## Inputs
 
@@ -91,6 +91,13 @@ It implements `RD-87` and, for this element, `RD-84`.
 - **The wave's amplitude** is full between progress 0.1 and 0.95 and 0 outside. The script sets the flat state from the target value, not from an animated one. The amplitude changes over 500 ms: on `md.sys.motion.easing.standard` when it grows, and on `.emphasized.accelerate` when it shrinks. The durations and easings come from `md.sys.motion` where it has them, and otherwise from internal tokens that name Compose.
 - **The wave travels** one wavelength per second while its amplitude isn't 0. It pauses when the flat state begins, and the phase stays where it is. Compose keeps the phase moving while the amplitude fades. That 500 ms of travel isn't worth a running animation at rest (`RD-87` property 6).
 
+**The value's change** (Q1 (a), `RD-87` property 10). A change of the progress is a transition of its registered property:
+
+- **Flat:** Compose's `ProgressIndicatorDefaults.ProgressAnimationSpec`, a spring with no bounce at `StiffnessVeryLow`, as a `linear()` easing generated at build time over the 1.3 s in which a change of the whole range settles within 1/1000. A critically damped spring at a stiffness of 50 and a mass of 1 is `1 − (1 + ωt)e^(−ωt)`, with ω = √50 per second (inferred from Compose's constants). The implementer chooses the number of stops, by the tolerance of `LP-T10`.
+- **Wavy:** `WavyProgressIndicatorDefaults.ProgressAnimationSpec`, 500 ms linear: `md.sys.motion.duration.long2`, where the store has it, and `linear`.
+- **The duration and easing are internal tokens,** each with a comment that names Compose's constant. They apply by the shape's state, so a change of `wavy` during a transition takes the other one from then on.
+- **A first `value`** starts from 0, because the registered property's initial value is 0. That is the start that `RD-87` keeps in place of Compose's handoff.
+
 **Indeterminate.** Two lines in a 1750 ms cycle with no pause, each end on emphasized accelerate:
 
 | End         | Delay  | Duration |
@@ -136,7 +143,7 @@ The track is drawn in up to three pieces around the lines, a gap away from each,
 
 `RD-84` property 4 for this element:
 
-- **Under `prefers-reduced-motion: reduce`,** a change of the amplitude takes no time, a change of the value takes no time (whatever Q1 answers), and the wave doesn't travel.
+- **Under `prefers-reduced-motion: reduce`,** a change of the amplitude takes no time, a change of the value takes no time, and the wave doesn't travel.
 - **The indeterminate lines keep their motion,** because they are the only sign of activity. With them, a wavy indeterminate wave stands still in its lines.
 
 **#401.** This rule is an `@media` rule in an adopted sheet, so it has #401's limit in WebKit.
@@ -184,7 +191,7 @@ The rows name no engine. CI runs each in Chromium, Firefox and WebKit. Each witn
   - **LP-T7, #401:** `LP-D5`'s row, a WebKit expected-fail whose title names #401.
   - **LP-T8, right to left:** under `dir="rtl"`, a determinate line at 0.25 covers the inline-end quarter. **Witness:** without the mirroring rule it covers the other end.
   - **LP-T9, focus:** no tab stop, and `focus()` doesn't focus it.
-  - **LP-T10, the value's change:** per Q1's answer, the line's head halfway through the change. Under (c), a change takes no time.
+  - **LP-T10, the value's change:** from 0 to 1 in a 240px box, paused 200 ms into the change, a flat line's head is at the spring's 0.413 of the range, and a wavy line's head, 250 ms in, at 0.5. Tolerance: 1px. **Witness:** one easing for both shapes fails one assertion; an `ease` transition fails both.
 - **`progress-indicator/linear-progress-indicator-a11y.browser.test.ts`:** as the loading indicator's.
   - In the three engines, through the internals: the role, and the three values determinate and none indeterminate.
   - In Chromium's tree, by CDP: one `progressbar` node, named by `aria-label` and by `aria-labelledby`, with no node between.
@@ -241,7 +248,7 @@ On this branch, one pull request with this plan, `Closes #383`:
 
 ### Q1 — Is a change of the value animated, and how?
 
-**Asked 2026-12-01 by the architect.**
+**Asked 2026-12-01 by the architect. Answered the same day by the owner: (a),** relayed by the coordinator. In his words, translated: _"(a). I agree with everything. About `@property`: yes, it's a pity. But `CSS.registerProperty` gets through into every shadow tree."_ He agrees with the rest of the plan. `RD-87` property 10 records the answer.
 
 - **The sources disagree.** Compose's component draws whatever progress it is given, and its documentation recommends an animation spec to the app. A `<progress>` jumps. material-web animates over 250 ms.
 - **The page can't add one.** The element's progress property is internal.
@@ -265,3 +272,4 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 ## Revisions
 
 - **2026-12-01** — written, with `RD-87`, and the carrier probe in three engines.
+- **2026-12-01, the owner's answer to Q1: (a).** `LP-D3` gained _The value's change_, `LP-T10` its values, and `LP-D5` lost _"(whatever Q1 answers)"_. The status line records the merge of `main` at `5b151e932`. Until then the status line said _"one question for the owner (Q1)"_ and _"It merges `main` once #392 merges."_, and `LP-T10` said _"per Q1's answer, the line's head halfway through the change. Under (c), a change takes no time."_
