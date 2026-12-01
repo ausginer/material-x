@@ -1,8 +1,8 @@
 # `mx-circular-progress-indicator` — plan
 
-**Status: planned on 2026-12-01, with one question for the owner (Q1). The implementation waits for #383's implementation, whose shared parts it reuses.** Written by the architect on the coordinator's task for #384, the third unit of the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/circular-progress-indicator-1`. The branch starts from `db8399899`, the head of #383's plan on `material-x/linear-progress-indicator-1`, because this plan reuses that plan's shared parts and cites `RD-87`, neither of which is on `main`. The element's decision is [`repo:RD-88`](../decisions/RD-88.md). The epic's rules are [`RD-82`](../decisions/RD-82.md), the role, name and reduced motion are [`RD-84`](../decisions/RD-84.md), and the linear indicator's decision is [`RD-87`](../decisions/RD-87.md). The labels `CP-…` are local to this plan.
+**Status: planned on 2026-12-01. The owner answered Q1 with (a) the same day. The implementation waits for #383's implementation, whose shared parts it reuses.** Written by the architect on the coordinator's task for #384, the third unit of the epic [#368](https://github.com/ausginer/material-x/issues/368), on `material-x/circular-progress-indicator-1`. The branch starts from `db8399899`, the head of #383's plan on `material-x/linear-progress-indicator-1`, because this plan reuses that plan's shared parts and cites `RD-87`, neither of which is on `main`. The element's decision is [`repo:RD-88`](../decisions/RD-88.md). The epic's rules are [`RD-82`](../decisions/RD-82.md), the role, name and reduced motion are [`RD-84`](../decisions/RD-84.md), and the linear indicator's decision is [`RD-87`](../decisions/RD-87.md). The labels `CP-…` are local to this plan.
 
-**What this plan covers:** `mx-circular-progress-indicator`, determinate and indeterminate, flat and wavy. It is one unit, on this branch, far enough for an implementer once Q1 is answered and #383's implementation has merged.
+**What this plan covers:** `mx-circular-progress-indicator`, determinate and indeterminate, flat and wavy. It is one unit, on this branch, far enough for an implementer once #383's implementation has merged.
 
 ## The answer in short
 
@@ -13,7 +13,7 @@
 - **The carrier was read in Chromium, Firefox and WebKit** ([probe](probes/carrier.txt)), as `RD-82` property 10 requires (`CP-D4`):
   - The arc and the track are dashes on SVG paths with `pathLength="100"`, whose lengths and offsets come from registered numbers. They wrap across the path's start in each engine.
   - Firefox drops a dash written as a unitless `calc()`, so the values are lengths.
-  - WebKit has no CSS `d`. A change of the wave's amplitude is the plan's Q1, recommended (a): an SVG `<animate>` on the path's `d`, begun by the element's script when the flat state changes. It morphs and applies both easings in the three engines.
+  - WebKit has no CSS `d`. A change of the wave's amplitude is an SVG `<animate>` on the path's `d`, begun by the element's script when the flat state changes: the owner's answer (a) to Q1. It morphs and applies both easings in the three engines. Under reduced motion the element gives the change a 1 ms duration ([probe](probes/reduced.txt)).
 - **A change of the value** follows Compose's recommendation for its circular indicators, the no-bounce spring at `StiffnessVeryLow`, in both shapes. This applies the owner's answer to #383's Q1, Compose's recommended specs (`CP-D3`).
 - **Reduced motion** (`RD-84` property 4): the 90° spins stop. The rotation and the arc's growth stay. The value's change and the amplitude's take no time, and the wave doesn't travel (`CP-D5`).
 - **Reused from #383:** the trait, the core, the common token package, the registered progress and phase, the value's spring, the two override names, forced colours, the #401 pattern, and the main-thread stance of Q5 (a).
@@ -128,11 +128,13 @@ The amplitude's durations and easings, and the value's spring, are #383's.
 - **The wave's travel** turns the wave's path by `−phase × 40°` and moves its dash forward by `phase × 100 / 9`, so the arc stays and the crests turn: C3 reads both. With the phase in wavelengths, 0 to 1 each second, the drawing at a whole second equals the drawing at 0, because the wave has 9-fold symmetry. The implementer adapts the scale to #383's phase.
 - **The wave and the ring are two paths with the same commands,** generated at build time from the cosine: the ring at amplitude 0 and the wave at 1. The drawn centre line is within 0.05dp of the cosine. The implementer chooses the commands by bytes, cubics rather than the probe's 360 points.
   - They reach the shadow tree by the mechanism that #383's implementation adopts for its wave path. If that mechanism can't carry attribute values, such as an `<animate>`'s `to`, the implementer returns.
-- **The change of amplitude is Q1's carrier.** Under (a), the recommended answer:
+- **The change of amplitude is Q1's carrier,** under the owner's answer (a):
   - The wavy active path has two `<animate>` elements on `d`, each 500 ms with `fill="freeze"`, one `to` the wave on standard's `keySplines` and one `to` the ring on emphasized accelerate's. The splines and durations are generated from the tokens at build time.
   - The element begins the one that matches the new flat state when the state changes. It doesn't run each frame.
   - A change during a change starts from the current shape (C2).
-  - Under reduced motion, and on the first drawing, the change takes no time. The implementer chooses how, such as beginning the animation already ended. The element reads `prefers-reduced-motion` with `matchMedia` at the change.
+  - Under reduced motion, and on the first drawing, the change takes no time. The element sets the matching `<animate>`'s `dur` to 1 ms, begins it, and sets 500 ms back for the next change. The [probe](probes/reduced.txt) read the end state at once in the three engines, over a running change of the other direction too.
+  - **Not `beginElementAt(-0.5)`.** An animation begun in the past isn't at its end in Firefox. In every engine it also stays under a running animation of the other direction, because SMIL ranks an animation by its begin time.
+  - The element reads `prefers-reduced-motion` with `matchMedia` at the change. `matchMedia` follows the setting in the three engines, and in WebKit after #401's sequence, where the adopted sheet's `@media` doesn't. A change already running when the setting turns on finishes its 500 ms.
 - **Off the layout** (`RD-87` property 6): the moving parts change only `rotate`, dash properties and `opacity`, and the path's `d` under the `<animate>`.
 
 ### CP-D5 — Reduced motion
@@ -169,7 +171,7 @@ The amplitude's durations and easings, and the value's spring, are #383's.
 The implementer stops and returns to the architect if, in an engine of the floor:
 
 - #383's trait, core or runtime module needs a change to its public surface to serve this element;
-- the `<animate>` doesn't run, or ignores its splines, in the element's shadow tree;
+- the `<animate>` doesn't run, or ignores its splines, in the element's shadow tree, or a change with a 1 ms duration doesn't reach its end state at once;
 - the drawing needs a property that changes layout each frame, a script that runs each frame, or a feature outside Baseline;
 - the main-thread cost is over 2 ms per frame (`CP-D7`);
 - `progress-indicator/circular-progress-indicator` is over 5 KB in Brotli.
@@ -184,7 +186,7 @@ The rows name no engine. CI runs each in Chromium, Firefox and WebKit. Each witn
   - **CP-T3, the wave:** a wavy determinate indicator at 0.5, paused, has its crests on the 22dp circle and its troughs 3.2dp inside, at 9 angles each, within 0.1dp. At 0.05 and 0.97 it is a circle. After 1000 ms the drawing equals the drawing at 0 ms. After 250 ms the crests have turned 10° counterclockwise and the arc's ends haven't moved, within 1°. **Witness:** a travel of 2000 ms fails the 250 ms assertion; a travel without the dash's shift moves the arc's ends.
   - **CP-T4, the amplitude's change:** paused halfway through the change after the progress crosses 0.1 upwards, the troughs are at standard's value at 0.5 of 3.2dp. After it crosses 0.95, they are at emphasized accelerate's. A crossing back, 250 ms into a grow, starts from the grow's current troughs. **Witness:** one easing for both changes fails one assertion; an animation with a `from` fails the crossing back.
   - **CP-T5, rest and the first drawing:** a flat determinate indicator, and a wavy one at 0.05 or 0.97 after its change, have no running CSS animation and no active `<animate>`. A wavy indicator created at 0.5 has its full troughs in its first frame. **Witness:** the travel left running fails the first; a grow begun on the first drawing fails the second.
-  - **CP-T6, reduced motion:** under an emulated `prefers-reduced-motion: reduce`, the amplitude's change and the value's change take no time, and the wave doesn't move between 0 and 250 ms. Indeterminate, the tail is at the rotation alone, 1080° per 6000 ms, and the head at CP-T2's share. **Witness:** without the media rule, the travel assertion fails; with the spins kept, the tail at 500 ms is 90° off.
+  - **CP-T6, reduced motion:** under an emulated `prefers-reduced-motion: reduce`, the amplitude's change and the value's change take no time, and the wave doesn't move between 0 and 250 ms. Indeterminate, the tail is at the rotation alone, 1080° per 6000 ms, and the head at CP-T2's share. An amplitude's change begun after #401's sequence takes no time either, in every engine, because the element reads `matchMedia` and not the sheet. **Witness:** without the media rule, the travel assertion fails; with the spins kept, the tail at 500 ms is 90° off; with the amplitude's change left at 500 ms under reduced motion, the change's assertions fail.
   - **CP-T7, #401:** `CP-D5`'s row, a WebKit expected-fail whose title names #401.
   - **CP-T8, right to left:** under `dir="rtl"`, a determinate arc at 0.25 covers 12 to 3 o'clock. **Witness:** a mirroring rule fails it.
   - **CP-T9, focus:** no tab stop, and `focus()` doesn't focus it.
@@ -274,6 +276,14 @@ The plan names what it needs, not how #383 builds it. Where #383's implementatio
 
 **Not offered:** a cross-fade of the ring and the wave, which shows two strokes at once halfway, and a scale of the wave, which moves the crests too.
 
+**Answered 2026-12-01 by the owner: (a),** relayed by the coordinator: _"384 Q1: (a)"_. He added that SVG had been considered and dropped before, for problems that included WebKit. That was the loading indicator's carrier, which [`RD-83`](../decisions/RD-83.md) set aside for three reasons. None of them holds for this change:
+
+- **CSS `d` isn't in WebKit** (WebKit bug 234227). That was the WebKit problem, and this change doesn't use CSS `d`. The carrier probe's C2 read the `<animate>` on `d` morphing the path in WebKit, as in Chromium and Firefox.
+- **`keySplines` take control points in [0, 1] only.** The loading indicator's `expressive.slow-spatial`, `cubic-bezier(0.39, 1.29, 0.35, 0.98)`, overshoots. This change uses `md.sys.motion.easing.standard`, `0.2 0 0 1`, and `.emphasized.accelerate`, `0.3 0 0.8 0.15`, read in tproc's `md.sys.motion` set. Both fit, and C2 read both applied in the three engines.
+- **SMIL doesn't follow `prefers-reduced-motion`.** Here the element begins every change, and reads `matchMedia` at that moment. Under reduced motion it gives the change a 1 ms duration. The [reduced-motion probe](probes/reduced.txt) read both in the three engines.
+
+`RD-88` property 4 records the answer.
+
 ## Record entries
 
 - **[`repo:RD-88`](../decisions/RD-88.md)** — this element's surface, box, drawing, carrier, colours and reduced motion: `CP-D1` to `CP-D6`.
@@ -285,3 +295,4 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 
 - **2026-12-01** — written, with `RD-88`, and the carrier probe in three engines.
 - **2026-12-01** — _What the unit delivers_ gained the element's entries in `architecture.md`, `accessibility.md` and the README, so that #385 closes with the loading indicator's.
+- **2026-12-01** — the owner answered Q1 with (a). The reduced-motion probe chose the 1 ms duration over a begin in the past, and `RD-88` property 4 records the carrier.
