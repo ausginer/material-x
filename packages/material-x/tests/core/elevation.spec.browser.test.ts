@@ -150,6 +150,17 @@ describe('mx-button elevation layers', () => {
   });
 });
 
+/**
+ * The FAB's resting elevation. The package names this Material token by hand,
+ * so the rows compare with the token and not with the package's value.
+ */
+async function fabElevation(): Promise<string | number> {
+  const token = 'md.comp.fab.tertiary.container.elevation';
+  const { values } = await commands.resolveMaterialTokens({ tokens: [token] });
+
+  return values[token]!;
+}
+
 describe('mx-fab elevation layers', () => {
   it.each([
     { name: 'default', extended: null },
@@ -169,12 +180,12 @@ describe('mx-fab elevation layers', () => {
       const { values } = await commands.resolveTokenContract({
         contract: 'fab.color.default',
         state: 'default',
-        tokens: ['elevation.default', 'container.shadow-color'],
+        tokens: ['container.shadow-color'],
       });
 
       expect(renderedLayers(boxOf(fab))).toEqual(
         await expectedLayers(
-          values['elevation.default']!,
+          await fabElevation(),
           values['container.shadow-color']!,
         ),
       );
@@ -187,14 +198,8 @@ describe('mx-fab elevation layers', () => {
     fab.style.setProperty('--_container-shadow-color', OWN_SHADOW_COLOR);
     document.body.append(fab);
     await nextFrame();
-    const { values } = await commands.resolveTokenContract({
-      contract: 'fab.color.default',
-      state: 'default',
-      tokens: ['elevation.default'],
-    });
-
     expect(renderedLayers(boxOf(fab))).toEqual(
-      await expectedLayers(values['elevation.default']!, OWN_SHADOW_COLOR),
+      await expectedLayers(await fabElevation(), OWN_SHADOW_COLOR),
     );
   });
 });
@@ -298,14 +303,15 @@ function createSortableList(tag: string): readonly HTMLElement[] {
   return items;
 }
 
+/**
+ * The dragged item's shadow color. The package names this Material token by
+ * hand, so the rows compare with the token and not with the package's value.
+ */
 async function listShadowColor(): Promise<string | number> {
-  const { values } = await commands.resolveTokenContract({
-    contract: 'list-item.default',
-    state: 'default',
-    tokens: ['shadow.color'],
-  });
+  const token = 'md.comp.list.reorder.list-item.shadow-color';
+  const { values } = await commands.resolveMaterialTokens({ tokens: [token] });
 
-  return values['shadow.color']!;
+  return values[token]!;
 }
 
 describe('mx-list items elevation layers', () => {

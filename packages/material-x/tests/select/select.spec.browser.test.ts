@@ -89,6 +89,24 @@ async function resolveMenuTokens(
   return values;
 }
 
+/**
+ * A menu item's state layer color and its opacity in a state. The package
+ * names these Material tokens by hand, so the rows compare with the tokens and
+ * not with the package's values.
+ */
+async function resolveStateLayer(
+  variant: Variant,
+  state: 'hover' | 'focus' | 'pressed',
+): Promise<readonly [string | number, string | number]> {
+  const color = `md.comp.${variant.name}-select.menu.list-item.label-text.color`;
+  const opacity = `md.sys.state.${state}.state-layer-opacity`;
+  const { values } = await commands.resolveMaterialTokens({
+    tokens: [color, opacity],
+  });
+
+  return [values[color]!, values[opacity]!];
+}
+
 type CreateOptions = Readonly<{ value?: string; disabled?: boolean }>;
 
 /** A select with content in each slot and three options, the third disabled. */
@@ -571,47 +589,28 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
   });
 
   it('should draw the active item’s focus state layer', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.list-item.state-layer.color',
-      'menu.list-item.focus.state-layer.opacity',
-    ]);
+    const [color, opacity] = await resolveStateLayer(variant, 'focus');
     const select = await createSelect(variant.outlined);
     await openMenu(select);
 
     expect(
       paintedColor(getOption(select, 0), 'background-color', '::before'),
-    ).toEqual(
-      expectedColor(
-        values['menu.list-item.state-layer.color']!,
-        values['menu.list-item.focus.state-layer.opacity'],
-      ),
-    );
+    ).toEqual(expectedColor(color, opacity));
   });
 
   it('should draw a hovered item’s state layer', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.list-item.state-layer.color',
-      'menu.list-item.hover.state-layer.opacity',
-    ]);
+    const [color, opacity] = await resolveStateLayer(variant, 'hover');
     const select = await createSelect(variant.outlined);
     await openMenu(select);
     await userEvent.hover(getOption(select, 1));
 
     expect(
       paintedColor(getOption(select, 1), 'background-color', '::before'),
-    ).toEqual(
-      expectedColor(
-        values['menu.list-item.state-layer.color']!,
-        values['menu.list-item.hover.state-layer.opacity'],
-      ),
-    );
+    ).toEqual(expectedColor(color, opacity));
   });
 
   it('should draw a pressed item’s state layer', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.list-item.state-layer.color',
-      'menu.list-item.pressed.state-layer.opacity',
-    ]);
+    const [color, opacity] = await resolveStateLayer(variant, 'pressed');
     const select = await createSelect(variant.outlined);
     await openMenu(select);
     const option = getOption(select, 1);
@@ -620,10 +619,7 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
 
     try {
       expect(paintedColor(option, 'background-color', '::before')).toEqual(
-        expectedColor(
-          values['menu.list-item.state-layer.color']!,
-          values['menu.list-item.pressed.state-layer.opacity'],
-        ),
+        expectedColor(color, opacity),
       );
     } finally {
       await commands.pointerRelease();

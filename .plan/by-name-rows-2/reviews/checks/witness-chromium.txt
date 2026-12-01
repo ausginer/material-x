@@ -1,0 +1,194 @@
+# .plan/by-name-rows-2/reviews/probes/witness-engine.ts chromium at 781adf1c9 (source from 60d70c8aa), 2026-12-01. Chromium ran the committed probe's command, just test-spec; Firefox and WebKit ran just test <file>.
+
+== md.comp.button-group.connected.<size>.container.shape
+packages/material-x/src/button-group/styles/connected/tokens.ts: 'outer-corner.corner-size': `${setName}.container.shape` -> 'outer-corner.corner-size': `${setName}.inner-corner.corner-size`
+exit 1; bridge throw: no
+      Tests  15 failed | 42 passed (57)
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group xsmall visual contract > should render a selected first button as a pill
+AssertionError: expected [ 8, 16, 16, 8 ] to deeply equal [ 16, 16, 16, 16 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group xsmall visual contract > should render a selected last button as a pill
+AssertionError: expected [ 16, 8, 8, 16 ] to deeply equal [ 16, 16, 16, 16 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group xsmall visual contract > should render a selected first button as a pill in a square group
+AssertionError: expected [ 8, 16, 16, 8 ] to deeply equal [ 16, 16, 16, 16 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group small visual contract > should render a selected first button as a pill
+AssertionError: expected [ 8, 20, 20, 8 ] to deeply equal [ 20, 20, 20, 20 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group small visual contract > should render a selected last button as a pill
+AssertionError: expected [ 20, 8, 8, 20 ] to deeply equal [ 20, 20, 20, 20 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group small visual contract > should render a selected first button as a pill in a square group
+AssertionError: expected [ 8, 20, 20, 8 ] to deeply equal [ 20, 20, 20, 20 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group medium visual contract > should render a selected first button as a pill
+AssertionError: expected [ 8, 28, 28, 8 ] to deeply equal [ 28, 28, 28, 28 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group medium visual contract > should render a selected last button as a pill
+AssertionError: expected [ 28, 8, 8, 28 ] to deeply equal [ 28, 28, 28, 28 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group medium visual contract > should render a selected first button as a pill in a square group
+AssertionError: expected [ 8, 28, 28, 8 ] to deeply equal [ 28, 28, 28, 28 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group large visual contract > should render a selected first button as a pill
+AssertionError: expected [ 16, 48, 48, 16 ] to deeply equal [ 48, 48, 48, 48 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group large visual contract > should render a selected last button as a pill
+AssertionError: expected [ 48, 16, 16, 48 ] to deeply equal [ 48, 48, 48, 48 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group large visual contract > should render a selected first button as a pill in a square group
+AssertionError: expected [ 16, 48, 48, 16 ] to deeply equal [ 48, 48, 48, 48 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group xlarge visual contract > should render a selected first button as a pill
+AssertionError: expected [ 20, 68, 68, 20 ] to deeply equal [ 68, 68, 68, 68 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group xlarge visual contract > should render a selected last button as a pill
+AssertionError: expected [ 68, 20, 20, 68 ] to deeply equal [ 68, 68, 68, 68 ]
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:270 > mx-connected-button-group xlarge visual contract > should render a selected first button as a pill in a square group
+AssertionError: expected [ 20, 68, 68, 20 ] to deeply equal [ 68, 68, 68, 68 ]
+
+== md.comp.checkbox.unselected.outline.width
+packages/material-x/src/checkbox/styles/default/tokens.ts: 'outline.width': `${SET_NAME}.unselected.outline.width` -> 'outline.width': `${SET_NAME}.selected.outline.width`
+exit 1; bridge throw: no
+      Tests  1 failed | 30 passed (31)
+ FAIL  |spec (chromium)| tests/checkbox/checkbox.spec.browser.test.ts:227 > mx-checkbox container visual contract > should render the tokenized outline width
+AssertionError: expected '0px' to be '2px' // Object.is equality
+
+== md.comp.checkbox.unselected.outline.color
+packages/material-x/src/checkbox/styles/default/tokens.ts: 'outline.color': `${SET_NAME}.unselected.outline.color` -> 'outline.color': `${SET_NAME}.unselected.hover.outline.color`
+exit 1; bridge throw: no
+      Tests  1 failed | 30 passed (31)
+ FAIL  |spec (chromium)| tests/checkbox/checkbox.spec.browser.test.ts:237 > mx-checkbox container visual contract > should render the tokenized outline color when unselected
+AssertionError: expected 'rgb(25, 29, 19)' to be 'rgb(66, 73, 55)' // Object.is equality
+
+== md.comp.checkbox.selected.icon.color
+packages/material-x/src/checkbox/styles/default/tokens.ts: 'icon.color': `${SET_NAME}.selected.pressed.icon.color` -> 'icon.color': `${SET_NAME}.selected.container.color`
+exit 1; bridge throw: no
+      Tests  1 failed | 30 passed (31)
+ FAIL  |spec (chromium)| tests/checkbox/checkbox.spec.browser.test.ts:248 > mx-checkbox icon visual contract > should render the tokenized icon color
+AssertionError: expected 'rgb(62, 103, 0)' to be 'rgb(255, 255, 255)' // Object.is equality
+
+== md.comp.fab.tertiary.container.elevation
+packages/material-x/src/fab/styles/color/tokens.ts: 'elevation.default': `${setName}.container.elevation` -> 'elevation.default': `${setName}.hovered.container.elevation`
+exit 1; bridge throw: no
+      Tests  3 failed | 23 passed (26)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:169 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:169 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:196 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+== md.comp.list.reorder.list-item.shadow-color
+packages/material-x/src/list/styles/item/tokens.ts: 'shadow.color': 'md.comp.list.reorder.list-item.shadow-color' -> 'shadow.color': 'md.sys.color.primary'
+exit 1; bridge throw: no
+      Tests  3 failed | 23 passed (26)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:323 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:323 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-button-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:323 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-link-item)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+== md.comp.list.list-item.disabled.label-text.opacity
+packages/material-x/src/list/styles/item/tokens.ts: opacity: `${SET_NAME}.list-item.disabled.label-text.opacity` -> opacity: 'md.sys.state.hover.state-layer-opacity'
+exit 1; bridge throw: no
+      Tests  20 failed | 114 passed (134)
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-button-item disabled contract > should render the lead content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-button-item disabled contract > should render the overline content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-button-item disabled contract > should render the label content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-button-item disabled contract > should render the support content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-button-item disabled contract > should render the trail content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-link-item disabled contract > should render the lead content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-link-item disabled contract > should render the overline content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-link-item disabled contract > should render the label content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-link-item disabled contract > should render the support content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:180 > mx-list-link-item disabled contract > should render the trail content at the disabled opacity
+AssertionError: expected 0.08 to be 0.38 // Object.is equality
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-button-item selected and disabled contract > should render the lead content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-button-item selected and disabled contract > should render the overline content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-button-item selected and disabled contract > should render the label content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-button-item selected and disabled contract > should render the support content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-button-item selected and disabled contract > should render the trail content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-link-item selected and disabled contract > should render the lead content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-link-item selected and disabled contract > should render the overline content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-link-item selected and disabled contract > should render the label content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-link-item selected and disabled contract > should render the support content at the disabled opacity
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:216 > mx-list-link-item selected and disabled contract > should render the trail content at the disabled opacity
+AssertionError: expected 0.08 to be 0.38 // Object.is equality
+
+== md.comp.<variant>-select.menu.list-item.label-text.color
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.state-layer.color': `${set}.menu.list-item.label-text.color` -> 'menu.list-item.state-layer.color': 'md.sys.color.primary'
+exit 1; bridge throw: no
+      Tests  6 failed | 91 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:591 > select filled menu contract > should draw the active item’s focus state layer
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:591 > select outlined menu contract > should draw the active item’s focus state layer
+AssertionError: expected [ 62, 103, +0, 0.1 ] to deeply equal [ 25, 29, 19, 0.1 ]
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:601 > select filled menu contract > should draw a hovered item’s state layer
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:601 > select outlined menu contract > should draw a hovered item’s state layer
+AssertionError: expected [ 62, 103, +0, 0.08 ] to deeply equal [ 25, 29, 19, 0.08 ]
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:612 > select filled menu contract > should draw a pressed item’s state layer
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:612 > select outlined menu contract > should draw a pressed item’s state layer
+AssertionError: expected [ 62, 103, +0, 0.1 ] to deeply equal [ 25, 29, 19, 0.1 ]
+
+== md.sys.state.hover.state-layer-opacity
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.hover.state-layer.opacity': 'md.sys.state.hover.state-layer-opacity' -> 'menu.list-item.hover.state-layer.opacity': 'md.sys.state.pressed.state-layer-opacity'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:601 > select filled menu contract > should draw a hovered item’s state layer
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:601 > select outlined menu contract > should draw a hovered item’s state layer
+AssertionError: expected [ 25, 29, 19, 0.1 ] to deeply equal [ 25, 29, 19, 0.08 ]
+
+== md.sys.state.focus.state-layer-opacity
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.focus.state-layer.opacity': 'md.sys.state.focus.state-layer-opacity' -> 'menu.list-item.focus.state-layer.opacity': 'md.sys.state.hover.state-layer-opacity'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:591 > select filled menu contract > should draw the active item’s focus state layer
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:591 > select outlined menu contract > should draw the active item’s focus state layer
+AssertionError: expected [ 25, 29, 19, 0.08 ] to deeply equal [ 25, 29, 19, 0.1 ]
+
+== md.sys.state.pressed.state-layer-opacity
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.pressed.state-layer.opacity': 'md.sys.state.pressed.state-layer-opacity' -> 'menu.list-item.pressed.state-layer.opacity': 'md.sys.state.hover.state-layer-opacity'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:612 > select filled menu contract > should draw a pressed item’s state layer
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:612 > select outlined menu contract > should draw a pressed item’s state layer
+AssertionError: expected [ 25, 29, 19, 0.08 ] to deeply equal [ 25, 29, 19, 0.1 ]
+
+== md.comp.slider.disabled.inactive.stop-indicator.container.color
+packages/material-x/src/slider/styles/default/tokens.ts: 'stop-indicator.color': `${SET_NAME}.disabled.inactive.stop-indicator.container.color` -> 'stop-indicator.color': `${SET_NAME}.active.stop-indicator.container.color`
+exit 1; bridge throw: no
+      Tests  1 failed | 84 passed (85)
+ FAIL  |spec (chromium)| tests/slider/slider.spec.browser.test.ts:411 > mx-slider disabled color contract > should paint the stop-indicator
+AssertionError: expected [ 255, 255, 255, 0.38 ] to deeply equal [ 25, 29, 19, 0.38 ]
+
+== md.comp.slider.disabled.handle.opacity
+packages/material-x/src/slider/styles/default/tokens.ts: 'stop-indicator.opacity': `${SET_NAME}.disabled.handle.opacity` -> 'stop-indicator.opacity': `${SET_NAME}.disabled.inactive.track.opacity`
+exit 1; bridge throw: no
+      Tests  1 failed | 84 passed (85)
+ FAIL  |spec (chromium)| tests/slider/slider.spec.browser.test.ts:411 > mx-slider disabled color contract > should paint the stop-indicator
+AssertionError: expected [ 25, 29, 19, 0.12 ] to deeply equal [ 25, 29, 19, 0.38 ]
+
+== md.comp.filled-text-field.active-indicator.height
+packages/material-x/src/text-field/styles/default/tokens.ts: 'md.comp.filled-text-field.active-indicator.height' -> 'md.comp.filled-text-field.focus.active-indicator.height'
+exit 1; bridge throw: no
+      Tests  2 failed | 154 passed | 2 expected fail (158)
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:360 > text field edge contract > should draw the mx-text-field filled active indicator at its rest width
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:360 > text field edge contract > should draw the mx-multiline-text-field filled active indicator at its rest width
+AssertionError: expected '2px' to be '1px' // Object.is equality
+
+== md.comp.app-bar.small.container.height
+packages/material-x/src/top-app-bar/styles/default/tokens.ts: 'container.height': 'md.comp.app-bar.small.container.height' -> 'container.height': 'md.comp.app-bar.medium.container.height'
+exit 1; bridge throw: no
+      Tests  1 failed | 47 passed (48)
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:180 > mx-top-app-bar container contract > should render the container height
+AssertionError: expected 112 to be 64 // Object.is equality
+
+== md.comp.app-bar.small.title.font
+packages/material-x/src/top-app-bar/styles/default/tokens.ts: 'title.font': 'md.comp.app-bar.small.title.font' -> 'title.font': 'md.sys.typescale.label-large'
+exit 1; bridge throw: no
+      Tests  10 failed | 38 passed (48)
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > font-size > should apply to text
+AssertionError: expected '14px' to be '22px' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > font-size > should apply to a slotted h1
+AssertionError: expected '14px' to be '22px' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > font-weight > should apply to text
+AssertionError: expected '500' to be '400' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > font-weight > should apply to a slotted h1
+AssertionError: expected '500' to be '400' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > line-height > should apply to text
+AssertionError: expected '20px' to be '28px' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > line-height > should apply to a slotted h1
+AssertionError: expected '20px' to be '28px' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > letter-spacing > should apply to text
+AssertionError: expected '0.1px' to be 'normal' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > letter-spacing > should apply to a slotted h1
+AssertionError: expected '0.1px' to be 'normal' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:328 > mx-top-app-bar headline contract > should wrap a long headline of words without a cut
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:328 > mx-top-app-bar headline contract > should wrap a long headline of one long word without a cut
+AssertionError: expected { grows: false, within: true, …(2) } to deeply equal { grows: true, within: true, …(2) }

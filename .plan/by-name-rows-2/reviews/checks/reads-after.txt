@@ -1,0 +1,5 @@
+# .plan/by-name-rows-1/probes/reads.sh at 781adf1c9 (source from 60d70c8aa), Chromium, 2026-12-01
+# spec project: Tests  1573 passed | 2 expected fail | 1 skipped (1576)
+reads: 780 requests, 1714 token reads
+by-name: 0 distinct (file, contract, state, token)
+file	contract	state	token	named token

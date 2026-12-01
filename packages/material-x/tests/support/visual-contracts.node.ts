@@ -16,7 +16,12 @@ export type TokenContractResponse = Readonly<{
   values: Readonly<Record<string, string | number>>;
 }>;
 
-/** Material tokens that a row names, such as `md.comp.checkbox.unselected.hover.outline.color`. */
+/**
+ * Material tokens that a row names, such as
+ * `md.comp.checkbox.unselected.hover.outline.color`. A sub-token of a composite
+ * token is named by the composite's name, a dot and the sub-token, such as
+ * `md.comp.app-bar.small.title.font.font-size`.
+ */
 export type MaterialTokenRequest = Readonly<{
   tokens: readonly string[];
 }>;
@@ -219,23 +224,43 @@ export async function resolveTokenContract(
 /**
  * Resolves each named Material token as a package's `append` resolves the same
  * name: a system color becomes its public custom property with the theme's
- * value as fallback. A row whose requirement names its token compares with this
- * rather than with a package's effective value, which comes from the naming
- * under test.
+ * value as fallback, and a composite token gives each sub-token under
+ * `<name>.<sub-token>`. A row whose requirement names its token compares with
+ * this rather than with a package's effective value, which comes from the
+ * naming under test.
  */
 export async function resolveMaterialTokens(
   request: MaterialTokenRequest,
 ): Promise<MaterialTokenResponse> {
   const { resolveSet } = await import('@ydinjs/tproc/resolve.js');
-  const values = resolveSet(
-    Object.fromEntries(request.tokens.map((token) => [token, token])),
+  // Each name is resolved with the name one segment shorter, its composite if
+  // it names a sub-token. `resolveSet` expands a composite into the keys
+  // `<composite>.<sub-token>`, so either resolution answers under the requested
+  // name. A shorter name that isn't a composite resolves to nothing, or to a
+  // key the row didn't request.
+  const resolved = resolveSet(
+    Object.fromEntries(
+      request.tokens.flatMap((token) => {
+        const composite = token.slice(0, token.lastIndexOf('.'));
+        return [
+          [composite, composite],
+          [token, token],
+        ];
+      }),
+    ),
   );
 
-  for (const token of request.tokens) {
-    if (values[token] == null) {
-      throw new Error(`Unknown Material token "${token}"`);
-    }
-  }
+  const values = Object.fromEntries(
+    request.tokens.map((token) => {
+      const value = resolved[token];
+
+      if (value == null) {
+        throw new Error(`Unknown Material token "${token}"`);
+      }
+
+      return [token, value];
+    }),
+  );
 
   return { values };
 }

@@ -1,0 +1,35 @@
+# .plan/by-name-rows-2/reviews/probes/font-name.sh at 781adf1c9, 2026-12-01: md.comp.app-bar.small.title.font -> md.sys.typescale.variable.title-large, whose only sub-token that differs is font-name
+diff --git a/packages/material-x/src/top-app-bar/styles/default/tokens.ts b/packages/material-x/src/top-app-bar/styles/default/tokens.ts
+index 570d408d9..5140200e9 100644
+--- a/packages/material-x/src/top-app-bar/styles/default/tokens.ts
++++ b/packages/material-x/src/top-app-bar/styles/default/tokens.ts
+@@ -14,7 +14,7 @@ const ON_SCROLL = 'on-scroll.';
+ 
+ const SPECIAL_TOKENS: TokenSet = {
+   'container.height': 'md.comp.app-bar.small.container.height',
+-  'title.font': 'md.comp.app-bar.small.title.font',
++  'title.font': 'md.sys.typescale.variable.title-large',
+   // No token gives these two. The small app bar's measurements at
+   // https://m3.material.io/components/app-bars/specs show the first. The
+   // second is the headline's inset in the medium app bar there, because the
+== chromium
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > font-family > should apply to text
+AssertionError: expected '"Roboto Flex"' to be 'Roboto' // Object.is equality
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > font-family > should apply to a slotted h1
+AssertionError: expected '"Roboto Flex"' to be 'Roboto' // Object.is equality
+      Tests  2 failed | 46 passed (48)
+== firefox
+ FAIL  |spec/firefox (firefox)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > font-family > should apply to text
+AssertionError: expected 'Roboto Flex' to be 'Roboto' // Object.is equality
+ FAIL  |spec/firefox (firefox)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > font-family > should apply to a slotted h1
+AssertionError: expected 'Roboto Flex' to be 'Roboto' // Object.is equality
+ FAIL  |spec/firefox (firefox)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:328 > mx-top-app-bar headline contract > should wrap a long headline of words without a cut
+ FAIL  |spec/firefox (firefox)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:328 > mx-top-app-bar headline contract > should wrap a long headline of one long word without a cut
+AssertionError: expected { grows: true, within: false, …(2) } to deeply equal { grows: true, within: true, …(2) }
+      Tests  4 failed | 44 passed (48)
+== webkit
+ FAIL  |spec/webkit (webkit)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:288 > mx-top-app-bar headline contract > font-family > should apply to text
+AssertionError: expected 'Roboto Flex' to be 'Roboto' // Object.is equality
+ FAIL  |spec/webkit (webkit)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:301 > mx-top-app-bar headline contract > font-family > should apply to a slotted h1
+AssertionError: expected 'Roboto Flex' to be 'Roboto' // Object.is equality
+      Tests  2 failed | 46 passed (48)
