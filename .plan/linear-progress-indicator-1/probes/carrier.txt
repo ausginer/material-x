@@ -1,0 +1,45 @@
+# The carrier probe, carrier.browser.test.ts.txt, run on 2026-12-01 by the architect
+# on material-x/linear-progress-indicator-1 at b034113d4, copied into
+# packages/material-x/tests/zz-probe/ while it ran and removed after:
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts \
+#     --project 'browser/*' tests/zz-probe/carrier.browser.test.ts   (and --project browser)
+# Playwright's builds: chromium-1254, firefox-1572, webkit-2388.
+
+PROBE chromium
+P1 @property in shadow sheet, animated, at 500/1000 ms: --p1=1
+P2 registerProperty, animated in shadow, at 500 ms: --zz-p2=0.5
+P3 tan(atan2(100cqw, 40px)) at 300px: 7.5
+P4 calc(100cqw / 40px) (typed arithmetic) at 300px: 7.5
+P5 translate with cos((0.5 + 0.25) turn) * 3px: 0px
+P5 clip-path inset from the number: inset(0px calc(75% + 2px) 0px 25%)
+P6 transition: 1 animation(s), at 250/500 ms --zz-amp=0.5
+P7 non-scaling stroke, scale 1: 4.00px thick at y=18.00; 0.25: 4.00px thick at y=18.00; 0.001: 4.00px thick at y=18.00; without non-scaling, 0.25: 2.00px thick at y=19.00
+
+PROBE firefox
+P1 @property in shadow sheet, animated, at 500/1000 ms: --p1=1
+P2 registerProperty, animated in shadow, at 500 ms: --zz-p2=0.5
+P3 tan(atan2(100cqw, 40px)) at 300px: 7.5
+P4 calc(100cqw / 40px) (typed arithmetic) at 300px: 7.5
+P5 translate with cos((0.5 + 0.25) turn) * 3px: 0px 3.57746e-8px
+P5 clip-path inset from the number: inset(0px calc(75% + 2px) 0px 25%)
+P6 transition: 1 animation(s), at 250/500 ms --zz-amp=0.5
+P7 non-scaling stroke, scale 1: 4.00px thick at y=18.00; 0.25: 4.00px thick at y=18.00; 0.001: 4.00px thick at y=18.00; without non-scaling, 0.25: 2.00px thick at y=19.00
+
+PROBE webkit
+P1 @property in shadow sheet, animated, at 500/1000 ms: --p1=1
+P2 registerProperty, animated in shadow, at 500 ms: --zz-p2=0.5
+P3 tan(atan2(100cqw, 40px)) at 300px: 7.5
+P4 calc(100cqw / 40px) (typed arithmetic) at 300px: 7.5
+P5 translate with cos((0.5 + 0.25) turn) * 3px: 0px 0px
+P5 clip-path inset from the number: inset(0px calc(75% + 2px) 0px 25%)
+P6 transition: 1 animation(s), at 250/500 ms --zz-amp=0.5
+P7 non-scaling stroke, scale 1: 4.00px thick at y=18.00; 0.25: 4.00px thick at y=18.00; 0.001: 4.00px thick at y=18.00; without non-scaling, 0.25: 2.00px thick at y=19.00
+
+# Reading:
+# P1: an @property rule in a shadow root's adopted sheet registers nothing in any
+#     engine: the keyframes interpolate --p1 as an unregistered property, which
+#     flips at 50%. P2: CSS.registerProperty at document level works in each.
+# P3: tan(atan2(<length>, <length>)) gives a length ratio as a number in each engine.
+# P4: typed arithmetic also works in these builds; the plan doesn't rely on it.
+# P7: a non-scaling stroke keeps 4px under a CSS y-scale of 0.25 and 0.001 in each.
+#     The 2px reading without it is a 1px line across two pixel rows.
