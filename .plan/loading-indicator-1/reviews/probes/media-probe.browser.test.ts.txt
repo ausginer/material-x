@@ -1,0 +1,64 @@
+// Reviewer's probe for #392: does a change of prefers-reduced-motion reach an
+// indicator that connects after the change, when no indicator was connected
+// at the change? Copied into tests/loading-indicator/ only while it runs.
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/loading-indicator/loading-indicator.ts';
+
+afterEach(async () => {
+  await commands.emulateReducedMotion(false);
+});
+
+function connect(): HTMLElement {
+  const indicator = document.createElement('mx-loading-indicator');
+  document.body.append(indicator);
+  return indicator;
+}
+
+function names(indicator: HTMLElement): string {
+  return getComputedStyle(indicator, '::before').animationName;
+}
+
+const lines: string[] = [];
+describe(`media probe (${server.browser})`, () => {
+  it('A: reduce is on before the first indicator ever connects', async () => {
+    await commands.emulateReducedMotion(true);
+    const indicator = connect();
+    lines.push([server.browser, 'A', matchMedia('(prefers-reduced-motion: reduce)').matches, names(indicator)].join(' '));
+    indicator.remove();
+    expect(true).toBe(true);
+  });
+
+  it('B: an indicator connected, removed, reduce turned on, a new one connects', async () => {
+    const first = connect();
+    const before = names(first);
+    first.remove();
+    await commands.emulateReducedMotion(true);
+    const second = connect();
+    lines.push([server.browser, 'B', before, '|', matchMedia('(prefers-reduced-motion: reduce)').matches, names(second)].join(' '));
+    second.remove();
+    expect(true).toBe(true);
+  });
+
+  it('C: reduce turned off with none connected, a new one connects', async () => {
+    await commands.emulateReducedMotion(true);
+    const first = connect();
+    const before = names(first);
+    first.remove();
+    await commands.emulateReducedMotion(false);
+    const second = connect();
+    lines.push([server.browser, 'C', before, '|', matchMedia('(prefers-reduced-motion: reduce)').matches, names(second)].join(' '));
+    second.remove();
+    expect(true).toBe(true);
+  });
+
+  it('D: one indicator stays connected across the change, a second connects after', async () => {
+    const keeper = connect();
+    await commands.emulateReducedMotion(true);
+    const second = connect();
+    lines.push([server.browser, 'D', matchMedia('(prefers-reduced-motion: reduce)').matches, names(keeper), '|', names(second)].join(' '));
+    keeper.remove();
+    second.remove();
+    throw new Error('PROBE\n' + lines.join('\n'));
+  });
+});

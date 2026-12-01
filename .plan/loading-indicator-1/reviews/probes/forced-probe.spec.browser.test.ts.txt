@@ -1,0 +1,34 @@
+// Reviewer's probe for #392: the shape's colour under forced colors, and whether
+// it is drawn. Copied into tests/loading-indicator/ only while it runs.
+import { afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/loading-indicator/loading-indicator.ts';
+import { capture, resolveComputed } from '../browser.ts';
+
+afterEach(async () => {
+  await commands.emulateForcedColors(false);
+});
+
+it('forced colors', async () => {
+  await commands.emulateForcedColors(true);
+  const out: string[] = [];
+  for (const contained of [false, true]) {
+    const frame = document.createElement('div');
+    frame.style.cssText = 'display: inline-block; padding: 16px; line-height: 0';
+    const indicator = document.createElement('mx-loading-indicator');
+    indicator.toggleAttribute('contained', contained);
+    frame.append(indicator);
+    document.body.append(frame);
+    for (const a of indicator.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 500; }
+    const image = await capture(frame);
+    const colours = new Map<string, number>();
+    for (let i = 0; i < image.data.length; i += 4) {
+      const key = `${image.data[i]},${image.data[i + 1]},${image.data[i + 2]}`;
+      colours.set(key, (colours.get(key) ?? 0) + 1);
+    }
+    const top = [...colours].toSorted((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${k}×${n}`).join(' ');
+    out.push(`${server.browser} contained=${contained}: matches ${matchMedia('(forced-colors: active)').matches}; ::before bg ${getComputedStyle(indicator, '::before').backgroundColor}; host bg ${getComputedStyle(indicator).backgroundColor}; CanvasText ${resolveComputed('color', 'CanvasText')}; Canvas ${resolveComputed('color', 'Canvas')}; pixels ${top}`);
+    frame.remove();
+  }
+  throw new Error('PROBE\n' + out.join('\n'));
+});

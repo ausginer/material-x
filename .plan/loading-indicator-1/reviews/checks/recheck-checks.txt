@@ -1,0 +1,213 @@
+# Recheck of #392 at da1c5f75f: the reviewer's runs, in slot d, detached at da1c5f75f, clean before and after each run.
+
+## §1 Affected files, unmutated, Chromium (local), the same nine files as the feature proof's §1
+ Test Files  9 passed (9)
+      Tests  221 passed (221)
+
+## §2 CI: verify run 46659748143 on da1c5f75fb4a84b7c47c04c62e79fd504d99a42b (pull_request), conclusion success
+jobs: firefox success (142686350797), webkit success (142686350819), chromium success (142686351158), static, docs and measurements success, verify success
+### firefox
+✓  browser/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests | 2 skipped) 153ms
+✓  browser/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 3023ms
+✓  browser/material-x/firefox (firefox)  tests/preflight-restore.browser.test.ts (3 tests) 203ms
+✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test) 196ms
+✓  spec/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests) 2871ms
+      Tests  4900 passed | 3 expected fail | 251 skipped (5154)
+### webkit
+✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests | 2 skipped) 124ms
+✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 2619ms
+✓  browser/material-x/webkit (webkit)  tests/preflight-restore.browser.test.ts (3 tests) 189ms
+✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test) 166ms
+✓  spec/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests | 2 skipped) 2327ms
+      Tests  4890 passed | 7 expected fail | 257 skipped (5154)
+### chromium
+✓  browser/material-x (chromium)  tests/axe.browser.test.ts (85 tests) 8264ms
+✓  browser/material-x (chromium)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests) 292ms
+✓  browser/material-x (chromium)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 2784ms
+✓  browser/material-x (chromium)  tests/preflight-restore.browser.test.ts (3 tests) 233ms
+✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test) 152ms
+✓  node/material-x  tests/preflight-restore.node.test.ts (1 test) 6ms
+✓  spec/material-x (chromium)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests) 2858ms
+✓  visual/material-x (chromium)  tests/loading-indicator/loading-indicator.visual.browser.test.ts (1 test) 165ms
+      Tests  6268 passed | 2 expected fail | 14 skipped (6284)
+WebKit's expected fails: 7 here, 5 in the feature proof's run 46649751679. Firefox's: 3 in both.
+
+## §3 Mutations of what the remediation changed, each in Chromium, Firefox and WebKit, one engine at a time (probes/recheck-mutate.py)
+### chromium
+== [chromium] defect-back: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 27 passed (28)']
+   failed: mx-loading-indicator visual contract > forced colors > should draw the shape in CanvasText when contained is true
+== [chromium] no-contained-color-var: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 27 passed (28)']
+   failed: mx-loading-indicator visual contract > shape color > should draw the contained shape in the tokenized color
+== [chromium] no-forced-colors-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  2 failed | 26 passed (28)']
+   failed: mx-loading-indicator visual contract > forced colors > should draw the shape in CanvasText when contained is false
+   failed: mx-loading-indicator visual contract > forced colors > should draw the shape in CanvasText when contained is true
+== [chromium] no-container-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 27 passed (28)']
+   failed: mx-loading-indicator visual contract > container > should draw the contained container in --md-loading-indicator-container-color
+== [chromium] no-shape-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  16 failed | 12 passed (28)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 0 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 0 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 1 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 1 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > shape color > should draw the shape in --md-loading-indicator-color when contained is false
+   failed: mx-loading-indicator visual contract > shape color > should draw the shape in --md-loading-indicator-color when contained is true
+== [chromium] spec-no-scale-factor: mutated src/loading-indicator/styles/default/geometry.ts; ran loading-indicator.spec.browser.test.ts: ['Tests  5 failed | 23 passed (28)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 1 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 at rest within the tokenized active size
+== [chromium] T5-no-reduced-motion-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  15 failed | 32 passed (47)']
+   failed: mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on with none connected (#401)
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+### firefox
+== [firefox] defect-back: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 27 passed (28)']
+   failed: mx-loading-indicator visual contract > forced colors > should draw the shape in CanvasText when contained is true
+== [firefox] no-contained-color-var: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 27 passed (28)']
+   failed: mx-loading-indicator visual contract > shape color > should draw the contained shape in the tokenized color
+== [firefox] no-forced-colors-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  2 failed | 26 passed (28)']
+   failed: mx-loading-indicator visual contract > forced colors > should draw the shape in CanvasText when contained is false
+   failed: mx-loading-indicator visual contract > forced colors > should draw the shape in CanvasText when contained is true
+== [firefox] no-container-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 27 passed (28)']
+   failed: mx-loading-indicator visual contract > container > should draw the contained container in --md-loading-indicator-container-color
+== [firefox] no-shape-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  16 failed | 12 passed (28)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 0 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 0 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 1 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 1 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > shape color > should draw the shape in --md-loading-indicator-color when contained is false
+   failed: mx-loading-indicator visual contract > shape color > should draw the shape in --md-loading-indicator-color when contained is true
+== [firefox] spec-no-scale-factor: mutated src/loading-indicator/styles/default/geometry.ts; ran loading-indicator.spec.browser.test.ts: ['Tests  4 failed | 24 passed (28)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 at rest within the tokenized active size
+== [firefox] T5-no-reduced-motion-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  15 failed | 32 passed (47)']
+   failed: mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on with none connected (#401)
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+### webkit
+== [webkit] defect-back: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  26 passed | 2 skipped (28)']
+== [webkit] no-contained-color-var: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 25 passed | 2 skipped (28)']
+   failed: mx-loading-indicator visual contract > shape color > should draw the contained shape in the tokenized color
+== [webkit] no-forced-colors-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  26 passed | 2 skipped (28)']
+== [webkit] no-container-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  1 failed | 25 passed | 2 skipped (28)']
+   failed: mx-loading-indicator visual contract > container > should draw the contained container in --md-loading-indicator-container-color
+== [webkit] no-shape-color-override: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.spec.browser.test.ts: ['Tests  16 failed | 10 passed | 2 skipped (28)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 0 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 0 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 1 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 1 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 4 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 inside the box in the middle of a tick
+   failed: mx-loading-indicator visual contract > shape color > should draw the shape in --md-loading-indicator-color when contained is false
+   failed: mx-loading-indicator visual contract > shape color > should draw the shape in --md-loading-indicator-color when contained is true
+== [webkit] spec-no-scale-factor: mutated src/loading-indicator/styles/default/geometry.ts; ran loading-indicator.spec.browser.test.ts: ['Tests  4 failed | 22 passed | 2 skipped (28)']
+   failed: mx-loading-indicator visual contract > active size > should keep shape 2 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 3 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 5 at rest within the tokenized active size
+   failed: mx-loading-indicator visual contract > active size > should keep shape 6 at rest within the tokenized active size
+== [webkit] T5-no-reduced-motion-rule: mutated src/loading-indicator/styles/default/main.styles.css; ran loading-indicator.browser.test.ts: ['Tests  15 failed | 31 passed | 1 expected fail (47)']
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should keep the steady rotation at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 0 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 1 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 2 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 3 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 4 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 5 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 6 ticks
+   failed: mx-loading-indicator > reduced motion > should rest as the first shape at scale 1 at 7 ticks
+   failed: mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off with none connected (#401)
+
+## §4 The two #401 rows
+### With itFailsInWebKit = it (a local edit, reverted), -t 401: only the two rows run, in file order
+#### chromium
+      Tests  2 passed | 45 skipped (47)
+#### firefox
+      Tests  2 passed | 45 skipped (47)
+#### webkit
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:281 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off with none connected (#401)
+AssertionError: expected [ 'rotation' ] to strictly equal [ Array(4) ]
+      Tests  1 failed | 1 passed | 45 skipped (47)
+### With itFailsInWebKit = it, the whole file in order, WebKit
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:269 > ... turned on with none connected (#401)
+AssertionError: expected [ Array(4) ] to strictly equal [ 'rotation' ]
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:281 > ... turned off with none connected (#401)
+AssertionError: expected [ 'rotation' ] to strictly equal [ Array(4) ]
+      Tests  2 failed | 45 passed (47)
+### Unmodified file, -t 401, WebKit, twice
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:269 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on with none connected (#401)
+Error: Expect test to fail
+      Tests  1 failed | 1 expected fail | 45 skipped (47)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:269 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on with none connected (#401)
+Error: Expect test to fail
+      Tests  1 failed | 1 expected fail | 45 skipped (47)
+
+## §5 Scenario A, alone in a fresh file (probes/media-probe-a.browser.test.ts.txt): no indicator since load, reduced motion turned on, then the first indicator
+PROBE chromium reduce true, the first indicator since load: rotation
+PROBE firefox reduce true, the first indicator since load: rotation
+PROBE webkit reduce true, the first indicator since load: rotation
+
+## §6 Size, Brotli, node .scripts/size-reading.ts at da1c5f75f, with and without the entry in files.json (files.json and package.json restored after)
+material-x loading-indicator/loading-indicator: 3967
+material-x complete: without the entry 29639, with it 33107 (+3468)
+No other row moves.
