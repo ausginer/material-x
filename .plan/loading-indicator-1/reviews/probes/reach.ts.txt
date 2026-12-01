@@ -1,0 +1,6 @@
+import { shapePolygons } from '<slot d>/packages/material-x/src/loading-indicator/styles/default/geometry.ts';
+import { shapePolygons as nofit } from '<scratchpad>/geometry-nofit.ts';
+const reach = (p: string) => { const n = Array.from(p.matchAll(/-?[\d.]+(?=%)/g), m => Number(m[0])); let r = 0; for (let i = 0; i < n.length; i += 2) r = Math.max(r, Math.hypot(n[i]! - 50, n[i+1]! - 50)); return r * 48 / 100; };
+const names = ['SoftBurst','Cookie9Sided','Pentagon','Pill','Sunny','Cookie4Sided','Oval'];
+const a = shapePolygons(38 / 48).map(reach), b = nofit(38 / 48).map(reach);
+names.forEach((n, i) => console.log(i, n, 'shipped', a[i]!.toFixed(2), 'px; without the scale factor', b[i]!.toFixed(2), 'px; the row allows 20.50 px'));
