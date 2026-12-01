@@ -49,6 +49,7 @@ Brotli, `just size`, in Chromium's build. `loading-indicator/loading-indicator`:
 
 CI's first run on the merged branch failed in Firefox and WebKit, and each row was read again in that engine locally, the file only:
 
+- **LI-T3's annotation** reads a mean morph progress of 1.092 at the curve's peak in Chromium, Firefox and WebKit (run 46649751679): every engine extrapolates the `clip-path` past its target.
 - **Firefox** reads the angle after 28 ticks as 0.000264°, and WebKit reads the first polygon with an error of 0.000003. The 28-tick row and the reduced-motion shape rows compare with a tolerance.
 - **WebKit doesn't apply a changed media feature to a constructed stylesheet that no connected shadow root uses at the change.** A later adopter of the sheet keeps the old result, though `matchMedia` matches. Chromium and Firefox apply it. The reading: a shared sheet with an `@media (prefers-reduced-motion: reduce)` rule, adopted by a new host after each change and removed before the next, keeps the first result in WebKit and follows each change in the other two. The rows hit it because the setup empties the body between rows, so each reduced-motion row connects its indicator before it emulates. **For a page,** an indicator that connects after the user turns on reduced motion, while no indicator was on the page, keeps every motion in Safari. Every material-x component's `@media` rules in an adopted sheet have the same exposure.
 
