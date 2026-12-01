@@ -22,6 +22,7 @@
     "fab",
     "icon",
     "list",
+    "loading-indicator",
     "radio",
     "react.d.ts",
     "select",
@@ -82,6 +83,10 @@
     "./icon/icon.js": {
       "types": "./icon/icon.d.ts",
       "default": "./icon/icon.js"
+    },
+    "./loading-indicator/loading-indicator.js": {
+      "types": "./loading-indicator/loading-indicator.d.ts",
+      "default": "./loading-indicator/loading-indicator.js"
     },
     "./list/list.js": {
       "types": "./list/list.d.ts",

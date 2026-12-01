@@ -225,6 +225,23 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       hasNoRule: true,
     },
   ],
+  'mx-loading-indicator': [
+    // axe doesn't see the `progressbar` role, which is the internals', so its
+    // `aria-progressbar-name` rule doesn't report the unnamed indicator.
+    {
+      state: 'unnamed',
+      html: '<mx-loading-indicator></mx-loading-indicator>',
+      hasNoRule: true,
+    },
+    {
+      state: 'named',
+      html: '<mx-loading-indicator aria-label="Loading"></mx-loading-indicator>',
+    },
+    {
+      state: 'contained',
+      html: '<mx-loading-indicator contained aria-label="Loading"></mx-loading-indicator>',
+    },
+  ],
   'mx-radio': [
     {
       state: 'unchecked',

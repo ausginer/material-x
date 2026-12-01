@@ -102,6 +102,12 @@ import type {
   SortableListEvents,
   SortableListProperties,
 } from './list/sortable-list.ts';
+import type {
+  LoadingIndicatorCSSProperties,
+  LoadingIndicatorEvents,
+  LoadingIndicatorProperties,
+} from './loading-indicator/loading-indicator.ts';
+import type LoadingIndicator from './loading-indicator/loading-indicator.ts';
 import type Radio from './radio/radio.ts';
 import type {
   RadioCSSProperties,
@@ -196,6 +202,12 @@ type FABJSX = JSXWrapper<FAB, FABProperties, FABEvents>;
 
 type IconJSX = JSXWrapper<Icon, IconProperties, IconEvents>;
 
+type LoadingIndicatorJSX = JSXWrapper<
+  LoadingIndicator,
+  LoadingIndicatorProperties,
+  LoadingIndicatorEvents
+>;
+
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
@@ -266,6 +278,7 @@ declare module 'react' {
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
       'mx-icon': IconJSX;
+      'mx-loading-indicator': LoadingIndicatorJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
       'mx-top-app-bar': TopAppBarJSX;
@@ -287,6 +300,7 @@ declare module 'react' {
       FABCSSProperties,
       IconCSSProperties,
       ListCSSProperties,
+      LoadingIndicatorCSSProperties,
       ListItemCSSProperties,
       ListButtonItemCSSProperties,
       ListLinkItemCSSProperties,
