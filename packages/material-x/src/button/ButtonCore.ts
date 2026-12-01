@@ -71,15 +71,20 @@ export type ButtonSharedCSSProperties = Readonly<{
   '--md-button-press-easing'?: string;
 }>;
 
-export function useButtonCore(
+export type ButtonCoreResult<T extends HTMLButtonElement> = readonly [
+  root: ShadowRoot,
+  target: T,
+];
+
+export function useButtonCore<T extends HTMLButtonElement>(
   host: ButtonCore & FocusForwarding,
   template: HTMLTemplateElement,
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
-): HTMLElement {
+): ButtonCoreResult<T> {
   const shadowInit = { delegatesFocus: true, ...init };
 
-  useCore(
+  const root = useCore(
     host,
     [template],
     {},
@@ -95,7 +100,7 @@ export function useButtonCore(
     shadowInit,
   );
 
-  const target = host.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
+  const target = root.querySelector<T>('.host')!;
 
   useDisableable(host, target);
 
@@ -136,5 +141,5 @@ export function useButtonCore(
     },
   );
 
-  return target;
+  return [root, target];
 }
