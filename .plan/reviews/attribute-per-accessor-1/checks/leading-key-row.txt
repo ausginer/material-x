@@ -1,0 +1,25 @@
+# M3 (split-button.ts transfers no Disableable attribute), the leading-key row alone in each engine, at f6e440c80.
+== firefox, M3
+vitest run -c vitest.config.ts --reporter=verbose tests/button/split-button.browser.test.ts -t key on the leading
+ ✓ |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+ ✓ |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+ ✓ |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as a property > should fire no event for a key on the leading button
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 47 passed | 520 skipped (570)
+== webkit, M3
+vitest run -c vitest.config.ts --reporter=verbose tests/button/split-button.browser.test.ts -t key on the leading
+ ✓ |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+ ✓ |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+ ✓ |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as a property > should fire no event for a key on the leading button
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 47 passed | 520 skipped (570)
+== chromium, M3
+vitest run -c vitest.config.ts --reporter=verbose tests/button/split-button.browser.test.ts -t key on the leading
+ × |browser (chromium)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+ × |browser (chromium)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+ × |browser (chromium)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as a property > should fire no event for a key on the leading button
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:445 > mx-split-button disabled > as a property > should fire no event for a key on the leading button
+      Tests  6 failed | 44 passed | 520 skipped (570)

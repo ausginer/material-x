@@ -1,0 +1,16 @@
+== chromium full split-plain
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag all
+      Tests  1262 passed (1262)
+ Test Files  70 passed (70)
+-- mx tests/list
+      Tests  993 passed (993)
+ Test Files  8 passed (8)
+== chromium full no-repeat
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-- drag all
+      Tests  1262 passed (1262)
+ Test Files  70 passed (70)
+-- mx tests/list
+      Tests  993 passed (993)
+ Test Files  8 passed (8)

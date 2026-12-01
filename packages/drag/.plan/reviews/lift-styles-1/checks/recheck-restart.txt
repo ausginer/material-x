@@ -1,0 +1,12 @@
+# recheck at c0aadfaf3: probes/recheck-restart-duration.browser.test.ts, copied to packages/drag/tests/ while it ran;
+# MX_TEST_ENGINES=<engine> vitest run --project 'browser*' --silent=false. A 2s linear color transition on a descendant, started ~0 ms before the grab.
+# endsLaterThanOriginalByMs: the replacement's startTime + endTime, minus the original's start + 2000.
+== chromium
+PROBE {"same":false,"elapsedAtGrabMs":136,"replacementDurationMs":2000,"replacementProgress":0.04165000000000002,"endsLaterThanOriginalByMs":52,"colorNow":"rgb(15, 0, 0)"}
+      Tests  1 passed (1)
+== firefox
+PROBE {"same":false,"elapsedAtGrabMs":117,"replacementDurationMs":1967,"replacementProgress":0.042495630706735905,"endsLaterThanOriginalByMs":-1,"colorNow":"rgb(12, 0, 0)"}
+      Tests  1 passed (1)
+== webkit
+PROBE {"same":false,"elapsedAtGrabMs":49,"replacementDurationMs":1984,"replacementProgress":0.008064516129032265,"endsLaterThanOriginalByMs":16,"colorNow":"rgb(4, 0, 0)"}
+      Tests  1 passed (1)

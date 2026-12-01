@@ -7,7 +7,7 @@ import {
   type PluginContext,
 } from 'rolldown';
 import type { Plugin } from 'vite';
-import { importsAttributes, lowerAttributes } from './attributes/lower.ts';
+import { importsAttribute, lowerAttributes } from './attributes/lower.ts';
 import {
   baseStaticKind,
   chainTraits,
@@ -16,6 +16,7 @@ import {
   traitIdentities,
   type Site,
 } from './composition/annotation.ts';
+import { linkConverters, mayReadConverters } from './composition/converters.ts';
 import {
   lowerCompositions,
   type AnalyzedComposition,
@@ -140,12 +141,12 @@ function isCandidate(id: string): boolean {
 
 /** A module's text as the flattener reads it: with layer (b) lowered. */
 function lowered(id: string, code: string): string {
-  if (!code.includes('attributes')) {
+  if (!code.includes('attribute')) {
     return code;
   }
   const program = parseModule(id, code);
 
-  return importsAttributes(program)
+  return importsAttribute(program)
     ? (lowerAttributes(code, program)?.toString() ?? code)
     : code;
 }
@@ -249,7 +250,8 @@ export type FlattenResult = Readonly<{
 
 /**
  * Step 2 for one module, whose layer (b) is already lowered: its trait
- * classes' transform, then the flattening of its compositions. Throws a
+ * classes' transform, the links of its `converters(Trait)` calls, then the
+ * flattening of its compositions. Throws a
  * {@link FlattenerError} for a build error.
  *
  * @param loader - Reads other modules, with layer (b) lowered.
@@ -272,15 +274,11 @@ export async function flattenModule(
     removals,
     createMagic,
   );
-  const sites = findSites(ctx);
-  if (sites.length === 0) {
-    if (transformed) {
-      removeImports(transformed, code, removals);
-    }
-    return { magic: transformed, warnings: [], dependencies: [] };
-  }
-
-  const magic = transformed ?? createMagic();
+  let magic = transformed;
+  const edit = (): RolldownMagicString => {
+    magic ??= createMagic();
+    return magic;
+  };
   const r: Resolver = {
     consumerId: id,
     loader,
@@ -288,18 +286,28 @@ export async function flattenModule(
     rebaseCache: new Map(),
     dependencies: new Set(),
   };
+  await linkConverters(r, ctx, removals, edit);
+  const sites = findSites(ctx);
+  if (sites.length === 0) {
+    if (magic) {
+      removeImports(magic, code, removals);
+    }
+    return { magic, warnings: [], dependencies: [...r.dependencies] };
+  }
+
   const warnings: FlattenerWarning[] = [];
   const compositions: AnalyzedComposition[] = [];
   for (const site of sites) {
     // oxlint-disable-next-line no-await-in-loop
     compositions.push(await analyzeSite(r, ctx, site, warnings));
   }
-  lowerCompositions(magic, code, program, compositions, removals);
-  // After both transforms, so that a declaration they empty together goes
+  const lowering = edit();
+  lowerCompositions(lowering, code, program, compositions, removals);
+  // After every transform, so that a declaration they empty together goes
   // whole.
-  removeImports(magic, code, removals);
+  removeImports(lowering, code, removals);
 
-  return { magic, warnings, dependencies: [...r.dependencies] };
+  return { magic: lowering, warnings, dependencies: [...r.dependencies] };
 }
 
 /** A module's text as the flattener reads it: with layer (b) lowered. */
@@ -400,7 +408,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     },
     transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
-      if (!isCandidate(cleanId) || !code.includes('attributes')) {
+      if (!isCandidate(cleanId) || !code.includes('attribute')) {
         return null;
       }
       try {
@@ -431,7 +439,8 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
         !isCandidate(cleanId) ||
         (!TRAIT_WORD.test(code) &&
           !code.includes('compose(') &&
-          !code.includes('Symbol.hasInstance'))
+          !code.includes('Symbol.hasInstance') &&
+          !mayReadConverters(code))
       ) {
         return null;
       }

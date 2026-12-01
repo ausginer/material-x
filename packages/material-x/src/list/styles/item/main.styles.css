@@ -23,14 +23,6 @@
   transition: --_level var(--_drag-duration) var(--_drag-easing);
 }
 
-/*
- * Drag's lift writes `transition: none` inline on the lifted host, so the
- * elevation's own transition is restored while the host is lifted.
- */
-:host(:popover-open) {
-  transition: --_level var(--_drag-duration) var(--_drag-easing) !important;
-}
-
 slot {
   display: none;
   line-height: 0;

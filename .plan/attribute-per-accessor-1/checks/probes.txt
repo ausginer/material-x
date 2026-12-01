@@ -1,0 +1,22 @@
+Run 2026-11-30 at origin/main 2b7141fc4 with .plan/attribute-per-accessor-1/probes/run.sh; tsdown 0.23.7, rolldown 1.3.2, oxc-transform 0.158.0.
+== member-doc: tsdown declarations of a documented decorated accessor
+/** The class doc. */
+export declare class Validatable {
+  /**
+   * Whether the element shows its error display.
+   */
+  accessor error: boolean;
+  /** Required doc, decorator on its own line. */
+  accessor required: boolean;
+}
+== decorator-type: tsc on the naive signature (each member of Bad should fail)
+Version 7.0.2
+.probe-attribute/t.ts(22,4): error TS1240: Unable to resolve signature of property decorator when called as an expression.
+  Argument of type 'ClassAccessorDecoratorTarget<Bad, number | null>' is not assignable to parameter of type 'ClassAccessorDecoratorTarget<Bad, boolean>'.
+    Type 'number | null' is not assignable to type 'boolean'.
+      Type 'null' is not assignable to type 'boolean'.
+.probe-attribute/t.ts(24,4): error TS1240: Unable to resolve signature of property decorator when called as an expression.
+  Argument of type 'ClassAccessorDecoratorTarget<Bad, boolean>' is not assignable to parameter of type 'ClassAccessorDecoratorTarget<Bad, number | null>'.
+    Type 'boolean' is not assignable to type 'number'.
+.probe-attribute/t.ts(25,4): error TS1240: Unable to resolve signature of property decorator when called as an expression.
+  Argument of type 'undefined' is not assignable to parameter of type 'ClassAccessorDecoratorTarget<Bad, boolean>'.

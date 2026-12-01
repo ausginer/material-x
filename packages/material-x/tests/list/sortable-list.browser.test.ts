@@ -1169,6 +1169,39 @@ describe('mx-sortable-list lifted item in a key move', () => {
   });
 });
 
+describe('mx-sortable-list lifted item in a pointer drag', () => {
+  it('should raise its elevation through a running transition', async () => {
+    const [, [a]] = await createList(['A', 'B'], { tokenLanding: true });
+
+    await lift(visualOf(a!));
+
+    expect(isDragged(a!)).toBe(true);
+    expect(
+      a!
+        .getAnimations()
+        .map((animation) => (animation as CSSTransition).transitionProperty),
+    ).toContain('--_level');
+  });
+
+  it("should apply a page's background-color and color on an mx-list-item", async () => {
+    const style = document.createElement('style');
+    style.textContent =
+      'mx-list-item { background-color: rgb(0, 0, 255); color: rgb(255, 0, 0); }';
+    document.head.append(style);
+    onTestFinished(() => style.remove());
+    const [, [a]] = await createList(['A', 'B']);
+
+    await lift(visualOf(a!));
+
+    expect(isDragged(a!)).toBe(true);
+    const { backgroundColor, color } = getComputedStyle(a!);
+    expect([backgroundColor, color]).toEqual([
+      'rgb(0, 0, 255)',
+      'rgb(255, 0, 0)',
+    ]);
+  });
+});
+
 describe('mx-sortable-list static item focus', () => {
   /** A button before the list, so Tab enters the list from outside it. */
   function startBefore(list: HTMLElement): HTMLButtonElement {
