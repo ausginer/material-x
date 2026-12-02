@@ -338,6 +338,58 @@ describe('mx-circular-progress-indicator visual contract', () => {
     });
   });
 
+  // At progress 0.5, the wavy arc runs from the crest at 12 o'clock to the
+  // trough at 6 o'clock. Each cap is a half disc of half the thickness centred
+  // on its end, so the last ray that meets it is at the end's angle plus
+  // asin(thickness / 2 / the end's radius). A pixel is a smaller angle at a
+  // larger size, so the tolerance is the angle of the anti-aliasing tolerance
+  // on the circle, plus the rays' step.
+  describe.each([
+    ['at the tokenized size', null],
+    ['at a size that the page sets', SIZE],
+  ] as const)("wavy arc's ends %s", (_, pageSize) => {
+    async function ends() {
+      const box = await circularToken('with-wave.size');
+      const thickness = await circularToken('active-indicator.thickness');
+      const amplitude = await circularToken('active-indicator.wave.amplitude');
+      const size = pageSize ?? box;
+      const indicator = createDrawnIndicator({ value: '0.5', wavy: '' }, size);
+      pauseAt(indicator, 0);
+      const circle = await read(indicator);
+      const crest = (box - thickness) / 2;
+      const cap = (radius: number) =>
+        (Math.asin(thickness / 2 / radius) * 180) / Math.PI;
+      const tolerance =
+        ((TOLERANCE / ((crest * size) / box)) * 180) / Math.PI + 0.25;
+
+      return { circle, crest, trough: crest - 2 * amplitude, cap, tolerance };
+    }
+
+    it('should end the arc on the trough at 6 o’clock', async () => {
+      const { circle, trough, cap, tolerance } = await ends();
+      let end = 90;
+
+      while (circle.centre('active', end + 0.25) !== null) {
+        end += 0.25;
+      }
+
+      expect(Math.abs(end - (180 + cap(trough)))).toBeLessThanOrEqual(
+        tolerance,
+      );
+    });
+
+    it('should start the arc on the crest at 12 o’clock', async () => {
+      const { circle, crest, cap, tolerance } = await ends();
+      let start = 0;
+
+      while (circle.centre('active', start - 0.25) !== null) {
+        start -= 0.25;
+      }
+
+      expect(Math.abs(start + cap(crest))).toBeLessThanOrEqual(tolerance);
+    });
+  });
+
   describe('motion', () => {
     it.each(['rotation', 'arc-head', 'spins'])(
       "should run %s over retreat's 6000 ms",

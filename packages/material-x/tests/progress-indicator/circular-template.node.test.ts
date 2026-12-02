@@ -42,32 +42,25 @@ function splines(name: string): string {
 }
 
 /**
- * The largest distance, in dp, of a path's cubics from the cosine at
- * `amplitude`, sampled along each cubic.
+ * The largest distance, in dp, of a path's lines from the cosine at
+ * `amplitude`, sampled along each line.
  */
 function largestError(path: string, amplitude: number): number {
-  const numbers = path.match(/-?\d+(?:\.\d+)?/gu)!.map(Number);
+  const [x0, y0, ...lines] = path.match(/-?\d*\.?\d+/gu)!.map(Number);
+  const points: Array<readonly [number, number]> = [[x0!, y0!]];
+
+  for (let i = 0; i < lines.length; i += 2) {
+    const [x, y] = points.at(-1)!;
+    points.push([x + lines[i]!, y + lines[i + 1]!]);
+  }
+
   let largest = 0;
 
-  for (let i = 2; i + 6 <= numbers.length; i += 6) {
-    const [x0, y0, x1, y1, x2, y2, x3, y3] = numbers.slice(i - 2, i + 6) as [
-      number,
-      number,
-      number,
-      number,
-      number,
-      number,
-      number,
-      number,
-    ];
+  for (const [i, [x1, y1]] of points.entries()) {
+    const [x2, y2] = points[(i + 1) % points.length]!;
 
     for (let t = 0; t <= 1; t += 0.01) {
-      const at = (a: number, b: number, c: number, d: number) =>
-        (1 - t) ** 3 * a +
-        3 * (1 - t) ** 2 * t * b +
-        3 * (1 - t) * t ** 2 * c +
-        t ** 3 * d;
-      const point = [at(x0, x1, x2, x3), at(y0, y1, y2, y3)] as const;
+      const point = [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t] as const;
       const radius = Math.hypot(point[0] - BOX / 2, point[1] - BOX / 2);
 
       largest = Math.max(
