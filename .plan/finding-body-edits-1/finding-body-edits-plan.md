@@ -127,3 +127,32 @@ On this branch, one pull request with `Closes #447` and `repo/finding-quote-edit
   - item 2.2 said _"**The edits** are the versions without the oldest, oldest first. **The finding's edits** are those after the first version whose text ends with a `Revision <N>` line and the stamp, by the body check's own test of an ending. An earlier one is the issue's text before it was a finding. The opening text counts as that first version when it ends that way."_;
   - _Witnesses_ had no rows for an issue that opened with a queue text and saved `Revision 1` after Amendment 1, or for an edit or an opening text with no text before the boundary, and its mutations ended _"and the earlier versions given the revision test"_;
   - _Live_ step 3 ended _"The tool at `origin/main` prints each of them too, because a record amendment is an ordinary amendment."_
+
+## Acceptance of #451, 2026-12-02
+
+**Accepted by the architect at `82da4e113`,** the head of #451, against #447 r1 and `repo:RD-56` properties 2 and 5 as they read at that commit. The coordinator asked for it, in slot e. The comment _Accepted for closure at `82da4e113`, revision 1_ is on [#447](https://github.com/ausginer/material-x/issues/447#issuecomment-7358178481), as [findings.md](../../.agents/docs/findings.md#closing) says. #451 says `Closes #447`.
+
+**What it rests on:**
+
+- **`verify` run 46963290270 passed at `82da4e113`,** with every job.
+- **The [feature proof](reviews/feature-proof-claude.md) at `c20a4f1b1`** found fp-1 to fp-3. The [ruling](#ruling-of-2026-12-02-on-the-feature-proofs-fp-1-and-fp-2) amended #447 to r1 for fp-1 and fp-2. The recheck at `8af1cf7e4` finds the three resolved, with each owed row failing under its mutation, and found fp-4, tier C, in the header comment.
+- **`82da4e113` fixes fp-4** and changes only `finding.ts`'s header comment. It now says that the finding's edits start at the first text in the finding's form, the opening text included, or at an earlier edit whose text GitHub no longer returns. That is item 2.2's boundary and #447 r1 property 3's.
+- **Read by the architect at `82da4e113`** ([readings](checks/acceptance-readings.txt)):
+  - `finding.node.test.ts` passes 75 of 75 rows;
+  - the changed tool prints all 11 open findings, #447 at r1 and #414 at r5, which is #447 property 6;
+  - `findings.md` has the line `Edited: the body at <time>` in _The amendment_ and in _A fault_'s step 2, which is #447 property 4's text;
+  - `RD-56`'s note for #447 is on the branch, and no property of `RD-56` changed.
+- **#447's comments:** Amendment 1 alone, so no comment of the owner's is unrecorded.
+
+**After #446 merges.** #451's base is `repo/finding-quote-edit-1`, and GitHub retargets #451 to `main` when #446 merges. `main` takes #446 as one squashed commit, so #451's branch then takes `main` with a conflict in its four shared files: `finding.ts`, `finding.node.test.ts`, `findings.md` and `RD-56.md` ([readings](checks/acceptance-readings.txt) §3). `main` changed none of them after the branch's merge base, so #451's side of each conflict is the resolution. The acceptance holds across that update when:
+
+- #446 merges at `f5a134932`, its head today and an ancestor of `82da4e113`;
+- after the update, the four files are as they are at `82da4e113`, and every other difference comes from `main`;
+- `verify` passes on the updated head;
+- the tool on the updated head prints every open finding, as #447 property 6 asks before the merge. A refusal goes to the architect.
+
+Otherwise the acceptance is given again. A later amendment of #447, or a change of `RD-56` properties 2 or 5, needs a new one, as findings.md says.
+
+**Open, beyond the unit:** none. No new finding.
+
+**Next:** the owner merges #446. Then the coordinator brings `main` into #451's branch under the conditions above, and the owner merges #451.
