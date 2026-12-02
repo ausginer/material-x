@@ -1,0 +1,102 @@
+# The feature proof's recheck of #451, at 8af1cf7e4, read 2026-12-02 by the reviewer. Not rows.
+
+## 1. Mutations
+# python3 .plan/finding-body-edits-1/checks/body-edits-mutations.py, unchanged, at 8af1cf7e4.
+# Its 12 runs fail the same rows as checks/body-edits-mutations.txt, line for line, once the timings are removed. The runs of the ruling, of fp-3 and the base:
+
+## the tool at f5a134932
+       × should ask GitHub once, for the given number
+       × should refuse a body saved under the revision before its amendment
+       × should name every body edit that saved another revision, oldest first
+       × should refuse a body that stranger edited before a later edit
+       × should refuse a body that an absent account edited before a later edit
+       × should refuse a body with more than 100 versions
+       × should refuse a body edit that an amendment posted before it records
+       × should refuse a body edit that a comment which is not an amendment records
+       × should refuse a body edit saved without a revision
+       × should refuse a queue text saved as Revision 1 after Amendment 1
+       × should refuse a queue text whose save as Revision 1 and a later edit have no text
+       × should refuse a finding whose opening text and save as Revision 1 have no text, saved as Revision 1 after Amendment 1
+       × should refuse a body edit with no text
+      Tests  13 failed | 62 passed (75)
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+## the boundary's own edit exempt
+       × should refuse a queue text saved as Revision 1 after Amendment 1
+       × should refuse a queue text whose save as Revision 1 and a later edit have no text
+       × should refuse a finding whose opening text and save as Revision 1 have no text, saved as Revision 1 after Amendment 1
+      Tests  3 failed | 72 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## a null edit that doesn't place the boundary
+       × should refuse a queue text whose save as Revision 1 and a later edit have no text
+       × should refuse a finding whose opening text and save as Revision 1 have no text, saved as Revision 1 after Amendment 1
+      Tests  2 failed | 73 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## a null opening text that places the boundary
+       × should print a queue text whose opening text GitHub no longer returns
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## the body record's >= as >
+       × should print a body edit that a record posted in the edit's second records
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## 2. Probes
+# Run as a scratch copy of .scripts/finding.node.test.ts with the describe of §5 appended, through its own stub gh and helpers, by aube exec vitest run --project repo -t 'fp451 recheck probes'. The copy also imported appendFile and set OUT to a scratch file, and was removed.
+# b1 to e1 are the probes of checks/feature-proof-probes.txt, unchanged. n1 to n6 are new. A first n4 was refused by the check of the last edit, and is replaced by the n4 below.
+
+b1-control queue text, r1 at 09:50, a 10:30 edit with no text, r2 at 11:00: exit 1; #300's body was saved at 2026-11-24T10:30:00Z with no text after Amendment 1
+b1 the same, with the 09:50 r1 text deleted (null): exit 1; #300's body was saved at 2026-11-24T09:50:00Z with no text after Amendment 0; 2026-11-24T10:30:00Z with no text after Amendment 1
+b2-control r0 opened, r1 at 10:00, r1 saved again at 10:30, r2 at 11:00: exit 1; #300's body was saved at 2026-11-24T10:30:00Z as r1 after Amendment 1
+b2 the same, with the opening and 10:00 texts deleted (null): exit 1; #300's body was saved at 2026-11-24T10:00:00Z with no text after Amendment 0; 2026-11-24T10:30:00Z as r1 after Amendment 1
+b3-control r0 opened, Amendment 1 at 09:40, r1 saved at 09:50, r2 at 10:30, Amendment 2 at 10:31: exit 1; #300's body was saved at 2026-11-24T09:50:00Z as r1 after Amendment 1
+b3 the same, opened as a queue text: exit 1; #300's body was saved at 2026-11-24T09:50:00Z as r1 after Amendment 1
+s1 an edit with no text at 11:00:05, recorded by Amendment 2 posted in its second: exit 0; #300 r2 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+e1 a queue text edited by stranger before r1: exit 1; #300's body was edited at 2026-11-24T09:30:00Z by stranger, not Lodin
+n1 queue text, a queue edit at 09:10 with no text, a queue edit at 09:20, r1 at 09:50 before Amendment 1: exit 1; #300's body was saved at 2026-11-24T09:10:00Z with no text after Amendment 0; 2026-11-24T09:20:00Z without a revision after Amendment 0
+n2 n1 with Amendment 1 recording 09:10 and 09:20: exit 0; #300 r1 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+n3 r0 opened, an edit without a revision at 09:20, r1 at 09:50 before Amendment 1: exit 1; #300's body was saved at 2026-11-24T09:20:00Z without a revision after Amendment 0
+n5 no opening text, a queue edit at 09:20, r2 at 10:30 after Amendment 1, Amendment 2 at 10:31: exit 0; #300 r2 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+n6 r0 opened, edits at 09:50 and 10:30 both with no text, r2 at 11:00: exit 1; #300's body was saved at 2026-11-24T09:50:00Z with no text after Amendment 0; 2026-11-24T10:30:00Z with no text after Amendment 1
+n4 no opening text, Amendment 1 at 09:40, r1 saved at 09:50, r2 at 10:30, Amendment 2 at 10:31: exit 1; #300's body was saved at 2026-11-24T09:50:00Z as r1 after Amendment 1
+
+## 3. Live
+# At 2026-12-02T20:18:41Z, node .scripts/finding.ts <number> on each open issue with a tier: label in gh issue list --state all --limit 1000 --json number,state,labels. #403 is closed, at 2026-12-02T20:01:23Z.
+
+#326 exit 0: #326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326
+#365 exit 0: #365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365
+#401 exit 0: #401 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/401
+#409 exit 0: #409 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/409
+#414 exit 0: #414 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/414
+#426 exit 0: #426 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/426
+#428 exit 0: #428 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/428
+#435 exit 0: #435 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/435
+#437 exit 0: #437 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/437
+#438 exit 0: #438 r0 tier:C OPEN https://github.com/ausginer/material-x/issues/438
+#447 exit 0: #447 r1 tier:B OPEN https://github.com/ausginer/material-x/issues/447
+
+## 4. Each open finding's body versions
+# gh api graphql: issue(number) { lastEditedAt userContentEdits(first: 100) { totalCount nodes { editedAt deletedAt diff editor { login } } } }, read through this jq:
+# .data.repository.issue as $i | ($i.userContentEdits.nodes) as $v |
+# "#\($i.number) versions=\($i.userContentEdits.totalCount) noText=\([$v[]|select(.diff==null)]|length) deletedAt=\([$v[]|select(.deletedAt!=null)]|length) editors=\([$v[].editor.login]|unique|join(",")) newest=\($v[0].editedAt // "none") lastEditedAt=\($i.lastEditedAt // "none") opening=\(if ($v|length)>0 then (if ($v[-1].diff|test("Revision [0-9]+\\s*— ARCHITECT\\s*$")) then "finding form" else "queue text" end) else "n/a" end)"
+
+#326 versions=2 noText=0 deletedAt=0 editors=Lodin newest=2026-12-02T12:18:47Z lastEditedAt=2026-12-02T12:18:47Z opening=queue text
+#365 versions=3 noText=0 deletedAt=0 editors=Lodin newest=2026-11-29T15:05:00Z lastEditedAt=2026-11-29T15:05:00Z opening=queue text
+#401 versions=6 noText=0 deletedAt=0 editors=Lodin newest=2026-12-02T14:06:39Z lastEditedAt=2026-12-02T14:06:39Z opening=finding form
+#409 versions=4 noText=0 deletedAt=0 editors=Lodin newest=2026-12-01T17:06:28Z lastEditedAt=2026-12-01T17:06:28Z opening=finding form
+#414 versions=8 noText=0 deletedAt=0 editors=Lodin newest=2026-12-02T19:47:27Z lastEditedAt=2026-12-02T19:47:27Z opening=finding form
+#426 versions=0 noText=0 deletedAt=0 editors= newest=none lastEditedAt=none opening=n/a
+#428 versions=0 noText=0 deletedAt=0 editors= newest=none lastEditedAt=none opening=n/a
+#435 versions=0 noText=0 deletedAt=0 editors= newest=none lastEditedAt=none opening=n/a
+#437 versions=0 noText=0 deletedAt=0 editors= newest=none lastEditedAt=none opening=n/a
+#438 versions=0 noText=0 deletedAt=0 editors= newest=none lastEditedAt=none opening=n/a
+#447 versions=2 noText=0 deletedAt=0 editors=Lodin newest=2026-12-02T20:09:38Z lastEditedAt=2026-12-02T20:09:38Z opening=finding form
+
+## 5. The probes' source
+// b1 to e1 as checks/feature-proof-probes.txt has them, with its B, rec and R2C, and its it.each that appends each outcome to OUT.
+// n1 to n6, appended to the same cases:
+['n1 queue text, a queue edit at 09:10 with no text, a queue edit at 09:20, r1 at 09:50 before Amendment 1', { editor: OWNER, body: B(1), lastEditedAt: at('09:50:00'), versions: saves(['09:00:00', 'From the queue.'], ['09:10:00', null], ['09:20:00', 'From the queue, edited.'], ['09:50:00', B(1)]), comments: [amendment(1, '10:00:00')] }],
+['n2 n1 with Amendment 1 recording 09:10 and 09:20', { editor: OWNER, body: B(1), lastEditedAt: at('09:50:00'), versions: saves(['09:00:00', 'From the queue.'], ['09:10:00', null], ['09:20:00', 'From the queue, edited.'], ['09:50:00', B(1)]), comments: [recording(1, '10:00:00', [rec('09:10:00'), rec('09:20:00')])] }],
+['n3 r0 opened, an edit without a revision at 09:20, r1 at 09:50 before Amendment 1', { editor: OWNER, body: B(1), lastEditedAt: at('09:50:00'), versions: saves(['09:00:00', B(0)], ['09:20:00', 'Not yet a finding.'], ['09:50:00', B(1)]), comments: [amendment(1, '10:00:00')] }],
+['n4 no opening text, Amendment 1 at 09:40, r1 saved at 09:50, r2 at 10:30, Amendment 2 at 10:31', { editor: OWNER, body: B(2), lastEditedAt: at('10:30:00'), versions: saves(['09:00:00', null], ['09:50:00', B(1)], ['10:30:00', B(2)]), comments: [amendment(1, '09:40:00'), amendment(2, '10:31:00')] }],
+['n5 no opening text, a queue edit at 09:20, r2 at 10:30 after Amendment 1, Amendment 2 at 10:31', { editor: OWNER, body: B(2), lastEditedAt: at('10:30:00'), versions: saves(['09:00:00', null], ['09:20:00', 'From the queue.'], ['10:30:00', B(2)]), comments: [amendment(1, '09:40:00'), amendment(2, '10:31:00')] }],
+['n6 r0 opened, edits at 09:50 and 10:30 both with no text, r2 at 11:00', { editor: OWNER, body: B(2), lastEditedAt: at('11:00:00'), versions: saves(['09:00:00', B(0)], ['09:50:00', null], ['10:30:00', null], ['11:00:00', B(2)]), comments: R2C }],
