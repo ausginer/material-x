@@ -25,7 +25,7 @@ All from the source at `76d414a5d`.
 
 **When the group's values are dropped:** at the first connection whose lookup no group answers. For a move to a parent that isn't a group, that is synchronous on connect. A button that is only disconnected keeps the group's values until it connects again. A button reordered in its group, or a split button moved, keeps them with no gap, because its next connection's lookup is answered by the same group. A button moved straight into another group has the first group's values until the second group's join replaces them.
 
-The writer also ends the overlap of reading 4 while the button is in a group: a group's change no longer deletes a state that the button's own attribute names, and the reverse. #413 owes no row for it.
+The writer also ends the overlap of reading 4 while the button is in a group: a group's change no longer deletes a state that the button's own attribute names, and the reverse. #413's property 3 guards it, and its property 4 the straight move into another group, both since revision 3 (_Revisions_).
 
 ## Rejected
 
@@ -54,3 +54,8 @@ The writer also ends the overlap of reading 4 while the button is in a group: a 
 - The existing button, button-group, split-button and switch rows pass unedited.
 - Format, lint and typecheck of the changed files, and the package's size reading, committed in this directory.
 - No visual row changes what it draws, so the pull request has no `record-baselines` label.
+
+## Revisions
+
+- **2026-12-02** — written.
+- **2026-12-02, on #422's feature proof,** `reviewer-1`, relayed by the coordinator: #413 is amended to revision 3 with properties 3 and 4, the overlap inside a group and the straight move from one group into the other, each with its rows. The implementer adds the rows to #413's file under work list item 3. Until then, _Design_ said of the overlap: _"#413 owes no row for it."_
