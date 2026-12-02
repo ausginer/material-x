@@ -1,0 +1,135 @@
+The review of #438 r0 and of the merge of main into material-x/menu-1,
+read 2026-12-02 in slot b at 6b0b9a014 (the files under packages/material-x
+are 44223db4c's). One engine at a time, nothing else running.
+
+## The merge, c52e8cc8a = 74cac1259 + e77c28684 (origin/main), merge base be07abc74
+
+- e77c28684 is on origin/main.
+- Of the files that main changes after be07abc74, only
+  tests/select/select.spec.browser.test.ts differs between c52e8cc8a and
+  e77c28684. Of the files that differ between c52e8cc8a and e77c28684, only
+  that file also differs from 74cac1259.
+- select.spec.browser.test.ts, git diff --numstat:
+    3c082209c..c52e8cc8a  118 0
+    c52e8cc8a..44223db4c   21 0
+    be07abc74..e77c28684  118 0
+  The 118 lines that the merge adds equal main's 118 added lines, in order
+  (cmp of the two '+' line lists). Main removes no line of the file.
+- Files under packages/material-x that differ between 3c082209c and 6b0b9a014:
+  16. 13 equal e77c28684's and are unchanged by the branch since be07abc74.
+  The others: src/select/styles/default/tokens.ts (3 lines removed),
+  tests/select/select.spec.browser.test.ts, and
+  tests/select/__screenshots__/select.visual.browser.test.ts/select-filled-open-chromium-linux.png,
+  which equals e77c28684's.
+
+## Property 1: the select's token packages (review-438-packages-probe.ts.txt)
+
+Each exported package of src/select/styles/{default,outlined}/tokens.ts,
+rendered, and its declarations that name a placeholder or --_label-text-color.
+
+### At 44223db4c: no package renders --_input-text-placeholder-color
+src/select/styles/default/tokens.ts defaultDisabledTokens 208 chars [ '--_label-text-color: var(--md-sys-color-on-surface, #191D13)' ]
+src/select/styles/default/tokens.ts defaultErrorTokens 1003 chars [
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)',
+  '--_label-text-color: var(--md-sys-color-on-error-container, #93000A)',
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)'
+]
+src/select/styles/default/tokens.ts defaultTokens 3008 chars [
+  '--_label-text-color: var(--md-sys-color-on-surface-variant, #424937)',
+  '--_label-text-color: var(--md-sys-color-on-surface, #191D13)',
+  '--_label-text-color: var(--md-sys-color-primary, #3E6700)'
+]
+src/select/styles/outlined/tokens.ts outlinedDisabledTokens 131 chars [ '--_label-text-color: var(--md-sys-color-on-surface, #191D13)' ]
+src/select/styles/outlined/tokens.ts outlinedErrorTokens 1051 chars [
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)',
+  '--_label-text-color: var(--md-sys-color-on-error-container, #93000A)',
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)'
+]
+src/select/styles/outlined/tokens.ts outlinedTokens 684 chars []
+
+### With 3c082209c's default/tokens.ts: defaultTokens renders it
+src/select/styles/default/tokens.ts defaultDisabledTokens 208 chars [ '--_label-text-color: var(--md-sys-color-on-surface, #191D13)' ]
+src/select/styles/default/tokens.ts defaultErrorTokens 1003 chars [
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)',
+  '--_label-text-color: var(--md-sys-color-on-error-container, #93000A)',
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)'
+]
+src/select/styles/default/tokens.ts defaultTokens 3092 chars [
+  '--_label-text-color: var(--md-sys-color-on-surface-variant, #424937)',
+  '--_input-text-placeholder-color: var(--md-sys-color-on-surface-variant, #424937)',
+  '--_label-text-color: var(--md-sys-color-on-surface, #191D13)',
+  '--_label-text-color: var(--md-sys-color-primary, #3E6700)'
+]
+src/select/styles/outlined/tokens.ts outlinedDisabledTokens 131 chars [ '--_label-text-color: var(--md-sys-color-on-surface, #191D13)' ]
+src/select/styles/outlined/tokens.ts outlinedErrorTokens 1051 chars [
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)',
+  '--_label-text-color: var(--md-sys-color-on-error-container, #93000A)',
+  '--_label-text-color: var(--md-sys-color-error, #BA1A1A)'
+]
+src/select/styles/outlined/tokens.ts outlinedTokens 684 chars []
+
+grep -rn placeholder packages/material-x/src/select/ at 44223db4c: nothing.
+
+## Property 2's row, tests/select/select.spec.browser.test.ts -t '#438'
+
+U   unmutated
+M1  #438's named failure: the entry removed (as at HEAD), and the field's
+    .label drawn in --_input-text-placeholder-color
+    (src/core/styles/field/field.styles.css:276)
+M3  the mechanism removed: the field's .label colour declaration deleted
+M2  the state before #432: the entry restored (3c082209c's tokens.ts) and the
+    field's .label drawn in --_input-text-placeholder-color; Chromium only
+
+### U chromium
+Tests  2 passed | 212 skipped (214)
+
+### U firefox
+Tests  2 passed | 212 skipped (214)
+
+### U webkit
+Tests  2 passed | 212 skipped (214)
+
+### M1 chromium
+AssertionError: expected [ +0, +0, +0, 1 ] to deeply equal [ 66, 73, 55, 1 ]
+Tests  2 failed | 212 skipped (214)
+× should draw the empty filled select’s label at rest in its set’s label colour (#438)
+× should draw the empty outlined select’s label at rest in its set’s label colour (#438)
+
+### M1 firefox
+AssertionError: expected [ +0, +0, +0, 1 ] to deeply equal [ 66, 73, 55, 1 ]
+Tests  2 failed | 212 skipped (214)
+× should draw the empty filled select’s label at rest in its set’s label colour (#438)
+× should draw the empty outlined select’s label at rest in its set’s label colour (#438)
+
+### M1 webkit
+AssertionError: expected [ +0, +0, +0, 1 ] to deeply equal [ 66, 73, 55, 1 ]
+Tests  2 failed | 212 skipped (214)
+× should draw the empty filled select’s label at rest in its set’s label colour (#438)
+× should draw the empty outlined select’s label at rest in its set’s label colour (#438)
+
+### M3 chromium
+AssertionError: expected [ +0, +0, +0, 1 ] to deeply equal [ 66, 73, 55, 1 ]
+Tests  2 failed | 212 skipped (214)
+× should draw the empty filled select’s label at rest in its set’s label colour (#438)
+× should draw the empty outlined select’s label at rest in its set’s label colour (#438)
+
+### M3 firefox
+AssertionError: expected [ +0, +0, +0, 1 ] to deeply equal [ 66, 73, 55, 1 ]
+Tests  2 failed | 212 skipped (214)
+× should draw the empty filled select’s label at rest in its set’s label colour (#438)
+× should draw the empty outlined select’s label at rest in its set’s label colour (#438)
+
+### M3 webkit
+AssertionError: expected [ +0, +0, +0, 1 ] to deeply equal [ 66, 73, 55, 1 ]
+Tests  2 failed | 212 skipped (214)
+× should draw the empty filled select’s label at rest in its set’s label colour (#438)
+× should draw the empty outlined select’s label at rest in its set’s label colour (#438)
+
+### M2 chromium
+Tests  2 passed | 212 skipped (214)
+
+## The affected files, unmutated, Chromium
+
+- just test-spec tests/select/: 1 file, 214 passed.
+- just test-behavior tests/select/: 4 files, 153 passed, 1 skipped (the
+  Firefox-only row of select.browser.test.ts).
