@@ -1,0 +1,151 @@
+# `mx-switch` — plan
+
+**Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It waits on the owner:** #420 has the owner confirm the component in the web spec before its implementation, and `RD-93`'s Q1 to Q5 are open. The labels `SW-…` are local to this plan.
+
+## The answer in short
+
+- **One element, `mx-switch`, drawn from `md.comp.switch`,** the store's only switch set. It is controlled and form-associated, with the published contract of `mx-checkbox` and `mx-switch-button`.
+- **The host is the switch** (Q1 (a), recommended). Its internals carry the role `switch` and its states, as the select's carry the combobox's. So a `<label for>` and a host `aria-label` name one node. A switch has no text, and a `<button role="switch">` in the shadow tree would leave it nameable only by a mirrored `aria-label`, with `repo:RF-94`'s second node.
+- **It shares a contract with the switch buttons, and no core and no styles** (`RD-93` property 5). Their core is a native button's, and their drawing is a button's.
+- **The tokens leave four things open,** each a question: the icons' API (Q2), the geometry that no token gives (Q3), the motion (Q4) and a drag (Q5). Each recommendation is Compose's, or the spec's drawing where Compose's API is wider.
+
+## Inputs
+
+`RD-12`, `RD-13`, `RD-20`, `RD-24`, `RD-71`, `RD-72`, `RD-73`, `RD-79`, `RD-81`, `RD-84`, `RD-86`, `RD-87`, `RD-90`, `RD-93`; `RF-43`, `RF-94` (#148), `RF-107` (#183); #401 r5, #420, #448; `architecture.md` §Components; `accessibility.md`; `CheckableCore.ts`, `SwitchCore.ts`, `ButtonCore.ts`, `checkbox.ts`, `radio.ts`, `select.ts` and `useARIA.ts` at `0a1eb8443`; the token set `md.comp.switch`, at the store's release `2026-11-19_06-20-01`; Jetpack Compose's `Switch.kt` and `SwitchTokens.kt` at androidx `71a9187cbddf`.
+
+## Readings
+
+1. **The store has one switch set, `md.comp.switch`,** with 78 tokens, 6 of them deprecated ([reading](checks/switch-tokens.txt)). Its contexts differ by theme, contrast and iOS alone: there is no expressive set, no `motion.scheme` context and no motion token. It gives:
+   - **the track:** 52 by 32, `shape.corner.full`, an outline of 2, and its colours by selection and state;
+   - **the handle:** 16 unselected, 24 selected or with an icon, 28 pressed, `shape.corner.full`, and its colours by selection and state;
+   - **the icon:** 16, and its colours by selection and state;
+   - **the state layer:** 40, `shape.corner.full`, and its colours and opacities for hover, focus and press, by selection;
+   - **disabled:** the track's opacity, 0.12, each selection's handle opacity, 1 selected and 0.38 unselected, and the icon's, 0.38;
+   - **the focus indicator:** `secondary`, 3 thick, 2 outside.
+
+   It gives no selected outline, no handle position, no box for the host and no motion.
+
+2. **Compose's switch** ([reading](checks/compose-switch.txt)) has the store's sizes. Its handle is vertically centred, with its centre at half the track's height from the inline start while unchecked and from the inline end while checked, at any size, mirrored in a right-to-left direction. Its state layer is a 40 circle on the handle. It has no selected border. It moves and resizes the handle on its fast spatial scheme, and changes its colours at once. Its handle takes any content and follows a drag. A minimum interactive size of 48 wraps its 52 by 32 drawing.
+3. **The library's switch-like elements, at `0a1eb8443`:**
+   - `mx-checkbox` and `mx-radio` are native controls: an `<input>` in the shadow tree, through `useCheckableCore`. `RF-94` reads them unnamed by a host `aria-label` and by a `<label>`, in the three engines.
+   - `mx-switch-button` and `mx-switch-icon-button` are native containers: a `<button role="switch">`, through `useSwitchCore` on `useButtonCore`, which also gives the button group's context and the buttons' sheets. A host `aria-label` names the button and leaves a second node (`RF-94`). Their content names them.
+   - `mx-select` is a host box whose internals carry the combobox. `RD-72`'s reading shows one node in the three engines, named by a host `aria-label`, a `<label for>`, a wrapping `<label>` and internal `ariaLabelledByElements`.
+4. **Reduced motion:** `RF-107`'s package-wide repair isn't built. The select, the loading indicator and the linear progress indicator each have an `@media (prefers-reduced-motion: reduce)` rule in their adopted sheet, and the three have #401's limit in WebKit, the linear indicator only when first drawn indeterminate. The slider's plan applies `RF-107` property 1 to its own motion, without Safari.
+
+## Design
+
+### SW-D1 — The files
+
+- `src/switch/switch.ts` (`mx-switch`), its template, its sheet and its tokens in `src/switch/styles/default/`, `switch.mdx` and `switch.stories.tsx`. One entry in `files.json`, `react.ts` and `package.json`'s `files`.
+- **The traits are `@ydinjs/core`'s** `Checkable`, `Valuable`, `Disableable`, `Nameable` and `Validatable` (`RD-93` property 5). The trait that holds `icons` is in a module of its own (`RD-79`), if Q2 is (a) or (c).
+- **No change to the switch buttons, the checkbox or the radio** is needed. A helper that the implementer extracts to share with them, such as the form value that follows `checked` and `value`, is allowed, and then their rows pass unedited.
+
+### SW-D2 — The host and its behaviour
+
+For Q1 (a), the host is the switch (`RD-93` properties 2 to 4):
+
+- **The internals** carry the role `switch`, `ariaChecked` from `checked`, `ariaDisabled` while disabled, and `error` and `required` as invalid and required. The host writes no ARIA attribute of its own. The consumer's `aria-*` on the host stands, as it does on any element.
+- **Focus:** `tabindex="0"` while the consumer has set none, by `AttributeClaimer`, as the select writes it. A disabled form-associated element isn't focusable, its own `disabled` or a disabled fieldset's.
+- **Activation:** a pointer's `click` on the host, a `<label>`'s, and the keys' each end in one `click` at the host. The keys dispatch it: `Enter` at `keydown`, `Space` at `keyup` after a `keydown` on the host, with `preventDefault` on `Space`'s `keydown` so that the page doesn't scroll. After the `click`'s dispatch, unless a listener cancelled it, the host fires `input` and then `change`. A disabled switch fires nothing. The mechanism is the implementer's, within these properties.
+- **The form value** follows `checked` and `value` as `useCheckableCore`'s does. A form reset changes nothing, and the element has no `formResetCallback`.
+
+For Q1 (b), this section is replaced before implementation: a native `<button type="button" role="switch">` with the switch buttons' switch behaviour, moved out of `useButtonCore`'s group context and the buttons' sheets into a core that both use. The architect amends the plan and `RD-93` first.
+
+### SW-D3 — The drawing
+
+- **The host's box is the track** (`RD-93` property 8): `track.width` by `track.height`, `track.shape`, the track's colour, and the unselected outline inside the box, so the box stays 52 by 32.
+- **The handle** is an element of the shadow tree, centred in the block axis, with its centre at half of `track.height` from the inline start while unselected and from the inline end while selected, by logical properties or by `:dir()`, so that it mirrors in a right-to-left direction. Its size is `RD-93` property 7's.
+- **The state layer** is a circle of `state-layer.size` on the handle's centre, which moves with it, outside the host's box where it is larger, with the hover, focus and press layers of each selection, and the press wave of the ripple. The focus layer shows on keyboard focus, as the checkbox's does. A disabled switch has none.
+- **The icon,** for Q2 (a): an `mx-icon` in the handle with `check` while selected and `icons` is set, and `close` while unselected and `icons="both"`. Its size is `*.icon.size`, and its colour the selection's and state's.
+- **The focus indicator** is an outline of the host's box, `focus.indicator.thickness` thick and `focus.indicator.offset` outside, in `focus.indicator.color`, while the host matches `:focus-visible`.
+- **Disabled:** `RD-93` property 7's opacities, each on its part. The selected track has no outline in any state.
+- **Forced colours:** `RD-93` property 12.
+
+### SW-D4 — Motion
+
+For Q4 (a), the handle's `inset-inline-start` or its transform, and its `inline-size` and `block-size`, transition on `expressive.fast-spatial` from tproc's motion table, as the button's press does. The colours have no transition. Under `prefers-reduced-motion: reduce`, an `@media` rule in the switch's sheet sets those durations to 0s.
+
+**#401.** The rule has #401's limit in WebKit if the switch's shadow tree has no inline style at its first drawing, as #401's readings have it. The implementer reads it with #401's sequence: a switch drawn and removed, then reduced motion turned on, then a new switch whose `checked` changes, and whose handle's transitions are read. If WebKit fails the row, it stays a WebKit expected-fail whose title names #401, `switch.mdx` says, beside its sentence on reduced motion, that in Safari, if a switch was shown earlier on the page and none is on it when the setting changes, the switches added afterwards keep their handle's motion, and the implementer stops for the architect, who amends #401's property 3 to name the switch. If WebKit passes it, it is a plain row and #401 doesn't change. No inline style is added to avoid the limit: whether one repairs #401 is #401's to decide.
+
+## Stages
+
+One unit, on this branch and one pull request, after the owner's confirmation and answers:
+
+1. **The probe:** a host with `role="switch"` and `ariaChecked` in its internals, named by a `<label for>`, a wrapping `<label>`, a host `aria-label` and a host `aria-labelledby`, read in each engine's accessibility tree as `RD-72`'s reading reads the combobox. It is committed under `probes/` with its reading under `checks/`. It decides nothing that Q1 hasn't, and stops the unit if it fails (_Stopping boundary_).
+2. **`mx-switch`,** with SW-D1 to SW-D4, its JSDoc, `switch.mdx`, its stories and its rows.
+
+## Waiting on the owner
+
+- **The confirmation of #420:** the web spec's switch page shows the component as `RD-93` properties 6 and 7 draw it: a track, a handle and an optional icon, in those states, with no expressive variant. A difference that the page shows, in a screenshot, amends `RD-93` before the implementation.
+- **`RD-93`'s Q1 to Q5,** each with a recommendation. The implementation starts once each is answered, and the architect amends `RD-93` and this plan first for an answer other than the recommendation.
+
+## Stopping boundary
+
+The implementer stops and returns to the architect if:
+
+- **the stage-1 probe** finds the host unnamed by a source of SW-D2, or a second node, in an engine;
+- **a row of the switch buttons, the checkbox or the radio** that passes on `main` fails because of a shared module;
+- **WebKit fails the #401 row** (SW-D4), or reduced motion needs a script;
+- **a value that `RD-93` derives** differs from what the owner's confirmation shows.
+
+## Tests by layer
+
+The rows name no engine, and CI runs each in Chromium, Firefox and WebKit, except where a row says otherwise. Each witness removes the mechanism, and its row fails.
+
+- **`switch/switch.browser.test.ts`** (`test-component`)
+  - **SW-T1, activation:** a press, `Space`, `Enter` and a click on a `<label for>` each fire `click`, `input` and `change` once, in that order, and leave `checked`, `:state(checked)` and the form value as they were. A `click` cancelled by a listener fires neither `input` nor `change`. `Space` doesn't scroll the page. **Witness:** without the cancel check, the cancelled row fails.
+  - **SW-T2, the form:** `value` or `"on"` under `name` while checked, nothing while unchecked; a form reset leaves `checked` as it was; a disabled switch and one in a disabled fieldset submit nothing, take no focus and fire nothing. **Witness:** with the form value set whatever `checked`, the unchecked row fails.
+  - **SW-T3, focus:** `tabindex="0"` while the consumer has set none, and the consumer's `tabindex` stands. **Witness:** without the claim, the host isn't reached by `Tab`.
+  - **SW-T4, states:** `:state(checked)` and `:state(error)` follow their attributes both ways; `setCustomValidity()` sets the validity, and `required` doesn't. **Witness:** without the `error` state, its row fails.
+  - **SW-T5, icons,** for Q2 (a): the icon follows `icons` and `checked`, both ways. **Witness:** with the cross drawn for `icons="selected"`, its row fails.
+  - **SW-T6, the handle's place:** the handle's centre is half of `track.height` from the inline start unselected and from the inline end selected, in each direction. **Witness:** without the right-to-left rule, its row fails.
+  - **SW-T7, reduced motion** (`RF-107` property 1): under an emulated `prefers-reduced-motion: reduce`, a change of `checked` and a press run no transition of the handle's position or size; without it, they run on `expressive.fast-spatial`'s duration. Not in Safari, where the preference can't be emulated (`RD-12` property 5). **Witness:** without the `@media` rule, the reduced row fails.
+  - **SW-T8, #401's sequence** (SW-D4): a plain row, or a WebKit expected-fail whose title names #401.
+- **`switch/switch-a11y.browser.test.ts`:** one `switch` node, with no `generic` or `group` around it, named by each of SW-D2's four sources; its checked state following `checked`; disabled, invalid and required. In Chromium's tree by CDP and in the three engines through the internals, as `select-a11y.browser.test.ts` does. **Witness:** with the role on a shadow element instead of the internals, the `<label for>` row fails.
+- **`switch/switch.spec.browser.test.ts`** (`test-visual-contract`): each part of reading 1 compares with its token, in each selection and state, with and without an icon: the track's size, shape, colour and outline, the handle's size, shape and colour, the icon's size and colour, the state layer's size, colour and opacity, the disabled opacities, and the focus indicator. The geometry of `RD-93` property 8 compares with its expectation computed from the track's tokens. A value that the switch's package gives by hand compares as `RD-86` property 2 says, with `RD-93` as its source.
+- **`switch/switch.visual.browser.test.ts`:** unselected and selected, with each `icons` value, enabled and disabled, hovered, focused and pressed, in both directions and in forced colours. CI records the baselines (`RD-13`).
+- **The package's shared rows:** `axe.browser.test.ts`, `validatable.browser.test.ts` and `traits-baseline` with `mx-switch`; `package-entries` and `manifest-exports` with its entry.
+
+## Size
+
+No limit applies before the first release (`RD-24`). The implementer reports Brotli for `switch/switch` and for `complete`, by composition (`CONTRIBUTING.md` §15).
+
+## What the unit delivers
+
+On this branch, one pull request, with `Closes #448`, opened with `record-baselines`:
+
+- `packages/material-x/src/switch/`: the element, its template, sheet and tokens, its JSDoc, `switch.mdx` and `switch.stories.tsx`;
+- `files.json`, `react.ts`, `package.json`'s `files`;
+- the rows above, and the probe and its reading;
+- `RD-93`'s status sentence, and a report in this directory.
+
+## Out of scope
+
+- **`RF-94`'s repair** for the other elements, and `mx-switch` under Q1 (b) until that repair.
+- **A switch inside a list item,** which the list's own items would place.
+- **`architecture.md`'s host boxes, `accessibility.md`'s switch section, the README's list of elements and its form-participating sentence (#417):** a documentation unit after the merge, with its own pull request.
+
+## Questions for the owner
+
+In [`RD-93`](../decisions/RD-93.md#questions):
+
+- [Q1: is the host the switch, or a `<button role="switch">` inside it?](../decisions/RD-93.md#q1--is-the-host-the-switch-or-a-native-button-roleswitch-inside-it) Recommended (a), the host.
+- [Q2: how does a page show icons in the handle?](../decisions/RD-93.md#q2--how-does-a-page-show-icons-in-the-handle) Recommended (a), `icons="selected"` or `icons="both"`, with the spec's check and cross.
+- [Q3: where does the geometry that no token gives come from?](../decisions/RD-93.md#q3--where-do-the-handles-place-the-hosts-box-and-the-state-layers-place-come-from) Recommended (a), Compose's, derived from the tokens, unless the spec's redline differs.
+- [Q4: how does the switch move?](../decisions/RD-93.md#q4--how-does-the-switch-move) Recommended (a), Compose's: the handle on `expressive.fast-spatial`, the colours at once.
+- [Q5: does the handle follow a drag?](../decisions/RD-93.md#q5--does-the-handle-follow-a-drag) Recommended (a), no.
+
+## Record entries
+
+- **[`repo:RD-93`](../decisions/RD-93.md)** — `mx-switch`. Its number came from `.scripts/next-id.sh` on 2026-12-02.
+
+## Proposed queue items
+
+For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agents/docs/work-queue.md)'s form, after this unit merges:
+
+1. **A documentation item:** _`architecture.md`, `accessibility.md` and the README don't list `mx-switch`. When done, each lists it. Size: small._ It can go with #417.
+2. **A drag,** if Q5 is (a) and the owner later wants it: _`mx-switch`'s handle doesn't follow a drag. When done, it follows one as Compose's does. Size: medium._
+
+## Revisions
+
+- **2026-12-02** — written, with `RD-93`.
