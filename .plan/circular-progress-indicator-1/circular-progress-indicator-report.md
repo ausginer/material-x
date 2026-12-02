@@ -97,5 +97,4 @@ What takes the bytes, module by module from the built files, each compressed alo
 
 ## Not done here
 
-- **The status sentences** of `RD-88` and `RD-84` name the pull request, in a commit after it opens.
 - Firefox locally, Safari, and a screen reader.
