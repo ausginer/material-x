@@ -89,6 +89,12 @@ slot {
     menu-grow var(--_menu-spatial-duration) var(--_menu-spatial-easing);
 }
 
+/* `hidden` hides an open menu at once. The exit's discrete transitions are for
+ * closing, and would keep the hidden menu drawn until they end. */
+:host([hidden]:not([hidden='until-found' i])) {
+  transition: none;
+}
+
 @keyframes menu-fade {
   from {
     opacity: 0;
