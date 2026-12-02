@@ -8,6 +8,18 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 
 **Amended a third time 2026-12-02 by the architect,** on the implementer's reading of the content files and the architect's own ([reading 12](#readings)), relayed by the coordinator. `RD-94` property 4's allow list keeps the captions, their labels and links, the heading and the lead, and leaves out what the site hides. Property 1 states the addresses, and property 2 counts the section pages ([RD-94's third amendment](../decisions/RD-94.md)). P2 changed and P22 is new. What the third amendment changed is [at the end](#what-the-third-amendment-changed).
 
+**Implemented 2026-12-02 by the implementer,** on `repo/spec-copy-1`, with the third amendment merged. The proofs are in [`implementation.txt`](checks/implementation.txt) and the full pull's report in [`pull-2026-12-02.txt`](checks/pull-2026-12-02.txt).
+
+- The tools are in `.scripts/m3-spec/` with 68 `node` tests, and the skill is `.claude/skills/use-m3-spec/`. The copy has 79 pages and leaves out four, at one release, `2026-11-19_06-20-01`, the store's too. Its 260 tab addresses are `sitemap.xml`'s.
+- P0 to P22 hold. The report has no unruled signal, and three gaps: the scroll field's table, _Icon button_ and _Spacing_.
+- **Three choices the steps didn't state:**
+  - A link may name a page by its own address, as the section pages' cards do. It resolves like a slug link.
+  - A plain-text field, such as a title or an alt text, has its character references decoded, and an element in it refuses.
+  - The manifest's latest chunk timestamp counts the chunks that the site hides, as the freshness check does.
+- **P15 against property 13:** a _baseline_ heading outside `components/` is kept and isn't listed as unruled, because property 13's rule for it (450-Q5 (a)) covers it.
+- **The relative imports of tproc's sources** carry narrow `import-x/no-relative-packages` disables, as `.scripts/storybook-theme.ts` does. The rule's fix names an export that `@ydinjs/tproc` doesn't have, and `tokens.yml` runs `fresh.ts` without an install.
+- **Owed after merge:** a `workflow_dispatch` run of `tokens.yml`, on the owner's go, to show its check job's `fresh` step on GitHub.
+
 ## The answer in short
 
 - **The source is each page's own content file,** `/_dsm/content/m3/<release>/<file>.json`, which the page requests when it loads. It holds every tab of the page, with tables as HTML and alt text for every image. Playwright loads the page and takes that response. The rendered DOM, the initial HTML and the site's scripts aren't read.

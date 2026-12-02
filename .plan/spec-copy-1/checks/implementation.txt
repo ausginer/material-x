@@ -1,0 +1,152 @@
+# RD-94's implementation, read 2026-12-02 on repo/spec-copy-1, at site and store release 2026-11-19_06-20-01
+# The full pull's report is pull-2026-12-02.txt. The node tests are .scripts/m3-spec/*.node.test.ts:
+# 68 pass (aube exec vitest run --project repo .scripts/m3-spec): P1-P5, P9-P11, P14-P16, P18, P19, P22, and P2 as extended.
+
+== P6. The full pull (just m3-spec-pull, 2026-12-02), and the manifest it wrote
+manifest: 83 pages, 79 in the copy, 4 left out (components/navigation-drawer, components/segmented-buttons, styles/motion/easing-and-duration, styles/motion/transitions); releases: 2026-11-19_06-20-01; store release: 2026-11-19_06-20-01
+sitemap.xml under components/, styles/, foundations/ and the 3 section pages: 260 addresses; the manifest tabs: 260; in one and not the other: 0
+tabs of the left-out pages: 12; tabs in the copy: 248
+files under m3-spec/pages: 79
+
+== P8. After the pull
+git status --short --untracked-files=all, outside m3-spec/: 0 entries (the cache is ignored: .m3-spec-cache/images/components/switch/specs-5.png)
+email-like strings or utm_ in m3-spec/ and the cache's non-image files: 0 files
+
+== P21. probes/motion-table-copy.ts
+same  expressive.fast-spatial: copy cubic-bezier(0.42, 1.67, 0.21, 0.9) 350ms, motion-effects.ts cubic-bezier(0.42, 1.67, 0.21, 0.9) 350ms
+same  expressive.default-spatial: copy cubic-bezier(0.38, 1.21, 0.22, 1) 500ms, motion-effects.ts cubic-bezier(0.38, 1.21, 0.22, 1) 500ms
+same  expressive.slow-spatial: copy cubic-bezier(0.39, 1.29, 0.35, 0.98) 650ms, motion-effects.ts cubic-bezier(0.39, 1.29, 0.35, 0.98) 650ms
+same  expressive.fast-effects: copy cubic-bezier(0.31, 0.94, 0.34, 1) 150ms, motion-effects.ts cubic-bezier(0.31, 0.94, 0.34, 1) 150ms
+same  expressive.default-effects: copy cubic-bezier(0.34, 0.8, 0.34, 1) 200ms, motion-effects.ts cubic-bezier(0.34, 0.8, 0.34, 1) 200ms
+same  expressive.slow-effects: copy cubic-bezier(0.34, 0.88, 0.34, 1) 300ms, motion-effects.ts cubic-bezier(0.34, 0.88, 0.34, 1) 300ms
+same  standard.fast-spatial: copy cubic-bezier(0.27, 1.06, 0.18, 1) 350ms, motion-effects.ts cubic-bezier(0.27, 1.06, 0.18, 1) 350ms
+same  standard.default-spatial: copy cubic-bezier(0.27, 1.06, 0.18, 1) 500ms, motion-effects.ts cubic-bezier(0.27, 1.06, 0.18, 1) 500ms
+same  standard.slow-spatial: copy cubic-bezier(0.27, 1.06, 0.18, 1) 750ms, motion-effects.ts cubic-bezier(0.27, 1.06, 0.18, 1) 750ms
+same  standard.fast-effects: copy cubic-bezier(0.31, 0.94, 0.34, 1) 150ms, motion-effects.ts cubic-bezier(0.31, 0.94, 0.34, 1) 150ms
+same  standard.default-effects: copy cubic-bezier(0.34, 0.8, 0.34, 1) 200ms, motion-effects.ts cubic-bezier(0.34, 0.8, 0.34, 1) 200ms
+same  standard.slow-effects: copy cubic-bezier(0.34, 0.88, 0.34, 1) 300ms, motion-effects.ts cubic-bezier(0.34, 0.88, 0.34, 1) 300ms
+12 of 12 rows match
+
+== P12. just m3-spec-images components/switch
+components/switch: 34 images in .m3-spec-cache/images/components/switch/, 34 fetched
+Every image line of the page names a file that is there: 34 of 34
+specs-5.png, 'Measurements of switches without icons.', opened with the file-reading tool: the track 52 by 32, the handle 16 when off and 24 when on.
+
+== P7. The report, pull-2026-12-02.txt: no address requested no content file; 4 pages and 51 parts left out;
+hidden content on 16 pages, 9 sections and 45 blocks (reading 12's 47 less segmented-buttons' 2, which is left out);
+26 links to 4 slugs that no page of the manifest has (canonical-layouts, dynamic-color, split-button, understanding-layout),
+written at their absolute addresses; reading 12's 42 links to 7 slugs counted hidden, left-out and baseline content too;
+0 unruled signals; 3 gaps: scroll-fields' TOKEN_TABLE, which the store's manifest doesn't list, and the names
+"Icon button" (icon-buttons) and "Spacing" (styles/spacing). Reading 9's third name, the deprecated small-FAB set, is in a baseline part, which is left out.
+
+== P10. One store value changed in the working tree: md.comp.switch.track.height 32 -> 36, with the manifest's sha256 for its set file
+ packages/tproc/tokens/manifest.json            | 2 +-
+ packages/tproc/tokens/sets/md.comp.switch.json | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+-- the check before the build:
+The copy differs from what the build writes from the store: manifest.json, pages/components/switch.md. Run `just m3-spec-build`.
+exit 1
+-- the build:
+Built the copy: 2 files changed
+exit 0
+-- what the build changed in m3-spec/:
+ m3-spec/manifest.json              | 2 +-
+ m3-spec/pages/components/switch.md | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+-| `md.comp.switch.track.height` | 32px |
++| `md.comp.switch.track.height` | 36px |
+-- the check after the build:
+The copy matches the store.
+exit 0
+-- the witness reverted:
+The copy matches the store.
+exit 0
+== P9. A second build after the pull's own
+Built the copy: 0 files changed
+(git status lists no change)
+
+== P17. A pull of a page
+-- just m3-spec-pull foundations/layout/layout-overview
+
+- target: foundations/layout/layout-overview
+## Pages with hidden content left out: 1
+## Gaps of the token modules: 3
+git diff --stat:
+ .scripts/m3-spec/convert.node.test.ts | 14 ++++++++++++++
+ .scripts/m3-spec/convert.ts           |  8 ++------
+ .scripts/m3-spec/copy.ts              | 28 ++++++++++++++++++++++++++++
+ .scripts/m3-spec/fresh.ts             | 30 ++++++------------------------
+ m3-spec/manifest.json                 |  2 +-
+ 5 files changed, 51 insertions(+), 31 deletions(-)
+-      "latestChunkTimestamp": "2026-08-18T21:41:18.990Z",
++      "latestChunkTimestamp": "2026-08-18T21:41:20.769Z",
+-- just m3-spec-pull components/switch
+
+- target: components/switch
+## Pages with hidden content left out: 1
+## Links to a page outside the manifest, kept at their absolute address: 1
+## Gaps of the token modules: 3
+git diff --stat:
+ .scripts/m3-spec/convert.node.test.ts | 14 ++++++++++++++
+ .scripts/m3-spec/convert.ts           |  8 ++------
+ .scripts/m3-spec/copy.ts              | 28 ++++++++++++++++++++++++++++
+ .scripts/m3-spec/fresh.ts             | 30 ++++++------------------------
+ m3-spec/manifest.json                 |  2 +-
+ 5 files changed, 51 insertions(+), 31 deletions(-)
+-      "latestChunkTimestamp": "2026-08-18T21:41:18.990Z",
++      "latestChunkTimestamp": "2026-08-18T21:41:20.769Z",
+(foundations/layout/layout-overview's manifest row moved because the full pull took the latest chunk timestamp without
+its hidden section's chunks, and the freshness check with them. Both now use copy.ts's latestChunk; the page's file didn't change.)
+
+-- just m3-spec-pull styles
+- target: styles
+## Pages added: 0
+## Pages removed: 0
+## Pages changed: 0
+git diff --stat -- m3-spec after it: the layout-overview row above only
+
+== P19. The freshness check against the site
+-- the manifest as pulled:
+site: release 2026-11-19_06-20-01
+foundations/layout/layout-overview: a chunk changed — just m3-spec-pull foundations/layout/layout-overview
+exit 0
+-- components/switch's latestChunkTimestamp made older in the working tree:
+  was 2026-06-24T07:45:43.533Z
+site: release 2026-11-19_06-20-01
+components/switch: a chunk changed — just m3-spec-pull components/switch
+foundations/layout/layout-overview: a chunk changed — just m3-spec-pull foundations/layout/layout-overview
+exit 0
+-- its GITHUB_OUTPUT:
+pages=components/switch foundations/layout/layout-overview
+-- the witness reverted:
+site: release 2026-11-19_06-20-01
+foundations/layout/layout-overview: a chunk changed — just m3-spec-pull foundations/layout/layout-overview
+-- after layout-overview's row was pulled again:
+site: release 2026-11-19_06-20-01
+No page of the copy changed.
+
+== P20. The freshness check in the token update and in tokens.yml
+packages/tproc/Justfile, update-tokens: node scripts/update-tokens.ts {{ ARGS }}, then node ../../.scripts/m3-spec/fresh.ts
+.github/workflows/tokens.yml, the check job: node packages/tproc/scripts/check-release.ts, then node .scripts/m3-spec/fresh.ts (id fresh), whose pages output the issue step reads as PAGES
+
+The issue job's script from tokens.yml, against a stub gh, with no open issue:
+-- PAGES='components/switch styles/motion/overview': the body it creates the issue with
+- **Site:** release 2026-12-01_00-00-00, database 41.2.0
+- **Store:** 41.1.12 (2026-11-19_06-20-01)
+- **Spec copy pages to refresh:** components/switch styles/motion/overview
+- **Run:** https://example.invalid/run
+-- PAGES='': the body it creates the issue with
+- **Site:** release 2026-12-01_00-00-00, database 41.2.0
+- **Store:** 41.1.12 (2026-11-19_06-20-01)
+- **Spec copy pages to refresh:** none
+- **Run:** https://example.invalid/run
+
+== P13. A fresh agent given only .claude/skills/use-m3-spec/SKILL.md, read-only, no network
+Switch target: 48dp, m3-spec/pages/components/switch.md:206, '| Target | Size | 48dp |', under Specs > Measurements;
+official address https://m3.material.io/components/switch/specs from the page's head, release 2026-11-19_06-20-01.
+Its provenance comment cited that address, the measurements table's Target row, the release, reviewed 2026-12-02.
+Segmented button: m3-spec/index.md:90, under 'Pages left out': 'Segmented buttons — left out: Segmented buttons are no
+longer recommended in the Material 3 expressive update. ... use the connected button group instead ...' with
+components/button-groups and the four official tab addresses. Both citations checked by the implementer.
+What it found unclear, and the skill now says: how to name a row of an Element/Attribute/Value table, which of two
+parts to cite, that reason is confirmed with use-tokens-db, and that the segmented buttons, not the group, are left out.
