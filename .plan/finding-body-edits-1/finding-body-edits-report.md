@@ -17,21 +17,28 @@
 
 ## Verification
 
-- **Rows:** the plan's 11, as 12 cases. The rows that exist pass unchanged, #446's included, so 69 of 69 pass in the `repo` project.
+- **Rows:** the plan's 12 rows, as 13 cases, the ruling's row for _"without a revision"_ included. The rows that exist pass unchanged, #446's included, so 70 of 70 pass in the `repo` project.
 - **Mutations,** with [`body-edits-mutations.py`](checks/body-edits-mutations.py) ([output](checks/body-edits-mutations.txt)):
   - each of the plan's six fails at least one row;
+  - a seventh, which drops the _"without a revision"_ wording, fails only the ruling's row;
   - at `f5a134932`, each new refusal row fails and each new print row passes, as the plan's table says;
   - _should ask GitHub once_ fails there for the query.
-- **Live,** [`checks/live-p6.md`](checks/live-p6.md):
+- **Live step 2,** [`checks/live-p6.md`](checks/live-p6.md):
   - the changed tool prints 11 of the 12 open findings and refuses #414 for its edits at `2026-12-02T17:58:31Z` and `2026-12-02T17:58:47Z`;
   - the plan's stopping checks on `diff` and `editedAt` hold for all 12.
+- **Live step 3,** [`checks/live-step-3.md`](checks/live-step-3.md), after #414's Amendment 5:
+  - the changed tool prints all 12 open findings, #414 at r5;
+  - #446's tool, at `f5a134932`, prints all 12 as well;
+  - `origin/main`'s tool, at `645d9f52a`, refuses #414 for Amendment 1's edit, which is #446's case. The plan says that `main`'s tool prints each finding, which holds only after #446 merges.
 - **Static:** the `.ts` checks of `handoff.md`, with the repository-level commands, pass on both files, and so does `tsc` over `tsconfig.json`.
 
-## Cases that the plan doesn't name
+## Cases that the plan didn't name
 
-- **A finding's edit whose saved text doesn't end in the finding's form** is named _"without a revision"_ in the refusal. The plan names _"as r`<saved>`"_ and _"with no text"_ only.
-- **A body with a `lastEditedAt` and no listed versions** passes the version checks, because it has no edits to check. #446 refuses an amendment whose `lastEditedAt` isn't listed, and the plan asks no such check of the body. No open finding has such a body.
+The [ruling](finding-body-edits-plan.md#ruling-of-2026-12-02-on-the-live-step-and-the-implementers-cases) accepts both:
+
+- **_"without a revision"_:** a finding's edit whose saved text doesn't end in the finding's form is named that way, and its row is the twelfth.
+- **A body with a `lastEditedAt` and no listed versions:** it needs no check of its own.
 
 ## Next
 
-The architect posts #414's record. Then the implementer runs the tool on every open finding again, the plan's _Live_ step 3.
+The feature proof of #451.

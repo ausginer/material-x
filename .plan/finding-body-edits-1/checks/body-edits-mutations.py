@@ -50,6 +50,13 @@ MUTATIONS = {
         """(first < 0 ? [] : saved.slice(first + 1))""",
         """saved.slice(1)""",
     ),
+    # The ruling's row.
+    'no "without a revision" wording': (
+        """        : savedRevision === undefined
+          ? 'without a revision'
+          : `as r${savedRevision}`;""",
+        """        : `as r${savedRevision}`;""",
+    ),
 }
 
 

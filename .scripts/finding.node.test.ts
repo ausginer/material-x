@@ -997,6 +997,23 @@ describe('finding', () => {
       );
     });
 
+    it('should refuse a body edit saved without a revision', async () => {
+      expect(
+        await finding({
+          ...R2,
+          versions: saves(
+            ...R2_SAVES.slice(0, 2),
+            ['10:30:00', 'It breaks.\n\n— ARCHITECT'],
+            R2_SAVES[2]!,
+          ),
+        }),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('10:30:00')} without a revision after Amendment 1`,
+        ),
+      );
+    });
+
     it('should refuse a body edit with no text', async () => {
       expect(
         await finding({
