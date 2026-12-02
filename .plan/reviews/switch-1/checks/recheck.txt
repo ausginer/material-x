@@ -1,0 +1,73 @@
+# Readings of the recheck of #455, 2026-12-02, slot h at e76d09ca4.
+# Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+
+## Affected files, unmutated, Chromium
+MX_TEST_ENGINES=chromium aube exec just test tests/switch/ tests/axe.browser.test.ts \
+  tests/validatable.browser.test.ts tests/traits-baseline.browser.test.ts \
+  tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts \
+  tests/preflight-restore.node.test.ts
+  Test Files  10 passed (10)
+       Tests  421 passed (421)
+
+## The press's click, beside mx-checkbox and a native checkbox (../probes/recheck-probe.browser.test.ts.txt)
+# A pointer press by userEvent.click. Each line lists, in order, what the probe's
+# listeners logged, then the element's input and change.
+
+### A window capture listener, once, that cancels the click (recheck-1)
+chromium: mx-switch: cap-cancel,input,change | mx-checkbox: cap-cancel | native: cap-cancel
+firefox:  mx-switch: cap-cancel,input,change | mx-checkbox: cap-cancel | native: cap-cancel
+webkit:   mx-switch: cap-cancel,input,change | mx-checkbox: cap-cancel | native: cap-cancel
+
+### A window capture listener, once, that stops the click's propagation without cancelling it (recheck-2)
+chromium: mx-switch: cap-stop | mx-checkbox: cap-stop,input,change | native: cap-stop,input,change
+firefox:  mx-switch: cap-stop | mx-checkbox: cap-stop,input,change | native: cap-stop,input,change
+webkit:   mx-switch: cap-stop | mx-checkbox: cap-stop,input,change | native: cap-stop,input,change
+
+### Shift held: the clicks that a window capture listener (wcap), the element (host) and a document bubble listener (dbub) see (recheck-3)
+chromium: mx-switch: wcap(trusted=true,x=74,detail=1),wcap(trusted=false,x=0,detail=0),host(trusted=false,shift=false),dbub(trusted=false,x=0,detail=0,shift=false),input,change
+          mx-checkbox: wcap(trusted=true,x=68,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=68,detail=1,shift=true),input,change
+          native: wcap(trusted=true,x=54,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=54,detail=1,shift=true),input,change
+firefox:  mx-switch: wcap(trusted=true,x=74,detail=1),wcap(trusted=false,x=0,detail=0),host(trusted=false,shift=false),dbub(trusted=false,x=0,detail=0,shift=false),input,change
+          mx-checkbox: wcap(trusted=true,x=68,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=68,detail=1,shift=true),input,change
+          native: wcap(trusted=true,x=55,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=55,detail=1,shift=true),input,change
+webkit:   mx-switch: wcap(trusted=true,x=74,detail=1),wcap(trusted=false,x=0,detail=0),host(trusted=false,shift=false),dbub(trusted=false,x=0,detail=0,shift=false),input,change
+          mx-checkbox: wcap(trusted=true,x=68,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=68,detail=1,shift=true),input,change
+          native: wcap(trusted=true,x=54,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=54,detail=1,shift=true),input,change
+
+## Mutations of the remediation (../probes/mutate-recheck.py.txt), one engine at a time; tree clean after each
+#   R3-TASK         input and change a task after the activator's command
+#   R3-CANCEL       input and change fired at the host's click instead of the activator's click()
+#   R4-RING         without the forced-colours rule `:host(:focus-visible) { outline-color: Highlight }`
+#   R1-REST         the icon's rule on --_handle-*-size again, and :state(pressed) without :not(:disabled)
+#   R5-SPACE        without preventDefault on Space's keydown
+#   R6-RELEASE      without the release of Space in formDisabled
+#   R8-PRESSED-NOT  :host(:state(pressed)) without :not(:disabled)
+#   R8-FOCUS-NOT    the two :focus-visible rules without :not(:disabled)
+chromium R3-TASK: ['Tests  2 failed | 44 skipped (46)'] ["× should fire input and change after the window's click listeners and before click() returns 131ms", "× should fire input and change after the window's click listeners and before dispatchEvent() returns 57ms"]
+chromium R3-CANCEL: ['Tests  1 failed | 45 skipped (46)'] ['× should fire neither input nor change when a listener cancels the click 227ms']
+chromium R4-RING: ['Tests  1 failed | 71 skipped (72)'] ['× should outline the focused track in Highlight in forced colours 229ms']
+chromium R1-REST: ['Tests  2 failed | 2 passed | 68 skipped (72)'] ['× should size the unselected handle pressed while Space is held, with an icon: true 184ms', '× should size the selected handle pressed while Space is held, with an icon: true 121ms']
+chromium R5-SPACE: ['Tests  1 failed | 45 skipped (46)'] ["× should prevent Space's keydown default, which scrolls the page 169ms"]
+chromium R6-RELEASE: ['Tests  1 passed | 45 skipped (46)'] []
+chromium R8-PRESSED-NOT: ['Tests  1 failed | 3 passed | 42 skipped (46)'] ['× should draw the pressed track over the hovered and focused one 237ms']
+chromium R8-FOCUS-NOT: ['Tests  2 failed | 2 passed | 42 skipped (46)'] ['× should draw the focused track over the hovered one 207ms', '× should draw the focused track over the hovered one 155ms']
+firefox R3-TASK: ['Tests  2 failed | 44 skipped (46)'] ["× should fire input and change after the window's click listeners and before click() returns 174ms", "× should fire input and change after the window's click listeners and before dispatchEvent() returns 117ms"]
+firefox R3-CANCEL: ['Tests  1 failed | 45 skipped (46)'] ['× should fire neither input nor change when a listener cancels the click 301ms']
+firefox R4-RING: ['Tests  1 failed | 71 skipped (72)'] ['× should outline the focused track in Highlight in forced colours 252ms']
+firefox R1-REST: ['Tests  4 passed | 68 skipped (72)'] []
+firefox R5-SPACE: ['Tests  1 failed | 45 skipped (46)'] ["× should prevent Space's keydown default, which scrolls the page 204ms"]
+firefox R6-RELEASE: ['Tests  1 failed | 45 skipped (46)'] ['× should neither be pressed nor draw a pressed handle once disabled while Space is held 210ms']
+firefox R8-PRESSED-NOT: ['Tests  1 failed | 3 passed | 42 skipped (46)'] ['× should draw the pressed track over the hovered and focused one 294ms']
+firefox R8-FOCUS-NOT: ['Tests  2 failed | 2 passed | 42 skipped (46)'] ['× should draw the focused track over the hovered one 266ms', '× should draw the focused track over the hovered one 137ms']
+webkit R3-TASK: ['Tests  2 failed | 44 skipped (46)'] ["× should fire input and change after the window's click listeners and before click() returns 178ms", "× should fire input and change after the window's click listeners and before dispatchEvent() returns 83ms"]
+webkit R3-CANCEL: ['Tests  1 failed | 45 skipped (46)'] ['× should fire neither input nor change when a listener cancels the click 264ms']
+webkit R4-RING: ['Tests  72 skipped (72)'] []
+webkit R1-REST: ['Tests  2 failed | 2 passed | 68 skipped (72)'] ['× should size the unselected handle pressed while Space is held, with an icon: true 123ms', '× should size the selected handle pressed while Space is held, with an icon: true 78ms']
+webkit R5-SPACE: ['Tests  1 failed | 45 skipped (46)'] ["× should prevent Space's keydown default, which scrolls the page 213ms"]
+webkit R6-RELEASE: ['Tests  1 failed | 45 skipped (46)'] ['× should neither be pressed nor draw a pressed handle once disabled while Space is held 210ms']
+webkit R8-PRESSED-NOT: ['Tests  1 failed | 3 passed | 42 skipped (46)'] ['× should draw the pressed track over the hovered and focused one 183ms']
+webkit R8-FOCUS-NOT: ['Tests  2 failed | 2 passed | 42 skipped (46)'] ['× should draw the focused track over the hovered one 265ms', '× should draw the focused track over the hovered one 120ms']
+# Survivors: R1-REST in Firefox, which drew 28px before the fix (`:host:has()` doesn't
+# match there); R6-RELEASE in Chromium, which blurs a switch disabled while focused;
+# R4-RING skips in WebKit, which doesn't emulate forced colours. Each is the row's
+# engine condition, not a gap.

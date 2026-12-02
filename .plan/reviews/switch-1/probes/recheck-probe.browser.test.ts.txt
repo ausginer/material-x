@@ -1,0 +1,63 @@
+// The recheck's probe for #455 at e76d09ca4, run 2026-12-02 from packages/material-x as
+// tests/switch/zz-review-probe.browser.test.ts in each engine, then deleted. Readings: ../checks/recheck.txt.
+import { afterEach, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/switch/switch.ts';
+import '../../src/checkbox/checkbox.ts';
+import { nextFrame } from '../browser.ts';
+
+type Kind = 'mx-switch' | 'mx-checkbox' | 'native';
+function make(kind: Kind): HTMLElement {
+  const el = kind === 'native' ? Object.assign(document.createElement('input'), { type: 'checkbox' }) : document.createElement(kind);
+  el.setAttribute('aria-label', 'x');
+  el.style.margin = '24px';
+  document.body.append(el);
+  return el;
+}
+afterEach(() => { document.body.replaceChildren(); });
+const KINDS: Kind[] = ['mx-switch', 'mx-checkbox', 'native'];
+
+async function run(setup: (el: HTMLElement, log: string[]) => () => void, act: (el: HTMLElement) => Promise<void>) {
+  const out: string[] = [];
+  for (const k of KINDS) {
+    const el = make(k);
+    await nextFrame();
+    const log: string[] = [];
+    for (const t of ['input', 'change']) el.addEventListener(t, () => log.push(t));
+    const undo = setup(el, log);
+    try { await act(el); } finally { undo(); }
+    await new Promise((r) => setTimeout(r, 20));
+    out.push(`${k}: ${log.join(',')}`);
+    el.remove();
+  }
+  return out.join(' | ');
+}
+const press = async (el: HTMLElement) => { await userEvent.click(el); };
+
+it('capture cancel of the first click (once)', async () => {
+  expect(await run((el, log) => {
+    const f = (e: Event) => { log.push('cap-cancel'); e.preventDefault(); };
+    addEventListener('click', f, { capture: true, once: true });
+    return () => removeEventListener('click', f, { capture: true });
+  }, press)).toBe('SHOW');
+});
+
+it('capture stopPropagation at window (once)', async () => {
+  expect(await run((el, log) => {
+    const f = (e: Event) => { log.push('cap-stop'); e.stopPropagation(); };
+    addEventListener('click', f, { capture: true, once: true });
+    return () => removeEventListener('click', f, { capture: true });
+  }, press)).toBe('SHOW');
+});
+
+it('clicks seen per press: window capture, document bubble, host', async () => {
+  expect(await run((el, log) => {
+    const cap = (e: MouseEvent) => log.push(`wcap(trusted=${e.isTrusted},x=${Math.round(e.clientX)},detail=${e.detail})`);
+    const bub = (e: MouseEvent) => log.push(`dbub(trusted=${e.isTrusted},x=${Math.round(e.clientX)},detail=${e.detail},shift=${e.shiftKey})`);
+    const host = (e: MouseEvent) => log.push(`host(trusted=${e.isTrusted},shift=${e.shiftKey})`);
+    addEventListener('click', cap as EventListener, { capture: true });
+    document.addEventListener('click', bub as EventListener);
+    el.addEventListener('click', host as EventListener);
+    return () => { removeEventListener('click', cap as EventListener, { capture: true }); document.removeEventListener('click', bub as EventListener); };
+  }, async (el) => { await userEvent.keyboard('{Shift>}'); await userEvent.click(el); await userEvent.keyboard('{/Shift}'); })).toBe('SHOW');
+});
