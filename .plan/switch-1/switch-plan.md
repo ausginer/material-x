@@ -1,17 +1,18 @@
 # `mx-switch` — plan
 
-**Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It waits on the owner:** #420 has the owner confirm the component in the web spec before its implementation, and `RD-93`'s Q1 to Q5 are open. The labels `SW-…` are local to this plan.
+**Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It waits on the owner:** `RD-93`'s Q1 to Q5 are open. The spec page's measurements table and redline figures, read 2026-12-02, give #420's confirmation of the component in the web spec ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). The labels `SW-…` are local to this plan.
 
 ## The answer in short
 
 - **One element, `mx-switch`, drawn from `md.comp.switch`,** the store's only switch set. It is controlled and form-associated, with the published contract of `mx-checkbox` and `mx-switch-button`.
 - **The host is the switch** (Q1 (a), recommended). Its internals carry the role `switch` and its states, as the select's carry the combobox's. So a `<label for>` and a host `aria-label` name one node. A switch has no text, and a `<button role="switch">` in the shadow tree would leave it nameable only by a mirrored `aria-label`, with `repo:RF-94`'s second node.
 - **It shares a contract with the switch buttons, and no core and no styles** (`RD-93` property 5). Their core is a native button's, and their drawing is a button's.
-- **The tokens leave four things open,** each a question: the icons' API (Q2), the geometry that no token gives (Q3), the motion (Q4) and a drag (Q5). Each recommendation is Compose's, or the spec's drawing where Compose's API is wider.
+- **The spec page confirms the anatomy, every size and the single set,** and its figures put the handle and the state layer where Compose does. Nothing on it differs from the token store. It adds one value that no token gives, a 48dp target.
+- **Four things wait on the owner,** each a question: the icons' API (Q2), the 48dp target (Q3), the motion (Q4) and a drag (Q5). Each recommendation is Compose's, the spec's drawing where Compose's API is wider, or the package's rule.
 
 ## Inputs
 
-`RD-12`, `RD-13`, `RD-20`, `RD-24`, `RD-71`, `RD-72`, `RD-73`, `RD-79`, `RD-81`, `RD-84`, `RD-86`, `RD-87`, `RD-90`, `RD-93`; `RF-43`, `RF-94` (#148), `RF-107` (#183); #401 r5, #420, #448; `architecture.md` §Components; `accessibility.md`; `CheckableCore.ts`, `SwitchCore.ts`, `ButtonCore.ts`, `checkbox.ts`, `radio.ts`, `select.ts` and `useARIA.ts` at `0a1eb8443`; the token set `md.comp.switch`, at the store's release `2026-11-19_06-20-01`; Jetpack Compose's `Switch.kt` and `SwitchTokens.kt` at androidx `71a9187cbddf`.
+`RD-12`, `RD-13`, `RD-20`, `RD-24`, `RD-71`, `RD-72`, `RD-73`, `RD-79`, `RD-81`, `RD-84`, `RD-86`, `RD-87`, `RD-90`, `RD-93`; `RF-43`, `RF-94` (#148), `RF-107` (#183); #401 r5, #420, #448; the switch spec page's measurements table and four redline figures, read 2026-12-02; `architecture.md` §Components; `accessibility.md`; `CheckableCore.ts`, `SwitchCore.ts`, `ButtonCore.ts`, `checkbox.ts`, `radio.ts`, `select.ts` and `useARIA.ts` at `0a1eb8443`; the token set `md.comp.switch`, at the store's release `2026-11-19_06-20-01`; Jetpack Compose's `Switch.kt` and `SwitchTokens.kt` at androidx `71a9187cbddf`.
 
 ## Readings
 
@@ -25,12 +26,13 @@
 
    It gives no selected outline, no handle position, no box for the host and no motion.
 
-2. **Compose's switch** ([reading](checks/compose-switch.txt)) has the store's sizes. Its handle is vertically centred, with its centre at half the track's height from the inline start while unchecked and from the inline end while checked, at any size, mirrored in a right-to-left direction. Its state layer is a 40 circle on the handle. It has no selected border. It moves and resizes the handle on its fast spatial scheme, and changes its colours at once. Its handle takes any content and follows a drag. A minimum interactive size of 48 wraps its 52 by 32 drawing.
-3. **The library's switch-like elements, at `0a1eb8443`:**
+2. **The switch spec page** ([reading](checks/spec-redline.txt)): its measurements table gives one set of values, each equal to its token in reading 1, and a target of 48dp, which no token gives. Its four figures draw the track, the handle, the cross and the check, at rest and pressed. They dimension no place, and measured from their pixels, every handle's centre is 16dp from its inline edge, at 16, 24 and 28dp, and the pressed state layer is a 40dp circle on it. A selected track has no outline. The figures' primary colour is another theme's: the token is `primary` in both.
+3. **Compose's switch** ([reading](checks/compose-switch.txt)) has the store's sizes. Its handle is vertically centred, with its centre at half the track's height from the inline start while unchecked and from the inline end while checked, at any size, mirrored in a right-to-left direction. Its state layer is a 40 circle on the handle. It has no selected border. It moves and resizes the handle on its fast spatial scheme, and changes its colours at once. Its handle takes any content and follows a drag. A minimum interactive size of 48 wraps its 52 by 32 drawing.
+4. **The library's switch-like elements, at `0a1eb8443`:**
    - `mx-checkbox` and `mx-radio` are native controls: an `<input>` in the shadow tree, through `useCheckableCore`. `RF-94` reads them unnamed by a host `aria-label` and by a `<label>`, in the three engines.
    - `mx-switch-button` and `mx-switch-icon-button` are native containers: a `<button role="switch">`, through `useSwitchCore` on `useButtonCore`, which also gives the button group's context and the buttons' sheets. A host `aria-label` names the button and leaves a second node (`RF-94`). Their content names them.
    - `mx-select` is a host box whose internals carry the combobox. `RD-72`'s reading shows one node in the three engines, named by a host `aria-label`, a `<label for>`, a wrapping `<label>` and internal `ariaLabelledByElements`.
-4. **Reduced motion:** `RF-107`'s package-wide repair isn't built. The select, the loading indicator and the linear progress indicator each have an `@media (prefers-reduced-motion: reduce)` rule in their adopted sheet, and the three have #401's limit in WebKit, the linear indicator only when first drawn indeterminate. The slider's plan applies `RF-107` property 1 to its own motion, without Safari.
+5. **Reduced motion:** `RF-107`'s package-wide repair isn't built. The select, the loading indicator and the linear progress indicator each have an `@media (prefers-reduced-motion: reduce)` rule in their adopted sheet, and the three have #401's limit in WebKit, the linear indicator only when first drawn indeterminate. The slider's plan applies `RF-107` property 1 to its own motion, without Safari.
 
 ## Design
 
@@ -53,7 +55,7 @@ For Q1 (b), this section is replaced before implementation: a native `<button ty
 
 ### SW-D3 — The drawing
 
-- **The host's box is the track** (`RD-93` property 8): `track.width` by `track.height`, `track.shape`, the track's colour, and the unselected outline inside the box, so the box stays 52 by 32.
+- **The host's box is the track** (`RD-93` property 8.1, for Q3 (a)): `track.width` by `track.height`, `track.shape`, the track's colour, and the unselected outline inside the box, so the box stays 52 by 32. For Q3 (b) or (c), the architect amends this item first.
 - **The handle** is an element of the shadow tree, centred in the block axis, with its centre at half of `track.height` from the inline start while unselected and from the inline end while selected, by logical properties or by `:dir()`, so that it mirrors in a right-to-left direction. Its size is `RD-93` property 7's.
 - **The state layer** is a circle of `state-layer.size` on the handle's centre, which moves with it, outside the host's box where it is larger, with the hover, focus and press layers of each selection, and the press wave of the ripple. The focus layer shows on keyboard focus, as the checkbox's does. A disabled switch has none.
 - **The icon,** for Q2 (a): an `mx-icon` in the handle with `check` while selected and `icons` is set, and `close` while unselected and `icons="both"`. Its size is `*.icon.size`, and its colour the selection's and state's.
@@ -69,15 +71,15 @@ For Q4 (a), the handle's `inset-inline-start` or its transform, and its `inline-
 
 ## Stages
 
-One unit, on this branch and one pull request, after the owner's confirmation and answers:
+One unit, on this branch and one pull request, after the owner's answers:
 
 1. **The probe:** a host with `role="switch"` and `ariaChecked` in its internals, named by a `<label for>`, a wrapping `<label>`, a host `aria-label` and a host `aria-labelledby`, read in each engine's accessibility tree as `RD-72`'s reading reads the combobox. It is committed under `probes/` with its reading under `checks/`. It decides nothing that Q1 hasn't, and stops the unit if it fails (_Stopping boundary_).
 2. **`mx-switch`,** with SW-D1 to SW-D4, its JSDoc, `switch.mdx`, its stories and its rows.
 
 ## Waiting on the owner
 
-- **The confirmation of #420:** the web spec's switch page shows the component as `RD-93` properties 6 and 7 draw it: a track, a handle and an optional icon, in those states, with no expressive variant. A difference that the page shows, in a screenshot, amends `RD-93` before the implementation.
-- **`RD-93`'s Q1 to Q5,** each with a recommendation. The implementation starts once each is answered, and the architect amends `RD-93` and this plan first for an answer other than the recommendation.
+- **`RD-93`'s Q1 to Q5,** each with a recommendation. #420's confirmation is in: the spec page's table and figures ([ruling](#ruling-of-2026-12-02-on-the-spec-page)).
+- The implementation starts once each question is answered. For an answer other than the recommendation, the architect amends `RD-93` and this plan first.
 
 ## Stopping boundary
 
@@ -85,8 +87,7 @@ The implementer stops and returns to the architect if:
 
 - **the stage-1 probe** finds the host unnamed by a source of SW-D2, or a second node, in an engine;
 - **a row of the switch buttons, the checkbox or the radio** that passes on `main` fails because of a shared module;
-- **WebKit fails the #401 row** (SW-D4), or reduced motion needs a script;
-- **a value that `RD-93` derives** differs from what the owner's confirmation shows.
+- **WebKit fails the #401 row** (SW-D4), or reduced motion needs a script.
 
 ## Tests by layer
 
@@ -131,7 +132,7 @@ In [`RD-93`](../decisions/RD-93.md#questions):
 
 - [Q1: is the host the switch, or a `<button role="switch">` inside it?](../decisions/RD-93.md#q1--is-the-host-the-switch-or-a-native-button-roleswitch-inside-it) Recommended (a), the host.
 - [Q2: how does a page show icons in the handle?](../decisions/RD-93.md#q2--how-does-a-page-show-icons-in-the-handle) Recommended (a), `icons="selected"` or `icons="both"`, with the spec's check and cross.
-- [Q3: where does the geometry that no token gives come from?](../decisions/RD-93.md#q3--where-do-the-handles-place-the-hosts-box-and-the-state-layers-place-come-from) Recommended (a), Compose's, derived from the tokens, unless the spec's redline differs.
+- [Q3: does the switch take presses in the spec page's 48dp target?](../decisions/RD-93.md#q3--does-the-switch-take-presses-in-the-spec-pages-48dp-target) Recommended (a), no: the host's box is the track, and no material-x control has a target.
 - [Q4: how does the switch move?](../decisions/RD-93.md#q4--how-does-the-switch-move) Recommended (a), Compose's: the handle on `expressive.fast-spatial`, the colours at once.
 - [Q5: does the handle follow a drag?](../decisions/RD-93.md#q5--does-the-handle-follow-a-drag) Recommended (a), no.
 
@@ -144,8 +145,25 @@ In [`RD-93`](../decisions/RD-93.md#questions):
 For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agents/docs/work-queue.md)'s form, after this unit merges:
 
 1. **A documentation item:** _`architecture.md`, `accessibility.md` and the README don't list `mx-switch`. When done, each lists it. Size: small._ It can go with #417.
-2. **A drag,** if Q5 is (a) and the owner later wants it: _`mx-switch`'s handle doesn't follow a drag. When done, it follows one as Compose's does. Size: medium._
+2. **A press target for every control,** if Q3 is (a) and the owner wants the spec's target: _no material-x control takes presses in Material's 48dp target around its drawing. When done, each control does, without changing its layout box. Size: large._
+3. **A drag,** if Q5 is (a) and the owner later wants it: _`mx-switch`'s handle doesn't follow a drag. When done, it follows one as Compose's does. Size: medium._
+
+## Ruling of 2026-12-02 on the spec page
+
+**Ruled by the architect** on the switch spec page's measurements table and four redline figures, relayed by the coordinator and read 2026-12-02 ([reading](checks/spec-redline.txt)). The images aren't committed: the reading is their record. `RD-93` is amended with it.
+
+- **#420's confirmation is in.** The page draws a track, a handle and an optional icon, a cross unselected and a check selected, at rest and pressed. Its table gives one set of values and no expressive variant. Hover, focus and disabled aren't in the figures, and their tokens apply (`RD-90` property 1).
+- **Nothing differs from the token store.** Each value of the table equals its `md.comp.switch` token: the track, the outline, each handle size, the state layer and the icons. The selected track has no outline, as `RD-93` property 7 has it. The figures' selected track is another theme's primary, which is the same token.
+- **Q3 (b) is answered by the page for the place, and Q3 is restated for the target.** The figures dimension no place, and their pixels put each handle's centre 16dp from its inline edge, and the pressed state layer's 40dp circle on it, where Compose puts them. So `RD-93` property 8 is decided for the handle, the state layer and the icon, and its rows compute the expectation from `track.height`, with no literal.
+- **The 48dp target** is the one value that no token gives. It is a press area of 48dp around the 52 by 32 track, as Compose's minimum interactive size is, so it bears on what takes a press, not on what the switch draws. No material-x control has one, so `RD-93`'s restated Q3 recommends (a), the host's box as the track, and the proposed queue item 2 asks whether every control should have one.
 
 ## Revisions
 
 - **2026-12-02** — written, with `RD-93`.
+- **2026-12-02, the ruling on the spec page** ([above](#ruling-of-2026-12-02-on-the-spec-page)), with `RD-93` amended. Until then:
+  - The status sentence said _"**It waits on the owner:** #420 has the owner confirm the component in the web spec before its implementation, and `RD-93`'s Q1 to Q5 are open."_
+  - _The answer in short_ said _"**The tokens leave four things open,** each a question: the icons' API (Q2), the geometry that no token gives (Q3), the motion (Q4) and a drag (Q5). Each recommendation is Compose's, or the spec's drawing where Compose's API is wider."_
+  - _Readings_ had no reading of the spec page, so today's readings 3 to 5 were 2 to 4. SW-D3's first item named property 8 alone. _Stages_ said _"after the owner's confirmation and answers"_.
+  - _Waiting on the owner_ said _"**The confirmation of #420:** the web spec's switch page shows the component as `RD-93` properties 6 and 7 draw it: a track, a handle and an optional icon, in those states, with no expressive variant. A difference that the page shows, in a screenshot, amends `RD-93` before the implementation."_ and _"**`RD-93`'s Q1 to Q5,** each with a recommendation. The implementation starts once each is answered, and the architect amends `RD-93` and this plan first for an answer other than the recommendation."_
+  - _Stopping boundary_ ended _"**a value that `RD-93` derives** differs from what the owner's confirmation shows."_
+  - _Questions for the owner_ listed Q3 as _"where does the geometry that no token gives come from?"_, recommended (a), Compose's, derived from the tokens, unless the spec's redline differs. _Proposed queue items_ had no target item, and the drag was item 2.
