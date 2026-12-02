@@ -11,7 +11,17 @@
   - _should draw no outline when checked_ lists each side of the checked element's `.host` whose border shows a colour other than the container's: a side that is wider than 0, unless the background is clipped at the border box and the border is transparent or the background's colour. It expects none.
   - _should keep the unchecked border box size when checked_ compares the checked `.host`'s `DOMRect` width and height with an unchecked one's at the same size.
 
-The visual row _should match the switch variant matrix_ in `button.visual.browser.test.ts` draws a checked outlined switch button, so its baseline changes, and the pull request carries `record-baselines`.
+## The switch variant baseline
+
+The visual row _should match the switch variant matrix_ in `button.visual.browser.test.ts` draws a checked outlined switch button. Its baseline, `button-switch-variants-chromium-linux.png`, drew a 1px `outline-variant` ring around that switch. After the repair, the comparator still passed the old baseline: it excludes antialiased pixels, and a 1px line between two contrasting areas is one ([feature proof, reviewer-1](reviews/feature-proof-claude.md#reviewer-1--tier-b-the-switch-variant-baseline-still-shows-the-ring-and-the-comparator-cant-see-it)). The recording workflow changes a baseline only where the comparison fails or the file is missing (`repo:RD-13` property 4), so its first run on `record-baselines` proposed nothing.
+
+On the [architect's ruling 1](reviews/architect-ruling.md#ruling-1--405-waits-for-that-baseline-re-recorded-and-reviewed), `44ae09e90` deletes the baseline, and the pull request carries `record-baselines` again. The branch changes no `.github/` file. The workflow then records the row as a missing baseline on GitHub's runner and proposes the image, which should show no ring around the checked outlined switch, for the owner's review. Until the owner merges that proposal, `verify` fails on this row, as it does for a new row. The comparator's exclusion of antialiased pixels is #409.
+
+## Head and `verify`
+
+- The source and tests are at `dd41d86c3`. `verify` passed there, in run 46677152486, in the three engines.
+- `510a66239` corrects `packages/material-x/src/button/spec-consistency.md` line 72, which described a 1px outline that #400 made false at large and xlarge. The line now says that the border is `outline-variant` at the size's width, 1px at XS, S and M, 2px at L and 3px at XL, and that a checked outlined switch button draws no visible outline.
+- `44ae09e90` deletes the switch variant baseline. After these commits, the branch merges `origin/main`. Its `verify` run is expected to fail on the switch variant row only, until the recording workflow's proposal is merged. #403's acceptance follows `verify`'s pass at the head that includes that merge.
 
 ## Witness readings, Chromium
 
@@ -44,4 +54,3 @@ No other row moves. The `switch-icon-button` row can see the change: its build i
 ## Not covered
 
 - Forced colours, which #240 covers. Firefox, WebKit and Safari locally.
-- `packages/material-x/src/button/spec-consistency.md` line 72 still describes the outlined button as having a 1px outline, which #400 made false at large and xlarge. This unit doesn't change it. It is proposed as a documentation fix for the coordinator.
