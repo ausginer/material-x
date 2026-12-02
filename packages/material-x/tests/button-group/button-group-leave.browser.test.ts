@@ -1,0 +1,152 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import '../../src/button-group/button-group.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import { contextResolved } from '../browser.ts';
+
+// A button taken out of a group keeps none of what the group gave it: outside a
+// group, its disabled state, colour, size and shape come from its own
+// attributes only (#413).
+
+const GROUPS = ['mx-button-group', 'mx-connected-button-group'] as const;
+
+const ELEMENTS = [
+  'mx-button',
+  'mx-icon-button',
+  'mx-switch-button',
+  'mx-switch-icon-button',
+  'mx-link-button',
+] as const;
+
+const HREF = '#button-group-leave';
+
+/** Every custom state that a value of `color`, `size` or `shape` names. */
+const LOOK_STATES = [
+  'outlined',
+  'elevated',
+  'text',
+  'tonal',
+  'xsmall',
+  'medium',
+  'large',
+  'xlarge',
+  'square',
+] as const;
+
+/** The group's colour, size and shape, and the same values as own attributes. */
+const LOOK = { color: 'tonal', size: 'large', shape: 'square' } as const;
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+/**
+ * Connects the element in a group that has `groupAttributes`, then moves the
+ * element to `document.body`, where no group answers its context lookup.
+ */
+async function connectAndLeave(
+  groupName: string,
+  elementName: string,
+  groupAttributes: Readonly<Record<string, string>>,
+  ownAttributes: Readonly<Record<string, string>> = {},
+): Promise<HTMLElement> {
+  const group = document.createElement(groupName);
+  const element = document.createElement(elementName);
+
+  for (const [name, value] of Object.entries(groupAttributes)) {
+    group.setAttribute(name, value);
+  }
+
+  for (const [name, value] of Object.entries(ownAttributes)) {
+    element.setAttribute(name, value);
+  }
+
+  if (elementName === 'mx-link-button') {
+    element.setAttribute('href', HREF);
+  }
+
+  element.textContent = 'Button';
+  group.append(element);
+  document.body.append(group);
+  await contextResolved();
+
+  document.body.append(element);
+  await contextResolved();
+
+  return element;
+}
+
+/**
+ * The disabled custom state, and the target's treatment: a `<button>`'s
+ * `disabled`, or an anchor's `aria-disabled`, `tabindex` and `href`.
+ */
+function readDisabled(element: HTMLElement) {
+  const target = element.shadowRoot!.querySelector<HTMLElement>('.host')!;
+  const treatment =
+    target instanceof HTMLButtonElement
+      ? target.disabled
+      : [
+          target.getAttribute('aria-disabled'),
+          target.getAttribute('tabindex'),
+          target.getAttribute('href'),
+        ];
+
+  return [element.matches(':state(disabled)'), treatment] as const;
+}
+
+function expectedDisabled(elementName: string, disabled: boolean) {
+  if (elementName !== 'mx-link-button') {
+    return [disabled, disabled] as const;
+  }
+
+  return [
+    disabled,
+    disabled ? ['true', '-1', null] : [null, null, HREF],
+  ] as const;
+}
+
+function readLookStates(element: HTMLElement): string[] {
+  return LOOK_STATES.filter((state) => element.matches(`:state(${state})`));
+}
+
+describe.each(GROUPS)('a button moved out of a disabled %s', (groupName) => {
+  describe.each(ELEMENTS)('%s', (elementName) => {
+    it('should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)', async () => {
+      const element = await connectAndLeave(groupName, elementName, {
+        disabled: '',
+      });
+      const afterMove = readDisabled(element);
+      element.toggleAttribute('disabled', true);
+      const afterOwnOn = readDisabled(element);
+      element.toggleAttribute('disabled', false);
+      const afterOwnOff = readDisabled(element);
+
+      expect([afterMove, afterOwnOn, afterOwnOff]).toEqual([
+        expectedDisabled(elementName, false),
+        expectedDisabled(elementName, true),
+        expectedDisabled(elementName, false),
+      ]);
+    });
+  });
+});
+
+describe.each(GROUPS)(
+  'mx-button moved out of %s with a colour, size and shape',
+  (groupName) => {
+    it('should have no colour, size or shape state without its own (#413)', async () => {
+      const element = await connectAndLeave(groupName, 'mx-button', LOOK);
+
+      expect(readLookStates(element)).toEqual([]);
+    });
+
+    it("should keep the states of its own colour, size and shape when they equal the group's (#413)", async () => {
+      const element = await connectAndLeave(groupName, 'mx-button', LOOK, LOOK);
+
+      expect(readLookStates(element)).toEqual(['tonal', 'large', 'square']);
+    });
+  },
+);
