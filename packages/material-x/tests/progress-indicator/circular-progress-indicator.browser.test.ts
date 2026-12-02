@@ -208,11 +208,11 @@ describe('mx-circular-progress-indicator', () => {
     });
 
     it.each([
-      ['flat', {}, 40],
-      ['wavy', { wavy: '' }, 48],
+      ['flat', 40, {}],
+      ['wavy', 48, { wavy: '' }],
     ] as ReadonlyArray<
-      readonly [string, Readonly<Record<string, string>>, number]
-    >)('should be a %s square of %ipx', (_, attributes, size) => {
+      readonly [string, number, Readonly<Record<string, string>>]
+    >)('should be a %s square of %ipx', (_, size, attributes) => {
       const indicator = document.createElement(
         'mx-circular-progress-indicator',
       );
