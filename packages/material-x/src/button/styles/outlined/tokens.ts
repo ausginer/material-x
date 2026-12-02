@@ -33,7 +33,11 @@ const specialUnselectedSwitchTokens = {
   'focus-layer.color': `${SET_NAME}.unselected.focused.state-layer.color`,
 };
 
+// Material draws no outline on a selected outlined button. The border keeps its
+// width, so checking doesn't resize the button, and the container's background
+// fills it.
 const specialSelectedTokens = {
+  'outline.color': 'transparent',
   'state-layer.color': `${SET_NAME}.selected.pressed.state-layer.color`,
   'focus-layer.color': `${SET_NAME}.selected.focused.state-layer.color`,
 };

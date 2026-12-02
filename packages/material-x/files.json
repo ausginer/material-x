@@ -15,6 +15,7 @@
     "icon/icon",
     "loading-indicator/loading-indicator",
     "progress-indicator/linear-progress-indicator",
+    "progress-indicator/circular-progress-indicator",
     "list/list",
     "list/list-item",
     "list/list-button-item",

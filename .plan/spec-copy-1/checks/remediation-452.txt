@@ -1,0 +1,92 @@
+# #452's feature proof, reviewer-1, 3, 4, 5 and 7, and the fourth amendment (reviewer-2), read 2026-12-02 on repo/spec-copy-1
+# The node tests: 83 pass (aube exec vitest run --project repo .scripts/m3-spec).
+
+== Mutations: each is applied alone, the tests run, and the file is restored
+# M14, M22, M20 and M17 are the review's survivors; the others witness this pass's fixes and the ruling's three lines.
+M14: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should refuse a pull that saw two releases, and name their pages;
+M22: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should list an address whose load requested no content file;
+M20: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should list a page whose own timestamp differs from the manifest’s;
+M17: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should refuse a page whose text holds utm_ outside a link;
+note: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should keep a component page whose tabs open with a caution that says it, not a note;
+reason-scan: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should refuse a page left out whose reason holds an email-like string;
+fetch-catch: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should list a page whose content file can’t be read, and go on;
+index-links: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should list a page left out with its reason, its replacement and its addresses;
+anchors: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 76 passed (77) | should link a tab to its heading’s anchor in the copy’s file;
+set-line: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 82 passed (83) | should give a module that lists no sets its table’s sets from the manifest, and name the baseline set and the deprecated token it leaves out;
+callout-report: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 82 passed (83) | should keep a no-longer-recommended note on a styles page, and report it as unruled;
+token-line: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed | 82 passed (83) | should give a module that lists no sets its table’s sets from the manifest, and name the baseline set and the deprecated token it leaves out;
+# M17 also found a defect: the Markdown writes utm_ in text as utm\_, which /utm_/ never matched. The scan matches both.
+
+== reviewer-4: links.mjs over m3-spec/ (probes/links.mjs, GitHub's heading slug rule)
+-- at 23ac47b69, after the build that rewrites index.md, before the pull:
+80 files, 1245 relative links; files that don't resolve: 0; anchors that don't resolve: 21 (overview-principles 8, large-extra-large 8, tab-1 5)
+-- after the pull:
+80 files, 1245 relative links; files that don't resolve: 0; anchors that don't resolve: 0
+
+== The ruling's full build (23ac47b69): git diff --stat of m3-spec/
+ m3-spec/index.md                                   |  4 +-
+ m3-spec/manifest.json                              | 54 +++++++++++-----------
+ m3-spec/pages/components/app-bars.md               |  6 +++
+ m3-spec/pages/components/bottom-sheets.md          |  2 +
+ m3-spec/pages/components/buttons.md                |  6 +++
+ m3-spec/pages/components/cards.md                  |  6 +++
+ m3-spec/pages/components/carousel.md               |  2 +
+ m3-spec/pages/components/checkbox.md               |  2 +
+ m3-spec/pages/components/chips.md                  |  8 ++++
+ m3-spec/pages/components/date-pickers.md           |  6 +++
+ m3-spec/pages/components/dialogs.md                |  4 ++
+ m3-spec/pages/components/extended-fab.md           |  6 +++
+ m3-spec/pages/components/floating-action-button.md |  6 +++
+ m3-spec/pages/components/lists.md                  |  2 +
+ m3-spec/pages/components/loading-indicator.md      |  2 +
+ m3-spec/pages/components/navigation-rail.md        |  2 +
+ m3-spec/pages/components/progress-indicators.md    |  6 +++
+ m3-spec/pages/components/search.md                 |  4 ++
+ m3-spec/pages/components/side-sheets.md            |  2 +
+ m3-spec/pages/components/sliders.md                |  2 +
+ m3-spec/pages/components/split-button.md           |  6 +++
+ m3-spec/pages/components/switch.md                 |  2 +
+ m3-spec/pages/components/tabs.md                   |  4 ++
+ m3-spec/pages/components/text-fields.md            |  4 ++
+ m3-spec/pages/components/toolbars.md               |  4 ++
+ m3-spec/pages/components/tooltips.md               |  4 ++
+ m3-spec/pages/styles/color/static.md               |  2 +
+ m3-spec/pages/styles/elevation.md                  |  2 +
+ m3-spec/pages/styles/typography.md                 |  2 +
+ 29 files changed, 133 insertions(+), 29 deletions(-)
+# 52 'Left out of this table, deprecated:' lines name 359 tokens on 27 pages; no set is left out at this release.
+# The review's left-out-sets.txt has the same 52 sets, 359 tokens and 27 distinct pages: its '37 pages' is a miscount.
+-- a sample of the build's diff:
+diff --git a/m3-spec/index.md b/m3-spec/index.md
+index 93bdb2218..d098cf141 100644
+--- a/m3-spec/index.md
++++ b/m3-spec/index.md
+@@ -89,2 +89,2 @@ Generated by `just m3-spec-pull` from https://m3.material.io/; see `NOTICE`. Eac
+-- Navigation drawer — left out: The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an [expanded navigation rail](navigation-rail.md#overview), which has mostly the same functionality of the navigation drawer and adapts better across breakpoints.; instead: expanded navigation rail ([components/navigation-rail](pages/components/navigation-rail.md)) — <https://m3.material.io/components/navigation-drawer/overview> <https://m3.material.io/components/navigation-drawer/specs> <https://m3.material.io/components/navigation-drawer/guidelines> <https://m3.material.io/components/navigation-drawer/accessibility>
+-- Segmented buttons — left out: Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the [connected button group](button-groups.md#overview) instead, which has mostly the same functionality but with an updated visual design.; instead: connected button group ([components/button-groups](pages/components/button-groups.md)) — <https://m3.material.io/components/segmented-buttons/overview> <https://m3.material.io/components/segmented-buttons/specs> <https://m3.material.io/components/segmented-buttons/guidelines> <https://m3.material.io/components/segmented-buttons/accessibility>
++- Navigation drawer — left out: The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an [expanded navigation rail](pages/components/navigation-rail.md#overview), which has mostly the same functionality of the navigation drawer and adapts better across breakpoints.; instead: expanded navigation rail ([components/navigation-rail](pages/components/navigation-rail.md)) — <https://m3.material.io/components/navigation-drawer/overview> <https://m3.material.io/components/navigation-drawer/specs> <https://m3.material.io/components/navigation-drawer/guidelines> <https://m3.material.io/components/navigation-drawer/accessibility>
++- Segmented buttons — left out: Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the [connected button group](pages/components/button-groups.md#overview) instead, which has mostly the same functionality but with an updated visual design.; instead: connected button group ([components/button-groups](pages/components/button-groups.md)) — <https://m3.material.io/components/segmented-buttons/overview> <https://m3.material.io/components/segmented-buttons/specs> <https://m3.material.io/components/segmented-buttons/guidelines> <https://m3.material.io/components/segmented-buttons/accessibility>
+diff --git a/m3-spec/pages/components/switch.md b/m3-spec/pages/components/switch.md
+index 3dee48a43..fbfcd9180 100644
+--- a/m3-spec/pages/components/switch.md
++++ b/m3-spec/pages/components/switch.md
+@@ -131,0 +132,2 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered
++
++Left out of this table, deprecated: `md.comp.switch.handle.width`, `md.comp.switch.handle.height`, `md.comp.switch.disabled.handle.elevation`, `md.comp.switch.disabled.handle.opacity`, `md.comp.switch.handle.elevation`, `md.comp.switch.handle.shadow-color`.
+
+== The pull after the fixes (pull-remediation-2026-12-02.txt): 9 pages changed, their links' anchors only; the build check and the freshness check after it:
+The copy matches the store.
+site: release 2026-11-19_06-20-01
+No page of the copy changed.

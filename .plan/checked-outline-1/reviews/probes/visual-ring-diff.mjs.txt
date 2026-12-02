@@ -1,0 +1,19 @@
+// Probe: does Vitest's comparator, at the visual project's threshold, see the
+// checked outlined switch's 1px ring turn into the container colour?
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const require = createRequire('/workspaces/worktrees/g/node_modules/@vitest/browser/dist/index.js');
+const { PNG } = require('pngjs');
+const { diff } = await import(require.resolve('@blazediff/core'));
+const file = process.argv[2];
+const before = PNG.sync.read(fs.readFileSync(file));
+const after = PNG.sync.read(fs.readFileSync(file));
+let changed = 0;
+for (let y = 0; y < after.height; y++) for (let x = 640; x < after.width; x++) {
+  const i = (y * after.width + x) * 4, d = after.data;
+  if (d[i] === 0xc2 && d[i + 1] === 0xca && d[i + 2] === 0xb2) { d[i] = 0x2e; d[i + 1] = 0x32; d[i + 2] = 0x27; changed++; }
+}
+const opts = { threshold: 0.01, includeAA: false, alpha: 0.1, aaColor: [255,255,0], diffColor: [255,0,0], diffMask: false };
+console.log('ring pixels recoloured', changed);
+console.log('mismatched, includeAA false (the visual project):', diff(before.data, after.data, undefined, before.width, before.height, opts));
+console.log('mismatched, includeAA true (control):', diff(before.data, after.data, undefined, before.width, before.height, { ...opts, includeAA: true }));

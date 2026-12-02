@@ -1,0 +1,89 @@
+# remediation-mutations.py, run unchanged by the reviewer's recheck in slot h at 9c864491a, 2026-12-02. The failing rows and counts are the same as remediation-mutations.txt's, timings aside (compared with diff after removing them).
+
+## the tool at bc9ca554a
+       × should ask GitHub once, for the given number 126ms
+       × should print an edited amendment that a later amendment records 86ms
+       × should print an amendment whose two edits the owner made and later amendments record 103ms
+       × should print an edit that a record posted in the edit's second records 115ms
+       × should print an amendment with exactly 100 versions, each edit recorded 117ms
+       × should refuse a recorded amendment that stranger edited 106ms
+       × should refuse a recorded amendment that an absent account edited 103ms
+       × should refuse an earlier edit without a record when the last edit has one 109ms
+       × should refuse a recorded earlier edit that stranger made 116ms
+       × should refuse a recorded earlier edit that an absent account made 94ms
+       × should refuse a record posted before the edit that it names 115ms
+       × should refuse a recorded last edit that the amendment's versions don't list 105ms
+       × should refuse an amendment with more than 100 versions 113ms
+      Tests  13 failed | 44 passed (57)
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+## only the newest edit is checked
+       × should refuse an earlier edit without a record when the last edit has one 89ms
+       × should refuse a recorded earlier edit that stranger made 83ms
+       × should refuse a recorded earlier edit that an absent account made 73ms
+      Tests  3 failed | 54 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## the record's posting time isn't compared
+       × should refuse a record posted before the edit that it names 121ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## a lastEditedAt that isn't listed passes
+       × should refuse a recorded last edit that the amendment's versions don't list 64ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## no limit of versions
+       × should refuse an amendment with more than 100 versions 66ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the oldest version counts as an edit
+       × should print an edited amendment that a later amendment records 55ms
+       × should print an amendment whose two edits the owner made and later amendments record 70ms
+       × should print an edit that a record posted in the edit's second records 62ms
+       × should print an amendment with exactly 100 versions, each edit recorded 58ms
+       × should refuse an amendment that was edited 63ms
+       × should refuse a record that names another time than the amendment's last edit 60ms
+       × should refuse a record in the edited amendment itself, edited after it was posted 65ms
+       × should refuse a record in an earlier amendment, edited after it was posted 63ms
+       × should refuse a record in a comment that is not an amendment 73ms
+       × should refuse a record in another account's amendment 81ms
+       × should refuse a recorded amendment that stranger edited 64ms
+       × should refuse a recorded amendment that an absent account edited 65ms
+       × should refuse an earlier edit without a record when the last edit has one 70ms
+       × should refuse a recorded earlier edit that stranger made 63ms
+       × should refuse a recorded earlier edit that an absent account made 66ms
+       × should refuse a record posted before the edit that it names 64ms
+      Tests  16 failed | 41 passed (57)
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+## time match: any time of Amendment N is accepted
+       × should refuse a record that names another time than the amendment's last edit 66ms
+       × should refuse an earlier edit without a record when the last edit has one 74ms
+      Tests  2 failed | 55 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## order: a record in any amendment is accepted
+       × should refuse a record in the edited amendment itself, edited in the second it was posted 83ms
+       × should refuse a record in an earlier amendment, edited in the second it was posted 81ms
+      Tests  2 failed | 55 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## amendment-only source: a record in any comment is accepted
+       × should refuse a record in the edited amendment itself, edited in the second it was posted 71ms
+       × should refuse a record in an earlier amendment, edited in the second it was posted 83ms
+       × should refuse a record in a comment that is not an amendment 85ms
+       × should refuse a record in another account's amendment 85ms
+      Tests  4 failed | 53 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+## editor: any editor is accepted
+       × should refuse a recorded amendment that stranger edited 103ms
+       × should refuse a recorded amendment that an absent account edited 79ms
+       × should refuse a recorded earlier edit that stranger made 82ms
+       × should refuse a recorded earlier edit that an absent account made 74ms
+      Tests  4 failed | 53 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+

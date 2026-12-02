@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const [a, b] = process.argv.slice(2);
+const load = (f) => new Map(fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => { const o = JSON.parse(l); return [o.key, o]; }));
+const A = load(a), B = load(b);
+let n = 0;
+for (const [key, x] of A) {
+  const y = B.get(key);
+  if (!y) { console.log('missing', key); continue; }
+  const diffs = [];
+  for (const kind of ['props', 'drawn']) {
+    const names = new Set([...Object.keys(x[kind]), ...Object.keys(y[kind])]);
+    for (const name of names) if (x[kind][name] !== y[kind][name]) diffs.push(`${name}: ${x[kind][name]} -> ${y[kind][name]}`);
+  }
+  if (diffs.length) { n++; console.log(`${key}\n  ${diffs.join('\n  ')}`); }
+}
+console.log(`cases ${A.size}, differing ${n}`);

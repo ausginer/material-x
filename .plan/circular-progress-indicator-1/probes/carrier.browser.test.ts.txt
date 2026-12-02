@@ -1,0 +1,225 @@
+// Architect's carrier probe for the circular progress indicator plan. Temporary:
+// saved in .plan/circular-progress-indicator-1/probes/ and removed after the run.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { capture } from '../browser.ts';
+
+const frame = (): Promise<void> =>
+  new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+
+function host(css: string, html: string): ShadowRoot {
+  const el = document.createElement('div');
+  document.body.append(el);
+  const root = el.attachShadow({ mode: 'open' });
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [sheet];
+  root.innerHTML = html;
+  return root;
+}
+
+function pause(root: ShadowRoot, ms: number): void {
+  for (const a of root.getAnimations()) {
+    a.pause();
+    a.currentTime = ms;
+  }
+}
+
+const round = (n: number): string => String(Math.round(n * 1000) / 1000);
+
+/** r(θ) = 22 − a × 1.6 × (1 − cos 9θ) on a 48 box, clockwise from 3 o'clock, 360 points. */
+function ring(a: number): string {
+  let d = '';
+  for (let k = 0; k < 360; k++) {
+    const t = (2 * Math.PI * k) / 360;
+    const r = 22 - a * 1.6 * (1 - Math.cos(9 * t));
+    d += `${k ? 'L' : 'M'}${round(24 + r * Math.cos(t))} ${round(24 + r * Math.sin(t))}`;
+  }
+  return `${d}Z`;
+}
+const RING = ring(0);
+const WAVE = ring(1);
+
+/** A cubic-bezier's y at x, by bisection. */
+function bezier(x1: number, y1: number, x2: number, y2: number, x: number): number {
+  const at = (p1: number, p2: number, t: number): number =>
+    3 * (1 - t) * (1 - t) * t * p1 + 3 * (1 - t) * t * t * p2 + t * t * t;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 60; i++) {
+    const m = (lo + hi) / 2;
+    if (at(x1, x2, m) < x) lo = m;
+    else hi = m;
+  }
+  return at(y1, y2, (lo + hi) / 2);
+}
+
+const SIZE = 480; // 10 px per user unit
+const FRAME_CSS = `.f { background: white; inline-size: ${SIZE}px; block-size: ${SIZE}px; }
+  svg { display: block; inline-size: ${SIZE}px; block-size: ${SIZE}px; overflow: visible; }
+  path { fill: none; stroke: black; stroke-width: 4; }`;
+
+/** The stroke's centre radius along the ray at `deg` (clockwise from 3 o'clock), in user units; '-' if none. */
+async function radiusAt(f: HTMLElement, degs: number[]): Promise<string> {
+  const img = await capture(f);
+  const s = img.width / f.getBoundingClientRect().width;
+  return degs
+    .map((deg) => {
+      const t = (deg * Math.PI) / 180;
+      let sum = 0;
+      let n = 0;
+      for (let p = 0; p < SIZE / 2; p += 0.25) {
+        const x = Math.round((SIZE / 2 + p * Math.cos(t)) * s);
+        const y = Math.round((SIZE / 2 + p * Math.sin(t)) * s);
+        if (img.data[(y * img.width + x) * 4]! < 128) {
+          sum += p;
+          n++;
+        }
+      }
+      return `${deg}°:${n ? (sum / n / 10).toFixed(2) : '-'}`;
+    })
+    .join(' ');
+}
+
+it('circular carrier', async () => {
+  const out: string[] = [];
+  const std = bezier(0.2, 0, 0, 1, 0.5);
+  const acc = bezier(0.3, 0, 0.8, 0.15, 0.5);
+  out.push(
+    `expected trough (20°) radius: flat 22, wave 18.8; at x=0.5 linear 20.4, standard ${(22 - 3.2 * std).toFixed(2)}, emphasized accelerate from the wave ${(18.8 + 3.2 * acc).toFixed(2)}`,
+  );
+
+  // C1: the CSS `d` property and its transition.
+  {
+    out.push(`C1 CSS.supports('d', path): ${CSS.supports('d', "path('M0 0')")}`);
+    const r = host(
+      `${FRAME_CSS}
+       path { d: path('${RING}'); transition: d 500ms linear; }
+       .on path { d: path('${WAVE}'); }`,
+      `<div class="f"><svg viewBox="0 0 48 48"><path d="${RING}"/></svg></div>`,
+    );
+    await frame();
+    const f = r.querySelector<HTMLElement>('.f')!;
+    f.classList.add('on');
+    await frame();
+    const n = r.getAnimations().length;
+    pause(r, 250);
+    out.push(`C1 d transition: ${n} animation(s); at 250/500 ms ${await radiusAt(f, [0, 20])}`);
+  }
+
+  // C2: SMIL <animate> on d, begun by script, with a spline, in a shadow root.
+  {
+    const r = host(
+      FRAME_CSS,
+      `<div class="f"><svg viewBox="0 0 48 48"><path d="${RING}">
+        <animate class="grow" attributeName="d" begin="indefinite" dur="500ms" fill="freeze"
+          calcMode="spline" keyTimes="0;1" keySplines="0.2 0 0 1" to="${WAVE}"/>
+        <animate class="shrink" attributeName="d" begin="indefinite" dur="500ms" fill="freeze"
+          calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.8 0.15" to="${RING}"/>
+      </path></svg></div>`,
+    );
+    await frame();
+    const f = r.querySelector<HTMLElement>('.f')!;
+    const svg = r.querySelector('svg')!;
+    const grow = r.querySelector<SVGAnimateElement>('.grow')!;
+    const shrink = r.querySelector<SVGAnimateElement>('.shrink')!;
+    out.push(`C2 SMIL in shadow root: beginElement is ${typeof grow.beginElement}`);
+    svg.pauseAnimations();
+    const t0 = svg.getCurrentTime();
+    grow.beginElement();
+    svg.setCurrentTime(t0 + 0.25);
+    out.push(`C2 grow at 250/500 ms: ${await radiusAt(f, [0, 20])}`);
+    svg.setCurrentTime(t0 + 0.6);
+    out.push(`C2 grow after its end (frozen): ${await radiusAt(f, [0, 20])}`);
+    const t1 = svg.getCurrentTime();
+    shrink.beginElement();
+    svg.setCurrentTime(t1 + 0.25);
+    out.push(`C2 shrink from the wave at 250/500 ms: ${await radiusAt(f, [0, 20])}`);
+    svg.setCurrentTime(t1 + 0.6);
+    out.push(`C2 shrink after its end: ${await radiusAt(f, [0, 20])}`);
+    // An interruption: grow again, and shrink 250 ms in.
+    const t2 = svg.getCurrentTime();
+    grow.beginElement();
+    svg.setCurrentTime(t2 + 0.25);
+    const mid = await radiusAt(f, [20]);
+    const t3 = svg.getCurrentTime();
+    shrink.beginElement();
+    svg.setCurrentTime(t3 + 0.001);
+    const start = await radiusAt(f, [20]);
+    svg.setCurrentTime(t3 + 0.6);
+    out.push(
+      `C2 grow interrupted at 250 ms (${mid}) by shrink: at its start ${start}; after its end ${await radiusAt(f, [20])}`,
+    );
+  }
+
+  // C3: dashes with pathLength 100 from registered numbers, wrapping past the path's start.
+  {
+    CSS.registerProperty({ name: '--zz-s', syntax: '<number>', inherits: true, initialValue: '0' });
+    CSS.registerProperty({ name: '--zz-o', syntax: '<number>', inherits: true, initialValue: '0' });
+    CSS.registerProperty({ name: '--zz-r', syntax: '<number>', inherits: true, initialValue: '0' });
+    const css = `${FRAME_CSS}
+       .f { --zz-s: 0.25; --zz-o: 0.9; }
+       path { stroke-dasharray: calc(var(--zz-s) * 100px) calc(100px - var(--zz-s) * 100px);
+              stroke-dashoffset: calc(var(--zz-o) * -100px); stroke-linecap: butt; }
+       .zero { --zz-s: 0; }
+       .zero path { stroke-linecap: round; opacity: clamp(0, var(--zz-s) * 100000, 1); }
+       .rot g { transform-box: view-box; transform-origin: 50% 50%; rotate: calc(var(--zz-r) * 1deg); }
+       .rot { --zz-r: 90; }`;
+    const one = (cls: string, d: string, g = false): HTMLElement =>
+      host(
+        css,
+        `<div class="f ${cls}"><svg viewBox="0 0 48 48">${g ? '<g>' : ''}<path pathLength="100" d="${d}"/>${g ? '</g>' : ''}</svg></div>`,
+      ).querySelector<HTMLElement>('.f')!;
+    const fa = one('a', RING);
+    const fb = one('b', WAVE);
+    const fr = one('rot', RING, true);
+    const fz = one('zero', RING);
+    await frame();
+    const p = fa.querySelector('path')!;
+    const cs = getComputedStyle(p);
+    out.push(`C3 computed: stroke-dasharray ${cs.strokeDasharray}; stroke-dashoffset ${cs.strokeDashoffset}`);
+    const degs = [300, 330, 350, 10, 40, 60, 90, 180];
+    out.push(`C3 ring, s 0.25 from 0.9 (on 324°..54°): ${await radiusAt(fa, degs)}`);
+    out.push(`C3 wave, the same: ${await radiusAt(fb, degs)}`);
+    out.push(
+      `C3 ring in a <g> rotated 90° by a number (on 54°..144°): ${await radiusAt(fr, [40, 60, 90, 140, 150, 350])}`,
+    );
+    out.push(
+      `C3 zero dash, round caps, opacity ${getComputedStyle(fz.querySelector('path')!).opacity}: ${await radiusAt(fz, [324, 0, 90])}`,
+    );
+  }
+
+  // C4: the same dashes with unitless calc() numbers.
+  {
+    const r = host(
+      `.p { --zz-s: 0.25; --zz-o: 0.9; stroke-dasharray: calc(var(--zz-s) * 100) calc(100 - var(--zz-s) * 100);
+            stroke-dashoffset: calc(var(--zz-o) * -100); }`,
+      `<svg viewBox="0 0 48 48"><path class="p" pathLength="100" d="${RING}"/></svg>`,
+    );
+    await frame();
+    const cs = getComputedStyle(r.querySelector('.p')!);
+    out.push(`C4 unitless calc(): stroke-dasharray ${cs.strokeDasharray}; stroke-dashoffset ${cs.strokeDashoffset}`);
+  }
+
+  // C5: dashes with pathLength 100 on a path whose d SMIL animated to the wave.
+  {
+    const r = host(
+      `${FRAME_CSS}
+       path { stroke-dasharray: 25px 75px; stroke-dashoffset: -90px; }`,
+      `<div class="f"><svg viewBox="0 0 48 48"><path pathLength="100" d="${RING}">
+        <animate attributeName="d" begin="indefinite" dur="500ms" fill="freeze" to="${WAVE}"/>
+      </path></svg></div>`,
+    );
+    await frame();
+    const svg = r.querySelector('svg')!;
+    svg.pauseAnimations();
+    const t0 = svg.getCurrentTime();
+    r.querySelector<SVGAnimateElement>('animate')!.beginElement();
+    svg.setCurrentTime(t0 + 0.6);
+    out.push(
+      `C5 dash on the SMIL-animated wave (on 324°..54°): ${await radiusAt(r.querySelector('.f')!, [300, 330, 350, 10, 40, 60, 90, 180])}`,
+    );
+  }
+
+  throw new Error(`PROBE ${server.browser}\n${out.join('\n')}`);
+});

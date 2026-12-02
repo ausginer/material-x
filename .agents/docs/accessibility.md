@@ -98,6 +98,23 @@ None known.
 - **Safari can miss a change to reduced motion:** if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards without a value keep the motion from before the change, also once they are given one ([#401](https://github.com/ausginer/material-x/issues/401)).
 - The trees were read in Playwright's builds of Chromium, Firefox and WebKit, not in Safari or with a screen reader.
 
+## Circular Progress Indicator
+
+### Fulfilled requirements
+
+- `mx-circular-progress-indicator` is a `progressbar` through `ElementInternals`. While determinate, `ariaValueNow` is its `value`, `ariaValueMin` is `0` and `ariaValueMax` is its `max`, 1 when it's omitted. While indeterminate, the three are `null` (`src/progress-indicator/ProgressIndicatorCore.ts`).
+- It has no name of its own. The consumer names it with `aria-label` or `aria-labelledby` on the host, as its JSDoc and `src/progress-indicator/circular-progress-indicator.mdx` say ([`repo:RD-84`](../../.plan/decisions/RD-84.md) property 2).
+- It isn't a live region and doesn't set `aria-busy`. The region that is loading carries `aria-busy`, which the component page shows.
+- It adds no tab stop.
+- Under `prefers-reduced-motion: reduce`, a change of the value or of the wave takes no time and the wave doesn't travel. The indeterminate arc keeps turning, growing and shrinking without its quarter-turn spins, which still shows activity.
+- `tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts` reads the role and the values through the internals in every engine of the gate, and Chromium's own tree through CDP: one `progressbar` node, named by `aria-label` and by `aria-labelledby`.
+
+### Missing requirements
+
+- **No automated check reports an unnamed indicator.** axe's `aria-progressbar-name` doesn't see a role set through `ElementInternals`, so the component page's instruction is the consumer's only guard.
+- **Safari can miss a change to reduced motion:** if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards without a value keep the motion from before the change, also once they are given one ([#401](https://github.com/ausginer/material-x/issues/401)).
+- The trees were read in Playwright's builds of Chromium, Firefox and WebKit, not in Safari or with a screen reader.
+
 ## Drag (`@ydinjs/drag` sortable)
 
 Reviewed 2026-11-06, with the production package. Tests: `packages/drag/tests/focus.browser.test.ts`, `order.browser.test.ts`, `input.browser.test.ts`, `sortable.browser.test.ts` and `landing.browser.test.ts`, run in Chromium, Firefox and WebKit. Updated 2026-11-07 for `drag:DRD-15` and `drag:DRD-17`, 2026-11-10 for `drag:DRD-33`, and 2026-11-15 for `drag:DRD-64`, which carried the handle and multi-press conclusions into this section.

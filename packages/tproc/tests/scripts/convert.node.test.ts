@@ -295,7 +295,12 @@ describe('convert', () => {
       ],
     });
     expect(manifest.tables).toEqual([
-      { kind: 'TOKEN_TABLE', componentId: 'c1', componentName: 'Test' },
+      {
+        kind: 'TOKEN_TABLE',
+        componentId: 'c1',
+        componentName: 'Test',
+        tokenSetNames: ['md.comp.test'],
+      },
     ]);
     expect(manifest.files.map(({ path }) => path)).toEqual([
       'context.json',

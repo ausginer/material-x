@@ -1,0 +1,13 @@
+# The architect's closure acceptance of #452 at d587a6df4, read 2026-12-02 in slot f
+$ git rev-parse --short HEAD
+d587a6df4
+$ aube exec vitest run --project repo .scripts/m3-spec
+ Test Files  3 passed (3)
+      Tests  83 passed (83)
+$ aube exec just m3-spec-check
+The copy matches the store.
+$ aube exec just m3-spec-fresh
+site: release 2026-11-19_06-20-01
+No page of the copy changed.
+$ git status --porcelain   # after the three runs: only this file, which the redirect was writing
+?? .plan/spec-copy-1/checks/acceptance-d587a6df4.txt

@@ -1,0 +1,35 @@
+// The token readings for #162 to #165 and #326. Copy to the repository's root
+// as tokens-probe.ts, run `node tokens-probe.ts`, and remove it.
+import store from './packages/tproc/src/store/index.ts';
+import * as filled from './packages/material-x/src/text-field/styles/default/tokens.ts';
+import * as outlined from './packages/material-x/src/text-field/styles/outlined/tokens.ts';
+
+// 1. Every combination token of error and disabled in the two sets, and the
+//    two tokens of the filled field's focused active indicator.
+for (const name of ['md.comp.filled-text-field', 'md.comp.outlined-text-field']) {
+  const combined = store
+    .getSet(name)!
+    .tokens.filter((t) => /error\.disabled|disabled\.error/u.test(t.tokenName));
+  console.log(`${name}: ${combined.length} error-and-disabled tokens`);
+}
+for (const name of [
+  'md.comp.filled-text-field.focus.active-indicator.height',
+  'md.comp.filled-text-field.focus.active-indicator.thickness',
+  'md.comp.outlined-text-field.focus.outline.width',
+]) {
+  const token = store.getToken(name)!;
+  console.log(name, JSON.stringify(token.displayGroup), JSON.stringify(store.select(token)?.value));
+}
+
+// 2. The effective states that the visual-contract rows read as their oracle.
+const keys = ['active-indicator.thickness', 'outline.width', 'label-text.color', 'state-layer.opacity'];
+for (const [label, pack] of [
+  ['text-field.error', filled.defaultErrorTokens],
+  ['text-field.outlined.error', outlined.outlinedErrorTokens],
+] as const) {
+  for (const state of ['focus', 'error.default', 'error.hover', 'error.focus']) {
+    const effective = pack.value.effective(state) ?? {};
+    const picked = Object.fromEntries(keys.filter((k) => k in effective).map((k) => [k, effective[k]]));
+    console.log(label, state, JSON.stringify(picked));
+  }
+}

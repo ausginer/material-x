@@ -1,0 +1,10 @@
+vitest run -c vitest.config.ts tests/button
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+
+
+ Test Files  16 passed (16)
+      Tests  493 passed (493)
+   Start at  15:14:15
+   Duration  25.48s (tests 90%, import 5%, worker 5%, setup 1%)
+

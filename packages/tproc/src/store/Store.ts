@@ -4,6 +4,7 @@ import type {
   ContextTags,
   ContextualEntry,
   Manifest,
+  ManifestTable,
   StoredContext,
   StoredSet,
   StoredTagGroup,
@@ -61,6 +62,8 @@ export function matchesContext(
 export type StoreData = Readonly<{
   context: StoredContext;
   sets: readonly StoredSet[];
+  /** The manifest's tables, which a store built in memory may leave out. */
+  tables?: readonly ManifestTable[];
 }>;
 
 export type Selection = Readonly<{
@@ -138,20 +141,22 @@ export async function loadStore(directory: URL): Promise<Store> {
     );
   }
 
-  return new Store({ context, sets });
+  return new Store({ context, sets, tables: manifest.tables });
 }
 
 /** The typed query API over the token store. */
 export class Store {
   readonly #context: StoredContext;
   readonly #sets: readonly StoredSet[];
+  readonly #tables: readonly ManifestTable[];
   readonly #setsByName = new Map<string, StoredSet>();
   readonly #setsByToken = new Map<StoredToken, StoredSet>();
   readonly #tokensByName = new Map<string, StoredToken>();
 
-  constructor({ context, sets }: StoreData) {
+  constructor({ context, sets, tables = [] }: StoreData) {
     this.#context = context;
     this.#sets = sets;
+    this.#tables = tables;
 
     for (const set of sets) {
       this.#setsByName.set(set.tokenSetName, set);
@@ -166,6 +171,11 @@ export class Store {
   /** The token sets, in the store's order. */
   get sets(): readonly StoredSet[] {
     return this.#sets;
+  }
+
+  /** The tables that the store is converted from, with the sets of each. */
+  get tables(): readonly ManifestTable[] {
+    return this.#tables;
   }
 
   /** Every token, set by set. */

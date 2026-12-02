@@ -1,0 +1,48 @@
+// Feature-proof probe for #430: a wavy indicator upgraded from a parsed
+// document (an iframe that loads the element's module after its markup), and
+// an indeterminate one upgraded from innerHTML, read 700 ms after insertion.
+import { describe, expect, it } from 'vitest';
+import { ACTIVE, read, SIZE, TRACK } from './circle.ts';
+import type CircularProgressIndicator from '../../src/progress-indicator/circular-progress-indicator.ts';
+
+const DP = SIZE / 48;
+const STYLE = `inline-size: ${SIZE}px; block-size: ${SIZE}px; --md-progress-indicator-color: ${ACTIVE}; --md-progress-indicator-track-color: ${TRACK}`;
+
+describe('review probe: upgrade 2', () => {
+  it('indeterminate wavy from innerHTML: radii at 10..80 after 700 ms', async () => {
+    const frame = document.createElement('div');
+    frame.style.cssText = 'display: inline-block; padding: 8px; background: white; line-height: 0';
+    document.body.append(frame);
+    frame.innerHTML = `<mx-circular-progress-indicator wavy style="${STYLE}"></mx-circular-progress-indicator>`;
+    const indicator = frame.firstElementChild as CircularProgressIndicator;
+    await new Promise((r) => setTimeout(r, 700));
+    for (const a of indicator.shadowRoot!.getAnimations()) { a.pause(); a.currentTime = 0; }
+    const c = await read(indicator);
+    const radii = [0, 10, 20, 30].map((a) => ((c.centre('active', a) ?? Infinity) / DP).toFixed(2));
+    console.log(`INDET ${radii}`);
+    expect(true).toBe(true);
+  });
+
+  it('determinate wavy at 0.5 parsed in a document before the module loads', async () => {
+    const iframe = document.createElement('iframe');
+    iframe.style.cssText = `inline-size: ${SIZE + 40}px; block-size: ${SIZE + 40}px; border: 0`;
+    const src = new URL('../../src/progress-indicator/circular-progress-indicator.ts', import.meta.url).href;
+    iframe.srcdoc = `<!doctype html><body style="margin:0"><mx-circular-progress-indicator wavy value="0.5"></mx-circular-progress-indicator><script type="module" src="${src}"></script>`;
+    document.body.append(iframe);
+    await new Promise((r) => iframe.addEventListener('load', r, { once: true }));
+    const doc = iframe.contentDocument!;
+    const el = doc.querySelector('mx-circular-progress-indicator')! as CircularProgressIndicator;
+    await new Promise((r) => setTimeout(r, 300));
+    const defined = !!iframe.contentWindow!.customElements.get('mx-circular-progress-indicator');
+    const d0 = el.shadowRoot ? (el.shadowRoot.querySelector('.arc') as SVGPathElement) : null;
+    await new Promise((r) => setTimeout(r, 700));
+    // The arc's animated shape: the second point of the path, whose radius is
+    // the shape's at 1/27 of the circle.
+    const [grow, shrink] = el.shadowRoot!.querySelectorAll('animate');
+    const len = d0!.getTotalLength();
+    const p = d0!.getPointAtLength(len / 18); // 20°, a trough
+    const r = Math.hypot(p.x - 24, p.y - 24);
+    console.log(`PARSED defined=${defined} radius-at-trough=${r.toFixed(2)} len=${len.toFixed(2)} grow=${grow!.getAttribute('dur')} shrink=${shrink!.getAttribute('dur')}`);
+    expect(true).toBe(true);
+  });
+});

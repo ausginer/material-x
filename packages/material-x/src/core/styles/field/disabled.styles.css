@@ -1,10 +1,14 @@
 :host(:disabled) {
+  /* A disabled field draws no state layer, hovered or not. */
+  .notched-outline {
+    background-image: none;
+  }
+
   .input {
     opacity: var(--_input-text-opacity);
   }
 
   .label {
-    color: var(--_label-text-color);
     opacity: var(--_label-text-opacity);
   }
 

@@ -1,0 +1,54 @@
+# The recheck's runs, 2026-12-02, in /workspaces/worktrees/f at 16e5dfdf9 (repo/spec-copy-1, PR #452), then at
+# 5ee9b348a, which changes only RD-94.md and spec-copy-plan.md (37 -> 27 pages). Every edit was restored from HEAD.
+
+== The node tests, unmutated
+aube exec vitest run --project repo .scripts/m3-spec
+ Test Files  3 passed (3)
+      Tests  83 passed (83)
+
+== The check
+aube exec just m3-spec-check
+The copy matches the store.
+
+== reviewer-1: stalePages with one of the 83 content files failing (recheck-fresh-reject.txt)
+network error -> listed, "couldn't be read: TypeError: fetch failed"; HTML answer -> listed, "couldn't be read: SyntaxError ..."
+
+== reviewer-1: tokens.yml's issue step, extracted from the workflow and run with probes/gh-stub.sh as gh (no open issue)
+-- FRESH=success PAGES='components/switch'
+- **Spec copy pages to refresh:** components/switch
+-- FRESH=failure PAGES='components/switch'
+- **Spec copy pages to refresh:** couldn't be read; see the run's check job
+-- FRESH=success PAGES=''
+- **Spec copy pages to refresh:** none
+(The check job's output `fresh` is `steps.fresh.outcome`, the step's result before continue-on-error, so a failed
+fresh step leaves the job successful and the issue job runs with FRESH=failure.)
+
+== reviewer-4: probes/links.ts (recheck-links.txt)
+{ total: 1245, missingFile: 0, missingAnchor: 0 }
+
+== reviewer-2: the count (recheck-left-out.txt)
+52 sets, 359 tokens, 27 distinct pages, in left-out-sets.txt at 465388450 and in the generated lines at 16e5dfdf9.
+
+== Mutations (probes/mutate.ts with probes/mutations-recheck.tsv and probes/mutation-r2c.tsv), each restored
+M14-two-releases          oneRelease doesn't refuse                     1 failed | 82 passed  oneRelease > should refuse a pull that saw two releases
+M17-utm-scan              the utm scan matches nothing                  1 failed | 82 passed  convertPage scan (P3) > should refuse a page whose text holds utm_
+M17b-utm-unescaped-only   the scan back to /utm_/u                      1 failed | 82 passed  the same row: the text's utm\_ escapes /utm_/
+M20-fresh-page-ts         the page's own timestamp isn't compared       1 failed | 82 passed  stalePages (P19) > should list a page whose own timestamp differs
+M22-noContent             a load with no content file isn't listed      1 failed | 82 passed  loadSources > should list an address whose load requested no content file
+R1-fresh-catch            a failed fetch throws again                   1 failed | 82 passed  stalePages (P19) > should list a page whose content file can't be read
+R2-set-line               no line for a set left out                    1 failed | 82 passed  buildPage token modules (P18)
+R2b-token-line            no line for a kept set's deprecated tokens    2 failed | 81 passed  buildPage token modules (P18), twice
+R2c-report-list           the report's new list is always empty         1 failed | 82 passed  report > should list the sets and tokens that the generated tables leave out
+R4-index-links            index.md writes the note's links unchanged    1 failed | 82 passed  renderIndex (P14)
+R4b-anchors               a tab link uses the site's tab slug           1 failed | 82 passed  rewriteLink > should link a tab to its heading's anchor
+R6-callout-report         no unruled line for a callout                 1 failed | 82 passed  convertPage part left out (P15) > should keep a no-longer-recommended note on a styles page
+R7-note-class             any fr-banner is the page signal              1 failed | 82 passed  convertPage page left out (P14) > should keep a component page whose tabs open with a caution
+R7b-leftout-scan          a left-out page's reason isn't scanned        1 failed | 82 passed  convertPage scan (P3) > should refuse a page left out whose reason holds an email-like string
+(A first R2c, which spread an empty list into list()'s arguments, changed nothing and is not counted.)
+
+== verify
+16e5dfdf9: run 46967357277, cancelled: a push of 5ee9b348a superseded it, 2 minutes in. Only scope and system-deps finished.
+5ee9b348a: run 46967665666, in progress when this record was committed. 5ee9b348a changes only records, so its run is the
+one that stands for 16e5dfdf9.
+465388450 and 49c397a09: runs 46962996493 and 46965376256 were cancelled by later pushes; firefox never finished on
+465388450, so the review's pending verdict was never closed by a run.
