@@ -24,6 +24,7 @@
     "select/option",
     "select/select",
     "slider/slider",
+    "switch/switch",
     "text-field/multiline-text-field",
     "text-field/text-field",
     "top-app-bar/top-app-bar"

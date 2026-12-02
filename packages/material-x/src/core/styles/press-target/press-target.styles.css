@@ -1,0 +1,21 @@
+/*
+ * The press target: the area around a control that takes its presses, at
+ * least 48px in each axis and centred on the host's box, with no paint and no
+ * layout. A control adopts this sheet and puts an element with the class
+ * `press-target` in its shadow tree, and its host is the element's containing
+ * block, so the host is positioned.
+ *
+ * A press, a hover and a pointer's `:active` on the element are its host's,
+ * because the element is in the host's shadow tree. Where an ancestor clips
+ * its overflow, or another element is painted over the area, the press goes
+ * there.
+ *
+ * 48px is the Material spec pages' target size, which no token gives. Each
+ * inset is the share of the 48px that the host's box doesn't reach, so an
+ * axis already 48px or larger has no inset.
+ */
+.press-target {
+  position: absolute;
+  inset-block: min(0px, (100% - 48px) / 2);
+  inset-inline: min(0px, (100% - 48px) / 2);
+}

@@ -470,6 +470,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-slider value="40" error>${LABEL_SLOT}</mx-slider>`,
     },
   ],
+  'mx-switch': [
+    {
+      state: 'unchecked',
+      html: '<mx-switch aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'checked, with icons',
+      html: '<mx-switch checked aria-label="Wi-Fi"><mx-icon slot="selected-icon">check</mx-icon><mx-icon slot="unselected-icon">close</mx-icon></mx-switch>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-switch disabled aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'required with an error',
+      html: '<mx-switch error required aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'with a label element',
+      html: '<label for="s">Wi-Fi</label><mx-switch id="s"></mx-switch>',
+    },
+  ],
   'mx-text-field': [
     {
       state: 'with a label',
