@@ -323,15 +323,25 @@ slot:has-slotted {
     visibility: visible;
   }
 
+  /*
+   * The label scales from its bottom edge, so its line box ends at its resting
+   * bottom plus the translation, and is its resting line height scaled. The
+   * translation centres that box below the top padding, in the band of the
+   * populated line height (#162):
+   *
+   *   padding + (populated line height + scale × line height) / 2
+   *     − (margin + line height)
+   */
   .label :has-slotted {
     translate: 0
       calc(
-        -1 *
-          var(
-            --md-text-field-input-line-height,
-            var(--_input-text-line-height)
-          ) +
-          var(--_container-focus-padding-block)
+        var(--_container-focus-padding-block) +
+          (
+            var(--_label-text-populated-line-height) +
+              var(--_label-text-populated-scale) *
+              var(--_label-text-line-height)
+          ) /
+          2 - var(--_default-margin-block) - var(--_label-text-line-height)
       );
     scale: var(--_label-text-populated-scale);
 

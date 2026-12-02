@@ -711,11 +711,8 @@ describe.each(CASES.filter(({ outlined }) => !outlined))(
 
     // The populated label's line box is centred in the band of its line height
     // below the container's top padding. The line box is the label's slot,
-    // which carries the label's line height and its scale. It fails: the label
-    // is the resting one scaled, so its line box is the resting line height
-    // scaled, and not the populated line height, and its centre sits 1 px
-    // above the band's (repo:RF-97).
-    it.fails('should centre the populated label in its line below the top padding', async () => {
+    // which carries the label's line height and its scale (#162).
+    it('should centre the populated label in its line below the top padding', async () => {
       const field = await createField(testCase.tag, false, {
         value: 'Value',
       });
