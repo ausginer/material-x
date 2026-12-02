@@ -98,13 +98,18 @@ export function createTextFieldExtensions(
 
   return (m) => {
     const defaultState = m.state('default').extends(...baseDefault);
-    m.state('hover').extends(defaultState, ...baseHover);
-    m.state('focus').extends(defaultState, ...baseFocus);
+    const hoverState = m.state('hover').extends(defaultState, ...baseHover);
+    const focusState = m.state('focus').extends(defaultState, ...baseFocus);
     m.state('disabled').extends(defaultState, ...baseDisabled);
 
-    const errorState = m.state('error').extends(defaultState);
-    m.state('error.hover').extends(defaultState, errorState);
-    m.state('error.focus').extends(defaultState, errorState);
+    /*
+     * An error state takes its plain state's tokens, and the error's own win
+     * where both give one, as the error blocks come after the plain ones (#165).
+     * `error.default` has no parent, so it gives only the error's own tokens.
+     */
+    const errorState = m.state('error.default').extends();
+    m.state('error.hover').extends(hoverState, errorState);
+    m.state('error.focus').extends(focusState, errorState);
   };
 }
 export const groupTextFieldTokens: Grouper = (tokenName) => {

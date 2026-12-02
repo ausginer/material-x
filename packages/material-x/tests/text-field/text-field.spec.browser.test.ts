@@ -39,13 +39,22 @@ const CASES = VARIANTS.flatMap((variant) =>
   TAGS.map((tag) => ({ ...variant, tag })),
 );
 
-type State = 'rest' | 'hover' | 'focus' | 'error' | 'disabled';
+type State =
+  | 'rest'
+  | 'hover'
+  | 'focus'
+  | 'error'
+  | 'error hover'
+  | 'error focus'
+  | 'disabled';
 
 const STATES: readonly State[] = [
   'rest',
   'hover',
   'focus',
   'error',
+  'error hover',
+  'error focus',
   'disabled',
 ];
 
@@ -57,6 +66,8 @@ const STATE_PATHS: Readonly<
   hover: ['rest', 'hover'],
   focus: ['rest', 'focus'],
   error: ['error', 'error.default'],
+  'error hover': ['error', 'error.hover'],
+  'error focus': ['error', 'error.focus'],
   disabled: ['disabled', 'disabled'],
 };
 
@@ -128,12 +139,14 @@ async function enter(
   field: HTMLElementTagNameMap[Tag],
   state: State,
 ): Promise<void> {
-  if (state === 'hover') {
-    await userEvent.hover(field);
-  } else if (state === 'focus') {
-    getPart(field, '.input').focus();
-  } else if (state === 'error') {
+  if (state.startsWith('error')) {
     field.setAttribute('error', '');
+  }
+
+  if (state.endsWith('hover')) {
+    await userEvent.hover(field);
+  } else if (state.endsWith('focus')) {
+    getPart(field, '.input').focus();
   }
 
   await nextFrame();
@@ -347,7 +360,16 @@ const EDGES: readonly Edge[] = [
 
 const EDGE_ROWS = CASES.flatMap((testCase) =>
   EDGES.filter((edge) => edge.variants === testCase.name).flatMap((edge) =>
-    (['rest', 'hover', 'focus', 'disabled'] as const).map((state) => ({
+    (
+      [
+        'rest',
+        'hover',
+        'focus',
+        'error hover',
+        'error focus',
+        'disabled',
+      ] as const
+    ).map((state) => ({
       ...testCase,
       edge,
       state,
