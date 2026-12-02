@@ -2,6 +2,8 @@
 
 **Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It is ready for implementation:** the owner answered Q1 (a) ([ruling](#ruling-of-2026-12-02-on-q1s-answer)), Q2 (b), Q4 (a), Q5 (a) ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)) and Q3 (b) ([ruling](#ruling-of-2026-12-02-on-q3s-answer)). The spec page's measurements table and redline figures, read 2026-12-02, give #420's confirmation of the component in the web spec ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). The labels `SW-…` are local to this plan.
 
+**Ruled 2026-12-02 by the architect on the feature proof's `reviewer-3` and `reviewer-4`** ([ruling](#ruling-of-2026-12-02-on-the-feature-proofs-reviewer-3-and-reviewer-4)), with `RD-93` amended a fifth time. SW-D2, SW-D3 and SW-T1 changed, and SW-T10 is new.
+
 ## The answer in short
 
 - **One element, `mx-switch`, drawn from `md.comp.switch`,** the store's only switch set. It is controlled and form-associated, with the published contract of `mx-checkbox` and `mx-switch-button`.
@@ -50,7 +52,7 @@ The host is the switch (Q1 (a), `RD-93` properties 2 to 4):
 
 - **The internals** carry the role `switch`, `ariaChecked` from `checked`, `ariaDisabled` while disabled, and `error` and `required` as invalid and required. The host writes no ARIA attribute of its own. The consumer's `aria-*` on the host stands, as it does on any element.
 - **Focus:** `tabindex="0"` while the consumer has set none, by `AttributeClaimer`, as the select writes it. A disabled form-associated element isn't focusable, its own `disabled` or a disabled fieldset's.
-- **Activation:** a pointer's `click` on the host, a `<label>`'s, and the keys' each end in one `click` at the host. The keys dispatch it: `Enter` at `keydown`, `Space` at `keyup` after a `keydown` on the host, with `preventDefault` on `Space`'s `keydown` so that the page doesn't scroll. After the `click`'s dispatch, unless a listener cancelled it, the host fires `input` and then `change`. A disabled switch fires nothing. The mechanism is the implementer's, within these properties.
+- **Activation:** a pointer's `click` on the host, a `<label>`'s, and the keys' each end in one `click` at the host. The keys dispatch it: `Enter` at `keydown`, `Space` at `keyup` after a `keydown` on the host, with `preventDefault` on `Space`'s `keydown` so that the page doesn't scroll. Once the `click`'s dispatch has ended, unless a listener cancelled it, the host fires `input` and then `change`, in the `click`'s task: before the `click()` or `dispatchEvent()` that dispatched it returns, as a native checkbox does (`RD-93` property 2). A disabled switch fires nothing. The mechanism is the implementer's, within these properties.
 - **The form value** follows `checked` and `value` as `useCheckableCore`'s does. A form reset changes nothing, and the element has no `formResetCallback`.
 
 ### SW-D3 — The drawing
@@ -61,7 +63,7 @@ The host is the switch (Q1 (a), `RD-93` properties 2 to 4):
 - **The icons** (`RD-93` property 9, Q2 (b)): two slots in the handle, `selected-icon` shown while selected and `unselected-icon` while unselected, each centred, at `*.icon.size`, in the icon colour of the selection and state, which a slotted `mx-icon` inherits. An unselected handle is `with-icon.handle.*` while `unselected-icon` has assigned content.
 - **The focus indicator** is an outline of the host's box, `focus.indicator.thickness` thick and `focus.indicator.offset` outside, in `focus.indicator.color`, while the host matches `:focus-visible`.
 - **Disabled:** `RD-93` property 7's opacities, each on its part. The selected track has no outline in any state.
-- **Forced colours:** `RD-93` property 12.
+- **Forced colours:** `RD-93` property 12, with the focus indicator in `Highlight`.
 
 ### SW-D4 — Motion
 
@@ -93,7 +95,7 @@ The implementer stops and returns to the architect if:
 The rows name no engine, and CI runs each in Chromium, Firefox and WebKit, except where a row says otherwise. Each witness removes the mechanism, and its row fails.
 
 - **`switch/switch.browser.test.ts`** (`test-component`)
-  - **SW-T1, activation:** a press, `Space`, `Enter` and a click on a `<label for>` each fire `click`, `input` and `change` once, in that order, and leave `checked`, `:state(checked)` and the form value as they were. A `click` cancelled by a listener fires neither `input` nor `change`. `Space` doesn't scroll the page. **Witness:** without the cancel check, the cancelled row fails.
+  - **SW-T1, activation:** a press, `Space`, `Enter` and a click on a `<label for>` each fire `click`, `input` and `change` once, in that order, and leave `checked`, `:state(checked)` and the form value as they were. A `click` cancelled by a listener fires neither `input` nor `change`. `Space` doesn't scroll the page. **The point** (`RD-93` property 2): when the host's `click()` returns, and a `<label>`'s, its `input` and `change` have fired; a pointer's press fires them before a task that a window `click` listener queued; a window `click` listener that cancels it stops them, and a host listener that stops its propagation doesn't. **Witnesses:** without the cancel check, the cancelled row fails; with `input` and `change` a task later, the `click()` row fails.
   - **SW-T2, the form:** `value` or `"on"` under `name` while checked, nothing while unchecked; a form reset leaves `checked` as it was; a disabled switch and one in a disabled fieldset submit nothing, take no focus and fire nothing. **Witness:** with the form value set whatever `checked`, the unchecked row fails.
   - **SW-T3, focus:** `tabindex="0"` while the consumer has set none, and the consumer's `tabindex` stands. **Witness:** without the claim, the host isn't reached by `Tab`.
   - **SW-T4, states:** `:state(checked)` and `:state(error)` follow their attributes both ways; `setCustomValidity()` sets the validity, and `required` doesn't. **Witness:** without the `error` state, its row fails.
@@ -102,6 +104,7 @@ The rows name no engine, and CI runs each in Chromium, Firefox and WebKit, excep
   - **SW-T7, reduced motion** (`RF-107` property 1): under an emulated `prefers-reduced-motion: reduce`, a change of `checked` and a press run no transition of the handle's position or size; without it, they run on `expressive.fast-spatial`'s duration. Not in Safari, where the preference can't be emulated (`RD-12` property 5). **Witness:** without the `@media` rule, the reduced row fails.
   - **SW-T8, #401's sequence** (SW-D4): a plain row, or a WebKit expected-fail whose title names #401.
   - **SW-T9, the press target** (`RD-93` property 8.1): the host's layout box is 52 by 32; a pointer's press 7px above the track's top edge and one 7px below its bottom edge each fire `click`, `input` and `change`, and one 9px away fires nothing; a hover 7px above draws the hover state. **Witness:** without the target's sheet, the 7px rows fail.
+  - **SW-T10, the focus indicator in forced colours** (`RD-93` property 12): under emulated forced colours, a switch with keyboard focus draws its outline in `Highlight`, unselected and selected, compared with an element whose computed colour is `Highlight`. It runs where the engine emulates forced colours. **Witness:** without the forced-colours rule for the outline, its row fails.
 - **`switch/switch-a11y.browser.test.ts`:** one `switch` node, with no `generic` or `group` around it, named by each of SW-D2's four sources; its checked state following `checked`; disabled, invalid and required. In Chromium's tree by CDP and in the three engines through the internals, as `select-a11y.browser.test.ts` does. **Witness:** with the role on a shadow element instead of the internals, the `<label for>` row fails.
 - **`switch/switch.spec.browser.test.ts`** (`test-visual-contract`): each part of reading 1 compares with its token, in each selection and state, with and without an icon: the track's size, shape, colour and outline, the handle's size, shape and colour, the icon's size and colour, the state layer's size, colour and opacity, the disabled opacities, and the focus indicator. The geometry of `RD-93` property 8 compares with its expectation computed from the track's tokens. A value that the switch's package gives by hand compares as `RD-86` property 2 says, with `RD-93` as its source. The target's 48 is a literal, compared with the target element's box as `RD-86` property 2 says, with `RD-93` property 8.1 as its source.
 - **`switch/switch.visual.browser.test.ts`:** unselected and selected, with and without slotted icons, enabled and disabled, hovered, focused and pressed, in both directions and in forced colours. CI records the baselines (`RD-13`).
@@ -185,6 +188,19 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
 - **It answers the owner's question on a core shared with `mx-checkbox`:** the core holds nothing that only a switch needs, and `mx-checkbox` and `mx-radio` move onto it in `RF-94`'s repair, which stays out of this unit's scope.
 - **Each question is answered,** so the implementation can start.
 
+## Ruling of 2026-12-02 on the feature proof's reviewer-3 and reviewer-4
+
+**Ruled by the architect** on the [feature proof](../reviews/switch-1/feature-proof-claude.md) at `c8b66d64c`, relayed by the coordinator. `RD-93` is amended a fifth time with it. No question goes to the owner: property 2 already gives the switch the contract of `mx-checkbox` and `mx-switch-button`, and the sheet's forced-colours rule already meant a system colour for the ring.
+
+- **`reviewer-3`: the switch matches its siblings.** Property 2 includes the point where `input` and `change` fire, and now states it: once the `click`'s dispatch has ended, after every listener, the window's included, in the same task, so before `click()` or `dispatchEvent()` returns. A listener that stops propagation without cancelling doesn't stop them. `mx-checkbox` and the switch buttons fire them there through a native element's activation behaviour. A task later is observable, and nothing in the switch needs it.
+- **`reviewer-4`: property 12 covers the focus indicator.** In forced colours it is `Highlight`, as the slider's ring is, and every colour that the switch draws there is a system colour.
+- **What the implementer changes:**
+  - **`HostCheckableCore.ts`:** `input` and `change` at property 2's point. The mechanism is the implementer's. One that gives this point is a native element's activation behaviour, as `SwitchCore.ts` takes the switch buttons' through `command`. Whatever it is, property 3 holds: one node in the accessibility tree, the host the only focus stop, a disabled switch fires nothing, and a press on any part of the switch, the target of property 8.1 included, is one `click` at the host.
+  - **The JSDoc** of `switch.ts` and `useHostCheckableCore`, and `switch.mdx`'s controlled item, name the point: before `click()` returns.
+  - **The sheet:** in forced colours, the focus indicator's outline is `Highlight`, in a rule that applies over `:host(:focus-visible)`'s `outline`.
+- **The rows owed:** SW-T1's point, with its witness, and SW-T10, with its witness. The recheck reads both in the three engines, SW-T10 where the engine emulates forced colours, and `reviewer-1`'s and `reviewer-6`'s pressed state again if the mechanism changes what `:active` or `:state(pressed)` matches.
+- **For #449 (`RD-95`):** the review's note, that a press on the target activates only a control whose host is the control, is already in `RD-95` on `material-x/touch-target-1` at `e1f4b0a43`: property 3 and its reason, and the plan's reading of the native containers as a positioned `<button>` or `<a>` that is the control's box. Nothing is added there.
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-93`.
@@ -228,3 +244,7 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
   - _Stages_ said _"after the owner's answers"_ and _"It decides nothing that Q1 hasn't"_.
   - _Waiting on the owner_ said _"- **`RD-93`'s Q1,** with a recommendation."_, then that #420's confirmation was in and Q2 to Q5 were answered, and _"- The implementation starts once each question is answered. For an answer other than the recommendation, the architect amends `RD-93` and this plan first."_
   - _Out of scope_ ended _"unless Q1 is (c)."_, and _Questions for the owner_ said _"Recommended (a), its own"_.
+- **2026-12-02, the ruling on the feature proof's `reviewer-3` and `reviewer-4`** ([above](#ruling-of-2026-12-02-on-the-feature-proofs-reviewer-3-and-reviewer-4)), with `RD-93` amended. Until then:
+  - SW-D2's activation item said _"After the `click`'s dispatch, unless a listener cancelled it, the host fires `input` and then `change`."_
+  - SW-D3's last item said _"- **Forced colours:** `RD-93` property 12."_
+  - SW-T1 ended _"`Space` doesn't scroll the page. **Witness:** without the cancel check, the cancelled row fails."_ There was no SW-T10.
