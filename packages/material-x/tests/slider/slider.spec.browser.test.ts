@@ -1,3 +1,4 @@
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type Slider from '../../src/slider/slider.ts';
@@ -436,6 +437,17 @@ describe('mx-slider native range', () => {
   });
 });
 
+/**
+ * The Material tokens that the shared focus package names by hand for the
+ * focus indicator, which the slider's package appends. The row compares with
+ * the tokens and not with the package's values.
+ */
+const FOCUS_INDICATOR = {
+  thickness: 'md.sys.state.focus-indicator.thickness',
+  offset: 'md.sys.state.focus-indicator.outer-offset',
+  color: 'md.sys.color.secondary',
+} as const;
+
 describe('mx-slider handle contract', () => {
   it.each(['default', 'focus', 'pressed', 'disabled'] as const)(
     'should render a full corner in the %s state',
@@ -458,20 +470,18 @@ describe('mx-slider handle contract', () => {
   );
 
   it('should draw the focus indicator around the handle', async () => {
-    const tokens = await resolveTokens('slider.default', 'focus', [
-      'focus.indicator.thickness',
-      'focus.indicator.outline.offset',
-      'focus.indicator.color',
-    ]);
+    const { values: tokens } = await commands.resolveMaterialTokens({
+      tokens: Object.values(FOCUS_INDICATOR),
+    });
     const slider = createSlider();
     await enter(slider, 'focus');
     const style = getComputedStyle(getPart(slider, '.handle'));
 
     expect(style.outlineStyle).toBe('solid');
-    expect(style.outlineWidth).toBe(tokens['focus.indicator.thickness']);
-    expect(style.outlineOffset).toBe(tokens['focus.indicator.outline.offset']);
+    expect(style.outlineWidth).toBe(tokens[FOCUS_INDICATOR.thickness]);
+    expect(style.outlineOffset).toBe(tokens[FOCUS_INDICATOR.offset]);
     expect(srgb(style.outlineColor)).toEqual(
-      expectedColor(tokens['focus.indicator.color']),
+      expectedColor(tokens[FOCUS_INDICATOR.color]!),
     );
   });
 
@@ -506,6 +516,13 @@ describe('mx-slider handle contract', () => {
  * reason: no current token gives the value indicator's inline padding.
  */
 const INDICATOR_INLINE_PADDING = 10;
+
+/**
+ * The value indicator's entry in tproc's motion table. The package gives the
+ * entry's value by hand, so the row compares with the entry and not with the
+ * package's value.
+ */
+const VALUE_INDICATOR_MOTION = 'expressive.fast-effects';
 
 describe('mx-slider value indicator contract', () => {
   const TEXT = 'value-indicator.label.label-text';
@@ -595,10 +612,6 @@ describe('mx-slider value indicator contract', () => {
   });
 
   it('should fade by opacity over the motion tokens', async () => {
-    const tokens = await resolveTokens('slider.default', 'pressed', [
-      'value-indicator.duration',
-      'value-indicator.easing',
-    ]);
     const [slider] = await createHeld();
     const style = getComputedStyle(getPart(slider, '.indicator'));
 
@@ -606,14 +619,14 @@ describe('mx-slider value indicator contract', () => {
     expect(style.transitionDuration.split(', ')[0]).toBe(
       resolveComputed(
         'transition-duration',
-        String(tokens['value-indicator.duration']),
+        motionEffects[`${VALUE_INDICATOR_MOTION}.duration`],
       ),
     );
     expect(
       style.transitionTimingFunction.startsWith(
         resolveComputed(
           'transition-timing-function',
-          String(tokens['value-indicator.easing']),
+          motionEffects[VALUE_INDICATOR_MOTION],
         ),
       ),
     ).toBe(true);

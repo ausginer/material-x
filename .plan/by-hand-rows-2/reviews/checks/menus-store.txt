@@ -1,0 +1,8 @@
+# store: release 2026-11-19_06-20-01, database 41.1.12, on 21db44bde, 2026-12-01
+md.comp.menus.menu-item.height	md.comp.menus	{"length":{"value":44,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.trailing-space	md.comp.menus	{"length":{"value":16,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.leading-space	md.comp.menus	{"length":{"value":16,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.top-space	md.comp.menus	{"length":{"value":8,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.between-space	md.comp.menus	{"length":{"value":12,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.bottom-space	md.comp.menus	{"length":{"value":8,"unit":"DIPS"}}	current
+md.comp.menus.standard.menu-item.disabled.label-text.opacity	md.comp.menus.standard	{"opacity":0.38}	current

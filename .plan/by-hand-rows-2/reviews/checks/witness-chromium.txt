@@ -1,0 +1,259 @@
+# .plan/by-hand-rows-2/reviews/probes/witness-engine.ts with MX_TEST_ENGINES=chromium, on 21db44bde detached in slot d, 2026-12-01
+
+== slider focus indicator colour
+packages/material-x/src/core/styles/focus/tokens.ts: 'focus.indicator.color': 'md.sys.color.secondary' -> 'focus.indicator.color': 'md.sys.color.tertiary'
+exit 1; bridge throw: no
+      Tests  1 failed | 218 passed (219)
+ FAIL  |spec (chromium)| tests/slider/slider.spec.browser.test.ts:472 > mx-slider handle contract > should draw the focus indicator around the handle
+AssertionError: expected [ +0, 105, 78, 1 ] to deeply equal [ 75, 102, 42, 1 ]
+
+== slider focus indicator thickness
+packages/material-x/src/core/styles/focus/tokens.ts: 'focus.indicator.thickness': 'md.sys.state.focus-indicator.thickness' -> 'focus.indicator.thickness': 'md.sys.state.focus-indicator.outer-offset'
+exit 1; bridge throw: no
+      Tests  1 failed | 218 passed (219)
+ FAIL  |spec (chromium)| tests/slider/slider.spec.browser.test.ts:472 > mx-slider handle contract > should draw the focus indicator around the handle
+AssertionError: expected '2px' to be '3px' // Object.is equality
+
+== slider focus indicator offset
+packages/material-x/src/core/styles/focus/tokens.ts: 'focus.indicator.outline.offset': 'md.sys.state.focus-indicator.outer-offset' -> 'focus.indicator.outline.offset': 'md.sys.state.focus-indicator.inner-offset'
+exit 1; bridge throw: no
+      Tests  10 failed | 209 passed (219)
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-item > should paint its left edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-item > should paint its right edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-item > should paint its bottom edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-button-item > should paint its left edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-button-item > should paint its right edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-button-item > should paint its bottom edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-link-item > should paint its left edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-link-item > should paint its right edge in the trail slot as in the lead slot
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:623 > whole focus indicator of mx-icon-button in mx-list-link-item > should paint its bottom edge in the trail slot as in the lead slot
+AssertionError: expected 0 to be greater than 40
+ FAIL  |spec (chromium)| tests/slider/slider.spec.browser.test.ts:472 > mx-slider handle contract > should draw the focus indicator around the handle
+AssertionError: expected '-3px' to be '2px' // Object.is equality
+
+== list item handle focus indicator offset
+packages/material-x/src/list/styles/item/tokens.ts: 'handle.focus.indicator.outline.offset': 'md.sys.state.focus-indicator.outer-offset' -> 'handle.focus.indicator.outline.offset': 'md.sys.state.focus-indicator.inner-offset'
+exit 1; bridge throw: no
+      Tests  12 failed | 122 passed (134)
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of mx-icon > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of span > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of button > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of mx-icon > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of span > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of button > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of mx-icon > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of span > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of button > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of mx-icon > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of span > should render the indicator offset
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of button > should render the indicator offset
+AssertionError: expected '-3px' to be '2px' // Object.is equality
+
+== list item handle outline width
+packages/material-x/src/list/styles/item/main.styles.css: outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color); -> outline: 1px solid var(--_focus-indicator-color);
+exit 1; bridge throw: no
+      Tests  12 failed | 122 passed (134)
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of mx-icon > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of span > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of button > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of mx-icon > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of span > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of button > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of mx-icon > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of span > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of button > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of mx-icon > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of span > should render the indicator thickness
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of button > should render the indicator thickness
+AssertionError: expected '1px' to be '3px' // Object.is equality
+
+== list item handle outline colour
+packages/material-x/src/list/styles/item/main.styles.css: outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color); -> outline: var(--_focus-indicator-thickness) solid red;
+exit 1; bridge throw: no
+      Tests  12 failed | 122 passed (134)
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of mx-icon > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of span > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the lead slot > of button > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of mx-icon > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of span > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-item > in the trail slot > of button > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of mx-icon > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of span > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the lead slot > of button > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of mx-icon > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of span > should render the indicator colour
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:463 > handle focus indicator in mx-list-button-item > in the trail slot > of button > should render the indicator colour
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgb(75, 102, 42)' // Object.is equality
+
+== list item press motion
+packages/material-x/src/list/styles/item/tokens.ts: motionEffects['expressive.fast-spatial.duration'] -> motionEffects['expressive.default-spatial.duration']
+packages/material-x/src/list/styles/item/tokens.ts: motionEffects['expressive.fast-spatial'] -> motionEffects['expressive.default-spatial']
+exit 1; bridge throw: no
+      Tests  2 failed | 132 passed (134)
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:237 > mx-list-button-item press transition contract > should transition the container shape over the press duration and easing
+ FAIL  |spec (chromium)| tests/list/list-item.spec.browser.test.ts:237 > mx-list-link-item press transition contract > should transition the container shape over the press duration and easing
+AssertionError: expected { property: 'border-radius', …(2) } to deeply equal { property: 'border-radius', …(2) }
+
+== slider value indicator motion
+packages/material-x/src/slider/styles/default/tokens.ts: motionEffects['expressive.fast-effects.duration'] -> motionEffects['expressive.default-effects.duration']
+packages/material-x/src/slider/styles/default/tokens.ts: motionEffects['expressive.fast-effects'] -> motionEffects['expressive.default-effects']
+exit 1; bridge throw: no
+      Tests  1 failed | 84 passed (85)
+ FAIL  |spec (chromium)| tests/slider/slider.spec.browser.test.ts:614 > mx-slider value indicator contract > should fade by opacity over the motion tokens
+AssertionError: expected '0.2s' to be '0.15s' // Object.is equality
+
+== top app bar scroll motion
+packages/material-x/src/top-app-bar/styles/default/tokens.ts: motionEffects['expressive.default-effects.duration'] -> motionEffects['expressive.fast-effects.duration']
+packages/material-x/src/top-app-bar/styles/default/tokens.ts: motionEffects['expressive.default-effects'] -> motionEffects['expressive.fast-effects']
+exit 1; bridge throw: no
+      Tests  1 failed | 47 passed (48)
+ FAIL  |spec (chromium)| tests/top-app-bar/top-app-bar.spec.browser.test.ts:204 > mx-top-app-bar container contract > should change the color over the motion duration and easing
+AssertionError: expected [ [ 'background-color', 150, …(1) ] ] to deeply equal [ [ 'background-color', 200, …(1) ] ]
+
+== elevation umbra offset
+packages/material-x/src/core/styles/elevation/tokens.ts: createShadowColor(0.5, 0.7, 20) -> createShadowColor(0.6, 0.7, 20)
+exit 1; bridge throw: no
+      Tests  10 failed | 16 passed (26)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:121 > mx-button elevation layers > should draw the three elevation layers of its resting level
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:142 > mx-button elevation layers > should draw its layers in its own shadow colour, after the elevation stylesheet
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:177 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:177 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:201 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:213 > mx-card elevation layers > should draw the three elevation layers of its level
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:231 > mx-card elevation layers > should draw its layers in its own shadow colour
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-button-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-link-item)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+== elevation penumbra blur
+packages/material-x/src/core/styles/elevation/tokens.ts: createShadowColor(0.75, 0.75, 14) -> createShadowColor(0.75, 0.9, 14)
+exit 1; bridge throw: no
+      Tests  10 failed | 16 passed (26)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:121 > mx-button elevation layers > should draw the three elevation layers of its resting level
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:142 > mx-button elevation layers > should draw its layers in its own shadow colour, after the elevation stylesheet
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:177 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:177 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:201 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:213 > mx-card elevation layers > should draw the three elevation layers of its level
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:231 > mx-card elevation layers > should draw its layers in its own shadow colour
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-button-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-link-item)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+== elevation ambient colour
+packages/material-x/src/core/styles/elevation/tokens.ts: createShadowColor(1.5, 2, 12) -> createShadowColor(1.5, 2, 16)
+exit 1; bridge throw: no
+      Tests  10 failed | 16 passed (26)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:121 > mx-button elevation layers > should draw the three elevation layers of its resting level
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:142 > mx-button elevation layers > should draw its layers in its own shadow colour, after the elevation stylesheet
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:177 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:177 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:201 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:213 > mx-card elevation layers > should draw the three elevation layers of its level
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:231 > mx-card elevation layers > should draw its layers in its own shadow colour
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-button-item)
+ FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:328 > mx-list items elevation layers > should draw the three elevation layers of the dragged level (mx-list-link-item)
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+== outlined button container colour
+packages/material-x/src/button/styles/outlined/tokens.ts: 'container.color': 'transparent' -> 'container.color': 'red'
+exit 1; bridge throw: no
+      Tests  1 failed | 20 passed (21)
+ FAIL  |spec (chromium)| tests/button/button.color.spec.browser.test.ts:98 > mx-button outlined colour contract > should render the tokenized container colour
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgba(0, 0, 0, 0)' // Object.is equality
+
+== text button container colour
+packages/material-x/src/button/styles/text/tokens.ts: 'container.color': 'transparent' -> 'container.color': 'red'
+exit 1; bridge throw: no
+      Tests  1 failed | 20 passed (21)
+ FAIL  |spec (chromium)| tests/button/button.color.spec.browser.test.ts:98 > mx-button text colour contract > should render the tokenized container colour
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgba(0, 0, 0, 0)' // Object.is equality
+
+== select menu block padding
+packages/material-x/src/select/styles/utils.ts: 'menu.container.padding.block': '8px' -> 'menu.container.padding.block': '4px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:493 > select filled menu contract > should pad the menu in its block axis
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:493 > select outlined menu contract > should pad the menu in its block axis
+AssertionError: expected 4 to be 8 // Object.is equality
+
+== select menu item inline padding
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.padding.inline': '12px' -> 'menu.list-item.padding.inline': '16px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:514 > select filled menu contract > should pad each item in its inline axis
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:514 > select outlined menu contract > should pad each item in its inline axis
+AssertionError: expected [ '16px', '16px' ] to deeply equal [ '12px', '12px' ]
+
+== select menu item gap
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.gap': '12px' -> 'menu.list-item.gap': '16px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:525 > select filled menu contract > should separate an item’s parts by its gap
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:525 > select outlined menu contract > should separate an item’s parts by its gap
+AssertionError: expected 16 to be 12 // Object.is equality
+
+== select menu item disabled opacity
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.disabled.opacity': '0.38' -> 'menu.list-item.disabled.opacity': '0.5'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:603 > select filled menu contract > should draw a disabled item’s label at its opacity
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:603 > select outlined menu contract > should draw a disabled item’s label at its opacity
+AssertionError: expected [ 25, 29, 19, 0.5 ] to deeply equal [ 25, 29, 19, 0.38 ]
+
+== select container height
+packages/material-x/src/select/styles/default/tokens.ts: 'container.height': '56px' -> 'container.height': '48px'
+exit 1; bridge throw: no
+      Tests  2 failed | 95 passed (97)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:365 > select filled field geometry contract > should render the container height
+AssertionError: expected 52 to be 56 // Object.is equality
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:365 > select outlined field geometry contract > should render the container height
+AssertionError: expected 48 to be 56 // Object.is equality
+
+== checkbox icon size
+packages/material-x/src/checkbox/styles/default/tokens.ts: 'icon.size': '24px' -> 'icon.size': '18px'
+exit 1; bridge throw: no
+      Tests  1 failed | 5 passed (6)
+ FAIL  |spec (chromium)| tests/core/elements/CheckableCore.spec.browser.test.ts:82 > mx-checkbox core visual contract > should render the icon size
+AssertionError: expected '18px' to be '24px' // Object.is equality
+
+== text field populated label row as it, unmutated
+packages/material-x/tests/text-field/text-field.spec.browser.test.ts: it.fails('should centre the populated label -> it('should centre the populated label
+exit 1; bridge throw: no
+      Tests  2 failed | 156 passed (158)
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-multiline-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+AssertionError: expected 15 to be 16 // Object.is equality
+
+== text field focus block padding, with the populated label row as it
+packages/material-x/src/text-field/styles/default/tokens.ts: 'container.focus.padding.block': '8px' -> 'container.focus.padding.block': '12px'
+packages/material-x/tests/text-field/text-field.spec.browser.test.ts: it.fails('should centre the populated label -> it('should centre the populated label
+exit 1; bridge throw: no
+      Tests  4 failed | 154 passed (158)
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:495 > mx-text-field filled container contract > should render the container height
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:495 > mx-multiline-text-field filled container contract > should render the container height
+AssertionError: expected 64 to be 56 // Object.is equality
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+ FAIL  |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:589 > mx-multiline-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+AssertionError: expected 19 to be 16 // Object.is equality
