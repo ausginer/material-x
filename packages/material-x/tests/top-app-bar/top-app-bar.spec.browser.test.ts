@@ -1,3 +1,4 @@
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands } from 'vitest/browser';
 import '../../src/icon/icon.ts';
@@ -107,6 +108,10 @@ async function resolveTokens(
 const CONTAINER_HEIGHT = 'md.comp.app-bar.small.container.height';
 const TITLE_FONT = 'md.comp.app-bar.small.title.font';
 
+// The package gives the scroll's motion from this entry of tproc's motion table
+// by hand, so the row compares with the entry and not with the package's value.
+const SCROLL_MOTION = 'expressive.default-effects';
+
 async function resolveMaterialToken(token: string): Promise<string | number> {
   const { values } = await commands.resolveMaterialTokens({ tokens: [token] });
   return values[token]!;
@@ -197,7 +202,6 @@ describe('mx-top-app-bar container contract', () => {
   });
 
   it('should change the color over the motion duration and easing', async () => {
-    const values = await resolveTokens(['scroll.duration', 'scroll.easing']);
     const { bar } = await createBar();
 
     await scrollPage(bar);
@@ -217,12 +221,12 @@ describe('mx-top-app-bar container contract', () => {
         Number.parseFloat(
           resolveComputed(
             'transition-duration',
-            String(values['scroll.duration']),
+            motionEffects[`${SCROLL_MOTION}.duration`],
           ),
         ) * 1000,
         resolveComputed(
           'transition-timing-function',
-          String(values['scroll.easing']),
+          motionEffects[SCROLL_MOTION],
         ),
       ],
     ]);
