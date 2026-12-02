@@ -1,0 +1,11 @@
+$ aube exec just test-behavior --browser.name=chromium tests/button-group/button-group-leave.browser.test.ts
+vitest run -c vitest.config.ts --project browser --browser.name=chromium tests/button-group/button-group-leave.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  11:04:07
+   Duration  4.40s (import 42%, tests 28%, worker 28%, setup 2%)
+
