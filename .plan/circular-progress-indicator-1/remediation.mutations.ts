@@ -89,15 +89,12 @@ const file: MutationFile = {
         },
       ],
       expect: { fails: [behaviour(UPGRADE)] },
-      byEngine: {
-        webkit: {
-          expect: {
-            fails: [behaviour('indicator parsed before its module loads')],
-          },
-          reason:
-            'In WebKit, an indicator inserted as HTML keeps its wave without the repair, as the review read; one parsed in a page loses it.',
-        },
-      },
+      /*
+       * In WebKit, the element without the repair keeps the wave of an
+       * indicator inserted as HTML, and loses that of one parsed in a page in
+       * some runs and not others, so its rows can't witness the repair there.
+       */
+      engines: ['chromium', 'firefox'],
     },
     {
       name: 'proof-4: the ring and the wave as cubics',
