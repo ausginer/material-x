@@ -322,6 +322,30 @@ describe('mx-linear-progress-indicator visual contract', () => {
       }).toStrictEqual({ end: WIDTH, size: true });
     });
 
+    // The wavy stop indicator shrinks toward the end to the distance that the
+    // progress leaves, `min(size, (1 − progress) × width)`: the prototype's
+    // rule, which the implementer's report names. At rest the line's cap
+    // covers that distance in the same color, so the row reads the box.
+    it('should shrink the wavy stop indicator toward the end to the distance that the progress leaves', async () => {
+      const progress = 0.99;
+      const indicator = createDrawnIndicator({
+        value: String(progress),
+        wavy: '',
+      });
+      const host = indicator.getBoundingClientRect();
+      const stop = part(indicator, '.stop').getBoundingClientRect();
+      const size = Math.min(
+        await linearToken('stop-indicator.size'),
+        (1 - progress) * WIDTH,
+      );
+
+      expect({
+        end: Math.abs(stop.right - host.right) < 0.01,
+        width: Math.abs(stop.width - size) < 0.01,
+        height: Math.abs(stop.height - size) < 0.01,
+      }).toStrictEqual({ end: true, width: true, height: true });
+    });
+
     // The wave's height, from crest to trough, is twice the amplitude plus
     // the stroke.
     it('should draw a wave of the tokenized amplitude', async () => {

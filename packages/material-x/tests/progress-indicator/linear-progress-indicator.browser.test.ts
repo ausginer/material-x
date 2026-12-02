@@ -208,8 +208,6 @@ describe('mx-linear-progress-indicator', () => {
     });
 
     it.each([
-      ['a value over max', { value: '2' }, lineRun(0, 1)],
-      ['a value under 0', { value: '-1' }, null],
       ['a max of 2', { value: '0.5', max: '2' }, lineRun(0, 0.25)],
       ['a max of 200', { value: '150', max: '200' }, lineRun(0, 0.75)],
     ])(
@@ -217,9 +215,26 @@ describe('mx-linear-progress-indicator', () => {
       async (_, attributes, run) => {
         const [line] = runs(await read(createIndicator(attributes)), 'active');
 
-        expect(
-          run ? matches(line ? [line] : [], [run]) : line?.start !== 0,
-        ).toBe(true);
+        expect(matches(line ? [line] : [], [run])).toBe(true);
+      },
+    );
+
+    // At rest, the drawing keeps each end within the box and hides an empty
+    // line, so an unclamped progress draws the same there. On the way, the
+    // spring moves the line toward the progress that the script gives, so
+    // these rows read the line 200 ms into the change.
+    it.each([
+      ['a value over max', '0', '2', spring(200)],
+      ['a value under 0', '1', '-1', 1 - spring(200)],
+    ])(
+      'should draw the clamped progress for %s',
+      async (_, from, to, head) => {
+        const indicator = await createRendered({ value: from });
+        indicator.setAttribute('value', to);
+        pauseAt(indicator, 200);
+        const [line] = runs(await read(indicator), 'active');
+
+        expect(matches(line ? [line] : [], [lineRun(0, head)])).toBe(true);
       },
     );
   });
@@ -364,6 +379,19 @@ describe('mx-linear-progress-indicator', () => {
         value: '0.05',
         wavy: '',
       });
+      indicator.setAttribute('value', '0.5');
+
+      expect(
+        indicator
+          .shadowRoot!.getAnimations()
+          .filter((animation) => animation instanceof CSSTransition),
+      ).toStrictEqual([]);
+    });
+
+    // A flat indicator's transition is declared on `.indicator`, and a wavy
+    // one's on the wavy state, so each shape has a row.
+    it("should change a flat indicator's value at once", async () => {
+      const indicator = await createReducedMotionIndicator({ value: '0.2' });
       indicator.setAttribute('value', '0.5');
 
       expect(
