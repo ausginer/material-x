@@ -94,3 +94,46 @@ Its focused indicator stays 2px. Its visual baselines change with the label, so 
 
 - Firefox and WebKit locally. #162's row passes in the three engines, as its entry requires, which CI reads.
 - `main` has one commit that this branch doesn't, the linear progress indicator (#410), which touches none of these files.
+
+## The feature proof's proof-1, and #437
+
+**Input:** the [feature proof](reviews/feature-proof-claude.md) at `b5682f699`, proof-1; the plan at `e8923dc46`, reading 8, design step 7 and work list item 7; #437 r0, tier A, read with `.scripts/finding.ts`. The owner approved #437 joining the unit. Work list item 8 (#438) isn't done: `material-x/menu-1` isn't on `main`.
+
+**Outcome: a hovered, focused field draws what it draws when only focused, but for the hover state layer, in each element and variant, in error and not.** In error, that is what it drew before #165, so `RF-100` holds again.
+
+### What changed
+
+All in `src/core/styles/field/utils.ts`.
+
+1. **proof-1, `d603e2e74`.** `error.focus` extends `error.default` and then `focus`, where #165 had `focus` first. A block declares each of its state's own values that differs from the inherited one. With `error.default` last, the error's colours equalled the inherited ones and were dropped, so `error.hover`'s block, which comes earlier and also matches a hovered field, won. With `focus` last, they differ from `focus`'s and are declared. No effective state changes, in any of the four error packages: only the rendered `error.focus` blocks gain the label's, the trailing icon's, the supporting text's and the indicator's or outline's colour.
+2. **#437, `e264f783f`.** A scoped package's hover block, the outlined one, doesn't match a focused field: `:hover:where(:not(:focus-within))`. It outranked the filled package's focus block by its scope, and the outlined focus block gives no label colour of its own, because it equals the filled focus's. No outlined field draws a state layer, so the filled field's hover layer, which a focused field keeps, is untouched.
+   - **The `:where()`** keeps the block's specificity, so the disabled blocks, which come later, still win on a hovered disabled field. A plain `:not()` changes none of the 144 cases of the review's dump today, because the outlined hover colours equal the disabled ones, whose opacity is separate. So no row sees it. It costs 8 bytes a block, and it keeps the cascade as it was but for focus.
+3. **Rows, the same commit as proof-1's repair.** `text field hovered and focused contract` and `select hovered and focused contract` compare the label's, the trailing icon's or dropdown arrow's, and the indicator's or outline's colour and width of a field hovered and focused with the same field only focused: three elements, two variants, empty and populated, in error and not, 100 rows. Four more compare the filled text fields' and the filled select's state layer, hovered and focused, with only hovered, in error and not (#437 property 2). In error, these rows are #165's for the states whose error blocks overlap, as design step 7 says. No second set is written.
+
+### Verification
+
+All in Chromium, Playwright's build.
+
+- **Witnesses** ([`checks/witnesses-437.txt`](checks/witnesses-437.txt)):
+  - before both repairs, 40 rows fail: the label, trailing icon and indicator or outline colours of the twelve fields in error (proof-1), and the outlined text fields' label outside error (#437);
+  - with proof-1's repair alone, the 4 outlined label rows outside error fail;
+  - with both, every row passes;
+  - on `849fa8fde`'s whole `src` tree, the 4 outlined label rows outside error fail and nothing else, as #437's witness says.
+- **`RF-100`, by the review's dump probe**, 144 cases of private properties and drawn values: #165 reverted against proof-1's repair, 0 cases differ. proof-1's repair against both, 4 cases differ, the outlined text fields' hovered, focused label from `on-surface` to `primary`.
+- **Mutations** ([`checks/repairs-mutations-437.md`](checks/repairs-mutations-437.md), at `ee628c2b3`): all 12 as expected, the earlier 8 with #165's anchor as it now reads. Unmutated, the two spec files pass, 514 rows.
+
+| Mutation | Rows that fail |
+| --- | --- |
+| proof-1: `error.focus` with `focus` first | the filled fields' colour rows in error (18) |
+| proof-1 and #437's guard both reverted | the twelve fields' colour rows in error (40) |
+| #437: the scoped hover block matches a focused field | the outlined text fields' label outside error (4) |
+| #437: no hover block matches a focused field | the filled fields' state layer hovered and focused (6) |
+
+An outlined field in error keeps its error focus colours through #437's guard as well: its hover blocks don't match, and its `error.default` block outranks the filled `error.hover` block. So proof-1's mutation alone fails only the filled fields' rows, and the outlined ones need both reverted.
+
+- **Suites:** the material-x suite in Chromium, one project at a time ([`checks/material-x-chromium-437.txt`](checks/material-x-chromium-437.txt)): `browser` 1773 pass and 1 skipped, `spec` 1897 pass and 1 skipped, `node` 73 pass. `typecheck` is clean, and `fmt` and `lint` are clean on the changed files.
+- **Size** ([`checks/size-437.json`](checks/size-437.json), Brotli, against [`checks/size-head.json`](checks/size-head.json) at `86c305566`): `text-field/text-field` 8651 → 8719 (+68), `text-field/multiline-text-field` 4481 → 4509 (+28), `select/select` 6919 → 6950 (+31), `complete` 33236 → 33220 (−16).
+
+### Not done here
+
+- Firefox and WebKit. #437's property names each engine at `RD-20`'s floor, and the review read the same colours in the three. CI reads them.
