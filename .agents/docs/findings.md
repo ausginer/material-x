@@ -108,7 +108,15 @@ Each change of the body is one comment:
 — ARCHITECT
 ```
 
-Nobody edits an amendment after it is posted. A correction is the next amendment.
+Nobody edits an amendment after it is posted, with one exception, and a correction is the next amendment.
+
+**A quotation of the owner is removed at the owner's request.** The architect edits the amendment that quotes him, removes the quotation and changes nothing else in it. The next amendment records the edit:
+
+- It has a line of its own that is exactly `Edited: Amendment N at <time>`, where `<time>` is the time of the edit as GitHub gives it and as the tool's refusal prints it, such as `2026-12-02T17:57:40Z`.
+- It says that a quotation of the owner was removed at the owner's request, and quotes none of the removed text.
+- When it changes nothing else, the body has a new revision with no other change.
+
+The tool accepts an edited amendment only when each edit that GitHub lists for it was made by the owner's account and has that line in an amendment that comes after the edited one and was posted no earlier than the edit. A second edit needs a record of its own. A quotation of the owner that a change of the body removes is recorded by that change's amendment, which quotes none of it and says _"A quotation of the owner, removed at the owner's request."_ in place of the replaced text.
 
 ## Registering
 
@@ -143,7 +151,7 @@ A change of tier is an amendment, and the body then has a new revision with no o
 
 A role that isn't the architect stops at a refusal and reports it. A failure of `gh` isn't a fault, and neither is a revision that differs from the pinned one. The architect repairs any other refusal in the one way below.
 
-**The sound amendments** run from 1 in order, each in its form and unedited, up to the first that isn't. **R** is one more than the greatest number that the body or an amendment has.
+**The sound amendments** run from 1 in order, each in its form, and unedited or with each of its edits recorded as [the amendment](#the-amendment) allows, up to the first that isn't. **R** is one more than the greatest number that the body or an amendment has.
 
 1. Edit the body into its form, with the text that is to apply and `Revision R`. Set exactly one `tier:` label.
 2. Post the amendments after the sound ones, in order, up to Amendment R. Each has the text that it had, and one whose number had no text says so. Amendment R names the fault and quotes any text that would be lost.

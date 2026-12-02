@@ -1,0 +1,119 @@
+#414 r4 tier:A OPEN https://github.com/ausginer/material-x/issues/414
+
+The select's menu draws Material's baseline menu instead of the expressive one
+
+The select's open menu is drawn as Material's baseline menu, with its small corners, its container colour, 48-pixel items, 24-pixel icons and its paddings, while material-x implements Material 3 Expressive, whose menu differs in each of these. When done, the select's menu takes each value that the expressive menu's tokens give from those tokens. Size: medium.
+
+## What happens
+
+The owner ruled on 2026-12-01 that material-x implements Material 3 Expressive. The store has two menus:
+
+- **The expressive menu:** `md.comp.menus`, _"Menus - Common"_, with a colour set `md.comp.menus.standard` or `md.comp.menus.vibrant`.
+- **The baseline menu:** `md.comp.menu`, _"Menu (baseline)"_, whose item tokens are deprecated. The select's sets, `md.comp.filled-select` and `md.comp.outlined-select`, carry the baseline menu's values as their `menu.*` tokens, which aren't deprecated.
+
+The select's menu package selects the select sets' `menu.*` tokens, and gives the container's block padding, the item's inline padding, the gap between an item's parts and a disabled item's opacity by hand, from the baseline menu's specs. So the menu draws:
+
+| Part | The select draws | The expressive menu's token |
+| --- | --- | --- |
+| Container shape | `md.sys.shape.corner.extra-small` | `md.comp.menus.container.shape`, `corner.large` |
+| Container colour | `md.sys.color.surface-container` | `md.comp.menus.standard.container.color`, `surface-container-low` |
+| Item height | 48 | `md.comp.menus.menu-item.height`, 44 |
+| Leading and trailing icon size | 24 | `md.comp.menus.menu-item.{leading,trailing}-icon.size`, 20 |
+| Item inline padding | 12, by hand | `md.comp.menus.menu-item.{leading,trailing}-space`, 16 |
+| Gap between an item's parts | 12, by hand | `md.comp.menus.menu-item.between-space`, 12 |
+| Disabled item's opacity | 0.38, by hand | `md.comp.menus.standard.menu-item.disabled.label-text.opacity`, 0.38 |
+| Container's block padding | 8, by hand | None for the vertical menu's container, as Q3 says |
+
+`repo:RD-72` property 8 chose the select's own sets for its menu. The alternative that it didn't adopt, a standalone menu's set, waited for the store to add M3's menus table, which the store now has.
+
+## Why it is a problem
+
+A page that uses the select beside material-x's other components gets a menu of an older design than theirs. The values come from sets that aren't deprecated, so no check reports them.
+
+## Required property
+
+[`repo:RD-86`](https://github.com/ausginer/material-x/blob/main/.plan/decisions/RD-86.md) property 2, for each value that the menu's package gives by hand.
+
+1. In both variants and in both colour styles, the select's menu draws each of its parts that `md.comp.menus`, or the set of the colour style that the page chose, gives a current token for, at that token's value, and draws no value of `md.comp.menu` or of the select sets' `menu.*` tokens. The parts are the container's shape, colour and elevation, the item's height, its label's typeface and colour, its leading and trailing icons' size and colour, its leading and trailing space, the space between its parts, a disabled item's opacities, and the state layers. The container's block padding, which no current token gives, is drawn at a literal that the row states with RD-86 property 2's provenance, whose source is the record that chooses the value from the expressive menus spec page. The colour style's set is `md.comp.menus.standard` when the page chose none, and `md.comp.menus.vibrant` when it chose vibrant. Witness: the select's menu spec rows compare each part with that token, in each colour style, through the package's `effective` for a token that the package selects, and as RD-86 property 2 says for a value that it gives by hand. Today the rows of the container's shape and colour, the item's height, the icons' size and the item's inline space fail, and no row reads the container's block padding.
+
+## Evidence
+
+- Read on `main` at `818c38a6a`, from the store: [`md.comp.menus.json`](https://github.com/ausginer/material-x/blob/main/packages/tproc/tokens/sets/md.comp.menus.json), [`md.comp.menus.standard.json`](https://github.com/ausginer/material-x/blob/main/packages/tproc/tokens/sets/md.comp.menus.standard.json), [`md.comp.menu.json`](https://github.com/ausginer/material-x/blob/main/packages/tproc/tokens/sets/md.comp.menu.json) and [`md.comp.filled-select.json`](https://github.com/ausginer/material-x/blob/main/packages/tproc/tokens/sets/md.comp.filled-select.json), release `2026-11-19_06-20-01`.
+- Read on `main` at `818c38a6a`, from the source: [`material-x/src/select/styles/utils.ts`](https://github.com/ausginer/material-x/blob/main/packages/material-x/src/select/styles/utils.ts), `selectMenuAllowedTokensSelector` and `createSpecialMenuTokens`.
+- The sets' own descriptions, read on `repo/by-hand-rows-2` at `aac04b97f` with a committed probe: [`.plan/by-hand-rows-2/checks/menu-sets.txt`](https://github.com/ausginer/material-x/blob/repo/by-hand-rows-2/.plan/by-hand-rows-2/checks/menu-sets.txt).
+- Read on `main` at `76d414a5d`, from the store, release `2026-11-19_06-20-01`: `md.comp.menus` has no block padding token for the vertical menu's container. `group.padding` is a group's, whose shape is `group.shape`, 8, where the container's is `container.shape`, 16; `gap`, 2, is between groups; `menu-item.{top,bottom}-space`, 8, are inside an item; `horizontal.container.{top,bottom}-space`, 8, are the horizontal menu's. The select's menu package gives `menu.container.padding.block` as `8px` in [`material-x/src/select/styles/utils.ts`](https://github.com/ausginer/material-x/blob/main/packages/material-x/src/select/styles/utils.ts).
+- #406's recheck, on `repo/by-hand-rows-2` at `fead688e8`, `recheck-1`: [`.plan/by-hand-rows-2/reviews/recheck-claude.md`](https://github.com/ausginer/material-x/blob/repo/by-hand-rows-2/.plan/by-hand-rows-2/reviews/recheck-claude.md). #406 removes the block padding's row because #414's rows replace it.
+- [`repo:RD-72`](https://github.com/ausginer/material-x/blob/main/.plan/decisions/RD-72.md) property 8 and its _Not adopted_ Q4 (b), on `main` at `818c38a6a`.
+
+## Not read
+
+A browser run: the table is read from the store and the source. The menus spec page, which this environment can't read: the record reads a screenshot of its expressive redline, which the owner supplied. The redline marks 8 between an item's elements and a 48 item, where the tokens give 12 and 44, and Q2's answer applies the tokens. The select's field and its redesign, which are separate work. How a page chooses the colour style, which the menu's own decision rules, since the owner asked on 2026-12-01 for the menu as a component of its own.
+
+## Questions
+
+1. **Which colour set does the select's menu draw?**
+   - (a) `md.comp.menus.standard`, the standard expressive menu's. **Recommended:** it is the menu's default style, and `vibrant` is its emphasised one.
+   - (b) `md.comp.menus.vibrant`.
+   - (c) Both, chosen by an attribute. That is public surface, which the select's redesign decides, so (a) applies until then.
+   - **Answer,** the owner, 2026-12-01: (c), both colour styles. How a page chooses is the menu's decision's, and the standard set applies when it chooses none.
+2. **Where the expressive redline and the tokens differ, which applies?**
+   - (a) The tokens. **Recommended:** RD-86 property 2 compares a value with the store's current token where there is one, and the store is the repository's oracle.
+   - (b) The redline, through a record that the owner makes, which the rows cite.
+   - **Answer,** the owner, 2026-12-01: (a), the tokens.
+3. **What does the select's menu draw for its container's block padding?**
+   - (a) A literal, from the expressive menus spec page, chosen in the record of the unit that repairs #414 and stated by the row with RD-86 property 2's provenance. **Recommended:** no current token gives a vertical menu container's block padding, so RD-86 property 2 owes a literal, and Q2's answer doesn't choose one.
+   - (b) `md.comp.menus.group.padding`, 2, reading the select's options as one group. The store gives a group `group.shape`, 8, and the container `container.shape`, 16, so it reads a group as an element other than the container, and its padding as the group's.
+   - (c) No row, and the package keeps the baseline's 8 with no requirement. RD-86 property 2 governs every value that a package gives by hand, so a drawn value with no row is outside it.
+   - **Answer,** the owner, 2026-12-02: (a). The record of the unit that repairs this finding chooses the value from the expressive redline: [`repo:RD-91`](https://github.com/ausginer/material-x/blob/material-x/menu-1/.plan/decisions/RD-91.md) property 10, on `material-x/menu-1`.
+
+Revision 4
+
+— ARCHITECT
+
+--- Amendments. They explain the changes and are not the contract. ---
+
+2026-12-01T17:12:58Z
+### Amendment 1
+
+The owner chose (c) for Q1, both colour styles, and (a) for Q2, the tokens, on 2026-12-01, relayed by the coordinator. Property 1 now requires both colour styles, with the standard set when the page chooses none. How a page chooses is left to the menu's own decision, because the owner also asked that the menu be a component of its own, and _Not read_ says so. Q2's answer is what property 1 already required, so it changes no property. The answers are added under their questions, which replaces nothing there.
+
+> 1. In both variants, the select's menu draws each of its parts that `md.comp.menus` or the colour set of Q1 gives a current token for, at that token's value, and draws no value of `md.comp.menu` or of the select sets' `menu.*` tokens. The parts are the container's shape, colour and elevation, the item's height, its label's typeface and colour, its leading and trailing icons' size and colour, its leading and trailing space, the space between its parts, a disabled item's opacities, and the state layers. Witness: the select's menu spec rows compare each part with that token, through the package's `effective` for a token that the package selects, and as RD-86 property 2 says for a value that it gives by hand. Today the rows of the container's shape and colour, the item's height, the icons' size and the item's inline space fail.
+
+> A browser run: the table is read from the store and the source. The menus spec page, which this environment can't read. The owner's reading, relayed by the coordinator, is that its expressive redline marks 8 between an item's elements and a 48 item, where the tokens give 12 and 44. Which expressive token, if any, gives the container's block padding: `md.comp.menus` has `group.padding` and `gap`, both 2, and `menu-item.{top,bottom}-space`, both 8. The select's field and its redesign, which are separate work.
+
+— ARCHITECT
+
+2026-12-02T10:58:47Z
+### Amendment 2
+
+Property 1 named no row for the container's block padding, which the select's menu package gives by hand as `8px`. #406 removes that value's row because #414's rows replace it, so #414 could close with that value drawn and no row reading it. #406's recheck reported this as `recheck-1`, relayed by the coordinator. Property 1 now requires a row for the block padding. The store gives no current token for the vertical menu's container block padding, so the row states a literal with RD-86 property 2's provenance. Q3 asks which value applies, and _Not read_ points to it instead of listing the tokens. The table and the evidence add the block padding, and the evidence names the recheck. No tier changed.
+
+> 1. In both variants and in both colour styles, the select's menu draws each of its parts that `md.comp.menus`, or the set of the colour style that the page chose, gives a current token for, at that token's value, and draws no value of `md.comp.menu` or of the select sets' `menu.*` tokens. The parts are the container's shape, colour and elevation, the item's height, its label's typeface and colour, its leading and trailing icons' size and colour, its leading and trailing space, the space between its parts, a disabled item's opacities, and the state layers. The colour style's set is `md.comp.menus.standard` when the page chose none, and `md.comp.menus.vibrant` when it chose vibrant. Witness: the select's menu spec rows compare each part with that token, in each colour style, through the package's `effective` for a token that the package selects, and as RD-86 property 2 says for a value that it gives by hand. Today the rows of the container's shape and colour, the item's height, the icons' size and the item's inline space fail.
+
+> Which expressive token, if any, gives the container's block padding: `md.comp.menus` has `group.padding` and `gap`, both 2, and `menu-item.{top,bottom}-space`, both 8.
+
+— ARCHITECT
+
+2026-12-02T18:06:08Z
+### Amendment 3
+
+Q3 has its answer, (a), which the owner gave on 2026-12-02, relayed by the coordinator. The owner then supplied a screenshot of the expressive menus spec page's redline. The architect read it and recorded its values in words in `material-x/menu-1`'s plan (`f4c4d7b75`), and `repo:RD-91` property 10 states the container's block padding that it gives. _Not read_ no longer lists that padding, and it says that the record reads the redline from that screenshot.
+
+> A browser run: the table is read from the store and the source. The menus spec page, which this environment can't read. The owner's reading, relayed by the coordinator, is that its expressive redline marks 8 between an item's elements and a 48 item, where the tokens give 12 and 44. The expressive menus spec page's block padding for the vertical menu's container, which Q3 asks.
+
+— ARCHITECT
+
+2026-12-02T18:14:34Z
+### Amendment 4
+
+Records two edits that removed quotations of the owner, at the owner's request.
+
+Edited: Amendment 1 at 2026-12-02T17:57:40Z
+
+Amendment 1's sentence on the owner's answers to Q1 and Q2 lost its quotations of the owner, and nothing else in it changed. The body's answers to Q1 and Q2 lost theirs in the same way, in an edit before revision 3, and Amendment 3 doesn't say so. The body goes to revision 4 with no other change, and no property changes.
+
+> A quotation of the owner, removed at the owner's request.
+
+— ARCHITECT
+
+Comments left out: 2
