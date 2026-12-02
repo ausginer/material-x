@@ -118,6 +118,8 @@ Nobody edits an amendment after it is posted, with one exception, and a correcti
 
 The tool accepts an edited amendment only when each edit that GitHub lists for it was made by the owner's account and has that line in an amendment that comes after the edited one and was posted no earlier than the edit. A second edit needs a record of its own. A quotation of the owner that a change of the body removes is recorded by that change's amendment, which quotes none of it and says _"A quotation of the owner, removed at the owner's request."_ in place of the replaced text.
 
+**A body edit that removed a quotation of the owner without its amendment** is recorded by the next amendment, with a line of its own that is exactly `Edited: the body at <time>`, where `<time>` is the edit's time as GitHub gives it and as the tool's refusal prints it. The amendment says that the edit removed a quotation of the owner at the owner's request, and quotes none of the removed text. The tool accepts a body edit that doesn't save the next revision only with that line, in an amendment posted no earlier than the edit.
+
 ## Registering
 
 Any slot's architect registers a finding, because GitHub allocates its number.
@@ -154,7 +156,7 @@ A role that isn't the architect stops at a refusal and reports it. A failure of 
 **The sound amendments** run from 1 in order, each in its form, and unedited or with each of its edits recorded as [the amendment](#the-amendment) allows, up to the first that isn't. **R** is one more than the greatest number that the body or an amendment has.
 
 1. Edit the body into its form, with the text that is to apply and `Revision R`. Set exactly one `tier:` label.
-2. Post the amendments after the sound ones, in order, up to Amendment R. Each has the text that it had, and one whose number had no text says so. Amendment R names the fault and quotes any text that would be lost.
+2. Post the amendments after the sound ones, in order, up to Amendment R. Each has the text that it had, and one whose number had no text says so. Amendment R names the fault and quotes any text that would be lost. It also has the line `Edited: the body at <time>` for each body edit that the tool refuses once step 3 is done, the edit of step 1 included.
 3. Delete every amendment that was there before step 2 and isn't sound.
 4. Run the tool at revision R.
 
