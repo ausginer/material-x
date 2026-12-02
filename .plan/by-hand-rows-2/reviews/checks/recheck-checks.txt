@@ -1,0 +1,266 @@
+# #406 recheck at 9a89a07fe (repo/by-hand-rows-2), slot h, 2026-12-02. Since the feature proof at 29084e064.
+
+## §1 What changed since 29084e064
+$ git log --oneline 29084e064..9a89a07fe --first-parent
+9a89a07fe Merge remote-tracking branch 'origin/main' into repo/by-hand-rows-2
+02abf8958 material-x: the select menu's block padding, item inline padding, gap and disabled opacity have no row until the menu draws the expressive menu (#414)
+1a4d7c7e1 repo: the owner's withdrawal of OD-1 removes #406's four select menu reads until the menu draws the expressive menu (#414), and RD-86 property 5 says so [noci]
+41290c78f material-x: the select menu's disabled opacity row states 0.38, cited to the baseline md.comp.menu's deprecated token, as the ruling on #406's reviewer-1 says
+aac04b97f repo: the select's menu reads the baseline menu's sets, not the expressive md.comp.menus, so its disabled opacity is a literal cited to md.comp.menu (RD-86 property 5) [noci]
+$ git diff --stat 29084e064 02abf8958
+ .plan/by-hand-rows-2/by-hand-rows-plan.md          | 60 ++++++++++++++++-
+ .plan/by-hand-rows-2/by-hand-rows-report.md        | 32 ++++-----
+ .plan/by-hand-rows-2/checks/menu-sets.txt          | 27 ++++++++
+ .plan/by-hand-rows-2/checks/witness.txt            |  6 +-
+ .plan/by-hand-rows-2/probes/menu-sets.ts           | 49 ++++++++++++++
+ .plan/decisions/RD-86.md                           |  2 +-
+ packages/material-x/src/select/styles/utils.ts     | 14 ++--
+ .../tests/select/select.spec.browser.test.ts       | 78 +---------------------
+ 8 files changed, 165 insertions(+), 103 deletions(-)
+$ git diff --name-only 29084e064 9a89a07fe -- 'packages/material-x/tests/**/*.spec.browser.test.ts' 'packages/*/src/**'
+packages/core/src/controllers/useShadowDOM.ts
+packages/core/src/traits/linkable.ts
+packages/material-x/src/button/ButtonCore.ts
+packages/material-x/src/button/SwitchCore.ts
+packages/material-x/src/button/button.ts
+packages/material-x/src/button/link-button.ts
+packages/material-x/src/button/split-button.ts
+packages/material-x/src/core/utils/useCore.ts
+packages/material-x/src/list/list-link-item.ts
+packages/material-x/src/select/styles/utils.ts
+packages/material-x/tests/select/select.spec.browser.test.ts
+# The other changed sources came with main (#412, #407). The witness probe mutates these files; of them only utils.ts changed:
+$ git diff --stat 29084e064 9a89a07fe -- <the 12 files that witness-engine.ts mutates>
+ packages/material-x/src/select/styles/utils.ts | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+## §2 The removal in the tree
+$ grep -rn <the four token paths and the four constants> packages/material-x/tests packages/material-x/src
+packages/material-x/src/select/styles/utils.ts:77:    'menu.container.padding.block': '8px',
+packages/material-x/src/select/styles/utils.ts:78:    'menu.list-item.padding.inline': '12px',
+packages/material-x/src/select/styles/utils.ts:79:    'menu.list-item.gap': '12px',
+packages/material-x/src/select/styles/utils.ts:87:    'menu.list-item.disabled.opacity': '0.38',
+packages/material-x/src/select/styles/default/main.styles.css:24:      var(--_menu-container-padding-block)
+packages/material-x/src/select/styles/default/main.styles.css:81:  padding: var(--_menu-container-padding-block) 0;
+packages/material-x/src/select/styles/option/main.styles.css:10:  gap: var(--_menu-list-item-gap);
+packages/material-x/src/select/styles/option/main.styles.css:12:  padding-inline: var(--_menu-list-item-padding-inline);
+packages/material-x/src/select/styles/option/main.styles.css:53:      calc(var(--_menu-list-item-disabled-opacity) * 100%),
+# No test file names them. The package gives them in utils.ts and the CSS draws them.
+$ grep -n "should pad the menu\|should pad each item\|gap\|at its opacity\|#414" packages/material-x/tests/select/select.spec.browser.test.ts
+411:// The menu's block padding, an item's inline padding, the gap between an
+413:// menu draws the expressive menu (#414).
+$ sed -n 66,75p packages/material-x/src/select/styles/utils.ts
+/**
+ * The menu's values that the select's sets don't give. The container's block
+ * padding, the item's inline padding, the gap between its parts and a disabled
+ * item's opacity are the baseline menu's, which the select's menu draws until
+ * it draws the expressive menu (#414). The state layers are `md.sys.state` opacities over the item's
+ * label color, as the list's items draw them. The motion is `md.sys.motion`'s
+ * expressive fast spatial curve for the size and its fast effects curve for
+ * the fade.
+ */
+function createSpecialMenuTokens(set: string): TokenSet {
+
+## §3 CI: verify 46706145124 on 9a89a07fe (pull_request), success
+headSha 9a89a07fe2385dc40a8e8c58a77829e4975b8dcf success
+  scope: success (142852703056)
+  system-deps (firefox): success (142852907416)
+  system-deps (chromium): success (142852907481)
+  static: success (142852907510)
+  system-deps (webkit): success (142852907526)
+  records: skipped (142852910700)
+  firefox: success (142853175461)
+  chromium: success (142853175500)
+  measurements: success (142853175520)
+  docs: success (142853175589)
+  webkit: success (142853175598)
+  deploy: skipped (142854606721)
+  verify: success (142862393231)
+# job chromium, select files and totals
+ ✓  browser/material-x (chromium)  tests/select/select.browser.test.ts (109 tests | 1 skipped) 12408ms
+ ✓  browser/material-x (chromium)  tests/select/select-a11y.browser.test.ts (30 tests) 2115ms
+ ✓  browser/material-x (chromium)  tests/select/option.browser.test.ts (11 tests) 1028ms
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (2 tests) 183ms
+ ✓  spec/material-x (chromium)  tests/select/select.spec.browser.test.ts (89 tests) 8105ms
+ ✓  visual/material-x (chromium)  tests/select/select.visual.browser.test.ts (4 tests) 805ms
+ Test Files  221 passed (221)
+      Tests  6346 passed | 2 expected fail | 14 skipped (6362)
+# job firefox, select files and totals
+ ✓  browser/material-x/firefox (firefox)  tests/select/select.browser.test.ts (109 tests | 1 skipped) 9971ms
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped) 440ms
+ ✓  browser/material-x/firefox (firefox)  tests/select/option.browser.test.ts (11 tests) 1004ms
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (2 tests) 162ms
+ ✓  spec/material-x/firefox (firefox)  tests/select/select.spec.browser.test.ts (89 tests) 7779ms
+ Test Files  157 passed | 1 skipped (158)
+      Tests  4978 passed | 3 expected fail | 251 skipped (5232)
+# job webkit, select files and totals
+ ✓  browser/material-x/webkit (webkit)  tests/select/select.browser.test.ts (109 tests | 3 skipped) 11726ms
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped) 398ms
+ ✓  browser/material-x/webkit (webkit)  tests/select/option.browser.test.ts (11 tests) 2081ms
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (2 tests) 198ms
+ ✓  spec/material-x/webkit (webkit)  tests/select/select.spec.browser.test.ts (89 tests) 8234ms
+ Test Files  157 passed | 1 skipped (158)
+      Tests  4968 passed | 7 expected fail | 257 skipped (5232)
+$ gh pr view 406 --json headRefOid,mergeStateStatus,state
+9a89a07fe2385dc40a8e8c58a77829e4975b8dcf CLEAN OPEN
+
+## §4 Local runs, slot h at 9a89a07fe, package builds rebuilt (aube exec just _package-builds), one engine at a time, nothing else running
+# probe: probes/select-recheck.ts, over the select's five non-visual test files
+
+== chromium: unmutated
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  240 passed | 1 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.container.padding.block': '8px' -> 'menu.container.padding.block': '4px'
+
+== chromium: menu block padding
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  240 passed | 1 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.padding.inline': '12px' -> 'menu.list-item.padding.inline': '16px'
+
+== chromium: menu item inline padding
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  240 passed | 1 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.gap': '12px' -> 'menu.list-item.gap': '16px'
+
+== chromium: menu item gap
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  240 passed | 1 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.disabled.opacity': '0.38' -> 'menu.list-item.disabled.opacity': '0.5'
+
+== chromium: menu item disabled opacity
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  240 passed | 1 skipped (241)
+
+packages/material-x/src/select/styles/default/tokens.ts: 'container.height': '56px' -> 'container.height': '48px'
+
+== chromium: container height
+exit 1; bridge throw: no
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 238 passed | 1 skipped (241)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:365 > select filled field geometry contract > should render the container height
+AssertionError: expected 52 to be 56 // Object.is equality
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:365 > select outlined field geometry contract > should render the container height
+AssertionError: expected 48 to be 56 // Object.is equality
+
+packages/material-x/src/select/styles/utils.ts: 'menu.container.padding.block': '8px' -> 'menu.container.padding.block': '4px'
+
+== firefox: menu block padding
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  217 passed | 24 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.padding.inline': '12px' -> 'menu.list-item.padding.inline': '16px'
+
+== firefox: menu item inline padding
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  217 passed | 24 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.gap': '12px' -> 'menu.list-item.gap': '16px'
+
+== firefox: menu item gap
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  217 passed | 24 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.disabled.opacity': '0.38' -> 'menu.list-item.disabled.opacity': '0.5'
+
+== firefox: menu item disabled opacity
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  217 passed | 24 skipped (241)
+
+packages/material-x/src/select/styles/default/tokens.ts: 'container.height': '56px' -> 'container.height': '48px'
+
+== firefox: container height
+exit 1; bridge throw: no
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 215 passed | 24 skipped (241)
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:365 > select filled field geometry contract > should render the container height
+AssertionError: expected 52 to be 56 // Object.is equality
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:365 > select outlined field geometry contract > should render the container height
+AssertionError: expected 48 to be 56 // Object.is equality
+
+packages/material-x/src/select/styles/utils.ts: 'menu.container.padding.block': '8px' -> 'menu.container.padding.block': '4px'
+
+== webkit: menu block padding
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  212 passed | 3 expected fail | 26 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.padding.inline': '12px' -> 'menu.list-item.padding.inline': '16px'
+
+== webkit: menu item inline padding
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  212 passed | 3 expected fail | 26 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.gap': '12px' -> 'menu.list-item.gap': '16px'
+
+== webkit: menu item gap
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  212 passed | 3 expected fail | 26 skipped (241)
+
+packages/material-x/src/select/styles/utils.ts: 'menu.list-item.disabled.opacity': '0.38' -> 'menu.list-item.disabled.opacity': '0.5'
+
+== webkit: menu item disabled opacity
+exit 0; bridge throw: no
+ Test Files  5 passed (5)
+      Tests  212 passed | 3 expected fail | 26 skipped (241)
+
+packages/material-x/src/select/styles/default/tokens.ts: 'container.height': '56px' -> 'container.height': '48px'
+
+== webkit: container height
+exit 1; bridge throw: no
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 210 passed | 3 expected fail | 26 skipped (241)
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:365 > select filled field geometry contract > should render the container height
+AssertionError: expected 52 to be 56 // Object.is equality
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:365 > select outlined field geometry contract > should render the container height
+AssertionError: expected 48 to be 56 // Object.is equality
+
+$ git status --short   # after the runs
+
+## §5 The plan's store reading, re-run (from packages/tproc)
+$ node ../../.plan/by-hand-rows-2/probes/menu-sets.ts | diff <(grep -v "^#" checks/menu-sets.txt) -
+IDENTICAL
+
+## §6 #414 at r1, read with node .scripts/finding.ts 414 r1: property 1's parts and Not read
+1. In both variants and in both colour styles, the select's menu draws each of its parts that `md.comp.menus`, or the set of the colour style that the page chose, gives a current token for, at that token's value, and draws no value of `md.comp.menu` or of the select sets' `menu.*` tokens. The parts are the container's shape, colour and elevation, the item's height, its label's typeface and colour, its leading and trailing icons' size and colour, its leading and trailing space, the space between its parts, a disabled item's opacities, and the state layers. The colour style's set is `md.comp.menus.standard` when the page chose none, and `md.comp.menus.vibrant` when it chose vibrant. Witness: the select's menu spec rows compare each part with that token, in each colour style, through the package's `effective` for a token that the package selects, and as RD-86 property 2 says for a value that it gives by hand. Today the rows of the container's shape and colour, the item's height, the icons' size and the item's inline space fail.
+A browser run: the table is read from the store and the source. The menus spec page, which this environment can't read. The owner's reading, relayed by the coordinator, is that its expressive redline marks 8 between an item's elements and a 48 item, where the tokens give 12 and 44. Which expressive token, if any, gives the container's block padding: `md.comp.menus` has `group.padding` and `gap`, both 2, and `menu-item.{top,bottom}-space`, both 8. The select's field and its redesign, which are separate work. How a page chooses the colour style, which the menu's own decision rules, since the owner asked on 2026-12-01 for the menu as a component of its own.
+
+## §7 CI: the other seven spec files in verify 46706145124's three engine jobs
+# job chromium
+ ✓  spec/material-x (chromium)  tests/slider/slider.spec.browser.test.ts (85 tests)
+ ✓  spec/material-x (chromium)  tests/list/list-item.spec.browser.test.ts (134 tests)
+ ✓  spec/material-x (chromium)  tests/text-field/text-field.spec.browser.test.ts (158 tests)
+ ✓  spec/material-x (chromium)  tests/core/elevation.spec.browser.test.ts (26 tests)
+ ✓  spec/material-x (chromium)  tests/top-app-bar/top-app-bar.spec.browser.test.ts (48 tests)
+ ✓  spec/material-x (chromium)  tests/button/button.color.spec.browser.test.ts (21 tests)
+ ✓  spec/material-x (chromium)  tests/core/elements/CheckableCore.spec.browser.test.ts (6 tests)
+# job firefox
+ ✓  spec/material-x/firefox (firefox)  tests/slider/slider.spec.browser.test.ts (85 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item.spec.browser.test.ts (134 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/text-field/text-field.spec.browser.test.ts (158 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/core/elevation.spec.browser.test.ts (26 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/top-app-bar/top-app-bar.spec.browser.test.ts (48 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.color.spec.browser.test.ts (21 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/core/elements/CheckableCore.spec.browser.test.ts (6 tests)
+# job webkit
+ ✓  spec/material-x/webkit (webkit)  tests/slider/slider.spec.browser.test.ts (85 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item.spec.browser.test.ts (134 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/core/elevation.spec.browser.test.ts (26 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/text-field/text-field.spec.browser.test.ts (158 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/top-app-bar/top-app-bar.spec.browser.test.ts (48 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.color.spec.browser.test.ts (21 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/core/elements/CheckableCore.spec.browser.test.ts (6 tests)

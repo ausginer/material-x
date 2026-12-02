@@ -1,0 +1,725 @@
+# Feature proof of #404 r0 on material-x/button-disabled-sources-1 at eb409b156, slot g, 2026-12-01. Each section names its command.
+
+## §1 Affected files, unmutated, Chromium, at eb409b156 (packages rebuilt with just _package-builds)
+# packages/core: aube exec just test tests/traits/linkable.browser.test.ts tests/controllers
+ Test Files  16 passed (16)
+      Tests  262 passed (262)
+# packages/material-x: MX_TEST_ENGINES=chromium aube exec just test tests/button tests/button-group tests/list tests/core/traits/focus-forwarding.browser.test.ts tests/aria-own-value.browser.test.ts tests/traits-baseline
+ Test Files  1 failed | 27 passed (28)
+      Tests  1 failed | 1572 passed (1573)
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:183 > mx-connected-button-group medium visual contract > should render a selected last button as a pill (85176ms, load average 28 from other slots)
+# that file alone, load average falling:
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+
+## §2 CI: verify run 46684456507 on eb409b1563aaa82ca0e172524d174c0e346a3ca9, conclusion success, full run (all jobs success; records and deploy skipped)
+# firefox job log
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-disabled.browser.test.ts (44 tests) 2406ms
+ ✓  browser/core/firefox (firefox)  tests/traits/linkable.browser.test.ts (10 tests) 65ms
+ Test Files  157 passed | 1 skipped (158)
+      Tests  4980 passed | 3 expected fail | 251 skipped (5234)
+# webkit job log
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-disabled.browser.test.ts (44 tests) 2196ms
+ ✓  browser/core/webkit (webkit)  tests/traits/linkable.browser.test.ts (10 tests) 88ms
+ Test Files  157 passed | 1 skipped (158)
+      Tests  4970 passed | 7 expected fail | 257 skipped (5234)
+
+## §3 The witness: the rows at aeedf9ca1 (before the repair, over the owner's patch), core rebuilt there, verbose reporter
+# MX_TEST_ENGINES=chromium aube exec just test tests/button-group/button-group-disabled.browser.test.ts
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:121 > mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:128 > mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:121 > mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:128 > mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      Tests  36 failed | 8 passed (44)
+# MX_TEST_ENGINES=firefox aube exec just test tests/button-group/button-group-disabled.browser.test.ts
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:121 > mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:128 > mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:121 > mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:128 > mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      Tests  36 failed | 8 passed (44)
+# MX_TEST_ENGINES=webkit aube exec just test tests/button-group/button-group-disabled.browser.test.ts
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:121 > mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:128 > mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:121 > mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:128 > mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ × |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      Tests  36 failed | 8 passed (44)
+
+## §4 Mutations, each applied alone in slot g and reverted; node probes/mutate.ts.txt <id>. Core is rebuilt for M4 and M5.
+# M1 and M2, per file (a run of all files in one process stops after M1 lets the anchor navigate the test iframe):
+M1 chromium button-group-disabled.browser.test.ts: Tests  8 failed | 36 passed (44)
+      mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+M1 chromium button.browser.test.ts: Tests  5 failed | 21 passed (27)
+      mx-link-button > should remove its destination when disabled
+      mx-link-button > should mark the native anchor aria-disabled when disabled
+      mx-link-button > should keep the disabled anchor's aria-disabled when it moves after the host lost its own
+      mx-link-button > should keep the disabled anchor's aria-disabled set after the host lost its own while disconnected
+      mx-link-button > should remove the disabled anchor from the tab order
+M1 chromium split-button.browser.test.ts: Tests  59 passed (59)
+M1 chromium zz-review-404-probe.browser.test.ts: Tests  6 failed | 2 passed (8)
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+M1 firefox button-group-disabled.browser.test.ts: Tests  8 failed | 36 passed (44)
+      mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+M1 firefox button.browser.test.ts: Tests  5 failed | 20 passed | 1 expected fail (27)
+      mx-link-button > should remove its destination when disabled
+      mx-link-button > should mark the native anchor aria-disabled when disabled
+      mx-link-button > should keep the disabled anchor's aria-disabled when it moves after the host lost its own
+      mx-link-button > should keep the disabled anchor's aria-disabled set after the host lost its own while disconnected
+      mx-link-button > should remove the disabled anchor from the tab order
+M1 firefox split-button.browser.test.ts: Tests  55 passed | 4 skipped (59)
+M1 firefox zz-review-404-probe.browser.test.ts: Tests  6 failed | 2 passed (8)
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+M1 webkit button-group-disabled.browser.test.ts: Tests  8 failed | 36 passed (44)
+      mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+M1 webkit button.browser.test.ts: Tests  5 failed | 21 passed (27)
+      mx-link-button > should remove its destination when disabled
+      mx-link-button > should mark the native anchor aria-disabled when disabled
+      mx-link-button > should keep the disabled anchor's aria-disabled when it moves after the host lost its own
+      mx-link-button > should keep the disabled anchor's aria-disabled set after the host lost its own while disconnected
+      mx-link-button > should remove the disabled anchor from the tab order
+M1 webkit split-button.browser.test.ts: Tests  55 passed | 4 skipped (59)
+M1 webkit zz-review-404-probe.browser.test.ts: Tests  6 failed | 2 passed (8)
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+M2 chromium button-group-disabled.browser.test.ts: Tests  40 failed | 4 passed (44)
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+M2 chromium button.browser.test.ts: Tests  10 failed | 16 passed (27)
+      mx-button > should expose disabled state to the native button
+      mx-icon-button > should expose disabled state to the native button
+      mx-button > should suppress activation when disabled
+      mx-icon-button > should suppress activation when disabled
+      mx-button > should leave focus where it was when the host is disabled
+      mx-link-button > should remove its destination when disabled
+      mx-link-button > should mark the native anchor aria-disabled when disabled
+      mx-link-button > should keep the disabled anchor's aria-disabled when it moves after the host lost its own
+      mx-link-button > should keep the disabled anchor's aria-disabled set after the host lost its own while disconnected
+      mx-link-button > should remove the disabled anchor from the tab order
+M2 chromium split-button.browser.test.ts: Tests  59 passed (59)
+M2 chromium zz-review-404-probe.browser.test.ts: Tests  8 passed (8)
+M2 firefox button-group-disabled.browser.test.ts: Tests  40 failed | 4 passed (44)
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+M2 firefox button.browser.test.ts: Tests  10 failed | 15 passed | 1 expected fail (27)
+      mx-button > should expose disabled state to the native button
+      mx-button > should suppress activation when disabled
+      mx-icon-button > should expose disabled state to the native button
+      mx-icon-button > should suppress activation when disabled
+      mx-button > should leave focus where it was when the host is disabled
+      mx-link-button > should remove its destination when disabled
+      mx-link-button > should mark the native anchor aria-disabled when disabled
+      mx-link-button > should keep the disabled anchor's aria-disabled when it moves after the host lost its own
+      mx-link-button > should keep the disabled anchor's aria-disabled set after the host lost its own while disconnected
+      mx-link-button > should remove the disabled anchor from the tab order
+M2 firefox split-button.browser.test.ts: Tests  55 passed | 4 skipped (59)
+M2 firefox zz-review-404-probe.browser.test.ts: Tests  8 passed (8)
+M2 webkit button-group-disabled.browser.test.ts: Tests  40 failed | 4 passed (44)
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+M2 webkit button.browser.test.ts: Tests  11 failed | 16 passed (27)
+      mx-button > should expose disabled state to the native button
+      mx-icon-button > should expose disabled state to the native button
+      mx-button > should suppress activation when disabled
+      mx-icon-button > should suppress activation when disabled
+      mx-button > should leave focus where it was when the host is disabled
+      mx-link-button > should remove its destination when disabled
+      mx-link-button > should mark the native anchor aria-disabled when disabled
+      mx-link-button > should keep the disabled anchor's aria-disabled when it moves after the host lost its own
+      mx-link-button > should keep the disabled anchor's aria-disabled set after the host lost its own while disconnected
+      mx-link-button > should remove the disabled anchor from the tab order
+      mx-link-button > should suppress click propagation when disabled
+M2 webkit split-button.browser.test.ts: Tests  55 passed | 4 skipped (59)
+M2 webkit zz-review-404-probe.browser.test.ts: Tests  8 passed (8)
+# M3 to M6, the four files in one process (138 rows):
+M3 chromium material-x: Tests  75 failed | 63 passed (138)
+      mx-button in a button group > should derive disabled state from the group context
+      mx-split-button disabled > as an initial attribute > should disable both native buttons
+      mx-split-button disabled > as an attribute set later > should disable both native buttons
+      mx-split-button disabled > as a property > should disable both native buttons
+      mx-split-button disabled > as an initial attribute > should leave no tab stop
+      mx-split-button disabled > as an attribute set later > should leave no tab stop
+      mx-split-button disabled > as a property > should leave no tab stop
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+      mx-split-button disabled > as an attribute set later > should fire no event for a click on the leading button
+      mx-split-button disabled > as a property > should fire no event for a click on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+      mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+      mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+      mx-split-button disabled > as a property > should fire no event for a key on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+      mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+      mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+      mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+      mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+      mx-split-button disabled > as a property > should draw the leading button as disabled
+      mx-split-button disabled > as a property > should draw the trailing button as disabled
+      mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+M3 firefox material-x: Tests  75 failed | 58 passed | 1 expected fail | 4 skipped (138)
+      mx-button in a button group > should derive disabled state from the group context
+      mx-split-button disabled > as an initial attribute > should disable both native buttons
+      mx-split-button disabled > as an attribute set later > should disable both native buttons
+      mx-split-button disabled > as a property > should disable both native buttons
+      mx-split-button disabled > as an initial attribute > should leave no tab stop
+      mx-split-button disabled > as an attribute set later > should leave no tab stop
+      mx-split-button disabled > as a property > should leave no tab stop
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+      mx-split-button disabled > as an attribute set later > should fire no event for a click on the leading button
+      mx-split-button disabled > as a property > should fire no event for a click on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+      mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+      mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+      mx-split-button disabled > as a property > should fire no event for a key on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+      mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+      mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+      mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+      mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+      mx-split-button disabled > as a property > should draw the leading button as disabled
+      mx-split-button disabled > as a property > should draw the trailing button as disabled
+      mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+M3 webkit material-x: Tests  75 failed | 59 passed | 4 skipped (138)
+      mx-button in a button group > should derive disabled state from the group context
+      mx-split-button disabled > as an initial attribute > should disable both native buttons
+      mx-split-button disabled > as an attribute set later > should disable both native buttons
+      mx-split-button disabled > as a property > should disable both native buttons
+      mx-split-button disabled > as an initial attribute > should leave no tab stop
+      mx-split-button disabled > as an attribute set later > should leave no tab stop
+      mx-split-button disabled > as a property > should leave no tab stop
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+      mx-split-button disabled > as an attribute set later > should fire no event for a click on the leading button
+      mx-split-button disabled > as a property > should fire no event for a click on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an attribute set later > should fire no event for a click on the trailing button
+      mx-split-button disabled > as a property > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+      mx-split-button disabled > as an attribute set later > should fire no event for a key on the leading button
+      mx-split-button disabled > as a property > should fire no event for a key on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an attribute set later > should fire no event for a key on the trailing button
+      mx-split-button disabled > as a property > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+      mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+      mx-split-button disabled > as an attribute set later > should draw the leading button as disabled
+      mx-split-button disabled > as an attribute set later > should draw the trailing button as disabled
+      mx-split-button disabled > as a property > should draw the leading button as disabled
+      mx-split-button disabled > as a property > should draw the trailing button as disabled
+      mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+      mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+      mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+M4 chromium material-x: Tests  4 failed | 134 passed (138)
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+M4 chromium core: Tests  10 passed (10)
+M4 firefox material-x: Tests  4 failed | 129 passed | 1 expected fail | 4 skipped (138)
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+M4 firefox core: Tests  10 passed (10)
+M4 webkit material-x: Tests  4 failed | 130 passed | 4 skipped (138)
+      mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+      mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+M4 webkit core: Tests  10 passed (10)
+M5 chromium material-x: Tests  2 failed | 136 passed (138)
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+M5 chromium core: Tests  10 passed (10)
+M5 firefox material-x: Tests  2 failed | 131 passed | 1 expected fail | 4 skipped (138)
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+M5 firefox core: Tests  10 passed (10)
+M5 webkit material-x: Tests  2 failed | 132 passed | 4 skipped (138)
+      probe mx-button-group > P1 href set while the group disables it
+      probe mx-connected-button-group > P1 href set while the group disables it
+M5 webkit core: Tests  10 passed (10)
+M6 chromium material-x: Tests  13 failed | 125 passed (138)
+      mx-button in a button group > should derive disabled state from the group context
+      mx-split-button disabled > as an initial attribute > should disable both native buttons
+      mx-split-button disabled > as an initial attribute > should leave no tab stop
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+      mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+M6 firefox material-x: Tests  13 failed | 120 passed | 1 expected fail | 4 skipped (138)
+      mx-button in a button group > should derive disabled state from the group context
+      mx-split-button disabled > as an initial attribute > should disable both native buttons
+      mx-split-button disabled > as an initial attribute > should leave no tab stop
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+      mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+M6 webkit material-x: Tests  13 failed | 121 passed | 4 skipped (138)
+      mx-button in a button group > should derive disabled state from the group context
+      mx-split-button disabled > as an initial attribute > should disable both native buttons
+      mx-split-button disabled > as an initial attribute > should leave no tab stop
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a click on the trailing button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the leading button
+      mx-split-button disabled > as an initial attribute > should fire no event for a key on the trailing button
+      mx-split-button disabled > as an initial attribute > should draw the leading button as disabled
+      mx-split-button disabled > as an initial attribute > should draw the trailing button as disabled
+      probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+      probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+      probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+
+## §5 Probes at eb409b156, probes/review-probe-404.browser.test.ts.txt, in each engine
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:31 > probe mx-button-group > P1 connect-time: a link button connected into a group that already has disabled
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:61 > probe mx-button-group > P1 parsed: a link button parsed inside a disabled group
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:69 > probe mx-button-group > P1 href set while the group disables it
+PROBE moved-out mx-button-group [[true,true],[true,true],[true,true],[true,true]]
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:82 > probe mx-button-group > beyond: moved out of a disabled group, then own on and off
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:31 > probe mx-connected-button-group > P1 connect-time: a link button connected into a group that already has disabled
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:61 > probe mx-connected-button-group > P1 parsed: a link button parsed inside a disabled group
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:69 > probe mx-connected-button-group > P1 href set while the group disables it
+PROBE moved-out mx-connected-button-group [[true,true],[true,true],[true,true],[true,true]]
+ ✓ |browser (chromium)| tests/button-group/zz-review-404-probe.browser.test.ts:82 > probe mx-connected-button-group > beyond: moved out of a disabled group, then own on and off
+      Tests  52 passed (52)
+# firefox: Tests  8 passed (8); webkit: Tests  8 passed (8)
+
+## §6 A button moved out of a disabled group: [state, native disabled] in the group, after the move, after own on, after own off (Chromium)
+# eb409b156:
+PROBE moved-out mx-button-group [[true,true],[true,true],[true,true],[true,true]]
+PROBE moved-out mx-connected-button-group [[true,true],[true,true],[true,true],[true,true]]
+# 5b151e932 (main, core rebuilt there):
+PROBE moved-out mx-button-group [[true,true],[true,true],[true,true],[false,false]]
+PROBE moved-out mx-connected-button-group [[true,true],[true,true],[true,true],[false,false]]
+
+## §7 Size: the size comment on #412 matches checks/size.txt's total column for every row it lists (button +15, icon-button -27, link-button -22, switch-icon-button -4, split-button +18, list-link-item +39, text-field +29, complete +19; drag complete 0).

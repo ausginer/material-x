@@ -1,0 +1,23 @@
+# r401.browser.test.ts.txt, run on 2026-12-01 by the implementer on material-x/linear-progress-indicator-1
+# at a2e3dbfa6, copied into packages/material-x/tests/zz-probe/ while it ran and removed after:
+#   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/zz-probe/r401.browser.test.ts
+# In one page: no indicator connected, reduced motion set to the first value, an indicator drawn
+# for two frames and removed, reduced motion set to the second value, a new indicator drawn for two
+# frames. The names are the new indicator's running animations. Each element's pair runs with
+# every indicator of both kinds removed first.
+
+PROBE webkit
+linear false->true: earlier [phase] new []
+linear true->false: earlier [] new [phase]
+loading false->true: earlier [rotation turn morph pulse] new [rotation turn morph pulse]
+loading true->false: earlier [rotation turn morph pulse] new [rotation turn morph pulse]
+
+PROBE chromium
+linear false->true: earlier [phase] new []
+linear true->false: earlier [] new [phase]
+loading false->true: earlier [rotation turn morph pulse] new [rotation]
+loading true->false: earlier [rotation] new [rotation turn morph pulse]
+
+# Reading: in Playwright's WebKit, the linear progress indicator takes each change of reduced
+# motion in #401's sequence, and the loading indicator, in the same page, keeps the motion it
+# first took. The cause of the difference wasn't read.

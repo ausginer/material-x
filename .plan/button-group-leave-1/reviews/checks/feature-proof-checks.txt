@@ -1,0 +1,390 @@
+# #422 feature proof, slot e at ddcda9dd1 (material-x/button-group-leave-1), 2026-12-02
+
+## §1 The tree
+$ git rev-parse HEAD origin/material-x/button-group-leave-1; git merge-base HEAD origin/main
+ddcda9dd1f08bbdcad665c350e16f6f9c430aca1
+ddcda9dd1f08bbdcad665c350e16f6f9c430aca1
+76d414a5d47e52f0b214da35b3bfc11323c0555a
+$ git log --oneline 76d414a5d..HEAD
+ddcda9dd1 repo: #413's report records the witness, both mutations, the button suites and the size reading
+6ed7aac6f material-x: a button taken out of a button group drops the group's disabled, colour, size and shape (#413)
+c875c806f repo: #413's plan drops a group's disabled, colour, size and shape from a button that no group answers [noci]
+$ git diff --stat 76d414a5d HEAD
+ .../button-group-leave-plan.md                     |  56 ++++
+ .../button-group-leave-report.md                   |  55 ++++
+ .plan/button-group-leave-1/checks/after.txt        |  11 +
+ .../checks/mutation-helper-reverted.txt            | 221 ++++++++++++++++
+ .../checks/mutation-unconditional-delete.txt       |  67 +++++
+ .plan/button-group-leave-1/checks/size-after.json  | 284 +++++++++++++++++++++
+ .plan/button-group-leave-1/checks/size-before.json | 284 +++++++++++++++++++++
+ .../button-group-leave-1/checks/witness-after.txt  |  11 +
+ packages/material-x/src/button/ButtonCore.ts       |  62 ++++-
+ packages/material-x/src/core/utils/useContext.ts   |  32 +--
+ .../button-group-leave.browser.test.ts             | 152 +++++++++++
+ 11 files changed, 1205 insertions(+), 30 deletions(-)
+$ git diff --stat c875c806f 6ed7aac6f -- packages/material-x/tests   # no existing test edited
+ .../button-group-leave.browser.test.ts             | 152 +++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
+$ git grep -l "core/utils/useContext" -- packages/material-x/src   # the helper's users
+packages/material-x/src/button-group/button-group-context.ts
+packages/material-x/src/button/ButtonCore.ts
+packages/material-x/src/button/SwitchCore.ts
+# button-group-context.ts imports only its types.
+
+## §2 origin/main since the merge base
+$ git log --oneline 76d414a5d..origin/main
+f158bb6ad repo: spec rows whose value the package gives by hand compare with the requirement's token, motion entry, formula or cited literal (#395) (#406)
+$ git diff --name-only 76d414a5d origin/main | grep -v "^\.plan/"
+packages/material-x/src/select/styles/utils.ts
+packages/material-x/tests/button/button.color.spec.browser.test.ts
+packages/material-x/tests/core/elements/CheckableCore.spec.browser.test.ts
+packages/material-x/tests/core/elevation.spec.browser.test.ts
+packages/material-x/tests/list/list-item.spec.browser.test.ts
+packages/material-x/tests/select/select.spec.browser.test.ts
+packages/material-x/tests/slider/slider.spec.browser.test.ts
+packages/material-x/tests/text-field/text-field.spec.browser.test.ts
+packages/material-x/tests/top-app-bar/top-app-bar.spec.browser.test.ts
+$ git merge-tree --write-tree HEAD origin/main >/dev/null && echo "merges cleanly"
+merges cleanly
+# verify 46867655648 checks out the merge with f158bb6ad (scope job 143413170847):
+HEAD is now at bfbe78c7 Merge ddcda9dd1f08bbdcad665c350e16f6f9c430aca1 into f158bb6addc0679e26d86b8c028c36edf5a645fd
+
+## §3 Unmutated, Chromium (package builds rebuilt with aube exec just _package-builds)
+$ aube exec just test tests/button-group/button-group-leave.browser.test.ts
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+$ aube exec just test tests/button tests/button-group   # behaviour and spec projects
+ Test Files  18 passed (18)
+      Tests  537 passed (537)
+# files per project:
+|browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts
+|browser (chromium)| tests/button-group/button-group-late-switch.browser.test.ts
+|browser (chromium)| tests/button-group/button-group-leave.browser.test.ts
+|browser (chromium)| tests/button-group/button-group-order.browser.test.ts
+|browser (chromium)| tests/button-group/button-group-rtl.browser.test.ts
+|browser (chromium)| tests/button-group/button-group-switch-order.browser.test.ts
+|browser (chromium)| tests/button-group/button-group.browser.test.ts
+|browser (chromium)| tests/button/SwitchCore.browser.test.ts
+|browser (chromium)| tests/button/button-label-breaks.browser.test.ts
+|browser (chromium)| tests/button/button.browser.test.ts
+|browser (chromium)| tests/button/split-button.browser.test.ts
+|spec (chromium)| tests/button-group/button-group-focus.spec.browser.test.ts
+|spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts
+|spec (chromium)| tests/button-group/button-group.spec.browser.test.ts
+|spec (chromium)| tests/button/button.color.spec.browser.test.ts
+|spec (chromium)| tests/button/button.override.spec.browser.test.ts
+|spec (chromium)| tests/button/button.spec.browser.test.ts
+|spec (chromium)| tests/button/outline-width.spec.browser.test.ts
+
+## §4 Mutations, one engine at a time: probes/mutate-413.ts.txt over #413's rows (14) and the review probe (9)
+
+== chromium MH: the helper reverted to c875c806f: no delivery when no provider answers
+exit 1
+      Tests  15 failed | 8 passed (23)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: probe: P8 property 2 for the other four elements
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+
+== chromium MN: the helper's no-provider delivery skips `disabled`
+exit 1
+      Tests  12 failed | 11 passed (23)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+
+== chromium MD: the group's delivery deletes the group's old state unconditionally
+exit 1
+      Tests  4 failed | 19 passed (23)
+  failed: probe: P2 own and group name the same state, in the group
+  failed: probe: P8 property 2 for the other four elements
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+
+== chromium MO: the group's delivery deletes the delivery's old value, not the kept one
+exit 1
+      Tests  6 failed | 17 passed (23)
+  failed: probe: P1 moved straight from one group into another
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: probe: P8 property 2 for the other four elements
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+
+== chromium MG: the own attribute's change deletes its old state even when the group names it
+exit 1
+      Tests  1 failed | 22 passed (23)
+  failed: probe: P2 own and group name the same state, in the group
+
+
+== firefox MH: the helper reverted to c875c806f: no delivery when no provider answers
+exit 1
+      Tests  15 failed | 8 passed (23)
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: probe: P8 property 2 for the other four elements
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+
+== firefox MN: the helper's no-provider delivery skips `disabled`
+exit 1
+      Tests  12 failed | 11 passed (23)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+
+== firefox MD: the group's delivery deletes the group's old state unconditionally
+exit 1
+      Tests  4 failed | 19 passed (23)
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+  failed: probe: P2 own and group name the same state, in the group
+  failed: probe: P8 property 2 for the other four elements
+
+== firefox MO: the group's delivery deletes the delivery's old value, not the kept one
+exit 1
+      Tests  6 failed | 17 passed (23)
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: probe: P1 moved straight from one group into another
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: probe: P8 property 2 for the other four elements
+
+== firefox MG: the own attribute's change deletes its old state even when the group names it
+exit 1
+      Tests  1 failed | 22 passed (23)
+  failed: probe: P2 own and group name the same state, in the group
+
+
+== webkit MH: the helper reverted to c875c806f: no delivery when no provider answers
+exit 1
+      Tests  15 failed | 8 passed (23)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: probe: P8 property 2 for the other four elements
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+
+== webkit MN: the helper's no-provider delivery skips `disabled`
+exit 1
+      Tests  12 failed | 11 passed (23)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+
+== webkit MD: the group's delivery deletes the group's old state unconditionally
+exit 1
+      Tests  4 failed | 19 passed (23)
+  failed: probe: P2 own and group name the same state, in the group
+  failed: probe: P8 property 2 for the other four elements
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+
+== webkit MO: the group's delivery deletes the delivery's old value, not the kept one
+exit 1
+      Tests  6 failed | 17 passed (23)
+  failed: probe: P1 moved straight from one group into another
+  failed: probe: P6 nested in a div in a disabled group, moved out
+  failed: probe: P7 only disconnected keeps the group values until it connects
+  failed: probe: P8 property 2 for the other four elements
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+
+== webkit MG: the own attribute's change deletes its old state even when the group names it
+exit 1
+      Tests  1 failed | 22 passed (23)
+  failed: probe: P2 own and group name the same state, in the group
+
+# The failing rows, with the engine removed from the heading, are identical in the three engines (38 lines each):
+$ diff norm-chromium.txt norm-firefox.txt && diff norm-chromium.txt norm-webkit.txt && echo SAME
+SAME
+
+## §5 MG over the committed button and button-group suites, Chromium (the probe file was present)
+      Tests  1 failed | 545 passed (546)
+ FAIL  |browser (chromium)| tests/button-group/zz-review-413-probe.browser.test.ts:63 > review 413 probe > P2 own and group name the same state, in the group
+# 546 = the 537 committed rows + the probe's 9. Only the probe's P2 fails.
+
+## §6 The review probe, unmutated, in the three engines (--silent=false)
+# chromium
+      Tests  9 passed (9)
+# firefox
+      Tests  9 passed (9)
+# webkit
+      Tests  9 passed (9)
+# readings (identical in the three engines):
+P1 {"inA":[["tonal","large"],true],"sync":[["tonal","large"],true],"inB":[["outlined"],false]}
+P2 {"both":["tonal"],"groupOff":["tonal"],"ownOff":["tonal"],"groupChanged":["outlined"]}
+P3 {"sync":[true,["tonal"]],"after":[true,["tonal"]]}
+P4 mx-switch-button {"inGroup":[true,true],"out":[true,true,true]}
+P4 mx-switch-icon-button {"inGroup":[true,true],"out":[true,true,true]}
+P5 {"n":["mx-button","mx-icon-button"],"before":[true,true],"sync":[true,true],"after":[true,true]}
+P6 {"inside":[true,["tonal"]],"out":[false,[]]}
+P7 {"detached":[true,["tonal"]],"connected":[false,[]]}
+P8 {"mx-button-group mx-icon-button none":[],"mx-button-group mx-icon-button own":["tonal","large","square"],"mx-button-group mx-switch-button none":[],"mx-button-group mx-switch-button own":["tonal","large","square"],"mx-button-group mx-switch-icon-button none":[],"mx-button-group mx-switch-icon-button own":["tonal","large","square"],"mx-button-group mx-link-button none":[],"mx-button-group mx-link-button own":["tonal","large","square"],"mx-connected-button-group mx-icon-button none":[],"mx-connected-button-group mx-icon-button own":["tonal","large","square"],"mx-connected-button-group mx-switch-button none":[],"mx-connected-button-group mx-switch-button own":["tonal","large","square"],"mx-connected-button-group mx-switch-icon-button none":[],"mx-connected-button-group mx-switch-icon-button own":["tonal","large","square"],"mx-connected-button-group mx-link-button none":[],"mx-connected-button-group mx-link-button own":["tonal","large","square"]}
+P9 {"a":[true,["tonal"]],"b":[false,["outlined"]]}
+
+## §7 The review probe at the base: ButtonCore.ts and useContext.ts from c875c806f in the working tree, Chromium
+P1 {"inA":[["tonal","large"],true],"sync":[["tonal","large"],true],"inB":[["outlined","tonal","large"],false]}
+P2 {"both":["tonal"],"groupOff":[],"ownOff":[],"groupChanged":["outlined"]}
+P3 {"sync":[true,["tonal"]],"after":[true,["tonal"]]}
+P4 mx-switch-button {"inGroup":[true,true],"out":[true,true,true]}
+P4 mx-switch-icon-button {"inGroup":[true,true],"out":[true,true,true]}
+P5 {"n":["mx-button","mx-icon-button"],"before":[true,true],"sync":[true,true],"after":[true,true]}
+P6 {"inside":[true,["tonal"]],"out":[true,["tonal"]]}
+P7 {"detached":[true,["tonal"]],"connected":[true,["tonal"]]}
+P8 {"mx-button-group mx-icon-button none":["tonal","large","square"],"mx-button-group mx-icon-button own":["tonal","large","square"],"mx-button-group mx-switch-button none":["tonal","large","square"],"mx-button-group mx-switch-button own":["tonal","large","square"],"mx-button-group mx-switch-icon-button none":["tonal","large","square"],"mx-button-group mx-switch-icon-button own":["tonal","large","square"],"mx-button-group mx-link-button none":["tonal","large","square"],"mx-button-group mx-link-button own":["tonal","large","square"],"mx-connected-button-group mx-icon-button none":["tonal","large","square"],"mx-connected-button-group mx-icon-button own":["tonal","large","square"],"mx-connected-button-group mx-switch-button none":["tonal","large","square"],"mx-connected-button-group mx-switch-button own":["tonal","large","square"],"mx-connected-button-group mx-switch-icon-button none":["tonal","large","square"],"mx-connected-button-group mx-switch-icon-button own":["tonal","large","square"],"mx-connected-button-group mx-link-button none":["tonal","large","square"],"mx-connected-button-group mx-link-button own":["tonal","large","square"]}
+P9 {"a":[true,["tonal"]],"b":[false,["outlined"]]}
+      Tests  5 failed | 4 passed (9)
+$ git status --short   # after restoring both files and removing the probe
+?? .plan/button-group-leave-1/reviews/
+
+## §8 Size: aube exec just size-reading at ddcda9dd1, against the record's size-before.json (c875c806f)
+rows 40 ; rows that differ from checks/size-after.json: 0
+material-x button/button 4931 -> 4996 +65 limit null
+material-x button/icon-button 5194 -> 5259 +65 limit null
+material-x button/link-button 4877 -> 4955 +78 limit null
+material-x button/switch-button 5475 -> 5541 +66 limit null
+material-x button/switch-icon-button 5882 -> 5923 +41 limit null
+material-x button/split-button 7735 -> 7792 +57 limit null
+material-x text-field/text-field 8565 -> 8627 +62 limit null
+material-x complete 33176 -> 33165 -11 limit null
+
+## §9 CI: verify 46867655648, pull_request, on ddcda9dd1 (tests the merge bfbe78c7 with f158bb6ad, §2)
+headSha ddcda9dd1f08bbdcad665c350e16f6f9c430aca1 success
+  scope: success (143413170847)
+  system-deps (firefox): success (143413387445)
+  static: success (143413387514)
+  system-deps (chromium): success (143413387677)
+  system-deps (webkit): success (143413388064)
+  records: skipped (143413390443)
+  docs: success (143413511965)
+  chromium: success (143413511976)
+  firefox: success (143413512054)
+  webkit: success (143413512096)
+  measurements: success (143413512197)
+  deploy: skipped (143414647734)
+  verify: success (143421610226)
+# job chromium: the button and button-group files, and the totals
+ ✓  browser/material-x (chromium)  tests/button/split-button.browser.test.ts (59 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group.browser.test.ts (30 tests)
+ ✓  browser/material-x (chromium)  tests/button/SwitchCore.browser.test.ts (46 tests)
+ ✓  browser/material-x (chromium)  tests/button/button.browser.test.ts (27 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-disabled.browser.test.ts (50 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-leave.browser.test.ts (14 tests)
+ ✓  browser/material-x (chromium)  tests/button/button-label-breaks.browser.test.ts (9 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-order.browser.test.ts (2 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-rtl.browser.test.ts (6 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-switch-order.browser.test.ts (1 test)
+ ✓  spec/material-x (chromium)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests)
+ ✓  spec/material-x (chromium)  tests/button-group/button-group.spec.browser.test.ts (57 tests)
+ ✓  spec/material-x (chromium)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests)
+ ✓  spec/material-x (chromium)  tests/button/button.color.spec.browser.test.ts (21 tests)
+ ✓  spec/material-x (chromium)  tests/button/button.spec.browser.test.ts (55 tests)
+ ✓  spec/material-x (chromium)  tests/button/outline-width.spec.browser.test.ts (35 tests)
+ ✓  spec/material-x (chromium)  tests/button/button.override.spec.browser.test.ts (5 tests)
+ ✓  visual/material-x (chromium)  tests/button/button.visual.browser.test.ts (7 tests)
+ ✓  visual/material-x (chromium)  tests/button-group/button-group.visual.browser.test.ts (4 tests)
+ Test Files  222 passed (222)
+      Tests  6360 passed | 2 expected fail | 14 skipped (6376)
+# job firefox: the button and button-group files, and the totals
+ ✓  browser/material-x/firefox (firefox)  tests/button/split-button.browser.test.ts (59 tests | 4 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (30 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/SwitchCore.browser.test.ts (46 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/button.browser.test.ts (27 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-disabled.browser.test.ts (50 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-leave.browser.test.ts (14 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-label-breaks.browser.test.ts (9 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-order.browser.test.ts (2 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-rtl.browser.test.ts (6 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-switch-order.browser.test.ts (1 test)
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group.spec.browser.test.ts (57 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.color.spec.browser.test.ts (21 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.spec.browser.test.ts (55 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button/outline-width.spec.browser.test.ts (35 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.override.spec.browser.test.ts (5 tests)
+ Test Files  158 passed | 1 skipped (159)
+      Tests  4992 passed | 3 expected fail | 251 skipped (5246)
+# job webkit: the button and button-group files, and the totals
+ ✓  browser/material-x/webkit (webkit)  tests/button/split-button.browser.test.ts (59 tests | 4 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (30 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/SwitchCore.browser.test.ts (46 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/button.browser.test.ts (27 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-disabled.browser.test.ts (50 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-leave.browser.test.ts (14 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-label-breaks.browser.test.ts (9 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-order.browser.test.ts (2 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-rtl.browser.test.ts (6 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-switch-order.browser.test.ts (1 test)
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group.spec.browser.test.ts (57 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.color.spec.browser.test.ts (21 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.spec.browser.test.ts (55 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.override.spec.browser.test.ts (5 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button/outline-width.spec.browser.test.ts (35 tests)
+ Test Files  158 passed | 1 skipped (159)
+      Tests  4982 passed | 7 expected fail | 257 skipped (5246)

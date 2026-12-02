@@ -1,4 +1,4 @@
-import { Bool, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
@@ -11,7 +11,6 @@ import {
 import { trait, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   Disableable,
-  useDisableable,
   type DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
@@ -52,6 +51,8 @@ export class ButtonLike extends AnyElement {
 
 export type ButtonLikeProps = Props<typeof ButtonLike>;
 
+type ButtonLikeAttribute = 'color' | 'size' | 'shape';
+
 export type ButtonCoreTraits = readonly [typeof ButtonLike, typeof Disableable];
 
 export type ButtonCore = InstanceType<
@@ -71,15 +72,46 @@ export type ButtonSharedCSSProperties = Readonly<{
   '--md-button-press-easing'?: string;
 }>;
 
-export function useButtonCore(
+export type ButtonCoreResult<T extends HTMLElement> = readonly [
+  root: ShadowRoot,
+  target: T,
+];
+
+/** Turns the disabled treatment of a button's target on and off. */
+export type DisabledTreatment = (disabled: boolean) => void;
+
+/**
+ * Sets up a button's shadow root and its `.host` target.
+ *
+ * A button's `disabled`, `color`, `size` and `shape` each have two sources:
+ * the button's own attribute and the value of its button group. Each
+ * connection resolves the group: the values of a group that answers replace
+ * the earlier group's when they reach the button, and a connection that no
+ * group answers drops them. So a disconnected button, and a button moved into
+ * another group before that group's values arrive, keep the earlier group's
+ * values.
+ *
+ * The button is disabled when either source is set. One function writes the
+ * `disabled` custom state and the target's treatment from both sources. The
+ * custom state that either source's `color`, `size` or `shape` names is
+ * present, and no other state of that attribute is.
+ *
+ * `createDisabledTreatment` gives the treatment, and by default toggles the
+ * target's `disabled` attribute, which disables a `<button>`.
+ */
+export function useButtonCore<T extends HTMLElement = HTMLButtonElement>(
   host: ButtonCore & FocusForwarding,
   template: HTMLTemplateElement,
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
-): HTMLElement {
+  createDisabledTreatment: (target: T) => DisabledTreatment = (target) =>
+    (disabled) => {
+      target.toggleAttribute('disabled', disabled);
+    },
+): ButtonCoreResult<T> {
   const shadowInit = { delegatesFocus: true, ...init };
 
-  useCore(
+  const root = useCore(
     host,
     [template],
     {},
@@ -95,9 +127,7 @@ export function useButtonCore(
     shadowInit,
   );
 
-  const target = host.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
-
-  useDisableable(host, target);
+  const target = root.querySelector<T>('.host')!;
 
   useARIA(host, target);
 
@@ -106,15 +136,49 @@ export function useButtonCore(
   useRipple(host, target, target);
 
   const innards = internals(host);
-  const switcher = (oldValue: string | null, newValue: string | null) =>
-    switchState(innards, oldValue, newValue);
+  const setDisabledTreatment = createDisabledTreatment(target);
+  let isGroupDisabled = false;
+
+  const updateDisabled = () => {
+    const disabled = host.disabled || isGroupDisabled;
+    toggleState(innards, 'disabled', disabled);
+    setDisabledTreatment(disabled);
+  };
+
+  // The group's current value of each attribute, `null` when no group gives
+  // one.
+  const groupValues: Record<ButtonLikeAttribute, string | null> = {
+    color: null,
+    size: null,
+    shape: null,
+  };
+
+  // Writes the custom state of an attribute when one of its two sources
+  // changes. Both sources can name the same state, so a source's change
+  // deletes its old state only when the other source doesn't name it.
+  const updateState = (
+    oldValue: string | null,
+    newValue: string | null,
+    otherSourceValue: string | null,
+  ) => {
+    switchState(
+      innards,
+      oldValue === otherSourceValue ? null : oldValue,
+      newValue,
+    );
+  };
+
+  const createOwnStateUpdate =
+    (attr: ButtonLikeAttribute) =>
+    (oldValue: string | null, newValue: string | null) => {
+      updateState(oldValue, newValue, groupValues[attr]);
+    };
 
   useAttributes(host, {
-    color: switcher,
-    size: switcher,
-    shape: switcher,
-    disabled: (_, newValue) =>
-      toggleState(innards, 'disabled', Bool.from(newValue)),
+    color: createOwnStateUpdate('color'),
+    size: createOwnStateUpdate('size'),
+    shape: createOwnStateUpdate('shape'),
+    disabled: updateDisabled,
   });
 
   useContext(
@@ -122,19 +186,20 @@ export function useButtonCore(
     BUTTON_GROUP_CTX,
     BUTTON_GROUP_ELEMENTS,
     { ...converters(ButtonLike), ...converters(Disableable) },
-    (attr, oldValue, newValue) => {
+    (attr, _, newValue) => {
       if (attr === 'disabled') {
-        target.disabled = host.disabled || (newValue as boolean);
-        toggleState(innards, 'disabled', newValue as boolean);
+        isGroupDisabled = newValue as boolean;
+        updateDisabled();
       } else {
-        switchState(
-          innards,
-          oldValue as ButtonColor | ButtonSize | ButtonShape | null,
-          newValue as ButtonColor | ButtonSize | ButtonShape | null,
-        );
+        // A connection's first delivery has `null` as its old value, whatever
+        // the previous group gave, so the kept value is the one to replace,
+        // and the delivery's old value isn't read.
+        const groupValue = groupValues[attr];
+        groupValues[attr] = newValue as string | null;
+        updateState(groupValue, groupValues[attr], host[attr]);
       }
     },
   );
 
-  return target;
+  return [root, target];
 }

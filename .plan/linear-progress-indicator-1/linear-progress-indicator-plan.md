@@ -146,11 +146,42 @@ The track is drawn in up to three pieces around the lines, a gap away from each,
 - **Under `prefers-reduced-motion: reduce`,** a change of the amplitude takes no time, a change of the value takes no time, and the wave doesn't travel.
 - **The indeterminate lines keep their motion,** because they are the only sign of activity. With them, a wavy indeterminate wave stands still in its lines.
 
-**#401.** This rule is an `@media` rule in an adopted sheet, so it has #401's limit in WebKit.
+**#401.** This rule is an `@media` rule in an adopted sheet, so it has #401's limit in WebKit, **for an indicator first drawn indeterminate** ([ruling](#ruling-on-lp-d5-the-limit-is-the-indeterminate-indicators), [amended](#amendment-to-the-ruling-the-indicator-first-drawn-indeterminate)). In Playwright's WebKit, a shadow tree that has an inline style on one of its elements when it is first drawn takes the change, and a determinate indicator sets `--_progress-indicator-progress` on its `.indicator`. An indeterminate one sets no inline style. One set after the first drawing, when the indicator gets a value, doesn't take the change ([reading](checks/r401-architect.txt)).
 
-- The component page carries the sentence that `loading-indicator.mdx` carries, with _indicator_ meaning this element.
-- One row builds #401's sequence for this element: an indicator drawn and removed, then reduced motion turned on, then a new wavy determinate indicator whose wave must not travel. It is a WebKit expected-fail whose title names #401.
-- **Before the unit's review, the architect amends #401's property 3** to name this page's sentence and this row, so that #401's repair removes them too. The coordinator asks for the amendment when the pull request opens.
+| First drawn | After #401's sequence, in WebKit |
+| --- | --- |
+| Determinate | Takes the change. No effect is stale, also after its value is removed. |
+| Indeterminate | Keeps the wavy wave's travel. Given a value later, it keeps the travel and the value's transition. |
+
+The indeterminate lines run under both settings, so they show no difference.
+
+- **The component page** carries the sentence that `loading-indicator.mdx` carries, narrowed to this limit: in Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards without a value keep the motion from before the change, also once they are given one. The `accessibility.md` entry says the same.
+- **One row builds #401's sequence for this element:** a wavy indeterminate indicator drawn and removed, then reduced motion turned on, then a new wavy indeterminate indicator, whose running animations must be its lines' alone, with no `phase`. Then, given a value of 0.5, it has no running CSS animation or transition. It is a WebKit expected-fail whose title names #401.
+- **The determinate wave's row is a plain row** in the three engines, whose title doesn't name #401: a wavy determinate indicator drawn and removed, then reduced motion turned on, then a new wavy determinate indicator with no running animation. It is `RD-84` property 4's witness for this element after a change, and no expected failure.
+- **#401's property 3** names this page's sentence and the indeterminate row, so that #401's repair removes them too. It was amended to revision 3 with this ruling, and to revision 4 with its amendment.
+
+#### Ruling on LP-D5: the limit is the indeterminate indicator's
+
+**Ruled 2026-12-01 by the architect,** on the implementer's probe, `probes/r401.txt` and its source, run at `a2e3dbfa6` and uncommitted when read: the implementer commits them with the rows, relayed by the coordinator. The implementer's three options were to drop the element from #401, to keep the sentence with a plain row, or to wait. None of them applies as stated: the limit is real for this element, and the row didn't build it.
+
+- **The implementer's probe built #401's precondition.** An earlier indicator from the same adopted sheet was drawn for two frames and removed before the change, and a loading indicator in the same page kept the stale result. The probe used determinate indicators only.
+- **The cause of the difference is the inline style,** in the probes, and not the sheet or the element. A plain element with no inline style keeps the stale result in WebKit, for rules on `:host`, `:host::before` and an element inside the tree alike. With one inline custom property on an inner element, it takes the change. A `:state()` selector, an SVG, or keyframes of a registered property don't change that. The linear indicator, determinate, sets an inline style and takes the change. Indeterminate, it sets none, and keeps `phase` under reduced motion where Chromium drops it ([reading](checks/r401-architect.txt), probes [`r401-variants`](probes/r401-variants.browser.test.ts.txt) and [`r401-modes`](probes/r401-modes.browser.test.ts.txt)).
+- **So the element stays in #401, narrowed to the indeterminate indicator,** and the expected-fail row builds that sequence. The determinate row keeps its assertion and runs as a plain row. It passes in WebKit because of an inline style that the drawing sets for another purpose, so it guards that path without naming #401.
+- **Not read:** WebKit's code, and whether an inline style is a repair for #401. Safari on macOS and iOS. Firefox, which the earlier probes already showed applying the change.
+
+#### Amendment to the ruling: the indicator first drawn indeterminate
+
+**Amended 2026-12-01 by the architect,** on the coordinator's task after the ruling on `CP-D5` in #384's plan at `6af69535c`, whose probes read the case. Their readings are copied into the [reading](checks/r401-architect.txt), with probes [`r401-mode-change`](probes/r401-mode-change.browser.test.ts.txt) and [`r401-stand-in`](probes/r401-stand-in.browser.test.ts.txt).
+
+- **The inline style counts only at the first drawing.** On #410's code at `ac9bc933c`, a wavy linear indicator first drawn indeterminate after #401's sequence, then given a value of 0.5 under reduced motion, runs `phase` and the transition of `--_progress-indicator-progress` in WebKit, where Chromium runs neither. One first drawn determinate keeps taking the change after its value is removed.
+- **It counts for the whole tree, and only inside it.** A stand-in tree with an inline style on any of its elements takes the change for rules on `:host` and every element. An inline style on the host, as a page that sizes the indicator writes one, doesn't count.
+- **So the limit is the indicator first drawn indeterminate,** and not only while it is indeterminate. The page's sentence says so, and the expected-fail row goes on to give the indicator a value. The determinate row stays a plain row.
+- **Not adopted: an inline style set to avoid the limit,** such as the core setting the progress while indeterminate too. Its cause in WebKit wasn't read, and whether it repairs #401 is #401's to decide, for every component #401 names.
+- **Not read:** whether a change of the amplitude after the indicator gets a value is stale too. It is the same sheet's transition, so it is inferred to be stale, and the row doesn't read it.
+
+**What the ruling's paragraph said before this amendment:** _"**#401.** This rule is an `@media` rule in an adopted sheet, so it has #401's limit in WebKit, **for an indeterminate indicator only** (…). In Playwright's WebKit, a shadow tree in which an element has an inline style takes the change, and a determinate indicator sets `--_progress-indicator-progress` on its `.indicator`. An indeterminate one sets no inline style, and its wave keeps travelling (…)."_; _"… narrowed to the indeterminate indicator: in Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indeterminate indicators added afterwards keep their wave's motion from before the change."_; the row ended _"… whose running animations must be its lines' alone, with no `phase`. It is a WebKit expected-fail whose title names #401."_; _"It is amended to revision 3 with this ruling."_
+
+**What LP-D5 said before this ruling:** _"**#401.** This rule is an `@media` rule in an adopted sheet, so it has #401's limit in WebKit."_; _"The component page carries the sentence that `loading-indicator.mdx` carries, with *indicator* meaning this element."_; _"One row builds #401's sequence for this element: an indicator drawn and removed, then reduced motion turned on, then a new wavy determinate indicator whose wave must not travel. It is a WebKit expected-fail whose title names #401."_; _"**Before the unit's review, the architect amends #401's property 3** to name this page's sentence and this row, so that #401's repair removes them too. The coordinator asks for the amendment when the pull request opens."_
 
 ### LP-D6 — Forced colours
 
@@ -188,7 +219,7 @@ The rows name no engine. CI runs each in Chromium, Firefox and WebKit. Each witn
   - **LP-T4, the amplitude's change:** paused halfway through the change after the progress crosses 0.1 upwards, the crest is at standard's value at 0.5 of 3px. After it crosses 0.95, the crest is at emphasized accelerate's value. **Witness:** one easing for both fails one assertion.
   - **LP-T5, rest:** a flat determinate indicator, and a wavy one at 0.05 or 0.97 after its change, have no running animation. **Witness:** the travel left running fails it.
   - **LP-T6, reduced motion:** under an emulated `prefers-reduced-motion: reduce`, the amplitude's change and the value's change take no time, the wave doesn't move between 0 and 250 ms, and the indeterminate lines are where LP-T2 puts them. **Witness:** without the media rule, the travel assertion fails.
-  - **LP-T7, #401:** `LP-D5`'s row, a WebKit expected-fail whose title names #401.
+  - **LP-T7, #401:** `LP-D5`'s two rows: the indeterminate one, which is then given a value, a WebKit expected-fail whose title names #401, and the determinate one, a plain row.
   - **LP-T8, right to left:** under `dir="rtl"`, a determinate line at 0.25 covers the inline-end quarter. **Witness:** without the mirroring rule it covers the other end.
   - **LP-T9, focus:** no tab stop, and `focus()` doesn't focus it.
   - **LP-T10, the value's change:** from 0 to 1 in a 240px box, paused 200 ms into the change, a flat line's head is at the spring's 0.413 of the range, and a wavy line's head, 250 ms in, at 0.5. Tolerance: 1px. **Witness:** one easing for both shapes fails one assertion; an `ease` transition fails both.
@@ -222,6 +253,7 @@ On this branch, one pull request with this plan, `Closes #383`:
 - `packages/material-x/src/progress-indicator/`: the element, the trait module, the core, the runtime module, the styles, the token packages and the geometry, the JSDoc, `linear-progress-indicator.mdx` and `linear-progress-indicator.stories.tsx`;
 - `files.json`, `react.ts`, `package.json`'s `files`, and the visual-contract registry;
 - the tests above;
+- the element's entries in `.agents/docs/architecture.md`'s host box category, in `.agents/docs/accessibility.md`, and in `packages/material-x/README.md`'s component list, as #407 adds the loading indicator's for #385;
 - `RD-87`'s and `RD-84`'s status sentences.
 
 **Docs and Storybook.**
@@ -273,3 +305,6 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 
 - **2026-12-01** — written, with `RD-87`, and the carrier probe in three engines.
 - **2026-12-01, the owner's answer to Q1: (a).** `LP-D3` gained _The value's change_, `LP-T10` its values, and `LP-D5` lost _"(whatever Q1 answers)"_. The status line records the merge of `main` at `5b151e932`. Until then the status line said _"one question for the owner (Q1)"_ and _"It merges `main` once #392 merges."_, and `LP-T10` said _"per Q1's answer, the line's head halfway through the change. Under (c), a change takes no time."_
+- **2026-12-01** — _What the unit delivers_ gained the element's entries in `architecture.md`, `accessibility.md` and the README, so that #385 closes with the loading indicator's.
+- **2026-12-01, the ruling on `LP-D5`.** `LP-D5`'s #401 paragraph is narrowed to the indeterminate indicator, with two rows, and the [ruling](#ruling-on-lp-d5-the-limit-is-the-indeterminate-indicators) quotes what it said. `LP-T7` said _"`LP-D5`'s row, a WebKit expected-fail whose title names #401."_
+- **2026-12-01, the amendment to the ruling on `LP-D5`.** The limit is an indicator first drawn indeterminate, also once it is given a value, with a table of effects. The [amendment](#amendment-to-the-ruling-the-indicator-first-drawn-indeterminate) quotes what `LP-D5` said. `LP-T7` said _"the indeterminate one, a WebKit expected-fail whose title names #401"_.

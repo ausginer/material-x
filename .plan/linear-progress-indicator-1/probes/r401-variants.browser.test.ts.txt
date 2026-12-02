@@ -1,0 +1,63 @@
+// Architect's probe for #401: which of mx-linear-progress-indicator's features
+// stops WebKit from keeping a stale @media result. Each variant is its own
+// element with its own constructed sheet, run through #401's sequence.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+
+CSS.registerProperty({ name: '--probe-reg', syntax: '<number>', inherits: true, initialValue: '0' });
+
+type Variant = { name: string; css: string; html: string; setup?: (host: HTMLElement, root: ShadowRoot, i: ElementInternals) => void };
+
+const VARIANTS: Variant[] = [
+  { name: 'A plain', css: '.inner{animation:a 1s infinite}', html: '<div class="inner"></div>' },
+  { name: 'B state selector', css: ':host(:state(on)) .inner{animation:a 1s infinite}', html: '<div class="inner"></div>',
+    setup: (_h, _r, i) => { i.states.add('on'); } },
+  { name: 'C inline style', css: '.inner{animation:a 1s infinite}', html: '<div class="inner"></div>',
+    setup: (_h, r) => { (r.querySelector('.inner') as HTMLElement).style.setProperty('--x', '1'); } },
+  { name: 'D svg', css: '.inner{animation:a 1s infinite}', html: '<div class="inner"><svg><path d="M0 0L1 1"></path></svg></div>' },
+  { name: 'E registered inline', css: '.inner{animation:a 1s infinite}', html: '<div class="inner"></div>',
+    setup: (_h, r) => { (r.querySelector('.inner') as HTMLElement).style.setProperty('--probe-reg', '0.5'); } },
+  { name: 'F registered keyframes', css: '.inner{animation:a 1s infinite} @keyframes reg{to{--probe-reg:1}} .inner{animation:a 1s infinite, reg 1s infinite}', html: '<div class="inner"></div>' },
+];
+
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const frames = async () => { await frame(); await frame(); };
+const names = (el: Element) => el.shadowRoot!.getAnimations().map((a) => (a as CSSAnimation).animationName).sort().join(' ');
+
+let n = 0;
+function define(v: Variant): string {
+  const tag = `probe-variant-${n++}`;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(`${v.css} @media (prefers-reduced-motion: reduce){ .inner{ animation: none !important; } } @keyframes a{to{opacity:.5}}`);
+  customElements.define(tag, class extends HTMLElement {
+    constructor() {
+      super();
+      const i = this.attachInternals();
+      const root = this.attachShadow({ mode: 'open' });
+      root.adoptedStyleSheets = [sheet];
+      root.innerHTML = v.html;
+      v.setup?.(this, root, i);
+    }
+  });
+  return tag;
+}
+
+it('probe', async () => {
+  const out: string[] = [];
+  for (const v of VARIANTS) {
+    const tag = define(v);
+    for (const [first, second] of [[false, true], [true, false]] as const) {
+      await commands.emulateReducedMotion(first);
+      const e = document.createElement(tag); document.body.append(e);
+      await frames();
+      const before = names(e); e.remove();
+      await commands.emulateReducedMotion(second);
+      const m = document.createElement(tag); document.body.append(m);
+      await frames();
+      out.push(`${v.name} ${first}->${second}: earlier [${before}] new [${names(m)}]`);
+      m.remove();
+    }
+  }
+  await commands.emulateReducedMotion(false);
+  throw new Error(`PROBE ${server.browser}\n${out.join('\n')}`);
+});
