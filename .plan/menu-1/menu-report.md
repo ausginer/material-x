@@ -102,6 +102,16 @@ On the [second recheck](reviews/recheck-2-claude.md) at `d2e793bf2`.
 
 The select's visual fixture has a disabled option with no icons that is never the active one, so these fixes don't change what a visual row draws.
 
+## Fix of the third recheck
+
+On the [third recheck](reviews/recheck-3-claude.md) at `030d9d1ff`.
+
+- **recheck3-1:** a new row in the select's spec reads, for each of a selected active option's leading and trailing icons, that the option is `:state(selected)` and `:state(active)` and that the icon draws `menu-item.selected.{leading,trailing}-icon.color`. It runs in both variants and both colour styles. It is the witness for the active rule's `:where`, which keeps that rule under `:host(:state(selected))`.
+
+**Mutation,** run once in each of Chromium, Firefox and WebKit, one engine at a time, with the readings in [`recheck-3-mutations-implementer.txt`](checks/recheck-3-mutations-implementer.txt). Unmutated, the select's spec passes 169 of 169 in each engine. r3-specificity, the active rule as `:host(:state(active):not([disabled]))` without `:where`, fails the 8 new rows in each engine and no other row.
+
+The select's visual fixture has no icons, so the row doesn't change what a visual row draws.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).

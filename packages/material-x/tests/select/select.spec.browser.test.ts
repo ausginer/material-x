@@ -538,6 +538,26 @@ describe.each(
     );
   });
 
+  // A selected option's icons keep their selected colour in every state. The
+  // active rule mustn't stand over the selected one (#429 recheck3-1).
+  it.each([
+    ['leading', 'lead'],
+    ['trailing', 'trail'],
+  ])(
+    'should draw a selected active item’s %s icon in the selected colour',
+    async (name, slot) => {
+      const color = `menu-item.selected.${name}-icon.color`;
+      const values = await resolveMenuTokens(style.contract, [color]);
+      const select = await open('Apple');
+      const option = getOption(select, 0);
+
+      expect([
+        option.matches(':state(selected):state(active)'),
+        paintedColor(option.querySelector(`[slot=${slot}]`)!, 'color'),
+      ]).toEqual([true, expectedColor(values[color]!)]);
+    },
+  );
+
   // The first option has both icons. Banana is selected, so it is the active
   // option and the disabled one draws in no other state.
   it.each([
