@@ -187,13 +187,16 @@ export function useHostCheckableCore(
     ],
   });
 
-  // A press that focuses the activator, as Chromium and Firefox focus a
-  // button, focuses the host instead. A pointer moved the focus, so the host
-  // draws no ring.
+  // A press that focuses the activator, as a press focuses a button, focuses
+  // the host instead. A pointer moved the focus, so the host draws no ring.
+  // The move waits for `focusin`: an engine fires no `focusin` for an element
+  // that lost focus during its `focus`. Outside the shadow tree, the host is
+  // then the target of the press's `focus` and `focusin`, and the move from
+  // the activator to the host fires nothing there.
   useEvents(
     host,
     {
-      focus() {
+      focusin() {
         host.focus();
       },
     },

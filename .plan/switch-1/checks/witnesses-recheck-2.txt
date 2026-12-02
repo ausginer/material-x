@@ -1,0 +1,54 @@
+# witnesses-recheck-2.txt, run 2026-12-02 by the implementer in slot h from packages/material-x, on 750ed281b merged with origin/main 2f9f4216f (e5e184158), with the fixes of recheck-2-1 to recheck-2-4.
+# Chromium: each mutation of src/core/elements/HostCheckableCore.ts, one at a time, restored after, with: aube exec just test --project browser --project spec tests/switch
+
+== M-focus: the redirect at focus, as at the head
+     × should fire focus and focusin on a press, at itself and the document, as a native checkbox does 213ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'document:focus', 'target:focus' ] to strictly equal [ 'document:focus', …(3) ]
+      Tests  1 failed | 149 passed (150)
+== M-aria-hidden: the activator without aria-hidden
+     × should have no node inside the switch 134ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ [ { ignored: false, …(6) } ] ] to strictly equal [ [] ]
+      Tests  1 failed | 149 passed (150)
+== M-tabindex: the activator without tabindex=-1
+     × should pass focus on with Tab 119ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected <mx-switch …(2)></mx-switch> to be <button></button> // Object.is equality
+      Tests  1 failed | 149 passed (150)
+== unmutated
+      Tests  150 passed (150)
+
+# WebKit, recheck-2-4: MX_TEST_ENGINES=webkit aube exec just test tests/switch/switch-motion.browser.test.ts, 16 times with the helper at 750ed281b, then 16 times with the handle-only helper.
+old run 1: Tests 5 passed (5) 
+old run 2:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected [ 350, 350, 350, 15 ] to strictly equal [ 350, 350, 350 ] + 15,  Tests 1 failed | 4 passed (5) 
+old run 3:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected [ 350, 350, 350, 15 ] to strictly equal [ 350, 350, 350 ] + 15,  Tests 1 failed | 4 passed (5) 
+old run 4: Tests 5 passed (5) 
+old run 5: Tests 5 passed (5) 
+old run 6: Tests 5 passed (5) 
+old run 7: Tests 5 passed (5) 
+old run 8: Tests 5 passed (5) 
+old run 9: Tests 5 passed (5) 
+old run 10:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected [ 350, 350, 350, 15 ] to strictly equal [ 350, 350, 350 ] + 15,  Tests 1 failed | 4 passed (5) 
+old run 11: Tests 5 passed (5) 
+old run 12: Tests 5 passed (5) 
+old run 13: Tests 5 passed (5) 
+old run 14: Tests 5 passed (5) 
+old run 15:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ AssertionError: expected [ 350, 350, 350, 15 ] to strictly equal [ 350, 350, 350 ] + 15,  Tests 1 failed | 4 passed (5) 
+old run 16: Tests 5 passed (5) 
+run 1: Tests 5 passed (5) 
+run 2: Tests 5 passed (5) 
+run 3: Tests 5 passed (5) 
+run 4: Tests 5 passed (5) 
+run 5: Tests 5 passed (5) 
+run 6: Tests 5 passed (5) 
+run 7: Tests 5 passed (5) 
+run 8: Tests 5 passed (5) 
+run 9: Tests 5 passed (5) 
+run 10: Tests 5 passed (5) 
+run 11: Tests 5 passed (5) 
+run 12: Tests 5 passed (5) 
+run 13: Tests 5 passed (5) 
+run 14: Tests 5 passed (5) 
+run 15: Tests 5 passed (5) 
+run 16: Tests 5 passed (5) 

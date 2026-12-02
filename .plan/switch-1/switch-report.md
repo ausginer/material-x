@@ -10,6 +10,18 @@
 - **The element:** `packages/material-x/src/switch/`, with the element, its template, its token package and sheet in `styles/default/`, its JSDoc, `switch.mdx` and `switch.stories.tsx`. `files.json`, `package.json`'s `files` and `exports`, and `react.ts` have the entry.
 - **The icons for tests:** `tests/support/fonts/switch-icons.ttf` (2220 bytes), with the glyphs `check` and `close` from Google Fonts' Material Symbols, which the shared subset doesn't hold. Only `switch.visual.browser.test.ts` loads it, as the family `Switch Icons`. The fonts' README has its section.
 
+## Fixes of the second recheck
+
+**Written by the implementer on 2026-12-02,** on the coordinator's task, on the [second recheck](../reviews/switch-1/feature-proof-recheck-2-claude.md) at `750ed281b`, merged with `origin/main` at `2f9f4216f` as `e5e184158`. [Witnesses](checks/witnesses-recheck-2.txt).
+
+- **The merge:** the one conflict, `tests/support/visual-contracts.node.ts`, keeps both sides: main's circular progress indicator and the switch's tokens. The auto-merged `files.json`, `package.json`, `preflight-restore.css`, `react.ts`, `traits-baseline.json` and `axe.browser.test.ts` keep every line that names the switch.
+- **`recheck-2-1`:** the activator's redirect to the host runs at its `focusin` instead of its `focus`. An engine fires no `focusin` for an element that lost focus during its `focus`. Now the press's `focus` and `focusin` both reach the host and the document before the redirect. The move from the activator to the host fires nothing outside the shadow tree, because the host is both its target and its `relatedTarget` there. The switch still ends focused, with no ring and no focus inside the shadow tree, as the ruling's row reads. The ruling's _"focuses where a native checkbox does"_ doesn't change. **Row:** a press on a native checkbox and then on the switch gives each the same `focus` and `focusin`, at itself and at the document's capture. With the redirect at `focus`, it fails with `[document:focus, target:focus]`.
+- **`recheck-2-2`:** a tree row, in Chromium, reads that the switch node has no child, text included. Without the activator's `aria-hidden`, it fails with the nameless `button` node.
+- **`recheck-2-3`:** a row focuses the switch, presses `Tab`, and reads that a button after it has focus. Without the activator's `tabindex="-1"`, focus stays on the switch.
+- **`recheck-2-4`:** the motion rows' helper reads only the transitions whose effect targets `.handle`, which carries the handle's place and, on its `::before`, its two sizes. The ripple's 15ms transitions target its own element. In WebKit, the motion file failed 4 of 16 runs with the old helper, each with `[350, 350, 350, 15]`, and passes 16 of 16 with the new one.
+- **The visual rows don't change:** the redirect still leaves the host focused with no ring, and the activator and the sheet are unchanged.
+- **Verification,** in Chromium: `tests/switch/`, browser and spec, 150 rows, and `axe.browser.test.ts`, 98 rows. The motion file runs in WebKit too, as above. Format, lint and typecheck pass. One lint error in this pass's own row, an arrow that returned `push`'s value, was corrected in the code. **Not run here:** Firefox and WebKit for the other rows, and the visual rows, which CI runs.
+
 ## The recheck's ruling on the click
 
 **Written by the implementer on 2026-12-02,** on `1f5d4a93a`: `RD-93`'s sixth amendment and the plan's [ruling](switch-plan.md#ruling-of-2026-12-02-on-the-rechecks-recheck-3) on the [recheck](../reviews/switch-1/feature-proof-recheck-claude.md). It replaces the replay of `7182ee982`. [Witnesses and the paint reading](checks/witnesses-click.txt).

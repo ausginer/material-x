@@ -491,6 +491,53 @@ describe('mx-switch click', () => {
       element.matches(':focus-visible'),
     ]).toStrictEqual([checkboxFocused, null, false]);
   });
+
+  it('should fire focus and focusin on a press, at itself and the document, as a native checkbox does', async () => {
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.style.margin = '24px';
+    document.body.append(checkbox);
+    const element = createSpaced();
+
+    const pressCentre = async (target: Element) => {
+      const { left, top, width, height } = target.getBoundingClientRect();
+      await commands.pointerPress(left + width / 2, top + height / 2);
+      await commands.pointerRelease();
+    };
+    const recordFocus = async (target: Element) => {
+      const events: string[] = [];
+      const controller = new AbortController();
+
+      for (const type of ['focus', 'focusin']) {
+        document.addEventListener(
+          type,
+          (event) => {
+            if (event.target === target) {
+              events.push(`document:${type}`);
+            }
+          },
+          { capture: true, signal: controller.signal },
+        );
+        target.addEventListener(
+          type,
+          () => {
+            events.push(`target:${type}`);
+          },
+          { signal: controller.signal },
+        );
+      }
+
+      await pressCentre(target);
+      controller.abort();
+
+      return events;
+    };
+
+    const checkboxEvents = await recordFocus(checkbox);
+    checkbox.blur();
+
+    expect(await recordFocus(element)).toStrictEqual(checkboxEvents);
+  });
 });
 
 describe('mx-switch form', () => {
@@ -609,6 +656,17 @@ describe('mx-switch focus', () => {
     await userEvent.tab();
 
     expect(document.activeElement).toBe(element);
+  });
+
+  it('should pass focus on with Tab', async () => {
+    const after = document.createElement('button');
+    const element = createSwitch();
+    document.body.append(after);
+
+    element.focus();
+    await userEvent.tab();
+
+    expect(document.activeElement).toBe(after);
   });
 });
 

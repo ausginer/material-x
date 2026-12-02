@@ -32,13 +32,20 @@ async function reduceMotion(): Promise<void> {
 }
 
 /**
- * The durations of the CSS transitions that run in the switch's shadow tree:
- * the handle's. The ripple's press wave is an animation of its own.
+ * The durations of the handle's CSS transitions, on the handle and its
+ * `::before`. The ripple in the handle has transitions of its own, on its own
+ * element, which a press or a hover starts.
  */
 function transitionDurations(element: Switch): readonly unknown[] {
+  const handle = element.shadowRoot!.querySelector('.handle');
+
   return element
     .shadowRoot!.getAnimations()
-    .filter((animation) => animation instanceof CSSTransition)
+    .filter(
+      (animation) =>
+        animation instanceof CSSTransition &&
+        (animation.effect as KeyframeEffect).target === handle,
+    )
     .map((animation) => animation.effect!.getTiming().duration);
 }
 

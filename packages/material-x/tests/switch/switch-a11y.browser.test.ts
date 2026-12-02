@@ -101,6 +101,17 @@ describe.runIf(isChromium)('mx-switch accessibility tree', () => {
     expect(path.map(({ role }) => role)).toStrictEqual(['group', 'switch']);
   });
 
+  it('should have no node inside the switch', async () => {
+    createFixture(`<mx-switch aria-label="Named">${ICONS}</mx-switch>`);
+    await nextFrame();
+
+    const tree = await commands.readAccessibilityTree('#wrap', true);
+
+    expect(find(tree, 'switch').map(({ children }) => children)).toStrictEqual([
+      [],
+    ]);
+  });
+
   it('should keep its icons’ glyph names out of the tree', async () => {
     createFixture(`<mx-switch aria-label="Named">${ICONS}</mx-switch>`);
     await nextFrame();
