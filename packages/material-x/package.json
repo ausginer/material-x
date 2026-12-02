@@ -95,6 +95,10 @@
       "types": "./progress-indicator/linear-progress-indicator.d.ts",
       "default": "./progress-indicator/linear-progress-indicator.js"
     },
+    "./progress-indicator/circular-progress-indicator.js": {
+      "types": "./progress-indicator/circular-progress-indicator.d.ts",
+      "default": "./progress-indicator/circular-progress-indicator.js"
+    },
     "./list/list.js": {
       "types": "./list/list.d.ts",
       "default": "./list/list.js"

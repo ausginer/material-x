@@ -263,6 +263,27 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-linear-progress-indicator wavy aria-label="Loading"></mx-linear-progress-indicator>',
     },
   ],
+  'mx-circular-progress-indicator': [
+    // axe doesn't see the `progressbar` role, which is the internals', so its
+    // `aria-progressbar-name` rule doesn't report the unnamed indicator.
+    {
+      state: 'unnamed',
+      html: '<mx-circular-progress-indicator></mx-circular-progress-indicator>',
+      hasNoRule: true,
+    },
+    {
+      state: 'named',
+      html: '<mx-circular-progress-indicator aria-label="Loading"></mx-circular-progress-indicator>',
+    },
+    {
+      state: 'determinate',
+      html: '<mx-circular-progress-indicator value="0.4" aria-label="Uploading"></mx-circular-progress-indicator>',
+    },
+    {
+      state: 'indeterminate and wavy',
+      html: '<mx-circular-progress-indicator wavy aria-label="Loading"></mx-circular-progress-indicator>',
+    },
+  ],
   'mx-radio': [
     {
       state: 'unchecked',

@@ -1,0 +1,16 @@
+# The licence, read by the architect on 2026-12-02 in Playwright's Chromium. Probe: ../probes/licence.mjs.
+# Earlier reading, unchanged: ../../observations-7/checks/m3-licence.txt (2026-11-23).
+===== https://m3.material.io/get-started
+  - All Material 3 content, guidelines, imagery, and resources are available under the Apache 2.0 or CC BY 4.0 license.
+      links: Apache 2.0 -> https://www.apache.org/licenses/LICENSE-2.0.html | CC BY 4.0 -> https://creativecommons.org/licenses/by/4.0/
+  - Terms of Service
+      links: Terms of Service -> https://policies.google.com/terms
+===== https://m3.material.io/
+  - Terms of Service
+      links: Terms of Service -> https://policies.google.com/terms
+===== https://m3.material.io/components/switch/specs
+  - Terms of Service
+      links: Terms of Service -> https://policies.google.com/terms
+
+# Reading: the sentence is on get-started only, as on 2026-11-23. It offers two licences joined by "or".
+# The home page and the switch's specs page link only Google's Terms of Service in their footer.

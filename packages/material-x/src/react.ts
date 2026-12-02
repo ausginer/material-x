@@ -109,6 +109,12 @@ import type {
 } from './loading-indicator/loading-indicator.ts';
 import type LoadingIndicator from './loading-indicator/loading-indicator.ts';
 import type {
+  CircularProgressIndicatorCSSProperties,
+  CircularProgressIndicatorEvents,
+  CircularProgressIndicatorProperties,
+} from './progress-indicator/circular-progress-indicator.ts';
+import type CircularProgressIndicator from './progress-indicator/circular-progress-indicator.ts';
+import type {
   LinearProgressIndicatorCSSProperties,
   LinearProgressIndicatorEvents,
   LinearProgressIndicatorProperties,
@@ -226,6 +232,12 @@ type LinearProgressIndicatorJSX = JSXWrapper<
   LinearProgressIndicatorEvents
 >;
 
+type CircularProgressIndicatorJSX = JSXWrapper<
+  CircularProgressIndicator,
+  CircularProgressIndicatorProperties,
+  CircularProgressIndicatorEvents
+>;
+
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
@@ -301,6 +313,7 @@ declare module 'react' {
       'mx-icon': IconJSX;
       'mx-loading-indicator': LoadingIndicatorJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
+      'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
       'mx-top-app-bar': TopAppBarJSX;
@@ -324,6 +337,7 @@ declare module 'react' {
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
       LinearProgressIndicatorCSSProperties,
+      CircularProgressIndicatorCSSProperties,
       ListItemCSSProperties,
       ListButtonItemCSSProperties,
       ListLinkItemCSSProperties,

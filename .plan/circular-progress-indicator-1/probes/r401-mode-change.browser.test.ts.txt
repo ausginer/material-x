@@ -1,0 +1,31 @@
+// Architect's probe for #401 on mx-linear-progress-indicator at ac9bc933c:
+// #401's sequence, then the new indicator's mode changes after its first
+// drawing. Its running animations before and after the change.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { createIndicator } from '../progress-indicator/drawing.ts';
+
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const frames = async () => { await frame(); await frame(); };
+const names = (el: Element) => el.shadowRoot!.getAnimations().map((a) => (a as CSSAnimation).animationName ?? a.constructor.name).sort().join(' ');
+
+it('probe', async () => {
+  const out: string[] = [`PROBE ${server.browser}`];
+  for (const mode of ['ind then det', 'det then ind'] as const) {
+    for (const [first, second] of [[false, true], [true, false]] as const) {
+      for (const el of document.querySelectorAll('mx-linear-progress-indicator')) el.remove();
+      await commands.emulateReducedMotion(first);
+      const e = createIndicator({ wavy: '' }); await frames(); e.remove();
+      await commands.emulateReducedMotion(second);
+      const n = createIndicator(mode === 'ind then det' ? { wavy: '' } : { wavy: '', value: '0.5' }); await frames();
+      const at = names(n);
+      if (mode === 'ind then det') n.setAttribute('value', '0.5'); else n.removeAttribute('value');
+      await frames();
+      const after = n.shadowRoot!.getAnimations().map((a) => a instanceof CSSTransition ? `transition:${a.transitionProperty}` : (a as CSSAnimation).animationName).sort().join(' ');
+      out.push(`${mode} ${first}->${second}: first drawing [${at}] after the change [${after}]`);
+      n.remove();
+    }
+  }
+  await commands.emulateReducedMotion(false);
+  throw new Error(out.join('\n'));
+});

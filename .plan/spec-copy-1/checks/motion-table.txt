@@ -1,0 +1,17 @@
+# The motion overview's springs-to-curves table against tproc's motion table, release 2026-11-19_06-20-01, read by the architect on 2026-12-02.
+# Probe: ../probes/motion-table.ts. Page: https://m3.material.io/styles/motion/overview/specs, section "Web: Convert springs to curves".
+# Material Design 3 content by Google LLC, CC BY 4.0. The page's Specs tab also has an "Easing and duration" heading after the table.
+table in the "Specs" tab
+same  expressive.fast-spatial: page cubic-bezier(0.42, 1.67, 0.21, 0.9) 350ms, motion-effects.ts cubic-bezier(0.42, 1.67, 0.21, 0.9) 350ms
+same  expressive.default-spatial: page cubic-bezier(0.38, 1.21, 0.22, 1) 500ms, motion-effects.ts cubic-bezier(0.38, 1.21, 0.22, 1) 500ms
+same  expressive.slow-spatial: page cubic-bezier(0.39, 1.29, 0.35, 0.98) 650ms, motion-effects.ts cubic-bezier(0.39, 1.29, 0.35, 0.98) 650ms
+same  expressive.fast-effects: page cubic-bezier(0.31, 0.94, 0.34, 1) 150ms, motion-effects.ts cubic-bezier(0.31, 0.94, 0.34, 1) 150ms
+same  expressive.default-effects: page cubic-bezier(0.34, 0.8, 0.34, 1) 200ms, motion-effects.ts cubic-bezier(0.34, 0.8, 0.34, 1) 200ms
+same  expressive.slow-effects: page cubic-bezier(0.34, 0.88, 0.34, 1) 300ms, motion-effects.ts cubic-bezier(0.34, 0.88, 0.34, 1) 300ms
+same  standard.fast-spatial: page cubic-bezier(0.27, 1.06, 0.18, 1) 350ms, motion-effects.ts cubic-bezier(0.27, 1.06, 0.18, 1) 350ms
+same  standard.default-spatial: page cubic-bezier(0.27, 1.06, 0.18, 1) 500ms, motion-effects.ts cubic-bezier(0.27, 1.06, 0.18, 1) 500ms
+same  standard.slow-spatial: page cubic-bezier(0.27, 1.06, 0.18, 1) 750ms, motion-effects.ts cubic-bezier(0.27, 1.06, 0.18, 1) 750ms
+same  standard.fast-effects: page cubic-bezier(0.31, 0.94, 0.34, 1) 150ms, motion-effects.ts cubic-bezier(0.31, 0.94, 0.34, 1) 150ms
+same  standard.default-effects: page cubic-bezier(0.34, 0.8, 0.34, 1) 200ms, motion-effects.ts cubic-bezier(0.34, 0.8, 0.34, 1) 200ms
+same  standard.slow-effects: page cubic-bezier(0.34, 0.88, 0.34, 1) 300ms, motion-effects.ts cubic-bezier(0.34, 0.88, 0.34, 1) 300ms
+12 of 12 rows match

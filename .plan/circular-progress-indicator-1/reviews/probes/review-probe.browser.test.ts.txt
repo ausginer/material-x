@@ -1,0 +1,101 @@
+// Feature-proof probe for #430: the wave's shape after an upgrade from HTML
+// and after a move, the paths that the rows don't build.
+import { describe, expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import {
+  ACTIVE,
+  createIndicator,
+  read,
+  SIZE,
+  svgOf,
+  TRACK,
+} from './circle.ts';
+import type CircularProgressIndicator from '../../src/progress-indicator/circular-progress-indicator.ts';
+
+const DP = SIZE / 48;
+
+function pauseCss(indicator: CircularProgressIndicator): void {
+  for (const animation of indicator.shadowRoot!.getAnimations()) {
+    animation.pause();
+    animation.currentTime = 0;
+  }
+}
+
+async function troughs(indicator: CircularProgressIndicator, angles = [20, 60]) {
+  const circle = await read(indicator);
+  return angles.map((a) => (circle.centre('active', a) ?? Infinity) / DP);
+}
+
+describe('review probe', () => {
+  it.each([
+    ['0.5', 18.8],
+    ['0.05', 22],
+  ])('upgraded from HTML at %s, one frame later: troughs at %s', async (value, expected) => {
+    const frame = document.createElement('div');
+    frame.style.cssText = 'display: inline-block; padding: 8px; background: white; line-height: 0';
+    document.body.append(frame);
+    frame.innerHTML = `<mx-circular-progress-indicator wavy value="${value}" style="inline-size: ${SIZE}px; block-size: ${SIZE}px; --md-progress-indicator-color: ${ACTIVE}; --md-progress-indicator-track-color: ${TRACK}"></mx-circular-progress-indicator>`;
+    const indicator = frame.firstElementChild as CircularProgressIndicator;
+    await nextFrame();
+    svgOf(indicator).pauseAnimations();
+    pauseCss(indicator);
+    const found = await troughs(indicator, value === '0.05' ? [10] : [20, 60]);
+    console.log('upgrade', value, JSON.stringify(found));
+    console.log('upgrade-state', value, JSON.stringify({ states: [...['wavy','flat-wave','indeterminate']].filter((s) => indicator.matches(`:state(${s})`)), base: indicator.shadowRoot!.querySelector('.arc')!.getAttribute('d')!.slice(0, 30), anims: indicator.shadowRoot!.getAnimations().map((a) => `${(a as CSSAnimation).animationName ?? (a as CSSTransition).transitionProperty}:${a.playState}`) }));
+    expect(found.every((r) => Math.abs(r - expected) <= 0.1)).toBe(true);
+  });
+
+  it('moved after it was drawn at 0.5: keeps its wave', async () => {
+    const indicator = createIndicator({ value: '0.5', wavy: '' });
+    await nextFrame();
+    await nextFrame();
+    const frame = indicator.parentElement!;
+    const other = document.createElement('div');
+    other.style.cssText = frame.style.cssText;
+    document.body.append(other);
+    other.append(indicator);
+    await nextFrame();
+    svgOf(indicator).pauseAnimations();
+    pauseCss(indicator);
+    const found = await troughs(indicator);
+    console.log('moved', found);
+    expect(found.every((r) => Math.abs(r - 18.8) <= 0.1)).toBe(true);
+  });
+
+  it('given 0.97 while disconnected, then reconnected: flat', async () => {
+    const indicator = createIndicator({ value: '0.5', wavy: '' });
+    await nextFrame();
+    await nextFrame();
+    const frame = indicator.parentElement!;
+    indicator.remove();
+    indicator.setAttribute('value', '0.97');
+    frame.append(indicator);
+    await nextFrame();
+    svgOf(indicator).pauseAnimations();
+    pauseCss(indicator);
+    const circle = await read(indicator);
+    const found = [20, 60, 100].map((a) => (circle.centre('active', a) ?? Infinity) / DP);
+    console.log('reconnected', found);
+    expect(found.every((r) => Math.abs(r - 22) <= 0.1)).toBe(true);
+  });
+});
+
+describe('review probe: thickness along rays, wavy at 48px', () => {
+  it('logs the ray length at 80° (a crest) and 90° (the steepest point)', async () => {
+    const indicator = createIndicator({ value: '0.5', wavy: '' }, 48);
+    pauseCss(indicator);
+    svgOf(indicator).pauseAnimations();
+    const circle = await read(indicator);
+    const step = 1 / devicePixelRatio;
+    const length = (angle: number) => {
+      let total = 0;
+      for (let r = step / 2; r < 24; r += step) {
+        if (circle.cover('active', angle, r) >= 0.5) total += step;
+      }
+      return total;
+    };
+    const lengths = Object.fromEntries([80, 85, 90, 95, 100].map((a) => [a, length(a)]));
+    console.log('ray lengths', devicePixelRatio, JSON.stringify(lengths));
+    expect(true).toBe(true);
+  });
+});

@@ -1,0 +1,152 @@
+// Architect's reduced-motion probe for #384's Q1 (a). Temporary: saved in
+// .plan/circular-progress-indicator-1/probes/ and removed after the run.
+import { afterEach, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture } from '../browser.ts';
+
+const frame = (): Promise<void> =>
+  new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+
+const round = (n: number): string => String(Math.round(n * 1000) / 1000);
+
+/** r(θ) = 22 − a × 1.6 × (1 − cos 9θ) on a 48 box, clockwise from 3 o'clock, 360 points. */
+function ring(a: number): string {
+  let d = '';
+  for (let k = 0; k < 360; k++) {
+    const t = (2 * Math.PI * k) / 360;
+    const r = 22 - a * 1.6 * (1 - Math.cos(9 * t));
+    d += `${k ? 'L' : 'M'}${round(24 + r * Math.cos(t))} ${round(24 + r * Math.sin(t))}`;
+  }
+  return `${d}Z`;
+}
+const RING = ring(0);
+const WAVE = ring(1);
+const SIZE = 480;
+const CSS_TEXT = `.f { background: white; inline-size: ${SIZE}px; block-size: ${SIZE}px; }
+  svg { display: block; inline-size: ${SIZE}px; block-size: ${SIZE}px; overflow: visible; }
+  path { fill: none; stroke: black; stroke-width: 4; }
+  .m { display: block; inline-size: 10px; block-size: 10px; background: red; }
+  @media (prefers-reduced-motion: reduce) { .m { background: blue; } }`;
+
+const hosts: Element[] = [];
+afterEach(async () => {
+  for (const h of hosts.splice(0)) h.remove();
+  await commands.emulateReducedMotion(false);
+});
+
+function host(): ShadowRoot {
+  const el = document.createElement('div');
+  document.body.append(el);
+  hosts.push(el);
+  const root = el.attachShadow({ mode: 'open' });
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(CSS_TEXT);
+  root.adoptedStyleSheets = [sheet];
+  root.innerHTML = `<span class="m"></span><div class="f"><svg viewBox="0 0 48 48"><path d="${RING}">
+    <animate class="grow" attributeName="d" begin="indefinite" dur="500ms" fill="freeze"
+      calcMode="spline" keyTimes="0;1" keySplines="0.2 0 0 1" to="${WAVE}"/>
+    <animate class="shrink" attributeName="d" begin="indefinite" dur="500ms" fill="freeze"
+      calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.8 0.15" to="${RING}"/>
+  </path></svg></div>`;
+  return root;
+}
+
+/** The stroke's centre radius at the trough, 20°, in user units: 22 for the ring, 18.8 for the wave. */
+async function trough(root: ShadowRoot): Promise<string> {
+  const f = root.querySelector<HTMLElement>('.f')!;
+  const img = await capture(f);
+  const s = img.width / f.getBoundingClientRect().width;
+  const t = (20 * Math.PI) / 180;
+  let sum = 0;
+  let n = 0;
+  for (let p = 0; p < SIZE / 2; p += 0.25) {
+    const x = Math.round((SIZE / 2 + p * Math.cos(t)) * s);
+    const y = Math.round((SIZE / 2 + p * Math.sin(t)) * s);
+    if (img.data[(y * img.width + x) * 4]! < 128) {
+      sum += p;
+      n++;
+    }
+  }
+  return n ? (sum / n / 10).toFixed(2) : '-';
+}
+
+const reduce = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sheetReduces = (root: ShadowRoot): boolean =>
+  getComputedStyle(root.querySelector('.m')!).backgroundColor === 'rgb(0, 0, 255)';
+
+const parts = (root: ShadowRoot) => ({
+  grow: root.querySelector<SVGAnimateElement>('.grow')!,
+  shrink: root.querySelector<SVGAnimateElement>('.shrink')!,
+});
+
+it('reduced motion and a change of the amplitude that takes no time', async () => {
+  const out: string[] = [`PROBE ${server.browser}`];
+
+  // R1: matchMedia follows the emulated preference, in #401's sequence too.
+  {
+    const earlier = host();
+    await frame();
+    out.push(`R1 before: matchMedia ${reduce()}, adopted-sheet @media ${sheetReduces(earlier)}`);
+    earlier.host.remove();
+    await commands.emulateReducedMotion(true);
+    const later = host();
+    await frame();
+    out.push(
+      `R1 reduce on after a host was drawn and removed (#401's sequence): matchMedia ${reduce()}, new host's adopted-sheet @media ${sheetReduces(later)}`,
+    );
+    await commands.emulateReducedMotion(false);
+    await frame();
+    out.push(`R1 reduce off again: matchMedia ${reduce()}, adopted-sheet @media ${sheetReduces(later)}`);
+  }
+
+  // R2: beginElementAt(-0.5): the change ends at once, on the live timeline.
+  {
+    const r = host();
+    const { grow, shrink } = parts(r);
+    await frame();
+    grow.beginElementAt(-0.5);
+    await frame();
+    out.push(`R2 grow begun 500 ms in the past: trough ${await trough(r)} (wave 18.8)`);
+    shrink.beginElementAt(-0.5);
+    await frame();
+    out.push(`R2 then shrink begun 500 ms in the past: trough ${await trough(r)} (ring 22)`);
+  }
+
+  // R3: a grow running for ~100 ms, then a shrink begun 500 ms in the past.
+  // SMIL's sandwich orders animations by begin time, so the shrink's earlier
+  // begin may put it under the frozen grow.
+  {
+    const r = host();
+    const { grow, shrink } = parts(r);
+    await frame();
+    grow.beginElement();
+    await new Promise((res) => setTimeout(res, 100));
+    shrink.beginElementAt(-0.5);
+    await frame();
+    const at = await trough(r);
+    await new Promise((res) => setTimeout(res, 600));
+    out.push(`R3 grow running ~100 ms, then shrink begun 500 ms in the past: at once ${at}; 600 ms later ${await trough(r)} (ring 22)`);
+  }
+
+  // R4: the duration set to 1 ms before beginElement(): the change begins now and ends at once.
+  {
+    const r = host();
+    const { grow, shrink } = parts(r);
+    await frame();
+    grow.beginElement();
+    await new Promise((res) => setTimeout(res, 100));
+    shrink.setAttribute('dur', '1ms');
+    shrink.beginElement();
+    await frame();
+    const at = await trough(r);
+    await new Promise((res) => setTimeout(res, 600));
+    out.push(`R4 grow running ~100 ms, then shrink with dur 1ms: at once ${at}; 600 ms later ${await trough(r)} (ring 22)`);
+    shrink.setAttribute('dur', '500ms');
+    grow.setAttribute('dur', '1ms');
+    grow.beginElement();
+    await frame();
+    out.push(`R4 then grow with dur 1ms: at once ${await trough(r)} (wave 18.8)`);
+  }
+
+  throw new Error(out.join('\n'));
+});
