@@ -16,6 +16,25 @@ const TEXT_FIELD =
 const SELECT = 'packages/material-x/tests/select/select.spec.browser.test.ts';
 
 const row = (name: string): Selector => ({ file: TEXT_FIELD, row: name });
+const selectRow = (name: string): Selector => ({ file: SELECT, row: name });
+
+/** #437's rows of a field in error whose colours the error blocks give. */
+const COMBINED_IN_ERROR = ['label colour', 'trailing icon colour'].flatMap(
+  (part) => [
+    row(
+      `mx-text-field filled ${part} when hovered and focused, in error: true`,
+    ),
+    row(
+      `mx-text-field outlined ${part} when hovered and focused, in error: true`,
+    ),
+    selectRow(
+      `filled select ${part === 'label colour' ? part : 'dropdown arrow colour'} when hovered and focused, in error: true`,
+    ),
+    selectRow(
+      `outlined select ${part === 'label colour' ? part : 'dropdown arrow colour'} when hovered and focused, in error: true`,
+    ),
+  ],
+);
 
 const file: MutationFile = {
   runs: [
@@ -47,7 +66,7 @@ const file: MutationFile = {
         },
         {
           file: UTILS,
-          text: "m.state('error.focus').extends(focusState, errorState);",
+          text: "m.state('error.focus').extends(errorState, focusState);",
           replacement:
             "m.state('error.focus').extends(defaultState, errorState);",
         },
@@ -231,6 +250,70 @@ const file: MutationFile = {
             file: SELECT,
             row: 'should draw the focused active indicator at its set’s height',
           },
+        ],
+      },
+    },
+    {
+      name: "proof-1: error.focus's block deduplicated against error.default",
+      group: 'mechanism',
+      edits: [
+        {
+          file: UTILS,
+          text: "m.state('error.focus').extends(errorState, focusState);",
+          replacement:
+            "m.state('error.focus').extends(focusState, errorState);",
+        },
+      ],
+      expect: {
+        fails: [
+          ...COMBINED_IN_ERROR,
+          row(
+            'filled active indicator colour when hovered and focused, in error: true',
+          ),
+          row(
+            'outlined outline colour when hovered and focused, in error: true',
+          ),
+          selectRow(
+            'filled select active indicator colour when hovered and focused, in error: true',
+          ),
+          selectRow(
+            'outlined select outline colour when hovered and focused, in error: true',
+          ),
+        ],
+      },
+    },
+    {
+      name: '#437: a scoped hover block matches a focused field',
+      group: 'mechanism',
+      edits: [
+        {
+          file: UTILS,
+          text: "            ? pseudoClass('where', ':not(:focus-within)')",
+          replacement: '            ? null',
+        },
+      ],
+      expect: {
+        fails: [
+          row(
+            'outlined label colour when hovered and focused, in error: false',
+          ),
+        ],
+      },
+    },
+    {
+      name: '#437: no hover block matches a focused field',
+      group: 'mechanism',
+      edits: [
+        {
+          file: UTILS,
+          text: "          scope && state === 'hover'",
+          replacement: "          state === 'hover'",
+        },
+      ],
+      expect: {
+        fails: [
+          row('state layer when hovered and focused'),
+          selectRow('filled select state layer when hovered and focused'),
         ],
       },
     },
