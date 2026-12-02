@@ -15,33 +15,15 @@ import { appendFile } from 'node:fs/promises';
 // an install.
 // eslint-disable-next-line import-x/no-relative-packages
 import { readCurrentRelease } from '../../packages/tproc/scripts/site.ts';
-import { readManifest, type CopyManifest } from './copy.ts';
+import {
+  latestChunk,
+  readManifest,
+  type CopyManifest,
+  type Timestamps,
+} from './copy.ts';
 import { SITE } from './links.ts';
 
 export type StalePage = Readonly<{ address: string; why: string }>;
-
-type Timestamps = Readonly<{
-  updatedTimestamp?: string;
-  sections?: ReadonlyArray<{
-    contentBlocks?: ReadonlyArray<{
-      contentChunks?: ReadonlyArray<{ updatedTimestamp?: string }>;
-    }>;
-  }>;
-}>;
-
-function latestChunk(content: Timestamps): string {
-  let latest = '';
-  for (const section of content.sections ?? []) {
-    for (const block of section.contentBlocks ?? []) {
-      for (const chunk of block.contentChunks ?? []) {
-        if ((chunk.updatedTimestamp ?? '') > latest) {
-          latest = chunk.updatedTimestamp!;
-        }
-      }
-    }
-  }
-  return latest;
-}
 
 /** The manifest's pages whose content file at `release` differs from it. */
 export async function stalePages(

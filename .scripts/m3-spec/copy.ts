@@ -8,6 +8,34 @@ import { pageFile, SITE } from './links.ts';
 
 export const COPY: URL = new URL('../../m3-spec/', import.meta.url);
 
+/** The timestamps of a content file, which the manifest records. */
+export type Timestamps = Readonly<{
+  updatedTimestamp?: string;
+  sections?: ReadonlyArray<{
+    contentBlocks?: ReadonlyArray<{
+      contentChunks?: ReadonlyArray<{ updatedTimestamp?: string }>;
+    }>;
+  }>;
+}>;
+
+/**
+ * The latest `updatedTimestamp` of a content file's chunks, those that the site
+ * hides included, so that the pull and the freshness check agree.
+ */
+export function latestChunk(content: Timestamps): string {
+  let latest = '';
+  for (const section of content.sections ?? []) {
+    for (const block of section.contentBlocks ?? []) {
+      for (const chunk of block.contentChunks ?? []) {
+        if ((chunk.updatedTimestamp ?? '') > latest) {
+          latest = chunk.updatedTimestamp!;
+        }
+      }
+    }
+  }
+  return latest;
+}
+
 /** A page that the copy has or leaves out, as the manifest records it. */
 export type ManifestPage = Readonly<{
   address: string;

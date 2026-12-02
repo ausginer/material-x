@@ -304,6 +304,20 @@ describe('convertPage what the site shows and hides (P22)', () => {
     ]);
   });
 
+  it('should take the latest chunk timestamp from every chunk, a hidden section’s included', () => {
+    const { latestChunk } = page(
+      'components/switch',
+      content(section('Overview', text('<p>a</p>')), {
+        ...section(
+          'Hidden',
+          text('<p>b</p>', { updatedTimestamp: '2026-05-01T00:00:00Z' }),
+        ),
+        isVisible: false,
+      }),
+    );
+    expect(latestChunk).toBe('2026-05-01T00:00:00Z');
+  });
+
   it('should head the page with its headerTitle', () => {
     const { markdown, title } = page('components/switch', {
       ...content(section('Specs', text('<p>a</p>'))),

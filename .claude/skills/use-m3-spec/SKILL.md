@@ -13,7 +13,7 @@ description: Read Material Design 3's guidance pages (components, styles, founda
 
 1. Read `m3-spec/index.md`. Its table gives each page's address, title, tabs and file, such as `components/switch` → `pages/components/switch.md`.
 2. Open the page's file. Each tab is a `##` heading. Headings, text, tables, lists, notes, captions and code are as the site shows them.
-3. **A page or part you don't find may be left out.** The copy leaves out Material 3's baseline content, which the site marks as no longer recommended (`RD-94` property 13): a component page whose every tab opens with that note, a part under a heading with the word _baseline_, a variant table's M3 column and its rows marked _Not recommended_, and the deprecated and `(baseline)` token sets. The index's _Pages left out_ list names each page with its reason and its replacement, such as the segmented buttons and the connected button group. A page's head lists the parts left out of it. Two motion pages are left out by the owner's rulings, and `styles/motion/overview` covers them.
+3. **A page or part you don't find may be left out.** The copy leaves out Material 3's baseline content, which the site marks as no longer recommended (`RD-94` property 13): a component page whose every tab opens with that note, a part under a heading with the word _baseline_, a variant table's M3 column and its rows marked _Not recommended_, and the deprecated and `(baseline)` token sets. The index's _Pages left out_ list names each page with its reason and its replacement: the segmented buttons are left out, for instance, and the connected button group replaces them. A page's head lists the parts left out of it. Two motion pages are left out by the owner's rulings, and `styles/motion/overview` covers them.
 
 What the site hides, a section without a tab and a hidden block, isn't in the copy either.
 
@@ -40,14 +40,15 @@ A spec row's literal cites the **official page**, not the copy (`RD-94` property
 ```ts
 /**
  * source: https://m3.material.io/components/switch/specs, the measurements
- *   table's "Target size" row, read in the spec copy at release
+ *   table's Target row (its Size), read in the spec copy at release
  *   2026-11-19_06-20-01.
  * reviewed: 2026-12-02
  * reason: no token of the store gives the target size.
  */
 ```
 
-- `source` is the official tab's address, from the page's head, and the part: a table's row, a heading's paragraph. It names the release in the page's head.
+- `source` is the official tab's address, from the page's head, and the part, named by the heading it is under and by what a reader finds it by: a table's row by its first cells, a paragraph by its heading. It names the release in the page's head. Where two parts state the value, cite the one that states it as a requirement, such as a measurements table over a guideline.
+- `reason` says why no token gives the value. Confirm that with the `use-tokens-db` skill, not from the page's token tables alone.
 - `reviewed` is the day you read it.
 - No test reads the copy.
 

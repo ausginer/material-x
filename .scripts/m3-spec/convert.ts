@@ -7,6 +7,7 @@
  * The content file is read through an allow list: a field, chunk type, module
  * type, element or attribute that isn't on it refuses the page.
  */
+import { latestChunk } from './copy.ts';
 import {
   escapeText,
   htmlBlocks,
@@ -632,7 +633,6 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
 
   const tabs: ParsedTab[] = [];
   const noteHtml: Array<string | undefined> = [];
-  let latestChunk = '';
   for (const rawSection of array(address, raw, 'sections')) {
     const section = record(address, rawSection, 'a section');
     checkFields(address, section, FIELDS.section, 'section');
@@ -652,10 +652,6 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
       const anchor = string(block, 'pageContentBlockCanonId');
       for (const rawChunk of array(address, block, 'contentChunks')) {
         const chunk = record(address, rawChunk, 'a chunk');
-        const updated = string(chunk, 'updatedTimestamp') ?? '';
-        if (updated > latestChunk) {
-          latestChunk = updated;
-        }
         if (block['isHidden'] === true) {
           checkFields(address, chunk, FIELDS.chunk, 'chunk');
           continue;
@@ -682,7 +678,7 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
       url: officialAddress(address, multiTab ? tab.slug : undefined),
     })),
     updated: string(raw, 'updatedTimestamp') ?? '',
-    latestChunk,
+    latestChunk: latestChunk(raw),
   };
 
   const ruling = LEFT_OUT_PAGES.find((entry) => entry.address === address);
