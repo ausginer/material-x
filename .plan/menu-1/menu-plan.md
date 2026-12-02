@@ -7,7 +7,7 @@
 - **One unit, in two stages, on this branch and one pull request.** Stage 1 is `mx-menu` and `mx-menu-item` alone. Stage 2 puts the select's popup on an `mx-menu`, draws `mx-option` with the item's shared styles, and adds the select's `color`, which closes #414.
 - **The menu's focus is on its items, and the select keeps `aria-activedescendant`.** The two never meet, because the menu moves focus only to its own items (`RD-91` property 7.2).
 - **The select's slot stays its options' scroll container,** inside the menu's own scroll container, which then doesn't scroll. A probe read it in Chromium, Firefox and WebKit, so the select's reveal of the active option doesn't change and nothing reaches into the menu's shadow tree.
-- **One value waits for the owner:** the space around a divider, `RD-91`'s Q2, because the expressive redline draws none. The container's block padding is 2, from that redline ([ruling](#ruling-of-2026-12-02-on-the-expressive-redline)).
+- **No value waits for the owner.** The container's block padding is 2, from the expressive redline ([ruling](#ruling-of-2026-12-02-on-the-expressive-redline)), and a divider has 2 above and below and 12 from each inline edge, `RD-91`'s Q2 (b) ([ruling](#ruling-of-2026-12-02-on-rd-91s-q2)).
 
 ## Inputs
 
@@ -54,7 +54,7 @@ The select's template has `<mx-menu class="menu" part="menu" role="listbox" popo
 
 ## Waiting on the owner
 
-- **`RD-91`'s Q2, the space around a divider.** For (a) or (b), stage 1 adds the divider's space and its row, a literal with the answer's source. For (c), nothing changes. Until the answer, the menu draws no space around a divider.
+- Nothing. `RD-91`'s Q2 is answered, (b).
 
 ## Stopping boundary
 
@@ -104,7 +104,7 @@ The pull request opens with `record-baselines`, because the select's open menu d
 
 ## Questions for the owner
 
-- **`repo:RD-91`, [Q2: where does the space around a divider come from?](../decisions/RD-91.md#q2--where-does-the-space-around-a-divider-come-from)** Recommended: (a) if a figure of the spec page measures a divider, and (b) if none does.
+- None.
 
 ## Record entries
 
@@ -159,6 +159,19 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
 
 Witness: with `menu.container.padding.block` at `8px`, both new rows fail, and they pass at `2px`.
 
+## Ruling of 2026-12-02 on `RD-91`'s Q2
+
+**Ruled by the architect** on the owner's answer (b), relayed by the coordinator at `dd9f5cd13`. `RD-91` property 10 states the values and Q2's answer their source, which the architect read in Compose's own source.
+
+**The implementation, for the implementer, on this branch:**
+
+1. **The menu's styles:** an `mx-divider` in the menu's flat-tree content has 2 above and 2 below its line, and 12 between its line and each inline edge of the menu's container. The values are the menu's own, given by hand beside the block padding in `src/menu/styles/default/tokens.ts`, with a comment that names `RD-91` property 10. The divider's own tokens, its thickness and colour, don't change.
+2. **The rows,** in `tests/menu/menu.spec.browser.test.ts`, in a menu whose divider is between two items: the space from the item above to the line, and from the line to the item below, is 2 each; the line starts 12 from the container's inline start and ends 12 from its inline end. Each row reads the boxes that the browser lays out, compares with a literal, and states `repo:RD-86` property 2's provenance: the source is `RD-91` property 10 and Q2's answer, which name `MenuDefaults.HorizontalDividerPadding` at androidx `f0a98e9b06ae`, reviewed 2026-12-02, and the reason is that no token of `md.comp.menus` gives a divider's space. One colour style is enough, because neither style's set changes a space.
+3. **The visual baselines** of a menu with a divider change, which the menu's stories and visual rows draw. They're re-recorded in CI.
+4. `RD-91`'s third amendment names #429 in its status paragraph.
+
+Witness: with the divider's values removed from the menu's styles, the four rows fail, and they pass with them.
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-90` and `RD-91`.
@@ -174,3 +187,4 @@ Witness: with `menu.container.padding.block` at `8px`, both new rows fail, and t
   - _Waiting on the owner_ had a bullet on #414's Q3: _"The menu draws 8px, the select's value today, until the answer. Then the value and its row follow the answer: a literal row with the spec page as its source for (a), or `md.comp.menus.group.padding` for (b). #414 doesn't close without that row."_ Its bullet on `RD-91`'s Q1 said: _"For (a), stage 1 adds the divider's space and its row, a literal from the spec page. For (b) or (c), the plan gains a group element first, and the architect amends it before stage 1 starts."_
   - _Questions for the owner_ listed `RD-91`'s Q1, recommended (a), and #414's Q3, recommended (a).
 - **2026-12-02, `RD-91`'s Q2 restated,** when the owner confirmed that the expressive menu has dividers. Until then, _Waiting on the owner_'s bullet on Q2 said: _"For (a), stage 1 adds the divider's space and its row, a literal from the redline that the owner supplies. For (b), the plan gains a group element first, and the architect amends it before the implementer starts. For (c), nothing changes. Until the answer, the menu draws no space around a divider."_ _Questions for the owner_ recommended _"(a) if the spec page draws a divider, and (b) if it doesn't."_
+- **2026-12-02, the ruling on `RD-91`'s Q2** ([above](#ruling-of-2026-12-02-on-rd-91s-q2)), with `RD-91` property 10 amended. Until then, _The answer in short_ said: _"**One value waits for the owner:** the space around a divider, `RD-91`'s Q2, because the expressive redline draws none. The container's block padding is 2, from that redline ([ruling](#ruling-of-2026-12-02-on-the-expressive-redline))."_ _Waiting on the owner_ said: _"**`RD-91`'s Q2, the space around a divider.** For (a) or (b), stage 1 adds the divider's space and its row, a literal with the answer's source. For (c), nothing changes. Until the answer, the menu draws no space around a divider."_ _Questions for the owner_ listed Q2, recommended (a) if a figure of the spec page measures a divider, and (b) if none does.
