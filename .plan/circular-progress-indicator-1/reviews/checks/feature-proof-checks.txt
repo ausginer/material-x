@@ -1,0 +1,182 @@
+# Feature proof of #430 (mx-circular-progress-indicator), the reviewer's runs.
+# Tree: material-x/circular-progress-indicator-1 at 35f905594640f7c89d83598981454fa6a92af636, slot c, clean.
+# Container: Debian 13 dev container, Playwright's Chromium 158.0.8127.18, Firefox and WebKit builds.
+# From about 13:33 UTC, two other sessions (slots e and g) ran browser tests on the same machine,
+# during the Firefox and WebKit mutation legs, sections 4 to 6 and section 8.
+
+## 1. The affected files, unmutated, in Chromium (13:21 UTC, nothing else running)
+
+$ cd packages/material-x && aube exec just test tests/progress-indicator/ tests/axe.browser.test.ts \
+    tests/traits-baseline.browser.test.ts tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts \
+    tests/preflight-restore.node.test.ts tests/preflight-restore.browser.test.ts
+ Test Files  14 passed (14)
+      Tests  322 passed (322)
+   Start at  13:21:07
+   Duration  21.52s (tests 90%, worker 5%, import 4%, setup 1%)
+
+## 2. CI: verify 46890020512 on 35f905594
+
+PENDING — filled when the run finishes.
+
+## 3. The implementer's 18 mutations in the three engines, one engine at a time
+
+$ aube exec mutator run .plan/circular-progress-indicator-1/witnesses.mutations.ts --engine <engine> --report … --summary …
+chromium exit=0
+firefox exit=1
+webkit exit=0
+
+Unmutated rows that didn't pass, from each report (the WebKit #401 row is it.fails and counts as passed):
+chromium unmutated rows: 52 not passed:
+firefox unmutated rows: 52 not passed:
+   skipped | mx-circular-progress-indicator accessibility accessibility tree should be one progressbar node named by aria-label
+   skipped | mx-circular-progress-indicator accessibility accessibility tree should be one progressbar node named by aria-labelledby
+   failed | mx-circular-progress-indicator indeterminate timing should draw retreat's arc at 250 ms
+   failed | mx-circular-progress-indicator indeterminate timing should draw retreat's arc at 500 ms
+   failed | mx-circular-progress-indicator indeterminate timing should draw retreat's arc at 1500 ms
+   failed | mx-circular-progress-indicator indeterminate timing should draw retreat's arc at 4500 ms
+   failed | mx-circular-progress-indicator reduced motion should draw the arc at the rotation alone at 500 ms
+   failed | mx-circular-progress-indicator reduced motion should draw the arc at the rotation alone at 1500 ms
+   failed | mx-circular-progress-indicator reduced motion should draw the arc at the rotation alone at 4000 ms
+webkit unmutated rows: 52 not passed:
+   skipped | mx-circular-progress-indicator accessibility accessibility tree should be one progressbar node named by aria-label
+   skipped | mx-circular-progress-indicator accessibility accessibility tree should be one progressbar node named by aria-labelledby
+
+Summaries: feature-proof-mutations.md.
+
+## 4. Probe review-retreat: retreat's drawn arc against the expected one (probes/review-retreat.browser.test.ts.txt)
+
+runs = the active run along the 18dp circle, caps taken off, clockwise from 12 o'clock; len = 360 × head share.
+
+== firefox
+0: runs=[[360.1194770734408,396.1305229265592]] expected tail=0.0 len=36.0 rotate=0deg g.rotate=0deg head=0.1 anims=rotation@0,arc-head@0,spins@0
+250: runs=[[124.11947707344082,159.8805229265592]] expected tail=124.0 len=63.6 rotate=45deg g.rotate=79.005deg head=0.1 anims=rotation@250,arc-head@250,spins@250
+500: runs=[[180.1194770734408,215.6305229265592]] expected tail=180.0 len=148.6 rotate=90deg g.rotate=90deg head=0.1 anims=rotation@500,arc-head@500,spins@500
+750: runs=[[225.1194770734408,538.3805229265591]] expected tail=225.0 len=204.3 rotate=135deg g.rotate=90deg head=0.87 anims=rotation@750,arc-head@750,spins@750
+1500: runs=[[360.1194770734408,673.3805229265591]] expected tail=0.0 len=279.3 rotate=270deg g.rotate=90deg head=0.87 anims=rotation@1500,arc-head@1500,spins@1500
+2250: runs=[[225.1194770734408,538.3805229265591]] expected tail=225.0 len=306.4 rotate=405deg g.rotate=180deg head=0.87 anims=rotation@2250,arc-head@2250,spins@2250
+3000: runs=[[360.1194770734408,673.3805229265591]] expected tail=0.0 len=313.2 rotate=540deg g.rotate=180deg head=0.87 anims=rotation@3000,arc-head@3000,spins@3000
+4500: runs=[[360.1194770734408,396.1305229265592]] expected tail=0.0 len=69.9 rotate=810deg g.rotate=270deg head=0.1 anims=rotation@4500,arc-head@4500,spins@4500
+== chromium
+0: runs=[[359.6194770734408,395.6305229265592]] expected tail=0.0 len=36.0 rotate=0deg g.rotate=0deg head=0.1 anims=rotation@0,arc-head@0,spins@0
+250: runs=[[123.36947707344082,187.3805229265592]] expected tail=124.0 len=63.6 rotate=45deg g.rotate=79.005deg head=0.176648 anims=rotation@250,arc-head@250,spins@250
+500: runs=[[179.6194770734408,328.3805229265592]] expected tail=180.0 len=148.6 rotate=90deg g.rotate=90deg head=0.412873 anims=rotation@500,arc-head@500,spins@500
+750: runs=[[224.6194770734408,428.6305229265592]] expected tail=225.0 len=204.3 rotate=135deg g.rotate=90deg head=0.56756 anims=rotation@750,arc-head@750,spins@750
+1500: runs=[[359.6194770734408,638.8805229265591]] expected tail=0.0 len=279.3 rotate=270deg g.rotate=90deg head=0.775932 anims=rotation@1500,arc-head@1500,spins@1500
+2250: runs=[[224.6194770734408,530.8805229265591]] expected tail=225.0 len=306.4 rotate=405deg g.rotate=180deg head=0.85112 anims=rotation@2250,arc-head@2250,spins@2250
+3000: runs=[[359.6194770734408,672.3805229265591]] expected tail=0.0 len=313.2 rotate=540deg g.rotate=180deg head=0.87 anims=rotation@3000,arc-head@3000,spins@3000
+4500: runs=[[359.6194770734408,429.6305229265592]] expected tail=0.0 len=69.9 rotate=810deg g.rotate=270deg head=0.194068 anims=rotation@4500,arc-head@4500,spins@4500
+
+## 5. Probe review-var-keyframes: a registered <number> animated linearly over 1000 ms by keyframes
+##    0.1 → 0.87 at 50% → 0.1, written as literals and as var() references, in an adopted sheet (probes/review-var-keyframes.browser.test.ts.txt)
+
+== firefox
+PROBE literal 0:0.1 250:0.485 400:0.716 500:0.87 750:0.485
+PROBE var 0:0.1 250:0.87 400:0.87 500:0.87 750:0.1
+== chromium
+PROBE literal 0:0.1 250:0.485 400:0.716 500:0.87 750:0.485
+PROBE var 0:0.1 250:0.485 400:0.716 500:0.87 750:0.485
+== webkit
+PROBE literal 0:0.1 250:0.485 400:0.716 500:0.87 750:0.485
+PROBE var 0:0.1 250:0.485 400:0.716 500:0.87 750:0.485
+
+## 6. Upgrade probes: an indicator whose constructor runs while it is connected
+
+### 6a. review-upgrade: a wavy indicator at 0.5 inserted by innerHTML, 8 runs per engine (probes/review-upgrade.browser.test.ts.txt)
+Start times of the grow and the shrink right after the insertion, the troughs' radius in dp (wave 18.8, ring 22)
+one frame on and 700 ms on, CSS animations paused at 0 for each reading.
+
+== firefox
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.91,18.91 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9130
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.88,18.88 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.8960
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.88,18.88 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.8970
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.88,18.88 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9140
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.88,18.88 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9110
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.88,18.88 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.8790
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.88,18.88 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9110
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.91,18.91 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9270
+== chromium
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.99,18.99 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9667
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.92,18.92 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9166
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.95,18.96 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9499
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.92,18.92 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9333
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.95,18.96 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9499
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.92,18.92 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9333
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.95,18.96 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9499
+UPG grow 0.0000 1ms shrink 0.0000 500ms now 0.0000 | frame 18.92,18.92 | 700ms 21.98,22.00 | grow none 1ms shrink none 500ms now 0.9333
+== webkit
+UPG grow 0.0009 1ms shrink 0.0007 500ms now 0.0011 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0009 1ms shrink 0.0007 500ms now 1.0060
+UPG grow 0.0003 1ms shrink 0.0003 500ms now 0.0004 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0003 1ms shrink 0.0003 500ms now 0.9021
+UPG grow 0.0002 1ms shrink 0.0002 500ms now 0.0003 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0002 1ms shrink 0.0002 500ms now 0.8887
+UPG grow 0.0002 1ms shrink 0.0002 500ms now 0.0003 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0002 1ms shrink 0.0002 500ms now 0.8901
+UPG grow 0.0006 1ms shrink 0.0004 500ms now 0.0008 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0006 1ms shrink 0.0004 500ms now 0.8682
+UPG grow 0.0002 1ms shrink 0.0002 500ms now 0.0003 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0002 1ms shrink 0.0002 500ms now 0.8825
+UPG grow 0.0002 1ms shrink 0.0001 500ms now 0.0002 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0002 1ms shrink 0.0001 500ms now 0.8712
+UPG grow 0.0001 1ms shrink 0.0001 500ms now 0.0002 | frame 18.82,18.81 | 700ms 18.82,18.81 | grow 0.0001 1ms shrink 0.0001 500ms now 0.9037
+
+### 6b. review-upgrade2, first row: a wavy indeterminate indicator inserted by innerHTML, the active stroke's radius in dp
+at 0°, 10°, 20° and 30° after 700 ms (wave: 22, 20.4, 18.8, 20.4; ring: 22 throughout) (probes/review-upgrade2.browser.test.ts.txt)
+
+== chromium  INDET 22.00,22.00,21.98,22.00
+== firefox   INDET 22.00,22.00,21.98,22.00
+== webkit    INDET 22.00,20.32,18.82,20.33
+
+(The probe's second row read the base path's geometry, which isn't the animated shape. It doesn't discriminate and isn't used.)
+
+### 6c. parsed-page: a real page whose markup holds a wavy indeterminate indicator before the module loads, against one
+created by createElement after it, 240px, CSS animations paused at 0 and the SMIL timeline paused, 1.5 s on, Chromium
+(probes/parsed-page.mjs.txt; images parsed-page-parsed.png and parsed-page-created.png in this folder)
+
+158.0.8127.18 wavy states true,true; parsed and created drawings identical: false
+
+The parsed indicator's arc is a plain arc. The created one's is the wave.
+
+### 6d. review-probe: the rest of the reviewer's questions, which hold in the three engines (probes/review-probe.browser.test.ts.txt)
+
+- Moved to another parent after it was drawn at 0.5: keeps its wave. Chromium, Firefox, WebKit: pass.
+- Given 0.97 while disconnected and reconnected: flat. Chromium, Firefox, WebKit: pass.
+- Its first row, an innerHTML insertion read one frame on, passed or failed by run in Firefox; 6a reads it over time.
+- The 4dp stroke along rays at 80° to 100°, wavy at 48px, in px: {"80":3,"85":4,"90":4,"95":5,"100":4} in each engine.
+
+## 7. Size, Brotli, on the build of 35f905594 (core built first)
+
+$ cd packages/material-x && aube exec just size --json
+progress-indicator/linear-progress-indicator 2677
+progress-indicator/circular-progress-indicator 3200
+complete 36317
+The base, 34781, is read from the implementer's checks/size-base.json, not measured again.
+
+## 8. Main-thread cost, with an indicator that draws its wave (probes/main-thread-created.mjs.txt)
+
+The implementer's checks/main-thread.mjs with one change: the indicator is created by createElement after the module
+loads, not parsed from the markup before it (section 6c). Five runs, other sessions' tests running on the machine.
+
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 117.4 ms over 5 s, 0.389 ms per frame; inclusive ms by event: FireAnimationFrame 34, Commit 21, FunctionCall 18, PrePaint 4, Layerize 2
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 560.8 ms over 5 s, 1.863 ms per frame; inclusive ms by event: UpdateLayoutTree 260, PrePaint 36, Paint 35, FireAnimationFrame 30, Layerize 29, Commit 26
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 88.1 ms over 5 s, 0.292 ms per frame; inclusive ms by event: FireAnimationFrame 25, Commit 15, FunctionCall 14, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 399.8 ms over 5 s, 1.328 ms per frame; inclusive ms by event: UpdateLayoutTree 181, PrePaint 26, Paint 26, Layerize 22, FireAnimationFrame 21, Commit 19
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 102.4 ms over 5 s, 0.339 ms per frame; inclusive ms by event: FireAnimationFrame 29, Commit 18, FunctionCall 16, PrePaint 4, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 517.9 ms over 5 s, 1.721 ms per frame; inclusive ms by event: UpdateLayoutTree 237, PrePaint 33, Paint 32, Layerize 27, FireAnimationFrame 27, Commit 24
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 113.1 ms over 5 s, 0.374 ms per frame; inclusive ms by event: FireAnimationFrame 32, Commit 21, FunctionCall 18, PrePaint 4, Layerize 2
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 555.9 ms over 5 s, 1.847 ms per frame; inclusive ms by event: UpdateLayoutTree 259, PrePaint 35, Paint 35, FireAnimationFrame 30, Layerize 28, Commit 26
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 83.1 ms over 5 s, 0.275 ms per frame; inclusive ms by event: FireAnimationFrame 25, Commit 15, FunctionCall 13, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 536.4 ms over 5 s, 1.782 ms per frame; inclusive ms by event: UpdateLayoutTree 252, Paint 33, PrePaint 33, FireAnimationFrame 28, Layerize 27, Commit 25
+
+## 9. The template's paths against the cosine (probes/wave-err.ts.txt: the template's d and to attributes, sampled at 1000 points per cubic)
+
+paths 4
+track ring 0.0046 arc base ring 0.0046 grow to wave 0.0108 shrink to ring 0.0046
+(dp, the largest radial distance from 22 − a × 1.6 × (1 − cos 9θ) at the point's angle.)
+
+## 10. The wave's arc length against its angle (probes/nonuniform.mjs.txt): where a dash's share of the wave path ends, against the same share of the circle
+
+wave length 142.915 circle 138.230
+max angle deviation of arc end (deg) -0.647 at p 0.818 => along 22dp circle -0.248 dp
+p 0.25 dev deg -0.380 gap dp 4.15
+p 0.3 dev deg 0.545 gap dp 3.79
+p 0.33 dev deg -0.038 gap dp 4.01
+p 0.5 dev deg 0.000 gap dp 4.00
+p 0.52 dev deg 0.595 gap dp 3.77
+p 0.75 dev deg 0.379 gap dp 3.85
+phase 0.125 tail dev 0.013 head dev at p .5 0.642
+phase 0.25 tail dev -0.380 head dev at p .5 0.379
+phase 0.5 tail dev 0.000 head dev at p .5 0.000

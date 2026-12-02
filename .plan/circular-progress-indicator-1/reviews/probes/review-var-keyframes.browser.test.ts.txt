@@ -1,0 +1,33 @@
+// Feature-proof probe for #430: a registered <number> animated by keyframes
+// whose values are var() references, against literal values, in a shadow root.
+import { describe, expect, it } from 'vitest';
+
+CSS.registerProperty({ name: '--_probe-n', syntax: '<number>', inherits: true, initialValue: '0' });
+
+function sample(keyframes: string): string {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = host.attachShadow({ mode: 'open' });
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(`:host{--a:0.1;--b:0.87} .x{animation:k 1000ms linear infinite} @keyframes k{${keyframes}}`);
+  root.adoptedStyleSheets = [sheet];
+  const x = document.createElement('div');
+  x.className = 'x';
+  root.append(x);
+  const [animation] = root.getAnimations();
+  animation!.pause();
+  const values = [0, 250, 400, 500, 750].map((t) => {
+    animation!.currentTime = t;
+    return `${t}:${getComputedStyle(x).getPropertyValue('--_probe-n')}`;
+  });
+  host.remove();
+  return values.join(' ');
+}
+
+describe('review probe: var() in a registered number\'s keyframes', () => {
+  it('logs', () => {
+    console.log('PROBE literal', sample('from,to{--_probe-n:0.1}50%{--_probe-n:0.87}'));
+    console.log('PROBE var', sample('from,to{--_probe-n:var(--a)}50%{--_probe-n:var(--b)}'));
+    expect(true).toBe(true);
+  });
+});

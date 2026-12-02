@@ -1,0 +1,22 @@
+// Wave r(θ) = 22 − 1.6(1 − cos 9θ); arc length share vs angle share.
+const N = 360000;
+const r = (t) => 22 - 1.6 * (1 - Math.cos(9 * t));
+const dr = (t) => -1.6 * 9 * Math.sin(9 * t);
+const s = new Float64Array(N + 1);
+for (let i = 1; i <= N; i++) {
+  const t = ((i - 0.5) / N) * 2 * Math.PI;
+  s[i] = s[i - 1] + Math.hypot(r(t), dr(t)) * (2 * Math.PI / N);
+}
+const L = s[N];
+const inv = (p) => { // angle in deg where share = p
+  let lo = 0, hi = N;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s[m] / L < p) lo = m; else hi = m; }
+  return (lo / N) * 360;
+};
+let worst = 0, at = 0;
+for (let p = 0; p <= 1; p += 0.001) { const d = inv(p) - 360 * p; if (Math.abs(d) > Math.abs(worst)) { worst = d; at = p; } }
+console.log('wave length', L.toFixed(3), 'circle', (2*Math.PI*22).toFixed(3));
+console.log('max angle deviation of arc end (deg)', worst.toFixed(3), 'at p', at.toFixed(3), '=> along 22dp circle', (worst*Math.PI/180*22).toFixed(3), 'dp');
+for (const p of [0.25, 0.3, 0.33, 0.5, 0.52, 0.75]) { const d = inv(p) - 360*p; console.log('p', p, 'dev deg', d.toFixed(3), 'gap dp', (4 - d*Math.PI/180*22).toFixed(2)); }
+// travel: start point wobble at phase φ
+for (const ph of [0.125, 0.25, 0.5]) { const d0 = inv(ph/9) - 40*ph; const d1 = inv(0.5+ph/9) - (180+40*ph) ; console.log('phase', ph, 'tail dev', d0.toFixed(3), 'head dev at p .5', d1.toFixed(3)); }
