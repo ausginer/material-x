@@ -103,7 +103,7 @@ The unit adds no browser test and changes no browser source. Its test files are 
 
 - **Current behaviour:**
   - `build.ts`'s `renderModule` skips a set whose display name says `(baseline)` or starts with `[Deprecated]`, and filters out each token that the store marks deprecated. Both are silent.
-  - At this head, the generated tables leave out **359 deprecated tokens on 37 pages**, such as 16 of `md.comp.checkbox`, 43 of `md.comp.slider` and 26 of each extended FAB set. No set is left out at this release ([left-out sets](checks/left-out-sets.txt)).
+  - At this head, the generated tables leave out **359 deprecated tokens in 52 sets on 27 pages**, such as 16 of `md.comp.checkbox`, 43 of `md.comp.slider` and 26 of each extended FAB set. No set is left out at this release ([left-out sets](checks/left-out-sets.txt)). (_Corrected 2026-12-02 in the [recheck](recheck-claude.md):_ this said _"359 deprecated tokens on 37 pages"_, a miscount of the same file, which has 52 sets on 27 distinct pages.)
   - No page's head names any of them. `pull-2026-12-02.txt` has no line for them: its _Parts left out_ lists headings and variant tables only.
 - **Why it is a problem:**
   - Property 7's report lists _"what property 13 left out"_. Property 14, _"What is left out is recorded where a reader meets it,"_ gives each part a head line naming _"the heading, the variant rows or the sets"_.

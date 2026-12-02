@@ -1,0 +1,13 @@
+M14-two-releases	.scripts/m3-spec/pull.ts	  if (releases.size > 1) {	  if (false) {
+M17-utm-scan	.scripts/m3-spec/convert.ts	  /utm\\?_/u,	  /(?!)/u,
+M17b-utm-unescaped-only	.scripts/m3-spec/convert.ts	  /utm\\?_/u,	  /utm_/u,
+M20-fresh-page-ts	.scripts/m3-spec/fresh.ts	      if (content.updatedTimestamp !== page.updatedTimestamp) {	      if (false) {
+M22-noContent	.scripts/m3-spec/pull.ts	      noContent.push(`${SITE}${address}`);	      void address;
+R1-fresh-catch	.scripts/m3-spec/fresh.ts	      } catch (error) {	      } catch (error) { throw error;
+R2-set-line	.scripts/m3-spec/build.ts	      out.push('', `Left out: ${title}, a set marked ${signal}.`);	      void title;
+R2b-token-line	.scripts/m3-spec/build.ts	    if (deprecated.length > 0) {	    if (false) {
+R4-index-links	.scripts/m3-spec/copy.ts	left out: ${fromIndex(page.leftOut!.reason, page.address)}	left out: ${page.leftOut!.reason}
+R4b-anchors	.scripts/m3-spec/links.ts	    const anchor = tab && page.anchors?.has(tab) ? page.anchors.get(tab) : tab;	    const anchor = tab;
+R6-callout-report	.scripts/m3-spec/convert.ts	      if (block.kind === 'callout' && NO_LONGER_RECOMMENDED.test(block.text)) {	      if (false) {
+R7-note-class	.scripts/m3-spec/convert.ts	      callout?.note === true && NO_LONGER_RECOMMENDED.test(callout.text),	      callout != null && NO_LONGER_RECOMMENDED.test(callout.text),
+R7b-leftout-scan	.scripts/m3-spec/convert.ts	    scan(address, `${reason}\n${replacement?.name ?? ''}`);	    void reason;

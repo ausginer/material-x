@@ -1,0 +1,4 @@
+# probes/left-out-sets.ts at 16e5dfdf9: the build's input is unchanged, so the same 52 sets and 359 tokens; distinct pages counted below
+sets left out: 0; deprecated tokens left out: 359
+distinct pages with a tok line: 27
+pages with a 'Left out of this table, deprecated' line: 27; lines: 52; token names in them: 359
