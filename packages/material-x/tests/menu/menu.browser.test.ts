@@ -453,7 +453,8 @@ describe('mx-menu composed by another element', () => {
     const own = composing.menu.shadowRoot!.querySelector('slot')!;
 
     expect({
-      composing: composing.scroller.scrollHeight > composing.scroller.clientHeight,
+      composing:
+        composing.scroller.scrollHeight > composing.scroller.clientHeight,
       own: own.scrollHeight > own.clientHeight,
     }).toEqual({ composing: true, own: false });
   });
