@@ -443,6 +443,7 @@ export async function pull({
         : [],
     ),
     gaps: built.gaps,
+    setsLeftOut: built.leftOut,
   };
 }
 

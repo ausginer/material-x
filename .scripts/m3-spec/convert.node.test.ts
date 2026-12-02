@@ -589,12 +589,52 @@ describe('convertPage part left out (P15)', () => {
     );
   });
 
-  it('should keep a baseline heading on a styles page', () => {
-    const { markdown, leftOut } = page('styles/color/static', file);
-    expect([markdown.includes('Dropped text'), leftOut.length]).toEqual([
+  it('should keep a baseline heading on a styles page, with no head line and no report line', () => {
+    const { markdown, leftOut, unruled } = page('styles/color/static', file);
+    expect([
+      markdown.includes('Dropped text'),
+      leftOut.length,
+      unruled.length,
+    ]).toEqual([true, 0, 0]);
+  });
+
+  it('should keep a no-longer-recommended note on a styles page, and report it as unruled', () => {
+    const note = NOTE(
+      'This style is no longer recommended in the Material 3 Expressive update.',
+    );
+    const { markdown, leftOut, unruled } = page(
+      'styles/color/static',
+      content(
+        section('Overview', text(note)),
+        section('Specs', text('<p>b</p>')),
+      ),
+    );
+    expect([
+      markdown.includes('no longer recommended'),
+      leftOut.length,
+      unruled,
+    ]).toEqual([
       true,
       0,
+      [
+        {
+          tab: 'Overview',
+          signal: 'a "no longer recommended" note',
+          text: 'This style is no longer recommended in the Material 3 Expressive update.',
+        },
+      ],
     ]);
+  });
+
+  it('should leave out a styles page that the rulings list names, with no unruled line for its note', () => {
+    const note = NOTE(
+      'This is no longer recommended in the Material 3 Expressive update.',
+    );
+    const result = convert(
+      'styles/motion/transitions',
+      content(section('Overview', text(note))),
+    );
+    expect([result.kind, 'unruled' in result]).toEqual(['left-out', false]);
   });
 });
 

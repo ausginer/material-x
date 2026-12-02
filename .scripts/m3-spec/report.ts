@@ -1,5 +1,5 @@
 /** The pull's report (`RD-94` property 7), as plain Markdown. */
-import type { Gap } from './build.ts';
+import type { Gap, SetLeftOut } from './build.ts';
 import type { PageLeftOut, PartLeftOut, Unruled } from './convert.ts';
 
 export type PullReport = Readonly<{
@@ -27,6 +27,7 @@ export type PullReport = Readonly<{
   /** The links whose slug no page of the manifest has, by page. */
   unknownLinks: ReadonlyArray<Readonly<{ address: string; href: string }>>;
   gaps: ReadonlyArray<Gap & Readonly<{ page: string }>>;
+  setsLeftOut: ReadonlyArray<SetLeftOut & Readonly<{ page: string }>>;
 }>;
 
 function list(title: string, lines: readonly string[]): string[] {
@@ -79,6 +80,14 @@ export function report(result: PullReport): string {
       result.unruled.map(
         (signal) =>
           `${signal.address}, ${signal.tab}: ${signal.signal}: ${signal.text}`,
+      ),
+    ),
+    ...list(
+      'Sets and tokens left out of generated tables',
+      result.setsLeftOut.map((set) =>
+        set.signal
+          ? `${set.page}, ${set.set} (\`${set.tokenSetName}\`): the set, marked ${set.signal}`
+          : `${set.page}, ${set.set} (\`${set.tokenSetName}\`): ${set.tokens?.length ?? 0} deprecated ${set.tokens?.length === 1 ? 'token' : 'tokens'}`,
       ),
     ),
     ...list(

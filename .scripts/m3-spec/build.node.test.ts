@@ -33,7 +33,7 @@ function set(
   return { tokenSetName, displayName, tokens };
 }
 
-function buildStore(height = 32): BuildStore {
+function buildStore(height = 32, oldDeprecated = true): BuildStore {
   const store = new Store({
     context: { contextTagGroups: [] },
     sets: [
@@ -41,7 +41,7 @@ function buildStore(height = 32): BuildStore {
         'md.comp.switch',
         'Switch',
         token('md.comp.switch.track.height', height),
-        token('md.comp.switch.old', 1, true),
+        token('md.comp.switch.old', 1, oldDeprecated),
       ),
       set(
         'md.comp.switch.baseline',
@@ -125,7 +125,7 @@ describe('buildPage', () => {
 });
 
 describe('buildPage token modules (P18)', () => {
-  it('should give a module that lists no sets its table’s sets from the manifest, without a baseline set or a deprecated token', () => {
+  it('should give a module that lists no sets its table’s sets from the manifest, and name the baseline set and the deprecated token it leaves out', () => {
     const { markdown } = buildPage(
       moduleOf({ type: 'TOKEN_TABLE', componentId: 'switch-id' }),
       buildStore(),
@@ -140,9 +140,55 @@ describe('buildPage token modules (P18)', () => {
         '| Token | Value |',
         '| --- | --- |',
         '| `md.comp.switch.track.height` | 32px |',
+        '',
+        'Left out of this table, deprecated: `md.comp.switch.old`.',
+        '',
+        'Left out: **Switch (baseline)** (`md.comp.switch.baseline`), a set marked (baseline).',
         '<!-- /m3-spec:tokens -->',
       ].join('\n'),
     );
+  });
+
+  it('should return what the tables leave out, as it returns the gaps', () => {
+    expect(
+      buildPage(
+        moduleOf({ type: 'TOKEN_TABLE', componentId: 'switch-id' }),
+        buildStore(),
+      ).leftOut,
+    ).toEqual([
+      {
+        module: 'TOKEN_TABLE switch-id',
+        set: 'Switch',
+        tokenSetName: 'md.comp.switch',
+        tokens: ['md.comp.switch.old'],
+      },
+      {
+        module: 'TOKEN_TABLE switch-id',
+        set: 'Switch (baseline)',
+        tokenSetName: 'md.comp.switch.baseline',
+        signal: '(baseline)',
+      },
+    ]);
+  });
+
+  it('should change nothing on a second build of its tables', () => {
+    const once = buildPage(
+      moduleOf({ type: 'TOKEN_TABLE', componentId: 'switch-id' }),
+      buildStore(),
+    ).markdown;
+    expect(buildPage(once, buildStore()).markdown).toBe(once);
+  });
+
+  it('should drop a token’s line and add its row when the store no longer marks it deprecated', () => {
+    const before = buildPage(
+      moduleOf({ type: 'TOKEN_TABLE', componentId: 'switch-id' }),
+      buildStore(),
+    ).markdown;
+    const after = buildPage(before, buildStore(32, false)).markdown;
+    expect([
+      after.includes('Left out of this table'),
+      after.includes('| `md.comp.switch.old` | 1px |'),
+    ]).toEqual([false, true]);
   });
 
   it('should give a module that lists sets exactly those, matched by display name', () => {

@@ -39,6 +39,20 @@ export type BuildStore = Readonly<{
 /** A module set name or a component that the store can't give, by page. */
 export type Gap = Readonly<{ module: string; name: string }>;
 
+/**
+ * What a generated table leaves out (`RD-94` property 14): a whole set, with
+ * its signal, or a kept set's deprecated tokens.
+ */
+export type SetLeftOut = Readonly<{
+  module: string;
+  set: string;
+  tokenSetName: string;
+  /** For a set left out: `(baseline)` or `deprecated`. */
+  signal?: string;
+  /** For a kept set: the deprecated tokens that its table leaves out. */
+  tokens?: readonly string[];
+}>;
+
 /** The attribution's sentence on the store, whose release the build writes. */
 const STORE_RELEASE =
   /(with token values from tproc's store at its release )⟨[^⟩]*⟩/u;
@@ -81,12 +95,15 @@ function tokenValue(build: BuildStore, name: string): string {
   return build.store.isTokenDeprecated(token) ? `deprecated, ${value}` : value;
 }
 
-function isLeftOutSet(displayName: string | undefined): boolean {
-  return (
-    displayName != null &&
-    (/\(baseline\)/iu.test(displayName) ||
-      displayName.startsWith('[Deprecated]'))
-  );
+/** The signal that leaves a set out of a generated table, if one does. */
+function setSignal(displayName: string | undefined): string | undefined {
+  if (displayName == null) {
+    return undefined;
+  }
+  if (/\(baseline\)/iu.test(displayName)) {
+    return '(baseline)';
+  }
+  return displayName.startsWith('[Deprecated]') ? 'deprecated' : undefined;
 }
 
 /** The store's sets that a module shows, and the names it can't match. */
@@ -136,6 +153,7 @@ function renderModule(
   build: BuildStore,
   module: TokenModule,
   gaps: Gap[],
+  leftOut: SetLeftOut[],
 ): string {
   const { sets, gaps: missing } = moduleSets(build, module);
   const id = `${module.type} ${module.componentId}`;
@@ -148,23 +166,43 @@ function renderModule(
   }
   for (const setName of sets) {
     const set = build.store.getSet(setName);
-    if (!set || isLeftOutSet(set.displayName)) {
+    if (!set) {
       continue;
     }
+    const title = `**${escapeCell(set.displayName ?? set.tokenSetName)}** (\`${set.tokenSetName}\`)`;
+    const signal = setSignal(set.displayName);
+    if (signal) {
+      leftOut.push({
+        module: id,
+        set: set.displayName ?? set.tokenSetName,
+        tokenSetName: set.tokenSetName,
+        signal,
+      });
+      out.push('', `Left out: ${title}, a set marked ${signal}.`);
+      continue;
+    }
+    const deprecated = set.tokens
+      .filter((token) => build.store.isTokenDeprecated(token))
+      .map((token) => token.tokenName);
     const rows = set.tokens
       .filter((token) => !build.store.isTokenDeprecated(token))
       .map(
         (token) =>
           `| \`${token.tokenName}\` | ${escapeCell(tokenValue(build, token.tokenName))} |`,
       );
-    out.push(
-      '',
-      `**${escapeCell(set.displayName ?? set.tokenSetName)}** (\`${set.tokenSetName}\`)`,
-      '',
-      '| Token | Value |',
-      '| --- | --- |',
-      ...rows,
-    );
+    out.push('', title, '', '| Token | Value |', '| --- | --- |', ...rows);
+    if (deprecated.length > 0) {
+      leftOut.push({
+        module: id,
+        set: set.displayName ?? set.tokenSetName,
+        tokenSetName: set.tokenSetName,
+        tokens: deprecated,
+      });
+      out.push(
+        '',
+        `Left out of this table, deprecated: ${deprecated.map((name) => `\`${name}\``).join(', ')}.`,
+      );
+    }
   }
   return out.join('\n');
 }
@@ -173,19 +211,24 @@ function renderModule(
 export function buildPage(
   markdown: string,
   build: BuildStore,
-): Readonly<{ markdown: string; gaps: readonly Gap[] }> {
+): Readonly<{
+  markdown: string;
+  gaps: readonly Gap[];
+  leftOut: readonly SetLeftOut[];
+}> {
   const gaps: Gap[] = [];
+  const leftOut: SetLeftOut[] = [];
   const release = build.release ?? 'unknown';
   let out = '';
   let last = 0;
   for (const match of markdown.matchAll(MODULE)) {
     out += annotate(markdown.slice(last, match.index), build, release);
     const module = JSON.parse(match[1]!) as TokenModule;
-    out += `<!-- m3-spec:tokens ${match[1]} -->\n${renderModule(build, module, gaps)}\n${MODULE_END}`;
+    out += `<!-- m3-spec:tokens ${match[1]} -->\n${renderModule(build, module, gaps, leftOut)}\n${MODULE_END}`;
     last = match.index + match[0].length;
   }
   out += annotate(markdown.slice(last), build, release);
-  return { markdown: out, gaps };
+  return { markdown: out, gaps, leftOut };
 }
 
 function annotate(text: string, build: BuildStore, release: string): string {
@@ -217,6 +260,7 @@ export type BuildResult = Readonly<{
   /** The files that the build writes, or would write with `check`. */
   changed: readonly string[];
   gaps: ReadonlyArray<Gap & Readonly<{ page: string }>>;
+  leftOut: ReadonlyArray<SetLeftOut & Readonly<{ page: string }>>;
   manifest: CopyManifest;
 }>;
 
@@ -247,7 +291,7 @@ export async function buildCopy(
   const builtPages = await Promise.all(
     current.pages.map(async (page) => {
       if (page.leftOut) {
-        return { page, gaps: [] };
+        return { page, gaps: [], leftOut: [] };
       }
       const path = pageFile(page.address);
       const built = buildPage(
@@ -258,11 +302,13 @@ export async function buildCopy(
       return {
         page: { ...page, sha256: sha256(built.markdown) },
         gaps: built.gaps.map((gap) => ({ ...gap, page: page.address })),
+        leftOut: built.leftOut.map((set) => ({ ...set, page: page.address })),
       };
     }),
   );
   const pages = builtPages.map((built) => built.page);
   const gaps = builtPages.flatMap((built) => built.gaps);
+  const leftOut = builtPages.flatMap((built) => built.leftOut);
 
   const manifest: CopyManifest = {
     ...current,
@@ -273,7 +319,7 @@ export async function buildCopy(
   await write('index.md', renderIndex(manifest));
   // The pages are written concurrently, so `changed` is sorted for a stable
   // result.
-  return { changed: changed.toSorted(), gaps, manifest };
+  return { changed: changed.toSorted(), gaps, leftOut, manifest };
 }
 
 if (import.meta.main) {

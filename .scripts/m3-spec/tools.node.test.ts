@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderIndex, type CopyManifest, type ManifestPage } from './copy.ts';
+import { report } from './report.ts';
 import { stalePages } from './fresh.ts';
 import { pageImages } from './images.ts';
 import { rewriteLink, tabAnchors, tabSlug } from './links.ts';
@@ -387,6 +388,52 @@ describe('renderIndex (P14)', () => {
     expect(index).not.toContain('](button-groups.md');
     expect(index).toContain(
       '- Segmented buttons — left out: Segmented buttons are no longer recommended. Use the [connected button group](pages/components/button-groups.md#overview) instead.; instead: connected button group ([components/button-groups](pages/components/button-groups.md)) — <https://m3.material.io/components/segmented-buttons/overview>',
+    );
+  });
+});
+
+describe('report', () => {
+  it('should list the sets and tokens that the generated tables leave out, by page and set', () => {
+    const text = report({
+      target: 'components/switch',
+      date: '2026-12-02',
+      release: 'r',
+      store: 'r',
+      previousReleases: [],
+      added: [],
+      removed: [],
+      changed: [],
+      noContent: [],
+      pagesLeftOut: [],
+      partsLeftOut: [],
+      unruled: [],
+      hidden: [],
+      unknownLinks: [],
+      gaps: [],
+      setsLeftOut: [
+        {
+          page: 'components/switch',
+          module: 'TOKEN_TABLE switch-id',
+          set: 'Switch',
+          tokenSetName: 'md.comp.switch',
+          tokens: ['md.comp.switch.old'],
+        },
+        {
+          page: 'components/switch',
+          module: 'TOKEN_TABLE switch-id',
+          set: 'Switch (baseline)',
+          tokenSetName: 'md.comp.switch.baseline',
+          signal: '(baseline)',
+        },
+      ],
+    });
+    expect(text).toContain(
+      [
+        '## Sets and tokens left out of generated tables: 2',
+        '',
+        '- components/switch, Switch (`md.comp.switch`): 1 deprecated token',
+        '- components/switch, Switch (baseline) (`md.comp.switch.baseline`): the set, marked (baseline)',
+      ].join('\n'),
     );
   });
 });
