@@ -1,0 +1,101 @@
+# The finding tool checks every edit of a finding's body, and not only the last
+
+**Planned 2026-12-02 by the architect, on `repo/finding-body-edits-1`,** for #447, requested by the coordinator. The contract is #447 r0, read with `node .scripts/finding.ts 447` at `f5a134932`, because the prompt pinned no revision. It names [`repo:RD-56`](../decisions/RD-56.md) properties 2 and 5, read at `f5a134932`. This plan restates no property of either and names #447's by number. **Ready for an implementer.**
+
+## The branch
+
+**Stacked on #446,** `repo/finding-quote-edit-1` at `f5a134932`, and not folded into it:
+
+- **The fix builds on #446's code and rule.** It reads the body's versions with the same `userContentEdits` connection that #446 reads for each amendment. Its record line, `Edited: the body at <time>`, is #446's `Edited: Amendment N at <time>` for the body, and `findings.md`'s _The amendment_ and _A fault_ state it beside #446's paragraph.
+- **It isn't folded into #446,** because #446 is a finished unit: its feature proof and recheck are done, and it closes #445. #447 is a finding of its own, with its own witnesses and a live step on every open finding (property 6). Folding it in would reopen #446's review for a change that #446's own record already separates (`RD-56`'s note of 2026-12-02 on `fp-1`, `fp-2` and `pre-1`).
+- **Merge order:** #446 first, as [Stacks](../../.agents/docs/agent-workflow.md#stacks) says. This branch's pull request has `repo/finding-quote-edit-1` as its base until then.
+
+## Readings
+
+1. **GitHub returns each saved text of the body.** The issue's `userContentEdits` lists its versions newest first, each with `editedAt`, `editor`, `deletedAt` and `diff`, and `diff` is the whole text saved at that edit. The oldest entry is the opening text: its `editedAt` is the issue's creation. Read on #414 ([reading](checks/414-body-versions.txt)), with no text kept but each version's last two lines.
+2. **#414 under #447 property 3:** two edits fail, at `2026-12-02T17:58:31Z` and `2026-12-02T17:58:47Z`, each saved under `Revision 2` after Amendment 2. The other five pass ([reading](checks/414-body-versions.txt), its last table). That is #447's _What happens_.
+3. **The tool at `f5a134932`** checks the body's editor and the time of its last edit (`finding.ts`, after the tier check and after the order check), and reads no version of the body.
+
+## The tool's change
+
+In `.scripts/finding.ts`:
+
+1. **The query reads the body's versions:** the issue's `userContentEdits(first: 100)`, with `totalCount` and, for each, `editedAt`, `editor { login }` and `diff`. The test's copy of the query, `QUESTION` in `.scripts/finding.node.test.ts`, changes with it.
+2. **The checks, in this order, after the order check and before the pinned revision's:**
+   1. **More versions than read** (#447 property 1): `totalCount` above 100 refuses, as `VERSIONS_LIMIT` does for an amendment.
+   2. **The edits** are the versions without the oldest, oldest first. **The finding's edits** are those after the first version whose text ends with a `Revision <N>` line and the stamp, by the body check's own test of an ending. An earlier one is the issue's text before it was a finding. The opening text counts as that first version when it ends that way.
+   3. **The editor** (#447 property 2): every edit, the earlier ones included, was made by the owner's account. An absent editor refuses.
+   4. **The revision** (#447 properties 3 to 5), for each of the finding's edits: k is the number of amendments posted before the edit's second, `createdAt < editedAt` in the tool's text comparison of times. The edit passes when its saved text ends with `Revision <k+1>` and the stamp. An edit whose `diff` is `null` has no text, and fails this test. A failing edit passes when an amendment posted no earlier than it, `createdAt >= editedAt`, has a line of its own that is exactly `Edited: the body at <editedAt>`, after `normalize`. Any amendment counts: a body edit has no place in the order of amendments.
+   5. **One refusal names every failing edit,** oldest first, by time, with the k it needed: _"#N's body was saved at `<time>` as r`<saved>` after Amendment `<k>`; …"_, or _"with no text"_ for a `null` text. The witness for #447's first row needs only the first time, and a repair needs them all, because one amendment records them all (_The rule's text_ below).
+3. **What stays:** the check of the body's editor and of the time of its last edit, both as they are. The second refuses an edit after the last amendment in the same cases as item 2.4 does, and its message is the one that the rows already read. The output doesn't change: a record line is printed with its amendment's text.
+
+The header comment says that each edit of the body is checked, and how a record passes one.
+
+## The rule's text
+
+The implementer writes these in `.agents/docs/findings.md`, and they are #447 property 4's text:
+
+- **_The amendment_,** after #446's paragraph on a quotation of the owner: _"**A body edit that removed a quotation of the owner without its amendment** is recorded by the next amendment, with a line of its own that is exactly `Edited: the body at <time>`, where `<time>` is the edit's time as GitHub gives it and as the tool's refusal prints it. The amendment says that the edit removed a quotation of the owner at the owner's request, and quotes none of the removed text. The tool accepts a body edit that doesn't save the next revision only with that line, in an amendment posted no earlier than the edit."_
+- **_A fault_,** in step 2, after _"Amendment R names the fault and quotes any text that would be lost."_: _"It also has the line `Edited: the body at <time>` for each body edit that the tool refuses once step 3 is done, the edit of step 1 included."_
+
+`RD-56`'s dated note of 2026-12-02 for #447 records the rule. It is on this branch.
+
+## Witnesses
+
+Rows in `.scripts/finding.node.test.ts`, with its stub `gh`. The rows with the tool at the base are read on `f5a134932`.
+
+| Row | #447 property | At the base | After |
+| --- | --- | --- | --- |
+| A body saved under `Revision 2` after Amendment 2, then saved as `Revision 3` before Amendment 3, is refused, and the message names the first edit's time | 3 | Prints | Refused |
+| A body edited by another account, then edited again later by the owner's account, is refused, and the message names that account and the edit's time | 2 | Prints | Refused |
+| A body with an edit whose editor is absent is refused | 2 | Prints, when a later edit is the owner's | Refused |
+| A body with more listed versions than the tool reads is refused | 1 | Prints | Refused |
+| A queue text edited before `Revision 1`, then saved as `Revision 1` before Amendment 1, prints | 3 | Prints | Prints |
+| The first row, with `Edited: the body at <first edit's time>` in Amendment 3, prints | 4 | Prints | Prints |
+| The first row, with the record in Amendment 2, which precedes the edit, is refused | 4 | Prints | Refused |
+| The first row, with the record in a comment that isn't an amendment, is refused | 4 | Prints | Refused |
+| A body edit whose saved text is `null` is refused, and prints with its record | 5 | Prints | Refused, then prints |
+| A body edited in the same second as the amendment that follows it, saved under that amendment's revision, prints | 3 | Prints | Prints |
+| Two failing edits are named in one refusal, oldest first | the refusal's form | — | Refused |
+
+**Mutations,** each run against the changed tool and committed with its output in `checks/`, as #446's [`remediation-mutations.py`](../finding-quote-edit-1/checks/remediation-mutations.py) is: the k test as `<=`, the record's `>=` as any time, the record from any comment, the editor check removed, the versions limit removed, and the earlier versions given the revision test. Each fails at least one row.
+
+**Live** (#447 property 6), committed in `checks/` with the commands:
+
+1. The implementer runs the changed tool on every open issue with a `tier:` label, with `gh issue list` as `findings.md` §Searching gives it, and lists each refusal. It changes no issue.
+2. The implementer stops and returns the list. The architect posts the records: on #414, an amendment with the two lines of reading 2, which says that the two edits are the change that Amendment 4 states, and the body's next revision with no other change. Each other refusal that is a body edit gets the same, once the architect has read its versions. A refusal that isn't a body edit is a finding's fault, and the architect repairs it under _A fault_ or reports it.
+3. The implementer runs the tool on every open finding again, and each prints at its current revision. The tool at `origin/main` prints each of them too, because a record amendment is an ordinary amendment.
+
+## Stopping boundary
+
+The implementer stops and returns to the architect if:
+
+- **the live run finds a refusal** (step 2 above), before anything is posted;
+- **GitHub's `diff` isn't the whole saved text** for a version, in a reading of any open finding, or `editedAt` isn't unique among a body's versions;
+- **a row of #446** that passes at `f5a134932` fails.
+
+## Size
+
+Not measured: `.scripts/` ships nothing. The query reads at most 100 versions of the body, each up to the body's length.
+
+## What the unit delivers
+
+On this branch, one pull request with `Closes #447` and `repo/finding-quote-edit-1` as its base until #446 merges:
+
+- `.scripts/finding.ts` and `.scripts/finding.node.test.ts`;
+- `.agents/docs/findings.md`'s two sentences;
+- the mutation run and the live readings in `checks/`, and a report in this directory;
+- the architect's acceptance on #447 before the merge, as `findings.md` §Closing says.
+
+## Out of scope
+
+- **A comment's own text history:** #446 reads each amendment's edits and not their texts. An amendment's text is checked by its stamp and its record lines alone.
+- **Edits of the title and of the labels.** GitHub keeps no versions of either, and #447 names neither.
+
+## Record entries
+
+- **`repo:RD-56`** — a dated note of 2026-12-02 for #447: `findings.md` gains the body's record line. No property changes, as #446's note says.
+
+## Revisions
+
+- **2026-12-02** — written.
