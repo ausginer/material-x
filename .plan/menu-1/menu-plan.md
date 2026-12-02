@@ -54,7 +54,7 @@ The select's template has `<mx-menu class="menu" part="menu" role="listbox" popo
 
 ## Waiting on the owner
 
-- **`RD-91`'s Q2, the space around a divider.** For (a), stage 1 adds the divider's space and its row, a literal from the redline that the owner supplies. For (b), the plan gains a group element first, and the architect amends it before the implementer starts. For (c), nothing changes. Until the answer, the menu draws no space around a divider.
+- **`RD-91`'s Q2, the space around a divider.** For (a) or (b), stage 1 adds the divider's space and its row, a literal with the answer's source. For (c), nothing changes. Until the answer, the menu draws no space around a divider.
 
 ## Stopping boundary
 
@@ -104,7 +104,7 @@ The pull request opens with `record-baselines`, because the select's open menu d
 
 ## Questions for the owner
 
-- **`repo:RD-91`, [Q2: where does the space around a divider come from?](../decisions/RD-91.md#q2--where-does-the-space-around-a-divider-come-from)** Recommended: (a) if the spec page draws a divider, and (b) if it doesn't.
+- **`repo:RD-91`, [Q2: where does the space around a divider come from?](../decisions/RD-91.md#q2--where-does-the-space-around-a-divider-come-from)** Recommended: (a) if a figure of the spec page measures a divider, and (b) if none does.
 
 ## Record entries
 
@@ -173,3 +173,4 @@ Witness: with `menu.container.padding.block` at `8px`, both new rows fail, and t
   - Stage 1 said: _"The block padding stays the select's 8px until #414's Q3 is answered, with no row (*Waiting on the owner*)."_
   - _Waiting on the owner_ had a bullet on #414's Q3: _"The menu draws 8px, the select's value today, until the answer. Then the value and its row follow the answer: a literal row with the spec page as its source for (a), or `md.comp.menus.group.padding` for (b). #414 doesn't close without that row."_ Its bullet on `RD-91`'s Q1 said: _"For (a), stage 1 adds the divider's space and its row, a literal from the spec page. For (b) or (c), the plan gains a group element first, and the architect amends it before stage 1 starts."_
   - _Questions for the owner_ listed `RD-91`'s Q1, recommended (a), and #414's Q3, recommended (a).
+- **2026-12-02, `RD-91`'s Q2 restated,** when the owner confirmed that the expressive menu has dividers. Until then, _Waiting on the owner_'s bullet on Q2 said: _"For (a), stage 1 adds the divider's space and its row, a literal from the redline that the owner supplies. For (b), the plan gains a group element first, and the architect amends it before the implementer starts. For (c), nothing changes. Until the answer, the menu draws no space around a divider."_ _Questions for the owner_ recommended _"(a) if the spec page draws a divider, and (b) if it doesn't."_
