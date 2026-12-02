@@ -160,17 +160,6 @@ path {
   }
 }
 
-@keyframes arc-head {
-  from,
-  to {
-    --_progress-indicator-arc-head: var(--_indeterminate-head-start);
-  }
-
-  50% {
-    --_progress-indicator-arc-head: var(--_indeterminate-head-end);
-  }
-}
-
 @keyframes phase {
   to {
     --_progress-indicator-phase: 1;
