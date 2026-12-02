@@ -3,6 +3,7 @@ import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
 import './preview-frame.css';
 import './theme.css';
+import { CodeMdx } from './docs/CodeMdx.tsx';
 import { DocsContainer } from './docs/DocsContainer.tsx';
 
 /**
@@ -33,6 +34,8 @@ const preview: Preview = {
     docs: {
       container: DocsContainer,
       codePanel: true,
+      // Storybook spreads these over its own MDX components.
+      components: { code: CodeMdx },
     },
     backgrounds: { disable: true },
   },
