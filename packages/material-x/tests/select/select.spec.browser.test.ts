@@ -350,14 +350,24 @@ describe('select outlined field', () => {
   });
 });
 
+/**
+ * The field's container height, in px.
+ *
+ * source: https://m3.material.io/components/text-fields/specs, section
+ *   Measurements, the text table, row "Default container height 56dp", read
+ *   by the owner, 2026-12-01.
+ * reviewed: 2026-12-01
+ * reason: the store's container height tokens of both selects are deprecated.
+ */
+const CONTAINER_HEIGHT = 56;
+
 describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
   it('should render the container height', async () => {
-    const values = await resolveTokens(variant, 'rest', ['container.height']);
     const select = await createSelect(variant.outlined);
 
     expect(
       getPart(select, '.notched-outline').getBoundingClientRect().height,
-    ).toBe(pixels(values['container.height']!));
+    ).toBe(CONTAINER_HEIGHT);
   });
 
   it('should draw the dropdown arrow at the trailing icon’s size', async () => {
@@ -398,6 +408,9 @@ describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
   });
 });
 
+// The menu's block padding, an item's inline padding, the gap between an
+// item's parts and a disabled item's opacity have no row until the select's
+// menu draws the expressive menu (#414).
 describe.each(VARIANTS)('select $name menu contract', (variant) => {
   it('should draw the menu container in its colour', async () => {
     const values = await resolveMenuTokens(variant, ['menu.container.color']);
@@ -453,20 +466,6 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
     );
   });
 
-  it('should pad the menu in its block axis', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.container.padding.block',
-    ]);
-    const select = await createSelect(variant.outlined);
-    await openMenu(select);
-    const menu = getPart(select, '[part=menu]').getBoundingClientRect();
-    const first = getOption(select, 0).getBoundingClientRect();
-
-    expect(first.top - menu.top).toBe(
-      pixels(values['menu.container.padding.block']!),
-    );
-  });
-
   it('should render each item at its height', async () => {
     const values = await resolveMenuTokens(variant, [
       'menu.list-item.container.height',
@@ -477,33 +476,6 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
     expect(getOption(select, 1).getBoundingClientRect().height).toBe(
       pixels(values['menu.list-item.container.height']!),
     );
-  });
-
-  it('should pad each item in its inline axis', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.list-item.padding.inline',
-    ]);
-    const select = await createSelect(variant.outlined);
-    await openMenu(select);
-    const style = getComputedStyle(getOption(select, 1));
-
-    expect([style.paddingInlineStart, style.paddingInlineEnd]).toEqual([
-      values['menu.list-item.padding.inline'],
-      values['menu.list-item.padding.inline'],
-    ]);
-  });
-
-  it('should separate an item’s parts by its gap', async () => {
-    const values = await resolveMenuTokens(variant, ['menu.list-item.gap']);
-    const select = await createSelect(variant.outlined);
-    await openMenu(select);
-    const option = getOption(select, 0);
-    const icon = option.querySelector('[slot=lead]')!.getBoundingClientRect();
-    const label = option
-      .shadowRoot!.querySelector('.label')!
-      .getBoundingClientRect();
-
-    expect(label.left - icon.right).toBe(pixels(values['menu.list-item.gap']!));
   });
 
   it('should set each item’s label in its typeface and colour', async () => {
@@ -571,22 +543,6 @@ describe.each(VARIANTS)('select $name menu contract', (variant) => {
       ]).toEqual([pixels(values[size]!), expectedColor(values[color]!)]);
     },
   );
-
-  it('should draw a disabled item’s label at its opacity', async () => {
-    const values = await resolveMenuTokens(variant, [
-      'menu.list-item.label-text.color',
-      'menu.list-item.disabled.opacity',
-    ]);
-    const select = await createSelect(variant.outlined);
-    await openMenu(select);
-
-    expect(paintedColor(getOption(select, 2), 'color')).toEqual(
-      expectedColor(
-        values['menu.list-item.label-text.color']!,
-        values['menu.list-item.disabled.opacity'],
-      ),
-    );
-  });
 
   it('should draw the active item’s focus state layer', async () => {
     const [color, opacity] = await resolveStateLayer(variant, 'focus');
