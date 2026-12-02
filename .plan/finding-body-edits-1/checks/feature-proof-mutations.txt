@@ -1,0 +1,85 @@
+# The feature proof's mutation runs of #451, at c20a4f1b1, read 2026-12-02 by the reviewer.
+
+## 1. body-edits-mutations.py, run unchanged
+# Its output, with each row's duration removed, equals the implementer's body-edits-mutations.txt line for line (diff empty).
+
+## the tool at f5a134932
+       × should ask GitHub once, for the given number
+       × should refuse a body saved under the revision before its amendment
+       × should name every body edit that saved another revision, oldest first
+       × should refuse a body that stranger edited before a later edit
+       × should refuse a body that an absent account edited before a later edit
+       × should refuse a body with more than 100 versions
+       × should refuse a body edit that an amendment posted before it records
+       × should refuse a body edit that a comment which is not an amendment records
+       × should refuse a body edit saved without a revision
+       × should refuse a body edit with no text
+      Tests  10 failed | 60 passed (70)
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+## the k test as <=
+       × should print r2 with its amendments and without other comments
+       × should leave out another account's amendment
+       × should leave out an absent account's amendment
+       × should read CRLF line ends and a final line end
+       × should print a closed issue with its state
+       × should pass an edit in the last amendment's second
+       × should print an edited amendment that a later amendment records
+       × should print an amendment whose two edits the owner made and later amendments record
+       × should print an edit that a record posted in the edit's second records
+       × should print an amendment with exactly 100 versions, each edit recorded
+       × should print a body edit that a later amendment records
+       × should print a body edit with no text that a later amendment records
+       × should print a body saved in the next amendment's second under its revision
+       × should refuse a body saved under the revision before its amendment
+       × should name every body edit that saved another revision, oldest first
+       × should refuse a body edit that an amendment posted before it records
+       × should refuse a body edit that a comment which is not an amendment records
+       × should refuse a body edit saved without a revision
+       × should refuse a body edit with no text
+       × should refuse a revision later than the given one
+       × should refuse a revision earlier than the given one
+      Tests  21 failed | 49 passed (70)
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+## the record's >= as any time
+       × should refuse a body edit that an amendment posted before it records
+      Tests  1 failed | 69 passed (70)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the record from any comment
+       × should refuse a body edit that a comment which is not an amendment records
+      Tests  1 failed | 69 passed (70)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the editor check removed
+       × should refuse a body that stranger edited before a later edit
+       × should refuse a body that an absent account edited before a later edit
+      Tests  2 failed | 68 passed (70)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## the versions limit removed
+       × should refuse a body with more than 100 versions
+      Tests  1 failed | 69 passed (70)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the earlier versions given the revision test
+       × should print a queue text edited before it was a finding's
+      Tests  1 failed | 69 passed (70)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## no "without a revision" wording
+       × should refuse a body edit saved without a revision
+      Tests  1 failed | 69 passed (70)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## 2. Two further mutations, each applied to the body's check alone, with the 70 rows and with the probes (feature-proof-probes.txt)
+
+### the body's record time as '>' (after.createdAt > editedAt in the record check under 'Edited: the body at')
+      Tests  70 passed (70)
+probe s1: exit 1; #300's body was saved at 2026-11-24T11:00:05Z with no text after Amendment 1   (exit 0 unmutated)
+
+### the finding's edits from the first version in the finding's form, the opening text excepted (saved.slice(first + 1) as saved.slice(Math.max(first, 1)))
+      Tests  70 passed (70)
+probe b3: exit 1; #300's body was saved at 2026-11-24T09:50:00Z as r1 after Amendment 1   (exit 0 unmutated)
+probe b3-control: unchanged, exit 1

@@ -1,0 +1,13 @@
+// Applies one mutation of a mutation file, by name prefix, to the worktree at cwd.
+import fs from 'node:fs';
+const [file, prefix] = process.argv.slice(2);
+const { default: m } = await import(`${process.cwd()}/${file}`);
+const mutation = m.mutations.find((x: { name: string }) => x.name.startsWith(prefix));
+if (!mutation) throw new Error(`no mutation ${prefix}`);
+for (const edit of mutation.edits) {
+  const text = fs.readFileSync(edit.file, 'utf8');
+  const count = text.split(edit.text).length - 1;
+  if (count !== 1) throw new Error(`${edit.file}: ${count} matches`);
+  fs.writeFileSync(edit.file, text.replace(edit.text, () => edit.replacement));
+  console.log(`edited ${edit.file}`);
+}

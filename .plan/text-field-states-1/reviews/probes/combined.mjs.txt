@@ -1,0 +1,17 @@
+// Within one dump: each field hovered and focused against the same field only focused.
+import fs from 'node:fs';
+const cases = new Map(fs.readFileSync(process.argv[2], 'utf8').split('\n').filter(Boolean).map((l) => { const o = JSON.parse(l); return [o.key, o]; }));
+let n = 0, total = 0;
+for (const [key, x] of cases) {
+  const m = key.match(/^(.*) (error )?hover focus$/);
+  if (!m) continue;
+  const y = cases.get(`${m[1]} ${m[2] ?? ''}focus`);
+  total++;
+  const diffs = [];
+  for (const kind of ['props', 'drawn']) {
+    const names = new Set([...Object.keys(x[kind]), ...Object.keys(y[kind])]);
+    for (const name of names) if (x[kind][name] !== y[kind][name]) diffs.push(`${name}: ${y[kind][name]} (focus) / ${x[kind][name]} (hover focus)`);
+  }
+  if (diffs.length) { n++; console.log(`${key}\n  ${diffs.join('\n  ')}`); }
+}
+console.log(`pairs ${total}, differing ${n}`);

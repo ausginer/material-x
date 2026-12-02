@@ -1,0 +1,231 @@
+// A probe for #162 to #165 and #326, run on origin/main. It asserts nothing:
+// each case prints one PROBE line of readings.
+import { afterEach, describe, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextFrame, srgb } from '../browser.ts';
+
+const TAGS = ['mx-text-field', 'mx-multiline-text-field'] as const;
+const ROLES = [
+  'on-surface',
+  'on-surface-variant',
+  'primary',
+  'error',
+  'on-error-container',
+  'outline',
+] as const;
+
+function role(computed: string): string {
+  const [r, g, b] = srgb(computed);
+  for (const name of ROLES) {
+    const probe = document.createElement('div');
+    probe.style.color = `var(--md-sys-color-${name})`;
+    document.body.append(probe);
+    const [pr, pg, pb] = srgb(getComputedStyle(probe).color);
+    probe.remove();
+    if (pr === r && pg === g && pb === b) {
+      return name;
+    }
+  }
+  return computed;
+}
+
+function flatParent(element: Element): Element | null {
+  return (
+    element.assignedSlot ??
+    element.parentElement ??
+    (element.parentNode as ShadowRoot | null)?.host ??
+    null
+  );
+}
+
+function paintedOpacity(element: Element): number {
+  let opacity = 1;
+  for (let node: Element | null = element; node; node = flatParent(node)) {
+    opacity *= Number(getComputedStyle(node).opacity);
+  }
+  return Math.round(opacity * 1000) / 1000;
+}
+
+function painted(element: Element, property: string): string {
+  const value = getComputedStyle(element).getPropertyValue(property);
+  return `${role(value)}@${paintedOpacity(element)}`;
+}
+
+async function make(
+  tag: string,
+  outlined: boolean,
+  { value, disabled = false, error = false } = {} as {
+    value?: string;
+    disabled?: boolean;
+    error?: boolean;
+  },
+): Promise<HTMLElement> {
+  const field = document.createElement(tag);
+  for (const [slot, text] of [
+    ['label', 'Label'],
+    ['support', 'Support'],
+  ] as const) {
+    const span = document.createElement('span');
+    span.slot = slot;
+    span.textContent = text;
+    field.append(span);
+  }
+  field.style.setProperty('--md-text-field-focus-duration', '0s');
+  field.toggleAttribute('outlined', outlined);
+  field.toggleAttribute('disabled', disabled);
+  field.toggleAttribute('error', error);
+  if (value !== undefined) {
+    field.setAttribute('value', value);
+  }
+  document.body.append(field);
+  await nextFrame();
+  return field;
+}
+
+const part = (field: HTMLElement, selector: string) =>
+  field.shadowRoot!.querySelector<HTMLElement>(selector)!;
+const slotted = (field: HTMLElement, slot: string) =>
+  field.querySelector<HTMLElement>(`[slot="${slot}"]`)!;
+
+/** Every background the shadow tree paints, pseudo-elements included. */
+function backgrounds(field: HTMLElement): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const element of field.shadowRoot!.querySelectorAll('*')) {
+    for (const pseudo of [null, '::before', '::after'] as const) {
+      const style = getComputedStyle(element, pseudo);
+      if (pseudo && style.content === 'none') continue;
+      const key = `${element.localName}.${element.className}${pseudo ?? ''}`;
+      out[key] = `${style.backgroundColor}|${style.backgroundImage}`;
+    }
+  }
+  return out;
+}
+
+afterEach(async () => {
+  await userEvent.unhover(document.body).catch(() => {});
+  document.body.replaceChildren();
+});
+
+describe.each(TAGS)('%s', (tag) => {
+  it('#162 populated label line box (filled)', async () => {
+    const field = await make(tag, false, { value: 'Value' });
+    const { top, bottom } = part(field, '.label slot').getBoundingClientRect();
+    const container = part(field, '.notched-outline').getBoundingClientRect();
+    console.log(
+      `PROBE ${tag} #162 ${JSON.stringify({ centre: (top + bottom) / 2 - container.top, height: bottom - top, want: 8 + 16 / 2 })}`,
+    );
+  });
+
+  it('#163 hovered filled field paints no state layer', async () => {
+    const field = await make(tag, false, { value: 'Value' });
+    const rest = backgrounds(field);
+    await userEvent.hover(field);
+    await nextFrame();
+    const hover = backgrounds(field);
+    const changed = Object.keys(hover).filter((k) => hover[k] !== rest[k]);
+    console.log(
+      `PROBE ${tag} #163 ${JSON.stringify({
+        stateLayerOpacity: getComputedStyle(field)
+          .getPropertyValue('--_state-layer-opacity')
+          .trim(),
+        changedBackgrounds: changed.map((k) => [k, rest[k], hover[k]]),
+      })}`,
+    );
+  });
+
+  for (const outlined of [false, true]) {
+    const variant = outlined ? 'outlined' : 'filled';
+
+    it(`#164 empty label colour (${variant})`, async () => {
+      const out: Record<string, string> = {};
+      for (const [name, options, hover] of [
+        ['rest', {}, false],
+        ['hover', {}, true],
+        ['error', { error: true }, false],
+        ['error.hover', { error: true }, true],
+        ['disabled', { disabled: true }, false],
+      ] as const) {
+        const field = await make(tag, outlined, options);
+        if (hover) {
+          await userEvent.hover(field);
+          await nextFrame();
+        }
+        out[name] = painted(slotted(field, 'label'), 'color');
+        const populated = await make(tag, outlined, { ...options, value: 'V' });
+        if (hover) {
+          await userEvent.hover(populated);
+          await nextFrame();
+        }
+        out[`${name} (populated)`] = painted(
+          slotted(populated, 'label'),
+          'color',
+        );
+        await userEvent.unhover(document.body).catch(() => {});
+        document.body.replaceChildren();
+      }
+      console.log(`PROBE ${tag} #164 ${variant} ${JSON.stringify(out)}`);
+    });
+
+    it(`#165 error focus thickness and colours (${variant})`, async () => {
+      const contract = outlined ? 'text-field.outlined.error' : 'text-field.error';
+      const width = outlined ? 'outline.width' : 'active-indicator.thickness';
+      const oracle: Record<string, unknown> = {};
+      for (const state of ['error.focus', 'error.hover']) {
+        try {
+          oracle[state] = (
+            await commands.resolveTokenContract({
+              contract,
+              state,
+              tokens: [width],
+            })
+          ).values;
+        } catch (error) {
+          oracle[state] = String(error);
+        }
+      }
+      const field = await make(tag, outlined, { value: 'V', error: true });
+      part(field, '.input').focus();
+      await nextFrame();
+      const edge = outlined
+        ? (part(field, '.notched-outline').lastElementChild as HTMLElement)
+        : part(field, '.notched-outline');
+      const drawn = getComputedStyle(edge).borderBlockEndWidth;
+      console.log(
+        `PROBE ${tag} #165 ${variant} ${JSON.stringify({ oracle, drawnErrorFocusWidth: drawn })}`,
+      );
+    });
+
+    it(`#326 disabled in error (${variant})`, async () => {
+      const read = (field: HTMLElement) => {
+        const outline = part(field, '.notched-outline');
+        const edge = outlined
+          ? (outline.lastElementChild as HTMLElement)
+          : outline;
+        return {
+          label: painted(slotted(field, 'label'), 'color'),
+          input: painted(part(field, '.input'), 'color'),
+          support: painted(slotted(field, 'support'), 'color'),
+          edge: `${role(getComputedStyle(edge).borderBlockEndColor)}@${paintedOpacity(edge)}`,
+          container: getComputedStyle(outline).backgroundColor,
+        };
+      };
+      const out: Record<string, unknown> = {};
+      for (const value of [undefined, 'V']) {
+        const disabled = await make(tag, outlined, { value, disabled: true });
+        const both = await make(tag, outlined, {
+          value,
+          disabled: true,
+          error: true,
+        });
+        out[value ? 'populated' : 'empty'] = {
+          disabled: read(disabled),
+          disabledError: read(both),
+        };
+        document.body.replaceChildren();
+      }
+      console.log(`PROBE ${tag} #326 ${variant} ${JSON.stringify(out)}`);
+    });
+  }
+});

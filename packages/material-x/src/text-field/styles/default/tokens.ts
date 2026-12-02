@@ -38,6 +38,16 @@ const SPECIAL_FILLED_TOKENS: TokenSet = {
   'label-text.populated.scale': '0.75',
 };
 
+/*
+ * The set's focused active indicator has a height token, 2dp, and a thickness
+ * token, the system's focus indicator thickness, 3dp, and the grouping gives
+ * both one name. The thickness is the requirement (#426).
+ */
+const SPECIAL_FILLED_FOCUS_TOKENS: TokenSet = {
+  'active-indicator.thickness':
+    'md.comp.filled-text-field.focus.active-indicator.thickness',
+};
+
 function createPackage(adjuster: ProcessorAdjuster = (processor) => processor) {
   return adjuster(
     t
@@ -52,6 +62,7 @@ export const defaultTokens: ReadonlySignal<TokenPackage> = computed(() =>
     processor
       .select(notDisabledTokenSelector, notErrorTokenSelector)
       .append('default', SPECIAL_FILLED_TOKENS)
+      .append('focus', SPECIAL_FILLED_FOCUS_TOKENS)
       .extend(createTextFieldExtensions())
       .renderDeclarations(createTextFieldScopedDeclarationRenderer()),
   ),

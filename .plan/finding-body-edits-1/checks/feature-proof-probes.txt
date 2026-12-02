@@ -1,0 +1,41 @@
+# The feature proof's probes of #451, at c20a4f1b1, read 2026-12-02 by the reviewer. Not rows.
+# Run as a scratch copy of .scripts/finding.node.test.ts with this describe appended, through its own stub gh and helpers (R2, R2_SAVES, saves, savedUnderR2, bodyAt, amendment, recording, comment, at, OWNER, STRANGER), by aube exec vitest run --project repo -t 'fp451 probes'. The copy also imported appendFile and set OUT to a scratch file, and was removed.
+# Each *-control case is the case after it with every text present.
+
+## Outcomes
+b1-control queue text, r1 at 09:50, a 10:30 edit with no text, r2 at 11:00: exit 1; #300's body was saved at 2026-11-24T10:30:00Z with no text after Amendment 1
+b1 the same, with the 09:50 r1 text deleted (null): exit 0; #300 r2 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+b2-control r0 opened, r1 at 10:00, r1 saved again at 10:30, r2 at 11:00: exit 1; #300's body was saved at 2026-11-24T10:30:00Z as r1 after Amendment 1
+b2 the same, with the opening and 10:00 texts deleted (null): exit 0; #300 r2 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+b3-control r0 opened, Amendment 1 at 09:40, r1 saved at 09:50, r2 at 10:30, Amendment 2 at 10:31: exit 1; #300's body was saved at 2026-11-24T09:50:00Z as r1 after Amendment 1
+b3 the same, opened as a queue text: exit 0; #300 r2 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+s1 an edit with no text at 11:00:05, recorded by Amendment 2 posted in its second: exit 0; #300 r2 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+e1 a queue text edited by stranger before r1: exit 1; #300's body was edited at 2026-11-24T09:30:00Z by stranger, not Lodin
+c1 record line with CRLF line ends in Amendment 3: exit 0; #300 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+c3 record line with trailing spaces in Amendment 3: exit 1; #300's body was saved at 2026-11-24T11:30:00Z as r2 after Amendment 2
+c2 record line inside other text in Amendment 3: exit 1; #300's body was saved at 2026-11-24T11:30:00Z as r2 after Amendment 2
+
+## The probes' source
+// Feature-proof probes of #451 (not rows). Each appends its outcome.
+describe('fp451 probes', () => {
+  const B = (n: number) => bodyAt(n);
+  const rec = (time: string) => `Edited: the body at ${at(time)}`;
+  const R2C = [amendment(1, '10:00:00'), amendment(2, '11:00:05')];
+  const cases: ReadonlyArray<readonly [string, IssueOptions]> = [
+    ['b1-control queue text, r1 at 09:50, a 10:30 edit with no text, r2 at 11:00', { editor: OWNER, body: B(2), lastEditedAt: at('11:00:00'), versions: saves(['09:00:00', 'From the queue.'], ['09:50:00', B(1)], ['10:30:00', null], ['11:00:00', B(2)]), comments: R2C }],
+    ['b1 the same, with the 09:50 r1 text deleted (null)', { editor: OWNER, body: B(2), lastEditedAt: at('11:00:00'), versions: saves(['09:00:00', 'From the queue.'], ['09:50:00', null], ['10:30:00', null], ['11:00:00', B(2)]), comments: R2C }],
+    ['b2-control r0 opened, r1 at 10:00, r1 saved again at 10:30, r2 at 11:00', { editor: OWNER, body: B(2), lastEditedAt: at('11:00:00'), versions: saves(['09:00:00', B(0)], ['10:00:00', B(1)], ['10:30:00', B(1)], ['11:00:00', B(2)]), comments: R2C }],
+    ['b2 the same, with the opening and 10:00 texts deleted (null)', { editor: OWNER, body: B(2), lastEditedAt: at('11:00:00'), versions: saves(['09:00:00', null], ['10:00:00', null], ['10:30:00', B(1)], ['11:00:00', B(2)]), comments: R2C }],
+    ['b3-control r0 opened, Amendment 1 at 09:40, r1 saved at 09:50, r2 at 10:30, Amendment 2 at 10:31', { editor: OWNER, body: B(2), lastEditedAt: at('10:30:00'), versions: saves(['09:00:00', B(0)], ['09:50:00', B(1)], ['10:30:00', B(2)]), comments: [amendment(1, '09:40:00'), amendment(2, '10:31:00')] }],
+    ['b3 the same, opened as a queue text', { editor: OWNER, body: B(2), lastEditedAt: at('10:30:00'), versions: saves(['09:00:00', 'From the queue.'], ['09:50:00', B(1)], ['10:30:00', B(2)]), comments: [amendment(1, '09:40:00'), amendment(2, '10:31:00')] }],
+    ['s1 an edit with no text at 11:00:05, recorded by Amendment 2 posted in its second', { ...R2, lastEditedAt: at('11:00:05'), versions: saves(...R2_SAVES, ['11:00:05', null]), comments: [amendment(1, '10:00:00'), recording(2, '11:00:05', [rec('11:00:05')])] }],
+    ['e1 a queue text edited by stranger before r1', { editor: OWNER, body: B(1), lastEditedAt: at('09:50:00'), versions: saves(['09:00:00', 'From the queue.'], ['09:30:00', 'From the queue, edited.', STRANGER], ['09:50:00', B(1)]), comments: [amendment(1, '10:00:00')] }],
+    ['c1 record line with CRLF line ends in Amendment 3', { ...savedUnderR2(comment(`### Amendment 3\r\n\r\nx\r\n\r\n${rec('11:30:00')}\r\n\r\n— ARCHITECT`, '12:00:00')) }],
+    ['c3 record line with trailing spaces in Amendment 3', { ...savedUnderR2(comment(`### Amendment 3\n\nx\n\n${rec('11:30:00')}  \n\n— ARCHITECT`, '12:00:00')) }],
+    ['c2 record line inside other text in Amendment 3', { ...savedUnderR2(comment(`### Amendment 3\n\nSee: ${rec('11:30:00')}.\n\n— ARCHITECT`, '12:00:00')) }],
+  ];
+  it.each(cases)('%s', async (name, options) => {
+    const result = await finding(options);
+    await appendFile(OUT, `${name}: exit ${result.code}; ${result.stderr.trim() || result.stdout.split('\n')[0]}\n`);
+  });
+});

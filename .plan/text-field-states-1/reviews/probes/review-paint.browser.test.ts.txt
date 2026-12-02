@@ -1,0 +1,59 @@
+// Feature proof probe (#432): the colour painted inside the container's top
+// left area of each field, at rest, hovered and in error and hovered, read from
+// a screenshot. Not a row: it asserts nothing.
+import { it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { capture, nextFrame } from '../browser.ts';
+
+it('reads the painted container', async () => {
+  const lines: string[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) {
+    for (const outlined of [false, true]) {
+      for (const state of ['rest', 'hover', 'error hover', 'disabled hover', 'hover focus']) {
+        const frame = document.createElement('div');
+        frame.style.cssText = 'display: inline-block; padding: 8px; background: white;';
+        const field = document.createElement(tag);
+        field.innerHTML =
+          tag === 'mx-select'
+            ? '<span slot="label">Label</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option>'
+            : '<span slot="label">Label</span>';
+        field.style.cssText = 'inline-size: 240px; --md-text-field-focus-duration: 0s;';
+        field.toggleAttribute('outlined', outlined);
+        field.toggleAttribute('disabled', state.startsWith('disabled'));
+        if (state.startsWith('error')) field.setAttribute('error', '');
+        frame.append(field);
+        document.body.append(frame);
+        await nextFrame();
+        if (state.includes('hover')) await userEvent.hover(field);
+        if (state.includes('focus')) {
+          if (tag === 'mx-select') field.focus();
+          else field.shadowRoot!.querySelector<HTMLElement>('.input')!.focus();
+        }
+        const image = await capture(frame);
+        const scale = image.width / frame.getBoundingClientRect().width;
+        const at = (x: number, y: number) => {
+          const i = (Math.round(y * scale) * image.width + Math.round(x * scale)) * 4;
+          return Array.from(image.data.slice(i, i + 4));
+        };
+        // 8px frame padding, then 8px into the container and 4px down, and the
+        // container's middle right of centre, both clear of any text.
+        lines.push(
+          JSON.stringify({
+            key: `${tag} ${outlined ? 'outlined' : 'filled'} ${state}`,
+            scale,
+            topLeft: at(16, 12),
+            middle: at(8 + 160, 8 + 28),
+          }),
+        );
+        await userEvent.unhover(field).catch(() => {});
+        (document.activeElement as HTMLElement | null)?.blur();
+        frame.remove();
+      }
+    }
+  }
+  await commands.writeFile('./review-paint.jsonl', lines.join('\n'));
+}, 600_000);

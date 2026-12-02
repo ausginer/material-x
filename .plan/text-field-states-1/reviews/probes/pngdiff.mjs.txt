@@ -1,0 +1,18 @@
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const require = createRequire(process.cwd() + '/package.json');
+const { PNG } = require('pngjs');
+const [a, b, out] = process.argv.slice(2);
+const A = PNG.sync.read(fs.readFileSync(a)), B = PNG.sync.read(fs.readFileSync(b));
+console.log('size', A.width, A.height, B.width, B.height);
+const D = new PNG({ width: A.width, height: A.height });
+let n = 0, minx = 1e9, miny = 1e9, maxx = -1, maxy = -1, maxd = 0;
+for (let y = 0; y < A.height; y++) for (let x = 0; x < A.width; x++) {
+  const i = (y * A.width + x) * 4;
+  let d = 0; for (let c = 0; c < 4; c++) d = Math.max(d, Math.abs(A.data[i + c] - B.data[i + c]));
+  const g = A.data[i] / 4 + 190;
+  D.data[i] = d ? 255 : g; D.data[i + 1] = d ? 0 : g; D.data[i + 2] = d ? 0 : g; D.data[i + 3] = 255;
+  if (d) { n++; minx = Math.min(minx, x); miny = Math.min(miny, y); maxx = Math.max(maxx, x); maxy = Math.max(maxy, y); maxd = Math.max(maxd, d); }
+}
+console.log('diff px', n, 'bbox', minx, miny, maxx, maxy, 'max channel diff', maxd);
+fs.writeFileSync(out, PNG.sync.write(D));

@@ -1,6 +1,6 @@
 /**
  * `drag:DRD-62`: the field and axis parameters of `RectIndex` and
- * `RetainingRectIndex` accept only their constants. Checked by `tsc`, with no run.
+ * `RetainingRectIndex` accept only their constants. Checked by `tsrs`, with no run.
  */
 import { describe, it } from 'vitest';
 import {
