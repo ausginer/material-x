@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { renderIndex, type CopyManifest, type ManifestPage } from './copy.ts';
-import { report } from './report.ts';
 import { stalePages } from './fresh.ts';
 import { pageImages } from './images.ts';
 import { rewriteLink, tabAnchors, tabSlug } from './links.ts';
@@ -13,6 +12,7 @@ import {
   sitemapAddresses,
   type Loaded,
 } from './pull.ts';
+import { report } from './report.ts';
 
 const SITEMAP = [
   'https://m3.material.io/',

@@ -209,6 +209,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.sys.elevation.level3` | 6 |
 | `md.sys.elevation.level4` | 8 |
 | `md.sys.elevation.level5` | 12 |
+
+Left out of this table, deprecated: `md.sys.elevation.surface-tint-color`.
 <!-- /m3-spec:tokens -->
 
 ### Component elevation

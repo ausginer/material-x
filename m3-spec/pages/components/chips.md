@@ -114,6 +114,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.assist-chip.container.height` | 32px |
 | `md.comp.assist-chip.container.shape` | md.sys.shape.corner.small |
 
+Left out of this table, deprecated: `md.comp.assist-chip.container.surface-tint-layer.color`.
+
 **Chip - Filter** (`md.comp.filter-chip`)
 
 | Token | Value |
@@ -210,6 +212,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.filter-chip.selected.dragged.state-layer.color` | md.sys.color.on-secondary-container |
 | `md.comp.filter-chip.selected.dragged.state-layer.opacity` | md.sys.state.dragged.state-layer-opacity |
 
+Left out of this table, deprecated: `md.comp.filter-chip.with-icon.disabled.icon.color`, `md.comp.filter-chip.with-icon.disabled.icon.opacity`, `md.comp.filter-chip.with-icon.selected.icon.color`, `md.comp.filter-chip.with-icon.unselected.icon.color`, `md.comp.filter-chip.with-trailing-icon.trailing-icon.unselected.color`, `md.comp.filter-chip.with-leading-icon.leading-icon.unselected.color`, `md.comp.filter-chip.container.surface-tint-layer.color`, `md.comp.filter-chip.container.shadow-color`, `md.comp.filter-chip.with-icon.selected.dragged.icon.color`, `md.comp.filter-chip.with-icon.unselected.dragged.icon.color`, `md.comp.filter-chip.with-icon.selected.pressed.icon.color`, `md.comp.filter-chip.with-icon.unselected.pressed.icon.color`, `md.comp.filter-chip.with-icon.selected.focus.icon.color`, `md.comp.filter-chip.with-icon.unselected.focus.icon.color`, `md.comp.filter-chip.with-icon.selected.hover.icon.color`, `md.comp.filter-chip.with-icon.unselected.hover.icon.color`.
+
 **Chip - Input** (`md.comp.input-chip`)
 
 | Token | Value |
@@ -294,6 +298,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.input-chip.with-leading-icon.leading-icon.size` | 18px |
 | `md.comp.input-chip.with-trailing-icon.trailing-icon.size` | 18px |
 
+Left out of this table, deprecated: `md.comp.input-chip.with-leading-icon.dragged.leading-icon.color`, `md.comp.input-chip.with-trailing-icon.dragged.trailing-icon.color`, `md.comp.input-chip.dragged.state-layer.color`, `md.comp.input-chip.dragged.state-layer.opacity`, `md.comp.input-chip.dragged.label-text.color`, `md.comp.input-chip.with-trailing-icon.pressed.trailing-icon.color`, `md.comp.input-chip.with-leading-icon.pressed.leading-icon.color`, `md.comp.input-chip.pressed.state-layer.color`, `md.comp.input-chip.pressed.state-layer.opacity`, `md.comp.input-chip.pressed.label-text.color`, `md.comp.input-chip.with-trailing-icon.focus.trailing-icon.color`, `md.comp.input-chip.with-leading-icon.focus.leading-icon.color`, `md.comp.input-chip.focus.state-layer.color`, `md.comp.input-chip.focus.state-layer.opacity`, `md.comp.input-chip.focus.label-text.color`, `md.comp.input-chip.focus.outline.color`, `md.comp.input-chip.with-trailing-icon.hover.trailing-icon.color`, `md.comp.input-chip.with-leading-icon.hover.leading-icon.color`, `md.comp.input-chip.hover.state-layer.opacity`, `md.comp.input-chip.hover.state-layer.color`, `md.comp.input-chip.hover.label-text.color`, `md.comp.input-chip.with-leading-icon.leading-icon.color`, `md.comp.input-chip.label-text.color`, `md.comp.input-chip.outline.color`, `md.comp.input-chip.outline.width`, `md.comp.input-chip.with-trailing-icon.trailing-icon.color`, `md.comp.input-chip.disabled.outline.color`, `md.comp.input-chip.disabled.outline.opacity`.
+
 **Chip - Suggestion** (`md.comp.suggestion-chip`)
 
 | Token | Value |
@@ -348,6 +354,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.suggestion-chip.dragged.label-text.color` | md.sys.color.on-surface-variant |
 | `md.comp.suggestion-chip.dragged.state-layer.color` | md.sys.color.on-surface-variant |
 | `md.comp.suggestion-chip.dragged.state-layer.opacity` | md.sys.state.dragged.state-layer-opacity |
+
+Left out of this table, deprecated: `md.comp.suggestion-chip.container.surface-tint-layer.color`.
 <!-- /m3-spec:tokens -->
 
 ### Assist chip

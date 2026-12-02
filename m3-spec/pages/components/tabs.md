@@ -94,6 +94,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.primary-navigation-tab.active.pressed.state-layer.opacity` | md.sys.state.pressed.state-layer-opacity |
 | `md.comp.primary-navigation-tab.active.pressed.state-layer.color` | md.sys.color.primary |
 
+Left out of this table, deprecated: `md.comp.primary-navigation-tab.divider.height`, `md.comp.primary-navigation-tab.divider.color`.
+
 **Tabs - Secondary navigation** (`md.comp.secondary-navigation-tab`)
 
 | Token | Value |
@@ -131,6 +133,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.secondary-navigation-tab.pressed.label-text.color` | md.sys.color.on-surface |
 | `md.comp.secondary-navigation-tab.pressed.state-layer.opacity` | md.sys.state.pressed.state-layer-opacity |
 | `md.comp.secondary-navigation-tab.pressed.state-layer.color` | md.sys.color.on-surface |
+
+Left out of this table, deprecated: `md.comp.secondary-navigation-tab.divider.height`, `md.comp.secondary-navigation-tab.divider.color`.
 <!-- /m3-spec:tokens -->
 
 ### Primary tabs

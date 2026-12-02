@@ -136,6 +136,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.filled-text-field.container.shape` | md.sys.shape.corner.extra-small.top |
 | `md.comp.filled-text-field.container.color` | md.sys.color.surface-container-highest |
 
+Left out of this table, deprecated: `md.comp.filled-text-field.container.height`.
+
 **Text field - Outlined** (`md.comp.outlined-text-field`)
 
 | Token | Value |
@@ -220,6 +222,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.outlined-text-field.outline.color` | md.sys.color.outline |
 | `md.comp.outlined-text-field.outline.width` | 1px |
 | `md.comp.outlined-text-field.container.shape` | md.sys.shape.corner.extra-small |
+
+Left out of this table, deprecated: `md.comp.outlined-text-field.focus.indicator.outline.thickness`, `md.comp.outlined-text-field.error.focus.indicator.outline.color`, `md.comp.outlined-text-field.focus.indicator.outline.color`, `md.comp.outlined-text-field.container.height`.
 <!-- /m3-spec:tokens -->
 
 ### Filled text field

@@ -187,6 +187,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.toolbar.docked.container.min-spacing` | 4px |
 | `md.comp.toolbar.docked.container.shape` | md.sys.shape.corner.none |
 
+Left out of this table, deprecated: `md.comp.toolbar.docked.container.color`.
+
 **Toolbar - Floating** (`md.comp.toolbar.floating`)
 
 | Token | Value |
@@ -200,6 +202,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.toolbar.floating.vertical.container.external-space` | md.sys.measurement.space300 |
 | `md.comp.toolbar.floating.container.trailing-space` | md.sys.measurement.space100 |
 | `md.comp.toolbar.floating.container.shape` | md.sys.shape.corner.full |
+
+Left out of this table, deprecated: `md.comp.toolbar.floating.container.external-padding`, `md.comp.toolbar.floating.container.height`, `md.comp.toolbar.floating.vibrant.button.selected.container.color`, `md.comp.toolbar.floating.vibrant.button.selected.text.color`, `md.comp.toolbar.floating.vibrant.button.selected.icon.color`, `md.comp.toolbar.floating.vibrant.button.unselected.text.color`, `md.comp.toolbar.floating.vibrant.button.unselected.icon.color`, `md.comp.toolbar.floating.vibrant.container.color`, `md.comp.toolbar.floating.standard.container.color`.
 
 **Toolbar - Floating - FAB** (`md.comp.toolbar.floating.fab`)
 

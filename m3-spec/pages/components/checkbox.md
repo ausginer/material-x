@@ -114,6 +114,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.checkbox.selected.hover.state-layer.color` | md.sys.color.primary |
 | `md.comp.checkbox.state-layer.size` | 40px |
 | `md.comp.checkbox.selected.pressed.icon.color` | md.sys.color.on-primary |
+
+Left out of this table, deprecated: `md.comp.checkbox.container.width`, `md.comp.checkbox.container.height`, `md.comp.checkbox.unselected.error.pressed.outline.width`, `md.comp.checkbox.selected.error.pressed.outline.width`, `md.comp.checkbox.selected.error.focus.outline.width`, `md.comp.checkbox.unselected.error.focus.outline.width`, `md.comp.checkbox.selected.error.hover.outline.width`, `md.comp.checkbox.unselected.error.hover.outline.width`, `md.comp.checkbox.unselected.pressed.icon.color`, `md.comp.checkbox.unselected.focus.icon.color`, `md.comp.checkbox.unselected.hover.icon.color`, `md.comp.checkbox.disabled.unselected.icon.opacity`, `md.comp.checkbox.disabled.unselected.icon.color`, `md.comp.checkbox.disabled.selected.icon.opacity`, `md.comp.checkbox.disabled.selected.icon.color`, `md.comp.checkbox.unselected.icon.color`.
 <!-- /m3-spec:tokens -->
 
 ### Checkbox

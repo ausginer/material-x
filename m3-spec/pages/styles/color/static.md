@@ -95,6 +95,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.sys.color.secondary` | md.ref.palette.secondary40 |
 | `md.sys.color.on-primary-container` | md.ref.palette.primary30 |
 
+Left out of this table, deprecated: `md.sys.color.surface-tint`, `md.sys.color.surface-tint-color`.
+
 **Palettes** (`md.ref.palette`)
 
 | Token | Value |

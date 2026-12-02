@@ -92,6 +92,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.loading-indicator.container.shape` | md.sys.shape.corner.full |
 | `md.comp.loading-indicator.contained.container.color` | md.sys.color.primary-container |
 | `md.comp.loading-indicator.contained.active-indicator.color` | md.sys.color.on-primary-container |
+
+Left out of this table, deprecated: `md.comp.loading-indicator.container.color`.
 <!-- /m3-spec:tokens -->
 
 ### Anatomy

@@ -305,6 +305,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.list.list-item.dragged.container.elevation` | md.sys.elevation.level4 |
 | `md.comp.list.list-item.container.color` | md.sys.color.surface |
 
+Left out of this table, deprecated: `md.comp.list.divider.color`, `md.comp.list.divider.height`, `md.comp.list.list-item.container.height`, `md.comp.list.md.comp.list.list-item.two-line.container.height`, `md.comp.list.md.comp.list.list-item.three-line.container.height`, `md.comp.list.md.comp.list.list-item.one-line.container.height`.
+
 **List - Expand** (`md.comp.list.expand`)
 
 | Token | Value |

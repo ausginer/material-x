@@ -75,6 +75,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.elevated-card.pressed.state-layer.color` | md.sys.color.on-surface |
 | `md.comp.elevated-card.pressed.container.elevation` | md.sys.elevation.level1 |
 
+Left out of this table, deprecated: `md.comp.elevated-card.container.surface-tint-layer.color`.
+
 **Card - Filled** (`md.comp.filled-card`)
 
 | Token | Value |
@@ -103,6 +105,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.filled-card.pressed.state-layer.opacity` | md.sys.state.pressed.state-layer-opacity |
 | `md.comp.filled-card.pressed.state-layer.color` | md.sys.color.on-surface |
 | `md.comp.filled-card.pressed.container.elevation` | md.sys.elevation.level0 |
+
+Left out of this table, deprecated: `md.comp.filled-card.container.surface-tint-layer.color`.
 
 **Card - Outlined** (`md.comp.outlined-card`)
 
@@ -138,6 +142,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.outlined-card.pressed.state-layer.opacity` | md.sys.state.pressed.state-layer-opacity |
 | `md.comp.outlined-card.pressed.state-layer.color` | md.sys.color.on-surface |
 | `md.comp.outlined-card.pressed.outline.color` | md.sys.color.outline-variant |
+
+Left out of this table, deprecated: `md.comp.outlined-card.container.surface-tint-layer.color`.
 <!-- /m3-spec:tokens -->
 
 ### Elevated card

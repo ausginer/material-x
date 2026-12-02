@@ -116,6 +116,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.carousel-item.disabled.container.elevation` | md.sys.elevation.level0 |
 | `md.comp.carousel-item.disabled.container.color` | md.sys.color.surface |
 | `md.comp.carousel-item.disabled.container.opacity` | 0.38 |
+
+Left out of this table, deprecated: `md.comp.carousel-item.container.surface-tint-layer.color`.
 <!-- /m3-spec:tokens -->
 
 ### Color

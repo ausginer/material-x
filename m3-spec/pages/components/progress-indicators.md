@@ -118,6 +118,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.progress-indicator.track.shape` | md.sys.shape.corner.full |
 | `md.comp.progress-indicator.stop-indicator.shape` | md.sys.shape.corner.full |
 
+Left out of this table, deprecated: `md.comp.progress-indicator.active-indicator.thickness`, `md.comp.progress-indicator.track.thickness`, `md.comp.progress-indicator.stop-indicator.size`, `md.comp.progress-indicator.active-indicator-track-space`.
+
 **Progress indicator - Linear** (`md.comp.progress-indicator.linear`)
 
 | Token | Value |
@@ -133,6 +135,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.progress-indicator.linear.active-indicator.wave.wavelength` | 40px |
 | `md.comp.progress-indicator.linear.track-active-indicator-space` | md.sys.measurement.space50 |
 
+Left out of this table, deprecated: `md.comp.progress-indicator.linear.thick.height`, `md.comp.progress-indicator.linear.thick.with-wave.height`, `md.comp.progress-indicator.linear.thick.active-indicator.thickness`, `md.comp.progress-indicator.linear.thick.track.thickness`, `md.comp.progress-indicator.linear.thick.stop-indicator.size`, `md.comp.progress-indicator.linear.thick.track-active-indicator-space`, `md.comp.progress-indicator.linear.thick.stop-indicator.trailing-space`.
+
 **Progress indicator - Circular** (`md.comp.progress-indicator.circular`)
 
 | Token | Value |
@@ -144,6 +148,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.progress-indicator.circular.track-active-indicator-space` | md.sys.measurement.space50 |
 | `md.comp.progress-indicator.circular.track.thickness` | 4px |
 | `md.comp.progress-indicator.circular.with-wave.size` | 48px |
+
+Left out of this table, deprecated: `md.comp.progress-indicator.circular.thick.size`, `md.comp.progress-indicator.circular.thick.active-indicator.thickness`, `md.comp.progress-indicator.circular.thick.track.thickness`, `md.comp.progress-indicator.circular.thick.track-active-indicator-space`.
 <!-- /m3-spec:tokens -->
 
 ### Anatomy

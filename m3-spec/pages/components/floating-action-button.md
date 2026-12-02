@@ -210,6 +210,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.fab.primary.focused.state-layer.opacity` | md.sys.state.focus.state-layer-opacity |
 | `md.comp.fab.primary.focused.icon.color` | md.sys.color.on-primary |
 
+Left out of this table, deprecated: `md.comp.fab.primary.lowered.pressed.container.elevation`, `md.comp.fab.primary.container.shape`, `md.comp.fab.primary.container.width`, `md.comp.fab.primary.container.height`, `md.comp.fab.primary.lowered.container.elevation`, `md.comp.fab.primary.icon.size`, `md.comp.fab.primary.hover.container.elevation`, `md.comp.fab.primary.hover.state-layer.color`, `md.comp.fab.primary.hover.state-layer.opacity`, `md.comp.fab.primary.hover.icon.color`, `md.comp.fab.primary.lowered.hover.container.elevation`, `md.comp.fab.primary.focus.state-layer.color`, `md.comp.fab.primary.focus.state-layer.opacity`, `md.comp.fab.primary.focus.icon.color`, `md.comp.fab.primary.focus.container.elevation`, `md.comp.fab.primary.lowered.focus.container.elevation`, `md.comp.fab.primary.focus.indicator.color`, `md.comp.fab.primary.focus.indicator.thickness`, `md.comp.fab.primary.focus.indicator.outline.offset`.
+
 **FAB - Color - Secondary** (`md.comp.fab.secondary`)
 
 | Token | Value |
@@ -231,6 +233,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.fab.secondary.icon.color` | md.sys.color.on-secondary |
 | `md.comp.fab.secondary.pressed.state-layer.color` | md.sys.color.on-secondary |
 
+Left out of this table, deprecated: `md.comp.fab.secondary.lowered.pressed.container.elevation`, `md.comp.fab.secondary.container.shape`, `md.comp.fab.secondary.container.width`, `md.comp.fab.secondary.container.height`, `md.comp.fab.secondary.lowered.container.elevation`, `md.comp.fab.secondary.icon.size`, `md.comp.fab.secondary.hover.container.elevation`, `md.comp.fab.secondary.hover.state-layer.color`, `md.comp.fab.secondary.hover.state-layer.opacity`, `md.comp.fab.secondary.hover.icon.color`, `md.comp.fab.secondary.lowered.hover.container.elevation`, `md.comp.fab.secondary.focus.state-layer.color`, `md.comp.fab.secondary.focus.state-layer.opacity`, `md.comp.fab.secondary.focus.icon.color`, `md.comp.fab.secondary.focus.container.elevation`, `md.comp.fab.secondary.lowered.focus.container.elevation`, `md.comp.fab.secondary.focus.indicator.color`, `md.comp.fab.secondary.focus.indicator.thickness`, `md.comp.fab.secondary.focus.indicator.outline.offset`.
+
 **FAB - Color - Tertiary** (`md.comp.fab.tertiary`)
 
 | Token | Value |
@@ -251,6 +255,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.fab.tertiary.focused.state-layer.color` | md.sys.color.on-tertiary |
 | `md.comp.fab.tertiary.focused.state-layer.opacity` | md.sys.state.focus.state-layer-opacity |
 | `md.comp.fab.tertiary.focused.icon.color` | md.sys.color.on-tertiary |
+
+Left out of this table, deprecated: `md.comp.fab.tertiary.lowered.pressed.container.elevation`, `md.comp.fab.tertiary.lowered.container.elevation`, `md.comp.fab.tertiary.container.height`, `md.comp.fab.tertiary.container.shape`, `md.comp.fab.tertiary.container.width`, `md.comp.fab.tertiary.icon.size`, `md.comp.fab.tertiary.hover.container.elevation`, `md.comp.fab.tertiary.lowered.hover.container.elevation`, `md.comp.fab.tertiary.hover.state-layer.color`, `md.comp.fab.tertiary.hover.state-layer.opacity`, `md.comp.fab.tertiary.hover.icon.color`, `md.comp.fab.tertiary.focus.container.elevation`, `md.comp.fab.tertiary.lowered.focus.container.elevation`, `md.comp.fab.tertiary.focus.state-layer.color`, `md.comp.fab.tertiary.focus.state-layer.opacity`, `md.comp.fab.tertiary.focus.icon.color`, `md.comp.fab.tertiary.focus.indicator.color`, `md.comp.fab.tertiary.focus.indicator.thickness`, `md.comp.fab.tertiary.focus.indicator.outline.offset`.
 <!-- /m3-spec:tokens -->
 
 ### Anatomy

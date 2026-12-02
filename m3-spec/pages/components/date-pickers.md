@@ -149,6 +149,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.date-picker.docked.container.elevation` | md.sys.elevation.level3 |
 | `md.comp.date-picker.docked.container.color` | md.sys.color.surface-container-high |
 
+Left out of this table, deprecated: `md.comp.date-picker.docked.container.surface-tint-layer.color`.
+
 **Date picker - Modal** (`md.comp.date-picker.modal`)
 
 | Token | Value |
@@ -261,6 +263,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.date-picker.modal.container.elevation` | md.sys.elevation.level3 |
 | `md.comp.date-picker.modal.container.color` | md.sys.color.surface-container-high |
 
+Left out of this table, deprecated: `md.comp.date-picker.modal.container.surface-tint-layer.color`, `md.comp.date-picker.modal.range-selection.date.in-range.hover.state-layer.opcaity`, `md.comp.date-picker.modal.range-selection.date.in-range.focus.state-layer.opcaity`, `md.comp.date-picker.modal.range-selection.date.in-range.pressed.state-layer.opcaity`.
+
 **Date picker - Modal input** (`md.comp.date-input.modal`)
 
 | Token | Value |
@@ -286,6 +290,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.date-input.modal.container.shape` | md.sys.shape.corner.extra-large |
 | `md.comp.date-input.modal.container.elevation` | md.sys.elevation.level3 |
 | `md.comp.date-input.modal.container.color` | md.sys.color.surface-container-high |
+
+Left out of this table, deprecated: `md.comp.date-input.modal.container.surface-tint-layer.color`.
 <!-- /m3-spec:tokens -->
 
 ### Docked date picker

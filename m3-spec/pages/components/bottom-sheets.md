@@ -65,6 +65,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.sheet.bottom.docked.standard.container.elevation` | md.sys.elevation.level1 |
 | `md.comp.sheet.bottom.docked.modal.container.elevation` | md.sys.elevation.level1 |
 | `md.comp.sheet.bottom.docked.container.color` | md.sys.color.surface-container-low |
+
+Left out of this table, deprecated: `md.comp.sheet.bottom.docked.drag-handle.opacity`, `md.comp.sheet.bottom.docked.container.surface-tint-layer.color`.
 <!-- /m3-spec:tokens -->
 
 ### Color

@@ -181,6 +181,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.button.elevated.unselected.focused.icon.color` | md.sys.color.primary |
 | `md.comp.button.elevated.selected.focused.icon.color` | md.sys.color.on-primary |
 
+Left out of this table, deprecated: `md.comp.button.elevated.hovered.container.elevation`.
+
 **Button - Color - Filled** (`md.comp.button.filled`)
 
 | Token | Value |
@@ -236,6 +238,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.button.filled.unselected.pressed.icon.color` | md.sys.color.on-surface-variant |
 | `md.comp.button.filled.selected.pressed.icon.color` | md.sys.color.on-primary |
 
+Left out of this table, deprecated: `md.comp.button.filled.hovered.container.elevation`.
+
 **Button - Color - Tonal** (`md.comp.button.tonal`)
 
 | Token | Value |
@@ -290,6 +294,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.button.tonal.pressed.icon.color` | md.sys.color.on-secondary-container |
 | `md.comp.button.tonal.unselected.pressed.icon.color` | md.sys.color.on-secondary-container |
 | `md.comp.button.tonal.selected.pressed.icon.color` | md.sys.color.on-secondary |
+
+Left out of this table, deprecated: `md.comp.button.tonal.hovered.container.elevation`.
 
 **Button - Color - Outlined** (`md.comp.button.outlined`)
 

@@ -87,6 +87,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.dialog.action.pressed.state-layer.opacity` | md.sys.state.pressed.state-layer-opacity |
 | `md.comp.dialog.action.pressed.state-layer.color` | md.sys.color.primary |
 
+Left out of this table, deprecated: `md.comp.dialog.container.surface-tint-layer.color`, `md.comp.dialog.with-divider.divider.color`, `md.comp.dialog.with-divider.divider.height`, `md.comp.dialog.subhead.color`, `md.comp.dialog.subhead.type`, `md.comp.dialog.subhead.font`, `md.comp.dialog.subhead.weight`, `md.comp.dialog.subhead.size`, `md.comp.dialog.subhead.line-height`, `md.comp.dialog.subhead.tracking`.
+
 **Dialog - Full screen** (`md.comp.full-screen-dialog`)
 
 | Token | Value |
@@ -124,6 +126,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.full-screen-dialog.header.action.pressed.label-text.color` | md.sys.color.primary |
 | `md.comp.full-screen-dialog.header.action.pressed.state-layer.opacity` | md.sys.state.pressed.state-layer-opacity |
 | `md.comp.full-screen-dialog.header.action.pressed.state-layer.color` | md.sys.color.primary |
+
+Left out of this table, deprecated: `md.comp.full-screen-dialog.header.container.surface-tint-layer.color`, `md.comp.full-screen-dialog.with-divider.divider.color`, `md.comp.full-screen-dialog.with-divider.divider.height`, `md.comp.full-screen-dialog.action-bar.pressed.label-text.color`, `md.comp.full-screen-dialog.action-bar.pressed.state-layer.opacity`, `md.comp.full-screen-dialog.action-bar.pressed.state-layer.color`, `md.comp.full-screen-dialog.action-bar.focus.label-text.color`, `md.comp.full-screen-dialog.action-bar.focus.state-layer.opacity`, `md.comp.full-screen-dialog.action-bar.focus.state-layer.color`, `md.comp.full-screen-dialog.action-bar.hover.label-text.color`, `md.comp.full-screen-dialog.action-bar.hover.state-layer.opacity`, `md.comp.full-screen-dialog.action-bar.hover.state-layer.color`, `md.comp.full-screen-dialog.action-bar.label-text.color`, `md.comp.full-screen-dialog.action-bar.label-text.type`, `md.comp.full-screen-dialog.action-bar.label-text.font`, `md.comp.full-screen-dialog.action-bar.label-text.weight`, `md.comp.full-screen-dialog.action-bar.label-text.size`, `md.comp.full-screen-dialog.action-bar.label-text.line-height`, `md.comp.full-screen-dialog.action-bar.label-text.tracking`, `md.comp.full-screen-dialog.action-bar.on-scroll.container.elevation`, `md.comp.full-screen-dialog.action-bar.container.elevation`, `md.comp.full-screen-dialog.action-bar.container.color`, `md.comp.full-screen-dialog.action-bar.container.height`.
 <!-- /m3-spec:tokens -->
 
 ### Basic dialogs

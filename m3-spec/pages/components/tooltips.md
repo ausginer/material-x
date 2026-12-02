@@ -64,6 +64,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.plain-tooltip.container.shape` | md.sys.shape.corner.extra-small |
 | `md.comp.plain-tooltip.container.color` | md.sys.color.inverse-surface |
 
+Left out of this table, deprecated: `md.comp.plain-tooltip.supporting-text.tracking`, `md.comp.plain-tooltip.supporting-text.weight`, `md.comp.plain-tooltip.supporting-text.size`, `md.comp.plain-tooltip.supporting-text.line-height`, `md.comp.plain-tooltip.supporting-text.font`.
+
 **Tooltip - Rich** (`md.comp.rich-tooltip`)
 
 | Token | Value |
@@ -102,6 +104,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.rich-tooltip.action.pressed.label-text.color` | md.sys.color.primary |
 | `md.comp.rich-tooltip.action.pressed.state-layer.opacity` | md.sys.state.pressed.state-layer-opacity |
 | `md.comp.rich-tooltip.action.pressed.state-layer.color` | md.sys.color.primary |
+
+Left out of this table, deprecated: `md.comp.rich-tooltip.container.surface-tint-layer.color`.
 <!-- /m3-spec:tokens -->
 
 ### Plain tooltip

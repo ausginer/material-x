@@ -129,6 +129,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.switch.disabled.selected.handle.color` | md.sys.color.surface |
 | `md.comp.switch.disabled.selected.track.color` | md.sys.color.on-surface |
 | `md.comp.switch.disabled.track.opacity` | 0.12 |
+
+Left out of this table, deprecated: `md.comp.switch.handle.width`, `md.comp.switch.handle.height`, `md.comp.switch.disabled.handle.elevation`, `md.comp.switch.disabled.handle.opacity`, `md.comp.switch.handle.elevation`, `md.comp.switch.handle.shadow-color`.
 <!-- /m3-spec:tokens -->
 
 ### Color

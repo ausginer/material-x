@@ -148,6 +148,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.nav-rail.expanded.container.elevation` | md.sys.elevation.level0 |
 | `md.comp.nav-rail.expanded.modal.container.elevation` | md.sys.elevation.level2 |
 
+Left out of this table, deprecated: `md.comp.nav-rail.expanded.vertical.trailing-space`, `md.comp.nav-rail.expanded.between-item-space`.
+
 **Nav rail item - Common** (`md.comp.nav-rail.item`)
 
 | Token | Value |

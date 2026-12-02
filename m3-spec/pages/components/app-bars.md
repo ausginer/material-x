@@ -147,6 +147,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.app-bar.small.title.font` | md.sys.typescale.title-large |
 | `md.comp.app-bar.small.subtitle.font` | md.sys.typescale.label-medium |
 
+Left out of this table, deprecated: `md.comp.app-bar.small.icon.size`.
+
 **App bar - Size - Medium Flexible** (`md.comp.app-bar.medium-flexible`)
 
 | Token | Value |
@@ -213,6 +215,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.search-view.header.trailing-icon.color` | md.sys.color.on-surface-variant |
 | `md.comp.search-view.container.color` | md.sys.color.surface-container-high |
 
+Left out of this table, deprecated: `md.comp.search-view.container.surface-tint-layer.color`.
+
 **Search - Bar** (`md.comp.search-bar`)
 
 | Token | Value |
@@ -265,6 +269,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.search-bar.hover.state-layer.opacity` | md.sys.state.hover.state-layer-opacity |
 | `md.comp.search-bar.hover.supporting-text.color` | md.sys.color.on-surface-variant |
 | `md.comp.search-bar.hover.state-layer.color` | md.sys.color.on-surface |
+
+Left out of this table, deprecated: `md.comp.search-bar.container.surface-tint-layer.color`.
 <!-- /m3-spec:tokens -->
 
 ### Anatomy

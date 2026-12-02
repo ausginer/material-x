@@ -77,6 +77,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.comp.sheet.side.docked.headline.line-height` | md.sys.typescale.title-large.line-height |
 | `md.comp.sheet.side.docked.headline.tracking` | md.sys.typescale.title-large.tracking |
 | `md.comp.sheet.side.docked.headline.color` | md.sys.color.on-surface-variant |
+
+Left out of this table, deprecated: `md.comp.sheet.side.docked.container.surface-tint-layer.color`, `md.comp.sheet.side.docked.container.color`.
 <!-- /m3-spec:tokens -->
 
 ### Standard side sheet

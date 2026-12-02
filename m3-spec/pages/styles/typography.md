@@ -447,6 +447,8 @@ Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered 
 | `md.sys.typescale.label-large.crsv` | 0 |
 | `md.sys.typescale.label-large.hexp` | 0 |
 | `md.sys.typescale.label-large-fill` | 0 |
+
+Left out of this table, deprecated: `md.sys.typescale.label-medium.text-transform`, `md.sys.typescale.label-large.weight.prominent`, `md.sys.typescale.label-medium.weight.prominent`.
 <!-- /m3-spec:tokens -->
 
 ### Emphasized type styles
