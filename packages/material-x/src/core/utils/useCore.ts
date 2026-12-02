@@ -9,9 +9,10 @@ export function useCore(
   aria: Partial<ARIAMixin>,
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
-): void {
+): ShadowRoot {
   Object.assign(internals(host), aria);
-  useShadowDOM(
+
+  return useShadowDOM(
     host,
     templates,
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion

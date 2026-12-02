@@ -1,0 +1,106 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import '../../src/button-group/button-group.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/link-button.ts';
+import { contextResolved } from '../browser.ts';
+
+// Review probe for #404, not committed.
+
+const HREF = '#probe';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+function anchorOf(el: HTMLElement): HTMLAnchorElement {
+  return el.shadowRoot!.querySelector<HTMLAnchorElement>('.host')!;
+}
+
+function readAnchor(a: HTMLElement) {
+  return [
+    a.getAttribute('aria-disabled'),
+    a.getAttribute('tabindex'),
+    a.getAttribute('href'),
+  ];
+}
+
+describe.each(['mx-button-group', 'mx-connected-button-group'])(
+  'probe %s',
+  (groupName) => {
+    it('P1 connect-time: a link button connected into a group that already has disabled', async () => {
+      const group = document.createElement(groupName);
+      group.setAttribute('disabled', '');
+      const link = document.createElement('mx-link-button');
+      link.setAttribute('href', HREF);
+      link.textContent = 'L';
+      group.append(link);
+      document.body.append(group);
+      await contextResolved();
+
+      const a = anchorOf(link);
+      let propagated = false;
+      group.addEventListener('click', () => {
+        propagated = true;
+      });
+      const click = new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+      });
+      a.dispatchEvent(click);
+
+      expect([
+        ...readAnchor(a),
+        link.matches(':state(disabled)'),
+        click.defaultPrevented,
+        propagated,
+      ]).toEqual(['true', '-1', null, true, true, false]);
+    });
+
+    it('P1 parsed: a link button parsed inside a disabled group', async () => {
+      document.body.innerHTML = `<${groupName} disabled><mx-link-button href="${HREF}">L</mx-link-button></${groupName}>`;
+      await contextResolved();
+      const link = document.querySelector<HTMLElement>('mx-link-button')!;
+
+      expect([...readAnchor(anchorOf(link)), link.matches(':state(disabled)')]).toEqual(['true', '-1', null, true]);
+    });
+
+    it('P1 href set while the group disables it', async () => {
+      const group = document.createElement(groupName);
+      const link = document.createElement('mx-link-button');
+      link.textContent = 'L';
+      group.append(link);
+      document.body.append(group);
+      await contextResolved();
+      group.setAttribute('disabled', '');
+      link.setAttribute('href', HREF);
+
+      expect(readAnchor(anchorOf(link))).toEqual(['true', '-1', null]);
+    });
+
+    it('beyond: moved out of a disabled group, then own on and off', async () => {
+      const group = document.createElement(groupName);
+      group.setAttribute('disabled', '');
+      const button = document.createElement('mx-button');
+      button.textContent = 'B';
+      group.append(button);
+      document.body.append(group);
+      await contextResolved();
+      const native = button.shadowRoot!.querySelector('button')!;
+      const read = () => [button.matches(':state(disabled)'), native.disabled];
+      const steps: unknown[] = [read()];
+
+      document.body.append(button);
+      await contextResolved();
+      steps.push(read());
+      button.toggleAttribute('disabled', true);
+      steps.push(read());
+      button.toggleAttribute('disabled', false);
+      steps.push(read());
+
+      console.log('PROBE moved-out', groupName, JSON.stringify(steps));
+      expect(steps).toBeDefined();
+    });
+  },
+);

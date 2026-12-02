@@ -1,5 +1,7 @@
 import { describe, expect, it, vi, type Mock } from 'vitest';
 import { useARIA } from '../../src/controllers/useARIA.ts';
+import { useAttributes } from '../../src/controllers/useAttributes.ts';
+import type { ControlledElement } from '../../src/element.ts';
 import {
   useDisableableLinkable,
   useLinkable,
@@ -47,13 +49,44 @@ describe('useLinkable', () => {
   });
 });
 
+/** Disables the anchor while the host has its own `disabled` attribute. */
+function useDisableableLinkableOnAttribute(
+  h: ControlledElement,
+  native: HTMLAnchorElement,
+): void {
+  const setDisabled = useDisableableLinkable(h, native);
+  useAttributes(h, { disabled: (_, value) => setDisabled(value != null) });
+}
+
 describe('useDisableableLinkable', () => {
+  it('should disable the anchor when its function is called, with no disabled attribute', () => {
+    const native = document.createElement('a');
+    let setDisabled!: (disabled: boolean) => void;
+    const el = host(
+      (h) => {
+        useLinkable(h, native);
+        setDisabled = useDisableableLinkable(h, native);
+        h.append(native);
+      },
+      { observed: DISABLEABLE_LINKABLE_ATTRS },
+    );
+
+    el.setAttribute('href', '/settings');
+    setDisabled(true);
+
+    expect([
+      native.getAttribute('href'),
+      native.ariaDisabled,
+      native.tabIndex,
+    ]).toEqual([null, 'true', -1]);
+  });
+
   it('should disable native navigation and focus while disabled', () => {
     const native = document.createElement('a');
     const el = host(
       (h) => {
         useLinkable(h, native);
-        useDisableableLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
         h.append(native);
       },
       { observed: DISABLEABLE_LINKABLE_ATTRS },
@@ -72,7 +105,7 @@ describe('useDisableableLinkable', () => {
     const el = host(
       (h) => {
         useLinkable(h, native);
-        useDisableableLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
         h.append(native);
       },
       { observed: DISABLEABLE_LINKABLE_ATTRS },
@@ -96,7 +129,7 @@ describe('useDisableableLinkable', () => {
     const el = host(
       (h) => {
         useLinkable(h, native);
-        useDisableableLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
         h.append(native);
       },
       { observed: DISABLEABLE_LINKABLE_ATTRS },
@@ -113,7 +146,7 @@ describe('useDisableableLinkable', () => {
     const el = host(
       (h) => {
         useLinkable(h, native);
-        useDisableableLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
         h.append(native);
       },
       { observed: DISABLEABLE_LINKABLE_ATTRS },
@@ -135,7 +168,7 @@ describe('useDisableableLinkable', () => {
       (h) => {
         useLinkable(h, native);
         useARIA(h, native);
-        useDisableableLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
         h.append(native);
       },
       { observed: DISABLEABLE_LINKABLE_ATTRS },
@@ -162,7 +195,7 @@ describe('useDisableableLinkable', () => {
       (h) => {
         useLinkable(h, native);
         useARIA(h, native);
-        useDisableableLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
         h.append(native);
       },
       { observed: DISABLEABLE_LINKABLE_ATTRS },
@@ -184,7 +217,7 @@ describe('useDisableableLinkable', () => {
     const el = host(
       (h) => {
         useLinkable(h, native);
-        useDisableableLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
         h.append(native);
       },
       { observed: DISABLEABLE_LINKABLE_ATTRS },
