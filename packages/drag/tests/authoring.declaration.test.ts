@@ -1,6 +1,6 @@
 /* oxlint-disable typescript/no-unsafe-call -- each such line expects a type error */
 /* eslint-disable @typescript-eslint/no-unsafe-call -- each such line expects a type error */
-/** `drag:DRI-18`, `drag:DRD-27` and `drag:DRD-30`: the type requirement. Checked by `tsc`, with no run. */
+/** `drag:DRI-18`, `drag:DRD-27` and `drag:DRD-30`: the type requirement. Checked by `tsrs`, with no run. */
 import { assertType, describe, it } from 'vitest';
 import {
   draggable,

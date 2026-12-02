@@ -1,0 +1,112 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './linear-progress-indicator.stories';
+
+export const TAG = 'mx-linear-progress-indicator';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet =
+  "import '@ydinjs/material-x/progress-indicator/linear-progress-indicator.js';";
+export const usageSnippet = `<mx-linear-progress-indicator
+  value="0.4"
+  aria-label="Uploading photos"
+></mx-linear-progress-indicator>`;
+
+<Meta of={Stories} />
+
+# Linear progress indicator
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for a process whose progress is known, such as an upload, or for a longer wait whose progress isn't known.
+- Use across the top of a region or a page, where a line fits.
+
+## When not to use
+
+- For a short wait whose progress isn't known, such as content loading after a refresh: use a loading indicator.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Determinate and indeterminate
+
+Set `value` for a process whose progress is known, from 0 to `max`, which is 1 when it's omitted. The line runs to `value / max` of the track. Without `value`, the indicator is indeterminate, and its lines run along the track.
+
+A change of the value moves the line: on a spring of about 1.3 seconds, or over 500 ms with `wavy`, as Jetpack Compose recommends.
+
+<Canvas of={Stories.Forms} />
+
+## Wavy
+
+`wavy` draws the line as a wave that travels along it. The wave is flat at a progress of 0.1 or less and of 0.95 or more, so it grows after the start and flattens before the end.
+
+<Canvas of={Stories.ProgressLoop} />
+
+## Size
+
+The indicator is a block that fills its container's inline size, up to 3840px. Set its `inline-size` to change it. It is 4px high, or 10px with `wavy`.
+
+## In a loading region
+
+The indicator isn't a live region and doesn't set `aria-busy`. Set `aria-busy="true"` on the region that is loading, and remove it when the content arrives.
+
+<Canvas of={Stories.InALoadingRegion} />
+
+## Accessibility
+
+- **Role:** The indicator is a `progressbar`. While determinate, its value is `value`, from 0 to `max`. While indeterminate, it has no value.
+- **Name:** It has no name of its own. Name it with `aria-label` or `aria-labelledby`, such as _Uploading photos_.
+- **Keyboard:** The indicator adds no tab stop.
+- **Reduced motion:** Under `prefers-reduced-motion: reduce`, a change of the value or of the wave takes no time, and the wave doesn't travel. The indeterminate lines keep their motion, so the indicator still shows that the page is working. In Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards without a value keep the motion from before the change, also once they are given one ([#401](https://github.com/ausginer/material-x/issues/401)).
+- **Forced colors:** The line and the stop indicator are drawn in `CanvasText`, and the track in `GrayText`.
+
+## Anatomy
+
+- The host is the box. The active indicator, the track and the stop indicator at the track's end are drawn inside it, and it has no slot and no part.
+
+## Theming
+
+- `--md-progress-indicator-color` overrides the active indicator's and the stop indicator's color, and `--md-progress-indicator-track-color` the track's.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/progress-indicators/overview](https://m3.material.io/components/progress-indicators/overview)
+- Material 3 specs: [https://m3.material.io/components/progress-indicators/specs](https://m3.material.io/components/progress-indicators/specs)
+- Deltas:
+  - The drawing follows Jetpack Compose's: its caps, gap, stop indicator, wave and indeterminate timings.
+  - A change of the value is animated with Jetpack Compose's recommended specs, which Compose leaves to the app.
+  - An indeterminate indicator that becomes determinate starts its line from 0, with no handoff animation.
+  - The wave stops travelling while it is flat.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}
