@@ -25,6 +25,10 @@ const QUESTION = `query($number: Int!) {
       number title url state body lastEditedAt
       author { login }
       editor { login }
+      userContentEdits(first: 100) {
+        totalCount
+        nodes { editedAt editor { login } diff }
+      }
       labels(first: 100) { nodes { name } }
       comments(first: 100) {
         totalCount
@@ -45,6 +49,11 @@ type Account = Readonly<{ login: string }> | null;
 
 type Version = Readonly<{ editedAt: string; editor: Account }>;
 type Versions = Readonly<{ totalCount: number; nodes: readonly Version[] }>;
+type BodyVersion = Version & Readonly<{ diff: string | null }>;
+type BodyVersions = Readonly<{
+  totalCount: number;
+  nodes: readonly BodyVersion[];
+}>;
 
 type IssueComment = Readonly<{
   author: Account;
@@ -60,6 +69,7 @@ type IssueOptions = Readonly<{
   state?: string;
   body?: string;
   lastEditedAt?: string | null;
+  versions?: BodyVersions;
   labels?: readonly string[];
   comments?: readonly IssueComment[];
   totalCount?: number;
@@ -106,11 +116,35 @@ function amendment(
   );
 }
 
+/** A save of the body: its time of day, the text saved and its editor. */
+type Save = readonly [time: string, text: string | null, editor?: Account];
+
+/** The body's versions, from its saves oldest first, as GitHub lists them. */
+function saves(...list: readonly Save[]): BodyVersions {
+  const nodes = list
+    .map(([time, diff, editor = OWNER]) => ({
+      editedAt: at(time),
+      editor,
+      diff,
+    }))
+    .reverse();
+
+  return { totalCount: nodes.length, nodes };
+}
+
+/** The body's saves of R2: opened at r0, then r1 and r2 with their amendments. */
+const R2_SAVES: readonly Save[] = [
+  ['09:00:00', bodyAt(0)],
+  ['10:00:00', bodyAt(1)],
+  ['11:00:00', bodyAt(2)],
+];
+
 /** A finding at r2 that is in order, with the body edited before Amendment 2. */
 const R2: IssueOptions = {
   editor: OWNER,
   body: bodyAt(2),
   lastEditedAt: at('11:00:00'),
+  versions: saves(...R2_SAVES),
   comments: [amendment(1, '10:00:00'), amendment(2, '11:00:05')],
 };
 
@@ -149,6 +183,33 @@ function edited(
   return {
     lastEditedAt: nodes[0]!.editedAt,
     userContentEdits: { totalCount: nodes.length, nodes },
+  };
+}
+
+/**
+ * A finding at r3 whose body was saved under `Revision 2` at 11:30, after
+ * Amendment 2, and then as `Revision 3` before Amendment 3. `later` follows
+ * Amendment 3.
+ */
+function savedUnderR2(
+  amendment3: IssueComment = amendment(3, '12:00:00'),
+  ...later: readonly IssueComment[]
+): IssueOptions {
+  return {
+    editor: OWNER,
+    body: bodyAt(3),
+    lastEditedAt: at('11:59:00'),
+    versions: saves(
+      ...R2_SAVES,
+      ['11:30:00', bodyAt(2)],
+      ['11:59:00', bodyAt(3)],
+    ),
+    comments: [
+      amendment(1, '10:00:00'),
+      amendment(2, '11:00:05'),
+      amendment3,
+      ...later,
+    ],
   };
 }
 
@@ -198,6 +259,7 @@ async function finding(
     state = 'OPEN',
     body = bodyAt(0),
     lastEditedAt = null,
+    versions = { totalCount: 0, nodes: [] },
     labels = ['pkg:core', 'tier:B'],
     comments = [],
     totalCount = comments.length,
@@ -217,6 +279,7 @@ async function finding(
             lastEditedAt,
             author,
             editor,
+            userContentEdits: versions,
             labels: { nodes: labels.map((name) => ({ name })) },
             comments: { totalCount, nodes: comments },
           },
@@ -415,6 +478,59 @@ describe('finding', () => {
             times.map((time) => record(1, time)),
           ),
         ],
+      });
+
+      expect(result.code).toBe(0);
+    });
+
+    it("should print a queue text edited before it was a finding's", async () => {
+      const result = await finding({
+        editor: OWNER,
+        body: bodyAt(1),
+        lastEditedAt: at('09:50:00'),
+        versions: saves(
+          ['09:00:00', 'Started from the queue.'],
+          ['09:30:00', 'Started from the queue, and edited.'],
+          ['09:50:00', bodyAt(1)],
+        ),
+        comments: [amendment(1, '10:00:00')],
+      });
+
+      expect(result.code).toBe(0);
+    });
+
+    it('should print a body edit that a later amendment records', async () => {
+      const result = await finding(
+        savedUnderR2(
+          recording(3, '12:00:00', [`Edited: the body at ${at('11:30:00')}`]),
+        ),
+      );
+
+      expect(result.code).toBe(0);
+    });
+
+    it('should print a body edit with no text that a later amendment records', async () => {
+      const result = await finding({
+        ...R2,
+        versions: saves(
+          ...R2_SAVES.slice(0, 2),
+          ['10:30:00', null],
+          R2_SAVES[2]!,
+        ),
+        comments: [
+          amendment(1, '10:00:00'),
+          recording(2, '11:00:05', [`Edited: the body at ${at('10:30:00')}`]),
+        ],
+      });
+
+      expect(result.code).toBe(0);
+    });
+
+    it("should print a body saved in the next amendment's second under its revision", async () => {
+      const result = await finding({
+        ...R2,
+        lastEditedAt: at('11:00:05'),
+        versions: saves(...R2_SAVES.slice(0, 2), ['11:00:05', bodyAt(2)]),
       });
 
       expect(result.code).toBe(0);
@@ -774,6 +890,126 @@ describe('finding', () => {
       expect(await finding({ ...R2, lastEditedAt: at('11:00:06') })).toEqual(
         refusal(
           `#300's body was edited at ${at('11:00:06')}, after Amendment 2 at ${at('11:00:05')}`,
+        ),
+      );
+    });
+
+    it('should refuse a body saved under the revision before its amendment', async () => {
+      expect(await finding(savedUnderR2())).toEqual(
+        refusal(
+          `#300's body was saved at ${at('11:30:00')} as r2 after Amendment 2`,
+        ),
+      );
+    });
+
+    it('should name every body edit that saved another revision, oldest first', async () => {
+      const options = savedUnderR2();
+
+      expect(
+        await finding({
+          ...options,
+          versions: saves(
+            ...R2_SAVES,
+            ['11:30:00', bodyAt(2)],
+            ['11:40:00', bodyAt(2)],
+            ['11:59:00', bodyAt(3)],
+          ),
+        }),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('11:30:00')} as r2 after Amendment 2; ${at('11:40:00')} as r2 after Amendment 2`,
+        ),
+      );
+    });
+
+    it.each([
+      ['stranger', STRANGER],
+      ['an absent account', null],
+    ])(
+      'should refuse a body that %s edited before a later edit',
+      async (name, editor) => {
+        expect(
+          await finding({
+            ...R2,
+            versions: saves(
+              ...R2_SAVES.slice(0, 2),
+              ['10:30:00', bodyAt(2), editor],
+              R2_SAVES[2]!,
+            ),
+          }),
+        ).toEqual(
+          refusal(
+            `#300's body was edited at ${at('10:30:00')} by ${name}, not Lodin`,
+          ),
+        );
+      },
+    );
+
+    it('should refuse a body with more than 100 versions', async () => {
+      // GitHub gives the 100 newest, so the opening text isn't among them.
+      const times = seconds(98);
+      const all = saves(
+        ...R2_SAVES.slice(0, 2),
+        ...times.map((time): Save => [time, bodyAt(2)]),
+      );
+
+      expect(
+        await finding({
+          ...R2,
+          lastEditedAt: all.nodes[0]!.editedAt,
+          versions: { totalCount: 101, nodes: all.nodes.slice(0, 100) },
+        }),
+      ).toEqual(refusal("#300's body has 101 versions, more than 100"));
+    });
+
+    it('should refuse a body edit that an amendment posted before it records', async () => {
+      expect(
+        await finding({
+          ...savedUnderR2(),
+          comments: [
+            amendment(1, '10:00:00'),
+            recording(2, '11:00:05', [`Edited: the body at ${at('11:30:00')}`]),
+            amendment(3, '12:00:00'),
+          ],
+        }),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('11:30:00')} as r2 after Amendment 2`,
+        ),
+      );
+    });
+
+    it('should refuse a body edit that a comment which is not an amendment records', async () => {
+      expect(
+        await finding(
+          savedUnderR2(
+            amendment(3, '12:00:00'),
+            comment(
+              `Edited: the body at ${at('11:30:00')}\n\n— ARCHITECT`,
+              '12:30:00',
+            ),
+          ),
+        ),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('11:30:00')} as r2 after Amendment 2`,
+        ),
+      );
+    });
+
+    it('should refuse a body edit with no text', async () => {
+      expect(
+        await finding({
+          ...R2,
+          versions: saves(
+            ...R2_SAVES.slice(0, 2),
+            ['10:30:00', null],
+            R2_SAVES[2]!,
+          ),
+        }),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('10:30:00')} with no text after Amendment 1`,
         ),
       );
     });

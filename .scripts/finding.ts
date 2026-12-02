@@ -17,6 +17,12 @@
  * earlier than the edit, records each with the line
  * `Edited: Amendment <n> at <time>`.
  *
+ * Each edit of the body that GitHub lists is checked too. The owner's account
+ * made it, and once the body has had a text in the finding's form, the edit
+ * saves the revision after the amendments posted before its second. An edit
+ * that doesn't passes only when an amendment posted no earlier than it has the
+ * line `Edited: the body at <time>`.
+ *
  * It refuses with exit 1, the cause on standard error and nothing on standard
  * output. It stores nothing.
  */
@@ -34,6 +40,10 @@ const QUERY = `query($number: Int!) {
       number title url state body lastEditedAt
       author { login }
       editor { login }
+      userContentEdits(first: ${VERSIONS_LIMIT}) {
+        totalCount
+        nodes { editedAt editor { login } diff }
+      }
       labels(first: 100) { nodes { name } }
       comments(first: ${COMMENTS_LIMIT}) {
         totalCount
@@ -56,6 +66,9 @@ type Version = Readonly<{ editedAt: string; editor: Account | null }>;
 /** A comment's versions, newest first. The oldest is its posted text. */
 type Versions = Readonly<{ totalCount: number; nodes: readonly Version[] }>;
 
+/** A version of the body. `diff` is the whole text saved, or `null`. */
+type BodyVersion = Version & Readonly<{ diff: string | null }>;
+
 type IssueComment = Readonly<{
   body: string;
   createdAt: string;
@@ -73,6 +86,11 @@ type Issue = Readonly<{
   lastEditedAt: string | null;
   author: Account | null;
   editor: Account | null;
+  /** Newest first. The oldest is the issue's opening text. */
+  userContentEdits: Readonly<{
+    totalCount: number;
+    nodes: readonly BodyVersion[];
+  }>;
   labels: Readonly<{ nodes: ReadonlyArray<Readonly<{ name: string }>> }>;
   comments: Readonly<{
     totalCount: number;
@@ -120,6 +138,17 @@ async function read(number: string): Promise<Issue> {
 /** Without CRLF, which GitHub's web editor writes, and without trailing space. */
 function normalize(text: string): string {
   return text.replaceAll('\r\n', '\n').trimEnd();
+}
+
+/**
+ * The `N` of a text that ends with `Revision N` and the stamp, in the finding's
+ * form, or `undefined`.
+ */
+function revisionOf(text: string): number | undefined {
+  const ending = text.split('\n').filter((line) => line.trim() !== '');
+  const revision = /^Revision (\d+)$/u.exec(ending.at(-2) ?? '');
+
+  return revision && ending.at(-1) === STAMP ? Number(revision[1]) : undefined;
 }
 
 /** The comments by the owner's account that are amendments, in their order. */
@@ -182,14 +211,11 @@ if (tiers.length !== 1) {
 }
 
 const body = normalize(issue.body);
-const ending = body.split('\n').filter((line) => line.trim() !== '');
-const revision = /^Revision (\d+)$/u.exec(ending.at(-2) ?? '');
+const current = revisionOf(body);
 
-if (!revision || ending.at(-1) !== STAMP) {
+if (current === undefined) {
   fail(`#${number}'s body doesn't end with "Revision <N>" and "${STAMP}"`);
 }
-
-const current = Number(revision[1]);
 
 if (comments.totalCount > COMMENTS_LIMIT) {
   fail(
@@ -266,6 +292,64 @@ if (lastEditedAt !== null && (!last || lastEditedAt > last.createdAt)) {
       ? `#${number}'s body was edited at ${lastEditedAt}, after Amendment ${last.n} at ${last.createdAt}`
       : `#${number}'s body is r0 and was edited at ${lastEditedAt}`,
   );
+}
+
+const bodyVersions = issue.userContentEdits;
+
+if (bodyVersions.totalCount > VERSIONS_LIMIT) {
+  fail(
+    `#${number}'s body has ${bodyVersions.totalCount} versions, more than ${VERSIONS_LIMIT}`,
+  );
+}
+
+const saved = bodyVersions.nodes.toReversed();
+
+for (const { editedAt, editor: bodyEditor } of saved.slice(1)) {
+  if (bodyEditor?.login !== ACCOUNT) {
+    fail(
+      `#${number}'s body was edited at ${editedAt} by ${bodyEditor?.login ?? 'an absent account'}, not ${ACCOUNT}`,
+    );
+  }
+}
+
+// Versions up to the first in the finding's form are the issue's text before
+// it was a finding, and only their editor is checked.
+const first = saved.findIndex(
+  ({ diff }) => diff !== null && revisionOf(normalize(diff)) !== undefined,
+);
+
+const unsaved = (first < 0 ? [] : saved.slice(first + 1)).flatMap(
+  ({ editedAt, diff }) => {
+    // An edit in an amendment's own second counts as before that amendment.
+    const k = amendments.filter(({ createdAt }) => createdAt < editedAt).length;
+    const savedRevision =
+      diff === null ? undefined : revisionOf(normalize(diff));
+    const record = `Edited: the body at ${editedAt}`;
+
+    if (
+      savedRevision === k + 1 ||
+      amendments.some(
+        (after) =>
+          after.createdAt >= editedAt &&
+          after.text.split('\n').includes(record),
+      )
+    ) {
+      return [];
+    }
+
+    const as =
+      diff === null
+        ? 'with no text'
+        : savedRevision === undefined
+          ? 'without a revision'
+          : `as r${savedRevision}`;
+
+    return [`${editedAt} ${as} after Amendment ${k}`];
+  },
+);
+
+if (unsaved.length > 0) {
+  fail(`#${number}'s body was saved at ${unsaved.join('; ')}`);
 }
 
 const wanted = pinned === undefined ? current : Number(pinned.slice(1));

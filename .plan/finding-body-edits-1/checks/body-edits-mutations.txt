@@ -1,0 +1,65 @@
+# Output of body-edits-mutations.py, run 2026-12-02 by the implementer in slot e, on repo/finding-body-edits-1 from 88beaabb1 with the change in the working tree that its commit records.
+
+## the tool at f5a134932
+       × should ask GitHub once, for the given number 153ms
+       × should refuse a body saved under the revision before its amendment 131ms
+       × should name every body edit that saved another revision, oldest first 135ms
+       × should refuse a body that stranger edited before a later edit 155ms
+       × should refuse a body that an absent account edited before a later edit 137ms
+       × should refuse a body with more than 100 versions 115ms
+       × should refuse a body edit that an amendment posted before it records 111ms
+       × should refuse a body edit that a comment which is not an amendment records 162ms
+       × should refuse a body edit with no text 225ms
+      Tests  9 failed | 60 passed (69)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+## the k test as <=
+       × should print r2 with its amendments and without other comments 149ms
+       × should leave out another account's amendment 131ms
+       × should leave out an absent account's amendment 159ms
+       × should read CRLF line ends and a final line end 366ms
+       × should print a closed issue with its state 146ms
+       × should pass an edit in the last amendment's second 126ms
+       × should print an edited amendment that a later amendment records 172ms
+       × should print an amendment whose two edits the owner made and later amendments record 171ms
+       × should print an edit that a record posted in the edit's second records 168ms
+       × should print an amendment with exactly 100 versions, each edit recorded 125ms
+       × should print a body edit that a later amendment records 184ms
+       × should print a body edit with no text that a later amendment records 206ms
+       × should print a body saved in the next amendment's second under its revision 139ms
+       × should refuse a body saved under the revision before its amendment 96ms
+       × should name every body edit that saved another revision, oldest first 93ms
+       × should refuse a body edit that an amendment posted before it records 94ms
+       × should refuse a body edit that a comment which is not an amendment records 96ms
+       × should refuse a body edit with no text 84ms
+       × should refuse a revision later than the given one 96ms
+       × should refuse a revision earlier than the given one 93ms
+      Tests  20 failed | 49 passed (69)
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+## the record's >= as any time
+       × should refuse a body edit that an amendment posted before it records 90ms
+      Tests  1 failed | 68 passed (69)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the record from any comment
+       × should refuse a body edit that a comment which is not an amendment records 84ms
+      Tests  1 failed | 68 passed (69)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the editor check removed
+       × should refuse a body that stranger edited before a later edit 99ms
+       × should refuse a body that an absent account edited before a later edit 67ms
+      Tests  2 failed | 67 passed (69)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## the versions limit removed
+       × should refuse a body with more than 100 versions 87ms
+      Tests  1 failed | 68 passed (69)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the earlier versions given the revision test
+       × should print a queue text edited before it was a finding's 85ms
+      Tests  1 failed | 68 passed (69)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+

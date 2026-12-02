@@ -1,0 +1,37 @@
+# The finding tool checks every edit of a finding's body — report
+
+**Implemented 2026-12-02 by the implementer, in slot e, on `repo/finding-body-edits-1`,** from `88beaabb1`, on the [plan](finding-body-edits-plan.md) and #447 r0, read with `node .scripts/finding.ts 447 r0`.
+
+## What changed
+
+- **`.scripts/finding.ts`:**
+  - The query reads the body's `userContentEdits(first: 100)`, with `editedAt`, `editor` and `diff`.
+  - After the check of the body's last edit, and before the pinned revision's, it refuses:
+    - a body with more than 100 versions;
+    - an edit by another or an absent account, for every edit, the earlier ones included;
+    - each edit after the first version in the finding's form that doesn't save `Revision <k+1>`, where k counts the amendments posted before the edit's second, unless an amendment posted no earlier than the edit has the line `Edited: the body at <time>`.
+  - One refusal names every such edit, oldest first.
+  - The body check's test of an ending is now the function `revisionOf`, which the version check uses too.
+- **`.scripts/finding.node.test.ts`:** `QUESTION` reads the body's versions. The finding at r2 that the rows share, `R2`, lists its body's saves.
+- **`.agents/docs/findings.md`:** the plan's two sentences, in _The amendment_ and in _A fault_'s step 2.
+
+## Verification
+
+- **Rows:** the plan's 11, as 12 cases. The rows that exist pass unchanged, #446's included, so 69 of 69 pass in the `repo` project.
+- **Mutations,** with [`body-edits-mutations.py`](checks/body-edits-mutations.py) ([output](checks/body-edits-mutations.txt)):
+  - each of the plan's six fails at least one row;
+  - at `f5a134932`, each new refusal row fails and each new print row passes, as the plan's table says;
+  - _should ask GitHub once_ fails there for the query.
+- **Live,** [`checks/live-p6.md`](checks/live-p6.md):
+  - the changed tool prints 11 of the 12 open findings and refuses #414 for its edits at `2026-12-02T17:58:31Z` and `2026-12-02T17:58:47Z`;
+  - the plan's stopping checks on `diff` and `editedAt` hold for all 12.
+- **Static:** the `.ts` checks of `handoff.md`, with the repository-level commands, pass on both files, and so does `tsc` over `tsconfig.json`.
+
+## Cases that the plan doesn't name
+
+- **A finding's edit whose saved text doesn't end in the finding's form** is named _"without a revision"_ in the refusal. The plan names _"as r`<saved>`"_ and _"with no text"_ only.
+- **A body with a `lastEditedAt` and no listed versions** passes the version checks, because it has no edits to check. #446 refuses an amendment whose `lastEditedAt` isn't listed, and the plan asks no such check of the body. No open finding has such a body.
+
+## Next
+
+The architect posts #414's record. Then the implementer runs the tool on every open finding again, the plan's _Live_ step 3.
