@@ -173,6 +173,11 @@ const file: MutationFile = {
       edits: [
         {
           file: ELEMENT,
+          text: "arc.setAttribute('d', animate.getAttribute('to')!);",
+          replacement: '',
+        },
+        {
+          file: ELEMENT,
           text: `immediate || ${REDUCED}`,
           replacement: REDUCED,
         },
