@@ -1,7 +1,7 @@
 /**
  * Each repair of the text field states unit (#162 to #165, #326, #426,
- * #437, and the feature proof's proof-1), reverted at the unit's head, with the rows that must fail without it. Run
- * with `@ydinjs/mutator` in Chromium.
+ * #437, and the feature proof's proof-1), reverted at the unit's head, with
+ * the rows that must fail without it. Run with `@ydinjs/mutator` in Chromium.
  */
 import type { MutationFile, Selector } from '@ydinjs/mutator';
 
