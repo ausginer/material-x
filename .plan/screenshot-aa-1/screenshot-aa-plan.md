@@ -69,3 +69,17 @@ The implementer stopped unit 1 under RD-89 property 3, at `6f8576f2b`. The [read
 - Then RD-89's status sentence names the pull request.
 
 **Unit 2's text:** under property 4, `test-architecture.md` says that antialiased pixels are counted, so a row fails when the colour of a line one device pixel wide changes. That includes a line between a darker and a brighter area, which the comparator classes as antialiased.
+
+## Acceptance of #415, 2026-12-02
+
+**Accepted by the architect at `d6fcb3a78`,** the head of #415, against RD-89 properties 1 to 4 as RD-89 reads at that commit, on the coordinator's task, in slot g. #415 says `Refs #409`, so #409 stays open for unit 2, and no comment _Accepted for closure_ is due ([findings.md](../../.agents/docs/findings.md#closing)). Property 5 doesn't apply, and property 6 is unit 2's.
+
+**What it rests on:**
+
+- **The [feature proof](reviews/feature-proof-claude.md) at `80d720d4f`,** which read `d87568e23` and finds properties 1 to 4 held, with no baseline to re-record and RD-23's other clauses unchanged.
+- **Its two Tier C findings are fixed, and each fix meets the finding's required property.** reviewer-1, at `cff2f00e4`: the comment beside `includeAA: true` states a darker and a brighter neighbour as one condition of the comparator's test, which a line one device pixel wide between a darker and a brighter area meets with the test's other conditions, and it names the reading as the eight jobs of one run. #415's **Why:** line says the same. reviewer-2, at `aacd6140f`: RD-89 keeps _"**Unimplemented.**"_, and _"**Implemented** by #415: properties 1 to 4. Property 6 is unit 2's."_ follows it, as [documentation.md §6](../../.agents/docs/documentation.md#a-decisions-status) says.
+- **The head merges `main` at `76d414a5d`** (#407 and #412). Read by the architect: `76d414a5d` was `main`'s head then, `.github/` doesn't differ from `main`, and the unit's only change outside `.plan/` is `.scripts/vitest-config.ts`. `comparatorOptions: { threshold: 0.01, includeAA: true }` is in the visual project's one browser configuration, and no file sets another comparator option or an allowance of mismatched pixels.
+- **`verify` run 46864590147 at `d6fcb3a78` passed.** Its `chromium` job ran the 39 visual rows in ten files with `MX_TEST_VISUAL: 1`, all passing, in attempt 1 and again in attempt 2, a re-run of that job alone. So property 4's two runs of the gate hold at the head, which now carries #412's button code: the feature proof's two runs at `1b4449014` predate it, and its _Not covered_ names that gap.
+- **`main` has since gained #406, at `f158bb6ad`,** so #415 is one commit behind. #406 changes spec rows, records and one JSDoc comment in `packages/material-x/src/select/styles/utils.ts`: nothing that a visual row draws, no baseline and no `.github/` file. `git merge-tree` merges it with `d6fcb3a78` without a conflict, so the acceptance doesn't wait for that update.
+
+**Next:** unit 2, RD-89 property 6, by the implementer: `test-architecture.md` §What screenshots prove — and don't, with `Closes #409`.
