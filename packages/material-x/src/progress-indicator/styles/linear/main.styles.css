@@ -1,0 +1,311 @@
+/*
+ * The host is the box, and `.indicator` is the drawing. It holds the moving
+ * numbers, which its parts inherit:
+ *
+ * - `--_progress-indicator-progress`, from the script, which transitions;
+ * - `--_progress-indicator-head1` to `-tail2`, the two lines' ends as shares of
+ *   the width: line 1 runs from 0 to the progress while determinate;
+ * - `--_progress-indicator-amplitude`, 0 to 1 of the wave's height;
+ * - `--_progress-indicator-phase`, the wave's travel in wavelengths.
+ *
+ * Each line is the wave's path, clipped between its caps' centres, and the
+ * caps are circles on the wave. The track's three pieces are clipped boxes.
+ * Only `clip-path`, `translate`, `scale` and `opacity` move, so no motion
+ * changes the layout.
+ */
+:host {
+  display: block;
+  position: relative;
+  block-size: var(--_height);
+  container-type: inline-size;
+}
+
+:host(:state(wavy)) {
+  block-size: var(--_with-wave-height);
+}
+
+.indicator {
+  --_r: calc(var(--_active-indicator-thickness) / 2);
+  --_center: calc(var(--_height) / 2);
+  --_wavelength: var(--_active-indicator-wave-wavelength);
+  /* Compose's gap, plus a stroke for the two round caps, as a share of the width. */
+  --_gap: tan(
+    atan2(
+      var(--_track-active-indicator-space) + var(--_active-indicator-thickness),
+      100cqw
+    )
+  );
+  --_line1: clamp(
+    0,
+    (var(--_progress-indicator-head1) - var(--_progress-indicator-tail1)) *
+      100000,
+    1
+  );
+  --_line2: clamp(
+    0,
+    (var(--_progress-indicator-head2) - var(--_progress-indicator-tail2)) *
+      100000,
+    1
+  );
+  --_progress-indicator-head1: var(--_progress-indicator-progress);
+  position: absolute;
+  inset: 0;
+  color: var(--md-progress-indicator-color, var(--_active-indicator-color));
+  transition: --_progress-indicator-progress var(--_progress-duration)
+    var(--_progress-easing);
+}
+
+/*
+ * The track's pieces: after line 1, between the lines, and before line 2, each
+ * a gap away from a line that is drawn. The piece after line 1 is `::before`,
+ * so the stop indicator at its end paints over it. A piece's caps are kept within the
+ * box, and a piece that ends where it starts isn't drawn.
+ */
+.indicator::before,
+.indicator::after,
+.track {
+  --_track-r: calc(var(--_track-thickness) / 2);
+  content: '';
+  position: absolute;
+  inset: calc(var(--_center) - var(--_track-r)) 0 auto;
+  block-size: var(--_track-thickness);
+  background-color: var(
+    --md-progress-indicator-track-color,
+    var(--_track-color)
+  );
+  clip-path: inset(
+    0
+      clamp(
+        0px,
+        (1 - var(--_to)) * 100cqw - var(--_track-r),
+        100cqw - 2 * var(--_track-r)
+      )
+      0
+      clamp(
+        0px,
+        var(--_from) * 100cqw - var(--_track-r),
+        100cqw - 2 * var(--_track-r)
+      )
+      round var(--_track-r)
+  );
+  opacity: clamp(0, (var(--_to) - var(--_from)) * 100000, 1);
+}
+
+.indicator::before {
+  --_from: calc(
+    var(--_progress-indicator-head1) +
+      min(var(--_gap), var(--_progress-indicator-head1)) * var(--_line1)
+  );
+  --_to: 1;
+}
+
+.track {
+  --_from: calc(
+    var(--_progress-indicator-head2) +
+      min(var(--_gap), var(--_progress-indicator-head2)) * var(--_line2)
+  );
+  --_to: calc(var(--_progress-indicator-tail1) - var(--_gap) * var(--_line1));
+}
+
+.indicator::after {
+  --_from: 0;
+  --_to: calc(var(--_progress-indicator-tail2) - var(--_gap) * var(--_line2));
+}
+
+/* A line's caps are kept within the box, and an empty line isn't drawn. */
+.line {
+  --_head: var(--_progress-indicator-head1);
+  --_tail: var(--_progress-indicator-tail1);
+  --_head-x: clamp(var(--_r), var(--_head) * 100cqw, 100cqw - var(--_r));
+  --_tail-x: clamp(var(--_r), var(--_tail) * 100cqw, 100cqw - var(--_r));
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0, (var(--_head) - var(--_tail)) * 100000, 1);
+}
+
+.line + .line {
+  --_head: var(--_progress-indicator-head2);
+  --_tail: var(--_progress-indicator-tail2);
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  clip-path: inset(0 calc(100cqw - var(--_head-x)) 0 var(--_tail-x));
+}
+
+/*
+ * The path is a cosine of height 1 and wavelength `--_wave-path-wavelength`.
+ * A non-scaling stroke keeps its thickness under the scale, and a singular
+ * scale hides it, so a flat wave keeps a trace of its height.
+ */
+path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--_active-indicator-thickness);
+  vector-effect: non-scaling-stroke;
+  translate: calc(var(--_progress-indicator-phase) * -1 * var(--_wavelength))
+    var(--_center);
+  scale: tan(atan2(var(--_wavelength), var(--_wave-path-wavelength)))
+    max(
+      var(--_progress-indicator-amplitude) *
+        tan(atan2(var(--_active-indicator-wave-amplitude), 1px)),
+      0.001
+    );
+}
+
+/* A cap is at `amplitude × cos(2π(x / wavelength + phase))` on the wave. */
+.line::before,
+.line::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--_center) - var(--_r)) auto auto 0;
+  inline-size: calc(2 * var(--_r));
+  block-size: calc(2 * var(--_r));
+  border-radius: 50%;
+  background-color: currentColor;
+  translate: calc(var(--_x) - var(--_r))
+    calc(
+      var(--_active-indicator-wave-amplitude) *
+        var(--_progress-indicator-amplitude) *
+        cos(
+          (
+              tan(atan2(var(--_x), var(--_wavelength))) +
+                var(--_progress-indicator-phase)
+            ) *
+            1turn
+        )
+    );
+}
+
+.line::before {
+  --_x: var(--_tail-x);
+}
+
+.line::after {
+  --_x: var(--_head-x);
+}
+
+.stop {
+  position: absolute;
+  inset: calc(var(--_center) - var(--_stop-indicator-size) / 2)
+    var(--_stop-indicator-trailing-space) auto auto;
+  inline-size: var(--_stop-indicator-size);
+  block-size: var(--_stop-indicator-size);
+  border-radius: 50%;
+  background-color: var(
+    --md-progress-indicator-color,
+    var(--_stop-indicator-color)
+  );
+}
+
+:host(:state(indeterminate)) .stop {
+  display: none;
+}
+
+/* The wavy stop indicator shrinks towards the end as the progress meets it. */
+:host(:state(wavy)) .stop {
+  transform-origin: right;
+  scale: clamp(
+    0,
+    tan(
+      atan2(
+        (1 - var(--_progress-indicator-progress)) * 100cqw,
+        var(--_stop-indicator-size)
+      )
+    ),
+    1
+  );
+}
+
+:host(:state(wavy)) .indicator {
+  --_center: calc(var(--_with-wave-height) / 2);
+  --_progress-indicator-amplitude: 1;
+  transition:
+    --_progress-indicator-progress var(--_wavy-progress-duration)
+      var(--_wavy-progress-easing),
+    --_progress-indicator-amplitude var(--_wave-amplitude-duration)
+      var(--_wave-amplitude-increase-easing);
+  animation: phase var(--_wave-travel-duration) linear infinite;
+}
+
+/* The wave flattens, and stops travelling where it is. */
+:host(:state(wavy):state(flat-wave)) .indicator {
+  --_progress-indicator-amplitude: 0;
+  transition-timing-function:
+    var(--_wavy-progress-easing), var(--_wave-amplitude-decrease-easing);
+  animation-play-state: paused;
+}
+
+:host(:state(indeterminate)) .indicator {
+  animation:
+    head1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+    tail1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+    head2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+    tail2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite;
+}
+
+:host(:state(indeterminate):state(wavy)) .indicator {
+  --_wavelength: var(--_indeterminate-active-indicator-wave-wavelength);
+  animation:
+    head1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+    tail1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+    head2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+    tail2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+    phase var(--_wave-travel-duration) linear infinite;
+}
+
+:host(:dir(rtl)) .indicator {
+  scale: -1 1;
+}
+
+/*
+ * Only the indeterminate lines show activity: a change of the value or of the
+ * amplitude takes no time, and the wave doesn't travel.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .indicator,
+  :host(:state(wavy)) .indicator {
+    transition: none;
+  }
+
+  :host(:state(wavy)) .indicator {
+    animation: none;
+  }
+
+  :host(:state(indeterminate)) .indicator,
+  :host(:state(indeterminate):state(wavy)) .indicator {
+    animation:
+      head1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+      tail1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+      head2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+      tail2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite;
+  }
+}
+
+/* Forced colors paint the background `Canvas`, which hides the parts. */
+@media (forced-colors: active) {
+  .indicator {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+
+  .stop {
+    background-color: CanvasText;
+  }
+
+  .indicator::before,
+  .indicator::after,
+  .track {
+    background-color: GrayText;
+  }
+}
+
+@keyframes phase {
+  to {
+    --_progress-indicator-phase: 1;
+  }
+}
