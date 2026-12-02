@@ -1,0 +1,98 @@
+/*
+ * The host is the container, and its `::before` is the shape: its background,
+ * clipped to the shape's polygon. The drawing scales with the host's box.
+ */
+:host {
+  --_shape-full: 50%;
+  display: inline-block;
+  inline-size: var(--_container-width);
+  block-size: var(--_container-height);
+  border-radius: var(--_container-shape);
+}
+
+/* The contained shape's color is the same variable's, so one rule colors the shape. */
+:host(:state(contained)) {
+  --_active-indicator-color: var(--_contained-active-indicator-color);
+  background-color: var(
+    --md-loading-indicator-container-color,
+    var(--_contained-container-color)
+  );
+}
+
+/*
+ * Four motions, each per tick, a seventh of a rotation: a steady rotation, a
+ * further quarter turn per tick, the morph to the next shape, and the pulse. The
+ * rotation is the shape's `transform` and the turn its `rotate`, so the two add.
+ * The rotation starts a quarter turn in, as the spec video does.
+ */
+:host::before {
+  --_tick: calc(var(--_rotation-duration) / 7);
+  content: '';
+  display: block;
+  block-size: 100%;
+  background-color: var(
+    --md-loading-indicator-color,
+    var(--_active-indicator-color)
+  );
+  animation:
+    rotation var(--_rotation-duration) linear infinite,
+    turn calc(4 * var(--_tick)) var(--_morph-easing) infinite,
+    morph calc(7 * var(--_tick)) var(--_morph-easing) infinite,
+    pulse var(--_tick) var(--_pulse-easing) infinite;
+}
+
+/* Only the rotation shows activity. The shape rests as the first one. */
+@media (prefers-reduced-motion: reduce) {
+  :host::before {
+    animation: rotation var(--_rotation-duration) linear infinite;
+  }
+}
+
+/* Forced colors paint the background `Canvas`, which hides the shape. */
+@media (forced-colors: active) {
+  :host::before {
+    background-color: CanvasText;
+  }
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(90deg);
+  }
+
+  to {
+    transform: rotate(450deg);
+  }
+}
+
+@keyframes turn {
+  from {
+    rotate: 0deg;
+  }
+
+  25% {
+    rotate: 90deg;
+  }
+
+  50% {
+    rotate: 180deg;
+  }
+
+  75% {
+    rotate: 270deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes pulse {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: var(--_pulse-scale);
+  }
+}

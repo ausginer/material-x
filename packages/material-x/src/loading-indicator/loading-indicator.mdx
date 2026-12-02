@@ -1,0 +1,104 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './loading-indicator.stories';
+
+export const TAG = 'mx-loading-indicator';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet =
+  "import '@ydinjs/material-x/loading-indicator/loading-indicator.js';";
+export const usageSnippet = `<section aria-busy="true">
+  <mx-loading-indicator aria-label="Loading messages"></mx-loading-indicator>
+</section>`;
+
+<Meta of={Stories} />
+
+# Loading indicator
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for a short wait, such as content loading after a refresh or a navigation.
+- Use in place of a circular progress indicator for waits under five seconds.
+
+## When not to use
+
+- For a wait longer than about five seconds, or a process whose progress is known: use a progress indicator.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Contained
+
+`contained` draws the shape on a circular container, for an indicator that sits over content.
+
+<Canvas of={Stories.Forms} />
+
+## Sizes
+
+The indicator is 48px square. Set its `inline-size` and `block-size` to size it, and keep the box square: the drawing scales with it.
+
+<Canvas of={Stories.Sizes} />
+
+## In a loading region
+
+The indicator isn't a live region and doesn't set `aria-busy`. Set `aria-busy="true"` on the region that is loading, and remove it when the content arrives.
+
+<Canvas of={Stories.InALoadingRegion} />
+
+## Accessibility
+
+- **Role:** The indicator is a `progressbar` with no value.
+- **Name:** It has no name of its own. Name it with `aria-label` or `aria-labelledby`, such as _Loading messages_.
+- **Keyboard:** The indicator adds no tab stop.
+- **Reduced motion:** Under `prefers-reduced-motion: reduce`, the shape stops morphing and pulsing, and only turns slowly, so the indicator still shows that the page is working. In Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards keep the motion from before the change ([#401](https://github.com/ausginer/material-x/issues/401)).
+- **Forced colors:** The shape is drawn in `CanvasText`.
+
+## Anatomy
+
+- The host is the container. The shape is drawn inside it, and it has no slot and no part.
+
+## Theming
+
+- `--md-loading-indicator-color` overrides the shape's color, and `--md-loading-indicator-container-color` the contained container's.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/loading-indicator/overview](https://m3.material.io/components/loading-indicator/overview)
+- Material 3 specs: [https://m3.material.io/components/loading-indicator/specs](https://m3.material.io/components/loading-indicator/specs)
+- Deltas:
+  - There is no determinate form. A wait whose progress is known uses a progress indicator.
+  - The shapes follow Jetpack Compose's `MaterialShapes`, drawn as polygons of 120 points, and morph point by point.
+  - A rotation is 4666 ms, as in Jetpack Compose, and the shape changes seven times per rotation, as the specification's video does.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

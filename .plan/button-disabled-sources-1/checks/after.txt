@@ -1,0 +1,52 @@
+# packages/material-x tests/button-group/button-group-disabled.browser.test.ts after the repair, on material-x/button-disabled-sources-1 over aeedf9ca1 with the repair in the working tree, Chromium, 2026-12-01
+# aube exec -- just test-behavior --reporter=verbose <file>, MX_TEST_ENGINES=chromium, @ydinjs/core built from the working tree
+
+ ✓ 121 > mx-link-button in a disabled mx-button-group > should remove its anchor from navigation and the tab order
+ ✓ 128 > mx-link-button in a disabled mx-button-group > should prevent the default of a click on its anchor and stop it
+ ✓ 121 > mx-link-button in a disabled mx-connected-button-group > should remove its anchor from navigation and the tab order
+ ✓ 128 > mx-link-button in a disabled mx-connected-button-group > should prevent the default of a click on its anchor and stop it
+ ✓ 149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ ✓ 149 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ ✓ 149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ ✓ 149 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ ✓ 164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-connected-button-group > mx-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-connected-button-group > mx-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-connected-button-group > mx-switch-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-connected-button-group > mx-switch-icon-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 164 > mx-connected-button-group > mx-link-button > should have the disabled state exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-connected-button-group > mx-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-connected-button-group > mx-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-connected-button-group > mx-switch-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+ ✓ 178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: own on, group on, own off, group off
+ ✓ 178 > mx-connected-button-group > mx-switch-icon-button > should disable its native button exactly when disabled after each step: group on, own on, group off, own off
+      Tests  44 passed (44)
+
+# The whole suites, Chromium:
+# packages/core, aube exec -- just test: Tests  477 passed (477)
+# packages/material-x, aube exec -- just test (browser, spec and node projects): Tests  3458 passed | 2 expected fail | 2 skipped (3462)

@@ -1,0 +1,10 @@
+import * as proto from '<slot d>/.plan/loading-indicator-1/probes/clip-path/geometry.ts';
+import { shapePolygons } from '<slot d>/packages/material-x/src/loading-indicator/styles/default/geometry.ts';
+const seq = proto.SHAPE_NAMES.slice(0, 7);
+const scale = proto.scaleFactor(seq);
+const shipped = shapePolygons(38 / 48);
+console.log('names', seq.join(','));
+seq.forEach((name, i) => {
+  const p = proto.toPolygon(proto.shapePoints(name, scale));
+  console.log(name, p === shipped[i] ? 'identical' : 'DIFFERENT', shipped[i]!.length);
+});

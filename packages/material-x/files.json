@@ -13,6 +13,7 @@
     "divider/divider",
     "fab/fab",
     "icon/icon",
+    "loading-indicator/loading-indicator",
     "list/list",
     "list/list-item",
     "list/list-button-item",

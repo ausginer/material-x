@@ -1,0 +1,57 @@
+// Reviewer's probe for #392: the furthest red pixel of each rest frame that the
+// spec rows read, and the shape the morph is on. Copied into tests/loading-indicator/ only while it runs.
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import type LoadingIndicator from '../../src/loading-indicator/loading-indicator.ts';
+import '../../src/loading-indicator/loading-indicator.ts';
+import { shapePolygons } from '../../src/loading-indicator/styles/default/geometry.ts';
+import { capture } from '../browser.ts';
+
+const TICK = 4666 / 7;
+const MARGIN = 16;
+
+function pauseAt(indicator: LoadingIndicator, time: number): void {
+  for (const animation of indicator.getAnimations({ subtree: true })) {
+    animation.pause();
+    animation.currentTime = time;
+  }
+}
+
+const coordinates = (p: string) => Array.from(p.matchAll(/-?[\d.]+(?=%)/gu), ([n]) => Number(n));
+
+it('reports', async () => {
+  const lines: string[] = [];
+  const polygons = shapePolygons(38 / 48).map(coordinates);
+  for (let k = 0; k < 7; k++) {
+    for (const time of [k * TICK + 500]) {
+      const frame = document.createElement('div');
+      frame.style.cssText = `display: inline-block; padding: ${MARGIN}px; background: white; line-height: 0`;
+      const indicator = document.createElement('mx-loading-indicator') as LoadingIndicator;
+      indicator.style.setProperty('--md-loading-indicator-color', 'rgb(255, 0, 0)');
+      frame.append(indicator);
+      document.body.append(frame);
+      pauseAt(indicator, time);
+      const style = getComputedStyle(indicator, '::before');
+      const current = coordinates(style.clipPath);
+      const nearest = polygons
+        .map((p, i) => [i, Math.max(...p.map((v, j) => Math.abs(v - current[j]!)))] as const)
+        .toSorted((a, b) => a[1] - b[1])[0]!;
+      let reach = 0;
+      for (let i = 0; i < current.length; i += 2) reach = Math.max(reach, Math.hypot(current[i]! - 50, current[i + 1]! - 50));
+      const size = indicator.getBoundingClientRect().width;
+      const center = MARGIN + size / 2;
+      const image = await capture(frame);
+      let furthest = 0;
+      for (let y = 0; y < image.height; y++) {
+        for (let x = 0; x < image.width; x++) {
+          const at = (y * image.width + x) * 4;
+          const [r = 0, g = 0] = image.data.slice(at, at + 2);
+          if (r - g > 30) furthest = Math.max(furthest, Math.hypot(x + 0.5 - center, y + 0.5 - center));
+        }
+      }
+      lines.push(`${server.browser} row ${k}: nearest shape ${nearest[0]} (max diff ${nearest[1].toFixed(2)}), polygon reach ${(reach * size / 100).toFixed(2)} px, furthest red pixel ${furthest.toFixed(2)} px, scale ${style.scale}, image ${image.width}x${image.height}, dpr ${devicePixelRatio}`);
+      frame.remove();
+    }
+  }
+  throw new Error('PROBE\n' + lines.join('\n'));
+});
