@@ -132,6 +132,15 @@ On the plan's [ruling on `RD-91`'s Q2](menu-plan.md#ruling-of-2026-12-02-on-rd-9
 - **The visual rows change:** the menu's open-menu baseline with a divider draws its line 24px shorter and the menu 4px taller. They're recorded in CI with `record-baselines`.
 - **Size,** Brotli, [`size-divider.json`](checks/size-divider.json) against [`size-divider-base.json`](checks/size-divider-base.json) at `6f6f7fdd1`: `menu/menu` 4159 → 4180 (+21), `select/select` 8503 → 8516 (+13), `complete` 36300 → 36296 (−4). Other rows move by a few bytes, as the build's list of private CSS property names changes.
 
+## The visual row's icons and focus, from #434's baselines
+
+On the review [`baselines-434-claude.md`](reviews/baselines-434-claude.md), at `6d8a0668d`.
+
+- **baselines-1:** a vendored font, `tests/support/fonts/menu-icons.ttf`, holds the five glyphs that the menu's visual fixture names: `chevron_right`, `content_copy`, `content_cut`, `content_paste` and `delete`. It is retrieved from Google Fonts as the fonts' [README](../../packages/material-x/tests/support/fonts/README.md) says, and the README lists it. Only `menu.visual.browser.test.ts` loads it, as `Menu Icons`, through the menu's `--md-icon-font`, following `keyboard-arrow-down.ttf`. The shared subset doesn't change, so no other row's baseline changes.
+- **baselines-2:** the fixture awaits `toggle` before it blurs, as the spec's `createMenu` does.
+- **Witness,** in Chromium: the visual row, run with no baseline, draws each of the five glyphs and no focus ring, in both colour styles. `tests/menu` and `tests/axe.browser.test.ts` pass 196 of 196.
+- **The visual rows change:** both of the menu's baselines draw icons in place of letters, and Cut with no focus ring. They're recorded in CI with `record-baselines`.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).

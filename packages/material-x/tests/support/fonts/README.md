@@ -26,6 +26,10 @@ curl -sH 'User-Agent: Mozilla/5.0 Chrome/120' \
 
 The one glyph `keyboard_arrow_down` of the same family and axes, under the same license, retrieved on 2026-11-25 as above with `icon_names=keyboard_arrow_down`. Only `tests/axe.browser.test.ts` loads it, for the split button's icon: without the glyph the icon renders its name as text, and axe reports that the button's accessible name doesn't contain that text. The shared subset doesn't hold the glyph, because regenerating the subset can change the outlines that other tests and baselines render.
 
+## `menu-icons.ttf`
+
+The glyphs `chevron_right`, `content_copy`, `content_cut`, `content_paste` and `delete` of the same family and axes, under the same license. Retrieved on 2026-12-02 as above, with `icon_names=chevron_right,content_copy,content_cut,content_paste,delete`. Only `tests/menu/menu.visual.browser.test.ts` loads it, as the family `Menu Icons`, for the icons of its menu. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
+
 ## Missing glyphs
 
 A component whose glyph is missing from the subset renders its ligature name as text, which is visible in review as stray letters instead of an icon. Add the glyph and regenerate rather than accepting such a baseline.
