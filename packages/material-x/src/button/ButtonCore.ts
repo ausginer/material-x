@@ -84,12 +84,17 @@ export type DisabledTreatment = (disabled: boolean) => void;
  * Sets up a button's shadow root and its `.host` target.
  *
  * A button's `disabled`, `color`, `size` and `shape` each have two sources:
- * the button's own attribute and the value of the group that contains it. A
- * button that no group contains has only its own values. The button is
- * disabled when either source is set. One function writes the `disabled`
- * custom state and the target's treatment from both sources. The custom state
- * that either source's `color`, `size` or `shape` names is present, and no
- * other state of that attribute is.
+ * the button's own attribute and the value of its button group. Each
+ * connection resolves the group: the values of a group that answers replace
+ * the earlier group's when they reach the button, and a connection that no
+ * group answers drops them. So a disconnected button, and a button moved into
+ * another group before that group's values arrive, keep the earlier group's
+ * values.
+ *
+ * The button is disabled when either source is set. One function writes the
+ * `disabled` custom state and the target's treatment from both sources. The
+ * custom state that either source's `color`, `size` or `shape` names is
+ * present, and no other state of that attribute is.
  *
  * `createDisabledTreatment` gives the treatment, and by default toggles the
  * target's `disabled` attribute, which disables a `<button>`.

@@ -44,6 +44,61 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
+function setAttributes(
+  element: HTMLElement,
+  attributes: Readonly<Record<string, string>>,
+): void {
+  for (const [name, value] of Object.entries(attributes)) {
+    element.setAttribute(name, value);
+  }
+}
+
+function removeAttributes(
+  element: HTMLElement,
+  attributes: Readonly<Record<string, string>>,
+): void {
+  for (const name of Object.keys(attributes)) {
+    element.removeAttribute(name);
+  }
+}
+
+/** Connects a group that has `groupAttributes`, with no element in it. */
+function connectGroup(
+  groupName: string,
+  groupAttributes: Readonly<Record<string, string>>,
+): HTMLElement {
+  const group = document.createElement(groupName);
+  setAttributes(group, groupAttributes);
+  document.body.append(group);
+
+  return group;
+}
+
+/**
+ * Connects the element in a group that has `groupAttributes`, and waits for
+ * the group's values to reach it.
+ */
+async function connectInGroup(
+  groupName: string,
+  elementName: string,
+  groupAttributes: Readonly<Record<string, string>>,
+  ownAttributes: Readonly<Record<string, string>> = {},
+): Promise<readonly [group: HTMLElement, element: HTMLElement]> {
+  const group = connectGroup(groupName, groupAttributes);
+  const element = document.createElement(elementName);
+  setAttributes(element, ownAttributes);
+
+  if (elementName === 'mx-link-button') {
+    element.setAttribute('href', HREF);
+  }
+
+  element.textContent = 'Button';
+  group.append(element);
+  await contextResolved();
+
+  return [group, element];
+}
+
 /**
  * Connects the element in a group that has `groupAttributes`, then moves the
  * element to `document.body`, where no group answers its context lookup.
@@ -54,25 +109,12 @@ async function connectAndLeave(
   groupAttributes: Readonly<Record<string, string>>,
   ownAttributes: Readonly<Record<string, string>> = {},
 ): Promise<HTMLElement> {
-  const group = document.createElement(groupName);
-  const element = document.createElement(elementName);
-
-  for (const [name, value] of Object.entries(groupAttributes)) {
-    group.setAttribute(name, value);
-  }
-
-  for (const [name, value] of Object.entries(ownAttributes)) {
-    element.setAttribute(name, value);
-  }
-
-  if (elementName === 'mx-link-button') {
-    element.setAttribute('href', HREF);
-  }
-
-  element.textContent = 'Button';
-  group.append(element);
-  document.body.append(group);
-  await contextResolved();
+  const [, element] = await connectInGroup(
+    groupName,
+    elementName,
+    groupAttributes,
+    ownAttributes,
+  );
 
   document.body.append(element);
   await contextResolved();
@@ -147,6 +189,47 @@ describe.each(GROUPS)(
       const element = await connectAndLeave(groupName, 'mx-button', LOOK, LOOK);
 
       expect(readLookStates(element)).toEqual(['tonal', 'large', 'square']);
+    });
+  },
+);
+
+describe.each(GROUPS)(
+  "mx-button in %s with its own colour, size and shape equal to the group's",
+  (groupName) => {
+    it("should keep the three states when the group's are removed, and when its own are removed after the group's are set again (#413)", async () => {
+      const [group, element] = await connectInGroup(
+        groupName,
+        'mx-button',
+        LOOK,
+        LOOK,
+      );
+      removeAttributes(group, LOOK);
+      const afterGroupRemoved = readLookStates(element);
+      setAttributes(group, LOOK);
+      removeAttributes(element, LOOK);
+      const afterOwnRemoved = readLookStates(element);
+
+      expect([afterGroupRemoved, afterOwnRemoved]).toEqual([
+        ['tonal', 'large', 'square'],
+        ['tonal', 'large', 'square'],
+      ]);
+    });
+  },
+);
+
+describe.each(GROUPS)(
+  'mx-button moved from %s straight into the other group element',
+  (groupName) => {
+    it("should have only the second group's colour once its values have reached it (#413)", async () => {
+      const [, element] = await connectInGroup(groupName, 'mx-button', LOOK);
+      const second = connectGroup(
+        GROUPS.find((name) => name !== groupName)!,
+        { color: 'outlined' },
+      );
+      second.append(element);
+      await contextResolved();
+
+      expect(readLookStates(element)).toEqual(['outlined']);
     });
   },
 );
