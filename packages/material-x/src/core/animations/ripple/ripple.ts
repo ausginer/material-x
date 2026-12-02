@@ -174,7 +174,6 @@ export function useRipple(
   container: DocumentFragment | HTMLElement = host.shadowRoot!,
   rippleHost: HTMLElement = host,
 ): void {
-  // @ts-expect-error: Import not correctly typed
   host.shadowRoot!.adoptedStyleSheets.push(css);
 
   const rippleElement = document.createElement('div');
