@@ -11,7 +11,10 @@
  * the owner's account. `Revision N` is a number that a writer types, so the
  * checks compare it with the amendments, and the time of the body's last edit
  * with the last amendment's. A body that was changed under the same number is
- * refused that way.
+ * refused that way. An amendment is edited only to remove a quotation of the
+ * owner at his request, so an edited one passes only when the owner's account
+ * made the edit and a later amendment records it with the line
+ * `Edited: Amendment <n> at <time>`.
  *
  * It refuses with exit 1, the cause on standard error and nothing on standard
  * output. It stores nothing.
@@ -32,7 +35,7 @@ const QUERY = `query($number: Int!) {
       labels(first: 100) { nodes { name } }
       comments(first: ${COMMENTS_LIMIT}) {
         totalCount
-        nodes { body createdAt lastEditedAt author { login } }
+        nodes { body createdAt lastEditedAt author { login } editor { login } }
       }
     }
   }
@@ -45,6 +48,7 @@ type IssueComment = Readonly<{
   createdAt: string;
   lastEditedAt: string | null;
   author: Account | null;
+  editor: Account | null;
 }>;
 
 type Issue = Readonly<{
@@ -72,6 +76,7 @@ type Amendment = Readonly<{
   text: string;
   createdAt: string;
   lastEditedAt: string | null;
+  editor: Account | null;
 }>;
 
 function fail(message: string): never {
@@ -106,14 +111,16 @@ function normalize(text: string): string {
 
 /** The comments by the owner's account that are amendments, in their order. */
 function amendmentsOf(comments: readonly IssueComment[]): Amendment[] {
-  return comments.flatMap(({ author, body, createdAt, lastEditedAt }) => {
-    const text = normalize(body);
-    const match = /^### Amendment (\d+)(?:\n|$)/u.exec(text);
+  return comments.flatMap(
+    ({ author, body, createdAt, lastEditedAt, editor }) => {
+      const text = normalize(body);
+      const match = /^### Amendment (\d+)(?:\n|$)/u.exec(text);
 
-    return author?.login === ACCOUNT && match
-      ? [{ n: Number(match[1]), text, createdAt, lastEditedAt }]
-      : [];
-  });
+      return author?.login === ACCOUNT && match
+        ? [{ n: Number(match[1]), text, createdAt, lastEditedAt, editor }]
+        : [];
+    },
+  );
 }
 
 const [number = '', pinned, ...rest] = process.argv.slice(2);
@@ -171,13 +178,32 @@ if (comments.totalCount > COMMENTS_LIMIT) {
 
 const amendments = amendmentsOf(comments.nodes);
 
-for (const { n, text, lastEditedAt: edited } of amendments) {
+for (const [
+  index,
+  { n, text, lastEditedAt: edited, editor: amender },
+] of amendments.entries()) {
   if (!text.endsWith(`\n${STAMP}`)) {
     fail(`#${number}'s Amendment ${n} doesn't end with "${STAMP}"`);
   }
 
   if (edited !== null) {
-    fail(`#${number}'s Amendment ${n} was edited at ${edited}`);
+    // The record names the last edit, so a second edit needs a record of its
+    // own. Only a later amendment can record an edit.
+    const record = `Edited: Amendment ${n} at ${edited}`;
+
+    if (
+      !amendments
+        .slice(index + 1)
+        .some((later) => later.text.split('\n').includes(record))
+    ) {
+      fail(`#${number}'s Amendment ${n} was edited at ${edited}`);
+    }
+
+    if (amender?.login !== ACCOUNT) {
+      fail(
+        `#${number}'s Amendment ${n} was last edited by ${amender?.login ?? 'an absent account'}, not ${ACCOUNT}`,
+      );
+    }
   }
 }
 
