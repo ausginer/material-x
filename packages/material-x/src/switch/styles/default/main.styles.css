@@ -15,7 +15,9 @@
  *
  * - `--_track` and `--_outline`, the track's colour and outline colour;
  * - `--_handle-color`, `--_handle-inline-size` and `--_handle-block-size`, the
- *   handle's;
+ *   handle's; `--_rest-inline-size` and `--_rest-block-size`, the unselected
+ *   handle's at rest, which slotted content in `unselected-icon` sets, so that
+ *   no rule of a state competes with it;
  * - `--_icon-color` and `--_icon-size`, the slotted icon's;
  * - `--_ripple-color` and `--_ripple-opacity`, the hover layer's, which the
  *   ripple reads; `--_focus-color` and `--_focus-opacity`, the focus layer's;
@@ -26,8 +28,10 @@
   --_track: var(--_unselected-track-color);
   --_outline: var(--_unselected-track-outline-color);
   --_handle-color: var(--_unselected-handle-color);
-  --_handle-inline-size: var(--_unselected-handle-width);
-  --_handle-block-size: var(--_unselected-handle-height);
+  --_rest-inline-size: var(--_unselected-handle-width);
+  --_rest-block-size: var(--_unselected-handle-height);
+  --_handle-inline-size: var(--_rest-inline-size);
+  --_handle-block-size: var(--_rest-block-size);
   --_icon-color: var(--_unselected-icon-color);
   --_icon-size: var(--_unselected-icon-size);
   --_ripple-color: var(--_unselected-hover-state-layer-color);
@@ -59,8 +63,8 @@
 }
 
 :host:has(.unselected-icon:has-slotted) {
-  --_handle-inline-size: var(--_with-icon-handle-width);
-  --_handle-block-size: var(--_with-icon-handle-height);
+  --_rest-inline-size: var(--_with-icon-handle-width);
+  --_rest-block-size: var(--_with-icon-handle-height);
 }
 
 /* A selected track has no outline in any state. */
@@ -84,6 +88,8 @@
 /*
  * The interaction states, of an enabled switch, in rising precedence: hovered,
  * focused and pressed. Pressed is a pointer's press, or `Space` held down.
+ * Each selection's rules have one specificity, so their order is their
+ * precedence, and a selected rule outranks an unselected one.
  */
 :host(:hover:not(:disabled)) {
   --_track: var(--_unselected-hover-track-color);
@@ -99,14 +105,14 @@
   --_icon-color: var(--_selected-hover-icon-color);
 }
 
-:host(:focus-visible) {
+:host(:focus-visible:not(:disabled)) {
   --_track: var(--_unselected-focus-track-color);
   --_outline: var(--_unselected-focus-track-outline-color);
   --_handle-color: var(--_unselected-focus-handle-color);
   --_icon-color: var(--_unselected-focus-icon-color);
 }
 
-:host(:state(checked):focus-visible) {
+:host(:state(checked):focus-visible:not(:disabled)) {
   --_track: var(--_selected-focus-track-color);
   --_outline: transparent;
   --_handle-color: var(--_selected-focus-handle-color);
@@ -114,7 +120,7 @@
 }
 
 :host(:active:not(:disabled)),
-:host(:state(pressed)) {
+:host(:state(pressed):not(:disabled)) {
   --_track: var(--_unselected-pressed-track-color);
   --_outline: var(--_unselected-pressed-track-outline-color);
   --_handle-color: var(--_unselected-pressed-handle-color);
@@ -124,7 +130,7 @@
 }
 
 :host(:state(checked):active:not(:disabled)),
-:host(:state(checked):state(pressed)) {
+:host(:state(checked):state(pressed):not(:disabled)) {
   --_track: var(--_selected-pressed-track-color);
   --_outline: transparent;
   --_handle-color: var(--_selected-pressed-handle-color);
@@ -259,15 +265,19 @@ slot {
 
 /*
  * The platform's colours would paint the track and the handle `Canvas`, so the
- * switch sets system colours itself: selection shows by colour as well as by
- * the handle's place. The ripple hides itself.
+ * switch sets system colours itself, the focus ring's included: selection
+ * shows by colour as well as by the handle's place. The ring's rule comes
+ * after `:host(:focus-visible)`'s at its specificity. The ripple hides itself.
  */
 @media (forced-colors: active) {
   :host {
     forced-color-adjust: none;
     background-color: Canvas;
     box-shadow: inset 0 0 0 var(--_track-outline-width) CanvasText;
-    outline-color: CanvasText;
+  }
+
+  :host(:focus-visible) {
+    outline-color: Highlight;
   }
 
   .handle::before {

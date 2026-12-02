@@ -313,6 +313,35 @@ describe('mx-switch handle contract', () => {
     },
   );
 
+  // A press is also `Space` held on the focused switch (`RD-93` property 7).
+  it.each(
+    SELECTIONS.flatMap((selection) =>
+      [false, true].map((withIcons) => [selection, withIcons] as const),
+    ),
+  )(
+    'should size the %s handle pressed while Space is held, with an icon: %s',
+    async (selection, withIcons) => {
+      const values = await resolveTokens([
+        'pressed.handle.width',
+        'pressed.handle.height',
+      ]);
+      const element = createSwitch(selection, withIcons);
+
+      element.focus();
+      await userEvent.keyboard('{Space>}');
+      await nextFrame();
+      settle(element);
+      const style = getComputedStyle(handleOf(element), '::before');
+      const size = [parseFloat(style.inlineSize), parseFloat(style.blockSize)];
+      await userEvent.keyboard('{/Space}');
+
+      expect(size).toStrictEqual([
+        pixels(values['pressed.handle.width']!),
+        pixels(values['pressed.handle.height']!),
+      ]);
+    },
+  );
+
   // `handle.shape` is full: a circle on the square handle.
   it('should round the handle fully', () => {
     const style = getComputedStyle(
@@ -466,6 +495,27 @@ describe('mx-switch focus indicator contract', () => {
       values['focus.indicator.offset'],
     ]);
   });
+
+  // SW-T10 (`RD-93` property 12). Playwright emulates forced colours in
+  // Chromium and Firefox, not WebKit. The switch connects first: WebKit keeps
+  // a shared sheet's media result when no connected shadow root uses it.
+  it.skipIf(server.browser === 'webkit')(
+    'should outline the focused track in Highlight in forced colours',
+    async () => {
+      const element = createSwitch('unselected');
+      await commands.emulateForcedColors(true);
+
+      try {
+        await enter(element, 'focused');
+
+        expect(getComputedStyle(element).outlineColor).toBe(
+          resolveComputed('color', 'Highlight'),
+        );
+      } finally {
+        await commands.emulateForcedColors(false);
+      }
+    },
+  );
 
   it('should draw no outline while focused by a pointer', async () => {
     const element = createSwitch('unselected');

@@ -53,7 +53,9 @@ const SwitchConstructor: Composed<
  *
  * **Activation.** A press, `Space`, `Enter` and a click on its `<label>` each
  * fire `click`, then `input` and `change`, unless a listener cancelled the
- * `click`. `input` and `change` follow once the `click`'s dispatch has ended.
+ * `click`. `input` and `change` follow once the `click`'s dispatch has ended,
+ * after every listener, and before the `click()` or `dispatchEvent()` that
+ * dispatched it returns, as on a native checkbox.
  * A press up to 8px above or below the switch counts, for a target of 48px,
  * except where an ancestor clips it or another element is painted over it.
  *

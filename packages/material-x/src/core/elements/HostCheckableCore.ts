@@ -53,8 +53,10 @@ export type HostCheckableCoreInit = Readonly<{
  *   matches `:state(pressed)` while it is down. Each key of `keys` activates
  *   it at its `keydown`.
  * - Activation is one `click` at the host. Once the `click`'s dispatch has
- *   ended, the host fires `input` and then `change`, unless a listener
- *   cancelled it. Activation changes no state.
+ *   ended, after every listener, in the same task, and so before `click()`
+ *   returns, the host fires `input` and then `change`, unless a listener
+ *   cancelled it. A listener that stops its propagation doesn't stop them.
+ *   Activation changes no state.
  * - `:state(checked)`, the checked state and the form value follow `checked`
  *   alone, and `:state(error)` follows `error`.
  *
@@ -69,6 +71,12 @@ export function useHostCheckableCore(
 ): ShadowRoot {
   const root = useCore(host, templates, { role, ariaChecked: 'false' }, styles);
   const innards = internals(host);
+  const activator = document.createElement('button');
+  activator.type = 'button';
+  activator.hidden = true;
+  activator.commandForElement = activator;
+  activator.command = '--activate';
+  root.append(activator);
 
   useValidatable(host, innards, root.querySelector<HTMLElement>(anchor)!);
 
@@ -88,10 +96,24 @@ export function useHostCheckableCore(
     }),
   });
 
-  // Its own `disabled` and a disabled fieldset's both call back here.
+  let isSpaceDown = false;
+
+  const releaseSpace = () => {
+    isSpaceDown = false;
+    toggleState(innards, 'pressed', false);
+  };
+
+  // Its own `disabled` and a disabled fieldset's both call back here. A switch
+  // disabled while `Space` is held isn't pressed: Firefox and WebKit keep it
+  // focused, so no `blur` releases it.
   use(host, {
     formDisabled() {
-      innards.ariaDisabled = host.matches(':disabled') ? 'true' : null;
+      const isDisabled = host.matches(':disabled');
+      innards.ariaDisabled = isDisabled ? 'true' : null;
+
+      if (isDisabled) {
+        releaseSpace();
+      }
     },
   });
 
@@ -101,13 +123,6 @@ export function useHostCheckableCore(
   useConnected(host, () => {
     claims.set({ tabindex: '0' });
   });
-
-  let isSpaceDown = false;
-
-  const releaseSpace = () => {
-    isSpaceDown = false;
-    toggleState(innards, 'pressed', false);
-  };
 
   useEvents(host, {
     keydown(event) {
@@ -128,20 +143,45 @@ export function useHostCheckableCore(
       }
     },
     blur: releaseSpace,
-    click(event) {
-      // The decision waits for the end of the `click`'s dispatch, whatever
-      // stopped its propagation. A microtask would run after this listener,
-      // during a dispatch by the user agent, so it is a task later.
-      setTimeout(() => {
-        if (!event.defaultPrevented) {
-          host.dispatchEvent(
-            new Event('input', { bubbles: true, composed: true }),
-          );
-          host.dispatchEvent(new Event('change', { bubbles: true }));
+    // A click at the host or at a part of its shadow tree is replaced by the
+    // activator's, which reaches the host's own listeners as the one `click`.
+    // Its ancestors' capture listeners have seen the first one.
+    click: [
+      (event) => {
+        if (event.composedPath()[0] === activator) {
+          return;
         }
-      });
-    },
+
+        // `preventDefault` keeps a form-associated host from submitting its
+        // form beside the activator's click.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (!host.matches(':disabled')) {
+          activator.click();
+        }
+      },
+      { capture: true },
+    ],
   });
+
+  // The activator's command runs as a native button's activation behaviour:
+  // once its `click` has finished dispatching, whatever stopped its
+  // propagation, and only if no listener cancelled it. So `input` and `change`
+  // fire where a native checkbox fires them. Hidden, it takes no focus and has
+  // no node in the accessibility tree.
+  useEvents(
+    host,
+    {
+      command() {
+        host.dispatchEvent(
+          new Event('input', { bubbles: true, composed: true }),
+        );
+        host.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+    },
+    activator,
+  );
 
   return root;
 }

@@ -25,13 +25,6 @@ function handleOf(element: Switch): HTMLElement {
   return element.shadowRoot!.querySelector<HTMLElement>('.handle')!;
 }
 
-/** The task after the one that a `click`'s dispatch queued. */
-async function afterActivation(): Promise<void> {
-  await new Promise((resolve) => {
-    setTimeout(resolve);
-  });
-}
-
 /** The names of the events of an activation that reach `element`. */
 function recordEvents(element: Switch): string[] {
   const events: string[] = [];
@@ -113,7 +106,6 @@ describe('mx-switch activation', () => {
     const events = recordEvents(element);
 
     await activate(element);
-    await afterActivation();
 
     expect(events).toStrictEqual(['click', 'input', 'change']);
   });
@@ -122,7 +114,6 @@ describe('mx-switch activation', () => {
     const element = createSwitch();
 
     await userEvent.click(element);
-    await afterActivation();
 
     expect([element.checked, element.matches(':state(checked)')]).toStrictEqual(
       [false, false],
@@ -142,12 +133,11 @@ describe('mx-switch activation', () => {
     );
 
     await userEvent.click(element);
-    await afterActivation();
 
     expect(events).toStrictEqual(['click']);
   });
 
-  it('should fire input and change when a listener stops the click', async () => {
+  it('should fire input and change when a listener stops the click', () => {
     const element = createSwitch();
     const events: string[] = [];
 
@@ -161,11 +151,59 @@ describe('mx-switch activation', () => {
       event.stopImmediatePropagation();
     });
 
-    await userEvent.click(element);
-    await afterActivation();
+    element.click();
 
     expect(events).toStrictEqual(['input', 'change']);
   });
+
+  /*
+   * A native checkbox's activation behaviour fires `input` and `change` once
+   * the `click`'s dispatch has ended, in its task: after the window's
+   * listeners, and before the call that dispatched it returns.
+   */
+  it.each([
+    [
+      'click()',
+      (element: Switch) => {
+        element.click();
+      },
+    ],
+    [
+      'dispatchEvent()',
+      (element: Switch) => {
+        element.dispatchEvent(
+          new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            composed: true,
+          }),
+        );
+      },
+    ],
+  ])(
+    "should fire input and change after the window's click listeners and before %s returns",
+    (_, activate) => {
+      const element = createSwitch();
+      const events = recordEvents(element);
+      const record = () => {
+        events.push('window click');
+      };
+      addEventListener('click', record);
+
+      try {
+        activate(element);
+      } finally {
+        removeEventListener('click', record);
+      }
+
+      expect(events).toStrictEqual([
+        'click',
+        'window click',
+        'input',
+        'change',
+      ]);
+    },
+  );
 
   it('should fire composed input and uncomposed change, both bubbling', async () => {
     const element = createSwitch();
@@ -178,23 +216,31 @@ describe('mx-switch activation', () => {
     }
 
     await userEvent.click(element);
-    await afterActivation();
 
     expect(flags).toStrictEqual(['input true true', 'change true false']);
   });
 
-  it('should not scroll the page on Space', async () => {
-    const spacer = document.createElement('div');
-    spacer.style.blockSize = '300vh';
-    document.body.append(spacer);
-    const element = createSwitch({}, document.body);
-    document.body.prepend(element);
+  // Scrolling is the default action of `Space`'s `keydown`. The page scrolls
+  // after the key's events, so the row reads the prevention, which the window
+  // sees after the host's listener.
+  it("should prevent Space's keydown default, which scrolls the page", async () => {
+    const element = createSwitch();
+    const prevented: boolean[] = [];
+    const record = (event: KeyboardEvent) => {
+      if (event.key === ' ') {
+        prevented.push(event.defaultPrevented);
+      }
+    };
+    addEventListener('keydown', record);
 
-    element.focus();
-    const before = scrollY;
-    await userEvent.keyboard(' ');
+    try {
+      element.focus();
+      await userEvent.keyboard(' ');
+    } finally {
+      removeEventListener('keydown', record);
+    }
 
-    expect(scrollY).toBe(before);
+    expect(prevented).toStrictEqual([true]);
   });
 
   it('should match :state(pressed) while Space is held down', async () => {
@@ -209,6 +255,38 @@ describe('mx-switch activation', () => {
       true,
       false,
     ]);
+  });
+
+  // Chromium blurs a switch that is disabled while focused. Firefox and WebKit
+  // keep it focused, so the key is still held on it.
+  it('should neither be pressed nor draw a pressed handle once disabled while Space is held', async () => {
+    const values = await resolveSwitchTokens([
+      'unselected.handle.width',
+      'unselected.handle.height',
+    ]);
+    const element = createSwitch();
+
+    element.focus();
+    await userEvent.keyboard('{Space>}');
+
+    try {
+      element.disabled = true;
+      await nextFrame();
+      settle(element);
+
+      expect([
+        element.matches(':state(pressed)'),
+        handleSize(element),
+      ]).toStrictEqual([
+        false,
+        [
+          pixels(values['unselected.handle.width']!),
+          pixels(values['unselected.handle.height']!),
+        ],
+      ]);
+    } finally {
+      await userEvent.keyboard('{/Space}');
+    }
   });
 });
 
@@ -302,7 +380,6 @@ describe('mx-switch form', () => {
 
       await commands.pointerPress(left + width / 2, top + height / 2);
       await commands.pointerRelease();
-      await afterActivation();
 
       expect(events).toStrictEqual([]);
     });
@@ -372,6 +449,65 @@ describe('mx-switch states', () => {
     expect(createSwitch({ required: '' }).validity.valid).toBe(true);
   });
 });
+
+/*
+ * Every state's colour of a part is the same token in `md.comp.switch`, so the
+ * rows give the hover, focus and pressed track colours distinct values on the
+ * host to read which state's rule wins.
+ */
+describe.each(['unselected', 'selected'])(
+  'mx-switch interaction states, %s',
+  (selection) => {
+    const COLORS = {
+      hover: 'rgb(255, 0, 0)',
+      focus: 'rgb(0, 128, 0)',
+      pressed: 'rgb(0, 0, 255)',
+    };
+
+    function createDistinct(): Switch {
+      const element = createSwitch(
+        selection === 'selected' ? { checked: '' } : {},
+      );
+
+      for (const [state, color] of Object.entries(COLORS)) {
+        element.style.setProperty(
+          `--_${selection}-${state}-track-color`,
+          color,
+        );
+      }
+
+      return element;
+    }
+
+    async function focusByTab(element: Switch): Promise<void> {
+      const before = document.createElement('button');
+      element.before(before);
+      before.focus();
+      await userEvent.tab();
+    }
+
+    it('should draw the focused track over the hovered one', async () => {
+      const element = createDistinct();
+
+      await focusByTab(element);
+      await userEvent.hover(element);
+
+      expect(getComputedStyle(element).backgroundColor).toBe(COLORS.focus);
+    });
+
+    it('should draw the pressed track over the hovered and focused one', async () => {
+      const element = createDistinct();
+
+      await focusByTab(element);
+      await userEvent.hover(element);
+      await userEvent.keyboard('{Space>}');
+      const color = getComputedStyle(element).backgroundColor;
+      await userEvent.keyboard('{/Space}');
+
+      expect(color).toBe(COLORS.pressed);
+    });
+  },
+);
 
 describe('mx-switch icons', () => {
   function createWithIcons(): Switch {
@@ -471,7 +607,6 @@ describe('mx-switch press target', () => {
 
     await commands.pointerPress(x, y);
     await commands.pointerRelease();
-    await afterActivation();
 
     return events;
   }

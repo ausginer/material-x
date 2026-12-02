@@ -99,12 +99,12 @@ Use the live example below to inspect interaction states:
 
 ## Value and events
 
-- **The switch is controlled.** Activation fires `click`, `input` and `change`, in that order, and doesn't change `checked`. Set `checked` in the `change` handler:
+- **The switch is controlled.** Activation fires `click`, `input` and `change`, in that order, and doesn't change `checked`. `input` and `change` fire after every `click` listener and before `click()` returns, as on a native checkbox. Set `checked` in the `change` handler:
 
 <Source code={changeSnippet} language="js" />
 
 - **Activation:** a click on the switch or on its `<label>`, `Space` when it is released, and `Enter` when it is pressed. `Space` doesn't scroll the page.
-- A `click` listener that calls `preventDefault()` stops `input` and `change`.
+- A `click` listener that calls `preventDefault()` stops `input` and `change`. One that stops the `click`'s propagation doesn't.
 - **A disabled switch**, by its own `disabled` or a disabled `<fieldset>`, takes no focus and fires nothing.
 - **The form value** is `value`, or `"on"` without it, under `name` while `checked` is set, and nothing while it isn't. A form reset leaves `checked` as it is.
 
@@ -124,7 +124,7 @@ The element has no native validators: its validity and its error display are bot
 - **Name:** a `<label for>`, a wrapping `<label>`, a host `aria-label` or a host `aria-labelledby`. A slotted icon isn't part of the name.
 - **Keyboard:** focusable with `Tab`; `Space` and `Enter` activate it. A `tabindex` that you set on the host stands.
 - **Focus indicator:** drawn around the track on keyboard focus.
-- **Press target:** the switch takes presses 8 px above and below its 52 × 32 px box, a target of 48 px in each axis, without changing its layout. A container that clips its overflow cuts the target, and a control placed within 8 px above or below the switch is covered by it, so that switch takes the presses there.
+- **Press target:** the switch takes presses 8 px above and below its 52 × 32 px box, a target of 48 px in each axis, without changing its layout. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there instead of the switch. A control within 8 px above or below the switch that is painted under it is covered by the target, so the switch takes the presses there.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, the handle moves and resizes at once.
 - **Forced colours:** the track, the handle and the icons take system colours, and a selected track is `Highlight`.
 
