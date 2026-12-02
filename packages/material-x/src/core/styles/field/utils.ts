@@ -193,6 +193,12 @@ export function createTextFieldScopedDeclarationRenderer(
     /*
      * A disabled field in error is drawn as when only disabled: no token
      * combines the two (#326). It keeps its error state for the page.
+     *
+     * A hovered, focused field draws its focus values (#437). A scoped
+     * package's hover block outranks the base package's focus block by its
+     * scope, so it doesn't match a focused field, in a `:where()` that keeps
+     * its specificity against the disabled blocks. No scoped field draws a
+     * state layer, which a focused field keeps.
      */
     return {
       path,
@@ -204,6 +210,9 @@ export function createTextFieldScopedDeclarationRenderer(
           error ? pseudoClass('state', error) : null,
           error ? pseudoClass('not', ':disabled') : null,
           state === 'default' ? null : TEXT_FIELD_STATE_MAP[state],
+          scope && state === 'hover'
+            ? pseudoClass('where', ':not(:focus-within)')
+            : null,
         ),
       ],
     };
