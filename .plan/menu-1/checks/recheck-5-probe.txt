@@ -1,0 +1,13 @@
+# recheck-5-probe.browser.test.ts.txt, run from packages/material-x/tests/menu/ at a30a7f8b2 with --silent=false, then removed from tests/.
+== chromium
+PROBE outside {"height":1,"blockSize":"1px","background":"rgb(194, 202, 178)","clip":"content-box","padding":"0px 0px","margin":"0px 0px 0px 0px"}
+PROBE inside  {"height":1,"blockSize":"1px","background":"rgb(194, 202, 178)","clip":"content-box","padding":"0px 0px","margin":"2px 12px 2px 12px"} menuWidth=64.140625 lineWidth=40.140625
+      Tests  1 passed (1)
+== firefox
+PROBE outside {"height":1,"blockSize":"1px","background":"rgb(194, 202, 178)","clip":"content-box","padding":"0px 0px","margin":"0px 0px 0px 0px"}
+PROBE inside  {"height":1,"blockSize":"1px","background":"rgb(194, 202, 178)","clip":"content-box","padding":"0px 0px","margin":"2px 12px 2px 12px"} menuWidth=64.13333129882812 lineWidth=40.133331298828125
+      Tests  1 passed (1)
+== webkit
+PROBE outside {"height":1,"blockSize":"1px","background":"rgb(194, 202, 178)","clip":"content-box","padding":"0px 0px","margin":"0px 0px 0px 0px"}
+PROBE inside  {"height":1,"blockSize":"1px","background":"rgb(194, 202, 178)","clip":"content-box","padding":"0px 0px","margin":"2px 12px 2px 12px"} menuWidth=64.140625 lineWidth=40.140625
+      Tests  1 passed (1)
