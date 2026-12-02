@@ -1,0 +1,3 @@
+# probes/fresh-reject.ts at 465388450: stalePages with one of the 83 content files failing, the others as the manifest records them
+network error → throws: TypeError: fetch failed
+HTML answer → throws: SyntaxError: Unexpected token '<', "<!doctype html>" is not valid JSON

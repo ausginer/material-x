@@ -1,0 +1,25 @@
+# Token modules of the 83 pages in scope against tproc's store at release 2026-11-19_06-20-01, read on 2026-12-02.
+# Probe: ../probes/module-sets.ts. A module lists the sets it shows by display name, or lists none and shows every set of its table.
+modules with a set list: 45, listing 171 names, of which 168 match exactly one store set
+unmatched (store matches in brackets):
+  components/floating-action-button: [Deprecated] FAB - Size - Small (0)
+  styles/spacing: Spacing (0)
+  components/icon-buttons: Icon button (0)
+modules with no set list, which show every set of their table: 17
+  components/side-sheets [Specs] TOKEN_TABLE 06c2c925cf96adca
+  components/radio-button [Specs] TOKEN_TABLE 6acb269a58d5f93f
+  components/scroll-fields [Specs] TOKEN_TABLE 42f95ef205743188
+  components/search [Specs] TOKEN_TABLE 07341534518f78d0
+  components/snackbar [Specs] TOKEN_TABLE 346ae12a744b45dd
+  styles/elevation [Tokens] ELEVATION 20543ce18892f7d9
+  components/segmented-buttons [Specs] TOKEN_TABLE 67e2613d87ca6f98
+  components/app-bars [Specs] TOKEN_TABLE 07341534518f78d0
+  components/sliders [Specs] TOKEN_TABLE 0045edb815f2325e
+  components/divider [Specs] TOKEN_TABLE 77f7657eb270e53d
+  components/switch [Specs] TOKEN_TABLE 33b1b2925d9ff561
+  components/bottom-sheets [Specs] TOKEN_TABLE 75e530a1014802b3
+  components/carousel [Specs] TOKEN_TABLE 43a124d2adc8a2ef
+  components/checkbox [Specs] TOKEN_TABLE 31f16b44fe03b0c0
+  components/navigation-drawer [Specs] TOKEN_TABLE 376969f91547be8e
+  components/badges [Specs] TOKEN_TABLE 59a1b3a9a90ca8b3
+  components/loading-indicator [Specs] TOKEN_TABLE 68895be451a51c31

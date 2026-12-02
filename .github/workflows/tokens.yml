@@ -2,7 +2,9 @@
 # (`repo:RD-28`, step 3). A database the store doesn't record opens an issue
 # labelled `tokens-release`, or comments on the open one when it doesn't name
 # that database yet. It never commits, opens a pull request or blocks a merge:
-# an update is a person's pull request, made with `just update-tokens`.
+# an update is a person's pull request, made with `just update-tokens`. The
+# issue also names the Material 3 spec copy's pages to refresh (`repo:RD-94`
+# property 7).
 name: tokens
 
 on:
@@ -17,8 +19,9 @@ env:
   NODE_VERSION: 26
 
 jobs:
-  # Reads the site's current release and its database version. The check
-  # script imports only Node's built-in modules, so nothing is installed.
+  # Reads the site's current release and its database version, and the spec
+  # copy's pages that changed at it. Both scripts import only Node's built-in
+  # modules, so nothing is installed.
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -29,6 +32,8 @@ jobs:
       release: ${{ steps.check.outputs.release }}
       database: ${{ steps.check.outputs.database }}
       stored: ${{ steps.check.outputs.stored }}
+      pages: ${{ steps.fresh.outputs.pages }}
+      fresh: ${{ steps.fresh.outcome }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -36,6 +41,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - id: check
         run: node packages/tproc/scripts/check-release.ts
+      # The issue doesn't depend on the spec copy's check: when the check fails,
+      # the issue says that the pages couldn't be read.
+      - id: fresh
+        continue-on-error: true
+        run: node .scripts/m3-spec/fresh.ts
 
   # Holds the workflow's only write permission and runs no repository code.
   issue:
@@ -53,9 +63,14 @@ jobs:
           RELEASE: ${{ needs.check.outputs.release }}
           DATABASE: ${{ needs.check.outputs.database }}
           STORED: ${{ needs.check.outputs.stored }}
+          PAGES: ${{ needs.check.outputs.pages }}
+          FRESH: ${{ needs.check.outputs.fresh }}
         run: |
-          body="$(printf -- '- **Site:** release %s, database %s\n- **Store:** %s\n- **Run:** %s\n' \
-            "$RELEASE" "$DATABASE" "$STORED" "$RUN_URL")"
+          if [ "$FRESH" != success ]; then
+            PAGES="couldn't be read; see the run's check job"
+          fi
+          body="$(printf -- '- **Site:** release %s, database %s\n- **Store:** %s\n- **Spec copy pages to refresh:** %s\n- **Run:** %s\n' \
+            "$RELEASE" "$DATABASE" "$STORED" "${PAGES:-none}" "$RUN_URL")"
           if ! gh label list --limit 1000 --json name --jq '.[].name' | grep -qx tokens-release; then
             gh label create tokens-release --description 'Material published a token database the store does not record' --color 0e8a16
           fi

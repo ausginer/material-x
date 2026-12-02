@@ -1,0 +1,2151 @@
+{
+  "copyVersion": 1,
+  "store": {
+    "release": "2026-11-19_06-20-01"
+  },
+  "pages": [
+    {
+      "address": "components",
+      "slug": "components",
+      "title": "Components",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "763ccaaf-ec58-403b-b025-a10cd080fd97.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/components"
+        }
+      ],
+      "updatedTimestamp": "2026-11-17T00:48:39.995Z",
+      "latestChunkTimestamp": "2026-11-17T00:38:36.607Z",
+      "sha256": "0967f0ca3582d640cbacd7347a70ef1ba695142a1dbbd329bec5fa3b0e1006dd"
+    },
+    {
+      "address": "components/all-buttons",
+      "slug": "all-buttons",
+      "title": "All buttons",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "276f1bd7-d048-49fd-8483-f267f2ece13d.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/components/all-buttons"
+        }
+      ],
+      "updatedTimestamp": "2026-11-17T21:54:51.375Z",
+      "latestChunkTimestamp": "2026-11-17T21:47:48.302Z",
+      "sha256": "5eafebaea74d6c3144744ee03acaf7cb95fe4676eb70bd1336575653373240f9"
+    },
+    {
+      "address": "components/app-bars",
+      "slug": "app-bars",
+      "title": "App bars",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "4135ef28-314c-44dc-b829-6e94a36b69f2.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/app-bars/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/app-bars/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/app-bars/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/app-bars/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-24T06:22:06.561Z",
+      "latestChunkTimestamp": "2026-07-22T10:06:05.841Z",
+      "sha256": "7e2e50d050541c3d1ee21c7573467403be7fc71817a4eb27e4844e6716aaa8c1"
+    },
+    {
+      "address": "components/badges",
+      "slug": "badges",
+      "title": "Badges",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "e18a73ff-b00d-46e7-af20-ab9dd24bf579.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/badges/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/badges/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/badges/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/badges/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T06:58:42.753Z",
+      "latestChunkTimestamp": "2026-06-24T07:39:20.370Z",
+      "sha256": "43f86adba191275b0c024c184e99b22d6d285b927fd7b089f2f12d5e888a0c3c"
+    },
+    {
+      "address": "components/bottom-sheets",
+      "slug": "bottom-sheets",
+      "title": "Bottom sheets",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "aa6f9af2-d539-4b22-9af5-838e7cfc4a85.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/bottom-sheets/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/bottom-sheets/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/bottom-sheets/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/bottom-sheets/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-28T07:45:12.661Z",
+      "latestChunkTimestamp": "2026-07-28T07:42:40.804Z",
+      "sha256": "3b5d7838c5596236e3fd5ef901e3a0c97307554bb44b8080e88c6e904675b563"
+    },
+    {
+      "address": "components/button-groups",
+      "slug": "button-groups",
+      "title": "Button groups",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "93a2bf4e-18ac-49a4-8560-8d2a7dffc678.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/button-groups/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/button-groups/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/button-groups/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/button-groups/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-09-16T18:25:16.117Z",
+      "latestChunkTimestamp": "2026-09-16T18:22:43.315Z",
+      "sha256": "2ccd3e262984c8b90e2c1e337cdfb60401c803246d8da1de4091012a8d39c2e4"
+    },
+    {
+      "address": "components/buttons",
+      "slug": "common-buttons",
+      "title": "Buttons",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "e31df68a-59d4-41dc-8743-8c48b476d4f8.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/buttons/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/buttons/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/buttons/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/buttons/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-24T06:19:49.216Z",
+      "latestChunkTimestamp": "2026-07-22T11:06:48.049Z",
+      "sha256": "1e0b55acb86af1274399a0d28de12343f43f8d44db2b53f616c112b317c32aae"
+    },
+    {
+      "address": "components/cards",
+      "slug": "cards",
+      "title": "Cards",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "1a23fbe7-0474-444c-abfb-717bb148d3a8.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/cards/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/cards/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/cards/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/cards/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-24T06:14:10.548Z",
+      "latestChunkTimestamp": "2026-07-22T12:09:31.159Z",
+      "sha256": "43b7abe49b9ca42ee78b20a61cc931cf42e9c946ab8e1666a6014909cceff977"
+    },
+    {
+      "address": "components/carousel",
+      "slug": "carousel",
+      "title": "Carousel",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "b0726223-2639-4157-84ae-cb84c07ee2e5.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/carousel/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/carousel/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/carousel/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/carousel/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-08-18T17:48:11.944Z",
+      "latestChunkTimestamp": "2026-08-18T17:17:07.082Z",
+      "sha256": "151d7090a6202c55b108c00d0088d26465881b688c0f22d5bf1de1cce0787369"
+    },
+    {
+      "address": "components/checkbox",
+      "slug": "checkbox",
+      "title": "Checkbox",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "c0332583-8417-4b80-a0a1-e283781d31c6.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/checkbox/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/checkbox/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/checkbox/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/checkbox/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-08-12T09:53:04.800Z",
+      "latestChunkTimestamp": "2026-08-03T06:04:49.202Z",
+      "sha256": "1939af838a3db4d68e2bd30ec6c4be72cdceef3876bc73d567eca53615f6dbec"
+    },
+    {
+      "address": "components/chips",
+      "slug": "chips",
+      "title": "Chips",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "592d28d0-0c82-4642-a203-556b1e0581b0.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/chips/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/chips/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/chips/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/chips/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:05:14.328Z",
+      "latestChunkTimestamp": "2026-07-15T13:36:28.883Z",
+      "sha256": "2712c67a65d18088f85ea92cb5be2380831f6f2416d64ebe18a4dd7815bd6b7f"
+    },
+    {
+      "address": "components/date-pickers",
+      "slug": "date-pickers",
+      "title": "Date pickers",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "523144a0-9184-44bd-93f0-5b4c7355f421.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/date-pickers/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/date-pickers/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/date-pickers/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/date-pickers/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-10-22T09:43:17.605Z",
+      "latestChunkTimestamp": "2026-10-22T09:39:04.117Z",
+      "sha256": "46da5102401fe17029cb0426f556d1fccb32a0db06b89ea66b36c2938fa30faa"
+    },
+    {
+      "address": "components/dialogs",
+      "slug": "dialogs",
+      "title": "Dialogs",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "79c01ab5-d09a-4f6c-9aca-f76d310583bc.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/dialogs/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/dialogs/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/dialogs/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/dialogs/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-28T07:11:33.307Z",
+      "latestChunkTimestamp": "2026-07-27T14:13:53.491Z",
+      "sha256": "e6af4cb6cd79b00c6fcb4230b82c08eb296ff991cc0a6532477c8671beaf04bc"
+    },
+    {
+      "address": "components/divider",
+      "slug": "divider",
+      "title": "Divider",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "843ffaa9-e73e-45a7-bff7-f198cac0a7c8.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/divider/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/divider/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/divider/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/divider/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:13:07.955Z",
+      "latestChunkTimestamp": "2026-06-24T07:43:01.295Z",
+      "sha256": "a71fea2f1d027c9fa86705ab8a9bc50be9455c12a9229fc1ea0b267bdf44490a"
+    },
+    {
+      "address": "components/extended-fab",
+      "slug": "extended-fab",
+      "title": "Extended FABs",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "94487cf5-eb79-43b1-b6b1-470512cfcc88.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/extended-fab/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/extended-fab/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/extended-fab/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/extended-fab/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-27T13:55:35.429Z",
+      "latestChunkTimestamp": "2026-07-27T13:53:42.550Z",
+      "sha256": "823e0584739b1d4b8e4a8d8901b088dbc80beda7dac1d0becda409224d3d5d94"
+    },
+    {
+      "address": "components/fab-menu",
+      "slug": "fab-menu",
+      "title": "FAB menu",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "f00af5db-3477-49da-bae5-44b90b3dd7ba.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/fab-menu/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/fab-menu/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/fab-menu/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/fab-menu/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T06:58:41.835Z",
+      "latestChunkTimestamp": "2026-06-24T07:40:47.064Z",
+      "sha256": "88ccfed6be9ebae43e631786715ebf8fc119dd07f8e0eb95aa011cc6f8f88c79"
+    },
+    {
+      "address": "components/floating-action-button",
+      "slug": "fab",
+      "title": "FABs",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "1e52f150-575c-45fa-8f5f-75868c5ab068.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/floating-action-button/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/floating-action-button/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/floating-action-button/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/floating-action-button/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-27T13:59:42.096Z",
+      "latestChunkTimestamp": "2026-07-27T13:57:53.642Z",
+      "sha256": "0f6510722cfe08bea1109a2fb7d8ca7ea10cb189bb792aa01c53ed62a1ff0176"
+    },
+    {
+      "address": "components/icon-buttons",
+      "slug": "icon-buttons",
+      "title": "Icon buttons",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "71391cd0-92f8-4a8e-a625-828f5413a221.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/icon-buttons/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/icon-buttons/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/icon-buttons/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/icon-buttons/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:05:22.141Z",
+      "latestChunkTimestamp": "2026-06-24T07:41:08.745Z",
+      "sha256": "2d9ebabd0605d8dce2a4017a206b93926b6ebcbbde534318b2ad50dac9ea8e58"
+    },
+    {
+      "address": "components/lists",
+      "slug": "lists",
+      "title": "Lists",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "6d4033c2-f92c-4c43-b585-b3bce8468d48.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/lists/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/lists/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/lists/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/lists/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-08-06T17:09:16.197Z",
+      "latestChunkTimestamp": "2026-08-06T17:07:36.662Z",
+      "sha256": "937788eb8a73b23ca0ed2823553506c84e8b443e38a3afdd95050b43fbce9ac8"
+    },
+    {
+      "address": "components/loading-indicator",
+      "slug": "loading-indicator",
+      "title": "Loading indicator",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "eb6cf431-55ab-4d41-b3c5-cf4da1bae66f.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/loading-indicator/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/loading-indicator/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/loading-indicator/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/loading-indicator/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-29T13:35:08.589Z",
+      "latestChunkTimestamp": "2026-07-22T14:41:50.041Z",
+      "sha256": "71c77de3eb83f53dc2cf141b79a66084f1153b0236f2e368d017e9709363b769"
+    },
+    {
+      "address": "components/menus",
+      "slug": "menus",
+      "title": "Menus",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "24b60c3f-1ec7-48df-b175-0d8e011a8106.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/menus/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/menus/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/menus/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/menus/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-28T07:32:19.493Z",
+      "latestChunkTimestamp": "2026-07-28T07:29:48.319Z",
+      "sha256": "90dcb89b92b5433629700dd494e8f7da5035d36e03e0e5685a7b8db028a467a1"
+    },
+    {
+      "address": "components/navigation-bar",
+      "slug": "navigation-bar",
+      "title": "Navigation bar",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "9e4cdffa-f7fd-425f-9915-867aafbcc7d6.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/navigation-bar/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/navigation-bar/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/navigation-bar/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/navigation-bar/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-28T07:36:27.700Z",
+      "latestChunkTimestamp": "2026-07-28T07:35:01.340Z",
+      "sha256": "aca8b5ad98a39b1ccd8da3aa08a5a7ceda670737b826ab29aa8948102c6467f4"
+    },
+    {
+      "address": "components/navigation-drawer",
+      "slug": "navigation-drawer",
+      "title": "Navigation drawer",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "d2a1a290-0db4-4622-8a4b-bd11b6a4ec8d.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/navigation-drawer/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/navigation-drawer/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/navigation-drawer/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/navigation-drawer/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-30T05:22:52.002Z",
+      "latestChunkTimestamp": "2026-07-30T05:21:16.511Z",
+      "leftOut": {
+        "reason": "The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an [expanded navigation rail](navigation-rail.md#overview), which has mostly the same functionality of the navigation drawer and adapts better across breakpoints.",
+        "replacement": {
+          "name": "expanded navigation rail",
+          "address": "components/navigation-rail"
+        }
+      }
+    },
+    {
+      "address": "components/navigation-rail",
+      "slug": "navigation-rail",
+      "title": "Navigation rail",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "98fe42bd-9bb1-4307-9e92-e61e57c3e9da.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/navigation-rail/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/navigation-rail/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/navigation-rail/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/navigation-rail/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-24T07:30:37.949Z",
+      "latestChunkTimestamp": "2026-07-24T07:26:06.096Z",
+      "sha256": "1d4fde2eaf32cc0eb3ce3232fe5ad406aa10279c3084d8998032226303c56a40"
+    },
+    {
+      "address": "components/progress-indicators",
+      "slug": "progress-indicators",
+      "title": "Progress indicators",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "9a92bb46-ccc8-4752-a144-b770d47fe1dd.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/progress-indicators/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/progress-indicators/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/progress-indicators/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/progress-indicators/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-29T13:37:52.778Z",
+      "latestChunkTimestamp": "2026-07-29T13:36:32.490Z",
+      "sha256": "582ab23fb76d0f875946b64d9eacf6cf90ca6ca195f1579169e0e49aeaf121b9"
+    },
+    {
+      "address": "components/radio-button",
+      "slug": "radio-button",
+      "title": "Radio button",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "091d4b7c-1ab2-4050-963a-4e2558ee5d08.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/radio-button/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/radio-button/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/radio-button/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/radio-button/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:17:47.331Z",
+      "latestChunkTimestamp": "2026-06-24T07:44:45.302Z",
+      "sha256": "31f4fe95a07d4785ec14929e8d8ffeb3e28e12376cd0f652e4b4ba4fcf649be2"
+    },
+    {
+      "address": "components/scroll-fields",
+      "slug": "scroll-fields",
+      "title": "Scroll fields",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "1624d6a1-96ea-437d-b846-dc6f00ebb49c.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/scroll-fields/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/scroll-fields/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/scroll-fields/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/scroll-fields/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-11-17T22:33:51.821Z",
+      "latestChunkTimestamp": "2026-11-12T17:17:28.709Z",
+      "sha256": "91329a209edc333ae6a1fad92eb05035b379a411eb479adb8e98da509a2e6e17"
+    },
+    {
+      "address": "components/search",
+      "slug": "search",
+      "title": "Search",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "22081e54-b56a-47b2-b137-9ba82953f05e.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/search/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/search/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/search/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/search/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-27T04:04:05.736Z",
+      "latestChunkTimestamp": "2026-07-27T04:00:26.426Z",
+      "sha256": "2a94fa5fff1578f693742efbfd6d32bf8f2ec077a1e38f1ad9c6fefe8b5eb7af"
+    },
+    {
+      "address": "components/segmented-buttons",
+      "slug": "segmented-buttons",
+      "title": "Segmented buttons",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "409b50be-403a-4846-932c-706a9b2137dd.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/segmented-buttons/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/segmented-buttons/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/segmented-buttons/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/segmented-buttons/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-09-16T18:18:17.328Z",
+      "latestChunkTimestamp": "2026-09-16T18:16:24.789Z",
+      "leftOut": {
+        "reason": "Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the [connected button group](button-groups.md#overview) instead, which has mostly the same functionality but with an updated visual design.",
+        "replacement": {
+          "name": "connected button group",
+          "address": "components/button-groups"
+        }
+      }
+    },
+    {
+      "address": "components/side-sheets",
+      "slug": "side-sheets",
+      "title": "Side sheets",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "040dabe3-ed0f-4759-824d-812224e78af3.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/side-sheets/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/side-sheets/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/side-sheets/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/side-sheets/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-28T07:57:48.089Z",
+      "latestChunkTimestamp": "2026-07-28T07:55:05.390Z",
+      "sha256": "a2ed398f25774b8954f9cbb86d571a0fb50d45a6bbcb202a2a90dc660417b5bf"
+    },
+    {
+      "address": "components/sliders",
+      "slug": "sliders",
+      "title": "Sliders",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "4d160e88-c954-4614-8d11-4ec3ed399c92.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/sliders/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/sliders/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/sliders/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/sliders/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:13:18.037Z",
+      "latestChunkTimestamp": "2026-06-24T07:45:25.905Z",
+      "sha256": "c9649c59b579f6be93e0857e5195fd29382526dd2fa5870b198499c76bea9f02"
+    },
+    {
+      "address": "components/snackbar",
+      "slug": "snackbar",
+      "title": "Snackbar",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "26cf2750-80f7-43f8-a155-834aa01276df.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/snackbar/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/snackbar/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/snackbar/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/snackbar/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-28T08:03:08.607Z",
+      "latestChunkTimestamp": "2026-07-28T07:59:59.032Z",
+      "sha256": "3e1cd9e06a06f29c71eaffdcdcc41e929e135319aa98ed85c7dc9efa32fb93b8"
+    },
+    {
+      "address": "components/split-button",
+      "slug": "split-buttons",
+      "title": "Split buttons",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "1341051a-3131-40d4-abbf-69e37b307651.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/split-button/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/split-button/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/split-button/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/split-button/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-09-08T09:29:46.314Z",
+      "latestChunkTimestamp": "2026-09-08T09:05:28.313Z",
+      "sha256": "aa4eaf2fdb99ef0dfdf7493091e779a06c45f00e5c8f556b417609c25d549a81"
+    },
+    {
+      "address": "components/switch",
+      "slug": "switch",
+      "title": "Switch",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "a4ad43f1-5c39-44b2-ae15-a7110bdf4fa6.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/switch/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/switch/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/switch/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/switch/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:03:01.922Z",
+      "latestChunkTimestamp": "2026-06-24T07:45:43.533Z",
+      "sha256": "dc2cfba54413e9e56d3da59482d48838d399222e2e1d4b42339f4d9543109de6"
+    },
+    {
+      "address": "components/tabs",
+      "slug": "tabs",
+      "title": "Tabs",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "f37f47ba-8e67-4f1e-98a3-3bea94879e52.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/tabs/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/tabs/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/tabs/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/tabs/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:03:01.541Z",
+      "latestChunkTimestamp": "2026-06-24T07:45:52.401Z",
+      "sha256": "e5395e1df191bdcd10ce770e9aaf6b09a8a06e1d369c9c89351ad88c0224f876"
+    },
+    {
+      "address": "components/text-fields",
+      "slug": "text-fields",
+      "title": "Text fields",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "8741ef66-1a80-4b39-adb1-66bea5e6992f.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/text-fields/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/text-fields/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/text-fields/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/text-fields/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-09-08T08:21:17.878Z",
+      "latestChunkTimestamp": "2026-09-08T08:02:35.522Z",
+      "sha256": "c3568bf61f0a438a1dcb6c2a0dec2e32147b96c0ec96f85504e84031f3d7821f"
+    },
+    {
+      "address": "components/time-pickers",
+      "slug": "time-pickers",
+      "title": "Time pickers",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "ec8e6da4-b726-403d-bab7-3fb660b6ef86.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/time-pickers/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/time-pickers/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/time-pickers/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/time-pickers/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-11-17T08:40:23.355Z",
+      "latestChunkTimestamp": "2026-11-17T08:37:10.748Z",
+      "sha256": "ed858d53472c1b69bbba988b37dd88b3d522231ab5a96ba0de2cc71cc0f8c552"
+    },
+    {
+      "address": "components/toolbars",
+      "slug": "toolbars",
+      "title": "Toolbars",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "4dc1681d-978a-4927-9ffa-8e2bd3796f64.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/toolbars/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/toolbars/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/toolbars/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/toolbars/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-28T08:14:45.120Z",
+      "latestChunkTimestamp": "2026-07-28T08:11:04.260Z",
+      "sha256": "ac1335ca400abda9abab51809272c5c47888768ff4268572b51cfe3d56788247"
+    },
+    {
+      "address": "components/tooltips",
+      "slug": "tooltips",
+      "title": "Tooltips",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "cb07b841-eae0-4959-bbab-25b1971714ca.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/tooltips/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/tooltips/specs"
+        },
+        {
+          "name": "Guidelines",
+          "url": "https://m3.material.io/components/tooltips/guidelines"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/components/tooltips/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:03:02.412Z",
+      "latestChunkTimestamp": "2026-06-24T07:46:27.332Z",
+      "sha256": "f46bf66b2bf4d7605734cf2f696eb597e6c44802a1854ed8971bc50fa9fe1db2"
+    },
+    {
+      "address": "foundations",
+      "slug": "foundations",
+      "title": "Foundations",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "4b25a580-a734-4c2c-9f51-90c7431d2a66.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:06:20.337Z",
+      "latestChunkTimestamp": "2026-06-18T11:35:56.156Z",
+      "sha256": "11a9bbd82683b7dff31d90b50053a7471d760da55d066bca621aa85aa1fd948c"
+    },
+    {
+      "address": "foundations/building-for-all",
+      "slug": "building-for-all",
+      "title": "Building for all",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "3b4b956e-da36-419d-bf59-c1c0455601af.json",
+      "tabs": [
+        {
+          "name": "User needs",
+          "url": "https://m3.material.io/foundations/building-for-all/user-needs"
+        },
+        {
+          "name": "Co-design",
+          "url": "https://m3.material.io/foundations/building-for-all/co-design"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T04:57:38.755Z",
+      "latestChunkTimestamp": "2026-02-16T09:45:31.358Z",
+      "sha256": "33519de1adddfd17b5f655b4ae573b2c4da3a0e177752bc17d892ad456535ca7"
+    },
+    {
+      "address": "foundations/content-design/alt-text",
+      "slug": "alt-text",
+      "title": "Alt text",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "5a576ba1-d2c8-4708-a167-2a10d0260f72.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/content-design/alt-text"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T04:53:47.324Z",
+      "latestChunkTimestamp": "2025-06-17T17:51:57.094Z",
+      "sha256": "b8153edba24ea61e67f8860ed0d188e89de62a778b4729721c0126cf929577aa"
+    },
+    {
+      "address": "foundations/content-design/global-writing",
+      "slug": "global-writing",
+      "title": "Global writing",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "33c706d8-c9b9-4190-a403-d028a56da5cb.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/content-design/global-writing/overview"
+        },
+        {
+          "name": "Word choice",
+          "url": "https://m3.material.io/foundations/content-design/global-writing/word-choice"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:07:22.750Z",
+      "latestChunkTimestamp": "2024-12-11T06:08:28.003Z",
+      "sha256": "4b69a3a7bfc5f1fcd8d74ef07e354e8ccfae1861b1aad22066678e39ed9d922e"
+    },
+    {
+      "address": "foundations/content-design/notifications",
+      "slug": "notifications",
+      "title": "Notifications",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "844999f2-e85f-4f25-bca4-6fb422a3853d.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/content-design/notifications"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:27:27.225Z",
+      "latestChunkTimestamp": "2025-03-26T17:24:45.703Z",
+      "sha256": "bc9956cacccd6183f6c7353a945c36a20975c786933a49842f8ab928dbaa04d0"
+    },
+    {
+      "address": "foundations/content-design/overview",
+      "slug": "content-overview",
+      "title": "Content design",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "e34bf326-f486-4b48-8b76-db3b0ce8a7a7.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/content-design/overview"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:27:26.453Z",
+      "latestChunkTimestamp": "2024-12-11T07:40:46.076Z",
+      "sha256": "23cd4559ef8ab0110b4accb2e2f2a7ad9ff807ae8512ff54ec988e0458838621"
+    },
+    {
+      "address": "foundations/content-design/style-guide",
+      "slug": "style-guide",
+      "title": "Style guide",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "09101f02-d770-422e-ad62-1031f867c1aa.json",
+      "tabs": [
+        {
+          "name": "UX writing best practices",
+          "url": "https://m3.material.io/foundations/content-design/style-guide/ux-writing-best-practices"
+        },
+        {
+          "name": "Word choice",
+          "url": "https://m3.material.io/foundations/content-design/style-guide/word-choice"
+        },
+        {
+          "name": "Grammar and punctuation",
+          "url": "https://m3.material.io/foundations/content-design/style-guide/grammar-and-punctuation"
+        }
+      ],
+      "updatedTimestamp": "2026-08-04T07:53:19.197Z",
+      "latestChunkTimestamp": "2026-08-04T07:51:21.682Z",
+      "sha256": "ab7933d68081a34d352835c950659399b78cae00e2eae0855298e7641da7a354"
+    },
+    {
+      "address": "foundations/customization",
+      "slug": "customizing-material",
+      "title": "Customizing Material",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "d82ab2cd-75e3-4cd0-8117-ff5ccbc8de85.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/customization"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T04:59:31.042Z",
+      "latestChunkTimestamp": "2024-12-18T06:42:37.373Z",
+      "sha256": "3b3798d093c883bf5230d478dbacdb897be685990b9cac25db84c683c0c17afa"
+    },
+    {
+      "address": "foundations/design-tokens",
+      "slug": "design-tokens",
+      "title": "Design tokens",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "abae98fd-d828-44f8-bb66-9ee8746f6073.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/design-tokens/overview"
+        },
+        {
+          "name": "How to use tokens",
+          "url": "https://m3.material.io/foundations/design-tokens/how-to-use-tokens"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:01:46.434Z",
+      "latestChunkTimestamp": "2025-11-27T14:38:56.217Z",
+      "sha256": "5621db47b499abfeff40aaef846bd982d651ce08bd42958086ff4ec2dc120374"
+    },
+    {
+      "address": "foundations/designing",
+      "slug": "designing",
+      "title": "Designing",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "d352451b-8348-4816-abac-4d7983f72f88.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/designing/overview"
+        },
+        {
+          "name": "Color contrast",
+          "url": "https://m3.material.io/foundations/designing/color-contrast"
+        },
+        {
+          "name": "Structure",
+          "url": "https://m3.material.io/foundations/designing/structure"
+        },
+        {
+          "name": "Flow",
+          "url": "https://m3.material.io/foundations/designing/flow"
+        },
+        {
+          "name": "Elements",
+          "url": "https://m3.material.io/foundations/designing/elements"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:01:47.617Z",
+      "latestChunkTimestamp": "2025-10-08T16:29:14.910Z",
+      "sha256": "373a40ebd783013ed76117bb47a7863cfb128125a63c7d26bd6fcf5812365b3a"
+    },
+    {
+      "address": "foundations/desktop",
+      "slug": "desktop",
+      "title": "Design for desktop",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "26e4a646-c6c2-4d82-9be7-6bff035b0006.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/desktop/overview"
+        },
+        {
+          "name": "Layout",
+          "url": "https://m3.material.io/foundations/desktop/layout"
+        },
+        {
+          "name": "Components",
+          "url": "https://m3.material.io/foundations/desktop/components"
+        },
+        {
+          "name": "Interaction",
+          "url": "https://m3.material.io/foundations/desktop/interaction"
+        }
+      ],
+      "updatedTimestamp": "2026-11-16T07:30:09.666Z",
+      "latestChunkTimestamp": "2026-10-27T21:38:33.241Z",
+      "sha256": "7588117c1a4958d5412a10bb1c7abc1129cd80668a7243af11db7f96209a13d0"
+    },
+    {
+      "address": "foundations/glossary",
+      "slug": "material-a-z",
+      "title": "Material A-Z",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "e168c820-1e32-47af-8b0f-8960299aff3c.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/glossary"
+        }
+      ],
+      "updatedTimestamp": "2026-09-28T10:25:36.597Z",
+      "latestChunkTimestamp": "2026-09-28T10:00:19.929Z",
+      "sha256": "e0fd415651a726b61cd282f5cff7bb71ee4c383faec481f30c483ec8a4619e8f"
+    },
+    {
+      "address": "foundations/interaction/gestures",
+      "slug": "gestures",
+      "title": "Gestures",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "0f6a68e6-a217-4f0e-8a7e-3f292c84a230.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/interaction/gestures"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:06:24.826Z",
+      "latestChunkTimestamp": "2026-01-07T19:04:12.097Z",
+      "sha256": "4c19d1c0d7bf284c32f01b01eaea1ecfdaf8984798c6960ba2d0112299646079"
+    },
+    {
+      "address": "foundations/interaction/inputs",
+      "slug": "inputs",
+      "title": "Inputs",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "e82cd926-292d-409b-892a-1553f01be9a8.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/interaction/inputs"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:07:20.540Z",
+      "latestChunkTimestamp": "2025-05-29T20:22:38.726Z",
+      "sha256": "ede07ae8f757e97e2b81b028916512376dc9758fb102c4d568b9a2fdc4c48922"
+    },
+    {
+      "address": "foundations/interaction/selection",
+      "slug": "selection",
+      "title": "Selection",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "0dfa5930-0695-4d99-a58a-2a7705c79d66.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/interaction/selection"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:28:53.854Z",
+      "latestChunkTimestamp": "2025-08-05T11:54:30.554Z",
+      "sha256": "202336bf2f02fdf62761002599b1e5c415db18ccfbfc610e71487bce24e1ac66"
+    },
+    {
+      "address": "foundations/interaction/states",
+      "slug": "interaction-states",
+      "title": "States",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "b3339b30-4a6d-49b6-9a8b-8e581b2b1204.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/interaction/states/overview"
+        },
+        {
+          "name": "State layers",
+          "url": "https://m3.material.io/foundations/interaction/states/state-layers"
+        },
+        {
+          "name": "Applying states",
+          "url": "https://m3.material.io/foundations/interaction/states/applying-states"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:30:22.307Z",
+      "latestChunkTimestamp": "2026-06-10T08:01:52.186Z",
+      "sha256": "9e288b3a9f26ddd3c24d2b9c8ff1309a979bfeb14ae2bde6399588491c7baa52"
+    },
+    {
+      "address": "foundations/layout/bidirectionality-rtl",
+      "slug": "bidirectionality-rtl",
+      "title": "Bidirectionality & RTL",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "35f8449d-9b29-4224-95ac-65a0708c8722.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/foundations/layout/bidirectionality-rtl"
+        }
+      ],
+      "updatedTimestamp": "2026-08-05T08:56:11.377Z",
+      "latestChunkTimestamp": "2026-08-05T08:52:35.045Z",
+      "sha256": "d88e274a858b5c1dcf8bfda5dbabd96769b4259dc804559a0b80b31f8659aa19"
+    },
+    {
+      "address": "foundations/layout/breakpoints",
+      "slug": "breakpoints",
+      "title": "Breakpoints",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "16281dc1-7630-4e78-abaf-c9bc8be69663.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/layout/breakpoints/overview"
+        },
+        {
+          "name": "Compact",
+          "url": "https://m3.material.io/foundations/layout/breakpoints/compact"
+        },
+        {
+          "name": "Medium",
+          "url": "https://m3.material.io/foundations/layout/breakpoints/medium"
+        },
+        {
+          "name": "Expanded",
+          "url": "https://m3.material.io/foundations/layout/breakpoints/expanded"
+        },
+        {
+          "name": "Large & extra-large",
+          "url": "https://m3.material.io/foundations/layout/breakpoints/large-extra-large"
+        }
+      ],
+      "updatedTimestamp": "2026-11-17T21:08:25.668Z",
+      "latestChunkTimestamp": "2026-11-17T20:54:22.319Z",
+      "sha256": "083836acefead57c0516449bf31edf445334b969762d33f84ee22b667f8d71c6"
+    },
+    {
+      "address": "foundations/layout/canonical-examples",
+      "slug": "canonical-examples",
+      "title": "Canonical layout examples",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "23b84814-755b-469b-83a9-771fe027b0c0.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/layout/canonical-examples/overview"
+        },
+        {
+          "name": "Feed",
+          "url": "https://m3.material.io/foundations/layout/canonical-examples/feed"
+        },
+        {
+          "name": "List-detail",
+          "url": "https://m3.material.io/foundations/layout/canonical-examples/list-detail"
+        },
+        {
+          "name": "Supporting pane",
+          "url": "https://m3.material.io/foundations/layout/canonical-examples/supporting-pane"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T04:57:39.159Z",
+      "latestChunkTimestamp": "2026-05-19T05:05:38.462Z",
+      "sha256": "44c3f8d1ff90e8bed6f458aec2cae0c7278a6382c6c461221247088ea53d4b9d"
+    },
+    {
+      "address": "foundations/layout/grids-spacing",
+      "slug": "grids-spacing",
+      "title": "Grids & spacing",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "b375cd8c-5506-4ce1-8caa-9cc23eb2d996.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/layout/grids-spacing/overview"
+        },
+        {
+          "name": "Grids",
+          "url": "https://m3.material.io/foundations/layout/grids-spacing/grids"
+        },
+        {
+          "name": "Spacing",
+          "url": "https://m3.material.io/foundations/layout/grids-spacing/spacing"
+        },
+        {
+          "name": "Density",
+          "url": "https://m3.material.io/foundations/layout/grids-spacing/density"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:07:21.447Z",
+      "latestChunkTimestamp": "2026-05-15T15:09:23.265Z",
+      "sha256": "c005e3065db1cd827bb5f1399c3de05ee0dcf44ee6b20b263976d8ec167825e4"
+    },
+    {
+      "address": "foundations/layout/layout-overview",
+      "slug": "layout-overview",
+      "title": "Layout overview",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "a12b2de7-b2c4-4a79-8503-d3b1e8d4d601.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/layout/layout-overview/overview"
+        },
+        {
+          "name": "Parts of layout",
+          "url": "https://m3.material.io/foundations/layout/layout-overview/parts-of-layout"
+        },
+        {
+          "name": "Adaptive design",
+          "url": "https://m3.material.io/foundations/layout/layout-overview/adaptive-design"
+        }
+      ],
+      "updatedTimestamp": "2026-08-18T21:59:38.343Z",
+      "latestChunkTimestamp": "2026-08-18T21:41:20.769Z",
+      "sha256": "909ed6a4196fa8c6fc24b6f169ddf290bab763f7d487e776620350f1942be7b9"
+    },
+    {
+      "address": "foundations/layout/scaffold",
+      "slug": "scaffold",
+      "title": "Scaffold",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "7490d3ef-a222-47be-870a-3050bfcc5c59.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/layout/scaffold/overview"
+        },
+        {
+          "name": "Bars",
+          "url": "https://m3.material.io/foundations/layout/scaffold/bars"
+        },
+        {
+          "name": "Rails",
+          "url": "https://m3.material.io/foundations/layout/scaffold/rails"
+        },
+        {
+          "name": "Panes",
+          "url": "https://m3.material.io/foundations/layout/scaffold/panes"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:27:27.930Z",
+      "latestChunkTimestamp": "2026-05-19T05:01:43.964Z",
+      "sha256": "d623a6109a9517f91c2b7a03387a5609818406c397d4505cff002942191c9b42"
+    },
+    {
+      "address": "foundations/overview",
+      "slug": "overview",
+      "title": "Overview",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "4101047f-0a57-42f9-b537-2f1dcd7d1fa7.json",
+      "tabs": [
+        {
+          "name": "Principles",
+          "url": "https://m3.material.io/foundations/overview/principles"
+        },
+        {
+          "name": "Assistive technology",
+          "url": "https://m3.material.io/foundations/overview/assistive-technology"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:27:26.725Z",
+      "latestChunkTimestamp": "2026-07-17T03:18:49.888Z",
+      "sha256": "abb37cd138d23cd6a11e2097c5e980b99be2d07d1c6af7fa4bd6ac57479ffa4a"
+    },
+    {
+      "address": "foundations/usability",
+      "slug": "usability",
+      "title": "Usability",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "a6c4f773-9a84-4c74-aeed-7c915916827d.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/usability/overview"
+        },
+        {
+          "name": "Applying M3 Expressive",
+          "url": "https://m3.material.io/foundations/usability/applying-m3-expressive"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:36:34.121Z",
+      "latestChunkTimestamp": "2026-06-29T09:37:01.352Z",
+      "sha256": "89c40377ccce4c057baf7dfceee558e4c70587a46b5021e9691427d650703f5d"
+    },
+    {
+      "address": "foundations/watches",
+      "slug": "watches",
+      "title": "Design for watches",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "ece8884d-3ef7-4f41-af54-9a402b3bd527.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/watches/overview"
+        },
+        {
+          "name": "Foundations",
+          "url": "https://m3.material.io/foundations/watches/foundations"
+        },
+        {
+          "name": "Styles",
+          "url": "https://m3.material.io/foundations/watches/styles"
+        },
+        {
+          "name": "Layout",
+          "url": "https://m3.material.io/foundations/watches/layout"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:36:36.316Z",
+      "latestChunkTimestamp": "2026-06-16T12:24:25.423Z",
+      "sha256": "11da9d1e6a036ad971e5f2b9b856f121b6030ceec3526746e76806f814dde96b"
+    },
+    {
+      "address": "foundations/writing",
+      "slug": "writing-and-text",
+      "title": "Writing and text",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "672aa1bf-2faf-4bf9-b0b5-7a9d782da071.json",
+      "tabs": [
+        {
+          "name": "Best practices",
+          "url": "https://m3.material.io/foundations/writing/best-practices"
+        },
+        {
+          "name": "Text truncation",
+          "url": "https://m3.material.io/foundations/writing/text-truncation"
+        },
+        {
+          "name": "Text resizing",
+          "url": "https://m3.material.io/foundations/writing/text-resizing"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:36:35.129Z",
+      "latestChunkTimestamp": "2025-07-21T07:10:55.853Z",
+      "sha256": "881b896a1b06203a385fe3a51d4ad11c9c953a4a67238b7508327ad6d3d82708"
+    },
+    {
+      "address": "foundations/xr/components",
+      "slug": "xr-components",
+      "title": "XR components",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "eef0dedf-83d1-41d0-a4b0-7072b620e5ac.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/xr/components/overview"
+        },
+        {
+          "name": "App bars",
+          "url": "https://m3.material.io/foundations/xr/components/app-bars"
+        },
+        {
+          "name": "Dialogs",
+          "url": "https://m3.material.io/foundations/xr/components/dialogs"
+        },
+        {
+          "name": "Nav bar",
+          "url": "https://m3.material.io/foundations/xr/components/nav-bar"
+        },
+        {
+          "name": "Nav rail",
+          "url": "https://m3.material.io/foundations/xr/components/nav-rail"
+        },
+        {
+          "name": "Toolbars",
+          "url": "https://m3.material.io/foundations/xr/components/toolbars"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:32:25.430Z",
+      "latestChunkTimestamp": "2026-06-10T09:52:02.517Z",
+      "sha256": "4123261ce4575b1391ddf4fda234118e6a9dfe1a5ac5542b112f6a329cc395b3"
+    },
+    {
+      "address": "foundations/xr/design",
+      "slug": "xr-design",
+      "title": "Design for immersive XR",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "95a7d4f6-3a81-47b3-9e99-083b5daf66be.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/foundations/xr/design/overview"
+        },
+        {
+          "name": "Interaction",
+          "url": "https://m3.material.io/foundations/xr/design/interaction"
+        },
+        {
+          "name": "Layout",
+          "url": "https://m3.material.io/foundations/xr/design/layout"
+        },
+        {
+          "name": "Accessibility",
+          "url": "https://m3.material.io/foundations/xr/design/accessibility"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T07:32:25.090Z",
+      "latestChunkTimestamp": "2026-06-16T12:29:53.383Z",
+      "sha256": "6cc229d1b61e1dd5ae004f4de66c2b604afe709951582a99377232b99fd6b589"
+    },
+    {
+      "address": "styles",
+      "slug": "styles",
+      "title": "Styles",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "fb17261d-e51b-4919-951b-1ac53484b19e.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/styles"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:32:35.561Z",
+      "latestChunkTimestamp": "2026-06-18T11:36:51.619Z",
+      "sha256": "2820a836d14097038157909afd61af938b9e4166ffc86a209154c8c432eefed6"
+    },
+    {
+      "address": "styles/color/advanced",
+      "slug": "advanced",
+      "title": "Advanced customizations",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "eee5a035-c309-4c67-afb5-6b4c6dd8ec4e.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/styles/color/advanced/overview"
+        },
+        {
+          "name": "Apply colors",
+          "url": "https://m3.material.io/styles/color/advanced/apply-colors"
+        },
+        {
+          "name": "Define new colors",
+          "url": "https://m3.material.io/styles/color/advanced/define-new-colors"
+        },
+        {
+          "name": "Adjust existing colors",
+          "url": "https://m3.material.io/styles/color/advanced/adjust-existing-colors"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T04:53:46.229Z",
+      "latestChunkTimestamp": "2025-07-01T13:06:35.309Z",
+      "sha256": "c0ab3588a9536c7b3bec232655327e5947f72c2a9a85f5fe5aee3c9cde31a9cd"
+    },
+    {
+      "address": "styles/color/choosing-a-scheme",
+      "slug": "choosing-a-scheme",
+      "title": "Choosing a scheme",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "a4aa0cf5-4017-4dea-ae51-edb8e950bd2c.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/styles/color/choosing-a-scheme"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T04:58:33.154Z",
+      "latestChunkTimestamp": "2025-01-22T03:02:17.342Z",
+      "sha256": "4e0a7f2b30fb57f1bfc4f12418627d8005916e85bba7dca4be09704238a44951"
+    },
+    {
+      "address": "styles/color/dynamic",
+      "slug": "dynamic",
+      "title": "Dynamic color schemes",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "03571013-d450-49cc-8300-4c7ee70bb4ca.json",
+      "tabs": [
+        {
+          "name": "Choosing a source",
+          "url": "https://m3.material.io/styles/color/dynamic/choosing-a-source"
+        },
+        {
+          "name": "User-generated source",
+          "url": "https://m3.material.io/styles/color/dynamic/user-generated-source"
+        },
+        {
+          "name": "Content-based source",
+          "url": "https://m3.material.io/styles/color/dynamic/content-based-source"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:04:01.999Z",
+      "latestChunkTimestamp": "2026-05-08T13:30:10.337Z",
+      "sha256": "c39b01db666e622cc6cb2566e93b3d657358a52acd168a7662e1e711dc351c6b"
+    },
+    {
+      "address": "styles/color/resources",
+      "slug": "color-resources",
+      "title": "Color resources",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "e5cd1701-c004-498e-a4ec-620446227c51.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/styles/color/resources"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T04:58:29.062Z",
+      "latestChunkTimestamp": "2024-12-11T16:01:24.780Z",
+      "sha256": "6a5d400f3f34ef5a5c6d0094e9a4b1884508036930f55f32b4d4e43c94216b6a"
+    },
+    {
+      "address": "styles/color/roles",
+      "slug": "color-roles",
+      "title": "Color roles",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "ced25aa3-a367-44c6-a47e-439bc9e59d68.json",
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/styles/color/roles"
+        }
+      ],
+      "updatedTimestamp": "2026-07-27T13:48:22.900Z",
+      "latestChunkTimestamp": "2026-07-27T12:40:44.170Z",
+      "sha256": "7742939205901ad4359eafe19288a653bb479170c120600aab67549bac854911"
+    },
+    {
+      "address": "styles/color/static",
+      "slug": "static",
+      "title": "Static color schemes",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "247d635f-924c-4e83-8383-94965fe769e2.json",
+      "tabs": [
+        {
+          "name": "Baseline",
+          "url": "https://m3.material.io/styles/color/static/baseline"
+        },
+        {
+          "name": "Custom brand",
+          "url": "https://m3.material.io/styles/color/static/custom-brand"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:32:35.739Z",
+      "latestChunkTimestamp": "2026-02-11T21:53:46.618Z",
+      "sha256": "1386650c58a8b3d00b9e16c87eefc4dcaa9faae947faf0b256dae168d5f1e174"
+    },
+    {
+      "address": "styles/color/system",
+      "slug": "color",
+      "title": "Color system",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "89e1e9ce-0d9c-4391-9182-818434527cda.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/styles/color/system/overview"
+        },
+        {
+          "name": "How the system works",
+          "url": "https://m3.material.io/styles/color/system/how-the-system-works"
+        }
+      ],
+      "updatedTimestamp": "2026-07-23T20:32:56.894Z",
+      "latestChunkTimestamp": "2026-07-23T20:32:08.343Z",
+      "sha256": "c934a16cea2b84bc07beaba9290018e01257c1e1fe2bb6db649f3c9cfb20dcb1"
+    },
+    {
+      "address": "styles/elevation",
+      "slug": "elevation",
+      "title": "Elevation",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "38354be9-206b-4988-96a8-0f2a88074511.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/styles/elevation/overview"
+        },
+        {
+          "name": "Applying elevation",
+          "url": "https://m3.material.io/styles/elevation/applying-elevation"
+        },
+        {
+          "name": "Tokens",
+          "url": "https://m3.material.io/styles/elevation/tokens"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:03:59.318Z",
+      "latestChunkTimestamp": "2026-01-09T16:38:46.228Z",
+      "sha256": "5a36457832e2d641ee98ea99ac46aec5da8a57074d24ba8864417fa2af396b06"
+    },
+    {
+      "address": "styles/icons",
+      "slug": "icons",
+      "title": "Icons",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "17aed561-a58a-44d4-852e-1e5be253a641.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/styles/icons/overview"
+        },
+        {
+          "name": "Designing icons",
+          "url": "https://m3.material.io/styles/icons/designing-icons"
+        },
+        {
+          "name": "Applying icons",
+          "url": "https://m3.material.io/styles/icons/applying-icons"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:07:23.551Z",
+      "latestChunkTimestamp": "2026-07-09T07:51:02.099Z",
+      "sha256": "41767522ac8ff78809fa7474173290476c2713dc6fc2dd4acb4ec790dc2c1af4"
+    },
+    {
+      "address": "styles/motion/easing-and-duration",
+      "slug": "motion-easing-and-duration",
+      "title": "Easing and duration",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "1d658c3f-ba19-48be-9b71-872c72c7166e.json",
+      "tabs": [
+        {
+          "name": "Applying easing and duration",
+          "url": "https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration"
+        },
+        {
+          "name": "Tokens & specs",
+          "url": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:03:58.337Z",
+      "latestChunkTimestamp": "2025-07-15T12:24:07.417Z",
+      "leftOut": {
+        "reason": "left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of the motion overview",
+        "replacement": {
+          "name": "styles/motion/overview",
+          "address": "styles/motion/overview"
+        }
+      }
+    },
+    {
+      "address": "styles/motion/overview",
+      "slug": "motion-overview",
+      "title": "Motion physics system",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "ccf2c3e9-82b5-4c4a-9570-b0d08d95c0c1.json",
+      "tabs": [
+        {
+          "name": "How it works",
+          "url": "https://m3.material.io/styles/motion/overview/how-it-works"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/styles/motion/overview/specs"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:25:55.367Z",
+      "latestChunkTimestamp": "2026-06-23T08:40:51.683Z",
+      "sha256": "1e306a46e2f3641e618052a4dbaf54881cafb2db19cd1cce6415e116b7746385"
+    },
+    {
+      "address": "styles/motion/transitions",
+      "slug": "motion-transitions",
+      "title": "Transitions",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "2b9bdc79-df8e-4ad2-bdca-e0a3f083cd33.json",
+      "tabs": [
+        {
+          "name": "Transition patterns",
+          "url": "https://m3.material.io/styles/motion/transitions/transition-patterns"
+        },
+        {
+          "name": "Applying transitions",
+          "url": "https://m3.material.io/styles/motion/transitions/applying-transitions"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:34:42.925Z",
+      "latestChunkTimestamp": "2026-06-08T09:10:22.675Z",
+      "leftOut": {
+        "reason": "left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of the motion overview",
+        "replacement": {
+          "name": "styles/motion/overview",
+          "address": "styles/motion/overview"
+        }
+      }
+    },
+    {
+      "address": "styles/shape",
+      "slug": "shape",
+      "title": "Shape",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "5e04e8f6-7da6-475e-a1b0-3818021c0cea.json",
+      "tabs": [
+        {
+          "name": "Overview & principles",
+          "url": "https://m3.material.io/styles/shape/overview-principles"
+        },
+        {
+          "name": "Corner radius scale",
+          "url": "https://m3.material.io/styles/shape/corner-radius-scale"
+        },
+        {
+          "name": "Shape morph",
+          "url": "https://m3.material.io/styles/shape/shape-morph"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:28:54.725Z",
+      "latestChunkTimestamp": "2026-05-06T09:07:22.488Z",
+      "sha256": "59248298436aacf6ace0ac1d1280e4d63b8b40d9319e1b334f36da9689d838b3"
+    },
+    {
+      "address": "styles/spacing",
+      "slug": "spacing",
+      "title": "Spacing",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "36e81931-9b87-406f-9ec5-c0cc049564d8.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/styles/spacing/overview"
+        },
+        {
+          "name": "Applying spacing",
+          "url": "https://m3.material.io/styles/spacing/applying-spacing"
+        },
+        {
+          "name": "Tokens",
+          "url": "https://m3.material.io/styles/spacing/tokens"
+        }
+      ],
+      "updatedTimestamp": "2026-07-17T05:30:24.800Z",
+      "latestChunkTimestamp": "2026-05-19T17:50:12.444Z",
+      "sha256": "14b778a3a28ae3b9dfe78335e20728ca1c24fffd643244919a52ddde1f97f4d8"
+    },
+    {
+      "address": "styles/typography",
+      "slug": "typography",
+      "title": "Typography",
+      "release": "2026-11-19_06-20-01",
+      "pulled": "2026-12-02",
+      "contentFile": "f6a1d89a-1bbf-46d1-a177-f13b074897a5.json",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/styles/typography/overview"
+        },
+        {
+          "name": "Fonts",
+          "url": "https://m3.material.io/styles/typography/fonts"
+        },
+        {
+          "name": "Type scale & tokens",
+          "url": "https://m3.material.io/styles/typography/type-scale-tokens"
+        },
+        {
+          "name": "Applying type",
+          "url": "https://m3.material.io/styles/typography/applying-type"
+        },
+        {
+          "name": "Editorial treatments",
+          "url": "https://m3.material.io/styles/typography/editorial-treatments"
+        }
+      ],
+      "updatedTimestamp": "2026-08-28T15:09:40.768Z",
+      "latestChunkTimestamp": "2026-08-28T15:08:38.601Z",
+      "sha256": "6171c787d29caeb27c9abf41edaf4a89928b5483bf225426dcc72bac2c023aea"
+    }
+  ]
+}

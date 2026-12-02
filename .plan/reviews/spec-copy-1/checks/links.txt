@@ -1,0 +1,21 @@
+# probes/links.ts at 465388450: each relative link of m3-spec/, its file and its anchor under GitHub's heading slug
+no file index.md navigation-rail.md#overview
+no file index.md button-groups.md#overview
+{ total: 1245, missingFile: 2, missingAnchor: 21 }
+unresolved anchors: [
+  [ 'overview-principles', 8 ],
+  [ 'large-extra-large', 8 ],
+  [ 'tab-1', 5 ]
+]
+absolute hosts: [
+  [ 'firebasestorage.googleapis.com', 2327 ],
+  [ 'developer.android.com', 146 ],
+  [ 'm3.material.io', 91 ],
+  [ 'www.figma.com', 39 ],
+  [ 'github.com', 26 ],
+  [ 'fonts.google.com', 22 ],
+  [ 'goo.gle', 12 ],
+  [ 'www.w3.org', 5 ],
+  [ 'www.apstylebook.com', 4 ],
+  [ 'design.google', 3 ]
+]

@@ -1,0 +1,79 @@
+# The feature proof's runs, 2026-12-02, in /workspaces/worktrees/f at 465388450 (repo/spec-copy-1, PR #452).
+# Every edit below was restored from HEAD; git status was clean after each.
+
+== The node tests, unmutated
+aube exec vitest run --project repo .scripts/m3-spec
+ Test Files  3 passed (3)
+      Tests  68 passed (68)
+(cd packages/tproc && aube exec vitest run tests/store/Store.node.test.ts tests/scripts/convert.node.test.ts)
+ Test Files  2 passed (2)
+      Tests  68 passed (68)
+
+== The check
+aube exec just m3-spec-check
+The copy matches the store.
+exit 0
+
+== The check against a hand edit of a page's text (not a generated part)
+sed: components/switch.md, "Switches are the best way" -> "Switches are the WORST way"
+The copy differs from what the build writes from the store: manifest.json. Run `just m3-spec-build`.
+exit 1   (the page's SHA-256 in the manifest no longer matches)
+
+== The freshness check without an install and without a browser
+git archive 465388450 into an empty scratch directory: no node_modules
+node v26.13.1; GITHUB_OUTPUT=<scratch>/fresh-out.txt node .scripts/m3-spec/fresh.ts
+site: release 2026-11-19_06-20-01
+No page of the copy changed.
+exit 0
+GITHUB_OUTPUT: pages=
+
+== Page pulls, reproduced (just m3-spec-pull <page> --report <scratch file>)
+components/switch           exit 0; git status after it: clean (byte-identical copy and manifest)
+components/menus            exit 0; git status after it: clean. Its report: 2 parts left out ("Baseline variant",
+                            "Menu (baseline)"), 1 hidden block, 1 link outside the manifest
+                            (https://m3.material.io/m3/pages/understanding-layout/density), 0 unruled, the 3 gaps
+components/segmented-buttons exit 0; git status after it: clean. Its report: the page left out, in its note's words
+
+== The part anchors of a page's head, in Chromium (probes/anchor.mjs)
+https://m3.material.io/components/menus/specs: the two ids that menus.md's head links,
+a80df2f9-8610-4ce0-b3a3-b9ee749d5c98 and 8a8d697a-cd74-44c2-b502-f7ce0704d44e, are each on 1 element,
+the nearest element with an id around the headings "Menu (baseline)" and "Baseline variant".
+
+== The image tool (P12)
+just m3-spec-images components/switch
+components/switch: 34 images in /workspaces/worktrees/f/.m3-spec-cache/images/components/switch/, 34 fetched
+image lines in switch.md: 34; files: 34; git status --untracked-files=all: 0 lines
+specs-5.png opened with the file-reading tool: the track 52 by 32, the handle 16 off and 24 on.
+The cache was removed afterwards; the slot had none before.
+
+== Mutations (probes/mutate.ts with probes/mutations.tsv), each against the node tests, each restored with git checkout
+M1-field-allowlist      convert.ts checkFields never refuses              Tests 1 failed | 67 passed
+M2-email-scan           convert.ts the email pattern matches nothing     Tests 1 failed | 67 passed
+M3-tracking             links.ts TRACKING matches nothing                 Tests 2 failed | 66 passed
+M4-hidden-block         convert.ts a hidden block's chunks are converted  Tests 1 failed | 67 passed
+M5-baseline-part        convert.ts no baseline heading cuts               Tests 2 failed | 66 passed
+M6-baseline-set         build.ts a (baseline)/[Deprecated] set is kept    Tests 1 failed | 67 passed
+M6b-deprecated-token    build.ts a deprecated token is kept               Tests 1 failed | 67 passed
+M7-variant-table        convert.ts no variant table is recognised        Tests 2 failed | 66 passed
+M8-page-left-out        convert.ts the note leaves no page out            Tests 2 failed | 66 passed
+M9-fresh-chunk          fresh.ts the chunk timestamp isn't compared       Tests 1 failed | 67 passed
+M10-precedence          convert.ts the head loses the precedence sentence Tests 1 failed | 67 passed
+M11-robots              pull.ts robots.txt rules are never kept           Tests 1 failed | 67 passed
+M12-element-refusal     html.ts an unlisted element is converted          Tests 1 failed | 67 passed
+M16-plaintext-element   html.ts an element in a plain field is accepted   Tests 1 failed | 67 passed
+M19-hidden-section      convert.ts a hidden section is converted          Tests 1 failed | 67 passed
+M23-store-tables        tproc convert.ts no table records its sets        Tests 1 failed | 67 passed (tproc)
+-- survived
+M14-two-releases        pull.ts a pull of two releases doesn't refuse     Tests 68 passed
+M17-utm-scan            convert.ts the utm_ scan matches nothing          Tests 68 passed
+M20-fresh-page-ts       fresh.ts the page's own timestamp isn't compared  Tests 68 passed
+M22-noContent           pull.ts a load with no content file isn't listed  Tests 68 passed
+M21-attr-href-only      html.ts an <a> without href links its id          Tests 68 passed: no fixture has an <a> without
+                        href; this mutation tests nothing that a property requires, and isn't a finding.
+
+== verify on 465388450, run 46962996493 (pull_request), read 2026-12-02 ~20:55 UTC
+scope success; static success (its step "aube exec just m3-spec-check": success); docs success; measurements success;
+webkit success; system-deps x3 success; records skipped; deploy skipped;
+chromium in_progress at first; re-read before the commit: chromium success; firefox in_progress.
+The m3-spec and tproc node tests are in the `repo` and tproc node projects, which only the chromium job runs
+("Every project"). The firefox and webkit jobs run '*/firefox' and '*/webkit' only.
