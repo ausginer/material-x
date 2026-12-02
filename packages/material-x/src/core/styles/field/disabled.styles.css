@@ -4,7 +4,6 @@
   }
 
   .label {
-    color: var(--_label-text-color);
     opacity: var(--_label-text-opacity);
   }
 

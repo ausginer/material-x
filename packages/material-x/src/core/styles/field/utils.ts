@@ -38,7 +38,6 @@ export const textFieldAllowedTokensSelector: GroupSelector =
     'container.padding.inline',
     'container.icon.padding.inline',
     'container.focus.padding.block',
-    'input-text.placeholder.color',
     'input-text.suffix.color',
     'input-text.prefix.color',
     'input-text.prefix.gap',

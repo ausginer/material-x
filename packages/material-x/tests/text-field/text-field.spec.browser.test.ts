@@ -330,6 +330,41 @@ describe('text field colour contract', () => {
   );
 });
 
+/** The states in which an empty field's label stays at rest. */
+const RESTING_LABEL_STATES = [
+  'rest',
+  'hover',
+  'error',
+  'error hover',
+  'disabled',
+] as const;
+
+describe('text field empty label colour contract', () => {
+  it.each(
+    CASES.flatMap((testCase) =>
+      RESTING_LABEL_STATES.map((state) => ({ ...testCase, state })),
+    ),
+  )(
+    'should draw the $tag $name empty label in its $state colour (#164)',
+    async ({ tag, outlined, state, ...variant }) => {
+      const disabled = state === 'disabled';
+      const values = await resolveTokens({ ...variant, outlined }, state, [
+        'label-text.color',
+        ...(disabled ? ['label-text.opacity'] : []),
+      ]);
+      const field = await createField(tag, outlined, { disabled });
+      await enter(field, state);
+
+      expect(paintedColor(getSlotted(field, 'label'), 'color')).toEqual(
+        expectedColor(
+          values['label-text.color']!,
+          disabled ? values['label-text.opacity']! : 1,
+        ),
+      );
+    },
+  );
+});
+
 type Edge = Readonly<{
   name: string;
   token: string;

@@ -264,7 +264,7 @@ slot:has-slotted {
   font-size: var(--_label-text-size);
   line-height: var(--_label-text-line-height);
   letter-spacing: var(--_label-text-tracking);
-  color: var(--_input-text-placeholder-color);
+  color: var(--_label-text-color);
   text-wrap: nowrap;
 }
 
@@ -315,7 +315,6 @@ slot:has-slotted {
   }
 
   .label :has-slotted {
-    color: var(--_label-text-color);
     translate: 0
       calc(
         -1 *
