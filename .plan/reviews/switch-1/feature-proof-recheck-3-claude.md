@@ -17,13 +17,12 @@ Browsers: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on L
 
 ## `verify`
 
-**Run [46987828140](https://github.com/ausginer/material-x/actions/runs/46987828140) on `412840fe3` was in progress when this record was committed.** It is the first run since `bdc063a06`.
+**Run [46987828140](https://github.com/ausginer/material-x/actions/runs/46987828140) on `412840fe3`: failure, only through the 10 switch visual rows.** It is the first run since `bdc063a06`.
 
-- `scope`, `static`, `docs` and `measurements` had passed.
-- `chromium`, `firefox` and `webkit` were running.
-- The 10 switch visual rows have no baselines on this branch until #456 merges, so `chromium` is expected to fail on them.
+- `chromium` fails 10 of 7182 rows. Each is in `switch.visual.browser.test.ts`, with _No existing reference screenshot found_; #456 records those baselines. The other 239 files pass.
+- `firefox`, `webkit`, `scope`, `static`, `docs` and `measurements` pass.
 
-So this review's verdict for the unmutated pass in Firefox and WebKit waits on that run. Meanwhile, I ran the switch files unmutated in Firefox and WebKit locally, and they pass.
+So the affected files pass in Firefox and WebKit, in CI as locally. The gate passes once #456's baselines are on the branch.
 
 ## Scope
 
@@ -93,6 +92,6 @@ So this review's verdict for the unmutated pass in Firefox and WebKit waits on t
 
 ## Routing
 
-- **Gate:** `verify` 46987828140 on `412840fe3`, which has to pass in Firefox and WebKit for the affected files. Its `chromium` job's switch visual rows wait for #456.
+- **Gate:** `verify` on the final head. On `412840fe3` it fails only on the switch visual rows, which wait for #456.
 - **Owner:** #456 can be merged as recorded.
 - **Architect:** the switch's acceptance, once `verify` passes on the final head.
