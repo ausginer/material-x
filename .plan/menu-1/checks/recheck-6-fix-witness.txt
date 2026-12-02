@@ -1,0 +1,25 @@
+# recheck-6-fix-witness.txt, run 2026-12-02 by the implementer in slot b from packages/material-x, on 8bc87f418 with the rows of recheck-6-1 and recheck-6-2, in Chromium.
+# Mutation: src/menu/styles/item/main.styles.css grid-template-rows: auto auto, as at 6b02bec78. Command: aube exec just test-spec tests/menu/menu.spec.browser.test.ts tests/select/select.spec.browser.test.ts
+
+     × should render a one-line item with icons at its height 124ms
+     × should centre a one-line item’s label on its icons’ axis 80ms
+     × should render an item with icons at its height 128ms
+     × should render an item with icons at its height 163ms
+     × should render an item with icons at its height 88ms
+     × should render an item with icons at its height 90ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/menu/menu.spec.browser.test.ts:240 > mx-menu item contract > should render a one-line item with icons at its height
+AssertionError: expected 46 to be 44 // Object.is equality
+ FAIL  |spec (chromium)| tests/menu/menu.spec.browser.test.ts:249 > mx-menu item contract > should centre a one-line item’s label on its icons’ axis
+AssertionError: expected [ 5, 5 ] to deeply equal [ +0, +0 ]
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:461 > select filled menu contract, standard > should render an item with icons at its height
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:461 > select filled menu contract, vibrant > should render an item with icons at its height
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:461 > select outlined menu contract, standard > should render an item with icons at its height
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:461 > select outlined menu contract, vibrant > should render an item with icons at its height
+AssertionError: expected 46 to be 44 // Object.is equality
+ Test Files  2 failed (2)
+      Tests  6 failed | 225 passed (231)
+
+# Unmutated, same command:
+ Test Files  2 passed (2)
+      Tests  231 passed (231)

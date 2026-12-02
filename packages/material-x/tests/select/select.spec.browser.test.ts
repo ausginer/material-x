@@ -455,11 +455,14 @@ describe.each(
     );
   });
 
-  it('should render each item at its height', async () => {
+  it.each([
+    { name: 'with no icons', index: 1 },
+    { name: 'with icons', index: 0 },
+  ])('should render an item $name at its height', async ({ index }) => {
     const values = await resolveMenuTokens('menu.common', ['menu-item.height']);
     const select = await open();
 
-    expect(getOption(select, 1).getBoundingClientRect().height).toBe(
+    expect(getOption(select, index).getBoundingClientRect().height).toBe(
       pixels(values['menu-item.height']!),
     );
   });

@@ -151,6 +151,15 @@ On the owner's reading of #434's baselines at `6b02bec78`, relayed by the coordi
 - **Witness,** in Chromium, at `6b02bec78`'s item styles: the 2 new rows fail, with 46 for 44 and centres 5px apart, and the spec's 52 other rows pass. With the fix, `tests/menu` and `tests/select` pass 432 with 1 skipped. By `RD-91` property 9, `mx-option` draws through the same styles, so a select's option with an icon was 46px too and is now 44.
 - **The visual rows change:** both of the menu's baselines draw Cut and Paste 2px shorter, each with its label on its icon's axis. The select's visual fixture has no icons, so its baselines don't change. They're recorded in CI with `record-baselines`.
 
+## Fixes of the sixth recheck
+
+On the [sixth recheck](reviews/recheck-6-claude.md) at `8bc87f418`.
+
+- **recheck-6-1:** the select's height row reads Banana, with no icons, and Apple, with both icons, as _should render an item with no icons at its height_ and _with icons_, in both variants and both colour styles.
+- **recheck-6-2:** the header of `menu.spec.browser.test.ts` names the axis row as the one row that reads no value: no token gives the axis, so it compares the icons' centres with the label's.
+
+**Witness,** in Chromium, with the readings in [`recheck-6-fix-witness.txt`](checks/recheck-6-fix-witness.txt). Under r6-rows-auto, the item's rows as `auto auto`, 6 rows fail: the menu's two rows, and the select's _with icons_ row in each of its 4 describes, with 46 for 44. No other row fails. Unmutated, `menu.spec` and `select.spec` pass 231 of 231. The rows draw nothing, so no visual row changes.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).

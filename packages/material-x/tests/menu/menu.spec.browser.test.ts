@@ -3,7 +3,9 @@
  * the token of `md.comp.menus`, or of the colour style's set, that the package
  * selects, through the package's `effective`. The entry and exit compare with
  * tproc's motion table. The container's block padding compares with a literal,
- * `BLOCK_PADDING`, and a divider's space with `DIVIDER_SPACE`.
+ * `BLOCK_PADDING`, and a divider's space with `DIVIDER_SPACE`. One row reads
+ * no value: a one-line item's icons are centred on its label's centre, which
+ * no token gives, so it compares their centres with each other.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
