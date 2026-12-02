@@ -408,6 +408,24 @@ describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
   });
 });
 
+describe('select filled field focus contract', () => {
+  // The filled select keeps its own set's height token, until the decision on
+  // which sets draw the select's field says otherwise (#426).
+  it('should draw the focused active indicator at its set’s height', async () => {
+    const token =
+      'md.comp.filled-select.text-field.focus.active-indicator.height';
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: [token],
+    });
+    const select = await createSelect(false);
+    await enter(select, 'focus');
+
+    expect(
+      getComputedStyle(getPart(select, '.notched-outline')).borderBlockEndWidth,
+    ).toBe(values[token]);
+  });
+});
+
 // The menu's block padding, an item's inline padding, the gap between an
 // item's parts and a disabled item's opacity have no row until the select's
 // menu draws the expressive menu (#414).

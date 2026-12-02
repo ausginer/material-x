@@ -557,6 +557,11 @@ type Edge = Readonly<{
    * The row at rest compares with it, and not with the package's value.
    */
   restToken?: string;
+  /**
+   * The Material token of the focused edge, which the package names by hand.
+   * The focused and error-focused rows compare with it (#426).
+   */
+  focusToken?: string;
   element: (field: HTMLElement) => HTMLElement;
   variants: 'filled' | 'outlined';
 }>;
@@ -566,6 +571,7 @@ const EDGES: readonly Edge[] = [
     name: 'active indicator',
     token: 'active-indicator.thickness',
     restToken: 'md.comp.filled-text-field.active-indicator.height',
+    focusToken: 'md.comp.filled-text-field.focus.active-indicator.thickness',
     element: (field) => getPart(field, '.notched-outline'),
     variants: 'filled',
   },
@@ -600,16 +606,18 @@ describe('text field edge contract', () => {
   it.each(EDGE_ROWS)(
     'should draw the $tag $name $edge.name at its $state width',
     async ({ tag, outlined, edge, state, ...variant }) => {
-      const expected =
-        state === 'rest' && edge.restToken
-          ? (
-              await commands.resolveMaterialTokens({
-                tokens: [edge.restToken],
-              })
-            ).values[edge.restToken]
-          : (
-              await resolveTokens({ ...variant, outlined }, state, [edge.token])
-            )[edge.token];
+      const materialToken =
+        state === 'rest'
+          ? edge.restToken
+          : state === 'focus' || state === 'error focus'
+            ? edge.focusToken
+            : undefined;
+      const expected = materialToken
+        ? (await commands.resolveMaterialTokens({ tokens: [materialToken] }))
+            .values[materialToken]
+        : (await resolveTokens({ ...variant, outlined }, state, [edge.token]))[
+            edge.token
+          ];
       const field = await createField(tag, outlined, {
         disabled: state === 'disabled',
       });
