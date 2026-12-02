@@ -89,3 +89,48 @@ All six repairs can start at once, in the work list's order. The pull request op
 - **2026-12-02** — written.
 - **2026-12-02, #426 joins the unit,** on the coordinator's request after the owner answered its Q1 with (a), the 3 px thickness token. It shares `src/core/styles/field/utils.ts` and the edge rows with #165. Until then, reading 7 ended _"Not in this unit (Not in scope)"_, and _Not in scope_ listed the focused indicator as seen and not registered.
 - **2026-12-02, #437 joins the unit and #438 is routed,** by the architect, on the coordinator's request after the [feature proof](reviews/feature-proof-claude.md) at `7d8f06a56`. #437 is proof-2: it changes the field's token packages that #165's repair changes, and its rows in error are the rows that proof-1 owes, so a separate unit would edit the same lines and rows after this one. #438 is proof-3. Until then, the header named six issues; reading 8, design step 7 and work list items 7 and 8 didn't exist; design step 1 ended _"No rendered value changes, which the size reading and the existing rows show."_; and _Not in scope_ listed _"The select's `SPECIAL_FIELD_TOKENS` entry for `input-text.placeholder.color`, for #418 or #419."_
+
+## Acceptance of #432, 2026-12-02
+
+**Accepted by the architect at `1b0d097c2`,** the head of #432, against each issue that it closes, as its contract reads at that commit, on the coordinator's task, in slot g:
+
+| Issue | Contract | Decisions it names |
+| --- | --- | --- |
+| #162 | `repo:RF-97`, revision 0 | `repo:RD-20`; `repo:RF-81`'s ruling on the scale |
+| #163 | `repo:RF-98`, revision 0 | `repo:RD-20` |
+| #164 | `repo:RF-99`, revision 0 | `repo:RD-20` |
+| #165 | `repo:RF-100`, revision 0 | `repo:RD-34` |
+| #326 | #326 r1 | `repo:RD-20` |
+| #426 | #426 r0 | `repo:RD-90` property 1, on `material-x/menu-1` at `432fd08c2`, unchanged there since; `repo:RD-20` |
+| #437 | #437 r0 | `repo:RD-20` |
+
+Each issue has an _Accepted for closure at `1b0d097c2`, revision N_ comment. The comment is due on #326, #426 and #437, which have a `tier:` label ([Closing](../../.agents/docs/findings.md#closing)). It is also due on #162 to #165, which are open frozen entries ([A frozen entry](../../.agents/docs/findings.md#a-frozen-entry)), so the register isn't edited. Before posting, the architect read each issue's comments. #326 has Amendment 1, and the others have none. #432 says `Closes` for all seven.
+
+**What it rests on:**
+
+- **`verify` run 46965079532 passed at `1b0d097c2`,** with every job. That head has #433's baselines, merged at `bee318f40`, and `main` at `f1ca75877`, #415's comparator included. So #162's row passes in the three engines, as `RF-97` requires, and the visual rows pass against #433's baselines under #415's comparator, which counts antialiased pixels.
+- **The [feature proof](reviews/feature-proof-claude.md) at `7d8f06a56`** finds #162 to #164, #326 and #426 met in the three engines, with every mutation as expected. It found proof-1 in #165's repair, and proof-2, which is now #437. proof-3 is #438.
+- **The [recheck](reviews/feature-proof-recheck-claude.md) at `293655674`** finds proof-1, so `RF-100`, and #437's properties 1 and 2 met in the three engines, with each witness failing under its mutation. It found recheck-1, tier C: the report's count of #437's rows.
+- **`c90818b91` fixes recheck-1,** read by the architect. It changes one line of the report, which now counts 96 rows and six more, as the recheck counted them. No review followed it, and none is owed for a record-only count.
+- **After `293655674`, the branch's source changes come from `main` alone.** `1b0d097c2` changes one file under the unit's paths: `src/core/animations/ripple/ripple.ts`, by #405, which removes one line.
+- **Read by the architect at `1b0d097c2`:**
+  - #160's populated-label row is a plain row and cites #162.
+  - A row keeps a disabled field in error in `:state(error)`, which is #326 property 2.
+  - The select's spec file compares its focused filled indicator with `md.comp.filled-select.text-field.focus.active-indicator.height`, which is #426 property 2.
+- **No decision is minted, so no status sentence is owed.** The plan says so. `RD-90` is on `material-x/menu-1` and not on this branch.
+
+**`main` before the merge.** #446 and #423 are merging into `main`, so the branch takes `main` once more. Simulated with `git merge-tree`, with `main` at `f1ca75877` and #446 at `fb6f34723` and #423 at `c8856d82e`, each taken as a squash: the update merges without a conflict. Outside `.plan/`, it changes `findings.md`, `test-architecture.md`, `finding.ts` and `finding.node.test.ts`, and no file under `packages/`. **The acceptance holds across that update** when:
+
+- the update brings only `main`'s commits;
+- it changes no file under `packages/material-x/`;
+- `verify` passes on the updated head.
+
+Otherwise, or after an amendment of one of the seven contracts or a change of a decision that they name, the acceptance is given again.
+
+**Open, beyond the unit:**
+
+- **#438, tier C:** work list item 8 isn't done, because `material-x/menu-1` isn't on `main`. So `material-x/menu-1` removes the select's `input-text.placeholder.color` entry, with #438's row, if it merges after this unit (_Not in scope_).
+- **#435:** the recheck's note for the architect. In WebKit, 5 of 17 failures that it logged fired no event, and #435's body names only the events firing at Banana. Whether that changes #435's _What happens_ is for #435's own task. It isn't a finding of this unit.
+- No new finding.
+
+**Next:** the coordinator brings `main` into the branch once #446 and #423 have merged, and reads `verify` on it. Then the owner merges #432.
