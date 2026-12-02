@@ -1,0 +1,78 @@
+# Review of #440 (tsrs as the package typecheck), the reviewer's runs.
+# Tree: repo/tsrs-typecheck-1 at 29aa31fd1f87c5e9512cfc7e56a194e4bfc5b646, slot h, clean. 2026-12-02, 17:28 to 17:36 UTC.
+# Another session ran browser suites on the machine. Load average 2.3 to 2.9; about 10 GiB available.
+
+## 1. Versions
+
+$ aube exec -- tsc --version              -> Version 7.0.2
+$ aube exec -- tsrs --version             -> Version 7.1.0-beta (tsrs 7.1.0-beta.tsrs8, microsoft/TypeScript@3e9236361fa9)
+node_modules/.bin/tsc -> node_modules/@typescript/native/bin/tsc; node_modules/.bin/tsrs -> node_modules/tsrs/bin/tsrs
+
+## 2. `just typecheck`, once, with probes/peak-tree-rss.mjs.txt (summed VmRSS of the process tree every 50 ms)
+
+$ node peak.mjs aube exec just typecheck
+ NX   16 tasks: 16 succeeded
+  Run duration:      5.3s
+PEAK exit=0 wall=6.1s peak-tree-rss=1.53GiB
+No "error TS" in the output. The "before" reading (tsc 7.0.2) was not repeated.
+
+## 3. `just typecheck-declarations`
+
+$ aube exec just typecheck-declarations   -> exit 0; its last command: tsc -p tsconfig.declarations.json (7.0.2, §1)
+
+## 4. ripple.ts lint
+
+$ cd packages/material-x && aube exec just lint src/core/animations/ripple/ripple.ts   -> exit 0
+  oxlint src/core/animations/ripple/ripple.ts
+  eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts src/core/animations/ripple/ripple.ts
+
+## 5. tsrs with the directive put back (probe; the file restored with git checkout, tree clean after)
+
+$ cd packages/material-x && aube exec -- tsrs -p tsconfig.json --noEmit   -> exit 2
+src/core/animations/ripple/ripple.ts(177,3): error TS2578: Unused '@ts-expect-error' directive.
+
+## 6. The lockfile, entry by entry (JSON diff of package-lock.json, main against 29aa31fd1)
+
+changed entries: "" (root), node_modules/tsrs, node_modules/@tsrs/{darwin-arm64,darwin-x64,linux-arm64-gnu,
+  linux-arm64-musl,linux-x64-gnu,linux-x64-musl,win32-arm64,win32-x64}; no other top-level key changes.
+root devDependencies tsrs 0.25.0-ts7.1.0-beta -> 7.1.0-beta.tsrs8
+each @tsrs/*: version, resolved, integrity
+node_modules/tsrs: version, resolved, integrity, bin ("bin/tsrs" -> "./bin/tsrs"), optionalDependencies (the eight versions)
+
+## 7. The registry, 7.1.0-beta.tsrs8 (registry.npmjs.org)
+
+tsrs                    published 2026-12-02T15:28:04.409Z | deps {} | scripts [] | lockfile integrity matches | attestations
+@tsrs/darwin-arm64      published 2026-12-02T15:15:59.015Z | deps {} | scripts [] | matches | attestations
+@tsrs/darwin-x64        published 2026-12-02T15:15:57.428Z | deps {} | scripts [] | matches | attestations
+@tsrs/linux-arm64-gnu   published 2026-12-02T15:15:45.214Z | deps {} | scripts [] | matches | attestations
+@tsrs/linux-arm64-musl  published 2026-12-02T15:16:15.576Z | deps {} | scripts [] | matches | attestations
+@tsrs/linux-x64-gnu     published 2026-12-02T15:17:39.593Z | deps {} | scripts [] | matches | attestations
+@tsrs/linux-x64-musl    published 2026-12-02T15:16:41.935Z | deps {} | scripts [] | matches | attestations
+@tsrs/win32-arm64       published 2026-12-02T15:16:05.072Z | deps {} | scripts [] | matches | attestations
+@tsrs/win32-x64         published 2026-12-02T15:18:30.691Z | deps {} | scripts [] | matches | attestations
+The latest is 7.1.0-beta.tsrs8 for each. The wrapper turns 7 days old at 2026-12-09T15:28:04Z.
+
+## 8. aube trust check
+
+tsrs@7.1.0-beta.tsrs8                 rc=0  current evidence: staged publish approval
+@tsrs/linux-x64-gnu@7.1.0-beta.tsrs8  rc=0  current evidence: trusted publisher
+@tsrs/darwin-arm64@7.1.0-beta.tsrs8   rc=0  current evidence: trusted publisher
+@tsrs/win32-x64@7.1.0-beta.tsrs8      rc=0  current evidence: trusted publisher
+tsrs@0.25.0-ts7.1.0-beta              fails (trust-policy exception text)
+
+## 9. Where tsc still runs
+
+$ git grep -n -E '\btsc\b' -- ':!package-lock.json' ':!*.md' ':!.plan'   (code hits)
+Justfile:148                      tsc -p tsconfig.declarations.json        (the declaration check, RD-92 P3)
+.scripts/release-check.ts:950     node_modules/.bin/tsc -p <packed consumer> (built exports, as a consumer)
+.scripts/vitest-config.ts:505     typecheck.checker: 'tsc' in createDeclarationTestProject, tsconfig './tsconfig.json',
+                                  ignoreSourceErrors: true; used by core (:573) and drag (:674)
+.github/workflows/verify.yml:102, 202, 203: aube exec just typecheck / typecheck-declarations. No other tsc in CI.
+Root Justfile `typecheck`: nx run-many -t typecheck over the nine packages. Every package.json "typecheck" is "just typecheck".
+
+$ cd packages/core && aube exec -- vitest run -c vitest.config.ts --project declaration   (ps sampled while it ran)
+SEEN: node_modules/@typescript/typescript-linux-x64/lib/tsc --pretty false --noEmit --incremental
+      --tsBuildInfoFile node_modules/vitest/dist/tsconfig.tmp.tsbuildinfo -p packages/core/tsconfig.json
+      Tests  64 passed (64), Type Errors  no errors, exit 0
+$ node_modules/@typescript/typescript-linux-x64/lib/tsc --version   -> Version 7.0.2
+packages/core/tsconfig.json and packages/drag/tsconfig.json include "./src/**/*".

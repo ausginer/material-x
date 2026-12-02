@@ -1,0 +1,86 @@
+# Recheck of #410's remediation, checks. Code at 456ce5e9a (material-x/linear-progress-indicator-1), slot b, clean.
+
+## §1 Mutations: recheck-mutations.md, from ../recheck.mutations.ts, run with @ydinjs/mutator in Chromium, Firefox and WebKit, one engine at a time. Its unmutated legs are the changed files' unmutated runs.
+- chromium, unmutated: 73 rows ran, 0 failed, 0 skipped
+- firefox, unmutated: 73 rows ran, 0 failed, 0 skipped
+- webkit, unmutated: 71 rows ran, 0 failed, 2 skipped
+
+## §2 Repetition: the four remediation rows (-t "clamped progress for a value|flat indicator's value at once|shrink the wavy stop"), ten runs per engine, one engine at a time.
+chromium run 1: Tests  4 passed | 69 skipped
+chromium run 2: Tests  4 passed | 69 skipped
+chromium run 3: Tests  4 passed | 69 skipped
+chromium run 4: Tests  4 passed | 69 skipped
+chromium run 5: Tests  4 passed | 69 skipped
+chromium run 6: Tests  4 passed | 69 skipped
+chromium run 7: Tests  4 passed | 69 skipped
+chromium run 8: Tests  4 passed | 69 skipped
+chromium run 9: Tests  4 passed | 69 skipped
+chromium run 10: Tests  4 passed | 69 skipped
+firefox run 1: Tests  4 passed | 69 skipped
+firefox run 2: Tests  4 passed | 69 skipped
+firefox run 3: Tests  4 passed | 69 skipped
+firefox run 4: Tests  4 passed | 69 skipped
+firefox run 5: Tests  4 passed | 69 skipped
+firefox run 6: Tests  4 passed | 69 skipped
+firefox run 7: Tests  4 passed | 69 skipped
+firefox run 8: Tests  4 passed | 69 skipped
+firefox run 9: Tests  4 passed | 69 skipped
+firefox run 10: Tests  4 passed | 69 skipped
+webkit run 1: Tests  4 passed | 69 skipped
+webkit run 2: Tests  4 passed | 69 skipped
+webkit run 3: Tests  4 passed | 69 skipped
+webkit run 4: Tests  4 passed | 69 skipped
+webkit run 5: Tests  4 passed | 69 skipped
+webkit run 6: Tests  4 passed | 69 skipped
+webkit run 7: Tests  4 passed | 69 skipped
+webkit run 8: Tests  4 passed | 69 skipped
+webkit run 9: Tests  4 passed | 69 skipped
+webkit run 10: Tests  4 passed | 69 skipped
+
+## §3 Probe ../probes/remediation-margins.browser.test.ts.txt, copied into tests/progress-indicator/ and removed after. Each engine alone.
+PROBE chromium
+{"label":"over max","start":0,"end":101,"expectedEnd":101.13542779737492,"error":0.13542779737491628}
+{"label":"under 0","start":0,"end":143,"expectedEnd":142.86457220262508,"error":0.13542779737491628}
+{"label":"stop","endError":0,"widthError":0.000006103515624911182,"heightError":0.0000015258789063388178}
+PROBE firefox
+{"label":"over max","start":0,"end":101,"expectedEnd":101.13542779737492,"error":0.13542779737491628}
+{"label":"under 0","start":0,"end":143,"expectedEnd":142.86457220262508,"error":0.13542779737491628}
+{"label":"stop","endError":0,"widthError":0.000006103515624911182,"heightError":0.000006103515624911182}
+PROBE webkit
+{"label":"over max","start":0,"end":101,"expectedEnd":101.13542779737492,"error":0.13542779737491628}
+{"label":"under 0","start":0,"end":143,"expectedEnd":142.86457220262508,"error":0.13542779737491628}
+{"label":"stop","endError":0,"widthError":0.000006103515624911182,"heightError":0.0000015258789063388178}
+
+## §4 verify 46869629561 on 456ce5e9a: the static job, step 'aube exec just fmt-check'
+  Recoverable time:  1.5s (56% of the run)
+oxfmt --check . '!packages/**'
+Checking formatting...
+
+.plan/linear-progress-indicator-1/checks/remediation-mutations.md (0ms)
+
+Format issues found in above 1 files. Run without `--check` to fix.
+Finished in 209ms on 1228 files using 4 threads.
+error: recipe `fmt-check` failed on line 164 with exit code 1
+##[error]Process completed with exit code 1.
+Locally: aube exec oxfmt --check .plan/linear-progress-indicator-1/checks/remediation-mutations.md -> Format issues found. oxfmt's output differs only in the file's final newline (line 67).
+The steps after it (lint, typecheck, typecheck-declarations) were skipped in CI.
+
+## §5 Locally, in packages/material-x: aube exec just lint <the two changed test files>: no diagnostic. aube exec just typecheck: no error.
+
+## §6 verify 46869629561 on 456ce5e9a: conclusion failure (static, §4). Engine jobs:
+### job chromium
+ ✓  browser/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests) 5924ms
+ ✓  browser/material-x (chromium)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests) 446ms
+ ✓  spec/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests) 1927ms
+ ✓  visual/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.visual.browser.test.ts (1 test) 157ms
+ Test Files  226 passed (226)
+### job firefox
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests) 5258ms
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 280ms
+ ✓  spec/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests) 1826ms
+ Test Files  160 passed | 1 skipped (161)
+### job webkit
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests) 5910ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 318ms
+ ✓  spec/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests | 2 skipped) 1972ms
+ Test Files  160 passed | 1 skipped (161)

@@ -1,0 +1,63 @@
+# Feature proof of #410, checks. Code at 76d86d67e (material-x/linear-progress-indicator-1), slot b, clean.
+
+## §1 Affected files, unmutated, Chromium (Playwright's build), local
+aube exec just test <the ten files> in packages/material-x
+ Test Files  10 passed (10)
+      Tests  227 passed (227)
+
+## §2 verify 46864124777 on 76d86d67e: conclusion success
+### job chromium
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (89 tests) 8347ms
+ ✓  browser/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (44 tests) 5764ms
+   ✓ mx-linear-progress-indicator (44)
+ ✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test) 176ms
+ ✓  browser/material-x (chromium)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests) 439ms
+ ✓  browser/material-x (chromium)  tests/preflight-restore.browser.test.ts (3 tests) 169ms
+ ✓  spec/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (27 tests) 1876ms
+ ✓  visual/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.visual.browser.test.ts (1 test) 152ms
+ ✓  node/material-x  tests/package-entries.node.test.ts (27 tests) 159ms
+ ✓  node/material-x  tests/manifest-exports.node.test.ts (27 tests) 16ms
+ ✓  node/material-x  tests/preflight-restore.node.test.ts (1 test) 5ms
+ ✓  node/material-x  tests/progress-indicator/wave.node.test.ts (1 test) 8ms
+ Test Files  226 passed (226)
+### job firefox
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (89 tests | 89 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (44 tests) 4875ms
+   ✓ mx-linear-progress-indicator (44)
+ ✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test) 124ms
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 276ms
+ ✓  browser/material-x/firefox (firefox)  tests/preflight-restore.browser.test.ts (3 tests) 165ms
+ ✓  spec/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (27 tests) 1755ms
+ Test Files  160 passed | 1 skipped (161)
+### job webkit
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (89 tests | 89 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (44 tests) 5216ms
+   ✓ mx-linear-progress-indicator (44)
+ ✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test) 190ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 276ms
+ ✓  browser/material-x/webkit (webkit)  tests/preflight-restore.browser.test.ts (3 tests) 193ms
+ ✓  spec/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (27 tests | 2 skipped) 1646ms
+ Test Files  160 passed | 1 skipped (161)
+
+## §3 Mutations: see feature-proof-mutations.md, from ../feature-proof.mutations.ts, run with @ydinjs/mutator in Chromium, Firefox and WebKit, one engine at a time.
+
+## §4 Probe ../probes/r401-steps.browser.test.ts.txt, copied into tests/progress-indicator/ and removed after. Each engine alone.
+PROBE webkit
+{"label":"wavy indeterminate","matchMedia":true,"first":["head1","head2","phase","tail1","tail2"],"valued":["--_progress-indicator-progress","phase"],"changed":["--_progress-indicator-progress","phase"]}
+{"label":"flat indeterminate","matchMedia":true,"first":["head1","head2","tail1","tail2"],"valued":["--_progress-indicator-progress"],"changed":["--_progress-indicator-progress"]}
+{"label":"wavy determinate","matchMedia":true,"first":[],"valued":[],"changed":[]}
+PROBE chromium
+{"label":"wavy indeterminate","matchMedia":true,"first":["head1","head2","tail1","tail2"],"valued":[],"changed":[]}
+{"label":"flat indeterminate","matchMedia":true,"first":["head1","head2","tail1","tail2"],"valued":[],"changed":[]}
+{"label":"wavy determinate","matchMedia":true,"first":[],"valued":[],"changed":[]}
+PROBE firefox
+{"label":"wavy indeterminate","matchMedia":true,"first":["head1","head2","tail1","tail2"],"valued":[],"changed":[]}
+{"label":"flat indeterminate","matchMedia":true,"first":["head1","head2","tail1","tail2"],"valued":[],"changed":[]}
+{"label":"wavy determinate","matchMedia":true,"first":[],"valued":[],"changed":[]}
+
+## §5 Baseline linear-progress-indicators-chromium-linux.png: 528 x 198 px (PNG IHDR). The row's frame: 2 x 240 px columns + 16 px gap + 2 x 16 px padding = 528; 7 rows of 10 px (the wavy column's height) + 6 x 16 px gaps + 32 px padding = 198.
+git diff --stat a2e3dbfa6 76d86d67e -- packages/material-x/src/progress-indicator packages/material-x/tests/progress-indicator:
+ .../linear-progress-indicator.mdx                  |   2 +-
+ .../linear-progress-indicators-chromium-linux.png  | Bin 0 -> 4074 bytes
+ .../linear-progress-indicator.browser.test.ts      |  62 ++++++++++++++++-----
+ 3 files changed, 50 insertions(+), 14 deletions(-)

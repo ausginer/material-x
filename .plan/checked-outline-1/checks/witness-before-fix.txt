@@ -1,0 +1,156 @@
+vitest run -c vitest.config.ts --project spec tests/button/outline-width.spec.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+
+ ❯ |spec (chromium)| tests/button/outline-width.spec.browser.test.ts (55 tests | 10 failed) 3324ms
+   ❯ checked mx-switch-button outline contract (10)
+     × should draw no outline when checked and size is null 127ms
+     × should draw no outline when checked and size is xsmall 63ms
+     × should draw no outline when checked and size is medium 96ms
+     × should draw no outline when checked and size is large 64ms
+     × should draw no outline when checked and size is xlarge 52ms
+   ❯ checked mx-switch-icon-button outline contract (10)
+     × should draw no outline when checked and size is null 53ms
+     × should draw no outline when checked and size is xsmall 71ms
+     × should draw no outline when checked and size is medium 49ms
+     × should draw no outline when checked and size is large 71ms
+     × should draw no outline when checked and size is xlarge 75ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is null
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xsmall
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is medium
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is null
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xsmall
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is medium
+AssertionError: expected [ 'top: 1px rgb(194, 202, 178)', …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "top: 1px rgb(194, 202, 178)",
++   "right: 1px rgb(194, 202, 178)",
++   "bottom: 1px rgb(194, 202, 178)",
++   "left: 1px rgb(194, 202, 178)",
++ ]
+
+ ❯ tests/button/outline-width.spec.browser.test.ts:144:45
+    142|         element.setAttribute('checked', '');
+    143|
+    144|         expect(visibleBorderSides(element)).toEqual([]);
+       |                                             ^
+    145|       },
+    146|     );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      49ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      55ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      91ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      48ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      45ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      41ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is large
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is large
+AssertionError: expected [ 'top: 2px rgb(194, 202, 178)', …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "top: 2px rgb(194, 202, 178)",
++   "right: 2px rgb(194, 202, 178)",
++   "bottom: 2px rgb(194, 202, 178)",
++   "left: 2px rgb(194, 202, 178)",
++ ]
+
+ ❯ tests/button/outline-width.spec.browser.test.ts:144:45
+    142|         element.setAttribute('checked', '');
+    143|
+    144|         expect(visibleBorderSides(element)).toEqual([]);
+       |                                             ^
+    145|       },
+    146|     );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      47ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      67ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xlarge
+ FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xlarge
+AssertionError: expected [ 'top: 3px rgb(194, 202, 178)', …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "top: 3px rgb(194, 202, 178)",
++   "right: 3px rgb(194, 202, 178)",
++   "bottom: 3px rgb(194, 202, 178)",
++   "left: 3px rgb(194, 202, 178)",
++ ]
+
+ ❯ tests/button/outline-width.spec.browser.test.ts:144:45
+    142|         element.setAttribute('checked', '');
+    143|
+    144|         expect(visibleBorderSides(element)).toEqual([]);
+       |                                             ^
+    145|       },
+    146|     );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      47ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      59ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 45 passed (55)
+   Start at  15:13:25
+   Duration  4.85s (tests 73%, import 16%, worker 9%, setup 2%)
+
+error: recipe `test-spec` failed on line 76 with exit code 1
