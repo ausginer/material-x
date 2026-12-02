@@ -226,17 +226,14 @@ describe('mx-linear-progress-indicator', () => {
     it.each([
       ['a value over max', '0', '2', spring(200)],
       ['a value under 0', '1', '-1', 1 - spring(200)],
-    ])(
-      'should draw the clamped progress for %s',
-      async (_, from, to, head) => {
-        const indicator = await createRendered({ value: from });
-        indicator.setAttribute('value', to);
-        pauseAt(indicator, 200);
-        const [line] = runs(await read(indicator), 'active');
+    ])('should draw the clamped progress for %s', async (_, from, to, head) => {
+      const indicator = await createRendered({ value: from });
+      indicator.setAttribute('value', to);
+      pauseAt(indicator, 200);
+      const [line] = runs(await read(indicator), 'active');
 
-        expect(matches(line ? [line] : [], [lineRun(0, head)])).toBe(true);
-      },
-    );
+      expect(matches(line ? [line] : [], [lineRun(0, head)])).toBe(true);
+    });
   });
 
   describe('indeterminate timing', () => {
