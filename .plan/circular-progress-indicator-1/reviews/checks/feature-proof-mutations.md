@@ -468,4 +468,3 @@ Every outcome is as expected, and no mutation differs between engines.
 
 - expected fails: packages/material-x/tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts > should have no value once the value is removed
   - failed: packages/material-x/tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts > mx-circular-progress-indicator accessibility internals should have no value once the value is removed
-

@@ -10,9 +10,9 @@
 
 - `circular-progress-indicator.ts`, `.tpl.html`, `.mdx` and `.stories.tsx`. The element takes #383's trait and core. The script it adds begins the arc's `<animate>` toward the wave or the ring when the wave's state changes (`CP-D4`).
 - `circular-progress-indicator.runtime.ts` registers `--_progress-indicator-arc-head`, the indeterminate arc's length.
-- `styles/circular/tokens.ts`: the non-deprecated tokens of `md.comp.progress-indicator.circular`, and `retreat`'s cycle, easing, rotation, spin and head shares, appended with MDC-Android's constants named.
-- `styles/circular/main.styles.css` draws the indicator. `main.css.ts` generates the spins' keyframes from MDC-Android's table and the wave's travel from the crest count.
-- `styles/circular/wave.ts` generates the ring and the wave as paths in the 48 box.
+- `styles/circular/tokens.ts`: the non-deprecated tokens of `md.comp.progress-indicator.circular`, and `retreat`'s cycle, easing, rotation and spin, appended with MDC-Android's constants named.
+- `styles/circular/main.styles.css` draws the indicator. `main.css.ts` generates the spins' keyframes from MDC-Android's table, the head's keyframes from `END_FRACTION_RANGE` with literal numbers, and the wave's travel from the crest count.
+- `styles/circular/wave.ts` generates the ring and the wave as paths of 126 lines in the 48 box.
 - `progress-indicator.runtime.ts` now registers the progress and the phase only, which both elements use. `linear-progress-indicator.runtime.ts` registers the linear indicator's own five numbers, and `linear-progress-indicator.ts` imports it.
 
 **Elsewhere:**
@@ -35,7 +35,7 @@
 ## What the plan didn't foresee
 
 1. **The track is the ring path, not an arc command.** With a circle drawn by two `A` commands, Chromium's path length is about 0.5% off the cubic ring's, and the track's dash landed 2° from the arc's. Both paths are now the ring that `wave.ts` generates at amplitude 0, and the arc's two `<animate>` go between that ring and the wave.
-2. **Three cubics per crest, with tuned handles.** Two cubics per crest stay 0.105dp from the cosine, and three plain Hermite cubics 0.079dp. Three cubics with handles scaled by 1.1, 1.13 and 1.1 stay within 0.0085dp. The ring uses the same 27 cubics with Hermite handles. `tests/progress-indicator/circular-template.node.test.ts` checks both paths within 0.05dp, and that the template's `d`, `to`, `viewBox`, `keySplines` and `dur` are the generator's and the tokens'.
+2. **Three cubics per crest, with tuned handles.** _Replaced by 126 lines in the remediation, below._ Two cubics per crest stay 0.105dp from the cosine, and three plain Hermite cubics 0.079dp. Three cubics with handles scaled by 1.1, 1.13 and 1.1 stay within 0.0085dp. The ring uses the same 27 cubics with Hermite handles. `tests/progress-indicator/circular-template.node.test.ts` checks both paths within 0.05dp, and that the template's `d`, `to`, `viewBox`, `keySplines` and `dur` are the generator's and the tokens'.
 3. **The template is static.** `wave.ts` and the motion tokens generated it once, as #383's wave did, and the node test fails when they disagree.
 4. **The runtime module is split.** #383's module registered all seven numbers, five of them the linear indicator's. The shared module now registers the progress and the phase, which the plan names as #383's shared part, and each element registers its own. No exported name changes, and nothing outside the folder imports these modules.
 5. **The `<animate>` duration under reduced motion is set by the script on each change,** because SMIL doesn't read the media query. `getSimpleDuration()` reads it in the spec row after a real change of the wave.
@@ -98,3 +98,36 @@ What takes the bytes, module by module from the built files, each compressed alo
 ## Not done here
 
 - Firefox locally, Safari, and a screen reader.
+
+## Remediation of the feature proof (#430 proof-1, proof-2, proof-4)
+
+**Input:** the [feature proof](reviews/feature-proof-claude.md) at `1ad731451`, and #401 r5. proof-3 is the architect's, and #401 r5 now carries it.
+
+**Outcome: the three findings are repaired, each with rows that fail without the repair in the engines where the finding showed.** The behaviour, accessibility and visual-contract files pass in Chromium, Firefox and WebKit. None of the repairs touches reduced motion, so #401 r5's page sentence, its WebKit expected-fail row and its `itFailsInWebKit` are unchanged; the row still fails as expected in WebKit.
+
+### What changed
+
+1. **proof-1, `7735c798e`.** `main.css.ts` generates the `arc-head` keyframes with the literal 0.1 and 0.87 of `END_FRACTION_RANGE`, as the linear indicator's are. Firefox animates a registered number discretely between keyframes that give it a `var()`. The two head tokens, which only those keyframes read, are gone.
+2. **proof-2, `308876f5a`.** Until the element connects, `update` sets the arc's `d` itself, and begins no `<animate>`. An element upgraded in the document runs its constructor and its attributes' callbacks while connected, and the shrink that the constructor began ranked over the grow that the connection began at the same SVG time. The element now tracks its connection with `connected` and `disconnected`, not `isConnected`. New behaviour rows insert a wavy indicator at 0.5 and a wavy indeterminate one with `innerHTML`, and parse them in an iframe's page before the module loads (`circle.ts` gains `indicatorMarkup`, and `read` takes the iframe as the frame).
+3. **proof-4, `c599893e7`.** The ring and the wave are 126 lines each, 14 per crest, relative to one another, in place of 27 cubics. The track is the same ring.
+   - **Cause, read** ([`checks/remediation-readings.txt`](checks/remediation-readings.txt), [probe](probes/proof-4-dash-ends.browser.test.ts.txt)): a dash on the cubic wave ends past where the same path cut at that share ends, by up to 1.75° at 40 to 96px, in each engine, with or without `pathLength`. That is the walk along the flattened curve, whose tolerance is in device pixels. Chromium also measures `pathLength` at another tolerance, so at 96 and 480px its dash ends before the cut path's, by 0.75° and 0.5° at a third, and the review read its whole arc 2–3° behind at 480px. On lines, the dash ends where the cut path ends, in each engine at each size.
+   - **The plan's "cubics rather than points, by bytes".** `CP-D4` leaves the commands to the implementer by bytes. 14 points per crest are the fewest within 0.05dp of the cosine after rounding (0.0486dp; 13 reach 0.057dp), and the relative lines compress to 922 B against the cubic template's 910 B. The architect may want to note it against `CP-D4`'s wording.
+   - **New spec rows** read the wavy arc's two caps at progress 0.5 against their geometry, `asin(thickness / 2 / radius)` past the trough at 6 o'clock and before the crest at 12, at the tokenized size and at 480px, within the angle of the anti-aliasing tolerance plus the rays' step. The gap row at the token size had a 1.41dp tolerance, too coarse to see Chromium's shift at 480px.
+   - The review's gap probe now reads the same in the three engines at 48 and 480px: the arc ends at 186° and starts at −5.25°, against 186.1° and −5.2°, and the track starts at 195.5° and 195.75°, against 195.6°.
+4. **Records.** [`remediation.mutations.ts`](remediation.mutations.ts) witnesses the three repairs. In [`witnesses.mutations.ts`](witnesses.mutations.ts), CP-T4's `from` is the wave as the template now carries it, so the witness still names a path that the ring interpolates with.
+
+### Verification
+
+- **The review's mutations, in the three engines** ([`checks/witnesses-mutations-remediation.md`](checks/witnesses-mutations-remediation.md), at `e56f187c8`): all 18 are as expected in each engine. CP-T2's two witnesses and CP-T6's spins witness now fail their rows in Firefox, 1, 7 and 4 rows. The tool marks four as differing between engines, all in WebKit: the #401 row is an expected fail there, so it doesn't count as a failure under CP-T6's two and CP-T10's first, and CP-T5's also fails _a change back from the current wave_ in WebKit.
+- **The remediation's mutations** ([`checks/remediation-mutations.md`](checks/remediation-mutations.md), at `a0612c80b`), each as expected:
+
+| Finding | Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- | --- |
+| proof-1 | the head's keyframes give `var()` | survives | `retreat`'s 7 rows off its keyframes | survives |
+| proof-2 | the path takes the shape only while disconnected | the 4 upgrade rows | the 4 upgrade rows | not run |
+| proof-4 | the ring and the wave as the 27 cubics | the arc's two ends at 480px | the wavy gap, and the arc's end at the token size | the wavy gap, and the arc's end at the token size |
+
+- **proof-2 in WebKit:** without the repair, the `innerHTML` rows passed in each run, and the parsed rows failed in some runs and not others (0, 1 or 2 of them in five runs). So the mutation runs in Chromium and Firefox, where it fails all four rows each time, and WebKit's rows only show that the repaired element keeps its wave there.
+- **Suites:** the material-x suite in Chromium, 76 files: 3674 rows pass, 2 fail as expected and 2 are skipped ([`checks/material-x-chromium-remediation.txt`](checks/material-x-chromium-remediation.txt)). `typecheck` is clean, and `fmt` and `lint` are clean on the changed files.
+- **Size** ([`checks/size-remediation.json`](checks/size-remediation.json), at `c599893e7`, Brotli): the circular entry 3200 → 3247 B, under its 5 KB stop; `complete` 36317 → 36288 B. The other entries move by −21 to +16 B: the two head tokens are gone, so `collect-props.ts`'s package-wide short names shift.
+- **`CP-D7`** ([`checks/main-thread-remediation.txt`](checks/main-thread-remediation.txt)): `checks/main-thread.mjs`, whose indicator is in the page's markup before the module, now draws the wave. Five runs read 1.60 to 1.82 ms per frame, against 0.30 to 0.35 ms for the control, under the 2 ms stop.
