@@ -401,7 +401,7 @@ describe('text field state layer contract', () => {
       expect(stateLayer(field)).toEqual(
         expectedColor(
           values['state-layer.color']!,
-          values['state-layer.opacity']!,
+          values['state-layer.opacity'],
         ),
       );
     },
