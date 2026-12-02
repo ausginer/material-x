@@ -1,0 +1,6 @@
+chromium | with the wait | Tests  1 passed | 110 skipped (111) | fired at: Cherry (passed)
+chromium | without the wait | Tests  1 failed | 110 skipped (111) | fired at: Banana
+firefox | with the wait | Tests  1 passed | 110 skipped (111) | fired at: Cherry (passed)
+firefox | without the wait | Tests  1 failed | 110 skipped (111) | fired at: Banana
+webkit | with the wait | Tests  1 passed | 110 skipped (111) | fired at: Cherry (passed)
+webkit | without the wait | Tests  1 failed | 110 skipped (111) | fired at: Banana

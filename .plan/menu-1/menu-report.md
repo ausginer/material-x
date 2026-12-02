@@ -78,6 +78,14 @@ On the [recheck](reviews/recheck-claude.md) at `c30788058`.
 
 No visual row draws a selected disabled option or reads the listener, so these fixes don't change what a visual row draws.
 
+## #435, the select's press row in WebKit
+
+On #435 r0, tier B, which the architect registered from `verify` 46910353110's WebKit job at `b8ec507be`. Attempt 2 of that job passed.
+
+- **The fix:** `press` in `select.browser.test.ts` settles the select's shadow-tree animations, the menu's entry included, before it reads the point of an element in the select's light tree, such as an option. A press on the field's own parts reads no animation. That covers _should fire them at the option chosen by a press_, _should keep focus on the host when an option is pressed_ and _should keep the menu open on a press on a disabled option_. The select's spec rows that press inside the menu already open it with `settleAnimations`.
+- **Witness,** by [`witness-435.py`](checks/witness-435.py), with the readings in [`witness-435.txt`](checks/witness-435.txt). In both variants `press` holds the entry animations at their first keyframe. Without the wait, the point is read at the first keyframe and the animations finish before the press: the row fires at Banana in Chromium, Firefox and WebKit. With the wait, it fires at Cherry in each.
+- **The select's behaviour file** passes in the three engines: 110 of 111 in Chromium and Firefox, with 1 skipped, and in WebKit 105, with 3 expected fails and 3 skipped.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).
