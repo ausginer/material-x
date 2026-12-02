@@ -6,6 +6,8 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 
 **Amended again 2026-12-02 by the architect,** on the owner's answers to 450-Q4, (c), and 450-Q5, (a), relayed by the coordinator ([RD-94's second amendment](../decisions/RD-94.md) states them). The two motion pages that predate the motion physics system are left out, and the motion overview's springs-to-curves table is shown to stay ([reading 11](#readings)). What the second amendment changed is [at the end](#what-the-second-amendment-changed).
 
+**Amended a third time 2026-12-02 by the architect,** on the implementer's reading of the content files and the architect's own ([reading 12](#readings)), relayed by the coordinator. `RD-94` property 4's allow list keeps the captions, their labels and links, the heading and the lead, and leaves out what the site hides. Property 1 states the addresses, and property 2 counts the section pages ([RD-94's third amendment](../decisions/RD-94.md)). P2 changed and P22 is new. What the third amendment changed is [at the end](#what-the-third-amendment-changed).
+
 ## The answer in short
 
 - **The source is each page's own content file,** `/_dsm/content/m3/<release>/<file>.json`, which the page requests when it loads. It holds every tab of the page, with tables as HTML and alt text for every image. Playwright loads the page and takes that response. The rendered DOM, the initial HTML and the site's scripts aren't read.
@@ -66,6 +68,13 @@ Readings 9 and 10 were taken for the amendment, on 2026-12-02 at the same commit
     - **The scroll field** has no baseline signal. Its overview says that it came with the expressive update. Its table isn't in the store because `RD-28` property 7's list doesn't have its component.
     - **material-x** has no segmented button and no navigation drawer. Its `connected-button-group` is the replacement that the segmented buttons' note names.
 11. **The motion overview's springs-to-curves table** ([check](checks/motion-table.txt), [probe](probes/motion-table.ts)), read for the second amendment on 2026-12-02 at the same release. `styles/motion/overview` has two tabs, _How it works_ and _Specs_. The Specs tab has the _Web: Convert springs to curves_ table, 12 rows, expressive and standard, fast, default and slow, spatial and effects, each with its cubic-bezier and duration. Every row equals the entry of tproc's `motion-effects.ts`. An _Easing and duration_ section follows the table. The page has no note callout and no _baseline_ heading, so property 13 keeps it whole.
+12. **What the site shows, against the allow list** ([check](checks/allow-list.txt), probes `allow-list-*`), read for the third amendment on 2026-12-02 at the same release, from the 83 content files in scope, fetched again and deleted after, and in Chromium.
+    - **The scope:** the 83 are 80 pages under the prefixes and the three section pages, `components`, `styles` and `foundations`.
+    - **Captions:** 3116 `footer`s, on images and videos alone, on 80 pages. They are HTML in 8 elements, among them the anatomy's numbered lists. 713 have a `captionModifier`, _DO_, _DON'T_ or _CAUTION_, and 58 a `captionModifierCustomName` beside it: _Before_, _After_ and the like on one page, and on the three section pages the 50 cards' names, each with a `linkUrl` to its page.
+    - **The heading and the lead:** the page's `h1` is `headerTitle`, which differs from `title` on 8 pages. The 46 `description`s are each shown, also on the pages whose `isDescriptionVisible` is false.
+    - **Hidden:** 9 sections whose `isVisible` is false, on 6 pages, have no tab, and 47 blocks whose `isHidden` is true, on 13 pages, aren't rendered.
+    - **Addresses:** a page's tab addresses, derived from its content file as `RD-94` property 1 states, are exactly the 260 addresses of `sitemap.xml` under the prefixes.
+    - **Links:** 1307 internal links have the form `/m3/pages/<slug>/…` and 34 `/google-material-3/pages/<slug>…`, where `<slug>` is a content file's `slug`. 42 of them name 7 slugs that no page in scope has.
 
 ## Design
 
@@ -152,7 +161,8 @@ One unit on this branch, which an implementer takes next.
    - **P0:** `just update-tokens` at the store's own release writes each table's `tokenSetName`s into the manifest, sets `storeVersion` to 3, and changes no set file and no generated CSS. A reader test reads a table's sets back.
 2. **The converter and its tests.** `node` tests over fixtures that the tests write, never a saved page.
    - **P1 — allow list:** a content file with an unknown field, an unknown chunk type or an unknown element refuses, and the error names the page and the item.
-   - **P2 — attributes and links:** ids, styles, `dir` and every class but a note callout's are dropped. A spanned table is written out in full. An internal link goes to the copy's file or the official address. `utm_*` and the tracking list are removed.
+   - **P2 — attributes and links:** ids, styles, `dir` and every class but a note callout's are dropped. A spanned table is written out in full. An internal link, in either of its two forms, goes to the copy's file, the official address of a page left out, or its absolute address, which the report lists, when no manifest page has its slug. `utm_*` and the tracking list are removed.
+   - **P22 — what the site shows and hides:** a fixture's image with a `footer` keeps it as its caption, headed by its `captionModifier`'s label, by its `captionModifierCustomName` in its place, and linked by its `linkUrl`. A page's heading is its `headerTitle`, and its `description` is the lead whatever `isDescriptionVisible` says. A section whose `isVisible` is false and a block whose `isHidden` is true aren't written, and the report counts them.
    - **P3 — scan:** an email-like string anywhere in the output refuses the page.
    - **P4 — determinism:** converting twice gives byte-identical output.
    - **P5 — attribution:** every page has property 5's head, with each tab's exact address.
@@ -160,7 +170,7 @@ One unit on this branch, which an implementer takes next.
    - **P15 — a part left out:** on a component fixture, a _baseline_ heading drops its part up to the next heading of its level or higher, with the part's modules, and nothing after it. The page's head has one line for it. The same heading on a `styles/` fixture is kept and listed in the report as unruled, unless the rulings list covers it.
    - **P16 — a variant table:** the _M3_ column and the _Not recommended_ rows go, with one head line for the table.
 3. **The pull.**
-   - **P6:** a full pull at the current release gives 79 pages and four pages left out, with one release in the manifest.
+   - **P6:** a full pull at the current release loads 83 pages, the 80 under the three prefixes and the 3 section pages, and gives 79 pages and four pages left out, with one release in the manifest. Each page's tab addresses are the 260 of `sitemap.xml` under the prefixes, less the left-out pages' tabs.
    - **P21 — the motion table stays:** the copy of `styles/motion/overview` has the _Web: Convert springs to curves_ table, and the [probe](probes/motion-table.ts), adapted to read the Markdown, finds its 12 rows equal to `motion-effects.ts`'s.
    - **P7:** the report lists any page that requested no content file, the parts left out, the unruled signals, and the module gaps: the scroll field's table at the reading's release, and the three unmatched names of [reading 9](#readings) if they are still in kept parts.
    - **P8 — no raw file and no personal data:** after the pull, `git status` shows only `m3-spec/` and the cache. A scan of `m3-spec/` and the cache's non-image files finds no email-like string and no `utm_`.
@@ -257,3 +267,9 @@ Outside the components, _baseline_ names current things: the static _Baseline co
 - **§Baseline content,** the last two bullets: _"**The rulings list** starts with 450-Q4's and 450-Q5's answers. A case that no rule covers stays in the copy and is in the pull's report, so it reaches the owner and not a guess. **A page that 450-Q4 or 450-Q5 rules on can be pulled again** with `m3-spec-pull <page>` once the owner answers, so the implementation needn't wait for them."_
 - **P6** in the first amendment: _"a full pull at the current release gives 81 pages and two pages left out, with one release in the manifest."_
 - **The questions:** 450-Q4 and 450-Q5 were unanswered.
+
+## What the third amendment changed
+
+- **P2** said: _"**P2 — attributes and links:** ids, styles, `dir` and every class but a note callout's are dropped. A spanned table is written out in full. An internal link goes to the copy's file or the official address. `utm_*` and the tracking list are removed."_ There was no P22.
+- **P6** said: _"**P6:** a full pull at the current release gives 79 pages and four pages left out, with one release in the manifest."_
+- There was no reading 12.
