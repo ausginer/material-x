@@ -353,3 +353,32 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 - **2026-12-02** — `CP-D4`: the ring and the wave are lines, because a dash on either path must end where the path cut at that share ends in each engine. The remediation of #430's proof-4 read it ([ruling](#ruling-on-cp-d4-the-paths-are-lines)).
 - **2026-12-01, the ruling on `CP-D5`.** `CP-D5`'s #401 paragraph is narrowed to an indicator first drawn indeterminate, with two rows, and the [ruling](#ruling-on-cp-d5-the-limit-is-the-indicator-first-drawn-indeterminate) quotes what it said. `CP-T6`'s row after #401's sequence builds the change of mode; it said _"An amplitude's change begun after #401's sequence takes no time either, in every engine, because the element reads `matchMedia` and not the sheet."_ `CP-T7` said _"`CP-D5`'s row, a WebKit expected-fail whose title names #401."_
 - **2026-12-02, the ruling on the flat indeterminate track** ([ruling](#ruling-on-the-flat-indeterminate-track)), with `RD-88` amended and `RD-82` property 4 reworded. The ruling quotes what the plan said.
+
+## Acceptance of #430, 2026-12-02
+
+**Accepted by the architect at `34b84fc99`,** the head of #430, against #384 and against `RD-88` with its two amendments, `RD-84` and `RD-82` as they apply to this element, read at that commit. The coordinator asked for it, in slot c. #384 has no `tier:` label, so it isn't a finding, and no _Accepted for closure_ comment is due ([findings.md](../../.agents/docs/findings.md#closing)). #430 says `Closes #384`.
+
+**What it rests on:**
+
+- **#384's condition holds.** `mx-circular-progress-indicator` draws determinate and indeterminate progress, flat and wavy. `verify` run 46959243641 passed at `34b84fc99`, with every job. In Chromium, Firefox and WebKit, the behaviour file passed 51 rows, the accessibility file 7 and the spec file 32. WebKit skips the forced-colours rows, for `CP-D6`'s reason. #401's row is an expected failure there. The CDP rows of the accessibility file run in Chromium alone. The visual row passed in Chromium against #431's baseline, merged at `d6d7e1a4d`.
+- **The [feature proof](reviews/feature-proof-claude.md) at `1ad731451`** found proof-1 to proof-4. proof-3 was the architect's, and #401 r5 carries it. The [recheck](reviews/feature-proof-recheck-claude.md) at `e41bc1ae9` finds proof-1, proof-2 and proof-4 repaired, and `CP-D4` as [ruled](#ruling-on-cp-d4-the-paths-are-lines) holding in the three engines. It found nothing new.
+- **The [review of #431's baselines](reviews/baselines-431-claude.md)** left `baselines-431-1` to the architect. The [ruling](#ruling-on-the-flat-indeterminate-track) at `1b1371ed8` amended `RD-88` and reworded `RD-82` property 4. The [recheck](reviews/baselines-431-recheck-claude.md) at `18088fa09` finds it repaired, with its witness in the three engines, and no new finding. `34b84fc99` adds only that recheck's three record files.
+- **No stop condition of the plan was met.** The entry is 3247 B in Brotli, under 5 KB. `CP-D7` reads 1.33 to 1.82 ms per frame, under 2 ms. #383's trait and core keep their public surface. The runtime module is split, and no exported name changes.
+- **Read by the architect at `34b84fc99`:**
+  - `files.json`, `package.json`'s exports and `react.ts` list the element.
+  - The template has the two `<animate>` elements of `RD-88` property 4.
+  - `main.styles.css` hides the flat indeterminate track.
+  - The JSDoc's `@cssprop --md-progress-indicator-track-color` says a flat indicator without `value` draws no track.
+  - The page has #401's Safari sentence, and the behaviour file has #401's WebKit expected-fail row, as #401 r5 property 3 requires.
+- **The status sentences.** `RD-88` names #430 for the decision and for its amendment of 2026-12-02. `RD-84` names #430 for this element. `RD-82`'s sentence named no unit, so this commit adds #392 and #410 with their merges, and #430 ([documentation.md §6](../../.agents/docs/documentation.md#a-decisions-status)).
+
+**`main` before the merge.** The branch is six commits behind `origin/main` at `5a6afab2d`. `main`'s ruleset requires `verify` on an up-to-date branch, so the branch takes `main` before the merge. `git merge-tree` merges the two without a conflict, and the merged README lists the element once, in #416's order. Two of those commits change what `verify` runs on #430:
+
+- #415 (`RD-89`) counts antialiased pixels in the visual comparator. The circular baseline was recorded at `ada53d2ba` with antialiased pixels excluded.
+- #440 typechecks the packages with `tsrs`.
+
+The acceptance holds across that update when the update brings only `main`'s commits and `verify` passes on it. If the circular visual row fails under `RD-89`, recording its baseline again is the owner's (`RD-13`) and changes no property here. A change to the element after `34b84fc99` needs a new acceptance.
+
+**Open, beyond the unit:** #401, tier A, which carries this element's expected-fail row and its two Safari sentences. Not read by any record of the unit: Safari on macOS and iOS, device pixel ratios other than the runner's, and a screen reader. No new finding.
+
+**Next:** the coordinator brings `main` into the branch and reads `verify` on it. Then the owner merges #430.
