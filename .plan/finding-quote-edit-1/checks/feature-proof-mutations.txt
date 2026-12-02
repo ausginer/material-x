@@ -1,0 +1,50 @@
+# Output of finding-mutations.py, repeated 2026-12-02 by the reviewer in slot e, at bc9ca554a detached, Node v26.13.1.
+
+## the tool at 9f0d6e258
+       × should ask GitHub once, for the given number 78ms
+       × should print an edited amendment that a later amendment records 75ms
+       × should refuse a recorded amendment that stranger edited 74ms
+       × should refuse a recorded amendment that an absent account edited 72ms
+      Tests  4 failed | 42 passed (46)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/finding.node.test.ts:219 > finding > a finding in order > should ask GitHub once, for the given number
+ FAIL  |repo| .scripts/finding.node.test.ts:317 > finding > a finding in order > should print an edited amendment that a later amendment records
+ FAIL  |repo| .scripts/finding.node.test.ts:506 > finding > a finding out of order > should refuse a recorded amendment that stranger edited
+ FAIL  |repo| .scripts/finding.node.test.ts:506 > finding > a finding out of order > should refuse a recorded amendment that an absent account edited
+
+## time match: any time of Amendment N is accepted
+       × should refuse a record that names another time than the amendment's last edit 140ms
+      Tests  1 failed | 45 passed (46)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/finding.node.test.ts:439 > finding > a finding out of order > should refuse a record that names another time than the amendment's last edit
+
+## order: a record in any amendment is accepted
+       × should refuse a record in the edited amendment itself 81ms
+       × should refuse a record in an earlier amendment 89ms
+      Tests  2 failed | 44 passed (46)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/finding.node.test.ts:451 > finding > a finding out of order > should refuse a record in the edited amendment itself
+ FAIL  |repo| .scripts/finding.node.test.ts:467 > finding > a finding out of order > should refuse a record in an earlier amendment
+
+## amendment-only source: a record in any comment is accepted
+       × should refuse a record in the edited amendment itself 109ms
+       × should refuse a record in an earlier amendment 85ms
+       × should refuse a record in a comment that is not an amendment 103ms
+       × should refuse a record in another account's amendment 94ms
+      Tests  4 failed | 42 passed (46)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/finding.node.test.ts:451 > finding > a finding out of order > should refuse a record in the edited amendment itself
+ FAIL  |repo| .scripts/finding.node.test.ts:467 > finding > a finding out of order > should refuse a record in an earlier amendment
+ FAIL  |repo| .scripts/finding.node.test.ts:494 > finding > a finding out of order > should refuse a record in a comment that is not an amendment
+ FAIL  |repo| .scripts/finding.node.test.ts:494 > finding > a finding out of order > should refuse a record in another account's amendment
+
+## editor: any editor is accepted
+       × should refuse a recorded amendment that stranger edited 76ms
+       × should refuse a recorded amendment that an absent account edited 70ms
+      Tests  2 failed | 44 passed (46)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/finding.node.test.ts:506 > finding > a finding out of order > should refuse a recorded amendment that stranger edited
+ FAIL  |repo| .scripts/finding.node.test.ts:506 > finding > a finding out of order > should refuse a recorded amendment that an absent account edited
+
+## unmutated, at bc9ca554a
+      Tests  46 passed (46)
