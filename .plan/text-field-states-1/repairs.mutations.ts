@@ -1,6 +1,6 @@
 /**
- * Each repair of the text field states unit (#162 to #165, #326, #426),
- * reverted at the unit's head, with the rows that must fail without it. Run
+ * Each repair of the text field states unit (#162 to #165, #326, #426,
+ * #437, and the feature proof's proof-1), reverted at the unit's head, with the rows that must fail without it. Run
  * with `@ydinjs/mutator` in Chromium.
  */
 import type { MutationFile, Selector } from '@ydinjs/mutator';
@@ -18,23 +18,29 @@ const SELECT = 'packages/material-x/tests/select/select.spec.browser.test.ts';
 const row = (name: string): Selector => ({ file: TEXT_FIELD, row: name });
 const selectRow = (name: string): Selector => ({ file: SELECT, row: name });
 
-/** #437's rows of a field in error whose colours the error blocks give. */
-const COMBINED_IN_ERROR = ['label colour', 'trailing icon colour'].flatMap(
-  (part) => [
-    row(
-      `mx-text-field filled ${part} when hovered and focused, in error: true`,
-    ),
-    row(
-      `mx-text-field outlined ${part} when hovered and focused, in error: true`,
-    ),
-    selectRow(
-      `filled select ${part === 'label colour' ? part : 'dropdown arrow colour'} when hovered and focused, in error: true`,
-    ),
-    selectRow(
-      `outlined select ${part === 'label colour' ? part : 'dropdown arrow colour'} when hovered and focused, in error: true`,
-    ),
-  ],
-);
+/** #437's rows of a field in error, filled and outlined, whose colours the error blocks give. */
+const combinedInError = (
+  variant: 'filled' | 'outlined',
+): readonly Selector[] => [
+  row(
+    `mx-text-field ${variant} label colour when hovered and focused, in error: true`,
+  ),
+  row(
+    `mx-text-field ${variant} trailing icon colour when hovered and focused, in error: true`,
+  ),
+  row(
+    `${variant} ${variant === 'filled' ? 'active indicator' : 'outline'} colour when hovered and focused, in error: true`,
+  ),
+  selectRow(
+    `${variant} select label colour when hovered and focused, in error: true`,
+  ),
+  selectRow(
+    `${variant} select dropdown arrow colour when hovered and focused, in error: true`,
+  ),
+  selectRow(
+    `${variant} select ${variant === 'filled' ? 'active indicator' : 'outline'} colour when hovered and focused, in error: true`,
+  ),
+];
 
 const file: MutationFile = {
   runs: [
@@ -264,23 +270,30 @@ const file: MutationFile = {
             "m.state('error.focus').extends(focusState, errorState);",
         },
       ],
-      expect: {
-        fails: [
-          ...COMBINED_IN_ERROR,
-          row(
-            'filled active indicator colour when hovered and focused, in error: true',
-          ),
-          row(
-            'outlined outline colour when hovered and focused, in error: true',
-          ),
-          selectRow(
-            'filled select active indicator colour when hovered and focused, in error: true',
-          ),
-          selectRow(
-            'outlined select outline colour when hovered and focused, in error: true',
-          ),
-        ],
-      },
+      /*
+       * An outlined field in error keeps its error focus colours through
+       * #437's guard as well: its hover blocks don't match, and its
+       * `error.default` block outranks the filled `error.hover` block.
+       */
+      expect: { fails: combinedInError('filled') },
+    },
+    {
+      name: 'proof-1 and #437: error.focus deduplicated, and the scoped hover blocks matching a focused field',
+      group: 'mechanism',
+      edits: [
+        {
+          file: UTILS,
+          text: "m.state('error.focus').extends(errorState, focusState);",
+          replacement:
+            "m.state('error.focus').extends(focusState, errorState);",
+        },
+        {
+          file: UTILS,
+          text: "            ? pseudoClass('where', ':not(:focus-within)')",
+          replacement: '            ? null',
+        },
+      ],
+      expect: { fails: combinedInError('outlined') },
     },
     {
       name: '#437: a scoped hover block matches a focused field',
