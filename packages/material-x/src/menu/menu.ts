@@ -4,6 +4,7 @@ import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   internals,
+  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
@@ -31,6 +32,24 @@ export type MenuEvents = Readonly<{
   toggle: ToggleEvent;
 }>;
 export type MenuCSSProperties = Record<never, never>;
+
+/** Whether `node` is `root` or one of its descendants in the flat tree. */
+function isInFlatTree(node: Node, root: Node): boolean {
+  for (
+    let current: Node | null = node;
+    current;
+    current =
+      (current as Element | Text).assignedSlot ??
+      current.parentNode ??
+      (current instanceof ShadowRoot ? current.host : null)
+  ) {
+    if (current === root) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
 // `mx-select` composes this element as its popup, and draws its options with
 // the item's core and styles. A change to this file, to `menu-item-core.ts` or
@@ -107,6 +126,8 @@ function isCharacter(key: string): boolean {
 export default class Menu extends MenuConstructor {
   readonly #slot: HTMLSlotElement;
   readonly #typeahead = new Typeahead<MenuItem>(label);
+  /** Ends the window's listener for presses, while the menu is open. */
+  #presses?: AbortController;
 
   constructor() {
     super();
@@ -131,21 +152,38 @@ export default class Menu extends MenuConstructor {
       color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     });
 
+    use(this, {
+      disconnected: () => this.#presses?.abort(),
+    });
+
     useEvents(this, {
+      // The window's capturing listener sees a `click` before any listener of
+      // the page can stop it. `beforetoggle` comes before any press on an
+      // open menu.
+      beforetoggle: (event) => {
+        this.#presses?.abort();
+
+        if (event.newState === 'open') {
+          this.#presses = new AbortController();
+          window.addEventListener('click', (click) => this.#onClick(click), {
+            capture: true,
+            signal: this.#presses.signal,
+          });
+        }
+      },
       toggle: (event) => {
         if (event.newState === 'open') {
           this.#items[0]?.focus();
         }
       },
       keydown: (event) => this.#onKeydown(event),
-      click: (event) => this.#onClick(event),
+      // Focus that moves within the menu's flat tree, to content slotted
+      // through a composing element's slot too, stays in the menu.
       focusout: ({ relatedTarget }) => {
         if (
           relatedTarget &&
           // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-          !this.contains(relatedTarget as Node) &&
-          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-          !this.#items.includes(relatedTarget as MenuItem) &&
+          !isInFlatTree(relatedTarget as Node, this) &&
           this.matches(':popover-open')
         ) {
           this.hidePopover();
@@ -213,19 +251,15 @@ export default class Menu extends MenuConstructor {
       return;
     }
 
-    // The menu closes once the `click` has reached every listener, unless one
-    // of them cancelled it. The listener is the window's, which the `click`
-    // reaches last. A `click` that stops before it leaves the menu open, and
-    // the listener then ends at the next `click`.
-    window.addEventListener(
-      'click',
-      (done) => {
-        if (done === event && !done.defaultPrevented) {
-          this.hidePopover();
-        }
-      },
-      { once: true },
-    );
+    // The menu closes once the `click`'s dispatch has ended, unless a listener
+    // cancelled it, whatever stopped its propagation. A microtask would run
+    // after this listener, during a dispatch by the user agent, so the
+    // decision is a task later.
+    setTimeout(() => {
+      if (!event.defaultPrevented && this.matches(':popover-open')) {
+        this.hidePopover();
+      }
+    });
   }
 }
 

@@ -1,0 +1,132 @@
+chromium | fp-1 selected disabled rule removed | Tests  16 failed | 4 passed | 171 skipped (191)
+    × should draw its container in the selected colour at the selected disabled opacity 101ms
+    × should draw its container in the selected colour at the selected disabled opacity 107ms
+    × should draw its container in the selected colour at the selected disabled opacity 113ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 102ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 104ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 111ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 161ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 107ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 112ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 113ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 112ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 116ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 118ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 99ms
+chromium | fp-1 selected.disabled tokens undrawn | Tests  16 failed | 4 passed | 171 skipped (191)
+    × should draw its container in the selected colour at the selected disabled opacity 101ms
+    × should draw its container in the selected colour at the selected disabled opacity 118ms
+    × should draw its container in the selected colour at the selected disabled opacity 55ms
+    × should draw its container in the selected colour at the selected disabled opacity 62ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 106ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 50ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 55ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 55ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 60ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 66ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 87ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 47ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 65ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 67ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 68ms
+chromium | fp-3 focusout counts light children and items only | Tests  1 failed | 39 passed (40)
+    × should stay open when focus moves between foreign content 156ms
+chromium | fp-2 the window listener bubbles | Tests  2 failed | 38 passed (40)
+    × should close when a capturing listener on the document stops the click 169ms
+    × should close when a listener on the item stops the click 235ms
+chromium | fp-2 the decision is a microtask | Tests  2 failed | 38 passed (40)
+    × should fire nothing at a pressed disabled item 172ms
+    × should stay open when a listener cancels the click 233ms
+chromium | fp-4 m-7.5-overflow: the slot without overflow-y | Tests  1 failed | 39 passed (40)
+    × should scroll its own slot, with each item at its height 117ms
+chromium | fp-5 m-7.5-shrink: slotted children shrink | Tests  1 failed | 39 passed (40)
+    × should keep a divider at its thickness while it scrolls 157ms
+firefox | fp-1 selected disabled rule removed | Tests  16 failed | 4 passed | 171 skipped (191)
+    × should draw its container in the selected colour at the selected disabled opacity 128ms
+    × should draw its container in the selected colour at the selected disabled opacity 132ms
+    × should draw its container in the selected colour at the selected disabled opacity 135ms
+    × should draw its container in the selected colour at the selected disabled opacity 151ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 102ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 104ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 162ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 93ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 146ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 148ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 191ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 213ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 131ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 135ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 182ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 221ms
+firefox | fp-1 selected.disabled tokens undrawn | Tests  16 failed | 4 passed | 171 skipped (191)
+    × should draw its container in the selected colour at the selected disabled opacity 109ms
+    × should draw its container in the selected colour at the selected disabled opacity 141ms
+    × should draw its container in the selected colour at the selected disabled opacity 198ms
+    × should draw its container in the selected colour at the selected disabled opacity 70ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 131ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 57ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 59ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 63ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 120ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 68ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 69ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 90ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 120ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 125ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 143ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 148ms
+firefox | fp-3 focusout counts light children and items only | Tests  1 failed | 39 passed (40)
+    × should stay open when focus moves between foreign content 160ms
+firefox | fp-2 the window listener bubbles | Tests  2 failed | 38 passed (40)
+    × should close when a capturing listener on the document stops the click 259ms
+    × should close when a listener on the item stops the click 259ms
+firefox | fp-2 the decision is a microtask | Tests  2 failed | 38 passed (40)
+    × should fire nothing at a pressed disabled item 201ms
+    × should stay open when a listener cancels the click 368ms
+firefox | fp-4 m-7.5-overflow: the slot without overflow-y | Tests  1 failed | 39 passed (40)
+    × should scroll its own slot, with each item at its height 258ms
+firefox | fp-5 m-7.5-shrink: slotted children shrink | Tests  1 failed | 39 passed (40)
+    × should keep a divider at its thickness while it scrolls 175ms
+webkit | fp-1 selected disabled rule removed | Tests  16 failed | 4 passed | 171 skipped (191)
+    × should draw its container in the selected colour at the selected disabled opacity 77ms
+    × should draw its container in the selected colour at the selected disabled opacity 82ms
+    × should draw its container in the selected colour at the selected disabled opacity 83ms
+    × should draw its container in the selected colour at the selected disabled opacity 86ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 113ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 160ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 90ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 77ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 79ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 81ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 85ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 140ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 81ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 82ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 94ms
+webkit | fp-1 selected.disabled tokens undrawn | Tests  16 failed | 4 passed | 171 skipped (191)
+    × should draw its container in the selected colour at the selected disabled opacity 48ms
+    × should draw its container in the selected colour at the selected disabled opacity 62ms
+    × should draw its container in the selected colour at the selected disabled opacity 86ms
+    × should draw its container in the selected colour at the selected disabled opacity 92ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 121ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 58ms
+    × should draw its label-text in the selected colour at the selected disabled opacity 62ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 60ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 61ms
+    × should draw its leading-icon in the selected colour at the selected disabled opacity 79ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 46ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 51ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 59ms
+    × should draw its trailing-icon in the selected colour at the selected disabled opacity 65ms
+webkit | fp-3 focusout counts light children and items only | Tests  1 failed | 39 passed (40)
+    × should stay open when focus moves between foreign content 150ms
+webkit | fp-2 the window listener bubbles | Tests  2 failed | 38 passed (40)
+    × should close when a capturing listener on the document stops the click 1048ms
+    × should close when a listener on the item stops the click 1106ms
+webkit | fp-2 the decision is a microtask | Tests  2 failed | 38 passed (40)
+    × should fire nothing at a pressed disabled item 1051ms
+    × should stay open when a listener cancels the click 186ms
+webkit | fp-4 m-7.5-overflow: the slot without overflow-y | Tests  1 failed | 39 passed (40)
+    × should scroll its own slot, with each item at its height 151ms
+webkit | fp-5 m-7.5-shrink: slotted children shrink | Tests  1 failed | 39 passed (40)
+    × should keep a divider at its thickness while it scrolls 172ms

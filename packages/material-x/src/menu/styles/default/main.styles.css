@@ -54,7 +54,10 @@
  * The slot is the scroll container, never the host, because Chromium resets
  * the scroll position of an anchored element while an animation runs on it.
  * The slotted children keep their size, except a child whose own rule lets it
- * shrink, which then scrolls in place of the slot.
+ * shrink, which then scrolls in place of the slot. The rule for slotted
+ * children doesn't reach a composing element's slot: it matches the elements
+ * that the slot assigns. So a composing slot that is a scroll container
+ * shrinks, and scrolls in place of this one.
  */
 :host(:popover-open) {
   display: flex;
@@ -89,8 +92,9 @@ slot {
     menu-grow var(--_menu-spatial-duration) var(--_menu-spatial-easing);
 }
 
-/* `hidden` hides an open menu at once. The exit's discrete transitions are for
- * closing, and would keep the hidden menu drawn until they end. */
+/* `hidden` hides an open menu at once. In Chromium, the exit's discrete
+ * transitions would keep the hidden menu drawn until they end, which Firefox
+ * and WebKit don't. Only Chromium's `hidden` row fails without the rule. */
 :host([hidden]:not([hidden='until-found' i])) {
   transition: none;
 }

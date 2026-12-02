@@ -33,6 +33,32 @@ All in Chromium, at `d7f491fe4`. CI runs Firefox and WebKit.
   - with the vibrant set's rule renamed, 15 spec rows fail.
 - **`verify`** run 46889189214 on `d7f491fe4`: pending when this report was written.
 
+## Remediation of the feature proof
+
+On the [feature proof](reviews/feature-proof-claude.md) at `d926b5634`, and the architect's [ruling](menu-plan.md#ruling-of-2026-12-02-on-the-feature-proof) at `bb8e59b02`.
+
+- **feature-proof-1:** a selected disabled option draws each part in the colour style's selected colour, at the set's `menu-item.selected.disabled.*` opacity, or at `menu-item.disabled.*` where the set gives no selected one (MN-D2). Its rule is the last of the option's sheet. The menu draws the selected disabled opacities and none of the selected disabled colours. The select's spec has 16 new rows: label, leading icon, trailing icon and container, in both variants and both colour styles. The vibrant container's row compares with `md.comp.menus.standard.menu-item.selected.disabled.container.opacity` by name.
+- **feature-proof-2:** a capturing listener on `window` sees an item's `click` before the page's listeners. The menu registers it on `beforetoggle` to open and removes it on close and on disconnect. The menu decides a task after the `click`, once the dispatch has ended, and closes unless the `click` was cancelled. MN-T3 has two new rows: a listener on the item that stops the `click`, and a capturing listener on the document that stops it. The rows that read the close wait a task.
+- **feature-proof-3:** the close on `focusout` follows the flat tree from the element that takes focus. Focus that moves to content slotted through a composing element's slot keeps the menu open. MN-T4 has the row.
+- **feature-proof-4:** the menu's own scroll row scrolls the slot by 100px and reads `scrollTop` and the first item's position.
+- **feature-proof-5:** a new row reads a divider's thickness in a menu bounded at 100px.
+- **feature-proof-6:** the select's `.menu slot` has `display: block` and no `flex`, and neither has the test's composing slot. The comment above the menu's slot says that its rule for slotted children doesn't reach a composing slot.
+- **feature-proof-7:** the comment above the menu's `transition: none` names Chromium as the engine where the exit keeps a hidden menu drawn.
+
+**Mutations,** by [`remediation-mutations.py`](checks/remediation-mutations.py), each run in Chromium, Firefox and WebKit, with the readings in [`remediation-mutations.txt`](checks/remediation-mutations.txt):
+
+| Mutation | Rows that fail, in each engine |
+| --- | --- |
+| The option's selected disabled rule removed | the 16 selected disabled rows |
+| The selected disabled tokens left undrawn | the 16 selected disabled rows |
+| `focusout` counting the light children and `#items` only, as at `f8a96a9fd` | the foreign-content focus row |
+| The window's listener not capturing | both stopped-`click` rows |
+| The decision in a microtask | the cancelled-`click` row and the pressed disabled item row |
+| m-7.5-overflow, the menu's slot without `overflow-y: auto` | the menu's own scroll row |
+| m-7.5-shrink, `::slotted(*) { flex-shrink: 1 }` | the divider row |
+
+No visual fixture has a selected disabled option. The select's slot already had `display: block` from the field's `slot:has-slotted`, and the `flex` that it loses had no effect, so the remediation doesn't change what a visual row draws.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).

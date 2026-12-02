@@ -96,9 +96,11 @@
 
 /* The select's slot is the options' scroll container, inside the menu's own,
  * which then doesn't scroll. So the select reveals the active option in its
- * own tree. */
+ * own tree. The menu's rule for its slotted children matches the options and
+ * not this slot, which keeps its initial `flex-shrink` and, as a scroll
+ * container, shrinks to the menu's bounded size (RD-91 7.5). */
 .menu slot {
-  flex: 0 1 auto;
+  display: block;
   min-block-size: 0;
   overflow-y: auto;
   overscroll-behavior: contain;

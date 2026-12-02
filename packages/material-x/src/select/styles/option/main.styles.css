@@ -8,6 +8,12 @@
  * A selected option's icons keep their selected colour in every state: the
  * vibrant set gives no state colour for them, and the standard set's equal
  * the selected one.
+ *
+ * A selected disabled option draws each part in its selected colour, at the
+ * selected disabled opacity, or at the disabled one where the set gives no
+ * selected one. The vibrant set gives no container opacity, so its container
+ * takes the standard set's. The rule is last, so that it stands over the
+ * selected one.
  */
 :host(:state(active)) {
   --_item-label-color: var(--_menu-item-focused-label-text-color);
@@ -71,4 +77,44 @@
   &::before {
     opacity: var(--_menu-item-selected-pressed-state-layer-opacity);
   }
+}
+
+:host(:state(selected)[disabled]) {
+  --_item-label-color: color-mix(
+    in srgb,
+    var(--_menu-item-selected-label-text-color)
+      calc(var(--_menu-item-selected-disabled-label-text-opacity) * 100%),
+    transparent
+  );
+  --_item-trail-text-color: color-mix(
+    in srgb,
+    var(--_menu-item-selected-trailing-supporting-text-color)
+      calc(
+        var(
+            --_menu-item-selected-disabled-trailing-supporting-text-opacity,
+            var(--_menu-item-disabled-trailing-supporting-text-opacity)
+          ) *
+          100%
+      ),
+    transparent
+  );
+  --_item-lead-color: color-mix(
+    in srgb,
+    var(--_menu-item-selected-leading-icon-color)
+      calc(var(--_menu-item-selected-disabled-leading-icon-opacity) * 100%),
+    transparent
+  );
+  --_item-trail-icon-color: color-mix(
+    in srgb,
+    var(--_menu-item-selected-trailing-icon-color)
+      calc(var(--_menu-item-selected-disabled-trailing-icon-opacity) * 100%),
+    transparent
+  );
+
+  background-color: color-mix(
+    in srgb,
+    var(--_menu-item-selected-container-color)
+      calc(var(--_menu-item-selected-disabled-container-opacity) * 100%),
+    transparent
+  );
 }

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { server, userEvent } from 'vitest/browser';
 import '../../src/menu/menu.ts';
 import type MenuItem from '../../src/menu/menu-item.ts';
@@ -215,6 +215,13 @@ describe('mx-menu focus and keys', () => {
   });
 });
 
+/** Waits a task, for the menu's decision after a `click`'s dispatch. */
+async function afterDispatch(): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve);
+  });
+}
+
 describe('mx-menu activation and closing', () => {
   it.each(['{Enter}', ' '])(
     'should fire one click at the focused item on %s',
@@ -236,6 +243,7 @@ describe('mx-menu activation and closing', () => {
       await open(button, menu);
 
       await userEvent.keyboard(key);
+      await afterDispatch();
 
       expect([isOpen(menu), document.activeElement]).toEqual([false, button]);
     },
@@ -256,6 +264,7 @@ describe('mx-menu activation and closing', () => {
     await open(button, menu);
 
     await userEvent.click(items[2]!);
+    await afterDispatch();
 
     expect(isOpen(menu)).toBe(false);
   });
@@ -268,8 +277,36 @@ describe('mx-menu activation and closing', () => {
     });
 
     await userEvent.click(items[2]!);
+    await afterDispatch();
 
     expect(isOpen(menu)).toBe(true);
+  });
+
+  // Stopping a `click` isn't cancelling it (#429 fp-2).
+  it('should close when a listener on the item stops the click', async () => {
+    const { button, menu, items } = createMenu();
+    await open(button, menu);
+    items[2]!.addEventListener('click', (event) => event.stopPropagation());
+
+    await userEvent.click(items[2]!);
+    await afterDispatch();
+
+    expect(isOpen(menu)).toBe(false);
+  });
+
+  it('should close when a capturing listener on the document stops the click', async () => {
+    const { button, menu, items } = createMenu();
+    await open(button, menu);
+    const stop = (event: Event): void => event.stopPropagation();
+    document.addEventListener('click', stop, { capture: true });
+    onTestFinished(() => {
+      document.removeEventListener('click', stop, { capture: true });
+    });
+
+    await userEvent.click(items[2]!);
+    await afterDispatch();
+
+    expect(isOpen(menu)).toBe(false);
   });
 
   it('should fire nothing at a pressed disabled item', async () => {
@@ -278,6 +315,7 @@ describe('mx-menu activation and closing', () => {
     const clicks = countClicks(items[2]!);
 
     await userEvent.click(items[2]!);
+    await afterDispatch();
 
     expect([clicks(), isOpen(menu)]).toEqual([0, true]);
   });
@@ -288,6 +326,7 @@ describe('mx-menu activation and closing', () => {
     const clicks = countClicks(items[0]!);
 
     await userEvent.keyboard('{Enter}');
+    await afterDispatch();
 
     expect([clicks(), isOpen(menu)]).toEqual([0, true]);
   });
@@ -351,7 +390,7 @@ class ComposingElement extends HTMLElement {
     sheet.replaceSync(`
       .anchor { display: block; anchor-name: --composing; margin: 300px 100px 0; block-size: 20px; inline-size: 100px; }
       mx-menu { position-anchor: --composing; position-area: block-start span-inline-end; max-block-size: 200px; }
-      mx-menu > slot { display: block; flex: 0 1 auto; min-block-size: 0; overflow-y: auto; }
+      mx-menu > slot { display: block; min-block-size: 0; overflow-y: auto; }
     `);
     root.adoptedStyleSheets = [sheet];
     root.innerHTML =
@@ -422,11 +461,30 @@ describe('mx-menu composed by another element', () => {
     expect([document.activeElement, prevented]).toEqual([focusable, false]);
   });
 
+  // Content slotted through the composing element's slot is in the menu's
+  // flat tree, and not among its light children (#429 fp-3).
+  it('should stay open when focus moves between foreign content', async () => {
+    const composing = createComposing();
+    const field = document.createElement('input');
+    composing.append(field);
+    await showMenu(composing.menu);
+    composing.querySelector('button')!.focus();
+
+    field.focus();
+    await nextFrame();
+
+    expect([isOpen(composing.menu), document.activeElement]).toEqual([
+      true,
+      field,
+    ]);
+  });
+
   it('should stay open on a press on foreign content', async () => {
     const composing = createComposing();
     await showMenu(composing.menu);
 
     await userEvent.click(composing.querySelector('div')!);
+    await afterDispatch();
 
     expect(isOpen(composing.menu)).toBe(true);
   });
@@ -471,6 +529,8 @@ describe('mx-menu composed by another element', () => {
 });
 
 describe('mx-menu alone', () => {
+  // A slot that isn't a scroll container has more content than its height
+  // too, so the row scrolls it and reads where the items go (#429 fp-4).
   it('should scroll its own slot, with each item at its height', async () => {
     const { menu, items } = createMenu({
       labels: Array.from({ length: 20 }, (_, index) => `Item ${index}`),
@@ -478,10 +538,36 @@ describe('mx-menu alone', () => {
     menu.style.maxBlockSize = '200px';
     await showMenu(menu);
     const own = menu.shadowRoot!.querySelector('slot')!;
+    const { top } = items[0]!.getBoundingClientRect();
+
+    own.scrollTop = 100;
 
     expect({
-      scrolls: own.scrollHeight > own.clientHeight,
+      scrollTop: own.scrollTop,
+      moved: top - items[0]!.getBoundingClientRect().top,
       height: items[0]!.getBoundingClientRect().height,
-    }).toEqual({ scrolls: true, height: 44 });
+    }).toEqual({ scrollTop: 100, moved: 100, height: 44 });
+  });
+
+  // The menu's slotted children don't shrink, so a divider keeps its
+  // thickness in a menu that scrolls (#429 fp-5).
+  it('should keep a divider at its thickness while it scrolls', async () => {
+    await import('../../src/divider/divider.ts');
+    const { menu } = createMenu({
+      labels: Array.from({ length: 6 }, (_, index) => `Item ${index}`),
+    });
+    const divider = document.createElement('mx-divider');
+    divider.setAttribute('role', 'separator');
+    menu.children[2]!.before(divider);
+    await showMenu(menu);
+    const thickness = divider.getBoundingClientRect().height;
+
+    menu.style.maxBlockSize = '100px';
+    await nextFrame();
+
+    expect([thickness > 0, divider.getBoundingClientRect().height]).toEqual([
+      true,
+      thickness,
+    ]);
   });
 });

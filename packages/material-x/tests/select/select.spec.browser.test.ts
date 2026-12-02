@@ -549,6 +549,63 @@ describe.each(
     );
   });
 
+  // A selected disabled option draws each part in the colour style's selected
+  // colour, at the set's selected disabled opacity (MN-D2, #429 fp-1). The
+  // vibrant set gives no container opacity, so its row names the standard
+  // set's token, which the vibrant package takes by extending the standard one.
+  // The first option has both icons.
+  describe('a selected disabled option', () => {
+    async function openSelectedDisabled(): Promise<HTMLElement> {
+      const select = await open('Apple');
+      const option = getOption(select, 0);
+      option.toggleAttribute('disabled', true);
+      await nextFrame();
+      return option;
+    }
+
+    async function resolveOpacity(part: string): Promise<string | number> {
+      const token = `menu-item.selected.disabled.${part}.opacity`;
+
+      if (part === 'container' && style.name === 'vibrant') {
+        const name = `md.comp.menus.standard.${token}`;
+        const { values } = await commands.resolveMaterialTokens({
+          tokens: [name],
+        });
+        return values[name]!;
+      }
+
+      const values = await resolveMenuTokens(style.contract, [token]);
+      return values[token]!;
+    }
+
+    it.each([
+      ['label-text', 'color', (option: HTMLElement) => option],
+      [
+        'leading-icon',
+        'color',
+        (option: HTMLElement) => option.querySelector('[slot=lead]')!,
+      ],
+      [
+        'trailing-icon',
+        'color',
+        (option: HTMLElement) => option.querySelector('[slot=trail]')!,
+      ],
+      ['container', 'background-color', (option: HTMLElement) => option],
+    ] as const)(
+      'should draw its %s in the selected colour at the selected disabled opacity',
+      async (part, property, target) => {
+        const color = `menu-item.selected.${part}.color`;
+        const colors = await resolveMenuTokens(style.contract, [color]);
+        const opacity = await resolveOpacity(part);
+        const option = await openSelectedDisabled();
+
+        expect(paintedColor(target(option), property)).toEqual(
+          expectedColor(colors[color]!, opacity),
+        );
+      },
+    );
+  });
+
   it('should draw the active item’s focus state layer', async () => {
     const tokens = [
       'menu-item.focused.state-layer.color',
