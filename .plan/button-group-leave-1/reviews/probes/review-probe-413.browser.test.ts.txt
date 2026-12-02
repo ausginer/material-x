@@ -1,0 +1,226 @@
+// #422's feature proof: readings beyond #413's rows. Each `it` records what it
+// reads with `console.log` and asserts what the plan's design says.
+import { afterEach, describe, expect, it } from 'vitest';
+import '../../src/button-group/button-group.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import { contextResolved } from '../browser.ts';
+
+const LOOK_STATES = [
+  'outlined',
+  'elevated',
+  'text',
+  'tonal',
+  'xsmall',
+  'medium',
+  'large',
+  'xlarge',
+  'square',
+];
+
+const look = (el: Element) =>
+  LOOK_STATES.filter((s) => el.matches(`:state(${s})`));
+const disabled = (el: Element) => el.matches(':state(disabled)');
+
+function make(name: string, attrs: Record<string, string> = {}): HTMLElement {
+  const el = document.createElement(name);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (name === 'mx-link-button') el.setAttribute('href', '#p');
+  el.textContent = 'B';
+  return el;
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe('review 413 probe', () => {
+  it('P1 moved straight from one group into another', async () => {
+    const a = make('mx-button-group', {
+      color: 'tonal',
+      size: 'large',
+      disabled: '',
+    });
+    const b = make('mx-connected-button-group', { color: 'outlined' });
+    const btn = make('mx-button');
+    a.append(btn);
+    document.body.append(a, b);
+    await contextResolved();
+    const inA = [look(btn), disabled(btn)];
+    b.append(btn);
+    const sync = [look(btn), disabled(btn)];
+    await contextResolved();
+    const inB = [look(btn), disabled(btn)];
+    console.log('P1', JSON.stringify({ inA, sync, inB }));
+    expect(inB).toEqual([['outlined'], false]);
+  });
+
+  it('P2 own and group name the same state, in the group', async () => {
+    const g = make('mx-button-group', { color: 'tonal' });
+    const btn = make('mx-button', { color: 'tonal' });
+    g.append(btn);
+    document.body.append(g);
+    await contextResolved();
+    const both = look(btn);
+    g.removeAttribute('color');
+    const groupOff = look(btn);
+    g.setAttribute('color', 'tonal');
+    btn.removeAttribute('color');
+    const ownOff = look(btn);
+    g.setAttribute('color', 'outlined');
+    const groupChanged = look(btn);
+    console.log('P2', JSON.stringify({ both, groupOff, ownOff, groupChanged }));
+    expect([both, groupOff, ownOff, groupChanged]).toEqual([
+      ['tonal'],
+      ['tonal'],
+      ['tonal'],
+      ['outlined'],
+    ]);
+  });
+
+  it('P3 reordered in a disabled group: no gap', async () => {
+    const g = make('mx-button-group', { disabled: '', color: 'tonal' });
+    const btn = make('mx-button');
+    const other = make('mx-button');
+    g.append(btn, other);
+    document.body.append(g);
+    await contextResolved();
+    g.append(btn);
+    const sync = [disabled(btn), look(btn)];
+    await contextResolved();
+    const after = [disabled(btn), look(btn)];
+    console.log('P3', JSON.stringify({ sync, after }));
+    expect([sync, after]).toEqual([
+      [true, ['tonal']],
+      [true, ['tonal']],
+    ]);
+  });
+
+  it('P4 a switch selected by the group keeps checked when it leaves', async () => {
+    for (const name of ['mx-switch-button', 'mx-switch-icon-button']) {
+      const g = make('mx-button-group', { value: 'a' });
+      const sw = make(name, { value: 'a' });
+      g.append(sw);
+      document.body.append(g);
+      await contextResolved();
+      const inGroup = [(sw as any).checked, sw.hasAttribute('checked')];
+      document.body.append(sw);
+      await contextResolved();
+      const out = [
+        (sw as any).checked,
+        sw.hasAttribute('checked'),
+        sw.matches(':state(checked)'),
+      ];
+      console.log('P4', name, JSON.stringify({ inGroup, out }));
+      expect(out).toEqual([true, true, true]);
+      document.body.replaceChildren();
+    }
+  });
+
+  it('P5 a disabled split button moved keeps its parts disabled', async () => {
+    const holder = document.createElement('div');
+    const split = make('mx-split-button', { disabled: '' });
+    document.body.append(split, holder);
+    await contextResolved();
+    const parts = () =>
+      [...split.shadowRoot!.querySelectorAll('*')].filter((e) =>
+        e.localName.startsWith('mx-') && e.localName.includes('button') && !e.localName.includes('group'),
+      );
+    const before = parts().map(disabled);
+    holder.append(split);
+    const sync = parts().map(disabled);
+    await contextResolved();
+    const after = parts().map(disabled);
+    console.log('P5', JSON.stringify({ n: parts().map((p) => p.localName), before, sync, after }));
+    expect([before, after]).toEqual([
+      before.map(() => true),
+      before.map(() => true),
+    ]);
+  });
+
+  it('P6 nested in a div in a disabled group, moved out', async () => {
+    const g = make('mx-button-group', { disabled: '', color: 'tonal' });
+    const div = document.createElement('div');
+    const btn = make('mx-button');
+    div.append(btn);
+    g.append(div);
+    document.body.append(g);
+    await contextResolved();
+    const inside = [disabled(btn), look(btn)];
+    document.body.append(btn);
+    const out = [disabled(btn), look(btn)];
+    console.log('P6', JSON.stringify({ inside, out }));
+    expect(out).toEqual([false, []]);
+  });
+
+  it('P7 only disconnected keeps the group values until it connects', async () => {
+    const g = make('mx-button-group', { disabled: '', color: 'tonal' });
+    const btn = make('mx-button');
+    g.append(btn);
+    document.body.append(g);
+    await contextResolved();
+    btn.remove();
+    await contextResolved();
+    const detached = [disabled(btn), look(btn)];
+    document.body.append(btn);
+    const connected = [disabled(btn), look(btn)];
+    console.log('P7', JSON.stringify({ detached, connected }));
+    expect([detached, connected]).toEqual([
+      [true, ['tonal']],
+      [false, []],
+    ]);
+  });
+
+  it('P8 property 2 for the other four elements', async () => {
+    const look3 = { color: 'tonal', size: 'large', shape: 'square' };
+    const out: Record<string, unknown> = {};
+    for (const group of ['mx-button-group', 'mx-connected-button-group']) {
+      for (const name of [
+        'mx-icon-button',
+        'mx-switch-button',
+        'mx-switch-icon-button',
+        'mx-link-button',
+      ]) {
+        for (const own of [{}, look3]) {
+          const g = make(group, look3);
+          const el = make(name, own);
+          g.append(el);
+          document.body.append(g);
+          await contextResolved();
+          document.body.append(el);
+          await contextResolved();
+          out[`${group} ${name} ${Object.keys(own).length ? 'own' : 'none'}`] =
+            look(el);
+          document.body.replaceChildren();
+        }
+      }
+    }
+    console.log('P8', JSON.stringify(out));
+    for (const [k, v] of Object.entries(out)) {
+      expect([k, v]).toEqual([
+        k,
+        k.endsWith('own') ? ['tonal', 'large', 'square'] : [],
+      ]);
+    }
+  });
+
+  it('P9 a standalone button never in a group', async () => {
+    const btn = make('mx-button', { color: 'tonal', disabled: '' });
+    document.body.append(btn);
+    await contextResolved();
+    const a = [disabled(btn), look(btn)];
+    btn.removeAttribute('disabled');
+    btn.setAttribute('color', 'outlined');
+    const b = [disabled(btn), look(btn)];
+    console.log('P9', JSON.stringify({ a, b }));
+    expect([a, b]).toEqual([
+      [true, ['tonal']],
+      [false, ['outlined']],
+    ]);
+  });
+});

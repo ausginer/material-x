@@ -1,0 +1,130 @@
+// #422's feature proof's script, run by the implementer for #413 r3 with
+// only #413's file. It applies one mutation at a time in slot e's working
+// tree, runs #413's rows and the review's probe in one engine, and restores the
+// file. Usage, from packages/material-x:
+//
+//     MX_TEST_ENGINES=<engine> node mutate-413.ts <id>…
+import { execSync, spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const HELPER = 'src/core/utils/useContext.ts';
+const CORE = 'src/button/ButtonCore.ts';
+
+type Mutation = Readonly<{
+  what: string;
+  file: string;
+  edits: ReadonlyArray<readonly [string, string]>;
+  whole?: string;
+  alsoWhole?: ReadonlyArray<readonly [file: string, spec: string]>;
+}>;
+
+const MUTATIONS: Record<string, Mutation> = {
+  MH: {
+    what: 'the helper reverted to c875c806f: no delivery when no provider answers',
+    file: HELPER,
+    edits: [],
+    whole: 'c875c806f:packages/material-x/src/core/utils/useContext.ts',
+  },
+  MN: {
+    what: "the helper's no-provider delivery skips `disabled`",
+    file: HELPER,
+    edits: [
+      [
+        'for (const [attr, { from }] of Object.entries(attributes)) {\n      effect(',
+        "for (const [attr, { from }] of Object.entries(attributes)) {\n      if (!data && attr === 'disabled') continue;\n      effect(",
+      ],
+    ],
+  },
+  MD: {
+    what: "the group's delivery deletes the group's old state unconditionally",
+    file: CORE,
+    edits: [
+      [
+        'updateState(groupValue, groupValues[attr], host[attr]);',
+        'switchState(innards, groupValue, groupValues[attr]);',
+      ],
+    ],
+  },
+  MO: {
+    what: "the group's delivery deletes the delivery's old value, not the kept one",
+    file: CORE,
+    edits: [
+      ['(attr, _, newValue) => {', '(attr, oldValue, newValue) => {'],
+      [
+        'const groupValue = groupValues[attr];',
+        'const groupValue = oldValue as string | null;',
+      ],
+    ],
+  },
+  BASE: {
+    what: 'the base: both files at c875c806f, before #422',
+    file: CORE,
+    edits: [],
+    whole: 'c875c806f:packages/material-x/src/button/ButtonCore.ts',
+    alsoWhole: [[HELPER, 'c875c806f:packages/material-x/src/core/utils/useContext.ts']],
+  },
+  MG: {
+    what: "the own attribute's change deletes its old state even when the group names it",
+    file: CORE,
+    edits: [
+      [
+        'updateState(oldValue, newValue, groupValues[attr]);',
+        'updateState(oldValue, newValue, null);',
+      ],
+    ],
+  },
+};
+
+const FILES = [
+  'tests/button-group/button-group-leave.browser.test.ts',
+];
+const ANSI = /\x1b\[[0-9;]*m/gu;
+const engine = process.env.MX_TEST_ENGINES ?? 'chromium';
+
+for (const id of process.argv.slice(2)) {
+  const m = MUTATIONS[id];
+  if (!m) throw new Error(`unknown mutation ${id}`);
+  const original = readFileSync(m.file, 'utf8');
+  let mutated = original;
+  if (m.whole) {
+    mutated = execSync(`git show ${m.whole}`, { encoding: 'utf8' });
+  }
+  for (const [from, to] of m.edits) {
+    if (mutated.split(from).length !== 2) throw new Error(`${id}: anchor not found once: ${from}`);
+    mutated = mutated.replace(from, to);
+  }
+  const also = (m.alsoWhole ?? []).map(([file, spec]) => [file, readFileSync(file, 'utf8'), execSync(`git show ${spec}`, { encoding: 'utf8' })] as const);
+  try {
+    writeFileSync(m.file, mutated);
+    for (const [file, , text] of also) writeFileSync(file, text);
+    const r = spawnSync('aube', ['exec', '--', 'just', 'test', '--reporter=verbose', ...FILES], {
+      encoding: 'utf8',
+      env: { ...process.env, MX_TEST_ENGINES: engine },
+      maxBuffer: 1 << 28,
+    });
+    const lines = `${r.stdout}${r.stderr}`.replace(ANSI, '').split('\n');
+    console.log(`\n== ${engine} ${id}: ${m.what}`);
+    console.log(`exit ${r.status}`);
+    for (const line of lines) {
+      if (/^ +Tests {2}/u.test(line)) console.log(line);
+    }
+    const failed = new Set(
+      lines
+        .filter((l) => /^ +(×|✗) /u.test(l) || /^ FAIL /u.test(l))
+        .map((l) =>
+          l
+            .replace(/^ +(×|✗) |^ FAIL /u, '')
+            .trim()
+            .replace(/ \d+ms$/u, '')
+            .replace(/^\|[^|]+\| /u, '')
+            .replace(/:\d+ >/u, ' >')
+            .replace(/^tests\/button-group\/button-group-leave\.browser\.test\.ts > /u, '#413 row: ')
+            .replace(/^tests\/button-group\/zz-review-413-probe\.browser\.test\.ts > review 413 probe > /u, 'probe: '),
+        ),
+    );
+    for (const f of failed) console.log(`  failed: ${f}`);
+  } finally {
+    writeFileSync(m.file, original);
+    for (const [file, text] of also) writeFileSync(file, text);
+  }
+}

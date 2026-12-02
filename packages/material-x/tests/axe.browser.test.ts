@@ -242,6 +242,27 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-loading-indicator contained aria-label="Loading"></mx-loading-indicator>',
     },
   ],
+  'mx-linear-progress-indicator': [
+    // axe doesn't see the `progressbar` role, which is the internals', so its
+    // `aria-progressbar-name` rule doesn't report the unnamed indicator.
+    {
+      state: 'unnamed',
+      html: '<mx-linear-progress-indicator></mx-linear-progress-indicator>',
+      hasNoRule: true,
+    },
+    {
+      state: 'named',
+      html: '<mx-linear-progress-indicator aria-label="Loading"></mx-linear-progress-indicator>',
+    },
+    {
+      state: 'determinate',
+      html: '<mx-linear-progress-indicator value="0.4" aria-label="Uploading"></mx-linear-progress-indicator>',
+    },
+    {
+      state: 'indeterminate and wavy',
+      html: '<mx-linear-progress-indicator wavy aria-label="Loading"></mx-linear-progress-indicator>',
+    },
+  ],
   'mx-radio': [
     {
       state: 'unchecked',

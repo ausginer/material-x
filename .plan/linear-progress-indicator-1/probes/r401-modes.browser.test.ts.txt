@@ -1,0 +1,31 @@
+// Architect's probe for #401 on mx-linear-progress-indicator at a2e3dbfa6:
+// #401's sequence for each pair of modes of the earlier and the new indicator.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { createIndicator } from '../progress-indicator/drawing.ts';
+
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const frames = async () => { await frame(); await frame(); };
+const names = (el: Element) => el.shadowRoot!.getAnimations().map((a) => (a as CSSAnimation).animationName).sort().join(' ');
+const DET = { value: '0.5', wavy: '' };
+const IND = { wavy: '' };
+
+it('probe', async () => {
+  const out: string[] = [];
+  for (const [label, earlier, later] of [
+    ['det->det', DET, DET], ['ind->ind', IND, IND], ['det->ind', DET, IND], ['ind->det', IND, DET],
+  ] as const) {
+    for (const [first, second] of [[false, true], [true, false]] as const) {
+      for (const el of document.querySelectorAll('mx-linear-progress-indicator')) el.remove();
+      await commands.emulateReducedMotion(first);
+      const e = createIndicator(earlier); await frames();
+      const before = names(e); e.remove();
+      await commands.emulateReducedMotion(second);
+      const n = createIndicator(later); await frames();
+      out.push(`${label} ${first}->${second}: earlier [${before}] new [${names(n)}] inline-style-attr ${n.shadowRoot!.querySelector('.indicator')!.hasAttribute('style')}`);
+      n.remove();
+    }
+  }
+  await commands.emulateReducedMotion(false);
+  throw new Error(`PROBE ${server.browser}\n${out.join('\n')}`);
+});
