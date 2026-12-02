@@ -16,7 +16,25 @@ $ cd packages/material-x && aube exec just test tests/progress-indicator/ tests/
 
 ## 2. CI: verify 46890020512 on 35f905594
 
-PENDING — filled when the run finishes.
+Run completed 2026-12-02, conclusion failure. Jobs: scope, static, the three system-deps, measurements and docs
+succeeded; records and deploy skipped; chromium, firefox and webkit failed, and so verify (143517938012).
+Read from the jobs' logs (gh api repos/ausginer/material-x/actions/jobs/<id>/logs):
+
+chromium (143508836856): Tests  1 failed | 6557 passed | 2 expected fail | 14 skipped (6574)
+ FAIL visual/material-x (chromium) tests/progress-indicator/circular-progress-indicator.visual.browser.test.ts > … > should match the determinate and indeterminate frames, flat and wavy
+   Error: expect(element).toMatchScreenshot() — No existing reference screenshot found.
+
+firefox (143508836639): Tests  8 failed | 5156 passed | 3 expected fail | 263 skipped (5430)
+ FAIL browser … circular-progress-indicator.browser.test.ts > indeterminate timing > should draw retreat's arc at 250, 500, 1500 and 4500 ms (four rows)
+ FAIL browser … circular-progress-indicator.browser.test.ts > reduced motion > should draw the arc at the rotation alone at 500, 1500 and 4000 ms (three rows)
+ FAIL spec … circular-progress-indicator.spec.browser.test.ts > drawn sizes when wavy > should leave the tokenized gap between the caps
+   AssertionError: expected 1.600172278507797 to be less than or equal to 1.4142135623730951
+
+webkit (143508836888): Tests  1 failed | 5147 passed | 9 expected fail | 273 skipped (5430)
+ FAIL spec … circular-progress-indicator.spec.browser.test.ts > drawn sizes when wavy > should leave the tokenized gap between the caps
+   AssertionError: expected 1.600172278507797 to be less than or equal to 1.4142135623730951
+
+No other row of the affected files failed in a job. Each other file of the suite passed in each job.
 
 ## 3. The implementer's 18 mutations in the three engines, one engine at a time
 
@@ -180,3 +198,42 @@ p 0.75 dev deg 0.379 gap dp 3.85
 phase 0.125 tail dev 0.013 head dev at p .5 0.642
 phase 0.25 tail dev -0.380 head dev at p .5 0.379
 phase 0.5 tail dev 0.000 head dev at p .5 0.000
+
+## 11. The wavy gap row, reproduced locally, that file only (about 14:05 UTC)
+
+$ MX_TEST_ENGINES=<engine> aube exec just test tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts
+== firefox
+ FAIL |spec/firefox (firefox)| …spec.browser.test.ts:257 > … > drawn sizes when wavy > should leave the tokenized gap between the caps
+AssertionError: expected 1.600172278507797 to be less than or equal to 1.4142135623730951
+      Tests  1 failed | 27 passed (28)
+== webkit
+ FAIL |spec/webkit (webkit)| …spec.browser.test.ts:257 > … > drawn sizes when wavy > should leave the tokenized gap between the caps
+AssertionError: expected 1.600172278507797 to be less than or equal to 1.4142135623730951
+      Tests  1 failed | 25 passed | 2 skipped (28)
+(Chromium passes the row: §1.)
+
+## 12. Probe review-gap: the spec row's reading at progress 0.5, at the token size and at ten times it (probes/review-gap.browser.test.ts.txt)
+
+The last ray from 90° that meets the active color, the first after it that meets the track, and the same at 12 o'clock.
+Expected from the geometry, wavy: the arc's dash ends at 180° on a trough (r 18.8dp), whose cap reaches asin(2/18.8) = 6.1°,
+so 186.1°; it starts at 0° on a crest (r 22dp), whose cap reaches 5.2°, so −5.2°. The track's dash starts at
+180° + 20.8° (the gap's share, 8 / (π × 44)) and its cap reaches 5.2° back, so 195.6°.
+
+== chromium
+GAP size 48 wavy: arc ends 186.5°, track starts 195.5°, gap 3.46dp | track ends 344.5°, arc starts -5.25°, gap 3.94dp
+GAP size 480 wavy: arc ends 184.25°, track starts 195.25°, gap 4.22dp | track ends 343.75°, arc starts -8.5°, gap 2.98dp
+GAP size 40 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 341°, arc starts -6.5°, gap 3.93dp
+GAP size 400 flat: arc ends 186°, track starts 198.75°, gap 4.01dp | track ends 340.25°, arc starts -7°, gap 4.01dp
+== firefox
+GAP size 48 wavy: arc ends 189.25°, track starts 195.5°, gap 2.40dp | track ends 346.5°, arc starts -5.25°, gap 3.17dp
+GAP size 480 wavy: arc ends 186.25°, track starts 195.75°, gap 3.65dp | track ends 344.5°, arc starts -5.25°, gap 3.94dp
+GAP size 40 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 343.25°, arc starts -6.5°, gap 3.22dp
+GAP size 400 flat: arc ends 186.5°, track starts 199.25°, gap 4.01dp | track ends 341.25°, arc starts -6.5°, gap 3.85dp
+== webkit
+GAP size 48 wavy: arc ends 189.25°, track starts 195.5°, gap 2.40dp | track ends 346.5°, arc starts -5.25°, gap 3.17dp
+GAP size 480 wavy: arc ends 186.25°, track starts 195.75°, gap 3.65dp | track ends 344.5°, arc starts -5.25°, gap 3.94dp
+GAP size 40 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 343.25°, arc starts -6.5°, gap 3.22dp
+GAP size 400 flat: arc ends 186.5°, track starts 199.25°, gap 4.01dp | track ends 341.25°, arc starts -6.5°, gap 3.85dp
+
+(The gap in dp counts the angle between the two rays along the track's circle, so it is the spec row's reading, which a
+cap at a trough widens by about 0.35dp; the angles are the comparable figures.)
