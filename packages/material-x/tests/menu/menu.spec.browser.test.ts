@@ -1,0 +1,486 @@
+/**
+ * The menu's visual contract. Each row compares a part of the drawn menu with
+ * the token of `md.comp.menus`, or of the colour style's set, that the package
+ * selects, through the package's `effective`. The entry and exit compare with
+ * tproc's motion table. The container's block padding has no row until the
+ * expressive menus spec page gives its value (#414).
+ */
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
+import { describe, expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu.ts';
+import type MenuItem from '../../src/menu/menu-item.ts';
+import type Menu from '../../src/menu/menu.ts';
+import {
+  expectedColor,
+  nextFrame,
+  paintedColor,
+  pixels,
+  resolveComputed,
+  srgb,
+} from '../browser.ts';
+
+type ColorStyle = Readonly<{
+  name: 'standard' | 'vibrant';
+  contract: string;
+}>;
+
+const COLOR_STYLES: readonly ColorStyle[] = [
+  { name: 'standard', contract: 'menu.standard' },
+  { name: 'vibrant', contract: 'menu.vibrant' },
+];
+
+type Values = Readonly<Record<string, string | number>>;
+
+async function resolveTokens(
+  contract: string,
+  tokens: readonly string[],
+): Promise<Values> {
+  const { values } = await commands.resolveTokenContract({
+    contract,
+    state: 'default',
+    tokens,
+  });
+
+  return values;
+}
+
+type Fixture = Readonly<{
+  menu: Menu;
+  items: readonly MenuItem[];
+}>;
+
+/**
+ * An open menu of four items: the first with a leading and a trailing icon,
+ * the second with supporting text and trailing text, the third plain, and the
+ * fourth disabled with every part. No item has focus.
+ */
+async function createMenu(
+  style: ColorStyle['name'] = 'standard',
+): Promise<Fixture> {
+  const menu = document.createElement('mx-menu');
+  menu.innerHTML = `
+    <mx-menu-item><mx-icon slot="lead">content_cut</mx-icon>Cut<mx-icon slot="trail">check</mx-icon></mx-menu-item>
+    <mx-menu-item>Copy<span slot="support">To the clipboard</span><span slot="trail">⌘C</span></mx-menu-item>
+    <mx-menu-item>Paste</mx-menu-item>
+    <mx-menu-item disabled><mx-icon slot="lead">delete</mx-icon>Delete<span slot="support">Gone</span><span slot="trail">⌫</span></mx-menu-item>`;
+
+  if (style === 'vibrant') {
+    menu.setAttribute('color', 'vibrant');
+  }
+
+  document.body.append(menu);
+
+  const toggled = new Promise((resolve) => {
+    menu.addEventListener('toggle', resolve, { once: true });
+  });
+
+  menu.showPopover();
+  await toggled;
+
+  for (const animation of menu.getAnimations()) {
+    animation.finish();
+  }
+
+  // Opening focuses the first item. The rows give each item its state.
+  (document.activeElement as HTMLElement | null)?.blur();
+  await nextFrame();
+
+  return { menu, items: [...menu.querySelectorAll('mx-menu-item')] };
+}
+
+function slotted(item: MenuItem, slot: string): HTMLElement {
+  return item.querySelector<HTMLElement>(`[slot=${slot}]`)!;
+}
+
+function part(item: MenuItem, selector: string): HTMLElement {
+  return item.shadowRoot!.querySelector<HTMLElement>(selector)!;
+}
+
+function radii(element: Element): readonly string[] {
+  const style = getComputedStyle(element);
+
+  return [
+    style.borderStartStartRadius,
+    style.borderStartEndRadius,
+    style.borderEndEndRadius,
+    style.borderEndStartRadius,
+  ];
+}
+
+type Typeface = Readonly<{
+  family: string;
+  size: string;
+  weight: string;
+  lineHeight: string;
+  letterSpacing: string;
+}>;
+
+function observedTypeface(element: Element): Typeface {
+  const style = getComputedStyle(element);
+
+  return {
+    family: style.fontFamily,
+    size: style.fontSize,
+    weight: style.fontWeight,
+    lineHeight: style.lineHeight,
+    letterSpacing: style.letterSpacing,
+  };
+}
+
+async function expectedTypeface(prefix: string): Promise<Typeface> {
+  const names = ['font', 'size', 'weight', 'line-height', 'tracking'].map(
+    (name) => `${prefix}.${name}`,
+  );
+  const values = await resolveTokens('menu.common', names);
+  const [font, size, weight, lineHeight, tracking] = names.map((name) =>
+    String(values[name]!),
+  );
+
+  return {
+    family: resolveComputed('font-family', font!),
+    size: size!,
+    weight: resolveComputed('font-weight', weight!),
+    lineHeight: lineHeight!,
+    letterSpacing: resolveComputed('letter-spacing', tracking!),
+  };
+}
+
+describe('mx-menu container contract', () => {
+  it('should round the container by its shape', async () => {
+    const values = await resolveTokens('menu.common', ['menu.container.shape']);
+    const { menu } = await createMenu();
+
+    expect(radii(menu)).toEqual(Array(4).fill(values['menu.container.shape']));
+  });
+
+  // The elevation's layers are offset by a multiple of its level, in px: the
+  // penumbra by 0.75, as `core/styles/elevation/tokens.ts` draws them.
+  it('should cast the shadow of its elevation level', async () => {
+    const values = await resolveTokens('menu.common', [
+      'menu.container.elevation',
+    ]);
+    const { menu } = await createMenu();
+    const offsets = [
+      ...getComputedStyle(menu).boxShadow.matchAll(/\) 0px ([\d.]+)px/gu),
+    ].map(([, y]) => Number(y));
+
+    expect(offsets[1]).toBe(Number(values['menu.container.elevation']) * 0.75);
+  });
+
+  it('should cast the shadow in its shadow colour', async () => {
+    const values = await resolveTokens('menu.standard', [
+      'menu.container.shadow-color',
+    ]);
+    const { menu } = await createMenu();
+    const [color] = /^(?:rgba?|color)\([^)]*\)/u.exec(
+      getComputedStyle(menu).boxShadow,
+    )!;
+
+    expect(srgb(color).slice(0, 3)).toEqual(
+      expectedColor(values['menu.container.shadow-color']!).slice(0, 3),
+    );
+  });
+
+  it('should enter on the fast effects and fast spatial curves', async () => {
+    const { menu } = await createMenu();
+    menu.hidePopover();
+    menu.showPopover();
+    const style = getComputedStyle(menu);
+
+    expect({
+      durations: style.animationDuration,
+      easings: style.animationTimingFunction,
+    }).toEqual({
+      durations: resolveComputed(
+        'animation-duration',
+        `${motionEffects['expressive.fast-effects.duration']}, ${motionEffects['expressive.fast-spatial.duration']}`,
+      ),
+      easings: resolveComputed(
+        'animation-timing-function',
+        `${motionEffects['expressive.fast-effects']}, ${motionEffects['expressive.fast-spatial']}`,
+      ),
+    });
+  });
+});
+
+describe('mx-menu item contract', () => {
+  it('should render a one-line item at its height', async () => {
+    const values = await resolveTokens('menu.common', ['menu-item.height']);
+    const { items } = await createMenu();
+
+    expect(items[2]!.getBoundingClientRect().height).toBe(
+      pixels(values['menu-item.height']!),
+    );
+  });
+
+  it('should pad an item by its leading, trailing, top and bottom space', async () => {
+    const tokens = [
+      'menu-item.leading-space',
+      'menu-item.trailing-space',
+      'menu-item.top-space',
+      'menu-item.bottom-space',
+    ];
+    const values = await resolveTokens('menu.common', tokens);
+    const { items } = await createMenu();
+    const style = getComputedStyle(items[2]!);
+
+    expect([
+      style.paddingInlineStart,
+      style.paddingInlineEnd,
+      style.paddingBlockStart,
+      style.paddingBlockEnd,
+    ]).toEqual(tokens.map((token) => values[token]));
+  });
+
+  it('should space an item’s icons from its label by the between space', async () => {
+    const values = await resolveTokens('menu.common', [
+      'menu-item.between-space',
+    ]);
+    const { items } = await createMenu();
+    const item = items[0]!;
+    const label = part(item, '.label').getBoundingClientRect();
+
+    expect([
+      label.left - slotted(item, 'lead').getBoundingClientRect().right,
+      slotted(item, 'trail').getBoundingClientRect().left - label.right,
+    ]).toEqual(Array(2).fill(pixels(values['menu-item.between-space']!)));
+  });
+
+  it('should round the first item’s outer corners and its inner ones', async () => {
+    const values = await resolveTokens('menu.common', [
+      'menu-item.first-child.shape',
+      'menu-item.first-child.inner-corner.corner-size',
+    ]);
+    const { items } = await createMenu();
+    const outer = values['menu-item.first-child.shape'];
+    const inner = values['menu-item.first-child.inner-corner.corner-size'];
+
+    expect(radii(items[0]!)).toEqual([outer, outer, inner, inner]);
+  });
+
+  it('should round a middle item by its shape', async () => {
+    const values = await resolveTokens('menu.common', ['menu-item.shape']);
+    const { items } = await createMenu();
+
+    expect(radii(items[1]!)).toEqual(Array(4).fill(values['menu-item.shape']));
+  });
+
+  it('should round the last item’s outer corners and its inner ones', async () => {
+    const values = await resolveTokens('menu.common', [
+      'menu-item.last-child.shape',
+      'menu-item.last-child.inner-corner.corner-size',
+    ]);
+    const { items } = await createMenu();
+    const outer = values['menu-item.last-child.shape'];
+    const inner = values['menu-item.last-child.inner-corner.corner-size'];
+
+    expect(radii(items.at(-1)!)).toEqual([inner, inner, outer, outer]);
+  });
+
+  it.each([
+    ['leading', 'lead'],
+    ['trailing', 'trail'],
+  ])('should draw an item’s %s icon at its size', async (name, slot) => {
+    const token = `menu-item.${name}-icon.size`;
+    const values = await resolveTokens('menu.common', [token]);
+    const { items } = await createMenu();
+
+    expect(slotted(items[0]!, slot).getBoundingClientRect().width).toBe(
+      pixels(values[token]!),
+    );
+  });
+
+  it.each([
+    ['label', 'label-text', (item: MenuItem) => part(item, '.label')],
+    [
+      'supporting text',
+      'supporting-text',
+      (item: MenuItem) => slotted(item, 'support'),
+    ],
+    [
+      'trailing supporting text',
+      'trailing-supporting-text',
+      (item: MenuItem) => slotted(item, 'trail'),
+    ],
+  ])('should set an item’s %s in its typeface', async (_, name, element) => {
+    const expected = await expectedTypeface(`menu-item.${name}`);
+    const { items } = await createMenu();
+
+    expect(observedTypeface(element(items[1]!))).toEqual(expected);
+  });
+
+  it('should draw the focus indicator on a focused item', async () => {
+    const tokens = [
+      'menu-item.focus.indicator.thickness',
+      'menu-item.focus.indicator.outline.offset',
+      'menu-item.focus.indicator.color',
+    ];
+    const values = await resolveTokens('menu.common', tokens);
+    const { items } = await createMenu();
+    items[0]!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const style = getComputedStyle(items[1]!);
+
+    expect({
+      width: style.outlineWidth,
+      offset: style.outlineOffset,
+      color: srgb(style.outlineColor),
+    }).toEqual({
+      width: values['menu-item.focus.indicator.thickness'],
+      offset: values['menu-item.focus.indicator.outline.offset'],
+      color: expectedColor(values['menu-item.focus.indicator.color']!),
+    });
+  });
+});
+
+type ColoredPart = Readonly<{
+  name: string;
+  token: string;
+  element: (item: MenuItem) => HTMLElement;
+}>;
+
+/** Each coloured part of the second and the first item. */
+const PARTS: readonly ColoredPart[] = [
+  { name: 'label', token: 'label-text', element: (item) => item },
+  {
+    name: 'supporting text',
+    token: 'supporting-text',
+    element: (item) => slotted(item, 'support'),
+  },
+  {
+    name: 'trailing supporting text',
+    token: 'trailing-supporting-text',
+    element: (item) => slotted(item, 'trail'),
+  },
+];
+
+const ICONS: readonly ColoredPart[] = [
+  {
+    name: 'leading icon',
+    token: 'leading-icon',
+    element: (item) => slotted(item, 'lead'),
+  },
+  {
+    name: 'trailing icon',
+    token: 'trailing-icon',
+    element: (item) => slotted(item, 'trail'),
+  },
+];
+
+describe.each(COLOR_STYLES)('mx-menu $name colour contract', (style) => {
+  it('should fill the container with its colour', async () => {
+    const values = await resolveTokens(style.contract, [
+      'menu.container.color',
+    ]);
+    const { menu } = await createMenu(style.name);
+
+    expect(paintedColor(menu, 'background-color')).toEqual(
+      expectedColor(values['menu.container.color']!),
+    );
+  });
+
+  it.each(PARTS)('should colour an item’s $name', async (colored) => {
+    const token = `menu-item.${colored.token}.color`;
+    const values = await resolveTokens(style.contract, [token]);
+    const { items } = await createMenu(style.name);
+
+    expect(paintedColor(colored.element(items[1]!), 'color')).toEqual(
+      expectedColor(values[token]!),
+    );
+  });
+
+  it.each(ICONS)('should colour an item’s $name', async (colored) => {
+    const token = `menu-item.${colored.token}.color`;
+    const values = await resolveTokens(style.contract, [token]);
+    const { items } = await createMenu(style.name);
+
+    expect(paintedColor(colored.element(items[0]!), 'color')).toEqual(
+      expectedColor(values[token]!),
+    );
+  });
+
+  it.each([...PARTS, ICONS[0]!])(
+    'should draw a disabled item’s $name at its colour and opacity',
+    async (colored) => {
+      const color = `menu-item.disabled.${colored.token}.color`;
+      const opacity = `menu-item.disabled.${colored.token}.opacity`;
+      const values = await resolveTokens(style.contract, [color, opacity]);
+      const { items } = await createMenu(style.name);
+
+      expect(paintedColor(colored.element(items[3]!), 'color')).toEqual(
+        expectedColor(values[color]!, values[opacity]),
+      );
+    },
+  );
+
+  it('should draw a hovered item’s state layer', async () => {
+    const tokens = [
+      'menu-item.hovered.state-layer.color',
+      'menu-item.hovered.state-layer.opacity',
+    ];
+    const values = await resolveTokens(style.contract, tokens);
+    const { items } = await createMenu(style.name);
+    await userEvent.hover(items[2]!);
+
+    expect(paintedColor(items[2]!, 'background-color', '::before')).toEqual(
+      expectedColor(values[tokens[0]!]!, values[tokens[1]!]),
+    );
+  });
+
+  it('should draw a focused item’s state layer', async () => {
+    const tokens = [
+      'menu-item.focused.state-layer.color',
+      'menu-item.focused.state-layer.opacity',
+    ];
+    const values = await resolveTokens(style.contract, tokens);
+    const { items } = await createMenu(style.name);
+    items[2]!.focus();
+
+    expect(paintedColor(items[2]!, 'background-color', '::before')).toEqual(
+      expectedColor(values[tokens[0]!]!, values[tokens[1]!]),
+    );
+  });
+
+  it('should draw a pressed item’s state layer', async () => {
+    const tokens = [
+      'menu-item.pressed.state-layer.color',
+      'menu-item.pressed.state-layer.opacity',
+    ];
+    const values = await resolveTokens(style.contract, tokens);
+    const { items } = await createMenu(style.name);
+    const item = items[2]!;
+    item.addEventListener('click', (event) => event.preventDefault());
+    const { left, top, width, height } = item.getBoundingClientRect();
+    await commands.pointerPress(left + width / 2, top + height / 2);
+
+    try {
+      expect(paintedColor(item, 'background-color', '::before')).toEqual(
+        expectedColor(values[tokens[0]!]!, values[tokens[1]!]),
+      );
+    } finally {
+      await commands.pointerRelease();
+    }
+  });
+
+  it.each(['hovered', 'focused'] as const)(
+    'should colour a %s item’s leading icon',
+    async (state) => {
+      const token = `menu-item.${state}.leading-icon.color`;
+      const values = await resolveTokens(style.contract, [token]);
+      const { items } = await createMenu(style.name);
+      const item = items[0]!;
+
+      if (state === 'hovered') {
+        await userEvent.hover(item);
+      } else {
+        item.focus();
+      }
+
+      expect(paintedColor(slotted(item, 'lead'), 'color')).toEqual(
+        expectedColor(values[token]!),
+      );
+    },
+  );
+});

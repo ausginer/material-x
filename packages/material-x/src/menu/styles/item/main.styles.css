@@ -1,0 +1,234 @@
+/*
+ * A menu's item. Its values are the menu's tokens, which the item inherits
+ * from the menu's host.
+ *
+ * The item is a grid of three columns: the leading slot, the label above the
+ * supporting text, and the trailing slot. A slot with no content has no box,
+ * and its column is then empty, with no space beside it.
+ */
+:host {
+  --_item-label-color: var(--_menu-item-label-text-color);
+  --_item-support-color: var(--_menu-item-supporting-text-color);
+  --_item-trail-text-color: var(--_menu-item-trailing-supporting-text-color);
+  --_item-lead-color: var(--_menu-item-leading-icon-color);
+  --_item-trail-icon-color: var(--_menu-item-trailing-icon-color);
+
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  min-block-size: var(--_menu-item-height);
+  padding-block: var(--_menu-item-top-space) var(--_menu-item-bottom-space);
+  padding-inline: var(--_menu-item-leading-space)
+    var(--_menu-item-trailing-space);
+  border-radius: var(--_menu-item-shape);
+  outline: none;
+  font-family: var(--_menu-item-label-text-font);
+  font-weight: var(--_menu-item-label-text-weight);
+  font-size: var(--_menu-item-label-text-size);
+  line-height: var(--_menu-item-label-text-line-height);
+  letter-spacing: var(--_menu-item-label-text-tracking);
+  color: var(--_item-label-color);
+  cursor: default;
+  user-select: none;
+}
+
+/* The first and the last item of the menu round their outer corners. */
+:host(:first-child) {
+  border-start-start-radius: var(--_menu-item-first-child-shape);
+  border-start-end-radius: var(--_menu-item-first-child-shape);
+}
+
+:host(:first-child:not(:last-child)) {
+  border-end-start-radius: var(
+    --_menu-item-first-child-inner-corner-corner-size
+  );
+  border-end-end-radius: var(--_menu-item-first-child-inner-corner-corner-size);
+}
+
+:host(:last-child) {
+  border-end-start-radius: var(--_menu-item-last-child-shape);
+  border-end-end-radius: var(--_menu-item-last-child-shape);
+}
+
+:host(:last-child:not(:first-child)) {
+  border-start-start-radius: var(
+    --_menu-item-last-child-inner-corner-corner-size
+  );
+  border-start-end-radius: var(
+    --_menu-item-last-child-inner-corner-corner-size
+  );
+}
+
+/* The state layer. */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--_item-state-layer-color);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:host(:hover) {
+  --_item-label-color: var(--_menu-item-hovered-label-text-color);
+  --_item-support-color: var(
+    --_menu-item-hovered-supporting-text-color,
+    var(--_menu-item-supporting-text-color)
+  );
+  --_item-trail-text-color: var(
+    --_menu-item-hovered-trailing-supporting-text-color,
+    var(--_menu-item-trailing-supporting-text-color)
+  );
+  --_item-lead-color: var(--_menu-item-hovered-leading-icon-color);
+  --_item-trail-icon-color: var(--_menu-item-hovered-trailing-icon-color);
+  --_item-state-layer-color: var(--_menu-item-hovered-state-layer-color);
+
+  &::before {
+    opacity: var(--_menu-item-hovered-state-layer-opacity);
+  }
+}
+
+:host(:focus) {
+  --_item-label-color: var(--_menu-item-focused-label-text-color);
+  --_item-support-color: var(
+    --_menu-item-focused-supporting-text-color,
+    var(--_menu-item-supporting-text-color)
+  );
+  --_item-trail-text-color: var(
+    --_menu-item-focused-trailing-supporting-text-color,
+    var(--_menu-item-trailing-supporting-text-color)
+  );
+  --_item-lead-color: var(--_menu-item-focused-leading-icon-color);
+  --_item-trail-icon-color: var(--_menu-item-focused-trailing-icon-color);
+  --_item-state-layer-color: var(--_menu-item-focused-state-layer-color);
+
+  &::before {
+    opacity: var(--_menu-item-focused-state-layer-opacity);
+  }
+}
+
+:host(:active) {
+  --_item-label-color: var(--_menu-item-pressed-label-text-color);
+  --_item-support-color: var(
+    --_menu-item-pressed-supporting-text-color,
+    var(--_menu-item-supporting-text-color)
+  );
+  --_item-trail-text-color: var(
+    --_menu-item-pressed-trailing-supporting-text-color,
+    var(--_menu-item-trailing-supporting-text-color)
+  );
+  --_item-lead-color: var(--_menu-item-pressed-leading-icon-color);
+  --_item-trail-icon-color: var(--_menu-item-pressed-trailing-icon-color);
+  --_item-state-layer-color: var(--_menu-item-pressed-state-layer-color);
+
+  &::before {
+    opacity: var(--_menu-item-pressed-state-layer-opacity);
+  }
+}
+
+/* Each part is drawn in its colour at its disabled opacity. */
+:host([disabled]) {
+  --_item-label-color: color-mix(
+    in srgb,
+    var(--_menu-item-disabled-label-text-color)
+      calc(var(--_menu-item-disabled-label-text-opacity) * 100%),
+    transparent
+  );
+  --_item-support-color: color-mix(
+    in srgb,
+    var(--_menu-item-disabled-supporting-text-color)
+      calc(var(--_menu-item-disabled-supporting-text-opacity) * 100%),
+    transparent
+  );
+  --_item-trail-text-color: color-mix(
+    in srgb,
+    var(--_menu-item-disabled-trailing-supporting-text-color)
+      calc(var(--_menu-item-disabled-trailing-supporting-text-opacity) * 100%),
+    transparent
+  );
+  --_item-lead-color: color-mix(
+    in srgb,
+    var(--_menu-item-disabled-leading-icon-color)
+      calc(var(--_menu-item-disabled-leading-icon-opacity) * 100%),
+    transparent
+  );
+  --_item-trail-icon-color: color-mix(
+    in srgb,
+    var(--_menu-item-disabled-trailing-icon-color)
+      calc(var(--_menu-item-disabled-trailing-icon-opacity) * 100%),
+    transparent
+  );
+
+  &::before {
+    opacity: 0;
+  }
+}
+
+:host(:focus-visible) {
+  outline: var(--_menu-item-focus-indicator-thickness) solid
+    var(--_menu-item-focus-indicator-color);
+  outline-offset: var(--_menu-item-focus-indicator-outline-offset);
+}
+
+slot {
+  display: none;
+}
+
+slot:has-slotted {
+  display: flex;
+  align-items: center;
+}
+
+.lead {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  margin-inline-end: var(--_menu-item-between-space);
+  color: var(--_item-lead-color);
+}
+
+.trail {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  margin-inline-start: var(--_menu-item-between-space);
+  font-family: var(--_menu-item-trailing-supporting-text-font);
+  font-weight: var(--_menu-item-trailing-supporting-text-weight);
+  font-size: var(--_menu-item-trailing-supporting-text-size);
+  line-height: var(--_menu-item-trailing-supporting-text-line-height);
+  letter-spacing: var(--_menu-item-trailing-supporting-text-tracking);
+  color: var(--_item-trail-text-color);
+}
+
+/* The label is always drawn, as a native option's, even when empty. */
+slot.label {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.support {
+  grid-column: 2;
+  grid-row: 2;
+  font-family: var(--_menu-item-supporting-text-font);
+  font-weight: var(--_menu-item-supporting-text-weight);
+  font-size: var(--_menu-item-supporting-text-size);
+  line-height: var(--_menu-item-supporting-text-line-height);
+  letter-spacing: var(--_menu-item-supporting-text-tracking);
+  color: var(--_item-support-color);
+}
+
+::slotted(mx-icon[slot='lead']) {
+  font-size: var(--_menu-item-leading-icon-size);
+}
+
+::slotted(mx-icon[slot='trail']) {
+  font-size: var(--_menu-item-trailing-icon-size);
+  color: var(--_item-trail-icon-color);
+}

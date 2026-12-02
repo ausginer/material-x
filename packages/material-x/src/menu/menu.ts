@@ -1,0 +1,235 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import {
+  ControlledElement,
+  internals,
+  type ControlledElementConstructor,
+} from '@ydinjs/core/element.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
+import { switchState } from '@ydinjs/core/utils/DOM.js';
+import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
+import '../core/styles/elevation/elevation.runtime.ts';
+import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import { useCore } from '../core/utils/useCore.ts';
+import MenuItem, { label } from './menu-item.ts';
+import type { MenuLike, MenuLikeProps } from './menu-like.ts';
+import menuTemplate from './menu.tpl.html' with { type: 'html' };
+import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
+
+export type { MenuColor } from './menu-like.ts';
+export type {
+  MenuItemCSSProperties,
+  MenuItemEvents,
+  MenuItemProperties,
+} from './menu-item.ts';
+
+export type MenuProperties = Readonly<MenuLikeProps>;
+export type MenuEvents = Readonly<{
+  beforetoggle: ToggleEvent;
+  toggle: ToggleEvent;
+}>;
+export type MenuCSSProperties = Record<never, never>;
+
+const MenuConstructor: Composed<
+  ControlledElementConstructor,
+  [typeof MenuLike]
+> = compose(ControlledElement);
+
+/**
+ * A key that types a character: one code point. The caller leaves out `Alt`,
+ * `Ctrl` and `Meta`.
+ */
+function isCharacter(key: string): boolean {
+  return key.length === String.fromCodePoint(key.codePointAt(0)!).length;
+}
+
+/**
+ * @tag mx-menu
+ *
+ * @summary Menus display a list of choices on a temporary surface.
+ *
+ * @description
+ * **Opening.** The menu is a popover: it writes `popover="auto"` when it
+ * connects without a `popover`. A button with `popovertarget`, or with
+ * `commandfor` and `command="toggle-popover"`, opens it, and so does
+ * `showPopover()`. The popover's `beforetoggle` and `toggle` report the open
+ * state, and no attribute or property of the menu sets it.
+ *
+ * ```html
+ * <button popovertarget="actions">Actions</button>
+ * <mx-menu id="actions">
+ *   <mx-menu-item>Edit</mx-menu-item>
+ *   <mx-menu-item>Share</mx-menu-item>
+ * </mx-menu>
+ * ```
+ *
+ * **Placement.** The menu opens below the button that opened it, spanning
+ * toward the inline end, and on another side where there is no room. It is in
+ * the top layer, so no ancestor clips it. A page's or a tree's `position-area`,
+ * `position-anchor` and `position-try-fallbacks` on the menu stand over its
+ * own, and they place a menu that `showPopover()` opens with no button.
+ *
+ * **Keyboard and focus.** Opening focuses the first item. `ArrowDown` and
+ * `ArrowUp` focus the next and the previous item, and wrap. `Home` and `End`
+ * focus the first and the last. A typed character focuses the next item whose
+ * label starts with the typed text. `Enter` and `Space` activate the focused
+ * item. `Escape` closes the menu and returns focus to the element that had it.
+ * `Tab` closes the menu, and focus moves on. A disabled item takes focus and
+ * isn't activated. The menu itself takes no focus.
+ *
+ * **Activation.** Activating an enabled item fires `click` at it, and the menu
+ * then closes, unless a listener cancelled that `click`.
+ *
+ * **Content.** The keys, focus and activation apply to the menu's
+ * `mx-menu-item` children. Put an `mx-divider` with `role="separator"`
+ * between two items to separate them. The menu lays out other content and does
+ * nothing else with it.
+ *
+ * **Role.** The menu is announced as a `menu`. A `role` written on the menu
+ * stands over it.
+ *
+ * @attr {"vibrant"} color - The vibrant colour style. Omit for the standard
+ *   one.
+ *
+ * @slot - The `mx-menu-item` elements, and `mx-divider` elements between
+ *   them.
+ *
+ * @state vibrant - The menu draws the vibrant colour style.
+ *
+ * @event beforetoggle - The popover's: fired before the menu opens or closes.
+ * @event toggle - The popover's: fired after the menu opens or closes.
+ */
+export default class Menu extends MenuConstructor {
+  readonly #slot: HTMLSlotElement;
+  readonly #typeahead = new Typeahead<MenuItem>(label);
+
+  constructor() {
+    super();
+
+    useCore(this, [menuTemplate], { role: 'menu' }, [
+      elevationStyles,
+      defaultStyles,
+    ]);
+
+    this.#slot = this.shadowRoot!.querySelector('slot')!;
+
+    const innards = internals(this);
+
+    // The consumer's `popover` stands.
+    const claims = new AttributeClaimer(this);
+
+    useConnected(this, () => {
+      claims.set({ popover: 'auto' });
+    });
+
+    useAttributes(this, {
+      color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
+    });
+
+    useEvents(this, {
+      toggle: (event) => {
+        if (event.newState === 'open') {
+          this.#items[0]?.focus();
+        }
+      },
+      keydown: (event) => this.#onKeydown(event),
+      click: (event) => this.#onClick(event),
+      focusout: ({ relatedTarget }) => {
+        if (
+          relatedTarget &&
+          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+          !this.contains(relatedTarget as Node) &&
+          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+          !this.#items.includes(relatedTarget as MenuItem) &&
+          this.matches(':popover-open')
+        ) {
+          this.hidePopover();
+        }
+      },
+    });
+  }
+
+  /** The menu's own items: the `mx-menu-item` elements of its flat content. */
+  get #items(): readonly MenuItem[] {
+    return this.#slot
+      .assignedElements({ flatten: true })
+      .filter((element): element is MenuItem => element instanceof MenuItem);
+  }
+
+  #onKeydown(event: KeyboardEvent): void {
+    const { key, altKey, ctrlKey, metaKey } = event;
+
+    if (altKey || ctrlKey || metaKey) {
+      return;
+    }
+
+    const items = this.#items;
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    const index = items.indexOf(event.target as MenuItem);
+
+    if (index < 0) {
+      return;
+    }
+
+    const item = items[index]!;
+    const typeahead = this.#typeahead;
+    let next: MenuItem | undefined;
+
+    if (key === 'ArrowDown') {
+      next = items[(index + 1) % items.length];
+    } else if (key === 'ArrowUp') {
+      next = items.at(index - 1);
+    } else if (key === 'Home') {
+      [next] = items;
+    } else if (key === 'End') {
+      next = items.at(-1);
+    } else if (
+      key === 'Enter' ||
+      (key === ' ' && !typeahead.isTyping(event.timeStamp))
+    ) {
+      item.click();
+    } else if (isCharacter(key)) {
+      next = typeahead.find(key, event.timeStamp, items, item);
+    } else {
+      // `Escape` is the popover's close request, and `Tab` moves focus on.
+      return;
+    }
+
+    event.preventDefault();
+    next?.focus();
+  }
+
+  #onClick(event: MouseEvent): void {
+    const items = this.#items;
+
+    if (
+      !event.composedPath().some((node) => items.includes(node as MenuItem))
+    ) {
+      return;
+    }
+
+    // The menu closes once the `click` has reached every listener, unless one
+    // of them cancelled it. The listener is the window's, which the `click`
+    // reaches last. A `click` that stops before it leaves the menu open, and
+    // the listener then ends at the next `click`.
+    window.addEventListener(
+      'click',
+      (done) => {
+        if (done === event && !done.defaultPrevented) {
+          this.hidePopover();
+        }
+      },
+      { once: true },
+    );
+  }
+}
+
+customElements.define('mx-menu', Menu);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'mx-menu': Menu;
+  }
+}

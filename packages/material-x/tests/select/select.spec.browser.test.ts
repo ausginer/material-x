@@ -4,7 +4,9 @@ import '../../src/icon/icon.ts';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
 import {
+  expectedColor,
   nextFrame,
+  paintedColor,
   pixels,
   resolveComputed,
   settleAnimations,
@@ -169,58 +171,6 @@ function getOption(select: Select, index: number): HTMLElement {
 
 function getOutlineEdge(select: Select): HTMLElement {
   return getPart(select, '.notched-outline').lastElementChild as HTMLElement;
-}
-
-/** The element's parent in the flat tree, through its slot and its host. */
-function flatParent(element: Element): Element | null {
-  return (
-    element.assignedSlot ??
-    element.parentElement ??
-    (element.parentNode as ShadowRoot | null)?.host ??
-    null
-  );
-}
-
-/** The opacity the element is painted at: its own and its ancestors'. */
-function paintedOpacity(element: Element, pseudo?: string): number {
-  let opacity = Number(getComputedStyle(element, pseudo).opacity);
-
-  for (let node = flatParent(element); node; node = flatParent(node)) {
-    opacity *= Number(getComputedStyle(node).opacity);
-  }
-
-  return opacity;
-}
-
-function withAlpha(
-  channels: readonly number[],
-  opacity: number,
-): readonly number[] {
-  return [
-    ...channels.slice(0, 3),
-    Math.round(channels[3]! * opacity * 100) / 100,
-  ];
-}
-
-function paintedColor(
-  element: Element,
-  property: string,
-  pseudo?: string,
-): readonly number[] {
-  return withAlpha(
-    srgb(getComputedStyle(element, pseudo).getPropertyValue(property)),
-    paintedOpacity(element, pseudo),
-  );
-}
-
-function expectedColor(
-  color: string | number,
-  opacity: string | number = 1,
-): readonly number[] {
-  return withAlpha(
-    srgb(resolveComputed('color', String(color))),
-    Number(opacity),
-  );
 }
 
 type Part = Readonly<{

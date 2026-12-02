@@ -74,6 +74,9 @@ const ITEM_NESTED: readonly Violation[] = [
 const ICON = '<mx-icon aria-hidden="true">check</mx-icon>';
 const ICON_SLOT = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const LABEL_SLOT = '<span slot="label">Name</span>';
+/** A named menu of two items and a disabled one, with a separator. */
+const MENU =
+  '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
 /** A family of its own, so the document's icon font renders the other icons. */
 const ARROW_FAMILY = 'Keyboard Arrow Down';
 const ARROW_STYLE = `style="--md-icon-font: ${ARROW_FAMILY}"`;
@@ -371,6 +374,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'with button items',
       html: '<mx-sortable-list><mx-list-button-item>A</mx-list-button-item><mx-list-button-item disabled>B</mx-list-button-item></mx-sortable-list>',
+    },
+  ],
+  'mx-menu': [
+    {
+      state: 'closed',
+      html: MENU,
+    },
+    {
+      state: 'open',
+      html: MENU,
+      change(fixture) {
+        fixture.querySelector('mx-menu')!.showPopover();
+      },
+    },
+  ],
+  'mx-menu-item': [
+    {
+      state: 'in an open menu',
+      html: MENU,
+      change(fixture) {
+        fixture.querySelector('mx-menu')!.showPopover();
+      },
     },
   ],
   'mx-select': [

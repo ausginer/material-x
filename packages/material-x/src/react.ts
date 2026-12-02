@@ -108,6 +108,16 @@ import type {
   LoadingIndicatorProperties,
 } from './loading-indicator/loading-indicator.ts';
 import type LoadingIndicator from './loading-indicator/loading-indicator.ts';
+import type MenuItem from './menu/menu-item.ts';
+import type {
+  MenuCSSProperties,
+  MenuEvents,
+  MenuItemCSSProperties,
+  MenuItemEvents,
+  MenuItemProperties,
+  MenuProperties,
+} from './menu/menu.ts';
+import type Menu from './menu/menu.ts';
 import type Radio from './radio/radio.ts';
 import type {
   RadioCSSProperties,
@@ -208,6 +218,10 @@ type LoadingIndicatorJSX = JSXWrapper<
   LoadingIndicatorEvents
 >;
 
+type MenuJSX = JSXWrapper<Menu, MenuProperties, MenuEvents>;
+
+type MenuItemJSX = JSXWrapper<MenuItem, MenuItemProperties, MenuItemEvents>;
+
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
@@ -279,6 +293,8 @@ declare module 'react' {
       'mx-slider': SliderJSX;
       'mx-icon': IconJSX;
       'mx-loading-indicator': LoadingIndicatorJSX;
+      'mx-menu': MenuJSX;
+      'mx-menu-item': MenuItemJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
       'mx-top-app-bar': TopAppBarJSX;
@@ -301,6 +317,8 @@ declare module 'react' {
       IconCSSProperties,
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
+      MenuCSSProperties,
+      MenuItemCSSProperties,
       ListItemCSSProperties,
       ListButtonItemCSSProperties,
       ListLinkItemCSSProperties,
