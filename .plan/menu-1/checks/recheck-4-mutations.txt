@@ -1,0 +1,26 @@
+Mutation results of #429's fourth recheck at eed3edbc4, by recheck-3-mutations.py, on tests/select/select.spec.browser.test.ts. Under each, the distinct titles of the rows that fail (each in 4 describe blocks: two variants by two colour styles).
+
+unmutated	chromium	Tests  169 passed (169)
+r3-active	chromium	Tests  4 failed | 165 passed (169)
+    × should draw no state layer on the active item once it is disabled
+r3-specificity	chromium	Tests  8 failed | 161 passed (169)
+    × should draw a selected active item’s leading icon in the selected colour
+    × should draw a selected active item’s trailing icon in the selected colour
+r3-icons	chromium	Tests  4 failed | 165 passed (169)
+    × should draw a disabled item’s leading icon at its colour and opacity
+unmutated	firefox	Tests  169 passed (169)
+r3-active	firefox	Tests  4 failed | 165 passed (169)
+    × should draw no state layer on the active item once it is disabled
+r3-specificity	firefox	Tests  8 failed | 161 passed (169)
+    × should draw a selected active item’s leading icon in the selected colour
+    × should draw a selected active item’s trailing icon in the selected colour
+r3-icons	firefox	Tests  4 failed | 165 passed (169)
+    × should draw a disabled item’s leading icon at its colour and opacity
+unmutated	webkit	Tests  169 passed (169)
+r3-active	webkit	Tests  4 failed | 165 passed (169)
+    × should draw no state layer on the active item once it is disabled
+r3-specificity	webkit	Tests  8 failed | 161 passed (169)
+    × should draw a selected active item’s leading icon in the selected colour
+    × should draw a selected active item’s trailing icon in the selected colour
+r3-icons	webkit	Tests  4 failed | 165 passed (169)
+    × should draw a disabled item’s leading icon at its colour and opacity
