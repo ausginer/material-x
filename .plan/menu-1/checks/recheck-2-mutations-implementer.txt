@@ -23,3 +23,30 @@ chromium | recheck2-2 the item's disabled rule without its --_item-lead-color an
  FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a disabled item’s leading icon at its colour and opacity
  FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a disabled item’s trailing icon at its colour and opacity
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+# Firefox and WebKit at 4c85426a0, on the coordinator's request while Actions was down, one engine at a time
+# Command: MX_TEST_ENGINES=<engine> aube exec just test <files> (packages/material-x)
+
+firefox | unmutated, select.spec.browser.test.ts and option.browser.test.ts
+ Test Files  2 passed (2)
+      Tests  172 passed (172)
+
+firefox | recheck2-1 the option's active rule as :host(:state(active)), without :where(:not([disabled])), select.spec.browser.test.ts
+      Tests  4 failed | 157 passed (161)
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:672 > select filled menu contract, standard > should draw no state layer on the active item once it is disabled
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:672 > select filled menu contract, vibrant > should draw no state layer on the active item once it is disabled
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:672 > select outlined menu contract, standard > should draw no state layer on the active item once it is disabled
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:672 > select outlined menu contract, vibrant > should draw no state layer on the active item once it is disabled
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+webkit | unmutated, select.spec.browser.test.ts and option.browser.test.ts
+ Test Files  2 passed (2)
+      Tests  172 passed (172)
+
+webkit | recheck2-1 the option's active rule as :host(:state(active)), without :where(:not([disabled])), select.spec.browser.test.ts
+      Tests  4 failed | 157 passed (161)
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:672 > select filled menu contract, standard > should draw no state layer on the active item once it is disabled
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:672 > select filled menu contract, vibrant > should draw no state layer on the active item once it is disabled
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:672 > select outlined menu contract, standard > should draw no state layer on the active item once it is disabled
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:672 > select outlined menu contract, vibrant > should draw no state layer on the active item once it is disabled
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
