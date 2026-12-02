@@ -1,14 +1,14 @@
 # The 48dp press target for material-x's controls — plan
 
-**Planned 2026-12-02 by the architect, on `material-x/touch-target-1`,** for #449, requested by the coordinator. Read at `origin/main` `645d9f52a`, with `#448`'s decision and plan read on `material-x/switch-1` at `b1564f535`. The decision is [`repo:RD-95`](../decisions/RD-95.md), recorded on this branch, with two questions for the owner. **It waits on the owner and on #448:** 449-Q1 and 449-Q2 are open, and the implementation starts from `main` after #448's pull request merges (`RD-95` property 7). The labels `PT-…` are local to this plan.
+**Planned 2026-12-02 by the architect, on `material-x/touch-target-1`,** for #449, requested by the coordinator. Read at `origin/main` `645d9f52a`, with `#448`'s decision and plan read on `material-x/switch-1` at `b1564f535`. The decision is [`repo:RD-95`](../decisions/RD-95.md), recorded on this branch, with two questions for the owner, which are answered ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)). **It waits on #448:** the implementation starts from `main` after #448's pull request merges (`RD-95` property 7). The labels `PT-…` are local to this plan.
 
 ## The answer in short
 
 - **The switch's design, for every control:** `RD-93` property 8.1's target, a box at least 48dp in each axis around the control's box, centred, with no paint and no layout, sized by one rule of a shared sheet in `src/core/styles/`. A press, a hover and a pointer's pressed state on it are the control's.
-- **Which controls** (449-Q1, recommended (a)): each control drawn under 48 in an axis at a size its tokens give. That is the buttons, link buttons, switch buttons, icon buttons and switch icon buttons at `xsmall` and `small`, the split button's parts, the checkbox, the radio, the slider at `xsmall` and `small`, and the switch. Options, menu items and list items sit edge to edge, and get none.
+- **Which controls** (449-Q1 (a)): each control drawn under 48 in an axis at a size its tokens give. That is the buttons, link buttons, switch buttons, icon buttons and switch icon buttons at `xsmall` and `small`, the split button's parts, the checkbox, the radio, the slider at `xsmall` and `small`, and the switch. Options, menu items and list items sit edge to edge, and get none.
 - **What takes the press depends on the control's category** (`repo:RD-81`). It is an empty element inside a native `<button>` or `<a>`, the `<input>` itself in a native control, and an empty element of the shadow tree for the switch's host box. The split button has none of its own: its parts are a button and an icon button.
 - **A connected group's members extend along the block axis only,** so that no target takes presses inside a neighbour's box 2dp away. A standard group's gaps already keep them apart.
-- **A target past a scroll container's end edge lengthens its scrollable area** by up to 10dp. 449-Q2 asks whether that's acceptable, and recommends (a), that it is, with each component page saying so.
+- **A target past a scroll container's end edge lengthens its scrollable area** by up to 10dp. By 449-Q2 (a), that is accepted, and each component page says so.
 - **The order:** after #448 merges, on a branch from `main`, adopting the sheet that #448 adds. It isn't stacked on `material-x/switch-1`.
 
 ## Inputs
@@ -81,8 +81,7 @@ One unit, on a branch from `main` after #448 merges, and one pull request:
 
 ## Waiting on the owner
 
-- **449-Q1 and 449-Q2,** in [`RD-95`](../decisions/RD-95.md#questions), each with a recommendation. For an answer other than the recommendation, the architect amends `RD-95` and this plan before implementation.
-- **#448's merge,** which brings the sheet (`RD-95` property 7).
+Nothing. 449-Q1 and 449-Q2 are answered ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)). The implementation waits on #448's merge alone, which brings the sheet (`RD-95` property 7).
 
 ## Stopping boundary
 
@@ -135,8 +134,8 @@ On one pull request, with `Closes #449`:
 
 In [`RD-95`](../decisions/RD-95.md#questions):
 
-- [449-Q1: which controls take presses in the 48dp target?](../decisions/RD-95.md#449-q1--which-controls-take-presses-in-the-48dp-target) Recommended (a): every control drawn under 48 in an axis, except the items that sit edge to edge.
-- [449-Q2: may a target lengthen a scroll container's scrollable area?](../decisions/RD-95.md#449-q2--may-a-target-lengthen-a-scroll-containers-scrollable-area) Recommended (a): yes, and each page says so.
+- [449-Q1: which controls take presses in the 48dp target?](../decisions/RD-95.md#449-q1--which-controls-take-presses-in-the-48dp-target) Answered (a): every control drawn under 48 in an axis, except the items that sit edge to edge.
+- [449-Q2: may a target lengthen a scroll container's scrollable area?](../decisions/RD-95.md#449-q2--may-a-target-lengthen-a-scroll-containers-scrollable-area) Answered (a): yes, and each page says so.
 
 ## Record entries
 
@@ -148,6 +147,19 @@ For the coordinator, after this unit merges, in [`work-queue.md`](../../.agents/
 
 1. **A documentation item:** _`accessibility.md` doesn't say that material-x's small controls take presses in a 48dp target around what they draw. When done, it says which controls do and what a page must leave around them. Size: small._ It can go with #448's documentation item.
 
+## Ruling of 2026-12-02 on the owner's answers
+
+**Ruled by the architect** on the owner's answers to `RD-95`'s 449-Q1 and 449-Q2, relayed by the coordinator. `RD-95` records them, and is amended with them.
+
+- **449-Q1 (a):** every control drawn under 48 in an axis at a size its tokens give takes the target, as _The answer in short_ lists them. Options, menu items and list items take none.
+- **449-Q2 (a):** a target past a scroll container's end edge lengthens its scrollable area, by up to 8dp in the block axis and 10dp in the inline axis, and each component page with a target says so (PT-D5).
+- **Each answer is the recommendation,** so the design, the stages, the stopping boundary and the rows don't change. The implementation waits on #448's merge alone.
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-95`.
+- **2026-12-02, the ruling on the owner's answers** ([above](#ruling-of-2026-12-02-on-the-owners-answers)), with `RD-95` amended. Until then:
+  - the status sentence said _"with two questions for the owner. **It waits on the owner and on #448:** 449-Q1 and 449-Q2 are open, and the implementation starts from `main` after #448's pull request merges (`RD-95` property 7)."_;
+  - _The answer in short_ said _"(449-Q1, recommended (a))"_ and _"449-Q2 asks whether that's acceptable, and recommends (a), that it is, with each component page saying so."_;
+  - _Waiting on the owner_ said _"**449-Q1 and 449-Q2,** in `RD-95`, each with a recommendation. For an answer other than the recommendation, the architect amends `RD-95` and this plan before implementation."_ and _"**#448's merge,** which brings the sheet (`RD-95` property 7)."_;
+  - _Questions for the owner_ said _"Recommended (a)"_ for each.
