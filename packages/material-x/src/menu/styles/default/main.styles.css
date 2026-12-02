@@ -79,6 +79,10 @@ slot {
   flex-shrink: 0;
 }
 
+::slotted(mx-divider) {
+  margin: var(--_menu-divider-space-block) var(--_menu-divider-space-inline);
+}
+
 :host(:not(:popover-open)) {
   opacity: 0;
   scale: 1 0.8;

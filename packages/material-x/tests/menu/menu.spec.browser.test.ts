@@ -3,7 +3,7 @@
  * the token of `md.comp.menus`, or of the colour style's set, that the package
  * selects, through the package's `effective`. The entry and exit compare with
  * tproc's motion table. The container's block padding compares with a literal,
- * `BLOCK_PADDING`.
+ * `BLOCK_PADDING`, and a divider's space with `DIVIDER_SPACE`.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
@@ -159,6 +159,19 @@ async function expectedTypeface(prefix: string): Promise<Typeface> {
  *   block padding.
  */
 const BLOCK_PADDING = '2px';
+
+/**
+ * The space between a divider's line and the item above it, and between it
+ * and the item below, and between the line and each inline edge of the
+ * container, in px.
+ *
+ * source: `repo:RD-91` property 10 and its Q2's answer, which name
+ *   `MenuDefaults.HorizontalDividerPadding` in androidx's `MenuDefaults.kt` at
+ *   `f0a98e9b06ae`: 12dp horizontal and 2dp vertical.
+ * reviewed: 2026-12-02
+ * reason: no token of `md.comp.menus` gives a divider's space.
+ */
+const DIVIDER_SPACE = { block: 2, inline: 12 } as const;
 
 describe('mx-menu container contract', () => {
   it('should round the container by its shape', async () => {
@@ -381,6 +394,56 @@ const ICONS: readonly ColoredPart[] = [
     element: (item) => slotted(item, 'trail'),
   },
 ];
+
+// Neither colour style's set gives a space, so the standard one stands for
+// both.
+describe('mx-menu divider contract', () => {
+  async function createDividedMenu(): Promise<
+    Readonly<{ menu: Menu; above: DOMRect; line: DOMRect; below: DOMRect }>
+  > {
+    await import('../../src/divider/divider.ts');
+    const { menu, items } = await createMenu();
+    const divider = document.createElement('mx-divider');
+    divider.setAttribute('role', 'separator');
+    items[1]!.after(divider);
+    await nextFrame();
+
+    return {
+      menu,
+      above: items[1]!.getBoundingClientRect(),
+      line: divider.getBoundingClientRect(),
+      below: items[2]!.getBoundingClientRect(),
+    };
+  }
+
+  it('should space the line from the item above', async () => {
+    const { above, line } = await createDividedMenu();
+
+    expect(line.top - above.bottom).toBe(DIVIDER_SPACE.block);
+  });
+
+  it('should space the line from the item below', async () => {
+    const { line, below } = await createDividedMenu();
+
+    expect(below.top - line.bottom).toBe(DIVIDER_SPACE.block);
+  });
+
+  it('should start the line its inline space from the container’s start', async () => {
+    const { menu, line } = await createDividedMenu();
+
+    expect(line.left - menu.getBoundingClientRect().left).toBe(
+      DIVIDER_SPACE.inline,
+    );
+  });
+
+  it('should end the line its inline space from the container’s end', async () => {
+    const { menu, line } = await createDividedMenu();
+
+    expect(menu.getBoundingClientRect().right - line.right).toBe(
+      DIVIDER_SPACE.inline,
+    );
+  });
+});
 
 describe.each(COLOR_STYLES)('mx-menu $name colour contract', (style) => {
   it('should pad the container by its block padding', async () => {

@@ -11,12 +11,18 @@ import {
 /**
  * The menu's values that no token of `md.comp.menus` gives. The container's
  * block padding is 2px at each block edge, from the expressive menus spec
- * page's redline (`repo:RD-91` property 10). The entry and exit are
+ * page's redline (`repo:RD-91` property 10). A divider in the menu has 2px
+ * above and below its line, and 12px between its line and each inline edge
+ * of the container: a divider is a specialised item, with an item's inline
+ * space and the space between items (`repo:RD-91` property 10). The entry
+ * and exit are
  * `md.sys.motion`'s expressive fast spatial curve for the growth and its fast
  * effects curve for the fade.
  */
 const SPECIAL_TOKENS: TokenSet = {
   'menu.container.padding.block': '2px',
+  'menu.divider.space.block': '2px',
+  'menu.divider.space.inline': '12px',
   'menu.spatial.easing': motionEffects['expressive.fast-spatial'],
   'menu.spatial.duration': motionEffects['expressive.fast-spatial.duration'],
   'menu.effects.easing': motionEffects['expressive.fast-effects'],
