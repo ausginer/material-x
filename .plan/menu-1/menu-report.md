@@ -112,6 +112,16 @@ On the [third recheck](reviews/recheck-3-claude.md) at `030d9d1ff`.
 
 The select's visual fixture has no icons, so the row doesn't change what a visual row draws.
 
+## The container's block padding, on the ruling of 2026-12-02
+
+On the plan's [ruling on the expressive redline](menu-plan.md#ruling-of-2026-12-02-on-the-expressive-redline) and `RD-91` property 10, at `f4c4d7b75`.
+
+- **The value:** `menu.container.padding.block` is `2px` in `src/menu/styles/default/tokens.ts`, and its comment names `RD-91` property 10. `menu.mdx` says that the block padding is 2px at each block edge, from the expressive menus spec page.
+- **The rows:** the menu's spec, in each colour style, and the select's spec, in each variant and colour style, compare the container's start and end block padding with `BLOCK_PADDING`, a literal of `2px`. Its provenance is `repo:RD-86` property 2's: the source is `RD-91` property 10 and the ruling, reviewed 2026-12-02, and the reason is that no token of `md.comp.menus` gives the vertical menu's container block padding. The two files' sentences saying that the padding has no row are replaced.
+- **Witness,** in Chromium, with the readings in [`block-padding-implementer.txt`](checks/block-padding-implementer.txt): at `8px` the 6 new rows fail, 2 in the menu's spec and 4 in the select's, and no other row does. At `2px` the two specs pass 221 of 221, and `tests/menu` and `tests/select` pass 426 with 1 skipped.
+- **The visual rows change:** the menu's and the select's open-menu baselines draw a container 12px shorter, 6px at each block edge. They're recorded in CI with `record-baselines`.
+- The space around a divider is unchanged, because `RD-91`'s Q2 is with the owner.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).

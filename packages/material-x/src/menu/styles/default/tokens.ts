@@ -10,13 +10,13 @@ import {
 
 /**
  * The menu's values that no token of `md.comp.menus` gives. The container's
- * block padding is the select's menu's, 8px, until the expressive menus spec
- * page gives the vertical menu's (#414). The entry and exit are
+ * block padding is 2px at each block edge, from the expressive menus spec
+ * page's redline (`repo:RD-91` property 10). The entry and exit are
  * `md.sys.motion`'s expressive fast spatial curve for the growth and its fast
  * effects curve for the fade.
  */
 const SPECIAL_TOKENS: TokenSet = {
-  'menu.container.padding.block': '8px',
+  'menu.container.padding.block': '2px',
   'menu.spatial.easing': motionEffects['expressive.fast-spatial'],
   'menu.spatial.duration': motionEffects['expressive.fast-spatial.duration'],
   'menu.effects.easing': motionEffects['expressive.fast-effects'],

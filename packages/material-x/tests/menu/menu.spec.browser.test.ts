@@ -2,8 +2,8 @@
  * The menu's visual contract. Each row compares a part of the drawn menu with
  * the token of `md.comp.menus`, or of the colour style's set, that the package
  * selects, through the package's `effective`. The entry and exit compare with
- * tproc's motion table. The container's block padding has no row until the
- * expressive menus spec page gives its value (#414).
+ * tproc's motion table. The container's block padding compares with a literal,
+ * `BLOCK_PADDING`.
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
@@ -146,6 +146,19 @@ async function expectedTypeface(prefix: string): Promise<Typeface> {
     letterSpacing: resolveComputed('letter-spacing', tracking!),
   };
 }
+
+/**
+ * The container's block padding at each block edge, in px.
+ *
+ * source: `repo:RD-91` property 10 and the menu plan's ruling of 2026-12-02 on
+ *   the expressive menus spec page's redline, which draws 2dp between the
+ *   container's top edge and its first item and between its last item and its
+ *   bottom edge.
+ * reviewed: 2026-12-02
+ * reason: no token of `md.comp.menus` gives the vertical menu's container
+ *   block padding.
+ */
+const BLOCK_PADDING = '2px';
 
 describe('mx-menu container contract', () => {
   it('should round the container by its shape', async () => {
@@ -370,6 +383,15 @@ const ICONS: readonly ColoredPart[] = [
 ];
 
 describe.each(COLOR_STYLES)('mx-menu $name colour contract', (style) => {
+  it('should pad the container by its block padding', async () => {
+    const { menu } = await createMenu(style.name);
+    const computed = getComputedStyle(menu);
+
+    expect([computed.paddingBlockStart, computed.paddingBlockEnd]).toEqual(
+      Array(2).fill(BLOCK_PADDING),
+    );
+  });
+
   it('should fill the container with its colour', async () => {
     const values = await resolveTokens(style.contract, [
       'menu.container.color',

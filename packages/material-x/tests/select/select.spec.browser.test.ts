@@ -361,10 +361,22 @@ describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
 });
 
 /**
+ * The container's block padding at each block edge, in px.
+ *
+ * source: `repo:RD-91` property 10 and the menu plan's ruling of 2026-12-02 on
+ *   the expressive menus spec page's redline, which draws 2dp between the
+ *   container's top edge and its first item and between its last item and its
+ *   bottom edge.
+ * reviewed: 2026-12-02
+ * reason: no token of `md.comp.menus` gives the vertical menu's container
+ *   block padding.
+ */
+const BLOCK_PADDING = '2px';
+
+/**
  * The select's menu is an `mx-menu`, so each part compares with the token of
  * `md.comp.menus`, or of the colour style's set, that the menu selects (#414).
- * The container's block padding has no row until the expressive menus spec
- * page gives its value.
+ * The container's block padding compares with a literal, `BLOCK_PADDING`.
  */
 describe.each(
   VARIANTS.flatMap((variant) =>
@@ -389,6 +401,15 @@ describe.each(
     expect(
       paintedColor(getPart(select, '[part=menu]'), 'background-color'),
     ).toEqual(expectedColor(values['menu.container.color']!));
+  });
+
+  it('should pad the menu container by its block padding', async () => {
+    const select = await open();
+    const menu = getComputedStyle(getPart(select, '[part=menu]'));
+
+    expect([menu.paddingBlockStart, menu.paddingBlockEnd]).toEqual(
+      Array(2).fill(BLOCK_PADDING),
+    );
   });
 
   it('should round the menu container by its shape', async () => {
