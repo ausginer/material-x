@@ -1,6 +1,6 @@
 # `mx-switch` — plan
 
-**Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It waits on the owner:** `RD-93`'s Q1 and Q3 are open. The owner answered Q2 (b), Q4 (a) and Q5 (a) ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)). The spec page's measurements table and redline figures, read 2026-12-02, give #420's confirmation of the component in the web spec ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). The labels `SW-…` are local to this plan.
+**Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It waits on the owner:** `RD-93`'s Q1 is open. The owner answered Q2 (b), Q3 (b), Q4 (a) and Q5 (a) ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)). The spec page's measurements table and redline figures, read 2026-12-02, give #420's confirmation of the component in the web spec ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). The labels `SW-…` are local to this plan.
 
 ## The answer in short
 
@@ -8,7 +8,7 @@
 - **The host is the switch** (Q1 (a), recommended), and the switch's core is its own. Its internals carry the role `switch` and its states, as the select's carry the combobox's, so a `<label for>` and a host `aria-label` name one node. `mx-checkbox`'s core puts a native `<input>` inside the host, which nothing can name today (`RF-94`), so the switch doesn't share it now. Its core holds nothing that only a switch needs, so the checkbox can move onto it in `RF-94`'s repair. Q1 is restated on the owner's question why the switch isn't built like `mx-checkbox`.
 - **It shares a contract with the checkbox and the switch buttons, and no styles** (`RD-93` property 5). The switch buttons' core is a native button's, and their drawing is a button's.
 - **The spec page confirms the anatomy and every size of the expressive switch,** which is the switch the page measures, and its figures put the handle and the state layer where Compose does. Nothing on it differs from the token store. It adds one value that no token gives, a 48dp target.
-- **The owner's answers:** icons are two slots for any icon (Q2 (b)), the motion is Compose's (Q4 (a)), and there is no drag (Q5 (a)). **Two questions wait:** Q1, the core, and Q3, the 48dp target.
+- **The owner's answers:** icons are two slots for any icon (Q2 (b)), a 48dp press target outside the layout (Q3 (b)), Compose's motion (Q4 (a)), and no drag (Q5 (a)). **One question waits:** Q1, the core.
 
 ## Inputs
 
@@ -41,6 +41,7 @@
 - `src/switch/switch.ts` (`mx-switch`), its template, its sheet and its tokens in `src/switch/styles/default/`, `switch.mdx` and `switch.stories.tsx`. One entry in `files.json`, `react.ts` and `package.json`'s `files`.
 - **The traits are `@ydinjs/core`'s** `Checkable`, `Valuable`, `Disableable`, `Nameable` and `Validatable` (`RD-93` property 5).
 - **The switch's core,** for Q1 (a), is a module of `src/core/elements/`, beside `CheckableCore.ts`, because `mx-checkbox` and `mx-radio` may move onto it (`RD-93` property 5). The element passes it the role and the template, and its keys beyond `Space`.
+- **The press target** (`RD-93` property 8.1): a sheet of its own in `src/core/styles/`, with one rule for an element of no paint and no layout, at least 48px in each axis and centred on its host's box, and nothing of the switch. The switch adopts it and adds the element to its template. The package-wide item for every control's target reuses the sheet and the element, so they name no switch.
 - **No change to the switch buttons, the checkbox or the radio** is needed. A helper that the implementer extracts to share with them, such as the form value that follows `checked` and `value`, is allowed, and then their rows pass unedited.
 
 ### SW-D2 — The host and its behaviour
@@ -56,7 +57,7 @@ For another answer to Q1, the architect amends `RD-93` and this section before i
 
 ### SW-D3 — The drawing
 
-- **The host's box is the track** (`RD-93` property 8.1, for Q3 (a)): `track.width` by `track.height`, `track.shape`, the track's colour, and the unselected outline inside the box, so the box stays 52 by 32. For Q3 (b) or (c), the architect amends this item first.
+- **The host's layout box is the track** (`RD-93` property 8.1): `track.width` by `track.height`, `track.shape`, the track's colour, and the unselected outline inside the box, so the box stays 52 by 32. **The press target** extends 8 above and 8 below it, through SW-D1's sheet and element. A hover or a press on it is the switch's, so it draws the switch's hover and pressed states.
 - **The handle** is an element of the shadow tree, centred in the block axis, with its centre at half of `track.height` from the inline start while unselected and from the inline end while selected, by logical properties or by `:dir()`, so that it mirrors in a right-to-left direction. Its size is `RD-93` property 7's.
 - **The state layer** is a circle of `state-layer.size` on the handle's centre, which moves with it, outside the host's box where it is larger, with the hover, focus and press layers of each selection, and the press wave of the ripple. The focus layer shows on keyboard focus, as the checkbox's does. A disabled switch has none.
 - **The icons** (`RD-93` property 9, Q2 (b)): two slots in the handle, `selected-icon` shown while selected and `unselected-icon` while unselected, each centred, at `*.icon.size`, in the icon colour of the selection and state, which a slotted `mx-icon` inherits. An unselected handle is `with-icon.handle.*` while `unselected-icon` has assigned content.
@@ -79,7 +80,7 @@ One unit, on this branch and one pull request, after the owner's answers:
 
 ## Waiting on the owner
 
-- **`RD-93`'s Q1 and Q3,** each with a recommendation. #420's confirmation is in: the spec page's table and figures ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). Q2, Q4 and Q5 are answered ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)).
+- **`RD-93`'s Q1,** with a recommendation. #420's confirmation is in: the spec page's table and figures ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). Q2 to Q5 are answered ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)).
 - The implementation starts once each question is answered. For an answer other than the recommendation, the architect amends `RD-93` and this plan first.
 
 ## Stopping boundary
@@ -103,8 +104,9 @@ The rows name no engine, and CI runs each in Chromium, Firefox and WebKit, excep
   - **SW-T6, the handle's place:** the handle's centre is half of `track.height` from the inline start unselected and from the inline end selected, in each direction. **Witness:** without the right-to-left rule, its row fails.
   - **SW-T7, reduced motion** (`RF-107` property 1): under an emulated `prefers-reduced-motion: reduce`, a change of `checked` and a press run no transition of the handle's position or size; without it, they run on `expressive.fast-spatial`'s duration. Not in Safari, where the preference can't be emulated (`RD-12` property 5). **Witness:** without the `@media` rule, the reduced row fails.
   - **SW-T8, #401's sequence** (SW-D4): a plain row, or a WebKit expected-fail whose title names #401.
+  - **SW-T9, the press target** (`RD-93` property 8.1): the host's layout box is 52 by 32; a pointer's press 7px above the track's top edge and one 7px below its bottom edge each fire `click`, `input` and `change`, and one 9px away fires nothing; a hover 7px above draws the hover state. **Witness:** without the target's sheet, the 7px rows fail.
 - **`switch/switch-a11y.browser.test.ts`:** one `switch` node, with no `generic` or `group` around it, named by each of SW-D2's four sources; its checked state following `checked`; disabled, invalid and required. In Chromium's tree by CDP and in the three engines through the internals, as `select-a11y.browser.test.ts` does. **Witness:** with the role on a shadow element instead of the internals, the `<label for>` row fails.
-- **`switch/switch.spec.browser.test.ts`** (`test-visual-contract`): each part of reading 1 compares with its token, in each selection and state, with and without an icon: the track's size, shape, colour and outline, the handle's size, shape and colour, the icon's size and colour, the state layer's size, colour and opacity, the disabled opacities, and the focus indicator. The geometry of `RD-93` property 8 compares with its expectation computed from the track's tokens. A value that the switch's package gives by hand compares as `RD-86` property 2 says, with `RD-93` as its source.
+- **`switch/switch.spec.browser.test.ts`** (`test-visual-contract`): each part of reading 1 compares with its token, in each selection and state, with and without an icon: the track's size, shape, colour and outline, the handle's size, shape and colour, the icon's size and colour, the state layer's size, colour and opacity, the disabled opacities, and the focus indicator. The geometry of `RD-93` property 8 compares with its expectation computed from the track's tokens. A value that the switch's package gives by hand compares as `RD-86` property 2 says, with `RD-93` as its source. The target's 48 is a literal, compared with the target element's box as `RD-86` property 2 says, with `RD-93` property 8.1 as its source.
 - **`switch/switch.visual.browser.test.ts`:** unselected and selected, with and without slotted icons, enabled and disabled, hovered, focused and pressed, in both directions and in forced colours. CI records the baselines (`RD-13`).
 - **The package's shared rows:** `axe.browser.test.ts`, `validatable.browser.test.ts` and `traits-baseline` with `mx-switch`; `package-entries` and `manifest-exports` with its entry.
 
@@ -123,6 +125,8 @@ On this branch, one pull request, with `Closes #448`, opened with `record-baseli
 
 ## Out of scope
 
+- **The press target of every other control,** which the package-wide item adds with this unit's sheet and element.
+
 - **`RF-94`'s repair** for the other elements, and moving `mx-checkbox` and `mx-radio` onto the switch's core, unless Q1 is (c).
 - **A switch inside a list item,** which the list's own items would place.
 - **`architecture.md`'s host boxes, `accessibility.md`'s switch section, the README's list of elements and its form-participating sentence (#417):** a documentation unit after the merge, with its own pull request.
@@ -133,7 +137,7 @@ In [`RD-93`](../decisions/RD-93.md#questions):
 
 - [Q1: which core is the switch built on: its own, with the host as the switch, or `mx-checkbox`'s?](../decisions/RD-93.md#q1--which-core-is-the-switch-built-on-its-own-with-the-host-as-the-switch-or-mx-checkboxs) Recommended (a), its own, which the checkbox can move onto in `RF-94`'s repair.
 - [Q2: how does a page show icons in the handle?](../decisions/RD-93.md#q2--how-does-a-page-show-icons-in-the-handle) Answered (b), two slots.
-- [Q3: does the switch take presses in the spec page's 48dp target?](../decisions/RD-93.md#q3--does-the-switch-take-presses-in-the-spec-pages-48dp-target) Recommended (a), no: the host's box is the track, and no material-x control has a target.
+- [Q3: does the switch take presses in the spec page's 48dp target?](../decisions/RD-93.md#q3--does-the-switch-take-presses-in-the-spec-pages-48dp-target) Answered (b), a target outside the layout.
 - [Q4: how does the switch move?](../decisions/RD-93.md#q4--how-does-the-switch-move) Answered (a), Compose's.
 - [Q5: does the handle follow a drag?](../decisions/RD-93.md#q5--does-the-handle-follow-a-drag) Answered (a), no.
 
@@ -146,7 +150,7 @@ In [`RD-93`](../decisions/RD-93.md#questions):
 For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agents/docs/work-queue.md)'s form, after this unit merges:
 
 1. **A documentation item:** _`architecture.md`, `accessibility.md` and the README don't list `mx-switch`. When done, each lists it. Size: small._ It can go with #417.
-2. **A press target for every control,** if Q3 is (a) and the owner wants the spec's target: _no material-x control takes presses in Material's 48dp target around its drawing. When done, each control does, without changing its layout box. Size: large._
+2. **A press target for every control:** registered by the coordinator as its own issue, on the owner's request with Q3 (b). Its form is `RD-93` property 8.1's sheet and element, which this unit adds.
 3. **A drag,** if the owner later wants it: _`mx-switch`'s handle doesn't follow a drag. When done, it follows one as Compose's does. Size: medium._
 
 ## Ruling of 2026-12-02 on the spec page
@@ -167,6 +171,14 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
 - **Q3 isn't answered,** and the plan keeps (a) as the recommendation. A first relay read the owner's answers to Q4 and Q5 as Q3's and Q4's, and the coordinator corrected it the same day.
 - **The anatomy:** the switch that the spec page measures is the expressive switch, as the owner reads it. `RD-93` property 1 and this plan's wording say so.
 - **Q1 is restated** on the owner's question why the switch isn't built like `mx-checkbox`. The checkbox's core puts a native `<input>` in the shadow tree, and nothing names it today in any engine (`RF-94`). `RD-90` property 5 lets the two share a core with their own styles, and what decides is the model of that core. The recommendation is the switch's own core with the host as the control, holding nothing that only a switch needs, so that the checkbox can move onto it in `RF-94`'s repair. `RD-93`'s Q1 states the checkbox's core from its source, the options and their costs.
+
+## Ruling of 2026-12-02 on Q3's answer
+
+**Ruled by the architect** on the owner's answer (b) to `RD-93`'s Q3, relayed by the coordinator, with the owner's word that the checkbox's spec page marks a 48dp target too, and the owner's request for a queue item that gives every control the target. `RD-93` property 8.1 is amended with it.
+
+- **The switch's layout box stays the 52 by 32 track,** and a 48dp target centred on it takes presses 8 above and 8 below (SW-D3, SW-T9).
+- **Its form is one every control can take:** an element of the shadow tree, sized by one rule of a shared sheet in `src/core/styles/` that names no switch (SW-D1). A pseudo-element of the host can't be the shared form, because `mx-checkbox` draws on `:host::after` and `mx-loading-indicator` on `:host::before`. The package-wide item adds the element to each control and adopts the sheet.
+- **The 48 is a literal** from the spec pages' measurements tables, because no token gives a general target size. Its row states `RD-86` property 2's provenance.
 
 ## Revisions
 
@@ -194,3 +206,12 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
   - A line said: _"- [Q4: how does the switch move?](../decisions/RD-93.md#q4--how-does-the-switch-move) Recommended (a), Compose's: the handle on `expressive.fast-spatial`, the colours at once."_
   - A line said: _"- [Q5: does the handle follow a drag?](../decisions/RD-93.md#q5--does-the-handle-follow-a-drag) Recommended (a), no."_
   - SW-D4 began _"For Q4 (a)"_. The visual rows had _"with each `icons` value"_. _Out of scope_ had _"and `mx-switch` under Q1 (b) until that repair."_ Queue item 3 said _"if Q5 is (a) and the owner later wants it"_. Reading 2 and the ruling on the spec page said that the page's table gives one set of values _"and no expressive variant"_.
+- **2026-12-02, the ruling on Q3's answer** ([above](#ruling-of-2026-12-02-on-q3s-answer)), with `RD-93` amended. Until then:
+  - _"**It waits on the owner:** `RD-93`'s Q1 and Q3 are open. The owner answered Q2 (b), Q4 (a) and Q5 (a)"_
+  - _"- **The owner's answers:** icons are two slots for any icon (Q2 (b)), the motion is Compose's (Q4 (a)), and there is no drag (Q5 (a)). **Two questions wait:** Q1, the core, and Q3, the 48dp target."_
+  - _"- **The host's box is the track** (`RD-93` property 8.1, for Q3 (a)): `track.width` by `track.height`, `track.shape`, the track's colour, and the unselected outline inside the box, so the box stays 52 by 32. For Q3 (b) or (c), the architect amends this item first."_
+  - _"- **`RD-93`'s Q1 and Q3,** each with a recommendation."_
+  - _"Q2, Q4 and Q5 are answered (["_
+  - The spec rows had no target row, and _Out of scope_ had no item on other controls' targets.
+  - _"2. **A press target for every control,** if Q3 is (a) and the owner wants the spec's target: \_no material-x control takes presses in Material's 48dp target around its drawing. When done, each control does, without changing its layout box. Size: large.\_"_
+  - _"- [Q3: does the switch take presses in the spec page's 48dp target?](../decisions/RD-93.md#q3--does-the-switch-take-presses-in-the-spec-pages-48dp-target) Recommended (a), no: the host's box is the track, and no material-x control has a target."_
