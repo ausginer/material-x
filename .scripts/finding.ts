@@ -18,12 +18,13 @@
  * `Edited: Amendment <n> at <time>`.
  *
  * Each edit of the body that GitHub lists is checked too. The owner's account
- * made it, and from the edit that first saves a text in the finding's form on,
- * each edit saves the revision after the amendments posted before its second.
- * An edit whose text GitHub no longer returns counts as one in the finding's
- * form there, and the opening text never does. An edit that doesn't save its
- * revision passes only when an amendment posted no earlier than it has the
- * line `Edited: the body at <time>`.
+ * made it. The finding's edits start at the first text in the finding's form,
+ * the opening text included, or at an earlier edit whose text GitHub no longer
+ * returns. Each of them saves the revision after the amendments posted before
+ * its second. The opening text isn't an edit, so it is never checked itself,
+ * and an edit before the start is the issue's text before it was a finding.
+ * An edit that doesn't save its revision passes only when an amendment posted
+ * no earlier than it has the line `Edited: the body at <time>`.
  *
  * It refuses with exit 1, the cause on standard error and nothing on standard
  * output. It stores nothing.
