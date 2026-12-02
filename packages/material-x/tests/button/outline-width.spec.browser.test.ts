@@ -57,7 +57,43 @@ async function outlineWidthToken(token: string): Promise<string | number> {
   return values[token]!;
 }
 
-// A switch button is unchecked: a checked one is #403's.
+/**
+ * The sides of `element`'s implementation whose border shows a colour other
+ * than the container's, each as `side: width color`. A side shows none when
+ * its border is 0 wide, or when the background fills the border box and the
+ * border is transparent or the background's colour.
+ */
+function visibleBorderSides(element: Element): readonly string[] {
+  const style = getComputedStyle(element.shadowRoot!.querySelector('.host')!);
+  const filled = style.backgroundClip === 'border-box';
+
+  return ['top', 'right', 'bottom', 'left']
+    .map((side) => ({
+      side,
+      width: style.getPropertyValue(`border-${side}-width`),
+      color: style.getPropertyValue(`border-${side}-color`),
+    }))
+    .filter(
+      ({ width, color }) =>
+        width !== '0px' &&
+        !(
+          filled &&
+          (color === 'rgba(0, 0, 0, 0)' || color === style.backgroundColor)
+        ),
+    )
+    .map(({ side, width, color }) => `${side}: ${width} ${color}`);
+}
+
+/** The width and height of `element`'s implementation's border box. */
+function borderBoxSize(element: Element): readonly number[] {
+  const { width, height } = element
+    .shadowRoot!.querySelector('.host')!
+    .getBoundingClientRect();
+
+  return [width, height];
+}
+
+// A switch button is unchecked here; the checked one follows.
 describe.each(ELEMENTS)('%s outline width contract', (tag, set) => {
   it.each(SIZES)(
     'should draw the outline width of its size when size is %s',
@@ -89,6 +125,34 @@ describe.each(SPLIT_PARTS)(
             `md.comp.${set}.${size}.outlined.outline.width`,
           ),
         );
+      },
+    );
+  },
+);
+
+// Material gives no outline colour for a selected outlined button, and Compose
+// draws no border on a checked outlined toggle button (#403).
+describe.each(['mx-switch-button', 'mx-switch-icon-button'])(
+  'checked %s outline contract',
+  (tag) => {
+    it.each(SIZES)(
+      'should draw no outline when checked and size is %s',
+      (attribute) => {
+        const element = createOutlined(tag, attribute);
+        element.setAttribute('checked', '');
+
+        expect(visibleBorderSides(element)).toEqual([]);
+      },
+    );
+
+    it.each(SIZES)(
+      'should keep the unchecked border box size when checked and size is %s',
+      (attribute) => {
+        const unchecked = createOutlined(tag, attribute);
+        const checked = createOutlined(tag, attribute);
+        checked.setAttribute('checked', '');
+
+        expect(borderBoxSize(checked)).toEqual(borderBoxSize(unchecked));
       },
     );
   },
