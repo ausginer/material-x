@@ -1,0 +1,581 @@
+import { describe, expect, it } from 'vitest';
+import { convertPage, type Conversion, type ConvertedPage } from './convert.ts';
+import type { SiteMap } from './links.ts';
+
+type Chunk = Readonly<Record<string, unknown>>;
+
+function text(html: string, extra: Chunk = {}): Chunk {
+  return {
+    contentChunkType: 'TEXT',
+    htmlValue: html,
+    updatedTimestamp: '2026-01-01T00:00:00Z',
+    ...extra,
+  };
+}
+
+function section(name: string, ...chunks: Chunk[]): Chunk {
+  return {
+    name,
+    isVisible: true,
+    contentBlocks: [
+      { pageContentBlockCanonId: `block-${name}`, contentChunks: chunks },
+    ],
+  };
+}
+
+function content(...sections: Chunk[]): Chunk {
+  return {
+    title: 'Switch',
+    slug: 'switch',
+    updatedTimestamp: '2026-01-02T00:00:00Z',
+    sections,
+  };
+}
+
+const SITE_MAP: SiteMap = new Map([
+  ['switch', { address: 'components/switch', inCopy: true }],
+  ['button-groups', { address: 'components/button-groups', inCopy: true }],
+  [
+    'motion-easing',
+    { address: 'styles/motion/easing-and-duration', inCopy: false },
+  ],
+]);
+
+function convert(address: string, file: unknown): Conversion {
+  return convertPage(
+    {
+      address,
+      content: file,
+      release: '2026-11-19_06-20-01',
+      pulled: '2026-12-02',
+    },
+    SITE_MAP,
+  );
+}
+
+function page(address: string, file: unknown): ConvertedPage {
+  const result = convert(address, file);
+  if (result.kind !== 'page') {
+    throw new Error(`${address} is left out`);
+  }
+  return result;
+}
+
+const NOTE = (text: string): string =>
+  `<div class="fr-banner note"><div class="fr-banner-icon">star</div><div class="fr-banner-content note"><div class="fr-banner-label">Note:</div><div class="fr-banner-description">${text}</div></div></div>`;
+
+describe('convertPage allow list (P1)', () => {
+  it('should refuse a field that neither list names, and name the page and the field', () => {
+    expect(() =>
+      convert(
+        'components/switch',
+        content(section('Specs', text('<p>a</p>', { authorEmail: 'x' }))),
+      ),
+    ).toThrow(/components\/switch: the chunk field `authorEmail`/u);
+  });
+
+  it('should refuse a chunk type that the list doesn’t have', () => {
+    expect(() =>
+      convert(
+        'components/switch',
+        content(section('Specs', { contentChunkType: 'IFRAME' })),
+      ),
+    ).toThrow(/components\/switch: the chunk type `IFRAME`/u);
+  });
+
+  it('should refuse an element that the list doesn’t have', () => {
+    expect(() =>
+      convert(
+        'components/switch',
+        content(section('Specs', text('<p><script>x</script></p>'))),
+      ),
+    ).toThrow(/components\/switch: the element <script>/u);
+  });
+
+  it('should refuse a module type that the list doesn’t have', () => {
+    expect(() =>
+      convert(
+        'components/switch',
+        content(
+          section('Specs', {
+            contentChunkType: 'RESOURCE',
+            libraryModuleType: 'PLAYGROUND',
+          }),
+        ),
+      ),
+    ).toThrow(/the module type `PLAYGROUND`/u);
+  });
+
+  it('should drop the fields that the dropped list names', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text('<p>Kept</p>', { pageContentChunkId: 'chunk-id-1', flex: 2 }),
+        ),
+      ),
+    );
+    expect([
+      markdown.includes('Kept'),
+      markdown.includes('chunk-id-1'),
+    ]).toEqual([true, false]);
+  });
+});
+
+describe('convertPage attributes and links (P2)', () => {
+  it('should drop ids, styles, dir and classes', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text('<p id="p1" dir="ltr" class="x" style="color:red">Plain</p>'),
+        ),
+      ),
+    );
+    expect(markdown).toMatch(/\n\nPlain\n$/u);
+  });
+
+  it('should write a spanned table out in full', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text(
+            '<table><thead><tr><th>Element</th><th>Attribute</th><th>Value</th></tr></thead><tbody><tr><th rowspan="2">Track</th><td>Height</td><td>32dp</td></tr><tr><td>Width</td><td>52dp</td></tr></tbody></table>',
+          ),
+        ),
+      ),
+    );
+    expect(markdown).toContain(
+      '| Track | Height | 32dp |\n| Track | Width | 52dp |',
+    );
+  });
+
+  it('should link a page in the copy to its file', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text('<p><a href="/m3/pages/button-groups/overview">groups</a></p>'),
+        ),
+      ),
+    );
+    expect(markdown).toContain('[groups](button-groups.md#overview)');
+  });
+
+  it('should link a page left out to its official address', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text(
+            '<p><a href="/m3/pages/motion-easing/tokens-specs">easing</a></p>',
+          ),
+        ),
+      ),
+    );
+    expect(markdown).toContain(
+      '[easing](https://m3.material.io/styles/motion/easing-and-duration/tokens-specs)',
+    );
+  });
+
+  it('should keep a link to a slug that the map doesn’t have at its absolute address, and list it', () => {
+    const { markdown, unknownLinks } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text(
+            '<p><a href="/google-material-3/pages/develop/android">Android</a></p>',
+          ),
+        ),
+      ),
+    );
+    expect([
+      markdown.includes(
+        '[Android](https://m3.material.io/google-material-3/pages/develop/android)',
+      ),
+      unknownLinks,
+    ]).toEqual([
+      true,
+      ['https://m3.material.io/google-material-3/pages/develop/android'],
+    ]);
+  });
+
+  it('should remove utm_ and the other tracking parameters', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text(
+            '<p><a href="https://developer.android.com/x?utm_source=m3&amp;hl=en&amp;page=2">x</a></p>',
+          ),
+        ),
+      ),
+    );
+    expect(markdown).toContain('[x](https://developer.android.com/x?page=2)');
+  });
+
+  it('should keep a tooltip’s text and its link', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text(
+            '<p>Through <app-froala-tooltip-element description="Long text" link-url="/m3/pages/button-groups/overview">groups</app-froala-tooltip-element>.</p>',
+          ),
+        ),
+      ),
+    );
+    expect(markdown).toContain('Through [groups](button-groups.md#overview).');
+  });
+});
+
+describe('convertPage scan (P3)', () => {
+  it('should refuse a page whose output holds an email-like string', () => {
+    expect(() =>
+      convert(
+        'components/switch',
+        content(section('Specs', text('<p>Write to someone@example.com</p>'))),
+      ),
+    ).toThrow(/components\/switch: text that matches/u);
+  });
+});
+
+describe('convertPage determinism (P4)', () => {
+  it('should give byte-identical output for the same content file', () => {
+    const file = content(
+      section('Specs', text('<h2>Measurements</h2><p>Target 48dp</p>')),
+    );
+    expect(page('components/switch', file).markdown).toBe(
+      page('components/switch', file).markdown,
+    );
+  });
+});
+
+describe('convertPage attribution (P5)', () => {
+  const { markdown } = page(
+    'components/switch',
+    content(
+      section('Overview', text('<p>a</p>')),
+      section('Specs', text('<p>b</p>')),
+    ),
+  );
+
+  it('should name each tab’s exact official address', () => {
+    expect(markdown).toContain(
+      '- Overview: <https://m3.material.io/components/switch/overview>\n- Specs: <https://m3.material.io/components/switch/specs>',
+    );
+  });
+
+  it('should say that the official page wins', () => {
+    expect(markdown).toContain(
+      'The official page wins wherever this copy differs.',
+    );
+  });
+
+  it('should attribute the content under CC BY 4.0 with the release and the date', () => {
+    expect(markdown).toMatch(
+      /Material Design 3 content by Google LLC.*CC BY 4\.0 \(<https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/>\)\. Modified: .*baseline content.*endorsed by Google\. Page release 2026-11-19_06-20-01, pulled on 2026-12-02\./u,
+    );
+  });
+});
+
+describe('convertPage what the site shows and hides (P22)', () => {
+  it('should leave out a section that isn’t visible, and count it', () => {
+    const { markdown, tabs, hidden } = page(
+      'components/switch',
+      content(section('Overview', text('<p>a</p>')), {
+        ...section('Hidden', text('<p>secret</p>')),
+        isVisible: false,
+      }),
+    );
+    expect([markdown.includes('secret'), tabs.length, hidden]).toEqual([
+      false,
+      1,
+      { sections: 1, blocks: 0 },
+    ]);
+  });
+
+  it('should head the page with its headerTitle', () => {
+    const { markdown, title } = page('components/switch', {
+      ...content(section('Specs', text('<p>a</p>'))),
+      headerTitle: 'Switches',
+    });
+    expect([markdown.startsWith('# Switches\n'), title]).toEqual([
+      true,
+      'Switches',
+    ]);
+  });
+
+  it('should decode the character references of a plain text field', () => {
+    const { markdown } = page('components/switch', {
+      ...content(section('Specs', text('<p>a</p>'))),
+      headerTitle: 'Grids &amp; spacing',
+    });
+    expect(markdown.startsWith('# Grids & spacing\n')).toBe(true);
+  });
+
+  it('should refuse an element in a plain text field', () => {
+    expect(() =>
+      convert('components/switch', {
+        ...content(section('Specs', text('<p>a</p>'))),
+        title: '<b>Switch</b>',
+      }),
+    ).toThrow(/components\/switch: the element <b> in a plain text field/u);
+  });
+
+  it('should write adjacent strong runs as one', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section(
+          'Specs',
+          text('<p>The <strong>E</strong><strong>nter</strong> key</p>'),
+        ),
+      ),
+    );
+    expect(markdown).toContain('The **Enter** key');
+  });
+
+  it('should write the description as the lead whatever isDescriptionVisible says', () => {
+    const { markdown } = page('components/switch', {
+      ...content(section('Specs', text('<p>a</p>'))),
+      description: 'Switches toggle a setting',
+      isDescriptionVisible: false,
+    });
+    expect(markdown).toContain('\n\nSwitches toggle a setting\n\n');
+  });
+
+  it('should give a caption the custom name in place of its modifier’s label, linked by its linkUrl', () => {
+    const { markdown } = page(
+      'components',
+      content(
+        section('Tab 1', {
+          contentChunkType: 'IMAGE',
+          imageUrl: 'https://firebasestorage.googleapis.com/x/c.png',
+          altText: 'c',
+          footer: '<p>Buttons let people take action</p>',
+          captionModifier: 'DO',
+          captionModifierCustomName: 'Button groups',
+          linkUrl: '/m3/pages/button-groups/overview',
+        }),
+      ),
+    );
+    expect(markdown).toContain(
+      '**[Button groups](components/button-groups.md#overview)**\n\nButtons let people take action',
+    );
+  });
+
+  it('should refuse a caption modifier that has no label', () => {
+    expect(() =>
+      convert(
+        'components/switch',
+        content(
+          section('Specs', {
+            contentChunkType: 'IMAGE',
+            imageUrl: 'https://a/b.png',
+            captionModifier: 'MAYBE',
+          }),
+        ),
+      ),
+    ).toThrow(/the caption modifier `MAYBE`/u);
+  });
+
+  it('should leave out a hidden block, and count it', () => {
+    const { markdown, hidden } = page('components/switch', {
+      ...content(),
+      sections: [
+        {
+          name: 'Specs',
+          isVisible: true,
+          contentBlocks: [
+            { isHidden: true, contentChunks: [text('<p>secret</p>')] },
+          ],
+        },
+      ],
+    });
+    expect([markdown.includes('secret'), hidden]).toEqual([
+      false,
+      { sections: 0, blocks: 1 },
+    ]);
+  });
+});
+
+describe('convertPage media', () => {
+  it('should write an image with its alt text, size, source and cache name', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section('Specs', {
+          contentChunkType: 'IMAGE',
+          imageUrl: 'https://firebasestorage.googleapis.com/x/a.png?alt=media',
+          imageWidth: 1004,
+          imageHeight: 600,
+          altText: 'Measurements of switches',
+        }),
+      ),
+    );
+    expect(markdown).toContain(
+      '![Measurements of switches](<https://firebasestorage.googleapis.com/x/a.png?alt=media>) — 1004×600, `just m3-spec-images components/switch` → `.m3-spec-cache/images/components/switch/specs-1.png`',
+    );
+  });
+
+  it('should write a caption and its label after its image', () => {
+    const { markdown } = page(
+      'components/switch',
+      content(
+        section('Guidelines', {
+          contentChunkType: 'IMAGE',
+          imageUrl: 'https://firebasestorage.googleapis.com/x/b.png',
+          altText: 'b',
+          footer: '<ol><li>Track</li><li>Handle</li></ol>',
+          captionModifier: "DON'T",
+        }),
+      ),
+    );
+    expect(markdown).toContain("**Don't**\n\n1. Track\n2. Handle");
+  });
+});
+
+describe('convertPage page left out (P14)', () => {
+  it('should leave out a component page whose every tab opens with the note', () => {
+    const note = NOTE(
+      'Segmented buttons are no longer recommended in the Material 3 expressive update. Use the <a href="/m3/pages/button-groups/overview/">connected button group</a> instead.',
+    );
+    const result = convert(
+      'components/segmented-buttons',
+      content(section('Overview', text(note)), section('Specs', text(note))),
+    );
+    expect(result).toMatchObject({
+      kind: 'left-out',
+      reason: expect.stringMatching(
+        /^Segmented buttons are no longer recommended/u,
+      ),
+      replacement: {
+        name: 'connected button group',
+        address: 'components/button-groups',
+      },
+      tabs: [
+        {
+          name: 'Overview',
+          url: 'https://m3.material.io/components/segmented-buttons/overview',
+        },
+        {
+          name: 'Specs',
+          url: 'https://m3.material.io/components/segmented-buttons/specs',
+        },
+      ],
+    });
+  });
+
+  it('should refuse a component page on which some tabs open with the note and not all', () => {
+    const note = NOTE(
+      'This is no longer recommended in the Material 3 Expressive update.',
+    );
+    expect(() =>
+      convert(
+        'components/segmented-buttons',
+        content(
+          section('Overview', text(note)),
+          section('Specs', text('<p>b</p>')),
+        ),
+      ),
+    ).toThrow(
+      /components\/segmented-buttons: a "no longer recommended" note that opens some of its tabs and not all/u,
+    );
+  });
+
+  it('should leave out a page that the rulings list names', () => {
+    expect(
+      convert(
+        'styles/motion/transitions',
+        content(section('Overview', text('<p>a</p>'))),
+      ),
+    ).toMatchObject({
+      kind: 'left-out',
+      reason: expect.stringContaining('450-Q4'),
+      replacement: { address: 'styles/motion/overview' },
+    });
+  });
+});
+
+describe('convertPage part left out (P15)', () => {
+  const file = content(
+    section(
+      'Specs',
+      text('<h2>Variants</h2><p>Kept before</p>'),
+      text('<h3>Baseline variants</h3><p>Dropped text</p>'),
+      {
+        contentChunkType: 'RESOURCE',
+        libraryModuleType: 'TOKEN_TABLE',
+        resourceName: 'designSystems/a/components/b',
+      },
+      text('<h4>Deeper</h4><p>Dropped too</p>'),
+      text('<h3>Expressive variants</h3><p>Kept after</p>'),
+    ),
+  );
+
+  it('should drop a baseline heading’s part with its modules up to the next heading of its level', () => {
+    const { markdown } = page('components/switch', file);
+    expect([
+      markdown.includes('Kept before'),
+      markdown.includes('Dropped'),
+      markdown.includes('m3-spec:tokens'),
+      markdown.includes('Kept after'),
+    ]).toEqual([true, false, false, true]);
+  });
+
+  it('should name the part in the page’s head', () => {
+    expect(page('components/switch', file).markdown).toContain(
+      '- "Baseline variants" and its parts, Specs tab, a heading with the word baseline — <https://m3.material.io/components/switch#block-Specs>',
+    );
+  });
+
+  it('should keep a baseline heading on a styles page', () => {
+    const { markdown, leftOut } = page('styles/color/static', file);
+    expect([markdown.includes('Dropped text'), leftOut.length]).toEqual([
+      true,
+      0,
+    ]);
+  });
+});
+
+describe('convertPage variant table (P16)', () => {
+  const file = content(
+    section(
+      'Overview',
+      text(
+        '<table><thead><tr><th>Variant</th><th>M3</th><th>M3 Expressive</th></tr></thead><tbody><tr><td>FAB</td><td>Available</td><td>Available</td></tr><tr><td>Small FAB</td><td>Available</td><td>Not recommended</td></tr></tbody></table>',
+      ),
+    ),
+  );
+
+  it('should drop the M3 column and the rows marked Not recommended', () => {
+    const { markdown } = page('components/fab', file);
+    expect([
+      markdown.includes(
+        '| Variant | M3 Expressive |\n| --- | --- |\n| FAB | Available |\n',
+      ),
+      markdown.includes('Small FAB'),
+    ]).toEqual([true, false]);
+  });
+
+  it('should name the table in the page’s head', () => {
+    expect(page('components/fab', file).leftOut).toEqual([
+      {
+        what: 'the M3 column of a variant table, and the 1 row marked Not recommended',
+        signal: 'an M3 and an M3 Expressive column',
+        tab: 'Overview',
+        url: 'https://m3.material.io/components/fab#block-Overview',
+      },
+    ]);
+  });
+});

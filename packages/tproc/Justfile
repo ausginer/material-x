@@ -13,9 +13,11 @@ build:
 clean-build:
     node ../../.scripts/package-files.ts clean --package .
 
-# Write the token store; see scripts/update-tokens.ts for the modes
+# Write the token store; see scripts/update-tokens.ts for the modes. It ends by
+# listing the spec copy's pages to refresh (repo:RD-94 property 7).
 update-tokens *ARGS:
     node scripts/update-tokens.ts {{ ARGS }}
+    node ../../.scripts/m3-spec/fresh.ts
 
 typecheck:
     tsc -p tsconfig.json --noEmit
