@@ -1,0 +1,67 @@
+# Mutation: the group's delivery deletes the group's old state unconditionally
+$ diff -u <fixed ButtonCore.ts> packages/material-x/src/button/ButtonCore.ts
+--- ButtonCore.ts (fixed)	2026-12-02 11:00:43.683430634 +0000
++++ packages/material-x/src/button/ButtonCore.ts	2026-12-02 11:00:43.685105885 +0000
+@@ -190,7 +190,7 @@
+         // the previous group gave, so the kept value is the one to replace.
+         const groupValue = groupValues[attr];
+         groupValues[attr] = newValue as string | null;
+-        updateState(groupValue, groupValues[attr], host[attr]);
++        switchState(innards, groupValue, groupValues[attr]);
+       }
+     },
+   );
+$ aube exec just test-behavior --browser.name=chromium tests/button-group/button-group-leave.browser.test.ts
+vitest run -c vitest.config.ts --project browser --browser.name=chromium tests/button-group/button-group-leave.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/material-x
+
+ ❯ |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts (14 tests | 2 failed) 937ms
+   ❯ mx-button moved out of mx-button-group with a colour, size and shape (2)
+     × should keep the states of its own colour, size and shape when they equal the group's (#413) 124ms
+   ❯ mx-button moved out of mx-connected-button-group with a colour, size and shape (2)
+     × should keep the states of its own colour, size and shape when they equal the group's (#413) 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:146 > mx-button moved out of mx-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:146 > mx-button moved out of mx-connected-button-group with a colour, size and shape > should keep the states of its own colour, size and shape when they equal the group's (#413)
+AssertionError: expected [] to deeply equal [ 'tonal', 'large', 'square' ]
+
+- Expected
++ Received
+
+- [
+-   "tonal",
+-   "large",
+-   "square",
+- ]
++ []
+
+ ❯ tests/button-group/button-group-leave.browser.test.ts:149:39
+    147|       const element = await connectAndLeave(groupName, 'mx-button', LO…
+    148|
+    149|       expect(readLookStates(element)).toEqual(['tonal', 'large', 'squa…
+       |                                       ^
+    150|     });
+    151|   },
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      49ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      49ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  11:00:45
+   Duration  3.11s (import 45%, tests 35%, worker 18%, setup 2%)
+
+error: recipe `test-behavior` failed on line 72 with exit code 1

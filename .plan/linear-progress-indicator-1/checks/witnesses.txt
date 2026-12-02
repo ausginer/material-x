@@ -1,0 +1,74 @@
+# Witnesses, 2026-12-01, Chromium, on material-x/linear-progress-indicator-1 before the implementation commit.
+# Each mutation is applied to one file, the named rows run, and the file is restored.
+== LP-T1: the progress ignores max
+       × should draw the clamped progress for a max of 2
+       × should draw the clamped progress for a max of 200
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 2 passed | 39 skipped (43)
+== LP-T2: linear timing
+       × should draw Compose's lines at 250 ms
+       × should draw Compose's lines at 650 ms
+       × should draw Compose's lines at 900 ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 4 passed | 36 skipped (43)
+== LP-T2: an 1800 ms cycle
+       × should draw Compose's lines at 650 ms
+       × should draw Compose's lines at 900 ms
+       × should draw Compose's lines at 1000 ms
+       × should draw Compose's lines at 1250 ms
+       × should draw Compose's lines at 1500 ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 2 passed | 36 skipped (43)
+== LP-T3: a 2000 ms travel
+       × should draw the same wave after 1000 ms
+       × should have moved the wave by 10px after 250 ms
+       × should draw a 20px wave while indeterminate
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 14 passed | 26 skipped (43)
+== LP-T4: one easing for both changes
+       × should flatten the wave on emphasized accelerate when the progress passes 0.95
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 1 passed | 41 skipped (43)
+== LP-T5: the travel left running
+       × should run no animation in a wavy indicator after a change to 0.05
+       × should run no animation in a wavy indicator after a change to 0.97
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 1 passed | 40 skipped (43)
+== LP-T6: no reduced-motion rule
+       × should change the value and the amplitude at once
+       × should not move the wave between 0 and 250 ms
+       × should not move the wave of an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 3 passed | 37 skipped (43)
+== LP-T8: no mirroring
+       × should draw the line from the inline end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 42 skipped (43)
+== LP-T10: the wavy shape takes the flat spring
+       × should move a wavy line linearly over 500 ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 1 passed | 41 skipped (43)
+== LP-T10: ease for both shapes
+       × should move a flat line on Compose's spring
+       × should move a wavy line linearly over 500 ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 41 skipped (43)
+== a11y: the values left set
+       × should have no value once the value is removed
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed | 2 skipped (7)
+
+# 2026-12-01, Chromium, after the ruling on LP-D5: LP-T6's mutation, read with LP-T7's two rows.
+== LP-T6/LP-T7: no reduced-motion rule
+       × should change the value and the amplitude at once
+       × should not move the wave between 0 and 250 ms
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+       × should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 3 passed | 37 skipped (44)
+
+# 2026-12-01, Chromium, after the amendment to the ruling on LP-D5: the reduced-motion rule's `transition: none` removed, read with LP-T7's #401 row, which fails on its second assertion.
+== LP-T7: the value's transition left under reduced motion
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 43 skipped (44)

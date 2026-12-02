@@ -16,39 +16,47 @@ type ElevationLayers = Readonly<{
   ambient: string;
 }>;
 
-const LAYER_TOKENS = [
-  'elevation.penumbra',
-  'elevation.umbra',
-  'elevation.ambient',
-] as const;
+type LayerCoefficients = readonly [offset: number, blur: number, mix: number];
 
 /**
- * The shadows the elevation tokens give at `level` in `shadowColor`, as the
- * browser serializes them. Each layer token is a `box-shadow` over `--_level`
- * and `--_shadow-color`, so a probe in the document resolves it under the
- * fixture's theme. tproc ends each layer with `;`, which a declaration value
- * can't hold.
+ * Each layer of material-x's elevation model at level `L` in shadow colour
+ * `C` is
+ * `0 calc(L * offset px) calc(L * blur px) 0 color-mix(in srgb, C calc(min(L, 1) * mix%), transparent)`.
+ *
+ * source: the elevation package, `src/core/styles/elevation/tokens.ts`: the
+ *   coefficients from 7aee39fba (#1, `src2/core/styles/tokens.ts`), and the
+ *   level-0 clamp and the component's own colour from 986ad3719 (#152,
+ *   RF-77 and RF-78).
+ * reviewed: 2026-12-01
+ * reason: no Material token gives a `box-shadow`'s layers.
+ */
+const ELEVATION_LAYERS: Readonly<
+  Record<keyof ElevationLayers, LayerCoefficients>
+> = {
+  umbra: [0.5, 0.7, 20],
+  penumbra: [0.75, 0.75, 14],
+  ambient: [1.5, 2, 12],
+};
+
+/**
+ * The shadows of {@link ELEVATION_LAYERS} at `level` in `shadowColor`, as the
+ * browser serializes them. A probe in the document resolves each layer over
+ * `--_level` and `--_shadow-color` under the fixture's theme.
  *
  * The colour is a component's shadow-colour token, resolved by the bridge and
  * not read from the component, so a row sees the colour the box draws.
  */
-async function expectedLayers(
+function expectedLayers(
   level: string | number,
   shadowColor: string | number,
-): Promise<ElevationLayers> {
-  const { values } = await commands.resolveTokenContract({
-    contract: 'elevation',
-    state: 'default',
-    tokens: LAYER_TOKENS,
-  });
-
-  const resolve = (token: (typeof LAYER_TOKENS)[number]): string => {
+): ElevationLayers {
+  const resolve = ([offset, blur, mix]: LayerCoefficients): string => {
     const probe = document.createElement('div');
     probe.style.setProperty('--_level', String(level));
     probe.style.setProperty('--_shadow-color', String(shadowColor));
     probe.style.setProperty(
       'box-shadow',
-      String(values[token]!).replace(/;$/u, ''),
+      `0 calc(var(--_level) * ${offset}px) calc(var(--_level) * ${blur}px) 0 color-mix(in srgb, var(--_shadow-color) calc(min(var(--_level), 1) * ${mix}%), transparent)`,
     );
     document.body.append(probe);
     const shadow = getComputedStyle(probe).boxShadow;
@@ -57,9 +65,9 @@ async function expectedLayers(
   };
 
   return {
-    penumbra: resolve('elevation.penumbra'),
-    umbra: resolve('elevation.umbra'),
-    ambient: resolve('elevation.ambient'),
+    penumbra: resolve(ELEVATION_LAYERS.penumbra),
+    umbra: resolve(ELEVATION_LAYERS.umbra),
+    ambient: resolve(ELEVATION_LAYERS.ambient),
   };
 }
 
@@ -123,7 +131,7 @@ describe('mx-button elevation layers', () => {
     });
 
     expect(renderedLayers(boxOf(button))).toEqual(
-      await expectedLayers(
+      expectedLayers(
         values['container.elevation']!,
         values['container.shadow-color']!,
       ),
@@ -145,7 +153,7 @@ describe('mx-button elevation layers', () => {
     });
 
     expect(renderedLayers(boxOf(button))).toEqual(
-      await expectedLayers(values['container.elevation']!, OWN_SHADOW_COLOR),
+      expectedLayers(values['container.elevation']!, OWN_SHADOW_COLOR),
     );
   });
 });
@@ -184,10 +192,7 @@ describe('mx-fab elevation layers', () => {
       });
 
       expect(renderedLayers(boxOf(fab))).toEqual(
-        await expectedLayers(
-          await fabElevation(),
-          values['container.shadow-color']!,
-        ),
+        expectedLayers(await fabElevation(), values['container.shadow-color']!),
       );
     },
   );
@@ -199,7 +204,7 @@ describe('mx-fab elevation layers', () => {
     document.body.append(fab);
     await nextFrame();
     expect(renderedLayers(boxOf(fab))).toEqual(
-      await expectedLayers(await fabElevation(), OWN_SHADOW_COLOR),
+      expectedLayers(await fabElevation(), OWN_SHADOW_COLOR),
     );
   });
 });
@@ -216,7 +221,7 @@ describe('mx-card elevation layers', () => {
     });
 
     expect(renderedLayers(boxOf(card))).toEqual(
-      await expectedLayers(
+      expectedLayers(
         values['container.elevation']!,
         values['container.shadow-color']!,
       ),
@@ -235,7 +240,7 @@ describe('mx-card elevation layers', () => {
     });
 
     expect(renderedLayers(boxOf(card))).toEqual(
-      await expectedLayers(values['container.elevation']!, OWN_SHADOW_COLOR),
+      expectedLayers(values['container.elevation']!, OWN_SHADOW_COLOR),
     );
   });
 
@@ -332,10 +337,7 @@ describe('mx-list items elevation layers', () => {
       });
 
       expect(renderedLayers(boxOf(item!))).toEqual(
-        await expectedLayers(
-          values['container.elevation']!,
-          await listShadowColor(),
-        ),
+        expectedLayers(values['container.elevation']!, await listShadowColor()),
       );
     },
   );

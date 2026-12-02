@@ -1,0 +1,58 @@
+/**
+ * Feature-proof probe: LP-T7's #401 row, with each step read rather than
+ * asserted, so WebKit's result after the value is given is visible although
+ * the row stops at its first assertion. Copied into
+ * packages/material-x/tests/progress-indicator/ to run, then removed.
+ */
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createIndicator, runningAnimations } from './drawing.ts';
+
+afterEach(async () => {
+  await commands.emulateReducedMotion(false);
+});
+
+async function rendered(attributes: Readonly<Record<string, string>>) {
+  const indicator = createIndicator(attributes);
+  await nextFrame();
+  await nextFrame();
+  return indicator;
+}
+
+it.each([
+  ['wavy indeterminate', { wavy: '' }],
+  ['flat indeterminate', {}],
+  ['wavy determinate', { value: '0.5', wavy: '' }],
+])('probe: %s after #401 sequence', async (label, attributes) => {
+  for (const connected of document.querySelectorAll(
+    'mx-linear-progress-indicator',
+  )) {
+    connected.remove();
+  }
+
+  const earlier = await rendered(attributes);
+  earlier.remove();
+  await commands.emulateReducedMotion(true);
+  const indicator = await rendered(attributes);
+  const first = runningAnimations(indicator).toSorted();
+
+  indicator.setAttribute('value', '0.5');
+  await nextFrame();
+  await nextFrame();
+  const valued = runningAnimations(indicator).toSorted();
+
+  indicator.setAttribute('value', '0.8');
+  const changed = runningAnimations(indicator).toSorted();
+
+  console.log(
+    JSON.stringify({
+      label,
+      matchMedia: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      first,
+      valued,
+      changed,
+    }),
+  );
+  expect(true).toBe(true);
+});

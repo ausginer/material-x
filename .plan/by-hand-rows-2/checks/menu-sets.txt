@@ -1,0 +1,27 @@
+# store release 2026-11-19_06-20-01, database 41.1.12
+
+## md.comp.filled-select | Text field - Select, filled | For filled select text fields.
+md.comp.filled-select.text-field.disabled.label-text.opacity	{"opacity":0.38}	current
+md.comp.filled-select.menu.list-item.container.height	{"length":{"value":48,"unit":"DIPS"}}	current
+
+## md.comp.outlined-select | Text field - Select, outlined | For outlined select text fields.
+md.comp.outlined-select.text-field.disabled.label-text.opacity	{"opacity":0.38}	current
+md.comp.outlined-select.menu.list-item.container.height	{"length":{"value":48,"unit":"DIPS"}}	current
+
+## md.comp.menu | Menu (baseline) | Tokens for baseline GM3 menus. For expressive menus, use `md.comp.menus` instead.
+md.comp.menu.list-item.disabled.label-text.opacity	{"opacity":0.38}	DEPRECATED: Deprecated to reduce reliance on embedded component tokens. Please use standalone list component tokens instead.
+md.comp.menu.list-item.container.height	{"length":{"value":48,"unit":"DIPS"}}	DEPRECATED: Deprecated to reduce reliance on embedded component tokens. Please use standalone list component tokens instead.  
+
+## md.comp.menus | Menus - Common | Common tokens for expressive menus. For baseline menus, use "Menu (baseline)" tokens `md.comp.menu`.
+md.comp.menus.menu-item.height	{"length":{"value":44,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.trailing-space	{"length":{"value":16,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.leading-space	{"length":{"value":16,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.top-space	{"length":{"value":8,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.between-space	{"length":{"value":12,"unit":"DIPS"}}	current
+md.comp.menus.menu-item.bottom-space	{"length":{"value":8,"unit":"DIPS"}}	current
+md.comp.menus.group.padding	{"length":{"value":2,"unit":"DIPS"}}	current
+md.comp.menus.gap	{"length":{"value":2,"unit":"DIPS"}}	current
+
+## md.comp.menus.standard | Menus - Color - Standard | Color tokens for the standard expressive menu.
+md.comp.menus.standard.menu-item.selected.disabled.label-text.opacity	{"opacity":0.38}	current
+md.comp.menus.standard.menu-item.disabled.label-text.opacity	{"opacity":0.38}	current

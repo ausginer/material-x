@@ -1,0 +1,145 @@
+// Architect's carrier probe for the linear progress indicator plan. Temporary:
+// saved in .plan/linear-progress-indicator-1/probes/ and removed after the run.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { capture } from '../browser.ts';
+
+const frame = (): Promise<void> =>
+  new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+
+function host(css: string, html: string): ShadowRoot {
+  const el = document.createElement('div');
+  document.body.append(el);
+  const root = el.attachShadow({ mode: 'open' });
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  root.adoptedStyleSheets = [sheet];
+  root.innerHTML = html;
+  return root;
+}
+
+const v = (el: Element, p: string): string => getComputedStyle(el).getPropertyValue(p).trim();
+
+function pause(root: ShadowRoot, ms: number): void {
+  for (const a of root.getAnimations()) {
+    a.pause();
+    a.currentTime = ms;
+  }
+}
+
+it('carrier', async () => {
+  const out: string[] = [];
+
+  // P1: @property inside a shadow root's adopted sheet.
+  {
+    const r = host(
+      `@property --p1 { syntax: '<number>'; inherits: true; initial-value: 0; }
+       @keyframes k1 { from { --p1: 0; } to { --p1: 1; } }
+       .a { animation: k1 1000ms linear infinite; }`,
+      '<div class="a"></div>',
+    );
+    await frame();
+    pause(r, 500);
+    out.push(`P1 @property in shadow sheet, animated, at 500/1000 ms: --p1=${v(r.querySelector('.a')!, '--p1')}`);
+  }
+
+  // P2: CSS.registerProperty at document level, used in a shadow root.
+  {
+    try {
+      CSS.registerProperty({ name: '--zz-p2', syntax: '<number>', inherits: true, initialValue: '0' });
+    } catch (e) {
+      out.push(`P2 registerProperty threw ${String(e)}`);
+    }
+    const r = host(
+      `@keyframes k2 { from { --zz-p2: 0; } to { --zz-p2: 1; } }
+       .a { animation: k2 1000ms linear infinite; }`,
+      '<div class="a"></div>',
+    );
+    await frame();
+    pause(r, 500);
+    out.push(`P2 registerProperty, animated in shadow, at 500 ms: --zz-p2=${v(r.querySelector('.a')!, '--zz-p2')}`);
+  }
+
+  // P3/P4: a length ratio as a number, in a 300px inline-size container.
+  {
+    CSS.registerProperty({ name: '--zz-n', syntax: '<number>', inherits: false, initialValue: '0' });
+    CSS.registerProperty({ name: '--zz-m', syntax: '<number>', inherits: false, initialValue: '0' });
+    const r = host(
+      `.c { container-type: inline-size; inline-size: 300px; }
+       .t { --zz-n: tan(atan2(100cqw, 40px)); --zz-m: calc(100cqw / 40px); }`,
+      '<div class="c"><div class="t"></div></div>',
+    );
+    await frame();
+    const t = r.querySelector('.t')!;
+    out.push(`P3 tan(atan2(100cqw, 40px)) at 300px: ${v(t, '--zz-n')}`);
+    out.push(`P4 calc(100cqw / 40px) (typed arithmetic) at 300px: ${v(t, '--zz-m')}`);
+  }
+
+  // P5: cos() of a registered number in turns, inside translate; clip-path inset from a number.
+  {
+    CSS.registerProperty({ name: '--zz-h', syntax: '<number>', inherits: true, initialValue: '0' });
+    const r = host(
+      `.c { container-type: inline-size; inline-size: 300px; block-size: 10px; --zz-h: 0.25; }
+       .d { translate: 0 calc(3px * cos((0.5 + var(--zz-h)) * 1turn)); }
+       .w { clip-path: inset(0 calc((1 - var(--zz-h)) * 100% + 2px) 0 calc(var(--zz-h) * 100%)); }`,
+      '<div class="c"><div class="d"></div><div class="w"></div></div>',
+    );
+    await frame();
+    out.push(`P5 translate with cos((0.5 + 0.25) turn) * 3px: ${getComputedStyle(r.querySelector('.d')!).translate}`);
+    out.push(`P5 clip-path inset from the number: ${getComputedStyle(r.querySelector('.w')!).clipPath}`);
+  }
+
+  // P6: transition of a registered number on a class change, read at the middle.
+  {
+    CSS.registerProperty({ name: '--zz-amp', syntax: '<number>', inherits: true, initialValue: '0' });
+    const r = host(
+      `.a { --zz-amp: 0; transition: --zz-amp 500ms linear; }
+       .a.on { --zz-amp: 1; }`,
+      '<div class="a"></div>',
+    );
+    await frame();
+    const a = r.querySelector('.a')!;
+    a.classList.add('on');
+    await frame();
+    const anims = r.getAnimations();
+    pause(r, 250);
+    out.push(`P6 transition: ${anims.length} animation(s), at 250/500 ms --zz-amp=${v(a, '--zz-amp')}`);
+  }
+
+  // P7: an SVG path in a shadow root, scaled in y by CSS, with a non-scaling stroke.
+  {
+    const r = host(
+      `:host { display: block; }
+       .f { display: flex; gap: 8px; background: white; padding: 8px; inline-size: max-content; }
+       svg { display: block; inline-size: 60px; block-size: 40px; overflow: visible; }
+       path { fill: none; stroke: black; stroke-width: 4px; vector-effect: non-scaling-stroke; translate: 0 20px; }
+       .s1 path { scale: 1 1; } .s2 path { scale: 1 0.25; } .s3 path { scale: 1 0.001; }
+       .plain path { vector-effect: none; scale: 1 0.25; }`,
+      `<div class="f">
+        <svg class="s1" viewBox="0 0 60 40"><path d="M0 0 H60"/></svg>
+        <svg class="s2" viewBox="0 0 60 40"><path d="M0 0 H60"/></svg>
+        <svg class="s3" viewBox="0 0 60 40"><path d="M0 0 H60"/></svg>
+        <svg class="plain" viewBox="0 0 60 40"><path d="M0 0 H60"/></svg>
+      </div>`,
+    );
+    const f = r.querySelector<HTMLElement>('.f')!;
+    const img = await capture(f);
+    const scale = img.width / f.getBoundingClientRect().width;
+    const thickness = (svgIndex: number): string => {
+      const x = Math.round((8 + svgIndex * 68 + 30) * scale);
+      let dark = 0;
+      let first = -1;
+      for (let y = 0; y < img.height; y++) {
+        const i = (y * img.width + x) * 4;
+        if (img.data[i]! < 128) {
+          dark++;
+          if (first < 0) first = y;
+        }
+      }
+      return `${(dark / scale).toFixed(2)}px thick at y=${(first / scale - 8).toFixed(2)}`;
+    };
+    out.push(`P7 non-scaling stroke, scale 1: ${thickness(0)}; 0.25: ${thickness(1)}; 0.001: ${thickness(2)}; without non-scaling, 0.25: ${thickness(3)}`);
+  }
+
+  throw new Error(`PROBE ${server.browser}\n${out.join('\n')}`);
+});

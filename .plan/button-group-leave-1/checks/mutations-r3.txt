@@ -1,0 +1,35 @@
+$ MX_TEST_ENGINES=chromium node mutate-413-r3.ts MG MO BASE   (from packages/material-x; the script is mutate-413-r3.ts.txt beside this file)
+
+== chromium MG: the own attribute's change deletes its old state even when the group names it
+exit 1
+      Tests  2 failed | 16 passed (18)
+  failed: #413 row: mx-button in mx-button-group with its own colour, size and shape equal to the group's > should keep the three states when the group's are removed, and when its own are removed after the group's are set again (#413)
+  failed: #413 row: mx-button in mx-connected-button-group with its own colour, size and shape equal to the group's > should keep the three states when the group's are removed, and when its own are removed after the group's are set again (#413)
+
+== chromium MO: the group's delivery deletes the delivery's old value, not the kept one
+exit 1
+      Tests  4 failed | 14 passed (18)
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved from mx-button-group straight into the other group element > should have only the second group's colour once its values have reached it (#413)
+  failed: #413 row: mx-button moved from mx-connected-button-group straight into the other group element > should have only the second group's colour once its values have reached it (#413)
+
+== chromium BASE: the base: both files at c875c806f, before #422
+exit 1
+      Tests  16 failed | 2 passed (18)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  failed: #413 row: mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+  failed: #413 row: mx-button in mx-button-group with its own colour, size and shape equal to the group's > should keep the three states when the group's are removed, and when its own are removed after the group's are set again (#413)
+  failed: #413 row: mx-button in mx-connected-button-group with its own colour, size and shape equal to the group's > should keep the three states when the group's are removed, and when its own are removed after the group's are set again (#413)
+  failed: #413 row: mx-button moved from mx-button-group straight into the other group element > should have only the second group's colour once its values have reached it (#413)
+  failed: #413 row: mx-button moved from mx-connected-button-group straight into the other group element > should have only the second group's colour once its values have reached it (#413)
