@@ -174,6 +174,42 @@ export async function read(
 }
 
 /**
+ * How many of 360 points along the circle of `radius`, one a degree, the
+ * indicator paints in `color`, an `rgb()` value, each channel within 8. A row
+ * reads a color that `read` doesn't classify with it, such as a system color.
+ */
+export async function countPainted(
+  indicator: CircularProgressIndicator,
+  radius: number,
+  color: string,
+): Promise<number> {
+  const frame = indicator.parentElement!;
+  const image = await capture(frame);
+  const scale = image.width / frame.getBoundingClientRect().width;
+  const centre = MARGIN + indicator.getBoundingClientRect().width / 2;
+  const expected = color.match(/\d+/gu)!.slice(0, 3).map(Number);
+  let count = 0;
+
+  for (let angle = 0; angle < 360; angle++) {
+    const theta = (angle * Math.PI) / 180;
+    const x = Math.floor((centre + radius * Math.sin(theta)) * scale);
+    const y = Math.floor((centre - radius * Math.cos(theta)) * scale);
+    const at = (y * image.width + x) * 4;
+    const painted = image.data.slice(at, at + 3);
+
+    if (
+      expected.every(
+        (channel, index) => Math.abs(channel - painted[index]!) <= 8,
+      )
+    ) {
+      count += 1;
+    }
+  }
+
+  return count;
+}
+
+/**
  * The angles that `color` covers along the circle of `radius`, in steps of
  * 0.25°, as runs `[from, to]` clockwise from 0. A run that crosses 12 o'clock
  * ends past 360.

@@ -68,6 +68,7 @@ const CircularProgressIndicatorConstructor: Composed<
  * @cssprop --md-progress-indicator-color - Overrides the active indicator's
  * color.
  * @cssprop --md-progress-indicator-track-color - Overrides the track's color.
+ * A flat indicator without `value` draws no track.
  */
 export default class CircularProgressIndicator extends CircularProgressIndicatorConstructor {
   constructor() {

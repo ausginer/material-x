@@ -81,15 +81,16 @@ The indicator isn't a live region and doesn't set `aria-busy`. Set `aria-busy="t
 - **Name:** It has no name of its own. Name it with `aria-label` or `aria-labelledby`, such as _Uploading photos_.
 - **Keyboard:** The indicator adds no tab stop.
 - **Reduced motion:** Under `prefers-reduced-motion: reduce`, a change of the value or of the wave takes no time, and the wave doesn't travel. The indeterminate arc keeps turning, growing and shrinking without its quarter-turn spins, so the indicator still shows that the page is working. In Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards without a value keep the motion from before the change, also once they are given one ([#401](https://github.com/ausginer/material-x/issues/401)).
-- **Forced colors:** The arc is drawn in `CanvasText`, and the track in `GrayText`.
+- **Forced colors:** The arc is drawn in `CanvasText`, and the track, where one is drawn, in `GrayText`.
 
 ## Anatomy
 
 - The host is the box. The active indicator and the track are drawn inside it, and it has no slot and no part.
+- A flat indicator without `value` draws no track. A `wavy` one draws its track.
 
 ## Theming
 
-- `--md-progress-indicator-color` overrides the active indicator's color, and `--md-progress-indicator-track-color` the track's.
+- `--md-progress-indicator-color` overrides the active indicator's color, and `--md-progress-indicator-track-color` the track's. A flat indicator without `value` has no track, so the track's override changes nothing on it.
 - Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 
 ## API reference
@@ -106,6 +107,7 @@ The indicator isn't a live region and doesn't set `aria-busy`. Set `aria-busy="t
   - A change of the value is animated with Jetpack Compose's recommended spec, which Compose leaves to the app.
   - An indeterminate indicator that becomes determinate starts its arc from 0, with no handoff animation.
   - The wave stops travelling while it is flat.
+  - Jetpack Compose's flat indeterminate track is transparent by default, and a caller can give it a color. A flat indicator without `value` draws no track here, and the track's override doesn't draw one.
   - API metadata in this page is generated from the local CEM output.
 
 ## Changelog / stability

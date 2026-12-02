@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type CircularProgressIndicator from '../../src/progress-indicator/circular-progress-indicator.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, resolveComputed } from '../browser.ts';
 import {
   angleBetween,
   animatesOf,
   arcs,
+  countPainted,
   createIndicator,
   indicatorMarkup,
   isActive,
@@ -18,6 +19,9 @@ import {
   type Circle,
 } from './circle.ts';
 import { cubicBezier } from './drawing.ts';
+
+/** A track override that is neither the arc's red, the track's blue nor white. */
+const OVERRIDE = 'rgb(0, 160, 0)';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
@@ -675,6 +679,36 @@ document.body.dataset.ready = '';
         [],
       );
     });
+
+    it('should draw no track in --md-progress-indicator-track-color while flat', async () => {
+      const indicator = createIndicator();
+      indicator.style.setProperty(
+        '--md-progress-indicator-track-color',
+        OVERRIDE,
+      );
+      pauseAt(indicator, 0);
+
+      expect(await countPainted(indicator, FLAT.radius, OVERRIDE)).toBe(0);
+    });
+
+    // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
+    it.skipIf(server.browser === 'webkit')(
+      'should draw no track in GrayText while flat under forced colors',
+      async () => {
+        const indicator = createIndicator();
+        await commands.emulateForcedColors(true);
+        onTestFinished(() => commands.emulateForcedColors(false));
+        pauseAt(indicator, 0);
+
+        expect(
+          await countPainted(
+            indicator,
+            FLAT.radius,
+            resolveComputed('color', 'GrayText'),
+          ),
+        ).toBe(0);
+      },
+    );
 
     it("should draw the wavy track a gap from each of the arc's ends", async () => {
       const indicator = createIndicator({ wavy: '' });
