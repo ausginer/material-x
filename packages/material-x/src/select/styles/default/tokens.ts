@@ -35,9 +35,6 @@ export const SPECIAL_FIELD_TOKENS: TokenSet = {
   // The dropdown arrow turns over with the menu's growth.
   'arrow.easing': motionEffects['expressive.fast-spatial'],
   'arrow.duration': motionEffects['expressive.fast-spatial.duration'],
-  // The label at rest, which the text field draws in its placeholder's color.
-  'input-text.placeholder.color':
-    'md.comp.filled-select.text-field.label-text.color',
   // TODO: remove after https://bugzilla.mozilla.org/show_bug.cgi?id=1827404
   // is closed.
   'label-text.populated.scale': '0.75',

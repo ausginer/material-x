@@ -290,6 +290,27 @@ describe('select field colour contract', () => {
   );
 });
 
+/*
+ * An empty select's label at rest is the field's label in its own colour: the
+ * select's package names no placeholder colour for it (#438).
+ */
+describe('select empty label contract', () => {
+  it.each(VARIANTS)(
+    'should draw the empty $name select’s label at rest in its set’s label colour (#438)',
+    async ({ name, outlined }) => {
+      const token = `md.comp.${name}-select.text-field.label-text.color`;
+      const { values } = await commands.resolveMaterialTokens({
+        tokens: [token],
+      });
+      const select = await createSelect(outlined);
+
+      expect(paintedColor(getSlotted(select, 'label'), 'color')).toEqual(
+        expectedColor(values[token]!),
+      );
+    },
+  );
+});
+
 describe('select outlined field', () => {
   it('should leave the outlined field unfilled', async () => {
     const select = await createSelect(true, { value: 'Banana' });
