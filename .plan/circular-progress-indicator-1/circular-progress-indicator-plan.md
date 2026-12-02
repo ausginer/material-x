@@ -9,7 +9,7 @@
 - **The surface is #383's:** `value`, `max` (default 1) and the boolean `wavy`, from the same trait. An indicator with no `value` is indeterminate (`CP-D1`).
 - **The host is a square inline box,** 40dp, or 48dp with `wavy`. A page sets its size, and the drawing scales with the box, as the loading indicator's does (`CP-D1`).
 - **The drawing is Compose's circle,** from 12 o'clock and clockwise, with round caps and a 4dp gap. The wave is 9 crests of 1.6dp that travel one wavelength per second. The amplitude appears between progress 0.1 and 0.95 (`CP-D3`).
-- **Indeterminate is MDC-Android's `retreat`** (`RD-82` property 7): in 6000 ms, a linear 1080° rotation and four 90° spins of 500 ms on standard, while the arc's head runs from 10% to 87% of the circle and back on standard. The flat indicator's track is transparent while indeterminate; the wavy one's is drawn (`CP-D3`).
+- **Indeterminate is MDC-Android's `retreat`** (`RD-82` property 7): in 6000 ms, a linear 1080° rotation and four 90° spins of 500 ms on standard, while the arc's head runs from 10% to 87% of the circle and back on standard. The flat indicator draws no track while indeterminate, whatever the track's override and forced colours; the wavy one draws it (`CP-D3`).
 - **The carrier was read in Chromium, Firefox and WebKit** ([probe](probes/carrier.txt)), as `RD-82` property 10 requires (`CP-D4`):
   - The arc and the track are dashes on SVG paths with `pathLength="100"`, whose lengths and offsets come from registered numbers. They wrap across the path's start in each engine.
   - Firefox drops a dash written as a unitless `calc()`, so the values are lengths.
@@ -99,7 +99,7 @@ It implements `RD-88` and, for this element, `RD-84`.
 | The arc's tail | fixed at the rotated 12 o'clock |
 | The arc's head | from 10% to 87% of the circle over 0 to 3000 ms, and back over 3000 to 6000 ms, each on standard |
 
-- **The track** is transparent on the flat indicator. On the wavy one it is drawn in the rest of the circle, a gap from each end of the arc, as in the determinate form (`RD-82` property 4).
+- **The track** isn't drawn on the flat indicator, so neither the track's override nor forced colours draws one there ([ruling](#ruling-on-the-flat-indeterminate-track)). On the wavy one it is drawn in the rest of the circle, a gap from each end of the arc, as in the determinate form (`RD-82` property 4, `RD-88` properties 3 and 5).
 - **The wavy indeterminate wave** has its full amplitude and travels, as the determinate wave does, inside the rotating arc.
 
 **Right to left.** The drawing doesn't mirror: the circle runs clockwise in both directions, as Compose's and MDC-Android's do (`RD-88` property 3).
@@ -202,6 +202,24 @@ The rotation and the arc's growth and shrink run under both settings, so they sh
 - **The measurement:** the implementer measures one wavy indeterminate indicator with the loading indicator's [probe](../loading-indicator-1/probes/checks/main-thread.mjs) and reports it.
 - **At rest,** a determinate indicator whose wave is flat, and every flat determinate indicator, run no CSS animation and no active `<animate>` (`RD-87` property 6).
 
+#### Ruling on the flat indeterminate track
+
+**Ruled 2026-12-02 by the architect,** on the coordinator's task after the review of #431's baselines at `ab6b19d12` ([review](reviews/baselines-431-claude.md), [readings](checks/baselines-431-readings.txt)), which left to the architect whether the track's override draws a track on a flat indeterminate indicator.
+
+- **The contract is "draws no track".** A flat indicator without `value` draws no track, and neither `--md-progress-indicator-track-color` nor forced colours draws one there. `RD-88` properties 3 and 5 say so, and `RD-82` property 4 is reworded from _transparent_. The reason is `RD-88`'s: the override is inherited and recolours every track below it, and Compose's caller passes a `trackColor` to one indicator.
+- **#431's baseline is right as it is.** Rows 5 to 7 draw no flat track, as the contract requires.
+- **The code doesn't change.** `main.styles.css`'s `display: none` on the flat indeterminate track is the contract.
+- **The implementer's changes, for `baselines-431-1`:**
+  - **`circular-progress-indicator.mdx`:**
+    - _Anatomy_ says that a flat indicator without `value` draws no track.
+    - _Theming_ says that the track's override changes nothing on that indicator.
+    - _Forced colors_ draws the track in `GrayText` where a track is drawn.
+    - The deltas say that Compose's flat indeterminate track is transparent by default and a caller can colour it, and that the override draws none there.
+  - **The JSDoc's `@cssprop --md-progress-indicator-track-color`** says that a flat indicator without `value` draws no track.
+  - **`CP-T11`** gains the override's case and the forced-colours case, with its witness.
+
+**What the plan said before this ruling:** _The answer in short_ said _"The flat indicator's track is transparent while indeterminate; the wavy one's is drawn (`CP-D3`)."_. `CP-D3` said _"**The track** is transparent on the flat indicator. On the wavy one it is drawn in the rest of the circle, a gap from each end of the arc, as in the determinate form (`RD-82` property 4)."_. `CP-T11` said _"**CP-T11, the indeterminate track:** the flat indicator draws no track while indeterminate, and the wavy one draws it a gap from each end of the arc. **Witness:** a transparent track on both fails the wavy assertion."_
+
 ### Stopping boundary
 
 The implementer stops and returns to the architect if, in an engine of the floor:
@@ -227,7 +245,7 @@ The rows name no engine. CI runs each in Chromium, Firefox and WebKit. Each witn
   - **CP-T8, right to left:** under `dir="rtl"`, a determinate arc at 0.25 covers 12 to 3 o'clock. **Witness:** a mirroring rule fails it.
   - **CP-T9, focus:** no tab stop, and `focus()` doesn't focus it.
   - **CP-T10, the value's change:** from 0 to 1, paused 200 ms into the change, the arc's head is at the spring's 0.413 of the circle, 149°, in both shapes. Tolerance: 2°. **Witness:** #383's 500 ms linear spec in the wavy shape fails; an `ease` transition fails both.
-  - **CP-T11, the indeterminate track:** the flat indicator draws no track while indeterminate, and the wavy one draws it a gap from each end of the arc. **Witness:** a transparent track on both fails the wavy assertion.
+  - **CP-T11, the indeterminate track:** the flat indicator draws no track while indeterminate, also with `--md-progress-indicator-track-color` set and under forced colours, and the wavy one draws it a gap from each end of the arc. The forced-colours case runs in Chromium and Firefox, as `CP-D6`'s rows do. **Witness:** a transparent track on both fails the wavy assertion, and a flat track drawn in the override's colour, as a Compose caller's `trackColor` draws it, fails the override's.
 - **`progress-indicator/circular-progress-indicator-a11y.browser.test.ts`:** as #383's.
   - In the three engines, through the internals: the role, and the three values determinate and none indeterminate.
   - In Chromium's tree, by CDP: one `progressbar` node, named by `aria-label` and by `aria-labelledby`, with no node between.
@@ -334,3 +352,4 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 - **2026-12-01** — the owner answered Q1 with (a). The reduced-motion probe chose the 1 ms duration over a begin in the past, and `RD-88` property 4 records the carrier.
 - **2026-12-02** — `CP-D4`: the ring and the wave are lines, because a dash on either path must end where the path cut at that share ends in each engine. The remediation of #430's proof-4 read it ([ruling](#ruling-on-cp-d4-the-paths-are-lines)).
 - **2026-12-01, the ruling on `CP-D5`.** `CP-D5`'s #401 paragraph is narrowed to an indicator first drawn indeterminate, with two rows, and the [ruling](#ruling-on-cp-d5-the-limit-is-the-indicator-first-drawn-indeterminate) quotes what it said. `CP-T6`'s row after #401's sequence builds the change of mode; it said _"An amplitude's change begun after #401's sequence takes no time either, in every engine, because the element reads `matchMedia` and not the sheet."_ `CP-T7` said _"`CP-D5`'s row, a WebKit expected-fail whose title names #401."_
+- **2026-12-02, the ruling on the flat indeterminate track** ([ruling](#ruling-on-the-flat-indeterminate-track)), with `RD-88` amended and `RD-82` property 4 reworded. The ruling quotes what the plan said.
