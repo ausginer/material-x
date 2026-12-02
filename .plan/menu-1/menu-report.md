@@ -122,6 +122,16 @@ On the plan's [ruling on the expressive redline](menu-plan.md#ruling-of-2026-12-
 - **The visual rows change:** the menu's and the select's open-menu baselines draw a container 12px shorter, 6px at each block edge. They're recorded in CI with `record-baselines`.
 - The space around a divider is unchanged, because `RD-91`'s Q2 is with the owner.
 
+## A divider's space, on the ruling of 2026-12-02 on `RD-91`'s Q2
+
+On the plan's [ruling on `RD-91`'s Q2](menu-plan.md#ruling-of-2026-12-02-on-rd-91s-q2) and `RD-91` property 10, at `6f6f7fdd1`.
+
+- **The values:** `menu.divider.space.block` is `2px` and `menu.divider.space.inline` is `12px`, beside the block padding in `src/menu/styles/default/tokens.ts`, and the comment names `RD-91` property 10. The menu's `::slotted(mx-divider)` takes them as its margin. The divider's thickness and colour don't change.
+- **The rows:** `mx-menu divider contract` in the menu's spec reads a divider between the second and third items of the standard menu: the item above to the line, the line to the item below, and the line's start and end from the container's inline edges. They compare with `DIVIDER_SPACE`, literals of 2 and 12, whose `repo:RD-86` property 2 provenance names `RD-91` property 10 and Q2's answer, `MenuDefaults.HorizontalDividerPadding` at androidx `f0a98e9b06ae`, reviewed 2026-12-02. The reason is that no token of `md.comp.menus` gives a divider's space.
+- **Witness,** in Chromium, with the readings in [`divider-space-implementer.txt`](checks/divider-space-implementer.txt): with the two values removed, the 4 rows fail and no other row does. With them, the menu's spec passes 52 of 52, and `tests/menu`, `tests/select` and `tests/divider` pass 227 with 1 skipped in the `browser` project and 283 in `spec`.
+- **The visual rows change:** the menu's open-menu baseline with a divider draws its line 24px shorter and the menu 4px taller. They're recorded in CI with `record-baselines`.
+- **Size,** Brotli, [`size-divider.json`](checks/size-divider.json) against [`size-divider-base.json`](checks/size-divider-base.json) at `6f6f7fdd1`: `menu/menu` 4159 → 4180 (+21), `select/select` 8503 → 8516 (+13), `complete` 36300 → 36296 (−4). Other rows move by a few bytes, as the build's list of private CSS property names changes.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).
@@ -140,8 +150,7 @@ Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](check
 
 ## Waiting on the owner
 
-- **#414's Q3:** the container's block padding, a literal from the expressive menus spec page. The menu draws 8px with no row until the value arrives. #414 doesn't close without that row.
-- **`RD-91`'s Q1 (a):** the space around a divider, a literal from the same page. A divider has no space of its own until then.
+- Nothing. #414's Q3 and `RD-91`'s Q1 and Q2 are answered, and their values and rows are on this branch.
 
 ## Proposed findings
 
@@ -149,4 +158,4 @@ Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](check
 
 ## Next
 
-The block padding's and the divider's values and rows, on this branch, when the owner gives them. Then the visual baselines, which the owner records.
+The visual baselines of the block padding and of a divider's space, recorded in CI with `record-baselines`, which the owner reviews.
