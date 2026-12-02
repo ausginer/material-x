@@ -126,7 +126,8 @@ The amplitude's durations and easings, and the value's spring, are #383's.
   - A rotation that feeds only `rotate` is animated directly, and isn't registered.
   - If #383's runtime module registers numbers that only the linear indicator uses, this unit moves them to a module of the linear indicator's, so neither element registers what it doesn't draw.
 - **The wave's travel** turns the wave's path by `−phase × 40°` and moves its dash forward by `phase × 100 / 9`, so the arc stays and the crests turn: C3 reads both. With the phase in wavelengths, 0 to 1 each second, the drawing at a whole second equals the drawing at 0, because the wave has 9-fold symmetry. The implementer adapts the scale to #383's phase.
-- **The wave and the ring are two paths with the same commands,** generated at build time from the cosine: the ring at amplitude 0 and the wave at 1. The drawn centre line is within 0.05dp of the cosine. The implementer chooses the commands by bytes, cubics rather than the probe's 360 points.
+- **The wave and the ring are two paths with the same commands,** generated at build time from the cosine: the ring at amplitude 0 and the wave at 1. The drawn centre line is within 0.05dp of the cosine.
+  - **A dash on either path ends where the same path cut at that share of its length ends,** in each engine at each size. So the commands are straight lines: to walk a dash and to measure `pathLength`, an engine flattens a curve at a tolerance of its own in device pixels, and it measures a line exactly ([ruling](#ruling-on-cp-d4-the-paths-are-lines)). Among lines, the implementer chooses the commands by bytes.
   - They reach the shadow tree by the mechanism that #383's implementation adopts for its wave path. If that mechanism can't carry attribute values, such as an `<animate>`'s `to`, the implementer returns.
 - **The change of amplitude is Q1's carrier,** under the owner's answer (a):
   - The wavy active path has two `<animate>` elements on `d`, each 500 ms with `fill="freeze"`, one `to` the wave on standard's `keySplines` and one `to` the ring on emphasized accelerate's. The splines and durations are generated from the tokens at build time.
@@ -136,6 +137,19 @@ The amplitude's durations and easings, and the value's spring, are #383's.
   - **Not `beginElementAt(-0.5)`.** An animation begun in the past isn't at its end in Firefox. In every engine it also stays under a running animation of the other direction, because SMIL ranks an animation by its begin time.
   - The element reads `prefers-reduced-motion` with `matchMedia` at the change. `matchMedia` follows the setting in the three engines, and in WebKit after #401's sequence, where the adopted sheet's `@media` doesn't. A change already running when the setting turns on finishes its 500 ms.
 - **Off the layout** (`RD-87` property 6): the moving parts change only `rotate`, dash properties and `opacity`, and the path's `d` under the `<animate>`.
+
+#### Ruling on CP-D4: the paths are lines
+
+**Ruled 2026-12-02 by the architect,** on the coordinator's task, on the departure that the remediation of #430's feature proof reports for proof-4. The ring and the wave became 126 lines each, 14 per crest, in place of 27 cubics, at `c599893e7`. Read at `a5e80330e`: the [report](circular-progress-indicator-report.md)'s remediation section, the [readings](checks/remediation-readings.txt) and the [probe](probes/proof-4-dash-ends.browser.test.ts.txt).
+
+- **The lines stand.** proof-4 is the wavy arc's end and its gap differing by engine. On the cubics, a dash of a third of the path ended where the path cut at a third doesn't: in Firefox and WebKit past it, by 1.75° at 40px down to 0.25° at 480px, and in Chromium short of it, by 0.75° at 96px and 0.5° at 480px. On the lines, the dash and the cut path end at the same ray in each engine at each of the four sizes, and the review's gap probe reads the same arc and track in the three engines at 48 and 480px.
+- **"Cubics" was a guess about bytes, not a property.** The 0.05dp bounds the shape and says nothing about where a dash ends, so a path within it could still draw a different arc in each engine. `CP-D4` now states the property that the cubics fail and the lines meet, and leaves the choice by bytes to the commands that meet it.
+- **The cost is accepted.** 14 points per crest are the fewest within 0.05dp after rounding to 0.01: 0.0486dp, which `circular-template.node.test.ts` checks below 0.05. The template is 922 B in Brotli against the cubics' 910 B, and the element's entry stays under its 5 KB stop.
+- **The witnesses** are the spec rows that read the wavy arc's two caps at progress 0.5 against their geometry, at the tokenized size and at 480px. The remediation's mutation that puts back the 27 cubics fails rows on the arc's ends in each engine: at 480px in Chromium, and at the tokenized size in Firefox and WebKit ([runs](checks/remediation-mutations.md)).
+- **`RD-88` property 4 doesn't change.** It requires two paths with the same commands, generated at build time, which the lines are.
+- **Not read:** Safari on macOS and iOS, and device pixel ratios other than the runner's.
+
+**What CP-D4 said before this ruling:** _"The implementer chooses the commands by bytes, cubics rather than the probe's 360 points."_
 
 ### CP-D5 — Reduced motion
 
@@ -318,4 +332,5 @@ The number came from `.scripts/next-id.sh` on 2026-12-01.
 - **2026-12-01** — written, with `RD-88`, and the carrier probe in three engines.
 - **2026-12-01** — _What the unit delivers_ gained the element's entries in `architecture.md`, `accessibility.md` and the README, so that #385 closes with the loading indicator's.
 - **2026-12-01** — the owner answered Q1 with (a). The reduced-motion probe chose the 1 ms duration over a begin in the past, and `RD-88` property 4 records the carrier.
+- **2026-12-02** — `CP-D4`: the ring and the wave are lines, because a dash on either path must end where the path cut at that share ends in each engine. The remediation of #430's proof-4 read it ([ruling](#ruling-on-cp-d4-the-paths-are-lines)).
 - **2026-12-01, the ruling on `CP-D5`.** `CP-D5`'s #401 paragraph is narrowed to an indicator first drawn indeterminate, with two rows, and the [ruling](#ruling-on-cp-d5-the-limit-is-the-indicator-first-drawn-indeterminate) quotes what it said. `CP-T6`'s row after #401's sequence builds the change of mode; it said _"An amplitude's change begun after #401's sequence takes no time either, in every engine, because the element reads `matchMedia` and not the sheet."_ `CP-T7` said _"`CP-D5`'s row, a WebKit expected-fail whose title names #401."_
