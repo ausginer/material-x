@@ -5,6 +5,12 @@
  * The item is a grid of three columns: the leading slot, the label above the
  * supporting text, and the trailing slot. A slot with no content has no box,
  * and its column is then empty, with no space beside it.
+ *
+ * The label's row is `min-content` because the label clips its overflow, and
+ * a scroll container's minimum contribution to an `auto` row is 0. The leading
+ * and trailing slots span both rows, so an `auto` row would split their height
+ * with the supporting text's row, which then has a height with no supporting
+ * text, and the label would sit above their centre.
  */
 :host {
   --_item-label-color: var(--_menu-item-label-text-color);
@@ -17,7 +23,7 @@
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
+  grid-template-rows: min-content auto;
   align-content: center;
   align-items: center;
   min-block-size: var(--_menu-item-height);

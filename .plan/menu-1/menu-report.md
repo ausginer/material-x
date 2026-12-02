@@ -141,6 +141,16 @@ On the review [`baselines-434-claude.md`](reviews/baselines-434-claude.md), at `
 - **Witness,** in Chromium: the visual row, run with no baseline, draws each of the five glyphs and no focus ring, in both colour styles. `tests/menu` and `tests/axe.browser.test.ts` pass 196 of 196.
 - **The visual rows change:** both of the menu's baselines draw icons in place of letters, and Cut with no focus ring. They're recorded in CI with `record-baselines`.
 
+## A one-line item's label on its icons' axis, from #434's baselines
+
+On the owner's reading of #434's baselines at `6b02bec78`, relayed by the coordinator: in `menu-standard-chromium-linux.png`, Cut's and Paste's labels sit above their icons' centre.
+
+- **The cause,** by [`item-axis-probe.browser.test.ts.txt`](checks/item-axis-probe.browser.test.ts.txt), with the readings in [`item-axis-probe.txt`](checks/item-axis-probe.txt), in Chromium, Firefox and WebKit. The owner's hypothesis, that the empty supporting-text slot keeps a box, doesn't hold: the slot is `display: none` and has no box. The item's rows were `auto auto`, and the label clips its overflow for its ellipsis, so it is a scroll container, whose minimum contribution to an `auto` row is 0. The leading and trailing slots span both rows, so their 20px is split between the two, and the second row is 10px with no supporting text. A one-line item with an icon or trailing content was 46px tall, and its label's centre was 5px above theirs. An item with neither was 44px. The three engines agree.
+- **The fix:** the label's row is `min-content`, so it is the label's 20px before the spanning slots are placed, and the second row is 0 with no supporting text. A one-line item is `menu-item.height`, 44, which `menu-item.top-space` 8, `label-text.line-height` 20 and `bottom-space` 8 fit, and every part's centre is the item's. A two-line item is unchanged: 52, which is 8 + 20 + `supporting-text.line-height` 16 + 8, with its icons on the item's centre, below the label's. No token gives an alignment. The other repair, the label's `overflow: clip`, gives the same readings, but it would change what carries the ellipsis.
+- **The rows:** in `mx-menu item contract`, the one-line height row now reads an item with icons as well as a plain one, and a new row reads that a one-line item's leading and trailing icons have the label's centre.
+- **Witness,** in Chromium, at `6b02bec78`'s item styles: the 2 new rows fail, with 46 for 44 and centres 5px apart, and the spec's 52 other rows pass. With the fix, `tests/menu` and `tests/select` pass 432 with 1 skipped. By `RD-91` property 9, `mx-option` draws through the same styles, so a select's option with an icon was 46px too and is now 44.
+- **The visual rows change:** both of the menu's baselines draw Cut and Paste 2px shorter, each with its label on its icon's axis. The select's visual fixture has no icons, so its baselines don't change. They're recorded in CI with `record-baselines`.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).

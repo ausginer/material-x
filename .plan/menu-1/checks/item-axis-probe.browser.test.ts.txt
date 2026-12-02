@@ -1,0 +1,35 @@
+// item-axis-probe.browser.test.ts.txt, run 2026-12-02 by the implementer in slot b from packages/material-x/tests/menu/ at 6b02bec78, one engine at a time with MX_TEST_ENGINES; then removed from tests/. Readings in item-axis-probe.txt.
+import { it } from 'vitest';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
+
+it('should probe', async () => {
+  const out: string[] = [];
+  const menu = document.createElement('mx-menu');
+  menu.style.cssText = 'inset: 16px auto auto 16px; inline-size: 280px;';
+  menu.innerHTML = `<mx-menu-item><mx-icon slot="lead">x</mx-icon>Cut<span slot="trail">⌘X</span></mx-menu-item>
+  <mx-menu-item><mx-icon slot="lead">x</mx-icon>Copy<span slot="support">To the clipboard</span></mx-menu-item>
+  <mx-menu-item style="grid-template-rows: min-content auto"><mx-icon slot="lead">x</mx-icon>MinContent<span slot="trail">⌘X</span></mx-menu-item><mx-menu-item style="grid-template-rows: min-content auto"><mx-icon slot="lead">x</mx-icon>MinContent2<span slot="support">To the clipboard</span><span slot="trail">⌘X</span></mx-menu-item><mx-menu-item id="clip"><mx-icon slot="lead">x</mx-icon>Clip<span slot="trail">⌘X</span></mx-menu-item><mx-menu-item id="clip2"><mx-icon slot="lead">x</mx-icon>Clip2<span slot="support">To the clipboard</span></mx-menu-item>`;
+  document.body.append(menu);
+  menu.showPopover();
+  await nextFrame();
+  for (const a of menu.getAnimations({ subtree: true })) { a.finish(); }
+  for (const id of ['clip', 'clip2']) { const st = new CSSStyleSheet(); st.replaceSync('slot.label { overflow: clip !important; }'); const el = menu.querySelector('#' + id)!; el.shadowRoot!.adoptedStyleSheets = [...el.shadowRoot!.adoptedStyleSheets, st]; }
+  await whenFontsReady();
+  await nextFrame();
+  for (const item of menu.querySelectorAll('mx-menu-item')) {
+    const r = item.shadowRoot!;
+    const c = (e: Element | null) => { if (!e) return null; const b = e.getBoundingClientRect(); return { top: b.top, h: b.height, mid: b.top + b.height / 2 }; };
+    const cs = getComputedStyle(item);
+    out.push(JSON.stringify({
+      text: item.textContent,
+      host: c(item), rows: cs.gridTemplateRows, minH: cs.minBlockSize, pad: cs.paddingBlock,
+      lead: c(r.querySelector('.lead')), label: c(r.querySelector('.label')),
+      support: c(r.querySelector('.support')), supportDisplay: getComputedStyle(r.querySelector('.support')!).display,
+      trail: c(r.querySelector('.trail')),
+      kids: [...r.children].map((k) => { const s = getComputedStyle(k); return `${k.className}|${s.display}|${s.gridRow}|${k.getBoundingClientRect().height}`; }),
+    }));
+  }
+  throw new Error(out.join('\n'));
+});

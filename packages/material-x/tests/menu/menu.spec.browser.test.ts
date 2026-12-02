@@ -232,13 +232,32 @@ describe('mx-menu container contract', () => {
 });
 
 describe('mx-menu item contract', () => {
-  it('should render a one-line item at its height', async () => {
+  it.each([
+    { name: 'with no icons', index: 2 },
+    { name: 'with icons', index: 0 },
+  ])('should render a one-line item $name at its height', async ({ index }) => {
     const values = await resolveTokens('menu.common', ['menu-item.height']);
     const { items } = await createMenu();
 
-    expect(items[2]!.getBoundingClientRect().height).toBe(
+    expect(items[index]!.getBoundingClientRect().height).toBe(
       pixels(values['menu-item.height']!),
     );
+  });
+
+  it('should centre a one-line item’s label on its icons’ axis', async () => {
+    const { items } = await createMenu();
+    const item = items[0]!;
+    const centre = (element: Element): number => {
+      const { top, bottom } = element.getBoundingClientRect();
+
+      return (top + bottom) / 2;
+    };
+    const label = centre(part(item, '.label'));
+
+    expect([
+      centre(slotted(item, 'lead')) - label,
+      centre(slotted(item, 'trail')) - label,
+    ]).toEqual([0, 0]);
   });
 
   it('should pad an item by its leading, trailing, top and bottom space', async () => {
