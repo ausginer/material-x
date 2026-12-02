@@ -26,7 +26,7 @@ In `.scripts/finding.ts`:
    2. **The edits** are the versions without the oldest, oldest first. **The finding's edits** are those after the first version whose text ends with a `Revision <N>` line and the stamp, by the body check's own test of an ending. An earlier one is the issue's text before it was a finding. The opening text counts as that first version when it ends that way.
    3. **The editor** (#447 property 2): every edit, the earlier ones included, was made by the owner's account. An absent editor refuses.
    4. **The revision** (#447 properties 3 to 5), for each of the finding's edits: k is the number of amendments posted before the edit's second, `createdAt < editedAt` in the tool's text comparison of times. The edit passes when its saved text ends with `Revision <k+1>` and the stamp. An edit whose `diff` is `null` has no text, and fails this test. A failing edit passes when an amendment posted no earlier than it, `createdAt >= editedAt`, has a line of its own that is exactly `Edited: the body at <editedAt>`, after `normalize`. Any amendment counts: a body edit has no place in the order of amendments.
-   5. **One refusal names every failing edit,** oldest first, by time, with the k it needed: _"#N's body was saved at `<time>` as r`<saved>` after Amendment `<k>`; …"_, or _"with no text"_ for a `null` text. The witness for #447's first row needs only the first time, and a repair needs them all, because one amendment records them all (_The rule's text_ below).
+   5. **One refusal names every failing edit,** oldest first, by time, with the k it needed: _"#N's body was saved at `<time>` as r`<saved>` after Amendment `<k>`; …"_, _"with no text"_ for a `null` text, or _"without a revision"_ for a text that doesn't end with a `Revision` line and the stamp ([ruling](#ruling-of-2026-12-02-on-the-live-step-and-the-implementers-cases)). The witness for #447's first row needs only the first time, and a repair needs them all, because one amendment records them all (_The rule's text_ below).
 3. **What stays:** the check of the body's editor and of the time of its last edit, both as they are. The second refuses an edit after the last amendment in the same cases as item 2.4 does, and its message is the one that the rows already read. The output doesn't change: a record line is printed with its amendment's text.
 
 The header comment says that each edit of the body is checked, and how a record passes one.
@@ -57,6 +57,7 @@ Rows in `.scripts/finding.node.test.ts`, with its stub `gh`. The rows with the t
 | A body edit whose saved text is `null` is refused, and prints with its record | 5 | Prints | Refused, then prints |
 | A body edited in the same second as the amendment that follows it, saved under that amendment's revision, prints | 3 | Prints | Prints |
 | Two failing edits are named in one refusal, oldest first | the refusal's form | — | Refused |
+| A finding's edit whose saved text doesn't end with a `Revision` line and the stamp is refused, and the refusal names it _"without a revision"_ | 3, the refusal's form | Prints | Refused |
 
 **Mutations,** each run against the changed tool and committed with its output in `checks/`, as #446's [`remediation-mutations.py`](../finding-quote-edit-1/checks/remediation-mutations.py) is: the k test as `<=`, the record's `>=` as any time, the record from any comment, the editor check removed, the versions limit removed, and the earlier versions given the revision test. Each fails at least one row.
 
@@ -96,6 +97,15 @@ On this branch, one pull request with `Closes #447` and `repo/finding-quote-edit
 
 - **`repo:RD-56`** — a dated note of 2026-12-02 for #447: `findings.md` gains the body's record line. No property changes, as #446's note says.
 
+## Ruling of 2026-12-02 on the live step and the implementer's cases
+
+**Ruled by the architect** on the implementer's report and its live reading ([`live-p6.md`](checks/live-p6.md)) at `349ff5603`, relayed by the coordinator.
+
+- **The live step's record is posted.** The changed tool refused #414 alone, for its edits at `2026-12-02T17:58:31Z` and `2026-12-02T17:58:47Z`. The architect read #414's saved texts before posting: the first edit removed the quotations of the owner from the body's answers to Q1 and Q2 and left a blank line at the end, and the second removed that line. Nothing else changed in either. On 2026-12-02 the architect edited #414's body to `Revision 5` with no other change, and posted [Amendment 5](https://github.com/ausginer/material-x/issues/414#issuecomment-7356727373), with the two `Edited: the body at <time>` lines and no quotation of the owner. The changed tool and the tool at `f5a134932` each print #414 at r5. The other 11 open findings print, so _Live_ step 3 is the implementer's next run.
+- **A finding's edit whose saved text doesn't end in the finding's form is named _"without a revision"_.** Accepted. #447 property 3 refuses that edit, because its text doesn't end with `Revision <k+1>` and the stamp, and a repair records it as it records any other. The wording tells the repairer that the text has no revision line, which _"as r`<saved>`"_ can't. Item 2.5 names it, and one row is owed, in _Witnesses_.
+- **A body with a `lastEditedAt` and no listed versions passes the version checks.** Accepted, with no check added. #447 property 1 checks each edit that GitHub lists, and refuses only a list longer than the tool reads. An edit at the body's `lastEditedAt` is checked whether it is listed or not: its editor by the body's `editor`, its time against the last amendment's, and its text by the body's own revision. An amendment's unlisted edit had none of those checks, so #446 refuses it. Every edited open finding lists its versions, the newest at its `lastEditedAt`, and every unedited one has no `lastEditedAt` and none listed ([reading](checks/last-edited-versions.txt)), so no open finding has such a body. #447 isn't amended.
+
 ## Revisions
 
 - **2026-12-02** — written.
+- **2026-12-02, the ruling on the live step and the implementer's cases** ([above](#ruling-of-2026-12-02-on-the-live-step-and-the-implementers-cases)). Until then, item 2.5 named _"as r`<saved>`"_ and _"with no text"_ alone, and _Witnesses_ had no row for _"without a revision"_.
