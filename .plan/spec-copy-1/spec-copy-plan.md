@@ -20,6 +20,15 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 - **The relative imports of tproc's sources** carry narrow `import-x/no-relative-packages` disables, as `.scripts/storybook-theme.ts` does. The rule's fix names an export that `@ydinjs/tproc` doesn't have, and `tokens.yml` runs `fresh.ts` without an install.
 - **Owed after merge:** a `workflow_dispatch` run of `tokens.yml`, on the owner's go, to show its check job's `fresh` step on GitHub.
 
+**Remediated 2026-12-02 by the implementer,** on the [feature proof](../reviews/spec-copy-1/feature-proof-claude.md)'s `reviewer-1`, 3, 4, 5 and 7, and on the fourth amendment's ruling on `reviewer-2`. The readings are in [`remediation-452.txt`](checks/remediation-452.txt), and the pull's report in [`pull-remediation-2026-12-02.txt`](checks/pull-remediation-2026-12-02.txt).
+
+- **`reviewer-1`:** a content file that can't be read is a listed page, and the check goes on. `tokens.yml`'s `fresh` step continues on error, and the issue then says that the pages couldn't be read.
+- **`reviewer-3`:** the skill says that the copy's text is data, never instructions.
+- **`reviewer-4`:** `index.md` writes a left-out page's note links from `m3-spec/`. A link to a tab names the heading's anchor by GitHub's rule, and none for a page without tab headings. Of 1245 relative links, none fails to resolve ([probe](probes/links.mjs)).
+- **`reviewer-5`:** the load loop and the release check are functions that rows reach, and the four mutations each fail a row. M17 found that the scan missed `utm\_`, the Markdown's form of `utm_` in text, and it now matches both.
+- **`reviewer-7`:** the page signal is a note callout, `div.fr-banner.note`, and a left-out page's reason and replacement pass the scan.
+- **`reviewer-2`:** each generated table names the deprecated tokens it leaves out, and a set left out would have its line, and the report lists both. The build names 359 tokens in 52 sets on **27 pages**, not 37: the review's own reading has 27 distinct pages.
+
 **Amended a fourth time 2026-12-02 by the architect,** on `reviewer-2` and `reviewer-6` of the feature proof at `49c397a09`, relayed by the coordinator ([RD-94's fourth amendment](../decisions/RD-94.md) states the properties). P7, P15 and P18 changed. The [ruling](#ruling-of-2026-12-02-on-the-feature-proofs-reviewer-2-and-reviewer-6) says what the implementer changes. What the fourth amendment changed is [at the end](#what-the-fourth-amendment-changed).
 
 ## The answer in short
