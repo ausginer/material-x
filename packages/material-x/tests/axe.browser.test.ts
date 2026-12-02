@@ -419,12 +419,12 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       violations: [
         {
           rule: 'aria-input-field-name',
-          target: 'mx-select > .menu',
+          target: 'mx-select > mx-menu',
           owner: 'repo:RD-72',
         },
         {
           rule: 'aria-required-children',
-          target: 'mx-select > .menu',
+          target: 'mx-select > mx-menu',
           owner: 'repo:RD-72',
         },
       ],

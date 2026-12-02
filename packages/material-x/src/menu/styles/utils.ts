@@ -16,11 +16,14 @@ export const groupMenuTokens: Grouper = (tokenName) => ({
     : `menu.${tokenName}`,
 });
 
-/** The item's tokens of parts that the menu doesn't draw. */
+/**
+ * The item's tokens of parts that the menu doesn't draw. The selected item's
+ * are drawn by `mx-option`, which shares the item's styles.
+ */
 const UNDRAWN_ITEM_PREFIXES = [
   'menu-item.active.',
   'menu-item.container.',
-  'menu-item.selected.',
+  'menu-item.selected.disabled.',
 ];
 
 /**

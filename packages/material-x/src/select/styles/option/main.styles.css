@@ -1,87 +1,74 @@
 /*
- * An option of a select's menu. Its values are the select's menu tokens, which
- * the option inherits from the select's host through the menu.
+ * What an option adds to a menu item's drawing (`menu/styles/item`): the
+ * selected option's shape and colours, and the focus state layer on the active
+ * option, which the select names by `aria-activedescendant` while focus stays
+ * on the select. Its values are the menu's tokens, which the option inherits
+ * from the select's `mx-menu`.
+ *
+ * A selected option's icons keep their selected colour in every state: the
+ * vibrant set gives no state colour for them, and the standard set's equal
+ * the selected one.
  */
-:host {
-  box-sizing: border-box;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--_menu-list-item-gap);
-  min-block-size: var(--_menu-list-item-container-height);
-  padding-inline: var(--_menu-list-item-padding-inline);
-  font-family: var(--_menu-list-item-label-text-font);
-  font-weight: var(--_menu-list-item-label-text-weight);
-  font-size: var(--_menu-list-item-label-text-size);
-  line-height: var(--_menu-list-item-label-text-line-height);
-  letter-spacing: var(--_menu-list-item-label-text-tracking);
-  color: var(--_menu-list-item-label-text-color);
-  cursor: default;
-  user-select: none;
-}
-
-:host(:state(selected)) {
-  background-color: var(--_menu-list-item-selected-container-color);
-}
-
-/* The state layer. */
-:host::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--_menu-list-item-state-layer-color);
-  opacity: 0;
-  pointer-events: none;
-}
-
-:host(:hover)::before {
-  opacity: var(--_menu-list-item-hover-state-layer-opacity);
-}
-
-:host(:state(active))::before {
-  opacity: var(--_menu-list-item-focus-state-layer-opacity);
-}
-
-:host(:active)::before {
-  opacity: var(--_menu-list-item-pressed-state-layer-opacity);
-}
-
-:host([disabled]) {
-  color: color-mix(
-    in srgb,
-    var(--_menu-list-item-label-text-color)
-      calc(var(--_menu-list-item-disabled-opacity) * 100%),
-    transparent
+:host(:state(active)) {
+  --_item-label-color: var(--_menu-item-focused-label-text-color);
+  --_item-support-color: var(
+    --_menu-item-focused-supporting-text-color,
+    var(--_menu-item-supporting-text-color)
   );
+  --_item-trail-text-color: var(
+    --_menu-item-focused-trailing-supporting-text-color,
+    var(--_menu-item-trailing-supporting-text-color)
+  );
+  --_item-lead-color: var(--_menu-item-focused-leading-icon-color);
+  --_item-trail-icon-color: var(--_menu-item-focused-trailing-icon-color);
+  --_item-state-layer-color: var(--_menu-item-focused-state-layer-color);
 
   &::before {
-    opacity: 0;
+    opacity: var(--_menu-item-focused-state-layer-opacity);
   }
 }
 
-.label {
-  display: block;
-  flex: 1;
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+:host(:state(selected)) {
+  --_item-label-color: var(--_menu-item-selected-label-text-color);
+  --_item-trail-text-color: var(
+    --_menu-item-selected-trailing-supporting-text-color
+  );
+  --_item-lead-color: var(--_menu-item-selected-leading-icon-color);
+  --_item-trail-icon-color: var(--_menu-item-selected-trailing-icon-color);
+
+  border-radius: var(--_menu-item-selected-shape);
+  background-color: var(--_menu-item-selected-container-color);
 }
 
-/* The icons and the trailing text are the slots' children, laid out as the
- * label's siblings. */
-::slotted([slot='lead']) {
-  color: var(--_menu-list-item-with-leading-icon-leading-icon-color);
+:host(:state(selected):hover) {
+  --_item-label-color: var(--_menu-item-selected-hovered-label-text-color);
+  --_item-state-layer-color: var(
+    --_menu-item-selected-hovered-state-layer-color
+  );
+
+  &::before {
+    opacity: var(--_menu-item-selected-hovered-state-layer-opacity);
+  }
 }
 
-::slotted([slot='trail']) {
-  color: var(--_menu-list-item-with-trailing-icon-trailing-icon-color);
+:host(:state(selected):state(active)) {
+  --_item-label-color: var(--_menu-item-selected-focused-label-text-color);
+  --_item-state-layer-color: var(
+    --_menu-item-selected-focused-state-layer-color
+  );
+
+  &::before {
+    opacity: var(--_menu-item-selected-focused-state-layer-opacity);
+  }
 }
 
-::slotted(mx-icon[slot='lead']) {
-  font-size: var(--_menu-list-item-with-leading-icon-leading-icon-size);
-}
+:host(:state(selected):active) {
+  --_item-label-color: var(--_menu-item-selected-pressed-label-text-color);
+  --_item-state-layer-color: var(
+    --_menu-item-selected-pressed-state-layer-color
+  );
 
-::slotted(mx-icon[slot='trail']) {
-  font-size: var(--_menu-list-item-with-trailing-icon-trailing-icon-size);
+  &::before {
+    opacity: var(--_menu-item-selected-pressed-state-layer-opacity);
+  }
 }

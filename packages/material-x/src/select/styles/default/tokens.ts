@@ -12,7 +12,6 @@ import {
   textFieldAllowedTokensSelector,
 } from '../../../core/styles/field/utils.ts';
 import {
-  createMenuPackage,
   groupSelectFieldTokens,
   notDeprecatedFieldTokenSelector,
 } from '../utils.ts';
@@ -33,6 +32,9 @@ export const SPECIAL_FIELD_TOKENS: TokenSet = {
   'container.focus.padding.block': '8px',
   'focus.easing': motionEffects['expressive.fast-spatial'],
   'focus.duration': motionEffects['expressive.fast-spatial.duration'],
+  // The dropdown arrow turns over with the menu's growth.
+  'arrow.easing': motionEffects['expressive.fast-spatial'],
+  'arrow.duration': motionEffects['expressive.fast-spatial.duration'],
   // The label at rest, which the text field draws in its placeholder's color.
   'input-text.placeholder.color':
     'md.comp.filled-select.text-field.label-text.color',
@@ -79,8 +81,4 @@ export const defaultDisabledTokens: ReadonlySignal<TokenPackage> = computed(
         .extend(createTextFieldExtensions(defaultTokens.value))
         .renderDeclarations(createTextFieldScopedDeclarationRenderer()),
     ),
-);
-
-export const defaultMenuTokens: ReadonlySignal<TokenPackage> = computed(() =>
-  createMenuPackage('md.comp.filled-select'),
 );

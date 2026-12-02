@@ -1399,3 +1399,22 @@ describe('mx-select popup', () => {
     expect([isOpen(first), isOpen(second)]).toEqual([false, true]);
   });
 });
+
+describe('mx-select color', () => {
+  it('should draw its menu in the vibrant colour style while color is vibrant', () => {
+    const select = createSelect();
+
+    select.setAttribute('color', 'vibrant');
+
+    expect(menuOf(select).matches(':state(vibrant)')).toBe(true);
+  });
+
+  it('should draw its menu in the standard colour style when color is removed', () => {
+    const select = createSelect();
+    select.setAttribute('color', 'vibrant');
+
+    select.removeAttribute('color');
+
+    expect(menuOf(select).matches(':state(vibrant)')).toBe(false);
+  });
+});

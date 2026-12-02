@@ -3104,6 +3104,7 @@
     "className": "Select",
     "observedAttributes": [
       "outlined",
+      "color",
       "value",
       "disabled",
       "name",
@@ -3125,6 +3126,22 @@
           "\"\"": true,
           "\"x\"": true,
           "\"1\"": true
+        }
+      },
+      {
+        "name": "color",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
         }
       },
       {
@@ -3260,6 +3277,11 @@
             "enumerable": false
           },
           {
+            "key": "color",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
             "key": "constructor",
             "kind": "function",
             "enumerable": false
@@ -3311,6 +3333,11 @@
           },
           {
             "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:MenuLike",
             "kind": "value",
             "enumerable": false
           },
