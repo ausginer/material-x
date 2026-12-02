@@ -18,7 +18,7 @@ update-tokens *ARGS:
     node scripts/update-tokens.ts {{ ARGS }}
 
 typecheck:
-    tsc -p tsconfig.json --noEmit
+    tsrs -p tsconfig.json --noEmit
 
 test *ARGS:
     vitest run -c vitest.config.ts {{ ARGS }}

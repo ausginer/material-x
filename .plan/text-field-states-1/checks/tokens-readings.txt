@@ -1,0 +1,15 @@
+# The architect's token readings, at origin/main 6579daf5c, the store's release 2026-11-19_06-20-01. probes/tokens-probe.ts.txt, run from the repository's root.
+
+md.comp.filled-text-field: 0 error-and-disabled tokens
+md.comp.outlined-text-field: 0 error-and-disabled tokens
+md.comp.filled-text-field.focus.active-indicator.height ["Focused","Active indicator"] {"length":{"value":2,"unit":"DIPS"}}
+md.comp.filled-text-field.focus.active-indicator.thickness ["Focused","Active indicator"] {"tokenName":"md.sys.state.focus-indicator.thickness"}
+md.comp.outlined-text-field.focus.outline.width ["Focused","Outline"] {"length":{"value":3,"unit":"DIPS"}}
+text-field.error focus {"active-indicator.thickness":"2px","label-text.color":"var(--md-sys-color-primary, #3E6700)"}
+text-field.error error.default {"label-text.color":"var(--md-sys-color-error, #BA1A1A)"}
+text-field.error error.hover {"active-indicator.thickness":"1px","label-text.color":"var(--md-sys-color-on-error-container, #93000A)","state-layer.opacity":"0.08"}
+text-field.error error.focus {"active-indicator.thickness":"1px","label-text.color":"var(--md-sys-color-error, #BA1A1A)"}
+text-field.outlined.error focus {"active-indicator.thickness":"2px","outline.width":"3px","label-text.color":"var(--md-sys-color-primary, #3E6700)"}
+text-field.outlined.error error.default {"label-text.color":"var(--md-sys-color-error, #BA1A1A)"}
+text-field.outlined.error error.hover {"active-indicator.thickness":"1px","outline.width":"1px","label-text.color":"var(--md-sys-color-on-error-container, #93000A)"}
+text-field.outlined.error error.focus {"active-indicator.thickness":"1px","outline.width":"1px","label-text.color":"var(--md-sys-color-error, #BA1A1A)"}

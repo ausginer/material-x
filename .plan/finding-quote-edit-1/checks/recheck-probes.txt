@@ -1,0 +1,32 @@
+# The reviewer's recheck probes of fp-1 and fp-2, at 9c864491a, slot h, 2026-12-02. Not rows.
+# Run as a scratch copy of .scripts/finding.node.test.ts with this describe appended, through its own stub gh and helpers (R2, bodyAt, amendment, recording, record, edited, editedTwice, OWNER, STRANGER), by aube exec vitest run --project repo -t 'recheck probes'. The copy also imported appendFile and set OUT to a scratch file, and was removed.
+
+## Outcomes
+q1 earlier unrecorded edit by stranger, later owner edit recorded: exit 1; #300's Amendment 1 was edited at 2026-11-24T10:05:00Z
+q2 earlier unrecorded owner edit, later owner edit recorded, a further amendment after: exit 1; #300's Amendment 1 was edited at 2026-11-24T10:05:00Z
+q3 three edits, the middle by stranger, all recorded: exit 1; #300's Amendment 1 was edited at 2026-11-24T10:07:00Z by stranger, not Lodin
+q4 record posted one second before the edit: exit 1; #300's Amendment 1 was edited at 2026-11-24T11:00:06Z
+q5 pre-dated record, and a second record posted after the edit: exit 0; #300 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+q6 earlier edit recorded by an amendment posted between the edits, later edit by a later one: exit 0; #300 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/300
+q7 earlier edit recorded only by an amendment posted before it, later edit recorded: exit 1; #300's Amendment 1 was edited at 2026-11-24T11:05:00Z
+q8 a recording amendment edited later to add its record line, that edit recorded: exit 1; #300's Amendment 1 was edited at 2026-11-24T11:10:00Z
+
+## The probes' source
+// Recheck probes for fp-1 and fp-2 (not rows). Each appends its outcome.
+describe('recheck probes', () => {
+  const R3 = { ...R2, body: bodyAt(3) };
+  const cases: ReadonlyArray<readonly [string, IssueOptions]> = [
+    ['q1 earlier unrecorded edit by stranger, later owner edit recorded', { ...R2, comments: [editedTwice(STRANGER), recording(2, '11:00:05', [record(1, '10:10:00')])] }],
+    ['q2 earlier unrecorded owner edit, later owner edit recorded, a further amendment after', { ...R3, comments: [editedTwice(OWNER), recording(2, '11:00:05', [record(1, '10:10:00')]), amendment(3, '11:30:00')] }],
+    ['q3 three edits, the middle by stranger, all recorded', { ...R2, comments: [amendment(1, '10:00:00', edited('10:00:00', ['10:05:00', OWNER], ['10:07:00', STRANGER], ['10:10:00', OWNER])), recording(2, '11:00:05', [record(1, '10:05:00'), record(1, '10:07:00'), record(1, '10:10:00')])] }],
+    ['q4 record posted one second before the edit', { ...R2, comments: [amendment(1, '10:00:00', edited('10:00:00', ['11:00:06', OWNER])), recording(2, '11:00:05', [record(1, '11:00:06')])] }],
+    ['q5 pre-dated record, and a second record posted after the edit', { ...R3, comments: [amendment(1, '10:00:00', edited('10:00:00', ['11:10:00', OWNER])), recording(2, '11:00:05', [record(1, '11:10:00')]), recording(3, '11:20:00', [record(1, '11:10:00')])] }],
+    ['q6 earlier edit recorded by an amendment posted between the edits, later edit by a later one', { ...R3, comments: [amendment(1, '10:00:00', edited('10:00:00', ['10:05:00', OWNER], ['11:10:00', OWNER])), recording(2, '11:00:05', [record(1, '10:05:00')]), recording(3, '11:20:00', [record(1, '11:10:00')])] }],
+    ['q7 earlier edit recorded only by an amendment posted before it, later edit recorded', { ...R3, comments: [amendment(1, '10:00:00', edited('10:00:00', ['11:05:00', OWNER], ['11:10:00', OWNER])), recording(2, '11:00:05', [record(1, '11:05:00')]), recording(3, '11:20:00', [record(1, '11:10:00')])] }],
+    ['q8 a recording amendment edited later to add its record line, that edit recorded', { ...R3, comments: [amendment(1, '10:00:00', edited('10:00:00', ['11:10:00', OWNER])), amendment(2, '11:00:05', { ...edited('11:00:05', ['11:15:00', OWNER]), body: `### Amendment 2\n\nx\n\n${record(1, '11:10:00')}\n\n— ARCHITECT` }), recording(3, '11:20:00', [record(2, '11:15:00')])] }],
+  ];
+  it.each(cases)('%s', async (name, options) => {
+    const result = await finding(options);
+    await appendFile(OUT, `${name}: exit ${result.code}; ${result.stderr.trim() || result.stdout.split('\n')[0]}\n`);
+  });
+});

@@ -1,0 +1,420 @@
+# Feature proof of #432 at 7d8f06a56: what was run and read. Times UTC, 2026-12-02. Slot g, Playwright's engines.
+
+## 1. CI: verify 46894732675 on 7d8f06a56 (full mode), and baselines 46894734317
+
+Jobs: scope, static, docs, measurements, system-deps (3) success; chromium failure; webkit success; firefox cancelled; verify failure.
+
+chromium (143508306972):
+ FAIL   visual/material-x (chromium)  tests/select/select.visual.browser.test.ts > select visual regression > should match the filled select empty, populated and with an error
+ FAIL   visual/material-x (chromium)  tests/select/select.visual.browser.test.ts > select visual regression > should match the open filled menu with a selected, an active and a disabled option
+ Test Files  1 failed | 226 passed (227)
+      Tests  2 failed | 6623 passed | 14 skipped (6639)
+
+webkit (143508307132):
+ Test Files  161 passed | 1 skipped (162)
+      Tests  5234 passed | 6 expected fail | 265 skipped (5505)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select.browser.test.ts (109 tests | 3 skipped) 11961ms
+ ✓  browser/material-x/webkit (webkit)  tests/text-field/text-field.browser.test.ts (62 tests) 5322ms
+ ✓  spec/material-x/webkit (webkit)  tests/text-field/text-field.spec.browser.test.ts (322 tests) 30129ms
+ ✓  spec/material-x/webkit (webkit)  tests/select/select.spec.browser.test.ts (90 tests) 8184ms
+
+firefox (143508307180): the browser's system packages missed the cache and took 7.8 min (13:45:33-13:53:22); the test step started at 13:53:22 and the job hit its timeout-minutes: 20 at 14:05:20, during the drag package's rows, before the run's summary. The affected files had passed:
+ ✓  browser/material-x/firefox (firefox)  tests/select/select.browser.test.ts (109 tests | 1 skipped) 9910ms
+ ✓  browser/material-x/firefox (firefox)  tests/text-field/text-field.browser.test.ts (62 tests) 5457ms
+ ✓  spec/material-x/firefox (firefox)  tests/text-field/text-field.spec.browser.test.ts (322 tests) 30839ms
+ ✓  spec/material-x/firefox (firefox)  tests/select/select.spec.browser.test.ts (90 tests) 7750ms
+##[error]The operation was canceled.
+
+baselines 46894734317: record and propose succeeded. PR #433 (baselines/material-x/text-field-states-1 at 4df227657) changes two images, select-filled and select-filled-open (chromium-linux). Its verify, 46895024118, is action_required.
+
+## 2. The proposed baselines against the committed ones (probes/pngdiff.mjs.txt)
+
+select-filled:
+size 1232 92 1232 92
+diff px 222 bbox 240 18 481 27 max channel diff 202
+select-filled-open:
+size 1232 336 1232 336
+diff px 110 bbox 24 18 49 27 max channel diff 212
+Ink rows and centroid of the populated label, against the container colour (old -> new):
+select-filled x 240-270: rows 18-26 centroid 22.22 -> rows 19-27 centroid 23.22
+select-filled x 456-486: rows 18-26 centroid 22.21 -> rows 19-27 centroid 23.21
+select-filled-open x 24-50: rows 18-26 centroid 22.22 -> rows 19-27 centroid 23.22
+No other pixel differs (checks/select-filled-baseline-diff.png marks them red).
+
+## 3. Affected files unmutated, Chromium (slot c ran Chromium rows at the same time)
+
+$ aube exec just test tests/text-field/text-field.browser.test.ts tests/text-field/text-field.spec.browser.test.ts tests/select/select.browser.test.ts tests/select/select.spec.browser.test.ts
+vitest run -c vitest.config.ts tests/text-field/text-field.browser.test.ts tests/text-field/text-field.spec.browser.test.ts tests/select/select.browser.test.ts tests/select/select.spec.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+
+ Test Files  4 passed (4)
+      Tests  582 passed | 1 skipped (583)
+   Start at  15:26:22
+   Duration  46.08s (tests 94%, import 4%, worker 2%)
+
+
+## 4. The implementer's 8 mutations, one engine at a time
+
+$ aube exec mutator run .plan/text-field-states-1/repairs.mutations.ts --engine <engine> --report … --summary …
+chromium start 16:37:55 others: worktrees/b worktrees/c 
+chromium exit 0 16:43:29
+firefox start 16:43:29 others: worktrees/b 
+firefox exit 0 16:51:06
+webkit start 16:51:06 others: 
+webkit exit 0 16:56:16
+("others" lists the slots whose vitest ran at the start.) Each engine: 412 rows unmutated, 0 failed; every mutation as expected, with the same counts; the failing rows' list has the same digest in the three engines. Summaries: feature-proof-mutations.md.
+
+## 5. The rendered token blocks of the four packages at each commit (probes/review-render.ts.txt)
+
+### 849fa8fde -> c745267ce (#165)
+99d98
+<   --_state-layer-opacity: 0.08;
+101d99
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+110,113d107
+<   --_trailing-icon-color: var(--md-sys-color-error, #BA1A1A);
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_label-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_active-indicator-color: var(--md-sys-color-error, #BA1A1A);
+190d183
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+201,204d193
+<   --_trailing-icon-color: var(--md-sys-color-error, #BA1A1A);
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_label-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_outline-color: var(--md-sys-color-error, #BA1A1A);
+310,311d298
+<   --_state-layer-opacity: 0.08;
+<   --_state-layer-color: var(--md-sys-color-on-surface, #191D13);
+313d299
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+320,325c306
+< :host(:state(error):focus-within) {
+<   --_trailing-icon-color: var(--md-sys-color-error, #BA1A1A);
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_label-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_active-indicator-color: var(--md-sys-color-error, #BA1A1A);
+< }
+---
+> 
+430,431d410
+<   --_state-layer-opacity: 0.08;
+<   --_state-layer-color: var(--md-sys-color-on-surface, #191D13);
+433d411
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+442,447c420
+< :host(:state(outlined):state(error):focus-within) {
+<   --_trailing-icon-color: var(--md-sys-color-error, #BA1A1A);
+<   --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_label-text-color: var(--md-sys-color-error, #BA1A1A);
+<   --_outline-color: var(--md-sys-color-error, #BA1A1A);
+< }
+---
+> 
+
+### c745267ce -> aa5198ce5 (#164)
+10d9
+<   --_input-text-placeholder-color: var(--md-sys-color-on-surface-variant, #424937);
+
+### f9392e97e -> 7c762945a (#326)
+86c86
+< :host(:state(error)) {
+---
+> :host(:state(error):not(:disabled)) {
+97c97
+< :host(:state(error):hover) {
+---
+> :host(:state(error):not(:disabled):hover) {
+105c105
+< :host(:state(error):focus-within) {
+---
+> :host(:state(error):not(:disabled):focus-within) {
+168c168
+< :host(:state(outlined):state(error)) {
+---
+> :host(:state(outlined):state(error):not(:disabled)) {
+181c181
+< :host(:state(outlined):state(error):hover) {
+---
+> :host(:state(outlined):state(error):not(:disabled):hover) {
+191c191
+< :host(:state(outlined):state(error):focus-within) {
+---
+> :host(:state(outlined):state(error):not(:disabled):focus-within) {
+286c286
+< :host(:state(error)) {
+---
+> :host(:state(error):not(:disabled)) {
+297c297
+< :host(:state(error):hover) {
+---
+> :host(:state(error):not(:disabled):hover) {
+396c396
+< :host(:state(outlined):state(error)) {
+---
+> :host(:state(outlined):state(error):not(:disabled)) {
+409c409
+< :host(:state(outlined):state(error):hover) {
+---
+> :host(:state(outlined):state(error):not(:disabled):hover) {
+
+### 7c762945a -> 86c305566 (#426)
+63c63
+<   --_active-indicator-thickness: 2px;
+---
+>   --_active-indicator-thickness: 3px;
+
+### The text field's blocks at 86c305566
+/* ===== text-field filled ===== */
+:host {
+  --_supporting-text-font: var(--md-ref-typeface-plain, "Roboto");
+  --_supporting-text-weight: var(--md-ref-typeface-weight-regular, 400);
+  --_supporting-text-size: 12px;
+  --_supporting-text-line-height: 16px;
+  --_supporting-text-tracking: 0.4px;
+  --_container-height: 56px;
+  --_input-text-suffix-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_input-text-prefix-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_label-text-font: var(--md-ref-typeface-plain, "Roboto");
+  --_label-text-weight: var(--md-ref-typeface-weight-regular, 400);
+  --_label-text-size: 16px;
+  --_label-text-line-height: 24px;
+  --_label-text-tracking: 0.5px;
+  --_label-text-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_caret-color: var(--md-sys-color-primary, #3E6700);
+  --_trailing-icon-size: 24px;
+  --_trailing-icon-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_leading-icon-size: 24px;
+  --_leading-icon-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_supporting-text-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_label-text-populated-size: 12px;
+  --_label-text-populated-line-height: 16px;
+  --_input-text-font: var(--md-ref-typeface-plain, "Roboto");
+  --_input-text-weight: var(--md-ref-typeface-weight-regular, 400);
+  --_input-text-size: 16px;
+  --_input-text-line-height: 24px;
+  --_input-text-tracking: 0.5px;
+  --_input-text-color: var(--md-sys-color-on-surface, #191D13);
+  --_active-indicator-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_active-indicator-thickness: 1px;
+  --_container-shape-top-left: 4px;
+  --_container-shape-top-right: 4px;
+  --_container-shape-bottom-right: 0px;
+  --_container-shape-bottom-left: 0px;
+  --_container-color: var(--md-sys-color-surface-container-highest, #E0E4D4);
+  --_container-icon-padding-inline: 12px;
+  --_container-padding-inline: 16px;
+  --_supporting-text-row-gap: 4px;
+  --_supporting-text-column-gap: 16px;
+  --_supporting-text-padding-inline: 16px;
+  --_container-focus-padding-block: 8px;
+  --_input-text-prefix-gap: 2px;
+  --_input-text-suffix-gap: 2px;
+  --_focus-easing: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --_focus-duration: 350ms;
+  --_state-layer-color: var(--md-sys-color-on-surface, #191D13);
+  --_label-text-populated-scale: 0.75;
+}
+:host(:hover) {
+  --_state-layer-opacity: 0.08;
+  --_active-indicator-color: var(--md-sys-color-on-surface, #191D13);
+}
+:host(:focus-within) {
+  --_active-indicator-thickness: 3px;
+  --_label-text-color: var(--md-sys-color-primary, #3E6700);
+  --_active-indicator-color: var(--md-sys-color-primary, #3E6700);
+}
+:host(:disabled) {
+  --_trailing-icon-opacity: 0.38;
+  --_trailing-icon-color: var(--md-sys-color-on-surface, #191D13);
+  --_leading-icon-opacity: 0.38;
+  --_leading-icon-color: var(--md-sys-color-on-surface, #191D13);
+  --_supporting-text-opacity: 0.38;
+  --_supporting-text-color: var(--md-sys-color-on-surface, #191D13);
+  --_input-text-opacity: 0.38;
+  --_active-indicator-opacity: 0.38;
+  --_active-indicator-color: var(--md-sys-color-on-surface, #191D13);
+}
+:host(:state(error):not(:disabled)) {
+  --_trailing-icon-color: var(--md-sys-color-error, #BA1A1A);
+  --_leading-icon-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+  --_input-text-color: var(--md-sys-color-on-surface, #191D13);
+  --_label-text-color: var(--md-sys-color-error, #BA1A1A);
+  --_active-indicator-color: var(--md-sys-color-error, #BA1A1A);
+}
+:host(:state(error):not(:disabled):hover) {
+  --_trailing-icon-color: var(--md-sys-color-on-error-container, #93000A);
+  --_label-text-color: var(--md-sys-color-on-error-container, #93000A);
+  --_active-indicator-color: var(--md-sys-color-on-error-container, #93000A);
+}
+:host(:state(error):not(:disabled):focus-within) {
+  --_caret-color: var(--md-sys-color-error, #BA1A1A);
+}
+:host(:disabled) {
+  --_label-text-opacity: 0.38;
+  --_label-text-color: var(--md-sys-color-on-surface, #191D13);
+  --_container-opacity: 0.04;
+  --_container-color: var(--md-sys-color-on-surface, #191D13);
+}
+/* ===== text-field outlined ===== */
+:host(:state(outlined)) {
+  --_outline-color: var(--md-sys-color-outline, #727A66);
+  --_outline-width: 1px;
+  --_container-shape: 4px;
+  --_label-populated-padding: 4px;
+  --_outline-width-max: 3px;
+  --_outline-transition-easing: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --_outline-transition-duration: 150ms;
+}
+:host(:state(outlined):hover) {
+  --_label-text-color: var(--md-sys-color-on-surface, #191D13);
+  --_outline-color: var(--md-sys-color-on-surface, #191D13);
+}
+:host(:state(outlined):focus-within) {
+  --_outline-color: var(--md-sys-color-primary, #3E6700);
+  --_outline-width: 3px;
+}
+:host(:state(outlined):disabled) {
+  --_outline-opacity: 0.12;
+  --_outline-color: var(--md-sys-color-on-surface, #191D13);
+}
+:host(:state(outlined):disabled) {
+  --_label-text-opacity: 0.38;
+  --_label-text-color: var(--md-sys-color-on-surface, #191D13);
+}
+:host(:state(outlined):state(error):not(:disabled)) {
+  --_trailing-icon-color: var(--md-sys-color-error, #BA1A1A);
+  --_leading-icon-color: var(--md-sys-color-on-surface-variant, #424937);
+  --_supporting-text-color: var(--md-sys-color-error, #BA1A1A);
+  --_input-text-color: var(--md-sys-color-on-surface, #191D13);
+  --_label-text-color: var(--md-sys-color-error, #BA1A1A);
+  --_outline-color: var(--md-sys-color-error, #BA1A1A);
+}
+:host(:state(outlined):state(error):not(:disabled):hover) {
+  --_trailing-icon-color: var(--md-sys-color-on-error-container, #93000A);
+  --_label-text-color: var(--md-sys-color-on-error-container, #93000A);
+  --_outline-color: var(--md-sys-color-on-error-container, #93000A);
+}
+:host(:state(outlined):state(error):not(:disabled):focus-within) {
+  --_caret-color: var(--md-sys-color-error, #BA1A1A);
+}
+
+## 6. Painted container, read from a screenshot (probes/review-paint.browser.test.ts.txt)
+
+8px into the container and 4px down, and its middle; [r,g,b,a]. Computed expectation for a hovered filled field: #e0e4d4 under #191d13 at 0.08 = 208.1, 212.1, 196.6.
+== chromium
+mx-text-field filled rest                        [224,228,212,255] [224,228,212,255]
+mx-text-field filled hover                       [208,212,196,255] [208,212,196,255]
+mx-text-field filled error hover                 [208,212,196,255] [208,212,196,255]
+mx-text-field filled disabled hover              [246,246,246,255] [246,246,246,255]
+mx-text-field filled hover focus                 [208,212,196,255] [208,212,196,255]
+mx-text-field outlined rest                      [255,255,255,255] [255,255,255,255]
+mx-text-field outlined hover                     [255,255,255,255] [255,255,255,255]
+mx-text-field outlined error hover               [255,255,255,255] [255,255,255,255]
+mx-text-field outlined disabled hover            [255,255,255,255] [255,255,255,255]
+mx-text-field outlined hover focus               [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field filled rest              [224,228,212,255] [224,228,212,255]
+mx-multiline-text-field filled hover             [208,212,196,255] [208,212,196,255]
+mx-multiline-text-field filled error hover       [208,212,196,255] [208,212,196,255]
+mx-multiline-text-field filled disabled hover    [246,246,246,255] [246,246,246,255]
+mx-multiline-text-field filled hover focus       [208,212,196,255] [208,212,196,255]
+mx-multiline-text-field outlined rest            [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined hover           [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined error hover     [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined disabled hover  [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined hover focus     [255,255,255,255] [255,255,255,255]
+mx-select filled rest                            [224,228,212,255] [224,228,212,255]
+mx-select filled hover                           [208,212,196,255] [208,212,196,255]
+mx-select filled error hover                     [208,212,196,255] [208,212,196,255]
+mx-select filled disabled hover                  [246,246,246,255] [246,246,246,255]
+mx-select filled hover focus                     [208,212,196,255] [208,212,196,255]
+mx-select outlined rest                          [255,255,255,255] [255,255,255,255]
+mx-select outlined hover                         [255,255,255,255] [255,255,255,255]
+mx-select outlined error hover                   [255,255,255,255] [255,255,255,255]
+mx-select outlined disabled hover                [255,255,255,255] [255,255,255,255]
+mx-select outlined hover focus                   [255,255,255,255] [255,255,255,255]
+== firefox
+mx-text-field filled rest                        [224,228,212,255] [224,228,212,255]
+mx-text-field filled hover                       [208,212,196,255] [208,212,196,255]
+mx-text-field filled error hover                 [208,212,196,255] [208,212,196,255]
+mx-text-field filled disabled hover              [246,246,246,255] [246,246,246,255]
+mx-text-field filled hover focus                 [208,212,196,255] [208,212,196,255]
+mx-text-field outlined rest                      [255,255,255,255] [255,255,255,255]
+mx-text-field outlined hover                     [255,255,255,255] [255,255,255,255]
+mx-text-field outlined error hover               [255,255,255,255] [255,255,255,255]
+mx-text-field outlined disabled hover            [255,255,255,255] [255,255,255,255]
+mx-text-field outlined hover focus               [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field filled rest              [224,228,212,255] [224,228,212,255]
+mx-multiline-text-field filled hover             [208,212,196,255] [208,212,196,255]
+mx-multiline-text-field filled error hover       [208,212,196,255] [208,212,196,255]
+mx-multiline-text-field filled disabled hover    [246,246,246,255] [246,246,246,255]
+mx-multiline-text-field filled hover focus       [208,212,196,255] [208,212,196,255]
+mx-multiline-text-field outlined rest            [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined hover           [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined error hover     [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined disabled hover  [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined hover focus     [255,255,255,255] [255,255,255,255]
+mx-select filled rest                            [224,228,212,255] [224,228,212,255]
+mx-select filled hover                           [208,212,196,255] [208,212,196,255]
+mx-select filled error hover                     [208,212,196,255] [208,212,196,255]
+mx-select filled disabled hover                  [246,246,246,255] [246,246,246,255]
+mx-select filled hover focus                     [208,212,196,255] [208,212,196,255]
+mx-select outlined rest                          [255,255,255,255] [255,255,255,255]
+mx-select outlined hover                         [255,255,255,255] [255,255,255,255]
+mx-select outlined error hover                   [255,255,255,255] [255,255,255,255]
+mx-select outlined disabled hover                [255,255,255,255] [255,255,255,255]
+mx-select outlined hover focus                   [255,255,255,255] [255,255,255,255]
+== webkit
+mx-text-field filled rest                        [224,228,212,255] [224,228,212,255]
+mx-text-field filled hover                       [208,212,197,255] [208,212,197,255]
+mx-text-field filled error hover                 [208,212,197,255] [208,212,197,255]
+mx-text-field filled disabled hover              [246,246,246,255] [246,246,246,255]
+mx-text-field filled hover focus                 [208,212,197,255] [208,212,197,255]
+mx-text-field outlined rest                      [255,255,255,255] [255,255,255,255]
+mx-text-field outlined hover                     [255,255,255,255] [255,255,255,255]
+mx-text-field outlined error hover               [255,255,255,255] [255,255,255,255]
+mx-text-field outlined disabled hover            [255,255,255,255] [255,255,255,255]
+mx-text-field outlined hover focus               [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field filled rest              [224,228,212,255] [224,228,212,255]
+mx-multiline-text-field filled hover             [208,212,197,255] [208,212,197,255]
+mx-multiline-text-field filled error hover       [208,212,197,255] [208,212,197,255]
+mx-multiline-text-field filled disabled hover    [246,246,246,255] [246,246,246,255]
+mx-multiline-text-field filled hover focus       [208,212,197,255] [208,212,197,255]
+mx-multiline-text-field outlined rest            [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined hover           [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined error hover     [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined disabled hover  [255,255,255,255] [255,255,255,255]
+mx-multiline-text-field outlined hover focus     [255,255,255,255] [255,255,255,255]
+mx-select filled rest                            [224,228,212,255] [224,228,212,255]
+mx-select filled hover                           [208,212,197,255] [208,212,197,255]
+mx-select filled error hover                     [208,212,197,255] [208,212,197,255]
+mx-select filled disabled hover                  [246,246,246,255] [246,246,246,255]
+mx-select filled hover focus                     [208,212,197,255] [208,212,197,255]
+mx-select outlined rest                          [255,255,255,255] [255,255,255,255]
+mx-select outlined hover                         [255,255,255,255] [255,255,255,255]
+mx-select outlined error hover                   [255,255,255,255] [255,255,255,255]
+mx-select outlined disabled hover                [255,255,255,255] [255,255,255,255]
+mx-select outlined hover focus                   [255,255,255,255] [255,255,255,255]
+
+## 7. Size at the head, `just size-reading` at 7d8f06a56
+
+40 rows, each equal to checks/size-head.json: text-field/text-field 8651, select/select 6919, complete 33236 (base 8627, 6888, 33165).

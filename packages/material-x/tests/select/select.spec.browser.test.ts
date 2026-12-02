@@ -360,6 +360,124 @@ describe.each(VARIANTS)('select $name field geometry contract', (variant) => {
   });
 });
 
+describe('select filled field focus contract', () => {
+  // The filled select keeps its own set's height token, until the decision on
+  // which sets draw the select's field says otherwise (#426).
+  it('should draw the focused active indicator at its set’s height', async () => {
+    const token =
+      'md.comp.filled-select.text-field.focus.active-indicator.height';
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: [token],
+    });
+    const select = await createSelect(false);
+    await enter(select, 'focus');
+
+    expect(
+      getComputedStyle(getPart(select, '.notched-outline')).borderBlockEndWidth,
+    ).toBe(values[token]);
+  });
+});
+
+type ReadPart = Readonly<{
+  name: string;
+  read: (select: Select) => unknown;
+  variants?: Variant['name'];
+}>;
+
+/** The parts that #437's rows read, and how each is drawn. */
+const COMBINED_PARTS: readonly ReadPart[] = [
+  {
+    name: 'label colour',
+    read: (select) => paintedColor(getSlotted(select, 'label'), 'color'),
+  },
+  {
+    name: 'dropdown arrow colour',
+    read: (select) => paintedColor(select, 'background-color', '::after'),
+  },
+  {
+    name: 'active indicator colour',
+    read: (select) =>
+      paintedColor(
+        getPart(select, '.notched-outline'),
+        'border-block-end-color',
+      ),
+    variants: 'filled',
+  },
+  {
+    name: 'active indicator width',
+    read: (select) =>
+      getComputedStyle(getPart(select, '.notched-outline')).borderBlockEndWidth,
+    variants: 'filled',
+  },
+  {
+    name: 'outline colour',
+    read: (select) =>
+      paintedColor(getOutlineEdge(select), 'border-block-end-color'),
+    variants: 'outlined',
+  },
+  {
+    name: 'outline width',
+    read: (select) =>
+      getComputedStyle(getOutlineEdge(select)).borderBlockEndWidth,
+    variants: 'outlined',
+  },
+];
+
+/*
+ * A select that is hovered and focused is drawn as when only focused, but for
+ * the hover state layer (#437). Each row reads one select when focused, then
+ * hovers it. In error, these rows are also #165's for the states whose error
+ * blocks overlap: `RF-100` keeps what the select drew before it.
+ */
+describe('select hovered and focused contract', () => {
+  it.each(
+    VARIANTS.flatMap((variant) =>
+      COMBINED_PARTS.filter(
+        (part) => !part.variants || part.variants === variant.name,
+      ).flatMap((part) =>
+        (['empty', 'populated'] as const).flatMap((content) =>
+          ([false, true] as const).map((error) => ({
+            ...variant,
+            part,
+            content,
+            error,
+          })),
+        ),
+      ),
+    ),
+  )(
+    'should draw the $content $name select $part.name when hovered and focused, in error: $error, as when only focused (#437)',
+    async ({ outlined, part, content, error }) => {
+      const select = await createSelect(outlined, {
+        value: content === 'populated' ? 'Banana' : undefined,
+      });
+      select.toggleAttribute('error', error);
+      await enter(select, 'focus');
+      const focused = part.read(select);
+      await userEvent.hover(select);
+      await nextFrame();
+
+      expect(part.read(select)).toEqual(focused);
+    },
+  );
+
+  it.each([false, true])(
+    'should draw the filled select state layer when hovered and focused, in error: %s, as when only hovered (#437)',
+    async (error) => {
+      const select = await createSelect(false, { value: 'Banana' });
+      select.toggleAttribute('error', error);
+      await enter(select, 'hover');
+      const layer = () =>
+        getComputedStyle(getPart(select, '.notched-outline')).backgroundImage;
+      const hovered = layer();
+      select.focus();
+      await nextFrame();
+
+      expect(layer()).toBe(hovered);
+    },
+  );
+});
+
 /**
  * The container's block padding at each block edge, in px.
  *

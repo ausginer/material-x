@@ -1,0 +1,188 @@
+# Feature proof of #415 (RD-89 properties 1 to 4, #409 r3) at d87568e23, slot g, 2026-12-01. Each section names its command.
+
+## §1 The branch against main
+# git log --oneline origin/main..d87568e23
+d87568e23 repo: RD-89's properties 1 to 4 are implemented by #415 [noci]
+1b4449014 repo: the visual comparator counts antialiased pixels, so a 1px line between a darker and a brighter area fails a row when its colour changes (RD-89, #409)
+56174da7a repo: RD-89's reading is saved, so the scratch workflow and the hook that read includeAA from the environment go (#409)
+b3fc14e53 repo: RD-89 property 3 amended: the classifier needs a darker and a brighter neighbour, so #405's ring is the hidden case, and property 4 applies (#409) [noci]
+6f8576f2b repo: RD-89's reading on the runner agrees, but property 3 doesn't hold: the recoloured outline and divider fail their rows with antialiased pixels excluded too (#409) [noci]
+f98833fca repo: scratch reading workflow for RD-89 property 1: the visual project counting antialiased pixels in eight jobs, and the outline and divider recoloured with them counted and excluded (#409)
+6360998dc repo: the owner answers #409's Q1 (a): antialiased pixels stay excluded if the runner's jobs disagree, and spec rows witness a thin line (RD-89) [noci]
+a6ee59f5b repo: #409's plan and RD-89: the visual comparator counts antialiased pixels when twelve jobs on the runner agree, with Q1 for when they don't [noci]
+# merge base: 5b151e932; main since: 
+76d414a5d material-x: a grouped button's own and group disabled states have one writer, and a link button in a disabled group doesn't navigate (#404) (#412)
+818c38a6a repo: architecture.md, accessibility.md and material-x's README list mx-loading-indicator (#407)
+# git diff --quiet origin/main...d87568e23 -- .github/ ; echo $?
+0
+# git diff --stat 5b151e932 origin/main -- '*__screenshots__*' (empty: main changed no baseline)
+# git show 56174da7a --stat
+
+ .github/workflows/screenshot-aa-reading.yml | 102 ----------------------------
+ .scripts/vitest-config.ts                   |   8 +--
+ 2 files changed, 1 insertion(+), 109 deletions(-)
+# git diff origin/main...d87568e23 -- .scripts/vitest-config.ts
+diff --git a/.scripts/vitest-config.ts b/.scripts/vitest-config.ts
+index ae71c3a99..72acba959 100644
+--- a/.scripts/vitest-config.ts
++++ b/.scripts/vitest-config.ts
+@@ -436,8 +436,14 @@ function createVisualTestProjects(
+   // checkbox whose baseline shows the hover layer instead of the focus layer.
+   // 0.01 is the largest value in the reading on GitHub's runner that meets
+   // those conditions with no difference between runs (`repo:RD-23`). Every row
+-  // uses this one value. Antialiased pixels stay excluded, and no mismatched
+-  // pixel is allowed.
++  // uses this one value, and no mismatched pixel is allowed.
++  //
++  // Antialiased pixels are counted (`repo:RD-89`). The comparator classes a
++  // pixel as antialiased when it has a darker and a brighter neighbour, so a
++  // line one device pixel wide between a darker and a brighter area, such as a
++  // ring around a filled container, would otherwise be excluded, and a change
++  // of its colour would pass. Eight runs on GitHub's runner agree with them
++  // counted.
+   return isVisual && engines.includes('chromium')
+     ? [
+         mergeConfig(createBrowserTestProject(options, 'chromium'), {
+@@ -446,7 +452,7 @@ function createVisualTestProjects(
+               expect: {
+                 toMatchScreenshot: {
+                   comparatorName: 'pixelmatch',
+-                  comparatorOptions: { threshold: 0.01 },
++                  comparatorOptions: { threshold: 0.01, includeAA: true },
+                 },
+               },
+             },
+
+## §2 The comparator as installed (package-lock: @vitest/browser 5.1.0, @blazediff/core 1.10.0)
+# node_modules/@vitest/browser/dist/index.js 1617-1660: defaults and the pass rule
+const defaultOptions$1 = {
+	allowedMismatchedPixelRatio: undefined,
+	allowedMismatchedPixels: undefined,
+	threshold: .1,
+	includeAA: false,
+	alpha: .1,
+	aaColor: [
+		255,
+		255,
+		0
+	],
+	diffColor: [
+		255,
+		0,
+		0
+	],
+	diffColorAlt: undefined,
+	diffMask: false
+};
+const pixelmatch = (reference, actual, { createDiff, ...options }) => {
+	if (reference.metadata.height !== actual.metadata.height || reference.metadata.width !== actual.metadata.width) {
+		return {
+			pass: false,
+			diff: null,
+			message: `Expected image dimensions to be ${reference.metadata.width}×${reference.metadata.height}px, but received ${actual.metadata.width}×${actual.metadata.height}px.`
+		};
+	}
+	const optionsWithDefaults = {
+		...defaultOptions$1,
+		...options
+	};
+	const diffBuffer = createDiff ? new Uint8Array(reference.data.length) : undefined;
+	const mismatchedPixels = diff(reference.data, actual.data, diffBuffer, reference.metadata.width, reference.metadata.height, optionsWithDefaults);
+	const imageArea = reference.metadata.width * reference.metadata.height;
+	let allowedMismatchedPixels = Math.min(optionsWithDefaults.allowedMismatchedPixels ?? Number.POSITIVE_INFINITY, (optionsWithDefaults.allowedMismatchedPixelRatio ?? Number.POSITIVE_INFINITY) * imageArea);
+	if (allowedMismatchedPixels === Number.POSITIVE_INFINITY) {
+		allowedMismatchedPixels = 0;
+	}
+	const pass = mismatchedPixels <= allowedMismatchedPixels;
+	return {
+		pass,
+		diff: diffBuffer ?? null,
+		message: pass ? null : `${mismatchedPixels} pixels (ratio ${
+		// as we compare using `<=`, use `Math.ceil` to ensure the reported ratio
+# node_modules/@blazediff/core/dist/index.js: the antialiasing test (bn) and the flat-area test (En)
+function bn(n,t,c,s,r,o,f){let I=Math.max(t-1,0),e=Math.max(c-1,0),a=Math.min(t+1,s-1),Q=Math.min(c+1,r-1),O=c*s+t,B=O*4,l=t===I||t===a||c===e||c===Q?1:0,m=0,u=0,b=0,U=0,v=0,E=0,R=o[O],p=R>>>sn&255,N=R>>>rn&255,S=R>>>fn&255,V=R>>>un&255;for(let P=I;P<=a;P++)for(let M=e;M<=Q;M++){if(P===t&&M===c)continue;let T=M*s+P,_=o[T],x;if(V===255&&(_>>>un&255)===255?x=(p-(_>>>sn&255))*tn+(N-(_>>>rn&255))*on+(S-(_>>>fn&255))*cn:x=Dn(n,n,B,T*4),x===0){if(l++,l>2)return  false}else x<m?(m=x,b=P,U=M):x>u&&(u=x,v=P,E=M);}return m===0||u===0?false:En(o,b,U,s,r)&&En(f,b,U,s,r)||En(o,v,E,s,r)&&En(f,v,E,s,r)}
+function En(n,t,c,s,r){let o=c*s+t,f=n[o],e=t===0||t===s-1||c===0||c===r-1?1:0;if(c>0){let a=o-s;t>0&&n[a-1]===f&&e++,n[a]===f&&e++,t<s-1&&n[a+1]===f&&e++;}if(t>0&&n[o-1]===f&&e++,t<s-1&&n[o+1]===f&&e++,c<r-1){let a=o+s;t>0&&n[a-1]===f&&e++,n[a]===f&&e++,t<s-1&&n[a+1]===f&&e++;}return e>2}
+
+## §3 node .plan/screenshot-aa-1/probes/switch-ring.ts, at d87568e23, in slot g
+baseline: packages/material-x/tests/button/__screenshots__/button.visual.browser.test.ts/button-switch-variants-chromium-linux.png at 456dd60a0, 747x72
+ring pixels recoloured: 136
+mismatched, threshold 0.01, includeAA true (RD-89 property 4): 136
+mismatched, threshold 0.01, includeAA false: 0
+
+## §4 gh run download 46697884084, then node .plan/screenshot-aa-1/probes/tables.ts <dir>, compared with aa-reading.md's Results (blank lines ignored)
+1c1
+< ## Runners
+---
+> ### Runners
+16c16
+< ## Unmutated jobs, antialiased pixels counted
+---
+> ### Unmutated jobs, antialiased pixels counted
+58c58
+< ## Mutated jobs
+---
+> ### Mutated jobs
+100c100
+< ## Agreement of the unmutated jobs
+---
+> ### Agreement of the unmutated jobs
+# the only differences are heading levels (## generated, ### committed)
+
+## §5 Red (counted) and yellow (antialiased) pixels in the run's diff images, node probes/aa-count.ts.txt
+reading-divider-aa/attachments/tests/divider/divider.visual.browser.test.ts/dividers-diff-chromium-linux.png: red 1886, yellow 0
+reading-divider-no-aa/attachments/tests/divider/divider.visual.browser.test.ts/dividers-diff-chromium-linux.png: red 1886, yellow 0
+reading-outline-aa/attachments/tests/button/button.visual.browser.test.ts/button-color-variants-diff-chromium-linux.png: red 292, yellow 0
+reading-outline-aa/attachments/tests/button/button.visual.browser.test.ts/button-icon-composition-diff-chromium-linux.png: red 348, yellow 0
+reading-outline-aa/attachments/tests/button/button.visual.browser.test.ts/button-switch-variants-diff-chromium-linux.png: red 560, yellow 0
+reading-outline-no-aa/attachments/tests/button/button.visual.browser.test.ts/button-color-variants-diff-chromium-linux.png: red 102, yellow 190
+reading-outline-no-aa/attachments/tests/button/button.visual.browser.test.ts/button-icon-composition-diff-chromium-linux.png: red 158, yellow 190
+reading-outline-no-aa/attachments/tests/button/button.visual.browser.test.ts/button-switch-variants-diff-chromium-linux.png: red 102, yellow 458
+
+## §6 The gate
+# verify run 46699541369 on 1b4449014, run_attempt 2, conclusion success; chromium jobs 142829540482 (attempt 1) and 142839895533 (attempt 2), both success
+# chromium job 142829540482
+HEAD is now at 0584d8a8 Merge 1b4449014ac8b69af7eae1f832b7866221ffd346 into 818c38a6a9d13ee6cac02a05dd2ff9055dbb87f9
+  MX_TEST_VISUAL: 1
+ ✓  visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts (5 tests) 1021ms
+ ✓  visual/material-x (chromium)  tests/button/button.visual.browser.test.ts (7 tests) 1272ms
+ ✓  visual/material-x (chromium)  tests/button-group/button-group.visual.browser.test.ts (4 tests) 626ms
+ ✓  visual/material-x (chromium)  tests/slider/slider.visual.browser.test.ts (10 tests) 1848ms
+ ✓  visual/material-x (chromium)  tests/radio/radio.visual.browser.test.ts (4 tests) 852ms
+ ✓  visual/material-x (chromium)  tests/loading-indicator/loading-indicator.visual.browser.test.ts (1 test) 158ms
+ ✓  visual/material-x (chromium)  tests/select/select.visual.browser.test.ts (4 tests) 785ms
+ ✓  visual/material-x (chromium)  tests/top-app-bar/top-app-bar.visual.browser.test.ts (2 tests) 442ms
+ ✓  visual/material-x (chromium)  tests/divider/divider.visual.browser.test.ts (1 test) 258ms
+ ✓  visual/material-x (chromium)  tests/card/card.visual.browser.test.ts (1 test) 205ms
+ Test Files  220 passed (220)
+# chromium job 142839895533
+HEAD is now at 0584d8a8 Merge 1b4449014ac8b69af7eae1f832b7866221ffd346 into 818c38a6a9d13ee6cac02a05dd2ff9055dbb87f9
+  MX_TEST_VISUAL: 1
+ ✓  visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts (5 tests) 972ms
+ ✓  visual/material-x (chromium)  tests/button/button.visual.browser.test.ts (7 tests) 1225ms
+ ✓  visual/material-x (chromium)  tests/button-group/button-group.visual.browser.test.ts (4 tests) 637ms
+ ✓  visual/material-x (chromium)  tests/slider/slider.visual.browser.test.ts (10 tests) 1778ms
+ ✓  visual/material-x (chromium)  tests/radio/radio.visual.browser.test.ts (4 tests) 816ms
+ ✓  visual/material-x (chromium)  tests/loading-indicator/loading-indicator.visual.browser.test.ts (1 test) 156ms
+ ✓  visual/material-x (chromium)  tests/select/select.visual.browser.test.ts (4 tests) 772ms
+ ✓  visual/material-x (chromium)  tests/top-app-bar/top-app-bar.visual.browser.test.ts (2 tests) 527ms
+ ✓  visual/material-x (chromium)  tests/divider/divider.visual.browser.test.ts (1 test) 250ms
+ ✓  visual/material-x (chromium)  tests/card/card.visual.browser.test.ts (1 test) 195ms
+ Test Files  220 passed (220)
+# verify run 46704832083 on d87568e23 ([noci]): scope success, records success, chromium/firefox/webkit/static skipped, verify success
+# 76d414a5d (#412) committed to main at 2026-12-01T17:22:25Z; both chromium attempts tested 0584d8a8, the merge into 818c38a6a
+
+## §7 Overrides: comparator options in the tests and configs
+# grep -rn 'comparatorOptions|includeAA|allowedMismatched|comparatorName' packages/*/tests vitest.config.ts .scripts/*.ts
+.scripts/vitest-config.ts:454:                  comparatorName: 'pixelmatch',
+.scripts/vitest-config.ts:455:                  comparatorOptions: { threshold: 0.01, includeAA: true },
+# the only toMatchScreenshot call with options:
+packages/material-x/tests/loading-indicator/loading-indicator.visual.browser.test.ts:54:      .toMatchScreenshot('loading-indicators.png', {
+packages/material-x/tests/loading-indicator/loading-indicator.visual.browser.test.ts-55-        screenshotOptions: { animations: 'allow' },
+packages/material-x/tests/loading-indicator/loading-indicator.visual.browser.test.ts-56-      });
+
+## §8 Status sentences: the form elsewhere
+**Unimplemented** until its remediation lands. **Implemented** by #30, merged 2026-11-17 as `21392e738` (added 2026-11-27, `RD-68`).
+**Unimplemented.** The implementer of #335 implements it on this branch, with the 20th table. **Implemented** by #340.
+**Unimplemented:** the handoff's section _Resuming after the Safari driver stop_ implements it. **Implemented** by #27, merged 2026-11-16 as `275ad0f5c` (added 2026-11-27, `RD-68`).
+# RD-89 at d87568e23, word diff of d87568e23:
+[-**Unimplemented.**-]{+Properties 1 to 4 are **implemented** by #415. Property 6 is unit 2's.+}

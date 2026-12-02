@@ -1,0 +1,20 @@
+// Counts the red (counted) and yellow (antialiased) pixels in Vitest diff
+// images. Usage: node aa-count.ts <png>...
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(
+  '/workspaces/worktrees/g/node_modules/@vitest/browser/package.json',
+);
+const { PNG } = require('pngjs') as typeof import('pngjs');
+
+for (const file of process.argv.slice(2)) {
+  const { data } = PNG.sync.read(readFileSync(file));
+  let red = 0;
+  let yellow = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i] === 255 && data[i + 1] === 0 && data[i + 2] === 0) red++;
+    if (data[i] === 255 && data[i + 1] === 255 && data[i + 2] === 0) yellow++;
+  }
+  console.log(`${file.split('/artifacts/')[1]}: red ${red}, yellow ${yellow}`);
+}

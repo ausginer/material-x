@@ -1,0 +1,76 @@
+# feature-proof probe p1: a record posted before the edit that it names. Run 2026-12-02 by the reviewer in slot e, with .scripts/finding.ts at bc9ca554a and a stub gh on PATH that prints the answer below.
+# Command: PROBE_JSON=<answer> PATH=<stub>:$PATH node .scripts/finding.ts 300
+
+## The stub (gh)
+#!/bin/sh
+cat "$PROBE_JSON"
+
+## The answer's generator
+import json,sys
+O={'login':'Lodin'}
+def am(n,t,extra='',edited=None,editor=None):
+    return {'body':f'### Amendment {n}\n\nText.\n{extra}\n— ARCHITECT','createdAt':t,'lastEditedAt':edited,'author':O,'editor':editor}
+cases={
+ # record posted at 11:00:05, before the edit at 12:00:00 that it names
+ 'predated': [am(1,'2026-12-02T10:00:00Z',edited='2026-12-02T12:00:00Z',editor=O), am(2,'2026-12-02T11:00:05Z','\nEdited: Amendment 1 at 2026-12-02T12:00:00Z\n')],
+}
+c=cases[sys.argv[1]]
+print(json.dumps({'data':{'repository':{'issue':{'number':300,'title':'t','url':'u','state':'OPEN','body':'B\n\nRevision 2\n\n— ARCHITECT','lastEditedAt':'2026-12-02T11:00:05Z','author':O,'editor':O,'labels':{'nodes':[{'name':'tier:A'}]},'comments':{'totalCount':len(c),'nodes':c}}}}}))
+
+## The answer
+{
+    "data": {
+        "repository": {
+            "issue": {
+                "number": 300,
+                "title": "t",
+                "url": "u",
+                "state": "OPEN",
+                "body": "B\n\nRevision 2\n\n\u2014 ARCHITECT",
+                "lastEditedAt": "2026-12-02T11:00:05Z",
+                "author": {
+                    "login": "Lodin"
+                },
+                "editor": {
+                    "login": "Lodin"
+                },
+                "labels": {
+                    "nodes": [
+                        {
+                            "name": "tier:A"
+                        }
+                    ]
+                },
+                "comments": {
+                    "totalCount": 2,
+                    "nodes": [
+                        {
+                            "body": "### Amendment 1\n\nText.\n\n\u2014 ARCHITECT",
+                            "createdAt": "2026-12-02T10:00:00Z",
+                            "lastEditedAt": "2026-12-02T12:00:00Z",
+                            "author": {
+                                "login": "Lodin"
+                            },
+                            "editor": {
+                                "login": "Lodin"
+                            }
+                        },
+                        {
+                            "body": "### Amendment 2\n\nText.\n\nEdited: Amendment 1 at 2026-12-02T12:00:00Z\n\n\u2014 ARCHITECT",
+                            "createdAt": "2026-12-02T11:00:05Z",
+                            "lastEditedAt": null,
+                            "author": {
+                                "login": "Lodin"
+                            },
+                            "editor": null
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
+
+## Result
+#300 r2 tier:A OPEN u
+exit 0

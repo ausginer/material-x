@@ -1,0 +1,10 @@
+vitest run -c vitest.config.ts --project spec tests/button/outline-width.spec.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  55 passed (55)
+   Start at  15:13:55
+   Duration  4.68s (tests 71%, import 17%, worker 10%, setup 2%)
+

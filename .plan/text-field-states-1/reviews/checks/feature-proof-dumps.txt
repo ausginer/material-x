@@ -1,0 +1,355 @@
+# Dumps compared (probes/review-dump.browser.test.ts.txt, probes/compare.mjs.txt), Chromium unless named. 144 cases: 3 elements x 2 variants x empty/populated x 12 states.
+
+## A. #165 alone: 849fa8fde (before) -> c745267ce (#165), the src tree of each commit
+mx-text-field filled empty error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  .notched-outline border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-text-field filled populated error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  .notched-outline border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-text-field outlined empty error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  --_outline-color: #ba1a1a -> #93000a
+  outline-edge border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-text-field outlined populated error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  --_outline-color: #ba1a1a -> #93000a
+  outline-edge border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-multiline-text-field filled empty error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  .notched-outline border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-multiline-text-field filled populated error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  .notched-outline border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-multiline-text-field outlined empty error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  --_outline-color: #ba1a1a -> #93000a
+  outline-edge border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-multiline-text-field outlined populated error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  --_outline-color: #ba1a1a -> #93000a
+  outline-edge border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+  trail color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-select filled empty error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  .notched-outline border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-select filled populated error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  .notched-outline border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-select outlined empty error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  --_outline-color: #ba1a1a -> #93000a
+  outline-edge border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+mx-select outlined populated error hover focus
+  --_active-indicator-color: #ba1a1a -> #93000a
+  --_trailing-icon-color: #ba1a1a -> #93000a
+  --_label-text-color: #ba1a1a -> #93000a
+  --_outline-color: #ba1a1a -> #93000a
+  outline-edge border-block-end-color: color(srgb 0.729412 0.101961 0.101961) -> color(srgb 0.576471 0 0.0392157)
+  label color: rgb(186, 26, 26) -> rgb(147, 0, 10)
+cases 144, differing 12
+
+## B. #165 reverted at the head (its mutation) -> head
+mx-text-field filled empty error hover focus
+mx-text-field filled populated error hover focus
+mx-text-field outlined empty error hover focus
+mx-text-field outlined populated error hover focus
+mx-multiline-text-field filled empty error hover focus
+mx-multiline-text-field filled populated error hover focus
+mx-multiline-text-field outlined empty error hover focus
+mx-multiline-text-field outlined populated error hover focus
+mx-select filled empty error hover focus
+mx-select filled populated error hover focus
+mx-select outlined empty error hover focus
+mx-select outlined populated error hover focus
+cases 144, differing 12
+
+## C. #326 reverted at the head (its mutation) -> head: the cases that differ
+mx-text-field filled empty disabled error
+mx-text-field filled empty disabled error hover
+mx-text-field filled populated disabled error
+mx-text-field filled populated disabled error hover
+mx-text-field outlined empty disabled error
+mx-text-field outlined empty disabled error hover
+mx-text-field outlined populated disabled error
+mx-text-field outlined populated disabled error hover
+mx-multiline-text-field filled empty disabled error
+mx-multiline-text-field filled empty disabled error hover
+mx-multiline-text-field filled populated disabled error
+mx-multiline-text-field filled populated disabled error hover
+mx-multiline-text-field outlined empty disabled error
+mx-multiline-text-field outlined empty disabled error hover
+mx-multiline-text-field outlined populated disabled error
+mx-multiline-text-field outlined populated disabled error hover
+mx-select filled empty disabled error
+mx-select filled empty disabled error hover
+mx-select filled populated disabled error
+mx-select filled populated disabled error hover
+mx-select outlined empty disabled error
+mx-select outlined empty disabled error hover
+mx-select outlined populated disabled error
+mx-select outlined populated disabled error hover
+cases 144, differing 24
+
+## D. 849fa8fde -> head: drawn values that change, by property and case
+## label color (46)
+mx-text-field filled empty error [rgb(66, 73, 55) -> rgb(186, 26, 26)]
+mx-text-field filled empty error hover [rgb(66, 73, 55) -> rgb(147, 0, 10)]
+mx-text-field filled empty error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-text-field filled empty disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-text-field filled populated error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-text-field filled populated disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-text-field outlined empty hover [rgb(66, 73, 55) -> rgb(25, 29, 19)]
+mx-text-field outlined empty error [rgb(66, 73, 55) -> rgb(186, 26, 26)]
+mx-text-field outlined empty error hover [rgb(66, 73, 55) -> rgb(147, 0, 10)]
+mx-text-field outlined empty error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-text-field outlined empty disabled error [rgb(186, 26, 26) -> rgb(25, 29, 19)]
+mx-text-field outlined empty disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-text-field outlined populated error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-text-field outlined populated disabled error [rgb(186, 26, 26) -> rgb(25, 29, 19)]
+mx-text-field outlined populated disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-multiline-text-field filled empty error [rgb(66, 73, 55) -> rgb(186, 26, 26)]
+mx-multiline-text-field filled empty error hover [rgb(66, 73, 55) -> rgb(147, 0, 10)]
+mx-multiline-text-field filled empty error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-multiline-text-field filled empty disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-multiline-text-field filled populated error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-multiline-text-field filled populated disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-multiline-text-field outlined empty hover [rgb(66, 73, 55) -> rgb(25, 29, 19)]
+mx-multiline-text-field outlined empty error [rgb(66, 73, 55) -> rgb(186, 26, 26)]
+mx-multiline-text-field outlined empty error hover [rgb(66, 73, 55) -> rgb(147, 0, 10)]
+mx-multiline-text-field outlined empty error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-multiline-text-field outlined empty disabled error [rgb(186, 26, 26) -> rgb(25, 29, 19)]
+mx-multiline-text-field outlined empty disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-multiline-text-field outlined populated error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-multiline-text-field outlined populated disabled error [rgb(186, 26, 26) -> rgb(25, 29, 19)]
+mx-multiline-text-field outlined populated disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-select filled empty hover [rgb(66, 73, 55) -> rgb(25, 29, 19)]
+mx-select filled empty error [rgb(66, 73, 55) -> rgb(186, 26, 26)]
+mx-select filled empty error hover [rgb(66, 73, 55) -> rgb(147, 0, 10)]
+mx-select filled empty error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-select filled empty disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-select filled populated error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-select filled populated disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-select outlined empty hover [rgb(66, 73, 55) -> rgb(25, 29, 19)]
+mx-select outlined empty error [rgb(66, 73, 55) -> rgb(186, 26, 26)]
+mx-select outlined empty error hover [rgb(66, 73, 55) -> rgb(147, 0, 10)]
+mx-select outlined empty error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-select outlined empty disabled error [rgb(186, 26, 26) -> rgb(25, 29, 19)]
+mx-select outlined empty disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+mx-select outlined populated error hover focus [rgb(186, 26, 26) -> rgb(147, 0, 10)]
+mx-select outlined populated disabled error [rgb(186, 26, 26) -> rgb(25, 29, 19)]
+mx-select outlined populated disabled error hover [rgb(147, 0, 10) -> rgb(25, 29, 19)]
+## .notched-outline border-block-end-width (16)
+mx-text-field filled empty focus [2px -> 3px]
+mx-text-field filled empty hover focus [2px -> 3px]
+mx-text-field filled empty error focus [2px -> 3px]
+mx-text-field filled empty error hover focus [2px -> 3px]
+mx-text-field filled populated focus [2px -> 3px]
+mx-text-field filled populated hover focus [2px -> 3px]
+mx-text-field filled populated error focus [2px -> 3px]
+mx-text-field filled populated error hover focus [2px -> 3px]
+mx-multiline-text-field filled empty focus [2px -> 3px]
+mx-multiline-text-field filled empty hover focus [2px -> 3px]
+mx-multiline-text-field filled empty error focus [2px -> 3px]
+mx-multiline-text-field filled empty error hover focus [2px -> 3px]
+mx-multiline-text-field filled populated focus [2px -> 3px]
+mx-multiline-text-field filled populated hover focus [2px -> 3px]
+mx-multiline-text-field filled populated error focus [2px -> 3px]
+mx-multiline-text-field filled populated error hover focus [2px -> 3px]
+## .notched-outline background-image (40)
+mx-text-field filled empty rest [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled empty hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-text-field filled empty focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled empty hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-text-field filled empty error [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled empty error hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-text-field filled empty error focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled empty error hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-text-field filled populated rest [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled populated hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-text-field filled populated focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled populated hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-text-field filled populated error [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled populated error hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-text-field filled populated error focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-text-field filled populated error hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled empty rest [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled empty hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled empty focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled empty hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled empty error [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled empty error hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled empty error focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled empty error hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled populated rest [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled populated hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled populated focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled populated hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled populated error [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled populated error hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-multiline-text-field filled populated error focus [none -> linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0))]
+mx-multiline-text-field filled populated error hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled empty hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled empty hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled empty error hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled empty error hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled populated hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled populated hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled populated error hover [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+mx-select filled populated error hover focus [none -> linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08))]
+## label slot centre (48)
+mx-text-field filled empty focus [15 -> 16]
+mx-text-field filled empty hover focus [15 -> 16]
+mx-text-field filled empty error focus [15 -> 16]
+mx-text-field filled empty error hover focus [15 -> 16]
+mx-text-field filled populated rest [15 -> 16]
+mx-text-field filled populated hover [15 -> 16]
+mx-text-field filled populated focus [15 -> 16]
+mx-text-field filled populated hover focus [15 -> 16]
+mx-text-field filled populated error [15 -> 16]
+mx-text-field filled populated error hover [15 -> 16]
+mx-text-field filled populated error focus [15 -> 16]
+mx-text-field filled populated error hover focus [15 -> 16]
+mx-text-field filled populated disabled [15 -> 16]
+mx-text-field filled populated disabled hover [15 -> 16]
+mx-text-field filled populated disabled error [15 -> 16]
+mx-text-field filled populated disabled error hover [15 -> 16]
+mx-multiline-text-field filled empty focus [15 -> 16]
+mx-multiline-text-field filled empty hover focus [15 -> 16]
+mx-multiline-text-field filled empty error focus [15 -> 16]
+mx-multiline-text-field filled empty error hover focus [15 -> 16]
+mx-multiline-text-field filled populated rest [15 -> 16]
+mx-multiline-text-field filled populated hover [15 -> 16]
+mx-multiline-text-field filled populated focus [15 -> 16]
+mx-multiline-text-field filled populated hover focus [15 -> 16]
+mx-multiline-text-field filled populated error [15 -> 16]
+mx-multiline-text-field filled populated error hover [15 -> 16]
+mx-multiline-text-field filled populated error focus [15 -> 16]
+mx-multiline-text-field filled populated error hover focus [15 -> 16]
+mx-multiline-text-field filled populated disabled [15 -> 16]
+mx-multiline-text-field filled populated disabled hover [15 -> 16]
+mx-multiline-text-field filled populated disabled error [15 -> 16]
+mx-multiline-text-field filled populated disabled error hover [15 -> 16]
+mx-select filled empty focus [15 -> 16]
+mx-select filled empty hover focus [15 -> 16]
+mx-select filled empty error focus [15 -> 16]
+mx-select filled empty error hover focus [15 -> 16]
+mx-select filled populated rest [15 -> 16]
+mx-select filled populated hover [15 -> 16]
+mx-select filled populated focus [15 -> 16]
+mx-select filled populated hover focus [15 -> 16]
+mx-select filled populated error [15 -> 16]
+mx-select filled populated error hover [15 -> 16]
+mx-select filled populated error focus [15 -> 16]
+mx-select filled populated error hover focus [15 -> 16]
+mx-select filled populated disabled [15 -> 16]
+mx-select filled populated disabled hover [15 -> 16]
+mx-select filled populated disabled error [15 -> 16]
+mx-select filled populated disabled error hover [15 -> 16]
+
+## E. Combined states at the head, in the three engines: label colour | trailing icon | active indicator or outline
+== chromium
+mx-text-field filled populated hover focus       rgb(62, 103, 0) | trail rgb(66, 73, 55) | edge color(srgb 0.243137 0.403922 0)
+mx-text-field filled populated error hover       rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-text-field filled populated error focus       rgb(186, 26, 26) | trail rgb(186, 26, 26) | edge color(srgb 0.729412 0.101961 0.101961)
+mx-text-field filled populated error hover focus rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-text-field outlined populated hover focus     rgb(25, 29, 19) | trail rgb(66, 73, 55) | edge color(srgb 0.243137 0.403922 0)
+mx-text-field outlined populated error hover     rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-text-field outlined populated error focus     rgb(186, 26, 26) | trail rgb(186, 26, 26) | edge color(srgb 0.729412 0.101961 0.101961)
+mx-text-field outlined populated error hover focus rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-select filled populated hover focus           rgb(62, 103, 0) | trail - | edge color(srgb 0.243137 0.403922 0)
+mx-select filled populated error hover           rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+mx-select filled populated error focus           rgb(186, 26, 26) | trail - | edge color(srgb 0.729412 0.101961 0.101961)
+mx-select filled populated error hover focus     rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+mx-select outlined populated hover focus         rgb(62, 103, 0) | trail - | edge color(srgb 0.243137 0.403922 0)
+mx-select outlined populated error hover         rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+mx-select outlined populated error focus         rgb(186, 26, 26) | trail - | edge color(srgb 0.729412 0.101961 0.101961)
+mx-select outlined populated error hover focus   rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+== firefox
+mx-text-field filled populated hover focus       rgb(62, 103, 0) | trail rgb(66, 73, 55) | edge color(srgb 0.243137 0.403922 0)
+mx-text-field filled populated error hover       rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-text-field filled populated error focus       rgb(186, 26, 26) | trail rgb(186, 26, 26) | edge color(srgb 0.729412 0.101961 0.101961)
+mx-text-field filled populated error hover focus rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-text-field outlined populated hover focus     rgb(25, 29, 19) | trail rgb(66, 73, 55) | edge color(srgb 0.243137 0.403922 0)
+mx-text-field outlined populated error hover     rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-text-field outlined populated error focus     rgb(186, 26, 26) | trail rgb(186, 26, 26) | edge color(srgb 0.729412 0.101961 0.101961)
+mx-text-field outlined populated error hover focus rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.0392157)
+mx-select filled populated hover focus           rgb(62, 103, 0) | trail - | edge color(srgb 0.243137 0.403922 0)
+mx-select filled populated error hover           rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+mx-select filled populated error focus           rgb(186, 26, 26) | trail - | edge color(srgb 0.729412 0.101961 0.101961)
+mx-select filled populated error hover focus     rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+mx-select outlined populated hover focus         rgb(62, 103, 0) | trail - | edge color(srgb 0.243137 0.403922 0)
+mx-select outlined populated error hover         rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+mx-select outlined populated error focus         rgb(186, 26, 26) | trail - | edge color(srgb 0.729412 0.101961 0.101961)
+mx-select outlined populated error hover focus   rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.0392157)
+== webkit
+mx-text-field filled populated hover focus       rgb(62, 103, 0) | trail rgb(66, 73, 55) | edge color(srgb 0.243137 0.403922 0)
+mx-text-field filled populated error hover       rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.039216)
+mx-text-field filled populated error focus       rgb(186, 26, 26) | trail rgb(186, 26, 26) | edge color(srgb 0.729412 0.101961 0.101961)
+mx-text-field filled populated error hover focus rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.039216)
+mx-text-field outlined populated hover focus     rgb(25, 29, 19) | trail rgb(66, 73, 55) | edge color(srgb 0.243137 0.403922 0)
+mx-text-field outlined populated error hover     rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.039216)
+mx-text-field outlined populated error focus     rgb(186, 26, 26) | trail rgb(186, 26, 26) | edge color(srgb 0.729412 0.101961 0.101961)
+mx-text-field outlined populated error hover focus rgb(147, 0, 10) | trail rgb(147, 0, 10) | edge color(srgb 0.576471 0 0.039216)
+mx-select filled populated hover focus           rgb(62, 103, 0) | trail - | edge color(srgb 0.243137 0.403922 0)
+mx-select filled populated error hover           rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.039216)
+mx-select filled populated error focus           rgb(186, 26, 26) | trail - | edge color(srgb 0.729412 0.101961 0.101961)
+mx-select filled populated error hover focus     rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.039216)
+mx-select outlined populated hover focus         rgb(62, 103, 0) | trail - | edge color(srgb 0.243137 0.403922 0)
+mx-select outlined populated error hover         rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.039216)
+mx-select outlined populated error focus         rgb(186, 26, 26) | trail - | edge color(srgb 0.729412 0.101961 0.101961)
+mx-select outlined populated error hover focus   rgb(147, 0, 10) | trail - | edge color(srgb 0.576471 0 0.039216)
+
+## F. The outlined field hovered and focused, not in error: label colour at 849fa8fde and at the head
+849fa8fde mx-text-field outlined empty hover focus         rgb(25, 29, 19)
+849fa8fde mx-text-field outlined populated hover focus     rgb(25, 29, 19)
+849fa8fde mx-multiline-text-field outlined empty hover focus rgb(25, 29, 19)
+849fa8fde mx-multiline-text-field outlined populated hover focus rgb(25, 29, 19)
+849fa8fde mx-select outlined empty hover focus             rgb(62, 103, 0)
+849fa8fde mx-select outlined populated hover focus         rgb(62, 103, 0)
+head mx-text-field outlined empty hover focus         rgb(25, 29, 19)
+head mx-text-field outlined populated hover focus     rgb(25, 29, 19)
+head mx-multiline-text-field outlined empty hover focus rgb(25, 29, 19)
+head mx-multiline-text-field outlined populated hover focus rgb(25, 29, 19)
+head mx-select outlined empty hover focus             rgb(62, 103, 0)
+head mx-select outlined populated hover focus         rgb(62, 103, 0)
