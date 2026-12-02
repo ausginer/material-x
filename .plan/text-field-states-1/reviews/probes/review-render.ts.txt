@@ -1,0 +1,16 @@
+const [dir] = process.argv.slice(2);
+const base = `${process.cwd()}/${dir}/src`;
+const { renderTextFieldStylesInOrder } = await import(`${base}/core/styles/field/utils.ts`);
+const out: string[] = [];
+for (const [name, mod, order, extra] of [
+  ['text-field filled', 'text-field/styles/default/tokens.ts', ['defaultTokens', 'defaultErrorTokens'], ['defaultDisabledTokens']],
+  ['text-field outlined', 'text-field/styles/outlined/tokens.ts', ['outlinedTokens', 'outlinedErrorTokens', 'outlinedDisabledTokens'], []],
+  ['select filled', 'select/styles/default/tokens.ts', ['defaultTokens', 'defaultErrorTokens'], ['defaultMenuTokens', 'defaultDisabledTokens']],
+  ['select outlined', 'select/styles/outlined/tokens.ts', ['outlinedTokens', 'outlinedErrorTokens', 'outlinedDisabledTokens'], ['outlinedMenuTokens']],
+] as const) {
+  const m = await import(`${base}/${mod}`);
+  out.push(`/* ===== ${name} ===== */`);
+  out.push(renderTextFieldStylesInOrder(order.map((k) => m[k])));
+  for (const k of extra) out.push(m[k].value.render());
+}
+process.stdout.write(out.join('\n\n') + '\n');
