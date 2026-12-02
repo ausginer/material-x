@@ -14,5 +14,6 @@
   "printWidth": 80,
   "trailingComma": "all",
   "embeddedLanguageFormatting": "auto",
-  "proseWrap": "never"
+  "proseWrap": "never",
+  "insertFinalNewline": true
 }
