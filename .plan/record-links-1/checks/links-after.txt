@@ -1,3 +1,1 @@
 # the same probe and files, after this unit's repair
-.plan/00-index.md:2148: missing checkbox-error-1/checks/error-blocks.css
-.plan/00-index.md:3618: missing handle-focus-1/checks/remediation-witnesses-repeat.txt
