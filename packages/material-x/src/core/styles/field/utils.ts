@@ -186,6 +186,10 @@ export function createTextFieldScopedDeclarationRenderer(
       state = path.slice(index + 1);
     }
 
+    /*
+     * A disabled field in error is drawn as when only disabled: no token
+     * combines the two (#326). It keeps its error state for the page.
+     */
     return {
       path,
       declarations,
@@ -194,6 +198,7 @@ export function createTextFieldScopedDeclarationRenderer(
           ':host',
           scope,
           error ? pseudoClass('state', error) : null,
+          error ? pseudoClass('not', ':disabled') : null,
           state === 'default' ? null : TEXT_FIELD_STATE_MAP[state],
         ),
       ],

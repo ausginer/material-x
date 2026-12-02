@@ -437,6 +437,118 @@ describe('text field state layer contract', () => {
   );
 });
 
+type DrawnPart = Readonly<{
+  name: string;
+  element: (field: HTMLElement) => HTMLElement;
+  property: string;
+  variants?: 'filled' | 'outlined';
+}>;
+
+/** Each part of a field, and the colour property that draws it. */
+const DRAWN_PARTS: readonly DrawnPart[] = [
+  {
+    name: 'label',
+    element: (field) => getSlotted(field, 'label'),
+    property: 'color',
+  },
+  {
+    name: 'input text',
+    element: (field) => getPart(field, '.input'),
+    property: 'color',
+  },
+  {
+    name: 'supporting text',
+    element: (field) => getSlotted(field, 'support'),
+    property: 'color',
+  },
+  {
+    name: 'counter',
+    element: (field) => getSlotted(field, 'counter'),
+    property: 'color',
+  },
+  {
+    name: 'leading icon',
+    element: (field) => getSlotted(field, 'lead'),
+    property: 'color',
+  },
+  {
+    name: 'trailing icon',
+    element: (field) => getSlotted(field, 'trail'),
+    property: 'color',
+  },
+  {
+    name: 'prefix',
+    element: (field) => getSlotted(field, 'prefix'),
+    property: 'color',
+  },
+  {
+    name: 'suffix',
+    element: (field) => getSlotted(field, 'suffix'),
+    property: 'color',
+  },
+  {
+    name: 'active indicator',
+    element: (field) => getPart(field, '.notched-outline'),
+    property: 'border-block-end-color',
+    variants: 'filled',
+  },
+  {
+    name: 'outline',
+    element: getOutlineEdge,
+    property: 'border-block-end-color',
+    variants: 'outlined',
+  },
+  {
+    name: 'container',
+    element: (field) => getPart(field, '.notched-outline'),
+    property: 'background-color',
+  },
+];
+
+describe('text field disabled error contract', () => {
+  it.each(
+    CASES.flatMap((testCase) =>
+      DRAWN_PARTS.filter(
+        (part) => !part.variants || part.variants === testCase.name,
+      ).flatMap((part) =>
+        (['empty', 'populated'] as const).map((content) => ({
+          ...testCase,
+          part,
+          content,
+        })),
+      ),
+    ),
+  )(
+    'should draw the $content disabled $tag $name $part.name in error as when only disabled (#326)',
+    async ({ tag, outlined, part, content }) => {
+      const value = content === 'populated' ? 'Value' : undefined;
+      const disabled = await createField(tag, outlined, {
+        value,
+        disabled: true,
+      });
+      const inError = await createField(tag, outlined, {
+        value,
+        disabled: true,
+      });
+      await enter(inError, 'error');
+
+      expect(paintedColor(part.element(inError), part.property)).toEqual(
+        paintedColor(part.element(disabled), part.property),
+      );
+    },
+  );
+
+  it.each(CASES)(
+    'should keep the disabled $tag $name field in :state(error) (#326)',
+    async ({ tag, outlined }) => {
+      const field = await createField(tag, outlined, { disabled: true });
+      await enter(field, 'error');
+
+      expect(field.matches(':state(error)')).toBe(true);
+    },
+  );
+});
+
 type Edge = Readonly<{
   name: string;
   token: string;
