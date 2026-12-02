@@ -1,0 +1,71 @@
+Readings of #429's feature proof, from feature-proof-probes.browser.test.ts.txt.
+Read at f3a06f9b9 in Chromium, Firefox and WebKit, unless a line says otherwise.
+Probes 1 to 4 were repeated in Chromium at f8a96a9fd with the same output.
+
+== probe "focus moving between two pieces of foreign content slotted through a composer"
+A composer slots <button id=a> and <input id=b> from its light tree into an mx-menu of its shadow tree, opens it, focuses a, then b.
+PROBE foreign-focus chromium {"afterA":true,"afterB":false,"active":""}
+PROBE foreign-focus firefox {"afterA":true,"afterB":false,"active":""}
+PROBE foreign-focus webkit {"afterA":true,"afterB":false,"active":""}
+Control: the same two elements as the menu's own children.
+PROBE child-focus chromium {"open":true}
+PROBE child-focus firefox {"open":true}
+PROBE child-focus webkit {"open":true}
+
+== probe "a selected disabled option"
+<mx-select value="b">, option b disabled. disabledColor is b's computed color, enabledColor a's.
+PROBE selected-disabled chromium {"selected":true,"disabledColor":"rgb(245, 255, 248)","enabledColor":"rgb(25, 29, 19)","bLabelVar":"#f5fff8"}
+PROBE selected-disabled firefox {"selected":true,"disabledColor":"rgb(245, 255, 248)","enabledColor":"rgb(25, 29, 19)","bLabelVar":"#f5fff8"}
+PROBE selected-disabled webkit {"selected":true,"disabledColor":"rgb(245, 255, 248)","enabledColor":"rgb(25, 29, 19)","bLabelVar":"#f5fff8"}
+The same probe on main at be07abc74 (scratch worktree), Chromium:
+PROBE main selected-disabled chromium {"selected":true,"disabledColor":"color(srgb 0.0980392 0.113725 0.0745098 / 0.38)","enabledColor":"rgb(25, 29, 19)"}
+
+== probe "a listener that stops the click without cancelling it"
+A listener on the second item calls stopPropagation(); the item is pressed in an open menu.
+PROBE stopPropagation chromium {"itemClicks":1,"open":true}
+PROBE stopPropagation firefox {"itemClicks":1,"open":true}
+PROBE stopPropagation webkit {"itemClicks":1,"open":true}
+
+== probe "menu alone: does its slot scroll" (20 items, max-block-size 200px)
+At f3a06f9b9:
+PROBE alone chromium {"overflowY":"auto","scrollTop":100,"sh":880,"ch":184,"menuBottom":200,"lastItemBottom":788}
+PROBE alone firefox {"overflowY":"auto","scrollTop":100,"sh":880,"ch":184,"menuBottom":224,"lastItemBottom":812}
+PROBE alone webkit {"overflowY":"auto","scrollTop":100,"sh":880,"ch":184,"menuBottom":200,"lastItemBottom":788}
+With `overflow-y: auto` removed from the menu's slot (mutation m-7.5-overflow), Chromium:
+PROBE alone chromium {"overflowY":"visible","scrollTop":0,"sh":880,"ch":184,"menuBottom":200,"lastItemBottom":888}
+The row "should scroll its own slot, with each item at its height" reads scrollHeight > clientHeight, which is 880 > 184 in both.
+
+== probe "which element the menu's ::slotted(*) matches in the select, and a divider in a bounded menu"
+selectSlotFlexShrink is the select's <slot>, optionFlexShrink an mx-option. The divider is an mx-divider between items of a menu bounded at 200px.
+PROBE slotted chromium {"selectSlotFlexShrink":"1","optionFlexShrink":"0",...,"dividerHeight":1,"dividerFlexShrink":"0"}
+PROBE slotted firefox {"selectSlotFlexShrink":"1","optionFlexShrink":"0",...,"dividerHeight":1,"dividerFlexShrink":"0"}
+PROBE slotted webkit {"selectSlotFlexShrink":"1","optionFlexShrink":"0",...,"dividerHeight":1,"dividerFlexShrink":"0"}
+With `::slotted(*) { flex-shrink: 1 }` (mutation m-7.5-shrink), Chromium:
+PROBE slotted chromium {"selectSlotFlexShrink":"1","optionFlexShrink":"1",...,"dividerHeight":0,"dividerFlexShrink":"1"}
+(The probe's selectSlotScrolls/menuSlotScrolls fields opened the inner menu with showPopover() and aren't a reading of the select; probe 5 replaces them.)
+
+== probe5 "select with a max block size", opened by ArrowDown, 30 options, --md-select-menu-max-block-size: 200px
+PROBE5 chromium {"open":true,"menuH":175.11956787109375,"selectSlot":[184,1320,"block"],"menuSlot":[184,184]}
+PROBE5 firefox {"open":true,"menuH":175.0833282470703,"selectSlot":[184,1320,"block"],"menuSlot":[184,184]}
+PROBE5 webkit {"open":true,"menuH":182.53201293945312,"selectSlot":[184,1320,"block"],"menuSlot":[184,184]}
+
+== probe6 "closed menu display" (at f3a06f9b9; the reason for 46889596101's hidden failures)
+PROBE6 chromium {"closed":"none popover=auto rects=0","closed+hidden":"none popover=auto rects=0","closed+rule":"block popover=auto rects=1","closed+hidden+rule":"block popover=auto rects=1"}
+PROBE6 firefox  (same)
+PROBE6 webkit   (same)
+"rule" is a page rule `mx-menu { display: inline-block; }`.
+
+== probe7 "an open menu that becomes hidden", at f8a96a9fd
+display/rects/:popover-open read at once, after a frame, and after 400ms.
+With the commit's `:host([hidden]…) { transition: none }`:
+PROBE7 chromium {"at0":"none/0/true","at1":"none/0/true","at400":"none/0/true","transitions":[]}
+PROBE7 firefox {"at0":"none/0/true","at1":"none/0/true","at400":"none/0/true","transitions":[]}
+PROBE7 webkit {"at0":"none/0/true","at1":"none/0/true","at400":"none/0/true","transitions":[]}
+Without it:
+PROBE7 chromium {"at0":"flex/1/true","at1":"flex/1/true","at400":"none/0/true","transitions":[]}
+PROBE7 firefox {"at0":"none/0/true","at1":"none/0/true","at400":"none/0/true","transitions":[]}
+PROBE7 webkit {"at0":"none/0/true","at1":"none/0/true","at400":"none/0/true","transitions":[]}
+
+== Size, Brotli, `aube exec just size`, core built from the same source
+main be07abc74 (scratch worktree): select/option 1548, select/select 6880, complete 34784
+f3a06f9b9: menu/menu 4000, menu/menu-item 2079, select/option 2132, select/select 8329, complete 36056
