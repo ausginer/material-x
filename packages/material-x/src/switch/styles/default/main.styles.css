@@ -187,6 +187,19 @@
   );
 }
 
+/*
+ * The core's activator wraps every part, and fills the host's box with no
+ * paint of its own, so it is the parts' containing block, as the host was.
+ */
+.activator {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .handle {
   position: absolute;
   z-index: 0;

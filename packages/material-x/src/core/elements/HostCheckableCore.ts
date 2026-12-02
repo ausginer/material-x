@@ -57,6 +57,16 @@ export type HostCheckableCoreInit = Readonly<{
  *   returns, the host fires `input` and then `change`, unless a listener
  *   cancelled it. A listener that stops its propagation doesn't stop them.
  *   Activation changes no state.
+ * - Which `click` a listener sees: a press's own, with its coordinates,
+ *   `detail`, modifier keys and `isTrusted`, once, wherever the listener is.
+ *   The keys dispatch one `click`, which every listener sees once. A `click`
+ *   aimed at the host itself, a `<label>`'s or a page's `click()` or
+ *   `dispatchEvent()`, is replaced at the host unless a listener has cancelled
+ *   it, so a capture listener above the host sees it and then its replacement,
+ *   as on `mx-checkbox`.
+ * - The shadow tree's content is wrapped in `.activator`, a hidden button that
+ *   the component's sheet draws over the host's box. It is the activation
+ *   target of every `click` inside the shadow tree.
  * - `:state(checked)`, the checked state and the form value follow `checked`
  *   alone, and `:state(error)` follows `error`.
  *
@@ -71,11 +81,18 @@ export function useHostCheckableCore(
 ): ShadowRoot {
   const root = useCore(host, templates, { role, ariaChecked: 'false' }, styles);
   const innards = internals(host);
+  // The activator is a native button around every part that a press can hit,
+  // so the DOM makes it the activation target of the press's own `click`, as
+  // `mx-checkbox`'s `<input>` is. It is out of the `Tab` order and the
+  // accessibility tree: the host is the switch.
   const activator = document.createElement('button');
+  activator.className = 'activator';
   activator.type = 'button';
-  activator.hidden = true;
+  activator.tabIndex = -1;
+  activator.ariaHidden = 'true';
   activator.commandForElement = activator;
   activator.command = '--activate';
+  activator.append(...root.childNodes);
   root.append(activator);
 
   useValidatable(host, innards, root.querySelector<HTMLElement>(anchor)!);
@@ -111,6 +128,9 @@ export function useHostCheckableCore(
       const isDisabled = host.matches(':disabled');
       innards.ariaDisabled = isDisabled ? 'true' : null;
 
+      // A disabled button takes no press.
+      activator.disabled = isDisabled;
+
       if (isDisabled) {
         releaseSpace();
       }
@@ -132,23 +152,28 @@ export function useHostCheckableCore(
         isSpaceDown = true;
         toggleState(innards, 'pressed', true);
       } else if (keys.includes(event.key)) {
+        // The activator's own key activation doesn't run beside it.
         event.preventDefault();
-        host.click();
+        activator.click();
       }
     },
     keyup(event) {
-      if (event.key === ' ' && isSpaceDown) {
-        releaseSpace();
-        host.click();
+      if (event.key === ' ') {
+        event.preventDefault();
+
+        if (isSpaceDown) {
+          releaseSpace();
+          activator.click();
+        }
       }
     },
     blur: releaseSpace,
-    // A click at the host or at a part of its shadow tree is replaced by the
-    // activator's, which reaches the host's own listeners as the one `click`.
-    // Its ancestors' capture listeners have seen the first one.
+    // A `click` aimed at the host has no activation target: nothing is an
+    // ancestor of the host in its shadow tree. It is replaced by the
+    // activator's, unless a listener has cancelled it.
     click: [
       (event) => {
-        if (event.composedPath()[0] === activator) {
+        if (event.composedPath()[0] !== host || event.defaultPrevented) {
           return;
         }
 
@@ -156,20 +181,29 @@ export function useHostCheckableCore(
         // form beside the activator's click.
         event.preventDefault();
         event.stopImmediatePropagation();
-
-        if (!host.matches(':disabled')) {
-          activator.click();
-        }
+        activator.click();
       },
       { capture: true },
     ],
   });
 
+  // A press that focuses the activator, as Chromium and Firefox focus a
+  // button, focuses the host instead. A pointer moved the focus, so the host
+  // draws no ring.
+  useEvents(
+    host,
+    {
+      focus() {
+        host.focus();
+      },
+    },
+    activator,
+  );
+
   // The activator's command runs as a native button's activation behaviour:
   // once its `click` has finished dispatching, whatever stopped its
   // propagation, and only if no listener cancelled it. So `input` and `change`
-  // fire where a native checkbox fires them. Hidden, it takes no focus and has
-  // no node in the accessibility tree.
+  // fire where a native checkbox fires them.
   useEvents(
     host,
     {

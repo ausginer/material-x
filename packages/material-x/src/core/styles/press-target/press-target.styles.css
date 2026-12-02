@@ -2,8 +2,8 @@
  * The press target: the area around a control that takes its presses, at
  * least 48px in each axis and centred on the host's box, with no paint and no
  * layout. A control adopts this sheet and puts an element with the class
- * `press-target` in its shadow tree, and its host is the element's containing
- * block, so the host is positioned.
+ * `press-target` in its shadow tree, whose containing block is the host's box:
+ * the positioned host, or a positioned element that fills it.
  *
  * A press, a hover and a pointer's `:active` on the element are its host's,
  * because the element is in the host's shadow tree. Where an ancestor clips

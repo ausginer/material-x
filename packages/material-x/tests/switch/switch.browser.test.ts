@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/icon/icon.ts';
 import '../../src/switch/switch.ts';
@@ -287,6 +287,209 @@ describe('mx-switch activation', () => {
     } finally {
       await userEvent.keyboard('{/Space}');
     }
+  });
+});
+
+/*
+ * Which `click` a listener sees (`RD-93` property 3). A press's own `click` is
+ * the one: a capture listener on the window, a host listener and a bubble
+ * listener on the document each see it once, trusted, with the press's
+ * coordinates, `detail` and modifier keys. The keys dispatch one `click`.
+ */
+describe('mx-switch click', () => {
+  type Seen = Readonly<{
+    at: string;
+    isTrusted: boolean;
+    clientX: number;
+    detail: number;
+    shiftKey: boolean;
+  }>;
+
+  /** Records each `click` at the window's capture, the host and the document. */
+  function recordClicks(element: Switch): Seen[] {
+    const seen: Seen[] = [];
+    const listener =
+      (at: string) =>
+      ({ isTrusted, clientX, detail, shiftKey }: MouseEvent) => {
+        seen.push({ at, isTrusted, clientX, detail, shiftKey });
+      };
+    const atWindow = listener('window capture');
+    const atDocument = listener('document');
+
+    addEventListener('click', atWindow, { capture: true });
+    element.addEventListener('click', listener('host'));
+    document.addEventListener('click', atDocument);
+    onTestFinished(() => {
+      removeEventListener('click', atWindow, { capture: true });
+      document.removeEventListener('click', atDocument);
+    });
+
+    return seen;
+  }
+
+  /** Adds a window capture `click` listener for the test. */
+  function atWindowCapture(listener: (event: MouseEvent) => void): void {
+    addEventListener('click', listener, { capture: true });
+    onTestFinished(() => {
+      removeEventListener('click', listener, { capture: true });
+    });
+  }
+
+  /** A whole-pixel point on the track's centre, or 7px above its top edge. */
+  function pointOf(element: Switch, on: 'track' | 'target'): [number, number] {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    const x = Math.round(left + width / 2);
+
+    return [x, Math.round(on === 'track' ? top + height / 2 : top - 7)];
+  }
+
+  async function press(
+    element: Switch,
+    on: 'track' | 'target',
+  ): Promise<number> {
+    const [x, y] = pointOf(element, on);
+    await commands.pointerPress(x, y);
+    await commands.pointerRelease();
+    return x;
+  }
+
+  function createSpaced(): Switch {
+    const element = createSwitch();
+    element.style.margin = '24px';
+    return element;
+  }
+
+  it.each(['track', 'target'] as const)(
+    'should give each listener the press’s own click once, with Shift held, on the %s',
+    async (on) => {
+      const element = createSpaced();
+      const seen = recordClicks(element);
+      const events = recordEvents(element);
+
+      await userEvent.keyboard('{Shift>}');
+      let x: number;
+
+      try {
+        x = await press(element, on);
+      } finally {
+        await userEvent.keyboard('{/Shift}');
+      }
+
+      const click = { isTrusted: true, clientX: x, detail: 1, shiftKey: true };
+
+      expect([seen, events]).toStrictEqual([
+        [
+          { at: 'window capture', ...click },
+          { at: 'host', ...click },
+          { at: 'document', ...click },
+        ],
+        ['click', 'input', 'change'],
+      ]);
+    },
+  );
+
+  it.each(['track', 'target'] as const)(
+    'should fire neither input nor change when a window capture listener cancels a press on the %s',
+    async (on) => {
+      const element = createSpaced();
+      const events = recordEvents(element);
+      atWindowCapture((event) => {
+        event.preventDefault();
+      });
+
+      await press(element, on);
+
+      expect(events).toStrictEqual(['click']);
+    },
+  );
+
+  it.each(['track', 'target'] as const)(
+    'should fire input and change when a window capture listener stops a press on the %s',
+    async (on) => {
+      const element = createSpaced();
+      const events = recordEvents(element);
+      atWindowCapture((event) => {
+        event.stopPropagation();
+      });
+
+      await press(element, on);
+
+      expect(events).toStrictEqual(['input', 'change']);
+    },
+  );
+
+  it.each([
+    ['Space', ' '],
+    ['Enter', '{Enter}'],
+  ])(
+    'should give a window capture listener one click on %s, and fire input and change when it stops it',
+    async (_, key) => {
+      const element = createSwitch();
+      const events = recordEvents(element);
+      let clicks = 0;
+      atWindowCapture((event) => {
+        clicks += 1;
+        event.stopPropagation();
+      });
+
+      element.focus();
+      await userEvent.keyboard(key);
+
+      expect([clicks, events]).toStrictEqual([1, ['input', 'change']]);
+    },
+  );
+
+  it('should fire neither input nor change when a window capture listener cancels a <label>’s click', async () => {
+    const element = createSwitch();
+    const label = document.createElement('label');
+    label.htmlFor = 'switch';
+    label.textContent = 'Wi-Fi';
+    element.id = 'switch';
+    element.before(label);
+    const events: string[] = [];
+
+    for (const type of ['input', 'change']) {
+      element.addEventListener(type, () => {
+        events.push(type);
+      });
+    }
+
+    // The `<label>`'s activation aims its `click` at the host. A replacement's
+    // path starts in the host's shadow tree.
+    atWindowCapture((event) => {
+      if (event.composedPath()[0] === element) {
+        event.preventDefault();
+      }
+    });
+
+    await userEvent.click(label);
+
+    expect(events).toStrictEqual([]);
+  });
+
+  it('should take focus on a press where a native checkbox does, with no ring', async () => {
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.style.margin = '24px';
+    document.body.append(checkbox);
+    const element = createSpaced();
+
+    const pressCentre = async (target: Element) => {
+      const { left, top, width, height } = target.getBoundingClientRect();
+      await commands.pointerPress(left + width / 2, top + height / 2);
+      await commands.pointerRelease();
+    };
+
+    await pressCentre(checkbox);
+    const checkboxFocused = document.activeElement === checkbox;
+    checkbox.blur();
+    await pressCentre(element);
+
+    expect([
+      document.activeElement === element,
+      element.shadowRoot!.activeElement,
+      element.matches(':focus-visible'),
+    ]).toStrictEqual([checkboxFocused, null, false]);
   });
 });
 
