@@ -549,6 +549,106 @@ describe('text field disabled error contract', () => {
   );
 });
 
+type ReadPart = Readonly<{
+  name: string;
+  read: (field: HTMLElement) => unknown;
+  variants?: 'filled' | 'outlined';
+}>;
+
+/** The parts that #437's rows read, and how each is drawn. */
+const COMBINED_PARTS: readonly ReadPart[] = [
+  {
+    name: 'label colour',
+    read: (field) => paintedColor(getSlotted(field, 'label'), 'color'),
+  },
+  {
+    name: 'trailing icon colour',
+    read: (field) => paintedColor(getSlotted(field, 'trail'), 'color'),
+  },
+  {
+    name: 'active indicator colour',
+    read: (field) =>
+      paintedColor(
+        getPart(field, '.notched-outline'),
+        'border-block-end-color',
+      ),
+    variants: 'filled',
+  },
+  {
+    name: 'active indicator width',
+    read: (field) =>
+      getComputedStyle(getPart(field, '.notched-outline')).borderBlockEndWidth,
+    variants: 'filled',
+  },
+  {
+    name: 'outline colour',
+    read: (field) =>
+      paintedColor(getOutlineEdge(field), 'border-block-end-color'),
+    variants: 'outlined',
+  },
+  {
+    name: 'outline width',
+    read: (field) =>
+      getComputedStyle(getOutlineEdge(field)).borderBlockEndWidth,
+    variants: 'outlined',
+  },
+];
+
+/*
+ * A field that is hovered and focused is drawn as when only focused, but for
+ * the hover state layer (#437). Each row reads one field when focused, then
+ * hovers it. In error, these rows are also #165's for the states whose error
+ * blocks overlap: `RF-100` keeps what the field drew before it.
+ */
+describe('text field hovered and focused contract', () => {
+  it.each(
+    CASES.flatMap((testCase) =>
+      COMBINED_PARTS.filter(
+        (part) => !part.variants || part.variants === testCase.name,
+      ).flatMap((part) =>
+        (['empty', 'populated'] as const).flatMap((content) =>
+          ([false, true] as const).map((error) => ({
+            ...testCase,
+            part,
+            content,
+            error,
+          })),
+        ),
+      ),
+    ),
+  )(
+    'should draw the $content $tag $name $part.name when hovered and focused, in error: $error, as when only focused (#437)',
+    async ({ tag, outlined, part, content, error }) => {
+      const field = await createField(tag, outlined, {
+        value: content === 'populated' ? 'Value' : undefined,
+      });
+      await enter(field, error ? 'error focus' : 'focus');
+      const focused = part.read(field);
+      await userEvent.hover(field);
+      await nextFrame();
+
+      expect(part.read(field)).toEqual(focused);
+    },
+  );
+
+  it.each(
+    CASES.filter(({ outlined }) => !outlined).flatMap((testCase) =>
+      ([false, true] as const).map((error) => ({ ...testCase, error })),
+    ),
+  )(
+    'should draw the $tag $name state layer when hovered and focused, in error: $error, as when only hovered (#437)',
+    async ({ tag, outlined, error }) => {
+      const field = await createField(tag, outlined, { value: 'Value' });
+      await enter(field, error ? 'error hover' : 'hover');
+      const hovered = stateLayer(field);
+      getPart(field, '.input').focus();
+      await nextFrame();
+
+      expect(stateLayer(field)).toEqual(hovered);
+    },
+  );
+});
+
 type Edge = Readonly<{
   name: string;
   token: string;
