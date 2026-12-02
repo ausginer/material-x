@@ -28,7 +28,13 @@ const QUESTION = `query($number: Int!) {
       labels(first: 100) { nodes { name } }
       comments(first: 100) {
         totalCount
-        nodes { body createdAt lastEditedAt author { login } }
+        nodes {
+          body createdAt lastEditedAt author { login }
+          userContentEdits(first: 100) {
+            totalCount
+            nodes { editedAt editor { login } }
+          }
+        }
       }
     }
   }
@@ -37,8 +43,12 @@ const QUESTION = `query($number: Int!) {
 type Run = Readonly<{ code: number; stdout: string; stderr: string }>;
 type Account = Readonly<{ login: string }> | null;
 
+type Version = Readonly<{ editedAt: string; editor: Account }>;
+type Versions = Readonly<{ totalCount: number; nodes: readonly Version[] }>;
+
 type IssueComment = Readonly<{
   author: Account;
+  userContentEdits: Versions;
   body: string;
   createdAt: string;
   lastEditedAt: string | null;
@@ -76,6 +86,7 @@ function comment(
 ): IssueComment {
   return {
     author: OWNER,
+    userContentEdits: { totalCount: 0, nodes: [] },
     body,
     createdAt: at(time),
     lastEditedAt: null,
@@ -102,6 +113,79 @@ const R2: IssueOptions = {
   lastEditedAt: at('11:00:00'),
   comments: [amendment(1, '10:00:00'), amendment(2, '11:00:05')],
 };
+
+/** The line by which a later amendment records an amendment's edit. */
+function record(n: number, time: string): string {
+  return `Edited: Amendment ${n} at ${at(time)}`;
+}
+
+/** Amendment `n`, recording the edits that `lines` name. */
+function recording(
+  n: number,
+  time: string,
+  lines: readonly string[],
+): IssueComment {
+  return comment(
+    `### Amendment ${n}\n\nA quotation of the owner was removed at his request.\n\n${lines.join('\n')}\n\n— ARCHITECT`,
+    time,
+  );
+}
+
+/** An edit: its time of day and its editor. */
+type Edit = readonly [time: string, editor: Account];
+
+/**
+ * A comment posted at `posted` and then edited as `edits` say, oldest first.
+ * GitHub lists the versions newest first, and the oldest is the posted text.
+ */
+function edited(
+  posted: string,
+  ...edits: readonly Edit[]
+): Partial<IssueComment> {
+  const nodes = [[posted, OWNER] as const, ...edits]
+    .map(([time, editor]) => ({ editedAt: at(time), editor }))
+    .reverse();
+
+  return {
+    lastEditedAt: nodes[0]!.editedAt,
+    userContentEdits: { totalCount: nodes.length, nodes },
+  };
+}
+
+/** Amendment 1, edited by the owner's account at 10:10. */
+const EDITED_1 = amendment(
+  1,
+  '10:00:00',
+  edited('10:00:00', ['10:10:00', OWNER]),
+);
+
+/** Amendment 1, edited at 10:05 by `editor` and at 10:10 by the owner's account. */
+function editedTwice(editor: Account): IssueComment {
+  return amendment(
+    1,
+    '10:00:00',
+    edited('10:00:00', ['10:05:00', editor], ['10:10:00', OWNER]),
+  );
+}
+
+/** `count` whole seconds from 10:10:00 on, as times of day. */
+function seconds(count: number): string[] {
+  return Array.from(
+    { length: count },
+    (_, index) =>
+      `10:${String(10 + Math.floor(index / 60))}:${String(index % 60).padStart(2, '0')}`,
+  );
+}
+
+/** R2 with Amendment 1 edited, and that edit recorded by Amendment 2. */
+const RECORDED: IssueOptions = {
+  ...R2,
+  comments: [EDITED_1, recording(2, '11:00:05', [record(1, '10:10:00')])],
+};
+
+const UNRECORDED_1 = refusal(
+  `#300's Amendment 1 was edited at ${at('10:10:00')}`,
+);
 
 /** Runs the command on the issue that the stub answers with. */
 async function finding(
@@ -279,6 +363,63 @@ describe('finding', () => {
       expect(result.code).toBe(0);
     });
 
+    it('should print an edited amendment that a later amendment records', async () => {
+      const result = await finding(RECORDED);
+
+      expect(result.code).toBe(0);
+      expect(result.stdout).toContain(
+        `${at('10:00:00')}\n${EDITED_1.body}\n\n${at('11:00:05')}\n${RECORDED.comments![1]!.body}\n\n`,
+      );
+    });
+
+    it('should print an amendment whose two edits the owner made and later amendments record', async () => {
+      const result = await finding({
+        ...R2,
+        comments: [
+          editedTwice(OWNER),
+          recording(2, '11:00:05', [
+            record(1, '10:05:00'),
+            record(1, '10:10:00'),
+          ]),
+        ],
+      });
+
+      expect(result.code).toBe(0);
+    });
+
+    it("should print an edit that a record posted in the edit's second records", async () => {
+      const result = await finding({
+        ...R2,
+        comments: [
+          amendment(1, '10:00:00', edited('10:00:00', ['11:00:05', OWNER])),
+          recording(2, '11:00:05', [record(1, '11:00:05')]),
+        ],
+      });
+
+      expect(result.code).toBe(0);
+    });
+
+    it('should print an amendment with exactly 100 versions, each edit recorded', async () => {
+      const times = seconds(99);
+      const result = await finding({
+        ...R2,
+        comments: [
+          amendment(
+            1,
+            '10:00:00',
+            edited('10:00:00', ...times.map((time): Edit => [time, OWNER])),
+          ),
+          recording(
+            2,
+            '11:00:05',
+            times.map((time) => record(1, time)),
+          ),
+        ],
+      });
+
+      expect(result.code).toBe(0);
+    });
+
     it('should read exactly 100 comments', async () => {
       const result = await finding({ totalCount: 100 });
 
@@ -383,10 +524,206 @@ describe('finding', () => {
           ...R2,
           comments: [
             amendment(1, '10:00:00'),
-            amendment(2, '11:00:05', { lastEditedAt: at('11:05:00') }),
+            amendment(2, '11:00:05', edited('11:00:05', ['11:05:00', OWNER])),
           ],
         }),
       ).toEqual(refusal(`#300's Amendment 2 was edited at ${at('11:05:00')}`));
+    });
+
+    it("should refuse a record that names another time than the amendment's last edit", async () => {
+      expect(
+        await finding({
+          ...RECORDED,
+          comments: [
+            amendment(
+              1,
+              '10:00:00',
+              edited('10:00:00', ['10:10:00', OWNER], ['10:20:00', OWNER]),
+            ),
+            RECORDED.comments![1]!,
+          ],
+        }),
+      ).toEqual(refusal(`#300's Amendment 1 was edited at ${at('10:20:00')}`));
+    });
+
+    it.each([
+      ['after it was posted', '10:10:00'],
+      ['in the second it was posted', '10:00:00'],
+    ])(
+      'should refuse a record in the edited amendment itself, edited %s',
+      async (_, time) => {
+        expect(
+          await finding({
+            ...R2,
+            comments: [
+              {
+                ...recording(1, '10:00:00', [record(1, time)]),
+                ...edited('10:00:00', [time, OWNER]),
+              },
+              amendment(2, '11:00:05'),
+            ],
+          }),
+        ).toEqual(refusal(`#300's Amendment 1 was edited at ${at(time)}`));
+      },
+    );
+
+    it.each([
+      ['after it was posted', '10:00:00', '11:10:00'],
+      ['in the second it was posted', '11:00:05', '11:00:05'],
+    ])(
+      'should refuse a record in an earlier amendment, edited %s',
+      async (_, posted, time) => {
+        expect(
+          await finding({
+            ...R2,
+            comments: [
+              recording(1, posted, [record(2, time)]),
+              amendment(2, '11:00:05', edited('11:00:05', [time, OWNER])),
+            ],
+          }),
+        ).toEqual(refusal(`#300's Amendment 2 was edited at ${at(time)}`));
+      },
+    );
+
+    it.each([
+      [
+        'a comment that is not an amendment',
+        comment(`${record(1, '10:10:00')}\n\n— ARCHITECT`, '10:30:00'),
+      ],
+      [
+        "another account's amendment",
+        {
+          ...recording(3, '10:30:00', [record(1, '10:10:00')]),
+          author: STRANGER,
+        },
+      ],
+    ])('should refuse a record in %s', async (_, source) => {
+      expect(
+        await finding({
+          ...R2,
+          comments: [EDITED_1, source, amendment(2, '11:00:05')],
+        }),
+      ).toEqual(UNRECORDED_1);
+    });
+
+    it.each([
+      ['stranger', STRANGER],
+      ['an absent account', null],
+    ])(
+      'should refuse a recorded amendment that %s edited',
+      async (name, editor) => {
+        expect(
+          await finding({
+            ...RECORDED,
+            comments: [
+              amendment(
+                1,
+                '10:00:00',
+                edited('10:00:00', ['10:10:00', editor]),
+              ),
+              RECORDED.comments![1]!,
+            ],
+          }),
+        ).toEqual(
+          refusal(
+            `#300's Amendment 1 was edited at ${at('10:10:00')} by ${name}, not Lodin`,
+          ),
+        );
+      },
+    );
+
+    it('should refuse an earlier edit without a record when the last edit has one', async () => {
+      expect(
+        await finding({
+          ...R2,
+          comments: [
+            editedTwice(OWNER),
+            recording(2, '11:00:05', [record(1, '10:10:00')]),
+          ],
+        }),
+      ).toEqual(refusal(`#300's Amendment 1 was edited at ${at('10:05:00')}`));
+    });
+
+    it.each([
+      ['stranger', STRANGER],
+      ['an absent account', null],
+    ])(
+      'should refuse a recorded earlier edit that %s made',
+      async (name, editor) => {
+        expect(
+          await finding({
+            ...R2,
+            comments: [
+              editedTwice(editor),
+              recording(2, '11:00:05', [
+                record(1, '10:05:00'),
+                record(1, '10:10:00'),
+              ]),
+            ],
+          }),
+        ).toEqual(
+          refusal(
+            `#300's Amendment 1 was edited at ${at('10:05:00')} by ${name}, not Lodin`,
+          ),
+        );
+      },
+    );
+
+    it('should refuse a record posted before the edit that it names', async () => {
+      expect(
+        await finding({
+          ...R2,
+          comments: [
+            amendment(1, '10:00:00', edited('10:00:00', ['12:00:00', OWNER])),
+            recording(2, '11:00:05', [record(1, '12:00:00')]),
+          ],
+        }),
+      ).toEqual(refusal(`#300's Amendment 1 was edited at ${at('12:00:00')}`));
+    });
+
+    it("should refuse a recorded last edit that the amendment's versions don't list", async () => {
+      expect(
+        await finding({
+          ...R2,
+          comments: [
+            amendment(1, '10:00:00', { lastEditedAt: at('10:10:00') }),
+            recording(2, '11:00:05', [record(1, '10:10:00')]),
+          ],
+        }),
+      ).toEqual(
+        refusal(
+          `#300's Amendment 1 was last edited at ${at('10:10:00')}, which GitHub doesn't list as an edit`,
+        ),
+      );
+    });
+
+    it('should refuse an amendment with more than 100 versions', async () => {
+      // GitHub gives the 100 newest, so the posted text isn't among them.
+      const times = seconds(100);
+      const listed = edited(
+        '10:00:00',
+        ...times.map((time): Edit => [time, OWNER]),
+      );
+
+      expect(
+        await finding({
+          ...R2,
+          comments: [
+            amendment(1, '10:00:00', {
+              ...listed,
+              userContentEdits: {
+                totalCount: 101,
+                nodes: listed.userContentEdits!.nodes.slice(0, 100),
+              },
+            }),
+            recording(
+              2,
+              '11:00:05',
+              times.map((time) => record(1, time)),
+            ),
+          ],
+        }),
+      ).toEqual(refusal("#300's Amendment 1 has 101 versions, more than 100"));
     });
 
     it('should refuse a missing amendment', async () => {
