@@ -1,0 +1,51 @@
+# What https://m3.material.io/components/switch/specs requests, read by the architect on 2026-12-02 in Playwright's Chromium (chromium-1254).
+# Probe: ../probes/page-load.mjs. Query strings are cut; bodies were saved outside the tree and are not kept.
+# Columns: method, status, content type, bytes, URL.
+GET 200 text/html 63144 https://m3.material.io/components/switch/specs
+GET 200 font/woff2 22192 https://fonts.gstatic.com/s/googlesanstext/v29/5aUu9-KzpRiLCAt4Unrc-xIKmCU5qEp2i0VBuxM.woff2
+GET 200 text/javascript 52310 https://www.google-analytics.com/analytics.js
+GET 200 text/javascript 131636 https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js
+GET 200 text/javascript 42266 https://www.gstatic.com/feedback/api.js
+GET 200 text/css 38911 https://m3.material.io/static/angular/styles.683f3e7e4939c7f0.css
+GET 200 text/javascript 2895 https://m3.material.io/static/angular/runtime.4f64ab3ac0de1417.js
+GET 200 text/javascript 33913 https://m3.material.io/static/angular/polyfills.1987b276f32a5d59.js
+GET 200 application/javascript 524154 https://www.googletagmanager.com/gtag/js
+GET 200 application/javascript 464658 https://www.googletagmanager.com/gtm.js
+GET 200 text/javascript 514255 https://m3.material.io/static/angular/main.2bcb6530e93abb29.js
+GET 200 application/javascript 362075 https://www.googletagmanager.com/gtag/js
+POST 204 text/plain 0 https://region1.google-analytics.com/g/collect
+GET 200 text/javascript 859266 https://m3.material.io/static/angular/vendor.0c6640331e56a602.js
+GET 200 font/woff2 23540 https://fonts.gstatic.com/s/googlesanstext/v29/5aUp9-KzpRiLCAt4Unrc-xIKmCU5oLlVnmhjtjm4DZw.woff2
+GET 200 font/woff2 47336 https://fonts.gstatic.com/s/googlesans/v76/4UaRrENHsxJlGDuGo1OIlJfC6mGS6vhAK1YobMu2vgCIhM907w.woff2
+GET 200 application/json 16 https://m3.material.io/api/country_code
+GET 200 text/javascript 32100 https://m3.material.io/static/angular/551.9a3015dfeb591e6e.js
+POST 200 text/plain 3 https://www.google-analytics.com/j/collect
+GET 200 font/woff2 1419900 https://fonts.gstatic.com/s/googlesymbols/v472/HhyqU5Ak9u-oMExPeInvcuEmPosC9zS3FYkFU68cPrjdKM1XMoDZlWmzc3IiWvF1SbxVhQidBnv_C-yl9mm4Tw.woff2
+GET 200 text/javascript 14582 https://apis.google.com/js/client.js
+GET 200 text/javascript 329965 https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=client/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0
+GET 200 text/html 432 https://feedback-pa.clients6.google.com/static/proxy.html
+GET 200 text/javascript 14598 https://apis.google.com/js/googleapis.proxy.js
+GET 200 text/javascript 83105 https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=googleapis_proxy/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0
+GET 200 application/JSON 111185 https://m3.material.io/_dsm/content/m3/2026-11-19_06-20-01/a4ad43f1-5c39-44b2-ae15-a7110bdf4fa6.json
+POST 200 application/json+protobuf 5 https://feedback-pa.clients6.google.com/v1/survey/startup_config
+GET 200 font/woff2 23044 https://fonts.gstatic.com/s/googlesanstext/v29/5aUp9-KzpRiLCAt4Unrc-xIKmCU5oPFTnmhjtjm4DZw.woff2
+GET 200 image/png 637 https://lh3.googleusercontent.com/0fyIBhV6SPL8tV1Vk7CtpveaYQ1-am9tJ41EVA-QaywC5FoZ6CmY7Cevkh6gG8HklU2Ojaj4r0d4Po-J0MEVg2VLPzYo1R2FUey0lcFBTu-0=w40
+GET 200 image/png 695 https://lh3.googleusercontent.com/0Xmcv7IiazLYf6Bpg_WWIU0Cnp32mkTymcUwcgN2QxXbvz2KyCIvTMXDW4sOR-m-jzDd4IO3aHqdSxaX4k73lKiVHr3mTXpkCBztSv60pJTM=w40
+GET 200 image/png 241 https://lh3.googleusercontent.com/a4JkZitJC-KZ1qxKfHvM-B2tuC0JqMsA08tY-fRrBhlXDf6JpvjpQD9IAZ0_zg-R1E0tvzAst-VwpSYDGUkfGABeKMCgHcAtXPwan6iiuNILhA=w40
+POST 200 application/json+protobuf 105 https://feedback-pa.clients6.google.com/v1/survey/trigger/trigger_anonymous
+GET 200 image/png 1149 https://lh3.googleusercontent.com/PnpKeMQPpfXYol0STNFLWY--Fet6iOSy9Skw-SxaiktaHsBbPbHkXNl2RX7aLYHsrUbIN8LwPshZzNEQF4AM1vqbj70iiVmdzzvwC69U64M=w40
+GET 200 image/png 38616 https://lh3.googleusercontent.com/0fyIBhV6SPL8tV1Vk7CtpveaYQ1-am9tJ41EVA-QaywC5FoZ6CmY7Cevkh6gG8HklU2Ojaj4r0d4Po-J0MEVg2VLPzYo1R2FUey0lcFBTu-0=s0
+GET 200 image/png 35691 https://lh3.googleusercontent.com/0Xmcv7IiazLYf6Bpg_WWIU0Cnp32mkTymcUwcgN2QxXbvz2KyCIvTMXDW4sOR-m-jzDd4IO3aHqdSxaX4k73lKiVHr3mTXpkCBztSv60pJTM=s0
+GET 200 image/png 17760 https://lh3.googleusercontent.com/a4JkZitJC-KZ1qxKfHvM-B2tuC0JqMsA08tY-fRrBhlXDf6JpvjpQD9IAZ0_zg-R1E0tvzAst-VwpSYDGUkfGABeKMCgHcAtXPwan6iiuNILhA=s0
+GET 200 image/png 40379 https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmrol9oru-Switch.png
+GET 200 application/JSON 2170 https://m3.material.io/_dsm/data/dsdb-m3/2026-11-19_06-20-01/designSystems_030656e0a1083ef1_components_0fe2e78f2f029241.json
+GET 200 image/svg+xml 1489 https://m3.material.io/static/assets/figma-icon.svg
+GET 200 application/javascript 858147 https://m3.material.io/_cdm/mio_new_feature_modules_bin_js.js
+GET 200 application/JSON 2340870 https://m3.material.io/_dsm/data/dsdb-m3/2026-11-19_06-20-01/TOKEN_TABLE.33b1b2925d9ff561.json
+POST 204 text/plain 0 https://region1.google-analytics.com/g/collect
+
+# Reading:
+# - The page's content is one request: /_dsm/content/m3/<release>/<content file>.json, at the release the bundle names (carbonVersion).
+# - The initial HTML (63144 bytes) holds no content: its body says only that the site requires JavaScript.
+# - The specs tab also loads the component's DSDB table and a component record, which tproc's store already converts (RD-28).
+# - Images come from firebasestorage.googleapis.com and lh3.googleusercontent.com. Analytics, tag manager and feedback hosts are the site's chrome.
