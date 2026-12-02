@@ -1,14 +1,14 @@
 # `mx-switch` — plan
 
-**Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It waits on the owner:** `RD-93`'s Q1 is open. The owner answered Q2 (b), Q3 (b), Q4 (a) and Q5 (a) ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)). The spec page's measurements table and redline figures, read 2026-12-02, give #420's confirmation of the component in the web spec ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). The labels `SW-…` are local to this plan.
+**Planned 2026-12-02 by the architect, on `material-x/switch-1`,** for #448, requested by the coordinator. Read at `origin/main` `0a1eb8443`. The decision is [`repo:RD-93`](../decisions/RD-93.md), recorded on this branch, with five questions for the owner. **It is ready for implementation:** the owner answered Q1 (a) ([ruling](#ruling-of-2026-12-02-on-q1s-answer)), Q2 (b), Q4 (a), Q5 (a) ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)) and Q3 (b) ([ruling](#ruling-of-2026-12-02-on-q3s-answer)). The spec page's measurements table and redline figures, read 2026-12-02, give #420's confirmation of the component in the web spec ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). The labels `SW-…` are local to this plan.
 
 ## The answer in short
 
 - **One element, `mx-switch`, drawn from `md.comp.switch`,** the store's only switch set. It is controlled and form-associated, with the published contract of `mx-checkbox` and `mx-switch-button`.
-- **The host is the switch** (Q1 (a), recommended), and the switch's core is its own. Its internals carry the role `switch` and its states, as the select's carry the combobox's, so a `<label for>` and a host `aria-label` name one node. `mx-checkbox`'s core puts a native `<input>` inside the host, which nothing can name today (`RF-94`), so the switch doesn't share it now. Its core holds nothing that only a switch needs, so the checkbox can move onto it in `RF-94`'s repair. Q1 is restated on the owner's question why the switch isn't built like `mx-checkbox`.
+- **The host is the switch** (Q1 (a)), and the switch's core is its own. Its internals carry the role `switch` and its states, as the select's carry the combobox's, so a `<label for>` and a host `aria-label` name one node. `mx-checkbox`'s core puts a native `<input>` inside the host, which nothing can name today (`RF-94`), so the switch doesn't share it now. Its core holds nothing that only a switch needs, so the checkbox can move onto it in `RF-94`'s repair. That answers the owner's question why the switch isn't built like `mx-checkbox`: the shared core comes with that repair.
 - **It shares a contract with the checkbox and the switch buttons, and no styles** (`RD-93` property 5). The switch buttons' core is a native button's, and their drawing is a button's.
 - **The spec page confirms the anatomy and every size of the expressive switch,** which is the switch the page measures, and its figures put the handle and the state layer where Compose does. Nothing on it differs from the token store. It adds one value that no token gives, a 48dp target.
-- **The owner's answers:** icons are two slots for any icon (Q2 (b)), a 48dp press target outside the layout (Q3 (b)), Compose's motion (Q4 (a)), and no drag (Q5 (a)). **One question waits:** Q1, the core.
+- **The owner's answers:** the switch's own core, with the host as the switch (Q1 (a)), icons are two slots for any icon (Q2 (b)), a 48dp press target outside the layout (Q3 (b)), Compose's motion (Q4 (a)), and no drag (Q5 (a)). No question waits.
 
 ## Inputs
 
@@ -40,20 +40,18 @@
 
 - `src/switch/switch.ts` (`mx-switch`), its template, its sheet and its tokens in `src/switch/styles/default/`, `switch.mdx` and `switch.stories.tsx`. One entry in `files.json`, `react.ts` and `package.json`'s `files`.
 - **The traits are `@ydinjs/core`'s** `Checkable`, `Valuable`, `Disableable`, `Nameable` and `Validatable` (`RD-93` property 5).
-- **The switch's core,** for Q1 (a), is a module of `src/core/elements/`, beside `CheckableCore.ts`, because `mx-checkbox` and `mx-radio` may move onto it (`RD-93` property 5). The element passes it the role and the template, and its keys beyond `Space`.
+- **The switch's core** (Q1 (a)) is a module of `src/core/elements/`, beside `CheckableCore.ts`, because `mx-checkbox` and `mx-radio` may move onto it (`RD-93` property 5). The element passes it the role and the template, and its keys beyond `Space`.
 - **The press target** (`RD-93` property 8.1): a sheet of its own in `src/core/styles/`, with one rule for an element of no paint and no layout, at least 48px in each axis and centred on its host's box, and nothing of the switch. The switch adopts it and adds the element to its template. The package-wide item for every control's target reuses the sheet and the element, so they name no switch.
 - **No change to the switch buttons, the checkbox or the radio** is needed. A helper that the implementer extracts to share with them, such as the form value that follows `checked` and `value`, is allowed, and then their rows pass unedited.
 
 ### SW-D2 — The host and its behaviour
 
-For Q1 (a), the host is the switch (`RD-93` properties 2 to 4):
+The host is the switch (Q1 (a), `RD-93` properties 2 to 4):
 
 - **The internals** carry the role `switch`, `ariaChecked` from `checked`, `ariaDisabled` while disabled, and `error` and `required` as invalid and required. The host writes no ARIA attribute of its own. The consumer's `aria-*` on the host stands, as it does on any element.
 - **Focus:** `tabindex="0"` while the consumer has set none, by `AttributeClaimer`, as the select writes it. A disabled form-associated element isn't focusable, its own `disabled` or a disabled fieldset's.
 - **Activation:** a pointer's `click` on the host, a `<label>`'s, and the keys' each end in one `click` at the host. The keys dispatch it: `Enter` at `keydown`, `Space` at `keyup` after a `keydown` on the host, with `preventDefault` on `Space`'s `keydown` so that the page doesn't scroll. After the `click`'s dispatch, unless a listener cancelled it, the host fires `input` and then `change`. A disabled switch fires nothing. The mechanism is the implementer's, within these properties.
 - **The form value** follows `checked` and `value` as `useCheckableCore`'s does. A form reset changes nothing, and the element has no `formResetCallback`.
-
-For another answer to Q1, the architect amends `RD-93` and this section before implementation: for (b), `useCheckableCore` with an `<input type="checkbox" role="switch">` and `Space` alone; for (c), the same core as (a) with `mx-checkbox` moved onto it; for (d), a native `<button type="button" role="switch">` with the switch buttons' switch behaviour, out of `useButtonCore`'s group context and the buttons' sheets.
 
 ### SW-D3 — The drawing
 
@@ -73,15 +71,14 @@ By Q4 (a), the handle's `inset-inline-start` or its transform, and its `inline-s
 
 ## Stages
 
-One unit, on this branch and one pull request, after the owner's answers:
+One unit, on this branch and one pull request:
 
-1. **The probe:** a host with `role="switch"` and `ariaChecked` in its internals, named by a `<label for>`, a wrapping `<label>`, a host `aria-label` and a host `aria-labelledby`, read in each engine's accessibility tree as `RD-72`'s reading reads the combobox. It is committed under `probes/` with its reading under `checks/`. It decides nothing that Q1 hasn't, and stops the unit if it fails (_Stopping boundary_).
+1. **The probe:** a host with `role="switch"` and `ariaChecked` in its internals, named by a `<label for>`, a wrapping `<label>`, a host `aria-label` and a host `aria-labelledby`, read in each engine's accessibility tree as `RD-72`'s reading reads the combobox. It is committed under `probes/` with its reading under `checks/`. It decides nothing that Q1's answer hasn't, and stops the unit if it fails (_Stopping boundary_).
 2. **`mx-switch`,** with SW-D1 to SW-D4, its JSDoc, `switch.mdx`, its stories and its rows.
 
 ## Waiting on the owner
 
-- **`RD-93`'s Q1,** with a recommendation. #420's confirmation is in: the spec page's table and figures ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). Q2 to Q5 are answered ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)).
-- The implementation starts once each question is answered. For an answer other than the recommendation, the architect amends `RD-93` and this plan first.
+Nothing. #420's confirmation is in: the spec page's table and figures ([ruling](#ruling-of-2026-12-02-on-the-spec-page)). `RD-93`'s Q1 to Q5 are answered.
 
 ## Stopping boundary
 
@@ -127,7 +124,7 @@ On this branch, one pull request, with `Closes #448`, opened with `record-baseli
 
 - **The press target of every other control,** which the package-wide item adds with this unit's sheet and element.
 
-- **`RF-94`'s repair** for the other elements, and moving `mx-checkbox` and `mx-radio` onto the switch's core, unless Q1 is (c).
+- **`RF-94`'s repair** for the other elements, and moving `mx-checkbox` and `mx-radio` onto the switch's core.
 - **A switch inside a list item,** which the list's own items would place.
 - **`architecture.md`'s host boxes, `accessibility.md`'s switch section, the README's list of elements and its form-participating sentence (#417):** a documentation unit after the merge, with its own pull request.
 
@@ -135,7 +132,7 @@ On this branch, one pull request, with `Closes #448`, opened with `record-baseli
 
 In [`RD-93`](../decisions/RD-93.md#questions):
 
-- [Q1: which core is the switch built on: its own, with the host as the switch, or `mx-checkbox`'s?](../decisions/RD-93.md#q1--which-core-is-the-switch-built-on-its-own-with-the-host-as-the-switch-or-mx-checkboxs) Recommended (a), its own, which the checkbox can move onto in `RF-94`'s repair.
+- [Q1: which core is the switch built on: its own, with the host as the switch, or `mx-checkbox`'s?](../decisions/RD-93.md#q1--which-core-is-the-switch-built-on-its-own-with-the-host-as-the-switch-or-mx-checkboxs) Answered (a), its own, which the checkbox can move onto in `RF-94`'s repair.
 - [Q2: how does a page show icons in the handle?](../decisions/RD-93.md#q2--how-does-a-page-show-icons-in-the-handle) Answered (b), two slots.
 - [Q3: does the switch take presses in the spec page's 48dp target?](../decisions/RD-93.md#q3--does-the-switch-take-presses-in-the-spec-pages-48dp-target) Answered (b), a target outside the layout.
 - [Q4: how does the switch move?](../decisions/RD-93.md#q4--how-does-the-switch-move) Answered (a), Compose's.
@@ -180,6 +177,14 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
 - **Its form is one every control can take:** an element of the shadow tree, sized by one rule of a shared sheet in `src/core/styles/` that names no switch (SW-D1). A pseudo-element of the host can't be the shared form, because `mx-checkbox` draws on `:host::after` and `mx-loading-indicator` on `:host::before`. The package-wide item adds the element to each control and adopts the sheet.
 - **The 48 is a literal** from the spec pages' measurements tables, because no token gives a general target size. Its row states `RD-86` property 2's provenance.
 
+## Ruling of 2026-12-02 on Q1's answer
+
+**Ruled by the architect** on the owner's answer (a) to `RD-93`'s Q1, relayed by the coordinator. `RD-93` records it, and is amended with it.
+
+- **The switch has its own core, and the host is the switch** (SW-D1, SW-D2). The answer is the recommendation, so the design, the stages, the stopping boundary and the rows don't change.
+- **It answers the owner's question on a core shared with `mx-checkbox`:** the core holds nothing that only a switch needs, and `mx-checkbox` and `mx-radio` move onto it in `RF-94`'s repair, which stays out of this unit's scope.
+- **Each question is answered,** so the implementation can start.
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-93`.
@@ -215,3 +220,11 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
   - The spec rows had no target row, and _Out of scope_ had no item on other controls' targets.
   - _"2. **A press target for every control,** if Q3 is (a) and the owner wants the spec's target: \_no material-x control takes presses in Material's 48dp target around its drawing. When done, each control does, without changing its layout box. Size: large.\_"_
   - _"- [Q3: does the switch take presses in the spec page's 48dp target?](../decisions/RD-93.md#q3--does-the-switch-take-presses-in-the-spec-pages-48dp-target) Recommended (a), no: the host's box is the track, and no material-x control has a target."_
+- **2026-12-02, the ruling on Q1's answer** ([above](#ruling-of-2026-12-02-on-q1s-answer)), with `RD-93` amended. Until then:
+  - _"**It waits on the owner:** `RD-93`'s Q1 is open. The owner answered Q2 (b), Q3 (b), Q4 (a) and Q5 (a) ([ruling](#ruling-of-2026-12-02-on-the-owners-answers))."_
+  - _"- **The host is the switch** (Q1 (a), recommended)"_, and the item ended _"Q1 is restated on the owner's question why the switch isn't built like `mx-checkbox`."_
+  - _"**One question waits:** Q1, the core."_
+  - SW-D1 said _"**The switch's core,** for Q1 (a), is"_, and SW-D2 began _"For Q1 (a), the host is the switch"_ and ended: _"For another answer to Q1, the architect amends `RD-93` and this section before implementation: for (b), `useCheckableCore` with an `<input type="checkbox" role="switch">` and `Space` alone; for (c), the same core as (a) with `mx-checkbox` moved onto it; for (d), a native `<button type="button" role="switch">` with the switch buttons' switch behaviour, out of `useButtonCore`'s group context and the buttons' sheets."_
+  - _Stages_ said _"after the owner's answers"_ and _"It decides nothing that Q1 hasn't"_.
+  - _Waiting on the owner_ said _"- **`RD-93`'s Q1,** with a recommendation."_, then that #420's confirmation was in and Q2 to Q5 were answered, and _"- The implementation starts once each question is answered. For an answer other than the recommendation, the architect amends `RD-93` and this plan first."_
+  - _Out of scope_ ended _"unless Q1 is (c)."_, and _Questions for the owner_ said _"Recommended (a), its own"_.
