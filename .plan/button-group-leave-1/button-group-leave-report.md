@@ -46,10 +46,29 @@
 
 The cost is the kept group values and the writer. `text-field` imports `mx-icon-button`. The button group rows are the control: they import only the helper's types, and they don't move. In `complete`, the helper's shorter body and the shared writer compress better than the source that they replace.
 
+## #413 revision 3, and the feature proof's `reviewer-2`
+
+**Dated 2026-12-02 by the implementer,** on the [feature proof](reviews/feature-proof-claude.md) at `496d3aa16` and the plan's revision at `263cbb32c`, relayed by the coordinator. **Governing record:** #413 at revision 3, whose Amendment 3 adds properties 3 and 4. The rows and the JSDoc are in `db7852453`.
+
+- **Property 3, the overlap inside a group:** a row per group element. It connects an `mx-button` whose own `color`, `size` and `shape` equal the group's, removes the group's three attributes, and reads the states. Then it sets the group's attributes again, removes the button's own three, and reads the states again. Both readings are `tonal`, `large` and `square`.
+- **Property 4, the straight move:** a row per group element as the source. It connects an `mx-button` with no own values in that group, with `color="tonal"`, `size="large"` and `shape="square"`. Then it moves the button into the other group element, which has `color="outlined"` and no `size` or `shape`. Once the second group's values have reached the button, it reads `outlined` alone.
+- **`reviewer-2`:** `useButtonCore`'s JSDoc no longer says that a button outside a group has only its own values. It says that each connection resolves the group, and that a group which answers replaces the earlier group's values when they reach the button. A connection that no group answers drops them. So a disconnected button, and a button moved into another group before that group's values arrive, keep the earlier group's values.
+- **The test file's fixtures** now share `connectInGroup` and `connectGroup`, which the earlier rows' `connectAndLeave` uses. The earlier rows' steps are the same.
+
+| Check, Chromium | Result | Transcript |
+| --- | --- | --- |
+| #413's rows | 18 of 18 pass | [`checks/mutations-r3.txt`](checks/mutations-r3.txt), and the suites below |
+| The review's MG: the own attribute's change deletes its old state even when the group names it | The 2 property 3 rows fail. The other 16 pass | [`checks/mutations-r3.txt`](checks/mutations-r3.txt) |
+| The review's MO: the group's delivery deletes the delivery's old value, not the kept one | The 2 property 4 rows fail, and so do property 2's 2 rows without own values. The other 14 pass | [`checks/mutations-r3.txt`](checks/mutations-r3.txt) |
+| The base: both source files at `c875c806f` | 16 fail, the property 3 and 4 rows among them. Only property 2's 2 rows with own values equal to the group's pass, as #413 says | [`checks/mutations-r3.txt`](checks/mutations-r3.txt) |
+| `tests/button` and `tests/button-group`, behaviour and spec projects | 541 of 541 pass | [`checks/after-r3.txt`](checks/after-r3.txt) |
+
+The mutations ran with the review's script, adapted to run #413's file alone and to add the base: [`checks/mutate-413-r3.ts.txt`](checks/mutate-413-r3.ts.txt). `fmt`, `lint-fix`, `fmt` and `lint` are clean on the two changed files, and `typecheck` passes. The JSDoc change ships no bytes, so the size wasn't read again.
+
 ## Head and `verify`
 
-The pull request carries no `record-baselines` label, because no visual row changes what it draws. Its head and `verify` run are named in the coordinator's closing message. Firefox and WebKit are read from that run.
+The pull request carries no `record-baselines` label, because no visual row changes what it draws. `verify` 46867655648 passed on the merge of `ddcda9dd1` into `main`, in the three engines. The head after revision 3 and its `verify` run are named in the coordinator's closing message. Firefox and WebKit are read from that run.
 
 ## Not covered
 
-Firefox and WebKit locally. A button moved straight from one group into another, and a switch's `checked` on leave, have no rows: #413 doesn't require them, and the plan keeps the second unchanged.
+Firefox and WebKit locally. A switch's `checked` on leave has no row: #413 doesn't require one, and the plan keeps it unchanged.
