@@ -58,6 +58,8 @@ const { Indeterminable } = await import('../src/checkbox/indeterminable.ts');
 const { DividerLike } = await import('../src/divider/divider-like.ts');
 const { LoadingIndicatorLike } =
   await import('../src/loading-indicator/loading-indicator-like.ts');
+const { ProgressIndicatorLike } =
+  await import('../src/progress-indicator/progress-indicator-like.ts');
 const { TextFieldLike } = await import('../src/text-field/TextFieldCore.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
@@ -82,6 +84,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   Indeterminable,
   DividerLike,
   LoadingIndicatorLike,
+  ProgressIndicatorLike,
   TextFieldLike,
   FocusForwarding,
 };

@@ -1,0 +1,102 @@
+# The architect's #401 probes, 2026-12-01, in slot h. Each probe was copied into
+# packages/material-x/tests/zz-probe/ while it ran, and removed after:
+#   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/zz-probe/<file>
+# Playwright's emulation of prefers-reduced-motion, not the system setting.
+# Names are the new instance's running CSS animations, read from its shadow root.
+
+## probes/r401-variants.browser.test.ts.txt, at 1a4d7c7e1 (no material-x code is used).
+# A custom element per variant, each with its own constructed sheet whose
+# reduced-motion rule sets `.inner { animation: none }`, run through #401's
+# sequence: an instance drawn two frames and removed, the setting changed,
+# a new instance drawn two frames.
+PROBE webkit
+A plain false->true: earlier [a] new [a]
+A plain true->false: earlier [a] new [a]
+B state selector false->true: earlier [a] new [a]
+B state selector true->false: earlier [a] new [a]
+C inline style false->true: earlier [a] new []
+C inline style true->false: earlier [] new [a]
+D svg false->true: earlier [a] new [a]
+D svg true->false: earlier [a] new [a]
+E registered inline false->true: earlier [a] new []
+E registered inline true->false: earlier [] new [a]
+F registered keyframes false->true: earlier [a reg] new [a reg]
+F registered keyframes true->false: earlier [a reg] new [a reg]
+# An earlier version of the same probe, with one element whose sheet has the
+# rule for `:host`, `:host::before` and `.inner`: WebKit keeps the stale result
+# for all three; Chromium and Firefox apply the change to all three.
+
+## probes/r401-modes.browser.test.ts.txt, at a2e3dbfa6 (#410's pushed head).
+# mx-linear-progress-indicator, wavy, determinate (value 0.5) or indeterminate,
+# for the earlier and the new instance, in one page in this order.
+# inline-style-attr: whether the new instance's `.indicator` has a style attribute.
+PROBE webkit
+det->det false->true: earlier [phase] new [] inline-style-attr true
+det->det true->false: earlier [] new [phase] inline-style-attr true
+ind->ind false->true: earlier [head1 head2 phase tail1 tail2] new [head1 head2 phase tail1 tail2] inline-style-attr false
+ind->ind true->false: earlier [head1 head2 phase tail1 tail2] new [head1 head2 phase tail1 tail2] inline-style-attr false
+det->ind false->true: earlier [phase] new [head1 head2 phase tail1 tail2] inline-style-attr false
+det->ind true->false: earlier [] new [head1 head2 phase tail1 tail2] inline-style-attr false
+ind->det false->true: earlier [head1 head2 phase tail1 tail2] new [] inline-style-attr true
+ind->det true->false: earlier [head1 head2 phase tail1 tail2] new [phase] inline-style-attr true
+PROBE chromium
+det->det false->true: earlier [phase] new [] inline-style-attr true
+det->det true->false: earlier [] new [phase] inline-style-attr true
+ind->ind false->true: earlier [head1 head2 phase tail1 tail2] new [head1 head2 tail1 tail2] inline-style-attr false
+ind->ind true->false: earlier [head1 head2 tail1 tail2] new [head1 head2 phase tail1 tail2] inline-style-attr false
+det->ind false->true: earlier [phase] new [head1 head2 tail1 tail2] inline-style-attr false
+det->ind true->false: earlier [] new [head1 head2 phase tail1 tail2] inline-style-attr false
+ind->det false->true: earlier [head1 head2 phase tail1 tail2] new [] inline-style-attr true
+ind->det true->false: earlier [head1 head2 tail1 tail2] new [phase] inline-style-attr true
+
+# Reading: in Playwright's WebKit, a shadow tree in which an element has an
+# inline style takes a change of reduced motion in #401's sequence, and one in
+# which none has keeps the result from before it. The determinate linear
+# indicator sets `--_progress-indicator-progress` on `.indicator`, so it takes
+# the change. The indeterminate one sets nothing, and keeps the wave's `phase`
+# under reduced motion. The cause inside WebKit wasn't read.
+
+# Added 2026-12-01 for the amendment to the ruling on LP-D5. Copied from #384's branch at 6af69535c,
+# .plan/circular-progress-indicator-1/probes/r401.txt, where the stand-in's lines for each engine are.
+## r401-mode-change.browser.test.ts.txt, in slot h at ac9bc933c (#410's code, #383's core).
+# mx-linear-progress-indicator, wavy, through #401's sequence; the new instance is first drawn
+# indeterminate and then given value 0.5, or first drawn at 0.5 and then has its value removed.
+# After the change, CSS transitions are listed as transition:<property>.
+PROBE webkit
+ind then det false->true: first drawing [head1 head2 phase tail1 tail2] after the change [phase transition:--_progress-indicator-progress]
+ind then det true->false: first drawing [head1 head2 phase tail1 tail2] after the change [phase transition:--_progress-indicator-progress]
+det then ind false->true: first drawing [] after the change [head1 head2 tail1 tail2]
+det then ind true->false: first drawing [phase] after the change [head1 head2 phase tail1 tail2 transition:--_progress-indicator-progress]
+PROBE chromium
+ind then det false->true: first drawing [head1 head2 tail1 tail2] after the change []
+ind then det true->false: first drawing [head1 head2 phase tail1 tail2] after the change [phase transition:--_progress-indicator-progress]
+det then ind false->true: first drawing [] after the change [head1 head2 tail1 tail2]
+det then ind true->false: first drawing [phase] after the change [head1 head2 phase tail1 tail2 transition:--_progress-indicator-progress]
+
+# Reading, in Playwright's WebKit:
+# - A shadow tree that has an inline style on any of its elements when it is first drawn takes
+#   the change, for the rules on :host, on the element that carries the style, on a sibling,
+#   and on an SVG <g> and path inside it. The stand-in shows it for an inline style on a div
+#   and on an SVG path.
+# - An inline style on the host, in the page's tree, doesn't: the tree keeps the stale result.
+# - An inline style set after the first drawing doesn't: the tree keeps the stale result. With
+#   #383's core, an indicator first drawn indeterminate and then given a value runs the wave's
+#   travel and the value's transition under reduced motion, where Chromium runs neither.
+# - A tree first drawn with an inline style keeps taking the change after the style is removed.
+# The cause inside WebKit wasn't read.
+
+## probes/r401-stand-in.browser.test.ts.txt, in slot c at 9aac526ff (no material-x code is used), in WebKit:
+inline on none false->true: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on none true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on indicator false->true: earlier [g host indicator path sibling] new []
+inline on indicator true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on sibling false->true: earlier [g host indicator path sibling] new []
+inline on sibling true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on path false->true: earlier [g host indicator path sibling] new []
+inline on path true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on host false->true: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on host true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+ind then det false->true: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr "--_probe-progress: 0.5;"
+ind then det true->false: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr "--_probe-progress: 0.5;"
+det then ind false->true: first drawing [] after the change [] style attr ""
+det then ind true->false: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr ""
