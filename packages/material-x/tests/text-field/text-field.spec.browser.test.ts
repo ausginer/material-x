@@ -557,6 +557,17 @@ describe.each(CASES)('$tag $name populated label contract', (testCase) => {
   });
 });
 
+/**
+ * The container's block padding around a populated field's content, in px.
+ *
+ * source: https://m3.material.io/components/text-fields/specs, section
+ *   Measurements, the text table, row "Top/bottom padding 8dp", read by the
+ *   owner, 2026-12-01.
+ * reviewed: 2026-12-01
+ * reason: no current token gives the text field's block padding.
+ */
+const FOCUS_PADDING_BLOCK = 8;
+
 describe.each(CASES.filter(({ outlined }) => !outlined))(
   '$tag $name populated label position contract',
   (testCase) => {
@@ -565,7 +576,6 @@ describe.each(CASES.filter(({ outlined }) => !outlined))(
     // A missing token fails the file here, where `fails` doesn't invert it.
     beforeAll(async () => {
       values = await resolveTokens(testCase, 'rest', [
-        'container.focus.padding.block',
         'label-text.populated.line-height',
       ]);
     });
@@ -590,7 +600,7 @@ describe.each(CASES.filter(({ outlined }) => !outlined))(
       ).getBoundingClientRect();
 
       expect((top + bottom) / 2 - container.top).toBe(
-        pixels(values['container.focus.padding.block']!) +
+        FOCUS_PADDING_BLOCK +
           pixels(values['label-text.populated.line-height']!) / 2,
       );
     });
