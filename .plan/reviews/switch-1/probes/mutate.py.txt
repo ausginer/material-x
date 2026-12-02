@@ -1,0 +1,35 @@
+import subprocess, sys, re, os
+ROOT = '/workspaces/worktrees/h/packages/material-x/'
+CORE = 'src/core/elements/HostCheckableCore.ts'
+CSS = 'src/switch/styles/default/main.styles.css'
+SB = 'tests/switch/switch.browser.test.ts'
+W = [
+ ('SW-T1', CORE, "        if (!event.defaultPrevented) {\n", "        if (true) {\n", SB, 'activation'),
+ ('SW-T2', CORE, "innards.setFormValue(value ? (host.value ?? 'on') : null);", "innards.setFormValue(host.value ?? 'on');", SB, 'form'),
+ ('SW-T3', CORE, "    claims.set({ tabindex: '0' });\n", "    void claims;\n", SB, 'focus'),
+ ('SW-T4', CORE, "      toggleState(innards, 'error', value);\n", "      void value;\n", SB, 'states'),
+ ('SW-T5', CSS, ":host:has(.unselected-icon:has-slotted) {", ":host(.never) {", SB, 'icons'),
+ ('SW-T6', CSS, "  inset-inline-start: calc(var(--_centre) - var(--_state-layer-size) / 2);", "  left: calc(var(--_centre) - var(--_state-layer-size) / 2);", SB, 'handle place'),
+ ('SW-T7', CSS, "@media (prefers-reduced-motion: reduce) {", "@media (prefers-reduced-motion: never) {", 'tests/switch/switch-motion.browser.test.ts', 'motion'),
+ ('SW-T9', 'src/switch/switch.ts', "[pressTargetStyles, defaultStyles]", "[defaultStyles]", SB, 'press target'),
+ ('A11Y', CORE, "  const innards = internals(host);\n", "  const innards = internals(host);\n  innards.role = null;\n  root.querySelector(anchor)!.setAttribute('role', 'switch');\n", 'tests/switch/switch-a11y.browser.test.ts', 'accessibility'),
+ ('R-SPACE', CORE, "        // The page doesn't scroll.\n        event.preventDefault();\n", "", SB, 'scroll'),
+ ('R-FIELDSET', CORE, "      innards.ariaDisabled = host.matches(':disabled') ? 'true' : null;\n", "      innards.ariaDisabled = host.hasAttribute('disabled') ? 'true' : null;\n", 'tests/switch/switch-a11y.browser.test.ts', 'disabled'),
+]
+engine = sys.argv[1]; only = sys.argv[2:]
+proj = 'browser' if engine == 'chromium' else f'browser/{engine}'
+env = dict(os.environ, MX_TEST_ENGINES=engine)
+for wid, path, old, new, test, name in W:
+    if only and wid not in only: continue
+    p = ROOT + path; src = open(p).read()
+    assert src.count(old) == 1, (wid, old)
+    open(p, 'w').write(src.replace(old, new))
+    try:
+        out = subprocess.run(['aube','exec','vitest','run','-c','vitest.config.ts','--project',proj,test,'-t',name],
+                             cwd=ROOT, env=env, capture_output=True, text=True, timeout=500).stdout
+    finally:
+        open(p, 'w').write(src)
+    out = re.sub(r'\x1b\[[0-9;]*m','',out)
+    fails = [l.strip() for l in out.splitlines() if re.search(r'^\s+×', l)]
+    tot = [l.strip() for l in out.splitlines() if 'Tests ' in l]
+    print(f'{engine} {wid}: {tot} {fails}', flush=True)
