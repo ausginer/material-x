@@ -11,9 +11,25 @@ import {
 /**
  * Visual contract shared by every `CheckableCore` element: the touch target is
  * the tokenized state-layer box, it is fully rounded, and the glyph is rendered
- * at the tokenized icon size. Component-specific tokens (the checkbox outline
- * and container box, the radio glyph geometry) live in each variant's spec.
+ * at its icon size: the radio's token, and the checkbox's size given by hand.
+ * Component-specific tokens (the checkbox outline and container box, the radio
+ * glyph geometry) live in each variant's spec.
  */
+
+/**
+ * The checkbox's icon size.
+ *
+ * source: Figma, the owner's copy of 'Material 3 Design Kit (Community)',
+ *   component `check`, 24 × 24, read by the owner, 2026-12-01. The kit's
+ *   version is unknown; the file was last edited about 8 months before the
+ *   reading. Node not recorded.
+ * reviewed: 2026-12-01
+ * reason: the store's `md.comp.checkbox.icon.size`, 18dp, is the container's
+ *   size, and the `check_small` and `check_indeterminate_small` Material
+ *   Symbols are drawn at 24px, overflowing it.
+ */
+const CHECKBOX_ICON_SIZE = '24px';
+
 function createCheckable(testCase: CheckableSpecCase): HTMLElement {
   const element = document.createElement(testCase.tag);
   document.body.append(element);
@@ -30,23 +46,27 @@ function getIcon(element: HTMLElement, selector: string): HTMLElement {
   return icon;
 }
 
-async function coreTokens(testCase: CheckableSpecCase) {
-  return await commands.resolveTokenContract({
+async function coreToken(
+  testCase: CheckableSpecCase,
+  token: string,
+): Promise<string> {
+  const { values } = await commands.resolveTokenContract({
     contract: testCase.contract,
     state: 'default',
-    tokens: ['state-layer.size', 'icon.size'],
+    tokens: [token],
   });
+
+  return String(values[token]!);
 }
 
 describe.each(CHECKABLE_SPEC_CASES)(
   '$name core visual contract',
   (testCase) => {
     it('should render the tokenized state-layer size as the touch target', async () => {
-      const expected = await coreTokens(testCase);
+      const size = pixels(await coreToken(testCase, 'state-layer.size'));
       const element = createCheckable(testCase);
 
       const { width, height } = element.getBoundingClientRect();
-      const size = pixels(expected.values['state-layer.size']!);
 
       expect(width).toBe(size);
       expect(height).toBe(size);
@@ -59,13 +79,16 @@ describe.each(CHECKABLE_SPEC_CASES)(
       expect(pixels(getComputedStyle(element).borderRadius)).toBe(height / 2);
     });
 
-    it('should render the tokenized icon size', async () => {
-      const expected = await coreTokens(testCase);
+    it('should render the icon size', async () => {
+      const expected =
+        testCase.tag === 'mx-checkbox'
+          ? CHECKBOX_ICON_SIZE
+          : await coreToken(testCase, 'icon.size');
       const element = createCheckable(testCase);
 
       expect(
         getComputedStyle(getIcon(element, testCase.iconSelector)).fontSize,
-      ).toBe(expected.values['icon.size']);
+      ).toBe(expected);
     });
   },
 );

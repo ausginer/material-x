@@ -21,6 +21,7 @@ Project status: early-stage / pre-release.
 - `mx-divider`
 - `mx-fab`
 - `mx-icon`
+- `mx-linear-progress-indicator`
 - `mx-loading-indicator`
 - `mx-list`
 - `mx-list-item`

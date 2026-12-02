@@ -33,23 +33,23 @@ export function useContext<
   effect: ContextEffect<T, A>,
 ): void {
   _useContext(host, ctx, parents, (data) => {
-    if (data) {
-      for (const [attr, { from }] of Object.entries(attributes)) {
-        effect(attr, from(null), from(data.provider.getAttribute(attr)));
-      }
-
-      return data.emitter.on((attr, oldValue, newValue) => {
-        if (attr in attributes) {
-          const { from } = attributes[attr as keyof typeof attributes];
-          effect(
-            attr as keyof typeof attributes,
-            from(oldValue),
-            from(newValue),
-          );
-        }
-      });
+    // Each connection starts with one delivery of every attribute, from `null`
+    // to the provider's value. A connection that no provider answers gets the
+    // delivery of a provider that has none of the attributes, so the effect
+    // drops what an earlier provider gave.
+    for (const [attr, { from }] of Object.entries(attributes)) {
+      effect(
+        attr,
+        from(null),
+        from(data ? data.provider.getAttribute(attr) : null),
+      );
     }
 
-    return undefined;
+    return data?.emitter.on((attr, oldValue, newValue) => {
+      if (attr in attributes) {
+        const { from } = attributes[attr as keyof typeof attributes];
+        effect(attr as keyof typeof attributes, from(oldValue), from(newValue));
+      }
+    });
   });
 }
