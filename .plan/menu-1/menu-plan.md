@@ -188,3 +188,62 @@ Witness: with the divider's values removed from the menu's styles, the four rows
   - _Questions for the owner_ listed `RD-91`'s Q1, recommended (a), and #414's Q3, recommended (a).
 - **2026-12-02, `RD-91`'s Q2 restated,** when the owner confirmed that the expressive menu has dividers. Until then, _Waiting on the owner_'s bullet on Q2 said: _"For (a), stage 1 adds the divider's space and its row, a literal from the redline that the owner supplies. For (b), the plan gains a group element first, and the architect amends it before the implementer starts. For (c), nothing changes. Until the answer, the menu draws no space around a divider."_ _Questions for the owner_ recommended _"(a) if the spec page draws a divider, and (b) if it doesn't."_
 - **2026-12-02, the ruling on `RD-91`'s Q2** ([above](#ruling-of-2026-12-02-on-rd-91s-q2)), with `RD-91` property 10 amended. Until then, _The answer in short_ said: _"**One value waits for the owner:** the space around a divider, `RD-91`'s Q2, because the expressive redline draws none. The container's block padding is 2, from that redline ([ruling](#ruling-of-2026-12-02-on-the-expressive-redline))."_ _Waiting on the owner_ said: _"**`RD-91`'s Q2, the space around a divider.** For (a) or (b), stage 1 adds the divider's space and its row, a literal with the answer's source. For (c), nothing changes. Until the answer, the menu draws no space around a divider."_ _Questions for the owner_ listed Q2, recommended (a) if a figure of the spec page measures a divider, and (b) if none does.
+- **2026-12-02, the acceptance of #429** ([below](#acceptance-of-429-2026-12-02)), with #435 amended to r1, and #438 joining the unit once `main` brings #432. Nothing replaced.
+
+## Acceptance of #429, 2026-12-02
+
+**Accepted by the architect at `3c082209c`,** the head of #429, against each issue that it closes, as its contract reads at that commit, on the coordinator's task, in slot b:
+
+| Issue | Contract | Decisions it names |
+| --- | --- | --- |
+| #414 | #414 r5 | `repo:RD-86` property 2; `repo:RD-91` property 10, through Q3's answer |
+| #419 | None: no `tier:` label, so a work item, judged by its record | `repo:RD-90`; `repo:RD-91` with its three amendments; this plan |
+| #435 | #435 r1 | None |
+
+#414 and #435 have an _Accepted for closure at `3c082209c`_ comment, because they have a `tier:` label ([Closing](../../.agents/docs/findings.md#closing)). #419 has none, so [`work-queue.md`](../../.agents/docs/work-queue.md#closing) closes it at the merge. Before posting, the architect read each issue's comments. #414 has Amendments 1 to 5 and two comments by the coordinator: a routing note, and Q3's answer, which the body records. #435 has Amendment 1, which this acceptance posted. #429 says `Closes` for all three. Main's finding tool, at `2f9f4216f`, reads #414 r5 and #435 r1. The branch's tool refuses #414 until `main` is merged in, for the edits that Amendments 4 and 5 record (#446).
+
+**#435 needed its amendment first.** The coordinator relayed #432's recheck note: in WebKit, 5 of 17 failures that it logged fired no event, and r0 named only Banana. The architect's probe at `3c082209c` ([readings](checks/acceptance-435.txt), [probe](checks/acceptance-435-probe.py), [geometry](checks/acceptance-435-geometry.py)), one engine at a time:
+
+- **r0's witness fails in Chromium at this head.** The menu's block padding is 2 px since `RD-91`'s second amendment, so Cherry's centre at the first keyframe, 89.6 px, is 0.4 px inside Banana's 46–90 px, the same in the three engines. Without the wait, the row fires at Banana in Firefox and WebKit and at Cherry in Chromium. An acceptance against r0 would say that a witness holds that doesn't.
+- **The no-event outcome is #435's cause.** A copy of the row that presses Date, 9.2 px inside Cherry's final box at the first keyframe, fires at Cherry when the entry finishes before the press, and fires nothing when it finishes between the press and the release, in each engine. With the wait, it fires at Date, and the row at Cherry.
+
+So Amendment 1 moves the witness to Date, adds the release to property 1, and adds the no-event outcome to _What happens_. The repair doesn't change, and nothing in it waits on the owner.
+
+**What it rests on:**
+
+- **`verify` 46969918205 passed at `3c082209c`,** with every job. That head has #434's baselines, merged at `d7532da05` and recorded at `3830b4ae9`, which the owner and the coordinator read: real icons, no focus ring, and one-line items with their label on their icons' axis.
+- **#414 r5 property 1, and `RD-91`:** the [feature proof](reviews/feature-proof-claude.md) at `f8a96a9fd` and rechecks [1](reviews/recheck-claude.md) to [6](reviews/recheck-6-claude.md), each in the three engines. The [fifth](reviews/recheck-5-claude.md) reads the block padding and a divider's space against `RD-91`'s second and third amendments. The [sixth](reviews/recheck-6-claude.md) reads #414 r5 at `3830b4ae9`, and finds every one-line item `menu-item.height`, 44, with recheck-6-1 and recheck-6-2, both tier C.
+- **`3c082209c` fixes recheck-6-1 and recheck-6-2,** read by the architect. It changes two test files and the report. The select's height row reads Apple, which has both icons, beside Banana, in both variants and both colour styles, and the menu spec's header names the axis row. The implementer's [witness](checks/recheck-6-fix-witness.txt) restores `grid-template-rows: auto auto`: the menu's 2 rows and the select's 4 new rows fail in Chromium, which is recheck-6-1's required property. No review followed. None is owed for rows that widen a witness: `verify` runs them in the three engines, and the implementer's mutation shows that they catch the defect.
+- **#435 r1 property 1:** `press` in `select.browser.test.ts` settles the select's shadow-tree animations before it reads an option's point, unchanged since `72b9c236a`, which the [second recheck](reviews/recheck-2-claude.md) read. The witness is the architect's probe above. No review has read r1's witness: the reading is mechanical, and it is committed for any role to repeat.
+- **#419:** the plan's stages and _What the unit delivers_ are on the branch, read by the feature proof and the rechecks. `RD-91`'s and `RD-72`'s status sentences name #429. `RD-90` holds without code.
+- **No decision is minted, and no status sentence is owed.**
+
+**`main` before the merge: not a `main`-only update.** #432 merges into `main` first, and #423 next. Simulated with `git merge-tree`, with `main` at `2f9f4216f`, and #432 at `ffe9c77bf` and #423 at `5c9a0ab09` each taken as a squash: the merge into this branch conflicts in two files under `packages/material-x/`, which both #432 and this branch change.
+
+- `tests/select/select.spec.browser.test.ts`: #432 adds 118 lines, two `describe` blocks, just above the menu contract that this branch replaces.
+- `tests/select/__screenshots__/select.visual.browser.test.ts/select-filled-open-chromium-linux.png`: #433 recorded it for #432's field, and #434 for this branch's menu. Neither image draws both.
+
+#432's plan also gives this branch #438 r0, tier C, when it merges after #432: the select's `input-text.placeholder.color` entry goes, with #438's row (_Not in scope_ there, work list item 8). So the update is an implementer's, on this branch, and not the watcher's:
+
+1. **Merge `main`.** The resolved `select.spec.browser.test.ts` is this branch's file at `3c082209c` with #432's 118 added lines and no other change. The conflicting image is re-recorded in step 3.
+2. **#438 r0:** the entry and its comment leave `src/select/styles/default/tokens.ts`, and `select.spec.browser.test.ts` gains #438's row, property 2's witness. #429's description says `Closes #438`.
+3. **The baselines:** the select's and the menu's visual rows that fail on the updated head are re-recorded by the `baselines` workflow, which the owner reads. `main` brings #415's comparator, which counts antialiased pixels, so the menu's baselines may fail too.
+4. **A review** reads #438 r0 and the merge's resolution, and the architect then accepts #438.
+
+**The acceptance of #414, #419 and #435 holds across that update** when:
+
+- the merge brings only `main`'s commits, and resolves `select.spec.browser.test.ts` as step 1 says;
+- after `3c082209c`, the branch's own changes under `packages/material-x/` are step 2's entry, comment and row, and baseline images under `tests/select/__screenshots__/` and `tests/menu/__screenshots__/`;
+- the owner reads the re-recorded baselines;
+- `verify` passes on the final head.
+
+Otherwise, or after an amendment of #414 or #435, or a change of `RD-86` property 2, `RD-90` or `RD-91`, the acceptance is given again.
+
+**Open, beyond the acceptance:**
+
+- **#438, tier C:** steps 1 to 4. It isn't accepted here.
+- **#429's description** still has a _Pending_ section that says the block padding draws 8px with no row and that a divider has no space of its own. Both have their rows since `a30a7f8b2`. It is the coordinator's to correct, with `Closes #438`.
+- **The documentation item** in _Proposed queue items_ stays the coordinator's after the merge.
+- No new finding.
+
+**Next:** an implementer does steps 1 to 3 once #432 and #423 have merged, then a review does step 4. The owner merges #429 after the architect's acceptance of #438 and `verify` on the final head.
