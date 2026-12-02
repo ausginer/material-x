@@ -7,7 +7,7 @@
 - **One unit, in two stages, on this branch and one pull request.** Stage 1 is `mx-menu` and `mx-menu-item` alone. Stage 2 puts the select's popup on an `mx-menu`, draws `mx-option` with the item's shared styles, and adds the select's `color`, which closes #414.
 - **The menu's focus is on its items, and the select keeps `aria-activedescendant`.** The two never meet, because the menu moves focus only to its own items (`RD-91` property 7.2).
 - **The select's slot stays its options' scroll container,** inside the menu's own scroll container, which then doesn't scroll. A probe read it in Chromium, Firefox and WebKit, so the select's reveal of the active option doesn't change and nothing reaches into the menu's shadow tree.
-- **Two values wait for the owner:** the container's block padding (#414's Q3), and the separation in the first unit (`RD-91`'s Q1), with the space around a divider if it is (a). Everything else is ready for an implementer.
+- **One value waits for the owner:** the space around a divider, `RD-91`'s Q2, because the expressive redline draws none. The container's block padding is 2, from that redline ([ruling](#ruling-of-2026-12-02-on-the-expressive-redline)).
 
 ## Inputs
 
@@ -49,13 +49,12 @@ The select's template has `<mx-menu class="menu" part="menu" role="listbox" popo
 
 ## Stages
 
-1. **`mx-menu` and `mx-menu-item`,** with the shared item core and styles, the menu's tokens, its JSDoc, `menu.mdx` and stories, and its rows. The block padding stays the select's 8px until #414's Q3 is answered, with no row (_Waiting on the owner_).
+1. **`mx-menu` and `mx-menu-item`,** with the shared item core and styles, the menu's tokens, its JSDoc, `menu.mdx` and stories, and its rows. The container's block padding is 2, with its row ([ruling](#ruling-of-2026-12-02-on-the-expressive-redline)).
 2. **The select on the menu:** MN-D4, the option on the shared core and styles, the select's `color`, and #414's rows. The select's rows pass unedited, except the menu's spec rows, which #414 replaces, and its visual baselines.
 
 ## Waiting on the owner
 
-- **#414's Q3, the container's block padding.** The menu draws 8px, the select's value today, until the answer. Then the value and its row follow the answer: a literal row with the spec page as its source for (a), or `md.comp.menus.group.padding` for (b). #414 doesn't close without that row.
-- **`RD-91`'s Q1, the separation.** For (a), stage 1 adds the divider's space and its row, a literal from the spec page. For (b) or (c), the plan gains a group element first, and the architect amends it before stage 1 starts.
+- **`RD-91`'s Q2, the space around a divider.** For (a), stage 1 adds the divider's space and its row, a literal from the redline that the owner supplies. For (b), the plan gains a group element first, and the architect amends it before the implementer starts. For (c), nothing changes. Until the answer, the menu draws no space around a divider.
 
 ## Stopping boundary
 
@@ -105,8 +104,7 @@ The pull request opens with `record-baselines`, because the select's open menu d
 
 ## Questions for the owner
 
-- **`repo:RD-91`, [Q1: which separation does the first unit have?](../decisions/RD-91.md#q1--which-separation-does-the-first-unit-have)** Recommended: (a), dividers.
-- **#414's Q3, the container's block padding,** asked in #414 r2. Recommended: (a), a literal from the spec page.
+- **`repo:RD-91`, [Q2: where does the space around a divider come from?](../decisions/RD-91.md#q2--where-does-the-space-around-a-divider-come-from)** Recommended: (a) if the spec page draws a divider, and (b) if it doesn't.
 
 ## Record entries
 
@@ -133,6 +131,34 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
 - **feature-proof-1: the vibrant set's gap.** The required property is the proof's. The vibrant set gives a selected disabled item's opacities, and no colour and no container opacity. A selected item's colours are the closest that the set gives. The standard set's container opacity is the only token for a selected disabled container, and its 0.38 equals every other selected disabled opacity in both sets (MN-D2).
 - **feature-proof-3** follows from property 7.1 and MN-D3, now worded _outside the menu's flat tree_. **feature-proof-4, 5 and 7** need no ruling. The divider's size in a bounded menu, feature-proof-5, doesn't wait on the owner's value for the space around it.
 
+## Ruling of 2026-12-02 on the expressive redline
+
+**Ruled by the architect** at `ae2656afd`, on the coordinator's request, from a screenshot of the expressive menus spec page's redline that the owner supplied, read by the architect. The owner answered (a) to #414's Q3 and to `RD-91`'s Q1, a literal from the spec page for each. The screenshot isn't committed: the values below are its record.
+
+**The redline, in words.** It draws a vertical menu of two groups, in dp:
+
+- **The container:** 2 between its top edge and the first item, and 2 between the last item and its bottom edge. 4 between each inline edge and the items. A corner of 16.
+- **The items:** 48 high, with 2 between two items of a group. 12 from an item's inline start to its leading icon or its label, and 12 from its trailing icon or trailing text to its inline end. Icons 20, leading and trailing. 8 between an item's leading icon and its label, and between its label and its trailing text. A highlighted item's corner is 4, and 12 for the last item of the last group.
+- **The groups:** two separate surfaces, 2 apart, with no line between them. The corner where the first group meets the gap is 8. The second group starts with a section label 32 high.
+
+**What it gives.**
+
+- **#414's Q3: the container's block padding is 2** at each block edge, a literal whose source is this record (`RD-91` property 10). The store's `group.padding` is also 2, but Q3 (a) chose the literal, so the row reads no token.
+- **`RD-91`'s Q1 (a) has no value yet.** The redline separates groups by a gap and draws no divider, so the space around a divider isn't on it. `RD-91`'s Q2 asks for its source. The groups' own values agree with the store: `group.shape` 8, `group.padding` 2, `gap` 2.
+- **Where the redline and the tokens differ, the tokens apply** (#414's Q2 (a)): the item is 44 high, `menu-item.height`, and the space between an item's parts is 12, `menu-item.between-space`. The leading and trailing space, 16, is the redline's 4 and 12 together.
+
+**Not ruled:** the redline's 4 between the container's inline edges and the items, and its 2 between two items. No token gives either, the menu draws neither today, and no question asks for them. They would be a finding of their own, if the owner wants them.
+
+**The implementation, for the implementer, on this branch:**
+
+1. `src/menu/styles/default/tokens.ts`: `menu.container.padding.block` is `2px`. Its comment names this record as the value's source, and no longer waits for #414.
+2. `src/menu/menu.mdx`: the sentence that says the block padding is 8px until the specification's value is confirmed says that it is 2, from the expressive spec page.
+3. **The rows:** a row of the container's block padding in `tests/menu/menu.spec.browser.test.ts`, and one in `tests/select/select.spec.browser.test.ts` in each variant and colour style. Each compares the start and the end padding with a literal of `2px`, with `repo:RD-86` property 2's provenance: the source is `RD-91` property 10 and this ruling, reviewed 2026-12-02, and the reason is that no token of `md.comp.menus` gives the vertical menu's container block padding. The two file comments that say the padding has no row lose that sentence.
+4. **The visual baselines** of the menu and of the select's open menu change, because the container is 12 shorter. They're re-recorded in CI, as `test-architecture.md` says.
+5. `RD-91`'s second amendment names #429 in its status paragraph.
+
+Witness: with `menu.container.padding.block` at `8px`, both new rows fail, and they pass at `2px`.
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-90` and `RD-91`.
@@ -142,3 +168,8 @@ For the coordinator, under the epic #420, each in [`work-queue.md`](../../.agent
   - MN-D3 said: _"The close on focus loss listens for `focusout` to a target outside the menu, as the select does."_ It had no paragraph on the close after activation.
   - MN-D4 said: _"its slot's scroll rules gain `flex: 0 1 auto`."_
   - MN-T3 said _"a cancelled `click` leaves it open"_. MN-T4 had no row of focus between foreign content, and said _"the composing slot scrolls and the menu's slot doesn't (7.5)"_. The select's bullet had no selected disabled option.
+- **2026-12-02, the ruling on the expressive redline** ([above](#ruling-of-2026-12-02-on-the-expressive-redline)), with `RD-91` property 10 amended and its Q2 added. Until then:
+  - _The answer in short_ said: _"**Two values wait for the owner:** the container's block padding (#414's Q3), and the separation in the first unit (`RD-91`'s Q1), with the space around a divider if it is (a). Everything else is ready for an implementer."_
+  - Stage 1 said: _"The block padding stays the select's 8px until #414's Q3 is answered, with no row (*Waiting on the owner*)."_
+  - _Waiting on the owner_ had a bullet on #414's Q3: _"The menu draws 8px, the select's value today, until the answer. Then the value and its row follow the answer: a literal row with the spec page as its source for (a), or `md.comp.menus.group.padding` for (b). #414 doesn't close without that row."_ Its bullet on `RD-91`'s Q1 said: _"For (a), stage 1 adds the divider's space and its row, a literal from the spec page. For (b) or (c), the plan gains a group element first, and the architect amends it before stage 1 starts."_
+  - _Questions for the owner_ listed `RD-91`'s Q1, recommended (a), and #414's Q3, recommended (a).
