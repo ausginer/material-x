@@ -1,0 +1,44 @@
+The merge of main into material-x/menu-1, and #438 r0, read 2026-12-02 in slot b.
+
+Branch at 74cac1259 (the acceptance), merged with origin/main at e77c28684
+(#432, #451, #423 among it) as c52e8cc8a; #438 r0 as 44223db4c.
+
+## The conflicts
+
+- tests/select/select.spec.browser.test.ts: resolved as the branch's file,
+  which equals 3c082209c's, with the 118 lines that main adds to it since the
+  merge base be07abc74 (#432), verbatim, inserted above the branch's menu
+  contract section, where #432 put them above the old menu contract. Read
+  with diff: the 118 lines that the resolution adds to 3c082209c's file equal
+  #432's added lines, and it removes none.
+- tests/select/__screenshots__/select.visual.browser.test.ts/select-filled-open-chromium-linux.png:
+  main's side, #433's image for #432's field. CI re-records it.
+
+## The acceptance's conditions, read with git diff at 44223db4c
+
+1. select.spec.browser.test.ts against 3c082209c: 139 lines added, 0 removed:
+   #432's 118 lines and #438's row (21 lines, the describe "select empty label
+   contract").
+2. Files under packages/material-x that differ from 3c082209c:
+   16 files differ; 13 are main's alone; the others:
+     packages/material-x/src/select/styles/default/tokens.ts
+     packages/material-x/tests/select/__screenshots__/select.visual.browser.test.ts/select-filled-open-chromium-linux.png
+     packages/material-x/tests/select/select.spec.browser.test.ts
+   tokens.ts loses #438's entry and its comment (3 lines), and nothing else.
+
+## #438 r0's witness, tests/select/select.spec.browser.test.ts -t "#438", Chromium
+
+## A: the entry and its comment restored (before the repair)
+      Tests  2 passed | 212 skipped (214)
+
+## B: the entry removed, and the field's .label drawn in --_input-text-placeholder-color
+     × should draw the empty filled select’s label at rest in its set’s label colour (#438) 162ms
+     × should draw the empty outlined select’s label at rest in its set’s label colour (#438) 72ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 212 skipped (214)
+
+## Rows at 44223db4c
+
+- spec, select.spec.browser.test.ts: 214 passed in Chromium, Firefox and WebKit.
+- browser, tests/select/ and tests/menu/: 205 passed, 1 skipped, in Chromium.
+- Format, lint and typecheck pass on the changed files.

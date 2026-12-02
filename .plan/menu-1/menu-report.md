@@ -160,6 +160,15 @@ On the [sixth recheck](reviews/recheck-6-claude.md) at `8bc87f418`.
 
 **Witness,** in Chromium, with the readings in [`recheck-6-fix-witness.txt`](checks/recheck-6-fix-witness.txt). Under r6-rows-auto, the item's rows as `auto auto`, 6 rows fail: the menu's two rows, and the select's _with icons_ row in each of its 4 describes, with 46 for 44. No other row fails. Unmutated, `menu.spec` and `select.spec` pass 231 of 231. The rows draw nothing, so no visual row changes.
 
+## The merge of `main` and #438
+
+**Written by the implementer on 2026-12-02,** on the coordinator's task and the architect's [acceptance](menu-plan.md#acceptance-of-429-2026-12-02) at `74cac1259`. [Readings](checks/merge-main-438.txt).
+
+- **The merge** of `origin/main` at `e77c28684`, which brings #432 and #423, is `c52e8cc8a`. `select.spec.browser.test.ts` is this branch's file with #432's 118 lines, verbatim, above the menu contract. The conflicting `select-filled-open-chromium-linux.png` is `main`'s, and CI re-records it.
+- **#438 r0:** the select's `input-text.placeholder.color` entry and its comment are gone, and nothing under `src/` names the property. The row _select empty label contract_ compares an empty select's resting label, filled and outlined, with its set's `text-field.label-text.color`, resolved by name. It passes with the entry restored, and fails with the entry removed while the field's `.label` reads `--_input-text-placeholder-color`.
+- **The acceptance's conditions:** after `3c082209c`, the spec file gains 139 lines and loses none, #432's 118 and #438's row. Under `packages/material-x/`, the other files that differ from `3c082209c` are `main`'s alone, except `tokens.ts`'s 3 lines and the image. The owner reads the re-recorded baselines, and `verify` runs on the final head.
+- **Rows:** the select spec in the three engines, and the select's and the menu's behaviour rows in Chromium, pass.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).
