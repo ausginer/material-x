@@ -2,7 +2,7 @@
 
 **Branch:** `repo/tsrs-typecheck-1`, from `origin/main` at `be07abc74`. The plan and its implementation share the branch and one pull request, which says `Closes #439`. **Decision:** [`repo:RD-92`](../decisions/RD-92.md). The quarantine exception is listed in [`repo:RD-16`](../decisions/RD-16.md) property 6. **Size: small.**
 
-**Status: implemented 2026-12-02 on this branch.** The readings are in [`checks/typecheck-readings.md`](checks/typecheck-readings.md). Item 7 was added on 2026-12-02 by `RD-92`'s amendment, on review-1 of the [review](reviews/review-claude.md), and is unimplemented.
+**Status: implemented 2026-12-02 on this branch.** The readings are in [`checks/typecheck-readings.md`](checks/typecheck-readings.md). Item 7 was added on 2026-12-02 by `RD-92`'s amendment, on review-1 of the [review](reviews/review-claude.md), and is implemented too, with the readings in [`checks/declaration-checker-readings.md`](checks/declaration-checker-readings.md).
 
 ## The work
 
