@@ -50,6 +50,19 @@ MUTATIONS = {
         """(first < 0 ? [] : saved.slice(first + 1))""",
         """saved.slice(1)""",
     ),
+    # fp-3 of the feature proof.
+    "the body record's >= as >": (
+        """          after.createdAt >= editedAt &&
+          after.text.split('\\n').includes(record),
+      )
+    ) {
+      return [];""",
+        """          after.createdAt > editedAt &&
+          after.text.split('\\n').includes(record),
+      )
+    ) {
+      return [];""",
+    ),
     # The ruling's row.
     'no "without a revision" wording': (
         """        : savedRevision === undefined
