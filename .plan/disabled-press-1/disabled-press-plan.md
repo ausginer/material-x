@@ -1,6 +1,6 @@
 # A press on a disabled button or link — plan
 
-**Planned 2026-12-02 by the architect, on `material-x/disabled-press-1`,** for #166 (`repo:RF-101`) and #167 (`repo:RF-102`), requested by the coordinator. Read at `origin/main` `6579daf5c`, after #412 and #422. The contracts are the two issues' bodies, which this plan's readings take to revision 1. The plan names their properties and restates none. The labels `DP-…` are local to this plan.
+**Planned 2026-12-02 by the architect, on `material-x/disabled-press-1`,** for #166 (`repo:RF-101`) and #167 (`repo:RF-102`), requested by the coordinator. Read at `origin/main` `6579daf5c`, after #412 and #422. The plan's readings take both findings to revision 1, whose bodies and first amendments are drafted in [`issue-drafts/`](issue-drafts/) and not yet posted. Until they are posted, after the owner's checkpoint, each issue is at revision 0, its entry on `main`. The plan names the drafts' properties and restates none, and an implementation prompt pins `#166 r1` and `#167 r1` once they are posted. The labels `DP-…` are local to this plan.
 
 ## The answer in short
 
@@ -11,7 +11,7 @@
 
 ## Inputs
 
-#166 and #167 at revision 1; #404 r1, whose property 1 gives a disabled link button's anchor `tabindex="-1"`; `repo:RF-71`'s ruling of 2026-11-22, the list items' measure for the same property; [`repo:RD-61`](../decisions/RD-61.md) property 3, which keeps `tabindex="-1"` on a disabled handle and accepts that `focus()` reaches it; the comment on #167 that relays the architect's ruling on #412: the ripple's check has to cover a group's `disabled`. Sources at `6579daf5c`: `core/src/traits/linkable.ts`, `material-x/src/button/` and its sheets, `src/core/animations/ripple/`, `src/fab/fab.ts`, `src/list/`.
+#166 and #167 at revision 1, as drafted; #404 r1, whose property 1 gives a disabled link button's anchor `tabindex="-1"`; `repo:RF-71`'s ruling of 2026-11-22, the list items' measure for the same property; [`repo:RD-61`](../decisions/RD-61.md) property 3, which keeps `tabindex="-1"` on a disabled handle and accepts that `focus()` reaches it; the comment on #167 that relays the architect's ruling on #412: the ripple's check has to cover a group's `disabled`. Sources at `6579daf5c`: `core/src/traits/linkable.ts`, `material-x/src/button/` and its sheets, `src/core/animations/ripple/`, `src/fab/fab.ts`, `src/list/`.
 
 ## Readings
 
