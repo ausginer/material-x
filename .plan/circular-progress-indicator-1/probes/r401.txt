@@ -1,0 +1,77 @@
+# The architect's #401 probes for mx-circular-progress-indicator, 2026-12-01,
+# for the ruling on CP-D5. Each probe was copied into packages/material-x/tests/zz-probe/
+# while it ran, and removed after:
+#   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/zz-probe/<file>
+# Playwright 1.65.0: chromium-1254, firefox-1572, webkit-2388. Playwright's emulation of
+# prefers-reduced-motion, not the system setting. Names are the new instance's running
+# CSS animations, read from the host and its shadow root.
+
+## r401-stand-in.browser.test.ts.txt, in slot c at 9aac526ff (no material-x code is used).
+# The element isn't built, so a stand-in has CP-D4's shape: `.indicator` > svg > `<g>` > path,
+# and a sibling div. One constructed sheet; each of :host, `.indicator`, the sibling, the `<g>`
+# and the path runs its own animation, and the reduced-motion rule sets `animation: none` on
+# each. #401's sequence: an instance with no inline style drawn two frames and removed, the
+# setting changed, a new instance drawn two frames. The variable is where the new instance
+# has an inline custom property when it is first drawn.
+PROBE webkit
+inline on none false->true: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on none true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on indicator false->true: earlier [g host indicator path sibling] new []
+inline on indicator true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on sibling false->true: earlier [g host indicator path sibling] new []
+inline on sibling true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on path false->true: earlier [g host indicator path sibling] new []
+inline on path true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on host false->true: earlier [g host indicator path sibling] new [g host indicator path sibling]
+inline on host true->false: earlier [g host indicator path sibling] new [g host indicator path sibling]
+ind then det false->true: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr "--_probe-progress: 0.5;"
+ind then det true->false: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr "--_probe-progress: 0.5;"
+det then ind false->true: first drawing [] after the change [] style attr ""
+det then ind true->false: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr ""
+PROBE chromium
+inline on none false->true: earlier [g host indicator path sibling] new []
+inline on none true->false: earlier [] new [g host indicator path sibling]
+inline on indicator false->true: earlier [g host indicator path sibling] new []
+inline on indicator true->false: earlier [] new [g host indicator path sibling]
+inline on sibling false->true: earlier [g host indicator path sibling] new []
+inline on sibling true->false: earlier [] new [g host indicator path sibling]
+inline on path false->true: earlier [g host indicator path sibling] new []
+inline on path true->false: earlier [] new [g host indicator path sibling]
+inline on host false->true: earlier [g host indicator path sibling] new []
+inline on host true->false: earlier [] new [g host indicator path sibling]
+ind then det false->true: first drawing [] after the change [] style attr "--_probe-progress: 0.5;"
+ind then det true->false: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr "--_probe-progress: 0.5;"
+det then ind false->true: first drawing [] after the change [] style attr ""
+det then ind true->false: first drawing [g host indicator path sibling] after the change [g host indicator path sibling] style attr ""
+PROBE firefox
+(each line as Chromium's)
+# "ind then det": the new instance is first drawn with no inline style, then gets one on
+# `.indicator`, as #383's core does when a value is set. "det then ind": the reverse; the core's
+# removeProperty leaves an empty style attribute.
+
+## r401-mode-change.browser.test.ts.txt, in slot h at ac9bc933c (#410's code, #383's core).
+# mx-linear-progress-indicator, wavy, through #401's sequence; the new instance is first drawn
+# indeterminate and then given value 0.5, or first drawn at 0.5 and then has its value removed.
+# After the change, CSS transitions are listed as transition:<property>.
+PROBE webkit
+ind then det false->true: first drawing [head1 head2 phase tail1 tail2] after the change [phase transition:--_progress-indicator-progress]
+ind then det true->false: first drawing [head1 head2 phase tail1 tail2] after the change [phase transition:--_progress-indicator-progress]
+det then ind false->true: first drawing [] after the change [head1 head2 tail1 tail2]
+det then ind true->false: first drawing [phase] after the change [head1 head2 phase tail1 tail2 transition:--_progress-indicator-progress]
+PROBE chromium
+ind then det false->true: first drawing [head1 head2 tail1 tail2] after the change []
+ind then det true->false: first drawing [head1 head2 phase tail1 tail2] after the change [phase transition:--_progress-indicator-progress]
+det then ind false->true: first drawing [] after the change [head1 head2 tail1 tail2]
+det then ind true->false: first drawing [phase] after the change [head1 head2 phase tail1 tail2 transition:--_progress-indicator-progress]
+
+# Reading, in Playwright's WebKit:
+# - A shadow tree that has an inline style on any of its elements when it is first drawn takes
+#   the change, for the rules on :host, on the element that carries the style, on a sibling,
+#   and on an SVG <g> and path inside it. The stand-in shows it for an inline style on a div
+#   and on an SVG path.
+# - An inline style on the host, in the page's tree, doesn't: the tree keeps the stale result.
+# - An inline style set after the first drawing doesn't: the tree keeps the stale result. With
+#   #383's core, an indicator first drawn indeterminate and then given a value runs the wave's
+#   travel and the value's transition under reduced motion, where Chromium runs neither.
+# - A tree first drawn with an inline style keeps taking the change after the style is removed.
+# The cause inside WebKit wasn't read.

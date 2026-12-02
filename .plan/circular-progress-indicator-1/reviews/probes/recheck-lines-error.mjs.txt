@@ -1,0 +1,26 @@
+import { readFileSync } from 'node:fs';
+const tpl = readFileSync(process.argv[2], 'utf8');
+const ds = [...tpl.matchAll(/(?:\bd|to)="([^"]+)"/g)].map((m) => m[1]);
+const BOX = 48, R = 22, A = 1.6, N = 9;
+function pts(path) {
+  const [x0, y0, ...l] = path.match(/-?\d*\.?\d+/g).map(Number);
+  const p = [[x0, y0]];
+  for (let i = 0; i < l.length; i += 2) { const [x, y] = p.at(-1); p.push([x + l[i], y + l[i + 1]]); }
+  return p;
+}
+for (const [i, d] of ds.entries()) {
+  const p = pts(d);
+  const cmds = d.replace(/[^A-Za-z]/g, '');
+  let err0 = 0, err1 = 0;
+  for (let k = 0; k < p.length; k++) {
+    const [x1, y1] = p[k], [x2, y2] = p[(k + 1) % p.length];
+    for (let t = 0; t <= 1.0001; t += 0.005) {
+      const x = x1 + (x2 - x1) * t - 24, y = y1 + (y2 - y1) * t - 24;
+      const r = Math.hypot(x, y), th = Math.atan2(x, -y);
+      err0 = Math.max(err0, Math.abs(r - R));
+      err1 = Math.max(err1, Math.abs(r - (R - A * (1 - Math.cos(N * th)))));
+    }
+  }
+  const last = p.at(-1);
+  console.log(`path ${i}: cmds=${cmds} points=${p.length} closes-from=(${last.map((v) => v.toFixed(3))}) bytes=${d.length} err-vs-ring=${err0.toFixed(4)} err-vs-wave=${err1.toFixed(4)}`);
+}

@@ -1,0 +1,38 @@
+# The remediation of #430's feature proof: the probes' readings, at a0612c80b, 15:23 UTC, load average 5.49.
+
+## proof-4: probes/proof-4-dash-ends.browser.test.ts.txt
+## The last ray that meets a dash of 1/3 and of 1/2 of the wave path, and the same path cut at that share (no dash), at four sizes.
+## The cubics' cut at 1/2 isn't read: 13.5 cubics. 1/3 is at 120°, a crest; 1/2 at 180°, a trough; butt caps.
+== chromium
+40px | cubics: dash 1/3 121.75° cut 121.75°, dash 1/2 180° | lines: dash 1/3 121.75° cut 121.75°, dash 1/2 180° cut 180°
+48px | cubics: dash 1/3 121.75° cut 121.75°, dash 1/2 180° | lines: dash 1/3 122.5° cut 122.5°, dash 1/2 180° cut 180°
+96px | cubics: dash 1/3 120° cut 120.75°, dash 1/2 180° | lines: dash 1/3 121.25° cut 121.25°, dash 1/2 181.25° cut 181.25°
+480px | cubics: dash 1/3 119.5° cut 120°, dash 1/2 179.25° | lines: dash 1/3 121° cut 121°, dash 1/2 180.75° cut 180.75°
+== firefox
+40px | cubics: dash 1/3 123.5° cut 121.75°, dash 1/2 183.75° | lines: dash 1/3 121.75° cut 121.75°, dash 1/2 180° cut 180°
+48px | cubics: dash 1/3 122.5° cut 121.75°, dash 1/2 183.25° | lines: dash 1/3 122.5° cut 122.5°, dash 1/2 180° cut 180°
+96px | cubics: dash 1/3 121.5° cut 120.75°, dash 1/2 181.5° | lines: dash 1/3 121.25° cut 121.25°, dash 1/2 181.25° cut 181.25°
+480px | cubics: dash 1/3 120.25° cut 120°, dash 1/2 180.25° | lines: dash 1/3 121° cut 121°, dash 1/2 180.75° cut 180.75°
+== webkit
+40px | cubics: dash 1/3 123.5° cut 121.75°, dash 1/2 183.75° | lines: dash 1/3 121.75° cut 121.75°, dash 1/2 180° cut 180°
+48px | cubics: dash 1/3 122.5° cut 121.75°, dash 1/2 183.25° | lines: dash 1/3 122.5° cut 122.5°, dash 1/2 180° cut 180°
+96px | cubics: dash 1/3 121.5° cut 120.75°, dash 1/2 181.5° | lines: dash 1/3 121.25° cut 121.25°, dash 1/2 181.25° cut 181.25°
+480px | cubics: dash 1/3 120.25° cut 120°, dash 1/2 180.25° | lines: dash 1/3 121° cut 121°, dash 1/2 180.75° cut 180.75°
+
+## proof-4: the review's gap probe (reviews/probes/review-gap.browser.test.ts.txt) on the repaired element
+## Expected from the geometry (review §12): the wavy arc ends at 186.1° and starts at −5.2°, and the track starts at 195.6°.
+== chromium
+GAP size 48 wavy: arc ends 186°, track starts 195.5°, gap 3.65dp | track ends 344.5°, arc starts -5.25°, gap 3.94dp
+GAP size 480 wavy: arc ends 186°, track starts 195.75°, gap 3.74dp | track ends 344.25°, arc starts -5.25°, gap 4.03dp
+GAP size 40 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 341°, arc starts -6.5°, gap 3.93dp
+GAP size 400 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 341°, arc starts -6.5°, gap 3.93dp
+== firefox
+GAP size 48 wavy: arc ends 186°, track starts 195.5°, gap 3.65dp | track ends 344.5°, arc starts -5.25°, gap 3.94dp
+GAP size 480 wavy: arc ends 186°, track starts 195.75°, gap 3.74dp | track ends 344.25°, arc starts -5.25°, gap 4.03dp
+GAP size 40 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 341°, arc starts -6.5°, gap 3.93dp
+GAP size 400 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 341°, arc starts -6.5°, gap 3.93dp
+== webkit
+GAP size 48 wavy: arc ends 186°, track starts 195.5°, gap 3.65dp | track ends 344.5°, arc starts -5.25°, gap 3.94dp
+GAP size 480 wavy: arc ends 186°, track starts 195.75°, gap 3.74dp | track ends 344.25°, arc starts -5.25°, gap 4.03dp
+GAP size 40 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 341°, arc starts -6.5°, gap 3.93dp
+GAP size 400 flat: arc ends 186.5°, track starts 199°, gap 3.93dp | track ends 341°, arc starts -6.25°, gap 4.01dp

@@ -1,0 +1,99 @@
+// Architect's #401 probe for mx-circular-progress-indicator, which isn't built:
+// a stand-in shadow tree shaped as CP-D4 plans it, with one constructed sheet,
+// run through #401's sequence. Each target of the reduced-motion rule runs its
+// own animation; the rule sets `animation: none` on each. Where the inline
+// style sits is the variable: the core sets `--_progress-indicator-progress`
+// on `.indicator` when determinate and nothing when indeterminate.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+
+CSS.registerProperty({ name: '--_probe-progress', syntax: '<number>', inherits: true, initialValue: '0' });
+
+const SHEET = new CSSStyleSheet();
+SHEET.replaceSync(`
+  :host { display: inline-block; inline-size: 48px; block-size: 48px; animation: a-host 1s infinite; }
+  .indicator { animation: a-indicator 1s infinite; }
+  .other { animation: a-sibling 1s infinite; }
+  svg { display: block; inline-size: 48px; block-size: 48px; }
+  .rotation { animation: a-g 1s infinite; }
+  .active { fill: none; stroke: black; stroke-width: 4; animation: a-path 1s infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    :host, .indicator, .other, .rotation, .active { animation: none; }
+  }
+  @keyframes a-host { to { opacity: .5 } }
+  @keyframes a-indicator { to { opacity: .5 } }
+  @keyframes a-sibling { to { opacity: .5 } }
+  @keyframes a-g { to { rotate: 90deg } }
+  @keyframes a-path { to { stroke-dashoffset: 10 } }
+`);
+
+type Where = 'none' | 'indicator' | 'sibling' | 'path' | 'host';
+let next: Where = 'none';
+
+customElements.define('probe-circular', class extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.adoptedStyleSheets = [SHEET];
+    root.innerHTML = `<div class="indicator"><svg viewBox="0 0 48 48"><g class="rotation">
+      <path class="active" pathLength="100" d="M24 2a22 22 0 1 1 0 44a22 22 0 1 1 0-44"></path>
+    </g></svg></div><div class="other"></div>`;
+    const target = {
+      none: null,
+      indicator: root.querySelector<HTMLElement>('.indicator'),
+      sibling: root.querySelector<HTMLElement>('.other'),
+      path: root.querySelector<SVGElement>('.active'),
+      host: null,
+    }[next];
+    target?.style.setProperty('--_probe-progress', '0.5');
+  }
+});
+
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const frames = async () => { await frame(); await frame(); };
+const names = (el: Element) =>
+  [...el.getAnimations(), ...el.shadowRoot!.getAnimations()]
+    .map((a) => (a as CSSAnimation).animationName.replace('a-', '')).sort().join(' ');
+
+function make(where: Where): HTMLElement {
+  next = where;
+  const el = document.createElement('probe-circular');
+  if (where === 'host') el.style.setProperty('--_probe-progress', '0.5');
+  document.body.append(el);
+  return el;
+}
+
+it('probe', async () => {
+  const out: string[] = [`PROBE ${server.browser}`];
+  for (const where of ['none', 'indicator', 'sibling', 'path', 'host'] as const) {
+    for (const [first, second] of [[false, true], [true, false]] as const) {
+      await commands.emulateReducedMotion(first);
+      const e = make('none'); await frames();
+      const before = names(e); e.remove();
+      await commands.emulateReducedMotion(second);
+      const n = make(where); await frames();
+      out.push(`inline on ${where} ${first}->${second}: earlier [${before}] new [${names(n)}]`);
+      n.remove();
+    }
+  }
+  // A drawn indicator whose mode changes: the core sets or removes the
+  // progress on `.indicator` after the first drawing.
+  for (const mode of ['ind then det', 'det then ind'] as const) {
+    for (const [first, second] of [[false, true], [true, false]] as const) {
+      await commands.emulateReducedMotion(first);
+      const e = make('none'); await frames();
+      e.remove();
+      await commands.emulateReducedMotion(second);
+      const n = make(mode === 'ind then det' ? 'none' : 'indicator'); await frames();
+      const at = names(n);
+      const ind = n.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
+      if (mode === 'ind then det') ind.style.setProperty('--_probe-progress', '0.5');
+      else ind.style.removeProperty('--_probe-progress');
+      await frames();
+      out.push(`${mode} ${first}->${second}: first drawing [${at}] after the change [${names(n)}] style attr ${JSON.stringify(ind.getAttribute('style'))}`);
+      n.remove();
+    }
+  }
+  await commands.emulateReducedMotion(false);
+  throw new Error(out.join('\n'));
+});

@@ -1,0 +1,25 @@
+# main-thread.mjs, five runs on 2026-12-02, headless Chromium in the dev container, built from the unit's source.
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 102.2 ms over 5 s, 0.338 ms per frame; inclusive ms by event: FireAnimationFrame 29, Commit 19, FunctionCall 17, PrePaint 4, Layerize 2
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 527.9 ms over 5 s, 1.754 ms per frame; inclusive ms by event: UpdateLayoutTree 243, PrePaint 33, Paint 33, FireAnimationFrame 29, Layerize 28, Commit 25
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 100.2 ms over 5 s, 0.332 ms per frame; inclusive ms by event: FireAnimationFrame 29, Commit 18, FunctionCall 16, PrePaint 4, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 546.2 ms over 5 s, 1.815 ms per frame; inclusive ms by event: UpdateLayoutTree 254, PrePaint 35, Paint 34, FireAnimationFrame 30, Layerize 28, Commit 25
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 120.2 ms over 5 s, 0.398 ms per frame; inclusive ms by event: FireAnimationFrame 34, Commit 21, FunctionCall 19, PrePaint 5, Layerize 2
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 571.0 ms over 5 s, 1.897 ms per frame; inclusive ms by event: UpdateLayoutTree 265, PrePaint 36, Paint 35, FireAnimationFrame 31, Layerize 30, Commit 27
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 115.6 ms over 5 s, 0.383 ms per frame; inclusive ms by event: FireAnimationFrame 33, Commit 21, FunctionCall 18, PrePaint 4, Layerize 2
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target crashed 
+    at measure (/workspaces/worktrees/c/.plan/circular-progress-indicator-1/checks/main-thread.mjs:64:29)
+    at async file:///workspaces/worktrees/c/.plan/circular-progress-indicator-1/checks/main-thread.mjs:115:1 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v26.13.1
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 102.2 ms over 5 s, 0.338 ms per frame; inclusive ms by event: FireAnimationFrame 29, Commit 16, FunctionCall 15, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 437.9 ms over 5 s, 1.455 ms per frame; inclusive ms by event: UpdateLayoutTree 210, Paint 28, PrePaint 28, FireAnimationFrame 24, Layerize 23, Commit 20
+# A sixth run, because the fourth run's page crashed during its indicator trace.
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 98.8 ms over 5 s, 0.327 ms per frame; inclusive ms by event: FireAnimationFrame 29, Commit 17, FunctionCall 16, PrePaint 4, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 495.7 ms over 5 s, 1.647 ms per frame; inclusive ms by event: UpdateLayoutTree 234, Paint 31, PrePaint 31, FireAnimationFrame 27, Layerize 25, Commit 23

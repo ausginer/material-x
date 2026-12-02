@@ -1,0 +1,46 @@
+# The reduced-motion probe for Q1 (a), reduced.browser.test.ts.txt, run on 2026-12-01 by the
+# architect on material-x/circular-progress-indicator-1 at 6e4f819ec, copied into
+# packages/material-x/tests/zz-probe/ while it ran and removed after:
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts \
+#     --project 'browser*' tests/zz-probe/circular-reduced.browser.test.ts
+# The probe reports by throwing, so each engine's test fails with its readings.
+# The trough, at 20°, is the stroke's centre radius in box units, as the carrier probe reads it:
+# 22 for the ring and 18.8 for the wave, read about 0.07 low.
+
+PROBE chromium
+R1 before: matchMedia false, adopted-sheet @media false
+R1 reduce on after a host was drawn and removed (#401's sequence): matchMedia true, new host's adopted-sheet @media true
+R1 reduce off again: matchMedia false, adopted-sheet @media false
+R2 grow begun 500 ms in the past: trough 18.73 (wave 18.8)
+R2 then shrink begun 500 ms in the past: trough 21.93 (ring 22)
+R3 grow running ~100 ms, then shrink begun 500 ms in the past: at once 19.21; 600 ms later 18.73 (ring 22)
+R4 grow running ~100 ms, then shrink with dur 1ms: at once 21.93; 600 ms later 21.93 (ring 22)
+R4 then grow with dur 1ms: at once 18.73 (wave 18.8)
+PROBE firefox
+R1 before: matchMedia false, adopted-sheet @media false
+R1 reduce on after a host was drawn and removed (#401's sequence): matchMedia true, new host's adopted-sheet @media true
+R1 reduce off again: matchMedia false, adopted-sheet @media false
+R2 grow begun 500 ms in the past: trough 19.48 (wave 18.8)
+R2 then shrink begun 500 ms in the past: trough 19.74 (ring 22)
+R3 grow running ~100 ms, then shrink begun 500 ms in the past: at once 19.26; 600 ms later 18.73 (ring 22)
+R4 grow running ~100 ms, then shrink with dur 1ms: at once 21.93; 600 ms later 21.93 (ring 22)
+R4 then grow with dur 1ms: at once 18.73 (wave 18.8)
+PROBE webkit
+R1 before: matchMedia false, adopted-sheet @media false
+R1 reduce on after a host was drawn and removed (#401's sequence): matchMedia true, new host's adopted-sheet @media false
+R1 reduce off again: matchMedia false, adopted-sheet @media false
+R2 grow begun 500 ms in the past: trough 18.73 (wave 18.8)
+R2 then shrink begun 500 ms in the past: trough 21.93 (ring 22)
+R3 grow running ~100 ms, then shrink begun 500 ms in the past: at once 19.36; 600 ms later 18.73 (ring 22)
+R4 grow running ~100 ms, then shrink with dur 1ms: at once 21.93; 600 ms later 21.93 (ring 22)
+R4 then grow with dur 1ms: at once 18.73 (wave 18.8)
+
+# R1: matchMedia('(prefers-reduced-motion: reduce)') follows Playwright's emulated setting in
+#     the three engines, also after a host was drawn and removed before the setting turned on
+#     (#401's sequence). There, WebKit's adopted-sheet @media keeps the old value (#401).
+# R2: beginElementAt(-0.5) ends the change at once in Chromium and WebKit, and not in Firefox.
+# R3: a change begun 500 ms in the past, over a change of the other direction that began
+#     ~100 ms before, ends on the earlier change's shape in every engine. SMIL ranks the
+#     animations by begin time.
+# R4: dur set to 1ms before beginElement() reaches the end state at once in the three
+#     engines, over a running change of the other direction too.
