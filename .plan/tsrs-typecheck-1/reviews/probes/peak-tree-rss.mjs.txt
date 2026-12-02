@@ -1,0 +1,21 @@
+// Spawns a command and samples the summed VmRSS of its process tree every 50 ms.
+import { spawn } from 'node:child_process';
+import { readFileSync, readdirSync } from 'node:fs';
+const [cmd, ...args] = process.argv.slice(2);
+const start = performance.now();
+const child = spawn(cmd, args, { stdio: 'inherit' });
+const children = () => {
+  const map = new Map();
+  for (const p of readdirSync('/proc')) {
+    if (!/^\d+$/.test(p)) continue;
+    try { const ppid = Number(readFileSync(`/proc/${p}/stat`, 'utf8').split(') ')[1].split(' ')[1]); (map.get(ppid) ?? map.set(ppid, []).get(ppid)).push(Number(p)); } catch {}
+  }
+  return map;
+};
+let peak = 0;
+const timer = setInterval(() => {
+  const map = children(); let sum = 0; const stack = [child.pid];
+  while (stack.length) { const pid = stack.pop(); try { const m = readFileSync(`/proc/${pid}/status`, 'utf8').match(/VmRSS:\s+(\d+)/); if (m) sum += Number(m[1]); } catch {} stack.push(...(map.get(pid) ?? [])); }
+  peak = Math.max(peak, sum);
+}, 50);
+child.on('exit', (code) => { clearInterval(timer); console.log(`PEAK exit=${code} wall=${((performance.now() - start) / 1000).toFixed(1)}s peak-tree-rss=${(peak / 1048576).toFixed(2)}GiB`); });

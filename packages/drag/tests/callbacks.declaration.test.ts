@@ -1,6 +1,6 @@
 /**
  * `drag:DRD-35`, `drag:DRI-8`, `drag:DRI-9` and `drag:DRI-10`: the typing of
- * `requestStep` and `use` with a receiver. Checked by `tsc`, with no run.
+ * `requestStep` and `use` with a receiver. Checked by `tsrs`, with no run.
  */
 import { assertType, describe, it } from 'vitest';
 import {

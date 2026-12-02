@@ -36,7 +36,7 @@ test-engines *ARGS:
 
 # Type-check
 typecheck:
-    tsc -p tsconfig.json --noEmit
+    tsrs -p tsconfig.json --noEmit
 
 # Format files (paths are relative to this package)
 fmt *FILES:
