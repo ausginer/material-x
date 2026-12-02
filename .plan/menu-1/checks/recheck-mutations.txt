@@ -1,0 +1,47 @@
+Mutation results of #429's recheck at 54df9ce64. Each mutation edits one file, runs the named test files in one engine, and is reverted.
+
+id	file	from	to	test files
+m-7.5-overflow	src/menu/styles/default/main.styles.css	min-block-size: 0;\n  overflow-y: auto;	min-block-size: 0;	tests/menu/menu.browser.test.ts
+m-7.5-shrink	src/menu/styles/default/main.styles.css	::slotted\(\*\) \{\n  flex-shrink: 0;	::slotted(*) {\n  flex-shrink: 1;	tests/menu/menu.browser.test.ts
+r-fp1-rule	src/select/styles/option/main.styles.css	:host\(:state\(selected\)\[disabled\]\)	:host(:state(selected)[data-never])	tests/select/select.spec.browser.test.ts
+r-fp1-tokens	src/menu/styles/utils.ts	\['menu-item\.active\.', 'menu-item\.container\.'\]	['menu-item.active.', 'menu-item.container.', 'menu-item.selected.disabled.']	tests/select/select.spec.browser.test.ts
+r-fp3	src/menu/menu.ts	!isInFlatTree\(relatedTarget as Node, this\)	!this.contains(relatedTarget as Node) && !this.#items.includes(relatedTarget as MenuItem)	tests/menu/menu.browser.test.ts
+r-fp2-capture	src/menu/menu.ts	capture: true,	capture: false,	tests/menu/menu.browser.test.ts
+r-fp2-microtask	src/menu/menu.ts	setTimeout\(\(\) => \{	queueMicrotask(() => {	tests/menu/menu.browser.test.ts
+r-fp2-close	src/menu/menu.ts	this\.matches\(':popover-open'\)\) \{\n        this\.hidePopover\(\);	this.matches(':popover-open')) {\n        void 0;	tests/menu/menu.browser.test.ts
+r-abort-toggle	src/menu/menu.ts	beforetoggle: \(event\) => \{\n        this\.#presses\?\.abort\(\);	beforetoggle: (event) => {	tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+r-abort-disconnect	src/menu/menu.ts	disconnected: \(\) => this\.#presses\?\.abort\(\),	disconnected: () => undefined,	tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+
+== chromium
+m-7.5-overflow	chromium	Tests  1 failed | 39 passed (40)
+m-7.5-shrink	chromium	Tests  1 failed | 39 passed (40)
+r-fp1-rule	chromium	Tests  16 failed | 125 passed (141)
+r-fp1-tokens	chromium	Tests  16 failed | 125 passed (141)
+r-fp3	chromium	Tests  1 failed | 39 passed (40)
+r-fp2-capture	chromium	Tests  2 failed | 38 passed (40)
+r-fp2-microtask	chromium	Tests  2 failed | 38 passed (40)
+r-fp2-close	chromium	Tests  5 failed | 35 passed (40)
+r-abort-toggle	chromium	Tests  150 passed | 1 skipped (151)
+r-abort-disconnect	chromium	Tests  150 passed | 1 skipped (151)
+== firefox
+m-7.5-overflow	firefox	Tests  1 failed | 39 passed (40)
+m-7.5-shrink	firefox	Tests  1 failed | 39 passed (40)
+r-fp1-rule	firefox	Tests  16 failed | 125 passed (141)
+r-fp1-tokens	firefox	Tests  16 failed | 125 passed (141)
+r-fp3	firefox	Tests  1 failed | 39 passed (40)
+r-fp2-capture	firefox	Tests  2 failed | 38 passed (40)
+r-fp2-microtask	firefox	Tests  2 failed | 38 passed (40)
+r-fp2-close	firefox	Tests  5 failed | 35 passed (40)
+r-abort-toggle	firefox	Tests  150 passed | 1 skipped (151)
+r-abort-disconnect	firefox	Tests  150 passed | 1 skipped (151)
+== webkit
+m-7.5-overflow	webkit	Tests  1 failed | 39 passed (40)
+m-7.5-shrink	webkit	Tests  1 failed | 39 passed (40)
+r-fp1-rule	webkit	Tests  16 failed | 125 passed (141)
+r-fp1-tokens	webkit	Tests  16 failed | 125 passed (141)
+r-fp3	webkit	Tests  1 failed | 39 passed (40)
+r-fp2-capture	webkit	Tests  2 failed | 38 passed (40)
+r-fp2-microtask	webkit	Tests  2 failed | 38 passed (40)
+r-fp2-close	webkit	Tests  5 failed | 35 passed (40)
+r-abort-toggle	webkit	Tests  145 passed | 3 expected fail | 3 skipped (151)
+r-abort-disconnect	webkit	Tests  145 passed | 3 expected fail | 3 skipped (151)

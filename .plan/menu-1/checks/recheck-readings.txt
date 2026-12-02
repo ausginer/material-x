@@ -1,0 +1,23 @@
+Readings of #429's recheck at 54df9ce64, from recheck-probes.browser.test.ts.txt.
+
+== probe "listener lifetime"
+`live` counts the capturing `click` listeners on window whose signal hasn't aborted, over the count before the test.
+openClose: showPopover() then hidePopover(), five times; the count after each.
+PROBE lifetime chromium {"openClose":"1,0,1,0,1,0,1,0,1,0","afterEscape":0,"afterLightDismiss":[false,0],"afterPressBeforeTask":[false,0],"afterPressAfterTask":[false,0],"afterDisconnect":0,"afterMove":[false,0],"pressThenDisconnect":[0,"null"],"cancelledOpening":[false,1],"cancelledOpeningAfterRemove":0,"popoverRemoved":[false,0],"popoverRemovedAfterRemove":0}
+PROBE lifetime firefox  (identical)
+PROBE lifetime webkit   (identical)
+
+== probe "stopped click and foreign focus"
+PROBE stop+focus chromium {"stoppedOpen":false,"foreign":[true,"fb"],"focusOutsideCloses":true}
+PROBE stop+focus firefox {"stoppedOpen":false,"foreign":[true,"fb"],"focusOutsideCloses":true}
+PROBE stop+focus webkit {"stoppedOpen":false,"foreign":[true,"fb"],"focusOutsideCloses":true}
+
+== probe "a selected disabled option: states" (<mx-select value="b">, b disabled, opened by ArrowDown)
+PROBE selected-disabled-states chromium {"rest":{"active":false,"color":"color(srgb 0.960784 1 0.972549 / 0.38)","layer":"0","bg":"color(srgb 0 0.521569 0.392157 / 0.38)"},"hover":{"active":false,"color":"color(srgb 0.960784 1 0.972549 / 0.38)","layer":"0.08","bg":"color(srgb 0 0.521569 0.392157 / 0.38)"}}
+PROBE selected-disabled-states firefox  (identical)
+PROBE selected-disabled-states webkit   (identical)
+`layer` is the ::before state layer's opacity.
+
+== probe2 "disabled options: hover and press state layers", Chromium
+Option a disabled and not selected, option b disabled and selected.
+PROBE disabled-layers chromium {"unselectedHover":"0","selectedHover":"0.08","selectedHoverRule":"#f5fff8"}
