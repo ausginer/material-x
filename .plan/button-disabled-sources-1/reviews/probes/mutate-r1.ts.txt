@@ -1,0 +1,98 @@
+// Review mutations for #404 in slot g. Applies one mutation, runs the files in
+// each engine one at a time, restores the file. Usage: node mutate.ts <id> [engines]
+import { execSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const ROOT = '/workspaces/worktrees/g';
+const MX = `${ROOT}/packages/material-x`;
+const CORE = `${ROOT}/packages/core`;
+
+type Mutation = Readonly<{
+  file: string;
+  from: string;
+  to: string;
+  core?: boolean;
+}>;
+
+const MUTATIONS: Record<string, Mutation> = {
+  // P1, P2: the link button's anchor treatment is not the writer's treatment.
+  M1: {
+    file: `${MX}/src/button/link-button.ts`,
+    from: 'return useDisableableLinkable(this, anchor);',
+    to: 'useDisableableLinkable(this, anchor);\n        return () => {};',
+  },
+  // P3, P4: the writer drops the own source.
+  M2: {
+    file: `${MX}/src/button/ButtonCore.ts`,
+    from: 'const disabled = host.disabled || isGroupDisabled;',
+    to: 'const disabled = isGroupDisabled;',
+  },
+  // P1, P3, P4: the writer drops the group source.
+  M3: {
+    file: `${MX}/src/button/ButtonCore.ts`,
+    from: 'const disabled = host.disabled || isGroupDisabled;',
+    to: 'const disabled = host.disabled;',
+  },
+  // P1 click: the click handler reads the own attribute.
+  M4: {
+    file: `${CORE}/src/traits/linkable.ts`,
+    from: 'click: (event) => {\n        if (isDisabled) {',
+    to: "click: (event) => {\n        if (host.hasAttribute('disabled')) {",
+    core: true,
+  },
+  // P1 href: the href callback reads the own attribute.
+  M5: {
+    file: `${CORE}/src/traits/linkable.ts`,
+    from: "href() {\n      if (isDisabled) {",
+    to: "href() {\n      if (host.hasAttribute('disabled')) {",
+    core: true,
+  },
+  // P1, P3 connect-time: the context's first delivery skips `disabled`.
+  M6: {
+    file: `${MX}/src/core/utils/useContext.ts`,
+    from: 'effect(attr, from(null), from(data.provider.getAttribute(attr)));',
+    to: "if (attr !== 'disabled') effect(attr, from(null), from(data.provider.getAttribute(attr)));",
+  },
+};
+
+const MX_FILES = ['tests/button-group/button-group-disabled.browser.test.ts'];
+
+const [id, enginesArg = 'chromium,firefox,webkit'] = process.argv.slice(2);
+const m = MUTATIONS[id!];
+if (!m) throw new Error(`unknown mutation ${id}`);
+
+const original = readFileSync(m.file, 'utf8');
+if (original.split(m.from).length !== 2) throw new Error(`${id}: anchor not found once`);
+
+function run(cmd: string, cwd: string): string {
+  try {
+    return execSync(cmd, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 });
+  } catch (e: any) {
+    return `${e.stdout ?? ''}${e.stderr ?? ''}`;
+  }
+}
+
+function summarize(out: string): string {
+  const clean = out.replace(/\x1b\[[0-9;]*m/g, '');
+  const totals = clean.match(/Tests\s+.*\)/)?.[0] ?? 'no totals';
+  const failed = [...clean.matchAll(/(?:FAIL|×)\s+.*?\.test\.ts(?::\d+)? > (.*?)(?:\s\d+ms)?$/gm)]
+    .map((x) => `      ${x[1]}`);
+  return [totals, ...new Set(failed)].join('\n');
+}
+
+try {
+  writeFileSync(m.file, original.replace(m.from, m.to));
+  if (m.core) run('aube exec just build', CORE);
+  for (const engine of enginesArg.split(',')) {
+    const env = `MX_TEST_ENGINES=${engine}`;
+    for (const file of MX_FILES) {
+      console.log(`${id} ${engine} ${file.split('/').pop()}: ${summarize(run(`${env} aube exec just test ${file}`, MX))}`);
+    }
+    if (m.core) {
+      console.log(`${id} ${engine} core: ${summarize(run(`${env} aube exec just test tests/traits/linkable.browser.test.ts`, CORE))}`);
+    }
+  }
+} finally {
+  writeFileSync(m.file, original);
+  if (m.core) run('aube exec just build', CORE);
+}
