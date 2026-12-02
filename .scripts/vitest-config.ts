@@ -438,12 +438,12 @@ function createVisualTestProjects(
   // those conditions with no difference between runs (`repo:RD-23`). Every row
   // uses this one value, and no mismatched pixel is allowed.
   //
-  // Antialiased pixels are counted (`repo:RD-89`). The comparator classes a
-  // pixel as antialiased when it has a darker and a brighter neighbour, so a
-  // line one device pixel wide between a darker and a brighter area, such as a
-  // ring around a filled container, would otherwise be excluded, and a change
-  // of its colour would pass. Eight runs on GitHub's runner agree with them
-  // counted.
+  // Antialiased pixels are counted (`repo:RD-89`). One condition of the
+  // comparator's antialiasing test is a darker and a brighter neighbour. A line
+  // one device pixel wide between a darker and a brighter area, such as a ring
+  // around a filled container, meets every condition of the test, so with
+  // antialiased pixels excluded a change of its colour would pass. The eight
+  // jobs of one reading run on GitHub's runner agree with them counted.
   return isVisual && engines.includes('chromium')
     ? [
         mergeConfig(createBrowserTestProject(options, 'chromium'), {
