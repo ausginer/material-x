@@ -470,7 +470,7 @@ function createNodeTestProject(options: NodeTestProjectOptions): UserConfig {
 /**
  * Lets Vitest's typecheck collector read a test file with an `accessor`
  * member. The collector walks the file's transform to find `describe` and
- * `it`, and its walker fails on an `AccessorProperty`. `tsc` reads the file
+ * `it`, and its walker fails on an `AccessorProperty`. `tsrs` reads the file
  * itself, so the keyword is blanked for the collector alone, at the same
  * offsets.
  */
@@ -502,7 +502,7 @@ function createDeclarationTestProject(
       typecheck: {
         enabled: true,
         only: true,
-        checker: 'tsc',
+        checker: 'tsrs',
         include: [...options.include],
         ignoreSourceErrors: true,
         tsconfig: options.tsconfig,
