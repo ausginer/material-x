@@ -31,6 +31,8 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 
 **Amended a fourth time 2026-12-02 by the architect,** on `reviewer-2` and `reviewer-6` of the feature proof at `49c397a09`, relayed by the coordinator ([RD-94's fourth amendment](../decisions/RD-94.md) states the properties). P7, P15 and P18 changed. The [ruling](#ruling-of-2026-12-02-on-the-feature-proofs-reviewer-2-and-reviewer-6) says what the implementer changes. What the fourth amendment changed is [at the end](#what-the-fourth-amendment-changed).
 
+**Accepted for closure 2026-12-02 by the architect at `d587a6df4`,** on the coordinator's task. [Closure acceptance](#closure-acceptance-of-2026-12-02) says what it rests on, what `verify` gave, and what is owed after the merge.
+
 ## The answer in short
 
 - **The source is each page's own content file,** `/_dsm/content/m3/<release>/<file>.json`, which the page requests when it loads. It holds every tab of the page, with tables as HTML and alt text for every image. Playwright loads the page and takes that response. The rendered DOM, the initial HTML and the site's scripts aren't read.
@@ -288,6 +290,21 @@ Outside the components, _baseline_ names current things: the static _Baseline co
   - No change to `convert.ts` for `reviewer-6`.
   - A full build, whose diff adds the lines to the 27 pages. The pages' SHA-256 in the manifest follow. (_Corrected 2026-12-02 by the architect,_ on the implementer's [record](checks/remediation-452.txt) at `16e5dfdf9`. This said _"the 37 pages"_: the review's [reading](../reviews/spec-copy-1/checks/left-out-sets.txt) has 27 distinct pages.)
 - **The rows owed:** P15's two new cases, the heading's and the note's, in `convert.node.test.ts`; P18's left-out lines, in `build.node.test.ts`; and one row that reads the report's new list. **Witnesses:** without the set line, without the token line, and with the callout's report line removed, a row fails in each. The full build's diff and the report's new list are committed with the pull's record.
+
+## Closure acceptance of 2026-12-02
+
+**Accepted for closure by the architect at `d587a6df4`,** on the coordinator's task. `verify` passed on that head in run 46968319886, the branch's first completed run: `static`, `chromium`, `firefox`, `webkit`, `docs` and `measurements` succeeded. This acceptance changes records only, so the run on its own commit stands for `d587a6df4`.
+
+- **What it rests on:**
+  - `RD-94` and its four amendments, each implemented by #452 as its status sentences say, and `RD-28`'s supersession in part by property 15.
+  - The [feature proof](../reviews/spec-copy-1/feature-proof-claude.md) at `465388450` and its [recheck](../reviews/spec-copy-1/recheck-claude.md) at `5ee9b348a`. `reviewer-1` to `reviewer-7` are resolved, `reviewer-2` and `reviewer-6` as the [ruling](#ruling-of-2026-12-02-on-the-feature-proofs-reviewer-2-and-reviewer-6) directs, and the review's 4 surviving mutations and the remediation's 10 each fail a row. `recheck-1`, the fourth amendment's status, is resolved by `d587a6df4`. No finding is open.
+  - Since the recheck's head, `bde9cfb35` and `d587a6df4` change records only.
+  - The architect's own runs at `d587a6df4` ([reading](checks/acceptance-d587a6df4.txt)): the 83 `node` tests pass, `m3-spec-check` finds that the copy matches the store, and `m3-spec-fresh` finds no page changed at the site's release `2026-11-19_06-20-01`. The runs leave the tree unchanged.
+- **One status is corrected with this acceptance.** `RD-28`'s note that `RD-94` property 15 supersedes it in part said _"unimplemented"_ and didn't name #452, which implements it: the store's manifest has `tokenSetNames` and `storeVersion` 3, as the feature proof read. The note now ends with _"**Implemented** by #452"_, as [`documentation.md` §6](../../.agents/docs/documentation.md#a-decisions-status) says. Neither review named it.
+- **#450 has no `tier:` label,** so it isn't a finding, and no _Accepted for closure_ comment is due on it: [`findings.md`'s closing](../../.agents/docs/findings.md#closing) governs findings. The pull request says `Closes #450`, so the issue closes at the merge.
+- **Owed after the merge:**
+  - **A `workflow_dispatch` run of `tokens.yml`,** on the owner's go, to show its check job's `fresh` step on GitHub. The run and its result are recorded here.
+  - **Two units that this one leaves out** ([Steps and proofs](#steps-and-proofs)), each a unit of its own with no open issue yet: the line that names `use-m3-spec` beside the other skills, in `AGENTS.md` and in `CLAUDE.md`'s list of skills; and the scroll field's token table, a store update under `RD-28` properties 6 and 7.
 
 ## What the plan said before the amendment
 
