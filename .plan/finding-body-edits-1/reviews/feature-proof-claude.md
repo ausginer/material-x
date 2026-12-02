@@ -1,5 +1,7 @@
 # The finding tool checks every edit of a finding's body — feature proof
 
+**Rechecked at `8af1cf7e4`:** fp-1, fp-2 and fp-3 are resolved, and one finding of tier C is new ([_Recheck_](#recheck-at-8af1cf7e4)).
+
 **Read at `repo/finding-body-edits-1` `c20a4f1b1`,** PR #451 for #447, by the reviewer in slot e, at the coordinator's request. The diff read is `f5a134932..c20a4f1b1`, on #446's branch at `f5a134932`.
 
 - **Contract:** #447 r0, read with `node .scripts/finding.ts 447 r0`.
@@ -122,3 +124,80 @@ Nothing is accepted until `verify` passes on this head.
 - whether GitHub lets the opening text's revision be deleted. Probe b2 depends on it, and b1 doesn't.
 
 **Next:** fp-1 and fp-2 go to the architect, who decides #447's boundary. fp-3 goes to the implementer.
+
+## Recheck at `8af1cf7e4`
+
+**Read at `repo/finding-body-edits-1` `8af1cf7e4`,** PR #451's head, by the reviewer in slot e, at the coordinator's request. The diff read is `e5961acca..8af1cf7e4`.
+
+- **Contract:** #447 r1, read with `node .scripts/finding.ts 447 r1`, which prints it. Its Amendment 1 cites this review at `e5961acca`.
+- **Plan:** [the plan](../finding-body-edits-plan.md)'s _Ruling of 2026-12-02 on the feature proof's fp-1 and fp-2_, from `62c9f4eb2`, merged as `14cede884`. Its item 2.2, _Witnesses_ and _Live_ step 3 are amended.
+- **Remediation:** `4a965d4d8`, fp-3's row and mutation; `8af1cf7e4`, the boundary, four rows, three mutations and [`checks/live-ruling-fp1-fp2.md`](../checks/live-ruling-fp1-fp2.md).
+- **My readings:** [`checks/feature-proof-recheck.txt`](../checks/feature-proof-recheck.txt).
+
+**Verdict: fp-1, fp-2 and fp-3 are resolved.** The tool's boundary is #447 r1's property 3 and item 2.2's. Each of the five rows that the ruling and fp-3 owe exists and fails under its mutation. Every open finding prints. One new finding of tier C: the header comment's sentence on the boundary doesn't describe a finding that opened in the finding's form.
+
+### Status of the findings
+
+| Id | Status | Evidence |
+| --- | --- | --- |
+| fp-1 | **Resolved** | The boundary's own edit is checked: `saved.slice(Math.max(boundary, 1))`. Probe b3, a queue text saved as r1 after Amendment 1, is now refused as _"…09:50:00Z as r1 after Amendment 1"_, as b3-control is. The row _should refuse a queue text saved as Revision 1 after Amendment 1_ is #447 r1's witness, and it fails under _the boundary's own edit exempt_ |
+| fp-2 | **Resolved** | An edit with no text places the boundary, and the opening text with none doesn't: `diff === null ? index > 0 : …`. Probes b1 and b2, which printed at `c20a4f1b1`, are now refused and name each edit with no text. The two refusal rows with a `null` save as `Revision 1` fail under _a `null` edit that doesn't place the boundary_. The print row of a queue text with no opening text fails under _a `null` opening text that places it_ |
+| fp-3 | **Resolved** | The row _should print a body edit that a record posted in the edit's second records_ has a `null` edit at 10:00:00 and its record in Amendment 1, posted at 10:00:00. It fails under _the body record's `>=` as `>`_ alone, and passes at `f5a134932`. Probe s1 still prints |
+| fp-4 | **New**, tier C, implementer | See below |
+
+### fp-4 — the header comment's boundary
+
+- **Current behavior:** `finding.ts`'s header says that _"from the edit that first saves a text in the finding's form on, each edit saves the revision…"_, and that _"An edit whose text GitHub no longer returns counts as one in the finding's form there, and the opening text never does."_ For a finding that opened in the finding's form, the tool checks every edit, including any edit before the first edit that saves a text in that form. Probe n3 shows this: it opens at `Revision 0`, has an edit without a revision at 09:20 and saves `Revision 1` at 09:50. It is refused for the 09:20 edit. The header says that the 09:20 edit isn't checked. Read literally, the second sentence also says that an opening text in the finding's form doesn't count, but it does: it places the boundary at 0.
+- **Contract:** #447 r1 property 3 exempts only the edits before the first text in the finding's form, and that text can be the opening text. Item 2.2 says _"the opening text included"_. The code and the comment at the boundary (_"start at the first version in the finding's form, or at the first edit whose text GitHub no longer returns"_) agree with both. The ruling names _"the header comment's sentence on it"_ as one of the changes. Before this remediation, that sentence said _"once the body has had a text in the finding's form"_, which covered this case.
+- **Why C:** the tool behaves as #447 r1 requires, and nothing depends on the comment. A reader of the header gets a smaller set of checked edits than the tool checks.
+- **Required property:** the header's sentence names the same boundary as item 2.2, the opening text included.
+
+### The ruling, item by item
+
+- **The boundary:** the code is item 2.2's text. It takes the first version that ends in the finding's form, the opening text included, or the first edit after the opening text whose `diff` is `null`, whichever comes first. It checks the edits from that version on, and never the opening text. No other check and no message changed. The rest of the `unsaved` block in `8af1cf7e4`'s diff is indentation only.
+- **The four rows** are #447 r1 property 3's four new witnesses, with the stub answers that property describes. At `f5a134932` the three refusal rows fail and the print row passes, as _Witnesses_ says.
+- **The three mutations** each fail the rows that the report names, and only those ([recheck](../checks/feature-proof-recheck.txt) §1).
+- **_Live_ step 3:** the plan's sentence now says that `main`'s tool prints #414 only once #446 is on `main`, which closes my note on it.
+- **Cases beyond the rows** ([recheck](../checks/feature-proof-recheck.txt) §2):
+  - n1 is a queue text whose second version has no text. That edit and the later queue edit are both refused, and n2 prints once Amendment 1 records them. This is the ruling's choice: an edit with no text places the boundary, so every later edit is checked.
+  - n4, with no opening text and `Revision 1` saved after Amendment 1, is refused as b3 is.
+  - n5, with no opening text and a queue edit, prints when `Revision 2` is saved after Amendment 1. Property 3 asks for exactly that.
+  - n6, a finding opened at `Revision 0` with two edits with no text, names both edits.
+  - e1, a queue text edited by `stranger`, is still refused.
+
+### Evidence
+
+- **Rows:** `aube exec vitest run --project repo .scripts/finding.node.test.ts` gives 75 of 75 passed.
+- **Mutations:** I ran `body-edits-mutations.py` unchanged. Once the timings are removed, its 12 runs (the base tool and 11 mutations) fail the same rows as [`checks/body-edits-mutations.txt`](../checks/body-edits-mutations.txt), line for line.
+- **Probes:** 14 cases through the test file's own stub and helpers. b1 to e1 are earlier probes, run again, and n1 to n6 are new.
+- **Live:** at `2026-12-02T20:18:41Z`, the tool at `8af1cf7e4` prints all 11 open findings, #447 at r1 and #414 at r5. #403 closed at `2026-12-02T20:01:23Z`. This matches [`checks/live-ruling-fp1-fp2.md`](../checks/live-ruling-fp1-fp2.md) row for row.
+  - Each open finding's versions are by `Lodin`. None has a text that GitHub no longer returns or a `deletedAt`, so fp-2's change affects none of them.
+  - #326 and #365 opened as queue texts. Their boundary edits are now checked, and both print.
+- **Engines:** none applies. `finding.node.test.ts` is a Node test in the `repo` project, and CI runs it in the `chromium` job.
+
+### CI
+
+`verify` [46961098524](https://github.com/ausginer/material-x/actions/runs/46961098524) on `8af1cf7e4` was **pending** when this record was committed:
+
+- `scope`, `static`, `docs` and `measurements` passed;
+- `chromium`, which runs `finding.node.test.ts`, was in progress, and so were `firefox` and `webkit`.
+
+Nothing is accepted until `verify` passes on this head.
+
+### Scope
+
+**Covered:**
+
+- the diff `e5961acca..8af1cf7e4`: the tool, the rows, the mutation script and its output, the report and the live reading, read against #447 r1 and the ruling;
+- the mutations, run again;
+- my probes, run again, and six new ones;
+- the live run on every open finding;
+- each open finding's body versions.
+
+**Not covered:**
+
+- the ruling's merits, and #447 r1's text beyond what the tool must do. Those are the architect's;
+- format, lint and typecheck, which CI's `static` job ran and passed;
+- the report's prose, beyond its claims about rows, mutations and the live run.
+
+**Next:** fp-4 goes to the implementer. Acceptance waits for `verify` on `8af1cf7e4`.
