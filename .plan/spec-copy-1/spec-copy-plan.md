@@ -4,6 +4,8 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 
 **Amended 2026-12-02 by the architect,** on the owner's answers to 450-Q1 to 450-Q3 and the owner's direction on baseline content, relayed by the coordinator ([RD-94's amendment](../decisions/RD-94.md) states them). The questions are named by issue: Q1 to Q3 are now 450-Q1 to 450-Q3, and 450-Q4 and 450-Q5 are new ([below](#questions-for-the-owner)). The amendment adds [§Baseline content](#baseline-content) and [§Refresh](#refresh), and corrects how a token module finds its sets ([reading 9](#readings)). What the plan said before is [at its end](#what-the-plan-said-before-the-amendment).
 
+**Amended again 2026-12-02 by the architect,** on the owner's answers to 450-Q4, (c), and 450-Q5, (a), relayed by the coordinator ([RD-94's second amendment](../decisions/RD-94.md) states them). The two motion pages that predate the motion physics system are left out, and the motion overview's springs-to-curves table is shown to stay ([reading 11](#readings)). What the second amendment changed is [at the end](#what-the-second-amendment-changed).
+
 ## The answer in short
 
 - **The source is each page's own content file,** `/_dsm/content/m3/<release>/<file>.json`, which the page requests when it loads. It holds every tab of the page, with tables as HTML and alt text for every image. Playwright loads the page and takes that response. The rendered DOM, the initial HTML and the site's scripts aren't read.
@@ -13,10 +15,10 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 - **Images stay out of the tree.** A per-page tool downloads them into a git-ignored cache, and an agent opens them as images.
 - **Agents use a skill, `use-m3-spec`.** A row's literal still cites the official page under `RD-86` (property 11).
 - **`m3-spec/` is committed** (450-Q1 (a)). It covers the `components/`, `styles/` and `foundations/` pages (450-Q2 (a)), and a refresh runs on demand, for one page, one section or all of them (450-Q3 (a)).
-- **The copy leaves baseline content out,** from the site's own structural signals: a whole page whose every tab opens with a _no longer recommended_ note, a component page's _baseline_ heading and its part, and a variant table's _Not recommended_ rows. It records each omission with its official address. Two pages and 33 parts go at this release, and the copy has 81 pages.
+- **The copy leaves baseline content out,** from the site's own structural signals: a whole page whose every tab opens with a _no longer recommended_ note, a component page's _baseline_ heading and its part, and a variant table's _Not recommended_ rows. It records each omission with its official address. Two pages and 33 parts go at this release, and two motion pages by the owner's ruling (450-Q4 (c)), so the copy has 79 pages.
 - **A token store update checks the pages,** without a browser, and names the ones to refresh. `tokens.yml`'s issue names them too.
 - **tproc's store manifest gains each table's sets,** so that a token module that lists no sets can be generated from the store. This supersedes `RD-28` property 3 in part.
-- **450-Q4 and 450-Q5, for the owner,** decide which styles pages keep which parts. Neither blocks the start of the implementation.
+- **The motion overview stays, with its _Web: Convert springs to curves_ table,** whose 12 rows are tproc's `motion-effects.ts` (450-Q4). The _baseline_ parts of the styles and foundations pages stay (450-Q5 (a)).
 - **Size: large.** One unit, which an implementer takes next. It adds tooling under `.scripts/m3-spec/`, its tests, the skill and the first copy. It changes tproc's converter and manifest, and `tokens.yml`'s check.
 
 ## Readings
@@ -63,6 +65,7 @@ Readings 9 and 10 were taken for the amendment, on 2026-12-02 at the same commit
     - **Sentences.** Expressive parts also say what is no longer recommended, such as _"The small FAB is no longer recommended"_, and the _M3 Expressive update_ changelogs list what was renamed or dropped. They are guidance about the expressive update, not baseline content.
     - **The scroll field** has no baseline signal. Its overview says that it came with the expressive update. Its table isn't in the store because `RD-28` property 7's list doesn't have its component.
     - **material-x** has no segmented button and no navigation drawer. Its `connected-button-group` is the replacement that the segmented buttons' note names.
+11. **The motion overview's springs-to-curves table** ([check](checks/motion-table.txt), [probe](probes/motion-table.ts)), read for the second amendment on 2026-12-02 at the same release. `styles/motion/overview` has two tabs, _How it works_ and _Specs_. The Specs tab has the _Web: Convert springs to curves_ table, 12 rows, expressive and standard, fast, default and slow, spatial and effects, each with its cubic-bezier and duration. Every row equals the entry of tproc's `motion-effects.ts`. An _Easing and duration_ section follows the table. The page has no note callout and no _baseline_ heading, so property 13 keeps it whole.
 
 ## Design
 
@@ -90,14 +93,15 @@ All under `.scripts/m3-spec/`, run through `just` recipes from the repository ro
 | Signal | Rule | Left out |
 | --- | --- | --- |
 | Every tab opens with a _no longer recommended in the Material 3 Expressive update_ note | the page | `components/segmented-buttons`, `components/navigation-drawer` |
+| The owner's ruling, 450-Q4 (c) | the page | `styles/motion/easing-and-duration`, `styles/motion/transitions` |
 | A heading with _baseline_, on a component page | from it to the next heading of its level or higher | 33 parts on 13 pages |
 | An _M3_ and an _M3 Expressive_ column | the _M3_ column, and the rows marked _Not recommended_ | rows in 9 tables, the column in 34 |
 | A deprecated or _(baseline)_ set or token in the store | the set or token, in a generated table | as the store marks them |
 
 - **A page left out** becomes a line in `m3-spec/index.md`, such as: _Segmented buttons — left out: no longer recommended in the Material 3 Expressive update; replaced by the connected button group (`pages/components/button-groups.md`) — https://m3.material.io/components/segmented-buttons/overview_.
 - **A part left out** becomes a line in its page's head, such as: _Left out: "Menu (baseline)" and its parts, Specs tab, a baseline heading — https://m3.material.io/components/menus/specs#…_.
-- **The rulings list** starts with 450-Q4's and 450-Q5's answers. A case that no rule covers stays in the copy and is in the pull's report, so it reaches the owner and not a guess.
-- **A page that 450-Q4 or 450-Q5 rules on can be pulled again** with `m3-spec-pull <page>` once the owner answers, so the implementation needn't wait for them.
+- **The rulings list** holds 450-Q4's answer: the two motion pages are left out, each with a line such as _Easing and duration — left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of `styles/motion/overview` (`pages/styles/motion/overview.md`) — https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration_. 450-Q5 (a) needs no entry, because property 13 keeps the _baseline_ headings outside the components. A case that no rule covers stays in the copy and is in the pull's report, so it reaches the owner and not a guess.
+- **The motion overview keeps its Specs tab whole,** with the _Web: Convert springs to curves_ table and the _Easing and duration_ section after it. A link from it to a left-out motion page goes to the official address.
 
 ### Refresh
 
@@ -156,7 +160,8 @@ One unit on this branch, which an implementer takes next.
    - **P15 — a part left out:** on a component fixture, a _baseline_ heading drops its part up to the next heading of its level or higher, with the part's modules, and nothing after it. The page's head has one line for it. The same heading on a `styles/` fixture is kept and listed in the report as unruled, unless the rulings list covers it.
    - **P16 — a variant table:** the _M3_ column and the _Not recommended_ rows go, with one head line for the table.
 3. **The pull.**
-   - **P6:** a full pull at the current release gives 81 pages and two pages left out, with one release in the manifest.
+   - **P6:** a full pull at the current release gives 79 pages and four pages left out, with one release in the manifest.
+   - **P21 — the motion table stays:** the copy of `styles/motion/overview` has the _Web: Convert springs to curves_ table, and the [probe](probes/motion-table.ts), adapted to read the Markdown, finds its 12 rows equal to `motion-effects.ts`'s.
    - **P7:** the report lists any page that requested no content file, the parts left out, the unruled signals, and the module gaps: the scroll field's table at the reading's release, and the three unmatched names of [reading 9](#readings) if they are still in kept parts.
    - **P8 — no raw file and no personal data:** after the pull, `git status` shows only `m3-spec/` and the cache. A scan of `m3-spec/` and the cache's non-image files finds no email-like string and no `utm_`.
    - **P17 — a pull of a section or a page:** `m3-spec-pull components/switch` changes that page's file and manifest row and nothing else. `m3-spec-pull styles` reports pages added or removed under `styles/` only.
@@ -213,6 +218,8 @@ One unit on this branch, which an implementer takes next.
 
 ### 450-Q4 — Do the two motion pages that predate the motion physics system stay?
 
+**Answered 2026-12-02: (c),** both are left out, relayed by the coordinator. The owner's reason: material-x uses only the springs-to-curves table of `styles/motion/overview`, which `motion-effects.ts` holds, so that page and table stay ([reading 11](#readings)). The recommendation was (a).
+
 `styles/motion/easing-and-duration` opens two of its tabs with a note: in the expressive update, components and motion use the motion physics system, products should migrate to it, and the easing and duration system is still used for transitions. `styles/motion/transitions` says that the transitions use the easing and duration system. Neither note says _no longer recommended_, so property 13 keeps both pages, and the pull reports them until this is ruled.
 
 - **(a) Keep both pages, with their notes (recommended).** The site keeps the easing and duration system for transitions, so it is still part of the expressive spec. A reader learns from the note what moved to springs.
@@ -220,6 +227,8 @@ One unit on this branch, which an implementer takes next.
 - **(c) Leave out both.**
 
 ### 450-Q5 — Are the _baseline_ parts of the styles and foundations pages kept?
+
+**Answered 2026-12-02: (a),** relayed by the coordinator. The owner found nothing that marks them as baseline only, so they are part of the expressive spec too.
 
 Outside the components, _baseline_ names current things: the static _Baseline colors_ scheme, a whole tab of `styles/color/static`, the _Baseline type style tokens_ beside the emphasized ones, the _Standard (Baseline) icon size_, and _Download Material baseline tokens_ ([reading 10](#readings)). Property 13 keeps them.
 
@@ -240,3 +249,11 @@ Outside the components, _baseline_ names current things: the static _Baseline co
   - Step 6: _"**`.gitignore`** gains `/.m3-spec-cache/` and, under Q1 (b), `/m3-spec/`. Under Q1 (a), oxfmt's `ignorePatterns` and `.gitattributes` gain `m3-spec/`, and CI runs `m3-spec-check`."_
   - Not in this unit: _"A scheduled refresh (Q3)."_ and _"The three components whose token tables the store doesn't convert. Whether the store should convert them is a question about `RD-28` property 7."_
 - **The questions** were Q1, Q2 and Q3, unanswered.
+
+## What the second amendment changed
+
+- **The answer in short,** baseline bullet, last sentence: _"Two pages and 33 parts go at this release, and the copy has 81 pages."_
+- **The answer in short:** _"**450-Q4 and 450-Q5, for the owner,** decide which styles pages keep which parts. Neither blocks the start of the implementation."_
+- **§Baseline content,** the last two bullets: _"**The rulings list** starts with 450-Q4's and 450-Q5's answers. A case that no rule covers stays in the copy and is in the pull's report, so it reaches the owner and not a guess. **A page that 450-Q4 or 450-Q5 rules on can be pulled again** with `m3-spec-pull <page>` once the owner answers, so the implementation needn't wait for them."_
+- **P6** in the first amendment: _"a full pull at the current release gives 81 pages and two pages left out, with one release in the manifest."_
+- **The questions:** 450-Q4 and 450-Q5 were unanswered.
