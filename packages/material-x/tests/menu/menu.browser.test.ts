@@ -1,4 +1,4 @@
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { server, userEvent } from 'vitest/browser';
 import '../../src/menu/menu.ts';
 import type MenuItem from '../../src/menu/menu-item.ts';
@@ -350,6 +350,68 @@ describe('mx-menu activation and closing', () => {
     await userEvent.keyboard(TAB);
 
     expect(isOpen(menu)).toBe(false);
+  });
+});
+
+/**
+ * Records each `click` listener that is added to the window during the test,
+ * and reads whether each has ended: the menu ends its listener by its signal.
+ */
+function recordWindowListeners(): () => readonly boolean[] {
+  const spy = vi.spyOn(window, 'addEventListener');
+  onTestFinished(() => {
+    spy.mockRestore();
+  });
+
+  return () =>
+    spy.mock.calls.flatMap(([type, , options]) =>
+      type === 'click' && typeof options === 'object' && options.signal
+        ? [options.signal.aborted]
+        : [],
+    );
+}
+
+// MN-D3: no listener on the window stays after the menu closes (#429
+// recheck-2 and recheck-3).
+describe('mx-menu listener on the window', () => {
+  it('should hold one while it is open', async () => {
+    const aborted = recordWindowListeners();
+    const { button, menu } = createMenu();
+
+    await open(button, menu);
+
+    expect(aborted()).toEqual([false]);
+  });
+
+  it('should end it when it closes', async () => {
+    const aborted = recordWindowListeners();
+    const { button, menu } = createMenu();
+    await open(button, menu);
+
+    menu.hidePopover();
+
+    expect(aborted()).toEqual([true]);
+  });
+
+  it('should end it when it is removed while open', async () => {
+    const aborted = recordWindowListeners();
+    const { button, menu } = createMenu();
+    await open(button, menu);
+
+    menu.remove();
+
+    expect(aborted()).toEqual([true]);
+  });
+
+  it('should hold none when a listener cancels its opening', async () => {
+    const aborted = recordWindowListeners();
+    const { menu } = createMenu();
+    menu.addEventListener('beforetoggle', (event) => event.preventDefault());
+
+    menu.showPopover();
+    await afterDispatch();
+
+    expect([isOpen(menu), aborted()]).toEqual([false, [true]]);
   });
 });
 

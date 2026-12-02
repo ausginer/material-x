@@ -117,4 +117,10 @@
       calc(var(--_menu-item-selected-disabled-container-opacity) * 100%),
     transparent
   );
+
+  /* No state layer, as on a disabled item: the rule stands over the selected
+   * option's hover and press rules. */
+  &::before {
+    opacity: 0;
+  }
 }

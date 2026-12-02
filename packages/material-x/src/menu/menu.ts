@@ -164,10 +164,21 @@ export default class Menu extends MenuConstructor {
         this.#presses?.abort();
 
         if (event.newState === 'open') {
-          this.#presses = new AbortController();
+          const presses = new AbortController();
+          this.#presses = presses;
           window.addEventListener('click', (click) => this.#onClick(click), {
             capture: true,
-            signal: this.#presses.signal,
+            signal: presses.signal,
+          });
+
+          // A listener of the page can still cancel the opening, and the menu
+          // then stays closed. It holds no listener a task later. A microtask
+          // would run before the popover shows, when the user agent
+          // dispatches `beforetoggle`.
+          setTimeout(() => {
+            if (!this.matches(':popover-open')) {
+              presses.abort();
+            }
           });
         }
       },

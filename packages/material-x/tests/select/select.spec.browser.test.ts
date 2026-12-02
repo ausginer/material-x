@@ -604,6 +604,27 @@ describe.each(
         );
       },
     );
+
+    // As a disabled item, it draws no state layer (#429 recheck-1).
+    it('should draw no state layer on hover', async () => {
+      const option = await openSelectedDisabled();
+
+      await userEvent.hover(option);
+
+      expect(getComputedStyle(option, '::before').opacity).toBe('0');
+    });
+
+    it('should draw no state layer on press', async () => {
+      const option = await openSelectedDisabled();
+      const { left, top, width, height } = option.getBoundingClientRect();
+      await commands.pointerPress(left + width / 2, top + height / 2);
+
+      try {
+        expect(getComputedStyle(option, '::before').opacity).toBe('0');
+      } finally {
+        await commands.pointerRelease();
+      }
+    });
   });
 
   it('should draw the active item’s focus state layer', async () => {

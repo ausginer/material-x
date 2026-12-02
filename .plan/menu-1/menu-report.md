@@ -59,6 +59,25 @@ On the [feature proof](reviews/feature-proof-claude.md) at `d926b5634`, and the 
 
 No visual fixture has a selected disabled option. The select's slot already had `display: block` from the field's `slot:has-slotted`, and the `flex` that it loses had no effect, so the remediation doesn't change what a visual row draws.
 
+## Fixes of the recheck
+
+On the [recheck](reviews/recheck-claude.md) at `c30788058`.
+
+- **recheck-1:** the selected disabled option's rule also sets the `::before` state layer's opacity to 0. That rule is last in the option's sheet, and of equal specificity, so it stands over the selected option's hover and press rules. The select's spec has 8 new rows: hover and press, in both variants and both colour styles.
+- **recheck-3:** a task after `beforetoggle` to open, the menu ends its listener if it isn't open. A microtask doesn't do: when a press opens the menu, the user agent dispatches `beforetoggle` and runs microtasks after the menu's listener, before the popover shows. A press that comes before that task finds the listener still registered, and the listener ends only if the menu didn't open.
+- **recheck-2:** four rows in `menu.browser.test.ts` record the `click` listeners that are added to `window`, through a spy, and read whether each one's signal has aborted: one listener while the menu is open, and none once the menu closes, once it is removed while open, and once a listener cancels its opening.
+
+**Mutations,** by [`recheck-mutations-implementer.py`](checks/recheck-mutations-implementer.py), each run in Chromium, Firefox and WebKit, with the readings in [`recheck-mutations-implementer.txt`](checks/recheck-mutations-implementer.txt):
+
+| Mutation | Rows that fail, in each engine |
+| --- | --- |
+| The selected disabled rule without `::before { opacity: 0 }` | the 8 hover and press rows |
+| r-abort-toggle, `beforetoggle` ending no listener | the close row |
+| r-abort-disconnect, disconnecting ending no listener | the removal row |
+| A cancelled opening keeping its listener | the cancelled-opening row |
+
+No visual row draws a selected disabled option or reads the listener, so these fixes don't change what a visual row draws.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).
