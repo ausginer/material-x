@@ -1,0 +1,138 @@
+// Review probe for #403 (untracked; removed after the review). A checked
+// outlined switch button in the states that the rows don't draw.
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+const SIZES = [null, 'xsmall', 'medium', 'large', 'xlarge'] as const;
+
+function create(tag: string, size: string | null): HTMLElement {
+  const element = document.createElement(tag);
+  element.setAttribute('color', 'outlined');
+  element.setAttribute('aria-label', 'Probe');
+  element.append(document.createTextNode('Switch'));
+  if (size) {
+    element.setAttribute('size', size);
+  }
+  document.body.append(element);
+  return element;
+}
+
+function host(element: Element): HTMLElement {
+  return element.shadowRoot!.querySelector('.host')!;
+}
+
+/** As the rows' `visibleBorderSides`, copied so the probe reads alike. */
+function visibleBorderSides(element: Element): readonly string[] {
+  const style = getComputedStyle(host(element));
+  const filled = style.backgroundClip === 'border-box';
+
+  return ['top', 'right', 'bottom', 'left']
+    .map((side) => ({
+      side,
+      width: style.getPropertyValue(`border-${side}-width`),
+      color: style.getPropertyValue(`border-${side}-color`),
+    }))
+    .filter(
+      ({ width, color }) =>
+        width !== '0px' &&
+        !(
+          filled &&
+          (color === 'rgba(0, 0, 0, 0)' || color === style.backgroundColor)
+        ),
+    )
+    .map(({ side, width, color }) => `${side}: ${width} ${color}`);
+}
+
+function size(element: Element): readonly number[] {
+  const { width, height } = host(element).getBoundingClientRect();
+  return [width, height];
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe.each(['mx-switch-button', 'mx-switch-icon-button'])(
+  'probe: checked outlined %s',
+  (tag) => {
+    it.each(SIZES)('hovered, size %s', async (attribute) => {
+      const element = create(tag, attribute);
+      element.setAttribute('checked', '');
+      await userEvent.hover(element);
+      await settleAnimations(element);
+      await nextFrame();
+
+      expect(host(element).matches(':hover')).toBe(true);
+      expect(visibleBorderSides(element)).toEqual([]);
+    });
+
+    it.each(SIZES)('keyboard-focused, size %s', async (attribute) => {
+      const before = document.createElement('input');
+      document.body.append(before);
+      const element = create(tag, attribute);
+      element.setAttribute('checked', '');
+      before.focus();
+      await userEvent.tab();
+      await settleAnimations(element);
+      await nextFrame();
+
+      expect(element.matches(':focus-within')).toBe(true);
+      expect(visibleBorderSides(element)).toEqual([]);
+    });
+
+    it.each(SIZES)('disabled, size %s', async (attribute) => {
+      const element = create(tag, attribute);
+      element.setAttribute('checked', '');
+      element.setAttribute('disabled', '');
+      await nextFrame();
+
+      expect(visibleBorderSides(element)).toEqual([]);
+    });
+
+    it.each(SIZES)(
+      'checked after it rendered, after its transitions, size %s',
+      async (attribute) => {
+        const reference = create(tag, attribute);
+        const element = create(tag, attribute);
+        await nextFrame();
+        element.setAttribute('checked', '');
+        await nextFrame();
+        await settleAnimations(element);
+        await nextFrame();
+
+        expect(element.hasAttribute('checked')).toBe(true);
+        expect(visibleBorderSides(element)).toEqual([]);
+        expect(size(element)).toEqual(size(reference));
+      },
+    );
+  },
+);
+
+// Control: the same dynamic check on a filled switch, which has no border.
+describe.each(['mx-switch-button', 'mx-switch-icon-button'])(
+  'probe control: filled %s',
+  (tag) => {
+    it.each(SIZES)(
+      'checked after it rendered, after its transitions, size %s',
+      async (attribute) => {
+        const make = () => {
+          const element = create(tag, attribute);
+          element.removeAttribute('color');
+          return element;
+        };
+        const reference = make();
+        const element = make();
+        await nextFrame();
+        element.setAttribute('checked', '');
+        await nextFrame();
+        await settleAnimations(element);
+        await nextFrame();
+
+        expect(size(element)).toEqual(size(reference));
+      },
+    );
+  },
+);

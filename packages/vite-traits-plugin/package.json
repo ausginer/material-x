@@ -22,7 +22,7 @@
   "scripts": {
     "build": "tsdown --config tsdown.config.ts",
     "clean:build": "node ../../.scripts/package-files.ts clean --package .",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "just typecheck",
     "test": "just test",
     "fmt": "oxfmt -c ../../.oxfmtrc.json",
     "fmt:check": "oxfmt -c ../../.oxfmtrc.json --check",

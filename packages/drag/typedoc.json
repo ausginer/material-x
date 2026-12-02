@@ -19,6 +19,7 @@
   ],
   "entryPointStrategy": "resolve",
   "readme": "none",
+  "skipErrorChecking": true,
   "excludePrivate": true,
   "excludeProtected": true,
   "excludeInternal": true,

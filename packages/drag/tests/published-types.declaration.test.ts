@@ -1,4 +1,4 @@
-/** `drag:DRD-39`: a type that a published signature names is exported from its entry. Checked by `tsc`, with no run. */
+/** `drag:DRD-39`: a type that a published signature names is exported from its entry. Checked by `tsrs`, with no run. */
 import { assertType, describe, expectTypeOf, it } from 'vitest';
 import type { BehaviorOperation, VerdictAwaiter } from '../src/draggable.ts';
 import type {
