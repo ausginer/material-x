@@ -20,6 +20,8 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 - **The relative imports of tproc's sources** carry narrow `import-x/no-relative-packages` disables, as `.scripts/storybook-theme.ts` does. The rule's fix names an export that `@ydinjs/tproc` doesn't have, and `tokens.yml` runs `fresh.ts` without an install.
 - **Owed after merge:** a `workflow_dispatch` run of `tokens.yml`, on the owner's go, to show its check job's `fresh` step on GitHub.
 
+**Amended a fourth time 2026-12-02 by the architect,** on `reviewer-2` and `reviewer-6` of the feature proof at `49c397a09`, relayed by the coordinator ([RD-94's fourth amendment](../decisions/RD-94.md) states the properties). P7, P15 and P18 changed. The [ruling](#ruling-of-2026-12-02-on-the-feature-proofs-reviewer-2-and-reviewer-6) says what the implementer changes. What the fourth amendment changed is [at the end](#what-the-fourth-amendment-changed).
+
 ## The answer in short
 
 - **The source is each page's own content file,** `/_dsm/content/m3/<release>/<file>.json`, which the page requests when it loads. It holds every tab of the page, with tables as HTML and alt text for every image. Playwright loads the page and takes that response. The rendered DOM, the initial HTML and the site's scripts aren't read.
@@ -179,19 +181,19 @@ One unit on this branch, which an implementer takes next.
    - **P4 — determinism:** converting twice gives byte-identical output.
    - **P5 — attribution:** every page has property 5's head, with each tab's exact address.
    - **P14 — a page left out:** a fixture whose every tab opens with the note is an omission with its reason, its replacement and its official address, and no file. A fixture where one tab lacks the note refuses, and names the page.
-   - **P15 — a part left out:** on a component fixture, a _baseline_ heading drops its part up to the next heading of its level or higher, with the part's modules, and nothing after it. The page's head has one line for it. The same heading on a `styles/` fixture is kept and listed in the report as unruled, unless the rulings list covers it.
+   - **P15 — a part left out:** on a component fixture, a _baseline_ heading drops its part up to the next heading of its level or higher, with the part's modules, and nothing after it. The page's head has one line for it. The same heading on a `styles/` fixture is kept, with no head line, and isn't in the report. A note callout that says _no longer recommended_ on a `styles/` fixture is kept, with no head line, and is in the report as unruled. With the rulings list leaving that page out, the page is left out and the report has no unruled line for it.
    - **P16 — a variant table:** the _M3_ column and the _Not recommended_ rows go, with one head line for the table.
 3. **The pull.**
    - **P6:** a full pull at the current release loads 83 pages, the 80 under the three prefixes and the 3 section pages, and gives 79 pages and four pages left out, with one release in the manifest. Each page's tab addresses are the 260 of `sitemap.xml` under the prefixes, less the left-out pages' tabs.
    - **P21 — the motion table stays:** the copy of `styles/motion/overview` has the _Web: Convert springs to curves_ table, and the [probe](probes/motion-table.ts), adapted to read the Markdown, finds its 12 rows equal to `motion-effects.ts`'s.
-   - **P7:** the report lists any page that requested no content file, the parts left out, the unruled signals, and the module gaps: the scroll field's table at the reading's release, and the three unmatched names of [reading 9](#readings) if they are still in kept parts.
+   - **P7:** the report lists any page that requested no content file, the parts left out, the sets and deprecated tokens left out of each page's generated tables, the unruled signals, and the module gaps: the scroll field's table at the reading's release, and the three unmatched names of [reading 9](#readings) if they are still in kept parts.
    - **P8 — no raw file and no personal data:** after the pull, `git status` shows only `m3-spec/` and the cache. A scan of `m3-spec/` and the cache's non-image files finds no email-like string and no `utm_`.
    - **P17 — a pull of a section or a page:** `m3-spec-pull components/switch` changes that page's file and manifest row and nothing else. `m3-spec-pull styles` reports pages added or removed under `styles/` only.
 4. **The build.**
    - **P9:** the build after a pull changes nothing, and so does a second build.
    - **P10 — values follow the store:** with one store value changed in the working tree, the build changes exactly the generated parts that show it, and the check fails before the build and passes after it. The witness is reverted.
    - **P11:** a name the store lacks, and a deprecated one, are marked.
-   - **P18 — a module's sets:** a module with a set list gets exactly those sets, and the switch's module, which has none, gets the sets that the manifest lists for its table. A deprecated or _(baseline)_ set isn't in a generated table.
+   - **P18 — a module's sets:** a module with a set list gets exactly those sets, and the switch's module, which has none, gets the sets that the manifest lists for its table. A deprecated or _(baseline)_ set isn't in a generated table, and the generated part has a line that names it with its signal. A kept set with deprecated tokens has a line after its table that names each of them. The page's head has no line for either. A second build changes nothing, and with the deprecated token's mark removed from the fixture store, the build drops its line and adds its row.
 5. **The freshness check.**
    - **P19:** against a manifest with one page's timestamp made older in the working tree, `m3-spec-fresh` lists that page with its pull command, and lists nothing against the manifest as pulled. The witness is reverted.
    - **P20:** `just update-tokens` ends by running it. `tokens.yml`'s check job runs it, and a dry run of the issue step, as `RD-28`'s P9 was, shows the line that names the pages.
@@ -258,6 +260,26 @@ Outside the components, _baseline_ names current things: the static _Baseline co
 - **(b) Keep them, except the _Baseline_ tab of `styles/color/static`.** The copy then has dynamic colour only, which an expressive product uses by default.
 - **(c) Apply the component rule everywhere,** and leave out every part under a _baseline_ heading.
 
+## Ruling of 2026-12-02 on the feature proof's reviewer-2 and reviewer-6
+
+**Ruled by the architect** on the [feature proof](../reviews/spec-copy-1/feature-proof-claude.md) at `49c397a09`, relayed by the coordinator. `RD-94` is amended a fourth time with it. No question goes to the owner: the owner's direction already says that the copy records what it leaves out, and both points are about where and how.
+
+- **`reviewer-2`: the sets and tokens left out of a generated table are named in that generated part,** and the pull's report lists them (`RD-94` properties 6, 7 and 14).
+  - **Not in the page's head.** The store decides what a generated table leaves out, and the build changes it offline when the store changes. Property 6 lets the build write only its delimited parts and the attribution's release, so a head line about them would go stale at the next store update. Inside the generated part, the line is rewritten with the table, and the reader of the table meets it.
+  - **Deprecated tokens are named, not only counted.** An agent that searches the copy for a deprecated token's name, such as one of the slider's 43, then finds it marked as left out rather than finding nothing.
+  - **A set left out** gets its line where its table would be, with its signal. None is left out at the store's release, so only the fixture rows show it.
+  - **The report** lists, by page and set, each set left out with its signal, and each kept set's count of deprecated tokens left out. The pull gets them from the build, as it gets the gaps.
+- **`reviewer-6`: P15 changes, and property 13 states one behaviour for each signal outside `components/`.**
+  - **A _baseline_ heading** there is kept, with no head line, and isn't in the report. 450-Q5 (a) settled it: the owner found nothing that marks those parts as baseline-only. A report line for each would only repeat that answer at every pull.
+  - **A _no longer recommended_ note** there is kept and is in the report, as `convert.ts` already does. It is the site's own signal that the expressive update drops something, and it is what took the two motion pages to the owner (450-Q4). 450-Q5 answered the headings and not the notes, so a new note outside the components reaches the owner. Property 13 is amended to say so. The page rule stays a component-page rule, as the converter has it.
+- **What the implementer changes:**
+  - `build.ts`: the lines of property 14 for a set left out and for a kept set's deprecated tokens, inside the generated part. The build returns them to the pull, as it returns the gaps.
+  - `report.ts`: one list, _Sets and tokens left out of generated tables_.
+  - The `use-m3-spec` skill: its sentence on what is left out names deprecated tokens beside the sets, and says that the generated part names them.
+  - No change to `convert.ts` for `reviewer-6`.
+  - A full build, whose diff adds the lines to the 37 pages. The pages' SHA-256 in the manifest follow.
+- **The rows owed:** P15's two new cases, the heading's and the note's, in `convert.node.test.ts`; P18's left-out lines, in `build.node.test.ts`; and one row that reads the report's new list. **Witnesses:** without the set line, without the token line, and with the callout's report line removed, a row fails in each. The full build's diff and the report's new list are committed with the pull's record.
+
 ## What the plan said before the amendment
 
 - **The header** ended: _"Three questions are for the owner ([below](#questions-for-the-owner))."_
@@ -285,3 +307,10 @@ Outside the components, _baseline_ names current things: the static _Baseline co
 - **P2** said: _"**P2 — attributes and links:** ids, styles, `dir` and every class but a note callout's are dropped. A spanned table is written out in full. An internal link goes to the copy's file or the official address. `utm_*` and the tracking list are removed."_ There was no P22.
 - **P6** said: _"**P6:** a full pull at the current release gives 79 pages and four pages left out, with one release in the manifest."_
 - There was no reading 12.
+
+## What the fourth amendment changed
+
+- **P7** said: _"the report lists any page that requested no content file, the parts left out, the unruled signals, and the module gaps:"_.
+- **P15** ended: _"The same heading on a `styles/` fixture is kept and listed in the report as unruled, unless the rulings list covers it."_
+- **P18** ended: _"A deprecated or *(baseline)* set isn't in a generated table."_
+- There was no ruling on the feature proof.
