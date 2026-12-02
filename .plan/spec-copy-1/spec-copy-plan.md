@@ -286,7 +286,7 @@ Outside the components, _baseline_ names current things: the static _Baseline co
   - `report.ts`: one list, _Sets and tokens left out of generated tables_.
   - The `use-m3-spec` skill: its sentence on what is left out names deprecated tokens beside the sets, and says that the generated part names them.
   - No change to `convert.ts` for `reviewer-6`.
-  - A full build, whose diff adds the lines to the 37 pages. The pages' SHA-256 in the manifest follow.
+  - A full build, whose diff adds the lines to the 27 pages. The pages' SHA-256 in the manifest follow. (_Corrected 2026-12-02 by the architect,_ on the implementer's [record](checks/remediation-452.txt) at `16e5dfdf9`. This said _"the 37 pages"_: the review's [reading](../reviews/spec-copy-1/checks/left-out-sets.txt) has 27 distinct pages.)
 - **The rows owed:** P15's two new cases, the heading's and the note's, in `convert.node.test.ts`; P18's left-out lines, in `build.node.test.ts`; and one row that reads the report's new list. **Witnesses:** without the set line, without the token line, and with the callout's report line removed, a row fails in each. The full build's diff and the report's new list are committed with the pull's record.
 
 ## What the plan said before the amendment
