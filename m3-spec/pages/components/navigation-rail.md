@@ -270,7 +270,7 @@ There are two variants of navigation rails, **collapsed** and **expanded**, whic
 
 The **collapsed** nav rail runs along the leading edge of the window, and should contain 3–7 navigation items. It should not be hidden.
 
-It can be used in [medium](../foundations/layout/breakpoints.md#medium) to [extra large breakpoints](../foundations/layout/breakpoints.md#large-extra-large), such as tablets and desktop. In medium windows with few destinations, consider using a [navigation bar](navigation-bar.md#overview) instead. [Compact windows](../foundations/layout/breakpoints.md#compact) should always use a navigation bar.
+It can be used in [medium](../foundations/layout/breakpoints.md#medium) to [extra large breakpoints](../foundations/layout/breakpoints.md#large--extra-large), such as tablets and desktop. In medium windows with few destinations, consider using a [navigation bar](navigation-bar.md#overview) instead. [Compact windows](../foundations/layout/breakpoints.md#compact) should always use a navigation bar.
 
 ![Collapsed navigation rail with “timer” icon on FAB.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmalbc2cg-02.png?alt=media>) — 1352×1140, `just m3-spec-images components/navigation-rail` → `.m3-spec-cache/images/components/navigation-rail/guidelines-2.png`
 

@@ -180,7 +180,7 @@ With no navigation rail visible, split-pane layouts set each pane to 50% width b
 
 **Fixed-and-flexible layout**
 
-This layout is common for [expanded](breakpoints.md#expanded), [large](breakpoints.md#large-extra-large), and [extra-large](breakpoints.md#large-extra-large) breakpoints. The fixed-and-flexible panes can appear in whichever order is best for the content.
+This layout is common for [expanded](breakpoints.md#expanded), [large](breakpoints.md#large--extra-large), and [extra-large](breakpoints.md#large--extra-large) breakpoints. The fixed-and-flexible panes can appear in whichever order is best for the content.
 
 The fixed pane is often temporary, and used for side sheets or lists with light information density.
 

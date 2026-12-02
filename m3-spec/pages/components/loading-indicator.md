@@ -192,7 +192,7 @@ Avoid transitioning from a loading indicator to a determinate progress indicator
 #### Active indicator
 
 The active indicator is a looping shape morph sequence composed of seven unique Material 3 shapes.  
-[More about the Material shape library](../styles/shape.md#overview-principles)
+[More about the Material shape library](../styles/shape.md#overview--principles)
 
 ![Active indicator with shape morph.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0cafeiy-8.png?alt=media>) — 1352×600, `just m3-spec-images components/loading-indicator` → `.m3-spec-cache/images/components/loading-indicator/guidelines-2.png`
 

@@ -152,7 +152,7 @@
       ],
       "updatedTimestamp": "2026-09-16T18:25:16.117Z",
       "latestChunkTimestamp": "2026-09-16T18:22:43.315Z",
-      "sha256": "d0d8a1fe979b76447d1fbdc52343649f3430d0ea3017ac55099f537f23813493"
+      "sha256": "2ccd3e262984c8b90e2c1e337cdfb60401c803246d8da1de4091012a8d39c2e4"
     },
     {
       "address": "components/buttons",
@@ -558,7 +558,7 @@
       ],
       "updatedTimestamp": "2026-07-29T13:35:08.589Z",
       "latestChunkTimestamp": "2026-07-22T14:41:50.041Z",
-      "sha256": "70dfdd7252e534e0ceebd9b204c887d9d6d2b41ec0920da086517fc877244653"
+      "sha256": "71c77de3eb83f53dc2cf141b79a66084f1153b0236f2e368d017e9709363b769"
     },
     {
       "address": "components/menus",
@@ -680,7 +680,7 @@
       ],
       "updatedTimestamp": "2026-07-24T07:30:37.949Z",
       "latestChunkTimestamp": "2026-07-24T07:26:06.096Z",
-      "sha256": "97778cef3a7b9b0ae0a43cb9a10e4f5b1a65b9fcc33f16721749cf5a4ca9a824"
+      "sha256": "1d4fde2eaf32cc0eb3ce3232fe5ad406aa10279c3084d8998032226303c56a40"
     },
     {
       "address": "components/progress-indicators",
@@ -1356,7 +1356,7 @@
       ],
       "updatedTimestamp": "2026-11-16T07:30:09.666Z",
       "latestChunkTimestamp": "2026-10-27T21:38:33.241Z",
-      "sha256": "f1ce062e304e21f594869e825594d4d065420631fecfb7732b744240a6239679"
+      "sha256": "7588117c1a4958d5412a10bb1c7abc1129cd80668a7243af11db7f96209a13d0"
     },
     {
       "address": "foundations/glossary",
@@ -1611,7 +1611,7 @@
       ],
       "updatedTimestamp": "2026-07-17T05:27:27.930Z",
       "latestChunkTimestamp": "2026-05-19T05:01:43.964Z",
-      "sha256": "fd2713755da966f367e7f25eb9c87a877e4e0d2f20346a68461257c496557fad"
+      "sha256": "d623a6109a9517f91c2b7a03387a5609818406c397d4505cff002942191c9b42"
     },
     {
       "address": "foundations/overview",
@@ -1653,7 +1653,7 @@
       ],
       "updatedTimestamp": "2026-07-17T05:36:34.121Z",
       "latestChunkTimestamp": "2026-06-29T09:37:01.352Z",
-      "sha256": "6769c7eca5485f2342b0790bd4c8aae58370736fae1b7fcdfd5effb29d04ba4b"
+      "sha256": "89c40377ccce4c057baf7dfceee558e4c70587a46b5021e9691427d650703f5d"
     },
     {
       "address": "foundations/watches",
@@ -1790,7 +1790,7 @@
       ],
       "updatedTimestamp": "2026-07-17T05:32:35.561Z",
       "latestChunkTimestamp": "2026-06-18T11:36:51.619Z",
-      "sha256": "16fea3667c93cbddcb620c64fdbfae1b41bd57a64d185ed2182475a3caf0fed0"
+      "sha256": "2820a836d14097038157909afd61af938b9e4166ffc86a209154c8c432eefed6"
     },
     {
       "address": "styles/color/advanced",
@@ -1836,7 +1836,7 @@
       ],
       "updatedTimestamp": "2026-07-17T04:58:33.154Z",
       "latestChunkTimestamp": "2025-01-22T03:02:17.342Z",
-      "sha256": "bb87efa03aeb4759d19d1ccc2807758dc4b38a362841e135daca7e065199d568"
+      "sha256": "4e0a7f2b30fb57f1bfc4f12418627d8005916e85bba7dca4be09704238a44951"
     },
     {
       "address": "styles/color/dynamic",
@@ -1895,7 +1895,7 @@
       ],
       "updatedTimestamp": "2026-07-27T13:48:22.900Z",
       "latestChunkTimestamp": "2026-07-27T12:40:44.170Z",
-      "sha256": "995dd55e20b46f0a9cb1d53f05ad80dfb8ee0b7c2226e987610273775712b0b8"
+      "sha256": "7742939205901ad4359eafe19288a653bb479170c120600aab67549bac854911"
     },
     {
       "address": "styles/color/static",
@@ -1937,7 +1937,7 @@
       ],
       "updatedTimestamp": "2026-07-23T20:32:56.894Z",
       "latestChunkTimestamp": "2026-07-23T20:32:08.343Z",
-      "sha256": "93d56599e028004b7a2b5fcfa7990dd0775a58a8b465d0718710b4a4a0d1e537"
+      "sha256": "c934a16cea2b84bc07beaba9290018e01257c1e1fe2bb6db649f3c9cfb20dcb1"
     },
     {
       "address": "styles/elevation",
@@ -1962,7 +1962,7 @@
       ],
       "updatedTimestamp": "2026-07-17T05:03:59.318Z",
       "latestChunkTimestamp": "2026-01-09T16:38:46.228Z",
-      "sha256": "44c4aee10f5a5cde06182ff9f27a0891ff7a836ad331e201b40a2a93f7f0bbef"
+      "sha256": "5a36457832e2d641ee98ea99ac46aec5da8a57074d24ba8864417fa2af396b06"
     },
     {
       "address": "styles/icons",
@@ -2145,7 +2145,7 @@
       ],
       "updatedTimestamp": "2026-08-28T15:09:40.768Z",
       "latestChunkTimestamp": "2026-08-28T15:08:38.601Z",
-      "sha256": "613f09904b2ce882b986518a10f85911c266733c71e10c380af211ecb102d089"
+      "sha256": "6171c787d29caeb27c9abf41edaf4a89928b5483bf225426dcc72bac2c023aea"
     }
   ]
 }

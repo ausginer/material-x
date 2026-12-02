@@ -139,7 +139,7 @@ Don't use colors with insufficient contrast. The relationship between surfaces m
 
 You can pick from a range of surface and surface container color roles. These roles are not tied to elevation, and provide flexibility for defining containment areas.  
 Any overlapping containment areas or components should have different color roles in order to visually communicate separation.  
-[More on surface color roles](color/roles.md#tab-1)
+[More on surface color roles](color/roles.md)
 
 ![Diagram of email home screen with "1" indicating the list item background color and "2" indicating the navigation bar background color.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwynjnhh-6.png?alt=media>) — 1352×800, `just m3-spec-images styles/elevation` → `.m3-spec-cache/images/styles/elevation/applying-elevation-6.png`
 

@@ -32,7 +32,7 @@ Use motion to make a UI expressive and easy to use. Material transitions help gu
 
 ![](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmo9udf2i-styles5.png?alt=media>) — 960×562, `just m3-spec-images styles` → `.m3-spec-cache/images/styles/tab-1-5.png`
 
-**[Shape](styles/shape.md#overview-principles)**
+**[Shape](styles/shape.md#overview--principles)**
 
 The shape scale defines the style of container corners, offering a range of roundedness from square to fully circular.
 

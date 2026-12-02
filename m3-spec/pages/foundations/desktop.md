@@ -95,7 +95,7 @@ Use these guidelines to scale a mobile app to a desktop layout.
 
 #### Use adaptive pane layouts
 
-Consider using multi-column or multi-pane layouts for [medium](layout/breakpoints.md#medium), [large](layout/breakpoints.md#large-extra-large), and [extra-large breakpoints](layout/breakpoints.md#large-extra-large) to show more content at once.
+Consider using multi-column or multi-pane layouts for [medium](layout/breakpoints.md#medium), [large](layout/breakpoints.md#large--extra-large), and [extra-large breakpoints](layout/breakpoints.md#large--extra-large) to show more content at once.
 
 If keeping a single pane on desktop, cap and center the content width to avoid looking like a stretched phone UI.
 
@@ -145,7 +145,7 @@ While full-width [buttons](../components/buttons.md#overview) and [text fields](
 
 If a mobile app uses a [navigation bar](../components/navigation-bar.md#overview), switch to a navigation rail at [medium breakpoints](layout/breakpoints.md#medium) and above.
 
-At [extra-large breakpoints](layout/breakpoints.md#large-extra-large), consider expanding the navigation rail by default to improve label readability.
+At [extra-large breakpoints](layout/breakpoints.md#large--extra-large), consider expanding the navigation rail by default to improve label readability.
 
 Video: A collapsed navigation rail in a clock app expands and shows more menu items. — 1352×1164, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmvjtxssk-GM3_Expressive_Nav-Rail_Guidelines_27_IA_V07.mp4?alt=media>
 

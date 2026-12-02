@@ -74,7 +74,7 @@ Video: The flower expands and contracts — size not given, <https://firebasesto
 
 #### Shape & shape morph
 
-The [Material shape library](../styles/shape.md#overview-principles) has 35 shapes to apply to designs. Shapes are often used to mask imagery or fill empty space.
+The [Material shape library](../styles/shape.md#overview--principles) has 35 shapes to apply to designs. Shapes are often used to mask imagery or fill empty space.
 
 Shape:
 
@@ -89,7 +89,7 @@ Every shape can morph into another in the set. Shape morph is also applied when 
 - Communicates interaction states, like selected, tap, swipe, scroll, release, long press
 - Emphasize actions in progress
 
-More on [shape](../styles/shape.md#overview-principles) & [shape morph](../styles/shape.md#shape-morph)
+More on [shape](../styles/shape.md#overview--principles) & [shape morph](../styles/shape.md#shape-morph)
 
 ![Five shapes from the Material Shape set](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejiksvb-Shape.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/overview-4.png`
 
@@ -195,8 +195,8 @@ The **pause** and **stop** buttons are less prominent than the flower to encoura
 Expressive components and styles used:
 
 - [Large buttons](../components/buttons.md#overview) in a [button group](../components/button-groups.md#overview)
-- [Material shape library](../styles/shape.md#overview-principles) (“flower” and “sunny”)
-- [Emphasized typography](../styles/typography.md#type-scale-tokens)
+- [Material shape library](../styles/shape.md#overview--principles) (“flower” and “sunny”)
+- [Emphasized typography](../styles/typography.md#type-scale--tokens)
 
 Video: A flower shape getting larger as a user inhales, and smaller as they exhale. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmhjh7by4-GM3_Usability_Aura%20app_Hold%20included_IA_v02.mp4?alt=media>
 
@@ -208,7 +208,7 @@ The flower’s shape, size, and movement guide the user to inhale, exhale, and h
 | --- | --- |
 | Motion | The flower expands and contracts to guide the pace of the breath. The motion uses[Material Spring Motion Tokens](https://figma.com/community/plugin/1397759704974764283/material-motion). |
 | Placement | The **pause** and **stop** buttons are at the bottom, spaced away from the flower, but easy to reach. The navigation bar hides during the breathing journey. |
-| Shape | The flower uses the “flower” and “sunny” [Material shapes](../styles/shape.md#overview-principles) to draw attention and clearly stand apart from the simple **pause** and **stop** buttons. |
+| Shape | The flower uses the “flower” and “sunny” [Material shapes](../styles/shape.md#overview--principles) to draw attention and clearly stand apart from the simple **pause** and **stop** buttons. |
 | Size | The size of the animating, breathing flower dominates the screen to draw attention. |
 | Typography | The countdown numbers are very large in comparison to the **inhale**, **hold**, and **exhale** text to focus attention on the exercise. This provides strong visual contrast, while still keeping the instructions associated with the countdown. |
 
@@ -221,8 +221,8 @@ It draws attention to each data point on the page using shapes and decreasing si
 Expressive components and elements used:
 
 - [Medium button](../components/buttons.md#overview)
-- [Material shape library](../styles/shape.md#overview-principles)
-- [Emphasized typography](../styles/typography.md#type-scale-tokens)
+- [Material shape library](../styles/shape.md#overview--principles)
+- [Emphasized typography](../styles/typography.md#type-scale--tokens)
 
 ![The breathing report provides data (total breaths taken, exercise duration, heart rate/beats per minute (BPM), and breaths per minute) from the user’s breathing session.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejiz13p-Breathing%20Report%20Do.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-3.png`
 
@@ -249,8 +249,8 @@ Expressive components and elements used:
 - [Progress indicator](../components/progress-indicators.md#overview)
 - [Medium button](../components/buttons.md#overview)
 - [Navigation bar](../components/navigation-bar.md#overview)
-- [Material shape library](../styles/shape.md#overview-principles)
-- [Emphasized typography](../styles/typography.md#type-scale-tokens)
+- [Material shape library](../styles/shape.md#overview--principles)
+- [Emphasized typography](../styles/typography.md#type-scale--tokens)
 
 ![A progress screen shows data in dark primary colors, then statuses in secondary yellow colors in a progress bar and calendar view.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmejj1yj5-Progress%20-%20WIP.png?alt=media>) — size not given, `just m3-spec-images foundations/usability` → `.m3-spec-cache/images/foundations/usability/applying-m3-expressive-4.png`
 

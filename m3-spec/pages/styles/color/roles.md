@@ -189,7 +189,7 @@ All color mappings – but especially surface colors – should remain the same 
 1. Surface
 2. Surface container
 
-Depending on necessary hierarchy, feature area, and design logic, you can use [add-on surface colors](roles.md#tab-1) in larger window class sizes as long as colors are consistently applied.
+Depending on necessary hierarchy, feature area, and design logic, you can use [add-on surface colors](roles.md) in larger window class sizes as long as colors are consistently applied.
 
 Video: Mobile, foldable, and tablet screens showing how the body and navigation regions have the same color roles across window sizes. — 2048×1000, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fly2nit0j-GM3-Styles-Color-Color_roles-2-v01.mp4?alt=media>
 

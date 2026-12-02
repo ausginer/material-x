@@ -10,8 +10,8 @@ A **color scheme** describes all of a product's colors, color roles, and color r
 
 There are two kinds of color schemes in Material:
 
-1. [Static](choosing-a-scheme.md#tab-1)
-2. [Dynamic](choosing-a-scheme.md#tab-1)
+1. [Static](choosing-a-scheme.md)
+2. [Dynamic](choosing-a-scheme.md)
 
 Video: Types of color schemes in Material Design 3. — 1920×1080, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Flinbzkgu-MAT020.05-v2%20Internal.mp4?alt=media>
 

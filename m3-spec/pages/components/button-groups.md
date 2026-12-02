@@ -464,7 +464,7 @@ If adjusting button width manually, avoid stretching icon buttons beyond the wid
 
 Buttons can have width, size, and padding manually adjusted to fit different breakpoints
 
-In [compact windows](../foundations/layout/breakpoints.md#compact), consider using smaller, narrower buttons so all buttons in the button group can fit. In [large](../foundations/layout/breakpoints.md#large-extra-large) and [extra large](../foundations/layout/breakpoints.md#large-extra-large) windows, consider using larger, wider buttons to better fill in the available space.
+In [compact windows](../foundations/layout/breakpoints.md#compact), consider using smaller, narrower buttons so all buttons in the button group can fit. In [large](../foundations/layout/breakpoints.md#large--extra-large) and [extra large](../foundations/layout/breakpoints.md#large--extra-large) windows, consider using larger, wider buttons to better fill in the available space.
 
 Flexible buttons or button groups will automatically adjust width.
 

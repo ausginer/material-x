@@ -153,7 +153,7 @@ Feb 2023
 
 #### Additional accent colors
 
-Additional accent colors in the scheme provide more flexibility and choice for color application. In particular, a new set of [fixed colors](roles.md#tab-1) for the **primary**, **secondary**, and **tertiary** accent groups provide colors which stay the same across light and dark themes.
+Additional accent colors in the scheme provide more flexibility and choice for color application. In particular, a new set of [fixed colors](roles.md) for the **primary**, **secondary**, and **tertiary** accent groups provide colors which stay the same across light and dark themes.
 
 ![Fab and star icon show in fixed and fixed dim roles, in both light and dark theme](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln9utr1z-whats-new-fixed-colors.png?alt=media>) — 1352×600, `just m3-spec-images styles/color/system` → `.m3-spec-cache/images/styles/color/system/overview-11.png`
 

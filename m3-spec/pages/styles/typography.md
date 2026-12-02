@@ -46,7 +46,7 @@ Material’s type scale can adapt line height automatically based on language sc
 
 Components can then adapt their size based on these language heights.
 
-[More on language height](typography.md#type-scale-tokens)
+[More on language height](typography.md#type-scale--tokens)
 
 ![Different line heights produced by different languages using Roboto Flex.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmsnchyy9-07-3p.png?alt=media>) — 1352×600, `just m3-spec-images styles/typography` → `.m3-spec-cache/images/styles/typography/overview-2.png`
 
@@ -64,7 +64,7 @@ The emphasized type styles add more expression to highlighted moments.
 
 Roboto Flex can be used on its own to show a range of emotional states, but is not yet part of the M3 typescale.
 
-[More on how to use emphasized styles](typography.md#type-scale-tokens)
+[More on how to use emphasized styles](typography.md#type-scale--tokens)
 
 [More on M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 
@@ -123,7 +123,7 @@ Static fonts like [Roboto](https://fonts.google.com/specimen/Roboto) are current
 
 #### Roboto
 
-[Roboto](https://fonts.google.com/specimen/Roboto) is the default typeface for Android, and is used in the [M3 typescale](typography.md#type-scale-tokens).
+[Roboto](https://fonts.google.com/specimen/Roboto) is the default typeface for Android, and is used in the [M3 typescale](typography.md#type-scale--tokens).
 
 Roboto includes over 3,300 glyphs for representing hundreds of languages around the world.
 
