@@ -26,7 +26,13 @@ import {
   type CopyManifest,
   type ManifestPage,
 } from './copy.ts';
-import { pageFile, SITE, type SiteMap } from './links.ts';
+import {
+  pageFile,
+  SITE,
+  tabAnchors,
+  type SiteMap,
+  type SitePage,
+} from './links.ts';
 import { report, type PullReport } from './report.ts';
 
 export const SECTIONS = ['components', 'styles', 'foundations'] as const;
@@ -71,7 +77,7 @@ export function disallowed(robots: string): (path: string) => boolean {
   return (path) => rules.some((rule) => rule.test(path));
 }
 
-type Loaded = Readonly<{
+export type Loaded = Readonly<{
   url: string;
   release: string;
   contentFile: string;
@@ -135,20 +141,94 @@ export function pageAddress(loadedAddress: string, content: unknown): string {
     : loadedAddress;
 }
 
-type Source = Readonly<{ address: string; loaded: Loaded }>;
+export type Source = Readonly<{ address: string; loaded: Loaded }>;
+
+export type LoadedSources = Readonly<{
+  sources: readonly Source[];
+  /** The addresses whose load requested no content file. */
+  noContent: readonly string[];
+}>;
+
+/**
+ * Loads each address's page, one at a time, and skips the addresses that a
+ * loaded page's tabs cover. An address whose load requested no content file is
+ * listed, not skipped.
+ */
+export async function loadSources(
+  addresses: readonly string[],
+  load: (url: string) => Promise<Loaded | undefined>,
+): Promise<LoadedSources> {
+  const sources: Source[] = [];
+  const noContent: string[] = [];
+  const covered = new Set<string>();
+  for (const address of addresses) {
+    if (covered.has(address)) {
+      continue;
+    }
+    // One page at a time: a page's load names the addresses that the next
+    // loads skip, and the site gets one request at a time.
+    // oxlint-disable-next-line no-await-in-loop
+    const loaded = await load(`${SITE}${address}`);
+    if (!loaded) {
+      noContent.push(`${SITE}${address}`);
+      continue;
+    }
+    const page = pageAddress(address, loaded.content);
+    covered.add(page);
+    for (const other of addresses) {
+      if (
+        other.startsWith(`${page}/`) &&
+        pageAddress(other, loaded.content) === page
+      ) {
+        covered.add(other);
+      }
+    }
+    sources.push({ address: page, loaded });
+    console.log(`pulled ${page}`);
+  }
+  return { sources, noContent };
+}
+
+/** The one release that the pull's pages came from; two or more refuse. */
+export function oneRelease(sources: readonly Source[]): string | null {
+  const releases = Map.groupBy(sources, (source) => source.loaded.release);
+  if (releases.size > 1) {
+    throw new Error(
+      `The pull saw ${releases.size} releases: ${[...releases].map(([release, list]) => `${release} (${list.map((source) => source.address).join(', ')})`).join('; ')}`,
+    );
+  }
+  return [...releases.keys()][0] ?? null;
+}
 
 function siteMap(
   manifest: CopyManifest,
   sources: readonly Source[],
   leftOut: ReadonlySet<string>,
 ): SiteMap {
-  const map = new Map<string, { address: string; inCopy: boolean }>();
+  const map = new Map<string, SitePage>();
   for (const page of manifest.pages) {
-    map.set(page.slug, { address: page.address, inCopy: !page.leftOut });
+    map.set(page.slug, {
+      address: page.address,
+      inCopy: !page.leftOut,
+      anchors: tabAnchors(page.tabs.map((tab) => tab.name)),
+    });
   }
   for (const { address, loaded } of sources) {
-    const slug = (loaded.content as { slug?: string }).slug ?? '';
-    map.set(slug, { address, inCopy: !leftOut.has(address) });
+    const content = loaded.content as Readonly<{
+      slug?: string;
+      sections?: ReadonlyArray<
+        Readonly<{ name?: string; isVisible?: boolean }>
+      >;
+    }>;
+    map.set(content.slug ?? '', {
+      address,
+      inCopy: !leftOut.has(address),
+      anchors: tabAnchors(
+        (content.sections ?? [])
+          .filter((section) => section.isVisible !== false)
+          .map((section) => section.name ?? ''),
+      ),
+    });
   }
   return map;
 }
@@ -190,46 +270,18 @@ export async function pull({
   ).filter((address) => !isDisallowed(`/${address}`));
 
   const previous = await readManifest(copy);
-  const sources: Source[] = [];
-  const noContent: string[] = [];
-  const covered = new Set<string>();
   const browser = await chromium.launch();
+  let loadedSources: LoadedSources;
   try {
-    for (const address of addresses) {
-      if (covered.has(address)) {
-        continue;
-      }
-      // One page at a time: a page's load names the addresses that the next
-      // loads skip, and the site gets one request at a time.
-      // oxlint-disable-next-line no-await-in-loop
-      const loaded = await loadPage(browser, `${SITE}${address}`);
-      if (!loaded) {
-        noContent.push(`${SITE}${address}`);
-        continue;
-      }
-      const page = pageAddress(address, loaded.content);
-      covered.add(page);
-      for (const other of addresses) {
-        if (
-          other.startsWith(`${page}/`) &&
-          pageAddress(other, loaded.content) === page
-        ) {
-          covered.add(other);
-        }
-      }
-      sources.push({ address: page, loaded });
-      console.log(`pulled ${page}`);
-    }
+    loadedSources = await loadSources(
+      addresses,
+      async (url) => await loadPage(browser, url),
+    );
   } finally {
     await browser.close();
   }
-
-  const releases = Map.groupBy(sources, (source) => source.loaded.release);
-  if (releases.size > 1) {
-    throw new Error(
-      `The pull saw ${releases.size} releases: ${[...releases].map(([release, list]) => `${release} (${list.map((source) => source.address).join(', ')})`).join('; ')}`,
-    );
-  }
+  const { sources, noContent } = loadedSources;
+  const release = oneRelease(sources);
 
   // The first pass finds the pages left out, so that the second links to them
   // at their official addresses.
@@ -358,7 +410,7 @@ export async function pull({
   return {
     target: target ?? 'the whole scope',
     date,
-    release: [...releases.keys()][0] ?? null,
+    release,
     store: built.manifest.store.release,
     previousReleases: [...new Set(previous.pages.map((page) => page.release))],
     added: conversions

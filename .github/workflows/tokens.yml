@@ -33,6 +33,7 @@ jobs:
       database: ${{ steps.check.outputs.database }}
       stored: ${{ steps.check.outputs.stored }}
       pages: ${{ steps.fresh.outputs.pages }}
+      fresh: ${{ steps.fresh.outcome }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -40,7 +41,10 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - id: check
         run: node packages/tproc/scripts/check-release.ts
+      # The issue doesn't depend on the spec copy's check: when the check fails,
+      # the issue says that the pages couldn't be read.
       - id: fresh
+        continue-on-error: true
         run: node .scripts/m3-spec/fresh.ts
 
   # Holds the workflow's only write permission and runs no repository code.
@@ -60,7 +64,11 @@ jobs:
           DATABASE: ${{ needs.check.outputs.database }}
           STORED: ${{ needs.check.outputs.stored }}
           PAGES: ${{ needs.check.outputs.pages }}
+          FRESH: ${{ needs.check.outputs.fresh }}
         run: |
+          if [ "$FRESH" != success ]; then
+            PAGES="couldn't be read; see the run's check job"
+          fi
           body="$(printf -- '- **Site:** release %s, database %s\n- **Store:** %s\n- **Spec copy pages to refresh:** %s\n- **Run:** %s\n' \
             "$RELEASE" "$DATABASE" "$STORED" "${PAGES:-none}" "$RUN_URL")"
           if ! gh label list --limit 1000 --json name --jq '.[].name' | grep -qx tokens-release; then

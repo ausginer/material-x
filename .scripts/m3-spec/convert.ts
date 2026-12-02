@@ -410,6 +410,22 @@ function parseChunk(
   }
 }
 
+/** What the copy never holds: an email-like string, or a tracking parameter. */
+const SCANNED: readonly RegExp[] = [
+  /[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/iu,
+  // The Markdown escapes an underscore in text.
+  /utm\\?_/u,
+];
+
+/** Refuses the page at `address` when `text` holds what the scan looks for. */
+function scan(address: string, text: string): void {
+  for (const pattern of SCANNED) {
+    if (pattern.test(text)) {
+      refuse(address, `text that matches ${String(pattern)}`);
+    }
+  }
+}
+
 /** The callout that opens a tab, if its first item is one. */
 function openingCallout(tab: ParsedTab): Callout | undefined {
   const [first] = tab.items;
@@ -693,7 +709,8 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
 
   const opening = tabs.map(openingCallout);
   const notRecommended = opening.map(
-    (callout) => callout != null && NO_LONGER_RECOMMENDED.test(callout.text),
+    (callout) =>
+      callout?.note === true && NO_LONGER_RECOMMENDED.test(callout.text),
   );
   if (isComponentPage(address) && notRecommended.some(Boolean)) {
     if (!notRecommended.every(Boolean)) {
@@ -702,12 +719,11 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
         'a "no longer recommended" note that opens some of its tabs and not all',
       );
     }
-    return {
-      ...common,
-      kind: 'left-out',
-      reason: opening[0]!.text.replaceAll('\\', ''),
-      replacement: noteReplacement(address, noteHtml[0], site),
-    };
+    const reason = opening[0]!.text.replaceAll('\\', '');
+    const replacement = noteReplacement(address, noteHtml[0], site);
+    // The reason and the replacement go into `index.md`.
+    scan(address, `${reason}\n${replacement?.name ?? ''}`);
+    return { ...common, kind: 'left-out', reason, replacement };
   }
 
   const leftOut: PartLeftOut[] = [];
@@ -767,14 +783,7 @@ export function convertPage(source: PageSource, site: SiteMap): Conversion {
     .join('\n\n')
     .concat('\n');
 
-  for (const pattern of [
-    /[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/iu,
-    /utm_/u,
-  ]) {
-    if (pattern.test(markdown)) {
-      refuse(address, `text that matches ${String(pattern)}`);
-    }
-  }
+  scan(address, markdown);
 
   return {
     ...common,

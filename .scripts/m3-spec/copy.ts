@@ -4,6 +4,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
+import { posix } from 'node:path';
 import { pageFile, SITE } from './links.ts';
 
 export const COPY: URL = new URL('../../m3-spec/', import.meta.url);
@@ -111,6 +112,18 @@ function escapeCell(text: string): string {
   return text.replace(/[\\|[\]*_`<>]/gu, '\\$&');
 }
 
+/**
+ * A page's text as `index.md` links it: a relative link, which the converter
+ * writes from the page's directory, is written from `m3-spec/`.
+ */
+function fromIndex(text: string, address: string): string {
+  const directory = posix.dirname(pageFile(address));
+  return text.replace(
+    /\]\((?![a-z][a-z\d+.-]*:|#)([^)\s]+)\)/gu,
+    (_, href: string) => `](${posix.join(directory, href)})`,
+  );
+}
+
 /** `m3-spec/index.md`: the pages, their tabs and files, and those left out. */
 export function renderIndex(manifest: CopyManifest): string {
   const pages = manifest.pages.toSorted((a, b) =>
@@ -137,7 +150,7 @@ export function renderIndex(manifest: CopyManifest): string {
       const instead = replacement
         ? `; instead: ${replacement.name} ([${replacement.address}](${pageFile(replacement.address)}))`
         : '';
-      return `- ${page.title} — left out: ${page.leftOut!.reason}${instead} — ${page.tabs.map((tab) => `<${tab.url}>`).join(' ')}`;
+      return `- ${page.title} — left out: ${fromIndex(page.leftOut!.reason, page.address)}${instead} — ${page.tabs.map((tab) => `<${tab.url}>`).join(' ')}`;
     }),
   ];
   return `${lines.join('\n')}\n`;

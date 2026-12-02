@@ -46,6 +46,8 @@ export type Heading = Readonly<{
 /** A note or caution callout, `div.fr-banner`. */
 export type Callout = Readonly<{
   kind: 'callout';
+  /** Whether it is a note, `div.fr-banner.note`, which property 13 reads. */
+  note: boolean;
   label: string;
   text: string;
 }>;
@@ -283,7 +285,12 @@ function callout(element: Element, context: HtmlContext): Callout {
     }
   };
   visit(element);
-  return { kind: 'callout', label, text };
+  return {
+    kind: 'callout',
+    note: classes(element).includes('note'),
+    label,
+    text,
+  };
 }
 
 function list(element: Element, context: HtmlContext, depth: number): string[] {

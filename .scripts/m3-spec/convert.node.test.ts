@@ -239,6 +239,27 @@ describe('convertPage attributes and links (P2)', () => {
 });
 
 describe('convertPage scan (P3)', () => {
+  it('should refuse a page whose text holds utm_ outside a link', () => {
+    expect(() =>
+      convert(
+        'components/switch',
+        content(section('Specs', text('<p>Add utm_source to the address</p>'))),
+      ),
+    ).toThrow(/components\/switch: text that matches \/utm/u);
+  });
+
+  it('should refuse a page left out whose reason holds an email-like string', () => {
+    const note = NOTE(
+      'This is no longer recommended in the Material 3 Expressive update. Write to someone@example.com.',
+    );
+    expect(() =>
+      convert(
+        'components/segmented-buttons',
+        content(section('Overview', text(note)), section('Specs', text(note))),
+      ),
+    ).toThrow(/components\/segmented-buttons: text that matches/u);
+  });
+
   it('should refuse a page whose output holds an email-like string', () => {
     expect(() =>
       convert(
@@ -488,6 +509,21 @@ describe('convertPage page left out (P14)', () => {
         },
       ],
     });
+  });
+
+  it('should keep a component page whose tabs open with a caution that says it, not a note', () => {
+    const caution = NOTE(
+      'This is no longer recommended in the Material 3 Expressive update.',
+    ).replaceAll('note', 'caution');
+    expect(
+      convert(
+        'components/fab',
+        content(
+          section('Overview', text(caution)),
+          section('Specs', text(caution)),
+        ),
+      ).kind,
+    ).toBe('page');
   });
 
   it('should refuse a component page on which some tabs open with the note and not all', () => {

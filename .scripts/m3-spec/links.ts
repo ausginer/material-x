@@ -8,6 +8,11 @@ export type SitePage = Readonly<{
   address: string;
   /** Whether the copy has the page's file, or leaves the page out. */
   inCopy: boolean;
+  /**
+   * The anchor of each tab in the copy's file, by the tab's address on the
+   * site; `undefined` for the tab of a page that writes no tab heading.
+   */
+  anchors?: ReadonlyMap<string, string | undefined>;
 }>;
 
 /** The site's pages by their content slug, which links name. */
@@ -23,6 +28,35 @@ export function tabSlug(name: string): string {
     .replace(/&amp;|&/gu, '')
     .replace(/[^a-z\d]+/gu, '-')
     .replace(/^-|-$/gu, '');
+}
+
+/**
+ * A heading's anchor as GitHub writes it: lower case, without the characters
+ * but letters, digits, spaces, hyphens and underscores, and a hyphen for each
+ * space.
+ */
+export function headingAnchor(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N} _-]/gu, '')
+    .replaceAll(' ', '-');
+}
+
+/**
+ * The anchors of a page's tabs in its file, by their addresses on the site. A
+ * page of one tab named `Tab 1` writes no tab heading, as the converter does.
+ */
+export function tabAnchors(
+  names: readonly string[],
+): Map<string, string | undefined> {
+  return new Map(
+    names.map((name) => [
+      tabSlug(name),
+      names.length > 1 || name !== 'Tab 1'
+        ? headingAnchor(name.replaceAll('&amp;', '&'))
+        : undefined,
+    ]),
+  );
 }
 
 /** The copy's file of a page, relative to `m3-spec/`. */
@@ -46,7 +80,8 @@ function link(
       posix.dirname(pageFile(from)),
       pageFile(page.address),
     );
-    return tab ? `${file}#${tab}` : file;
+    const anchor = tab && page.anchors?.has(tab) ? page.anchors.get(tab) : tab;
+    return anchor ? `${file}#${anchor}` : file;
   }
   return `${officialAddress(page.address, tab)}${url.search}${url.hash}`;
 }

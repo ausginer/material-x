@@ -34,14 +34,24 @@ export async function stalePages(
   const checked = await Promise.all(
     manifest.pages.map(async (page): Promise<StalePage | undefined> => {
       const url = `${SITE}_dsm/content/m3/${release}/${page.contentFile}`;
-      const response = await fetchContent(url);
-      if (!response.ok) {
+      let content: Timestamps;
+      try {
+        const response = await fetchContent(url);
+        if (!response.ok) {
+          return {
+            address: page.address,
+            why: `${url} answers ${response.status}`,
+          };
+        }
+        content = (await response.json()) as Timestamps;
+      } catch (error) {
+        // A page that can't be read is listed, so that one failed request
+        // doesn't stop the check.
         return {
           address: page.address,
-          why: `${url} answers ${response.status}`,
+          why: `${url} couldn't be read: ${String(error)}`,
         };
       }
-      const content = (await response.json()) as Timestamps;
       if (content.updatedTimestamp !== page.updatedTimestamp) {
         return { address: page.address, why: 'the page changed' };
       }

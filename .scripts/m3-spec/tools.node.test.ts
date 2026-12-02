@@ -2,8 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { renderIndex, type CopyManifest, type ManifestPage } from './copy.ts';
 import { stalePages } from './fresh.ts';
 import { pageImages } from './images.ts';
-import { rewriteLink, tabSlug } from './links.ts';
-import { disallowed, inTarget, pageAddress, sitemapAddresses } from './pull.ts';
+import { rewriteLink, tabAnchors, tabSlug } from './links.ts';
+import {
+  disallowed,
+  inTarget,
+  loadSources,
+  oneRelease,
+  pageAddress,
+  sitemapAddresses,
+  type Loaded,
+} from './pull.ts';
 
 const SITEMAP = [
   'https://m3.material.io/',
@@ -36,6 +44,57 @@ describe('sitemapAddresses', () => {
       'components/switch/overview',
       'components/switch/specs',
     ]);
+  });
+});
+
+function loaded(release: string, ...visible: boolean[]): Loaded {
+  return {
+    url: '',
+    release,
+    contentFile: 'a.json',
+    content: { sections: visible.map((isVisible) => ({ isVisible })) },
+  };
+}
+
+describe('loadSources', () => {
+  it('should list an address whose load requested no content file', async () => {
+    const { sources, noContent } = await loadSources(
+      [
+        'components/switch/overview',
+        'components/switch/specs',
+        'styles/color/roles',
+      ],
+      (url) =>
+        Promise.resolve(
+          url.endsWith('roles') ? undefined : loaded('r', true, true),
+        ),
+    );
+    expect([sources.map((source) => source.address), noContent]).toEqual([
+      ['components/switch'],
+      ['https://m3.material.io/styles/color/roles'],
+    ]);
+  });
+});
+
+describe('oneRelease', () => {
+  it('should refuse a pull that saw two releases, and name their pages', () => {
+    expect(() =>
+      oneRelease([
+        { address: 'components/switch', loaded: loaded('2026-11-19_06-20-01') },
+        {
+          address: 'styles/color/roles',
+          loaded: loaded('2026-12-01_00-00-00'),
+        },
+      ]),
+    ).toThrow(
+      'The pull saw 2 releases: 2026-11-19_06-20-01 (components/switch); 2026-12-01_00-00-00 (styles/color/roles)',
+    );
+  });
+
+  it('should give the one release of the pull', () => {
+    expect(
+      oneRelease([{ address: 'components/switch', loaded: loaded('r') }]),
+    ).toBe('r');
   });
 });
 
@@ -119,6 +178,38 @@ describe('rewriteLink', () => {
     );
   });
 
+  it('should link a tab to its heading’s anchor in the copy’s file', () => {
+    const anchored = new Map([
+      [
+        'grids-spacing',
+        {
+          address: 'foundations/layout/grids-spacing',
+          inCopy: true,
+          anchors: tabAnchors(['Overview & principles', 'Specs']),
+        },
+      ],
+      [
+        'all-buttons',
+        {
+          address: 'components/all-buttons',
+          inCopy: true,
+          anchors: tabAnchors(['Tab 1']),
+        },
+      ],
+    ]);
+    expect([
+      rewriteLink(
+        '/m3/pages/grids-spacing/overview-principles',
+        'components/switch',
+        anchored,
+      ),
+      rewriteLink('/m3/pages/all-buttons/tab-1', 'components/switch', anchored),
+    ]).toEqual([
+      '../foundations/layout/grids-spacing.md#overview--principles',
+      'all-buttons.md',
+    ]);
+  });
+
   it('should keep an address of the site that is no page of the map', () => {
     expect(
       rewriteLink(
@@ -183,6 +274,47 @@ describe('stalePages (P19)', () => {
     ).toEqual([]);
   });
 
+  it('should list a page whose own timestamp differs from the manifest’s', async () => {
+    const manifest: CopyManifest = {
+      copyVersion: 1,
+      store: { release: null },
+      pages: [manifestPage({ updatedTimestamp: '2026-07-01T00:00:00.000Z' })],
+    };
+    expect(
+      await stalePages(manifest, '2026-11-19_06-20-01', fetchContent),
+    ).toEqual([{ address: 'components/switch', why: 'the page changed' }]);
+  });
+
+  it('should list a page whose content file can’t be read, and go on', async () => {
+    const manifest: CopyManifest = {
+      copyVersion: 1,
+      store: { release: null },
+      pages: [
+        manifestPage({}),
+        manifestPage({ address: 'styles/color/roles', contentFile: 'b.json' }),
+      ],
+    };
+    const stale = await stalePages(manifest, 'r', (url) => {
+      if (url.endsWith('a4ad43f1.json')) {
+        return Promise.reject(new TypeError('fetch failed'));
+      }
+      return Promise.resolve(
+        new Response('<!doctype html>', {
+          headers: { 'content-type': 'text/html' },
+        }),
+      );
+    });
+    expect(
+      stale.map((page) => [
+        page.address,
+        page.why.includes("couldn't be read"),
+      ]),
+    ).toEqual([
+      ['components/switch', true],
+      ['styles/color/roles', true],
+    ]);
+  });
+
   it('should list a page whose chunk is newer than the manifest’s timestamp', async () => {
     const manifest: CopyManifest = {
       copyVersion: 1,
@@ -242,7 +374,8 @@ describe('renderIndex (P14)', () => {
             },
           ],
           leftOut: {
-            reason: 'Segmented buttons are no longer recommended',
+            reason:
+              'Segmented buttons are no longer recommended. Use the [connected button group](button-groups.md#overview) instead.',
             replacement: {
               name: 'connected button group',
               address: 'components/button-groups',
@@ -251,8 +384,9 @@ describe('renderIndex (P14)', () => {
         }),
       ],
     });
+    expect(index).not.toContain('](button-groups.md');
     expect(index).toContain(
-      '- Segmented buttons — left out: Segmented buttons are no longer recommended; instead: connected button group ([components/button-groups](pages/components/button-groups.md)) — <https://m3.material.io/components/segmented-buttons/overview>',
+      '- Segmented buttons — left out: Segmented buttons are no longer recommended. Use the [connected button group](pages/components/button-groups.md#overview) instead.; instead: connected button group ([components/button-groups](pages/components/button-groups.md)) — <https://m3.material.io/components/segmented-buttons/overview>',
     );
   });
 });
