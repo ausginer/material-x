@@ -18,6 +18,7 @@ Project status: early-stage / pre-release.
 - `mx-connected-button-group`
 - `mx-fab`
 - `mx-icon`
+- `mx-circular-progress-indicator`
 - `mx-linear-progress-indicator`
 - `mx-loading-indicator`
 - `mx-text-field`

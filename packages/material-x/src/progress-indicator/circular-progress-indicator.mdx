@@ -1,0 +1,114 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './circular-progress-indicator.stories';
+
+export const TAG = 'mx-circular-progress-indicator';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet =
+  "import '@ydinjs/material-x/progress-indicator/circular-progress-indicator.js';";
+export const usageSnippet = `<mx-circular-progress-indicator
+  value="0.4"
+  aria-label="Uploading photos"
+></mx-circular-progress-indicator>`;
+
+<Meta of={Stories} />
+
+# Circular progress indicator
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for a process whose progress is known, such as an upload, or for a longer wait whose progress isn't known.
+- Use beside the content that it reports on, or in place of it, where a small square fits.
+
+## When not to use
+
+- For a short wait whose progress isn't known, such as content loading after a refresh: use a loading indicator.
+- Across the top of a region or a page: use a linear progress indicator.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Determinate and indeterminate
+
+Set `value` for a process whose progress is known, from 0 to `max`, which is 1 when it's omitted. The arc runs clockwise from 12 o'clock for `value / max` of the circle. Without `value`, the indicator is indeterminate: its arc turns, growing and shrinking.
+
+A change of the value moves the arc on a spring of about 1.3 seconds, as Jetpack Compose recommends.
+
+<Canvas of={Stories.Forms} />
+
+## Wavy
+
+`wavy` draws the arc as a wave whose crests turn around the circle. The wave is flat at a progress of 0.1 or less and of 0.95 or more, so it grows after the start and flattens before the end.
+
+<Canvas of={Stories.ProgressLoop} />
+
+## Size
+
+The indicator is a square inline box, 40px, or 48px with `wavy`. Set its `inline-size` and `block-size` to the same length to resize it: the drawing, its stroke included, scales with the box.
+
+## In a loading region
+
+The indicator isn't a live region and doesn't set `aria-busy`. Set `aria-busy="true"` on the region that is loading, and remove it when the content arrives.
+
+<Canvas of={Stories.InALoadingRegion} />
+
+## Accessibility
+
+- **Role:** The indicator is a `progressbar`. While determinate, its value is `value`, from 0 to `max`. While indeterminate, it has no value.
+- **Name:** It has no name of its own. Name it with `aria-label` or `aria-labelledby`, such as _Uploading photos_.
+- **Keyboard:** The indicator adds no tab stop.
+- **Reduced motion:** Under `prefers-reduced-motion: reduce`, a change of the value or of the wave takes no time, and the wave doesn't travel. The indeterminate arc keeps turning, growing and shrinking without its quarter-turn spins, so the indicator still shows that the page is working. In Safari, if an indicator was shown earlier on the page and none is on it when the setting changes, the indicators added afterwards without a value keep the motion from before the change, also once they are given one ([#401](https://github.com/ausginer/material-x/issues/401)).
+- **Forced colors:** The arc is drawn in `CanvasText`, and the track in `GrayText`.
+
+## Anatomy
+
+- The host is the box. The active indicator and the track are drawn inside it, and it has no slot and no part.
+
+## Theming
+
+- `--md-progress-indicator-color` overrides the active indicator's color, and `--md-progress-indicator-track-color` the track's.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/progress-indicators/overview](https://m3.material.io/components/progress-indicators/overview)
+- Material 3 specs: [https://m3.material.io/components/progress-indicators/specs](https://m3.material.io/components/progress-indicators/specs)
+- Deltas:
+  - The drawing follows Jetpack Compose's circle: its caps, gap and wave. The gap between the caps is the token's in both shapes, where Compose's flat indicator draws it narrower.
+  - The indeterminate motion is MDC-Android's `retreat`: a turning arc that grows and shrinks, with four quarter-turn spins.
+  - A change of the value is animated with Jetpack Compose's recommended spec, which Compose leaves to the app.
+  - An indeterminate indicator that becomes determinate starts its arc from 0, with no handoff animation.
+  - The wave stops travelling while it is flat.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

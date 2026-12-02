@@ -1,0 +1,178 @@
+/*
+ * The host is the box, and `.indicator` is the drawing: an SVG whose paths are
+ * drawn in a 48 × 48 box, which it scales to the host. It holds the moving
+ * numbers, which its parts inherit:
+ *
+ * - `--_progress-indicator-progress`, from the script, which transitions;
+ * - `--_progress-indicator-arc-head`, the arc's end while indeterminate;
+ * - `--_progress-indicator-phase`, the wave's travel in wavelengths, on `.arc`.
+ *
+ * Each path's length is 100, and the arc and the track are dashes on it, as
+ * shares of the circle clockwise from 12 o'clock. The arc's path is the ring
+ * or the wave, between which the script begins an `<animate>`. Only `rotate`,
+ * `scale`, the dashes and `opacity` move, so no motion changes the layout.
+ */
+:host {
+  --_box: var(--_size);
+  display: inline-block;
+  inline-size: var(--_box);
+  block-size: var(--_box);
+}
+
+:host(:state(wavy)) {
+  --_box: var(--_with-wave-size);
+}
+
+.indicator {
+  /* The arc's share of the circle. */
+  --_arc: var(--_progress-indicator-progress);
+  /*
+   * The token's gap between the caps, plus a stroke for the two round caps, as
+   * a share of the circle on the stroke's centre.
+   */
+  --_gap: tan(
+    atan2(
+      var(--_track-active-indicator-space) + var(--_active-indicator-thickness),
+      pi * (var(--_box) - var(--_active-indicator-thickness))
+    )
+  );
+  /*
+   * The paths' circle, less the stroke, against this box's circle: a stroke in
+   * the paths' units takes this factor to draw the token's thickness here.
+   */
+  --_stroke-scale: tan(
+    atan2(
+      var(--_with-wave-size) - var(--_active-indicator-thickness),
+      var(--_box) - var(--_active-indicator-thickness)
+    )
+  );
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  transition: --_progress-indicator-progress var(--_progress-duration)
+    var(--_progress-easing);
+}
+
+/*
+ * The paths' circle is on the stroke's centre of the 48dp box. The group
+ * scales it to the stroke's centre of this box, which the SVG's own scale to
+ * the host maps from the 48 units.
+ */
+g {
+  transform-box: view-box;
+  transform-origin: center;
+  scale: calc(
+    tan(atan2(var(--_with-wave-size), var(--_box))) / var(--_stroke-scale)
+  );
+}
+
+path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* A dash that is empty isn't drawn, because its round caps would draw a dot. */
+.arc {
+  stroke: var(--md-progress-indicator-color, var(--_active-indicator-color));
+  stroke-width: calc(var(--_active-indicator-thickness) * var(--_stroke-scale));
+  stroke-dasharray: calc(var(--_arc) * 100px) calc(100px - var(--_arc) * 100px);
+  opacity: clamp(0, var(--_arc) * 100000, 1);
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+/*
+ * The track runs from a gap after the arc's end to a gap before its start. At
+ * a small arc, the gap is no longer than the arc.
+ */
+.track {
+  --_gap-after: min(var(--_arc), var(--_gap));
+  --_length: calc(1 - var(--_arc) - 2 * var(--_gap-after));
+  stroke: var(--md-progress-indicator-track-color, var(--_track-color));
+  stroke-width: calc(var(--_track-thickness) * var(--_stroke-scale));
+  stroke-dasharray: calc(var(--_length) * 100px)
+    calc(100px - var(--_length) * 100px);
+  stroke-dashoffset: calc((var(--_arc) + var(--_gap-after)) * -100px);
+  opacity: clamp(0, var(--_length) * 100000, 1);
+}
+
+:host(:state(indeterminate)) .indicator {
+  --_arc: var(--_progress-indicator-arc-head);
+  animation:
+    rotation var(--_indeterminate-duration) linear infinite,
+    arc-head var(--_indeterminate-duration) var(--_indeterminate-easing)
+      infinite;
+}
+
+:host(:state(indeterminate)) g {
+  animation: spins var(--_indeterminate-duration) var(--_indeterminate-easing)
+    infinite;
+}
+
+:host(:state(indeterminate):not(:state(wavy))) .track {
+  display: none;
+}
+
+:host(:state(wavy)) .arc {
+  animation: phase var(--_wave-travel-duration) linear infinite;
+}
+
+/* The wave flattens, and stops travelling where it is. */
+:host(:state(wavy):state(flat-wave)) .arc {
+  animation-play-state: paused;
+}
+
+/*
+ * Only the rotation and the arc's growth show activity: a change of the value
+ * takes no time, the spins stop, and the wave doesn't travel. The script makes
+ * a change of the wave take no time.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+
+  :host(:state(indeterminate)) g,
+  :host(:state(wavy)) .arc {
+    animation: none;
+  }
+}
+
+/* Forced colors paint the background `Canvas`, which hides the parts. */
+@media (forced-colors: active) {
+  .indicator {
+    forced-color-adjust: none;
+  }
+
+  .arc {
+    stroke: CanvasText;
+  }
+
+  .track {
+    stroke: GrayText;
+  }
+}
+
+@keyframes rotation {
+  to {
+    rotate: var(--_indeterminate-rotation);
+  }
+}
+
+@keyframes arc-head {
+  from,
+  to {
+    --_progress-indicator-arc-head: var(--_indeterminate-head-start);
+  }
+
+  50% {
+    --_progress-indicator-arc-head: var(--_indeterminate-head-end);
+  }
+}
+
+@keyframes phase {
+  to {
+    --_progress-indicator-phase: 1;
+  }
+}
