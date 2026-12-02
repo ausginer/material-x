@@ -73,6 +73,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     divider,
     loadingIndicator,
     menu,
+    progressIndicator,
+    linearProgressIndicator,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -104,6 +106,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/divider/styles/default/tokens.ts'),
     import('../../src/loading-indicator/styles/default/tokens.ts'),
     import('../../src/menu/styles/default/tokens.ts'),
+    import('../../src/progress-indicator/styles/default/tokens.ts'),
+    import('../../src/progress-indicator/styles/linear/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -168,6 +172,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'menu.common': menu.commonTokens,
     'menu.standard': menu.standardTokens,
     'menu.vibrant': menu.vibrantTokens,
+    'progress-indicator': progressIndicator.defaultTokens,
+    'progress-indicator.linear': linearProgressIndicator.linearTokens,
     'icon-button.color.filled':
       icon.variantTokens[icon.VARIANTS.indexOf('filled')]!,
     'icon-button.color.tonal':

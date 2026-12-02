@@ -118,6 +118,12 @@ import type {
   MenuProperties,
 } from './menu/menu.ts';
 import type Menu from './menu/menu.ts';
+import type {
+  LinearProgressIndicatorCSSProperties,
+  LinearProgressIndicatorEvents,
+  LinearProgressIndicatorProperties,
+} from './progress-indicator/linear-progress-indicator.ts';
+import type LinearProgressIndicator from './progress-indicator/linear-progress-indicator.ts';
 import type Radio from './radio/radio.ts';
 import type {
   RadioCSSProperties,
@@ -221,6 +227,11 @@ type LoadingIndicatorJSX = JSXWrapper<
 type MenuJSX = JSXWrapper<Menu, MenuProperties, MenuEvents>;
 
 type MenuItemJSX = JSXWrapper<MenuItem, MenuItemProperties, MenuItemEvents>;
+type LinearProgressIndicatorJSX = JSXWrapper<
+  LinearProgressIndicator,
+  LinearProgressIndicatorProperties,
+  LinearProgressIndicatorEvents
+>;
 
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
 
@@ -295,6 +306,7 @@ declare module 'react' {
       'mx-loading-indicator': LoadingIndicatorJSX;
       'mx-menu': MenuJSX;
       'mx-menu-item': MenuItemJSX;
+      'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
       'mx-top-app-bar': TopAppBarJSX;
@@ -319,6 +331,7 @@ declare module 'react' {
       LoadingIndicatorCSSProperties,
       MenuCSSProperties,
       MenuItemCSSProperties,
+      LinearProgressIndicatorCSSProperties,
       ListItemCSSProperties,
       ListButtonItemCSSProperties,
       ListLinkItemCSSProperties,

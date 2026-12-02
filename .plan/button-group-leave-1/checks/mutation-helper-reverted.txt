@@ -1,0 +1,221 @@
+# Mutation: helper reverted to c875c806f (no delivery when no provider answers)
+$ git diff -- packages/material-x/src/core/utils/useContext.ts
+$ aube exec just test-behavior --browser.name=chromium tests/button-group/button-group-leave.browser.test.ts
+vitest run -c vitest.config.ts --project browser --browser.name=chromium tests/button-group/button-group-leave.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/material-x
+
+ ❯ |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts (14 tests | 12 failed) 1036ms
+   ❯ a button moved out of a disabled mx-button-group (5)
+     ❯ mx-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 200ms
+     ❯ mx-icon-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 59ms
+     ❯ mx-switch-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 72ms
+     ❯ mx-switch-icon-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 59ms
+     ❯ mx-link-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 70ms
+   ❯ a button moved out of a disabled mx-connected-button-group (5)
+     ❯ mx-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 76ms
+     ❯ mx-icon-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 54ms
+     ❯ mx-switch-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 53ms
+     ❯ mx-switch-icon-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 69ms
+     ❯ mx-link-button (1)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413) 62ms
+   ❯ mx-button moved out of mx-button-group with a colour, size and shape (2)
+     × should have no colour, size or shape state without its own (#413) 67ms
+   ❯ mx-button moved out of mx-connected-button-group with a colour, size and shape (2)
+     × should have no colour, size or shape state without its own (#413) 53ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+AssertionError: expected [ Array(3) ] to deeply equal [ [ false, false ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     false,
+-     false,
++     true,
++     true,
+    ],
+    [
+      true,
+      true,
+    ],
+    [
+-     false,
+-     false,
++     true,
++     true,
+    ],
+  ]
+
+ ❯ tests/button-group/button-group-leave.browser.test.ts:128:52
+    126|       const afterOwnOff = readDisabled(element);
+    127|
+    128|       expect([afterMove, afterOwnOn, afterOwnOff]).toEqual([
+       |                                                    ^
+    129|         expectedDisabled(elementName, false),
+    130|         expectedDisabled(elementName, true),
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +7ms     107ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      52ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      58ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      53ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      57ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      49ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      46ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      60ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:118 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -1,12 +1,12 @@
+  [
+    [
+-     false,
++     true,
+      [
+-       null,
++       "true",
++       "-1",
+        null,
+-       "#button-group-leave",
+      ],
+    ],
+    [
+      true,
+      [
+@@ -14,13 +14,13 @@
+        "-1",
+        null,
+      ],
+    ],
+    [
+-     false,
++     true,
+      [
+-       null,
++       "true",
++       "-1",
+        null,
+-       "#button-group-leave",
+      ],
+    ],
+  ]
+
+ ❯ tests/button-group/button-group-leave.browser.test.ts:128:52
+    126|       const afterOwnOff = readDisabled(element);
+    127|
+    128|       expect([afterMove, afterOwnOn, afterOwnOff]).toEqual([
+       |                                                    ^
+    129|         expectedDisabled(elementName, false),
+    130|         expectedDisabled(elementName, true),
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      60ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      54ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:140 > mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:140 > mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+AssertionError: expected [ 'tonal', 'large', 'square' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tonal",
++   "large",
++   "square",
++ ]
+
+ ❯ tests/button-group/button-group-leave.browser.test.ts:143:39
+    141|       const element = await connectAndLeave(groupName, 'mx-button', LO…
+    142|
+    143|       expect(readLookStates(element)).toEqual([]);
+       |                                       ^
+    144|     });
+    145|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      60ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 2 passed (14)
+   Start at  11:00:28
+   Duration  3.39s (import 40%, tests 35%, worker 23%, setup 1%)
+
+error: recipe `test-behavior` failed on line 72 with exit code 1

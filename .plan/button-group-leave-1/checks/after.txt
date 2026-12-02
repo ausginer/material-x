@@ -1,0 +1,11 @@
+$ aube exec just test --browser.name=chromium tests/button tests/button-group
+vitest run -c vitest.config.ts --browser.name=chromium tests/button tests/button-group
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/material-x
+
+
+ Test Files  18 passed (18)
+      Tests  537 passed (537)
+   Start at  11:03:35
+   Duration  29.53s (tests 85%, import 8%, worker 6%, setup 1%)
+

@@ -127,6 +127,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -334,6 +335,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -454,6 +456,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -641,6 +644,7 @@
       "Indeterminable": true,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -893,6 +897,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1030,6 +1035,7 @@
       "Indeterminable": false,
       "DividerLike": true,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1188,6 +1194,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -1289,6 +1296,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1446,6 +1454,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -1535,6 +1544,136 @@
           },
           {
             "key": "width",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-linear-progress-indicator",
+    "className": "LinearProgressIndicator",
+    "observedAttributes": [
+      "value",
+      "max",
+      "wavy"
+    ],
+    "reflection": [
+      {
+        "name": "value",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "max",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "wavy",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": true,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "LinearProgressIndicator"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "LinearProgressIndicator",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "max",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ProgressIndicatorLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "wavy",
             "kind": "get+set",
             "enumerable": false
           }
@@ -1670,6 +1809,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -1781,6 +1921,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1870,6 +2011,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1946,6 +2088,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2069,6 +2212,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2179,6 +2323,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": true,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2264,6 +2409,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2349,6 +2495,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2570,6 +2717,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": true,
       "FocusForwarding": false
     },
@@ -2788,6 +2936,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2968,6 +3117,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3244,6 +3394,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3598,6 +3749,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3773,6 +3925,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3930,6 +4083,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -4173,6 +4327,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -4503,6 +4658,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -4843,6 +4999,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": true,
       "FocusForwarding": false
     },
@@ -5025,6 +5182,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },

@@ -25,6 +25,7 @@
     "loading-indicator",
     "menu",
     "preflight-restore.css",
+    "progress-indicator",
     "radio",
     "react.d.ts",
     "select",
@@ -97,6 +98,10 @@
     "./menu/menu-item.js": {
       "types": "./menu/menu-item.d.ts",
       "default": "./menu/menu-item.js"
+    },
+    "./progress-indicator/linear-progress-indicator.js": {
+      "types": "./progress-indicator/linear-progress-indicator.d.ts",
+      "default": "./progress-indicator/linear-progress-indicator.js"
     },
     "./list/list.js": {
       "types": "./list/list.d.ts",

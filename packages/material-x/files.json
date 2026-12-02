@@ -16,6 +16,7 @@
     "loading-indicator/loading-indicator",
     "menu/menu",
     "menu/menu-item",
+    "progress-indicator/linear-progress-indicator",
     "list/list",
     "list/list-item",
     "list/list-button-item",
