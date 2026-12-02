@@ -86,6 +86,22 @@ On #435 r0, tier B, which the architect registered from `verify` 46910353110's W
 - **Witness,** by [`witness-435.py`](checks/witness-435.py), with the readings in [`witness-435.txt`](checks/witness-435.txt). In both variants `press` holds the entry animations at their first keyframe. Without the wait, the point is read at the first keyframe and the animations finish before the press: the row fires at Banana in Chromium, Firefox and WebKit. With the wait, it fires at Cherry in each.
 - **The select's behaviour file** passes in the three engines: 110 of 111 in Chromium and Firefox, with 1 skipped, and in WebKit 105, with 3 expected fails and 3 skipped.
 
+## Fixes of the second recheck
+
+On the [second recheck](reviews/recheck-2-claude.md) at `d2e793bf2`.
+
+- **recheck2-1:** the option's active rule leaves out a disabled option, as `:host(:state(active):where(:not([disabled])))`. A page that disables the active option while the menu is open then gets the item's disabled drawing, with no state layer, whether or not the option is selected, as on `main`. `:where` keeps the rule at the specificity of the selected rules, which come after it. With `:not([disabled])` alone, the rule would stand over `:host(:state(selected))`, and a selected active option would draw its icons in the focused colours. A new row in the select's spec reads, in both variants and both colour styles, that the option is still `:state(active)` and that its `::before` opacity is 0.
+- **recheck2-2:** two new rows in the select's spec compare a disabled option's leading and trailing icons with `menu-item.disabled.{leading,trailing}-icon.{color,opacity}`, in both variants and both colour styles. The disabled option is the first one, which has both icons. Banana is selected, so the disabled option isn't the active one.
+
+**Mutations,** run once each in Chromium only, as an implementer's local runs are, with the readings in [`recheck-2-mutations-implementer.txt`](checks/recheck-2-mutations-implementer.txt). Firefox and WebKit are CI's. The select's spec passes unmutated, 161 rows, and `tests/select` passes in Chromium, 314 passed and 1 skipped.
+
+| Mutation | Rows that fail |
+| --- | --- |
+| The option's active rule as `:host(:state(active))` | the 4 active disabled rows |
+| The item's disabled rule without its two icon colours | the 8 disabled icon rows |
+
+The select's visual fixture has a disabled option with no icons that is never the active one, so these fixes don't change what a visual row draws.
+
 ## Size
 
 Brotli, from `aube exec just size`. Base `432fd08c2` is [`size-base.json`](checks/size-base.json), and stage 2, `5fe491851`, is [`size-stage2.json`](checks/size-stage2.json). No limit applies before the first release (`RD-24`).

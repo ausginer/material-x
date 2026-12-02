@@ -14,8 +14,12 @@
  * selected one. The vibrant set gives no container opacity, so its container
  * takes the standard set's. The rule is last, so that it stands over the
  * selected one.
+ *
+ * A disabled option that is the active one draws as a disabled item, so the
+ * active rule leaves it out. `:where` keeps the rule's specificity at the
+ * selected rules', which come after it and stand over its colours.
  */
-:host(:state(active)) {
+:host(:state(active):where(:not([disabled]))) {
   --_item-label-color: var(--_menu-item-focused-label-text-color);
   --_item-support-color: var(
     --_menu-item-focused-supporting-text-color,

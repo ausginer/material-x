@@ -538,6 +538,33 @@ describe.each(
     );
   });
 
+  // The first option has both icons. Banana is selected, so it is the active
+  // option and the disabled one draws in no other state.
+  it.each([
+    ['leading', 'lead'],
+    ['trailing', 'trail'],
+  ])(
+    'should draw a disabled item’s %s icon at its colour and opacity',
+    async (name, slot) => {
+      const tokens = [
+        `menu-item.disabled.${name}-icon.color`,
+        `menu-item.disabled.${name}-icon.opacity`,
+      ];
+      const values = await resolveMenuTokens(style.contract, tokens);
+      const select = await createSelect(variant.outlined, {
+        value: 'Banana',
+        color: style.name,
+      });
+      const option = getOption(select, 0);
+      option.toggleAttribute('disabled', true);
+      await openMenu(select);
+
+      expect(
+        paintedColor(option.querySelector(`[slot=${slot}]`)!, 'color'),
+      ).toEqual(expectedColor(values[tokens[0]!]!, values[tokens[1]!]));
+    },
+  );
+
   it('should fill the selected item with its container colour', async () => {
     const values = await resolveMenuTokens(style.contract, [
       'menu-item.selected.container.color',
@@ -638,6 +665,20 @@ describe.each(
     expect(
       paintedColor(getOption(select, 0), 'background-color', '::before'),
     ).toEqual(expectedColor(values[tokens[0]!]!, values[tokens[1]!]));
+  });
+
+  // A page can disable the active option while the menu is open. It then
+  // draws as a disabled item, with no state layer (#429 recheck2-1).
+  it('should draw no state layer on the active item once it is disabled', async () => {
+    const select = await open();
+    const option = getOption(select, 0);
+    option.toggleAttribute('disabled', true);
+    await nextFrame();
+
+    expect([
+      option.matches(':state(active)'),
+      getComputedStyle(option, '::before').opacity,
+    ]).toEqual([true, '0']);
   });
 
   it('should draw a hovered item’s state layer', async () => {
