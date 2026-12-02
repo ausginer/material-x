@@ -1,0 +1,178 @@
+The third recheck of #455, read 2026-12-02 in slot h at 412840fe3
+(material-x/switch-1), one engine at a time with nothing else running.
+Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+
+## The merge e5e184158 = 750ed281b + e96068be2 (origin/main), merge base 0a1eb8443
+
+- Files that both sides change: files.json, package.json,
+  preflight-restore.css, src/react.ts, tests/__snapshots__/traits-baseline.json,
+  tests/axe.browser.test.ts, tests/support/visual-contracts.node.ts.
+- git merge-tree --write-tree 750ed281b e96068be2 against e5e184158: only
+  visual-contracts.node.ts differs, the conflict. So the six others are Git's
+  own merge.
+- Each line that either side adds after the merge base, per file, is in the
+  merged file (grep -xF):
+    files.json: branch +1, missing 0; main +1, missing 0
+    package.json: branch +5, missing 0; main +4, missing 0
+    preflight-restore.css: branch +3, missing 0; main +3, missing 0
+    src/react.ts: branch +10, missing 0; main +14, missing 0
+    tests/__snapshots__/traits-baseline.json: branch +260, missing 0; main +130, missing 0
+    tests/axe.browser.test.ts: branch +22, missing 0; main +21, missing 0
+    tests/support/visual-contracts.node.ts: branch +3, missing 0; main +3, missing 0
+- visual-contracts.node.ts: the merge adds both sides' three lines, main's
+  circular progress indicator before the switch, in the same order in the
+  destructuring, the imports and the registry.
+- Of main's source changes, the switch imports only ripple.ts, whose change
+  removes a comment.
+
+## The affected files, unmutated
+
+- Chromium: tests/switch/ (browser and spec), axe, validatable and
+  traits-baseline: 7 files, 381 rows pass. The node project: 7 files, 87 pass.
+- Firefox, tests/switch/ (browser and spec): 4 files, 139 pass, 11 skipped.
+- WebKit, the same: 4 files, 138 pass, 12 skipped.
+
+## Mutations (../probes/recheck-3-mutations.py.txt), the three engines
+## M5-NO-REDIRECT: a press that focuses the activator leaves focus there
+chromium: tests/switch/ browser files
+× should take focus on a press where a native checkbox does, with no ring
+Tests  1 failed | 77 passed (78)
+firefox: tests/switch/ browser files
+× should take focus on a press where a native checkbox does, with no ring
+Tests  1 failed | 66 passed | 11 skipped (78)
+webkit: tests/switch/ browser files
+× should take focus on a press where a native checkbox does, with no ring
+Tests  1 failed | 66 passed | 11 skipped (78)
+
+## M10-REDIRECT-AT-FOCUS: the redirect at the activator's focus, as at ee92ad12c
+chromium: tests/switch/ browser files
+× should fire focus and focusin on a press, at itself and the document, as a native checkbox does
+Tests  1 failed | 77 passed (78)
+firefox: tests/switch/ browser files
+× should fire focus and focusin on a press, at itself and the document, as a native checkbox does
+Tests  1 failed | 66 passed | 11 skipped (78)
+webkit: tests/switch/ browser files
+× should fire focus and focusin on a press, at itself and the document, as a native checkbox does
+Tests  1 failed | 66 passed | 11 skipped (78)
+
+## M6-NOT-DISABLED: the activator stays enabled while the host is disabled
+chromium: tests/switch/ browser files
+× should fire nothing on a press
+× should fire nothing on a press
+Tests  2 failed | 76 passed (78)
+firefox: tests/switch/ browser files
+× should fire nothing on a press
+× should fire nothing on a press
+Tests  2 failed | 65 passed | 11 skipped (78)
+webkit: tests/switch/ browser files
+× should fire nothing on a press
+× should fire nothing on a press
+Tests  2 failed | 65 passed | 11 skipped (78)
+
+## M7-KEYS-AT-HOST: the keys click the host, so their click is replaced
+chromium: tests/switch/ browser files
+× should give a window capture listener one click on Space, and fire input and change when it stops it
+× should give a window capture listener one click on Enter, and fire input and change when it stops it
+Tests  2 failed | 76 passed (78)
+firefox: tests/switch/ browser files
+× should give a window capture listener one click on Space, and fire input and change when it stops it
+× should give a window capture listener one click on Enter, and fire input and change when it stops it
+Tests  2 failed | 65 passed | 11 skipped (78)
+webkit: tests/switch/ browser files
+× should give a window capture listener one click on Space, and fire input and change when it stops it
+× should give a window capture listener one click on Enter, and fire input and change when it stops it
+Tests  2 failed | 65 passed | 11 skipped (78)
+
+## M8-NOT-HIDDEN: the activator without aria-hidden
+chromium: tests/switch/ browser files
+× should have no node inside the switch
+Tests  1 failed | 77 passed (78)
+firefox: tests/switch/ browser files
+Tests  67 passed | 11 skipped (78)
+webkit: tests/switch/ browser files
+Tests  67 passed | 11 skipped (78)
+
+## M9-TABBABLE: the activator without tabindex -1
+chromium: tests/switch/ browser files
+× should pass focus on with Tab
+Tests  1 failed | 77 passed (78)
+firefox: tests/switch/ browser files
+× should pass focus on with Tab
+Tests  1 failed | 66 passed | 11 skipped (78)
+webkit: tests/switch/ browser files
+× should pass focus on with Tab
+Tests  1 failed | 66 passed | 11 skipped (78)
+
+M8 survives in Firefox and WebKit: the row that reads the switch's children
+is Chromium's, as the tree rows are.
+
+## The probe (../probes/recheck-2-probe.browser.test.ts.txt) at the head
+## chromium
+# Tab and Shift+Tab through the switch
+  "sw after body | after sw before"
+# focus events on a press
+  "mx-switch: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+# a wrapping label
+  "sw: click(span,trusted=true),input,change | txt: click(button,trusted=false),input,change"
+# the activator and the target
+  "host 48,48,52x32; activator 48,48,52x32; overflow visible; display block; hit 7px above: press-target"
+## firefox
+# Tab and Shift+Tab through the switch
+  "sw after body | after sw before"
+# focus events on a press
+  "mx-switch: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+# a wrapping label
+  "sw: click(span,trusted=true),input,change | txt: click(button,trusted=false),input,change"
+# the activator and the target
+  "host 48,48,52x32; activator 48,48,52x32; overflow visible; display block; hit 7px above: press-target"
+## webkit
+# Tab and Shift+Tab through the switch
+  "sw after body | after sw before"
+# focus events on a press
+  "mx-switch: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+# a wrapping label
+  "sw: click(span,trusted=true),input,change | txt: click(button,trusted=false),input,change"
+# the activator and the target
+  "host 48,48,52x32; activator 48,48,52x32; overflow visible; display block; hit 7px above: press-target"
+
+## switch-motion.browser.test.ts
+webkit run 1: Tests  5 passed (5) 
+webkit run 2: Tests  5 passed (5) 
+webkit run 3: Tests  5 passed (5) 
+webkit run 4: Tests  5 passed (5) 
+webkit run 5: Tests  5 passed (5) 
+webkit run 6: Tests  5 passed (5) 
+webkit run 7: Tests  5 passed (5) 
+webkit run 8: Tests  5 passed (5) 
+webkit run 9: Tests  5 passed (5) 
+webkit run 10: Tests  5 passed (5) 
+webkit run 11: Tests  5 passed (5) 
+webkit run 12: Tests  5 passed (5) 
+webkit run 13: Tests  5 passed (5) 
+webkit run 14: Tests  5 passed (5) 
+webkit run 15: Tests  5 passed (5) 
+webkit run 16: Tests  5 passed (5) 
+MM1 chromium: × should move and resize the handle on the fast spatial duration when checked changes; Tests  1 failed | 4 passed (5)
+MM1 firefox: × should move and resize the handle on the fast spatial duration when checked changes; Tests  1 failed | 4 passed (5)
+MM1 webkit: × should move and resize the handle on the fast spatial duration when checked changes; Tests  1 failed | 4 passed (5)
+MM2 chromium: × should move and resize the handle on the fast spatial duration when checked changes;× should resize the handle on the fast spatial duration when pressed; Tests  2 failed | 3 passed (5)
+MM2 firefox: × should move and resize the handle on the fast spatial duration when checked changes;× should resize the handle on the fast spatial duration when pressed; Tests  2 failed | 3 passed (5)
+MM2 webkit: × should move and resize the handle on the fast spatial duration when checked changes;× should resize the handle on the fast spatial duration when pressed; Tests  2 failed | 3 passed (5)
+MM1: the handle's inset-inline-start transition removed. MM2: the handle's
+::before transition-property none.
+
+## The visual rows, Chromium, locally
+switch.visual.browser.test.ts recorded with -u over e76d09ca4's
+HostCheckableCore.ts, src/switch/ and press-target sheet, then into an empty
+directory over the head's. cmp of each pair:
+same bytes: switch-disabled-chromium-linux.png
+same bytes: switch-focused-selected-chromium-linux.png
+same bytes: switch-focused-unselected-chromium-linux.png
+same bytes: switch-forced-colors-chromium-linux.png
+same bytes: switch-hovered-selected-chromium-linux.png
+same bytes: switch-hovered-unselected-chromium-linux.png
+same bytes: switch-pressed-selected-chromium-linux.png
+same bytes: switch-pressed-unselected-chromium-linux.png
+same bytes: switch-states-ltr-chromium-linux.png
+same bytes: switch-states-rtl-chromium-linux.png
+The images were then deleted. The visual test file and the test fonts don't change after 750ed281b.
