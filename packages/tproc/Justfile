@@ -20,7 +20,7 @@ update-tokens *ARGS:
     node ../../.scripts/m3-spec/fresh.ts
 
 typecheck:
-    tsc -p tsconfig.json --noEmit
+    tsrs -p tsconfig.json --noEmit
 
 test *ARGS:
     vitest run -c vitest.config.ts {{ ARGS }}

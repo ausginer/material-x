@@ -1,0 +1,348 @@
+# Feature-proof checks, #405 at 510a66239 against #403 r0, slot g
+# 2026-12-01T15:37:37Z
+# Each section: the mutation as a diff against HEAD, the result, and the tracked tree after the revert.
+# Runner: one engine at a time, from packages/material-x with MX_TEST_ENGINES=<engine> aube exec just test <files>.
+
+## §1 Affected files, unmutated, Chromium
+  files: tests/button-group/button-group-focus.spec.browser.test.ts
+tests/button-group/button-group-late-switch.browser.test.ts
+tests/button-group/button-group-order.browser.test.ts
+tests/button-group/button-group-rtl.browser.test.ts
+tests/button-group/button-group-rtl.spec.browser.test.ts
+tests/button-group/button-group-switch-order.browser.test.ts
+tests/button-group/button-group.browser.test.ts
+tests/button-group/button-group.spec.browser.test.ts
+tests/button/SwitchCore.browser.test.ts
+tests/button/button-label-breaks.browser.test.ts
+tests/button/button.browser.test.ts
+tests/button/button.color.spec.browser.test.ts
+tests/button/button.override.spec.browser.test.ts
+tests/button/button.spec.browser.test.ts
+tests/button/outline-width.spec.browser.test.ts
+tests/button/split-button.browser.test.ts tests/axe.browser.test.ts
+### unmutated, MX_TEST_ENGINES=chromium
+  Tests  575 passed (575)
+  Test Files  17 passed (17)
+  tracked tree after revert: 0 changed paths
+
+## §2 Mutation witness
+### witness, MX_TEST_ENGINES=chromium
+    -  'outline.color': 'transparent',
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xsmall
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 'top: 1px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 2px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 3px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+### witness, MX_TEST_ENGINES=firefox
+    -  'outline.color': 'transparent',
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xsmall
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 'top: 1px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 2px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 3px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+### witness, MX_TEST_ENGINES=webkit
+    -  'outline.color': 'transparent',
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xsmall
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xsmall
+  Test Files  1 failed (1)
+      2 AssertionError: expected [ 'top: 1px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 2px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 3px rgb(194, 202, 178)', …(3) ] to deeply equal []
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+## §3 Mutation zero-width
+### zero-width, MX_TEST_ENGINES=chromium
+    +:host(:state(outlined):state(checked)) {
+    +  .host {
+    +    border-width: 0;
+    +  }
+    +}
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is large
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is medium
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is null
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is xlarge
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is xsmall
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is large
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is medium
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is null
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is xlarge
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 12, 8 ] to deeply equal [ 14, 10 ]
+  AssertionError: expected [ 128, 96 ] to deeply equal [ 134, 102 ]
+  AssertionError: expected [ 16, 16 ] to deeply equal [ 18, 18 ]
+  AssertionError: expected [ 24, 12 ] to deeply equal [ 26, 14 ]
+  AssertionError: expected [ 32, 20 ] to deeply equal [ 34, 22 ]
+  AssertionError: expected [ 32, 32 ] to deeply equal [ 34, 34 ]
+  AssertionError: expected [ 48, 32 ] to deeply equal [ 50, 34 ]
+  AssertionError: expected [ 64, 64 ] to deeply equal [ 68, 68 ]
+  AssertionError: expected [ 96, 64 ] to deeply equal [ 100, 68 ]
+  AssertionError: expected [ 96, 96 ] to deeply equal [ 102, 102 ]
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+### zero-width, MX_TEST_ENGINES=firefox
+    +:host(:state(outlined):state(checked)) {
+    +  .host {
+    +    border-width: 0;
+    +  }
+    +}
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is large
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is medium
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is null
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is xlarge
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is xsmall
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is large
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is medium
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is null
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is xlarge
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 12, 8 ] to deeply equal [ 14, 10 ]
+  AssertionError: expected [ 128, 96 ] to deeply equal [ 134, 102 ]
+  AssertionError: expected [ 16, 16 ] to deeply equal [ 18, 18 ]
+  AssertionError: expected [ 24, 12 ] to deeply equal [ 26, 14 ]
+  AssertionError: expected [ 32, 20 ] to deeply equal [ 34, 22 ]
+  AssertionError: expected [ 32, 32 ] to deeply equal [ 34, 34 ]
+  AssertionError: expected [ 48, 32 ] to deeply equal [ 50, 34 ]
+  AssertionError: expected [ 64, 64 ] to deeply equal [ 68, 68 ]
+  AssertionError: expected [ 96, 64 ] to deeply equal [ 100, 68 ]
+  AssertionError: expected [ 96, 96 ] to deeply equal [ 102, 102 ]
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+### zero-width, MX_TEST_ENGINES=webkit
+    +:host(:state(outlined):state(checked)) {
+    +  .host {
+    +    border-width: 0;
+    +  }
+    +}
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is large
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is medium
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is null
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is xlarge
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-button outline contract > should keep the unchecked border box size when checked and size is xsmall
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is large
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is medium
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is null
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is xlarge
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:149 > checked mx-switch-icon-button outline contract > should keep the unchecked border box size when checked and size is xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 12, 8 ] to deeply equal [ 14, 10 ]
+  AssertionError: expected [ 128, 96 ] to deeply equal [ 134, 102 ]
+  AssertionError: expected [ 16, 16 ] to deeply equal [ 18, 18 ]
+  AssertionError: expected [ 24, 12 ] to deeply equal [ 26, 14 ]
+  AssertionError: expected [ 32, 20 ] to deeply equal [ 34, 22 ]
+  AssertionError: expected [ 32, 32 ] to deeply equal [ 34, 34 ]
+  AssertionError: expected [ 48, 32 ] to deeply equal [ 50, 34 ]
+  AssertionError: expected [ 64, 64 ] to deeply equal [ 68, 68 ]
+  AssertionError: expected [ 96, 64 ] to deeply equal [ 100, 68 ]
+  AssertionError: expected [ 96, 96 ] to deeply equal [ 102, 102 ]
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+## §4 Mutation clip
+### clip, MX_TEST_ENGINES=chromium
+    +:host(:state(outlined):state(checked)) {
+    +  .host {
+    +    background-clip: padding-box;
+    +  }
+    +}
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xsmall
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec (chromium)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 'top: 1px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 2px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 3px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+### clip, MX_TEST_ENGINES=firefox
+    +:host(:state(outlined):state(checked)) {
+    +  .host {
+    +    background-clip: padding-box;
+    +  }
+    +}
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xsmall
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/firefox (firefox)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 'top: 1px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 2px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 3px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+### clip, MX_TEST_ENGINES=webkit
+    +:host(:state(outlined):state(checked)) {
+    +  .host {
+    +    background-clip: padding-box;
+    +  }
+    +}
+  Tests  10 failed | 45 passed (55)
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-button outline contract > should draw no outline when checked and size is xsmall
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is large
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is medium
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is null
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xlarge
+  FAIL  |spec/webkit (webkit)| tests/button/outline-width.spec.browser.test.ts:139 > checked mx-switch-icon-button outline contract > should draw no outline when checked and size is xsmall
+  Test Files  1 failed (1)
+      2 AssertionError: expected [ 'top: 1px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 2px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  AssertionError: expected [ 'top: 3px rgba(0, 0, 0, 0)', …(3) ] to deeply equal []
+  ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+## §5 Review probe (untracked, saved as probes/review-probe-403.spec.browser.test.ts.txt): checked outlined switches hovered, keyboard-focused, disabled, and checked after they rendered; and a filled control
+### probe, MX_TEST_ENGINES=chromium
+  Tests  50 passed (50)
+  Test Files  1 passed (1)
+  tracked tree after revert: 0 changed paths
+
+### probe, MX_TEST_ENGINES=firefox
+  Tests  8 failed | 42 passed (50)
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:119 > probe control: filled mx-switch-button > checked after it rendered, after its transitions, size null
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:119 > probe control: filled mx-switch-button > checked after it rendered, after its transitions, size xsmall
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:119 > probe control: filled mx-switch-icon-button > checked after it rendered, after its transitions, size null
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:119 > probe control: filled mx-switch-icon-button > checked after it rendered, after its transitions, size xsmall
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:96 > probe: checked outlined mx-switch-button > checked after it rendered, after its transitions, size null
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:96 > probe: checked outlined mx-switch-button > checked after it rendered, after its transitions, size xsmall
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:96 > probe: checked outlined mx-switch-icon-button > checked after it rendered, after its transitions, size null
+  FAIL  |spec/firefox (firefox)| tests/button/zz-review-probe-403.spec.browser.test.ts:96 > probe: checked outlined mx-switch-icon-button > checked after it rendered, after its transitions, size xsmall
+  Test Files  1 failed (1)
+  AssertionError: expected [ 54.7833251953125, 28 ] to deeply equal [ 54.78334045410156, 28 ]
+  AssertionError: expected [ 56.7833251953125, 30 ] to deeply equal [ 56.78334045410156, 30 ]
+  AssertionError: expected [ 58.7833251953125, 36 ] to deeply equal [ 58.78334045410156, 36 ]
+  AssertionError: expected [ 60.7833251953125, 38 ] to deeply equal [ 60.78334045410156, 38 ]
+  AssertionError: expected [ 66.7833251953125, 32 ] to deeply equal [ 66.78334045410156, 32 ]
+  AssertionError: expected [ 68.7833251953125, 32 ] to deeply equal [ 68.78334045410156, 32 ]
+  AssertionError: expected [ 74.7833251953125, 40 ] to deeply equal [ 74.78334045410156, 40 ]
+  AssertionError: expected [ 76.7833251953125, 40 ] to deeply equal [ 76.78334045410156, 40 ]
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+  tracked tree after revert: 0 changed paths
+
+### probe, MX_TEST_ENGINES=webkit
+  Tests  50 passed (50)
+  Test Files  1 passed (1)
+  tracked tree after revert: 0 changed paths
+
+## §6 CI: verify run 46677152486 on dd41d86c3 (pull_request), success, read with gh. The affected files in the firefox and webkit jobs
+### job 142748456637
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (85 tests | 85 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/button/split-button.browser.test.ts (59 tests | 4 skipped) 4858ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (30 tests) 2030ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/SwitchCore.browser.test.ts (46 tests) 2445ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/button.browser.test.ts (27 tests) 1727ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-label-breaks.browser.test.ts (9 tests) 732ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 219ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-order.browser.test.ts (2 tests) 151ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-rtl.browser.test.ts (6 tests) 440ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 105ms
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 7052ms
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4688ms
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6559ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.color.spec.browser.test.ts (21 tests) 1148ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.spec.browser.test.ts (55 tests) 2780ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/outline-width.spec.browser.test.ts (55 tests) 2942ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.override.spec.browser.test.ts (5 tests) 276ms
+ Test Files  156 passed | 1 skipped (157)
+### job 142748456519
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (85 tests | 85 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/button/split-button.browser.test.ts (59 tests | 4 skipped) 4795ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (30 tests) 2112ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/SwitchCore.browser.test.ts (46 tests) 2594ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/button.browser.test.ts (27 tests) 1433ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-label-breaks.browser.test.ts (9 tests) 724ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 233ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-order.browser.test.ts (2 tests) 174ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-rtl.browser.test.ts (6 tests) 519ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 105ms
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 7046ms
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4753ms
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6666ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.color.spec.browser.test.ts (21 tests) 1302ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.spec.browser.test.ts (55 tests) 3402ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.override.spec.browser.test.ts (5 tests) 290ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/outline-width.spec.browser.test.ts (55 tests) 3001ms
+ Test Files  156 passed | 1 skipped (157)
+
+## §7 Visual: the switch-variant matrix baseline and the comparator
+### Baselines run 46677153267 on dd41d86c3: record, propose and unlabel succeeded
+   ✓  visual/material-x (chromium)  tests/button/button.visual.browser.test.ts (7 tests) 1222ms
+   Test Files  9 passed (9)
+  The workflow runs `just test --project visual/material-x --update`, which rewrites a baseline only where its comparison fails (baselines.yml, step comment), and proposes nothing when no file changed.
+### verify run 46677152486, chromium job: the visual row
+   ✓  visual/material-x (chromium)  tests/button/button.visual.browser.test.ts (7 tests) 1138ms
+### The committed baseline at 510a66239 (packages/material-x/tests/button/__screenshots__/button.visual.browser.test.ts/button-switch-variants-chromium-linux.png, last changed in 0cac74e57): column x=676 through the checked outlined switch, non-white pixels
+  size 747 72
+  x 676 y 16 #c2cab2
+  x 676 y 17 #2e3227
+  x 676 y 18 #2e3227
+  x 676 y 55 #c2cab2
+  x 676 y 53 #2e3227
+  x 676 y 54 #2e3227
+  x 676 y 55 #c2cab2
+### Probe probes/visual-ring-diff.mjs.txt: the baseline against a copy whose #c2cab2 pixels right of x=640 become #2e3227, with Vitest's comparator (@blazediff/core diff) at the visual project's threshold 0.01
+  ring pixels recoloured 136
+  mismatched, includeAA false (the visual project): 0
+  mismatched, includeAA true (control): 136

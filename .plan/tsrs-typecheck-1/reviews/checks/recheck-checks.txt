@@ -1,0 +1,42 @@
+# Recheck of #440's review-1, the reviewer's runs.
+# Tree: repo/tsrs-typecheck-1 at 64b4efe39, slot h, clean. 2026-12-02, about 17:45 UTC. One test process at a time.
+
+## 1. Core's declaration project under the branch's config (build-info file deleted first)
+
+$ cd packages/core && aube exec -- vitest run -c vitest.config.ts --project declaration   (ps sampled while it ran)
+SEEN: node_modules/@tsrs/linux-x64-gnu/tsrs --pretty false --noEmit --incremental
+      --tsBuildInfoFile node_modules/vitest/dist/tsconfig.tmp.tsbuildinfo -p packages/core/tsconfig.json
+      Tests  64 passed (64), Type Errors  no errors, exit 0
+tsconfig.tmp.tsbuildinfo starts: {"version":"7.1.0-beta","root"
+
+## 2. Probe: a wrong type in a core declaration test (appended to tests/attribute.declaration.test.ts, restored with git checkout)
+
+  describe('recheck probe', () => { it('fails on a wrong type', () => { expectTypeOf<number>().toEqualTypeOf<string>(); }); });
+ FAIL  |declaration| tests/attribute.declaration.test.ts:48 > recheck probe > fails on a wrong type
+TypeCheckError: Type 'string' does not satisfy the constraint '"Expected string, Actual number"'.
+      Tests  1 failed | 64 passed (65), exit 1
+
+## 3. Drag's declaration project (build-info file deleted first)
+
+$ cd packages/drag && aube exec -- vitest run -c vitest.config.ts --project declaration
+      Tests  27 passed (27), Type Errors  no errors, exit 0
+tsconfig.tmp.tsbuildinfo starts: {"version":"7.1.0-beta","root"
+
+## 4. Where tsc still runs (code)
+
+$ git grep -n -E "checker|typecheck:|\btsc\b" -- '*.ts' '*.mts' '*.json' '*.yml' 'Justfile' '*/Justfile' (package-lock and .plan excluded)
+.scripts/vitest-config.ts:505        checker: 'tsrs'
+Justfile:148                         tsc -p tsconfig.declarations.json                    (typecheck-declarations)
+packages/drag/tests/consumer-types.node.test.ts:21   node_modules/.bin/tsc on a linked consumer of the build
+.scripts/release-check.ts:950        node_modules/.bin/tsc on a packed consumer
+.scripts/link-tsserver.ts            editor tooling (tsserver for TS 6); no check
+
+## 5. TypeDoc over core's source (TypeScript 6.0.2)
+
+typedoc peerDependencies.typescript: 5.0.x … 6.0.x; node_modules/typescript version 6.0.2.
+packages/core/typedoc.json: "tsconfig": "./tsconfig.json" (includes ./src/**/*), no skipErrorChecking; box-quad the same.
+Justfile docs-build -> nx run-many -t docs:api:build --projects=core,box-quad; verify.yml:344 runs `aube exec just docs-build`.
+$ cd packages/core && aube exec -- typedoc --options typedoc.json --emit none                -> exit 0, "Found 0 errors and 11 warnings"
+  with `export const recheckProbe: number = 'x';` appended to src/attribute.ts (restored with git checkout):
+src/attribute.ts:142:14 - error TS2322: Type 'string' is not assignable to type 'number'.
+[error] Found 1 errors and 0 warnings                                                          -> exit 3

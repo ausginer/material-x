@@ -1,0 +1,36 @@
+// Feature-proof probe for #430: a wavy indicator at 0.5 upgraded from HTML,
+// read one frame and 700 ms after its insertion.
+import { describe, expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { ACTIVE, animatesOf, read, SIZE, svgOf, TRACK } from './circle.ts';
+import type CircularProgressIndicator from '../../src/progress-indicator/circular-progress-indicator.ts';
+
+const DP = SIZE / 48;
+
+describe('review probe: upgrade', () => {
+  it.each(Array.from({ length: 8 }, (_, i) => i))('run %i', async () => {
+    const frame = document.createElement('div');
+    frame.style.cssText = 'display: inline-block; padding: 8px; background: white; line-height: 0';
+    document.body.append(frame);
+    frame.innerHTML = `<mx-circular-progress-indicator wavy value="0.5" style="inline-size: ${SIZE}px; block-size: ${SIZE}px; --md-progress-indicator-color: ${ACTIVE}; --md-progress-indicator-track-color: ${TRACK}"></mx-circular-progress-indicator>`;
+    const indicator = frame.firstElementChild as CircularProgressIndicator;
+    const [grow, shrink] = animatesOf(indicator);
+    const starts = () => {
+      const at = (a: SVGAnimateElement) => { try { return a.getStartTime().toFixed(4); } catch { return 'none'; } };
+      return `grow ${at(grow)} ${grow.getAttribute('dur')} shrink ${at(shrink)} ${shrink.getAttribute('dur')} now ${svgOf(indicator).getCurrentTime().toFixed(4)}`;
+    };
+    const s0 = starts();
+    const troughs = async () => {
+      for (const a of indicator.shadowRoot!.getAnimations()) { a.pause(); a.currentTime = 0; }
+      const c = await read(indicator);
+      return [20, 60].map((a) => ((c.centre('active', a) ?? Infinity) / DP).toFixed(2));
+    };
+    await nextFrame();
+    const t1 = await troughs();
+    await new Promise((r) => setTimeout(r, 700));
+    const t2 = await troughs();
+    console.log(`UPG ${s0} | frame ${t1} | 700ms ${t2} | ${starts()}`);
+    frame.remove();
+    expect(true).toBe(true);
+  });
+});

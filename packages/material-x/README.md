@@ -16,12 +16,26 @@ Project status: early-stage / pre-release.
 - `mx-switch-icon-button`
 - `mx-button-group`
 - `mx-connected-button-group`
+- `mx-card`
+- `mx-checkbox`
+- `mx-divider`
 - `mx-fab`
 - `mx-icon`
+- `mx-circular-progress-indicator`
 - `mx-linear-progress-indicator`
 - `mx-loading-indicator`
+- `mx-list`
+- `mx-list-item`
+- `mx-list-button-item`
+- `mx-list-link-item`
+- `mx-sortable-list`
+- `mx-radio`
+- `mx-select`
+- `mx-option`
+- `mx-slider`
 - `mx-text-field`
 - `mx-multiline-text-field`
+- `mx-top-app-bar`
 
 ## Installation
 

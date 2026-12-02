@@ -1,0 +1,39 @@
+// Recheck probe for #430: the element's wavy arc at 48px and 0.3, its computed
+// dash, and its end read two ways: the rows' `centre` (more than half a pixel
+// of coverage along the ray) and the last ray with any pixel past 60/255.
+import { describe, it } from 'vitest';
+import { capture } from '../browser.ts';
+import { createIndicator, pauseAt, read } from './circle.ts';
+
+describe('recheck probe: tip', () => {
+  it('reads', async () => {
+    const out: string[] = [];
+    for (const value of ['0.3', '0.5']) {
+      const indicator = createIndicator({ value, wavy: '' }, 48);
+      pauseAt(indicator, 0);
+      const arc = indicator.shadowRoot!.querySelector('.arc')!;
+      const style = getComputedStyle(arc);
+      const circle = await read(indicator);
+      let end = 60;
+      while (circle.centre('active', end + 0.25) !== null) end += 0.25;
+      const frame = indicator.parentElement!;
+      const image = await capture(frame);
+      const scale = image.width / frame.getBoundingClientRect().width;
+      const c = 8 + 24;
+      const any = (angle: number) => {
+        const t = (angle * Math.PI) / 180;
+        for (let rr = 10; rr < 24; rr += 1 / scale) {
+          const x = Math.floor((c + rr * Math.sin(t)) * scale), y = Math.floor((c - rr * Math.cos(t)) * scale);
+          const at = (y * image.width + x) * 4;
+          if (image.data[at]! - image.data[at + 1]! > 60) return true;
+        }
+        return false;
+      };
+      let tip = 60;
+      while (any(tip + 0.25)) tip += 0.25;
+      out.push(`TIP value ${value}: dasharray ${style.strokeDasharray}, dashoffset ${style.strokeDashoffset}, centre-end ${end}°, any-pixel-end ${tip}°`);
+      frame.remove();
+    }
+    throw new Error('\n' + out.join('\n'));
+  });
+});

@@ -1,0 +1,6 @@
+# node .plan/screenshot-aa-1/probes/switch-ring.ts on repo/screenshot-aa-1 at f98833fca, in the devcontainer, 2026-12-01: @vitest/browser 5.1.0, @blazediff/core 1.10.0, from package-lock.json. The probe reads an image and runs no browser, so the devcontainer gives the runner's result.
+
+baseline: packages/material-x/tests/button/__screenshots__/button.visual.browser.test.ts/button-switch-variants-chromium-linux.png at 456dd60a0, 747x72
+ring pixels recoloured: 136
+mismatched, threshold 0.01, includeAA true (RD-89 property 4): 136
+mismatched, threshold 0.01, includeAA false: 0
