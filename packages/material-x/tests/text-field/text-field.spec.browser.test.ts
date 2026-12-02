@@ -365,6 +365,78 @@ describe('text field empty label colour contract', () => {
   );
 });
 
+/**
+ * The colour of the state layer over the container, which the container's
+ * element draws as its background image, or transparent when it draws none.
+ */
+function stateLayer(field: HTMLElement): readonly number[] {
+  const image = getComputedStyle(
+    getPart(field, '.notched-outline'),
+  ).backgroundImage;
+  const [color] = /rgba?\([^)]*\)|color\([^)]*\)/u.exec(image) ?? [
+    'rgba(0, 0, 0, 0)',
+  ];
+
+  return srgb(color);
+}
+
+describe('text field state layer contract', () => {
+  it.each(
+    CASES.filter(({ outlined }) => !outlined).flatMap((testCase) =>
+      (['hover', 'error hover'] as const).map((state) => ({
+        ...testCase,
+        state,
+      })),
+    ),
+  )(
+    'should draw the $tag $name state layer in its $state colour (#163)',
+    async ({ tag, outlined, state, ...variant }) => {
+      const values = await resolveTokens({ ...variant, outlined }, state, [
+        'state-layer.color',
+        'state-layer.opacity',
+      ]);
+      const field = await createField(tag, outlined, { value: 'Value' });
+      await enter(field, state);
+
+      expect(stateLayer(field)).toEqual(
+        expectedColor(
+          values['state-layer.color']!,
+          values['state-layer.opacity']!,
+        ),
+      );
+    },
+  );
+
+  it.each(
+    CASES.flatMap((testCase) =>
+      (
+        [
+          { state: 'rest', disabled: false },
+          { state: 'hover', disabled: true },
+          { state: 'error hover', disabled: true },
+          ...(testCase.outlined
+            ? ([
+                { state: 'hover', disabled: false },
+                { state: 'error hover', disabled: false },
+              ] as const)
+            : []),
+        ] as const
+      ).map((entry) => ({ ...testCase, ...entry })),
+    ),
+  )(
+    'should draw no state layer on the $tag $name field in $state, disabled: $disabled (#163)',
+    async ({ tag, outlined, state, disabled }) => {
+      const field = await createField(tag, outlined, {
+        value: 'Value',
+        disabled,
+      });
+      await enter(field, state);
+
+      expect(stateLayer(field)[3]).toBe(0);
+    },
+  );
+});
+
 type Edge = Readonly<{
   name: string;
   token: string;

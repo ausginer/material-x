@@ -190,15 +190,24 @@ slot:has-slotted {
 
 /*
  * The container and the active indicator are drawn at their own opacities, so
- * neither reaches the other or the content.
+ * neither reaches the other or the content. The state layer is the container's
+ * background image, so it covers the container under the content and the
+ * active indicator, and it is transparent where no state gives its opacity.
  */
 .notched-outline {
+  --_state-layer: color-mix(
+    in srgb,
+    var(--_state-layer-color) calc(var(--_state-layer-opacity, 0) * 100%),
+    transparent
+  );
+
   grid-area: 1 / 1 / 2 / -1;
   background-color: color-mix(
     in srgb,
     var(--_container-color) calc(var(--_container-opacity, 1) * 100%),
     transparent
   );
+  background-image: linear-gradient(var(--_state-layer), var(--_state-layer));
   max-height: 100%;
   border-block-end: var(--_active-indicator-thickness) solid
     color-mix(
