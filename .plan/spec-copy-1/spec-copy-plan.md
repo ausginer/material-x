@@ -1,6 +1,8 @@
 # A local copy of the Material 3 spec pages — plan
 
-Written by an architect on 2026-12-02, on the coordinator's task for #450, on `repo/spec-copy-1` from `origin/main` at `f051487eb`. It proposes [`repo:RD-94`](../decisions/RD-94.md) and plans its implementation. Three questions are for the owner ([below](#questions-for-the-owner)).
+Written by an architect on 2026-12-02, on the coordinator's task for #450, on `repo/spec-copy-1` from `origin/main` at `f051487eb`. It proposes [`repo:RD-94`](../decisions/RD-94.md) and plans its implementation.
+
+**Amended 2026-12-02 by the architect,** on the owner's answers to 450-Q1 to 450-Q3 and the owner's direction on baseline content, relayed by the coordinator ([RD-94's amendment](../decisions/RD-94.md) states them). The questions are named by issue: Q1 to Q3 are now 450-Q1 to 450-Q3, and 450-Q4 and 450-Q5 are new ([below](#questions-for-the-owner)). The amendment adds [§Baseline content](#baseline-content) and [§Refresh](#refresh), and corrects how a token module finds its sets ([reading 9](#readings)). What the plan said before is [at its end](#what-the-plan-said-before-the-amendment).
 
 ## The answer in short
 
@@ -10,8 +12,12 @@ Written by an architect on 2026-12-02, on the coordinator's task for #450, on `r
 - **Each page carries its official addresses, the sentence that the official page wins, and a CC BY 4.0 attribution.** `m3-spec/NOTICE` quotes the site's licence sentence, read on 2026-12-02.
 - **Images stay out of the tree.** A per-page tool downloads them into a git-ignored cache, and an agent opens them as images.
 - **Agents use a skill, `use-m3-spec`.** A row's literal still cites the official page under `RD-86` (property 11).
-- **Q1, for the owner:** commit `m3-spec/`, or generate it into a git-ignored directory. The recommendation is to commit it.
-- **Size: large.** One unit after the owner's answers. It adds tooling under `.scripts/m3-spec/`, its tests, the skill and the first copy. It changes no package.
+- **`m3-spec/` is committed** (450-Q1 (a)). It covers the `components/`, `styles/` and `foundations/` pages (450-Q2 (a)), and a refresh runs on demand, for one page, one section or all of them (450-Q3 (a)).
+- **The copy leaves baseline content out,** from the site's own structural signals: a whole page whose every tab opens with a _no longer recommended_ note, a component page's _baseline_ heading and its part, and a variant table's _Not recommended_ rows. It records each omission with its official address. Two pages and 33 parts go at this release, and the copy has 81 pages.
+- **A token store update checks the pages,** without a browser, and names the ones to refresh. `tokens.yml`'s issue names them too.
+- **tproc's store manifest gains each table's sets,** so that a token module that lists no sets can be generated from the store. This supersedes `RD-28` property 3 in part.
+- **450-Q4 and 450-Q5, for the owner,** decide which styles pages keep which parts. Neither blocks the start of the implementation.
+- **Size: large.** One unit, which an implementer takes next. It adds tooling under `.scripts/m3-spec/`, its tests, the skill and the first copy. It changes tproc's converter and manifest, and `tokens.yml`'s check.
 
 ## Readings
 
@@ -45,6 +51,19 @@ Taken on 2026-12-02 at `origin/main` `f051487eb`, in Playwright's Chromium (`chr
    - **Comparison:** it compares each list with what the repository holds and prints a plain-text report of what is missing, misplaced or deprecated. It stores nothing.
    - **What this plan takes from it:** the module-per-source extraction into a plain structure, the report against what the repository holds, and nothing stored that isn't needed. Playwright's Chromium is already in the dev container, so the tools launch it, as the browser tests do. Here the structure comes from the content file rather than from selectors, and the report compares against the previous manifest.
 
+Readings 9 and 10 were taken for the amendment, on 2026-12-02 at the same commit, from the 83 content files in scope, fetched again at release `2026-11-19_06-20-01` and deleted after.
+
+9. **How a token module names its sets** ([check](checks/module-sets.txt), [probe](probes/module-sets.ts)). A module's `moduleConfigurationOverrides.tokenSets` lists, by display name, the sets that it shows. 45 of the 62 token modules in scope have a list, of 171 names, and 168 of them match exactly one store set after dash and space normalisation. The three that don't are a deprecated small-FAB set in a baseline part, `Spacing` and `Icon button`.
+   - **17 modules list no sets and show every set of their table:** among them the switch's, the checkbox's, the radio button's, the sliders' and the search's.
+   - **The store can't say which sets those are.** Its manifest lists each table's kind, component id and name, and its converter drops the component catalogue. So the original property 6, which took a module's sets _"as the store's manifest lists it"_, couldn't have been built. `RD-94` property 15 adds each table's set names to the manifest.
+10. **The baseline signals** ([check](checks/baseline-parts.txt), [probe](probes/baseline-parts.mjs), [all matches](probes/baseline-signals.mjs)). No content file has a field that marks content as baseline or expressive. The site marks it in the content, in three structures:
+    - **A note callout,** `<div class="fr-banner note">`, with an icon, a _Note:_ label and a description. The 95 pages have 33 notes and 1 caution. **On segmented buttons and on the navigation drawer, every tab opens with one** that says the component is no longer recommended in the Material 3 Expressive update, and names its replacement: the connected button group, and the expanded navigation rail. Two other callouts mention the update: on `styles/motion/easing-and-duration`, two tabs open with one that says components now use the motion physics system, that products should migrate, and that the easing and duration system is still used for transitions. On `components/time-pickers`, one says what Compose calls the expressive styling.
+    - **Headings.** On component pages, 33 headings on 13 pages have the word _baseline_: _Baseline variants_ under _Variants_, a closing _h2_ such as _Baseline tokens_, _Baseline navigation bar_, _Menu (baseline)_ or _List (baseline)_ with its own anatomy, colour, states and measurements, and _Differences from M2 to M3 baseline_ in three overviews. Each baseline token module is under such a heading, and its set list names _(baseline)_ or _[Deprecated]_ sets. Outside the components, 15 headings have the word, and there it names current things: _Baseline colors_ of the static scheme (a whole tab of `styles/color/static`), _Baseline type style tokens_, _Standard (Baseline) icon size_ and _Download Material baseline tokens_.
+    - **Variant tables.** 18 component pages have 34 tables whose header has an _M3_ and an _M3 Expressive_ column. On 9 pages one of them marks rows _Not recommended_ in the expressive column, such as the small FAB and the bottom app bar.
+    - **Sentences.** Expressive parts also say what is no longer recommended, such as _"The small FAB is no longer recommended"_, and the _M3 Expressive update_ changelogs list what was renamed or dropped. They are guidance about the expressive update, not baseline content.
+    - **The scroll field** has no baseline signal. Its overview says that it came with the expressive update. Its table isn't in the store because `RD-28` property 7's list doesn't have its component.
+    - **material-x** has no segmented button and no navigation drawer. Its `connected-button-group` is the replacement that the segmented buttons' note names.
+
 ## Design
 
 ### The tools
@@ -53,14 +72,42 @@ All under `.scripts/m3-spec/`, run through `just` recipes from the repository ro
 
 | Recipe | Reads | Writes | Network |
 | --- | --- | --- | --- |
-| `m3-spec-pull` | the site, in Chromium | `m3-spec/pages/**`, `index.md`, `manifest.json`, then runs the build | yes |
+| `m3-spec-pull [<section or page>]` | the site, in Chromium | the pages it covers in `m3-spec/pages/**`, `index.md`, `manifest.json`, then runs the build | yes |
 | `m3-spec-build` | `m3-spec/`, tproc's store | the generated parts of `m3-spec/pages/**`, `manifest.json` | no |
 | `m3-spec-check` | the same | nothing; fails when the build would change a file | no |
-| `m3-spec-images <address>` | that page's Markdown, then the image hosts | `/.m3-spec-cache/images/<address>/` | yes |
+| `m3-spec-fresh` | `m3-spec/manifest.json`, then the content files it names | nothing; lists the pages to refresh | yes, no browser |
+| `m3-spec-images <page>` | that page's Markdown, then the image hosts | `/.m3-spec-cache/images/<page>/` | yes |
 
-- **The pull** follows `RD-94` properties 1 to 5 and 7. Its converter is a pure function from one content file and the route table to one Markdown file, so its tests need no browser.
+- **The pull** follows `RD-94` properties 1 to 5, 7, 13 and 14. Its converter is a pure function from one content file, the route table and the rulings list to one Markdown file, or to an omission, so its tests need no browser. With no argument it pulls the whole scope. With `components`, `styles` or `foundations` it pulls that section, and with a page's address, such as `components/switch`, that page.
 - **The build** is property 6. It parses only its own delimited parts, and leaves the page's text alone.
-- **The check** runs in CI if Q1 is (a). It reads no network.
+- **The check** runs in CI. It reads no network.
+- **The freshness check** is [§Refresh](#refresh)'s. Like `check-release.ts`, it imports only Node's built-in modules.
+
+### Baseline content
+
+`RD-94` properties 13 and 14, which the [reading](#readings) (10) grounds. At the reading's release they leave out:
+
+| Signal | Rule | Left out |
+| --- | --- | --- |
+| Every tab opens with a _no longer recommended in the Material 3 Expressive update_ note | the page | `components/segmented-buttons`, `components/navigation-drawer` |
+| A heading with _baseline_, on a component page | from it to the next heading of its level or higher | 33 parts on 13 pages |
+| An _M3_ and an _M3 Expressive_ column | the _M3_ column, and the rows marked _Not recommended_ | rows in 9 tables, the column in 34 |
+| A deprecated or _(baseline)_ set or token in the store | the set or token, in a generated table | as the store marks them |
+
+- **A page left out** becomes a line in `m3-spec/index.md`, such as: _Segmented buttons — left out: no longer recommended in the Material 3 Expressive update; replaced by the connected button group (`pages/components/button-groups.md`) — https://m3.material.io/components/segmented-buttons/overview_.
+- **A part left out** becomes a line in its page's head, such as: _Left out: "Menu (baseline)" and its parts, Specs tab, a baseline heading — https://m3.material.io/components/menus/specs#…_.
+- **The rulings list** starts with 450-Q4's and 450-Q5's answers. A case that no rule covers stays in the copy and is in the pull's report, so it reaches the owner and not a guess.
+- **A page that 450-Q4 or 450-Q5 rules on can be pulled again** with `m3-spec-pull <page>` once the owner answers, so the implementation needn't wait for them.
+
+### Refresh
+
+`RD-94` property 7, for 450-Q3 (a) and its two requirements.
+
+- **On demand, at three sizes:** `m3-spec-pull` for the whole scope, `m3-spec-pull components` for a section, `m3-spec-pull components/switch` for a page. Each pull is one release. The manifest keeps each page's release, and `index.md` shows it.
+- **With the token store:** `m3-spec-fresh` reads each manifest page's content file at the release that `check-release.ts` reads, and compares its `updatedTimestamp`s with the manifest's. It prints the pages that changed and a pull command for each.
+  - `just update-tokens` runs it last. The token update's pull request refreshes the listed pages, or says in its report that it leaves them.
+  - `tokens.yml`'s check job runs it after `check-release.ts`. The issue body or comment that the job writes gains a line naming the pages to refresh. The job's permissions don't change.
+- **A refresh's pull request** carries the pull's report in its record and the diff of `m3-spec/`.
 
 ### A page
 
@@ -71,7 +118,9 @@ The form, with the switch as the example. The delimiters are the implementer's c
 
 Official pages (the official page wins wherever this copy differs): https://m3.material.io/components/switch/overview · https://m3.material.io/components/switch/specs · https://m3.material.io/components/switch/guidelines · https://m3.material.io/components/switch/accessibility
 
-<attribution: Material Design 3 content by Google LLC, from the addresses above, under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: converted to Markdown, without the site's chrome and images; token values from tproc's store at release R. Not affiliated with, sponsored by or endorsed by Google. Page release R', pulled on D.>
+<attribution: Material Design 3 content by Google LLC, from the addresses above, under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: converted to Markdown, without the site's chrome, images and baseline content; token values from tproc's store at release R. Not affiliated with, sponsored by or endorsed by Google. Page release R', pulled on D.>
+
+Left out of this copy: <one line per part, as §Baseline content shows; none on the switch's page>
 
 ## Specs
 
@@ -93,37 +142,49 @@ Official pages (the official page wins wherever this copy differs): https://m3.m
 
 ## Steps and proofs
 
-One unit on this branch, after the owner's answers. An implementer takes it.
+One unit on this branch, which an implementer takes next.
 
-1. **The converter and its tests.** `node` tests over fixtures that the tests write, never a saved page.
+1. **The store's manifest** (`RD-94` property 15), in tproc first, because the build reads it.
+   - **P0:** `just update-tokens` at the store's own release writes each table's `tokenSetName`s into the manifest, sets `storeVersion` to 3, and changes no set file and no generated CSS. A reader test reads a table's sets back.
+2. **The converter and its tests.** `node` tests over fixtures that the tests write, never a saved page.
    - **P1 — allow list:** a content file with an unknown field, an unknown chunk type or an unknown element refuses, and the error names the page and the item.
-   - **P2 — attributes and links:** ids, styles, classes and `dir` are dropped. A spanned table is written out in full. An internal link goes to the copy's file or the official address. `utm_*` and the tracking list are removed.
+   - **P2 — attributes and links:** ids, styles, `dir` and every class but a note callout's are dropped. A spanned table is written out in full. An internal link goes to the copy's file or the official address. `utm_*` and the tracking list are removed.
    - **P3 — scan:** an email-like string anywhere in the output refuses the page.
    - **P4 — determinism:** converting twice gives byte-identical output.
    - **P5 — attribution:** every page has property 5's head, with each tab's exact address.
-2. **The pull.**
-   - **P6:** a full pull at the current release gives 83 pages, or the scope that Q2 chooses, with one release in the manifest.
-   - **P7:** the report lists any page that requested no content file, and the module gaps (three at the reading's release).
+   - **P14 — a page left out:** a fixture whose every tab opens with the note is an omission with its reason, its replacement and its official address, and no file. A fixture where one tab lacks the note refuses, and names the page.
+   - **P15 — a part left out:** on a component fixture, a _baseline_ heading drops its part up to the next heading of its level or higher, with the part's modules, and nothing after it. The page's head has one line for it. The same heading on a `styles/` fixture is kept and listed in the report as unruled, unless the rulings list covers it.
+   - **P16 — a variant table:** the _M3_ column and the _Not recommended_ rows go, with one head line for the table.
+3. **The pull.**
+   - **P6:** a full pull at the current release gives 81 pages and two pages left out, with one release in the manifest.
+   - **P7:** the report lists any page that requested no content file, the parts left out, the unruled signals, and the module gaps: the scroll field's table at the reading's release, and the three unmatched names of [reading 9](#readings) if they are still in kept parts.
    - **P8 — no raw file and no personal data:** after the pull, `git status` shows only `m3-spec/` and the cache. A scan of `m3-spec/` and the cache's non-image files finds no email-like string and no `utm_`.
-3. **The build.**
+   - **P17 — a pull of a section or a page:** `m3-spec-pull components/switch` changes that page's file and manifest row and nothing else. `m3-spec-pull styles` reports pages added or removed under `styles/` only.
+4. **The build.**
    - **P9:** the build after a pull changes nothing, and so does a second build.
    - **P10 — values follow the store:** with one store value changed in the working tree, the build changes exactly the generated parts that show it, and the check fails before the build and passes after it. The witness is reverted.
    - **P11:** a name the store lacks, and a deprecated one, are marked.
-4. **The images.**
+   - **P18 — a module's sets:** a module with a set list gets exactly those sets, and the switch's module, which has none, gets the sets that the manifest lists for its table. A deprecated or _(baseline)_ set isn't in a generated table.
+5. **The freshness check.**
+   - **P19:** against a manifest with one page's timestamp made older in the working tree, `m3-spec-fresh` lists that page with its pull command, and lists nothing against the manifest as pulled. The witness is reverted.
+   - **P20:** `just update-tokens` ends by running it. `tokens.yml`'s check job runs it, and a dry run of the issue step, as `RD-28`'s P9 was, shows the line that names the pages.
+6. **The images.**
    - **P12:** `m3-spec-images components/switch` downloads the page's images to the names the Markdown states, and an agent opens the measurements image.
-5. **The skill** `use-m3-spec`, with property 10's content. **P13:** a fresh session given only the skill finds the switch's target size and its official address, and cites them as property 11 says.
-6. **`.gitignore`** gains `/.m3-spec-cache/` and, under Q1 (b), `/m3-spec/`. Under Q1 (a), oxfmt's `ignorePatterns` and `.gitattributes` gain `m3-spec/`, and CI runs `m3-spec-check`.
+7. **The skill** `use-m3-spec`, with property 10's content. **P13:** a fresh session given only the skill finds the switch's target size and its official address, and cites them as property 11 says. Asked for the segmented button, it finds the index's line and the connected button group.
+8. **`.gitignore`** gains `/.m3-spec-cache/`. oxfmt's `ignorePatterns` and `.gitattributes` gain `m3-spec/`, and CI runs `m3-spec-check`.
 
 **Not in this unit:**
 
 - The line in `AGENTS.md` that names the new skill beside the others. It is project documentation, so it is a unit of its own ([one pull request per unit](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit)).
-- A scheduled refresh (Q3).
+- A scheduled refresh of the pages (450-Q3 (a)).
 - Any row that cites the copy. Rows change in their own units, as `RD-86`'s did.
-- The three components whose token tables the store doesn't convert. Whether the store should convert them is a question about `RD-28` property 7.
+- **The scroll field's token table.** Adding its component to the store is a store update under `RD-28` properties 6 and 7, with its own report, in a unit of its own. Until then its page marks the gap. The segmented buttons' and the navigation drawer's tables aren't needed, because their pages are left out.
 
 ## Questions for the owner
 
-### Q1 — Is the Markdown copy committed, or generated into a git-ignored directory?
+### 450-Q1 — Is the Markdown copy committed, or generated into a git-ignored directory?
+
+**Answered 2026-12-02: (a).** The owner chose to commit `m3-spec/`, relayed by the coordinator.
 
 - **(a) Committed, as `m3-spec/` (recommended).** CC BY 4.0 allows a modified copy with attribution, and each page carries one (property 5). `RD-50` already commits the store from the same site under the same sentence. The allow list and the scan keep personal data out by construction, and no content file holds any at this release.
   - Every slot, every cloud session and CI read the same copy without a browser or the network.
@@ -135,13 +196,47 @@ One unit on this branch, after the owner's answers. An implementer takes it.
   - Two sessions may read copies of different days, and a spec change shows only in a local report.
 - **(c) Committed manifest and index only, with the pages git-ignored.** The pages' list and their releases are public and reviewable. The text stays local, with (b)'s costs for reading it.
 
-### Q2 — Which pages?
+### 450-Q2 — Which pages?
+
+**Answered 2026-12-02: (a),** the 83 pages of `components/`, `styles/` and `foundations/`, relayed by the coordinator. `RD-94` property 13 then leaves two of them out.
 
 - **(a) `components/`, `styles/` and `foundations/`, 83 pages (recommended).** These are the spec.
 - **(b) Also the five `develop/` pages,** which link the platform libraries.
 - **(c) Also the seven posts,** which are announcements about the system rather than its spec.
 
-### Q3 — Is a refresh scheduled?
+### 450-Q3 — Is a refresh scheduled?
+
+**Answered 2026-12-02: (a), with two requirements,** relayed by the coordinator. A token store update checks or prompts a page refresh, and a refresh can target one section or one page. [§Refresh](#refresh) plans both.
 
 - **(a) On demand only, for now (recommended).** The pull's report says what changed. A weekly check can be added later, beside the token store's.
 - **(b) A weekly check** that compares the site's release and each page's `updatedTimestamp` with the manifest, and opens one issue, as `tokens.yml` does.
+
+### 450-Q4 — Do the two motion pages that predate the motion physics system stay?
+
+`styles/motion/easing-and-duration` opens two of its tabs with a note: in the expressive update, components and motion use the motion physics system, products should migrate to it, and the easing and duration system is still used for transitions. `styles/motion/transitions` says that the transitions use the easing and duration system. Neither note says _no longer recommended_, so property 13 keeps both pages, and the pull reports them until this is ruled.
+
+- **(a) Keep both pages, with their notes (recommended).** The site keeps the easing and duration system for transitions, so it is still part of the expressive spec. A reader learns from the note what moved to springs.
+- **(b) Leave out `easing-and-duration` and keep `transitions`.** Only the springs remain for components, and the transitions page keeps its own pointer to the older system.
+- **(c) Leave out both.**
+
+### 450-Q5 — Are the _baseline_ parts of the styles and foundations pages kept?
+
+Outside the components, _baseline_ names current things: the static _Baseline colors_ scheme, a whole tab of `styles/color/static`, the _Baseline type style tokens_ beside the emphasized ones, the _Standard (Baseline) icon size_, and _Download Material baseline tokens_ ([reading 10](#readings)). Property 13 keeps them.
+
+- **(a) Keep them all (recommended).** None is the pre-expressive baseline: the static scheme, the baseline type scale and the standard icon size are what the expressive update builds on, and the store has their tokens.
+- **(b) Keep them, except the _Baseline_ tab of `styles/color/static`.** The copy then has dynamic colour only, which an expressive product uses by default.
+- **(c) Apply the component rule everywhere,** and leave out every part under a _baseline_ heading.
+
+## What the plan said before the amendment
+
+- **The header** ended: _"Three questions are for the owner ([below](#questions-for-the-owner))."_
+- **The answer in short,** last two bullets: _"**Q1, for the owner:** commit `m3-spec/`, or generate it into a git-ignored directory. The recommendation is to commit it."_ and _"**Size: large.** One unit after the owner's answers. It adds tooling under `.scripts/m3-spec/`, its tests, the skill and the first copy. It changes no package."_
+- **The tools:** `m3-spec-pull` took no argument and wrote _"`m3-spec/pages/**`, `index.md`, `manifest.json`, then runs the build"_. `m3-spec-images` took `<address>`. There was no `m3-spec-fresh`. The pull followed _"`RD-94` properties 1 to 5 and 7"_, and its converter was _"a pure function from one content file and the route table to one Markdown file"_. The check ran _"in CI if Q1 is (a)"_.
+- **A page:** the attribution said _"without the site's chrome and images"_, and the head had no line for what is left out.
+- **The steps** were P1 to P13 in six steps, _"after the owner's answers"_. The changed ones said:
+  - P2: _"ids, styles, classes and `dir` are dropped."_
+  - P6: _"a full pull at the current release gives 83 pages, or the scope that Q2 chooses, with one release in the manifest."_
+  - P7: _"the report lists any page that requested no content file, and the module gaps (three at the reading's release)."_
+  - Step 6: _"**`.gitignore`** gains `/.m3-spec-cache/` and, under Q1 (b), `/m3-spec/`. Under Q1 (a), oxfmt's `ignorePatterns` and `.gitattributes` gain `m3-spec/`, and CI runs `m3-spec-check`."_
+  - Not in this unit: _"A scheduled refresh (Q3)."_ and _"The three components whose token tables the store doesn't convert. Whether the store should convert them is a question about `RD-28` property 7."_
+- **The questions** were Q1, Q2 and Q3, unanswered.
