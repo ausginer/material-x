@@ -17,10 +17,11 @@
 
 ## Verification
 
-- **Rows:** the plan's 12 rows, as 13 cases, the ruling's row for _"without a revision"_ included. The rows that exist pass unchanged, #446's included, so 70 of 70 pass in the `repo` project.
+- **Rows:** the plan's 12 rows, as 13 cases, the ruling's row for _"without a revision"_ included, and the feature proof's `fp-3` row, _should print a body edit that a record posted in the edit's second records_. The rows that exist pass unchanged, #446's included, so 71 of 71 pass in the `repo` project.
 - **Mutations,** with [`body-edits-mutations.py`](checks/body-edits-mutations.py) ([output](checks/body-edits-mutations.txt)):
   - each of the plan's six fails at least one row;
   - a seventh, which drops the _"without a revision"_ wording, fails only the ruling's row;
+  - an eighth, for `fp-3`, which compares the body's record as `>` in place of `>=`, fails only `fp-3`'s row. That row prints at `f5a134932`;
   - at `f5a134932`, each new refusal row fails and each new print row passes, as the plan's table says;
   - _should ask GitHub once_ fails there for the query.
 - **Live step 2,** [`checks/live-p6.md`](checks/live-p6.md):

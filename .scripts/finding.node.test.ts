@@ -526,6 +526,19 @@ describe('finding', () => {
       expect(result.code).toBe(0);
     });
 
+    it("should print a body edit that a record posted in the edit's second records", async () => {
+      const result = await finding({
+        ...R2,
+        versions: saves(R2_SAVES[0]!, ['10:00:00', null], R2_SAVES[2]!),
+        comments: [
+          recording(1, '10:00:00', [`Edited: the body at ${at('10:00:00')}`]),
+          amendment(2, '11:00:05'),
+        ],
+      });
+
+      expect(result.code).toBe(0);
+    });
+
     it("should print a body saved in the next amendment's second under its revision", async () => {
       const result = await finding({
         ...R2,
