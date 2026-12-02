@@ -131,3 +131,22 @@ What takes the bytes, module by module from the built files, each compressed alo
 - **Suites:** the material-x suite in Chromium, 76 files: 3674 rows pass, 2 fail as expected and 2 are skipped ([`checks/material-x-chromium-remediation.txt`](checks/material-x-chromium-remediation.txt)). `typecheck` is clean, and `fmt` and `lint` are clean on the changed files.
 - **Size** ([`checks/size-remediation.json`](checks/size-remediation.json), at `c599893e7`, Brotli): the circular entry 3200 → 3247 B, under its 5 KB stop; `complete` 36317 → 36288 B. The other entries move by −21 to +16 B: the two head tokens are gone, so `collect-props.ts`'s package-wide short names shift.
 - **`CP-D7`** ([`checks/main-thread-remediation.txt`](checks/main-thread-remediation.txt)): `checks/main-thread.mjs`, whose indicator is in the page's markup before the module, now draws the wave. Five runs read 1.60 to 1.82 ms per frame, against 0.30 to 0.35 ms for the control, under the 2 ms stop.
+
+## The flat indeterminate track (#431's baselines, `baselines-431-1`)
+
+On the plan's [ruling on the flat indeterminate track](circular-progress-indicator-plan.md#ruling-on-the-flat-indeterminate-track) and `RD-88`'s amendment of 2026-12-02, from the [review](reviews/baselines-431-claude.md). The code doesn't change.
+
+- **`circular-progress-indicator.mdx`:**
+  - _Anatomy_ says that a flat indicator without `value` draws no track.
+  - _Theming_ says that the track's override changes nothing on that indicator.
+  - _Forced colors_ draws the track in `GrayText` where one is drawn.
+  - The deltas say that Compose's flat indeterminate track is transparent by default and a caller can colour it, and that the override draws none here.
+- **The JSDoc's `@cssprop --md-progress-indicator-track-color`** says that a flat indicator without `value` draws no track.
+- **`CP-T11`'s two new rows,** in the behaviour file:
+  - _should draw no track in --md-progress-indicator-track-color while flat_ sets the override to a colour of its own;
+  - _should draw no track in GrayText while flat under forced colors_ runs in Chromium and Firefox.
+  - Both count the points of the flat track's circle that the indicator paints in that colour, with `countPainted` in `circle.ts`.
+- **Witness,** [`track-ruling.mutations.ts`](track-ruling.mutations.ts), run with `@ydinjs/mutator` in Chromium at `55aec6ff1` ([summary](checks/track-ruling-mutations.md)):
+  - a flat indeterminate track drawn in the override, as a Compose caller's `trackColor` draws it, fails the override's row and _should draw no track while flat_;
+  - the `display: none` rule held back under forced colours fails the forced-colours row alone.
+  - Unmutated, the behaviour file's 51 rows pass in Chromium. The spec and accessibility files pass 39 rows there.
