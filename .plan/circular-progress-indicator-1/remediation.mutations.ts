@@ -126,9 +126,9 @@ const file: MutationFile = {
         firefox: {
           expect: {
             fails: [
-              spec('drawn sizes when wavy > should leave the tokenized gap'),
+              spec('drawn sizes when wavy should leave the tokenized gap'),
               spec(
-                "wavy arc's ends at the tokenized size > should end the arc on the trough",
+                "wavy arc's ends at the tokenized size should end the arc on the trough",
               ),
             ],
           },
@@ -138,9 +138,9 @@ const file: MutationFile = {
         webkit: {
           expect: {
             fails: [
-              spec('drawn sizes when wavy > should leave the tokenized gap'),
+              spec('drawn sizes when wavy should leave the tokenized gap'),
               spec(
-                "wavy arc's ends at the tokenized size > should end the arc on the trough",
+                "wavy arc's ends at the tokenized size should end the arc on the trough",
               ),
             ],
           },
