@@ -79,15 +79,19 @@ export default class CircularProgressIndicator extends CircularProgressIndicator
     const [grow, shrink] = arc.querySelectorAll('animate');
     const duration = grow!.getAttribute('dur')!;
     let wave: boolean | undefined;
+    let connected = false;
 
     /*
      * The arc's path is the wave while the indicator is wavy and its wave isn't
      * flat. A change of the shape begins the `<animate>` toward it, which
-     * starts from the current shape. Before the first connection the path
-     * itself takes the shape, so the first drawing shows it. On a connection,
-     * and under reduced motion, the change takes 1ms: SMIL doesn't read the
-     * media query, and the adopted sheet's `@media` may keep a stale result in
-     * WebKit (#401).
+     * starts from the current shape. Until the element connects, the path
+     * itself takes the shape, so the first drawing shows it. An element
+     * upgraded in the document runs its constructor and its attributes'
+     * callbacks while connected, before its states are known, and an
+     * `<animate>` begun then would stay over the one that its connection begins
+     * at the same time. On a connection, and under reduced motion, the change
+     * takes 1ms: SMIL doesn't read the media query, and the adopted sheet's
+     * `@media` may keep a stale result in WebKit (#401).
      */
     const update = (immediate: boolean) => {
       const next = states.has('wavy') && !states.has('flat-wave');
@@ -99,7 +103,7 @@ export default class CircularProgressIndicator extends CircularProgressIndicator
       wave = next;
       const animate = next ? grow! : shrink!;
 
-      if (!this.isConnected) {
+      if (!connected) {
         arc.setAttribute('d', animate.getAttribute('to')!);
         return;
       }
@@ -122,7 +126,13 @@ export default class CircularProgressIndicator extends CircularProgressIndicator
     });
 
     use(this, {
-      connected: () => update(true),
+      connected: () => {
+        connected = true;
+        update(true);
+      },
+      disconnected: () => {
+        connected = false;
+      },
     });
   }
 }

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type CircularProgressIndicator from '../../src/progress-indicator/circular-progress-indicator.ts';
 import { nextFrame } from '../browser.ts';
@@ -7,6 +7,7 @@ import {
   animatesOf,
   arcs,
   createIndicator,
+  indicatorMarkup,
   isActive,
   pauseAt,
   read,
@@ -434,6 +435,76 @@ describe('mx-circular-progress-indicator', () => {
         ),
       ).toBe(true);
     });
+  });
+
+  /*
+   * An element upgraded in the document runs its constructor and its
+   * attributes' callbacks while connected. Each row reads the troughs 600 ms
+   * after the insertion, past a 500 ms change, with the wave where its phase 0
+   * puts it: the indeterminate arc at 3000 ms, where `retreat`'s turns add up
+   * to whole turns and its head is at 87%.
+   */
+  describe('the first drawing of an upgraded indicator', () => {
+    const CASES = [
+      ['determinate at 0.5', 'value="0.5" wavy', 0],
+      ['indeterminate', 'wavy', 3000],
+    ] as const;
+
+    async function troughsAfterUpgrade(
+      indicator: CircularProgressIndicator,
+      time: number,
+      frame?: HTMLElement,
+    ): Promise<readonly number[]> {
+      svgOf(indicator).pauseAnimations();
+      seekShape(indicator, 600);
+      pauseAt(indicator, time);
+
+      return radii(await read(indicator, frame), [20, 60]);
+    }
+
+    it.each(CASES)(
+      'should keep the whole wave of a wavy %s indicator inserted as HTML',
+      async (_, attributes, time) => {
+        const host = document.createElement('div');
+        document.body.append(host);
+        host.innerHTML = indicatorMarkup(attributes);
+        const indicator = host.querySelector('mx-circular-progress-indicator')!;
+
+        expect(
+          (await troughsAfterUpgrade(indicator, time)).every(
+            (radius) => Math.abs(radius - 18.8) <= 0.1,
+          ),
+        ).toBe(true);
+      },
+    );
+
+    it.each(CASES)(
+      'should keep the whole wave of a wavy %s indicator parsed before its module loads',
+      async (_, attributes, time) => {
+        const frame = document.createElement('iframe');
+        frame.style.cssText = `display: block; border: 0; width: ${SIZE + 16}px; height: ${SIZE + 16}px`;
+        frame.srcdoc = `<style>body { margin: 0 }</style>${indicatorMarkup(attributes)}
+<script type="module">
+await import(${JSON.stringify(new URL('../../src/progress-indicator/circular-progress-indicator.ts', import.meta.url).href)});
+document.body.dataset.ready = '';
+</script>`;
+        document.body.append(frame);
+        onTestFinished(() => frame.remove());
+        await expect
+          .poll(() => frame.contentDocument?.body.dataset['ready'])
+          .toBe('');
+        const indicator =
+          frame.contentDocument!.querySelector<CircularProgressIndicator>(
+            'mx-circular-progress-indicator',
+          )!;
+
+        expect(
+          (await troughsAfterUpgrade(indicator, time, frame)).every(
+            (radius) => Math.abs(radius - 18.8) <= 0.1,
+          ),
+        ).toBe(true);
+      },
+    );
   });
 
   describe('reduced motion', () => {

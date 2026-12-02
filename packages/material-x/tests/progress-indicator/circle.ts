@@ -27,6 +27,17 @@ export type Circle = Readonly<{
   centre: (color: 'active' | 'track', angle: number) => number | null;
 }>;
 
+/**
+ * The HTML of an indicator in its white frame, drawn as `createIndicator`
+ * draws it, for a row whose indicator the parser creates.
+ */
+export function indicatorMarkup(
+  attributes: string,
+  size: number = SIZE,
+): string {
+  return `<div style="display: inline-block; padding: ${MARGIN}px; background: white; line-height: 0"><mx-circular-progress-indicator ${attributes} style="inline-size: ${size}px; block-size: ${size}px; --md-progress-indicator-color: ${ACTIVE}; --md-progress-indicator-track-color: ${TRACK}"></mx-circular-progress-indicator></div>`;
+}
+
 export function createIndicator(
   attributes: Readonly<Record<string, string>> = {},
   size: number = SIZE,
@@ -121,11 +132,14 @@ export function runningAnimations(
     );
 }
 
-/** A screenshot of the indicator, read along rays from its centre. */
+/**
+ * A screenshot of the indicator, read along rays from its centre. The frame is
+ * its white frame, or an iframe that holds only that frame at its top left.
+ */
 export async function read(
   indicator: CircularProgressIndicator,
+  frame: HTMLElement = indicator.parentElement!,
 ): Promise<Circle> {
-  const frame = indicator.parentElement!;
   const image = await capture(frame);
   const scale = image.width / frame.getBoundingClientRect().width;
   const { width } = indicator.getBoundingClientRect();
