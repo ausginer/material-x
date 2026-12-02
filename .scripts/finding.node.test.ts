@@ -213,6 +213,28 @@ function savedUnderR2(
   };
 }
 
+/**
+ * A finding at r2 whose body was opened as `opening` at 09:00 and saved as
+ * `early` at the given times, then with Amendment 1 at 10:00, as `late`, and as
+ * `Revision 2` at 10:59, before Amendment 2.
+ */
+function queued(
+  opening: string | null,
+  early: readonly Save[],
+  late: readonly Save[],
+): IssueOptions {
+  return {
+    editor: OWNER,
+    body: bodyAt(2),
+    lastEditedAt: at('10:59:00'),
+    versions: saves(['09:00:00', opening], ...early, ...late, [
+      '10:59:00',
+      bodyAt(2),
+    ]),
+    comments: [amendment(1, '10:00:00'), amendment(2, '11:00:05')],
+  };
+}
+
 /** Amendment 1, edited by the owner's account at 10:10. */
 const EDITED_1 = amendment(
   1,
@@ -544,6 +566,22 @@ describe('finding', () => {
         ...R2,
         lastEditedAt: at('11:00:05'),
         versions: saves(...R2_SAVES.slice(0, 2), ['11:00:05', bodyAt(2)]),
+      });
+
+      expect(result.code).toBe(0);
+    });
+
+    it('should print a queue text whose opening text GitHub no longer returns', async () => {
+      const result = await finding({
+        editor: OWNER,
+        body: bodyAt(1),
+        lastEditedAt: at('09:50:00'),
+        versions: saves(
+          ['09:00:00', null],
+          ['09:30:00', 'Started from the queue, and edited.'],
+          ['09:50:00', bodyAt(1)],
+        ),
+        comments: [amendment(1, '10:00:00')],
       });
 
       expect(result.code).toBe(0);
@@ -1023,6 +1061,46 @@ describe('finding', () => {
       ).toEqual(
         refusal(
           `#300's body was saved at ${at('10:30:00')} without a revision after Amendment 1`,
+        ),
+      );
+    });
+
+    it('should refuse a queue text saved as Revision 1 after Amendment 1', async () => {
+      expect(
+        await finding(
+          queued('Started from the queue.', [], [['10:30:00', bodyAt(1)]]),
+        ),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('10:30:00')} as r1 after Amendment 1`,
+        ),
+      );
+    });
+
+    it('should refuse a queue text whose save as Revision 1 and a later edit have no text', async () => {
+      expect(
+        await finding(
+          queued(
+            'Started from the queue.',
+            [['09:50:00', null]],
+            [['10:30:00', null]],
+          ),
+        ),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('09:50:00')} with no text after Amendment 0; ${at('10:30:00')} with no text after Amendment 1`,
+        ),
+      );
+    });
+
+    it('should refuse a finding whose opening text and save as Revision 1 have no text, saved as Revision 1 after Amendment 1', async () => {
+      expect(
+        await finding(
+          queued(null, [['09:50:00', null]], [['10:30:00', bodyAt(1)]]),
+        ),
+      ).toEqual(
+        refusal(
+          `#300's body was saved at ${at('09:50:00')} with no text after Amendment 0; ${at('10:30:00')} as r1 after Amendment 1`,
         ),
       );
     });

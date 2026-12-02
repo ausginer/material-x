@@ -18,9 +18,11 @@
  * `Edited: Amendment <n> at <time>`.
  *
  * Each edit of the body that GitHub lists is checked too. The owner's account
- * made it, and once the body has had a text in the finding's form, the edit
- * saves the revision after the amendments posted before its second. An edit
- * that doesn't passes only when an amendment posted no earlier than it has the
+ * made it, and from the edit that first saves a text in the finding's form on,
+ * each edit saves the revision after the amendments posted before its second.
+ * An edit whose text GitHub no longer returns counts as one in the finding's
+ * form there, and the opening text never does. An edit that doesn't save its
+ * revision passes only when an amendment posted no earlier than it has the
  * line `Edited: the body at <time>`.
  *
  * It refuses with exit 1, the cause on standard error and nothing on standard
@@ -312,41 +314,41 @@ for (const { editedAt, editor: bodyEditor } of saved.slice(1)) {
   }
 }
 
-// Versions up to the first in the finding's form are the issue's text before
-// it was a finding, and only their editor is checked.
-const first = saved.findIndex(
-  ({ diff }) => diff !== null && revisionOf(normalize(diff)) !== undefined,
+// The finding's edits start at the first version in the finding's form, or at
+// the first edit whose text GitHub no longer returns, so a deletion exempts no
+// edit. The edits before are the issue's text before it was a finding, and
+// only their editor is checked. The opening text isn't an edit.
+const boundary = saved.findIndex(({ diff }, index) =>
+  diff === null ? index > 0 : revisionOf(normalize(diff)) !== undefined,
 );
 
-const unsaved = (first < 0 ? [] : saved.slice(first + 1)).flatMap(
-  ({ editedAt, diff }) => {
-    // An edit in an amendment's own second counts as before that amendment.
-    const k = amendments.filter(({ createdAt }) => createdAt < editedAt).length;
-    const savedRevision =
-      diff === null ? undefined : revisionOf(normalize(diff));
-    const record = `Edited: the body at ${editedAt}`;
+const unsaved = (
+  boundary < 0 ? [] : saved.slice(Math.max(boundary, 1))
+).flatMap(({ editedAt, diff }) => {
+  // An edit in an amendment's own second counts as before that amendment.
+  const k = amendments.filter(({ createdAt }) => createdAt < editedAt).length;
+  const savedRevision = diff === null ? undefined : revisionOf(normalize(diff));
+  const record = `Edited: the body at ${editedAt}`;
 
-    if (
-      savedRevision === k + 1 ||
-      amendments.some(
-        (after) =>
-          after.createdAt >= editedAt &&
-          after.text.split('\n').includes(record),
-      )
-    ) {
-      return [];
-    }
+  if (
+    savedRevision === k + 1 ||
+    amendments.some(
+      (after) =>
+        after.createdAt >= editedAt && after.text.split('\n').includes(record),
+    )
+  ) {
+    return [];
+  }
 
-    const as =
-      diff === null
-        ? 'with no text'
-        : savedRevision === undefined
-          ? 'without a revision'
-          : `as r${savedRevision}`;
+  const as =
+    diff === null
+      ? 'with no text'
+      : savedRevision === undefined
+        ? 'without a revision'
+        : `as r${savedRevision}`;
 
-    return [`${editedAt} ${as} after Amendment ${k}`];
-  },
-);
+  return [`${editedAt} ${as} after Amendment ${k}`];
+});
 
 if (unsaved.length > 0) {
   fail(`#${number}'s body was saved at ${unsaved.join('; ')}`);

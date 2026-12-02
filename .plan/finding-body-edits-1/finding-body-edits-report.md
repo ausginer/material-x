@@ -17,11 +17,16 @@
 
 ## Verification
 
-- **Rows:** the plan's 12 rows, as 13 cases, the ruling's row for _"without a revision"_ included, and the feature proof's `fp-3` row, _should print a body edit that a record posted in the edit's second records_. The rows that exist pass unchanged, #446's included, so 71 of 71 pass in the `repo` project.
+- **Rows:** the plan's 12 rows, as 13 cases, the ruling's row for _"without a revision"_ included, the feature proof's `fp-3` row, _should print a body edit that a record posted in the edit's second records_, and the four rows of the ruling on `fp-1` and `fp-2`. The rows that exist pass unchanged, #446's included, so 75 of 75 pass in the `repo` project.
 - **Mutations,** with [`body-edits-mutations.py`](checks/body-edits-mutations.py) ([output](checks/body-edits-mutations.txt)):
   - each of the plan's six fails at least one row;
   - a seventh, which drops the _"without a revision"_ wording, fails only the ruling's row;
   - an eighth, for `fp-3`, which compares the body's record as `>` in place of `>=`, fails only `fp-3`'s row. That row prints at `f5a134932`;
+  - the ruling's three:
+    - the boundary's own edit exempt fails the three new refusal rows;
+    - a `null` edit that doesn't place the boundary fails the two rows with a `null` save as `Revision 1`;
+    - a `null` opening text that places the boundary fails the row of a queue text whose opening has no text;
+  - at `f5a134932`, the ruling's three refusal rows fail and its print row passes;
   - at `f5a134932`, each new refusal row fails and each new print row passes, as the plan's table says;
   - _should ask GitHub once_ fails there for the query.
 - **Live step 2,** [`checks/live-p6.md`](checks/live-p6.md):
@@ -32,6 +37,12 @@
   - #446's tool, at `f5a134932`, prints all 12 as well;
   - `origin/main`'s tool, at `645d9f52a`, refuses #414 for Amendment 1's edit, which is #446's case. The plan says that `main`'s tool prints each finding, which holds only after #446 merges.
 - **Static:** the `.ts` checks of `handoff.md`, with the repository-level commands, pass on both files, and so does `tsc` over `tsconfig.json`.
+
+- **The ruling on `fp-1` and `fp-2`,** [`checks/live-ruling-fp1-fp2.md`](checks/live-ruling-fp1-fp2.md): with the boundary of item 2.2, the changed tool prints all 11 open findings, #447 at r1.
+
+## The boundary, on the ruling on `fp-1` and `fp-2`
+
+On the plan's [ruling](finding-body-edits-plan.md#ruling-of-2026-12-02-on-the-feature-proofs-fp-1-and-fp-2) and #447 r1. The boundary is the first version that is either a text in the finding's form, the opening text included, or an edit whose text GitHub no longer returns. The finding's edits run from the boundary on, the boundary's own edit included, and never include the opening text. No message changes.
 
 ## Cases that the plan didn't name
 

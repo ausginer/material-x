@@ -18,25 +18,16 @@ MUTATIONS = {
         """amendments.filter(({ createdAt }) => createdAt <= editedAt)""",
     ),
     "the record's >= as any time": (
-        """      amendments.some(
-        (after) =>
-          after.createdAt >= editedAt &&
-""",
-        """      amendments.some(
-        (after) =>
-""",
+        """after.createdAt >= editedAt && after.text.split('\\n').includes(record),""",
+        """after.text.split('\\n').includes(record),""",
     ),
     'the record from any comment': (
-        """      amendments.some(
-        (after) =>
-          after.createdAt >= editedAt &&
-          after.text.split('\\n').includes(record),
-      )""",
-        """      comments.nodes.some(
-        (after) =>
-          after.createdAt >= editedAt &&
-          normalize(after.body).split('\\n').includes(record),
-      )""",
+        """amendments.some(
+      (after) =>
+        after.createdAt >= editedAt && after.text.split('\\n').includes(record),""",
+        """comments.nodes.some(
+      (after) =>
+        after.createdAt >= editedAt && normalize(after.body).split('\\n').includes(record),""",
     ),
     'the editor check removed': (
         """  if (bodyEditor?.login !== ACCOUNT) {""",
@@ -47,28 +38,31 @@ MUTATIONS = {
         """if (bodyVersions.totalCount < 0) {""",
     ),
     'the earlier versions given the revision test': (
-        """(first < 0 ? [] : saved.slice(first + 1))""",
+        """boundary < 0 ? [] : saved.slice(Math.max(boundary, 1))""",
         """saved.slice(1)""",
+    ),
+    # The ruling on fp-1 and fp-2.
+    "the boundary's own edit exempt": (
+        """saved.slice(Math.max(boundary, 1))""",
+        """saved.slice(boundary + 1)""",
+    ),
+    "a null edit that doesn't place the boundary": (
+        """diff === null ? index > 0 :""",
+        """diff === null ? false :""",
+    ),
+    'a null opening text that places the boundary': (
+        """diff === null ? index > 0 :""",
+        """diff === null ? true :""",
     ),
     # fp-3 of the feature proof.
     "the body record's >= as >": (
-        """          after.createdAt >= editedAt &&
-          after.text.split('\\n').includes(record),
-      )
-    ) {
-      return [];""",
-        """          after.createdAt > editedAt &&
-          after.text.split('\\n').includes(record),
-      )
-    ) {
-      return [];""",
+        """after.createdAt >= editedAt && after.text.split('\\n').includes(record),""",
+        """after.createdAt > editedAt && after.text.split('\\n').includes(record),""",
     ),
     # The ruling's row.
     'no "without a revision" wording': (
-        """        : savedRevision === undefined
-          ? 'without a revision'
-          : `as r${savedRevision}`;""",
-        """        : `as r${savedRevision}`;""",
+        """? 'without a revision'""",
+        """? `as r${savedRevision}`""",
     ),
 }
 
