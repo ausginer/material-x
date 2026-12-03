@@ -2,8 +2,9 @@
  * Public CSS custom properties
  *
  * `--md-button-container-height`
- *   Feeds into --_padding-block calc(); changing height without it would
- *   break vertical centering.
+ *   The button's height: feeds into --_padding-block calc(), the full shape and
+ *   the height cap, max-block-size; changing height without it would break
+ *   vertical centering.
  *
  * `--md-button-leading-space`
  *   padding-inline start; not reachable via ::part.
@@ -32,12 +33,11 @@
  */
 
 :host {
-  --_shape-full: calc(
-    var(--md-button-container-height, var(--_container-height)) / 2
-  );
+  --_height: var(--md-button-container-height, var(--_container-height));
+  --_shape-full: calc(var(--_height) / 2);
   --_padding-block: calc(
     (
-        var(--md-button-container-height, var(--_container-height)) -
+        var(--_height) -
           max(
             var(--md-button-icon-size, var(--_icon-size)),
             var(
@@ -79,7 +79,7 @@
   /* A label breaks between its words, whatever its container breaks. */
   overflow-wrap: normal;
   box-sizing: border-box;
-  max-block-size: var(--_container-height);
+  max-block-size: var(--_height);
 
   transition:
     border-radius var(--md-button-press-duration, var(--_press-duration))
