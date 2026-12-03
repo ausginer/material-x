@@ -53,6 +53,10 @@ Brotli in bytes, `aube exec just size-reading` at `540dd608a` and with the chang
 
 The split button's sheet grows with the per-size offsets, the focused selectors and the descendant selectors of every size block. Between the same two readings, rows that don't import the split button moved too: `text-field/text-field` by +54, and five button rows by −6 to +11. Those moves can't be attributed to this change, so `complete`'s figure carries that much noise.
 
+## Review-1: the chevron's offset in Firefox
+
+Reviewer B's feature proof at `feb8e4540` found three offset rows failing in Firefox (CI run 47176815305): large closed RTL read 2.99994 for 3, xlarge closed LTR 5.99998 for 6, and xlarge open −0.00002 for 0. The offset rows now compare within one layout unit, 1/60px, Firefox's and the coarsest of the three engines, as `press-target.spec.browser.test.ts` does for `repo:RD-95`. The offset is the difference of two boxes' centres. Each of Firefox's readings is far inside one unit, and SB-D3's mutation moves the chevron by 1px or more. The spec file passes in Chromium, Firefox and WebKit (276 rows). With SB-D3's mutation, every closed offset row fails in each engine (30 rows).
+
 ## State
 
 Not pushed with `record-baselines`. SB-V1's baseline is recorded after #469 merges and the branch merges `origin/main`. The plan asks for a feature proof, which the coordinator routes.

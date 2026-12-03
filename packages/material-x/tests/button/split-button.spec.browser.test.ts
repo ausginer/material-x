@@ -31,6 +31,24 @@ const MENU_ICON_OFFSET: Readonly<Record<Size, number>> = {
   xlarge: 6,
 };
 
+/**
+ * Firefox's layout unit, 1/60px, the coarsest of the three engines. The
+ * chevron's offset is the difference of two boxes' centres, and Firefox reads
+ * it a fraction of a unit from the computed value (`5.99998` for 6). One unit
+ * holds every such reading, and a 1px error still fails.
+ */
+const LAYOUT_UNIT = 1 / 60;
+
+/** The chevron's offset within one layout unit of `expected`. */
+function expectOffset(fixture: Fixture, expected: number): void {
+  const offset = chevronOffset(fixture);
+
+  expect(
+    Math.abs(offset - expected),
+    `offset: ${offset} against ${expected}`,
+  ).toBeLessThanOrEqual(LAYOUT_UNIT);
+}
+
 type Fixture = Readonly<{
   split: HTMLElementTagNameMap['mx-split-button'];
   parts: Readonly<Record<Part, HTMLElement>>;
@@ -183,7 +201,7 @@ describe('mx-split-button spaces and chevron', () => {
         const fixture = await create(size, { dir });
         await settle(fixture);
 
-        expect(chevronOffset(fixture)).toBe(MENU_ICON_OFFSET[size]);
+        expectOffset(fixture, MENU_ICON_OFFSET[size]);
       },
     );
 
@@ -207,7 +225,7 @@ describe('mx-split-button spaces and chevron', () => {
       fixture.split.toggleAttribute('open', true);
       await settle(fixture);
 
-      expect(chevronOffset(fixture)).toBe(0);
+      expectOffset(fixture, 0);
     });
 
     it('should draw the chevron at its icon size', async () => {
