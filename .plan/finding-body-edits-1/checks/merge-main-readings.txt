@@ -1,0 +1,32 @@
+# merge-main-readings.txt, by the implementer in slot e, 2026-12-02: origin/main 2f9f4216f (#446's squash) merged into repo/finding-body-edits-1 at 3c0ec4d0e, giving 99c2f0513. The acceptance's conditions, read on 99c2f0513.
+
+## 1. #446 merged at f5a134932
+$ git diff --stat f5a134932 origin/main -- .scripts/finding.ts .scripts/finding.node.test.ts .agents/docs/findings.md .plan/decisions/RD-56.md
+(empty)
+$ git log --oneline $(git merge-base origin/main 82da4e113)..origin/main -- <the four files>
+2f9f4216f repo: an amendment edited to remove a quotation of the owner passes the finding tool when a later amendment records the edit (#445) (#446)
+
+## 2. The four conflicts, resolved to #451's side
+$ git diff --quiet 82da4e113 99c2f0513 -- <the four files>   # exit 0
+
+## 3. Every other file
+Outside the four, 72 files differ from 82da4e113. 70 equal origin/main's. The other 2, .plan/finding-body-edits-1/finding-body-edits-plan.md and checks/acceptance-readings.txt, equal 3c0ec4d0e's, the acceptance commit on the branch.
+
+## 4. Tests
+$ aube exec vitest run --project repo .scripts/finding.node.test.ts
+ Tests  75 passed (75)
+
+## 5. The tool on every open finding
+$ gh issue list --state open --limit 1000 --json number,labels  # filtered for a tier: label
+$ node .scripts/finding.ts <n> | head -1  # for each, nothing posted
+#447 r1 tier:B OPEN https://github.com/ausginer/material-x/issues/447
+#438 r0 tier:C OPEN https://github.com/ausginer/material-x/issues/438
+#437 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/437
+#435 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/435
+#428 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/428
+#426 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/426
+#414 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/414
+#409 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/409
+#401 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/401
+#365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365
+#326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326

@@ -1,0 +1,15 @@
+# probes/links.ts at 16e5dfdf9 (pages unchanged at 5ee9b348a)
+{ total: 1245, missingFile: 0, missingAnchor: 0 }
+unresolved anchors: []
+absolute hosts: [
+  [ 'firebasestorage.googleapis.com', 2327 ],
+  [ 'developer.android.com', 146 ],
+  [ 'm3.material.io', 91 ],
+  [ 'www.figma.com', 39 ],
+  [ 'github.com', 26 ],
+  [ 'fonts.google.com', 22 ],
+  [ 'goo.gle', 12 ],
+  [ 'www.w3.org', 5 ],
+  [ 'www.apstylebook.com', 4 ],
+  [ 'design.google', 3 ]
+]

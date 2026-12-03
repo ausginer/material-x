@@ -1,0 +1,39 @@
+# Recheck of baselines-431-1 (#430, mx-circular-progress-indicator), the reviewer's runs.
+# Tree: material-x/circular-progress-indicator-1 at 18088fa090bb970bf35a0212945d6b53b937226d, slot c,
+# no tracked change before this record. One engine at a time, nothing else of this session running.
+
+## 1. The affected files, unmutated, in Chromium
+
+$ cd packages/material-x && MX_TEST_ENGINES=chromium aube exec just test \
+    tests/progress-indicator/circular-progress-indicator.browser.test.ts \
+    tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts \
+    tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts
+ Test Files  3 passed (3)
+      Tests  90 passed (90)
+# 51 behaviour rows and 39 spec and accessibility rows, as the implementer's report says.
+# circle.ts is imported by the behaviour and spec files; the a11y file tests the changed source.
+
+## 2. The mutations, in Chromium, Firefox and WebKit, one engine per run
+
+$ aube exec mutator run .plan/circular-progress-indicator-1/track-ruling.mutations.ts \
+    --ref 18088fa09 --engine <chromium|firefox|webkit> --report <engine>.json
+exit 0 in each engine
+$ aube exec mutator summary chromium.json firefox.json webkit.json
+exit 0; the summary is baselines-431-recheck-mutations.md
+
+## 3. Static checks on the changed source and test files
+
+$ aube exec just lint tests/progress-indicator/circle.ts \
+    tests/progress-indicator/circular-progress-indicator.browser.test.ts \
+    src/progress-indicator/circular-progress-indicator.ts
+clean (oxlint, eslint)
+$ aube exec just fmt-check <the same files>
+All matched files use the correct format.
+$ aube exec just typecheck
+clean
+
+## 4. CI
+
+$ gh run view 46958169048 --json headSha,status
+headSha 18088fa090bb970bf35a0212945d6b53b937226d, in_progress:
+scope, static, docs, measurements and system-deps passed; chromium, firefox and webkit running.

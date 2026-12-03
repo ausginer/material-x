@@ -7,7 +7,7 @@ default:
     @just --list
 
 typecheck:
-    tsc -p tsconfig.json --noEmit
+    tsrs -p tsconfig.json --noEmit
 
 test *ARGS:
     vitest run -c vitest.config.ts {{ ARGS }}

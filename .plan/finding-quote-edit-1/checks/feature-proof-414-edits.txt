@@ -1,0 +1,25 @@
+# #414's edit history, read 2026-12-02 by the reviewer in slot e with `gh api graphql` (`userContentEdits`).
+# Line counts only: no removed or added text is copied here, because the edits removed quotations of the owner.
+
+## Body: each version against the one before it, by line
+2026-12-01T17:07:55Z first version
+2026-12-01T17:12:56Z removed 3 added 6 hunks -32,+32 -43,+43 -50,0,+51 -53,0,+55 -55,+57 -58,0,+61
+2026-12-02T10:58:45Z removed 3 added 11 hunks -20,0,+21 -32,+33 -38,0,+40,2 -43,+46 -55,0,+59,4 -57,+64 -61,0,+69
+2026-12-02T17:58:31Z removed 2 added 3 hunks -54,+54 -58,+58 -69,0,+70
+2026-12-02T17:58:47Z removed 1 added 0 hunks -70,+69,0
+2026-12-02T18:06:07Z removed 2 added 3 hunks -46,+46 -62,0,+63 -64,+65
+2026-12-02T18:14:33Z removed 1 added 1 hunks -65,+65
+
+## Body: which lines each edit changed, from the versions above (read, not copied)
+2026-12-02T17:58:31Z  lines 54 and 58, the answers to Q1 and Q2: quotations of the owner replaced by the answer's letter and words; one blank line added at 70
+2026-12-02T17:58:47Z  the blank line at 70 removed
+2026-12-02T18:06:07Z  line 46 (Not read: the redline is read from the owner's screenshot), a new answer to Q3 at 63, and Revision 2 -> Revision 3. No quotation removed
+2026-12-02T18:14:33Z  Revision 3 -> Revision 4
+
+## Comments: creation, last edit and every edit, with its editor
+issuecomment-7318942126 created 2026-12-01T17:12:58Z lastEditedAt 2026-12-02T17:57:40Z author Lodin editor Lodin heading "### Amendment 1" edits 2026-12-02T17:57:40Z by Lodin; 2026-12-01T17:12:58Z by Lodin
+issuecomment-7319005987 created 2026-12-01T17:15:20Z lastEditedAt null author Lodin editor null heading "Repair planned in the mx-menu unit (#419" edits 
+issuecomment-7343252640 created 2026-12-02T10:58:47Z lastEditedAt null author Lodin editor null heading "### Amendment 2" edits 
+issuecomment-7345213794 created 2026-12-02T12:21:18Z lastEditedAt null author Lodin editor null heading "The owner answered Q3 on 2026-12-02: (a)" edits 
+issuecomment-7353942753 created 2026-12-02T18:06:08Z lastEditedAt null author Lodin editor null heading "### Amendment 3" edits 
+issuecomment-7354199094 created 2026-12-02T18:14:34Z lastEditedAt null author Lodin editor null heading "### Amendment 4" edits 

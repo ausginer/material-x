@@ -112,6 +112,7 @@ field.addEventListener('change', () => {
 - **Controlled:** Activation fires `click`, then `input`, then `change`, and changes no state. Set `checked` in a `change` handler to toggle the switch.
 - **Keyboard:** `Tab` reaches the switch, and `Space` or `Enter` activates it.
 - **Name:** Label text in the default slot provides the accessible name.
+- **Press target:** at `xsmall` and `small`, the switch button takes presses in a target of 48 px in each axis in which it is drawn smaller, centred on its box, without changing its layout: up to 8 px above and below an `xsmall` switch button, and at its sides while its label keeps it narrower than 48 px. In a connected button group, the target doesn't extend at its sides. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by as much as it reaches past the box, up to 8 px at the block end: a container whose end padding is at least that reach doesn't scroll for it.
 - **Disabled:** `disabled` removes the switch from the tab order and suppresses activation.
 
 ## Content guidelines

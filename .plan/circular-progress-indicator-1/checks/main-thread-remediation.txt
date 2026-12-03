@@ -1,0 +1,14 @@
+# CP-D7 read again after #430's remediation, at a0612c80b, about 15:30 UTC: checks/main-thread.mjs, five runs.
+# The script's page holds the indicator in its markup before the module loads. Before proof-2's repair that
+# indicator drew a plain arc; it now draws the wave (the parsed rows of the behaviour file). Load average 2.4 to 3.3.
+$ node .plan/circular-progress-indicator-1/checks/main-thread.mjs
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 106.4 ms over 5 s, 0.352 ms per frame; inclusive ms by event: FireAnimationFrame 31, Commit 19, FunctionCall 18, PrePaint 4, Layerize 2
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 525.8 ms over 5 s, 1.747 ms per frame; inclusive ms by event: UpdateLayoutTree 242, PrePaint 34, Paint 33, FireAnimationFrame 28, Layerize 28, Commit 25
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 103.2 ms over 5 s, 0.342 ms per frame; inclusive ms by event: FireAnimationFrame 30, Commit 18, FunctionCall 16, PrePaint 4, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 302, main-thread tasks: 550.4 ms over 5 s, 1.823 ms per frame; inclusive ms by event: UpdateLayoutTree 257, PrePaint 35, Paint 35, FireAnimationFrame 30, Layerize 29, Commit 26
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 101.5 ms over 5 s, 0.336 ms per frame; inclusive ms by event: FireAnimationFrame 30, Commit 18, FunctionCall 16, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 485.4 ms over 5 s, 1.613 ms per frame; inclusive ms by event: UpdateLayoutTree 222, PrePaint 31, Paint 31, FireAnimationFrame 27, Layerize 27, Commit 24
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 89.1 ms over 5 s, 0.295 ms per frame; inclusive ms by event: FireAnimationFrame 26, Commit 16, FunctionCall 14, PrePaint 3, Layerize 1
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 482.6 ms over 5 s, 1.603 ms per frame; inclusive ms by event: UpdateLayoutTree 221, PrePaint 31, Paint 30, FireAnimationFrame 27, Layerize 25, Commit 23
+Chromium 158.0.8127.18, control: frames: 302, main-thread tasks: 105.3 ms over 5 s, 0.349 ms per frame; inclusive ms by event: FireAnimationFrame 30, Commit 19, FunctionCall 17, PrePaint 4, Layerize 2
+Chromium 158.0.8127.18, one indicator: frames: 301, main-thread tasks: 480.9 ms over 5 s, 1.598 ms per frame; inclusive ms by event: UpdateLayoutTree 219, PrePaint 31, Paint 30, Layerize 26, FireAnimationFrame 26, Commit 23

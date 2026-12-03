@@ -1,0 +1,9 @@
+import store from '/workspaces/material-x/packages/tproc/src/store/index.ts';
+const [setName, pat] = process.argv.slice(2);
+const re = new RegExp(pat);
+for (const t of store.getSet(setName)?.tokens ?? []) {
+  if (store.isTokenDeprecated(t) || !re.test(t.tokenName)) continue;
+  const s = store.select(t);
+  const v = s?.entry?.resolvedValue ?? s?.value;
+  console.log(t.tokenName, JSON.stringify(v?.length?.value ?? v));
+}

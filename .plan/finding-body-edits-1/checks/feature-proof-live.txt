@@ -1,0 +1,68 @@
+# The feature proof's live reading of #451, at c20a4f1b1, read 2026-12-02 by the reviewer. No issue was changed.
+# Open findings: gh issue list --state all --limit 1000 --json number,state,labels, open with a tier: label (findings.md §Searching): 326 365 401 403 409 414 426 428 435 437 438 447.
+
+## 1. Three tools on each open finding: exit code and first line
+# finding.ts is c20a4f1b1's; f5a.ts is #446's at f5a134932 and main.ts is origin/main's at 645d9f52a, each written out with git show.
+
+#326 finding.ts 0: #326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326
+#326 f5a.ts 0: #326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326
+#326 main.ts 0: #326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326
+#365 finding.ts 0: #365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365
+#365 f5a.ts 0: #365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365
+#365 main.ts 0: #365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365
+#401 finding.ts 0: #401 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/401
+#401 f5a.ts 0: #401 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/401
+#401 main.ts 0: #401 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/401
+#403 finding.ts 0: #403 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/403
+#403 f5a.ts 0: #403 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/403
+#403 main.ts 0: #403 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/403
+#409 finding.ts 0: #409 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/409
+#409 f5a.ts 0: #409 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/409
+#409 main.ts 0: #409 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/409
+#414 finding.ts 0: #414 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/414
+#414 f5a.ts 0: #414 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/414
+#414 main.ts 1: #414's Amendment 1 was edited at 2026-12-02T17:57:40Z
+#426 finding.ts 0: #426 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/426
+#426 f5a.ts 0: #426 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/426
+#426 main.ts 0: #426 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/426
+#428 finding.ts 0: #428 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/428
+#428 f5a.ts 0: #428 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/428
+#428 main.ts 0: #428 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/428
+#435 finding.ts 0: #435 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/435
+#435 f5a.ts 0: #435 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/435
+#435 main.ts 0: #435 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/435
+#437 finding.ts 0: #437 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/437
+#437 f5a.ts 0: #437 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/437
+#437 main.ts 0: #437 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/437
+#438 finding.ts 0: #438 r0 tier:C OPEN https://github.com/ausginer/material-x/issues/438
+#438 f5a.ts 0: #438 r0 tier:C OPEN https://github.com/ausginer/material-x/issues/438
+#438 main.ts 0: #438 r0 tier:C OPEN https://github.com/ausginer/material-x/issues/438
+#447 finding.ts 0: #447 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/447
+#447 f5a.ts 0: #447 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/447
+#447 main.ts 0: #447 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/447
+
+## 2. Each body's versions, oldest first, read with gh api graphql (userContentEdits(first: 100) { totalCount nodes { editedAt deletedAt editor { login } diff } }), with no text kept
+# forms: each saved text's ending as the tool's revisionOf reads it (rN, no-form, or null for no text).
+
+#326 created 2026-11-27T10:27:35Z versions 2 null 0 deleted 0 oldest-at-created true forms no-form,r1 editors Lodin
+#365 created 2026-11-29T14:37:57Z versions 3 null 0 deleted 0 oldest-at-created true forms no-form,r1,r2 editors Lodin
+#401 created 2026-12-01T13:30:26Z versions 6 null 0 deleted 0 oldest-at-created true forms r0,r1,r2,r3,r4,r5 editors Lodin
+#403 created 2026-12-01T14:26:51Z versions 0 null 0 deleted 0 oldest-at-created - forms - editors -
+#409 created 2026-12-01T15:47:19Z versions 4 null 0 deleted 0 oldest-at-created true forms r0,r1,r2,r3 editors Lodin
+#414 created 2026-12-01T17:07:55Z versions 8 null 0 deleted 0 oldest-at-created true forms r0,r1,r2,r2,r2,r3,r4,r5 editors Lodin
+#426 created 2026-12-02T12:22:53Z versions 0 null 0 deleted 0 oldest-at-created - forms - editors -
+#428 created 2026-12-02T13:04:07Z versions 0 null 0 deleted 0 oldest-at-created - forms - editors -
+#435 created 2026-12-02T15:26:24Z versions 0 null 0 deleted 0 oldest-at-created - forms - editors -
+#437 created 2026-12-02T17:05:12Z versions 0 null 0 deleted 0 oldest-at-created - forms - editors -
+#438 created 2026-12-02T17:05:48Z versions 0 null 0 deleted 0 oldest-at-created - forms - editors -
+#447 created 2026-12-02T18:26:57Z versions 0 null 0 deleted 0 oldest-at-created - forms - editors -
+
+## 3. #326 and #365, opened as queue texts, with their first finding-form edit given the revision test (the second mutation of feature-proof-mutations.txt §2)
+
+#326 0: #326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326
+#365 0: #365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365
+
+## 4. #414's Amendment 5: createdAt, author, its lines that start with 'Edited:'
+
+2026-12-02T19:47:29Z Lodin Edited: the body at 2026-12-02T17:58:31Z | Edited: the body at 2026-12-02T17:58:47Z
+# The body's lastEditedAt is 2026-12-02T19:47:27Z, saved as r5 after Amendment 4 (§2).

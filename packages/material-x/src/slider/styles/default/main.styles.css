@@ -90,14 +90,17 @@
   }
 }
 
-/* The native range is transparent, and its thumb has the handle's width. */
+/*
+ * The native range is transparent, and its thumb has the handle's width. It is
+ * the press target, which the shared sheet sizes and places on the track: at
+ * least 48px high, and as wide as the track, so that a press sets the value at
+ * its inline position as it does on the track.
+ */
 .input {
+  --_press-target-min-inline-size: 0px;
+
   all: unset;
   appearance: none;
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
   opacity: 0;
   touch-action: pan-y;
 

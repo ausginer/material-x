@@ -31,7 +31,9 @@ import { fetchText, readCurrentRelease } from './site.ts';
 const STORE = new URL('../tokens/', import.meta.url);
 
 /** The tables committed before the store, in the order `DB.load()` read them. */
-const LEGACY_TABLES: ReadonlyArray<Omit<ManifestTable, 'componentName'>> = [
+const LEGACY_TABLES: ReadonlyArray<
+  Pick<ManifestTable, 'kind' | 'componentId'>
+> = [
   { kind: 'COLOR', componentId: '20543ce18892f7d9' },
   { kind: 'ELEVATION', componentId: '20543ce18892f7d9' },
   { kind: 'TOKEN_TYPE_UNSPECIFIED', componentId: '20543ce18892f7d9' },

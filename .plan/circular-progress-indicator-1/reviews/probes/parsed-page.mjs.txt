@@ -1,0 +1,42 @@
+// Feature-proof probe for #430: the indicator parsed in a page before its
+// module loads, against one created after, both wavy indeterminate at 240px,
+// their CSS animations paused at 0 and their SMIL timelines paused, 1.5 s on.
+// Run from the repository root after building core and material-x.
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { extname, resolve } from 'node:path';
+
+const root = process.argv[2];
+const require = createRequire(resolve(root, 'packages/material-x/package.json'));
+const { chromium } = require('playwright');
+const MOUNTS = { '/mx/': resolve(root, 'packages/material-x'), '/core/': resolve(root, 'packages/core') };
+const browser = await chromium.launch();
+const page = await browser.newPage();
+await page.route('http://probe.test/**', async (route) => {
+  const { pathname } = new URL(route.request().url());
+  if (pathname === '/') {
+    return route.fulfill({ contentType: 'text/html', body: `<script type="importmap">{"imports":{"@ydinjs/core/":"/core/"}}</script>
+<script type="module" src="/mx/progress-indicator/circular-progress-indicator.js"></script>
+<style>mx-circular-progress-indicator{inline-size:240px;block-size:240px}</style>
+<div id="a" style="display:inline-block;background:white"><mx-circular-progress-indicator wavy></mx-circular-progress-indicator></div>
+<div id="b" style="display:inline-block;background:white"></div>` });
+  }
+  const [mount, dir] = Object.entries(MOUNTS).find(([m]) => pathname.startsWith(m)) ?? [];
+  if (!mount) return route.fulfill({ status: 404 });
+  try { return route.fulfill({ contentType: extname(pathname) === '.js' ? 'text/javascript' : 'text/plain', body: await readFile(resolve(dir, pathname.slice(mount.length))) }); } catch { return route.fulfill({ status: 404 }); }
+});
+await page.goto('http://probe.test/');
+await page.waitForFunction(() => customElements.get('mx-circular-progress-indicator'));
+await page.evaluate(() => { const el = document.createElement('mx-circular-progress-indicator'); el.setAttribute('wavy', ''); document.querySelector('#b').append(el); });
+await page.waitForTimeout(1500);
+const info = await page.evaluate(() => [...document.querySelectorAll('mx-circular-progress-indicator')].map((el) => {
+  for (const a of el.shadowRoot.getAnimations()) { a.pause(); a.currentTime = 0; }
+  el.shadowRoot.querySelector('svg').pauseAnimations();
+  return el.matches(':state(wavy)');
+}));
+const a = await page.locator('#a').screenshot();
+const b = await page.locator('#b').screenshot();
+console.log(`${browser.version()} wavy states ${info}; parsed and created drawings identical: ${a.equals(b)}`);
+await page.locator('#a').screenshot({ path: resolve(process.argv[3], 'parsed.png') });
+await page.locator('#b').screenshot({ path: resolve(process.argv[3], 'created.png') });
+await browser.close();

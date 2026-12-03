@@ -436,8 +436,14 @@ function createVisualTestProjects(
   // checkbox whose baseline shows the hover layer instead of the focus layer.
   // 0.01 is the largest value in the reading on GitHub's runner that meets
   // those conditions with no difference between runs (`repo:RD-23`). Every row
-  // uses this one value. Antialiased pixels stay excluded, and no mismatched
-  // pixel is allowed.
+  // uses this one value, and no mismatched pixel is allowed.
+  //
+  // Antialiased pixels are counted (`repo:RD-89`). One condition of the
+  // comparator's antialiasing test is a darker and a brighter neighbour. A line
+  // one device pixel wide between a darker and a brighter area, such as a ring
+  // around a filled container, meets every condition of the test, so with
+  // antialiased pixels excluded a change of its colour would pass. The eight
+  // jobs of one reading run on GitHub's runner agree with them counted.
   return isVisual && engines.includes('chromium')
     ? [
         mergeConfig(createBrowserTestProject(options, 'chromium'), {
@@ -446,7 +452,7 @@ function createVisualTestProjects(
               expect: {
                 toMatchScreenshot: {
                   comparatorName: 'pixelmatch',
-                  comparatorOptions: { threshold: 0.01 },
+                  comparatorOptions: { threshold: 0.01, includeAA: true },
                 },
               },
             },
@@ -470,7 +476,7 @@ function createNodeTestProject(options: NodeTestProjectOptions): UserConfig {
 /**
  * Lets Vitest's typecheck collector read a test file with an `accessor`
  * member. The collector walks the file's transform to find `describe` and
- * `it`, and its walker fails on an `AccessorProperty`. `tsc` reads the file
+ * `it`, and its walker fails on an `AccessorProperty`. `tsrs` reads the file
  * itself, so the keyword is blanked for the collector alone, at the same
  * offsets.
  */
@@ -502,7 +508,7 @@ function createDeclarationTestProject(
       typecheck: {
         enabled: true,
         only: true,
-        checker: 'tsc',
+        checker: 'tsrs',
         include: [...options.include],
         ignoreSourceErrors: true,
         tsconfig: options.tsconfig,

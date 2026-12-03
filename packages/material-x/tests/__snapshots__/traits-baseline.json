@@ -127,6 +127,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -334,6 +335,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -454,6 +456,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -641,6 +644,7 @@
       "Indeterminable": true,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -783,6 +787,136 @@
     ]
   },
   {
+    "tag": "mx-circular-progress-indicator",
+    "className": "CircularProgressIndicator",
+    "observedAttributes": [
+      "value",
+      "max",
+      "wavy"
+    ],
+    "reflection": [
+      {
+        "name": "value",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "max",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "wavy",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": true,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "CircularProgressIndicator"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "CircularProgressIndicator",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "max",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ProgressIndicatorLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "wavy",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-connected-button-group",
     "className": "ConnectedButtonGroup",
     "observedAttributes": [
@@ -893,6 +1027,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1030,6 +1165,7 @@
       "Indeterminable": false,
       "DividerLike": true,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1188,6 +1324,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -1289,6 +1426,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1446,6 +1584,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -1535,6 +1674,136 @@
           },
           {
             "key": "width",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-linear-progress-indicator",
+    "className": "LinearProgressIndicator",
+    "observedAttributes": [
+      "value",
+      "max",
+      "wavy"
+    ],
+    "reflection": [
+      {
+        "name": "value",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "max",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      },
+      {
+        "name": "wavy",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": true,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "LinearProgressIndicator"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "LinearProgressIndicator",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "max",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ProgressIndicatorLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "wavy",
             "kind": "get+set",
             "enumerable": false
           }
@@ -1670,6 +1939,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -1781,6 +2051,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1870,6 +2141,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -1946,6 +2218,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2069,6 +2342,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2179,6 +2453,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": true,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2214,6 +2489,178 @@
           },
           {
             "key": "symbol:LoadingIndicatorLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-menu",
+    "className": "Menu",
+    "observedAttributes": [
+      "color"
+    ],
+    "reflection": [
+      {
+        "name": "color",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Menu"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Menu",
+        "keys": [
+          {
+            "key": "color",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:MenuLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-menu-item",
+    "className": "MenuItem",
+    "observedAttributes": [
+      "disabled"
+    ],
+    "reflection": [
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "MenuItem"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "MenuItem",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
             "kind": "value",
             "enumerable": false
           }
@@ -2400,6 +2847,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": true,
       "FocusForwarding": false
     },
@@ -2618,6 +3066,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2798,6 +3247,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -2934,6 +3384,7 @@
     "className": "Select",
     "observedAttributes": [
       "outlined",
+      "color",
       "value",
       "disabled",
       "name",
@@ -2955,6 +3406,22 @@
           "\"\"": true,
           "\"x\"": true,
           "\"1\"": true
+        }
+      },
+      {
+        "name": "color",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
         }
       },
       {
@@ -3057,6 +3524,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3087,6 +3555,11 @@
           {
             "key": "checkValidity",
             "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "color",
+            "kind": "get+set",
             "enumerable": false
           },
           {
@@ -3141,6 +3614,11 @@
           },
           {
             "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:MenuLike",
             "kind": "value",
             "enumerable": false
           },
@@ -3401,6 +3879,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3576,6 +4055,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3733,6 +4213,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },
@@ -3808,6 +4289,266 @@
           {
             "key": "symbol:SplitButtonLike",
             "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-switch",
+    "className": "Switch",
+    "observedAttributes": [
+      "checked",
+      "value",
+      "disabled",
+      "name",
+      "error",
+      "required"
+    ],
+    "reflection": [
+      {
+        "name": "checked",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "value",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "name",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "error",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "required",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": true,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": true,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": true,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "formAssociated",
+        "value": true
+      },
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Switch"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Switch",
+        "keys": [
+          {
+            "key": "checkValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "checked",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "error",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "form",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "labels",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "name",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "reportValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "required",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "setCustomValidity",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Checkable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Nameable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Validatable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Valuable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "validationMessage",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "validity",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "willValidate",
+            "kind": "get",
             "enumerable": false
           }
         ]
@@ -3976,6 +4717,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -4306,6 +5048,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": true
     },
@@ -4646,6 +5389,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": true,
       "FocusForwarding": false
     },
@@ -4828,6 +5572,7 @@
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
       "TextFieldLike": false,
       "FocusForwarding": false
     },

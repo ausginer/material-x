@@ -1404,9 +1404,11 @@ export function convert(
     { table: string; group: StoredTagGroup; tags: StoredTag[] }
   >();
 
-  for (const reader of readers) {
+  const tableSetNames = readers.map((): string[] => []);
+  for (const [i, reader] of readers.entries()) {
     for (const raw of reader.array('tokenSets')) {
       const [id, set] = reader.set(raw);
+      tableSetNames[i]!.push(set.tokenSetName);
       const kept = sets.get(id);
       if (!kept) {
         sets.set(id, { table: reader.name, set });
@@ -1571,6 +1573,7 @@ export function convert(
     kind,
     componentId,
     componentName: readers[i]!.componentName(),
+    tokenSetNames: tableSetNames[i]!,
   }));
 
   const manifest: Manifest = {

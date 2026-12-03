@@ -1,0 +1,118 @@
+// Feature proof probe (#432): dumps each field's computed private properties and
+// the drawn values of its parts, in every combination of states, as one JSON
+// line per case. Not a row: it asserts nothing.
+import { it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextFrame } from '../browser.ts';
+
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'] as const;
+const STATES = [
+  'rest',
+  'hover',
+  'focus',
+  'hover focus',
+  'error',
+  'error hover',
+  'error focus',
+  'error hover focus',
+  'disabled',
+  'disabled hover',
+  'disabled error',
+  'disabled error hover',
+] as const;
+
+function create(tag: string, outlined: boolean, value: string | null, disabled: boolean): HTMLElement {
+  const field = document.createElement(tag);
+  field.innerHTML =
+    tag === 'mx-select'
+      ? `<span slot="label">Label</span><span slot="support">Support</span><mx-icon slot="lead">search</mx-icon><mx-option>Apple</mx-option><mx-option>Banana</mx-option>`
+      : `<span slot="label">Label</span><span slot="support">Support</span><span slot="counter">0/9</span><span slot="lead">L</span><span slot="trail">T</span><span slot="prefix">$</span><span slot="suffix">kg</span>`;
+  field.style.cssText = 'inline-size: 240px; --md-text-field-focus-duration: 0s;';
+  field.toggleAttribute('outlined', outlined);
+  field.toggleAttribute('disabled', disabled);
+  if (value !== null) field.setAttribute('value', value);
+  document.body.append(field);
+  return field;
+}
+
+function props(element: Element): Record<string, string> {
+  const style = getComputedStyle(element);
+  const out: Record<string, string> = {};
+  for (let i = 0; i < style.length; i++) {
+    const name = style[i]!;
+    if (name.startsWith('--_')) out[name] = style.getPropertyValue(name).trim();
+  }
+  return out;
+}
+
+const DRAWN: Record<string, readonly string[]> = {
+  '.notched-outline': ['background-color', 'background-image', 'border-block-end-color', 'border-block-end-width', 'opacity'],
+  '.label': ['color', 'opacity'],
+  '.input': ['color', 'opacity'],
+};
+
+it('dumps every case', async () => {
+  const lines: string[] = [];
+  for (const tag of TAGS) {
+    for (const outlined of [false, true]) {
+      for (const content of ['empty', 'populated'] as const) {
+        for (const state of STATES) {
+          const disabled = state.startsWith('disabled');
+          const field = create(tag, outlined, content === 'populated' ? (tag === 'mx-select' ? 'Banana' : 'Value') : null, disabled);
+          await nextFrame();
+          if (state.includes('error')) field.setAttribute('error', '');
+          if (state.includes('hover')) await userEvent.hover(field);
+          if (state.includes('focus')) {
+            if (tag === 'mx-select') field.focus();
+            else field.shadowRoot!.querySelector<HTMLElement>('.input')!.focus();
+          }
+          await nextFrame();
+          await nextFrame();
+          const drawn: Record<string, string> = {};
+          for (const [selector, properties] of Object.entries(DRAWN)) {
+            const part = field.shadowRoot!.querySelector(selector);
+            if (!part) continue;
+            const style = getComputedStyle(part);
+            for (const property of properties) drawn[`${selector} ${property}`] = style.getPropertyValue(property);
+          }
+          const outline = field.shadowRoot!.querySelector('.notched-outline')?.lastElementChild;
+          if (outline) {
+            const style = getComputedStyle(outline);
+            drawn['outline-edge border-block-end-color'] = style.borderBlockEndColor;
+            drawn['outline-edge border-block-end-width'] = style.borderBlockEndWidth;
+          }
+          const label = field.querySelector('[slot="label"]');
+          const labelSlot = label?.assignedSlot;
+          if (label) drawn['label color'] = getComputedStyle(label).color;
+          if (labelSlot) {
+            const style = getComputedStyle(labelSlot);
+            drawn['label slot translate'] = style.translate;
+            drawn['label slot scale'] = style.scale;
+            const host = field.getBoundingClientRect();
+            const rect = labelSlot.getBoundingClientRect();
+            drawn['label slot centre'] = String(Math.round((rect.top + rect.height / 2 - host.top) * 100) / 100);
+          }
+          for (const slot of ['support', 'counter', 'lead', 'trail', 'prefix', 'suffix']) {
+            const part = field.querySelector(`[slot="${slot}"]`);
+            if (part) drawn[`${slot} color`] = getComputedStyle(part).color;
+          }
+          lines.push(
+              JSON.stringify({
+                key: `${tag} ${outlined ? 'outlined' : 'filled'} ${content} ${state}`,
+                props: props(field),
+                drawn,
+              }),
+          );
+          await userEvent.unhover(field).catch(() => {});
+          (document.activeElement as HTMLElement | null)?.blur();
+          field.remove();
+        }
+      }
+    }
+  }
+  await commands.writeFile('./review-dump.jsonl', lines.join('\n'));
+}, 600_000);

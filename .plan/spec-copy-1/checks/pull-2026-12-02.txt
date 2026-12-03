@@ -1,0 +1,218 @@
+# Material 3 spec copy: pull report
+
+- target: the whole scope
+- date: 2026-12-02
+- site release: 2026-11-19_06-20-01; the copy's before the pull: none; the store's: 2026-11-19_06-20-01
+
+## Pages added: 83
+
+- components
+- components/all-buttons
+- components/app-bars
+- components/badges
+- components/bottom-sheets
+- components/button-groups
+- components/buttons
+- components/cards
+- components/carousel
+- components/checkbox
+- components/chips
+- components/date-pickers
+- components/dialogs
+- components/divider
+- components/extended-fab
+- components/fab-menu
+- components/floating-action-button
+- components/icon-buttons
+- components/lists
+- components/loading-indicator
+- components/menus
+- components/navigation-bar
+- components/navigation-drawer
+- components/navigation-rail
+- components/progress-indicators
+- components/radio-button
+- components/scroll-fields
+- components/search
+- components/segmented-buttons
+- components/side-sheets
+- components/sliders
+- components/snackbar
+- components/split-button
+- components/switch
+- components/tabs
+- components/text-fields
+- components/time-pickers
+- components/toolbars
+- components/tooltips
+- foundations
+- foundations/building-for-all
+- foundations/content-design/alt-text
+- foundations/content-design/global-writing
+- foundations/content-design/notifications
+- foundations/content-design/overview
+- foundations/content-design/style-guide
+- foundations/customization
+- foundations/design-tokens
+- foundations/designing
+- foundations/desktop
+- foundations/glossary
+- foundations/interaction/gestures
+- foundations/interaction/inputs
+- foundations/interaction/selection
+- foundations/interaction/states
+- foundations/layout/bidirectionality-rtl
+- foundations/layout/breakpoints
+- foundations/layout/canonical-examples
+- foundations/layout/grids-spacing
+- foundations/layout/layout-overview
+- foundations/layout/scaffold
+- foundations/overview
+- foundations/usability
+- foundations/watches
+- foundations/writing
+- foundations/xr/components
+- foundations/xr/design
+- styles
+- styles/color/advanced
+- styles/color/choosing-a-scheme
+- styles/color/dynamic
+- styles/color/resources
+- styles/color/roles
+- styles/color/static
+- styles/color/system
+- styles/elevation
+- styles/icons
+- styles/motion/easing-and-duration
+- styles/motion/overview
+- styles/motion/transitions
+- styles/shape
+- styles/spacing
+- styles/typography
+
+## Pages removed: 0
+
+
+## Pages changed: 0
+
+
+## Addresses that requested no content file: 0
+
+
+## Pages left out: 4
+
+- components/navigation-drawer: The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an [expanded navigation rail](navigation-rail.md#overview), which has mostly the same functionality of the navigation drawer and adapts better across breakpoints.
+- components/segmented-buttons: Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the [connected button group](button-groups.md#overview) instead, which has mostly the same functionality but with an updated visual design.
+- styles/motion/easing-and-duration: left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of the motion overview
+- styles/motion/transitions: left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of the motion overview
+
+## Parts left out: 51
+
+- components/app-bars, Specs: "Baseline variants" and its parts (a heading with the word baseline)
+- components/app-bars, Specs: "Baseline app bars" and its parts (a heading with the word baseline)
+- components/app-bars, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/app-bars, Guidelines: "Baseline app bars" and its parts (a heading with the word baseline)
+- components/button-groups, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/button-groups, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/buttons, Specs: "Baseline tokens" and its parts (a heading with the word baseline)
+- components/buttons, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/buttons, Specs: the M3 column of a variant table, and the 1 row marked Not recommended (an M3 and an M3 Expressive column)
+- components/extended-fab, Specs: "Baseline variants" and its parts (a heading with the word baseline)
+- components/extended-fab, Specs: "Baseline color styles" and its parts (a heading with the word baseline)
+- components/extended-fab, Specs: "Baseline extended FAB" and its parts (a heading with the word baseline)
+- components/fab-menu, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/fab-menu, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/floating-action-button, Specs: "Baseline variants" and its parts (a heading with the word baseline)
+- components/floating-action-button, Specs: "Baseline color styles" and its parts (a heading with the word baseline)
+- components/floating-action-button, Specs: "Baseline tokens & specs" and its parts (a heading with the word baseline)
+- components/floating-action-button, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/icon-buttons, Specs: "Baseline tokens" and its parts (a heading with the word baseline)
+- components/icon-buttons, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/icon-buttons, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/lists, Overview: "Differences from M2 to M3 baseline" and its parts (a heading with the word baseline)
+- components/lists, Specs: "Baseline lists" and its parts (a heading with the word baseline)
+- components/lists, Specs: "List (baseline)" and its parts (a heading with the word baseline)
+- components/loading-indicator, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/loading-indicator, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/menus, Specs: "Baseline variant" and its parts (a heading with the word baseline)
+- components/menus, Specs: "Menu (baseline)" and its parts (a heading with the word baseline)
+- components/navigation-bar, Specs: "Baseline variants" and its parts (a heading with the word baseline)
+- components/navigation-bar, Specs: "Baseline navigation bar" and its parts (a heading with the word baseline)
+- components/navigation-bar, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/navigation-rail, Specs: "Baseline variants" and its parts (a heading with the word baseline)
+- components/navigation-rail, Specs: "Baseline navigation rail" and its parts (a heading with the word baseline)
+- components/navigation-rail, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/progress-indicators, Specs: "Baseline tokens" and its parts (a heading with the word baseline)
+- components/progress-indicators, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/progress-indicators, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/search, Overview: "Differences from M2 to M3 baseline" and its parts (a heading with the word baseline)
+- components/search, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/search, Specs: the M3 column of a variant table, and the 1 row marked Not recommended (an M3 and an M3 Expressive column)
+- components/sliders, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/sliders, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/split-button, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/split-button, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/time-pickers, Overview: "Differences from M2 to M3 baseline" and its parts (a heading with the word baseline)
+- components/time-pickers, Specs: "Baseline variants" and its parts (a heading with the word baseline)
+- components/time-pickers, Specs: "Baseline" and its parts (a heading with the word baseline)
+- components/time-pickers, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+- components/toolbars, Specs: "Baseline variant" and its parts (a heading with the word baseline)
+- components/toolbars, Specs: "Bottom app bar (baseline)" and its parts (a heading with the word baseline)
+- components/toolbars, Specs: the M3 column of a variant table (an M3 and an M3 Expressive column)
+
+## Pages with hidden content left out: 16
+
+- components/app-bars: 1 sections, 0 blocks
+- components/button-groups: 0 sections, 2 blocks
+- components/buttons: 0 sections, 2 blocks
+- components/cards: 0 sections, 2 blocks
+- components/dialogs: 1 sections, 2 blocks
+- components/menus: 0 sections, 1 blocks
+- components/navigation-bar: 1 sections, 0 blocks
+- components/navigation-rail: 1 sections, 1 blocks
+- components/split-button: 0 sections, 3 blocks
+- components/switch: 0 sections, 1 blocks
+- components/toolbars: 1 sections, 0 blocks
+- foundations/design-tokens: 0 sections, 12 blocks
+- foundations/interaction/states: 0 sections, 9 blocks
+- foundations/layout/layout-overview: 4 sections, 0 blocks
+- styles/color/choosing-a-scheme: 0 sections, 2 blocks
+- styles/typography: 0 sections, 8 blocks
+
+## Links to a page outside the manifest, kept at their absolute address: 26
+
+- components/all-buttons: <https://m3.material.io/m3/pages/split-button/overview>
+- components/cards: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/cards: <https://m3.material.io/m3/pages/dynamic-color/overview>
+- components/cards: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/cards: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/checkbox: <https://m3.material.io/m3/pages/dynamic-color/overview>
+- components/dialogs: <https://m3.material.io/google-material-3/pages/understanding-layout/overview>
+- components/dialogs: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/dialogs: <https://m3.material.io/m3/pages/understanding-layout/spacing#38a538d7-991f-4c39-8449-195d32caf397>
+- components/menus: <https://m3.material.io/m3/pages/understanding-layout/density>
+- components/navigation-rail: <https://m3.material.io/m3/pages/understanding-layout/parts-of-layout#73de653a-fc57-4a7c-bc3b-5b9e94207de8>
+- components/radio-button: <https://m3.material.io/google-material-3/pages/dynamic-color/overview>
+- components/radio-button: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/side-sheets: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/side-sheets: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/side-sheets: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/side-sheets: <https://m3.material.io/m3/pages/understanding-layout/spacing#38a538d7-991f-4c39-8449-195d32caf397>
+- components/snackbar: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/switch: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/tabs: <https://m3.material.io/m3/pages/understanding-layout/parts-of-layout#667b32c0-56e2-4fc2-a618-4066c79a894e>
+- components/tabs: <https://m3.material.io/m3/pages/understanding-layout/spacing#38a538d7-991f-4c39-8449-195d32caf397>
+- components/text-fields: <https://m3.material.io/m3/pages/understanding-layout/overview>
+- components/text-fields: <https://m3.material.io/m3/pages/understanding-layout/spacing#38a538d7-991f-4c39-8449-195d32caf397>
+- foundations/customization: <https://m3.material.io/m3/pages/dynamic-color/overview>
+- foundations/layout/canonical-examples: <https://m3.material.io/m3/pages/canonical-layouts/list-detail/>
+- styles/spacing: <https://m3.material.io/m3/pages/understanding-layout/parts-of-layout#667b32c0-56e2-4fc2-a618-4066c79a894e>
+
+## Signals that no rule covers: 0
+
+
+## Gaps of the token modules: 3
+
+- components/icon-buttons, TOKEN_TABLE 0fe2282006ae098b: "Icon button", which matches 0 sets of the store
+- components/scroll-fields, TOKEN_TABLE 42f95ef205743188: the TOKEN_TABLE table of component 42f95ef205743188, which the store's manifest doesn't list
+- styles/spacing, MEASUREMENT 20543ce18892f7d9: "Spacing", which matches 0 sets of the store

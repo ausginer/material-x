@@ -1,0 +1,123 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './menu.stories';
+
+export const TAG = 'mx-menu';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = "import '@ydinjs/material-x/menu/menu.js';";
+export const usageSnippet = `<button popovertarget="actions">Edit</button>
+<mx-menu id="actions">
+  <mx-menu-item>Cut</mx-menu-item>
+  <mx-menu-item>Copy</mx-menu-item>
+  <mx-divider role="separator"></mx-divider>
+  <mx-menu-item disabled>Paste</mx-menu-item>
+</mx-menu>`;
+export const clickSnippet = `menu.addEventListener('click', (event) => {
+  const item = event.target.closest('mx-menu-item');
+  // Act on the item. Call event.preventDefault() to keep the menu open.
+});`;
+
+<Meta of={Stories} />
+
+# Menu
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use to show a list of actions on a temporary surface, opened from a button, such as an overflow button.
+- Use for actions that apply to the content that the button belongs to.
+
+## When not to use
+
+- To choose a value for a form: use `mx-select`.
+- For navigation between the main destinations of an app.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+`menu.js` also defines `mx-menu-item`.
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+<Canvas of={Stories.Playground} />
+
+## Opening and placement
+
+The menu is a popover. A `<button>` with `popovertarget`, or with `commandfor` and `command="toggle-popover"`, opens it, and so does `showPopover()`. It opens below the button, spanning toward the inline end, and on another side where there is no room. It is in the top layer, so no ancestor clips it. The popover's `beforetoggle` and `toggle` events report when it opens and closes.
+
+A `position-area`, `position-anchor` or `position-try-fallbacks` rule of the page stands over the menu's own, and places a menu that `showPopover()` opens with no button.
+
+## Activation
+
+Pressing an item, or `Enter` or `Space` on it, fires `click` at the item, and the menu then closes. Cancel the `click` to keep the menu open. A disabled item fires nothing.
+
+<Source code={clickSnippet} language="js" />
+
+## Supporting text
+
+Put supporting text in an item's `support` slot, below its label.
+
+<Canvas of={Stories.SupportingText} />
+
+## Colour styles
+
+Omit `color` for the standard style. `color="vibrant"` draws the vibrant one.
+
+<Canvas of={Stories.Vibrant} />
+
+## Accessibility
+
+- **Role:** The menu is a `menu` and each item a `menuitem`. A `role` that you write on the menu stands. A disabled item is announced as disabled.
+- **Name:** Name the menu with `aria-label` or `aria-labelledby`.
+- **Separator:** An `mx-divider` with `role="separator"` between items is announced as a separator.
+- **Keyboard:** Opening focuses the first item. `ArrowDown` and `ArrowUp` move to the next and the previous item, and wrap. `Home` and `End` move to the first and the last. A typed character moves to the next item whose label starts with the typed text. `Enter` and `Space` activate the focused item. `Escape` closes the menu and returns focus to the element that had it. `Tab` closes it and moves focus on.
+- **Focus:** A disabled item takes focus, so that a screen reader finds it. The menu itself and its items have no tab stop.
+
+## Anatomy
+
+- The host is the menu's surface.
+- `mx-menu-item` has the default slot for its label, `lead` for a leading icon, `support` for supporting text, and `trail` for a trailing icon or trailing text.
+
+## Theming
+
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+<ApiTables tag="mx-menu-item" />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/menus/overview](https://m3.material.io/components/menus/overview)
+- Material 3 specs: [https://m3.material.io/components/menus/specs](https://m3.material.io/components/menus/specs)
+- Deltas:
+  - The vertical menu is drawn by the expressive menu's tokens. Submenus, the horizontal menu, groups and selectable items aren't implemented yet.
+  - The container's block padding is 2px at each block edge, from the expressive menus spec page.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

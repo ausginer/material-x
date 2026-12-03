@@ -1,0 +1,9 @@
+# probes/heads.ts at 465388450: property 5's head on each kept page, its tabs, its manifest SHA-256, and no file for a page left out
+{
+  kept: 79,
+  leftOut: 4,
+  files: 79,
+  bad: 0,
+  releases: [ '2026-11-19_06-20-01' ],
+  store: { release: '2026-11-19_06-20-01' }
+}

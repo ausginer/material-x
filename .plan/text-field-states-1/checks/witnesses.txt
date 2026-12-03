@@ -1,0 +1,226 @@
+# Each finding's witness rows before and after its repair, in Chromium (Playwright's build), on material-x/text-field-states-1, in the plan's work order. Each 'before' runs the step's rows on the previous commit's source. Rows are listed as Vitest printed them, without timings.
+
+## #165, before the repair (849fa8fde with the new rows), Chromium: the error hover and error focus rows
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled populated label in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled populated label in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled input text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled input text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled supporting text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled supporting text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled active indicator in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field filled active indicator in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled populated label in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled populated label in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled input text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled input text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled supporting text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled supporting text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled active indicator in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field filled active indicator in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined populated label in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined populated label in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined input text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined input text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined supporting text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined supporting text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined outline in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-text-field outlined outline in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined populated label in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined populated label in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined input text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined input text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined supporting text in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined supporting text in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined outline in its error hover colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:310 > text field colour contract > should draw the mx-multiline-text-field outlined outline in its error focus colour
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-text-field filled active indicator at its error hover width
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-text-field filled active indicator at its error focus width
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-multiline-text-field filled active indicator at its error hover width
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-multiline-text-field filled active indicator at its error focus width
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-text-field outlined outline at its error hover width
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-text-field outlined outline at its error focus width
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-multiline-text-field outlined outline at its error hover width
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:382 > text field edge contract > should draw the mx-multiline-text-field outlined outline at its error focus width
+→ expected '2px' to be '1px' // Object.is equality
+→ expected '2px' to be '1px' // Object.is equality
+→ expected '3px' to be '1px' // Object.is equality
+→ expected '3px' to be '1px' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 36 passed | 158 skipped (198)
+
+## #165, after the repair, Chromium: the text field's and the select's spec files
+      Tests  285 passed | 2 expected fail (287)
+
+## #164, before the repair (c745267ce with the new rows), Chromium: the empty label rows
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field filled empty label in its rest colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field filled empty label in its hover colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field filled empty label in its error colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field filled empty label in its error hover colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field filled empty label in its disabled colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field filled empty label in its rest colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field filled empty label in its hover colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field filled empty label in its error colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field filled empty label in its error hover colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field filled empty label in its disabled colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field outlined empty label in its rest colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field outlined empty label in its hover colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field outlined empty label in its error colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field outlined empty label in its error hover colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-text-field outlined empty label in its disabled colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field outlined empty label in its rest colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field outlined empty label in its hover colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field outlined empty label in its error colour (#164)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field outlined empty label in its error hover colour (#164)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:348 > text field empty label colour contract > should draw the mx-multiline-text-field outlined empty label in its disabled colour (#164)
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  10 failed | 10 passed | 198 skipped (218)
+
+## #164, after the repair, Chromium: the text field's and the select's spec files
+      Tests  305 passed | 2 expected fail (307)
+
+## #163, before the repair (aa5198ce5 with the new rows), Chromium: the state layer rows
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:391 > text field state layer contract > should draw the mx-text-field filled state layer in its hover colour (#163)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:391 > text field state layer contract > should draw the mx-text-field filled state layer in its error hover colour (#163)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:391 > text field state layer contract > should draw the mx-multiline-text-field filled state layer in its hover colour (#163)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:391 > text field state layer contract > should draw the mx-multiline-text-field filled state layer in its error hover colour (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field filled field in rest, disabled: false (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field filled field in hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field filled field in error hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field filled field in rest, disabled: false (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field filled field in hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field filled field in error hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field outlined field in rest, disabled: false (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field outlined field in hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field outlined field in error hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field outlined field in hover, disabled: false (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-text-field outlined field in error hover, disabled: false (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field outlined field in rest, disabled: false (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field outlined field in hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field outlined field in error hover, disabled: true (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field outlined field in hover, disabled: false (#163)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:426 > text field state layer contract > should draw no state layer on the mx-multiline-text-field outlined field in error hover, disabled: false (#163)
+      1 AssertionError: expected [ +0, +0, +0, +0 ] to deeply equal [ 25, 29, 19, 0.08 ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 16 passed | 218 skipped (238)
+
+## #163, after the repair, Chromium: the text field's and the select's spec files
+      Tests  325 passed | 2 expected fail (327)
+
+## #162, before the repair (eb7760466 with the row plain), Chromium: the populated label position row
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:715 > mx-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:715 > mx-multiline-text-field filled populated label position contract > should centre the populated label in its line below the top padding
+      1 AssertionError: expected 15 to be 16 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 236 skipped (238)
+
+## #162, after the repair, Chromium: the text field's and the select's spec files
+      Tests  327 passed (327)
+
+## #326, before the repair (f9392e97e with the new rows), Chromium: the disabled error rows
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled label in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled label in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled input text in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled input text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled trailing icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled trailing icon in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled suffix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled suffix in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled active indicator in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled active indicator in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field filled container in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field filled container in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled label in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled label in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled input text in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled input text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled trailing icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled trailing icon in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled suffix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled suffix in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled active indicator in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled active indicator in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field filled container in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field filled container in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined label in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined label in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined input text in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined input text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined trailing icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined trailing icon in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined suffix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined suffix in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined outline in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined outline in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-text-field outlined container in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-text-field outlined container in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined label in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined label in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined input text in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined input text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined supporting text in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined counter in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined leading icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined trailing icon in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined trailing icon in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined prefix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined suffix in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined suffix in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined outline in error as when only disabled (#326)
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined outline in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the empty disabled mx-multiline-text-field outlined container in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:522 > text field disabled error contract > should draw the populated disabled mx-multiline-text-field outlined container in error as when only disabled (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:542 > text field disabled error contract > should keep the disabled mx-text-field filled field in :state(error) (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:542 > text field disabled error contract > should keep the disabled mx-multiline-text-field filled field in :state(error) (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:542 > text field disabled error contract > should keep the disabled mx-text-field outlined field in :state(error) (#326)
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:542 > text field disabled error contract > should keep the disabled mx-multiline-text-field outlined field in :state(error) (#326)
+⎯⎯⎯⎯⎯⎯ Failed Tests 44 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  44 failed | 40 passed | 238 skipped (322)
+
+## #326, after the repair, Chromium: the text field's and the select's spec files
+      Tests  411 passed (411)
+
+## #426, before the repair (7c762945a with the rows changed and added), Chromium: the focus and error focus edge rows, and the select's focused row
+✓ |spec (chromium)| tests/select/select.spec.browser.test.ts:414 > select filled field focus contract > should draw the focused active indicator at its set’s height
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-text-field filled active indicator at its focus width
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-text-field filled active indicator at its error focus width
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-multiline-text-field filled active indicator at its focus width
+× |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-multiline-text-field filled active indicator at its error focus width
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-text-field outlined outline at its focus width
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-text-field outlined outline at its error focus width
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-multiline-text-field outlined outline at its focus width
+✓ |spec (chromium)| tests/text-field/text-field.spec.browser.test.ts:607 > text field edge contract > should draw the mx-multiline-text-field outlined outline at its error focus width
+      1 AssertionError: expected '2px' to be '3px' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 5 passed | 403 skipped (412)
+
+## #426, after the repair, Chromium: the text field's and the select's spec files
+      Tests  412 passed (412)
+

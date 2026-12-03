@@ -1,0 +1,126 @@
+/*
+ * The host is the menu's surface and its popover. Its placement rules are
+ * defaults: a rule of the tree that holds the menu, or of the page, stands
+ * over them, as over every `:host` rule (`RD-78`).
+ *
+ * The custom properties that the host sets are named `--_menu-*`, and its
+ * content, the items included, inherits them through the flat tree.
+ */
+:host {
+  /* The elevation's layers are computed where the level is set. */
+  --_level: var(--_menu-container-elevation);
+  --_shadow-color: var(--_menu-container-shadow-color);
+
+  box-sizing: border-box;
+  margin: 0;
+  border: none;
+  padding: var(--_menu-container-padding-block) 0;
+  inset: auto;
+  overflow: visible;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline,
+    --fit,
+    --fit flip-inline;
+  position-visibility: anchors-visible;
+  border-radius: var(--_menu-container-shape);
+  background-color: var(--_menu-container-color);
+  color: var(--_menu-item-label-text-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  transform-origin: top;
+  transition:
+    opacity var(--_menu-effects-duration) var(--_menu-effects-easing),
+    scale var(--_menu-spatial-duration) var(--_menu-spatial-easing),
+    display var(--_menu-spatial-duration) allow-discrete,
+    overlay var(--_menu-spatial-duration) allow-discrete;
+}
+
+/* In an RTL menu, the logical area follows the document's direction, and the
+ * physical one the menu's. */
+:host(:dir(rtl)) {
+  position-area: bottom span-left;
+}
+
+/* Shrunk to the space below, when no side has room for the whole menu. */
+@position-try --fit {
+  max-block-size: 100%;
+}
+
+/*
+ * The slot is the scroll container, never the host, because Chromium resets
+ * the scroll position of an anchored element while an animation runs on it.
+ * The slotted children keep their size, except a child whose own rule lets it
+ * shrink, which then scrolls in place of the slot. The rule for slotted
+ * children doesn't reach a composing element's slot: it matches the elements
+ * that the slot assigns. So a composing slot that is a scroll container
+ * shrinks, and scrolls in place of this one.
+ */
+:host(:popover-open) {
+  display: flex;
+  flex-direction: column;
+}
+
+slot {
+  /* Content that draws its own elevation doesn't draw the menu's. */
+  --_level: 0;
+
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+::slotted(*) {
+  flex-shrink: 0;
+}
+
+::slotted(mx-divider) {
+  margin: var(--_menu-divider-space-block) var(--_menu-divider-space-inline);
+}
+
+:host(:not(:popover-open)) {
+  opacity: 0;
+  scale: 1 0.8;
+}
+
+/* The entry is an animation, because a transition from `@starting-style`
+ * resets the slot's scroll position after its first frame in Chromium. */
+:host(:popover-open) {
+  animation:
+    menu-fade var(--_menu-effects-duration) var(--_menu-effects-easing),
+    menu-grow var(--_menu-spatial-duration) var(--_menu-spatial-easing);
+}
+
+/* `hidden` hides an open menu at once. In Chromium, the exit's discrete
+ * transitions would keep the hidden menu drawn until they end, which Firefox
+ * and WebKit don't. Only Chromium's `hidden` row fails without the rule. */
+:host([hidden]:not([hidden='until-found' i])) {
+  transition: none;
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-grow {
+  from {
+    scale: 1 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition-duration: 0s;
+  }
+
+  :host(:popover-open) {
+    animation-duration: 0s;
+  }
+}

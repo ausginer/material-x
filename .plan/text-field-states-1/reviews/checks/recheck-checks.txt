@@ -1,0 +1,170 @@
+# Recheck of proof-1 and #437 at 293655674 (material-x/text-field-states-1), slot g. Playwright's builds, one engine at a time.
+
+## 1. Affected files, unmutated
+# text-field.browser, text-field.spec.browser, select.browser, select.spec.browser, select-motion.browser
+$ chromium:
+ Test Files  5 passed (5)
+      Tests  686 passed | 1 skipped (687)
+$ firefox:
+ Test Files  5 passed (5)
+      Tests  686 passed | 1 skipped (687)
+$ webkit:
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 680 passed | 3 expected fail | 3 skipped (687)
+# webkit's one failure: select.browser.test.ts:355, mx-select controlled choice > should fire them at the option chosen by a press, received []
+# The #437 rows ('hovered and focused'), per file, from the JSON reports (firefox; webkit the same, all passed):
+select.spec.browser.test.ts: 34 rows, 32 against only focused, 2 against only hovered, 0 not passed
+text-field.spec.browser.test.ts: 68 rows, 64 against only focused, 4 against only hovered, 0 not passed
+webkit: 102 rows, 0 not passed
+
+## 2. The WebKit row 'should fire them at the option chosen by a press' (#435), select.browser.test.ts in WebKit
+# Whole file at the head: 8 runs (the affected-files run and 7 of the file alone), 6 failed. The 3 whose logs are kept received [], Banana, Banana.
+#   The last 4 of those 7 were meant to have the guard reverted, but the edit didn't apply (the file still held it), and their logs were overwritten.
+# Whole file with the guard reverted: 4 runs, 1 failed, received [].
+# Then '-t controlled choice' (10 rows), alternating the head and the head with #437's guard replaced by null in utils.ts:
+head: 7 failed of 18
+  wk-ab-head-1: received Banana
+  wk-ab-head-12: received Banana
+  wk-ab-head-15: received []
+  wk-ab-head-17: received Banana
+  wk-ab-head-18: received Banana
+  wk-ab-head-7: received Banana
+  wk-ab-head-8: received []
+noguard: 6 failed of 18
+  wk-ab-noguard-1: received Banana
+  wk-ab-noguard-11: received Banana
+  wk-ab-noguard-15: received Banana
+  wk-ab-noguard-16: received []
+  wk-ab-noguard-17: received Banana
+  wk-ab-noguard-18: received Banana
+# Every failure is this row. The guarded rule is in the outlined sheet and can't match the row's filled select.
+
+## 3. Dumps (probes/review-dump-recheck.browser.test.ts.txt: the earlier probe with .input caret-color and the host's ::after background-color)
+# RF-100: the head with #165's mutation (repairs.mutations.ts) applied -> the head, chromium, probes/compare.mjs.txt
+cases 144, differing 0
+# #437: each case 'hover focus' against 'focus', 'error hover focus' against 'error focus', at the head (probes/combined.mjs.txt). Properties that differ, counted:
+chromium: pairs 24, differing 24
+      8   --_state-layer-color
+     24   --_state-layer-opacity
+     12   .notched-outline background-image
+firefox: pairs 24, differing 24
+      8   --_state-layer-color
+     24   --_state-layer-opacity
+     12   .notched-outline background-image
+webkit: pairs 24, differing 24
+      8   --_state-layer-color
+     24   --_state-layer-opacity
+     12   .notched-outline background-image
+# chromium, in full:
+mx-text-field filled empty hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-text-field filled empty error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-text-field filled populated hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-text-field filled populated error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-text-field outlined empty hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-text-field outlined empty error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-text-field outlined populated hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-text-field outlined populated error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-multiline-text-field filled empty hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-multiline-text-field filled empty error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-multiline-text-field filled populated hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-multiline-text-field filled populated error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: linear-gradient(color(srgb 0 0 0 / 0), color(srgb 0 0 0 / 0)) (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-multiline-text-field outlined empty hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-multiline-text-field outlined empty error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-multiline-text-field outlined populated hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-multiline-text-field outlined populated error hover focus
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-select filled empty hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: none (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-select filled empty error hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: none (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-select filled populated hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: none (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-select filled populated error hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+  .notched-outline background-image: none (focus) / linear-gradient(color(srgb 0.0980392 0.113725 0.0745098 / 0.08), color(srgb 0.0980392 0.113725 0.0745098 / 0.08)) (hover focus)
+mx-select outlined empty hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-select outlined empty error hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-select outlined populated hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+mx-select outlined populated error hover focus
+  --_state-layer-color: undefined (focus) / #191d13 (hover focus)
+  --_state-layer-opacity: undefined (focus) / .08 (hover focus)
+pairs 24, differing 24
+
+## 4. Size: just size-reading at the head
+40 rows, 0 differ from checks/size-437.json
+select/select 6950
+text-field/multiline-text-field 4509
+text-field/text-field 8719
+complete 33220
+complete 7678
+
+## 5. CI: verify 46938087877 on 293655674
+webkit job 143665936896: success. Its log:
+ ✓  browser/material-x/webkit (webkit)  tests/select/select.browser.test.ts (109 tests | 3 skipped) 15295ms
+ ✓  browser/material-x/webkit (webkit)  tests/text-field/text-field.browser.test.ts (62 tests) 5677ms
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (2 tests) 178ms
+ ✓  spec/material-x/webkit (webkit)  tests/select/select.spec.browser.test.ts (124 tests) 14383ms
+ ✓  spec/material-x/webkit (webkit)  tests/text-field/text-field.spec.browser.test.ts (390 tests) 41916ms
+ Test Files  161 passed | 1 skipped (162)
+      Tests  5336 passed | 6 expected fail | 265 skipped (5607)
+
+firefox job 143665937139: success. Its log:
+ ✓  browser/material-x/firefox (firefox)  tests/select/select.browser.test.ts (109 tests | 1 skipped) 9476ms
+ ✓  browser/material-x/firefox (firefox)  tests/text-field/text-field.browser.test.ts (62 tests) 5420ms
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (2 tests) 145ms
+ ✓  spec/material-x/firefox (firefox)  tests/text-field/text-field.spec.browser.test.ts (390 tests) 41122ms
+ ✓  spec/material-x/firefox (firefox)  tests/select/select.spec.browser.test.ts (124 tests) 12838ms
+ Test Files  161 passed | 1 skipped (162)
+      Tests  5349 passed | 1 expected fail | 257 skipped (5607)
+
+chromium job 143665937150: failure. Its log:
+ ✓  browser/material-x (chromium)  tests/select/select.browser.test.ts (109 tests | 1 skipped) 12281ms
+ ✓  browser/material-x (chromium)  tests/text-field/text-field.browser.test.ts (62 tests) 5457ms
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (2 tests) 225ms
+ ✓  spec/material-x (chromium)  tests/select/select.spec.browser.test.ts (124 tests) 13245ms
+ ✓  spec/material-x (chromium)  tests/text-field/text-field.spec.browser.test.ts (390 tests) 41029ms
+Failed to parse file:///home/runner/work/material-x/material-x/packages/material-x/src/text-field/text-field.mdx. Excluding it from coverage.
+ FAIL   visual/material-x (chromium)  tests/select/select.visual.browser.test.ts > select visual regression > should match the filled select empty, populated and with an error
+ FAIL   visual/material-x (chromium)  tests/select/select.visual.browser.test.ts > select visual regression > should match the open filled menu with a selected, an active and a disabled option
+ Test Files  1 failed | 226 passed (227)
+      Tests  2 failed | 6725 passed | 14 skipped (6741)
+
+# The run's screenshots artifact against PR #433's baselines at 4df227657 (probes/pngdiff.mjs.txt, then cmp):
+select-filled: diff px 0 bbox 1000000000 1000000000 -1 -1 max channel diff 0; byte-identical
+select-filled-open: diff px 0 bbox 1000000000 1000000000 -1 -1 max channel diff 0; byte-identical

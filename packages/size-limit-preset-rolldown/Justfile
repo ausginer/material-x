@@ -10,7 +10,7 @@ clean-build:
     node ../../.scripts/package-files.ts clean --package .
 
 typecheck:
-    tsc -p tsconfig.json --noEmit
+    tsrs -p tsconfig.json --noEmit
 
 
 fmt *FILES:

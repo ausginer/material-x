@@ -1,0 +1,28 @@
+# The site's route table, read on 2026-12-02 from https://m3.material.io/static/angular/main.2bcb6530e93abb29.js as text, without running it.
+# Probe: ../probes/routes.mjs. The table is a JSON.parse('{"v":[...]}') module of {slug, exportedCarbonFileId, carbonPath, tabs?} entries;
+# two more entries (search.html, get-started) have a null content file and aren't counted.
+carbonVersion 2026-11-19_06-20-01 | entries 96 | unique slugs 96 | unique files 96
+   1 (home)
+   5 develop
+  28 foundations
+  16 styles
+  39 components
+   1 blog
+   1 compose-material-3-is-stable
+   1 enhance-your-component-designs-with-parametric-prototyping
+   1 whats-new-at-io26
+   1 material-is-compose-first
+   1 m3-expressive-motion-theming
+   1 building-with-m3-expressive
+
+# Component slugs:
+components/all-buttons components/buttons components/button-groups components/floating-action-button components/extended-fab components/fab-menu components/icon-buttons components/segmented-buttons components/split-button components/toolbars components/bottom-sheets components/cards components/carousel components/chips components/dialogs components/divider components/menus components/navigation-bar components/navigation-drawer components/navigation-rail components/loading-indicator components/progress-indicators components/radio-button components/scroll-fields components/search components/side-sheets components/sliders components/switch components/text-fields components/tooltips components/app-bars components/lists components/badges components/tabs components/checkbox components/date-pickers components/time-pickers components/snackbar 
+
+# Styles and foundations slugs:
+foundations foundations/overview foundations/designing foundations/writing foundations/content-design/overview foundations/content-design/alt-text foundations/content-design/global-writing foundations/content-design/notifications foundations/content-design/style-guide foundations/glossary foundations/building-for-all foundations/customization foundations/design-tokens foundations/desktop foundations/watches foundations/xr/design foundations/xr/components foundations/layout/layout-overview foundations/layout/breakpoints foundations/layout/canonical-examples foundations/layout/scaffold foundations/layout/grids-spacing foundations/layout/bidirectionality-rtl foundations/interaction/gestures foundations/interaction/inputs foundations/interaction/selection foundations/interaction/states foundations/usability styles styles/color/system styles/color/roles styles/color/choosing-a-scheme styles/color/static styles/color/dynamic styles/color/advanced styles/color/resources styles/icons styles/shape styles/spacing styles/typography styles/elevation styles/motion/overview styles/motion/easing-and-duration styles/motion/transitions 
+
+# Each of the 95 pages other than the home page, fetched once from /_dsm/content/m3/2026-11-19_06-20-01/<file>, returned 200 (10.26 MB in all).
+# The response sends cache-control: no-cache, no-store, must-revalidate and no ETag or Last-Modified.
+# The switch's content file is also served at the older release 2026-10-13_06-10-19 (200), so a release can be pinned.
+# https://m3.material.io/robots.txt disallows /archive, /search.html, /*?*q= and /*?*utm_source=, and nothing under /_dsm/.
+# https://m3.material.io/sitemap.xml lists 385 URLs, 149 under components/, one per tab (components/switch/{overview,specs,guidelines,accessibility}); its lastmod dates start in 2018.

@@ -1,5 +1,5 @@
 {
-  "storeVersion": 2,
+  "storeVersion": 3,
   "source": {
     "baseUrl": "https://m3.material.io/_dsm/data/dsdb-m3/",
     "release": "2026-11-19_06-20-01",
@@ -11,197 +11,463 @@
       }
     ]
   },
-  "fetchDate": "2026-11-27",
+  "fetchDate": "2026-12-03",
   "tables": [
     {
       "kind": "COLOR",
       "componentId": "20543ce18892f7d9",
-      "componentName": "Google Material 3"
+      "componentName": "Google Material 3",
+      "tokenSetNames": [
+        "md.ref.palette",
+        "md.sys.color"
+      ]
     },
     {
       "kind": "ELEVATION",
       "componentId": "20543ce18892f7d9",
-      "componentName": "Google Material 3"
+      "componentName": "Google Material 3",
+      "tokenSetNames": [
+        "md.sys.elevation"
+      ]
     },
     {
       "kind": "TOKEN_TYPE_UNSPECIFIED",
       "componentId": "20543ce18892f7d9",
-      "componentName": "Google Material 3"
+      "componentName": "Google Material 3",
+      "tokenSetNames": [
+        "md.sys.state",
+        "md.sys.shape",
+        "md.sys.motion"
+      ]
     },
     {
       "kind": "TYPOGRAPHY",
       "componentId": "20543ce18892f7d9",
-      "componentName": "Google Material 3"
+      "componentName": "Google Material 3",
+      "tokenSetNames": [
+        "md.sys.typescale.variable",
+        "md.sys.typescale.variable.emphasized",
+        "md.ref.typeface",
+        "md.sys.typescale.emphasized",
+        "md.sys.typescale"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "1c4257f8804f9478",
-      "componentName": "Buttons"
+      "componentName": "Buttons",
+      "tokenSetNames": [
+        "md.comp.button",
+        "md.comp.button.filled",
+        "md.comp.button.xsmall",
+        "md.comp.button.small",
+        "md.comp.button.medium",
+        "md.comp.button.large",
+        "md.comp.button.xlarge",
+        "md.comp.button.elevated",
+        "md.comp.button.text",
+        "md.comp.button.outlined",
+        "md.comp.button.tonal",
+        "md.comp.text-button",
+        "md.comp.filled-button",
+        "md.comp.outlined-button",
+        "md.comp.elevated-button",
+        "md.comp.filled-tonal-button"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "41587918e51cca98",
-      "componentName": "Floating action buttons (FABs)"
+      "componentName": "Floating action buttons (FABs)",
+      "tokenSetNames": [
+        "md.comp.fab.small",
+        "md.comp.fab.secondary.small",
+        "md.comp.fab",
+        "md.comp.fab.surface",
+        "md.comp.fab.secondary",
+        "md.comp.fab.branded",
+        "md.comp.fab.primary",
+        "md.comp.fab.tertiary-container",
+        "md.comp.fab.secondary-container",
+        "md.comp.fab.primary-container",
+        "md.comp.fab.primary.small",
+        "md.fab.surface.small",
+        "md.comp.fab.tertiary.small",
+        "md.comp.fab.medium",
+        "md.comp.fab.large",
+        "md.comp.fab.tertiary.large",
+        "md.comp.fab.tertiary",
+        "md.comp.fab.surface.large",
+        "md.comp.fab.primary.large",
+        "md.comp.fab.secondary.large",
+        "md.comp.fab.branded.large"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "60990dd98dea0998",
-      "componentName": "Text fields"
+      "componentName": "Text fields",
+      "tokenSetNames": [
+        "md.comp.outlined-text-field",
+        "md.comp.filled-text-field",
+        "md.comp.outlined-select",
+        "md.comp.filled-select",
+        "md.comp.filled-autocomplete",
+        "md.comp.outlined-autocomplete"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "36500f77b86d20a5",
-      "componentName": "Extended FAB"
+      "componentName": "Extended FAB",
+      "tokenSetNames": [
+        "md.comp.extended-fab.branded",
+        "md.comp.extended-fab.primary",
+        "md.comp.extended-fab.secondary",
+        "md.comp.extended-fab.surface",
+        "md.comp.extended-fab.tertiary",
+        "md.comp.extended-fab.tertiary-container",
+        "md.comp.extended-fab.secondary-container",
+        "md.comp.extended-fab.primary-container",
+        "md.comp.extended-fab.medium",
+        "md.comp.extended-fab.large",
+        "md.comp.extended-fab",
+        "md.comp.extended-fab.small"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "0fe2282006ae098b",
-      "componentName": "Icon buttons"
+      "componentName": "Icon buttons",
+      "tokenSetNames": [
+        "md.comp.icon-button",
+        "md.comp.icon-button.filled",
+        "md.comp.icon-button.xsmall",
+        "md.comp.icon-button.small",
+        "md.comp.icon-button.medium",
+        "md.comp.icon-button.large",
+        "md.comp.icon-button.xlarge",
+        "md.comp.icon-button.outlined",
+        "md.comp.icon-button.standard",
+        "md.comp.icon-button.tonal",
+        "md.comp.filled-icon-button",
+        "md.outlined-icon-button",
+        "md.comp.filled-tonal-icon-button"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "082d7fd6e058b011",
-      "componentName": "Button groups"
+      "componentName": "Button groups",
+      "tokenSetNames": [
+        "md.comp.button-group.standard.xlarge",
+        "md.comp.button-group.standard.large",
+        "md.comp.button-group.standard.medium",
+        "md.comp.button-group.standard.small",
+        "md.comp.button-group.standard.xsmall",
+        "md.comp.button-group.connected.xlarge",
+        "md.comp.button-group.connected.large",
+        "md.comp.button-group.connected.medium",
+        "md.comp.button-group.connected.small",
+        "md.comp.button-group.connected.xsmall"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "624e8f2da4007fc8",
-      "componentName": "Split buttons"
+      "componentName": "Split buttons",
+      "tokenSetNames": [
+        "md.comp.button.filled",
+        "md.comp.split-button.xsmall",
+        "md.comp.split-button.small",
+        "md.comp.split-button.medium",
+        "md.comp.split-button.large",
+        "md.comp.split-button.xlarge",
+        "md.comp.button.elevated",
+        "md.comp.button.outlined",
+        "md.comp.button.tonal"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "31f16b44fe03b0c0",
-      "componentName": "Checkbox"
+      "componentName": "Checkbox",
+      "tokenSetNames": [
+        "md.comp.checkbox"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "6acb269a58d5f93f",
-      "componentName": "Radio button"
+      "componentName": "Radio button",
+      "tokenSetNames": [
+        "md.comp.radio-button"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "6c818a16475113bd",
-      "componentName": "Lists"
+      "componentName": "Lists",
+      "tokenSetNames": [
+        "md.comp.list",
+        "md.comp.list.reveal",
+        "md.comp.list.reorder",
+        "md.comp.list.expand"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "100ebfb4332adab1",
-      "componentName": "Cards"
+      "componentName": "Cards",
+      "tokenSetNames": [
+        "md.comp.elevated-card",
+        "md.comp.filled-card",
+        "md.comp.outlined-card"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "3ec622835c7987b5",
-      "componentName": "App bars"
+      "componentName": "App bars",
+      "tokenSetNames": [
+        "md.comp.app-bar",
+        "md.comp.app-bar.medium",
+        "md.comp.app-bar.large",
+        "md.comp.app-bar.small",
+        "md.comp.app-bar.large-flexible",
+        "md.comp.app-bar.medium-flexible",
+        "md.comp.top-app-bar.small.centered",
+        "md.comp.top-app-bar.small",
+        "md.comp.top-app-bar.medium",
+        "md.comp.top-app-bar.large"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "0045edb815f2325e",
-      "componentName": "Sliders"
+      "componentName": "Sliders",
+      "tokenSetNames": [
+        "md.comp.slider",
+        "md.comp.slider.xsmall",
+        "md.comp.slider.small",
+        "md.comp.slider.medium",
+        "md.comp.slider.large",
+        "md.comp.slider.xlarge"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "77f7657eb270e53d",
-      "componentName": "Divider"
+      "componentName": "Divider",
+      "tokenSetNames": [
+        "md.comp.divider"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "385a28e5d3bb3dd0",
-      "componentName": "Menus"
+      "componentName": "Menus",
+      "tokenSetNames": [
+        "md.comp.menu",
+        "md.comp.menus",
+        "md.comp.menus.vibrant",
+        "md.comp.menus.standard"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "33b1b2925d9ff561",
-      "componentName": "Switch"
+      "componentName": "Switch",
+      "tokenSetNames": [
+        "md.comp.switch"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "484a63be03b01a17",
-      "componentName": "Chips"
+      "componentName": "Chips",
+      "tokenSetNames": [
+        "md.comp.assist-chip",
+        "md.comp.filter-chip",
+        "md.comp.input-chip",
+        "md.comp.suggestion-chip"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "68895be451a51c31",
-      "componentName": "Loading indicator"
+      "componentName": "Loading indicator",
+      "tokenSetNames": [
+        "md.comp.loading-indicator"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "0b1e39a67d5bafdc",
-      "componentName": "Dialogs"
+      "componentName": "Dialogs",
+      "tokenSetNames": [
+        "md.comp.dialog",
+        "md.comp.full-screen-dialog"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "346ae12a744b45dd",
-      "componentName": "Snackbar"
+      "componentName": "Snackbar",
+      "tokenSetNames": [
+        "md.comp.snackbar"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "37697297db0555a6",
-      "componentName": "Tooltips"
+      "componentName": "Tooltips",
+      "tokenSetNames": [
+        "md.comp.plain-tooltip",
+        "md.comp.rich-tooltip"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "59a1b3a9a90ca8b3",
-      "componentName": "Badges"
+      "componentName": "Badges",
+      "tokenSetNames": [
+        "md.comp.badge"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "52865380210a9b69",
-      "componentName": "Navigation bar"
+      "componentName": "Navigation bar",
+      "tokenSetNames": [
+        "md.comp.nav-bar.item.horizontal",
+        "md.comp.nav-bar.item.vertical",
+        "md.comp.nav-bar",
+        "md.comp.navigation-bar"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "5b55bd7cc1ea6e29",
-      "componentName": "Navigation rail"
+      "componentName": "Navigation rail",
+      "tokenSetNames": [
+        "md.comp.nav-rail.item.horizontal",
+        "md.comp.nav-rail.item.vertical",
+        "md.comp.nav-rail.expanded",
+        "md.comp.nav-rail.collapsed",
+        "md.comp.nav-rail",
+        "md.comp.nav-rail.item",
+        "md.comp.navigation-rail"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "6039f0080a95df1e",
-      "componentName": "Tabs"
+      "componentName": "Tabs",
+      "tokenSetNames": [
+        "md.comp.secondary-navigation-tab",
+        "md.comp.primary-navigation-tab"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "2956a7939bf0879c",
-      "componentName": "Toolbars"
+      "componentName": "Toolbars",
+      "tokenSetNames": [
+        "md.comp.toolbar.floating",
+        "md.comp.toolbar.docked",
+        "md.comp.toolbar.vibrant",
+        "md.comp.toolbar.standard",
+        "md.comp.toolbar.floating.fab",
+        "md.comp.bottom-app-bar"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "07341534518f78d0",
-      "componentName": "Search"
+      "componentName": "Search",
+      "tokenSetNames": [
+        "md.comp.search-view",
+        "md.comp.search-bar"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "01c5310367774eb8",
-      "componentName": "Date pickers"
+      "componentName": "Date pickers",
+      "tokenSetNames": [
+        "md.comp.date-picker.docked",
+        "md.comp.date-picker.modal",
+        "md.comp.date-input.modal"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "39f4b152dd9bd292",
-      "componentName": "Time pickers"
+      "componentName": "Time pickers",
+      "tokenSetNames": [
+        "md.comp.time-pickers",
+        "md.comp.time-input",
+        "md.comp.time-picker"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "75e530a1014802b3",
-      "componentName": "Bottom sheets"
+      "componentName": "Bottom sheets",
+      "tokenSetNames": [
+        "md.comp.sheet.bottom"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "06c2c925cf96adca",
-      "componentName": "Side sheets"
+      "componentName": "Side sheets",
+      "tokenSetNames": [
+        "md.comp.sheet.side"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "43a124d2adc8a2ef",
-      "componentName": "Carousel"
+      "componentName": "Carousel",
+      "tokenSetNames": [
+        "md.comp.carousel-item"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "1a076cec8bc202c2",
-      "componentName": "FAB menu"
+      "componentName": "FAB menu",
+      "tokenSetNames": [
+        "md.comp.fab-menu.tertiary-container",
+        "md.comp.fab-menu.secondary-container",
+        "md.comp.fab-menu.primary-container",
+        "md.comp.fab-menu",
+        "md.comp.fab-menu.tertiary.close-button",
+        "md.comp.fab-menu.secondary.close-button",
+        "md.comp.fab-menu.primary.close-button"
+      ]
     },
     {
       "kind": "TOKEN_TABLE",
       "componentId": "6f51f7ab7775a392",
-      "componentName": "Progress indicators"
+      "componentName": "Progress indicators",
+      "tokenSetNames": [
+        "md.comp.progress-indicator",
+        "md.comp.progress-indicator.circular",
+        "md.comp.progress-indicator.linear",
+        "md.comp.linear-progress-indicator",
+        "md.comp.circular-progress-indicator"
+      ]
+    },
+    {
+      "kind": "TOKEN_TABLE",
+      "componentId": "42f95ef205743188",
+      "componentName": "Scroll fields",
+      "tokenSetNames": [
+        "md.comp.scroll-field"
+      ]
     }
   ],
   "files": [
@@ -920,6 +1186,10 @@
     {
       "path": "sets/md.comp.circular-progress-indicator.json",
       "sha256": "b7cae719646533b5b26b9b48d2fa4032db1fa928a0cfa8613faa449fdb07e2cd"
+    },
+    {
+      "path": "sets/md.comp.scroll-field.json",
+      "sha256": "4aaa11969ec184a306278e7c54fafb35544f4e03f1187c78b876148bfb031d4b"
     },
     {
       "path": "sets/md.sys.state.focus-indicator.json",

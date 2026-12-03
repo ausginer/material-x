@@ -5,7 +5,6 @@ import css from './main.styles.css';
 import {
   defaultDisabledTokens,
   defaultErrorTokens,
-  defaultMenuTokens,
   defaultTokens,
 } from './tokens.ts';
 
@@ -14,17 +13,10 @@ const tokens = renderTextFieldStylesInOrder([
   defaultErrorTokens,
 ]);
 
-const menu = defaultMenuTokens.value.render();
-
 const disabled = defaultDisabledTokens.value.render();
 
-const styles: string = [
-  tokens,
-  menu,
-  cssField,
-  css,
-  disabled,
-  cssDisabled,
-].join('\n\n');
+const styles: string = [tokens, cssField, css, disabled, cssDisabled].join(
+  '\n\n',
+);
 
 export default styles;

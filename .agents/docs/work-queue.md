@@ -133,7 +133,7 @@ Everything written to GitHub is in English: titles, bodies, comments, labels, an
 - no bare `@name` unless it is meant to notify that account;
 - a `Co-Authored-By:` line where it fits.
 
-Text in another language between the owner and the coordinator never reaches GitHub.
+Text in another language between the owner and the coordinator never reaches GitHub. Nor does a quotation of the owner, in any language or with a translation: an answer is stated impersonally, as the option chosen and what it means, such as _the owner chose (c), both colour styles, on 2026-12-01_.
 
 ## Recovery
 

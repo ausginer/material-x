@@ -1,0 +1,9 @@
+# Images, read by the architect on 2026-12-02.
+# 2807 image chunks and 607 video chunks in the 95 pages (scan-pages.txt).
+# A sample of 25 image URLs, every 116th: 18 returned PNG and 7 returned text/html (the probe's =s0 suffix on a Fife URL; the plain imageUrl serves the PNG).
+# 18 png, mean KiB 128 max KiB 601
+# ancillary chunks {'pHYs': 18, 'sRGB': 18, 'gAMA': 18, 'tEXt': 3}
+# text keywords {'Software': 3}
+# Estimate: 2807 images x 128 KiB is about 350 MB.
+# Legibility: the switch's 'Measurements of switches without icons.' (1004x600, 27228 bytes), read with the Read tool as an image:
+#   the track's 52 width and 32 height and the handle's 16 and 24 are legible.
