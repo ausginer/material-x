@@ -44,6 +44,12 @@ By an implementer on 2026-12-03, in the commit that adds this section, on `f6c16
 - The edit adds no link. This plan's links were checked by reading their targets: `spec-copy-plan.md`'s closure acceptance, `documentation.md` §3 and `handoff.md` §Markdown, and the `#the-change` anchor here. Lint doesn't apply to Markdown.
 - `verify`'s state on the pull request's head is reported in the closing message.
 
+The [ruling](#ruling-of-2026-12-03-on-the-reviews-review-1-and-review-2) is implemented by an implementer on 2026-12-03, in the commit that adds this paragraph, on `822f29b59`.
+
+- `AGENTS.md`'s `.claude/skills/` entry is the ruling's wording, and the two sentences end the _Upstream Material and Figma remain validation sources_ paragraph of `test-architecture.md`. `CLAUDE.md` is unchanged from `63bace5e8`. `git diff origin/main -- AGENTS.md CLAUDE.md .agents/docs/test-architecture.md` shows only these three lines.
+- `aube exec oxfmt AGENTS.md CLAUDE.md .agents/docs/test-architecture.md .plan/use-m3-spec-docs-1/use-m3-spec-docs-plan.md` leaves the four files as committed, and `git diff --check` passes.
+- The edit adds no link. The ruling's links, `#the-change`, `#the-unit` and `#implemented`, and this paragraph's link to the ruling were checked against this plan's headings. `RD-94` property 11 was read in `.plan/decisions/RD-94.md`. Lint doesn't apply to Markdown.
+
 ## Ruling of 2026-12-03 on the review's `review-1` and `review-2`
 
 By the architect, on the two tier-C findings of the review of #459 at `63bace5e8`, relayed by the coordinator. Every proof of the review held. Both findings are accepted, and an implementer makes both edits on this branch, in one commit. Nothing is minted: the second edit states `RD-94` property 11, which is in force, in the document that owns the rule, and changes no rule. #453's description names only `AGENTS.md` and `CLAUDE.md`, and no longer holds once `test-architecture.md` is edited too.
