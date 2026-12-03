@@ -14,7 +14,6 @@ import {
 } from '../../../core/styles/field/utils.ts';
 import { defaultTokens } from '../default/tokens.ts';
 import {
-  createMenuPackage,
   groupSelectFieldTokens,
   notDeprecatedFieldTokenSelector,
 } from '../utils.ts';
@@ -80,8 +79,4 @@ export const outlinedDisabledTokens: ReadonlySignal<TokenPackage> = computed(
         .extend(createTextFieldExtensions(outlinedTokens.value))
         .renderDeclarations(createTextFieldScopedDeclarationRenderer(OUTLINED)),
     ),
-);
-
-export const outlinedMenuTokens: ReadonlySignal<TokenPackage> = computed(() =>
-  createMenuPackage('md.comp.outlined-select', OUTLINED),
 );

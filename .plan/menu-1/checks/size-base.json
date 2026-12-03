@@ -1,0 +1,110 @@
+[
+  {
+    "name": "button/button",
+    "size": 4931
+  },
+  {
+    "name": "button/icon-button",
+    "size": 5194
+  },
+  {
+    "name": "button/link-button",
+    "size": 4877
+  },
+  {
+    "name": "button/switch-button",
+    "size": 5475
+  },
+  {
+    "name": "button/switch-icon-button",
+    "size": 5882
+  },
+  {
+    "name": "button/split-button",
+    "size": 7735
+  },
+  {
+    "name": "button-group/button-group",
+    "size": 3084
+  },
+  {
+    "name": "button-group/connected-button-group",
+    "size": 4111
+  },
+  {
+    "name": "card/card",
+    "size": 1302
+  },
+  {
+    "name": "checkbox/checkbox",
+    "size": 4263
+  },
+  {
+    "name": "divider/divider",
+    "size": 965
+  },
+  {
+    "name": "fab/fab",
+    "size": 4111
+  },
+  {
+    "name": "icon/icon",
+    "size": 725
+  },
+  {
+    "name": "loading-indicator/loading-indicator",
+    "size": 3975
+  },
+  {
+    "name": "list/list",
+    "size": 587
+  },
+  {
+    "name": "list/list-item",
+    "size": 2838
+  },
+  {
+    "name": "list/list-button-item",
+    "size": 5005
+  },
+  {
+    "name": "list/list-link-item",
+    "size": 5202
+  },
+  {
+    "name": "list/sortable-list",
+    "size": 10191
+  },
+  {
+    "name": "radio/radio",
+    "size": 3809
+  },
+  {
+    "name": "select/option",
+    "size": 1548
+  },
+  {
+    "name": "select/select",
+    "size": 6888
+  },
+  {
+    "name": "slider/slider",
+    "size": 3931
+  },
+  {
+    "name": "text-field/multiline-text-field",
+    "size": 4483
+  },
+  {
+    "name": "text-field/text-field",
+    "size": 8565
+  },
+  {
+    "name": "top-app-bar/top-app-bar",
+    "size": 1391
+  },
+  {
+    "name": "complete",
+    "size": 33176
+  }
+]

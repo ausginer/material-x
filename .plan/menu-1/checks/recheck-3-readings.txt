@@ -1,0 +1,52 @@
+Readings of #429's third recheck at 199322259.
+
+== unmutated, Chromium: tests/select/{option,select-a11y,select-motion,select,select.spec}.browser and tests/menu/{menu,menu.spec,menu-a11y}.browser
+ Test Files  8 passed (8)
+      Tests  412 passed | 1 skipped (413)
+
+== probe (below), Chromium: a selected active option, a plain active option and the selected option once inactive, at the head and under r3-specificity
+head standard {"selectedActive":{"active":true,"selected":true,"label":"rgb(245, 255, 248)","lead":"rgb(245, 255, 248)","trail":"rgb(245, 255, 248)","layer":"0.1"},"plainActive":{"active":true,"selected":false,"label":"rgb(25, 29, 19)","lead":"rgb(66, 73, 55)","trail":"rgb(66, 73, 55)","layer":"0.1"},"selectedInactive":{"active":false,"selected":true,"label":"rgb(245, 255, 248)","lead":"rgb(245, 255, 248)","trail":"rgb(245, 255, 248)","layer":"0"}}
+head vibrant {"selectedActive":{"active":true,"selected":true,"label":"rgb(255, 255, 255)","lead":"rgb(255, 255, 255)","trail":"rgb(255, 255, 255)","layer":"0.1"},"plainActive":{"active":true,"selected":false,"label":"rgb(245, 255, 248)","lead":"rgb(0, 105, 78)","trail":"rgb(245, 255, 248)","layer":"0.1"},"selectedInactive":{"active":false,"selected":true,"label":"rgb(255, 255, 255)","lead":"rgb(255, 255, 255)","trail":"rgb(255, 255, 255)","layer":"0"}}
+head       Tests  2 passed (2)
+r3-specificity standard {"selectedActive":{"active":true,"selected":true,"label":"rgb(245, 255, 248)","lead":"rgb(66, 73, 55)","trail":"rgb(66, 73, 55)","layer":"0.1"},"plainActive":{"active":true,"selected":false,"label":"rgb(25, 29, 19)","lead":"rgb(66, 73, 55)","trail":"rgb(66, 73, 55)","layer":"0.1"},"selectedInactive":{"active":false,"selected":true,"label":"rgb(245, 255, 248)","lead":"rgb(245, 255, 248)","trail":"rgb(245, 255, 248)","layer":"0"}}
+r3-specificity vibrant {"selectedActive":{"active":true,"selected":true,"label":"rgb(255, 255, 255)","lead":"rgb(0, 105, 78)","trail":"rgb(0, 105, 78)","layer":"0.1"},"plainActive":{"active":true,"selected":false,"label":"rgb(245, 255, 248)","lead":"rgb(0, 105, 78)","trail":"rgb(245, 255, 248)","layer":"0.1"},"selectedInactive":{"active":false,"selected":true,"label":"rgb(255, 255, 255)","lead":"rgb(255, 255, 255)","trail":"rgb(255, 255, 255)","layer":"0"}}
+r3-specificity       Tests  2 passed (2)
+
+== the probe, copied into tests/select/ for each run and removed
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+for (const style of ['standard', 'vibrant'] as const) {
+  it(`probe selected active option, ${style}`, async () => {
+    const select = document.createElement('mx-select');
+    select.innerHTML = `<span slot="label">L</span>
+      <mx-option><mx-icon slot="lead">search</mx-icon>Apple<span slot="trail">⌘A</span></mx-option>
+      <mx-option><mx-icon slot="lead">search</mx-icon>Banana<mx-icon slot="trail">check</mx-icon></mx-option>
+      <mx-option>Cherry</mx-option>`;
+    select.style.inlineSize = '240px';
+    if (style === 'vibrant') select.setAttribute('color', 'vibrant');
+    select.setAttribute('value', 'Banana');
+    document.body.append(select);
+    await nextFrame();
+    select.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await settleAnimations(select);
+    const [apple, banana] = select.querySelectorAll('mx-option');
+    const read = (o: Element) => ({
+      active: o.matches(':state(active)'), selected: o.matches(':state(selected)'),
+      label: getComputedStyle(o).color,
+      lead: getComputedStyle(o.querySelector('[slot=lead]')!).color,
+      trail: getComputedStyle(o.querySelector('[slot=trail]')!).color,
+      layer: getComputedStyle(o, '::before').opacity,
+    });
+    const selectedActive = read(banana!);
+    await userEvent.keyboard('{ArrowUp}');
+    await nextFrame();
+    console.log(style, JSON.stringify({ selectedActive, plainActive: read(apple!), selectedInactive: read(banana!) }));
+    select.remove();
+    expect(true).toBe(true);
+  });
+}

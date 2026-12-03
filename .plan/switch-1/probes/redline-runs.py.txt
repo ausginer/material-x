@@ -1,0 +1,30 @@
+import zlib,struct,sys
+def load(p):
+    d=open(p,'rb').read(); assert d[:8]==b'\x89PNG\r\n\x1a\n'; i=8; idat=b''
+    while i<len(d):
+        n,=struct.unpack('>I',d[i:i+4]); t=d[i+4:i+8]; c=d[i+8:i+8+n]; i+=12+n
+        if t==b'IHDR': w,h,bd,ct,_,_,il=struct.unpack('>IIBBBBB',c)
+        elif t==b'IDAT': idat+=c
+    assert bd==8 and il==0; bpp={2:3,6:4}[ct]; raw=zlib.decompress(idat); st=w*bpp; rows=[]; prev=bytearray(st); o=0
+    for y in range(h):
+        f=raw[o]; o+=1; line=bytearray(raw[o:o+st]); o+=st
+        for x in range(st):
+            a=line[x-bpp] if x>=bpp else 0; b=prev[x]; c=prev[x-bpp] if x>=bpp else 0
+            if f==1: line[x]=(line[x]+a)&255
+            elif f==2: line[x]=(line[x]+b)&255
+            elif f==3: line[x]=(line[x]+((a+b)>>1))&255
+            elif f==4:
+                pa,pb,pc=abs(b-c),abs(a-c),abs(a+b-2*c); pr=a if pa<=pb and pa<=pc else (b if pb<=pc else c); line[x]=(line[x]+pr)&255
+        rows.append([tuple(line[x*bpp:x*bpp+3]) for x in range(w)]); prev=line
+    return w,h,rows
+def runs(row,x0,x1):
+    out=[]; cur=None
+    for x in range(x0,x1):
+        p=row[x]; q=tuple(v//12 for v in p)
+        if cur and cur[2]==q: cur[1]=x
+        else:
+            cur=[x,x,q]; out.append(cur)
+    return [(a,b,row[a]) for a,b,_ in out if b-a>=2]
+p,y,x0,x1=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
+w,h,rows=load(p); print(p.split('/')[-1],w,h,'row',y)
+for r in runs(rows[y],x0,x1): print(r)
