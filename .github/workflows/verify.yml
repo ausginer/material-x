@@ -10,6 +10,9 @@
 # a reduced one, in which only `records` runs (`repo:RD-15`). `system-deps`
 # fetches the engines' system packages before any test job starts, and each job
 # that launches a browser installs them offline from the cache (`repo:RD-21`).
+# A `merge_group` run is the merge queue's `verify` for an entry, on the merge
+# group's commit; it uploads no coverage and has no `measurements`
+# (`repo:RD-96`).
 name: verify
 
 on:
@@ -17,10 +20,13 @@ on:
     branches: [main]
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch:
 
 # A newer run for the same pull request cancels the older one. A run for a push
-# to `main` has its own group and is never cancelled.
+# to `main`, and a `merge_group` run, has the group of its own commit and is
+# never cancelled.
 concurrency:
   group: verify-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -241,8 +247,9 @@ jobs:
       - run: aube exec -- just test --coverage --tags-filter '!measurement'
         env:
           MX_TEST_VISUAL: '1'
-      # Every run uploads, including one whose tests failed.
-      - if: '!cancelled()'
+      # Every run but a `merge_group` one uploads, including one whose tests
+      # failed. The push run on `main` uploads the landed commit's coverage.
+      - if: "!cancelled() && github.event_name != 'merge_group'"
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -409,9 +416,10 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   # Outside the gate: `verify` doesn't need it, and nothing in it fails the run.
+  # A `merge_group` run has none: it would neither store a reading nor comment.
   measurements:
     needs: [scope, system-deps]
-    if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
+    if: github.event.pull_request.draft != true && github.event_name != 'merge_group' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     continue-on-error: true
