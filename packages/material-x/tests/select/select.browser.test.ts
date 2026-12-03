@@ -139,7 +139,18 @@ function centerOf(element: Element): readonly [number, number] {
   return [left + width / 2, top + height / 2];
 }
 
+/**
+ * Presses the center of an element. The point of an option is read once the
+ * menu's entry animations have finished, so it is where the option is drawn
+ * when the press arrives (#435). The field's own parts don't move.
+ */
 async function press(element: Element): Promise<void> {
+  const select = element.closest('mx-select');
+
+  if (select) {
+    await settleAnimations(select);
+  }
+
   const [x, y] = centerOf(element);
 
   await commands.pointerPress(x, y);
@@ -1397,5 +1408,24 @@ describe('mx-select popup', () => {
     await open(second);
 
     expect([isOpen(first), isOpen(second)]).toEqual([false, true]);
+  });
+});
+
+describe('mx-select color', () => {
+  it('should draw its menu in the vibrant colour style while color is vibrant', () => {
+    const select = createSelect();
+
+    select.setAttribute('color', 'vibrant');
+
+    expect(menuOf(select).matches(':state(vibrant)')).toBe(true);
+  });
+
+  it('should draw its menu in the standard colour style when color is removed', () => {
+    const select = createSelect();
+    select.setAttribute('color', 'vibrant');
+
+    select.removeAttribute('color');
+
+    expect(menuOf(select).matches(':state(vibrant)')).toBe(false);
   });
 });

@@ -1,0 +1,35 @@
+/* Recheck 5 probe: a divider's thickness and colour inside mx-menu and outside it. Not committed as a test. */
+import { expect, it } from 'vitest';
+import '../../src/divider/divider.ts';
+import '../../src/menu/menu.ts';
+
+function read(divider: HTMLElement) {
+  const s = getComputedStyle(divider);
+  const r = divider.getBoundingClientRect();
+  return {
+    height: r.height,
+    blockSize: s.blockSize,
+    background: s.backgroundColor,
+    clip: s.backgroundClip,
+    padding: `${s.paddingInlineStart} ${s.paddingInlineEnd}`,
+    margin: `${s.marginTop} ${s.marginRight} ${s.marginBottom} ${s.marginLeft}`,
+  };
+}
+
+it('reads a divider inside and outside a menu', async () => {
+  const outside = document.createElement('mx-divider');
+  outside.setAttribute('role', 'separator');
+  document.body.append(outside);
+  const menu = document.createElement('mx-menu');
+  menu.innerHTML = '<mx-menu-item>Cut</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item>Copy</mx-menu-item>';
+  document.body.append(menu);
+  menu.showPopover();
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  for (const animation of menu.getAnimations()) animation.finish();
+  const inside = menu.querySelector('mx-divider') as HTMLElement;
+  const a = read(outside);
+  const b = read(inside);
+  console.log(`PROBE outside ${JSON.stringify(a)}`);
+  console.log(`PROBE inside  ${JSON.stringify(b)} menuWidth=${menu.getBoundingClientRect().width} lineWidth=${inside.getBoundingClientRect().width}`);
+  expect([b.height, b.blockSize, b.background, b.clip, b.padding]).toEqual([a.height, a.blockSize, a.background, a.clip, a.padding]);
+});

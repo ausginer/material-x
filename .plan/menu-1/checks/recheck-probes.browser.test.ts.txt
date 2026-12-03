@@ -1,0 +1,176 @@
+# #429 recheck probes at 54df9ce64, run from packages/material-x/tests/zz-probe/ and removed afterwards.
+# Run: MX_TEST_ENGINES=<engine> aube exec just test tests/zz-probe/<file> --silent=false
+
+// ===== recheck.browser.test.ts
+import { describe, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import type Menu from '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+
+// Tracks the capturing `click` listeners on window and whether their signal ended.
+const registered: { signal?: AbortSignal }[] = [];
+const add = window.addEventListener.bind(window);
+window.addEventListener = ((type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions) => {
+  if (type === 'click' && typeof options === 'object' && options.capture) {
+    registered.push({ signal: options.signal });
+  }
+  add(type, listener, options);
+}) as typeof window.addEventListener;
+const live = () => registered.filter((r) => !r.signal || !r.signal.aborted).length;
+const task = () => new Promise((r) => setTimeout(r, 0));
+
+function makeMenu(id: string): { button: HTMLButtonElement; menu: Menu } {
+  const button = document.createElement('button');
+  button.setAttribute('popovertarget', id);
+  button.textContent = 'Open';
+  const menu = document.createElement('mx-menu');
+  menu.id = id;
+  menu.innerHTML = '<mx-menu-item>A</mx-menu-item><mx-menu-item>B</mx-menu-item>';
+  document.body.append(button, menu);
+  return { button, menu };
+}
+async function settle(menu: Menu) {
+  await nextFrame();
+  for (const a of menu.getAnimations()) a.finish();
+  await nextFrame();
+}
+
+describe(`recheck ${server.browser}`, () => {
+  it('listener lifetime', async () => {
+    const out: Record<string, unknown> = {};
+    const base = live();
+    const { button, menu } = makeMenu('r1');
+    const counts: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      menu.showPopover();
+      counts.push(live() - base);
+      menu.hidePopover();
+      counts.push(live() - base);
+    }
+    out.openClose = counts.join(',');
+    // Light dismiss by Escape and by a press outside.
+    menu.showPopover(); await settle(menu);
+    await userEvent.keyboard('{Escape}');
+    out.afterEscape = live() - base;
+    await userEvent.click(button); await settle(menu);
+    await userEvent.click(document.body, { position: { x: 5, y: 400 } } as never);
+    await task();
+    out.afterLightDismiss = [menu.matches(':popover-open'), live() - base];
+    // Activation by a press, then the decision.
+    await userEvent.click(button); await settle(menu);
+    await userEvent.click(menu.children[1] as HTMLElement);
+    out.afterPressBeforeTask = [menu.matches(':popover-open'), live() - base];
+    await task();
+    out.afterPressAfterTask = [menu.matches(':popover-open'), live() - base];
+    // Disconnect while open.
+    menu.showPopover();
+    menu.remove();
+    out.afterDisconnect = live() - base;
+    // Move while open: disconnect and connect.
+    const m2 = makeMenu('r2').menu;
+    m2.showPopover();
+    document.body.prepend(m2);
+    out.afterMove = [m2.matches(':popover-open'), live() - base];
+    // A press, then a disconnect before the decision.
+    const m3 = makeMenu('r3').menu;
+    m3.showPopover(); await settle(m3);
+    let error: unknown = null;
+    window.addEventListener('error', (e) => { error = e.message; }, { once: true });
+    (m3.children[0] as HTMLElement).click();
+    m3.remove();
+    await task();
+    out.pressThenDisconnect = [live() - base, String(error)];
+    // A page that cancels the opening.
+    const m4 = makeMenu('r4').menu;
+    m4.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'open') e.preventDefault(); });
+    m4.showPopover();
+    out.cancelledOpening = [m4.matches(':popover-open'), live() - base];
+    m4.remove();
+    out.cancelledOpeningAfterRemove = live() - base;
+    // `popover` removed while open (the user agent hides it without events).
+    const m5 = makeMenu('r5').menu;
+    m5.showPopover();
+    m5.removeAttribute('popover');
+    out.popoverRemoved = [m5.matches(':popover-open'), live() - base];
+    m5.remove();
+    out.popoverRemovedAfterRemove = live() - base;
+    console.log('PROBE lifetime', server.browser, JSON.stringify(out));
+  });
+
+  it('stopped click and foreign focus', async () => {
+    const { button, menu } = makeMenu('r6');
+    const item = menu.children[1] as HTMLElement;
+    item.addEventListener('click', (e) => e.stopPropagation());
+    await userEvent.click(button); await settle(menu);
+    await userEvent.click(item);
+    await task();
+    const stopped = menu.matches(':popover-open');
+
+    class Composer extends HTMLElement {
+      menu: Menu;
+      constructor() { super(); const r = this.attachShadow({ mode: 'open' }); r.innerHTML = '<mx-menu><slot></slot></mx-menu>'; this.menu = r.querySelector('mx-menu')!; }
+    }
+    customElements.define('recheck-composer', Composer);
+    const c = document.createElement('recheck-composer') as Composer;
+    c.innerHTML = '<button id="fa">A</button><span><input id="fb"></span>';
+    document.body.append(c);
+    c.menu.showPopover(); await settle(c.menu);
+    (c.querySelector('#fa') as HTMLElement).focus();
+    (c.querySelector('#fb') as HTMLElement).focus();
+    await nextFrame();
+    const foreign = [c.menu.matches(':popover-open'), (document.activeElement as HTMLElement).id];
+    (c.querySelector('#fa') as HTMLElement).blur();
+    const out = document.createElement('button'); document.body.append(out); out.focus();
+    await nextFrame();
+    console.log('PROBE stop+focus', server.browser, JSON.stringify({ stoppedOpen: stopped, foreign, focusOutsideCloses: !c.menu.matches(':popover-open') }));
+  });
+
+  it('a selected disabled option: states', async () => {
+    const s = document.createElement('mx-select');
+    s.setAttribute('value', 'b');
+    s.innerHTML = '<mx-option value="a">A</mx-option><mx-option value="b" disabled>B</mx-option><mx-option value="c">C</mx-option>';
+    document.body.append(s);
+    s.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const menu = s.shadowRoot!.querySelector('mx-menu') as Menu;
+    await settle(menu);
+    const b = s.querySelector('mx-option[value=b]')!;
+    const read = () => ({ active: b.matches(':state(active)'), color: getComputedStyle(b).color, layer: getComputedStyle(b, '::before').opacity, bg: getComputedStyle(b).backgroundColor });
+    const rest = read();
+    await userEvent.hover(b);
+    const hover = read();
+    console.log('PROBE selected-disabled-states', server.browser, JSON.stringify({ rest, hover }));
+  });
+});
+
+// ===== recheck2.browser.test.ts
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+
+it('disabled options: hover and press state layers', async () => {
+  const s = document.createElement('mx-select');
+  s.setAttribute('value', 'b');
+  s.innerHTML = '<mx-option value="a" disabled>A</mx-option><mx-option value="b" disabled>B</mx-option><mx-option value="c">C</mx-option>';
+  document.body.append(s);
+  s.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  const menu = s.shadowRoot!.querySelector('mx-menu')!;
+  await nextFrame();
+  for (const an of menu.getAnimations()) an.finish();
+  await nextFrame();
+  const a = s.querySelector('mx-option[value=a]')!;
+  const b = s.querySelector('mx-option[value=b]')!;
+  await userEvent.hover(a);
+  const unselectedHover = getComputedStyle(a, '::before').opacity;
+  await userEvent.hover(b);
+  const selectedHover = getComputedStyle(b, '::before').opacity;
+  const [x, y] = [b.getBoundingClientRect().left + 5, b.getBoundingClientRect().top + 5];
+  const { commands } = await import('vitest/browser');
+  void commands;
+  b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y }));
+  console.log('PROBE disabled-layers', server.browser, JSON.stringify({ unselectedHover, selectedHover, selectedHoverRule: getComputedStyle(b).getPropertyValue('--_item-state-layer-color').trim() }));
+});

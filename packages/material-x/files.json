@@ -14,6 +14,8 @@
     "fab/fab",
     "icon/icon",
     "loading-indicator/loading-indicator",
+    "menu/menu",
+    "menu/menu-item",
     "progress-indicator/linear-progress-indicator",
     "progress-indicator/circular-progress-indicator",
     "list/list",

@@ -1,0 +1,70 @@
+/* #434 probe: the visual fixture's focus, and the first item's focus outline. Not committed as a test. */
+import { it } from 'vitest';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
+
+const MENU = `
+  <mx-menu-item><mx-icon slot="lead">content_cut</mx-icon>Cut<span slot="trail">⌘X</span></mx-menu-item>
+  <mx-menu-item><mx-icon slot="lead">check</mx-icon>Copy</mx-menu-item>
+  <mx-menu-item disabled>Delete</mx-menu-item>`;
+
+function describeFocus(menu: HTMLElement): string {
+  const first = menu.querySelector('mx-menu-item')!;
+  const active = document.activeElement;
+  const s = getComputedStyle(first);
+  const icon = menu.querySelector('mx-icon')!;
+  const check = menu.querySelectorAll('mx-icon')[1]!;
+  return JSON.stringify({
+    active: active === document.body ? 'body' : `${active?.tagName.toLowerCase()} "${active?.textContent?.trim().slice(0, 20)}"`,
+    focusVisible: first.matches(':focus-visible'),
+    outline: `${s.outlineStyle} ${s.outlineWidth} offset ${s.outlineOffset}`,
+    radii: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].join(' '),
+    iconFont: getComputedStyle(icon).fontFamily,
+    missingGlyphIconWidth: icon.getBoundingClientRect().width,
+    missingGlyphScrollWidth: icon.scrollWidth,
+    subsetGlyphScrollWidth: check.scrollWidth,
+    fontCheck: { content_cut: document.fonts.check('24px "Material Symbols Outlined"', 'content_cut') },
+  });
+}
+
+async function open(awaitToggle: boolean): Promise<HTMLElement> {
+  const menu = document.createElement('mx-menu');
+  menu.style.cssText = 'inset: 16px auto auto 16px; inline-size: 280px;';
+  menu.innerHTML = MENU;
+  document.body.append(menu);
+  const toggled = new Promise((done) => menu.addEventListener('toggle', done, { once: true }));
+  menu.showPopover();
+  if (awaitToggle) await toggled;
+  for (const animation of menu.getAnimations()) animation.finish();
+  (document.activeElement as HTMLElement | null)?.blur();
+  await whenFontsReady();
+  await nextFrame();
+  return menu;
+}
+
+it('reads the visual fixture as it is', async () => {
+  const menu = await open(false);
+  console.log(`PROBE fixture ${describeFocus(menu)}`);
+  menu.hidePopover();
+  menu.remove();
+});
+
+it('reads the fixture with the blur after toggle', async () => {
+  const menu = await open(true);
+  console.log(`PROBE after-toggle ${describeFocus(menu)}`);
+  menu.hidePopover();
+  menu.remove();
+});
+
+it('screenshots the focused first item at zoom 4', async () => {
+  const { page } = await import('vitest/browser');
+  const menu = await open(false);
+  menu.querySelector('mx-menu-item')!.focus();
+  menu.style.zoom = '4';
+  menu.dataset['testid'] = 'zoomed';
+  await nextFrame();
+  await page.getByTestId('zoomed').screenshot({ path: './probe-out/zoom-' + navigator.userAgent.replace(/[^A-Za-z]/g, '').slice(0, 12) + '.png' });
+  menu.hidePopover();
+  menu.remove();
+});

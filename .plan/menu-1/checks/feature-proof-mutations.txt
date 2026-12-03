@@ -1,0 +1,136 @@
+Mutation results of #429's feature proof. Each mutation edits one file, runs the named test files in one engine, and is reverted.
+Rows m-* and s-* ran at f3a06f9b9; rows h-* ran at f8a96a9fd, which changes only the menu's hidden transition and tests/core/hidden.browser.test.ts.
+
+id	file	from	to	test files
+m-popover	src/menu/menu.ts	claims\.set\(\{ popover: 'auto' \}\);	void claims;	tests/menu/menu.browser.test.ts
+m-wrap-down	src/menu/menu.ts	items\[\(index \+ 1\) % items\.length\]	items[index + 1]	tests/menu/menu.browser.test.ts
+m-wrap-up	src/menu/menu.ts	items\.at\(index - 1\)	items[index - 1]	tests/menu/menu.browser.test.ts
+m-open-focus	src/menu/menu.ts	this\.#items\[0\]\?\.focus\(\);	void 0;	tests/menu/menu.browser.test.ts
+m-home	src/menu/menu.ts	\[next\] = items;	next = item;	tests/menu/menu.browser.test.ts
+m-typeahead	src/menu/menu.ts	next = typeahead\.find\(key, event\.timeStamp, items, item\);	next = undefined;	tests/menu/menu.browser.test.ts
+m-close	src/menu/menu.ts	!done\.defaultPrevented\) \{\n          this\.hidePopover\(\);	!done.defaultPrevented) {\n          void 0;	tests/menu/menu.browser.test.ts
+m-cancel	src/menu/menu.ts	&& !done\.defaultPrevented	&& true	tests/menu/menu.browser.test.ts
+m-tab	src/menu/menu.ts	this\.matches\(':popover-open'\)\n        \) \{\n          this\.hidePopover\(\);	this.matches(':popover-open')\n        ) {\n          void 0;	tests/menu/menu.browser.test.ts
+m-disabled	src/menu/menu-item.ts	if \(this\.disabled\) \{	if (false) {	tests/menu/menu.browser.test.ts
+m-tabindex	src/menu/menu-item.ts	claims\.set\(\{ tabindex: '-1' \}\);	void claims;	tests/menu/menu.browser.test.ts
+m-aria-disabled	src/menu/menu-item.ts	innards\.ariaDisabled = value \? 'true' : null;	innards.ariaDisabled = null;	tests/menu/menu-a11y.browser.test.ts
+m-7.1	src/menu/menu.ts	element is MenuItem => element instanceof MenuItem	element is MenuItem => true	tests/menu/menu.browser.test.ts
+m-7.2	src/menu/menu.ts	this\.#items\[0\]\?\.focus\(\);	(this.#slot.assignedElements({ flatten: true }).find((e) => e.matches('button, [tabindex]')) as HTMLElement | undefined)?.focus();	tests/menu/menu.browser.test.ts
+m-7.3	src/menu/menu.ts	claims\.set\(\{ popover: 'auto' \}\);	claims.set({ popover: 'auto' });\n      this.setAttribute('role', 'menu');	tests/menu/menu.browser.test.ts tests/menu/menu-a11y.browser.test.ts
+m-7.4	src/menu/styles/default/main.styles.css	position-area: block-end span-inline-end;	position-area: block-end span-inline-end !important;	tests/menu/menu.browser.test.ts
+m-placement	src/menu/styles/default/main.styles.css	  position-area: block-end span-inline-end;\n	\n	tests/menu/menu.browser.test.ts
+m-7.5-slot	src/menu/styles/default/main.styles.css	flex-direction: column;\n  min-block-size: 0;	flex-direction: column;	tests/menu/menu.browser.test.ts
+m-7.5-shrink	src/menu/styles/default/main.styles.css	::slotted\(\*\) \{\n  flex-shrink: 0;	::slotted(*) {\n  flex-shrink: 1;	tests/menu/menu.browser.test.ts
+m-vibrant	src/menu/styles/default/tokens.ts	createMenuDeclarationRenderer\('vibrant'\)	createMenuDeclarationRenderer('vibrantx')	tests/menu/menu.browser.test.ts tests/menu/menu.spec.browser.test.ts
+m-motion	src/menu/styles/default/main.styles.css	animation:\n    menu-fade	--unused-animation:\n    menu-fade	tests/menu/menu.spec.browser.test.ts tests/select/select-motion.browser.test.ts
+s-flex	src/select/styles/default/main.styles.css	\.menu slot \{\n  flex: 0 1 auto;	.menu slot {	tests/select/select.browser.test.ts tests/select/select-motion.browser.test.ts
+s-color	src/select/select.ts	menu\.setAttribute\('color', value\);	void value;	tests/select/select.browser.test.ts tests/select/select.spec.browser.test.ts
+s-itemstyles	src/select/option.ts	useCore\(this, \[optionTemplate\], \{ role: 'option' \}, \[\n      itemStyles,	useCore(this, [optionTemplate], { role: 'option' }, [	tests/select/select.spec.browser.test.ts tests/select/option.browser.test.ts
+s-role	src/select/select.tpl.html	 role="listbox"	<>	tests/select/select-a11y.browser.test.ts tests/select/select.browser.test.ts
+s-anchor	src/select/styles/default/main.styles.css	  position-anchor: --field;\n	<>	tests/select/select.browser.test.ts
+s-min3	src/select/styles/default/main.styles.css	3 \* var\(--_menu-item-height\)	1 * var(--_menu-item-height)	tests/select/select.browser.test.ts
+m-7.5-overflow	src/menu/styles/default/main.styles.css	min-block-size: 0;\n  overflow-y: auto;	min-block-size: 0;	tests/menu/menu.browser.test.ts
+s-overflow	src/select/styles/default/main.styles.css	min-block-size: 0;\n  overflow-y: auto;	min-block-size: 0;	tests/select/select.browser.test.ts
+h-transition	src/menu/styles/default/main.styles.css	:host\(\[hidden\]:not\(\[hidden='until-found' i\]\)\) \{\n  transition: none;\n\}	<>	tests/core/hidden.browser.test.ts
+h-important	src/core/styles/host/host.styles.css	  display: none;	  display: none !important;	tests/core/hidden.browser.test.ts
+h-hostrule	src/core/styles/host/host.styles.css	  display: none;	  --hidden-removed: none;	tests/core/hidden.browser.test.ts
+
+== chromium
+m-popover	chromium	Tests  29 failed | 7 passed (36)
+m-wrap-down	chromium	Tests  1 failed | 35 passed (36)
+m-wrap-up	chromium	Tests  1 failed | 35 passed (36)
+m-open-focus	chromium	Tests  10 failed | 26 passed (36)
+m-home	chromium	Tests  1 failed | 35 passed (36)
+m-typeahead	chromium	Tests  1 failed | 35 passed (36)
+m-close	chromium	Tests  3 failed | 33 passed (36)
+m-cancel	chromium	Tests  1 failed | 35 passed (36)
+m-tab	chromium	Tests  1 failed | 35 passed (36)
+m-disabled	chromium	Tests  2 failed | 34 passed (36)
+m-tabindex	chromium	Tests  12 failed | 24 passed (36)
+m-aria-disabled	chromium	Tests  2 failed | 6 passed (8)
+m-7.1	chromium	Tests  2 failed | 34 passed (36)
+m-7.2	chromium	Tests  1 failed | 35 passed (36)
+m-7.3	chromium	Tests  2 failed | 42 passed (44)
+m-7.4	chromium	Tests  1 failed | 35 passed (36)
+m-placement	chromium	Tests  2 failed | 34 passed (36)
+m-7.5-slot	chromium	Tests  36 passed (36)
+m-7.5-shrink	chromium	Tests  36 passed (36)
+m-vibrant	chromium	Tests  16 failed | 66 passed (82)
+m-motion	chromium	Tests  1 failed | 47 passed (48)
+s-flex	chromium	Tests  112 passed | 1 skipped (113)
+s-color	chromium	Tests  19 failed | 216 passed | 1 skipped (236)
+s-itemstyles	chromium	Tests  40 failed | 96 passed (136)
+s-role	chromium	Tests  3 failed | 137 passed | 1 skipped (141)
+s-anchor	chromium	Tests  9 failed | 101 passed | 1 skipped (111)
+s-min3	chromium	Tests  1 failed | 109 passed | 1 skipped (111)
+m-7.5-overflow	chromium	Tests  36 passed (36)
+s-overflow	chromium	Tests  5 failed | 105 passed | 1 skipped (111)
+h-transition	chromium	Tests  1 failed | 186 passed (187)
+h-important	chromium	Tests  29 failed | 158 passed (187)
+h-hostrule	chromium	Tests  63 failed | 124 passed (187)
+== firefox
+m-popover	firefox	Tests  29 failed | 7 passed (36)
+m-wrap-down	firefox	Tests  1 failed | 35 passed (36)
+m-wrap-up	firefox	Tests  1 failed | 35 passed (36)
+m-open-focus	firefox	Tests  10 failed | 26 passed (36)
+m-home	firefox	Tests  1 failed | 35 passed (36)
+m-typeahead	firefox	Tests  1 failed | 35 passed (36)
+m-close	firefox	Tests  3 failed | 33 passed (36)
+m-cancel	firefox	Tests  1 failed | 35 passed (36)
+m-tab	firefox	Tests  1 failed | 35 passed (36)
+m-disabled	firefox	Tests  2 failed | 34 passed (36)
+m-tabindex	firefox	Tests  12 failed | 24 passed (36)
+m-aria-disabled	firefox	Tests  1 failed | 3 passed | 4 skipped (8)
+m-7.1	firefox	Tests  2 failed | 34 passed (36)
+m-7.2	firefox	Tests  1 failed | 35 passed (36)
+m-7.3	firefox	Tests  2 failed | 38 passed | 4 skipped (44)
+m-7.4	firefox	Tests  1 failed | 35 passed (36)
+m-placement	firefox	Tests  2 failed | 34 passed (36)
+m-7.5-slot	firefox	Tests  36 passed (36)
+m-7.5-shrink	firefox	Tests  36 passed (36)
+m-vibrant	firefox	Tests  16 failed | 66 passed (82)
+m-motion	firefox	Tests  1 failed | 47 passed (48)
+s-flex	firefox	Tests  112 passed | 1 skipped (113)
+s-color	firefox	Tests  19 failed | 216 passed | 1 skipped (236)
+s-itemstyles	firefox	Tests  40 failed | 96 passed (136)
+s-role	firefox	Tests  117 passed | 24 skipped (141)
+s-anchor	firefox	Tests  10 failed | 100 passed | 1 skipped (111)
+s-min3	firefox	Tests  1 failed | 109 passed | 1 skipped (111)
+m-7.5-overflow	firefox	Tests  36 passed (36)
+s-overflow	firefox	Tests  5 failed | 105 passed | 1 skipped (111)
+h-transition	firefox	Tests  187 passed (187)
+h-important	firefox	Tests  29 failed | 158 passed (187)
+h-hostrule	firefox	Tests  63 failed | 124 passed (187)
+== webkit
+m-popover	webkit	Tests  29 failed | 7 passed (36)
+m-wrap-down	webkit	Tests  1 failed | 35 passed (36)
+m-wrap-up	webkit	Tests  1 failed | 35 passed (36)
+m-open-focus	webkit	Tests  10 failed | 26 passed (36)
+m-home	webkit	Tests  1 failed | 35 passed (36)
+m-typeahead	webkit	Tests  1 failed | 35 passed (36)
+m-close	webkit	Tests  3 failed | 33 passed (36)
+m-cancel	webkit	Tests  1 failed | 35 passed (36)
+m-tab	webkit	Tests  1 failed | 35 passed (36)
+m-disabled	webkit	Tests  2 failed | 34 passed (36)
+m-tabindex	webkit	Tests  12 failed | 24 passed (36)
+m-aria-disabled	webkit	Tests  1 failed | 3 passed | 4 skipped (8)
+m-7.1	webkit	Tests  2 failed | 34 passed (36)
+m-7.2	webkit	Tests  1 failed | 35 passed (36)
+m-7.3	webkit	Tests  2 failed | 38 passed | 4 skipped (44)
+m-7.4	webkit	Tests  1 failed | 35 passed (36)
+m-placement	webkit	Tests  2 failed | 34 passed (36)
+m-7.5-slot	webkit	Tests  36 passed (36)
+m-7.5-shrink	webkit	Tests  36 passed (36)
+m-vibrant	webkit	Tests  16 failed | 66 passed (82)
+m-motion	webkit	Tests  1 failed | 47 passed (48)
+s-flex	webkit	Tests  107 passed | 3 expected fail | 3 skipped (113)
+s-color	webkit	Tests  19 failed | 211 passed | 3 expected fail | 3 skipped (236)
+s-itemstyles	webkit	Tests  40 failed | 96 passed (136)
+s-role	webkit	Tests  112 passed | 3 expected fail | 26 skipped (141)
+s-anchor	webkit	Tests  7 failed | 99 passed | 2 expected fail | 3 skipped (111)
+s-min3	webkit	Tests  1 failed | 104 passed | 3 expected fail | 3 skipped (111)
+m-7.5-overflow	webkit	Tests  36 passed (36)
+s-overflow	webkit	Tests  105 passed | 3 expected fail | 3 skipped (111)
+h-transition	webkit	Tests  187 passed (187)
+h-important	webkit	Tests  29 failed | 158 passed (187)
+h-hostrule	webkit	Tests  63 failed | 124 passed (187)
