@@ -39,19 +39,27 @@ function measure(element: Element): Box {
 }
 
 /**
- * The coarsest layout unit of the three engines, Firefox's 1/60px. A text
- * button's box is a fractional width, and the engine rounds the target's
- * insets to its layout unit, so the two can differ by one unit.
+ * Firefox's layout unit, 1/60px, the coarsest of the three engines. The
+ * engine stores each of the target's two inset edges in its layout unit, so
+ * each edge can be up to one unit from the computed one: the target's size up
+ * to two units, and its centre up to one. `repo:RD-95` property 2 holds at
+ * that precision (the touch-target plan's ruling of 2026-12-03 on
+ * `recheck-2`).
  */
 const LAYOUT_UNIT = 1 / 60;
 
-/** Each of the box's measures is within one layout unit of the expected. */
+/** Each size within two layout units of the expected, and each centre within one. */
 function expectBox(actual: Box, expected: Box): void {
-  for (const key of ['width', 'height', 'centreX', 'centreY'] as const) {
+  for (const [key, units] of [
+    ['width', 2],
+    ['height', 2],
+    ['centreX', 1],
+    ['centreY', 1],
+  ] as const) {
     expect(
-      Math.abs(actual[key] - expected[key]),
+      Math.round(Math.abs(actual[key] - expected[key]) / LAYOUT_UNIT),
       `${key}: ${actual[key]} against ${expected[key]}`,
-    ).toBeLessThanOrEqual(LAYOUT_UNIT);
+    ).toBeLessThanOrEqual(units);
   }
 }
 

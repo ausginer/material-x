@@ -20,6 +20,9 @@
 #      `<style>:host(:state(wide)) { --_leading-space: 8px !important; --_trailing-space: 8px !important; }</style>` in switch-icon-button.tpl.html.
 #      Its `small` wide box is 40px wide, and the guard row "mx-switch-icon-button small wide > should be under 48px in the axes the table extends" fails (1 of 268);
 #      at 8da8a6920 the table had no wide switch icon button, so no row read that box.
+# W9   recheck-2 at 55ae8e29c, with the ruling's tolerance (sizes within 2 layout units of 1/60px, centres within 1), run in each engine:
+#      W6 again, the sheet's 48px as 44px in both insets. Every extended row fails (24 of 27) in Chromium, Firefox and WebKit; the two
+#      "should draw its box at that height" rows and the 64px target row pass, as in W6. The table has 4 more cases than at W6.
 #
 # The press rows' row titles of PT-T7 were renamed after W5 ("7px outside its inline-start edge", "7px outside its inline-end edge"); the rows are unchanged.
 
@@ -118,3 +121,15 @@
 
 ## W8-switch-icon-button-wide-ignored: 1 failed, 265 passed, 2 skipped
     1 failed  mx-switch-icon-button small wide > should be under 48px in the axes the table extends, and only those
+
+## W9-sheet-44-tolerance-chromium: 24 failed, 3 passed
+    24 failed  should be the larger of its box and 48px in each axis, centred on its box (22), "should be as wide as each member in a connected group" and the 24px row (2)
+     3 passed  should draw its box at that height (2); with --md-button-container-height at 64px > should stay centred and be the larger of 48px and the box
+
+## W9-sheet-44-tolerance-firefox: 24 failed, 3 passed
+    24 failed  should be the larger of its box and 48px in each axis, centred on its box (22), "should be as wide as each member in a connected group" and the 24px row (2)
+     3 passed  should draw its box at that height (2); with --md-button-container-height at 64px > should stay centred and be the larger of 48px and the box
+
+## W9-sheet-44-tolerance-webkit: 24 failed, 3 passed
+    24 failed  should be the larger of its box and 48px in each axis, centred on its box (22), "should be as wide as each member in a connected group" and the 24px row (2)
+     3 passed  should draw its box at that height (2); with --md-button-container-height at 64px > should stay centred and be the larger of 48px and the box

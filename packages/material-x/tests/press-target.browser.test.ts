@@ -27,7 +27,11 @@ let listeners = new AbortController();
 afterEach(async () => {
   listeners.abort();
   listeners = new AbortController();
-  history.replaceState(null, '', location.pathname + location.search);
+  // Only a link row's press sets the hash. WebKit throws on more than 100
+  // `replaceState` calls in 10 seconds, so a row that left no hash makes none.
+  if (location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   await commands.pointerRelease().catch(() => {});
 });
 
