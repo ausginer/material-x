@@ -105,7 +105,30 @@ Commits are scoped `tproc:`. The record's commits are `repo:`.
 - **Step 3:** `git diff --quiet origin/main...HEAD -- .github/` exits 0, so the pull request, #469, carries `record-baselines`. The `baselines` workflow's proposal and `verify`'s state on the final head are pending when this section is written.
 - **For every worktree:** pulling step 1 deletes `packages/tproc/default-theme.json` from a checkout that had it tracked. A worktree whose tproc is already built rebuilds tproc (`aube exec just build` in `packages/tproc`) before its next run.
 
+## Closure acceptance of #469 on 2026-12-03
+
+**Accepted for closure by the architect at `d76217590`,** the head of #469, on the coordinator's task, read from `origin`. The acceptance is on the condition that `verify` passes on #469's final head. Run 47167540121 on `d76217590` was in progress when this was written. The watcher's merge of `main` after it brings #468, which changes only `.claude/settings.json`. #458 has no `tier:` label, so no comment is due on it, and `Closes #458` closes it at the merge.
+
+- **What it rests on:**
+  - `repo:RD-97`, and this plan at `dd4b9788e`.
+  - The [feature proof](../reviews/default-theme-1/feature-proof-claude.md) at `f77d01c29`, which found nothing.
+  - The architect's own readings at `d76217590`, below.
+- **Properties 1 and 2:**
+  - `src/default-theme.json` is byte-identical to `checks/material-theme.json`.
+  - The probe's reading of the committed file, [`checks/regenerate-implemented.txt`](checks/regenerate-implemented.txt), gives `TonalSpot 2021` 49/49 in all six schemes, as the plan's [reading](checks/regenerate.txt) did for the export. The feature proof ran the probe again.
+- **Property 3:**
+  - `packages/tproc/default-theme.json` is deleted from the tree, and `.gitignore:29` ignores it.
+  - The implementer's and the feature proof's runs show that the build writes it, that `clean-build` removes it, and that the built package reads it.
+- **The hand copies:** `.storybook/preview-frame.css` has `#282b24`, and `variable.ts`'s example has `#4C662B` in both places.
+- **Other files:** besides the images, the branch changes only `.gitignore`, the two theme files, those two files and the record.
+- **Property 4:**
+  - The owner merged the `baselines` proposal #470 into the branch as `d76217590`. It re-records 38 of the 53 images: button 7, button group 2, card 1, checkbox 3, divider 1, loading indicator 1, menu 2, progress indicator 2, radio 3, select 2, slider 8, switch 6. `switch-hovered-selected` is among them.
+  - `verify` 47164069337 on `f77d01c29` failed only in its `chromium` job, on visual rows.
+  - The other 15 images keep their baselines. `baselines.yml` rewrites a baseline only where its comparison fails, and their rows passed at the comparator's threshold (`repo:RD-23`). Their roles either didn't change or changed by a few levels. For example, light `surface` goes from `#F7FBEA` to `#F9FAEF`, and the error roles, `on-primary` and `surface-container-lowest` don't change. The forced-colours rows draw system colours.
+- **No decision is minted, and no finding.** `RD-97`'s status sentence names #469.
+
 ## Revisions
 
 - **2026-12-03** — written, with `RD-97`.
 - **2026-12-03** — the implementer's _Implemented_ section.
+- **2026-12-03** — the closure acceptance of #469 ([above](#closure-acceptance-of-469-on-2026-12-03)). Nothing replaced.
