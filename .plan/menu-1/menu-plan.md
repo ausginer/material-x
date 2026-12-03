@@ -189,6 +189,7 @@ Witness: with the divider's values removed from the menu's styles, the four rows
 - **2026-12-02, `RD-91`'s Q2 restated,** when the owner confirmed that the expressive menu has dividers. Until then, _Waiting on the owner_'s bullet on Q2 said: _"For (a), stage 1 adds the divider's space and its row, a literal from the redline that the owner supplies. For (b), the plan gains a group element first, and the architect amends it before the implementer starts. For (c), nothing changes. Until the answer, the menu draws no space around a divider."_ _Questions for the owner_ recommended _"(a) if the spec page draws a divider, and (b) if it doesn't."_
 - **2026-12-02, the ruling on `RD-91`'s Q2** ([above](#ruling-of-2026-12-02-on-rd-91s-q2)), with `RD-91` property 10 amended. Until then, _The answer in short_ said: _"**One value waits for the owner:** the space around a divider, `RD-91`'s Q2, because the expressive redline draws none. The container's block padding is 2, from that redline ([ruling](#ruling-of-2026-12-02-on-the-expressive-redline))."_ _Waiting on the owner_ said: _"**`RD-91`'s Q2, the space around a divider.** For (a) or (b), stage 1 adds the divider's space and its row, a literal with the answer's source. For (c), nothing changes. Until the answer, the menu draws no space around a divider."_ _Questions for the owner_ listed Q2, recommended (a) if a figure of the spec page measures a divider, and (b) if none does.
 - **2026-12-02, the acceptance of #429** ([below](#acceptance-of-429-2026-12-02)), with #435 amended to r1, and #438 joining the unit once `main` brings #432. Nothing replaced.
+- **2026-12-03, the acceptance of #438** ([below](#acceptance-of-438-2026-12-03)), which ends the open items of the acceptance of #429 for #438. Nothing replaced.
 
 ## Acceptance of #429, 2026-12-02
 
@@ -247,3 +248,28 @@ Otherwise, or after an amendment of #414 or #435, or a change of `RD-86` propert
 - No new finding.
 
 **Next:** an implementer does steps 1 to 3 once #432 and #423 have merged, then a review does step 4. The owner merges #429 after the architect's acceptance of #438 and `verify` on the final head.
+
+## Acceptance of #438, 2026-12-03
+
+**Accepted by the architect at `779739d8d`,** the head of #429, against #438 r0, on the coordinator's task. The acceptance is on the condition that `verify` passes on #429's final head. Run 47126498182 on `779739d8d` was in progress when this record was written. #438 has a `tier:` label, so its _Accepted for closure_ comment names the head on which `verify` passes, once the coordinator relays it. #438 r0 names `repo:RD-20` for its engines and no other decision. This is step 4 of the [acceptance of #429](#acceptance-of-429-2026-12-02). Read from `origin`.
+
+**The conditions of that acceptance hold at `779739d8d`:**
+
+- **The merge `c52e8cc8a` brings only `main`'s commits.** Its second parent, `e77c28684`, is on `main`. Its tree differs from `git merge-tree`'s automatic merge of `74cac1259` and `e77c28684` only in the two files that conflict. `select.spec.browser.test.ts` is `3c082209c`'s file with 118 lines added and none removed. Those lines equal, in order, the 118 that `main` adds to the file after the merge base `be07abc74`. The conflicting image is `main`'s, re-recorded below.
+- **After `3c082209c`, the branch's own changes under `packages/material-x/`** are those of `44223db4c` and `779739d8d`. `44223db4c` removes the entry and its comment from `src/select/styles/default/tokens.ts`, 3 lines, and adds the 21-line _select empty label contract_ block to `select.spec.browser.test.ts`. `779739d8d` changes one image. The other commits change only the record.
+- **The owner read the re-recorded baseline.** #457, the `baselines` workflow's proposal, changes only `select-filled-open-chromium-linux.png`, and the owner merged it into the branch as `779739d8d`. The architect viewed it: #432's field, with the label above the value, over this branch's menu, where Banana is selected, Cherry disabled and Date active. Neither earlier image drew both. `verify` 46981066318 on `bc58e14a5` failed only that row, in Chromium.
+- **`verify` on the final head:** pending, as stated above.
+
+**#438 r0:**
+
+- **Property 1 holds.** Nothing under `src/select/` names a placeholder colour, and nothing under `src/` reads `--_input-text-placeholder-color`, read with `git grep` at `779739d8d`. The [review](reviews/merge-main-438-claude.md) at `bc58e14a5` renders each exported package of the select's tokens. None declares the property, and the probe sees it when `3c082209c`'s entry is restored.
+- **Property 2 holds, and the row is its witness.** The review's [readings](checks/review-438-readings.txt): the row compares an empty select's resting label with each set's `text-field.label-text.color`, resolved by name. It passes in the three engines, and fails in each with the entry removed and the field's label drawn in `--_input-text-placeholder-color` (#438's named failure), and with the label's colour declaration removed. It passes before the repair, in Chromium. `verify` 46981066318 passed the row in Firefox and WebKit.
+- **The outlined row's limit,** which the review names: both sets resolve to `md.sys.color.on-surface-variant`, so today the outlined row can't tell the two sets apart. It resolves its token by name, so it fails if they ever differ. That is what the witness asks.
+
+**The acceptance of #414, #419 and #435 holds,** because each of its conditions holds at this head, with `verify` still to pass.
+
+**Across the coming merge of `main`,** after #455, both acceptances hold under the same conditions. The merge brings only `main`'s commits, and today it merges without a conflict. The owner reads any baseline that is re-recorded, and `verify` passes on the final head. #455 changes core's press-target styles, so a visual row of the select or the menu may need re-recording.
+
+**No decision is minted, no status sentence is owed, and no new finding.**
+
+**Next:** once `verify` passes on #429's final head, the architect posts _Accepted for closure at `<that head>`, revision 0_ on #438, on the coordinator's word. Then the owner merges #429.
