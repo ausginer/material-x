@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/switch/guidelines>
 - Accessibility: <https://m3.material.io/components/switch/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 ## Overview
 
@@ -51,7 +51,7 @@ M3: Switches have a taller and wider track, new color mappings, and the ability 
 Browse the component elements, attributes, tokens, and their values. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"33b1b2925d9ff561"} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Switch** (`md.comp.switch`)
 
@@ -193,7 +193,7 @@ Pressed switches with icons
 | Track | Height | 32dp |
 | Track | Width | 52dp |
 | Track | Outline width | 2dp |
-| Track | Shape | [`md.sys.shape.corner.full`](../styles/shape.md#corner-radius-scale) ⟨store 2026-11-19_06-20-01: full⟩ |
+| Track | Shape | [`md.sys.shape.corner.full`](../styles/shape.md#corner-radius-scale) ⟨store 2026-12-01_23-50-07: full⟩ |
 | Handle | Height (unselected) | 16dp |
 | Handle | Height - with icon | 24dp |
 | Handle | Height (selected) | 24dp |
@@ -202,9 +202,9 @@ Pressed switches with icons
 | Handle | Width - with icon | 24dp |
 | Handle | Width (selected) | 24dp |
 | Handle | Width (pressed) | 28dp |
-| Handle | Shape | [`md.sys.shape.corner.full`](../styles/shape.md#corner-radius-scale) ⟨store 2026-11-19_06-20-01: full⟩ |
+| Handle | Shape | [`md.sys.shape.corner.full`](../styles/shape.md#corner-radius-scale) ⟨store 2026-12-01_23-50-07: full⟩ |
 | State layer | Size | 40dp |
-| State layer | Shape | [`md.sys.shape.corner.full`](../styles/shape.md#corner-radius-scale) ⟨store 2026-11-19_06-20-01: full⟩ |
+| State layer | Shape | [`md.sys.shape.corner.full`](../styles/shape.md#corner-radius-scale) ⟨store 2026-12-01_23-50-07: full⟩ |
 | Target | Size | 48dp |
 | Icon | Size (selected) | 16dp |
 | Icon | Size (unselected) | 16dp |

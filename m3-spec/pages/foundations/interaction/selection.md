@@ -2,7 +2,7 @@
 
 This is a copy. The official page wins wherever this copy differs. Official page: <https://m3.material.io/foundations/interaction/selection>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
 
 Selection is how people interact with UI elements or choose which items to act on
 
@@ -14,7 +14,7 @@ Selection is how people interact with UI elements or choose which items to act o
 
 | Type | Link | Status |
 | --- | --- | --- |
-| Design | [Design Kit (Figma)](http://goo.gle/m3-design-kit) | Available |
+| Design | [Design Kit (Figma)](https://goo.gle/m3-design-kit) | Available |
 
 ### Selection indicators
 
@@ -35,7 +35,7 @@ Selections are inherited by the following components:
 - Sliders
 - Switch
 
-![Seven types of selected components.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm1qhf1tb-1.png?alt=media>) — 1352×644, `just m3-spec-images foundations/interaction/selection` → `.m3-spec-cache/images/foundations/interaction/selection/tab-1-1.png`
+![Seven types of selected components.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx3te90b-01.png?alt=media>) — 2704×1288, `just m3-spec-images foundations/interaction/selection` → `.m3-spec-cache/images/foundations/interaction/selection/tab-1-1.png`
 
 Selected components:
 
@@ -56,12 +56,12 @@ The following components use an active indicator to represent which item is curr
 
 The color and shape of the active indicator varies between components. In these components, only one item should be selected at a time.
 
-![Tabs and navigation drawer with one destination item selected. Selection is identified with an active indicator.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwvowprh-2.png?alt=media>) — 1352×600, `just m3-spec-images foundations/interaction/selection` → `.m3-spec-cache/images/foundations/interaction/selection/tab-1-2.png`
+![Tabs and navigation drawer with one destination item selected. Selection is identified with an active indicator.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmx3tfixw-02.png?alt=media>) — 1352×600, `just m3-spec-images foundations/interaction/selection` → `.m3-spec-cache/images/foundations/interaction/selection/tab-1-2.png`
 
 Selected components with active indicators:
 
 1. Tab
-2. Navigation drawer
+2. Expanded navigation rail
 
 ### Types of selection
 
@@ -76,7 +76,7 @@ Video: Touch used to select 3 list items one after another. — 2704×1192, <htt
 
 Items in a list selected via touch
 
-#### Entering and exiting selection mode
+#### Entering & exiting selection mode
 
 To select an item and enter selection mode, long press the item or use a shortcut, such as tapping the item’s avatar. To select additional items, tap each of them.
 
@@ -88,7 +88,7 @@ Entering and exiting selection mode
 
 #### Larger selections
 
-To select multiple items simultaneously, long press and drag across items. Don’t use this gesture combination if it is already in use to pick up and move items, like cards.
+To select multiple items simultaneously, long press and drag across items. Don’t use this gesture combination if it's already in use to pick up and move items, like cards.
 
 Video: Long press and drag used to select multiple images in a photo feed. — 1312×1984, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwvp1iai-GM3-Foundations-Interaction-Selection-Guidelines-3-v01.mp4?alt=media>
 

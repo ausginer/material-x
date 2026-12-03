@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/floating-action-button/guidelines>
 - Accessibility: <https://m3.material.io/components/floating-action-button/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
 
 Left out of this copy:
 
@@ -97,7 +97,7 @@ In the expressive update, the **primary**, **secondary**, and **tertiary** set c
 Use the table's menu to select a token set. FAB tokens are organized by size and color. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"41587918e51cca98","sets":["FAB - Size - Regular","FAB - Size - Medium","FAB - Size - Large","FAB - Color - Tonal primary","FAB - Color - Tonal secondary","FAB - Color - Tonal tertiary","FAB - Color - Primary","FAB - Color - Secondary","FAB - Color - Tertiary"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **FAB - Size - Regular** (`md.comp.fab`)
 
@@ -287,7 +287,7 @@ FABs can use several combinations of **color** and **on-color** styles, such as 
 ### States
 
 States are visual representations used to communicate the status of a component or interactive element.  
-When using a non-default color mapping for FABs, make sure the state layer color is the same as the icon color. For example, the state layer color for the **primary** color style should be `md.sys.color.primary` ⟨store 2026-11-19_06-20-01: md.ref.palette.primary40⟩.
+When using a non-default color mapping for FABs, make sure the state layer color is the same as the icon color. For example, the state layer color for the **primary** color style should be `md.sys.color.primary` ⟨store 2026-12-01_23-50-07: md.ref.palette.primary40⟩.
 
 ![4 states of a FAB shown in light and dark themes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkc6fdu1-06-3P.png?alt=media>) — 2048×1200, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/specs-4.png`
 
@@ -360,7 +360,7 @@ Note: The small FAB is no longer recommended.
 
 The FAB is the smallest size, and is best used in [compact windows](../foundations/layout/breakpoints.md#compact) where other actions may be present on screen.  
 The medium FAB is recommended for most situations, and works best in compact and [medium windows](../foundations/layout/breakpoints.md#medium). Use it for important actions without taking up too much space.  
-A large FAB is useful in any window size when the layout calls for a clear and prominent primary action, but is best suited for [expanded](../foundations/layout/breakpoints.md#expanded) and larger breakpoints, where its size helps draw attention.
+A large FAB is useful in any breakpoint when the layout calls for a clear and prominent primary action, but is best suited for [expanded](../foundations/layout/breakpoints.md#expanded) and larger breakpoints, where its size helps draw attention.
 
 ![A medium FAB over an email app UI.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmkapq84r-04.png?alt=media>) — 656×600, `just m3-spec-images components/floating-action-button` → `.m3-spec-cache/images/components/floating-action-button/guidelines-4.png`
 

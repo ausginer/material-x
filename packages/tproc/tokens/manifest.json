@@ -1,13 +1,13 @@
 {
-  "storeVersion": 3,
+  "storeVersion": 4,
   "source": {
     "baseUrl": "https://m3.material.io/_dsm/data/dsdb-m3/",
-    "release": "2026-11-19_06-20-01",
+    "release": "2026-12-01_23-50-07",
     "databases": [
       {
-        "versionName": "41.1.12",
-        "versionId": "4ae102170fee99b1",
-        "publishTime": "2026-11-12T16:31:36.692418Z"
+        "versionName": "42.0.1",
+        "versionId": "6e7016ef0b5a7a82",
+        "publishTime": "2026-11-20T20:27:30.919595Z"
       }
     ]
   },
@@ -287,6 +287,7 @@
       "componentId": "484a63be03b01a17",
       "componentName": "Chips",
       "tokenSetNames": [
+        "md.comp.chips",
         "md.comp.assist-chip",
         "md.comp.filter-chip",
         "md.comp.input-chip",
@@ -974,6 +975,10 @@
     {
       "path": "sets/md.comp.switch.json",
       "sha256": "8f369672d701c4ddd1e10de2e3011458bb97fe723f9967bbcf9dbfef3c6ba5fc"
+    },
+    {
+      "path": "sets/md.comp.chips.json",
+      "sha256": "7c71b8a106980ebaab0c4071bf4019d3a8a2e4b9066daae7762f1b71101bd7aa"
     },
     {
       "path": "sets/md.comp.assist-chip.json",

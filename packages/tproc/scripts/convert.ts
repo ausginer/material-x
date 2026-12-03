@@ -115,7 +115,8 @@ function variationAxes(axis: Spec): Spec {
   };
 }
 
-const LITERALS = {
+/** The literal fields that a value and a resolved value spell alike. */
+const SHARED_LITERALS = {
   color: {
     'red?': 'number',
     'green?': 'number',
@@ -134,14 +135,6 @@ const LITERALS = {
     'topRight?': LENGTH,
     'bottomLeft?': LENGTH,
     'bottomRight?': LENGTH,
-  },
-  type: {
-    fontNameTokenName: 'string',
-    fontWeightTokenName: 'string',
-    fontSizeTokenName: 'string',
-    fontTrackingTokenName: 'string',
-    lineHeightTokenName: 'string',
-    'variationAxes?': variationAxes({ axisValueTokenName: 'string' }),
   },
   opacity: 'number',
   numeric: 'number',
@@ -166,6 +159,22 @@ const LITERALS = {
   elevation: LENGTH,
   svgPath: 'string',
   undefined: 'boolean',
+} as const satisfies Record<
+  Exclude<keyof Literal, 'type' | 'colorAndOpacity'>,
+  Spec
+>;
+
+const LITERALS = {
+  ...SHARED_LITERALS,
+  type: {
+    fontNameTokenName: 'string',
+    fontWeightTokenName: 'string',
+    fontSizeTokenName: 'string',
+    fontTrackingTokenName: 'string',
+    lineHeightTokenName: 'string',
+    'variationAxes?': variationAxes({ axisValueTokenName: 'string' }),
+  },
+  colorAndOpacity: { baseTokenName: 'string' },
 } as const satisfies Record<keyof Literal, Spec>;
 
 const VALUE_FIELDS: Readonly<Record<string, Spec>> = {
@@ -174,7 +183,7 @@ const VALUE_FIELDS: Readonly<Record<string, Spec>> = {
 };
 
 const RESOLVED_LITERALS = {
-  ...LITERALS,
+  ...SHARED_LITERALS,
   type: {
     fontNames: FONT_NAMES,
     fontWeight: 'number',

@@ -1,0 +1,150 @@
+#460, by the architect, 2026-12-03, on repo/tokens-42-1 from origin/main at
+48d1729c0, in slot h. A probe of the store's update to the site's database
+42.0.1, and of the refresh of the 19 pages that tokens.yml named. Every change
+was reverted after it was read: the slot is clean at 48d1729c0, and
+material-x's rebuilt output matches the baseline again. Upstream's tables were
+downloaded into the session's scratch directory for the key scan, never into
+the repository. Only key paths and token names are recorded here.
+
+== 1. material-x's baseline build, before any change
+cd packages/material-x && aube exec just build-prepare && aube exec just build-lib
+  exit 0; 260 built files (*.js, *.d.ts, *.css), 58 of them *.css.js, copied aside.
+
+== 2. The update, as the converter stands
+cd packages/tproc && aube exec just update-tokens --current --report <scratch>
+  Error: TOKEN_TABLE.484a63be03b01a17: md.comp.chips.filter.elevated.unselected.container.color:
+         values.colorAndOpacity: is neither kept nor dropped
+  exit 1. The store is unchanged.
+
+== 3. Every key path, release against release
+All 39 tables of the manifest, fetched from both releases:
+  2026-11-19_06-20-01 (41.1.12) and 2026-12-01_23-50-07 (42.0.1).
+A scratch script lists each JSON key path (array items as [], ids as <id>)
+that one release has and the other lacks:
+  NEW  .system.values[].colorAndOpacity                1 occurrence, TOKEN_TABLE.484a63be03b01a17 (Chips)
+  NEW  .system.values[].colorAndOpacity.baseTokenName  1 occurrence, same table
+  GONE .system.dsdbVersion                             in all 39 tables at 41.1.12
+  GONE .system._isResolved                             in all 39 tables at 41.1.12
+  GONE .system.parentVersionsMapping.<id>.dsdbVersion  1 table at 41.1.12
+  GONE .system.parentVersionsMapping.<id>._isResolved  1 table at 41.1.12
+No other key path differs. The four gone paths are under keys that
+RECORD_KEYS already drops.
+
+== 4. The one token with the new field
+md.comp.chips.filter.elevated.unselected.container.color, a new token, tokenValueType COLOR:
+  values: [ { "colorAndOpacity": { "baseTokenName": "md.sys.color.surface-container-low" } } ]
+  contextualReferenceTree: 24 entries; in each, the root's one child node is
+    md.sys.color.surface-container-low; 18 resolve to a color, 6 (iOS) to {"undefined": true}.
+  In the rendered context (3p, web, light) the resolved color is
+    {red 0.96862745, green 0.9490196, blue 0.98039216, alpha 1} = #f7f2fa, which is
+    md.sys.color.surface-container-low's own value in the same context: the base color at full opacity.
+At 41.1.12 the token doesn't exist.
+
+== 5. The update with a provisional rule (reverted)
+Provisional: LITERALS += colorAndOpacity: { baseTokenName: 'string' } in scripts/convert.ts;
+toCSSValue maps it to baseTokenName. schema.ts untouched, so typecheck fails (step 9).
+cd packages/tproc && aube exec just update-tokens --current --report <scratch>
+  Wrote 184 files to …/packages/tproc/tokens/, with 0 conflicts
+  then the freshness check: site release 2026-12-01_23-50-07, the same 19 pages as #460 names.
+The report:
+  release 2026-12-01_23-50-07, database 42.0.1 (version 6e7016ef0b5a7a82, published 2026-11-20T20:27:30.919595Z)
+  sets: 182; covered copies: 2245, of 346 tokens; conflicts: 0
+  Tokens added: 76, all in md.comp.chips
+  Tokens removed: 0
+  Deprecations added: 18, all in md.comp.chips (tokens that are new and deprecated already):
+    - `md.comp.chips.selected.dragged.state-layer.opacity`, replaced by `md.comp.chips.dragged.state-layer.opacity`
+    - `md.comp.chips.unselected.dragged.state-layer.opacity`, replaced by `md.comp.chips.dragged.state-layer.opacity`
+    - `md.comp.chips.selected.pressed.state-layer.opacity`, replaced by `md.comp.chips.pressed.state-layer.opacity`
+    - `md.comp.chips.unselected.pressed.state-layer.opacity`, replaced by `md.comp.chips.pressed.state-layer.opacity`
+    - `md.comp.chips.pressed.shape.motion`, replaced by `md.comp.chips.pressed.container.shape.motion`
+    - `md.comp.chips.pressed.shape`, replaced by `md.sys.shape.corner.small`
+    - `md.comp.chips.focused.indicator.outline.offset`, replaced by `md.comp.chips.focused.indicator.offset`
+    - `md.comp.chips.selected.focused.state-layer.opacity`, replaced by `md.sys.state.focus.state-layer-opacity`
+    - `md.comp.chips.unselected.focused.state-layer.opacity`, replaced by `md.comp.chips.focused.state-layer.opacity`
+    - `md.comp.chips.selected.hovered.state-layer.opacity`, replaced by `md.comp.chips.hovered.state-layer.opacity`
+    - `md.comp.chips.unselected.hovered.state-layer.opacity`, replaced by `md.comp.chips.hovered.state-layer.opacity`
+    - `md.comp.chips.selected.shape`, replaced by `md.comp.chips.selected.container.shape`
+    - `md.comp.chips.unselected.shape`, replaced by `md.comp.chips.unselected.container.shape`
+    - `md.comp.chips.height`, replaced by `md.comp.chips.container.height`
+    - `md.comp.chips.padding.top`, replaced by `md.comp.chips.padding.vertical`
+    - `md.comp.chips.label-text`, replaced by `md.comp.chips.label-text.type`
+    - `md.comp.chips.with-avatar.padding.leading`, replaced by `input.with-avatar.padding.leading`
+    - `md.comp.chips.padding.bottom`, replaced by `md.comp.chips.padding.vertical`
+  Selected values changed, in the rendered context: 0
+The store's diff:
+  manifest.json: the release, the database's versionName, version id and publish time;
+    the Chips row's tokenSetNames gains "md.comp.chips" first:
+    ["md.comp.chips","md.comp.assist-chip","md.comp.filter-chip","md.comp.input-chip","md.comp.suggestion-chip"];
+    the file row of sets/md.comp.chips.json. fetchDate unchanged (the same day as #461's).
+  new: sets/md.comp.chips.json, displayName "Chips", 76 tokens, 18 deprecated, 914611 bytes.
+  Every other file of the store, context.json and the 182 existing set files, byte-identical.
+grep -rln 'md.comp.chips\|md-comp-chips' packages/material-x/src: no match.
+
+== 6. material-x's build after the update
+aube exec just build-prepare && aube exec just build-lib: exit 0
+diff -rq <baseline> <after>: no difference; the same 260 files, no file added.
+
+== 7. The copy, built from that store
+aube exec just m3-spec-check: exit 1, names index.md, manifest.json and 79 pages.
+aube exec just m3-spec-build: "Built the copy: 81 files changed".
+Every changed line names the store's release (the attribution and each generated
+part's head) or is a page's SHA-256 in manifest.json. No value and no gap changes.
+components/chips' module names "Chip - Assist", "Chip - Filter", "Chip - Input",
+"Chip - Suggestion", so the new set "Chips" isn't in the page's table.
+
+== 8. The 19 pages, pulled one at a time, after the build
+for each page: aube exec just m3-spec-pull <page> --report <scratch>
+  every pull exits 0. No refusal, no signal that no rule covers, no page with no content file.
+Pages changed, as the reports list them:
+  components/buttons: Overview
+  components/carousel: Guidelines
+  components/floating-action-button: Guidelines
+  components/lists: Specs, Guidelines, Accessibility
+  components/menus: Guidelines
+  components/navigation-bar: Overview
+  components/search: Guidelines
+  components/tabs: Guidelines
+  styles/elevation: Overview, Applying elevation, Tokens
+Pages left out, and still left out for the same reason:
+  components/navigation-drawer (the Expressive update's note, RD-94 property 13)
+  styles/motion/easing-and-duration (450-Q4)
+Pages that the reports list as unchanged, whose Markdown changes only in the
+attribution's page release and pull date:
+  components/radio-button, components/snackbar, components/time-pickers,
+  foundations/layout/breakpoints, styles/color/system, styles/typography
+Pages that the reports list as unchanged, whose Markdown does change:
+  foundations/interaction/inputs: 92 lines (text and images)
+  foundations/interaction/selection: 14 lines
+  Both have no "## " tab heading. pull.ts's tabsOf() splits a page at "## "
+  headings, so a page with one section has no tabs and is never in "Pages
+  changed". 15 pages of the copy have no tab heading.
+Links to a page outside the manifest, kept at their absolute address: 5, on
+  components/menus, components/radio-button, components/snackbar and
+  components/tabs, all to /m3/pages/understanding-layout/… or
+  /google-material-3/pages/dynamic-color/overview.
+No generated token module changes on any pulled page. The lists page's Specs
+tab changes in its anatomy text, not its token module. Its Guidelines tab now
+says that a trailing icon shows status and isn't interactive.
+
+== 9. tproc with the provisional rule
+aube exec just test: 14 files, 359 tests passed.
+aube exec just typecheck: exit 2, only the provisional rule's two errors:
+  scripts/convert.ts(169,3): TS2353 'colorAndOpacity' does not exist in type Record<keyof Literal, Spec>
+  src/processToken.ts(40,5): TS2339 Property 'colorAndOpacity' does not exist on type 'StoredValue'
+
+== 10. Code that cites the refreshed pages
+grep -rn m3.material.io/ packages/*/tests packages/*/src, for the 17 kept pages:
+  no spec row's source: comment; MDX links, stories and two spec-consistency.md references only.
+
+== 11. Revert
+git checkout -- packages m3-spec; rm packages/tproc/tokens/sets/md.comp.chips.json
+git status --short: clean at 48d1729c0
+material-x rebuilt: byte-identical to step 1's baseline.
+
+== 12. Open pull requests, 2026-12-03
+#466 merged (48d1729c0 is its merge).
+#467 material-x/button-height-1: packages/material-x button styles and tests. No shared file.
+#469 repo/default-theme-1: packages/tproc/default-theme.json, src/default-theme.json,
+  src/variable.ts, .storybook, and 38 visual baselines. No shared file. It
+  changes md.sys.color.* values, which come from the theme, not the store.
+#425 repo/fmt-final-newline-1: 100 files, none under m3-spec/ or packages/tproc/.
