@@ -1,0 +1,77 @@
+import { expect, it } from 'vitest';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
+
+// Reviewer's probe for #463 r1 (PR #467): heights at every size, above and
+// below each size's container height, one-line and wrapped, and an icon
+// button holding a text span.
+const SIZES = { xsmall: 32, small: 40, medium: 56, large: 96, xlarge: 136 } as const;
+const box = (el: HTMLElement): HTMLElement => el.shadowRoot!.querySelector<HTMLElement>('.host')!;
+
+async function make(tag: string, html: string, size: string, height: string | null, width?: number) {
+  const c = document.createElement('div');
+  if (width) c.style.width = `${width}px`;
+  const el = document.createElement(tag);
+  el.innerHTML = html;
+  if (size !== 'small') el.setAttribute('size', size);
+  if (height) el.style.setProperty('--md-button-container-height', height);
+  c.append(el);
+  document.body.append(c);
+  await whenFontsReady();
+  await nextFrame();
+  return { c, el };
+}
+
+it('probe', async () => {
+  const out: Record<string, unknown> = {};
+  for (const [size, h] of Object.entries(SIZES)) {
+    for (const v of [null, `${h - 8}px`, `${h + 24}px`]) {
+      const key = `${size}@${v ?? 'unset'}`;
+      const row: Record<string, unknown> = {};
+      for (const [tag, html, part] of [
+        ['mx-button', 'Button', null],
+        ['mx-link-button', 'Button', null],
+        ['mx-switch-button', 'Button', null],
+        ['mx-icon-button', '<mx-icon>star</mx-icon>', null],
+        ['mx-switch-icon-button', '<mx-icon>star</mx-icon>', null],
+        ['mx-split-button', '<span slot="icon">star</span>Button', '[part="leading"]'],
+        ['mx-split-button', '<span slot="icon">star</span>Button', '[part="trailing"]'],
+      ] as const) {
+        const { c, el } = await make(tag, html, size, v);
+        const b = part ? box(el.shadowRoot!.querySelector<HTMLElement>(part)!) : box(el);
+        row[part ? `split${part.includes('lead') ? 'L' : 'T'}` : tag.replace('mx-', '')] = b.getBoundingClientRect().height;
+        c.remove();
+      }
+      for (const tag of ['mx-button', 'mx-link-button', 'mx-switch-button']) {
+        const { c, el } = await make(tag, 'Download the file', size, v, 60);
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const rects = [...r.getClientRects()].filter((x) => x.width > 0);
+        const bb = box(el).getBoundingClientRect();
+        row[`wrap:${tag.replace('mx-', '')}`] = {
+          lines: new Set(rects.map((x) => Math.round(x.top))).size,
+          box: bb.height,
+          textTop: Math.round(Math.min(...rects.map((x) => x.top)) - bb.top),
+          textBottom: Math.round(Math.max(...rects.map((x) => x.bottom)) - bb.bottom),
+        };
+        c.remove();
+      }
+      out[key] = row;
+    }
+  }
+  for (const v of [null, '64px']) {
+    for (const tag of ['mx-icon-button', 'mx-switch-icon-button']) {
+      const { c, el } = await make(tag, '<span>star</span>', 'small', v);
+      out[`textspan ${tag}@${v ?? 'unset'}`] = box(el).getBoundingClientRect().height;
+      c.remove();
+    }
+  }
+  console.log(`PROBE ${JSON.stringify(out)}`);
+  expect(`PROBE ${JSON.stringify(out)} END`).toBe("SHOW");
+});

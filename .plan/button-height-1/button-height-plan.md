@@ -2,6 +2,8 @@
 
 **Planned 2026-12-03 by the architect, on `material-x/button-height-1`,** for #463, requested by the coordinator. Read at `origin/main` `3af840896`, with #463 at revision 0. No decision states #463's properties, and this plan mints none. #463 is amended to revision 1 with it: property 2's witness gains a row on a wrapped label ([below](#the-amendment-of-463)). The labels `BH-…` are local to this plan. **Ready for the implementer.** Nothing waits on the owner.
 
+**#467's closure acceptance is recorded here,** at `98ed17e4e`, where `verify` passed ([record](#closure-acceptance-of-467-on-2026-12-03)).
+
 ## The answer in short
 
 - **The cap stays, and reads the height that the padding reads.** `.host`'s `max-block-size` is `--md-button-container-height`, with the size's container height as its fallback, as the padding and the full shape already have it.
@@ -92,6 +94,21 @@ On one pull request, with `Closes #463`:
 
 **Revision 1, by the architect, with this plan.** #463 r0's witness for property 2 named only rows that no removal of the cap fails (_Readings_, item 3). Property 2's witness gains BH-T2's row: a wrapped label's box keeps the size's container height with the property unset, and the value with it set. The body also names this plan under _Evidence_. Nothing else in the body changes.
 
+## Closure acceptance of #467 on 2026-12-03
+
+**Accepted by the architect at `98ed17e4e`, where `verify`'s run 47158709397 passed,** on the coordinator's task. #467 implements this plan and closes #463 at revision 1. It merged on 2026-12-03 as `3d15cd7d9`. The acceptance was given before the merge, on the condition that `verify` passed on that head, and the coordinator read the run. Before the merge the branch merged `main` as `1b71b9129`, which carries the branch's diff from `98ed17e4e` unchanged and adds only `main`'s commits, and `verify`'s run 47169304192 passed there. The record was written after the merge: a commit on `material-x/button-height-1` would have moved the head and restarted `verify`.
+
+- **The head** is this plan's commit, `7db226c60`, and the implementation, `98ed17e4e`. The plan doesn't change.
+- **BH-D1:** the default sheet's `:host` names the height once as `--_height`, and the full shape, the block padding and `.host`'s `max-block-size` read it. The header comment on `--md-button-container-height` says that it sets the cap. The name collides with nothing. `mx-linear-progress-indicator` reads a `--_height` that its own token sheet declares on its host, and no button token set has a `height` token.
+- **The rows:** BH-T1 in `button.override.spec.browser.test.ts`, and BH-T2 in `button-label-breaks.browser.test.ts`, whose unset row's oracle is the same button's one-line box, which `button.spec.browser.test.ts` holds at the size's container height. The press-target spec's 64px case reads the default size. No baseline changes, and the pull request doesn't carry `record-baselines`.
+- **What the acceptance rests on:**
+  - the reviewer's [feature proof](../reviews/button-height-1/feature-proof-claude.md), with no findings: 116 of 116 rows in each engine, `main`'s cap failing 18 rows in each, the cap removed failing BH-T2's 6, and a probe of seven cases at five sizes with the same box heights in the three engines;
+  - the implementer's [report](button-height-report.md);
+  - this reading of the head. I ran no tests myself. `verify`'s run on the head verified the engines.
+- **Not a finding:** an `mx-icon-button` or `mx-switch-icon-button` holding a text span instead of an `mx-icon` is 36px high unset, on `main` too, and 60px at 64px. Its content is the span's 20px line rather than the 24px icon that the padding assumes. The slot takes icon content, the page's example and the rows use `mx-icon`, and the sheet doesn't guard content outside that (`CONTRIBUTING.md`: a library for a truthful developer).
+- **Owed:** nothing for this unit. #294 owns what a wrapped label does, and changes BH-T2 when it changes that.
+
 ## Revisions
 
 - **2026-12-03** — written, with #463 amended to revision 1.
+- **2026-12-03, #467's closure acceptance** ([above](#closure-acceptance-of-467-on-2026-12-03)), recorded here on the coordinator's direction after the merge. Nothing else in the plan changed.
