@@ -1,21 +1,30 @@
 /*
  * The press target: the area around a control that takes its presses, at
- * least 48px in each axis and centred on the host's box, with no paint and no
- * layout. A control adopts this sheet and puts an element with the class
- * `press-target` in its shadow tree, whose containing block is the host's box:
- * the positioned host, or a positioned element that fills it.
+ * least 48px in each axis and centred on the control's box, with no paint and
+ * no layout. A control adopts this sheet and gives the class `press-target` to
+ * an element of its shadow tree whose containing block is the control's box:
+ * an empty element inside the positioned host or native `<button>` or `<a>`,
+ * or the control's own invisible `<input>`.
  *
- * A press, a hover and a pointer's `:active` on the element are its host's,
- * because the element is in the host's shadow tree. Where an ancestor clips
- * its overflow, or another element is painted over the area, the press goes
- * there.
+ * A press, a hover and a pointer's `:active` on the element are the control's,
+ * because the element is in its shadow tree and inside the element that owns
+ * the activation, or is that element. Where an ancestor clips its overflow, or
+ * another element is painted over the area, the press goes there.
  *
  * 48px is the Material spec pages' target size, which no token gives. Each
- * inset is the share of the 48px that the host's box doesn't reach, so an
+ * inset is the share of the 48px that the control's box doesn't reach, so an
  * axis already 48px or larger has no inset.
+ *
+ * `--_press-target-min-inline-size: 0px`, set on the element or inherited
+ * from an ancestor, turns off the inline extension, so the area's inline size
+ * is the control's own. A connected button group sets it on its members, which
+ * stand 2px apart, so that no member takes presses inside its neighbour's box.
  */
 .press-target {
   position: absolute;
   inset-block: min(0px, (100% - 48px) / 2);
-  inset-inline: min(0px, (100% - 48px) / 2);
+  inset-inline: min(
+    0px,
+    (100% - var(--_press-target-min-inline-size, 48px)) / 2
+  );
 }
