@@ -1,0 +1,162 @@
+#454, by the architect, 2026-12-03, on repo/scroll-fields-tokens-1 from
+origin/main 5e65f413d, in slot c. Upstream's tables were read in memory or in
+the session's scratch directory, and no raw table is kept. Every change to the
+store and the copy below was reverted after it was read: this branch carries
+only the plan.
+
+== 1. Upstream serves the scroll field's table
+curl https://m3.material.io/_dsm/data/dsdb-m3/<release>/TOKEN_TABLE.42f95ef205743188.json
+  2026-11-19_06-20-01  200  1006791 bytes  system.version.versionName 41.1.12
+  2026-12-01_23-50-07  200               system.version.versionName 42.0.1
+The id is the one that m3-spec/pages/components/scroll-fields.md's token module
+names. At the store's release the table's version is the store's database,
+41.1.12, version 4ae102170fee99b1. It carries one set, md.comp.scroll-field,
+"Scroll field", with 28 tokens and no deprecationMessage. The same 28 names are
+in the table at 2026-12-01_23-50-07.
+
+== 2. The store with the row added, at the store's own release
+manifest.json's tables gained a row {"kind":"TOKEN_TABLE","componentId":"42f95ef205743188",
+"componentName":null,"tokenSetNames":[]}, which the update fills in, then, in
+packages/tproc:
+  node scripts/update-tokens.ts --release 2026-11-19_06-20-01 --report <file>
+  → Wrote 183 files to …/packages/tproc/tokens/, with 0 conflicts
+
+The report:
+  # Token store conversion
+
+  - release: 2026-11-19_06-20-01
+  - database 41.1.12 (version 4ae102170fee99b1, published 2026-11-12T16:31:36.692418Z)
+  - sets: 181
+  - covered copies: 2230, of 346 tokens. Each is a table's copy of another table's token, kept from the copy that covers it.
+  - conflicts: 0. A token, set, context or group conflict keeps the table read first. A value conflict is a child node stored without its value's index.
+
+  Against the store it replaces: release 2026-11-19_06-20-01, database 41.1.12.
+
+  ## Tokens added: 28
+
+  ### `md.comp.scroll-field`
+
+  - `md.comp.scroll-field.hovered.state-layer.opacity`
+  - `md.comp.scroll-field.container-4-digits.min-width`
+  - `md.comp.scroll-field.container-3-digits.min-width`
+  - `md.comp.scroll-field.container-2-digits.min-width`
+  - `md.comp.scroll-field.selection.transition`
+  - `md.comp.scroll-field.active.container.outline.width`
+  - `md.comp.scroll-field.item.selected.label-text.type`
+  - `md.comp.scroll-field.item.unselected.label-text.type`
+  - `md.comp.scroll-field.container.shape`
+  - `md.comp.scroll-field.items.gap`
+  - `md.comp.scroll-field.container.min-height`
+  - `md.comp.scroll-field.container.height`
+  - `md.comp.scroll-field.active.caret.color`
+  - `md.comp.scroll-field.active.item.selected.color`
+  - `md.comp.scroll-field.active.container.outline.color`
+  - `md.comp.scroll-field.state-layer.color`
+  - `md.comp.scroll-field.item.selected.color`
+  - `md.comp.scroll-field.item.unselected.color`
+  - `md.comp.scroll-field.container.color`
+  - `md.comp.scroll-field.active.item.selected.disabled.color`
+  - `md.comp.scroll-field.active.container.disabled.outline.opacity`
+  - `md.comp.scroll-field.active.container.disabled.outline.color`
+  - `md.comp.scroll-field.item.disabled.opacity`
+  - `md.comp.scroll-field.container.disabled.opacity`
+  - `md.comp.scroll-field.focused.indicator.outline.outer-offset`
+  - `md.comp.scroll-field.focused.indicator.thickness`
+  - `md.comp.scroll-field.focused.state-layer.opacity`
+  - `md.comp.scroll-field.focused.indicator.color`
+
+  ## Tokens removed: 0
+
+  ## Deprecations added: 0
+
+  ## Selected values changed, in the rendered context: 0
+
+The diff of the store: manifest.json's fetchDate, the row filled in as
+{"componentName":"Scroll fields","tokenSetNames":["md.comp.scroll-field"]},
+and the file row of the one new file, sets/md.comp.scroll-field.json
+(sha256 4aaa11969ec184a306278e7c54fafb35544f4e03f1187c78b876148bfb031d4b).
+No other store file changed. A second run gave the same file, byte for byte.
+grep 'md.comp.scroll' packages/material-x/src: no match, so material-x's
+generated CSS can't change.
+
+== 3. The copy, built offline from that store
+node .scripts/m3-spec/build.ts --check   (store updated, copy not built)
+  exit 1
+  The copy differs from what the build writes from the store: manifest.json, pages/components/scroll-fields.md. Run `just m3-spec-build`.
+node .scripts/m3-spec/build.ts           → Built the copy: 2 files changed
+node .scripts/m3-spec/build.ts --check
+  exit 0
+  The copy matches the store.
+
+The page's diff; the copy's manifest changed only in this page's sha256:
+  diff --git a/m3-spec/pages/components/scroll-fields.md b/m3-spec/pages/components/scroll-fields.md
+  index e27b83d1e..6553d1dea 100644
+  --- a/m3-spec/pages/components/scroll-fields.md
+  +++ b/m3-spec/pages/components/scroll-fields.md
+  @@ -37,7 +37,38 @@ Select a component variant below to see its elements, attributes, tokens, and th
+   <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"42f95ef205743188"} -->
+   Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+
+  -Gap: the TOKEN_TABLE table of component 42f95ef205743188, which the store's manifest doesn't list.
+  +**Scroll field** (`md.comp.scroll-field`)
+  +
+  +| Token | Value |
+  +| --- | --- |
+  +| `md.comp.scroll-field.hovered.state-layer.opacity` | md.sys.state.hover.state-layer-opacity |
+  +| `md.comp.scroll-field.container-4-digits.min-width` | 186px |
+  +| `md.comp.scroll-field.container-3-digits.min-width` | 120px |
+  +| `md.comp.scroll-field.container-2-digits.min-width` | 100px |
+  +| `md.comp.scroll-field.selection.transition` | md.sys.motion.spring.fast.spatial |
+  +| `md.comp.scroll-field.active.container.outline.width` | 2px |
+  +| `md.comp.scroll-field.item.selected.label-text.type` | md.sys.typescale.emphasized.display-large |
+  +| `md.comp.scroll-field.item.unselected.label-text.type` | md.sys.typescale.display-medium |
+  +| `md.comp.scroll-field.container.shape` | md.sys.shape.corner.large |
+  +| `md.comp.scroll-field.items.gap` | md.sys.measurement.space200 |
+  +| `md.comp.scroll-field.container.min-height` | 120px |
+  +| `md.comp.scroll-field.container.height` | 200px |
+  +| `md.comp.scroll-field.active.caret.color` | md.sys.color.primary |
+  +| `md.comp.scroll-field.active.item.selected.color` | md.sys.color.primary |
+  +| `md.comp.scroll-field.active.container.outline.color` | md.sys.color.primary |
+  +| `md.comp.scroll-field.state-layer.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.item.selected.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.item.unselected.color` | md.sys.color.outline |
+  +| `md.comp.scroll-field.container.color` | md.sys.color.surface-container-lowest |
+  +| `md.comp.scroll-field.active.item.selected.disabled.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.active.container.disabled.outline.opacity` | md.sys.state.disabled.state-layer-opacity |
+  +| `md.comp.scroll-field.active.container.disabled.outline.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.item.disabled.opacity` | md.sys.state.disabled.state-layer-opacity |
+  +| `md.comp.scroll-field.container.disabled.opacity` | md.sys.state.disabled.state-layer-opacity |
+  +| `md.comp.scroll-field.focused.indicator.outline.outer-offset` | md.sys.state.focus-indicator.outer-offset |
+  +| `md.comp.scroll-field.focused.indicator.thickness` | md.sys.state.focus-indicator.thickness |
+  +| `md.comp.scroll-field.focused.state-layer.opacity` | md.sys.state.focus.state-layer-opacity |
+  +| `md.comp.scroll-field.focused.indicator.color` | md.sys.color.secondary |
+   <!-- /m3-spec:tokens -->
+
+   ### Anatomy
+
+== 4. The site's release and the copy's freshness, the same day
+readCurrentRelease() → 2026-12-01_23-50-07, whose database is 42.0.1 (version
+6e7016ef0b5a7a82, created 2026-11-20T20:27:30.919595Z). tokens.yml last ran on
+2026-11-30, by schedule, and no tokens-release issue is open.
+node .scripts/m3-spec/fresh.ts:
+  site: release 2026-12-01_23-50-07
+  components/buttons: the page changed — just m3-spec-pull components/buttons
+  components/carousel: the page changed — just m3-spec-pull components/carousel
+  components/floating-action-button: the page changed — just m3-spec-pull components/floating-action-button
+  components/lists: the page changed — just m3-spec-pull components/lists
+  components/menus: the page changed — just m3-spec-pull components/menus
+  components/navigation-bar: the page changed — just m3-spec-pull components/navigation-bar
+  components/navigation-drawer: the page changed — just m3-spec-pull components/navigation-drawer
+  components/radio-button: the page changed — just m3-spec-pull components/radio-button
+  components/search: the page changed — just m3-spec-pull components/search
+  components/snackbar: the page changed — just m3-spec-pull components/snackbar
+  components/tabs: the page changed — just m3-spec-pull components/tabs
+  components/time-pickers: the page changed — just m3-spec-pull components/time-pickers
+  foundations/interaction/inputs: the page changed — just m3-spec-pull foundations/interaction/inputs
+  foundations/interaction/selection: the page changed — just m3-spec-pull foundations/interaction/selection
+  foundations/layout/breakpoints: the page changed — just m3-spec-pull foundations/layout/breakpoints
+  styles/color/system: the page changed — just m3-spec-pull styles/color/system
+  styles/elevation: the page changed — just m3-spec-pull styles/elevation
+  styles/motion/easing-and-duration: the page changed — just m3-spec-pull styles/motion/easing-and-duration
+  styles/typography: the page changed — just m3-spec-pull styles/typography
+components/scroll-fields isn't listed: its content file is unchanged.
