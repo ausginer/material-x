@@ -114,3 +114,15 @@ aube exec vitest run .scripts/m3-spec/: 3 files, 83 tests passed.
 == 9. origin before the commit
 git fetch: origin/main has one new commit, 3d15cd7d9 (#467, material-x's
 button styles), sharing no file with this unit. Merged after the commit.
+
+== 10. The update report's form (review-1 of #476)
+aube exec oxfmt on the branch's repository-level files changes one file,
+checks/update-report.md: it drops the final newline, as .editorconfig's
+[*.md] insert_final_newline = false asks (#461's committed report has none
+either). So update-tokens --report writes the committed report's bytes plus
+one final "\n"; checked with
+  { cat checks/update-report.md; printf '\n'; } | cmp - <the generated report>
+A re-run of P2 compares after `aube exec oxfmt` on the generated report, or
+with that one newline allowed.
+aube exec just fmt-check, lint, typecheck, typecheck-declarations and
+m3-spec-check: each exits 0.
