@@ -2,6 +2,8 @@
 
 **Planned 2026-12-02 by the architect, on `material-x/touch-target-1`,** for #449, requested by the coordinator. Read at `origin/main` `645d9f52a`, with `#448`'s decision and plan read on `material-x/switch-1` at `b1564f535`. The decision is [`repo:RD-95`](../decisions/RD-95.md), recorded on this branch, with two questions for the owner, which are answered ([ruling](#ruling-of-2026-12-02-on-the-owners-answers)). **It waits on #448:** the implementation starts from `main` after #448's pull request merges (`RD-95` property 7). The labels `PT-…` are local to this plan.
 
+**#455's closure acceptance is recorded here,** at `8e24b6d90`, on the condition that `verify` passes there ([record](#closure-acceptance-of-455-on-2026-12-03)).
+
 ## The answer in short
 
 - **The switch's design, for every control:** `RD-93` property 8.1's target, a box at least 48dp in each axis around the control's box, centred, with no paint and no layout, sized by one rule of a shared sheet in `src/core/styles/`. A press, a hover and a pointer's pressed state on it are the control's.
@@ -155,6 +157,27 @@ For the coordinator, after this unit merges, in [`work-queue.md`](../../.agents/
 - **449-Q2 (a):** a target past a scroll container's end edge lengthens its scrollable area, by up to 8dp in the block axis and 10dp in the inline axis, and each component page with a target says so (PT-D5).
 - **Each answer is the recommendation,** so the design, the stages, the stopping boundary and the rows don't change. The implementation waits on #448's merge alone.
 
+## Closure acceptance of #455 on 2026-12-03
+
+**Accepted by the architect at `8e24b6d90`, on the condition that `verify` passes there,** on the coordinator's task. #455 implements #448, the switch whose target this unit extends to the other controls, and this plan depends on its merge. The record is here, and not on `material-x/switch-1`: a commit there would have moved the head and restarted `verify`. The coordinator reads `verify`'s run 47127348680 on that head, and the owner merges only after it passes. Until it passes, nothing here is accepted.
+
+- **What the head adds to the last clean recheck.** Reviewer B's third recheck was clean at `22fa8836b`. After it:
+  - `6f7f7a38b` merges #456, the bot's baselines, which adds only the 10 PNGs under `packages/material-x/tests/switch/__screenshots__/`;
+  - `8e24b6d90` merges `main` at `5e65f413d`. The branch's diff against `main` after the merge is byte-identical to its diff against the merge base before it, so the merge changes none of the branch's own lines.
+- **The baselines.** There are 10, one for each row of `switch.visual.browser.test.ts`: states in each direction, the disabled matrix, hovered, focused and pressed in each selection, and forced colours. I read each one.
+  - Forced colours draws `Highlight`, `HighlightText`, `CanvasText` and `GrayText`, as `RD-93` property 12 says. Chromium's emulated `Highlight` and `GrayText` are the navy and dark red that the slider's accepted forced-colours baseline shows.
+  - The hovered, focused and pressed selected handle is `primary-container`, as the tokens give it. In the default theme it is close to `primary`, so the handle blends with the track. The owner accepted this, and #458 tracks it as a theme issue, so it isn't a finding of #455.
+- **The switch plan's deliverables** (_What the unit delivers_), each present at the head:
+  - `src/switch/`: the element, its template, its sheet and tokens, `switch.mdx` and `switch.stories.tsx`;
+  - its entries in `files.json`, `package.json`'s `files` and `react.ts`;
+  - the stage-1 probe and its reading;
+  - the report, `switch-report.md`, with Brotli sizes for `switch/switch` and `complete`;
+  - `RD-93`'s status sentences: the decision with its first four amendments, and the fifth and sixth amendments, each **Implemented** by #455.
+- **What the acceptance rests on.** The feature proof and its three rechecks under `.plan/reviews/switch-1/`, the last one clean, and this reading of the head. I ran no tests myself. Verifying the engines is `verify`'s job on the head.
+- **Owed after merge, as the switch plan proposes:**
+  - the documentation item for `architecture.md`, `accessibility.md` and the README, which can go with #417;
+  - this unit, which starts from `main` (`RD-95` property 7).
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-95`.
@@ -163,3 +186,4 @@ For the coordinator, after this unit merges, in [`work-queue.md`](../../.agents/
   - _The answer in short_ said _"(449-Q1, recommended (a))"_ and _"449-Q2 asks whether that's acceptable, and recommends (a), that it is, with each component page saying so."_;
   - _Waiting on the owner_ said _"**449-Q1 and 449-Q2,** in `RD-95`, each with a recommendation. For an answer other than the recommendation, the architect amends `RD-95` and this plan before implementation."_ and _"**#448's merge,** which brings the sheet (`RD-95` property 7)."_;
   - _Questions for the owner_ said _"Recommended (a)"_ for each.
+- **2026-12-03, #455's closure acceptance** ([above](#closure-acceptance-of-455-on-2026-12-03)), recorded here on the coordinator's direction. Nothing else in the plan changed.
