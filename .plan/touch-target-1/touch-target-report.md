@@ -91,4 +91,4 @@ Brotli, `aube exec just size`, one build each: at `35b667481`'s source and with 
 
 ## Next
 
-`RD-95`'s status sentence, naming the pull request, in a commit after it opens. Then the plan's documentation item for `accessibility.md` goes to the coordinator after the merge.
+`RD-95`'s status sentence names #462. The plan's documentation item for `accessibility.md` goes to the coordinator after the merge.
