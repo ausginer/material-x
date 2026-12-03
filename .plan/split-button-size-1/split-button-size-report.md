@@ -57,6 +57,41 @@ The split button's sheet grows with the per-size offsets, the focused selectors 
 
 Reviewer B's feature proof at `feb8e4540` found three offset rows failing in Firefox (CI run 47176815305): large closed RTL read 2.99994 for 3, xlarge closed LTR 5.99998 for 6, and xlarge open −0.00002 for 0. The offset rows now compare within one layout unit, 1/60px, Firefox's and the coarsest of the three engines, as `press-target.spec.browser.test.ts` does for `repo:RD-95`. The offset is the difference of two boxes' centres. Each of Firefox's readings is far inside one unit, and SB-D3's mutation moves the chevron by 1px or more. The spec file passes in Chromium, Firefox and WebKit (276 rows). With SB-D3's mutation, every closed offset row fails in each engine (30 rows).
 
+## Remediation of review-2 to review-5
+
+Against the plan's [rulings](split-button-size-plan.md#rulings-on-the-feature-proof) and [the remediation](split-button-size-plan.md#the-remediation) at `a1b6c0e55`, for #473 r2. Chromium for the witnesses.
+
+- **Source:** `split/main.styles.css` gives a pressed part with `:state(square)` its own `--_container-shape-square`, the value its size sheet gives it at rest, and every other pressed part a full `--_container-shape` as before. The parts take `:state(square)` from the connected group's context, so the rule needs no change to `mx-button`, `mx-icon-button` or the group. The icon button's per-size square shape equals the button's, 12, 12, 16, 28 and 28px. The open rule doesn't change. It has the pressed square rule's specificity and comes after it, so an open trailing part stays a pill.
+- **SB-T5's pressed rows:** after the first reading, each row keeps the press, moves the pointer 16px below the split button, confirms that the part matches `:active`, and reads again. The comment on `expectHeldPress` gives review-4's reason.
+- **SB-T6:** the row's page sheet gives `mx-split-button::part(leading-impl)` and `::part(trailing-impl)` `pointer-events: auto`. The row confirms that the part matches `:hover` before it reads.
+- **SB-T7:** `mx-split-button square corners`, 25 rows. At each size, each part at rest, each part pressed with both readings, and the split button open. The outer corners are compared with `container.shape.square` from `button.size.<size>`, the package `mx-button` selects that token in.
+
+The spec file has 117 rows. They pass in Chromium, and in Firefox and WebKit (234 rows). `tests/button` and `tests/button-group` in the `browser` and `spec` projects pass in Chromium (725 rows). SB-V1 draws no pressed or square part, so its baseline doesn't change.
+
+### Witnesses
+
+Each mutation was applied, the spec file run in Chromium, and the source restored.
+
+| Mutation | Rows that fail | The plan's expectation |
+| --- | --- | --- |
+| A pressed part's outer corners full, as at `feb8e4540`: the square pressed rule removed | 10: every SB-T7 pressed row, on its first reading | met |
+| The split button's pressed outer-corner declarations removed | 20: every SB-T5 and SB-T7 pressed row, on its first reading | met |
+| The pressed selector removed from `createPartRenderer` | 20: every SB-T5 and SB-T7 pressed row, each on its second reading | met |
+| The disabled exclusion removed from the hovered selector | 2: both SB-T6 rows, on the corners, after the `:hover` check passes | met |
+
+The third mutation wasn't run in Firefox or WebKit here. The recheck runs it in the three engines, as the plan says.
+
+### Size
+
+Brotli in bytes, `aube exec just size-reading`, at `a1b6c0e55` and with the change:
+
+| Row                   | Base  | Head  | Change |
+| --------------------- | ----- | ----- | ------ |
+| `button/split-button` | 8001  | 8022  | +21    |
+| `complete`            | 39284 | 39343 | +59    |
+
+The split button's sheet gains the square pressed rule. Between the same two readings, rows that don't import the split button moved too: `button/button` by +12, `text-field/text-field` by +6, and four other button rows by −1 to −16. Those moves can't be attributed to this change, so both figures carry that much noise.
+
 ## State
 
-Not pushed with `record-baselines`. SB-V1's baseline is recorded after #469 merges and the branch merges `origin/main`. The plan asks for a feature proof, which the coordinator routes.
+SB-V1's baseline was recorded on GitHub's runner by #479, merged into the branch at `8776b8e66`. The remediation doesn't change what SB-V1 draws, so the branch isn't labelled `record-baselines` again. The recheck that the plan names follows.

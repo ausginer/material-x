@@ -49,13 +49,24 @@ mx-icon-button {
     var(--_menu-button-press-easing);
 }
 
-/* A pressed part keeps its outer corners full. */
+/*
+ * A pressed part keeps the outer corners it has at rest, in place of the
+ * button's pressed shape.
+ */
 mx-button:active,
 mx-icon-button:active {
   --_container-shape: var(--_shape-full);
 }
 
-/* An open split button's trailing part is a pill, in any state. */
+mx-button:state(square):active,
+mx-icon-button:state(square):active {
+  --_container-shape: var(--_container-shape-square);
+}
+
+/*
+ * An open split button's trailing part is a pill, in any state. The rule has
+ * the pressed square rule's specificity and comes after it.
+ */
 :host(:state(open)) mx-icon-button {
   --_container-shape: var(--_shape-full);
   --_inner-corner: var(--_shape-full);

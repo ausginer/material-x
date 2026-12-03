@@ -57,7 +57,7 @@ type Fixture = Readonly<{
 
 async function create(
   size: Size,
-  { dir = '', icon = false, disabled = false } = {},
+  { dir = '', icon = false, disabled = false, shape = '' } = {},
 ): Promise<Fixture> {
   const split = document.createElement('mx-split-button');
 
@@ -67,6 +67,11 @@ async function create(
 
   split.dir = dir;
   split.toggleAttribute('disabled', disabled);
+
+  if (shape) {
+    split.setAttribute('shape', shape);
+  }
+
   split.setAttribute('secondarylabel', 'More');
 
   if (icon) {
@@ -167,6 +172,18 @@ async function press(part: HTMLElement): Promise<void> {
   await commands.pointerPress(left + width / 2, top + height / 2);
 }
 
+/**
+ * Keeps the press and moves the pointer below the split button, over neither
+ * part, then confirms that the part is still pressed.
+ */
+async function leave(fixture: Fixture, part: Part): Promise<void> {
+  const group = fixture.split.shadowRoot!.querySelector('.host')!;
+  const { left, bottom } = group.getBoundingClientRect();
+  await commands.pointerMove(left + 1, bottom + 16, 5);
+
+  expect(fixture.parts[part].matches(':active'), 'pressed').toBe(true);
+}
+
 async function focus(fixture: Fixture, part: Part): Promise<void> {
   await focusFirst(fixture.split);
 
@@ -175,6 +192,53 @@ async function focus(fixture: Fixture, part: Part): Promise<void> {
   }
 
   expect(boxOf(fixture.parts[part]).matches(':focus-visible')).toBe(true);
+}
+
+/**
+ * Compares both parts' radii: `part`'s inner corners with `inner`, the other
+ * part's with the resting size, and each part's outer corners with `outer`.
+ */
+async function expectCorners(
+  size: Size,
+  fixture: Fixture,
+  part: Part | null,
+  inner: number,
+  outer: (element: HTMLElement) => number = fullOf,
+): Promise<void> {
+  await settle(fixture);
+  const { 'inner-corner.corner-size': resting } = await tokens(
+    size,
+    'default',
+    ['inner-corner.corner-size'],
+  );
+
+  for (const { part: each } of PARTS) {
+    const element = fixture.parts[each];
+
+    expect(corners(element), each).toEqual(
+      shapeOf(each, each === part ? inner : resting!, outer(element)),
+    );
+  }
+}
+
+/**
+ * The second reading of a pressed row, with the press held and the pointer
+ * moved off the split button. A pointer press also hovers the part, and the
+ * store's hovered and pressed inner corners are equal at every size, so only
+ * this reading tells the pressed declaration from the hovered one. It does so
+ * where the pointer's leaving ends the part's `:hover`: an engine that keeps a
+ * pressed element hovered after the pointer leaves it reads the same either
+ * way.
+ */
+async function expectHeldPress(
+  size: Size,
+  fixture: Fixture,
+  part: Part,
+  inner: number,
+  outer?: (element: HTMLElement) => number,
+): Promise<void> {
+  await leave(fixture, part);
+  await expectCorners(size, fixture, part, inner, outer);
 }
 
 describe('mx-split-button spaces and chevron', () => {
@@ -268,28 +332,6 @@ describe('mx-split-button spaces and chevron', () => {
 
 describe('mx-split-button corners', () => {
   describe.each(SIZES)('%s', (size) => {
-    /** Both parts' expected radii, with `part`'s inner corners at `inner`. */
-    async function expectCorners(
-      fixture: Fixture,
-      part: Part | null,
-      inner: number,
-    ): Promise<void> {
-      await settle(fixture);
-      const { 'inner-corner.corner-size': resting } = await tokens(
-        size,
-        'default',
-        ['inner-corner.corner-size'],
-      );
-
-      for (const { part: each } of PARTS) {
-        const element = fixture.parts[each];
-
-        expect(corners(element), each).toEqual(
-          shapeOf(each, each === part ? inner : resting!, fullOf(element)),
-        );
-      }
-    }
-
     it('should give both parts their resting corners', async () => {
       const fixture = await create(size);
       const { 'inner-corner.corner-size': resting } = await tokens(
@@ -298,7 +340,7 @@ describe('mx-split-button corners', () => {
         ['inner-corner.corner-size'],
       );
 
-      await expectCorners(fixture, null, resting!);
+      await expectCorners(size, fixture, null, resting!);
     });
 
     describe.each(PARTS)('$part part', ({ part }) => {
@@ -311,7 +353,7 @@ describe('mx-split-button corners', () => {
         );
         await userEvent.hover(boxOf(fixture.parts[part]));
 
-        await expectCorners(fixture, part, hovered!);
+        await expectCorners(size, fixture, part, hovered!);
       });
 
       it('should take the hovered inner corners with keyboard focus', async () => {
@@ -325,10 +367,10 @@ describe('mx-split-button corners', () => {
         });
         await focus(fixture, part);
 
-        await expectCorners(fixture, part, pixels(values[name]!));
+        await expectCorners(size, fixture, part, pixels(values[name]!));
       });
 
-      it('should take the pressed inner corners and keep full outer ones while pressed', async () => {
+      it('should take the pressed inner corners and keep its resting outer ones while pressed', async () => {
         const fixture = await create(size);
         const { 'inner-corner.corner-size': pressed } = await tokens(
           size,
@@ -338,7 +380,8 @@ describe('mx-split-button corners', () => {
         await press(fixture.parts[part]);
 
         try {
-          await expectCorners(fixture, part, pressed!);
+          await expectCorners(size, fixture, part, pressed!);
+          await expectHeldPress(size, fixture, part, pressed!);
         } finally {
           await commands.pointerRelease();
         }
@@ -356,6 +399,7 @@ describe('mx-split-button corners', () => {
         }
 
         await expectCorners(
+          size,
           fixture,
           'trailing',
           fullOf(fixture.parts.trailing),
@@ -367,21 +411,99 @@ describe('mx-split-button corners', () => {
   describe.each(PARTS)('$part part of a disabled split button', ({ part }) => {
     it('should keep its resting corners when hovered', async () => {
       const fixture = await create('small', { disabled: true });
+      // A disabled part's box takes no pointer events, so the page gives them
+      // back through the documented parts, and the part can be hovered.
+      const sheet = document.createElement('style');
+      sheet.textContent = `
+        mx-split-button::part(leading-impl),
+        mx-split-button::part(trailing-impl) {
+          pointer-events: auto;
+        }
+      `;
+      document.body.append(sheet);
       const { 'inner-corner.corner-size': resting } = await tokens(
         'small',
         'default',
         ['inner-corner.corner-size'],
       );
-      // A disabled part takes no pointer events, so the pointer moves over
-      // it rather than hovering it through its locator.
       const { left, top, width, height } = boxOf(
         fixture.parts[part],
       ).getBoundingClientRect();
       await commands.pointerMove(left + width / 2, top + height / 2, 1);
       await settle(fixture);
 
+      expect(fixture.parts[part].matches(':hover'), 'hovered').toBe(true);
       expect(corners(fixture.parts[part])).toEqual(
         shapeOf(part, resting!, fullOf(fixture.parts[part])),
+      );
+    });
+  });
+});
+
+describe('mx-split-button square corners', () => {
+  describe.each(SIZES)('%s', (size) => {
+    /** The part's outer corners: the square button's for the size. */
+    async function squareOuter(): Promise<(element: HTMLElement) => number> {
+      const { values } = await commands.resolveTokenContract({
+        contract: `button.size.${size}`,
+        state: 'default',
+        tokens: ['container.shape.square'],
+      });
+      const square = pixels(values['container.shape.square']!);
+
+      return () => square;
+    }
+
+    describe.each(PARTS)('$part part', ({ part }) => {
+      it('should keep the square outer corners at rest', async () => {
+        const fixture = await create(size, { shape: 'square' });
+        const outer = await squareOuter();
+        const { 'inner-corner.corner-size': resting } = await tokens(
+          size,
+          'default',
+          ['inner-corner.corner-size'],
+        );
+        await settle(fixture);
+        const element = fixture.parts[part];
+
+        expect(corners(element)).toEqual(
+          shapeOf(part, resting!, outer(element)),
+        );
+      });
+
+      it('should take the pressed inner corners and keep the square outer ones while pressed', async () => {
+        const fixture = await create(size, { shape: 'square' });
+        const outer = await squareOuter();
+        const { 'inner-corner.corner-size': pressed } = await tokens(
+          size,
+          'pressed',
+          ['inner-corner.corner-size'],
+        );
+        await press(fixture.parts[part]);
+
+        try {
+          await expectCorners(size, fixture, part, pressed!, outer);
+          await expectHeldPress(size, fixture, part, pressed!, outer);
+        } finally {
+          await commands.pointerRelease();
+        }
+      });
+    });
+
+    it('should draw an open trailing part as a pill', async () => {
+      const fixture = await create(size, { shape: 'square' });
+      const square = await squareOuter();
+      fixture.split.toggleAttribute('open', true);
+
+      await expectCorners(
+        size,
+        fixture,
+        'trailing',
+        fullOf(fixture.parts.trailing),
+        (element) =>
+          element === fixture.parts.trailing
+            ? fullOf(element)
+            : square(element),
       );
     });
   });
