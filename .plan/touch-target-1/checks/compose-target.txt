@@ -1,0 +1,44 @@
+# Jetpack Compose's Material 3 minimum interactive size, read 2026-12-02 by the architect on material-x/touch-target-1
+
+Source: androidx/androidx, branch androidx-main at 58ecb9740a35, fetched raw from GitHub, under
+compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/:
+  InteractiveComponentSize.kt (269 lines), Surface.kt (620), Button.kt (1956), IconButton.kt (1653),
+  Checkbox.kt (1004), RadioButton.kt (291), Slider.kt (3978), SplitButton.kt (1392),
+  ButtonGroup.kt (1456), ListItem.kt (2142), Menu.kt, FloatingActionButton.kt (1501), Chip.kt (4313).
+The files aren't committed. The call sites were found with GitHub's code search for
+"minimumInteractiveComponentSize()" in androidx/androidx and confirmed by grep in the fetched files.
+
+## What the modifier does (InteractiveComponentSize.kt)
+
+`Modifier.minimumInteractiveComponentSize()` (:71) "Reserves at least 48.dp in size to disambiguate
+touch interactions if the element would measure smaller" (:85). Its measure (:96-:135) lays the
+element out at max(its size, 48dp) in each axis, centred: width and height are each
+maxOf(placeable, sizePx), and the placeable is placed at ((width - w) / 2, (height - h) / 2). The
+size is LocalMinimumInteractiveComponentSize, 48dp unless a caller provides another.
+
+So Compose reserves the 48 in its layout (repo:RD-93's Q3 (c)). It doesn't change what the
+component draws.
+
+## Where Material 3 applies it
+
+- Surface.kt:225, :359, :494: the clickable, selectable and toggleable Surface overloads. Button.kt
+  (:156, :262) and FloatingActionButton.kt (:171, :235) build on Surface(onClick = ...), so every
+  button and FAB has it; Chip.kt's chips are Surfaces too.
+- IconButton.kt:246 (IconButtonImpl) and :451 (IconToggleButtonImpl).
+- Checkbox.kt:501 (CheckboxImpl), when the checkbox is clickable.
+- RadioButton.kt:124 (RadioButtonImpl), when it is clickable.
+- Slider.kt:980 (the slider) and :1569 (the range slider), before requiredSizeIn(ThumbWidth,
+  TrackHeight).
+- SplitButton.kt:145: on the split button's whole layout. Its two parts are laid out under
+  CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) (:130), so the parts
+  take no target of their own, and the pair is at least 48 high.
+- ListItem.kt:1671: on an interactive list item.
+- Switch.kt (repo:RD-93's reading, checks/compose-switch.txt on material-x/switch-1).
+
+## Where it doesn't
+
+- Menu.kt: no call. DropdownMenuItemContent is .clickable(...) then
+  .sizeIn(minHeight = MenuListItemContainerHeight) (:2162-:2173), so a menu item is as tall as its
+  token, and items sit edge to edge.
+- ButtonGroup.kt: no call, and no LocalMinimumInteractiveComponentSize. Its buttons keep their own,
+  through Surface, so each reserves 48 in the group's layout.

@@ -1983,14 +1983,32 @@ describe.each(['ltr', 'rtl'])('mx-slider layout in %s', (dir) => {
     return container;
   }
 
+  /**
+   * Pads the container's block end by the press target's extension past the
+   * slider's box, half the difference between the input's and the host's
+   * block sizes. The target reaches past a scroll container's end padding edge
+   * and lengthens its scrollable area (`repo:RD-95` property 6), and a
+   * container padded by the extension doesn't scroll. The band holds no drawn
+   * part of the slider.
+   */
+  function padForTarget(container: HTMLElement, slider: Slider): void {
+    const extension =
+      (getInput(slider).getBoundingClientRect().height -
+        slider.getBoundingClientRect().height) /
+      2;
+
+    container.style.paddingBlockEnd = `${extension}px`;
+  }
+
   it.each(['0', '1', '99', '100'])(
     'should have no scrollable overflow at %s',
     (value) => {
       const container = createContainer();
-      createSlider(
+      const slider = createSlider(
         { value, indicator: '', valuetext: 'A long text' },
         container,
       );
+      padForTarget(container, slider);
 
       expect(overflowOf(container)).toBe(0);
       expect(container.scrollHeight).toBe(container.clientHeight);
@@ -2003,6 +2021,7 @@ describe.each(['ltr', 'rtl'])('mx-slider layout in %s', (dir) => {
       async (fraction) => {
         const container = createContainer();
         const slider = createSlider({ indicator: '', ...attrs }, container);
+        padForTarget(container, slider);
         slider.value = fraction * (slider.max ?? 100);
         await userEvent.keyboard(TAB);
         const track = getPart(slider, '.track').getBoundingClientRect();
