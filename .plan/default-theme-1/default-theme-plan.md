@@ -102,7 +102,7 @@ Commits are scoped `tproc:`. The record's commits are `repo:`.
   - `material-x`'s rows in Chromium, unedited, after tproc's build: spec, 28 files, 2220 passed and 1 skipped; behaviour, 51 files, 2372 passed and 3 skipped. That run reads the built package, so it also shows step 1's root copy resolving.
   - `aube exec just docs-build` passes. The built preview CSS has `#282b24` and no `#272b21`.
   - Visual rows weren't run locally.
-- **Step 3:** `git diff --quiet origin/main...HEAD -- .github/` exits 0, so the pull request carries `record-baselines`. The `baselines` workflow's proposal and `verify`'s state on the final head are pending when this section is written.
+- **Step 3:** `git diff --quiet origin/main...HEAD -- .github/` exits 0, so the pull request, #469, carries `record-baselines`. The `baselines` workflow's proposal and `verify`'s state on the final head are pending when this section is written.
 - **For every worktree:** pulling step 1 deletes `packages/tproc/default-theme.json` from a checkout that had it tracked. A worktree whose tproc is already built rebuilds tproc (`aube exec just build` in `packages/tproc`) before its next run.
 
 ## Revisions
