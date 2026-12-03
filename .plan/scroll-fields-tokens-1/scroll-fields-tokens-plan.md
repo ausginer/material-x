@@ -79,3 +79,13 @@ The implementer, on this branch:
 
 - The copy's two other gaps, _"Icon button"_ on `components/icon-buttons` and _"Spacing"_ on `styles/spacing`. They are set names that no set of the store matches, not a missing component.
 - The store's update to the site's database `42.0.1`, and the refresh of the 19 pages that changed with it. A `tokens-release` issue starts both: the weekly run of `tokens.yml` opens it, or the run with `workflow_dispatch` owed since #452.
+
+## Implementation
+
+Done by the implementer on 2026-12-03, from the plan at `d626690e8`. Steps 1 and 2 ran as written, and P1–P5 hold. The [transcript](checks/implementation.txt) has the commands and their output, and the update's report is [`update-report.md`](checks/update-report.md).
+
+- **P1.** 0 conflicts, 28 tokens added, all in `md.comp.scroll-field`, and nothing removed, deprecated or changed. The store's diff is the four parts the plan names, with the new set's SHA-256 the reading recorded. A second run left the store unchanged.
+- **P2.** material-x's 54 built stylesheets are byte-identical before and after the update.
+- **P3.** Before the build, `just m3-spec-check` exits 1 and names `pages/components/scroll-fields.md`. After it, the check passes. The page holds the set's 28 rows and no gap line, and the copy's manifest changes only that page's SHA-256.
+- **P4.** tproc's 359 tests and its typecheck pass, and so do the copy's 83 node tests.
+- **P5.** The freshness check lists the same 19 pages as reading 4, at release `2026-12-01_23-50-07`. The pull request leaves them, for ruling 3's reason.
