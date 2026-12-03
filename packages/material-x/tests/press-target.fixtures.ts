@@ -79,27 +79,22 @@ export const CASES: readonly Case[] = [
       attributes,
       text: 'G',
     },
-    ...(
-      [
-        ['narrow', { width: 'narrow' }],
-        ['default', {}],
-        ['wide', { width: 'wide' }],
-      ] as const
-    ).map(([width, widthAttributes]): Case => ({
-      name: `mx-icon-button ${size} ${width}`,
-      kind: 'button',
-      // The wide `small` icon button is 52px wide.
-      axes: size === 'small' && width === 'wide' ? BLOCK : BOTH,
-      tag: 'mx-icon-button',
-      attributes: { ...attributes, ...widthAttributes, 'aria-label': 'G' },
-    })),
-    {
-      name: `mx-switch-icon-button ${size}`,
-      kind: 'switch',
-      axes: BOTH,
-      tag: 'mx-switch-icon-button',
-      attributes: { ...attributes, 'aria-label': 'G' },
-    },
+    ...(['mx-icon-button', 'mx-switch-icon-button'] as const).flatMap((tag) =>
+      (
+        [
+          ['narrow', { width: 'narrow' }],
+          ['default', {}],
+          ['wide', { width: 'wide' }],
+        ] as const
+      ).map(([width, widthAttributes]): Case => ({
+        name: `${tag} ${size} ${width}`,
+        kind: tag === 'mx-icon-button' ? 'button' : 'switch',
+        // The wide `small` icon button and switch icon button are 52px wide.
+        axes: size === 'small' && width === 'wide' ? BLOCK : BOTH,
+        tag,
+        attributes: { ...attributes, ...widthAttributes, 'aria-label': 'G' },
+      })),
+    ),
   ]),
   {
     name: 'mx-checkbox',

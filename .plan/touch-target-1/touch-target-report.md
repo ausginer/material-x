@@ -30,9 +30,9 @@ No visual baseline was read here: the visual rows run only in CI. Nothing that a
 
 ## Rows
 
-- **`tests/press-target.browser.test.ts`**, over the table in `tests/press-target.fixtures.ts`: each element and size of `RD-95` property 1 but the switch, 18 cases, with the axes in which each is under 48px.
+- **`tests/press-target.browser.test.ts`**, over the table in `tests/press-target.fixtures.ts`: each element and size of `RD-95` property 1 but the switch, 22 cases, with the axes in which each is under 48px. The icon button and the switch icon button are read at each width, narrow, default and wide.
   - A guard row per case: the box is under 48px in the table's axes and only in those.
-  - PT-T1: a press 1px inside the target past the box, on each side of each extended axis, activates the control once. A button fires `click`; a link button fires `click` and navigates; a switch button, a switch icon button, a checkbox and a radio fire `click`, `input` and `change`; a slider fires `input 30` and `change 30` at 0.3 of its width. A press 1px outside the target activates nothing. 66 sides.
+  - PT-T1: a press 1px inside the target past the box, on each side of each extended axis, activates the control once. A button fires `click`; a link button fires `click` and navigates; a switch button, a switch icon button, a checkbox and a radio fire `click`, `input` and `change`; a slider fires `input 30` and `change 30` at 0.3 of its width. A press 1px outside the target activates nothing. 80 sides.
   - PT-T2: the pointer 1px inside the target above the box matches `:hover`, and the ripple's hover layer is drawn and removed when the pointer leaves. The slider has no hover layer, so only `:hover` is read there.
   - PT-T3: no press 1px past the box at `medium`, at either end of each axis, nor at the sides of an `xsmall` button labelled _Continue_.
   - PT-T4: a disabled button, a button and a link button in a disabled group, a disabled checkbox, a checkbox in a disabled fieldset and a disabled slider take no press and don't match `:hover` on the target.
@@ -52,6 +52,7 @@ No visual baseline was read here: the visual rows run only in CI. Nothing that a
 - **W5, the standard group turning off the inline extension too:** every 7px row fails.
 - **W6, the 48 as 44:** every extended spec row fails.
 - **W7, the slider rows without their padding:** all 24 fail with 166 against 164.
+- **W8, the switch icon button's `wide` ignored** (review-3): its `small` wide box is 40px wide, and that case's guard row fails. At `8da8a6920` the table had no wide switch icon button.
 
 ## Size
 
@@ -77,14 +78,25 @@ Brotli, `aube exec just size`, one build each: at `35b667481`'s source and with 
 
 - **Chromium:** material-x's whole suite but visual, 83 files, 4399 passed and 4 skipped, after the last source change. The new files and the slider file pass on their own after the rows' last edits.
 - **Firefox and WebKit:** the probe. The rows run there in CI.
-- Format, lint and typecheck pass for every changed file. Two lint errors in this unit's new group rows (`no-await-in-loop`) and one type error in its spec row were corrected in the code, by giving each member and each override its own row.
+- Format, lint and typecheck pass for every changed file. At `8da8a6920` this said so wrongly: the probe `probes/press.ts` wasn't formatted, and `verify`'s `static` job stopped at `just fmt-check` (review-1). It is formatted now, and static's five steps pass from the root, as _Remediation_ below lists. Two lint errors in this unit's new group rows (`no-await-in-loop`) and one type error in its spec row were corrected in the code, by giving each member and each override its own row.
 - **Not run here:** the visual rows, which run only in CI, and `docs-build`.
+
+## Remediation of 2026-12-03
+
+On the review of `8da8a6920`, relayed by the coordinator:
+
+- **review-1:** `probes/press.ts` is formatted by `oxfmt`, and the Verification item is corrected. Static's five steps, run from the root on the remediated tree, each exit 0: `fmt-check`, `lint`, `typecheck`, `typecheck-declarations` and `m3-spec-check`.
+- **review-2:** `connected-button-group.mdx`'s _Press target_ item carries `RD-95` property 5's second case, in the sentence the other nine pages use.
+- **review-3:** the table reads `mx-switch-icon-button` at each width, as it reads `mx-icon-button`: 22 cases and 80 sides. `tests/press-target.browser.test.ts` passes in Chromium, 266 passed and 2 skipped, and the spec rows of `tests/core/press-target.spec.browser.test.ts` 27 passed. W8 is the witness.
+- **The architect's ruling** on the two questions below is in the [plan](touch-target-plan.md#ruling-of-2026-12-03-on-the-reports-two-questions), with PT-T6's witness and the spec row's 64px case revised.
 
 ## Files that the owner's uncommitted work also changes
 
 `/workspaces/material-x` has uncommitted changes in `packages/material-x/src/checkbox/checkbox.mdx`, which this unit changes too (the Accessibility list). It also has uncommitted changes in `split-button.tpl.html` and `styles/split/main.styles.css`, which this unit doesn't change.
 
 ## For the architect
+
+Both questions are [ruled](touch-target-plan.md#ruling-of-2026-12-03-on-the-reports-two-questions).
 
 - **A button's `--md-button-container-height` can't exceed its size's container height.** `.host` has `max-block-size: var(--_container-height)`, so a `small` button with the property at 64px draws 44px (the padding grows and the box stops at the cap). The plan's spec row asked for 64 at the default size. The row reads `large` instead, and the cap is older than this unit. Whether the property may raise the height is the button's question, not this unit's.
 - **The split button's parts are 48px or wider at `xsmall`.** `RD-95` property 1's table lists the split button at `xsmall` and `small`. Its parts are extended in the block axis only, as property 4 says, but neither part would be extended inline in any group, so PT-T6's split button row can't witness the connected group's switch. The icon group's row does.

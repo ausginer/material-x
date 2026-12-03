@@ -16,6 +16,10 @@
 # W5   PT-T7: the standard group sets `--_press-target-min-inline-size: 0px` on its members too. The 7px rows fail for every member (6 of 6).
 # W6   the spec rows: the sheet's 48px as 44px. Every extended row fails (20); the two "should draw its box at that height" rows and the 64px target row pass.
 # W7   the ruling of 2026-12-03: without the slider rows' block-end padding, the 24 overflow rows fail, each with "expected 166 to be 164".
+# W8   review-3 at 8da8a6920, run in the remediation: the switch icon button's `wide` ignored, by a first template line
+#      `<style>:host(:state(wide)) { --_leading-space: 8px !important; --_trailing-space: 8px !important; }</style>` in switch-icon-button.tpl.html.
+#      Its `small` wide box is 40px wide, and the guard row "mx-switch-icon-button small wide > should be under 48px in the axes the table extends" fails (1 of 268);
+#      at 8da8a6920 the table had no wide switch icon button, so no row read that box.
 #
 # The press rows' row titles of PT-T7 were renamed after W5 ("7px outside its inline-start edge", "7px outside its inline-end edge"); the rows are unchanged.
 
@@ -111,3 +115,6 @@
     2 passed  should draw its box at that height
     1 failed  should stay centred and be the larger of 48px and the box
     1 passed  should stay centred and be the larger of 48px and the box
+
+## W8-switch-icon-button-wide-ignored: 1 failed, 265 passed, 2 skipped
+    1 failed  mx-switch-icon-button small wide > should be under 48px in the axes the table extends, and only those

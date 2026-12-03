@@ -135,46 +135,78 @@ for (const [id, inner] of [
       await p.evaluate(() => history.replaceState(null, '', '#'));
     }
     const got = await pressAt(p, cx, y);
-    const hash = id === 'lnk' ? ` hash=${await p.evaluate(() => location.hash)}` : '';
+    const hash =
+      id === 'lnk' ? ` hash=${await p.evaluate(() => location.hash)}` : '';
     console.log(`  ${id} ${where}: ${got}${hash}`);
   }
   await p.mouse.move(cx, r.y - 3);
-  console.log(`  ${id} :host(:hover) with the pointer 3px above the box: ${await hovered(p, id)}`);
+  console.log(
+    `  ${id} :host(:hover) with the pointer 3px above the box: ${await hovered(p, id)}`,
+  );
 }
 
 // 2. An <input> that is the target: checkbox, radio and range.
 for (const id of ['chk', 'rad']) {
   const r = await rectOf(p, el(id));
   const t = await rectOf(p, el(id, 'input'));
-  console.log(`  ${id} host ${r.w}x${r.h}, input ${t.w}x${t.h} at (${t.x - r.x}, ${t.y - r.y})`);
-  console.log(`  ${id} 3px left of the host: ${await pressAt(p, r.x - 3, r.y + r.h / 2)}`);
-  console.log(`  ${id} 3px below the host: ${await pressAt(p, r.x + r.w / 2, r.y + r.h + 3)}`);
-  console.log(`  ${id} 5px left of the host (outside): ${await pressAt(p, r.x - 5, r.y + r.h / 2)}`);
+  console.log(
+    `  ${id} host ${r.w}x${r.h}, input ${t.w}x${t.h} at (${t.x - r.x}, ${t.y - r.y})`,
+  );
+  console.log(
+    `  ${id} 3px left of the host: ${await pressAt(p, r.x - 3, r.y + r.h / 2)}`,
+  );
+  console.log(
+    `  ${id} 3px below the host: ${await pressAt(p, r.x + r.w / 2, r.y + r.h + 3)}`,
+  );
+  console.log(
+    `  ${id} 5px left of the host (outside): ${await pressAt(p, r.x - 5, r.y + r.h / 2)}`,
+  );
   await p.mouse.move(r.x - 3, r.y + r.h / 2);
-  console.log(`  ${id} :host(:hover) 3px left of the host: ${await hovered(p, id)}`);
+  console.log(
+    `  ${id} :host(:hover) 3px left of the host: ${await hovered(p, id)}`,
+  );
 }
 {
   const r = await rectOf(p, el('rng'));
   const t = await rectOf(p, el('rng', 'input'));
-  console.log(`  rng host ${r.w}x${r.h}, input ${t.w}x${t.h} at (${t.x - r.x}, ${t.y - r.y})`);
+  console.log(
+    `  rng host ${r.w}x${r.h}, input ${t.w}x${t.h} at (${t.x - r.x}, ${t.y - r.y})`,
+  );
   for (const f of [0.25, 0.75]) {
     const x = r.x + r.w * f;
-    console.log(`  rng at ${f} of its width, inside the box: ${await pressAt(p, x, r.y + r.h / 2)}`);
-    console.log(`  rng at ${f} of its width, 1px above the box: ${await pressAt(p, x, r.y - 1)}`);
-    console.log(`  rng at ${f} of its width, 1px below the box: ${await pressAt(p, x, r.y + r.h + 1)}`);
+    console.log(
+      `  rng at ${f} of its width, inside the box: ${await pressAt(p, x, r.y + r.h / 2)}`,
+    );
+    console.log(
+      `  rng at ${f} of its width, 1px above the box: ${await pressAt(p, x, r.y - 1)}`,
+    );
+    console.log(
+      `  rng at ${f} of its width, 1px below the box: ${await pressAt(p, x, r.y + r.h + 1)}`,
+    );
   }
-  console.log(`  rng 3px above the box (outside): ${await pressAt(p, r.x + r.w / 2, r.y - 3)}`);
+  console.log(
+    `  rng 3px above the box (outside): ${await pressAt(p, r.x + r.w / 2, r.y - 3)}`,
+  );
   await p.mouse.move(r.x + r.w / 2, r.y - 1);
-  console.log(`  rng :host(:hover) 1px above the box: ${await hovered(p, 'rng')}`);
+  console.log(
+    `  rng :host(:hover) 1px above the box: ${await hovered(p, 'rng')}`,
+  );
 }
 
 // 5. A host flush with a scroll container's block end, with no padding.
 for (const id of ['sc1', 'sc2']) {
   const m = await p.evaluate((i) => {
     const s = document.getElementById(i)!;
-    return { scrollHeight: s.scrollHeight, clientHeight: s.clientHeight, scrollWidth: s.scrollWidth, clientWidth: s.clientWidth };
+    return {
+      scrollHeight: s.scrollHeight,
+      clientHeight: s.clientHeight,
+      scrollWidth: s.scrollWidth,
+      clientWidth: s.clientWidth,
+    };
   }, id);
-  console.log(`  ${id === 'sc1' ? 'with the target' : 'without it'}: ${JSON.stringify(m)}`);
+  console.log(
+    `  ${id === 'sc1' ? 'with the target' : 'without it'}: ${JSON.stringify(m)}`,
+  );
 }
 
 // 6. Two 32px buttons 2px apart.
@@ -182,9 +214,15 @@ for (const id of ['sc1', 'sc2']) {
   const a = await rectOf(p, el('p1', 'button'));
   const b = await rectOf(p, el('p2', 'button'));
   const y = a.y + a.h / 2;
-  console.log(`  pair 1px inside p1's trailing edge: ${await pressAt(p, a.x + a.w - 1, y)}`);
-  console.log(`  pair 7px inside p1's trailing edge: ${await pressAt(p, a.x + a.w - 7, y)}`);
-  console.log(`  pair 1px inside p2's leading edge: ${await pressAt(p, b.x + 1, y)}`);
+  console.log(
+    `  pair 1px inside p1's trailing edge: ${await pressAt(p, a.x + a.w - 1, y)}`,
+  );
+  console.log(
+    `  pair 7px inside p1's trailing edge: ${await pressAt(p, a.x + a.w - 7, y)}`,
+  );
+  console.log(
+    `  pair 1px inside p2's leading edge: ${await pressAt(p, b.x + 1, y)}`,
+  );
   console.log(`  pair in the gap: ${await pressAt(p, a.x + a.w + 1, y)}`);
 }
 
@@ -193,20 +231,26 @@ if (ENGINE === 'chromium') {
   const cdp = await p.context().newCDPSession(p);
   await cdp.send('Accessibility.enable');
   const { nodes } = (await cdp.send('Accessibility.getFullAXTree')) as any;
-  const buttons = nodes.filter((n: any) => n.role?.value === 'button' && !n.ignored);
+  const buttons = nodes.filter(
+    (n: any) => n.role?.value === 'button' && !n.ignored,
+  );
   const byId = new Map(nodes.map((n: any) => [n.nodeId, n]));
   const count = (n: any): number =>
     (n.childIds ?? []).reduce((s: number, c: string) => {
       const k: any = byId.get(c);
       return s + (k && !k.ignored ? 1 : 0) + (k ? count(k) : 0);
     }, 0);
-  const links = nodes.filter((n: any) => n.role?.value === 'link' && !n.ignored);
+  const links = nodes.filter(
+    (n: any) => n.role?.value === 'link' && !n.ignored,
+  );
   for (const [n, label] of [
     [buttons[0], 'btn (with the element)'],
     [buttons[1], 'bare (without it)'],
     [links[0], 'lnk (with the element)'],
   ] as const) {
-    console.log(`  ${label}: name=${JSON.stringify(n?.name?.value)} unignored descendants=${count(n)}`);
+    console.log(
+      `  ${label}: name=${JSON.stringify(n?.name?.value)} unignored descendants=${count(n)}`,
+    );
   }
 }
 
