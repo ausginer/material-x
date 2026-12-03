@@ -1,0 +1,64 @@
+# Readings of the feature proof for #455, 2026-12-02, slot h at c8b66d64c.
+# Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+# Probe source: ../probes/review-probe.browser.test.ts.txt.
+
+## Affected files, unmutated, Chromium
+MX_TEST_ENGINES=chromium aube exec just test tests/switch/ tests/axe.browser.test.ts \
+  tests/validatable.browser.test.ts tests/traits-baseline.browser.test.ts \
+  tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts
+  Test Files  9 passed (9)
+       Tests  408 passed (408)
+
+aube exec vitest run -c vitest.config.ts tests/preflight-restore.node.test.ts
+  × should select exactly the element, its ::before and its ::after, each over the tags that the runtime entries define
+  - "mx-switch" expected in each of the three selector lists, absent from preflight-restore.css
+  Tests  1 failed (1)
+
+## reviewer-1: the handle's width while pressed (`pressed.handle.width` = 28)
+chromium: space icons=false 28px pressedState=true | pointer icons=false 28px | space icons=true 24px pressedState=true | pointer icons=true 28px
+firefox:  space icons=false 28px pressedState=true | pointer icons=false 28px | space icons=true 28px pressedState=true | pointer icons=true 28px
+webkit:   space icons=false 28px pressedState=true | pointer icons=false 28px | space icons=true 24px pressedState=true | pointer icons=true 28px
+Built selector (switch/styles/default/main.css.js):
+  :host:has(.unselected-icon.has-slotted),:host(:state(has-unselected-icon)){--mx-fs:...;--mx-ft:...}
+
+## reviewer-3: `change` before `click()` returns, mx-switch beside mx-checkbox
+chromium: switch sync=false later=true; checkbox sync=true later=true
+firefox:  switch sync=false later=true; checkbox sync=true later=true
+webkit:   switch sync=false later=true; checkbox sync=true later=true
+
+## reviewer-4: the focus indicator under emulated forced colours (keyboard focus)
+chromium: focused=true rgb(75, 102, 42) solid fca=none canvasText=rgb(0, 0, 0)
+firefox:  focused=true rgb(75, 102, 42) solid fca=none canvasText=rgb(0, 0, 0)
+webkit:   focused=true rgb(75, 102, 42) solid fca=undefined canvasText=rgb(0, 0, 0)
+          (WebKit doesn't emulate forced colours: not read as evidence)
+rgb(75, 102, 42) is the test theme's `md.sys.color.secondary`, `focus.indicator.color`.
+
+## reviewer-6: `disabled` set while Space is held, then Space released
+chromium: pressedAfterDisable=false stillFocused=false pressedAfterKeyup=false events=
+firefox:  pressedAfterDisable=true stillFocused=true pressedAfterKeyup=false events=
+webkit:   pressedAfterDisable=true stillFocused=true pressedAfterKeyup=false events=
+
+## reviewer-5: Space on a focused switch at the top of a 300vh page (scrollY)
+chromium, unmutated:         before=0 immediate=0 after600ms=0
+chromium, R-SPACE mutation:  before=0 immediate=0 after600ms=630
+firefox,  R-SPACE mutation:  before=0 immediate=0 after600ms=0
+webkit,   R-SPACE mutation:  before=0 immediate=0 after600ms=576
+The row reads scrollY at "immediate".
+
+## The test font, tests/support/fonts/switch-icons.ttf, Chromium, 100px
+check w=100 ink=721 | close w=100 ink=1168 | done w=300 | x w=50 | unicode-check-ink=721 unicode-close-ink=1168
+`check` and `close` are one 1em ligature glyph each, the same glyphs as U+E5CA and U+E5CD
+(Material Symbols' check and close). The proposed baselines in #456
+(switch-states-ltr, switch-forced-colors) draw a cross and a check in the handle, not text.
+
+## CI: verify run 46972017769 on c8b66d64c (pull_request, mode full)
+scope success; static success; firefox success; webkit success; docs success; measurements success;
+chromium failure; verify failure. The earlier run 46971973157 on 93e70f066 was cancelled by the
+concurrency group when c8b66d64c was pushed.
+firefox job: switch.browser 39, switch-a11y 14 (10 skipped), switch-motion 5, switch.spec 67,
+  validatable 132 (9 skipped), traits-baseline 1, axe skipped (Chromium-only); 165 files passed | 1 skipped.
+webkit job: the same files and counts; 165 files passed | 1 skipped.
+chromium job failures:
+  - tests/switch/switch.visual.browser.test.ts: 10 rows, "No existing reference screenshot found."
+    The baselines workflow (run 46971970835, on 93e70f066) proposed them in #456, into this branch.
+  - tests/preflight-restore.node.test.ts: the row above, reproduced locally.

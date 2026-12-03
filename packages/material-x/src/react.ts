@@ -144,6 +144,12 @@ import type {
   SliderEvents,
   SliderProperties,
 } from './slider/slider.ts';
+import type Switch from './switch/switch.ts';
+import type {
+  SwitchCSSProperties,
+  SwitchEvents,
+  SwitchProperties,
+} from './switch/switch.ts';
 import type MultilineTextField from './text-field/multiline-text-field.ts';
 import type TextField from './text-field/text-field.ts';
 import type {
@@ -246,6 +252,8 @@ type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
 
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
 
+type SwitchJSX = JSXWrapper<Switch, SwitchProperties, SwitchEvents>;
+
 type ListJSX = JSXWrapper<List, ListProperties, ListEvents>;
 
 type ListItemJSX = JSXWrapper<ListItem, ListItemProperties, ListItemEvents>;
@@ -301,6 +309,7 @@ declare module 'react' {
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
+      'mx-switch': SwitchJSX;
       'mx-icon': IconJSX;
       'mx-loading-indicator': LoadingIndicatorJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
@@ -337,6 +346,7 @@ declare module 'react' {
       SelectCSSProperties,
       OptionCSSProperties,
       SliderCSSProperties,
+      SwitchCSSProperties,
       TextFieldCSSProperties,
       TopAppBarCSSProperties {}
 }
