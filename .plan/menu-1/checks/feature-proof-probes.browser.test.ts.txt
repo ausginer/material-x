@@ -1,0 +1,231 @@
+# Feature proof probes of #429, run from packages/material-x/tests/zz-probe/ and removed afterwards.
+# Run: MX_TEST_ENGINES=<engine> aube exec just test tests/zz-probe/<file> --silent=false
+
+// ===== probe.browser.test.ts
+import { describe, expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import type Menu from '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+
+class Composer extends HTMLElement {
+  readonly menu: Menu;
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = '<mx-menu role="dialog"><slot></slot></mx-menu>';
+    this.menu = root.querySelector('mx-menu')!;
+  }
+}
+customElements.define('probe-composer', Composer);
+
+async function show(menu: Menu) {
+  const t = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+  menu.showPopover();
+  await t;
+  for (const a of menu.getAnimations()) a.finish();
+  await nextFrame();
+}
+
+describe(`probe ${server.browser}`, () => {
+  it('focus moving between two pieces of foreign content slotted through a composer', async () => {
+    const c = document.createElement('probe-composer') as Composer;
+    c.innerHTML = '<button id="a">A</button><input id="b">';
+    document.body.append(c);
+    await show(c.menu);
+    (c.querySelector('#a') as HTMLElement).focus();
+    const afterA = c.menu.matches(':popover-open');
+    (c.querySelector('#b') as HTMLElement).focus();
+    await nextFrame();
+    console.log('PROBE foreign-focus', server.browser, JSON.stringify({ afterA, afterB: c.menu.matches(':popover-open'), active: document.activeElement?.id }));
+    expect(true).toBe(true);
+  });
+
+  it('focus moving between two pieces of foreign content that are the menu children', async () => {
+    const m = document.createElement('mx-menu');
+    m.innerHTML = '<button id="a">A</button><input id="b">';
+    document.body.append(m);
+    await show(m);
+    (m.querySelector('#a') as HTMLElement).focus();
+    (m.querySelector('#b') as HTMLElement).focus();
+    await nextFrame();
+    console.log('PROBE child-focus', server.browser, JSON.stringify({ open: m.matches(':popover-open') }));
+  });
+
+  it('a selected disabled option', async () => {
+    const s = document.createElement('mx-select');
+    s.setAttribute('value', 'b');
+    s.innerHTML = '<mx-option value="a">A</mx-option><mx-option value="b" disabled>B</mx-option><mx-option value="c">C</mx-option>';
+    document.body.append(s);
+    await nextFrame();
+    const [a, b] = s.querySelectorAll('mx-option');
+    console.log('PROBE selected-disabled', server.browser, JSON.stringify({
+      selected: b!.matches(':state(selected)'),
+      disabledColor: getComputedStyle(b!).color,
+      enabledColor: getComputedStyle(a!).color,
+      bLabelVar: getComputedStyle(b!).getPropertyValue('--_item-label-color'),
+    }));
+  });
+
+  it('a disabled item that is hovered: computed label color', async () => {
+    const m = document.createElement('mx-menu');
+    m.innerHTML = '<mx-menu-item>A</mx-menu-item><mx-menu-item disabled>B</mx-menu-item>';
+    document.body.append(m);
+    await show(m);
+    const b = m.children[1] as HTMLElement;
+    const rest = getComputedStyle(b).color;
+    await userEvent.hover(b);
+    console.log('PROBE disabled-hover', server.browser, JSON.stringify({ rest, hover: getComputedStyle(b).color }));
+  });
+});
+
+describe(`probe2 ${server.browser}`, () => {
+  it('which element the menu ::slotted(*) matches in the select, and divider height in a bounded menu', async () => {
+    const s = document.createElement('mx-select');
+    s.innerHTML = Array.from({ length: 30 }, (_, i) => `<mx-option>Item ${i}</mx-option>`).join('');
+    s.style.setProperty('--md-select-menu-max-block-size', '200px');
+    document.body.append(s);
+    const menu = s.shadowRoot!.querySelector('mx-menu')!;
+    const slot = menu.querySelector('slot')!;
+    s.focus();
+    await show(menu as Menu);
+    const own = menu.shadowRoot!.querySelector('slot')!;
+    const m = document.createElement('mx-menu');
+    m.style.maxBlockSize = '200px';
+    m.innerHTML = Array.from({ length: 12 }, (_, i) => `<mx-menu-item>I ${i}</mx-menu-item><mx-divider role="separator"></mx-divider>`).join('');
+    document.body.append(m);
+    await import('../../src/divider/divider.ts');
+    await show(m);
+    const d = m.querySelector('mx-divider')!;
+    console.log('PROBE slotted', server.browser, JSON.stringify({
+      selectSlotFlexShrink: getComputedStyle(slot).flexShrink,
+      optionFlexShrink: getComputedStyle(s.querySelector('mx-option')!).flexShrink,
+      selectSlotScrolls: slot.scrollHeight > slot.clientHeight,
+      menuSlotScrolls: own.scrollHeight > own.clientHeight,
+      dividerHeight: d.getBoundingClientRect().height,
+      dividerFlexShrink: getComputedStyle(d).flexShrink,
+    }));
+  });
+});
+
+describe(`probe3 ${server.browser}`, () => {
+  it('menu alone: does its slot scroll', async () => {
+    const m = document.createElement('mx-menu');
+    m.style.maxBlockSize = '200px';
+    m.innerHTML = Array.from({ length: 20 }, (_, i) => `<mx-menu-item>I ${i}</mx-menu-item>`).join('');
+    document.body.append(m);
+    await show(m);
+    const own = m.shadowRoot!.querySelector('slot')!;
+    own.scrollTop = 100;
+    const last = m.lastElementChild!.getBoundingClientRect();
+    console.log('PROBE alone', server.browser, JSON.stringify({ overflowY: getComputedStyle(own).overflowY, scrollTop: own.scrollTop, sh: own.scrollHeight, ch: own.clientHeight, menuBottom: m.getBoundingClientRect().bottom, lastItemBottom: last.bottom }));
+  });
+});
+
+describe(`probe4 ${server.browser}`, () => {
+  it('a listener that stops the click without cancelling it', async () => {
+    const button = document.createElement('button');
+    button.setAttribute('popovertarget', 'p4');
+    button.textContent = 'Open';
+    const m = document.createElement('mx-menu');
+    m.id = 'p4';
+    m.innerHTML = '<mx-menu-item>A</mx-menu-item><mx-menu-item>B</mx-menu-item>';
+    document.body.append(button, m);
+    const item = m.children[1] as HTMLElement;
+    item.addEventListener('click', (event) => event.stopPropagation());
+    const t = new Promise((r) => m.addEventListener('toggle', r, { once: true }));
+    await userEvent.click(button);
+    await t;
+    for (const a of m.getAnimations()) a.finish();
+    await nextFrame();
+    let reached = 0;
+    item.addEventListener('click', () => { reached += 1; });
+    await userEvent.click(item);
+    await nextFrame();
+    console.log('PROBE stopPropagation', server.browser, JSON.stringify({ itemClicks: reached, open: m.matches(':popover-open') }));
+  });
+});
+
+// ===== probe5.browser.test.ts
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+it('select with a max block size, opened by a press', async () => {
+  const s = document.createElement('mx-select');
+  s.innerHTML = Array.from({ length: 30 }, (_, i) => `<mx-option>Item ${i}</mx-option>`).join('');
+  s.style.setProperty('--md-select-menu-max-block-size', '200px');
+  s.style.cssText += 'position: fixed; top: 20px; left: 20px;';
+  document.body.append(s);
+  s.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  const menu = s.shadowRoot!.querySelector('mx-menu')!;
+  await settleAnimations?.(menu as HTMLElement);
+  await nextFrame();
+  await nextFrame();
+  const slot = menu.querySelector('slot')!;
+  const own = menu.shadowRoot!.querySelector('slot')!;
+  console.log('PROBE5', server.browser, JSON.stringify({
+    open: menu.matches(':popover-open'),
+    menuH: menu.getBoundingClientRect().height,
+    selectSlot: [slot.clientHeight, slot.scrollHeight, getComputedStyle(slot).display],
+    menuSlot: [own.clientHeight, own.scrollHeight],
+  }));
+});
+
+// ===== probe6.browser.test.ts
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+
+it('closed menu display', async () => {
+  const out: Record<string, string> = {};
+  for (const [name, attrs, rule] of [
+    ['closed', {}, ''],
+    ['closed+hidden', { hidden: '' }, ''],
+    ['closed+rule', {}, 'mx-menu { display: inline-block; }'],
+    ['closed+hidden+rule', { hidden: '' }, 'mx-menu { display: inline-block; }'],
+  ] as const) {
+    const style = document.createElement('style');
+    style.textContent = rule;
+    document.head.append(style);
+    const m = document.createElement('mx-menu');
+    for (const [k, v] of Object.entries(attrs)) m.setAttribute(k, v);
+    m.textContent = 'Text';
+    document.body.append(m);
+    await nextFrame();
+    out[name] = `${getComputedStyle(m).display} popover=${m.getAttribute('popover')} rects=${m.getClientRects().length}`;
+    m.remove();
+    style.remove();
+  }
+  console.log('PROBE6', server.browser, JSON.stringify(out));
+});
+
+// ===== probe7.browser.test.ts
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+it('an open menu that becomes hidden', async () => {
+  const m = document.createElement('mx-menu');
+  m.innerHTML = '<mx-menu-item>A</mx-menu-item>';
+  document.body.append(m);
+  m.showPopover();
+  await nextFrame();
+  for (const a of m.getAnimations()) a.finish();
+  await nextFrame();
+  const read = () => `${getComputedStyle(m).display}/${m.getClientRects().length}/${m.matches(':popover-open')}`;
+  m.hidden = true;
+  const at0 = read();
+  await nextFrame();
+  const at1 = read();
+  await wait(400);
+  const at400 = read();
+  console.log('PROBE7', server.browser, JSON.stringify({ at0, at1, at400, transitions: m.getAnimations().map((a) => (a as CSSTransition).transitionProperty) }));
+});

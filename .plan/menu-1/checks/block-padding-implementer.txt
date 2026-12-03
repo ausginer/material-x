@@ -1,0 +1,20 @@
+# The menu container's block padding at 2px (RD-91 property 10), run by the implementer in slot b from f4c4d7b75, Chromium
+# Command: aube exec just test tests/menu/menu.spec.browser.test.ts tests/select/select.spec.browser.test.ts (packages/material-x)
+
+chromium | menu.container.padding.block 2px
+ Test Files  2 passed (2)
+      Tests  221 passed (221)
+
+chromium | menu.container.padding.block 8px
+      Tests  6 failed | 215 passed (221)
+ FAIL  |spec (chromium)| tests/menu/menu.spec.browser.test.ts:386 > mx-menu standard colour contract > should pad the container by its block padding
+ FAIL  |spec (chromium)| tests/menu/menu.spec.browser.test.ts:386 > mx-menu vibrant colour contract > should pad the container by its block padding
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:406 > select filled menu contract, standard > should pad the menu container by its block padding
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:406 > select filled menu contract, vibrant > should pad the menu container by its block padding
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:406 > select outlined menu contract, standard > should pad the menu container by its block padding
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:406 > select outlined menu contract, vibrant > should pad the menu container by its block padding
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+chromium | 2px, aube exec just test tests/menu tests/select
+ Test Files  8 passed (8)
+      Tests  426 passed | 1 skipped (427)

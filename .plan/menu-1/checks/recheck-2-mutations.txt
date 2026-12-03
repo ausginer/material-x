@@ -1,0 +1,53 @@
+Mutation results of #429's second recheck at 72b9c236a, by recheck-2-mutations.py. Each mutation edits one file, runs the named test files in one engine, and is restored. Under each, the rows that fail.
+
+== chromium
+r2-layer	chromium	Tests  8 failed | 141 passed (149)
+    × should draw no state layer on hover
+    × should draw no state layer on press
+r2-cancel	chromium	Tests  1 failed | 153 passed | 1 skipped (155)
+    × should hold none when a listener cancels its opening
+r2-cancel-microtask	chromium	Tests  6 failed | 148 passed | 1 skipped (155)
+    × should close and return focus to the button on
+    × should close and return focus to the button on {Enter}
+    × should close on a press on an item
+    × should close when a capturing listener on the document stops the click
+    × should close when a listener on the item stops the click
+    × should hold one while it is open
+r-abort-toggle	chromium	Tests  1 failed | 153 passed | 1 skipped (155)
+    × should end it when it closes
+r-abort-disconnect	chromium	Tests  1 failed | 153 passed | 1 skipped (155)
+    × should end it when it is removed while open
+== firefox
+r2-layer	firefox	Tests  8 failed | 141 passed (149)
+    × should draw no state layer on hover
+    × should draw no state layer on press
+r2-cancel	firefox	Tests  1 failed | 153 passed | 1 skipped (155)
+    × should hold none when a listener cancels its opening
+r2-cancel-microtask	firefox	Tests  6 failed | 148 passed | 1 skipped (155)
+    × should close and return focus to the button on
+    × should close and return focus to the button on {Enter}
+    × should close on a press on an item
+    × should close when a capturing listener on the document stops the click
+    × should close when a listener on the item stops the click
+    × should hold one while it is open
+r-abort-toggle	firefox	Tests  1 failed | 153 passed | 1 skipped (155)
+    × should end it when it closes
+r-abort-disconnect	firefox	Tests  1 failed | 153 passed | 1 skipped (155)
+    × should end it when it is removed while open
+== webkit
+r2-layer	webkit	Tests  8 failed | 141 passed (149)
+    × should draw no state layer on hover
+    × should draw no state layer on press
+r2-cancel	webkit	Tests  1 failed | 148 passed | 3 expected fail | 3 skipped (155)
+    × should hold none when a listener cancels its opening
+r2-cancel-microtask	webkit	Tests  6 failed | 143 passed | 3 expected fail | 3 skipped (155)
+    × should close and return focus to the button on
+    × should close and return focus to the button on {Enter}
+    × should close on a press on an item
+    × should close when a capturing listener on the document stops the click
+    × should close when a listener on the item stops the click
+    × should hold one while it is open
+r-abort-toggle	webkit	Tests  1 failed | 148 passed | 3 expected fail | 3 skipped (155)
+    × should end it when it closes
+r-abort-disconnect	webkit	Tests  1 failed | 148 passed | 3 expected fail | 3 skipped (155)
+    × should end it when it is removed while open

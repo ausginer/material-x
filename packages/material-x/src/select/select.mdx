@@ -86,6 +86,12 @@ The menu shrinks to the space on its side of the field and scrolls. Set `--md-se
 
 <Canvas of={Stories.LongList} />
 
+### Colour styles
+
+The menu is an `mx-menu`, drawn as Material 3 Expressive's menu. Omit `color` for its standard colour style. `color="vibrant"` draws the vibrant one.
+
+<Canvas of={Stories.Vibrant} />
+
 ### Placement
 
 The menu opens below the field, at its start edge, and is at least as wide as it. Where there is no room below, it opens above. At the inline end of the page, it aligns with the field's end edge. It is in the top layer, so no container clips it, and it follows its field when the page scrolls.
@@ -161,7 +167,7 @@ A press on the field opens and closes the menu. A press on an option chooses it.
 - `lead` slot: a leading icon.
 - `support` slot: supporting text and the error message.
 - Default slot: the `mx-option` elements. An option has a default slot for its label, and `lead` and `trail` slots for icons or trailing text.
-- `field`, `label`, `lead`, `support` and `menu` CSS parts.
+- `field`, `label`, `lead`, `support` and `menu` CSS parts. The `menu` part is an `mx-menu` with the `listbox` role.
 
 ## Theming
 
@@ -181,7 +187,7 @@ A press on the field opens and closes the menu. A press on an option chooses it.
 - Material 3 specs: [https://m3.material.io/components/menus/specs](https://m3.material.io/components/menus/specs)
 - Deltas:
   - One value, filled and outlined. Multiple selection, option groups and an autocomplete aren't available.
-  - The menu's padding, the item's padding and gap, its state layers and the menu's motion aren't tokens of the select's sets. They come from M3's menu specs and `md.sys` tokens.
+  - The menu is drawn by the expressive menu's tokens, `md.comp.menus`, and not by the select's sets. Its block padding is 8px until the specification's value for the vertical menu is confirmed. Its motion comes from `md.sys` motion tokens.
   - The menu grows from its top edge, also where it opens above the field.
   - API metadata in this page is generated from the local CEM output.
 

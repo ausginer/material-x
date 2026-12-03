@@ -10,7 +10,7 @@ For code-symbol questions (definitions, references, types, call hierarchy), pref
 
 ## Skills
 
-The task-scoped procedures `AGENTS.md` names are packaged as skills here: invoke them as `test-component`, `test-visual-contract` and `use-tokens-db` rather than reading the `SKILL.md` by hand.
+The task-scoped procedures `AGENTS.md` names are packaged as skills here: invoke them as `test-component`, `test-visual-contract`, `use-tokens-db` and `use-m3-spec` rather than reading the `SKILL.md` by hand.
 
 ## Sub-agents and teams
 

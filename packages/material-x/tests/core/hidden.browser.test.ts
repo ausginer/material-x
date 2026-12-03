@@ -22,6 +22,12 @@ async function create(
 
   element.textContent = 'Text';
   document.body.append(element);
+
+  // A closed popover, such as `mx-menu`, has no box, whatever `hidden` says.
+  if (element.popover) {
+    element.showPopover();
+  }
+
   await nextFrame();
   return element;
 }
@@ -96,11 +102,13 @@ describe('hidden', () => {
       },
     );
 
+    // An open popover is positioned, which blockifies an inline display, so
+    // the page's value is one that blockification keeps.
     it("should keep a page's own display", async () => {
-      addPageRule(`${tag} { display: inline-block; }`);
+      addPageRule(`${tag} { display: flex; }`);
       const element = await create(tag, { hidden: '' });
 
-      expect(displayOf(element)).toBe('inline-block');
+      expect(displayOf(element)).toBe('flex');
     });
   });
 

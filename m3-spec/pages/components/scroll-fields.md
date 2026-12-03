@@ -37,7 +37,38 @@ Select a component variant below to see its elements, attributes, tokens, and th
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"42f95ef205743188"} -->
 Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
 
-Gap: the TOKEN_TABLE table of component 42f95ef205743188, which the store's manifest doesn't list.
+**Scroll field** (`md.comp.scroll-field`)
+
+| Token | Value |
+| --- | --- |
+| `md.comp.scroll-field.hovered.state-layer.opacity` | md.sys.state.hover.state-layer-opacity |
+| `md.comp.scroll-field.container-4-digits.min-width` | 186px |
+| `md.comp.scroll-field.container-3-digits.min-width` | 120px |
+| `md.comp.scroll-field.container-2-digits.min-width` | 100px |
+| `md.comp.scroll-field.selection.transition` | md.sys.motion.spring.fast.spatial |
+| `md.comp.scroll-field.active.container.outline.width` | 2px |
+| `md.comp.scroll-field.item.selected.label-text.type` | md.sys.typescale.emphasized.display-large |
+| `md.comp.scroll-field.item.unselected.label-text.type` | md.sys.typescale.display-medium |
+| `md.comp.scroll-field.container.shape` | md.sys.shape.corner.large |
+| `md.comp.scroll-field.items.gap` | md.sys.measurement.space200 |
+| `md.comp.scroll-field.container.min-height` | 120px |
+| `md.comp.scroll-field.container.height` | 200px |
+| `md.comp.scroll-field.active.caret.color` | md.sys.color.primary |
+| `md.comp.scroll-field.active.item.selected.color` | md.sys.color.primary |
+| `md.comp.scroll-field.active.container.outline.color` | md.sys.color.primary |
+| `md.comp.scroll-field.state-layer.color` | md.sys.color.on-surface |
+| `md.comp.scroll-field.item.selected.color` | md.sys.color.on-surface |
+| `md.comp.scroll-field.item.unselected.color` | md.sys.color.outline |
+| `md.comp.scroll-field.container.color` | md.sys.color.surface-container-lowest |
+| `md.comp.scroll-field.active.item.selected.disabled.color` | md.sys.color.on-surface |
+| `md.comp.scroll-field.active.container.disabled.outline.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.scroll-field.active.container.disabled.outline.color` | md.sys.color.on-surface |
+| `md.comp.scroll-field.item.disabled.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.scroll-field.container.disabled.opacity` | md.sys.state.disabled.state-layer-opacity |
+| `md.comp.scroll-field.focused.indicator.outline.outer-offset` | md.sys.state.focus-indicator.outer-offset |
+| `md.comp.scroll-field.focused.indicator.thickness` | md.sys.state.focus-indicator.thickness |
+| `md.comp.scroll-field.focused.state-layer.opacity` | md.sys.state.focus.state-layer-opacity |
+| `md.comp.scroll-field.focused.indicator.color` | md.sys.color.secondary |
 <!-- /m3-spec:tokens -->
 
 ### Anatomy

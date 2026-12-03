@@ -3,7 +3,6 @@ import { renderTextFieldStylesInOrder } from '../../../core/styles/field/utils.t
 import {
   outlinedDisabledTokens,
   outlinedErrorTokens,
-  outlinedMenuTokens,
   outlinedTokens,
 } from './tokens.ts';
 
@@ -13,8 +12,6 @@ const tokens = renderTextFieldStylesInOrder([
   outlinedDisabledTokens,
 ]);
 
-const menu = outlinedMenuTokens.value.render();
-
-const styles: string = [tokens, menu, css].join('\n\n');
+const styles: string = [tokens, css].join('\n\n');
 
 export default styles;

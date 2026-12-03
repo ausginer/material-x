@@ -1,0 +1,112 @@
+#454, by the implementer, 2026-12-03, on repo/scroll-fields-tokens-1 from
+d626690e8 (the plan), in slot c. Steps 1-2 and proofs P1-P5 of
+scroll-fields-tokens-plan.md. Upstream's table was read in memory only.
+
+== Step 1. The row, then the update at the store's release
+manifest.json tables += {"kind":"TOKEN_TABLE","componentId":"42f95ef205743188"}
+cd packages/tproc && aube exec just update-tokens --release 2026-11-19_06-20-01 \
+  --report ../../.plan/scroll-fields-tokens-1/checks/update-report.md
+node scripts/update-tokens.ts --release 2026-11-19_06-20-01 --report ../../.plan/scroll-fields-tokens-1/checks/update-report.md
+Wrote 183 files to …/packages/tproc/tokens/, with 0 conflicts
+node ../../.scripts/m3-spec/fresh.ts
+site: release 2026-12-01_23-50-07
+components/buttons: the page changed — just m3-spec-pull components/buttons
+components/carousel: the page changed — just m3-spec-pull components/carousel
+components/floating-action-button: the page changed — just m3-spec-pull components/floating-action-button
+components/lists: the page changed — just m3-spec-pull components/lists
+components/menus: the page changed — just m3-spec-pull components/menus
+components/navigation-bar: the page changed — just m3-spec-pull components/navigation-bar
+components/navigation-drawer: the page changed — just m3-spec-pull components/navigation-drawer
+components/radio-button: the page changed — just m3-spec-pull components/radio-button
+components/search: the page changed — just m3-spec-pull components/search
+components/snackbar: the page changed — just m3-spec-pull components/snackbar
+components/tabs: the page changed — just m3-spec-pull components/tabs
+components/time-pickers: the page changed — just m3-spec-pull components/time-pickers
+foundations/interaction/inputs: the page changed — just m3-spec-pull foundations/interaction/inputs
+foundations/interaction/selection: the page changed — just m3-spec-pull foundations/interaction/selection
+foundations/layout/breakpoints: the page changed — just m3-spec-pull foundations/layout/breakpoints
+styles/color/system: the page changed — just m3-spec-pull styles/color/system
+styles/elevation: the page changed — just m3-spec-pull styles/elevation
+styles/motion/easing-and-duration: the page changed — just m3-spec-pull styles/motion/easing-and-duration
+styles/typography: the page changed — just m3-spec-pull styles/typography
+
+== P1. The store
+update-report.md: 0 conflicts; tokens added 28, all in md.comp.scroll-field;
+removed 0; deprecations added 0; selected values changed 0.
+git diff --stat packages/tproc/tokens + untracked:
+   packages/tproc/tokens/manifest.json | 14 +++++++++++++-
+   1 file changed, 13 insertions(+), 1 deletion(-)
+  ?? packages/tproc/tokens/sets/md.comp.scroll-field.json
+The manifest's diff: fetchDate 2026-12-02 -> 2026-12-03; the row filled in as
+{"componentName":"Scroll fields","tokenSetNames":["md.comp.scroll-field"]};
+the file row of sets/md.comp.scroll-field.json, sha256
+  4aaa11969ec184a306278e7c54fafb35544f4e03f1187c78b876148bfb031d4b  packages/tproc/tokens/sets/md.comp.scroll-field.json
+Second run: node scripts/update-tokens.ts --release 2026-11-19_06-20-01 --report <scratch>
+  Wrote 183 files to …/packages/tproc/tokens/, with 0 conflicts
+  report: Tokens added: 0
+  cmp manifest.json and sets/md.comp.scroll-field.json against the first run's: identical
+
+== P2. material-x's built stylesheets
+cd packages/material-x && aube exec just build-prepare && aube exec just build-lib,
+before the row was added and again after the update; sha256 of every built *.css.js:
+  54 files, cmp of the two hash lists: identical
+grep -rn md.comp.scroll packages/material-x/src: no match
+
+== P3. The copy
+aube exec just m3-spec-check   (store updated, copy not built)
+  The copy differs from what the build writes from the store: manifest.json, pages/components/scroll-fields.md. Run `just m3-spec-build`.
+  exit 1
+aube exec just m3-spec-build
+  Built the copy: 2 files changed
+aube exec just m3-spec-check
+  The copy matches the store.
+  exit 0
+git diff --stat m3-spec:
+   m3-spec/manifest.json                     |  2 +-
+   m3-spec/pages/components/scroll-fields.md | 33 ++++++++++++++++++++++++++++++-
+   2 files changed, 33 insertions(+), 2 deletions(-)
+m3-spec/manifest.json: only the sha256 of components/scroll-fields changed.
+The page: the gap line removed, the set's heading and a table of 28 rows added:
+  -Gap: the TOKEN_TABLE table of component 42f95ef205743188, which the store's manifest doesn't list.
+  +**Scroll field** (`md.comp.scroll-field`)
+  +
+  +| Token | Value |
+  +| --- | --- |
+  +| `md.comp.scroll-field.hovered.state-layer.opacity` | md.sys.state.hover.state-layer-opacity |
+  +| `md.comp.scroll-field.container-4-digits.min-width` | 186px |
+  +| `md.comp.scroll-field.container-3-digits.min-width` | 120px |
+  +| `md.comp.scroll-field.container-2-digits.min-width` | 100px |
+  +| `md.comp.scroll-field.selection.transition` | md.sys.motion.spring.fast.spatial |
+  +| `md.comp.scroll-field.active.container.outline.width` | 2px |
+  +| `md.comp.scroll-field.item.selected.label-text.type` | md.sys.typescale.emphasized.display-large |
+  +| `md.comp.scroll-field.item.unselected.label-text.type` | md.sys.typescale.display-medium |
+  +| `md.comp.scroll-field.container.shape` | md.sys.shape.corner.large |
+  +| `md.comp.scroll-field.items.gap` | md.sys.measurement.space200 |
+  +| `md.comp.scroll-field.container.min-height` | 120px |
+  +| `md.comp.scroll-field.container.height` | 200px |
+  +| `md.comp.scroll-field.active.caret.color` | md.sys.color.primary |
+  +| `md.comp.scroll-field.active.item.selected.color` | md.sys.color.primary |
+  +| `md.comp.scroll-field.active.container.outline.color` | md.sys.color.primary |
+  +| `md.comp.scroll-field.state-layer.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.item.selected.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.item.unselected.color` | md.sys.color.outline |
+  +| `md.comp.scroll-field.container.color` | md.sys.color.surface-container-lowest |
+  +| `md.comp.scroll-field.active.item.selected.disabled.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.active.container.disabled.outline.opacity` | md.sys.state.disabled.state-layer-opacity |
+  +| `md.comp.scroll-field.active.container.disabled.outline.color` | md.sys.color.on-surface |
+  +| `md.comp.scroll-field.item.disabled.opacity` | md.sys.state.disabled.state-layer-opacity |
+  +| `md.comp.scroll-field.container.disabled.opacity` | md.sys.state.disabled.state-layer-opacity |
+  +| `md.comp.scroll-field.focused.indicator.outline.outer-offset` | md.sys.state.focus-indicator.outer-offset |
+  +| `md.comp.scroll-field.focused.indicator.thickness` | md.sys.state.focus-indicator.thickness |
+  +| `md.comp.scroll-field.focused.state-layer.opacity` | md.sys.state.focus.state-layer-opacity |
+  +| `md.comp.scroll-field.focused.indicator.color` | md.sys.color.secondary |
+
+== P4. The tools
+cd packages/tproc && aube exec just test      → 14 files, 359 tests passed
+cd packages/tproc && aube exec just typecheck → exit 0
+aube exec vitest run --project repo .scripts/m3-spec/ → 3 files, 83 tests passed
+
+== P5. The freshness check
+Its output is the last 20 lines of step 1's transcript above: site release
+2026-12-01_23-50-07, 19 pages changed, components/scroll-fields not among them.
+The pull request leaves the 19 pages, as the plan's ruling 3 says.

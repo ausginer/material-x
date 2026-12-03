@@ -167,3 +167,63 @@ export const RESTORE_LAYERS = [
   ['in @layer base', true],
   ['unlayered', false],
 ] as const;
+
+/** The element's parent in the flat tree, through its slot and its host. */
+function flatParent(element: Element): Element | null {
+  return (
+    element.assignedSlot ??
+    element.parentElement ??
+    (element.parentNode as ShadowRoot | null)?.host ??
+    null
+  );
+}
+
+/** The opacity the element is painted at: its own and its ancestors'. */
+function paintedOpacity(element: Element, pseudo?: string): number {
+  let opacity = Number(getComputedStyle(element, pseudo).opacity);
+
+  for (let node = flatParent(element); node; node = flatParent(node)) {
+    opacity *= Number(getComputedStyle(node).opacity);
+  }
+
+  return opacity;
+}
+
+function withAlpha(
+  channels: readonly number[],
+  opacity: number,
+): readonly number[] {
+  return [
+    ...channels.slice(0, 3),
+    Math.round(channels[3]! * opacity * 100) / 100,
+  ];
+}
+
+/**
+ * The colour that `property` paints on the element, as sRGB channels, with
+ * its alpha multiplied by the opacity of the element and of its flat-tree
+ * ancestors.
+ */
+export function paintedColor(
+  element: Element,
+  property: string,
+  pseudo?: string,
+): readonly number[] {
+  return withAlpha(
+    srgb(getComputedStyle(element, pseudo).getPropertyValue(property)),
+    paintedOpacity(element, pseudo),
+  );
+}
+
+/**
+ * A token's colour as {@link paintedColor} reads it, drawn at `opacity`.
+ */
+export function expectedColor(
+  color: string | number,
+  opacity: string | number = 1,
+): readonly number[] {
+  return withAlpha(
+    srgb(resolveComputed('color', String(color))),
+    Number(opacity),
+  );
+}
