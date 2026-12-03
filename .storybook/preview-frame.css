@@ -72,7 +72,7 @@ body {
 .sbdocs-content,
 .sbdocs-preview {
   pre.prismjs {
-    background-color: #272b21 !important;
+    background-color: #282b24 !important;
     font-family: var(--md-ref-typeface-mono);
   }
 }
