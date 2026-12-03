@@ -90,42 +90,35 @@ describe('press target box', () => {
     },
   );
 
-  // The button's block size is at most its size's container height, so the
-  // 64px override is read at `large`.
-  describe.each([
-    ['24px', null],
-    ['64px', 'large'],
-  ] as const)('with --md-button-container-height at %s', (height, size) => {
-    function create(): HTMLElement {
-      const button = document.createElement('mx-button');
+  describe.each(['24px', '64px'])(
+    'with --md-button-container-height at %s',
+    (height) => {
+      function create(): HTMLElement {
+        const button = document.createElement('mx-button');
+        button.textContent = 'G';
+        button.style.setProperty('--md-button-container-height', height);
+        button.style.margin = '24px';
+        document.body.append(button);
 
-      if (size) {
-        button.setAttribute('size', size);
+        return button;
       }
 
-      button.textContent = 'G';
-      button.style.setProperty('--md-button-container-height', height);
-      button.style.margin = '24px';
-      document.body.append(button);
+      it('should draw its box at that height', () => {
+        expect(measure(boxOf(create(), 'button')).height).toBe(
+          parseFloat(height),
+        );
+      });
 
-      return button;
-    }
+      it('should stay centred and be the larger of 48px and the box', () => {
+        const button = create();
 
-    it('should draw its box at that height', () => {
-      expect(measure(boxOf(create(), 'button')).height).toBe(
-        parseFloat(height),
-      );
-    });
-
-    it('should stay centred and be the larger of 48px and the box', () => {
-      const button = create();
-
-      expectBox(
-        measure(targetOf(button)),
-        expectedTarget(measure(boxOf(button, 'button'))),
-      );
-    });
-  });
+        expectBox(
+          measure(targetOf(button)),
+          expectedTarget(measure(boxOf(button, 'button'))),
+        );
+      });
+    },
+  );
 
   it('should be as wide as each member in a connected group', async () => {
     const group = document.createElement('mx-connected-button-group');

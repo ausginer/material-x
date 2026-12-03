@@ -93,3 +93,70 @@ describe.each(TAGS)("%s label's breaks in a narrow container", (tag) => {
     expect(width).toBeLessThanOrEqual(CONTAINER);
   });
 });
+
+/**
+ * A label of several words wraps between them in a narrow container, and the
+ * box keeps its height: the size's container height, which the same button's
+ * one-line box gives, or `--md-button-container-height`'s value (#463). What a
+ * wrapped label does is #294's: its Q1 changes these rows when it changes the
+ * behaviour.
+ */
+const WORDS = 'Download the file';
+
+async function readHeight(
+  tag: Tag,
+  narrow: boolean,
+  height?: string,
+): Promise<Readonly<{ lines: number; height: number }>> {
+  const container = document.createElement('div');
+  const element = document.createElement(tag);
+  element.textContent = WORDS;
+
+  if (narrow) {
+    container.style.width = `${CONTAINER}px`;
+  }
+
+  if (height) {
+    element.style.setProperty('--md-button-container-height', height);
+  }
+
+  container.append(element);
+  document.body.append(container);
+  await whenFontsReady();
+  await nextFrame();
+
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const tops = new Set(
+    [...range.getClientRects()]
+      .filter(({ width }) => width > 0)
+      .map(({ top }) => Math.round(top)),
+  );
+  const impl = element.shadowRoot!.querySelector<HTMLElement>('.host')!;
+  const reading = {
+    lines: tops.size,
+    height: impl.getBoundingClientRect().height,
+  };
+  container.remove();
+
+  return reading;
+}
+
+describe.each(TAGS)('%s height with a wrapped label', (tag) => {
+  it("should keep its size's container height", async () => {
+    const oneLine = await readHeight(tag, false);
+    const wrapped = await readHeight(tag, true);
+
+    expect([oneLine.lines, wrapped.lines > 1, wrapped.height]).toStrictEqual([
+      1,
+      true,
+      oneLine.height,
+    ]);
+  });
+
+  it('should keep the height that --md-button-container-height sets', async () => {
+    const wrapped = await readHeight(tag, true, '64px');
+
+    expect([wrapped.lines > 1, wrapped.height]).toStrictEqual([true, 64]);
+  });
+});
