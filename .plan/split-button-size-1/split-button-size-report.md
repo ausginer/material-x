@@ -92,6 +92,14 @@ Brotli in bytes, `aube exec just size-reading`, at `a1b6c0e55` and with the chan
 
 The split button's sheet gains the square pressed rule. Between the same two readings, rows that don't import the split button moved too: `button/button` by +12, `text-field/text-field` by +6, and four other button rows by −1 to −16. Those moves can't be attributed to this change, so both figures carry that much noise.
 
+## Recheck-1: an open trailing part pressed
+
+Against the plan's [ruling on the recheck](split-button-size-plan.md#ruling-on-the-recheck), for #473 r3 property 5. No source change.
+
+- **Rows:** _"should keep an open trailing part a pill while it is pressed"_, one per size in _mx-split-button corners_ and in _mx-split-button square corners_, 10 rows. Each opens the split button, presses the trailing part, confirms that it matches `:active` and that the split button is still `open`, and compares both parts' radii: the trailing part's four with half its height, the leading part's with its resting corners in its shape.
+- **Results:** the spec file's 127 rows pass in Chromium, and 254 pass in Firefox and WebKit.
+- **Witness, in Chromium:** with `:host(:state(open)) mx-icon-button` moved before the `:state(square):active` rule, the 5 square rows fail on the trailing part's outer corners, which read the square shape (12, 12, 16, 28 and 28px) where a pill is expected. The round rows pass, because both rules give a round part full outer corners.
+
 ## State
 
 SB-V1's baseline was recorded on GitHub's runner by #479, merged into the branch at `8776b8e66`. The remediation doesn't change what SB-V1 draws, so the branch isn't labelled `record-baselines` again. The recheck that the plan names follows.

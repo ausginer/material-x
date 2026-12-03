@@ -406,6 +406,25 @@ describe('mx-split-button corners', () => {
         );
       },
     );
+
+    it('should keep an open trailing part a pill while it is pressed', async () => {
+      const fixture = await create(size);
+      fixture.split.toggleAttribute('open', true);
+      await press(fixture.parts.trailing);
+
+      try {
+        expect(fixture.parts.trailing.matches(':active'), 'pressed').toBe(true);
+        expect(fixture.split.hasAttribute('open'), 'open').toBe(true);
+        await expectCorners(
+          size,
+          fixture,
+          'trailing',
+          fullOf(fixture.parts.trailing),
+        );
+      } finally {
+        await commands.pointerRelease();
+      }
+    });
   });
 
   describe.each(PARTS)('$part part of a disabled split button', ({ part }) => {
@@ -505,6 +524,30 @@ describe('mx-split-button square corners', () => {
             ? fullOf(element)
             : square(element),
       );
+    });
+
+    it('should keep an open trailing part a pill while it is pressed', async () => {
+      const fixture = await create(size, { shape: 'square' });
+      const square = await squareOuter();
+      fixture.split.toggleAttribute('open', true);
+      await press(fixture.parts.trailing);
+
+      try {
+        expect(fixture.parts.trailing.matches(':active'), 'pressed').toBe(true);
+        expect(fixture.split.hasAttribute('open'), 'open').toBe(true);
+        await expectCorners(
+          size,
+          fixture,
+          'trailing',
+          fullOf(fixture.parts.trailing),
+          (element) =>
+            element === fixture.parts.trailing
+              ? fullOf(element)
+              : square(element),
+        );
+      } finally {
+        await commands.pointerRelease();
+      }
     });
   });
 });
