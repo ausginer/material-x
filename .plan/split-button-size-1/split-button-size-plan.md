@@ -181,6 +181,39 @@ For the implementer, on `material-x/split-button-size-1` at `8ff6b8123` or later
 
 The recheck repeats the third mutation in the three engines, and reads its WebKit result against the rows' comment.
 
+## Ruling on the recheck
+
+**Ruled 2026-12-03 by the architect,** on the coordinator's task, on recheck-1 of Reviewer B's recheck of #477 at `54bd02f07`, which the coordinator relayed. The recheck found review-1 to review-5 resolved in the three engines.
+
+**Recheck-1, tier C: a row is owed.**
+
+- **The mutation survived.** Moving `:host(:state(open)) mx-icon-button` before the `:state(square):active` rule fails no row in any engine.
+- **Why the order matters.** The two rules have equal specificity, so their order decides that an open, pressed, square trailing part is a pill.
+- **The state is a common one.** It is visible whenever a press closes an open split button, which is the usual way to close it.
+- **SB-D4 already requires it:** open wins over pressed, in either shape. #473 r2 property 5 said only _hovered or not_.
+- **Before the remediation,** both rules gave full corners, so their order changed nothing and no row was needed.
+- **#473 is amended to revision 3:** property 5 now covers a pressed open trailing part, with a held-press row per size and shape.
+
+**The row, for the implementer.** In `tests/button/split-button.spec.browser.test.ts`, one row per size in each corners `describe`:
+
+- in _mx-split-button corners_ (SB-T5), _"should keep an open trailing part a pill while it is pressed"_;
+- in _mx-split-button square corners_ (SB-T7), the same, with `{ shape: 'square' }` and the open row's outer function: full for the trailing part, `squareOuter()`'s value for the leading part.
+
+Each row:
+
+1. creates the fixture and sets `open`;
+2. calls `press(fixture.parts.trailing)`;
+3. in a `try`:
+   - expects `fixture.parts.trailing.matches(':active')` (_"pressed"_) and `fixture.split.hasAttribute('open')` (_"open"_) to be `true`;
+   - calls `expectCorners(size, fixture, 'trailing', fullOf(fixture.parts.trailing), outer)`, with the open row's outer function;
+4. in a `finally`, calls `commands.pointerRelease()`.
+
+It adds 10 rows.
+
+**The witness.** With the open rule moved before the square pressed rule, the five square rows fail, on the trailing part's outer corners, in each engine. The round rows have no rule order to catch, and read the round half of the property.
+
+**After the rows,** the pull request needs `verify` again on its new head, and the recheck reads the witness in the three engines. This ruling's commit wasn't pushed alone, so that `verify`'s run on `54bd02f07` wasn't cancelled. It goes with the implementer's rows.
+
 ## The amendments
 
 - **#471, revision 1, by the architect, with this plan.** The trailing part's paddings that r0's property 2 required are Material's tokens, which the page's redline draws only for an open split button. A closed one's chevron is off centre (reading 4). Property 2 now requires the offset while closed and the tokens' paddings while open. The witnesses now take each value from tproc as the `test-visual-contract` skill says, where r0 named `resolveMaterialTokens` for each. _What happens_ gains the offset, and _Evidence_ the probe and this plan.
@@ -191,8 +224,10 @@ The recheck repeats the third mutation in the three engines, and reads its WebKi
   - Property 5's before-state says that every row fails on the leading part (review-5).
   - Property 6 and its witness give the parts pointer events back through the documented parts (review-3).
   - _Evidence_ gains the feature proof, and _Not read_ drops the engines and keyboard focus, which the proof read.
+- **#473, revision 3, by the architect, with the [ruling on the recheck](#ruling-on-the-recheck).** Property 5 covers a pressed open trailing part in either shape, and its witness adds a held-press row per size and shape (recheck-1).
 
 ## Revisions
 
 - **2026-12-03** — written, with #471 and #473 amended to revision 1.
 - **2026-12-03** — the [rulings](#rulings-on-the-feature-proof) on review-2 to review-5 and deviation 3, and [the remediation](#the-remediation). SB-D4 gives a pressed part its resting outer corners in either shape, where it said full. SB-T5's witness and its pressed rows, and SB-T6, change, and SB-T7 is new. The paragraph on the group's override now says that it reaches hovered and focused corners. #473 is amended to revision 2.
+- **2026-12-03** — the [ruling on the recheck](#ruling-on-the-recheck): an open trailing part that is pressed stays a pill, with a held-press row per size in SB-T5 and SB-T7. #473 is amended to revision 3.
