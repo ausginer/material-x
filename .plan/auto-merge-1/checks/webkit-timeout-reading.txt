@@ -1,0 +1,49 @@
+The test jobs' durations in the 30 latest runs of `verify`, every event, read by the architect at
+2026-12-03T19:47:08Z as `Lodin`, for the finding that `webkit`'s time limit is within seconds of its
+run time (queue-reading.md, O1). `verify.yml` at `3d15cd7d9` gives `chromium` 15 minutes (900 s),
+`firefox` 20 (1200 s) and `webkit` 8 (480 s).
+
+The runs:   gh run list --workflow verify.yml --limit 30 --json databaseId,event
+Each run:   gh api "repos/ausginer/material-x/actions/runs/<id>/jobs?filter=all&per_page=100"
+            a job's duration is completed_at - started_at, in seconds, for each attempt.
+The newest run read is 47188291790, the oldest 47158709397. Runs in reduced mode have no test jobs.
+
+`webkit`, every attempt that ran longer than 440 s:
+
+run          event         attempt  conclusion  seconds
+47158709397  pull_request  1        cancelled   496
+47179027628  push          1        cancelled   482
+47173798417  pull_request  1        success     476
+47165911313  pull_request  1        success     472
+47175884932  merge_group   1        success     463
+47180491678  pull_request  1        success     462
+47181257222  pull_request  1        success     461
+47176691905  merge_group   1        success     459
+47162331512  pull_request  1        success     458
+47160355616  pull_request  1        success     456
+47164069337  pull_request  1        success     455
+47176815305  pull_request  1        success     454
+47172479578  push          1        success     454
+47159986437  push          1        success     454
+47158709397  pull_request  2        success     453
+47172629134  pull_request  1        success     450
+47169304192  pull_request  1        success     450
+47165530655  push          1        success     450
+47167970523  pull_request  1        success     447
+47176277888  pull_request  1        success     441
+
+Both cancellations above are the time limit. Each job's annotations, read with
+`gh api repos/ausginer/material-x/check-runs/<job id>/annotations`, say "The job has exceeded the
+maximum execution time of 8m0s", and neither has the browser action's warning of a cache miss.
+- 47179027628 attempt 1, push of `4abdd0e8a` on `main`: every step succeeded. The test step ran
+  18:56:17Z-19:02:48Z, and the job was cancelled at 19:02:53Z. Attempt 2 passed in 432 s.
+- 47158709397 attempt 1, pull request on `material-x/button-height-1` at `98ed17e4e`: the test step
+  ran from 17:09:23Z and was cancelled at 17:16:14Z. Attempt 2 passed in 453 s.
+
+The longest successful job of each test job in these runs:
+
+chromium   742 s, run 47169243515
+firefox    982 s, run 47176277888
+webkit     476 s, run 47173798417
+
+The other cancellations of these three jobs in these runs ended at 297 s or earlier, under every limit.
