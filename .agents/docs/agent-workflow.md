@@ -101,7 +101,7 @@ Several units may be open at once, one in each session slot ([coordinator-setup.
 
 - **Opening one.** A unit that builds on another's unmerged work branches from that unit's branch, and its pull request's base is that branch. `verify` runs on it.
 - **While the lower pull request is open,** merge the lower branch into the upper one to bring its changes up.
-- **Merge order.** The lower pull request merges first. The owner merges each one.
+- **Merge order.** The lower pull request merges first. The coordinator arms each one once its base is `main`, unless the owner reserves it, as [`coordinator.md` §Arm a pull request](coordinator.md#arm-a-pull-request) says.
 - **An upper unit waits on decisions.** Its implementation starts after the lower unit's decisions that it builds on are committed, and its plan names them. Those decisions are on the lower unit's branch, with the lower unit's implementation. A plan and its own implementation are one unit, never a stack.
 - **After the lower one squash-merges:**
   1. retarget the upper pull request to `main` (`gh pr edit <number> --base main`), unless GitHub did it when the lower branch was deleted;

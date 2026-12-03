@@ -123,7 +123,7 @@ One organization project, `Work queue`, owned by `ausginer` and linked to `mater
 | `tier:A`, `tier:B`, `tier:C` | The tier of a finding that [`findings.md`](findings.md) governs, which the architect sets |
 
 - **No label states a tier,** except on a finding that [`findings.md`](findings.md) governs, where the label is the only copy of the tier. Elsewhere the tier is the record's, and the record re-tiers entries. A tier that matters for the order reaches the queue as the owner's order.
-- **GitHub's default labels, `record-baselines`, `safari` and `tokens-release` aren't queue labels.** `record-baselines` starts `baselines.yml`. `safari.yml` comments its next failure on any open issue that has `safari`, and `tokens.yml` comments a new token database on any open issue that has `tokens-release`. So no queue issue has either label. A `safari` issue stays the workflow's signal: the coordinator attributes its failures to record entries in a comment, and then closes it. A `tokens-release` issue closes with the pull request that updates the store.
+- **GitHub's default labels, `record-baselines`, `safari`, `tokens-release` and `hold` aren't queue labels.** `record-baselines` starts `baselines.yml`. `hold` is the owner's, and holds a pull request from being armed (`repo:RD-96`). `safari.yml` comments its next failure on any open issue that has `safari`, and `tokens.yml` comments a new token database on any open issue that has `tokens-release`. So no queue issue has either label. A `safari` issue stays the workflow's signal: the coordinator attributes its failures to record entries in a comment, and then closes it. A `tokens-release` issue closes with the pull request that updates the store.
 
 ## Language and links
 
