@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type CSSProperties, type JSX } from 'react';
 import '../icon/icon.ts';
 import type Option from './option.ts';
+// oxlint-disable-next-line import/no-duplicates
 import './select.ts';
+// oxlint-disable-next-line import/no-duplicates
+import type { MenuColor } from './select.ts';
 
 const STACK_STYLES: CSSProperties = {
   display: 'flex',
@@ -39,6 +42,7 @@ type ControlledSelectProps = Readonly<{
   lead?: string;
   options?: readonly string[];
   disabledOptions?: readonly string[];
+  color?: MenuColor;
   style?: CSSProperties;
 }>;
 
@@ -54,6 +58,7 @@ function ControlledSelect({
   lead,
   options = FRUITS,
   disabledOptions = [],
+  color,
   style = FIELD_STYLES,
 }: ControlledSelectProps): JSX.Element {
   const [value, setValue] = useState(initial);
@@ -65,6 +70,7 @@ function ControlledSelect({
       disabled={disabled}
       error={error}
       required={required}
+      color={color}
       style={style}
       onchange={(event: Event) => {
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -141,6 +147,13 @@ export const LeadingIconAndDisabledOptions = (): JSX.Element => (
     initial="Banana"
     disabledOptions={['Cherry', 'Date']}
   />
+);
+
+export const Vibrant = (): JSX.Element => (
+  <>
+    <ControlledSelect label="Standard" initial="Banana" />
+    <ControlledSelect label="Vibrant" initial="Banana" color="vibrant" />
+  </>
 );
 
 const MANY = Array.from({ length: 40 }, (_, index) => `Option ${index + 1}`);

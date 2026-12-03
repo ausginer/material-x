@@ -1,0 +1,18 @@
+# baselines-434-probe.browser.test.ts.txt, run 2026-12-02 by the reviewer in slot e from packages/material-x/tests/menu/ at 33c34202b, one engine at a time, with --silent=false; then removed from tests/.
+# The fixture's sequence is menu.visual.browser.test.ts's: showPopover(), finish animations, blur, whenFontsReady, nextFrame. 'after-toggle' awaits the menu's toggle event before the blur, as menu.spec's createMenu does.
+# scrollWidth: the icon's text box is 20px wide; content_cut's text is 220px wide (no ligature), check's is 20px (the ligature forms).
+# fontCheck says only that the family is loaded, not that the glyph exists.
+== chromium
+PROBE fixture {"active":"mx-menu-item \"content_cutCut⌘X\"","focusVisible":true,"outline":"solid 3px offset -3px","radii":"12px 12px 4px 4px","iconFont":"\"Material Symbols Outlined\"","missingGlyphIconWidth":20,"missingGlyphScrollWidth":220,"subsetGlyphScrollWidth":20,"fontCheck":{"content_cut":true}}
+PROBE after-toggle {"active":"body","focusVisible":false,"outline":"none 3px offset 0px","radii":"12px 12px 4px 4px","iconFont":"\"Material Symbols Outlined\"","missingGlyphIconWidth":20,"missingGlyphScrollWidth":220,"subsetGlyphScrollWidth":20,"fontCheck":{"content_cut":true}}
+      Tests  2 passed (2)
+== firefox
+PROBE fixture {"active":"body","focusVisible":false,"outline":"none 3px offset 0px","radii":"12px 12px 4px 4px","iconFont":"Material Symbols Outlined","missingGlyphIconWidth":20,"missingGlyphScrollWidth":220,"subsetGlyphScrollWidth":20,"fontCheck":{"content_cut":true}}
+PROBE after-toggle {"active":"body","focusVisible":false,"outline":"none 3px offset 0px","radii":"12px 12px 4px 4px","iconFont":"Material Symbols Outlined","missingGlyphIconWidth":20,"missingGlyphScrollWidth":220,"subsetGlyphScrollWidth":20,"fontCheck":{"content_cut":true}}
+      Tests  2 passed (2)
+== webkit
+PROBE fixture {"active":"mx-menu-item \"content_cutCut⌘X\"","focusVisible":true,"outline":"solid 3px offset -3px","radii":"12px 12px 4px 4px","iconFont":"Material Symbols Outlined","missingGlyphIconWidth":20,"missingGlyphScrollWidth":220,"subsetGlyphScrollWidth":20,"fontCheck":{"content_cut":true}}
+PROBE after-toggle {"active":"body","focusVisible":false,"outline":"none 3px offset 0px","radii":"12px 12px 4px 4px","iconFont":"Material Symbols Outlined","missingGlyphIconWidth":20,"missingGlyphScrollWidth":220,"subsetGlyphScrollWidth":20,"fontCheck":{"content_cut":true}}
+      Tests  2 passed (2)
+
+# The zoom row (the item focused, the menu at zoom 4) was screenshotted in each engine and read by eye: the ring draws inside the item along 12px top corners and 4px bottom corners, the same in Chromium, Firefox and WebKit; check draws its glyph and content_cut a 'C'. The images aren't committed.

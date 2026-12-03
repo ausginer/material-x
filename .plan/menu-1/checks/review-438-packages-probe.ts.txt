@@ -1,0 +1,15 @@
+// The review of #438 and the merge of main: renders each token package of mx-select
+// and prints its declarations that name a placeholder or --_label-text-color.
+// Run from packages/material-x: node <this file, as .ts> $PWD
+const root = process.argv[2];
+const mods = ['src/select/styles/default/tokens.ts', 'src/select/styles/outlined/tokens.ts'];
+for (const m of mods) {
+  const mod = await import(`${root}/${m}`);
+  for (const [k, v] of Object.entries(mod)) {
+    const val = (v as any)?.value;
+    if (!val?.render) continue;
+    const css: string = val.render();
+    const lines = css.split(/[;{}]/).map((s) => s.trim()).filter((s) => /placeholder|--_label-text-color\s*:/.test(s));
+    console.log(m, k, `${css.length} chars`, lines);
+  }
+}

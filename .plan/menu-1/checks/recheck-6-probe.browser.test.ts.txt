@@ -1,0 +1,68 @@
+// recheck-6-probe.browser.test.ts.txt, run 2026-12-02 by the reviewer in slot b from packages/material-x/tests/menu/ at 3830b4ae9, one engine at a time with MX_TEST_ENGINES; then removed from tests/. Readings in recheck-6-probe.txt.
+// Recheck 6's probe of the item's label axis (#429), by the reviewer. Not a row: removed after its runs.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
+
+const round = (n: number): number => Math.round(n * 100) / 100;
+
+function read(item: HTMLElement): string {
+  const box = (e: Element | null | undefined): string => {
+    if (!e) return '-';
+    const b = e.getBoundingClientRect();
+    return b.height === 0 ? '-' : `${round(b.height)}@${round(b.top + b.height / 2 - item.getBoundingClientRect().top)}`;
+  };
+  const r = item.shadowRoot!;
+  const h = item.getBoundingClientRect().height;
+  return `${item.dataset.name}: h ${round(h)} itemMid ${round(h / 2)} rows ${getComputedStyle(item).gridTemplateRows} lead ${box(item.querySelector('[slot=lead]'))} label ${box(r.querySelector('.label'))} support ${box(item.querySelector('[slot=support]'))} trail ${box(item.querySelector('[slot=trail]'))}`;
+}
+
+it('should probe', async () => {
+  const out: string[] = [];
+  const menu = document.createElement('mx-menu');
+  menu.innerHTML = `
+    <mx-menu-item data-name="icons"><mx-icon slot="lead">content_cut</mx-icon>Cut<mx-icon slot="trail">check</mx-icon></mx-menu-item>
+    <mx-menu-item data-name="trail-text"><mx-icon slot="lead">content_cut</mx-icon>Cut<span slot="trail">⌘X</span></mx-menu-item>
+    <mx-menu-item data-name="trail-text-only">Cut<span slot="trail">⌘X</span></mx-menu-item>
+    <mx-menu-item data-name="plain">Paste</mx-menu-item>
+    <mx-menu-item data-name="empty-label-icon"><mx-icon slot="lead">content_cut</mx-icon></mx-menu-item>
+    <mx-menu-item data-name="two-line"><mx-icon slot="lead">content_copy</mx-icon>Copy<span slot="support">To the clipboard</span><span slot="trail">⌘C</span></mx-menu-item>
+    <mx-menu-item data-name="two-line-no-icons">Copy<span slot="support">To the clipboard</span></mx-menu-item>
+    <mx-menu-item data-name="long-label"><mx-icon slot="lead">content_cut</mx-icon>A label much longer than the menu is wide, which ellipsises<mx-icon slot="trail">check</mx-icon></mx-menu-item>
+    <mx-menu-item data-name="lead-40"><span slot="lead" style="display:block;inline-size:40px;block-size:40px"></span>Tall<mx-icon slot="trail">check</mx-icon></mx-menu-item>
+    <mx-menu-item data-name="lead-40-two-line"><span slot="lead" style="display:block;inline-size:40px;block-size:40px"></span>Tall<span slot="support">Two lines</span></mx-menu-item>
+    <mx-menu-item disabled data-name="disabled-two-line"><mx-icon slot="lead">delete</mx-icon>Delete<span slot="support">Gone</span><span slot="trail">⌫</span></mx-menu-item>`;
+  document.body.append(menu);
+  menu.showPopover();
+  await nextFrame();
+  for (const a of document.getAnimations()) a.finish();
+  await whenFontsReady();
+  await nextFrame();
+  for (const a of document.getAnimations()) a.finish();
+  await nextFrame();
+  out.push(`menu transform ${getComputedStyle(menu).transform} scale ${round(menu.getBoundingClientRect().width / menu.offsetWidth)}`);
+  for (const item of menu.querySelectorAll<HTMLElement>('mx-menu-item')) out.push(read(item));
+  menu.hidePopover();
+
+  const select = document.createElement('mx-select');
+  select.innerHTML = `
+    <span slot="label">Label</span>
+    <mx-option data-name="option-icons"><mx-icon slot="lead">search</mx-icon>Apple<mx-icon slot="trail">check</mx-icon></mx-option>
+    <mx-option data-name="option-lead"><mx-icon slot="lead">search</mx-icon>Avocado</mx-option>
+    <mx-option data-name="option-plain">Banana</mx-option>
+    <mx-option disabled data-name="option-disabled-icons"><mx-icon slot="lead">search</mx-icon>Cherry<mx-icon slot="trail">check</mx-icon></mx-option>`;
+  select.style.cssText = 'inline-size: 240px;';
+  document.body.append(select);
+  await nextFrame();
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  await nextFrame();
+  for (const a of document.getAnimations()) a.finish();
+  for (const a of select.shadowRoot!.querySelector('[part=menu]')!.getAnimations({ subtree: true })) a.finish();
+  await nextFrame();
+  for (const option of select.querySelectorAll<HTMLElement>('mx-option')) out.push(read(option));
+  throw new Error(`\n${out.join('\n')}`);
+});

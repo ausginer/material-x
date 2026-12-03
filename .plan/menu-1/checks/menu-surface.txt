@@ -1,0 +1,29 @@
+# menu-surface probe, run on material-x/menu-1 at f158bb6ad (origin/main), 2026-12-02
+# MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false --reporter=verbose tests/select/zz-probe-menu.browser.test.ts
+# Playwright builds: chromium-1254, firefox-1572, webkit-2388
+PROBE popovertarget {"open":true,"menuTop":140,"buttonBottom":140,"menuLeft":200,"buttonLeft":200}
+ ✓ |browser (chromium)| tests/select/zz-probe-menu.browser.test.ts:82 > reads the implicit anchor of a popovertarget invoker 154ms
+PROBE commandfor {"open":true,"menuTop":140,"buttonBottom":140,"menuLeft":200,"buttonLeft":200}
+PROBE nested {"menuHeight":200,"ownClient":184,"ownScroll":800,"ownScrollTop":200,"innerClient":184,"innerScroll":184,"innerScrollTop":0}
+ ✓ |browser (chromium)| tests/select/zz-probe-menu.browser.test.ts:82 > reads the implicit anchor of a commandfor invoker 64ms
+ ✓ |browser (chromium)| tests/select/zz-probe-menu.browser.test.ts:110 > reads a slotted scroll container in a bounded menu 84ms
+PROBE standalone {"menuHeight":200,"innerClient":184,"innerScroll":800,"innerScrollTop":200,"firstItemHeight":40}
+ ✓ |browser (chromium)| tests/select/zz-probe-menu.browser.test.ts:136 > reads the menu slot as the scroll container when nothing scrolls in it 83ms
+PROBE popovertarget {"open":true,"menuTop":140,"buttonBottom":140,"menuLeft":200,"buttonLeft":200}
+ ✓ |browser/firefox (firefox)| tests/select/zz-probe-menu.browser.test.ts:82 > reads the implicit anchor of a popovertarget invoker 150ms
+PROBE commandfor {"open":true,"menuTop":140,"buttonBottom":140,"menuLeft":200,"buttonLeft":200}
+PROBE nested {"menuHeight":200,"ownClient":184,"ownScroll":800,"ownScrollTop":200,"innerClient":184,"innerScroll":184,"innerScrollTop":0}
+ ✓ |browser/firefox (firefox)| tests/select/zz-probe-menu.browser.test.ts:82 > reads the implicit anchor of a commandfor invoker 77ms
+PROBE standalone {"menuHeight":200,"innerClient":184,"innerScroll":800,"innerScrollTop":200,"firstItemHeight":40}
+ ✓ |browser/firefox (firefox)| tests/select/zz-probe-menu.browser.test.ts:110 > reads a slotted scroll container in a bounded menu 102ms
+ ✓ |browser/firefox (firefox)| tests/select/zz-probe-menu.browser.test.ts:136 > reads the menu slot as the scroll container when nothing scrolls in it 99ms
+PROBE popovertarget {"open":true,"menuTop":140,"buttonBottom":140,"menuLeft":200,"buttonLeft":200}
+ ✓ |browser/webkit (webkit)| tests/select/zz-probe-menu.browser.test.ts:82 > reads the implicit anchor of a popovertarget invoker 152ms
+PROBE commandfor {"open":true,"menuTop":140,"buttonBottom":140,"menuLeft":200,"buttonLeft":200}
+ ✓ |browser/webkit (webkit)| tests/select/zz-probe-menu.browser.test.ts:82 > reads the implicit anchor of a commandfor invoker 77ms
+PROBE nested {"menuHeight":200,"ownClient":184,"ownScroll":800,"ownScrollTop":200,"innerClient":184,"innerScroll":184,"innerScrollTop":0}
+ ✓ |browser/webkit (webkit)| tests/select/zz-probe-menu.browser.test.ts:110 > reads a slotted scroll container in a bounded menu 114ms
+PROBE standalone {"menuHeight":200,"innerClient":184,"innerScroll":800,"innerScrollTop":200,"firstItemHeight":40}
+ ✓ |browser/webkit (webkit)| tests/select/zz-probe-menu.browser.test.ts:136 > reads the menu slot as the scroll container when nothing scrolls in it 108ms
+ Test Files  3 passed (3)
+      Tests  12 passed (12)

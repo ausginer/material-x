@@ -13,7 +13,10 @@ import type {
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
+import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { readLabel } from '../menu/menu-item-core.ts';
+import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
 import optionTemplate from './option.tpl.html' with { type: 'html' };
 import { SELECT_CTX, SELECT_ELEMENTS } from './select-context.ts';
 import defaultStyles from './styles/option/main.css.ts' with { type: 'css' };
@@ -59,13 +62,7 @@ export let label: (option: Option) => string;
  */
 export default class Option extends OptionConstructor {
   static {
-    label = (option: Option): string =>
-      option.#slot
-        .assignedNodes()
-        .map((node) => node.textContent)
-        .join('')
-        .replace(/\s+/gu, ' ')
-        .trim();
+    label = (option: Option): string => readLabel(option.#slot);
   }
 
   readonly #slot: HTMLSlotElement;
@@ -73,7 +70,10 @@ export default class Option extends OptionConstructor {
   constructor() {
     super();
 
-    useCore(this, [optionTemplate], { role: 'option' }, [defaultStyles]);
+    useCore(this, [optionTemplate], { role: 'option' }, [
+      itemStyles,
+      defaultStyles,
+    ]);
 
     this.#slot = this.shadowRoot!.querySelector<HTMLSlotElement>('.label')!;
 
@@ -90,6 +90,9 @@ export default class Option extends OptionConstructor {
       update?.();
       return update;
     });
+
+    // TODO: Remove when :has-slotted is baseline.
+    useHasSlottedPolyfill(this);
   }
 
   override get value(): string {

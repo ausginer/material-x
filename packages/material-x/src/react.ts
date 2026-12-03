@@ -108,6 +108,16 @@ import type {
   LoadingIndicatorProperties,
 } from './loading-indicator/loading-indicator.ts';
 import type LoadingIndicator from './loading-indicator/loading-indicator.ts';
+import type MenuItem from './menu/menu-item.ts';
+import type {
+  MenuCSSProperties,
+  MenuEvents,
+  MenuItemCSSProperties,
+  MenuItemEvents,
+  MenuItemProperties,
+  MenuProperties,
+} from './menu/menu.ts';
+import type Menu from './menu/menu.ts';
 import type {
   CircularProgressIndicatorCSSProperties,
   CircularProgressIndicatorEvents,
@@ -226,6 +236,9 @@ type LoadingIndicatorJSX = JSXWrapper<
   LoadingIndicatorEvents
 >;
 
+type MenuJSX = JSXWrapper<Menu, MenuProperties, MenuEvents>;
+
+type MenuItemJSX = JSXWrapper<MenuItem, MenuItemProperties, MenuItemEvents>;
 type LinearProgressIndicatorJSX = JSXWrapper<
   LinearProgressIndicator,
   LinearProgressIndicatorProperties,
@@ -312,6 +325,8 @@ declare module 'react' {
       'mx-switch': SwitchJSX;
       'mx-icon': IconJSX;
       'mx-loading-indicator': LoadingIndicatorJSX;
+      'mx-menu': MenuJSX;
+      'mx-menu-item': MenuItemJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
       'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
@@ -336,6 +351,8 @@ declare module 'react' {
       IconCSSProperties,
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
+      MenuCSSProperties,
+      MenuItemCSSProperties,
       LinearProgressIndicatorCSSProperties,
       CircularProgressIndicatorCSSProperties,
       ListItemCSSProperties,

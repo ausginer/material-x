@@ -1,0 +1,39 @@
+Readings of #429's second recheck at 72b9c236a.
+
+== unmutated, Chromium: tests/menu/{menu,menu.spec,menu-a11y}.browser, tests/select/{option,select-a11y,select-motion,select,select.spec}.browser
+ Test Files  8 passed (8)
+      Tests  400 passed | 1 skipped (401)
+
+== unmutated, the three test files that the remediation changes: menu.browser, select.browser, select.spec.browser
+== firefox
+ Test Files  3 passed (3)
+      Tests  303 passed | 1 skipped (304)
+== webkit
+ Test Files  3 passed (3)
+      Tests  298 passed | 3 expected fail | 3 skipped (304)
+
+== witness-435.py, run in each engine
+chromium | with the wait | Tests  1 passed | 110 skipped (111) | fired at: Cherry (passed)
+chromium | without the wait | Tests  1 failed | 110 skipped (111) | fired at: Banana
+firefox | with the wait | Tests  1 passed | 110 skipped (111) | fired at: Cherry (passed)
+firefox | without the wait | Tests  1 failed | 110 skipped (111) | fired at: Banana
+webkit | with the wait | Tests  1 passed | 110 skipped (111) | fired at: Cherry (passed)
+webkit | without the wait | Tests  1 failed | 110 skipped (111) | fired at: Banana
+
+== probe 1, Chromium: a disabled unselected option's parts against menu-item.disabled.<part>.{color,opacity}, [r,g,b,a]
+standard {"leading-icon":{"actual":[25,29,19,0.38],"expected":[25,29,19,0.38],"equal":true},"trailing-icon":{"actual":[25,29,19,0.38],"expected":[25,29,19,0.38],"equal":true},"label-text":{"actual":[25,29,19,0.38],"expected":[25,29,19,0.38],"equal":true}}
+vibrant {"leading-icon":{"actual":[245,255,248,0.38],"expected":[245,255,248,0.38],"equal":true},"trailing-icon":{"actual":[245,255,248,0.38],"expected":[245,255,248,0.38],"equal":true},"label-text":{"actual":[245,255,248,0.38],"expected":[245,255,248,0.38],"equal":true}}
+
+== probe 2: the active option's ::before opacity before and after it is disabled while open
+-- chromium
+{"value":"Banana","active":"Banana","selected":true,"stillActive":true,"beforeOpacityEnabled":"0.1","beforeOpacityDisabled":"0"}
+{"value":"none","active":"Apple","selected":false,"stillActive":true,"beforeOpacityEnabled":"0.1","beforeOpacityDisabled":"0.1"}
+      Tests  2 passed (2)
+-- firefox
+{"value":"Banana","active":"Banana","selected":true,"stillActive":true,"beforeOpacityEnabled":"0.1","beforeOpacityDisabled":"0"}
+{"value":"none","active":"Apple","selected":false,"stillActive":true,"beforeOpacityEnabled":"0.1","beforeOpacityDisabled":"0.1"}
+      Tests  2 passed (2)
+-- webkit
+{"value":"Banana","active":"Banana","selected":true,"stillActive":true,"beforeOpacityEnabled":"0.1","beforeOpacityDisabled":"0"}
+{"value":"none","active":"Apple","selected":false,"stillActive":true,"beforeOpacityEnabled":"0.1","beforeOpacityDisabled":"0.1"}
+      Tests  2 passed (2)
