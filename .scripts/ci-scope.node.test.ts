@@ -278,4 +278,22 @@ describe('decide', () => {
 
     expect(decision.mode).toBe('full');
   });
+
+  it('should reduce a merge_group run whose commit is marked and changes only records', async () => {
+    const base = await commit('src', { 'src/a.ts': '1' });
+    const head = await commit('[noci] plan', { '.plan/a.md': 'x' });
+
+    const decision = await run(head, api([{ sha: base }]), 'merge_group');
+
+    expect(decision.mode).toBe('reduced');
+  });
+
+  it('should keep a merge_group run full when its commit carries no marker', async () => {
+    const base = await commit('src', { 'src/a.ts': '1' });
+    const head = await commit('Merge pull request', { '.plan/a.md': 'x' });
+
+    const decision = await run(head, api([{ sha: base }]), 'merge_group');
+
+    expect(decision.mode).toBe('full');
+  });
 });
