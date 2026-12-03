@@ -2,6 +2,8 @@
 
 Written by the architect on 2026-12-03, on the coordinator's task for #460, on `repo/tokens-42-1` from `origin/main` at `48d1729c0`. It plans a store update under [`repo:RD-28`](../decisions/RD-28.md) properties 2 and 6, and the refresh of the 19 pages that the freshness check lists under [`repo:RD-94`](../decisions/RD-94.md) property 7. It amends `RD-28` property 4 with one ruling, for a value field that upstream added. It leaves no question to the owner.
 
+**#476's closure acceptance is recorded here,** at `b6d71511e`, where `verify` passed ([record](#closure-acceptance-of-476-on-2026-12-03)).
+
 ## The answer in short
 
 - **The update is small.** Database `42.0.1` adds one token set, `md.comp.chips` (_"Chips"_), with 76 tokens, 18 of them deprecated already. Nothing is removed, no existing token gains a deprecation, and no selected value changes in the rendered context. Every existing file of the store stays byte-identical ([reading 5](#readings)).
@@ -147,3 +149,46 @@ Implemented on 2026-12-03 by the implementer, on this branch from `8a9efa988`, i
 - **The witness holds.** With the converter change reverted, the update refuses at `values.colorAndOpacity` as reading 2 did.
 - **One report differs from reading 8.** `components/buttons` lists _Specs_ as changed as well as _Overview_. The update doesn't run the copy's build, so the first pull is the first build on the new store, and its generated part's head names the new release. Reading 8 pulled after a build.
 - **One left-out page's address changed.** `styles/motion/easing-and-duration`'s tab _"Applying easing and duration"_ is at `…/applying-easing-duration` now. The page is still left out, for the same reason.
+
+## Closure acceptance of #476 on 2026-12-03
+
+**Accepted by the architect at `b6d71511e`, where `verify`'s run 47176277888 passed,** on the coordinator's task. #476 implements this plan and `RD-28`'s amendment of property 4, and closes #460. The acceptance was given before the merge, while the run was in progress, on the condition that it passed, and the coordinator read the run. The record was written after the merge: a commit on `repo/tokens-42-1` would have moved the head and restarted `verify`.
+
+- **The head.** After the plan (`8a9efa988`), the branch has:
+  - the unit, `992edea98`;
+  - a merge of `main` at `3d15cd7d9`, `992fe97a0`, which brings only #467's files and changes none of the unit's;
+  - `RD-28`'s status, **Implemented** by #476 (`51b9cc6e5`);
+  - the remediation of review-1 (`b6d71511e`), which removes the update report's final newline and adds the transcript's section 10.
+- **The deliverables** (_Steps and proofs_), each present at the head:
+  - the `colorAndOpacity` field in `scripts/convert.ts`, `src/store/schema.ts` and `src/processToken.ts`, as ruling 2 says, with tests:
+    - it is stored as given, with an exact spec;
+    - it isn't a resolved literal;
+    - `toCSSValue` gives `baseTokenName`;
+    - `processToken` checks the base token as it checks a `tokenName` reference;
+    - `STORE_VERSION` and the manifest's `storeVersion` are 4;
+  - the store at release `2026-12-01_23-50-07`, database `42.0.1`. Its diff is `manifest.json` and the new `sets/md.comp.chips.json`, and the update report is in `checks/`;
+  - the 19 pages' pulls, with their reports in `checks/pulls/`;
+  - the transcript, this plan's _Implementation_, and `RD-28`'s status sentence;
+  - the pull request's description, which says `Closes #460`, names the two pages that O1 hides, and carries no `record-baselines`.
+- **The rulings are carried out.** The whole store moves to one release, and the drop lists keep their four keys. Each page is pulled one at a time, and no visual baseline or spec row moves.
+- **No visual baseline changes.** The branch's diff against `main` has no file under `__screenshots__`.
+- **What the acceptance rests on:**
+  - the reviewer's feature proof at `51b9cc6e5`. P1 to P5 held, each re-run independently:
+    - the P1 witness holds with the converter change reverted, and six mutations of the field ran;
+    - the second update run leaves the store byte-identical;
+    - across the 6394 existing tokens, no selection or CSS value changes, and 76 tokens are added, all in `md.comp.chips`, 18 of them deprecated;
+    - material-x's built output is byte-identical;
+    - the spec project passes 2234 rows;
+    - the copy's checks are clean;
+  - review-1, tier C, and recheck-1 at `b6d71511e`, which found nothing. The coordinator relayed the review, and it isn't committed in the record;
+  - this reading of the head: the source diff against ruling 2, the merge's files, and the branch's files outside the store, the copy and this directory, which are `RD-28` alone. I ran no tests myself. `verify`'s run on the head verifies the engines and the static checks.
+- **The report's final newline.** `update-tokens --report` writes the committed report's bytes and one final newline, which oxfmt removes, as the repository's `.editorconfig` asks for Markdown. P2's re-run property is about the store, which is byte-identical, and P2 asks the report only for its contents. So the committed report satisfies P2, and the transcript's section 10 says how a re-run compares it.
+- **Not findings of this unit:**
+  - O1 is registered as #475;
+  - O2 and O3 stay observations, as the plan says;
+  - the trailing spaces in four pulled pages are generated output, as on `main`;
+  - that the report as written fails `fmt-check` is routed to the coordinator, because it recurs in every update unit, as it did in #461's.
+
+## Revisions
+
+- **2026-12-03, #476's closure acceptance** ([above](#closure-acceptance-of-476-on-2026-12-03)), recorded here on the coordinator's direction after the merge. The plan had no _Revisions_ section until then. Nothing else in the plan changed.
