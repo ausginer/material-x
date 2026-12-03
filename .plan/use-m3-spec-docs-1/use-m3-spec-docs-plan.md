@@ -43,3 +43,19 @@ By an implementer on 2026-12-03, in the commit that adds this section, on `f6c16
 - `aube exec oxfmt AGENTS.md CLAUDE.md .plan/use-m3-spec-docs-1/use-m3-spec-docs-plan.md` leaves the three files unchanged, and `git diff --check` passes.
 - The edit adds no link. This plan's links were checked by reading their targets: `spec-copy-plan.md`'s closure acceptance, `documentation.md` §3 and `handoff.md` §Markdown, and the `#the-change` anchor here. Lint doesn't apply to Markdown.
 - `verify`'s state on the pull request's head is reported in the closing message.
+
+## Ruling of 2026-12-03 on the review's `review-1` and `review-2`
+
+By the architect, on the two tier-C findings of the review of #459 at `63bace5e8`, relayed by the coordinator. Every proof of the review held. Both findings are accepted, and an implementer makes both edits on this branch, in one commit. Nothing is minted: the second edit states `RD-94` property 11, which is in force, in the document that owns the rule, and changes no rule. #453's description names only `AGENTS.md` and `CLAUDE.md`, and no longer holds once `test-architecture.md` is edited too.
+
+- **`review-1`, accepted.** `AGENTS.md`'s entry names only reading the pages, and the skill covers refreshing the copy too, as `RD-94` property 10 says. The entry's rule is that a skill applies even when a request doesn't name it, so a task that the entry leaves out isn't routed to the skill. The entry names the copy's directory as it names the store's, which covers a refresh, and names reading a page as its own task, which a role needing a Material 3 page acts on. The `.claude/skills/` entry of `AGENTS.md` §Where things are becomes:
+
+  > - `.claude/skills/` — task-scoped procedures for `@ydinjs/material-x` component tests, `@ydinjs/tproc` visual contracts, anything under `packages/tproc/tokens` or `m3-spec/`, and what a Material 3 guidance page says. They apply even when a request does not name them.
+
+  `CLAUDE.md` doesn't change.
+
+- **`review-2`, accepted.** Reading 4 above is wrong about `test-architecture.md`. Its _Oracle hierarchy_ section says that upstream Material validates a non-token requirement, and that a non-token literal in a fixture carries provenance. `RD-94` property 11 says how such a literal cites a Material 3 page, and no current-state document says it. The paragraph that opens with _"**Upstream Material and Figma remain validation sources**"_ ends, after _"and why it cannot come from tproc."_, with:
+
+  > A Material 3 guidance page is read from its copy in `m3-spec/` with the **use-m3-spec** skill. A literal that a page states cites the official page as its provenance, not the copy, and no test reads the copy (`repo:RD-94` property 11).
+
+- **Proofs.** `git diff origin/main -- AGENTS.md CLAUDE.md .agents/docs/test-architecture.md` shows the two lines quoted in [The change](#the-change), with `AGENTS.md`'s replaced by the one above, and the two sentences above at the end of that paragraph. Formatting, `git diff --check` and the link check are as in [The unit](#the-unit). The edit adds no link. The implementer adds the commit and the checks to [Implemented](#implemented).
