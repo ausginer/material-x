@@ -1,0 +1,33 @@
+# Read by the architect on 2026-12-03, on repo/default-theme-1 from origin/main 7b665eb77.
+# The probe: ../probes/regenerate.mjs.txt, with @material/material-color-utilities 0.4.0, Node v26.13.1.
+# Inputs: packages/tproc/src/default-theme.json at 7b665eb77 (the current theme), and
+# checks/material-theme.json (the owner's export of 2026-12-03, formatted with oxfmt;
+# the export as delivered has sha256 40f74d0ba2e0c9baf1ac020e8b1a97ee81c0da64d52a2050f33e9b03113068f9,
+# and parses to the same JSON as this copy).
+
+$ node regenerate.mjs default-theme.json material-theme.json
+../default-theme.json: seed #63A002, Material Theme Builder export 2025-07-14 06:24:23
+  TonalSpot 2021: light 11/49, light-medium-contrast 19/49, light-high-contrast 23/49, dark 7/49, dark-medium-contrast 12/49, dark-high-contrast 18/49
+  TonalSpot 2025: light 4/49, light-medium-contrast 13/49, light-high-contrast 15/49, dark 2/49, dark-medium-contrast 3/49, dark-high-contrast 8/49
+  Content 2021: light 49/49, light-medium-contrast 49/49, light-high-contrast 49/49, dark 49/49, dark-medium-contrast 49/49, dark-high-contrast 49/49
+../material-theme.json: seed #63A002, Material Theme Builder export 2026-12-03 07:14:47
+  TonalSpot 2021: light 49/49, light-medium-contrast 49/49, light-high-contrast 49/49, dark 49/49, dark-medium-contrast 49/49, dark-high-contrast 49/49
+  TonalSpot 2025: light 5/49, light-medium-contrast 13/49, light-high-contrast 15/49, dark 4/49, dark-medium-contrast 4/49, dark-high-contrast 9/49
+  Content 2021: light 11/49, light-medium-contrast 19/49, light-high-contrast 23/49, dark 7/49, dark-medium-contrast 12/49, dark-high-contrast 18/49
+
+# The two files compared (a scratch script; JSON.stringify of each part):
+description differs: "TYPE: CUSTOM\nMaterial Theme Builder export 2025-07-14 06:24:23" -> "TYPE: CUSTOM\nMaterial Theme Builder export 2026-12-03 07:14:47"
+seed same
+coreColors same
+extendedColors same
+palettes same
+light roles 49 49 same keys true changed 38
+light-medium-contrast roles 49 49 same keys true changed 30
+light-high-contrast roles 49 49 same keys true changed 26
+dark roles 49 49 same keys true changed 42
+dark-medium-contrast roles 49 49 same keys true changed 37
+dark-high-contrast roles 49 49 same keys true changed 31
+
+# WCAG contrast of primary against primary-container, light and dark:
+current: light #3E6700 / #4F8200 1.44:1, dark #97D945 / #64A104 1.86:1
+new: light #4C662B / #CDEDA3 5.01:1, dark #B1D18A / #354E16 5.49:1

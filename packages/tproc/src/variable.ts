@@ -14,7 +14,7 @@ export function cssify(name: string): string {
  *
  * @example
  * ```ts
- * ref('md.sys.color.primary', '#3E6700', true) // => 'var(--md-sys-color-primary, #3E6700)'
+ * ref('md.sys.color.primary', '#4C662B', true) // => 'var(--md-sys-color-primary, #4C662B)'
  * ```
  */
 export function ref(name: string, fallback?: string, isPublic = false): string {
