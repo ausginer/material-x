@@ -1,0 +1,79 @@
+// Regenerates a Material Theme Builder export's six schemes from its seed with
+// @material/material-color-utilities 0.4.0, and counts, for each variant, the
+// roles of each scheme that it reproduces.
+//
+// Run outside the repository, in a scratch directory with only that package:
+//   aube add @material/material-color-utilities@0.4.0
+//   cp <this file> regenerate.mjs
+//   node regenerate.mjs <theme.json>...
+import { registerHooks } from 'node:module';
+import { readFileSync } from 'node:fs';
+
+// 0.4.0's `dynamiccolor/color_spec_2025.js` imports `./dynamic_color` without
+// its extension, which Node doesn't resolve. Retry such an import with `.js`.
+registerHooks({
+  resolve(specifier, context, next) {
+    try {
+      return next(specifier, context);
+    } catch (error) {
+      if (error.code === 'ERR_MODULE_NOT_FOUND' && specifier.startsWith('.')) {
+        return next(`${specifier}.js`, context);
+      }
+      throw error;
+    }
+  },
+});
+
+const {
+  Hct,
+  argbFromHex,
+  hexFromArgb,
+  MaterialDynamicColors,
+  SchemeTonalSpot,
+  SchemeContent,
+} = await import('@material/material-color-utilities');
+
+// Each scheme of the export, as its darkness and its contrast level.
+const SCHEMES = {
+  light: [false, 0],
+  'light-medium-contrast': [false, 0.5],
+  'light-high-contrast': [false, 1],
+  dark: [true, 0],
+  'dark-medium-contrast': [true, 0.5],
+  'dark-high-contrast': [true, 1],
+};
+
+// Theme Builder's Color match off is TonalSpot, and on is Content.
+const VARIANTS = {
+  'TonalSpot 2021': (hct, dark, contrast) =>
+    new SchemeTonalSpot(hct, dark, contrast, '2021'),
+  'TonalSpot 2025': (hct, dark, contrast) =>
+    new SchemeTonalSpot(hct, dark, contrast, '2025'),
+  'Content 2021': (hct, dark, contrast) =>
+    new SchemeContent(hct, dark, contrast, '2021'),
+};
+
+const colors = new MaterialDynamicColors();
+
+for (const path of process.argv.slice(2)) {
+  const theme = JSON.parse(readFileSync(path, 'utf8'));
+  const source = Hct.fromInt(argbFromHex(theme.seed));
+
+  console.log(`${path}: seed ${theme.seed}, ${theme.description.split('\n').at(-1)}`);
+
+  for (const [variant, make] of Object.entries(VARIANTS)) {
+    const counts = Object.entries(SCHEMES).map(([name, [dark, contrast]]) => {
+      const scheme = make(source, dark, contrast);
+      const roles = Object.entries(theme.schemes[name]);
+      const same = roles.filter(
+        ([role, hex]) =>
+          hexFromArgb(scheme.getArgb(colors[role]())).toLowerCase() ===
+          hex.toLowerCase(),
+      ).length;
+
+      return `${name} ${same}/${roles.length}`;
+    });
+
+    console.log(`  ${variant}: ${counts.join(', ')}`);
+  }
+}

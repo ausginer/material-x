@@ -24,6 +24,9 @@
 /packages/**/*.js.map
 /packages/**/*.d.ts.map
 /packages/**/*.d.ts
+# tproc's default theme at the package root, which `just build` copies from
+# `src/default-theme.json`, the theme's source.
+/packages/tproc/default-theme.json
 /packages/*/.vitest-attachments
 
 # The Material 3 spec copy's images, which `just m3-spec-images` downloads on
