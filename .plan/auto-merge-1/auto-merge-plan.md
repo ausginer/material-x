@@ -46,7 +46,7 @@ The implementer, on this branch, after this plan. The pull request carries the d
 
 ## Step 2 — the owner's ruleset edit
 
-After step 1 merges, because a merge group's run uses the workflow on `main`. One `PUT`, so the queue rule and the strict check change together. A strict check off without the queue would let a stale pull request land. This is the rule with 464-Q1 (a). With (b), `strict_required_status_checks_policy` stays `true`.
+After step 1 merges, because a merge group's run uses the workflow on `main`. One `PUT`, so the queue rule and the strict check change together. A strict check off without the queue would let a stale pull request land. 464-Q1's answer, (a), takes the strict check off in this edit (`RD-96` property 7.5).
 
 ```sh
 gh api -X PUT repos/ausginer/material-x/rulesets/20963220 --input ruleset.json
@@ -134,7 +134,7 @@ The architect, on the first pull requests that the queue lands. The owner enqueu
 After step 3 holds. A unit of its own on its own branch, because it changes project documentation ([one pull request per unit](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit)). The implementer writes it and the owner merges it (`RD-96` property 3.2). The procedure is in one place, and the others link it.
 
 - **`.agents/docs/coordinator.md`:**
-  - A new section, _Arm a pull request_, after §Route one bounded task. It states `RD-96` properties 1 to 6: who arms and how, the conditions, the owner-reserved list with the `git diff` check, `hold`, the audit comment, nothing routed to an armed branch, bringing `main` in, the digest, reverts and the release freeze. It cites `repo:RD-96`.
+  - A new section, _Arm a pull request_, after §Route one bounded task. It states `RD-96` properties 1 to 6: who arms and how, the conditions, the owner-reserved list with property 3's command as it is written there, `hold`, the audit comment, nothing routed to an armed branch, bringing `main` in, the digest, reverts and the release freeze. It cites `repo:RD-96`.
   - §Route one bounded task's last sentence says that starting another phase and releasing require authorization, and that a merge is armed as _Arm a pull request_ says, or is the owner's.
 - **`AGENTS.md` line 12:** _"The owner merges pull requests: leave it open for the owner, and do not merge it or enable auto-merge"_ becomes: only the coordinator arms a pull request for merging, as `coordinator.md` §Arm a pull request says. No other agent merges a pull request or enables auto-merge, and the owner merges the rest.
 - **`agent-workflow.md` §Stacks,** _Merge order_: the lower pull request merges first. The coordinator arms each one once its base is `main`, unless the owner reserves it.
@@ -158,6 +158,8 @@ The coordinator creates the label `hold` when this unit merges. `.coordinator/wa
 
 **Recommendation: (a).** It is one edit, and the strict check never goes without the queue: step 3's fallback sends back the ruleset as it is today.
 
+**Answer: (a),** chosen by the owner on 2026-12-03 and relayed by the coordinator. `RD-96` property 7.5 states it, and step 2's rule has it.
+
 ### 464-Q2 — Which further paths are owner-reserved?
 
 Your list reserves `AGENTS.md`, `CONTRIBUTING.md`, `.agents/docs/` and `.claude/agents/`. Other files in the tree also set what agents are told, what they may do, and where they run:
@@ -174,3 +176,5 @@ Options:
 - **(b) Reserve only the four that you listed.**
 
 **Recommendation: (a).** A pull request that the coordinator arms would otherwise change the agents' permissions or environment with no reading of yours. The boundary that `RD-96` sets is policy only, because every agent writes through your account.
+
+**Answer: (a),** chosen by the owner on 2026-12-03 and relayed by the coordinator. `RD-96` property 3.2 lists the paths, and property 3's command checks them.
