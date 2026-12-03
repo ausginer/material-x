@@ -1,0 +1,8 @@
+# Read by the implementer on 2026-12-03, on repo/default-theme-1 at step 2 (the theme committed as packages/tproc/src/default-theme.json).
+# The probe: ../probes/regenerate.mjs.txt, with @material/material-color-utilities 0.4.0, Node v26.13.1, run in a scratch directory as its header says.
+
+$ node regenerate.mjs packages/tproc/src/default-theme.json
+packages/tproc/src/default-theme.json: seed #63A002, Material Theme Builder export 2026-12-03 07:14:47
+  TonalSpot 2021: light 49/49, light-medium-contrast 49/49, light-high-contrast 49/49, dark 49/49, dark-medium-contrast 49/49, dark-high-contrast 49/49
+  TonalSpot 2025: light 5/49, light-medium-contrast 13/49, light-high-contrast 15/49, dark 4/49, dark-medium-contrast 4/49, dark-high-contrast 9/49
+  Content 2021: light 11/49, light-medium-contrast 19/49, light-high-contrast 23/49, dark 7/49, dark-medium-contrast 12/49, dark-high-contrast 18/49

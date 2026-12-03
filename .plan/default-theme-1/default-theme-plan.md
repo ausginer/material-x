@@ -88,6 +88,24 @@ Commits are scoped `tproc:`. The record's commits are `repo:`.
 - **The use-tokens-db skill's sentence** on the theme, which stays true.
 - **A changelog entry.** Neither package's version changes in this unit. The release that first includes it names the change in its own section ([`releasing.md`](../../.agents/docs/releasing.md)).
 
+## Implemented
+
+**Implemented 2026-12-03 by the implementer, in slot e,** on `repo/default-theme-1` from `dd4b9788e`, on the coordinator's task. `origin/main` hadn't moved from the plan's base when the branch was pushed.
+
+- **Step 1, `6cb5043f8`:** `packages/tproc/default-theme.json` is untracked, and `.gitignore` ignores `/packages/tproc/default-theme.json` beside the built files' patterns, with a comment naming `src/default-theme.json` as the source.
+  - `git ls-files packages/tproc/default-theme.json` prints nothing.
+  - After `aube exec just build` in `packages/tproc`, the file is there, `cmp` finds it equal to `src/default-theme.json`, and `git check-ignore -v` names `.gitignore:29`, the new pattern. `aube exec just clean-build` removes it, and the next build writes it again.
+  - tproc's node tests pass, 359 of 359, from `src/`.
+- **Step 2, `74064bd4b`:** `src/default-theme.json` is `checks/material-theme.json`. `cmp` finds them identical, and `just fmt` leaves it unchanged. `.storybook/preview-frame.css`'s `#272b21` is `#282b24`, and `variable.ts`'s example's `#3E6700` is `#4C662B` in both places.
+  - The probe on the committed file prints `TonalSpot 2021` 49/49 for all six schemes ([`checks/regenerate-implemented.txt`](checks/regenerate-implemented.txt)).
+  - tproc's node tests pass, 359 of 359, and its typecheck passes.
+  - `material-x`'s rows in Chromium, unedited, after tproc's build: spec, 28 files, 2220 passed and 1 skipped; behaviour, 51 files, 2372 passed and 3 skipped. That run reads the built package, so it also shows step 1's root copy resolving.
+  - `aube exec just docs-build` passes. The built preview CSS has `#282b24` and no `#272b21`.
+  - Visual rows weren't run locally.
+- **Step 3:** `git diff --quiet origin/main...HEAD -- .github/` exits 0, so the pull request carries `record-baselines`. The `baselines` workflow's proposal and `verify`'s state on the final head are pending when this section is written.
+- **For every worktree:** pulling step 1 deletes `packages/tproc/default-theme.json` from a checkout that had it tracked. A worktree whose tproc is already built rebuilds tproc (`aube exec just build` in `packages/tproc`) before its next run.
+
 ## Revisions
 
 - **2026-12-03** — written, with `RD-97`.
+- **2026-12-03** — the implementer's _Implemented_ section.
