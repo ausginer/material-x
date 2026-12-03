@@ -2,6 +2,8 @@
 
 **Planned 2026-12-03 by the architect, on `material-x/split-button-size-1`,** for #471 and #473, requested by the coordinator. Read at `origin/main` `48d1729c0`. #471 was at revision 0 and is amended to revision 1 with this plan ([below](#the-amendments)). #473 is registered at revision 0 and amended to revision 1. No decision states their properties, and this plan mints none. The unit also delivers the rows that #143 (`repo:RF-89`) asks for. The labels `SB-…` are local to this plan. **Ready for the implementer,** after the [order against #469](#baselines) is read. Nothing waits on the owner.
 
+**Amended the same day after the feature proof of #477 at `feb8e4540`:** the [rulings](#rulings-on-the-feature-proof) on review-2 to review-5 change SB-D4 for a square split button, add SB-T7, change SB-T5's pressed rows and SB-T6, and amend #473 to revision 2. **The remediation is ready for the implementer** ([below](#the-remediation)). Nothing waits on the owner.
+
 ## The answer in short
 
 - **The split button's host takes its size as a custom state,** as the connected group's host already does. Then its per-size sheet applies, and both parts get the split button's paddings at every size.
@@ -53,13 +55,13 @@ The split button declares its corners on its two parts from its own tree, where 
 - **At rest,** each part's inner corner size is the size's `inner-corner.corner-size`.
 - **A hovered part** of an enabled split button has the size's `inner-corner.hovered.corner-size`. The other part keeps its resting size. The split button's tokens render the hovered size onto the hovered part, not onto `:host(:hover)`, which takes both parts.
 - **A part with keyboard focus** has the hovered size: no token gives a focused size, and the page's figures draw it as the hovered one (reading 6). The parts' hosts match `:focus` and never `:focus-visible`, so the split button reads the keyboard's focus from the connected group's `focus-visible` state together with the part's `:focus`, or by another means that tells it from a pointer's focus.
-- **A pressed part** has the size's `inner-corner.pressed.corner-size`, and its outer corners stay full. That holds for the trailing part while the split button is closed, so a pressed trailing part isn't a pill any more.
-- **An open split button's trailing part** stays a pill, its four corners full, hovered, focused or pressed.
+- **A pressed part** has the size's `inner-corner.pressed.corner-size`, and its outer corners stay what they are at rest: full for the round shape, and the button's `container.shape.square` for the size when `shape="square"` ([ruling on review-2](#review-2--a-pressed-square-split-button)). That holds for the trailing part while the split button is closed, so a pressed trailing part isn't a pill any more.
+- **An open split button's trailing part** stays a pill, its four corners full, hovered, focused or pressed, in either shape.
 - **A disabled split button's parts** keep their resting corners when hovered or focused.
 
 Pressed wins over hovered and focused, and open over all three. The existing `border-radius` transition with the split button's press easing applies to each change.
 
-How the hovered and pressed packages are rendered onto the parts, with a renderer of the split button's or with rules in its sheet, is the implementer's. The connected group's sheet and its public `--md-button-group-inner-corner-size` don't change: set on a split button, it still overrides the resting inner corners, which no row reads.
+How the hovered and pressed packages are rendered onto the parts, with a renderer of the split button's or with rules in its sheet, is the implementer's. The connected group's sheet and its public `--md-button-group-inner-corner-size` don't change: set on a split button, it overrides the resting inner corners and, as the implementer found, the hovered and focused ones, and a pressed part keeps its own ([ruling on deviation 3](#deviation-3--the-groups-inner-corner-override)). No row reads it.
 
 ### SB-D5 — Nothing else changes
 
@@ -76,8 +78,9 @@ The rows name no engine, and CI runs each in Chromium, Firefox and WebKit. Each 
 - **SB-T2, #471 property 2:** at each size, closed: the chevron's centre is the offset literal toward the leading part from the part's centre, in LTR and with `dir="rtl"`. Open: the part's paddings are `trailing-button.leading-space` and `trailing-button.trailing-space`, and the chevron is at the centre. The literal cites the page's _Measurements_ section, `Menu icon offset when unselected`. **Witness:** without SB-D3, every closed row fails. Without SB-D1, the open rows fail at medium, large and xlarge.
 - **SB-T3, #471 property 3:** at each size, the chevron's rendered box is `trailing-button.icon.size` square. **Witness:** with SB-D2 reverted to `--md-icon-size`, every row fails.
 - **SB-T4, #471 property 4:** at each size, closed and open, the trailing part's border-box inline size is `trailing-button.leading-space` plus `trailing-button.icon.size` plus `trailing-button.trailing-space`, a named formula over the three tokens. **Witness:** without SB-D1 and SB-D2, every row fails.
-- **SB-T5, #473 properties 1 to 5:** at each size and for each part: at rest, hovered with real pointer input, focused with Tab, pressed with the pointer commands, and with the split button open. Each reads both parts' four radii: the inner corners against the state's token, the outer ones against half the part's measured height, and the other part's against its resting values. The focused rows name `inner-corner.hovered.corner-size` through `resolveMaterialTokens` and cite the page's _States_ figures as the reason that no focused token exists. **Witness:** with SB-D4's declarations removed, every resting, hovered, focused and pressed row fails, and the open rows pass.
-- **SB-T6, #473 property 6:** for each part of a disabled split button at the default size, hovered: its radii are the resting ones. **Witness:** with the disabled exclusion removed from the hovered declaration, both rows fail.
+- **SB-T5, #473 properties 1 to 5:** at each size and for each part: at rest, hovered with real pointer input, focused with Tab, pressed with the pointer commands, and with the split button open. Each reads both parts' four radii: the inner corners against the state's token, the outer ones against half the part's measured height, and the other part's against its resting values. The focused rows name `inner-corner.hovered.corner-size` through `resolveMaterialTokens` and cite the page's _States_ figures as the reason that no focused token exists. Each pressed row, after its first reading, keeps the press, moves the pointer to a point outside the split button and over neither part, and reads again with the same expectations ([ruling on review-4](#review-4--the-pressed-declaration-has-no-witness)). **Witness:** with SB-D4's declarations removed, every row fails, the open rows on the leading part's resting corners ([ruling on review-5](#review-5--property-5s-before-state)). With only the pressed selector removed, the pressed rows' second readings fail where the pointer's leaving ends the part's `:hover`.
+- **SB-T6, #473 property 6:** for each part of a disabled split button at the default size, on a page that gives both parts pointer events back through `::part(leading-impl)` and `::part(trailing-impl)`, hovered: the part matches `:hover`, and its radii are the resting ones ([ruling on review-3](#review-3--sb-t6-cant-fail)). **Witness:** with the disabled exclusion removed from the hovered declaration, both rows fail.
+- **SB-T7, #473 properties 1, 4 and 5 for `shape="square"`:** at each size, each part at rest, each part pressed with the same two readings as SB-T5's pressed rows, and the split button open. The outer corners are compared with `md.comp.button.<size>.container.shape.square` from tproc, as the `test-visual-contract` skill says, the inner ones as in SB-T5, and an open trailing part's four corners with half its height ([ruling on review-2](#review-2--a-pressed-square-split-button)). **Witness:** with a pressed part's outer corners full, as at `feb8e4540`, every pressed row fails. With the split button's pressed outer-corner declaration removed, every pressed row of SB-T5 and SB-T7 fails.
 - **Changed:** `button-group-rtl.spec.browser.test.ts`'s split row _"should have its outer corners at the outer side while pressed"_ reads the split button's own pressed inner corner, `split-button.small`'s, and full outer corners, for both parts. Its comment that the trailing part is a pill while pressed goes. The row keeps both directions.
 - **Unchanged:** the rows of reading 8, and the RTL file's other split rows. If one of them fails, the implementer stops ([below](#stopping-boundary)).
 
@@ -117,7 +120,7 @@ No limit applies before the first release (`repo:RD-24`). The implementer report
 On one pull request, with `Closes #471`, `Closes #473` and `Closes #143`:
 
 - SB-D1 to SB-D4;
-- SB-T0 to SB-T6, the RTL row's change, and SB-V1 with its baseline, recorded as [above](#baselines);
+- SB-T0 to SB-T7, the RTL row's change, and SB-V1 with its baseline, recorded as [above](#baselines);
 - a short report in this directory, with the witnesses' readings, the probe rerun on the head, and the sizes.
 
 ## Out of scope
@@ -127,11 +130,69 @@ On one pull request, with `Closes #471`, `Closes #473` and `Closes #143`:
 - **Keyboard focus's indicator,** which `button-group-focus.spec.browser.test.ts` covers and SB-D4 doesn't move.
 - **The chevron's rotation and its timing,** which don't change.
 
+## Rulings on the feature proof
+
+**Ruled 2026-12-03 by the architect,** on the coordinator's task, on the findings that Reviewer B's feature proof of #477 at `feb8e4540` routed to the architect. The review isn't committed in this record: the coordinator relayed it. Read with it: #471 r1, #473 r1, the [implementation report](split-button-size-report.md), and `split/main.styles.css` and `split/tokens.ts` at `8ff6b8123`, the store's `md.comp.button.<size>` and `md.comp.split-button.<size>` shape and corner tokens, and `test-architecture.md`'s _Engines in development and in review_. Review-1 went to the implementer and is fixed at `8ff6b8123`. Its tolerance of one layout unit meets #471 r1 property 2, which compares the chevron's position with the offset and doesn't ask for exact equality, so #471 isn't amended.
+
+### Review-2 — a pressed square split button
+
+**Ruling: a pressed part keeps the outer corners it has at rest, in either shape.** For `shape="square"`, that is the button's `md.comp.button.<size>.container.shape.square`, 12, 12, 16, 28 and 28px, and not the full corners that SB-D4 gave every pressed part. An open trailing part stays a pill in either shape. #473 is amended to revision 2 ([below](#the-amendments)), and SB-T7 adds the rows.
+
+- **Why:** Material's figures keep a pressed part's outer corners unchanged from rest (reading 6), and Material gives the split button no square shape. The only intent its guidance shows for a split button's outer corners is that a press doesn't change them, and a square part that becomes a pill on press goes against it. SB-D4's _full outer corners_ said the same thing for the only shape that Material draws, and was written for it.
+- **The open trailing part** is the split button's selected state: Material's `trailing-button.inner-corner.selected.corner-size` is 50%, and its own square buttons are round when selected (`md.comp.button.<size>.selected.container.shape.square` is circular). So a pill fits Material's square shape too.
+- **Not chosen:**
+  - The button's pressed morph, `md.comp.button.<size>.pressed.container.shape`, which Material gives standalone buttons in both shapes and which the split button's figures don't draw.
+  - Removing `shape` from `mx-split-button`. Material has no square split button, but the attribute is documented public surface, and removing it is outside #471 and #473. That would be the owner's call in a unit of its own, and nothing here needs it.
+
+### Review-3 — SB-T6 can't fail
+
+**Ruling: the property holds, and its witness changes.** A disabled part's `.host` takes no pointer events, so in the default page it's never hovered, and the rows pass with or without the exclusion. A page can give the parts pointer events back through the documented `::part(leading-impl)` and `::part(trailing-impl)`, and then a disabled part without the exclusion takes the hovered corners, in the three engines. SB-T6's page does that, and each row confirms that the part matches `:hover` before it reads, so a pass can't come from a part that isn't hovered. #473 property 6's witness says so. The exclusion stays.
+
+### Review-4 — the pressed declaration has no witness
+
+**Ruling: the pressed rows read a press held while the pointer leaves the split button.** The store's hovered and pressed sizes are equal at every size, and a pointer press hovers the part, so a press in place can't tell the pressed declaration from the hovered one. A press held off the part is still a pressed part, which #473 property 4 covers. The pointer goes to a point over neither part, so that the other part's rows don't read a hover.
+
+- In Chromium and Firefox the part then matches `:active` and not `:hover`, and the reading fails without the pressed declaration. WebKit keeps the part hovered, so there it reads the hovered size, which is the pressed size, and the reading passes either way.
+- The row names no engine. Its comment says that an engine that keeps a pressed element hovered after the pointer leaves it doesn't tell the two declarations apart, because the store's sizes are equal. That is the reason that `test-architecture.md` asks a row to give when a mutation is caught in some engines and not in others. #473 property 4's witness says the same.
+- **Not chosen:** a row in which the hovered and pressed sizes differ. No public property sets either size on a split button, and `--md-button-group-inner-corner-size`, which reaches the hovered size, isn't the split button's surface (deviation 3).
+
+### Review-5 — property 5's before-state
+
+**Ruling: wording only.** Without SB-D4, an open split button's leading part has the connected group's resting inner corners, so every open row fails, on that part. The trailing part's pill reads the same before and after. #473 property 5 now says so, and so does SB-T5's witness. The rows don't change.
+
+### Deviation 3 — the group's inner-corner override
+
+**Ruling: acceptable, with no row, as the reviewer found.** `--md-button-group-inner-corner-size` is the connected group's. `mx-split-button` doesn't document it, and it isn't part of the split button's surface: it reaches the parts only because the group is in the split button's shadow root. A hovered or focused part under it reads what it read at `48d1729c0`, where the split button had no hovered or focused size, so nothing regresses. SB-D4's paragraph on it is corrected. Whether a split button should take that property is a question for a unit that gives the split button a corner property, if one is ever asked for.
+
+## The remediation
+
+For the implementer, on `material-x/split-button-size-1` at `8ff6b8123` or later:
+
+1. **Source:** a pressed part of a square split button keeps its resting outer corners. Today `split/main.styles.css` gives `mx-button:active` and `mx-icon-button:active` a full `--_container-shape`. A pressed part's `--_container-shape` becomes the one its shape gives it at rest: full for the round shape, the size's `container.shape.square` for the square one. The means is the implementer's, from the split button's tree, as SB-D4's other declarations are. If it can't be done without changing `mx-button`, `mx-icon-button` or the connected group, the implementer stops and returns here. The open rule doesn't change.
+2. **SB-T5's pressed rows:** the second reading, a press held with the pointer outside the split button, as SB-T5 says. Before it reads, the row confirms that the part still matches `:active`. The comment gives the reason of review-4's ruling.
+3. **SB-T6:** the page's sheet gives `mx-split-button::part(leading-impl)` and `mx-split-button::part(trailing-impl)` `pointer-events: auto`. The row confirms that the part matches `:hover` before it reads.
+4. **SB-T7, new:** in `tests/button/split-button.spec.browser.test.ts`, as SB-T7 says: at each size, for `shape="square"`, each part at rest, each part pressed with both readings, and open. 25 rows.
+5. **Witnesses, in Chromium,** in the report with their failing rows:
+   - a pressed part's outer corners full, as at `feb8e4540`: every SB-T7 pressed row fails;
+   - the split button's pressed outer-corner declaration removed: every pressed row of SB-T5 and SB-T7 fails;
+   - the pressed selector removed from `createPartRenderer`: every SB-T5 and SB-T7 pressed row fails on its second reading;
+   - the disabled exclusion removed: both SB-T6 rows fail.
+6. **The report** gains a section for this remediation, with the size reading if the source change moves it.
+
+The recheck repeats the third mutation in the three engines, and reads its WebKit result against the rows' comment.
+
 ## The amendments
 
 - **#471, revision 1, by the architect, with this plan.** The trailing part's paddings that r0's property 2 required are Material's tokens, which the page's redline draws only for an open split button. A closed one's chevron is off centre (reading 4). Property 2 now requires the offset while closed and the tokens' paddings while open. The witnesses now take each value from tproc as the `test-visual-contract` skill says, where r0 named `resolveMaterialTokens` for each. _What happens_ gains the offset, and _Evidence_ the probe and this plan.
 - **#473, revision 1, by the architect, with this plan.** Property 3's witness sentence was garbled at registration, and is rewritten. _Evidence_ gains this plan.
+- **#473, revision 2, by the architect, with the [rulings](#rulings-on-the-feature-proof) on the feature proof.**
+  - Properties 1 to 5 state a part's outer corners for either shape: half its height for the round shape, the button's square shape for the square one. A hovered, focused or pressed part keeps its resting outer corners, and an open trailing part is a pill in either shape (review-2).
+  - Property 4's witness reads a press held with the pointer outside the split button, and says why an engine that keeps the part hovered doesn't tell the two declarations apart (review-4).
+  - Property 5's before-state says that every row fails on the leading part (review-5).
+  - Property 6 and its witness give the parts pointer events back through the documented parts (review-3).
+  - _Evidence_ gains the feature proof, and _Not read_ drops the engines and keyboard focus, which the proof read.
 
 ## Revisions
 
 - **2026-12-03** — written, with #471 and #473 amended to revision 1.
+- **2026-12-03** — the [rulings](#rulings-on-the-feature-proof) on review-2 to review-5 and deviation 3, and [the remediation](#the-remediation). SB-D4 gives a pressed part its resting outer corners in either shape, where it said full. SB-T5's witness and its pressed rows, and SB-T6, change, and SB-T7 is new. The paragraph on the group's override now says that it reaches hovered and focused corners. #473 is amended to revision 2.
