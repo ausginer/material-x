@@ -113,6 +113,14 @@ gh api -X PUT repos/ausginer/material-x/rulesets/20963220 --input ruleset.json
 
 The architect reads the ruleset back through the API, records it here, and adds a dated note to `repo:RD-6`.
 
+**Done 2026-12-03 by the owner.** The ruleset's `updated_at` is `2026-12-03T18:24:28.133Z`. The architect read it back at 18:25Z, as `Lodin`, with `gh api repos/ausginer/material-x/rulesets/20963220`:
+
+- **Its `name`, `target`, `enforcement`, `bypass_actors`, `conditions` and `rules`** equal the JSON above, key for key and value for value. The `strict_required_status_checks_policy` is `false`. The `merge_queue` rule is `SQUASH` and `ALLGREEN`, builds 2 entries, merges 1, and has a 120-minute check timeout.
+- **`gh api repos/ausginer/material-x/rules/branches/main`** gives this ruleset's six rules, `deletion`, `non_fast_forward`, `required_linear_history`, `pull_request`, `required_status_checks` and `merge_queue`, and no other ruleset's. `main` has no classic branch protection: `branches/main/protection` answers 404.
+- **The repository's three other rulesets,** _Backup preservation_, _Prototype preservation_ and _Release tags_, aren't among `main`'s rules.
+
+`repo:RD-6`'s status has the dated note. Step 3 follows.
+
 ## Step 3 — the acceptance readings
 
 The architect, on the first pull requests that the queue lands. The owner enqueues them, because the coordinator doesn't arm until step 4 merges. The readings go in `checks/queue-reading.md` on a branch of this unit's, with each run, commit and pull request named. **R1 to R7 hold, or the queue isn't adopted** (`RD-96` property 11).
