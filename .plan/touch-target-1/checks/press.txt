@@ -1,0 +1,132 @@
+# press.txt: .plan/touch-target-1/probes/press.ts, run 2026-12-03 by the implementer in slot f from the repository root at 35b667481 (the plan's branch with main at 52dce99d0 merged), as `node .plan/touch-target-1/probes/press.ts <engine>`, one engine at a time, with Playwright's mouse.
+# Stage 1 of the touch target plan (RD-95 properties 2, 3, 5 and 6), on plain elements with the shared sheet's rule.
+#
+# Reading, the same in Chromium, Firefox and WebKit:
+# - A press on an empty absolutely positioned element inside a 32px <button>, 3px past its box above and below, fires the button's click; inside an <a>, it follows the link. 9px past the box, outside the target, nothing. A button without the element takes nothing 3px past its box.
+# - An invisible <input type=checkbox> or <input type=radio> that is itself the 48x48 target, centred on a 40 host, takes a press 3px outside the host's box and fires click, input and change; 5px outside, nothing.
+# - An invisible <input type=range> 48 high on a 44 track, its inline size unchanged, takes a press 1px above or below the track and sets the value that a press at the same inline position inside the box sets (23 and 77 in Chromium and Firefox, 22 and 78 in WebKit, whose thumb is wider). 3px above, nothing.
+# - :host(:hover) matches while the pointer is on each target, past the box.
+# - In Chromium's tree, the button and the link are named "Go" with the element and without it, with the same count of unignored descendants.
+# - A 32px host flush with the block end of a scroll container with no padding lengthens its scrollHeight by 8px with the target (68 against 60), which is RD-95 property 6's block-end figure.
+# - Two 32px buttons 2px apart: a press 1px inside the earlier one's trailing edge, where the later one's target reaches, activates the later one; 7px inside, the earlier one. That is RD-95 property 5.
+# So the stopping boundary's first two items don't apply.
+
+# chromium 158.0.8127.18
+  btn 3px above the box: click btn
+  btn 3px below the box: click btn
+  btn 9px above the box (outside the target): (nothing)
+  btn :host(:hover) with the pointer 3px above the box: true
+  lnk 3px above the box: click lnk hash=#followed
+  lnk 3px below the box: click lnk hash=#followed
+  lnk 9px above the box (outside the target): (nothing) hash=
+  lnk :host(:hover) with the pointer 3px above the box: true
+  bare 3px above the box: (nothing)
+  bare 3px below the box: (nothing)
+  bare 9px above the box (outside the target): (nothing)
+  bare :host(:hover) with the pointer 3px above the box: false
+  chk host 40x40, input 48x48 at (-4, -4)
+  chk 3px left of the host: click chk, input chk, change chk
+  chk 3px below the host: click chk, input chk, change chk
+  chk 5px left of the host (outside): (nothing)
+  chk :host(:hover) 3px left of the host: true
+  rad host 40x40, input 48x48 at (-4, -4)
+  rad 3px left of the host: click rad, input rad, change rad
+  rad 3px below the host: click rad, input rad, change rad
+  rad 5px left of the host (outside): (nothing)
+  rad :host(:hover) 3px left of the host: true
+  rng host 200x44, input 200x48 at (0, -2)
+  rng at 0.25 of its width, inside the box: input rng=23, change rng=23, click rng=23
+  rng at 0.25 of its width, 1px above the box: input rng=23, change rng=23, click rng=23
+  rng at 0.25 of its width, 1px below the box: input rng=23, change rng=23, click rng=23
+  rng at 0.75 of its width, inside the box: input rng=77, change rng=77, click rng=77
+  rng at 0.75 of its width, 1px above the box: input rng=77, change rng=77, click rng=77
+  rng at 0.75 of its width, 1px below the box: input rng=77, change rng=77, click rng=77
+  rng 3px above the box (outside): (nothing)
+  rng :host(:hover) 1px above the box: true
+  with the target: {"scrollHeight":68,"clientHeight":60,"scrollWidth":120,"clientWidth":120}
+  without it: {"scrollHeight":60,"clientHeight":60,"scrollWidth":120,"clientWidth":120}
+  pair 1px inside p1's trailing edge: click p2
+  pair 7px inside p1's trailing edge: click p1
+  pair 1px inside p2's leading edge: click p2
+  pair in the gap: click p2
+  btn (with the element): name="Go" unignored descendants=2
+  bare (without it): name="Go" unignored descendants=2
+  lnk (with the element): name="Go" unignored descendants=2
+
+# firefox 159.0
+  btn 3px above the box: click btn
+  btn 3px below the box: click btn
+  btn 9px above the box (outside the target): (nothing)
+  btn :host(:hover) with the pointer 3px above the box: true
+  lnk 3px above the box: click lnk hash=#followed
+  lnk 3px below the box: click lnk hash=#followed
+  lnk 9px above the box (outside the target): (nothing) hash=
+  lnk :host(:hover) with the pointer 3px above the box: true
+  bare 3px above the box: (nothing)
+  bare 3px below the box: (nothing)
+  bare 9px above the box (outside the target): (nothing)
+  bare :host(:hover) with the pointer 3px above the box: false
+  chk host 40x40, input 48x48 at (-4, -4)
+  chk 3px left of the host: click chk, input chk, change chk
+  chk 3px below the host: click chk, input chk, change chk
+  chk 5px left of the host (outside): (nothing)
+  chk :host(:hover) 3px left of the host: true
+  rad host 40x40, input 48x48 at (-4, -4)
+  rad 3px left of the host: click rad, input rad, change rad
+  rad 3px below the host: click rad, input rad, change rad
+  rad 5px left of the host (outside): (nothing)
+  rad :host(:hover) 3px left of the host: true
+  rng host 200x44, input 200x48 at (0, -2)
+  rng at 0.25 of its width, inside the box: input rng=23, change rng=23, click rng=23
+  rng at 0.25 of its width, 1px above the box: input rng=23, change rng=23, click rng=23
+  rng at 0.25 of its width, 1px below the box: input rng=23, change rng=23, click rng=23
+  rng at 0.75 of its width, inside the box: input rng=77, change rng=77, click rng=77
+  rng at 0.75 of its width, 1px above the box: input rng=77, change rng=77, click rng=77
+  rng at 0.75 of its width, 1px below the box: input rng=77, change rng=77, click rng=77
+  rng 3px above the box (outside): (nothing)
+  rng :host(:hover) 1px above the box: true
+  with the target: {"scrollHeight":68,"clientHeight":60,"scrollWidth":120,"clientWidth":120}
+  without it: {"scrollHeight":60,"clientHeight":60,"scrollWidth":120,"clientWidth":120}
+  pair 1px inside p1's trailing edge: click p2
+  pair 7px inside p1's trailing edge: click p1
+  pair 1px inside p2's leading edge: click p2
+  pair in the gap: click p2
+
+# webkit 27.2
+  btn 3px above the box: click btn
+  btn 3px below the box: click btn
+  btn 9px above the box (outside the target): (nothing)
+  btn :host(:hover) with the pointer 3px above the box: true
+  lnk 3px above the box: click lnk hash=#followed
+  lnk 3px below the box: click lnk hash=#followed
+  lnk 9px above the box (outside the target): (nothing) hash=
+  lnk :host(:hover) with the pointer 3px above the box: true
+  bare 3px above the box: (nothing)
+  bare 3px below the box: (nothing)
+  bare 9px above the box (outside the target): (nothing)
+  bare :host(:hover) with the pointer 3px above the box: false
+  chk host 40x40, input 48x48 at (-4, -4)
+  chk 3px left of the host: click chk, input chk, change chk
+  chk 3px below the host: click chk, input chk, change chk
+  chk 5px left of the host (outside): (nothing)
+  chk :host(:hover) 3px left of the host: true
+  rad host 40x40, input 48x48 at (-4, -4)
+  rad 3px left of the host: click rad, input rad, change rad
+  rad 3px below the host: click rad, input rad, change rad
+  rad 5px left of the host (outside): (nothing)
+  rad :host(:hover) 3px left of the host: true
+  rng host 200x44, input 200x48 at (0, -2)
+  rng at 0.25 of its width, inside the box: input rng=22, change rng=22, click rng=22
+  rng at 0.25 of its width, 1px above the box: input rng=22, change rng=22, click rng=22
+  rng at 0.25 of its width, 1px below the box: input rng=22, change rng=22, click rng=22
+  rng at 0.75 of its width, inside the box: input rng=78, change rng=78, click rng=78
+  rng at 0.75 of its width, 1px above the box: input rng=78, change rng=78, click rng=78
+  rng at 0.75 of its width, 1px below the box: input rng=78, change rng=78, click rng=78
+  rng 3px above the box (outside): (nothing)
+  rng :host(:hover) 1px above the box: true
+  with the target: {"scrollHeight":68,"clientHeight":60,"scrollWidth":120,"clientWidth":120}
+  without it: {"scrollHeight":60,"clientHeight":60,"scrollWidth":120,"clientWidth":120}
+  pair 1px inside p1's trailing edge: click p2
+  pair 7px inside p1's trailing edge: click p1
+  pair 1px inside p2's leading edge: click p2
+  pair in the gap: click p2
