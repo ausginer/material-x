@@ -37,7 +37,7 @@ If an idle notice arrives without a closing message, check the repository, then 
 Stop for the owner:
 
 - after an architect report, with the summary that coordinator.md requires, before dependent implementation;
-- before another phase, a release, or a merge that `coordinator.md` §Arm a pull request doesn't let you arm;
+- before another phase, a release, or a merge that [`coordinator.md` §Arm a pull request](../../.agents/docs/coordinator.md#arm-a-pull-request) doesn't let you arm;
 - at an owner decision, a lack-of-progress checkpoint or the completion boundary.
 
 Inside an authorized unit, route implementation, review and remediation without waiting.
