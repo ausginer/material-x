@@ -4,6 +4,8 @@
 
 **#455's closure acceptance is recorded here,** at `8e24b6d90`, on the condition that `verify` passes there ([record](#closure-acceptance-of-455-on-2026-12-03)).
 
+**#462's closure acceptance is recorded here,** at `64b19b19d`, where `verify` passed ([record](#closure-acceptance-of-462-on-2026-12-03)).
+
 ## The answer in short
 
 - **The switch's design, for every control:** `RD-93` property 8.1's target, a box at least 48dp in each axis around the control's box, centred, with no paint and no layout, sized by one rule of a shared sheet in `src/core/styles/`. A press, a hover and a pointer's pressed state on it are the control's.
@@ -217,6 +219,35 @@ For the coordinator, after this unit merges, in [`work-queue.md`](../../.agents/
 - **The witness stands:** with the sheet's 48 at 44, every extended row misses by 4px, 240 units, and fails in each engine. A row that misses by more than the tolerance is a new finding, because the target then misses by more than the engine's rounding of its two edges.
 - **No other row changes.** PT-T1 presses 1px inside the target's edge, 60 units, which the rounding doesn't reach.
 
+## Closure acceptance of #462 on 2026-12-03
+
+**Accepted by the architect at `64b19b19d`, where `verify`'s run 47144456739 passed,** on the coordinator's task. #462 implements this plan and `RD-95`, and closes #449. It merged on 2026-12-03 as `3af840896`. The acceptance was given before the merge, on the condition that `verify` passed on that head, and the coordinator read the run. The record was written after the merge: a commit on `material-x/touch-target-1` would have moved the head and restarted `verify`.
+
+- **The head.** After the plan, the branch has #455's acceptance record (`c0ea539aa`), a merge of `main` (`35b667481`), the implementation (`fa46b505d`, `c78ba2bf3`, `f9938ba2c`), `RD-95`'s status (`8da8a6920`), the remediation of review-1 to review-3 (`55ae8e29c`), a merge of `main` at `909ca0384` (`ea8748ff4`), and recheck-1's and recheck-2's remediation (`64b19b19d`). The merge `ea8748ff4` changes none of the branch's own lines: its diff against `909ca0384` is byte-identical to `55ae8e29c`'s against `52dce99d0`.
+- **The deliverables** (_What the unit delivers_), each present at the head:
+  - the sheet's group input, `--_press-target-min-inline-size`, in `src/core/styles/press-target/`, which names no control and states no size other than 48;
+  - the `.press-target` element in the five native containers' templates, with `useButtonCore` adopting the sheet;
+  - the `<input>` as the target in `mx-checkbox`, `mx-radio` and `mx-slider`, each adopting the sheet after its own sheets. The slider's input keeps the track's inline size;
+  - the connected group turning off its members' inline extension on `::slotted(*)`, with no script;
+  - the pages of PT-D5, `switch.mdx`'s scroll sentence included;
+  - the rows of _Tests by layer_, the probe and its reading, the witnesses W1 to W9, the report, and `RD-95`'s status sentence, **Implemented** by #462.
+- **The rulings are carried out:**
+  - the slider's 24 overflow rows pad their container by the extension read from the boxes;
+  - PT-T6's witness is the icon group's, and the spec row's 64px case reads `large`;
+  - the spec row compares in Firefox's 1/60px unit, the sizes within 2 units and the centres within 1, and W9 fails the 24 extended rows in each engine.
+- **No visual baseline changes.** The branch's diff against `main` has no file under `__screenshots__`, and the pull request didn't carry `record-baselines`.
+- **What the acceptance rests on:**
+  - the feature proof of review-1 to review-3, its rechecks recheck-1 and recheck-2, and the reviewer's last recheck at `64b19b19d`, which had no findings. The coordinator relayed them, and they aren't committed in the record;
+  - the reviewer's mutations M1 to M8 at `8da8a6920`, which stand because the source hasn't changed since;
+  - this reading of the head. I ran no tests myself. `verify`'s run on the head verified the engines.
+- **Not findings:**
+  - the report's _Rows_ said that the spec row compares within one layout unit, and it is corrected with this record;
+  - the checkbox's and the radio's `position: relative` is commented "For ripple", though it is also the target's containing block.
+- **Owed after merge:**
+  - the documentation item for `accessibility.md` (_Proposed queue items_);
+  - #463, the button's height cap, found while ruling on this unit;
+  - the owner's uncommitted edit of `checkbox.mdx` in the main checkout, which overlaps this unit's Accessibility list (the report's _Files that the owner's uncommitted work also changes_).
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-95`.
@@ -229,3 +260,4 @@ For the coordinator, after this unit merges, in [`work-queue.md`](../../.agents/
 - **2026-12-03, the ruling on the slider's overflow rows** ([above](#ruling-of-2026-12-03-on-the-sliders-overflow-rows)). _Tests by layer_ gained _Changed rows_. Until then, the plan listed no row of `main` that it changes.
 - **2026-12-03, the ruling on the report's two questions** ([above](#ruling-of-2026-12-03-on-the-reports-two-questions)). PT-T6's witness and the spec row's 64px case changed. Until then, the witness said _"the press 1px inside the earlier member's trailing edge activates the later one"_, for both groups, and the spec row said _"With `--md-button-container-height` at 24px and at 64px"_, at no stated size.
 - **2026-12-03, the ruling on `recheck-2`** ([above](#ruling-of-2026-12-03-on-the-rechecks-recheck-2)). The spec row's bullet in _Tests by layer_ gained its tolerance. Until then, it stated none.
+- **2026-12-03, #462's closure acceptance** ([above](#closure-acceptance-of-462-on-2026-12-03)), recorded here on the coordinator's direction after the merge. The report's _Rows_ item on the spec row now states the tolerance of the ruling on `recheck-2`. Until then, it said _"within one layout unit (1/60px, Firefox's), because a text button's width is fractional."_ Nothing else in the plan changed.
