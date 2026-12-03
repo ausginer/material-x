@@ -40,14 +40,15 @@
   }
 }
 
+/*
+ * The input draws nothing and is the press target, which the shared sheet
+ * sizes and places on the host's box.
+ */
 .input {
   all: unset;
-  inline-size: var(--_state-layer-size);
-  aspect-ratio: 1;
 }
 
 :host::after,
-.input,
 .icon {
   grid-area: 1 / 1;
   place-self: center;

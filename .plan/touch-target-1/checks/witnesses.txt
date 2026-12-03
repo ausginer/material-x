@@ -1,0 +1,113 @@
+# witnesses.txt: the touch target plan's witnesses (Tests by layer), run 2026-12-03 by the implementer in slot f, in Chromium, on the unit's working tree on top of 35b667481. Each mutation edits one file, runs the rows named, and restores the file:
+#   MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project <browser|spec> <file> --reporter=json
+# Counts are by row title, over the file's rows; "failed" is what the mutation makes fail.
+#
+# W1   PT-T1, PT-T2: the sheet's rule removed (`.press-target` renamed in press-target.styles.css), so no control adopts a rule for its target.
+#      The 66 inside rows: 54 fail. The 12 that pass are the inline sides of the `small` text buttons and of the `small` default and `xsmall` wide icon buttons:
+#      the unpositioned element joins the button's flex layout, the box grows to 48px or wider, and a press "past the box" lands in the box. The same cases'
+#      guard row, "should be under 48px in the axes the table extends", fails (6), as does PT-T5's layout row (14). Every hover row fails.
+# W1b  PT-T1, PT-T2, the mechanism removed without moving the layout: the rule's insets set to 0, so the target is the box. Every inside row (66) and every hover row (18 + 16) fails; PT-T5 passes.
+# W2   PT-T3: the target as the box plus 16px in each axis (`inset: -8px`). Every PT-T3 row fails (8 of 8).
+# W3   PT-T4: `pointer-events: auto` on the target. 6 of the 12 disabled rows fail: every hover row but the slider's, and the press row of the checkbox in a disabled fieldset.
+#      The other press rows pass because the native element refuses the press itself: a disabled <button>, a link button with no href and a disabled <input> fire no activation.
+#      The slider's rows pass because its sheet's `.input:disabled { pointer-events: none }` is more specific than the mutation's rule.
+# W4   PT-T6: the connected group's `--_press-target-min-inline-size: 0px` removed. The rows "1px inside its box's inline-end edge" fail for the icon group's members 0 and 1:
+#      the later member takes the press. Member 2 has no later neighbour. The split button's rows pass: at xsmall its parts are 58.6875px and 50px wide, so neither has an inline extension.
+# W5   PT-T7: the standard group sets `--_press-target-min-inline-size: 0px` on its members too. The 7px rows fail for every member (6 of 6).
+# W6   the spec rows: the sheet's 48px as 44px. Every extended row fails (20); the two "should draw its box at that height" rows and the 64px target row pass.
+# W7   the ruling of 2026-12-03: without the slider rows' block-end padding, the 24 overflow rows fail, each with "expected 166 to be 164".
+#
+# The press rows' row titles of PT-T7 were renamed after W5 ("7px outside its inline-start edge", "7px outside its inline-end edge"); the rows are unchanged.
+
+## W1-no-sheet: 111 failed, 111 passed
+    6 failed  should be under 48px in the axes the table extends, and only those
+   12 passed  should be under 48px in the axes the table extends, and only those
+   16 failed  should draw the hover state layer, and remove it when the pointer leaves
+    2 skipped should draw the hover state layer, and remove it when the pointer leaves
+   14 failed  should keep its box with the target and without it
+    4 passed  should keep its box with the target and without it
+   18 failed  should match :hover with the pointer 1px inside the target
+    6 passed  should not match :hover with the pointer 1px inside the target
+   54 failed  should take a press 1px inside the target, past the box
+   12 passed  should take a press 1px inside the target, past the box
+    6 passed  should take no press 1px inside the target, past the box
+    3 failed  should take no press 1px outside the target
+   63 passed  should take no press 1px outside the target
+    4 passed  should take no press 1px past the box at its end
+    4 passed  should take no press 1px past the box at its start
+## W1b-target-is-box: 100 failed, 122 passed
+   18 passed  should be under 48px in the axes the table extends, and only those
+   16 failed  should draw the hover state layer, and remove it when the pointer leaves
+    2 skipped should draw the hover state layer, and remove it when the pointer leaves
+   18 passed  should keep its box with the target and without it
+   18 failed  should match :hover with the pointer 1px inside the target
+    6 passed  should not match :hover with the pointer 1px inside the target
+   66 failed  should take a press 1px inside the target, past the box
+    6 passed  should take no press 1px inside the target, past the box
+   66 passed  should take no press 1px outside the target
+    4 passed  should take no press 1px past the box at its end
+    4 passed  should take no press 1px past the box at its start
+## W2-box-plus-16: 57 failed, 165 passed
+   18 passed  should be under 48px in the axes the table extends, and only those
+   16 passed  should draw the hover state layer, and remove it when the pointer leaves
+    2 skipped should draw the hover state layer, and remove it when the pointer leaves
+   18 passed  should keep its box with the target and without it
+   18 passed  should match :hover with the pointer 1px inside the target
+    6 passed  should not match :hover with the pointer 1px inside the target
+    4 failed  should take a press 1px inside the target, past the box
+   62 passed  should take a press 1px inside the target, past the box
+    6 passed  should take no press 1px inside the target, past the box
+   45 failed  should take no press 1px outside the target
+   21 passed  should take no press 1px outside the target
+    4 failed  should take no press 1px past the box at its end
+    4 failed  should take no press 1px past the box at its start
+## W3-pointer-events-auto: 6 failed, 216 passed
+   18 passed  should be under 48px in the axes the table extends, and only those
+   16 passed  should draw the hover state layer, and remove it when the pointer leaves
+    2 skipped should draw the hover state layer, and remove it when the pointer leaves
+   18 passed  should keep its box with the target and without it
+   18 passed  should match :hover with the pointer 1px inside the target
+    5 failed  should not match :hover with the pointer 1px inside the target
+    1 passed  should not match :hover with the pointer 1px inside the target
+   66 passed  should take a press 1px inside the target, past the box
+    1 failed  should take no press 1px inside the target, past the box
+    5 passed  should take no press 1px inside the target, past the box
+   66 passed  should take no press 1px outside the target
+    4 passed  should take no press 1px past the box at its end
+    4 passed  should take no press 1px past the box at its start
+## W4-no-group-switch: 2 failed, 25 passed
+    2 failed  should be activated by a press 1px inside its box's inline-end edge
+    6 passed  should be activated by a press 1px inside its box's inline-end edge
+    8 passed  should be activated by a press 1px inside its box's inline-start edge
+    5 passed  should be activated by a press 7px above its box
+    3 passed  should be activated by a press 7px before its inline-start edge, in the gap
+    3 passed  should be activated by a press 7px past its inline-end edge, in the gap
+## W5-standard-switch: 6 failed, 21 passed
+    8 passed  should be activated by a press 1px inside its box's inline-end edge
+    8 passed  should be activated by a press 1px inside its box's inline-start edge
+    5 passed  should be activated by a press 7px above its box
+    3 failed  should be activated by a press 7px before its inline-start edge, in the gap
+    3 failed  should be activated by a press 7px past its inline-end edge, in the gap
+## W6-44: 20 failed, 3 passed
+    1 failed  mx-button small: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-button xsmall: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-checkbox: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-icon-button small default: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-icon-button small narrow: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-icon-button small wide: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-icon-button xsmall default: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-icon-button xsmall narrow: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-icon-button xsmall wide: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-link-button small: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-link-button xsmall: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-radio: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-slider small: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-slider xsmall (the default): should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-switch-button small: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-switch-button xsmall: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-switch-icon-button small: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  mx-switch-icon-button xsmall: should be the larger of its box and 48px in each axis, centred on its box
+    1 failed  should be as wide as each member in a connected group
+    2 passed  should draw its box at that height
+    1 failed  should stay centred and be the larger of 48px and the box
+    1 passed  should stay centred and be the larger of 48px and the box

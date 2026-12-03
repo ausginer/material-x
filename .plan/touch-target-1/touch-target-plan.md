@@ -110,6 +110,7 @@ The rows name no engine, and CI runs each in Chromium, Firefox and WebKit. Each 
   - **PT-T7, a standard group:** with `xsmall` narrow icon buttons, a press 7px past a member's inline edge, in the gap, activates that member. A press 1px inside each member's box activates that member. **Witness:** with the standard group turning off its members' inline extension too, the 7px row fails.
 - **`tests/core/press-target.spec.browser.test.ts`** (`test-visual-contract`): for each element and size of the table, the target's box in each axis is the larger of the control's box and 48, centred on the control's box. The 48 is a literal with `RD-86` property 2's provenance, its source `RD-95` property 2, which names the spec pages' measurements tables. Within a connected group, the inline size is the member's. With `--md-button-container-height` at 24px and at 64px, the target stays centred and is 48 and 64 high. **Witness:** with the sheet's 48 at 44, every extended row fails.
 - **Unchanged rows:** the accessibility rows (`axe.browser.test.ts`, each element's name rows) and the visual rows pass unedited. The pull request doesn't carry `record-baselines`, because nothing that a row draws changes.
+- **Changed rows:** the 24 overflow rows of `tests/slider/slider.browser.test.ts`, whose container gets the target's block extension as its block-end padding ([ruling](#ruling-of-2026-12-03-on-the-sliders-overflow-rows)).
 
 ## Size
 
@@ -178,6 +179,19 @@ For the coordinator, after this unit merges, in [`work-queue.md`](../../.agents/
   - the documentation item for `architecture.md`, `accessibility.md` and the README, which can go with #417;
   - this unit, which starts from `main` (`RD-95` property 7).
 
+## Ruling of 2026-12-03 on the slider's overflow rows
+
+**Ruled by the architect** on the implementer's stopping-boundary question, relayed by the coordinator. 24 rows of `tests/slider/slider.browser.test.ts` that pass on `main` fail in Chromium with the slider's target: _"layout in ltr/rtl › should have no scrollable overflow at 0/1/99/100"_ and _"› with the indicator shown for … › should stay between the ends without overflow at the fraction 0/1"_. Each puts the default slider, 44 high, flush with the block end of an `overflow: auto` container that has no block-end padding, and finds `scrollHeight` 2px more than `clientHeight`. The 2px is the target's extension past the container's padding edge, which `RD-95` property 6 and 449-Q2 (a) accept. The inline assertion holds.
+
+- **The rows keep their purpose and their equality:** the slider's drawn parts, its handle, track and indicator, add no scrollable overflow.
+  - Their container gets a `padding-block-end` equal to the target's block extension. The row reads the extension from the boxes, as half the difference between the input's and the host's block sizes, and doesn't write 2px as a literal.
+  - A comment cites `RD-95` property 6. The padding is the remedy that property 6 has each component page give: a scroll container whose end padding is at least the extension doesn't scroll.
+  - The change goes in `createContainer` or in each row, as the implementer prefers.
+  - The padding covers only the band below the host's box. The slider draws nothing there, because its handle is the host's block size, so no drawn part can hide in it.
+  - The inline assertion and its container stay as they are.
+- **Not (b), comparing `scrollHeight` with `clientHeight` plus the target's 2px.** It would put the target's geometry into a row about the indicator and the handle. The row would then fail when the target changes for a reason that has nothing to do with them. The target's size and the scroll extension already have their own rows (PT-T5 and the press-target spec rows) and the probe's reading of property 6.
+- **No other row changes for this.** A row that passes on `main` and fails for the same cause, a target past a scroll container's end padding edge, is ruled by this one when its purpose is the control's drawn parts. Any other failing row still stops the unit.
+
 ## Revisions
 
 - **2026-12-02** — written, with `RD-95`.
@@ -187,3 +201,4 @@ For the coordinator, after this unit merges, in [`work-queue.md`](../../.agents/
   - _Waiting on the owner_ said _"**449-Q1 and 449-Q2,** in `RD-95`, each with a recommendation. For an answer other than the recommendation, the architect amends `RD-95` and this plan before implementation."_ and _"**#448's merge,** which brings the sheet (`RD-95` property 7)."_;
   - _Questions for the owner_ said _"Recommended (a)"_ for each.
 - **2026-12-03, #455's closure acceptance** ([above](#closure-acceptance-of-455-on-2026-12-03)), recorded here on the coordinator's direction. Nothing else in the plan changed.
+- **2026-12-03, the ruling on the slider's overflow rows** ([above](#ruling-of-2026-12-03-on-the-sliders-overflow-rows)). _Tests by layer_ gained _Changed rows_. Until then, the plan listed no row of `main` that it changes.
