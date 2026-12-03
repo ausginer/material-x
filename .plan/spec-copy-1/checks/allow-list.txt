@@ -1,0 +1,92 @@
+# RD-94 property 4's allow list against what the site shows, read 2026-12-02 by the architect at release 2026-11-19_06-20-01, for the third amendment.
+# The 83 content files in scope were fetched with probes/allow-list-fetch.mjs into a scratch directory outside the tree, read, and deleted. No content file is kept.
+# The scope: the route table's 83 entries under components, styles and foundations, which are 80 pages under the three prefixes with a slash and the three section pages.
+
+## Each field's non-empty uses, by level (probes/allow-list-fields.py)
+block    isHidden                           47 on  13 pages  e.g. 'True'
+block    isSqueezed                       2857 on  81 pages  e.g. 'True'
+block    pageContentBlockCanonId          5008 on  83 pages  e.g. '3b5b1f1c-7c5b-4c15-b621-5518eb8d4b1a'
+block    pageContentBlockId               5008 on  83 pages  e.g. '2f28447e-f4d8-4602-b7f6-26cdb9dc6ba5'
+block    pageSectionCanonId               5008 on  83 pages  e.g. '241b5308-de78-47d2-a933-4a3add757f39'
+block    pageSectionId                    5008 on  83 pages  e.g. '5e935e00-1ff1-4d10-83c3-6aa39083e73a'
+chunk    altText                          3095 on  78 pages  e.g. '10 types of buttons.'
+chunk    autoplayVideo                     535 on  64 pages  e.g. 'True'
+chunk    captionModifier                   713 on  65 pages  e.g. 'DO'
+chunk    captionModifierCustomName          58 on   4 pages  e.g. 'Button groups'
+chunk    contentChunkType                 7225 on  83 pages  e.g. 'TEXT'
+chunk    crbHeight                        7225 on  83 pages  e.g. '500'
+chunk    flex                             7225 on  83 pages  e.g. '1'
+chunk    footer                           3116 on  80 pages  e.g. '<p>Button groups organize buttons and add interactions between them</p>'
+chunk    htmlValue                        3931 on  81 pages  e.g. '<h2>Buttons</h2>'
+chunk    imageHeight                      2312 on  77 pages  e.g. '560'
+chunk    imageUrl                         2602 on  80 pages  e.g. 'https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmo9w2k1'
+chunk    imageUrlFife                      860 on  59 pages  e.g. 'https://lh3.googleusercontent.com/pZaLZtoR58WxiIuiqo63SC-dWosuVXfDT67icQyd48XZjtfr1dXWZV6O'
+chunk    imageWidth                       2312 on  77 pages  e.g. '1120'
+chunk    isControl                           2 on   1 pages  e.g. 'True'
+chunk    libraryModuleType                  99 on  45 pages  e.g. 'STATUS_TABLE'
+chunk    linkUrl                            50 on   3 pages  e.g. 'https://m3.material.io/components/button-groups/overview'
+chunk    moduleConfigurationOverrides       66 on  45 pages  e.g. "{'tokenSets': ['App bar - Common', 'App bar - Size - Small', 'App bar - Size - Medium Flex"
+chunk    openLinkUrlInNewWindow           5319 on  81 pages  e.g. 'True'
+chunk    pageContentChunkCanonId          7225 on  83 pages  e.g. 'baf3f03d-eb8b-4bb3-b703-29b4beec8011'
+chunk    pageContentChunkId               7225 on  83 pages  e.g. '2351bfaf-aa55-42fe-9156-e3d8b869b43e'
+chunk    resourceName                       99 on  45 pages  e.g. 'designSystems/030656e0a1083ef1/components/411b03efa2256026'
+chunk    showBorderAroundMedia              42 on  17 pages  e.g. 'True'
+chunk    snippetLineNumbers               7135 on  83 pages  e.g. 'True'
+chunk    updatedTimestamp                 7225 on  83 pages  e.g. '2026-11-17T00:38:36.607Z'
+chunk    useSolidBackgroundOnMedia        7225 on  83 pages  e.g. 'True'
+chunk    videoHeight                       538 on  63 pages  e.g. '600'
+chunk    videoUrl                          577 on  64 pages  e.g. 'https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fi'
+chunk    videoWidth                        538 on  63 pages  e.g. '1352'
+page     description                        46 on  46 pages  e.g. 'Components are interactive building blocks for creating a user interface. They can be orga'
+page     headerAlignment                    83 on  83 pages  e.g. 'LEFT'
+page     headerImageUrl                     83 on  83 pages  e.g. 'https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmroehti'
+page     headerTitle                        46 on  46 pages  e.g. 'Components'
+page     isDescriptionVisible               70 on  70 pages  e.g. 'True'
+page     pageCanonId                        83 on  83 pages  e.g. '763ccaaf-ec58-403b-b025-a10cd080fd97'
+page     pageId                             83 on  83 pages  e.g. '4d5348ef-9500-47e8-a99b-2d5b4b2fe7b3'
+page     slug                               83 on  83 pages  e.g. 'components'
+page     title                              83 on  83 pages  e.g. 'Components'
+page     updatedTimestamp                   83 on  83 pages  e.g. '2026-11-17T00:48:39.995Z'
+section  isVisible                         260 on  83 pages  e.g. 'True'
+section  name                              269 on  83 pages  e.g. 'Tab 1'
+section  pageCanonId                       269 on  83 pages  e.g. '763ccaaf-ec58-403b-b025-a10cd080fd97'
+section  pageId                            269 on  83 pages  e.g. '2d80e80e-4088-420d-b85a-cdcd4c2eb348'
+section  pageSectionCanonId                269 on  83 pages  e.g. '241b5308-de78-47d2-a933-4a3add757f39'
+section  pageSectionId                     269 on  83 pages  e.g. '5e935e00-1ff1-4d10-83c3-6aa39083e73a'
+section  position                          186 on  67 pages  e.g. '1'
+description non-empty 46 of which isDescriptionVisible 34 ; isDescriptionVisible pages 70
+sections isVisible false 9 on 6 pages: [('components/app-bars', 'XR', 5), ('components/dialogs', 'XR', 5), ('components/navigation-bar', 'XR', 5), ('components/navigation-rail', 'XR', 5), ('components/toolbars', 'XR', 5), ('foundations/layout/layout-overview', 'Spacing', 7), ('foundations/layout/layout-overview', 'Density', 7), ('foundations/layout/layout-overview', 'Hardware considerations', 7), ('foundations/layout/layout-overview', 'Bidirectionality & RTL', 7)]
+blocks isHidden 47 on 13 pages: {'components/button-groups': 2, 'components/buttons': 2, 'components/cards': 2, 'components/dialogs': 2, 'components/menus': 1, 'components/navigation-rail': 1, 'components/segmented-buttons': 2, 'components/split-button': 3, 'components/switch': 1, 'foundations/design-tokens': 12, 'foundations/interaction/states': 9, 'styles/color/choosing-a-scheme': 2, 'styles/typography': 8}
+captionModifier {'DO': 328, "DON'T": 305, 'CAUTION': 80}
+captionModifierCustomName {'Button groups': 1, 'Buttons': 1, 'Extended FABs': 1, 'FAB menu': 1, 'Floating action buttons (FABs)': 1, 'Icon buttons': 1, 'Segmented buttons': 1, 'Split buttons': 1, 'Date pickers': 1, 'Time pickers': 1, 'Loading indicator': 1, 'Progress indicators': 1, 'Navigation bar': 1, 'Navigation drawer': 1, 'Navigation rail': 1, 'Bottom sheets': 1, 'Side sheets': 1, 'App bars': 1, 'Badges': 1, 'Cards': 1, 'Carousel': 1, 'Checkbox': 1, 'Chips': 1, 'Dialogs': 1, 'Divider': 1, 'Lists': 1, 'Menus': 1, 'Radio button': 1, 'Search': 1, 'Sliders': 1, 'Snackbar': 1, 'Switch': 1, 'Tabs': 1, 'Text fields': 1, 'Toolbars': 1, 'Tooltips': 1, 'Accessibility': 1, 'Content design': 1, 'Customizing Material': 1, 'Design tokens': 1, 'Interaction states': 1, 'Layout': 1, 'Material A-Z': 1, 'Building for all': 1, 'Before': 3, 'After': 3, 'Caution': 1, 'Do': 1, 'Color': 1, 'Elevation': 1, 'Icons': 1, 'Motion': 1, 'Shape': 1, 'Typography': 1}
+footer by chunk type {'IMAGE': 2546, 'VIDEO': 570} | its elements {'p': 3379, 'ol': 578, 'li': 2254, 'span': 764, 'br': 310, 'strong': 316, 'ul': 11, 'blockquote': 2}
+(type, captionModifier, has custom name, has footer) {('IMAGE', 'DO', True, True): 53, ('IMAGE', 'DO', False, True): 242, ('IMAGE', "DON'T", False, True): 260, ('IMAGE', 'CAUTION', False, True): 57, ('VIDEO', 'CAUTION', False, True): 19, ('VIDEO', 'DO', False, True): 32, ('VIDEO', "DON'T", False, True): 45, ('IMAGE', 'CAUTION', True, True): 3, ('VIDEO', 'CAUTION', True, True): 1, ('VIDEO', 'DO', True, True): 1}
+linkUrl by (page, type, has custom name) {('components', 'IMAGE', True): 36, ('foundations', 'IMAGE', True): 8, ('styles', 'IMAGE', True): 6}
+headerTitle differs from title on 8 pages: ['foundations/content-design/overview', 'foundations/desktop', 'foundations/layout/canonical-examples', 'foundations/layout/layout-overview', 'foundations/watches', 'foundations/xr/design', 'styles/color/dynamic', 'styles/color/static']
+
+## The tab addresses against sitemap.xml (probes/allow-list-addresses.py)
+sitemap under prefixes 260 | derived 260 | derived not in sitemap [] | sitemap not derived []
+
+## The internal links (probes/allow-list-links.py)
+{'absolute': 421, '/m3/pages/<slug>': 1307, '/google-material-3/pages/<slug>': 34}
+slugs naming no page in scope: 42 links, 7 slugs
+
+## What Chromium renders (Playwright's Chromium in the dev container)
+# probes/allow-list-header.mjs: each page's h1 is headerTitle, and a section whose isVisible is false has no tab.
+https://m3.material.io/foundations/watches/overview | h1: ["Design for watches"] | tabs: ["Overview","Foundations","Styles","Layout"]
+https://m3.material.io/styles/color/static/baseline | h1: ["Static color schemes"] | tabs: ["Baseline","Custom brand"]
+https://m3.material.io/components/app-bars/overview | h1: ["App bars"] | tabs: Overview, Specs, Guidelines, Accessibility (the content file's fifth section, XR, has isVisible false)
+# probes/allow-list-desc.mjs: the description is visible whatever isDescriptionVisible says. building-for-all is true; the other four are false.
+https://m3.material.io/foundations/building-for-all/user-needs | count 1 | visible [true]
+https://m3.material.io/components | count 1 | visible [true]
+https://m3.material.io/foundations | count 1 | visible [true]
+https://m3.material.io/foundations/desktop/overview | count 1 | visible [true]
+https://m3.material.io/foundations/layout/bidirectionality-rtl | count 1 | visible [true]
+# probes/allow-list-shown.mjs: a caption (footer), the caption labels and a section page's card caption are rendered.
+https://m3.material.io/components/switch/specs | "Handle (formerly \"thumb\")" → 1
+https://m3.material.io/components/switch/guidelines | "Do" → 17
+https://m3.material.io/components/switch/guidelines | "Don't" → 1
+https://m3.material.io/components | "Button groups organize buttons" → 1
+# probes/allow-list-hidden.mjs: text from a block whose isHidden is true isn't rendered.
+https://m3.material.io/components/switch/guidelines | count 0 | visible []
+https://m3.material.io/styles/typography/applying-type | count 0 | visible []

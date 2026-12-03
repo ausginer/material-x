@@ -30,6 +30,10 @@ The one glyph `keyboard_arrow_down` of the same family and axes, under the same 
 
 The glyphs `chevron_right`, `content_copy`, `content_cut`, `content_paste` and `delete` of the same family and axes, under the same license. Retrieved on 2026-12-02 as above, with `icon_names=chevron_right,content_copy,content_cut,content_paste,delete`. Only `tests/menu/menu.visual.browser.test.ts` loads it, as the family `Menu Icons`, for the icons of its menu. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
 
+## `switch-icons.ttf`
+
+The glyphs `check` and `close` of the same family and axes, under the same license. Retrieved on 2026-12-02 as above, with `icon_names=check,close`. Only `tests/switch/switch.visual.browser.test.ts` loads it, as the family `Switch Icons`, for the icons of the switch's handle. The shared subset doesn't hold `close`, for the reason given for `keyboard-arrow-down.ttf`.
+
 ## Missing glyphs
 
 A component whose glyph is missing from the subset renders its ligature name as text, which is visible in review as stray letters instead of an icon. Add the glyph and regenerate rather than accepting such a baseline.

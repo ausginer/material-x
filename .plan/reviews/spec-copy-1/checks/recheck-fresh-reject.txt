@@ -1,0 +1,7 @@
+# probes/fresh-reject.ts at 16e5dfdf9
+network error → listed: [
+  "components (https://m3.material.io/_dsm/content/m3/R/763ccaaf-ec58-403b-b025-a10cd080fd97.json couldn't be read: TypeError: fetch failed)"
+]
+HTML answer → listed: [
+  `components (https://m3.material.io/_dsm/content/m3/R/763ccaaf-ec58-403b-b025-a10cd080fd97.json couldn't be read: SyntaxError: Unexpected token '<', "<!doctype html>" is not valid JSON)`
+]

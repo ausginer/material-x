@@ -1,0 +1,172 @@
+# Recheck of #430's feature proof (mx-circular-progress-indicator), the reviewer's runs.
+# Tree: material-x/circular-progress-indicator-1 at e41bc1ae9c298860770c21680b3f7981df567710, slot c,
+# fast-forwarded from a5e80330e; no tracked change before this record.
+# Container: Debian 13 dev container, Playwright's Chromium 158.0.8127.18, Firefox and WebKit builds.
+# One engine at a time. Another session (slot e) ran browser suites on the same machine; load average 2.6 to 6.
+
+## 1. The affected files, unmutated, in Chromium (17:04 UTC)
+
+$ cd packages/material-x && aube exec just test tests/progress-indicator/ tests/axe.browser.test.ts \
+    tests/traits-baseline.browser.test.ts tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts \
+    tests/preflight-restore.node.test.ts tests/preflight-restore.browser.test.ts
+ Test Files  14 passed (14)
+      Tests  330 passed (330)
+# 322 at 35f905594, plus the 4 upgrade rows of the behaviour file and the 4 rows of the wavy arc's ends.
+
+## 2. CI
+
+$ gh run list --branch material-x/circular-progress-indicator-1
+46898276595 verify 1ad731451 completed failure 2026-12-02T14:03:43Z
+46890020512 verify 35f905594 completed failure 2026-12-02T13:18:09Z
+No run on 7735c798e or later: Actions is in an outage (the coordinator's note). The last commit that changes
+more than records is c599893e7. The Firefox and WebKit evidence below is local.
+
+## 3. The remediation's 3 mutations in the three engines (17:05 to 17:09 UTC)
+
+$ aube exec mutator run .plan/circular-progress-indicator-1/remediation.mutations.ts --engine <engine> --report …
+chromium exit=0, firefox exit=0, webkit exit=0
+Summary: checks/recheck-remediation-mutations.md. Unmutated: chromium 81 rows, firefox 81, webkit 79 and 2 skipped,
+none failed. Each mutation as expected; proof-2's runs in Chromium and Firefox only, as its file says.
+
+## 4. The 18 witness mutations in the three engines (17:09 to 17:21 UTC)
+
+$ aube exec mutator run .plan/circular-progress-indicator-1/witnesses.mutations.ts --engine <engine> --report …
+chromium exit=0, firefox exit=0, webkit exit=0
+Summary: checks/recheck-witnesses-mutations.md. Unmutated: chromium 56 rows, firefox 54 and 2 skipped, webkit 54
+and 2 skipped, none failed. Each of the 18 as expected in each engine. Rows that differ between engines, all WebKit:
+- CP-T6 "no media rule", CP-T6 "the spins kept", CP-T10 "#383's 500 ms linear spec": the #401 row, it.fails in
+  WebKit, is not counted as failed there.
+- CP-T5 "a grow begun on the first drawing": 8 rows in WebKit, 7 elsewhere; the eighth is
+  "amplitude's change > should start a change back from the current wave". The same 8 at 35f905594
+  (reviews/checks/feature-proof-mutations.md, webkit section).
+
+## 5. Probe: the element's wavy arc and track, at six sizes and three values, paused at 0 ms (17:22 UTC)
+
+probes/recheck-ends.browser.test.ts.txt, copied into tests/progress-indicator/, run in each engine, removed.
+Geometry at 0.5: the arc ends 186.1° and starts −5.2°, the track starts 195.6° (feature proof §12).
+== chromium
+ENDS size 40 value 0.5: arc -6° to 187.25°, track 195.75° to 344.25°
+ENDS size 40 value 0.3: arc -6° to 115°, track 122.75° to 344.25°
+ENDS size 40 value 0.8: arc -6° to 293.5°, track 302.75° to 344.25°
+ENDS size 48 value 0.5: arc -5.25° to 186°, track 195.5° to 344.5°
+ENDS size 48 value 0.3: arc -5.25° to 116°, track 122.5° to 344.5°
+ENDS size 48 value 0.8: arc -5.25° to 293.5°, track 302.5° to 344.5°
+ENDS size 64 value 0.5: arc -6° to 187°, track 195.25° to 344.75°
+ENDS size 64 value 0.3: arc -6° to 115.5°, track 123° to 344.75°
+ENDS size 64 value 0.8: arc -6° to 293.5°, track 303° to 344.75°
+ENDS size 96 value 0.5: arc -5.25° to 186.25°, track 195.25° to 344.75°
+ENDS size 96 value 0.3: arc -5.25° to 114.75°, track 123.5° to 344.75°
+ENDS size 96 value 0.8: arc -5.25° to 293.5°, track 303.5° to 344.75°
+ENDS size 200 value 0.5: arc -5.5° to 186.5°, track 195.5° to 344.5°
+ENDS size 200 value 0.3: arc -5.5° to 114.25°, track 123.5° to 344.5°
+ENDS size 200 value 0.8: arc -5.5° to 293.5°, track 303.25° to 344.5°
+ENDS size 480 value 0.5: arc -5.25° to 186°, track 195.75° to 344.25°
+ENDS size 480 value 0.3: arc -5.25° to 114.25°, track 123.5° to 344.25°
+ENDS size 480 value 0.8: arc -5.25° to 293.25°, track 303.5° to 344.25°
+== firefox
+ENDS size 40 value 0.5: arc -6° to 187.25°, track 195.75° to 344.25°
+ENDS size 40 value 0.3: arc -6° to 115°, track 122.75° to 344.25°
+ENDS size 40 value 0.8: arc -6° to 293.5°, track 302.75° to 344.25°
+ENDS size 48 value 0.5: arc -5.25° to 186°, track 195.5° to 344.5°
+ENDS size 48 value 0.3: arc -5.25° to 114.5°, track 122.5° to 344.5°
+ENDS size 48 value 0.8: arc -5.25° to 293.5°, track 302.5° to 344.5°
+ENDS size 64 value 0.5: arc -6° to 187°, track 195.25° to 344.75°
+ENDS size 64 value 0.3: arc -6° to 115.5°, track 123° to 344.75°
+ENDS size 64 value 0.8: arc -6° to 293.5°, track 303° to 344.75°
+ENDS size 96 value 0.5: arc -5.25° to 186.25°, track 195.25° to 344.75°
+ENDS size 96 value 0.3: arc -5.25° to 114.75°, track 123.5° to 344.75°
+ENDS size 96 value 0.8: arc -5.25° to 293.5°, track 303.5° to 344.75°
+ENDS size 200 value 0.5: arc -5.5° to 186.5°, track 195.5° to 344.5°
+ENDS size 200 value 0.3: arc -5.5° to 114.25°, track 123.5° to 344.5°
+ENDS size 200 value 0.8: arc -5.5° to 293.5°, track 303.25° to 344.5°
+ENDS size 480 value 0.5: arc -5.25° to 186°, track 195.75° to 344.25°
+ENDS size 480 value 0.3: arc -5.25° to 114.25°, track 123.5° to 344.25°
+ENDS size 480 value 0.8: arc -5.25° to 293.25°, track 303.5° to 344.25°
+== webkit
+ENDS size 40 value 0.5: arc -6° to 187.25°, track 195.75° to 344.25°
+ENDS size 40 value 0.3: arc -6° to 115°, track 122.75° to 344.25°
+ENDS size 40 value 0.8: arc -6° to 293.5°, track 302.75° to 344.25°
+ENDS size 48 value 0.5: arc -5.25° to 186°, track 195.5° to 344.5°
+ENDS size 48 value 0.3: arc -5.25° to 116°, track 122.5° to 344.5°
+ENDS size 48 value 0.8: arc -5.25° to 293.5°, track 302.5° to 344.5°
+ENDS size 64 value 0.5: arc -6° to 187°, track 195.25° to 344.75°
+ENDS size 64 value 0.3: arc -6° to 115.5°, track 123° to 344.75°
+ENDS size 64 value 0.8: arc -6° to 293.5°, track 303° to 344.75°
+ENDS size 96 value 0.5: arc -5.25° to 186.25°, track 195.25° to 344.75°
+ENDS size 96 value 0.3: arc -5.25° to 114.75°, track 123.5° to 344.75°
+ENDS size 96 value 0.8: arc -5.25° to 293.5°, track 303.5° to 344.75°
+ENDS size 200 value 0.5: arc -5° to 186.5°, track 195.5° to 344.5°
+ENDS size 200 value 0.3: arc -5° to 114.25°, track 123.5° to 344.5°
+ENDS size 200 value 0.8: arc -5° to 293.5°, track 303.25° to 344.5°
+ENDS size 480 value 0.5: arc -5.25° to 186°, track 195.75° to 344.25°
+ENDS size 480 value 0.3: arc -5.25° to 114.25°, track 123.5° to 344.25°
+ENDS size 480 value 0.8: arc -5.25° to 293.25°, track 303.5° to 344.25°
+# The 54 readings agree between engines within one 0.25° step, except two: at 48px and 0.3 the arc ends at 114.5° in
+# Firefox and at 116° in the others; at 200px it starts at −5° in WebKit and at −5.5° in the others.
+
+## 6. Probe: a dash ending at a vertex on the wave's slope against the path cut there, round caps (17:23 UTC)
+
+probes/recheck-slope.browser.test.ts.txt; the template's 126 points, absolute lines.
+== chromium, firefox and webkit, identical:
+SLOPE 48px k=37 (105.71°, share 29.183): dash 112.25° cut 112.25°
+SLOPE 48px k=38 (108.57°, share 30.006): dash 116° cut 116°
+SLOPE 48px k=39 (111.43°, share 30.877): dash 118° cut 118°
+SLOPE 48px k=40 (114.29°, share 31.741): dash 120.75° cut 120.75°
+SLOPE 480px k=37 (105.71°, share 29.183): dash 111.5° cut 111.5°
+SLOPE 480px k=38 (108.57°, share 30.006): dash 114.25° cut 114.25°
+SLOPE 480px k=39 (111.43°, share 30.877): dash 117° cut 117°
+SLOPE 480px k=40 (114.29°, share 31.741): dash 119.75° cut 119.75°
+
+## 7. Probe: the element's tip at 48px, two readings (17:24 UTC)
+
+probes/recheck-tip.browser.test.ts.txt. centre-end: the rows' reading, more than half a pixel of coverage along the
+ray. any-pixel-end: the last ray with any pixel whose red exceeds its green by 60/255.
+== chromium
+TIP value 0.3: dasharray 30px, 70px, dashoffset 0px, centre-end 116°, any-pixel-end 115.75°
+TIP value 0.5: dasharray 50px, 50px, dashoffset 0px, centre-end 186°, any-pixel-end 186.25°
+== firefox
+TIP value 0.3: dasharray 30px, 70px, dashoffset 0px, centre-end 114.5°, any-pixel-end 115.75°
+TIP value 0.5: dasharray 50px, 50px, dashoffset 0px, centre-end 186°, any-pixel-end 186.25°
+== webkit
+TIP value 0.3: dasharray 30px, 70px, dashoffset 0px, centre-end 116°, any-pixel-end 115.75°
+TIP value 0.5: dasharray 50px, 50px, dashoffset 0px, centre-end 186°, any-pixel-end 186.25°
+
+## 8. The implementer's proof-4 probe, repeated in the three engines (17:21 UTC)
+
+probes/proof-4-dash-ends.browser.test.ts.txt, copied into tests/progress-indicator/, run, removed. Each engine's
+readings are identical to checks/remediation-readings.txt, lines and cubics, at 40, 48, 96 and 480px.
+
+## 9. The upgrade rows in WebKit, repaired element, five runs (17:24 UTC)
+
+$ MX_TEST_ENGINES=webkit aube exec just test tests/progress-indicator/circular-progress-indicator.browser.test.ts -t 'upgraded indicator'
+run 1 to run 5: Tests  4 passed | 251 skipped (255)
+
+## 10. The template's paths against the cosine, and the points per crest
+
+$ node probes/recheck-lines-error.mjs.txt packages/material-x/src/progress-indicator/circular-progress-indicator.tpl.html
+path 0 (track): cmds=Mlz points=126 err-vs-ring=0.0111
+path 1 (arc):   cmds=Mlz points=126 err-vs-ring=0.0111
+path 2 (grow to): cmds=Mlz points=126 err-vs-wave=0.0486
+path 3 (shrink to): cmds=Mlz points=126 err-vs-ring=0.0111
+Points per crest, uniform, rounded to 0.01, against the wave: 12 0.0664, 13 0.0568, 14 0.0486, 15 0.0454 dp.
+Template Brotli (zlib, the .tpl.html source): 1ad731451 910 B, e41bc1ae9 922 B.
+
+## 11. Size (17:25 UTC)
+
+$ cd packages/material-x && aube exec just size --json
+progress-indicator/circular-progress-indicator 3247, complete 36288 (Brotli), as checks/size-remediation.json.
+
+## 12. CP-D7 (17:25 to 17:27 UTC), five runs, load average 2.6 to 3.1
+
+$ node .plan/circular-progress-indicator-1/checks/main-thread.mjs
+The script's page holds the indicator in its markup before a module script, so the element upgrades while connected.
+control:       0.326, 0.328, 0.343, 0.323, 0.350 ms per frame
+one indicator: 1.755, 1.332, 1.508, 1.799, 1.762 ms per frame
+
+## 13. #401
+
+$ node .scripts/finding.ts 401
+#401 r5 tier:A OPEN. Property 3 names circular-progress-indicator.mdx's sentence, the behaviour file's WebKit
+expected-fail row and accessibility.md's sentence. git diff 1ad731451 e41bc1ae9 touches none of the three; the row is
+itFailsInWebKit at circular-progress-indicator.browser.test.ts:591, and in §3's and §4's unmutated WebKit passes it
+fails as expected.

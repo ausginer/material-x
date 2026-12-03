@@ -1,0 +1,89 @@
+Witnesses of the switch's rows, read 2026-12-02 in Chromium (the browser project).
+
+Each witness changes one mechanism in the working tree, runs the rows named, and
+restores the file. A witness holds when a row that names its property fails.
+The script is probes/witness.py.txt.
+
+SW-T2 was read again after its row changed: the first reading passed, because a
+switch that was never checked has no form value whatever the mechanism. The row
+now checks and unchecks the switch before it reads the form.
+
+SW-T8 has no witness: it is the #401 row, which passes in WebKit, so it is a
+plain row.
+
+## SW-T1: without the cancel check
+file: src/core/elements/HostCheckableCore.ts
+change: 'if (!event.defaultPrevented) {' -> 'if (true) {'
+rows: tests/switch/switch.browser.test.ts -t "activation"
+× should fire neither input nor change when a listener cancels the click 183ms
+Tests  1 failed | 9 passed | 29 skipped (39)
+
+## SW-T2: with the form value set whatever checked
+file: src/core/elements/HostCheckableCore.ts
+change: "innards.setFormValue(value ? (host.value ?? 'on') : null);" -> "innards.setFormValue(host.value ?? 'on');"
+rows: tests/switch/switch.browser.test.ts -t "form"
+× should submit nothing while unchecked, from the start or after checked 123ms
+Tests  1 failed | 9 passed | 29 skipped (39)
+
+## SW-T3: without the claim
+file: src/core/elements/HostCheckableCore.ts
+change: "claims.set({ tabindex: '0' });" -> 'void claims;'
+rows: tests/switch/switch.browser.test.ts -t "focus"
+× should write tabindex="0" while the consumer has set none 102ms
+× should be reached by Tab 72ms
+Tests  2 failed | 3 passed | 34 skipped (39)
+
+## SW-T4: without the error state
+file: src/core/elements/HostCheckableCore.ts
+change: "toggleState(innards, 'error', value);" -> 'void value;'
+rows: tests/switch/switch.browser.test.ts -t "states"
+× should follow error with :state(error) both ways 130ms
+Tests  1 failed | 3 passed | 35 skipped (39)
+
+## SW-T5: with the unselected size not following the slot
+file: src/switch/styles/default/main.styles.css
+change: ':host:has(.unselected-icon:has-slotted) {' -> ':host(.never) {'
+rows: tests/switch/switch.browser.test.ts -t "icons"
+× should size the unselected handle by whether unselected-icon has content 186ms
+Tests  1 failed | 1 passed | 37 skipped (39)
+
+## SW-T6: without the right-to-left rule (inset-inline-start as left)
+file: src/switch/styles/default/main.styles.css
+change: 'inset-inline-start: calc(var(--_centre) - var(--_state-layer-size) / 2);' -> 'left: calc(var(--_centre) - var(--_state-layer-size) / 2);'
+rows: tests/switch/switch.browser.test.ts -t "handle place"
+× should centre the unselected handle half the track height from its inline edge 175ms
+× should centre the selected handle half the track height from its inline edge 79ms
+Tests  2 failed | 2 passed | 35 skipped (39)
+
+## SW-T7: without the @media rule
+file: src/switch/styles/default/main.styles.css
+change: '@media (prefers-reduced-motion: reduce) {' -> '@media (prefers-reduced-motion: never) {'
+rows: tests/switch/switch-motion.browser.test.ts -t "motion"
+× should run no transition of the handle when checked changes 230ms
+× should run no transition of the handle when pressed 190ms
+× should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401) 190ms
+Tests  3 failed | 2 passed (5)
+
+## SW-T9: without the target's sheet
+file: src/switch/switch.ts
+change: '[pressTargetStyles, defaultStyles]' -> '[defaultStyles]'
+rows: tests/switch/switch.browser.test.ts -t "press target"
+× should take a press 7px above its top edge 186ms
+× should take a press 7px below its bottom edge 93ms
+× should match :hover with the pointer 7px above its top edge 69ms
+Tests  3 failed | 3 passed | 33 skipped (39)
+
+## A11Y: with the role on a shadow element instead of the internals
+file: src/core/elements/HostCheckableCore.ts
+change: 'const innards = internals(host);' -> "const innards = internals(host);\n  innards.role = null;\n  root.querySelector(anchor)!.setAttribute('role', 'switch');"
+rows: tests/switch/switch-a11y.browser.test.ts -t "accessibility tree"
+× should be one switch named by a host aria-label 213ms
+× should be one switch named by a <label for> 92ms
+× should be one switch named by a wrapping <label> 80ms
+× should be one switch named by a host aria-labelledby 93ms
+× should have no node between the switch and its parent 80ms
+× should keep its icons’ glyph names out of the tree 77ms
+× should follow checked with its checked state 99ms
+× should be disabled in a disabled fieldset 70ms
+× should be invalid while error is set 66ms
+Tests  9 failed | 1 passed | 4 skipped (14)

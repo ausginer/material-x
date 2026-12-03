@@ -1,0 +1,35 @@
+// Recheck probe for #430 proof-4 and the amended CP-D4: the element's wavy arc
+// and its track at several sizes, at progress 0.5 (against the geometry) and
+// at 0.3 and 0.8 (compared across engines), the drawing paused at 0 ms.
+import { describe, expect, it } from 'vitest';
+import { createIndicator, pauseAt, read } from './circle.ts';
+
+async function ends(size: number, value: string) {
+  const indicator = createIndicator({ value, wavy: '' }, size);
+  pauseAt(indicator, 0);
+  const circle = await read(indicator);
+  const meets = (color: 'active' | 'track', angle: number) => circle.centre(color, angle) !== null;
+  let end = 5;
+  while (!meets('active', end)) end += 0.25;
+  while (meets('active', end + 0.25)) end += 0.25;
+  let start = end;
+  while (!meets('track', start)) start += 0.25;
+  let arcStart = 0;
+  while (meets('active', arcStart - 0.25)) arcStart -= 0.25;
+  let trackEnd = 359.75;
+  while (!meets('track', trackEnd) && trackEnd > 180) trackEnd -= 0.25;
+  indicator.parentElement!.remove();
+  return `size ${size} value ${value}: arc ${arcStart}° to ${end}°, track ${start}° to ${trackEnd}°`;
+}
+
+describe('recheck probe: ends', () => {
+  it('logs', async () => {
+    const out: string[] = [];
+    for (const size of [40, 48, 64, 96, 200, 480]) {
+      for (const value of ['0.5', '0.3', '0.8']) {
+        out.push('ENDS ' + (await ends(size, value)));
+      }
+    }
+    throw new Error('\n' + out.join('\n'));
+  });
+});

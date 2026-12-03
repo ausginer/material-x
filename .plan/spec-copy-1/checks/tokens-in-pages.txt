@@ -1,0 +1,14 @@
+# Token names in the prose and alt text of the 95 pages, resolved in tproc's store at release 2026-11-19_06-20-01, read on 2026-12-02.
+# Probe: ../probes/tokens-in-pages.ts. The four names not in the store are a set name, a prefix and two names the store lacks.
+pages mentioning a token name: 11
+distinct names: 38, mentions: 47
+resolved in the rendered context: 34, of which deprecated: 0, not in the store: 4
+not in the store (a prefix of a name, a set name, or a token the store lacks):
+  md.comp.slider
+  md.ref.palette.secondary200
+  md.ref.typeface.plain-medium
+  md.sys.typescale
+TOKEN_TABLE modules: 51, whose component the manifest lists: 48
+  not in the manifest: 42f95ef205743188 on scroll-fields
+  not in the manifest: 67e2613d87ca6f98 on segmented-buttons
+  not in the manifest: 376969f91547be8e on navigation-drawer

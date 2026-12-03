@@ -26,6 +26,10 @@
 /packages/**/*.d.ts
 /packages/*/.vitest-attachments
 
+# The Material 3 spec copy's images, which `just m3-spec-images` downloads on
+# demand. Untrusted downloads, never committed (`RD-94` properties 8 and 9).
+/.m3-spec-cache/
+
 # Raw design-system tables, kept only for debugging the token update script.
 # They carry personal data, and the store under packages/tproc/tokens/ is what
 # is committed.

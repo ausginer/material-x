@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { radiusAt } from '/workspaces/worktrees/c/packages/material-x/src/progress-indicator/styles/circular/wave.ts';
+const tpl = readFileSync('/workspaces/worktrees/c/packages/material-x/src/progress-indicator/circular-progress-indicator.tpl.html', 'utf8');
+const ds = [...tpl.matchAll(/ (?:d|to)="([^"]+)"/g)].map((m) => m[1]!);
+function err(d: string, amp: number) {
+  const nums = d.replace(/[MCZ]/g, ' ').trim().split(/\s+/).map(Number);
+  let [x, y] = [nums[0]!, nums[1]!];
+  let worst = 0;
+  for (let i = 2; i + 5 < nums.length; i += 6) {
+    const c1 = [nums[i]!, nums[i+1]!], c2 = [nums[i+2]!, nums[i+3]!], e = [nums[i+4]!, nums[i+5]!];
+    for (let t = 0; t <= 1; t += 0.001) {
+      const u = 1 - t;
+      const px = u*u*u*x + 3*u*u*t*c1[0]! + 3*u*t*t*c2[0]! + t*t*t*e[0]!;
+      const py = u*u*u*y + 3*u*u*t*c1[1]! + 3*u*t*t*c2[1]! + t*t*t*e[1]!;
+      const r = Math.hypot(px - 24, py - 24);
+      worst = Math.max(worst, Math.abs(r - radiusAt(amp, [px, py])));
+    }
+    [x, y] = [e[0]!, e[1]!];
+  }
+  return worst;
+}
+console.log('paths', ds.length);
+console.log('track ring', err(ds[0]!, 0).toFixed(4), 'arc base ring', err(ds[1]!, 0).toFixed(4), 'grow to wave', err(ds[2]!, 1).toFixed(4), 'shrink to ring', err(ds[3]!, 0).toFixed(4));

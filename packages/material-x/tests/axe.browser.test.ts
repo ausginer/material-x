@@ -266,6 +266,27 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-linear-progress-indicator wavy aria-label="Loading"></mx-linear-progress-indicator>',
     },
   ],
+  'mx-circular-progress-indicator': [
+    // axe doesn't see the `progressbar` role, which is the internals', so its
+    // `aria-progressbar-name` rule doesn't report the unnamed indicator.
+    {
+      state: 'unnamed',
+      html: '<mx-circular-progress-indicator></mx-circular-progress-indicator>',
+      hasNoRule: true,
+    },
+    {
+      state: 'named',
+      html: '<mx-circular-progress-indicator aria-label="Loading"></mx-circular-progress-indicator>',
+    },
+    {
+      state: 'determinate',
+      html: '<mx-circular-progress-indicator value="0.4" aria-label="Uploading"></mx-circular-progress-indicator>',
+    },
+    {
+      state: 'indeterminate and wavy',
+      html: '<mx-circular-progress-indicator wavy aria-label="Loading"></mx-circular-progress-indicator>',
+    },
+  ],
   'mx-radio': [
     {
       state: 'unchecked',
@@ -493,6 +514,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'with an error',
       html: `<mx-slider value="40" error>${LABEL_SLOT}</mx-slider>`,
+    },
+  ],
+  'mx-switch': [
+    {
+      state: 'unchecked',
+      html: '<mx-switch aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'checked, with icons',
+      html: '<mx-switch checked aria-label="Wi-Fi"><mx-icon slot="selected-icon">check</mx-icon><mx-icon slot="unselected-icon">close</mx-icon></mx-switch>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-switch disabled aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'required with an error',
+      html: '<mx-switch error required aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'with a label element',
+      html: '<label for="s">Wi-Fi</label><mx-switch id="s"></mx-switch>',
     },
   ],
   'mx-text-field': [

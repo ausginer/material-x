@@ -75,6 +75,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     menu,
     progressIndicator,
     linearProgressIndicator,
+    circularProgressIndicator,
+    switchDefault,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -108,6 +110,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/menu/styles/default/tokens.ts'),
     import('../../src/progress-indicator/styles/default/tokens.ts'),
     import('../../src/progress-indicator/styles/linear/tokens.ts'),
+    import('../../src/progress-indicator/styles/circular/tokens.ts'),
+    import('../../src/switch/styles/default/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -174,6 +178,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'menu.vibrant': menu.vibrantTokens,
     'progress-indicator': progressIndicator.defaultTokens,
     'progress-indicator.linear': linearProgressIndicator.linearTokens,
+    'progress-indicator.circular': circularProgressIndicator.circularTokens,
+    switch: switchDefault.defaultTokens,
     'icon-button.color.filled':
       icon.variantTokens[icon.VARIANTS.indexOf('filled')]!,
     'icon-button.color.tonal':

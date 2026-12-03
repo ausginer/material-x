@@ -1,0 +1,115 @@
+Witnesses of SW-T1's click rows (RD-93's sixth amendment), read 2026-12-02 on
+the working tree over 1f5d4a93a, in Chromium, Firefox and WebKit. The script is
+probes/witness-click.py.txt. Each witness changes HostCheckableCore.ts, runs
+tests/switch/switch.browser.test.ts with -t, and restores the file.
+
+W3 is the replay of 7182ee982 as far as the activator allows: every click
+whose path doesn't start at the activator is replaced at the host.
+
+W4 is read after the label row changed: its window listener first cancelled
+every click whose target is the host, the replacement's included, so the row
+passed without the check. It now cancels only a click whose composed path
+starts at the host.
+
+## W1: without the cancel check: input and change fired by the activator's click listener, not its command
+change in src/core/elements/HostCheckableCore.ts:
+      command() {
+        host.dispatchEvent(
+          new Event('input', { bubbles: true, composed: true }),
+        );
+        host.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+->
+      click() {
+        host.dispatchEvent(
+          new Event('input', { bubbles: true, composed: true }),
+        );
+        host.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+chromium: tests/switch/switch.browser.test.ts -t "cancel"
+× should fire neither input nor change when a listener cancels the click 205ms
+× should fire neither input nor change when a window capture listener cancels a press on the track 98ms
+× should fire neither input nor change when a window capture listener cancels a press on the target 100ms
+Tests  3 failed | 1 passed | 52 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "cancel"
+× should fire neither input nor change when a listener cancels the click 283ms
+× should fire neither input nor change when a window capture listener cancels a press on the track 128ms
+× should fire neither input nor change when a window capture listener cancels a press on the target 129ms
+Tests  3 failed | 1 passed | 52 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "cancel"
+× should fire neither input nor change when a listener cancels the click 263ms
+× should fire neither input nor change when a window capture listener cancels a press on the track 82ms
+× should fire neither input nor change when a window capture listener cancels a press on the target 78ms
+Tests  3 failed | 1 passed | 52 skipped (56)
+
+## W2: with input and change a task after the command
+change in src/core/elements/HostCheckableCore.ts:
+      command() {
+        host.dispatchEvent(
+          new Event('input', { bubbles: true, composed: true }),
+        );
+        host.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+->
+      command() {
+        setTimeout(() => {
+          host.dispatchEvent(
+            new Event('input', { bubbles: true, composed: true }),
+          );
+          host.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      },
+chromium: tests/switch/switch.browser.test.ts -t "returns"
+× should fire input and change after the window's click listeners and before click() returns 161ms
+× should fire input and change after the window's click listeners and before dispatchEvent() returns 68ms
+Tests  2 failed | 54 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "returns"
+× should fire input and change after the window's click listeners and before click() returns 198ms
+× should fire input and change after the window's click listeners and before dispatchEvent() returns 120ms
+Tests  2 failed | 54 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "returns"
+× should fire input and change after the window's click listeners and before click() returns 197ms
+× should fire input and change after the window's click listeners and before dispatchEvent() returns 87ms
+Tests  2 failed | 54 skipped (56)
+
+## W3: with every click not aimed at the activator replaced at the host, as at 7182ee982
+change in src/core/elements/HostCheckableCore.ts:
+        if (event.composedPath()[0] !== host || event.defaultPrevented) {
+->
+        if (event.composedPath()[0] === activator) {
+chromium: tests/switch/switch.browser.test.ts -t "mx-switch click"
+× should give each listener the press’s own click once, with Shift held, on the track 234ms
+× should give each listener the press’s own click once, with Shift held, on the target 123ms
+Tests  2 failed | 8 passed | 46 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "mx-switch click"
+× should give each listener the press’s own click once, with Shift held, on the track 263ms
+× should give each listener the press’s own click once, with Shift held, on the target 172ms
+Tests  2 failed | 8 passed | 46 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "mx-switch click"
+× should give each listener the press’s own click once, with Shift held, on the track 200ms
+× should give each listener the press’s own click once, with Shift held, on the target 90ms
+Tests  2 failed | 8 passed | 46 skipped (56)
+
+## W4: with a click aimed at the host replaced without reading whether it was cancelled
+change in src/core/elements/HostCheckableCore.ts:
+        if (event.composedPath()[0] !== host || event.defaultPrevented) {
+->
+        if (event.composedPath()[0] !== host) {
+chromium: tests/switch/switch.browser.test.ts -t "label"
+× should fire neither input nor change when a window capture listener cancels a <label>’s click 235ms
+Tests  1 failed | 1 passed | 54 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "label"
+× should fire neither input nor change when a window capture listener cancels a <label>’s click 287ms
+Tests  1 failed | 1 passed | 54 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "label"
+× should fire neither input nor change when a window capture listener cancels a <label>’s click 150ms
+Tests  1 failed | 1 passed | 54 skipped (56)
+
+
+The activator's paint, read by a scratch browser row in Chromium and Firefox:
+four switches (unselected, selected, disabled, selected and disabled), then
+the first one focused by Tab, hovered, pressed, and in emulated forced colours.
+In each reading, in each engine: background rgba(0, 0, 0, 0), border none 0px,
+outline none, box-shadow none, opacity 1, padding 0px, position absolute, and
+a box equal to the host's, 52 by 32 at the host's place. So the activator draws
+nothing, and the parts' containing block is the host's box, as before.

@@ -1,0 +1,53 @@
+// Recheck probe for #430 CP-D4: on the template's wave (126 lines), a dash
+// that ends at the k-th vertex against the path cut at that vertex, at 48px,
+// where the end lies on a slope (k = 37, 38, 39, 40). Round caps, as drawn.
+import { describe, it } from 'vitest';
+import { capture } from '../browser.ts';
+
+const M = 8;
+const R = 22, A = 1.6, C = 9, N = 126;
+const f = (n: number) => Number(n.toFixed(2));
+const pts = Array.from({ length: N }, (_, i) => {
+  const t = (2 * Math.PI * i) / N, r = R - A * (1 - Math.cos(C * t));
+  return [f(24 + r * Math.sin(t)), f(24 - r * Math.cos(t))] as const;
+});
+const seg = (i: number) => Math.hypot(pts[(i + 1) % N]![0] - pts[i]![0], pts[(i + 1) % N]![1] - pts[i]![1]);
+const total = Array.from({ length: N }, (_, i) => seg(i)).reduce((a, b) => a + b);
+const upTo = (k: number) => Array.from({ length: k }, (_, i) => seg(i)).reduce((a, b) => a + b, 0);
+const path = (k: number) => `M${pts[0]![0]} ${pts[0]![1]}` + pts.slice(1, k + 1).map(([x, y]) => `L${x} ${y}`).join('') + (k === N ? 'Z' : '');
+
+async function end(size: number, d: string, dash: number | null) {
+  const frame = document.createElement('div');
+  frame.style.cssText = `display:inline-block;padding:${M}px;background:white;line-height:0`;
+  frame.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="display:block"><path pathLength="100" d="${d}" fill="none" stroke="rgb(255,0,0)" stroke-width="4" stroke-linecap="round" ${dash === null ? '' : `stroke-dasharray="${dash} ${100 - dash}"`}/></svg>`;
+  document.body.append(frame);
+  const image = await capture(frame);
+  const scale = image.width / frame.getBoundingClientRect().width;
+  const c = M + size / 2;
+  const red = (angle: number) => {
+    const t = (angle * Math.PI) / 180;
+    for (let rr = size * 0.3; rr < size / 2; rr += 1 / scale) {
+      const x = Math.floor((c + rr * Math.sin(t)) * scale), y = Math.floor((c - rr * Math.cos(t)) * scale);
+      const at = (y * image.width + x) * 4;
+      if (image.data[at]! - image.data[at + 1]! > 60) return true;
+    }
+    return false;
+  };
+  let a = 60;
+  while (red(a + 0.25) && a < 400) a += 0.25;
+  frame.remove();
+  return a;
+}
+
+describe('recheck probe: slope', () => {
+  it('reads', async () => {
+    const out: string[] = [];
+    for (const size of [48, 480]) {
+      for (const k of [37, 38, 39, 40]) {
+        const share = (100 * upTo(k)) / total;
+        out.push(`SLOPE ${size}px k=${k} (${((360 * k) / N).toFixed(2)}°, share ${share.toFixed(3)}): dash ${await end(size, path(N), share)}° cut ${await end(size, path(k), null)}°`);
+      }
+    }
+    throw new Error('\n' + out.join('\n'));
+  });
+});

@@ -25,7 +25,7 @@ A missing store file, or one that doesn't match the manifest's SHA-256, fails th
 
 ## The store
 
-- **`manifest.json`:** `storeVersion`; the source (the site's base address, the release id, and each database version's `versionName`, version id and publish time); the fetch date; one row per converted table (`kind`, `componentId`, `componentName`); and each store file's SHA-256.
+- **`manifest.json`:** `storeVersion`; the source (the site's base address, the release id, and each database version's `versionName`, version id and publish time); the fetch date; one row per converted table (`kind`, `componentId`, `componentName`, and the `tokenSetNames` of the sets it carries, in upstream's order, which `store.tables` reads back); and each store file's SHA-256.
 - **`context.json`:** the context tag groups (`contextTagGroupName`, `displayName`, `description` when present, `specificity`, `defaultTag`) with their tags (`tagName`, `displayName`, `description` when present, `tagOrder`).
 - **`sets/<tokenSetName>.json`:** one token set, its display groups and its tokens, in upstream order. A set that no table carries, named from its tokens, has only `tokenSetName`.
 
@@ -93,7 +93,7 @@ aube exec just update-tokens --current --report <file>
 - **Every key is ruled.** `RECORD_KEYS` in `scripts/convert.ts` keeps or drops each key of each record, and the value-field specs beside it match `schema.ts` exactly. A key that upstream adds refuses the update and names its path, until it's ruled on in the record and added to one of the lists.
 - **One entry per token.** The converter refuses a context tag group that `RENDERED_CONTEXT` doesn't name, and a token with a tree for which that context has no entry or more than one, and names it. A new group needs a tag in `RENDERED_CONTEXT`, which is a decision for the record.
 - **Never commit a raw table.** The tables carry Google employees' personal data. `packages/tproc/.data/` is git-ignored, for a table that you keep by hand while debugging.
-- To add a component, add a row to `manifest.json`'s `tables` with its `kind` and `componentId`, then run an update. The site names a component's id in the page content it loads (`resourceName: components/<id>`).
+- To add a component, add a row to `manifest.json`'s `tables` with its `kind` and `componentId`, then run an update, which fills in the rest of the row. The site names a component's id in the page content it loads (`resourceName: components/<id>`).
 - **A token that several tables carry** is stored from the copy that covers every other: identical to it, or with no reference tree, equal in every other field but `values`, and with only `values` entries that each equal a different one of its own. A component table carries the system tokens it references as such partial copies. A token that no copy covers refuses the update and names both tables. The report counts the copies covered.
 - `--legacy <directory>` converted the tables committed before the store, once. Those tables mixed two database versions. So this mode lists each record that two tables convert differently, and each token that no copy covers, instead of refusing it, and keeps the first table's copy.
 - An update is a pull request that carries the report and the difference in material-x's generated CSS. `--report <file>` compares the conversion with the store it replaces: tokens added and removed, deprecations added, and each token whose selected value in the rendered context changed, with its old and new one-hop reference or literal, by token set.

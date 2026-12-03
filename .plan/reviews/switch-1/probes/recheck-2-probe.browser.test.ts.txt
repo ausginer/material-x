@@ -1,0 +1,108 @@
+// The second recheck's probe for #455 at ee92ad12c, run 2026-12-02 from
+// packages/material-x as tests/switch/zz-recheck-2-probe.browser.test.ts in
+// each engine, then deleted. Each row fails on purpose with 'SHOW', so its
+// reading is the assertion's actual value. Readings: ../checks/recheck-2.txt.
+import { afterEach, expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/switch/switch.ts';
+import { nextFrame } from '../browser.ts';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+function name(el: Element | null): string {
+  return el?.id || el?.localName || 'null';
+}
+
+// The order of Tab and Shift+Tab through a switch between two buttons.
+it('Tab and Shift+Tab through the switch', async () => {
+  document.body.innerHTML =
+    '<button id="before">B</button><mx-switch id="sw" aria-label="x"></mx-switch><button id="after">A</button>';
+  await nextFrame();
+  const seen: string[] = [];
+  document.getElementById('before')!.focus();
+  for (let i = 0; i < 3; i += 1) {
+    await userEvent.tab();
+    seen.push(name(document.activeElement));
+  }
+  seen.push('|');
+  for (let i = 0; i < 3; i += 1) {
+    await userEvent.tab({ shift: true });
+    seen.push(name(document.activeElement));
+  }
+  expect(seen.join(' ')).toBe('SHOW');
+});
+
+// The focus events that a press gives the host and the document, beside a
+// native checkbox's.
+it('focus events on a press', async () => {
+  const out: string[] = [];
+  for (const html of [
+    '<mx-switch id="sw" aria-label="x" style="margin: 24px"></mx-switch>',
+    '<input id="sw" type="checkbox" style="margin: 24px">',
+  ]) {
+    document.body.innerHTML = html;
+    await nextFrame();
+    const el = document.getElementById('sw')!;
+    const log: string[] = [];
+    for (const type of ['focus', 'blur', 'focusin', 'focusout']) {
+      el.addEventListener(type, () => log.push(`host:${type}`));
+      document.addEventListener(type, () => log.push(`doc:${type}`), {
+        capture: true,
+      });
+    }
+    const { left, top, width, height } = el.getBoundingClientRect();
+    await commands.pointerPress(left + width / 2, top + height / 2);
+    await commands.pointerRelease();
+    await nextFrame();
+    out.push(
+      `${el.localName}: [${log.join(' ')}] active=${name(document.activeElement)} visible=${el.matches(':focus-visible')}`,
+    );
+  }
+  expect(out.join(' || ')).toBe('SHOW');
+});
+
+// A press on a switch inside a wrapping <label>, and on the label's text.
+it('a wrapping label', async () => {
+  document.body.innerHTML =
+    '<label id="lab" style="display: inline-block; margin: 24px"><span id="txt">Wi-Fi</span> <mx-switch id="sw"></mx-switch></label>';
+  await nextFrame();
+  const el = document.getElementById('sw')!;
+  const out: string[] = [];
+  for (const target of ['sw', 'txt']) {
+    const log: string[] = [];
+    const listeners: Array<[string, EventListener]> = [
+      ['click', (e) => log.push(`click(${name((e as Event).composedPath()[0] as Element)},trusted=${e.isTrusted})`)],
+      ['input', () => log.push('input')],
+      ['change', () => log.push('change')],
+    ];
+    for (const [type, f] of listeners) el.addEventListener(type, f);
+    const { left, top, width, height } = document
+      .getElementById(target)!
+      .getBoundingClientRect();
+    await commands.pointerPress(left + width / 2, top + height / 2);
+    await commands.pointerRelease();
+    await nextFrame();
+    for (const [type, f] of listeners) el.removeEventListener(type, f);
+    out.push(`${target}: ${log.join(',')}`);
+  }
+  expect(out.join(' | ')).toBe('SHOW');
+});
+
+// The activator's box beside the host's, and the element at a point 7px above
+// the host, which the press target covers.
+it('the activator and the target', async () => {
+  document.body.innerHTML =
+    '<mx-switch id="sw" aria-label="x" style="margin: 24px"></mx-switch>';
+  await nextFrame();
+  const el = document.getElementById('sw')!;
+  const activator = el.shadowRoot!.querySelector<HTMLElement>('.activator')!;
+  const h = el.getBoundingClientRect();
+  const a = activator.getBoundingClientRect();
+  const hit = el.shadowRoot!.elementFromPoint(h.left + h.width / 2, h.top - 7);
+  const cs = getComputedStyle(activator);
+  expect(
+    `host ${h.left},${h.top},${h.width}x${h.height}; activator ${a.left},${a.top},${a.width}x${a.height}; overflow ${cs.overflow}; display ${cs.display}; hit 7px above: ${hit?.className}`,
+  ).toBe('SHOW');
+});
