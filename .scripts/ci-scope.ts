@@ -3,7 +3,9 @@
  * carries `[noci]`, a last fully verified commit _B_ exists among `verify.yml`'s
  * recent successful runs, and every path that differs from _B_ to _H_ is a
  * record or Markdown. Every other case, a failure to read the API or the history
- * included, is `full`.
+ * included, is `full`. On a `merge_group` run, _H_ is the merge group's commit,
+ * whose message is the queue's: a `[noci]` on the pull request's head doesn't
+ * carry over (`repo:RD-96`).
  *
  * `node .scripts/ci-scope.ts`, in a full-history checkout, with `EVENT` (the
  * event name), `HEAD_SHA` (_H_), `GITHUB_REPOSITORY` and a token `gh` reads. It
