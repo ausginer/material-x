@@ -34,3 +34,12 @@ One implementer commit on this branch, `repo/use-m3-spec-docs-1`, then one pull 
 - **Proofs.** The two lines are as quoted above. `git diff origin/main -- AGENTS.md CLAUDE.md` shows only those two lines. `aube exec oxfmt AGENTS.md CLAUDE.md .plan/use-m3-spec-docs-1/use-m3-spec-docs-plan.md` leaves the files as committed, and `git diff --check` passes. The change adds no link. The links in this plan are checked by reading their targets. No linter applies to Markdown, so no lint is owed ([`handoff.md` §Markdown](../../.agents/docs/handoff.md#markdown)).
 - **Handoff.** The implementer adds a short _Implemented_ section here: the commit, the checks and `verify`'s state on the pull request's head.
 - **Size:** _small_.
+
+## Implemented
+
+By an implementer on 2026-12-03, in the commit that adds this section, on `f6c169aeb`.
+
+- The two lines are as quoted in [The change](#the-change), and `git diff origin/main -- AGENTS.md CLAUDE.md` shows only them.
+- `aube exec oxfmt AGENTS.md CLAUDE.md .plan/use-m3-spec-docs-1/use-m3-spec-docs-plan.md` leaves the three files unchanged, and `git diff --check` passes.
+- The edit adds no link. This plan's links were checked by reading their targets: `spec-copy-plan.md`'s closure acceptance, `documentation.md` §3 and `handoff.md` §Markdown, and the `#the-change` anchor here. Lint doesn't apply to Markdown.
+- `verify`'s state on the pull request's head is reported in the closing message.
