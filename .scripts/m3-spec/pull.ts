@@ -17,7 +17,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { chromium, type Browser } from 'playwright';
 import { buildCopy, loadBuildStore } from './build.ts';
-import { convertPage, type Conversion } from './convert.ts';
+import { ATTRIBUTION, convertPage, type Conversion } from './convert.ts';
 import {
   COPY,
   readManifest,
@@ -233,13 +233,42 @@ function siteMap(
   return map;
 }
 
-/** Splits a page's Markdown into its tabs, by their `##` headings. */
-function tabsOf(markdown: string): Map<string, string> {
-  const tabs = new Map<string, string>();
-  for (const part of markdown.split(/^(?=## )/mu).slice(1)) {
-    tabs.set(part.slice(3, part.indexOf('\n')), part);
+/**
+ * The parts of a page's Markdown that differ between two of its texts: the
+ * text above the first `## ` line, then each tab by its heading. The
+ * attribution paragraph is left out of the comparison, because it holds the
+ * pull's date and the releases. The first part is named _the page_ when
+ * neither text has a tab.
+ */
+export function changedParts(before: string, after: string): string[] {
+  const split = (markdown: string) => {
+    const [above = '', ...tabs] = markdown.split(/^(?=## )/mu);
+    return {
+      above: above
+        .split('\n')
+        .filter((line) => !line.startsWith(ATTRIBUTION))
+        .join('\n'),
+      tabs: new Map(
+        tabs.map((tab) => [tab.slice(3, tab.indexOf('\n')), tab] as const),
+      ),
+    };
+  };
+  const old = split(before);
+  const current = split(after);
+  const parts: string[] = [];
+  if (old.above !== current.above) {
+    parts.push(
+      old.tabs.size === 0 && current.tabs.size === 0
+        ? 'the page'
+        : 'the text above the first tab',
+    );
   }
-  return tabs;
+  for (const tab of new Set([...old.tabs.keys(), ...current.tabs.keys()])) {
+    if (old.tabs.get(tab) !== current.tabs.get(tab)) {
+      parts.push(tab);
+    }
+  }
+  return parts;
 }
 
 export type PullOptions = Readonly<{
@@ -394,18 +423,15 @@ export async function pull({
     await Promise.all(
       conversions
         .filter((page) => page.kind === 'page' && oldFiles.has(page.address))
-        .map(async (page) => {
-          const before = tabsOf(oldFiles.get(page.address)!);
-          const after = tabsOf(
+        .map(async (page) => ({
+          address: page.address,
+          parts: changedParts(
+            oldFiles.get(page.address)!,
             await readFile(new URL(pageFile(page.address), copy), 'utf8'),
-          );
-          const tabs = [...new Set([...before.keys(), ...after.keys()])].filter(
-            (tab) => before.get(tab) !== after.get(tab),
-          );
-          return { address: page.address, tabs };
-        }),
+          ),
+        })),
     )
-  ).filter((page) => page.tabs.length > 0);
+  ).filter((page) => page.parts.length > 0);
 
   return {
     target: target ?? 'the whole scope',
