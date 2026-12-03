@@ -292,6 +292,37 @@ describe('processToken', () => {
     expect(warnSpy).toHaveBeenCalled();
   });
 
+  it("should resolve a colorAndOpacity value's base token name", () => {
+    const token = setupValue(
+      createValue({
+        colorAndOpacity: { baseTokenName: 'md.comp.other.base' },
+      }),
+      'md.comp.test',
+      createToken({
+        tokenName: 'md.comp.other.base',
+        deprecationMessage: { message: 'Deprecated' },
+      }),
+    );
+
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    expect(processToken(token)).toBe('md.comp.other.base');
+    expect(warnSpy).toHaveBeenCalledWith(
+      'Token is deprecated: ',
+      'md.comp.other.base',
+    );
+  });
+
+  it('should throw when a colorAndOpacity base token is missing', () => {
+    const token = setupValue(
+      createValue({ colorAndOpacity: { baseTokenName: 'md.missing.base' } }),
+    );
+
+    expect(() => processToken(token)).toThrow(
+      "Token wasn't found: md.missing.base",
+    );
+  });
+
   it('should throw when linked tokens are missing', () => {
     const token = setupValue(createValue({ tokenName: 'md.missing.token' }));
 
@@ -310,6 +341,16 @@ describe('toCSSValue', () => {
     expect(toCSSValue({ tokenName: 'md.sys.shape.corner.full' })).toBe(
       'md.sys.shape.corner.full',
     );
+  });
+
+  it('should map a colorAndOpacity value to its base token name', () => {
+    expect(
+      toCSSValue({
+        colorAndOpacity: {
+          baseTokenName: 'md.sys.color.surface-container-low',
+        },
+      }),
+    ).toBe('md.sys.color.surface-container-low');
   });
 
   it('should map an undefined value to null', () => {

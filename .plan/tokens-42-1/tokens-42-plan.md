@@ -138,3 +138,12 @@ Recorded here for the coordinator to route. None blocks this unit, and none is r
 - The copy's two gaps, _"Icon button"_ and _"Spacing"_, which are unchanged (#461's _not in this unit_).
 - A `chips` component in material-x. The new set is store data only.
 - O1's repair.
+
+## Implementation
+
+Implemented on 2026-12-03 by the implementer, on this branch from `8a9efa988`, in slot h. The [transcript](checks/implementation.txt) has the commands and their output, the [update report](checks/update-report.md) is step 2's, and [`checks/pulls/`](checks/pulls/) has the 19 pull reports.
+
+- **P1–P5 hold.** The store at `42.0.1` adds `md.comp.chips` (76 tokens, 18 deprecated) with 0 conflicts and no selected value changed, and a second run leaves it byte-identical. material-x's built output is byte-identical, and the spec project passes in Chromium. Every pull exits 0, the copy matches the store, and the freshness check lists no page.
+- **The witness holds.** With the converter change reverted, the update refuses at `values.colorAndOpacity` as reading 2 did.
+- **One report differs from reading 8.** `components/buttons` lists _Specs_ as changed as well as _Overview_. The update doesn't run the copy's build, so the first pull is the first build on the new store, and its generated part's head names the new release. Reading 8 pulled after a build.
+- **One left-out page's address changed.** `styles/motion/easing-and-duration`'s tab _"Applying easing and duration"_ is at `…/applying-easing-duration` now. The page is still left out, for the same reason.

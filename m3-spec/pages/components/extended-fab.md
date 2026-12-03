@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/extended-fab/guidelines>
 - Accessibility: <https://m3.material.io/components/extended-fab/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 Left out of this copy:
 
@@ -84,7 +84,7 @@ M3: Extended FABs share the same height, boxier shape, and simpler elevation mod
 Use the table's menu to select a token set. Extended FAB tokens are organized by size and color.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"36500f77b86d20a5","sets":["Extended FAB - Size - Small","Extended FAB - Size - Medium","Extended FAB - Size - Large","Extended FAB - Color - Tonal primary","Extended FAB - Color - Tonal secondary","Extended FAB - Color - Tonal tertiary","Extended FAB - Color - Primary","Extended FAB - Color - Secondary","Extended FAB - Color - Tertiary"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Extended FAB - Size - Small** (`md.comp.extended-fab.small`)
 
@@ -310,7 +310,7 @@ Extended FAB color roles used for light and dark schemes:
 
 States are visual representations used to communicate the status of a component or interactive element. [Learn more about interaction states](../foundations/interaction/states.md#overview)
 
-When using a non-default color mapping for extended FABs, make sure the state layer color is the same as the icon color. For example, the state layer color for primary mapping should be `md.sys.color.primary` ⟨store 2026-11-19_06-20-01: md.ref.palette.primary40⟩.
+When using a non-default color mapping for extended FABs, make sure the state layer color is the same as the icon color. For example, the state layer color for primary mapping should be `md.sys.color.primary` ⟨store 2026-12-01_23-50-07: md.ref.palette.primary40⟩.
 
 ![4 states of extended FABs.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmaljqck5-06-3P.png?alt=media>) — size not given, `just m3-spec-images components/extended-fab` → `.m3-spec-cache/images/components/extended-fab/specs-4.png`
 

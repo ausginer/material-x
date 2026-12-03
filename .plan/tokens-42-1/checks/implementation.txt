@@ -1,0 +1,116 @@
+#460, by the implementer, 2026-12-03, on repo/tokens-42-1 from origin at
+8a9efa988, in slot h. Steps 1-4 and proofs P1-P5 of tokens-42-plan.md.
+Upstream's tables were fetched only into memory by the update; no raw table
+was written.
+
+== 1. material-x's baseline build, before any change (source stashed)
+cd packages/material-x && aube exec just build-prepare && aube exec just build-lib
+  exit 0. Every *.js, *.d.ts, *.css and *.map outside src/, tests/ and
+  node_modules/ copied aside: 377 files, 216 of them not maps, 58 *.css.js.
+  (Reading 1 counted 260 by its own method; this unit compares its own
+  before and after, with one method.)
+
+== 2. Step 1, the field
+packages/tproc/src/store/schema.ts: ColorAndOpacity { baseTokenName }, a Literal
+  field that ResolvedLiteral omits; STORE_VERSION 4.
+packages/tproc/scripts/convert.ts: SHARED_LITERALS holds the fields that a value
+  and a resolved value spell alike; LITERALS adds type and
+  colorAndOpacity: { baseTokenName: 'string' }; RESOLVED_LITERALS adds the
+  resolved type and no colorAndOpacity.
+packages/tproc/src/processToken.ts: toCSSValue gives baseTokenName; processToken
+  checks the base token as it checks a tokenName reference.
+New tests (P1):
+  convert: should keep a colorAndOpacity value as upstream gives it
+  convert refusals: should refuse a colorAndOpacity value with another key
+    -> TOKEN_TABLE.c1: md.comp.test.a: values.colorAndOpacity.opacity: is not in the schema
+  convert refusals: should refuse a resolvedValue with colorAndOpacity
+    -> TOKEN_TABLE.c1: md.comp.test.a: contextualReferenceTree.resolvedValue.colorAndOpacity: is not in the schema
+  processToken: should resolve a colorAndOpacity value's base token name (and warns on a deprecated one)
+  processToken: should throw when a colorAndOpacity base token is missing
+    -> Token wasn't found: md.missing.base
+  toCSSValue: should map a colorAndOpacity value to its base token name
+aube exec just test: 14 files, 365 tests passed (359 before, 6 new).
+
+== 3. P1 witness: step 1's converter change reverted, the update refuses
+scripts/convert.ts at HEAD, the rest of step 1 in place:
+aube exec just update-tokens --release 2026-12-01_23-50-07
+  Error: TOKEN_TABLE.484a63be03b01a17: md.comp.chips.filter.elevated.unselected.container.color:
+         values.colorAndOpacity: is neither kept nor dropped
+  exit 1; the store unchanged. The converter change restored afterwards.
+
+== 4. Step 2, the store
+cd packages/tproc && aube exec just update-tokens --release 2026-12-01_23-50-07 \
+  --report ../../.plan/tokens-42-1/checks/update-report.md
+  exit 0. Wrote 184 files to …/packages/tproc/tokens/, with 0 conflicts
+  then the freshness check: site release 2026-12-01_23-50-07, these 19 pages:
+    components/buttons, carousel, floating-action-button, lists, menus,
+    navigation-bar, navigation-drawer, radio-button, search, snackbar, tabs,
+    time-pickers; foundations/interaction/inputs, foundations/interaction/selection,
+    foundations/layout/breakpoints; styles/color/system, styles/elevation,
+    styles/motion/easing-and-duration, styles/typography.
+P2, the report (update-report.md):
+  release 2026-12-01_23-50-07, database 42.0.1 (version 6e7016ef0b5a7a82),
+  sets 182, covered copies 2245 of 346 tokens, conflicts 0.
+  Tokens added: 76, all under md.comp.chips. Tokens removed: 0.
+  Deprecations added: 18, all in md.comp.chips.
+  Selected values changed, in the rendered context: 0.
+P2, the store's diff: tokens/manifest.json and the new tokens/sets/md.comp.chips.json.
+  The manifest: storeVersion 3 -> 4; release; the database's versionName,
+  versionId and publishTime; "md.comp.chips" added to the Chips row's
+  tokenSetNames; the new file's row; one sha256 (the new file's). fetchDate
+  stays 2026-12-03.
+P2, a second run of the same update: exit 0, 0 conflicts; diff -r against a
+  copy of the first run's store: no difference.
+
+== 5. P3, material-x after steps 1 and 2
+aube exec just build-prepare && aube exec just build-lib: exit 0.
+The same 377 files; diff -rq against step 1's copy: no difference.
+aube exec just test-spec (Chromium): 28 files, 2220 passed, 1 skipped. exit 0.
+
+== 6. Step 3, the copy: the 19 pages, one pull each, in the order above
+for each page: aube exec just m3-spec-pull <page> --report .plan/tokens-42-1/checks/pulls/<page, / as _>.txt
+  Every pull exits 0. Every report: 0 addresses that requested no content
+  file, 0 signals that no rule covers.
+Pages changed, as the reports list them:
+  components/buttons: Overview, Specs
+  components/carousel: Guidelines
+  components/floating-action-button: Guidelines
+  components/lists: Specs, Guidelines, Accessibility
+  components/menus: Guidelines
+  components/navigation-bar: Overview
+  components/search: Guidelines
+  components/tabs: Guidelines
+  styles/elevation: Overview, Applying elevation, Tokens
+  The buttons page's Specs is only its generated part's head naming the new
+  store release: the update doesn't run the build, so the first pull is
+  where the copy first meets the new store. Reading 8 pulled after a build.
+Unlisted pages whose text or images change: foundations/interaction/inputs
+  (93 lines of diff) and foundations/interaction/selection (14), which have
+  no tab heading (the plan's O1).
+Pages left out, still left out for the same reasons (index.md's list):
+  components/navigation-drawer (the Expressive update's note)
+  styles/motion/easing-and-duration (450-Q4). Its index entry changes one
+  tab address that upstream renamed:
+  …/applying-easing-and-duration -> …/applying-easing-duration.
+
+== 7. P4, the copy after the last pull
+aube exec just m3-spec-check: "The copy matches the store." exit 0
+aube exec just m3-spec-fresh: "No page of the copy changed." exit 0
+git diff --stat -- m3-spec: 81 files.
+m3-spec/manifest.json, compared page by page with a scratch script:
+  store.release changes; the 19 pages change; each of the other 62 changed
+  pages changes only its sha256.
+The other pages' Markdown and index.md: every changed line names the store's
+  release (grep -v of both release ids leaves no line outside the 19 pages).
+Token values: for every changed page, the lines with ⟨store …⟩ and the table
+  rows naming md.comp/md.sys/md.ref tokens, with each release id replaced by
+  one placeholder, are identical before and after. No value and no gap changes.
+
+== 8. P5, the tools
+packages/tproc: just fmt, lint-fix, fmt, lint on the five changed files: exit 0.
+  just typecheck: exit 0. just test: 14 files, 365 passed.
+aube exec vitest run .scripts/m3-spec/: 3 files, 83 tests passed.
+
+== 9. origin before the commit
+git fetch: origin/main has one new commit, 3d15cd7d9 (#467, material-x's
+button styles), sharing no file with this unit. Merged after the commit.

@@ -13,8 +13,9 @@ import { rgbaToHex } from './utils.ts';
 
 /**
  * Maps a stored value to its CSS value: a literal to CSS text, or a one-hop
- * reference to the referenced token's name. A `customComposite` value, and a
- * value with no field this maps, gives `null`.
+ * reference to the referenced token's name. A `colorAndOpacity` value is a
+ * reference to its base token. A `customComposite` value, and a value with no
+ * field this maps, gives `null`.
  */
 export function toCSSValue(value: StoredValue): ProcessedTokenValue | null {
   const {
@@ -31,6 +32,7 @@ export function toCSSValue(value: StoredValue): ProcessedTokenValue | null {
     lineHeight,
     motionPath,
     color,
+    colorAndOpacity,
     shape,
     cubicBezier,
     customComposite,
@@ -103,6 +105,10 @@ export function toCSSValue(value: StoredValue): ProcessedTokenValue | null {
     );
 
     return rgbaToHex(red, green, blue, alpha);
+  }
+
+  if (colorAndOpacity != null) {
+    return colorAndOpacity.baseTokenName;
   }
 
   if (shape != null) {
@@ -193,15 +199,17 @@ export default function processToken(
     return null;
   }
 
-  if (cssValue === value.tokenName) {
-    const linkedToken = store.getToken(value.tokenName);
+  const reference = value.tokenName ?? value.colorAndOpacity?.baseTokenName;
+
+  if (reference != null) {
+    const linkedToken = store.getToken(reference);
 
     if (!linkedToken) {
-      throw new Error(`Token wasn't found: ${value.tokenName}`);
+      throw new Error(`Token wasn't found: ${reference}`);
     }
 
     if (store.isTokenDeprecated(linkedToken)) {
-      console.warn('Token is deprecated: ', value.tokenName);
+      console.warn('Token is deprecated: ', reference);
     }
   }
 
