@@ -2,6 +2,8 @@
 
 **Written 2026-12-03 by the architect, on `material-x/navigation-1` from `origin/main` at `67ec4a685`,** on the coordinator's task for #481, a child of #420. The owner directed the epic (nav-Q1 (a), nav-Q2 (a), relayed by the coordinator). This is a report, not a plan: it says what the members share, proposes the units and their order, and asks the owner four questions. It mints no decision and registers no issue. The plan for the first unit follows the owner's answers, on this branch, and shares its pull request with that unit.
 
+**Answered 2026-12-03:** the owner took (a) for 481-Q1 to 481-Q4 and 481-Q5, which asked for N1 and N2 to be planned, as recorded on #481. N1 is planned on `material-x/badge-1` as `repo:RD-98`. N2 is planned in [`navigation-bar-plan.md`](navigation-bar-plan.md) as [`repo:RD-99`](../decisions/RD-99.md). Under 481-Q1 (a), the bar and the rail share `NavigationCore` and one item element, as that plan says. The report below is as written before the answers.
+
 ## The answer in short
 
 - **The navigation bar and the navigation rail share one item:** an icon that fills when selected, a label, a pill-shaped active indicator, a badge on the icon, and a destination. The bar already uses both of the item's layouts, vertical and horizontal, so **the bar's unit builds the shared item, and the rail reuses it.** No unit with no element of its own comes first.
