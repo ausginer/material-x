@@ -11,7 +11,7 @@
       }
     ]
   },
-  "fetchDate": "2026-12-02",
+  "fetchDate": "2026-12-03",
   "tables": [
     {
       "kind": "COLOR",
@@ -459,6 +459,14 @@
         "md.comp.progress-indicator.linear",
         "md.comp.linear-progress-indicator",
         "md.comp.circular-progress-indicator"
+      ]
+    },
+    {
+      "kind": "TOKEN_TABLE",
+      "componentId": "42f95ef205743188",
+      "componentName": "Scroll fields",
+      "tokenSetNames": [
+        "md.comp.scroll-field"
       ]
     }
   ],
@@ -1178,6 +1186,10 @@
     {
       "path": "sets/md.comp.circular-progress-indicator.json",
       "sha256": "b7cae719646533b5b26b9b48d2fa4032db1fa928a0cfa8613faa449fdb07e2cd"
+    },
+    {
+      "path": "sets/md.comp.scroll-field.json",
+      "sha256": "4aaa11969ec184a306278e7c54fafb35544f4e03f1187c78b876148bfb031d4b"
     },
     {
       "path": "sets/md.sys.state.focus-indicator.json",

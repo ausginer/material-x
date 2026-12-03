@@ -92,6 +92,7 @@ Use the live example below to inspect interaction states:
 - **Direction:** The split button's outer corners follow the `dir` attribute on the split button or an ancestor. A page that sets the CSS `direction` alone gets the corners of left-to-right text, so set `dir`.
 - **Name:** `secondarylabel` is the trailing button's accessible name. It is required, and it is in the page's language. Without it the trailing button has no name. The leading button is named by its content. An `aria-label` on `mx-split-button` names neither button.
 - **State:** `open` is the trailing button's expanded state. A split button whose `secondaryaction` opens nothing is a toggle that is never expanded.
+- **Press target:** at `xsmall` and `small`, each of the two buttons takes presses in a target 48 px high, centred on its box, without changing the layout: up to 8 px above and below at `xsmall`. The target doesn't extend at the buttons' sides, so neither button takes presses inside the other's box. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by up to 8 px at the block end: a container whose end padding is at least that much doesn't scroll for it.
 - **Disabled:** `disabled` disables both split action segments.
 
 ## Content guidelines

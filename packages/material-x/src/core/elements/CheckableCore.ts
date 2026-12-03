@@ -31,6 +31,7 @@ import {
 } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { useRipple } from '../animations/ripple/ripple.ts';
+import pressTargetStyles from '../styles/press-target/press-target.css.ts' with { type: 'css' };
 import { useCore } from '../utils/useCore.ts';
 import css from './styles/main.css.ts' with { type: 'css' };
 
@@ -60,7 +61,9 @@ export function useCheckableCore(
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
 ): HTMLInputElement {
-  useCore(host, templates, aria, [...styles, css], init);
+  // The press target's sheet comes after the control's, whose `all: unset` on
+  // the input would otherwise reset the target's position and insets.
+  useCore(host, templates, aria, [...styles, css, pressTargetStyles], init);
 
   const input = host.shadowRoot!.querySelector<HTMLInputElement>('#input')!;
   const innards = internals(host);
