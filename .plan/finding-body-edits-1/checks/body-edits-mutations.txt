@@ -1,0 +1,99 @@
+# Output of body-edits-mutations.py, run 2026-12-02 by the implementer in slot e, on repo/finding-body-edits-1 from 14cede884 with the change in the working tree that its commit records.
+
+## the tool at f5a134932
+       × should ask GitHub once, for the given number 74ms
+       × should refuse a body saved under the revision before its amendment 81ms
+       × should name every body edit that saved another revision, oldest first 80ms
+       × should refuse a body that stranger edited before a later edit 90ms
+       × should refuse a body that an absent account edited before a later edit 71ms
+       × should refuse a body with more than 100 versions 73ms
+       × should refuse a body edit that an amendment posted before it records 78ms
+       × should refuse a body edit that a comment which is not an amendment records 75ms
+       × should refuse a body edit saved without a revision 79ms
+       × should refuse a queue text saved as Revision 1 after Amendment 1 90ms
+       × should refuse a queue text whose save as Revision 1 and a later edit have no text 75ms
+       × should refuse a finding whose opening text and save as Revision 1 have no text, saved as Revision 1 after Amendment 1 73ms
+       × should refuse a body edit with no text 85ms
+      Tests  13 failed | 62 passed (75)
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+## the k test as <=
+       × should print r2 with its amendments and without other comments 73ms
+       × should leave out another account's amendment 65ms
+       × should leave out an absent account's amendment 66ms
+       × should read CRLF line ends and a final line end 142ms
+       × should print a closed issue with its state 66ms
+       × should pass an edit in the last amendment's second 88ms
+       × should print an edited amendment that a later amendment records 61ms
+       × should print an amendment whose two edits the owner made and later amendments record 59ms
+       × should print an edit that a record posted in the edit's second records 61ms
+       × should print an amendment with exactly 100 versions, each edit recorded 66ms
+       × should print a body edit that a later amendment records 64ms
+       × should print a body edit with no text that a later amendment records 62ms
+       × should print a body saved in the next amendment's second under its revision 60ms
+       × should refuse a body saved under the revision before its amendment 77ms
+       × should name every body edit that saved another revision, oldest first 78ms
+       × should refuse a body edit that an amendment posted before it records 86ms
+       × should refuse a body edit that a comment which is not an amendment records 66ms
+       × should refuse a body edit saved without a revision 70ms
+       × should refuse a body edit with no text 84ms
+       × should refuse a revision later than the given one 71ms
+       × should refuse a revision earlier than the given one 76ms
+      Tests  21 failed | 54 passed (75)
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+## the record's >= as any time
+       × should refuse a body edit that an amendment posted before it records 81ms
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the record from any comment
+       × should refuse a body edit that a comment which is not an amendment records 73ms
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the editor check removed
+       × should refuse a body that stranger edited before a later edit 69ms
+       × should refuse a body that an absent account edited before a later edit 70ms
+      Tests  2 failed | 73 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## the versions limit removed
+       × should refuse a body with more than 100 versions 99ms
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the earlier versions given the revision test
+       × should print a queue text edited before it was a finding's 107ms
+       × should print a queue text whose opening text GitHub no longer returns 126ms
+      Tests  2 failed | 73 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## the boundary's own edit exempt
+       × should refuse a queue text saved as Revision 1 after Amendment 1 85ms
+       × should refuse a queue text whose save as Revision 1 and a later edit have no text 70ms
+       × should refuse a finding whose opening text and save as Revision 1 have no text, saved as Revision 1 after Amendment 1 93ms
+      Tests  3 failed | 72 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## a null edit that doesn't place the boundary
+       × should refuse a queue text whose save as Revision 1 and a later edit have no text 101ms
+       × should refuse a finding whose opening text and save as Revision 1 have no text, saved as Revision 1 after Amendment 1 105ms
+      Tests  2 failed | 73 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## a null opening text that places the boundary
+       × should print a queue text whose opening text GitHub no longer returns 70ms
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## the body record's >= as >
+       × should print a body edit that a record posted in the edit's second records 76ms
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## no "without a revision" wording
+       × should refuse a body edit saved without a revision 77ms
+      Tests  1 failed | 74 passed (75)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+

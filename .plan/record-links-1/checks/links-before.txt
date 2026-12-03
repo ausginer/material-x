@@ -1,0 +1,23 @@
+# node .plan/record-links-1/probes/links.ts .plan/00-index.md and every tracked Markdown file of packages/box-quad, at origin/main 6579daf5c
+.plan/00-index.md:123: missing ../packages/drag2/.plan/reviews/architecture/request-application-claude.md
+.plan/00-index.md:123: missing ../packages/drag2/.plan/reviews/architecture/request-application-claude.md
+.plan/00-index.md:129: missing ../packages/drag2/.plan/reviews/architecture/request-application-claude.md
+.plan/00-index.md:129: missing ../packages/drag2/.plan/reviews/architecture/request-application-claude.md
+.plan/00-index.md:135: missing ../packages/drag2/.plan/reviews/fin-review2/verification-restored-recheck-claude.md
+.plan/00-index.md:135: missing ../packages/drag2/.plan/reviews/architecture/request-application-claude.md
+.plan/00-index.md:173: missing ../packages/drag2/.plan/reviews/fin-review2/verification-regressions-recheck-claude.md
+.plan/00-index.md:173: missing ../packages/drag2/.plan/reviews/architecture/request-application-claude.md
+.plan/00-index.md:536: anchor host-invariant-1/host-invariant-report.md#the-stop
+.plan/00-index.md:2148: missing checkbox-error-1/checks/error-blocks.css
+.plan/00-index.md:3618: missing handle-focus-1/checks/remediation-witnesses-repeat.txt
+packages/box-quad/.plan/plan.md:5: missing ../../drag2/.plan/plan.md
+packages/box-quad/.plan/plan.md:13: missing contract/05-cache-semantics.md
+packages/box-quad/.plan/plan.md:14: missing ../../drag2/.plan/contract/00-index.md
+packages/box-quad/.plan/plan.md:15: missing contract/05-cache-semantics.md
+packages/box-quad/.plan/plan.md:16: missing contract/05-cache-semantics.md
+packages/box-quad/.plan/plan.md:18: missing contract/05-cache-semantics.md
+packages/box-quad/.plan/plan.md:23: missing ../../drag2/.plan/measurements/budget-rebases.md
+packages/box-quad/.plan/plan.md:65: missing contract/05-cache-semantics.md
+packages/box-quad/.plan/plan.md:66: missing contract/05-cache-semantics.md
+packages/box-quad/.plan/plan.md:305: missing ../../drag2/.plan/measurements/budget-rebases.md
+packages/box-quad/.plan/reviews/03-C-correctness-review.md:5: missing ../contract/03-failure-table.md:27

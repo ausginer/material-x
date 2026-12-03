@@ -1,0 +1,178 @@
+Witnesses of the feature proof's remediation (#455), read 2026-12-02 on the
+working tree over b5ddafa51 merged with 286fc69e6. The script is
+probes/witness-remediation.py.txt. Each witness changes the files named,
+runs its rows in the engines named, and restores the files. A witness holds
+when a row that names its property fails.
+
+- reviewer-1's "before" restores both of the sheet's rules: with
+  :state(pressed) given :not(:disabled) alone, the pressed rule already
+  outranks the icon's rule by order, and the rows pass.
+- reviewer-6's row passes in Chromium before the fix too: Chromium blurs a
+  switch disabled while focused, and blur releases Space. With the release in
+  formDisabled kept, :not(:disabled) on :state(pressed) alone isn't observable.
+- reviewer-7 is a sentence of switch.mdx, which no row reads.
+- SW-T1's cancel row is witnessed again, because its first witness mutated the
+  task-later check that the activator replaced.
+
+## reviewer-1: the sheet's two rules as before: the icon's size set on the handle's own size, and :state(pressed) without :not(:disabled)
+change in src/switch/styles/default/main.styles.css: ':host:has(.unselected-icon:has-slotted) {\n  --_rest-inline-size: var(--_with-icon-handle-width);\n  --_rest-block-size: var(--_with-icon-handle-height);' -> ':host:has(.unselected-icon:has-slotted) {\n  --_handle-inline-size: var(--_with-icon-handle-width);\n  --_handle-block-size: var(--_with-icon-handle-height);'
+change in src/switch/styles/default/main.styles.css: ':host(:state(pressed):not(:disabled)) {' -> ':host(:state(pressed)) {'
+chromium: tests/switch/switch.spec.browser.test.ts -t "Space is held"
+× should size the unselected handle pressed while Space is held, with an icon: true 170ms
+× should size the selected handle pressed while Space is held, with an icon: true 123ms
+Tests  2 failed | 2 passed | 68 skipped (72)
+webkit: tests/switch/switch.spec.browser.test.ts -t "Space is held"
+× should size the unselected handle pressed while Space is held, with an icon: true 147ms
+× should size the selected handle pressed while Space is held, with an icon: true 80ms
+Tests  2 failed | 2 passed | 68 skipped (72)
+
+## reviewer-2: without mx-switch in preflight-restore.css
+change in preflight-restore.css: 'mx-switch,' -> ''
+chromium: tests/preflight-restore.node.test.ts
+× should select exactly the element, its ::before and its ::after, each over the tags that the runtime entries define 7ms
+Tests  1 failed (1)
+
+## reviewer-5: without preventDefault on Space's keydown
+change in src/core/elements/HostCheckableCore.ts: "// The page doesn't scroll.\n        event.preventDefault();" -> ''
+chromium: tests/switch/switch.browser.test.ts -t "Space's keydown default"
+× should prevent Space's keydown default, which scrolls the page 176ms
+Tests  1 failed | 45 skipped (46)
+firefox: tests/switch/switch.browser.test.ts -t "Space's keydown default"
+× should prevent Space's keydown default, which scrolls the page 204ms
+Tests  1 failed | 45 skipped (46)
+webkit: tests/switch/switch.browser.test.ts -t "Space's keydown default"
+× should prevent Space's keydown default, which scrolls the page 204ms
+Tests  1 failed | 45 skipped (46)
+
+## reviewer-6: without the release in formDisabled and without :not(:disabled) on :state(pressed), as before
+change in src/core/elements/HostCheckableCore.ts: 'if (isDisabled) {\n        releaseSpace();\n      }' -> ''
+change in src/switch/styles/default/main.styles.css: ':host(:state(pressed):not(:disabled)) {' -> ':host(:state(pressed)) {'
+change in src/switch/styles/default/main.styles.css: ':host(:state(checked):state(pressed):not(:disabled)) {' -> ':host(:state(checked):state(pressed)) {'
+chromium: tests/switch/switch.browser.test.ts -t "once disabled while Space is held"
+Tests  1 passed | 45 skipped (46)
+firefox: tests/switch/switch.browser.test.ts -t "once disabled while Space is held"
+× should neither be pressed nor draw a pressed handle once disabled while Space is held 218ms
+Tests  1 failed | 45 skipped (46)
+webkit: tests/switch/switch.browser.test.ts -t "once disabled while Space is held"
+× should neither be pressed nor draw a pressed handle once disabled while Space is held 235ms
+Tests  1 failed | 45 skipped (46)
+
+## reviewer-6 (CSS only): without :not(:disabled) on :state(pressed), the release kept
+change in src/switch/styles/default/main.styles.css: ':host(:state(pressed):not(:disabled)) {' -> ':host(:state(pressed)) {'
+change in src/switch/styles/default/main.styles.css: ':host(:state(checked):state(pressed):not(:disabled)) {' -> ':host(:state(checked):state(pressed)) {'
+firefox: tests/switch/switch.browser.test.ts -t "once disabled while Space is held"
+Tests  1 passed | 45 skipped (46)
+webkit: tests/switch/switch.browser.test.ts -t "once disabled while Space is held"
+Tests  1 passed | 45 skipped (46)
+
+## reviewer-8: with the focus and pressed selectors as before, without :not(:disabled)
+change in src/switch/styles/default/main.styles.css: ':host(:focus-visible:not(:disabled)) {' -> ':host(:focus-visible) {'
+change in src/switch/styles/default/main.styles.css: ':host(:state(checked):focus-visible:not(:disabled)) {' -> ':host(:state(checked):focus-visible) {'
+change in src/switch/styles/default/main.styles.css: ':host(:state(pressed):not(:disabled)) {' -> ':host(:state(pressed)) {'
+change in src/switch/styles/default/main.styles.css: ':host(:state(checked):state(pressed):not(:disabled)) {' -> ':host(:state(checked):state(pressed)) {'
+chromium: tests/switch/switch.browser.test.ts -t "interaction states"
+× should draw the focused track over the hovered one 237ms
+× should draw the pressed track over the hovered and focused one 191ms
+× should draw the focused track over the hovered one 140ms
+× should draw the pressed track over the hovered and focused one 169ms
+Tests  4 failed | 42 skipped (46)
+
+## SW-T1 timing (reviewer-3): with input and change a task after the activator's command
+change in src/core/elements/HostCheckableCore.ts: "command() {\n        host.dispatchEvent(\n          new Event('input', { bubbles: true, composed: true }),\n        );\n        host.dispatchEvent(new Event('change', { bubbles: true }));\n      }," -> "command() {\n        setTimeout(() => {\n        host.dispatchEvent(\n          new Event('input', { bubbles: true, composed: true }),\n        );\n        host.dispatchEvent(new Event('change', { bubbles: true }));\n        });\n      },"
+chromium: tests/switch/switch.browser.test.ts -t "returns"
+× should fire input and change after the window's click listeners and before click() returns 153ms
+× should fire input and change after the window's click listeners and before dispatchEvent() returns 66ms
+Tests  2 failed | 44 skipped (46)
+
+## SW-T10 (reviewer-4): without the forced-colours rule of the focus ring
+change in src/switch/styles/default/main.styles.css: ':host(:focus-visible) {\n    outline-color: Highlight;\n  }' -> ''
+chromium: tests/switch/switch.spec.browser.test.ts -t "Highlight in forced colours"
+× should outline the focused track in Highlight in forced colours 201ms
+Tests  1 failed | 71 skipped (72)
+firefox: tests/switch/switch.spec.browser.test.ts -t "Highlight in forced colours"
+× should outline the focused track in Highlight in forced colours 274ms
+Tests  1 failed | 71 skipped (72)
+
+## SW-T1 cancel: with input and change fired at the click, whatever cancels it, instead of the activator's click
+change in src/core/elements/HostCheckableCore.ts: 'activator.click();' -> "host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));\n          host.dispatchEvent(new Event('change', { bubbles: true }));"
+chromium: tests/switch/switch.browser.test.ts -t "cancels the click"
+× should fire neither input nor change when a listener cancels the click 196ms
+Tests  1 failed | 45 skipped (46)
+
+
+The implementer's first witnesses, read again after the activator replaced the task-later check (SW-T1's is above):
+
+## SW-T2: with the form value set whatever checked
+file: src/core/elements/HostCheckableCore.ts
+change: "innards.setFormValue(value ? (host.value ?? 'on') : null);" -> "innards.setFormValue(host.value ?? 'on');"
+rows: tests/switch/switch.browser.test.ts -t "form"
+× should submit nothing while unchecked, from the start or after checked 104ms
+Tests  1 failed | 9 passed | 36 skipped (46)
+
+## SW-T3: without the claim
+file: src/core/elements/HostCheckableCore.ts
+change: "claims.set({ tabindex: '0' });" -> 'void claims;'
+rows: tests/switch/switch.browser.test.ts -t "focus"
+× should write tabindex="0" while the consumer has set none 143ms
+× should be reached by Tab 74ms
+× should draw the focused track over the hovered one 136ms
+× should draw the pressed track over the hovered and focused one 159ms
+× should draw the focused track over the hovered one 205ms
+× should draw the pressed track over the hovered and focused one 166ms
+Tests  6 failed | 3 passed | 37 skipped (46)
+
+## SW-T4: without the error state
+file: src/core/elements/HostCheckableCore.ts
+change: "toggleState(innards, 'error', value);" -> 'void value;'
+rows: tests/switch/switch.browser.test.ts -t "states"
+× should follow error with :state(error) both ways 125ms
+Tests  1 failed | 7 passed | 38 skipped (46)
+
+## SW-T5: with the unselected size not following the slot
+file: src/switch/styles/default/main.styles.css
+change: ':host:has(.unselected-icon:has-slotted) {' -> ':host(.never) {'
+rows: tests/switch/switch.browser.test.ts -t "icons"
+× should size the unselected handle by whether unselected-icon has content 164ms
+Tests  1 failed | 1 passed | 44 skipped (46)
+
+## SW-T6: without the right-to-left rule (inset-inline-start as left)
+file: src/switch/styles/default/main.styles.css
+change: 'inset-inline-start: calc(var(--_centre) - var(--_state-layer-size) / 2);' -> 'left: calc(var(--_centre) - var(--_state-layer-size) / 2);'
+rows: tests/switch/switch.browser.test.ts -t "handle place"
+× should centre the unselected handle half the track height from its inline edge 123ms
+× should centre the selected handle half the track height from its inline edge 80ms
+Tests  2 failed | 2 passed | 42 skipped (46)
+
+## SW-T7: without the @media rule
+file: src/switch/styles/default/main.styles.css
+change: '@media (prefers-reduced-motion: reduce) {' -> '@media (prefers-reduced-motion: never) {'
+rows: tests/switch/switch-motion.browser.test.ts -t "motion"
+× should run no transition of the handle when checked changes 242ms
+× should run no transition of the handle when pressed 194ms
+× should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401) 170ms
+Tests  3 failed | 2 passed (5)
+
+## SW-T9: without the target's sheet
+file: src/switch/switch.ts
+change: '[pressTargetStyles, defaultStyles]' -> '[defaultStyles]'
+rows: tests/switch/switch.browser.test.ts -t "press target"
+× should take a press 7px above its top edge 158ms
+× should take a press 7px below its bottom edge 92ms
+× should match :hover with the pointer 7px above its top edge 69ms
+Tests  3 failed | 3 passed | 40 skipped (46)
+
+## A11Y: with the role on a shadow element instead of the internals
+file: src/core/elements/HostCheckableCore.ts
+change: 'const innards = internals(host);' -> "const innards = internals(host);\n  innards.role = null;\n  root.querySelector(anchor)!.setAttribute('role', 'switch');"
+rows: tests/switch/switch-a11y.browser.test.ts -t "accessibility tree"
+× should be one switch named by a host aria-label 155ms
+× should be one switch named by a <label for> 78ms
+× should be one switch named by a wrapping <label> 94ms
+× should be one switch named by a host aria-labelledby 100ms
+× should have no node between the switch and its parent 90ms
+× should keep its icons’ glyph names out of the tree 93ms
+× should follow checked with its checked state 96ms
+× should be disabled in a disabled fieldset 83ms
+× should be invalid while error is set 87ms
+Tests  9 failed | 1 passed | 4 skipped (14)
+

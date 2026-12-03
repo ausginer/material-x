@@ -1,0 +1,136 @@
+# Baseline signals in the 83 pages in scope, release 2026-11-19_06-20-01, read by the architect on 2026-12-02.
+# Probe: ../probes/baseline-parts.mjs. Quoted text is Material Design 3 content by Google LLC, CC BY 4.0, from each page's official address.
+== foundations/glossary
+  [Tab 1 #10] h3: Color: Baseline scheme
+== foundations/design-tokens
+  [Overview #41] h3: Download Material baseline tokens
+  [How to use tokens #1] h2: Download Material baseline tokens
+== styles/color/system
+  [How the system works #11] h4: Baseline static color
+== styles/color/choosing-a-scheme
+  [Tab 1 #9] h3: Use static (baseline) color if
+== styles/color/static
+  [Baseline #4] h2: Baseline colors
+  [Baseline #7] h2: Baseline color tokens
+  [Baseline #9] h2: Design with baseline
+  [Baseline #10] h3: Use the Design Kit and M3 baseline colors in new design files
+  [Baseline #10] h3: Apply baseline colors to an existing file
+== styles/color/advanced
+  [Adjust existing colors #2] h2: Define your own baseline scheme
+== styles/icons
+  [Designing icons #9] h3: Standard (Baseline) icon size
+  [Designing icons #14] h3: Standard (Baseline) icon layout
+== styles/typography
+  [Type scale & tokens #8] h3: Baseline type style tokens
+  [Applying type #35] h3: Using the baseline
+== styles/motion/easing-and-duration
+  [Applying easing and duration #1] banner note: star Note: In the expressive update, components and motion now use the motion physics system , which uses springs. Products should migrate to the new system. The easing and duration system is still us
+  [Tokens & specs #1] banner note: star Note: In the expressive update, components and motion now use the motion physics system , which uses springs. Products should migrate to the new system. The easing and duration system is still us
+== styles/motion/transitions
+  [Transition patterns #1] banner note: star Note: M3 transitions use the legacy easing and duration system. They'll eventually be updated to use the motion physics system.
+  [Applying transitions #1] banner note: star Note: M3 transitions use the legacy easing and duration system. They'll eventually be updated to use the motion physics system.
+== components/buttons
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #6] table "Category Configuration M3 M3 Expressive": 1 "Not recommended"
+  [Specs #58] h2: Baseline tokens
+  [Specs #60] module TOKEN_TABLE: [Deprecated] Button - Elevated; [Deprecated] Button - Filled; [Deprecated] Button - Tonal; [Deprecated] Button – Outlined; [Deprecated] Button - Text
+== components/button-groups
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #6] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+== components/floating-action-button
+  [Specs #3] h3: Baseline variants
+  [Specs #5] table "Variant M3 M3 Expressive": 1 "Not recommended"
+  [Specs #8] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #16] h3: Baseline color styles
+  [Specs #31] h2: Baseline tokens &amp; specs
+  [Specs #33] module TOKEN_TABLE: [Deprecated] FAB - Size - Small; FAB - Color - Surface
+== components/extended-fab
+  [Specs #3] h3: Baseline variants
+  [Specs #6] table "Variant M3 M3 Expressive": 1 "Not recommended"
+  [Specs #16] h3: Baseline color styles
+  [Specs #26] h2: Baseline extended FAB
+  [Specs #28] h3: Baseline configurations
+  [Specs #31] h3: Baseline tokens
+  [Specs #34] h3: Baseline colors
+  [Specs #38] h3: Baseline states
+  [Specs #40] h3: Baseline measurements
+== components/fab-menu
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #6] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+== components/icon-buttons
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #6] table "Category Options M3 M3 Expressive": 0 "Not recommended"
+  [Specs #48] h2: Baseline tokens
+  [Specs #50] module TOKEN_TABLE: [Deprecated] Icon button - Filled; [Deprecated] Icon button - Tonal; [Deprecated] Icon button - Outlined
+== components/segmented-buttons
+  [Overview #1] banner note: star Note: Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the connected button group instead, which has mostly the same functionality 
+  [Specs #1] banner note: star Note: Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the connected button group instead, which has mostly the same functionality 
+  [Guidelines #1] banner note: star Note: Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the connected button group instead, which has mostly the same functionality 
+  [Accessibility #1] banner note: star Note: Segmented buttons are no longer recommended in the Material 3 expressive update. For those who have updated, use the connected button group instead, which has mostly the same functionality 
+== components/split-button
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #6] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+== components/toolbars
+  [Specs #3] h3: Baseline variant
+  [Specs #6] table "Variant M3 M3 Expressive": 1 "Not recommended"
+  [Specs #10] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #34] h2: Bottom app bar (baseline)
+  [Specs #38] module TOKEN_TABLE: Bottom app bar (baseline); Toolbar - Docked; Toolbar - Floating; Toolbar - Color - Standard; Toolbar - Color - Vibrant; Toolbar - Floating - FAB
+== components/menus
+  [Specs #5] h3: Baseline variant
+  [Specs #8] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #31] h2: Menu (baseline)
+  [Specs #33] h3: Baseline tokens &amp; specs
+  [Specs #35] module TOKEN_TABLE: Menu (baseline)
+== components/navigation-bar
+  [Specs #3] h3: Baseline variants
+  [Specs #6] table "Variant M3 M3 Expressive": 1 "Not recommended"
+  [Specs #10] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #27] h2: Baseline navigation bar
+  [Specs #31] module TOKEN_TABLE: Navigation bar (baseline); Nav bar - Common; Nav bar - Item - Vertical; Nav bar - Item - Horizontal
+== components/navigation-drawer
+  [Overview #1] banner note: star Note: The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an expanded navigation rail , which has mostly the same functionality of 
+  [Specs #1] banner note: star Note: The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an expanded navigation rail , which has mostly the same functionality of 
+  [Guidelines #1] banner note: star Note: The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an expanded navigation rail , which has mostly the same functionality of 
+  [Accessibility #1] banner note: star Note: The navigation drawer is no longer recommended in the Material 3 Expressive update. For those who have updated, use an expanded navigation rail , which has mostly the same functionality of 
+== components/navigation-rail
+  [Specs #3] h3: Baseline variants
+  [Specs #6] table "Variant M3 M3 Expressive": 1 "Not recommended"
+  [Specs #9] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #26] h2: Baseline navigation rail
+  [Specs #29] module TOKEN_TABLE: Navigation rail (baseline); Nav rail item - Horizontal; Nav rail item - Common; Nav rail - Common; Nav rail - Collapsed; Nav rail - Expanded; Nav rail item - Vertical
+== components/loading-indicator
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #6] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+== components/progress-indicators
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #6] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #20] h2: Baseline tokens
+  [Specs #22] module TOKEN_TABLE: [Deprecated] Progress indicator - Circular; [Deprecated] Progress indicator - Linear
+== components/search
+  [Overview #9] h2: Differences from M2 to M3 baseline
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #15] table "Category Configuration M3 M3 Expressive": 1 "Not recommended"
+== components/sliders
+  [Specs #3] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #7] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+== components/app-bars
+  [Specs #3] h3: Baseline variants
+  [Specs #5] table "Variant M3 M3 Expressive": 2 "Not recommended"
+  [Specs #9] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #42] h2: Baseline app bars
+  [Specs #47] module TOKEN_TABLE: App bar - Size - Medium (baseline); App bar - Size - Large (baseline); [Deprecated] Top app bar - Small; [Deprecated] Top app bar - Medium; [Deprecated] Top app bar -  Large; [Deprecated] Top app bar - Small, Center-aligned
+  [Guidelines #12] h3: Baseline app bars
+== components/lists
+  [Overview #9] h2: Differences from M2 to M3 baseline
+  [Specs #4] h3: Baseline lists
+  [Specs #6] table "Variants M3 M3 Expressive": 1 "Not recommended"
+  [Specs #19] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #47] h2: List (baseline)
+== components/time-pickers
+  [Overview #7] banner note: star Note: In Jetpack Compose, the Expressive styling is called "vibrant"
+  [Overview #10] h2: Differences from M2 to M3 baseline
+  [Specs #3] h2: Baseline variants
+  [Specs #6] table "Variant M3 M3 Expressive": 0 "Not recommended"
+  [Specs #22] table "Category Configuration M3 M3 Expressive": 0 "Not recommended"
+  [Specs #47] h2: Baseline

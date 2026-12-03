@@ -1,0 +1,19 @@
+The files in this directory hold Material Design 3 content by Google LLC,
+from the Material Design 3 site, https://m3.material.io. Each page names its
+official addresses, and manifest.json names each page's release.
+
+Google's page https://m3.material.io/get-started, read on 2026-12-02, says:
+"All Material 3 content, guidelines, imagery, and resources are available
+under the Apache 2.0 or CC BY 4.0 license."
+
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+This project uses the content under CC BY 4.0, which that sentence offers.
+
+The content is modified: .scripts/m3-spec/ converts each page's content to
+Markdown, without the site's chrome, images and baseline content, and with
+token values from the token store in packages/tproc/tokens/. Each page says
+that its official page wins wherever this copy differs. The content comes
+with no warranty.
+
+This project isn't affiliated with, sponsored by or endorsed by Google.

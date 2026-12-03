@@ -38,7 +38,6 @@ export const textFieldAllowedTokensSelector: GroupSelector =
     'container.padding.inline',
     'container.icon.padding.inline',
     'container.focus.padding.block',
-    'input-text.placeholder.color',
     'input-text.suffix.color',
     'input-text.prefix.color',
     'input-text.prefix.gap',
@@ -98,13 +97,22 @@ export function createTextFieldExtensions(
 
   return (m) => {
     const defaultState = m.state('default').extends(...baseDefault);
-    m.state('hover').extends(defaultState, ...baseHover);
-    m.state('focus').extends(defaultState, ...baseFocus);
+    const hoverState = m.state('hover').extends(defaultState, ...baseHover);
+    const focusState = m.state('focus').extends(defaultState, ...baseFocus);
     m.state('disabled').extends(defaultState, ...baseDisabled);
 
-    const errorState = m.state('error').extends(defaultState);
-    m.state('error.hover').extends(defaultState, errorState);
-    m.state('error.focus').extends(defaultState, errorState);
+    /*
+     * An error state takes its plain state's tokens, and the error's own win
+     * where both give one, as the error blocks come after the plain ones (#165).
+     * `error.default` has no parent, so it gives only the error's own tokens.
+     * `error.focus` lists `focus` last, so its block declares each of its own
+     * values that differs from `focus`'s, even where `error.default` gives the
+     * same: `error.hover`'s block comes earlier and also matches a hovered,
+     * focused field, whose focus values win (#437).
+     */
+    const errorState = m.state('error.default').extends();
+    m.state('error.hover').extends(hoverState, errorState);
+    m.state('error.focus').extends(errorState, focusState);
   };
 }
 export const groupTextFieldTokens: Grouper = (tokenName) => {
@@ -182,6 +190,16 @@ export function createTextFieldScopedDeclarationRenderer(
       state = path.slice(index + 1);
     }
 
+    /*
+     * A disabled field in error is drawn as when only disabled: no token
+     * combines the two (#326). It keeps its error state for the page.
+     *
+     * A hovered, focused field draws its focus values (#437). A scoped
+     * package's hover block outranks the base package's focus block by its
+     * scope, so it doesn't match a focused field, in a `:where()` that keeps
+     * its specificity against the disabled blocks. No scoped field draws a
+     * state layer, which a focused field keeps.
+     */
     return {
       path,
       declarations,
@@ -190,7 +208,11 @@ export function createTextFieldScopedDeclarationRenderer(
           ':host',
           scope,
           error ? pseudoClass('state', error) : null,
+          error ? pseudoClass('not', ':disabled') : null,
           state === 'default' ? null : TEXT_FIELD_STATE_MAP[state],
+          scope && state === 'hover'
+            ? pseudoClass('where', ':not(:focus-within)')
+            : null,
         ),
       ],
     };

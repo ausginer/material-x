@@ -109,6 +109,12 @@ import type {
 } from './loading-indicator/loading-indicator.ts';
 import type LoadingIndicator from './loading-indicator/loading-indicator.ts';
 import type {
+  CircularProgressIndicatorCSSProperties,
+  CircularProgressIndicatorEvents,
+  CircularProgressIndicatorProperties,
+} from './progress-indicator/circular-progress-indicator.ts';
+import type CircularProgressIndicator from './progress-indicator/circular-progress-indicator.ts';
+import type {
   LinearProgressIndicatorCSSProperties,
   LinearProgressIndicatorEvents,
   LinearProgressIndicatorProperties,
@@ -138,6 +144,12 @@ import type {
   SliderEvents,
   SliderProperties,
 } from './slider/slider.ts';
+import type Switch from './switch/switch.ts';
+import type {
+  SwitchCSSProperties,
+  SwitchEvents,
+  SwitchProperties,
+} from './switch/switch.ts';
 import type MultilineTextField from './text-field/multiline-text-field.ts';
 import type TextField from './text-field/text-field.ts';
 import type {
@@ -220,6 +232,12 @@ type LinearProgressIndicatorJSX = JSXWrapper<
   LinearProgressIndicatorEvents
 >;
 
+type CircularProgressIndicatorJSX = JSXWrapper<
+  CircularProgressIndicator,
+  CircularProgressIndicatorProperties,
+  CircularProgressIndicatorEvents
+>;
+
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
@@ -233,6 +251,8 @@ type SelectJSX = JSXWrapper<Select, SelectProperties, SelectEvents>;
 type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
 
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
+
+type SwitchJSX = JSXWrapper<Switch, SwitchProperties, SwitchEvents>;
 
 type ListJSX = JSXWrapper<List, ListProperties, ListEvents>;
 
@@ -289,9 +309,11 @@ declare module 'react' {
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
+      'mx-switch': SwitchJSX;
       'mx-icon': IconJSX;
       'mx-loading-indicator': LoadingIndicatorJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
+      'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
       'mx-top-app-bar': TopAppBarJSX;
@@ -315,6 +337,7 @@ declare module 'react' {
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
       LinearProgressIndicatorCSSProperties,
+      CircularProgressIndicatorCSSProperties,
       ListItemCSSProperties,
       ListButtonItemCSSProperties,
       ListLinkItemCSSProperties,
@@ -323,6 +346,7 @@ declare module 'react' {
       SelectCSSProperties,
       OptionCSSProperties,
       SliderCSSProperties,
+      SwitchCSSProperties,
       TextFieldCSSProperties,
       TopAppBarCSSProperties {}
 }

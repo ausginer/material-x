@@ -1,0 +1,152 @@
+// The feature proof's probes for #455, run 2026-12-02 from
+// packages/material-x as tests/switch/zz-review-probe.browser.test.ts, one
+// engine at a time, with `MX_TEST_ENGINES=<engine> aube exec vitest run -c
+// vitest.config.ts --project <browser|browser/firefox|browser/webkit> <file>`,
+// and deleted after each run. Each probe reports its reading as the received
+// value of a failing assertion. Readings: ../checks/probes.txt.
+//
+// The Space probe ran unmutated in Chromium, then with the two lines
+// `// The page doesn't scroll.` and `event.preventDefault();` removed from
+// HostCheckableCore.ts's keydown listener, in the three engines.
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/switch/switch.ts';
+import '../../src/checkbox/checkbox.ts';
+import { nextFrame } from '../browser.ts';
+import fontUrl from '../support/fonts/switch-icons.ttf?url';
+
+function sw(icons: boolean) {
+  const el = document.createElement('mx-switch');
+  el.setAttribute('aria-label', 'x');
+  if (icons) el.innerHTML = '<mx-icon slot="unselected-icon">close</mx-icon>';
+  el.style.margin = '24px';
+  document.body.append(el);
+  return el;
+}
+function size(el: Element) {
+  for (const a of el.shadowRoot!.getAnimations()) a.finish();
+  return getComputedStyle(el.shadowRoot!.querySelector('.handle')!, '::before')
+    .inlineSize;
+}
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+  scrollTo(0, 0);
+});
+
+describe('probe', () => {
+  // reviewer-1
+  it('sizes', async () => {
+    const out: string[] = [];
+    for (const icons of [false, true]) {
+      const el = sw(icons);
+      await nextFrame();
+      el.focus();
+      await userEvent.keyboard('{Space>}');
+      await nextFrame();
+      out.push(`space icons=${icons} ${size(el)} pressedState=${el.matches(':state(pressed)')}`);
+      await userEvent.keyboard('{/Space}');
+      el.blur();
+      const r = el.getBoundingClientRect();
+      await commands.pointerPress(r.left + r.width / 2, r.top + r.height / 2);
+      await nextFrame();
+      out.push(`pointer icons=${icons} ${size(el)}`);
+      await commands.pointerRelease();
+      el.remove();
+    }
+    expect(out.join(' | ')).toBe('SHOW');
+  });
+
+  // reviewer-4
+  it('forced colours focus ring', async () => {
+    await commands.emulateForcedColors(true);
+    const b = document.createElement('button');
+    document.body.append(b);
+    const el = sw(false);
+    b.focus();
+    await userEvent.keyboard('{Tab}');
+    await nextFrame();
+    const s = getComputedStyle(el);
+    const d = document.createElement('div');
+    d.style.color = 'CanvasText';
+    document.body.append(d);
+    const r = `focused=${document.activeElement === el} ${s.outlineColor} ${s.outlineStyle} fca=${s.forcedColorAdjust} canvasText=${getComputedStyle(d).color}`;
+    await commands.emulateForcedColors(false);
+    expect(r).toBe('SHOW');
+  });
+
+  // reviewer-6
+  it('disabled while space held', async () => {
+    const el = sw(false);
+    const ev: string[] = [];
+    for (const t of ['click', 'input', 'change']) el.addEventListener(t, () => ev.push(t));
+    el.focus();
+    await userEvent.keyboard('{Space>}');
+    el.disabled = true;
+    await nextFrame();
+    const pressed = el.matches(':state(pressed)');
+    const active = document.activeElement === el;
+    await userEvent.keyboard('{/Space}');
+    await new Promise((r) => setTimeout(r, 10));
+    const after = el.matches(':state(pressed)');
+    expect(`pressedAfterDisable=${pressed} stillFocused=${active} pressedAfterKeyup=${after} events=${ev.join(',')}`).toBe('SHOW');
+  });
+
+  // reviewer-3
+  it('sync change after click()', async () => {
+    const s = sw(false);
+    const c = document.createElement('mx-checkbox');
+    c.setAttribute('aria-label', 'c');
+    document.body.append(c);
+    await nextFrame();
+    const out: string[] = [];
+    for (const [n, e] of [['switch', s], ['checkbox', c]] as const) {
+      let changed = false;
+      e.addEventListener('change', () => { changed = true; });
+      e.click();
+      const sync = changed;
+      await new Promise((r) => setTimeout(r, 10));
+      out.push(`${n} sync=${sync} later=${changed}`);
+    }
+    expect(out.join('; ')).toBe('SHOW');
+  });
+
+  // reviewer-5
+  it('space scroll', async () => {
+    const spacer = document.createElement('div');
+    spacer.style.blockSize = '300vh';
+    document.body.append(spacer);
+    const el = document.createElement('mx-switch');
+    el.setAttribute('aria-label', 'x');
+    document.body.prepend(el);
+    el.focus();
+    const before = scrollY;
+    await userEvent.keyboard(' ');
+    const immediate = scrollY;
+    await new Promise((r) => setTimeout(r, 600));
+    expect(`before=${before} immediate=${immediate} after600ms=${scrollY}`).toBe('SHOW');
+  });
+
+  // The test font's glyphs
+  it('font glyphs', async () => {
+    const face = new FontFace('Switch Icons', `url(${fontUrl})`);
+    document.fonts.add(await face.load());
+    const c = document.createElement('canvas').getContext('2d')!;
+    c.font = '100px "Switch Icons"';
+    const w = (t: string) => Math.round(c.measureText(t).width);
+    const px = (t: string) => {
+      const cv = document.createElement('canvas');
+      cv.width = 120;
+      cv.height = 120;
+      const x = cv.getContext('2d')!;
+      x.font = '100px "Switch Icons"';
+      x.fillText(t, 0, 100);
+      const d = x.getImageData(0, 0, 120, 120).data;
+      let n = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i]! > 128) n++;
+      return n;
+    };
+    expect(`check w=${w('check')} ink=${px('check')} | close w=${w('close')} ink=${px('close')} | done w=${w('done')} | x w=${w('x')} | unicode-check-ink=${px('')} unicode-close-ink=${px('')}`).toBe('SHOW');
+  });
+});

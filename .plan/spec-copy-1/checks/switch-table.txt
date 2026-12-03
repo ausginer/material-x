@@ -1,0 +1,6 @@
+# The switch page's measurements table, from its content file at release 2026-11-19_06-20-01, read on 2026-12-02.
+# Source: https://m3.material.io/components/switch/specs, Material Design 3 by Google LLC, CC BY 4.0. Quoted rows only.
+# The table is HTML in a TEXT chunk's htmlValue (one <table>, th rowspan for the element column), 18 rows.
+Target | Size | 48dp
+State layer | Size | 40dp
+Track | Height | 32dp

@@ -138,6 +138,10 @@ describe('loadStore', () => {
     try {
       const store = await loadStore(STORE);
       expect(store.getToken('md.comp.checkbox.container.size')).toBeDefined();
+      expect(
+        store.tables.find(({ componentName }) => componentName === 'Checkbox')
+          ?.tokenSetNames,
+      ).toContain('md.comp.checkbox');
     } finally {
       vi.unstubAllGlobals();
     }

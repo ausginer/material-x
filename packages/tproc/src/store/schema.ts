@@ -262,6 +262,8 @@ export type ManifestTable = Readonly<{
   kind: string;
   componentId: string;
   componentName: string;
+  /** The sets that the table carries, in upstream's order (`RD-94` property 15). */
+  tokenSetNames: readonly string[];
 }>;
 
 export type ManifestFile = Readonly<{
@@ -285,4 +287,4 @@ export type Manifest = Readonly<{
   files: readonly ManifestFile[];
 }>;
 
-export const STORE_VERSION = 2;
+export const STORE_VERSION = 3;

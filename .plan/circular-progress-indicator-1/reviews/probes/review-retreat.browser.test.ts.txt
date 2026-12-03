@@ -1,0 +1,36 @@
+// Feature-proof probe for #430: what each engine draws for retreat's arc.
+import { describe, expect, it } from 'vitest';
+import { arcs, createIndicator, pauseAt, read, SIZE } from './circle.ts';
+import { cubicBezier } from './drawing.ts';
+
+const STANDARD = cubicBezier(0.2, 0, 0, 1);
+const R = (SIZE / 40) * 18;
+const CAP = (2 * Math.asin((2 * SIZE / 40) / (2 * R)) * 180) / Math.PI;
+
+function retreat(time: number) {
+  const spun = [0, 1500, 3000, 4500].reduce(
+    (a, d) => a + 90 * STANDARD(Math.min(Math.max((time - d) / 500, 0), 1)),
+    0,
+  );
+  const share = time < 3000 ? 0.1 + 0.77 * STANDARD(time / 3000) : 0.87 - 0.77 * STANDARD((time - 3000) / 3000);
+  return { tail: ((1080 * time) / 6000 + spun) % 360, head: share };
+}
+
+describe('review probe: retreat', () => {
+  it('logs the drawn and expected arc', async () => {
+    const out: string[] = [];
+    for (const time of [0, 250, 500, 750, 1500, 2250, 3000, 4500]) {
+      const indicator = createIndicator();
+      pauseAt(indicator, time);
+      const parts = indicator.shadowRoot!.getAnimations().map((a) => `${(a as CSSAnimation).animationName}@${a.currentTime}`);
+      const runs = arcs(await read(indicator), 'active', R);
+      const cs = getComputedStyle(indicator.shadowRoot!.querySelector('.indicator')!);
+      const g = getComputedStyle(indicator.shadowRoot!.querySelector('g')!);
+      const e = retreat(time);
+      out.push(`${time}: runs=${JSON.stringify(runs.map(([a, b]) => [a + CAP, b - CAP]))} expected tail=${e.tail.toFixed(1)} len=${(360 * e.head).toFixed(1)} rotate=${cs.rotate} g.rotate=${g.rotate} head=${cs.getPropertyValue('--_progress-indicator-arc-head')} anims=${parts.join(',')}`);
+      indicator.parentElement!.remove();
+    }
+    console.log(out.join('\n'));
+    expect(true).toBe(true);
+  });
+});

@@ -10,6 +10,7 @@ import type {
   ProgressIndicatorLikeProps,
 } from './progress-indicator-like.ts';
 import { useProgressIndicatorCore } from './ProgressIndicatorCore.ts';
+import './linear-progress-indicator.runtime.ts';
 import linearStyles from './styles/linear/main.css.ts' with { type: 'css' };
 
 export type LinearProgressIndicatorProperties =

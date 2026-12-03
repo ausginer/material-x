@@ -1,0 +1,31 @@
+// Feature-proof probe for #430: the spec row's gap reading, wavy at 48px and
+// at 480px, with the angles it reads, in each engine.
+import { describe, expect, it } from 'vitest';
+import { createIndicator, pauseAt, read } from './circle.ts';
+
+async function gap(size: number, wavy: boolean) {
+  const indicator = createIndicator(wavy ? { value: '0.5', wavy: '' } : { value: '0.5' }, size);
+  pauseAt(indicator, 0);
+  const circle = await read(indicator);
+  const box = wavy ? 48 : 40;
+  const radius = ((box - 4) / 2) * (size / box);
+  const meets = (color: 'active' | 'track', angle: number) => circle.centre(color, angle) !== null;
+  let end = 90;
+  while (meets('active', end + 0.25)) end += 0.25;
+  let start = end;
+  while (!meets('track', start)) start += 0.25;
+  const dp = size / box;
+  const arcStart = (() => { let a = 0; while (meets('active', a - 0.25)) a -= 0.25; return a; })();
+  const trackEnd = (() => { let a = 359.75; while (!meets('track', a) && a > 180) a -= 0.25; return a; })();
+  indicator.parentElement!.remove();
+  return `size ${size} ${wavy ? 'wavy' : 'flat'}: arc ends ${end}°, track starts ${start}°, gap ${(((start - end) * Math.PI * radius) / 180 / dp).toFixed(2)}dp | track ends ${trackEnd}°, arc starts ${arcStart}°, gap ${(((360 + arcStart - trackEnd) * Math.PI * radius) / 180 / dp).toFixed(2)}dp`;
+}
+
+describe('review probe: gap', () => {
+  it('logs', async () => {
+    for (const [size, wavy] of [[48, true], [480, true], [40, false], [400, false]] as const) {
+      console.log('GAP', await gap(size, wavy));
+    }
+    expect(true).toBe(true);
+  });
+});

@@ -39,13 +39,22 @@ const CASES = VARIANTS.flatMap((variant) =>
   TAGS.map((tag) => ({ ...variant, tag })),
 );
 
-type State = 'rest' | 'hover' | 'focus' | 'error' | 'disabled';
+type State =
+  | 'rest'
+  | 'hover'
+  | 'focus'
+  | 'error'
+  | 'error hover'
+  | 'error focus'
+  | 'disabled';
 
 const STATES: readonly State[] = [
   'rest',
   'hover',
   'focus',
   'error',
+  'error hover',
+  'error focus',
   'disabled',
 ];
 
@@ -57,6 +66,8 @@ const STATE_PATHS: Readonly<
   hover: ['rest', 'hover'],
   focus: ['rest', 'focus'],
   error: ['error', 'error.default'],
+  'error hover': ['error', 'error.hover'],
+  'error focus': ['error', 'error.focus'],
   disabled: ['disabled', 'disabled'],
 };
 
@@ -128,12 +139,14 @@ async function enter(
   field: HTMLElementTagNameMap[Tag],
   state: State,
 ): Promise<void> {
-  if (state === 'hover') {
-    await userEvent.hover(field);
-  } else if (state === 'focus') {
-    getPart(field, '.input').focus();
-  } else if (state === 'error') {
+  if (state.startsWith('error')) {
     field.setAttribute('error', '');
+  }
+
+  if (state.endsWith('hover')) {
+    await userEvent.hover(field);
+  } else if (state.endsWith('focus')) {
+    getPart(field, '.input').focus();
   }
 
   await nextFrame();
@@ -317,6 +330,325 @@ describe('text field colour contract', () => {
   );
 });
 
+/** The states in which an empty field's label stays at rest. */
+const RESTING_LABEL_STATES = [
+  'rest',
+  'hover',
+  'error',
+  'error hover',
+  'disabled',
+] as const;
+
+describe('text field empty label colour contract', () => {
+  it.each(
+    CASES.flatMap((testCase) =>
+      RESTING_LABEL_STATES.map((state) => ({ ...testCase, state })),
+    ),
+  )(
+    'should draw the $tag $name empty label in its $state colour (#164)',
+    async ({ tag, outlined, state, ...variant }) => {
+      const disabled = state === 'disabled';
+      const values = await resolveTokens({ ...variant, outlined }, state, [
+        'label-text.color',
+        ...(disabled ? ['label-text.opacity'] : []),
+      ]);
+      const field = await createField(tag, outlined, { disabled });
+      await enter(field, state);
+
+      expect(paintedColor(getSlotted(field, 'label'), 'color')).toEqual(
+        expectedColor(
+          values['label-text.color']!,
+          disabled ? values['label-text.opacity']! : 1,
+        ),
+      );
+    },
+  );
+});
+
+/**
+ * The colour of the state layer over the container, which the container's
+ * element draws as its background image, or transparent when it draws none.
+ */
+function stateLayer(field: HTMLElement): readonly number[] {
+  const image = getComputedStyle(
+    getPart(field, '.notched-outline'),
+  ).backgroundImage;
+  const [color] = /rgba?\([^)]*\)|color\([^)]*\)/u.exec(image) ?? [
+    'rgba(0, 0, 0, 0)',
+  ];
+
+  return srgb(color);
+}
+
+describe('text field state layer contract', () => {
+  it.each(
+    CASES.filter(({ outlined }) => !outlined).flatMap((testCase) =>
+      (['hover', 'error hover'] as const).map((state) => ({
+        ...testCase,
+        state,
+      })),
+    ),
+  )(
+    'should draw the $tag $name state layer in its $state colour (#163)',
+    async ({ tag, outlined, state, ...variant }) => {
+      const values = await resolveTokens({ ...variant, outlined }, state, [
+        'state-layer.color',
+        'state-layer.opacity',
+      ]);
+      const field = await createField(tag, outlined, { value: 'Value' });
+      await enter(field, state);
+
+      expect(stateLayer(field)).toEqual(
+        expectedColor(
+          values['state-layer.color']!,
+          values['state-layer.opacity'],
+        ),
+      );
+    },
+  );
+
+  it.each(
+    CASES.flatMap((testCase) =>
+      (
+        [
+          { state: 'rest', disabled: false },
+          { state: 'hover', disabled: true },
+          { state: 'error hover', disabled: true },
+          ...(testCase.outlined
+            ? ([
+                { state: 'hover', disabled: false },
+                { state: 'error hover', disabled: false },
+              ] as const)
+            : []),
+        ] as const
+      ).map((entry) => ({ ...testCase, ...entry })),
+    ),
+  )(
+    'should draw no state layer on the $tag $name field in $state, disabled: $disabled (#163)',
+    async ({ tag, outlined, state, disabled }) => {
+      const field = await createField(tag, outlined, {
+        value: 'Value',
+        disabled,
+      });
+      await enter(field, state);
+
+      expect(stateLayer(field)[3]).toBe(0);
+    },
+  );
+});
+
+type DrawnPart = Readonly<{
+  name: string;
+  element: (field: HTMLElement) => HTMLElement;
+  property: string;
+  variants?: 'filled' | 'outlined';
+}>;
+
+/** Each part of a field, and the colour property that draws it. */
+const DRAWN_PARTS: readonly DrawnPart[] = [
+  {
+    name: 'label',
+    element: (field) => getSlotted(field, 'label'),
+    property: 'color',
+  },
+  {
+    name: 'input text',
+    element: (field) => getPart(field, '.input'),
+    property: 'color',
+  },
+  {
+    name: 'supporting text',
+    element: (field) => getSlotted(field, 'support'),
+    property: 'color',
+  },
+  {
+    name: 'counter',
+    element: (field) => getSlotted(field, 'counter'),
+    property: 'color',
+  },
+  {
+    name: 'leading icon',
+    element: (field) => getSlotted(field, 'lead'),
+    property: 'color',
+  },
+  {
+    name: 'trailing icon',
+    element: (field) => getSlotted(field, 'trail'),
+    property: 'color',
+  },
+  {
+    name: 'prefix',
+    element: (field) => getSlotted(field, 'prefix'),
+    property: 'color',
+  },
+  {
+    name: 'suffix',
+    element: (field) => getSlotted(field, 'suffix'),
+    property: 'color',
+  },
+  {
+    name: 'active indicator',
+    element: (field) => getPart(field, '.notched-outline'),
+    property: 'border-block-end-color',
+    variants: 'filled',
+  },
+  {
+    name: 'outline',
+    element: getOutlineEdge,
+    property: 'border-block-end-color',
+    variants: 'outlined',
+  },
+  {
+    name: 'container',
+    element: (field) => getPart(field, '.notched-outline'),
+    property: 'background-color',
+  },
+];
+
+describe('text field disabled error contract', () => {
+  it.each(
+    CASES.flatMap((testCase) =>
+      DRAWN_PARTS.filter(
+        (part) => !part.variants || part.variants === testCase.name,
+      ).flatMap((part) =>
+        (['empty', 'populated'] as const).map((content) => ({
+          ...testCase,
+          part,
+          content,
+        })),
+      ),
+    ),
+  )(
+    'should draw the $content disabled $tag $name $part.name in error as when only disabled (#326)',
+    async ({ tag, outlined, part, content }) => {
+      const value = content === 'populated' ? 'Value' : undefined;
+      const disabled = await createField(tag, outlined, {
+        value,
+        disabled: true,
+      });
+      const inError = await createField(tag, outlined, {
+        value,
+        disabled: true,
+      });
+      await enter(inError, 'error');
+
+      expect(paintedColor(part.element(inError), part.property)).toEqual(
+        paintedColor(part.element(disabled), part.property),
+      );
+    },
+  );
+
+  it.each(CASES)(
+    'should keep the disabled $tag $name field in :state(error) (#326)',
+    async ({ tag, outlined }) => {
+      const field = await createField(tag, outlined, { disabled: true });
+      await enter(field, 'error');
+
+      expect(field.matches(':state(error)')).toBe(true);
+    },
+  );
+});
+
+type ReadPart = Readonly<{
+  name: string;
+  read: (field: HTMLElement) => unknown;
+  variants?: 'filled' | 'outlined';
+}>;
+
+/** The parts that #437's rows read, and how each is drawn. */
+const COMBINED_PARTS: readonly ReadPart[] = [
+  {
+    name: 'label colour',
+    read: (field) => paintedColor(getSlotted(field, 'label'), 'color'),
+  },
+  {
+    name: 'trailing icon colour',
+    read: (field) => paintedColor(getSlotted(field, 'trail'), 'color'),
+  },
+  {
+    name: 'active indicator colour',
+    read: (field) =>
+      paintedColor(
+        getPart(field, '.notched-outline'),
+        'border-block-end-color',
+      ),
+    variants: 'filled',
+  },
+  {
+    name: 'active indicator width',
+    read: (field) =>
+      getComputedStyle(getPart(field, '.notched-outline')).borderBlockEndWidth,
+    variants: 'filled',
+  },
+  {
+    name: 'outline colour',
+    read: (field) =>
+      paintedColor(getOutlineEdge(field), 'border-block-end-color'),
+    variants: 'outlined',
+  },
+  {
+    name: 'outline width',
+    read: (field) =>
+      getComputedStyle(getOutlineEdge(field)).borderBlockEndWidth,
+    variants: 'outlined',
+  },
+];
+
+/*
+ * A field that is hovered and focused is drawn as when only focused, but for
+ * the hover state layer (#437). Each row reads one field when focused, then
+ * hovers it. In error, these rows are also #165's for the states whose error
+ * blocks overlap: `RF-100` keeps what the field drew before it.
+ */
+describe('text field hovered and focused contract', () => {
+  it.each(
+    CASES.flatMap((testCase) =>
+      COMBINED_PARTS.filter(
+        (part) => !part.variants || part.variants === testCase.name,
+      ).flatMap((part) =>
+        (['empty', 'populated'] as const).flatMap((content) =>
+          ([false, true] as const).map((error) => ({
+            ...testCase,
+            part,
+            content,
+            error,
+          })),
+        ),
+      ),
+    ),
+  )(
+    'should draw the $content $tag $name $part.name when hovered and focused, in error: $error, as when only focused (#437)',
+    async ({ tag, outlined, part, content, error }) => {
+      const field = await createField(tag, outlined, {
+        value: content === 'populated' ? 'Value' : undefined,
+      });
+      await enter(field, error ? 'error focus' : 'focus');
+      const focused = part.read(field);
+      await userEvent.hover(field);
+      await nextFrame();
+
+      expect(part.read(field)).toEqual(focused);
+    },
+  );
+
+  it.each(
+    CASES.filter(({ outlined }) => !outlined).flatMap((testCase) =>
+      ([false, true] as const).map((error) => ({ ...testCase, error })),
+    ),
+  )(
+    'should draw the $tag $name state layer when hovered and focused, in error: $error, as when only hovered (#437)',
+    async ({ tag, outlined, error }) => {
+      const field = await createField(tag, outlined, { value: 'Value' });
+      await enter(field, error ? 'error hover' : 'hover');
+      const hovered = stateLayer(field);
+      getPart(field, '.input').focus();
+      await nextFrame();
+
+      expect(stateLayer(field)).toEqual(hovered);
+    },
+  );
+});
+
 type Edge = Readonly<{
   name: string;
   token: string;
@@ -325,6 +657,11 @@ type Edge = Readonly<{
    * The row at rest compares with it, and not with the package's value.
    */
   restToken?: string;
+  /**
+   * The Material token of the focused edge, which the package names by hand.
+   * The focused and error-focused rows compare with it (#426).
+   */
+  focusToken?: string;
   element: (field: HTMLElement) => HTMLElement;
   variants: 'filled' | 'outlined';
 }>;
@@ -334,6 +671,7 @@ const EDGES: readonly Edge[] = [
     name: 'active indicator',
     token: 'active-indicator.thickness',
     restToken: 'md.comp.filled-text-field.active-indicator.height',
+    focusToken: 'md.comp.filled-text-field.focus.active-indicator.thickness',
     element: (field) => getPart(field, '.notched-outline'),
     variants: 'filled',
   },
@@ -347,7 +685,16 @@ const EDGES: readonly Edge[] = [
 
 const EDGE_ROWS = CASES.flatMap((testCase) =>
   EDGES.filter((edge) => edge.variants === testCase.name).flatMap((edge) =>
-    (['rest', 'hover', 'focus', 'disabled'] as const).map((state) => ({
+    (
+      [
+        'rest',
+        'hover',
+        'focus',
+        'error hover',
+        'error focus',
+        'disabled',
+      ] as const
+    ).map((state) => ({
       ...testCase,
       edge,
       state,
@@ -359,16 +706,18 @@ describe('text field edge contract', () => {
   it.each(EDGE_ROWS)(
     'should draw the $tag $name $edge.name at its $state width',
     async ({ tag, outlined, edge, state, ...variant }) => {
-      const expected =
-        state === 'rest' && edge.restToken
-          ? (
-              await commands.resolveMaterialTokens({
-                tokens: [edge.restToken],
-              })
-            ).values[edge.restToken]
-          : (
-              await resolveTokens({ ...variant, outlined }, state, [edge.token])
-            )[edge.token];
+      const materialToken =
+        state === 'rest'
+          ? edge.restToken
+          : state === 'focus' || state === 'error focus'
+            ? edge.focusToken
+            : undefined;
+      const expected = materialToken
+        ? (await commands.resolveMaterialTokens({ tokens: [materialToken] }))
+            .values[materialToken]
+        : (await resolveTokens({ ...variant, outlined }, state, [edge.token]))[
+            edge.token
+          ];
       const field = await createField(tag, outlined, {
         disabled: state === 'disabled',
       });
@@ -582,11 +931,8 @@ describe.each(CASES.filter(({ outlined }) => !outlined))(
 
     // The populated label's line box is centred in the band of its line height
     // below the container's top padding. The line box is the label's slot,
-    // which carries the label's line height and its scale. It fails: the label
-    // is the resting one scaled, so its line box is the resting line height
-    // scaled, and not the populated line height, and its centre sits 1 px
-    // above the band's (repo:RF-97).
-    it.fails('should centre the populated label in its line below the top padding', async () => {
+    // which carries the label's line height and its scale (#162).
+    it('should centre the populated label in its line below the top padding', async () => {
       const field = await createField(testCase.tag, false, {
         value: 'Value',
       });

@@ -1,0 +1,30 @@
+# #431's baseline: why the flat indicator has no track in rows 5 to 7. Read 2026-12-02 by the reviewer in slot c at ada53d2ba.
+
+## Compose, androidx acea2f5c1fbed47dd06e10a320162576e4cb1fd7 (2026-11-04), compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/, read with gh api
+### ProgressIndicator.kt
+    trackColor: Color = ProgressIndicatorDefaults.circularIndeterminateTrackColor,
+    trackColor: Color = ProgressIndicatorDefaults.circularIndeterminateTrackColor,
+    public val circularDeterminateTrackColor: Color
+        @Composable get() = ProgressIndicatorTokens.TrackColor.value
+
+    /** Default track color for a circular indeterminate progress indicator. */
+    public val circularIndeterminateTrackColor: Color
+        @Composable get() = Color.Transparent
+### WavyProgressIndicator.kt
+public fun CircularWavyProgressIndicator(
+    trackColor: Color = WavyProgressIndicatorDefaults.trackColor,
+    public val trackColor: Color
+        @Composable get() = ProgressIndicatorTokens.TrackColor.value
+
+## tproc store: the progress indicator sets' track tokens (no state distinguishes indeterminate)
+md.comp.progress-indicator.circular.track-active-indicator-space
+md.comp.progress-indicator.circular.track.thickness
+md.comp.progress-indicator.circular.thick.track.thickness
+md.comp.progress-indicator.circular.thick.track-active-indicator-space
+md.comp.progress-indicator.track.color
+md.comp.progress-indicator.track.shape
+md.comp.progress-indicator.track.thickness
+md.comp.progress-indicator.active-indicator-track-space
+
+## The indeterminate track rows, tests/progress-indicator/circular-progress-indicator.browser.test.ts:670 and :679, one engine at a time
+chromium, firefox, webkit: 'should draw no track while flat' and 'should draw the wavy track a gap from each of the arc's ends' pass (WebKit read by name with --reporter=verbose)
