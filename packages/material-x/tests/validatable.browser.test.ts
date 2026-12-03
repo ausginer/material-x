@@ -1,16 +1,18 @@
+import { internals } from '@ydinjs/core/element.js';
 import { describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
 import '../src/checkbox/checkbox.ts';
 import '../src/radio/radio.ts';
+import '../src/switch/switch.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
 import { nextFrame } from './browser.ts';
 import type { AccessibilityNode } from './support/accessibility-commands.node.ts';
 
 /**
- * The validation contract that `Validatable` gives the six form controls:
+ * The validation contract that `Validatable` gives the seven form controls:
  * validity follows `setCustomValidity` only, and the error display follows
  * `error` only.
  */
@@ -20,12 +22,16 @@ type ValidatableTag =
   | 'mx-checkbox'
   | 'mx-radio'
   | 'mx-switch-button'
-  | 'mx-switch-icon-button';
+  | 'mx-switch-icon-button'
+  | 'mx-switch';
 
 type ValidatableCase<T extends ValidatableTag = ValidatableTag> = Readonly<{
   tag: T;
-  /** The selector of the accessible control in the shadow tree. */
-  control: string;
+  /**
+   * The selector of the accessible control in the shadow tree, or `null`
+   * where the host is the control and its internals carry its ARIA.
+   */
+  control: string | null;
   /** The control's role in Chromium's accessibility tree. */
   role: string;
 }>;
@@ -43,12 +49,13 @@ const CASES: readonly ValidatableCase[] = [
   { tag: 'mx-radio', control: '#input', role: 'radio' },
   { tag: 'mx-switch-button', control: '.host', role: 'switch' },
   { tag: 'mx-switch-icon-button', control: '.host', role: 'switch' },
+  { tag: 'mx-switch', control: null, role: 'switch' },
 ];
 
 type Fixture<T extends ValidatableTag = ValidatableTag> = Readonly<{
   form: HTMLFormElement;
   element: HTMLElementTagNameMap[T];
-  control: HTMLElement;
+  control: HTMLElement | null;
   /** The number of `submit` events the form has fired. */
   submits: () => number;
 }>;
@@ -78,9 +85,26 @@ function createFixture<T extends ValidatableTag>(
   return {
     form,
     element,
-    control: element.shadowRoot!.querySelector<HTMLElement>(control)!,
+    control:
+      control === null
+        ? null
+        : element.shadowRoot!.querySelector<HTMLElement>(control)!,
     submits: () => submits,
   };
+}
+
+/** The control's `aria-invalid` or `aria-required`: its own, or its host's internals'. */
+function ariaOf(
+  { element, control }: Fixture,
+  name: 'aria-invalid' | 'aria-required',
+): string | null {
+  if (control) {
+    return control.getAttribute(name);
+  }
+
+  const innards = internals(element);
+
+  return name === 'aria-invalid' ? innards.ariaInvalid : innards.ariaRequired;
 }
 
 function hasErrorState({ element }: Fixture): boolean {
@@ -210,7 +234,7 @@ describe.each(CASES)('$tag error display', (testCase) => {
 
     expect({
       state: hasErrorState(fixture),
-      ariaInvalid: fixture.control.getAttribute('aria-invalid'),
+      ariaInvalid: ariaOf(fixture, 'aria-invalid'),
     }).toEqual({ state: true, ariaInvalid: 'true' });
   });
 
@@ -222,7 +246,7 @@ describe.each(CASES)('$tag error display', (testCase) => {
 
     expect({
       state: hasErrorState(fixture),
-      ariaInvalid: fixture.control.getAttribute('aria-invalid'),
+      ariaInvalid: ariaOf(fixture, 'aria-invalid'),
     }).toEqual({ state: false, ariaInvalid: null });
   });
 
@@ -237,7 +261,7 @@ describe.each(CASES)('$tag error display', (testCase) => {
     expect({
       error: fixture.element.error,
       state: hasErrorState(fixture),
-      ariaInvalid: fixture.control.getAttribute('aria-invalid'),
+      ariaInvalid: ariaOf(fixture, 'aria-invalid'),
     }).toEqual({ error: false, state: false, ariaInvalid: null });
   });
 
@@ -251,27 +275,27 @@ describe.each(CASES)('$tag error display', (testCase) => {
     expect({
       error: fixture.element.error,
       state: hasErrorState(fixture),
-      ariaInvalid: fixture.control.getAttribute('aria-invalid'),
+      ariaInvalid: ariaOf(fixture, 'aria-invalid'),
     }).toEqual({ error: true, state: true, ariaInvalid: 'true' });
   });
 });
 
 describe.each(CASES)('$tag required', (testCase) => {
   it('should give the control aria-required while required is set', () => {
-    const { element, control } = createFixture(testCase);
+    const fixture = createFixture(testCase);
 
-    element.required = true;
+    fixture.element.required = true;
 
-    expect(control).toHaveAttribute('aria-required', 'true');
+    expect(ariaOf(fixture, 'aria-required')).toBe('true');
   });
 
   it('should remove aria-required when required is cleared', () => {
-    const { element, control } = createFixture(testCase);
+    const fixture = createFixture(testCase);
 
-    element.required = true;
-    element.required = false;
+    fixture.element.required = true;
+    fixture.element.required = false;
 
-    expect(control).not.toHaveAttribute('aria-required');
+    expect(ariaOf(fixture, 'aria-required')).toBeNull();
   });
 
   it('should leave validity and submission unchanged', () => {

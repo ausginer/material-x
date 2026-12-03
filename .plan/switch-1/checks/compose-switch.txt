@@ -1,0 +1,58 @@
+# Jetpack Compose's Material 3 switch, read 2026-12-02 by the architect on material-x/switch-1
+
+Source: androidx/androidx, branch androidx-main at 71a9187cbddf, fetched raw from GitHub:
+  compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Switch.kt (804 lines)
+  compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SwitchTokens.kt (190 lines, "VERSION: 41.1.19")
+The files aren't committed. Line numbers are Switch.kt's unless named.
+
+## Sizes (SwitchTokens.kt)
+
+TrackWidth 52, TrackHeight 32, TrackOutlineWidth 2, StateLayerSize 40,
+UnselectedHandleWidth/Height 16, SelectedHandleWidth/Height 24, PressedHandleWidth/Height 28,
+SelectedIconSize 16, UnselectedIconSize 16. They equal the store's md.comp.switch values
+(checks/switch-tokens.txt). Compose's HandleWidth/Height 24 has no live store token: the store's
+handle.width/height (20) is deprecated, and with-icon.handle.width/height is 24.
+
+## Geometry
+
+- :289-290  the switch's box is requiredSize(SwitchWidth, SwitchHeight), 52 x 32, with the track's
+            border (TrackOutlineWidth) and background on that box, in the track's shape.
+- :196      minimumInteractiveComponentSize() wraps it, so the measured element is at least 48 high
+            when touch-target enforcement is on. The drawing stays 52 x 32 (:289 wrapContentSize).
+- :297      the thumb is aligned CenterStart: vertically centred.
+- :429-433  the thumb's size: PressedHandleWidth (28) while pressed or dragged; ThumbDiameter (24)
+            when it has content or is checked; UncheckedThumbDiameter (16) otherwise.
+- :450-461  the thumb's centre is at minCenterX = SwitchHeight / 2 (16) plus the drag offset; the
+            checked offset is SwitchWidth - SwitchHeight (20, :160 and :451). So the centre is 16
+            from the start edge unchecked and 16 from the end edge checked, whatever the size.
+- :462      placeRelative: the placement mirrors in RTL.
+- :307-312  the state layer is an unbounded ripple on the thumb, radius StateLayerSize / 2 (20),
+            so a 40 circle centred on the thumb's centre, which extends past the 32-high box.
+- :318-323  thumbContent, when given, is drawn centred in the thumb with the icon colour.
+            :607-608 SwitchDefaults.IconSize = 16. Any composable: the sample uses a check icon.
+
+## Motion
+
+- :158-159  animationSpec = MotionSchemeKeyTokens.FastSpatial ("TODO Load the motionScheme tokens
+            from the component tokens file").
+- :190      the thumb's position animates to the new anchor with it.
+- :443      the thumb's size animates with it.
+- No animateColor or other colour animation in the file: the track, border, thumb and icon colours
+            change at once.
+
+## Colours
+
+- :506      checkedBorderColor = Color.Transparent: a selected track has no outline.
+- :510      uncheckedBorderColor = UnselectedFocusTrackOutlineColor (md.sys.color.outline, as every
+            unselected outline token in the store).
+- :512-539  each disabled colour is the token colour at the token opacity, composited over
+            colorScheme.surface: handle at DisabledSelectedHandleOpacity / DisabledUnselectedHandleOpacity,
+            track and unselected border at DisabledTrackOpacity, icon at the icon opacities.
+            The disabled checked border is transparent.
+
+## Input
+
+- :197-205  toggleable(role = Role.Switch): activation toggles through onCheckedChange, which the
+            caller controls.
+- :207-262  the thumb can also be dragged (AnchoredDraggable, horizontal, reversed in RTL), and a
+            drag that settles on the other anchor calls onCheckedChange.

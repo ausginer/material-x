@@ -1,0 +1,139 @@
+# The switch spec page's measurements table and redline figures, read 2026-12-02 by the architect on material-x/switch-1
+
+Source: the switch spec page's measurements table and four redline figures, supplied 2026-12-02 and
+relayed by the coordinator. The images aren't committed: this file is their record.
+
+## The measurements table, as the page gives it
+
+- Track: height 32dp, width 52dp, outline width 2dp, shape md.sys.shape.corner.full.
+- Handle: height and width 16dp unselected, 24dp with an icon, 24dp selected, 28dp pressed;
+  shape md.sys.shape.corner.full.
+- State layer: size 40dp, shape md.sys.shape.corner.full.
+- Target: size 48dp.
+- Icon: size 16dp selected, 16dp unselected.
+
+Against the store (checks/switch-tokens.txt): every value equals its md.comp.switch token
+(track.height, track.width, track.outline.width, track.shape; unselected.handle.*, with-icon.handle.*,
+selected.handle.*, pressed.handle.*, handle.shape; state-layer.size, state-layer.shape;
+selected.icon.size, unselected.icon.size). The target has no token in the set. The page gives one set
+of measurements and no expressive variant.
+
+## The figures
+
+- 4: unselected and selected, no icon, at rest.
+- 5: the same, pressed, with the state layer.
+- 6: with icons, at rest: a cross in the unselected handle, a check in the selected one.
+- 7: with icons, pressed.
+
+None of them dimensions the handle's place or the state layer's. They are measured here from the
+pixels, with probes/redline-runs.py.txt: a PNG decoder in Python's standard library that lists the
+runs of one colour, two pixels or longer, along one row through the track (colours bucketed by 12).
+Every figure's track is 104 px wide and 52dp, so 2 px is 1dp. A run's ends are inclusive.
+
+- 4, row 301. Unselected: track 387-490, outline 387-390 (2dp), handle 403-434 (16dp), centre at
+  x 419, 32 px (16dp) from the track's start. Selected: track 571-674 with no outline colour, handle
+  619-666 (24dp), centre at x 643, 32 px (16dp) from the track's end (675), 8 px (4dp) from it.
+- 5, row 301. Unselected pressed: handle 391-446 (28dp), centre at x 419 (16dp from the start); the
+  state layer 379-458 (40dp), centred on it. Selected pressed: handle 615-670 (28dp), centre at x 643
+  (16dp from the end); the state layer reaches 682, 40 px (20dp) from the centre.
+- 6, row 301. Unselected with icon: track 355-458, handle 363-410 (24dp) with the cross's strokes in
+  it, centre at x 387, 32 px (16dp) from the start. Selected with icon: track 538-641, handle 586-633
+  (24dp), centre at x 610, 32 px (16dp) from the end (642), with the check's strokes in it.
+- 7, row 296, off the centre row because the "16" annotation line crosses row 304, so the ends are
+  anti-aliased: unselected pressed handle about 367-421 (28dp), centre about x 394, 16dp from the
+  track's start (362); selected pressed handle about 590-645, centre about x 618, 16dp from the end
+  (650). The state layer starts at 355, 20dp before the unselected centre.
+
+So the handle's centre is 16dp, half of track.height, from the inline start while unselected and from
+the inline end while selected, at 16, 24 and 28dp, with and without an icon; the state layer is a 40dp
+circle on it. Compose places them the same way (checks/compose-switch.txt).
+
+## Colours, for information
+
+The handles and tracks have their tokens' colours in tproc's theme: outline (121,116,126),
+surface-container-highest (230,224,233), on-surface-variant (73,69,79) pressed, primary-container
+(234,221,255) selected pressed, white for on-primary. The selected track is (101,85,143), #65558F,
+where tproc's theme gives primary as #6750A4: the figures' theme differs, and both are the token
+md.sys.color.primary. A selected track has no outline in any figure.
+
+## The runs
+
+switch-redline-4.png 1004 600 row 301
+(374, 386, (254, 247, 255))
+(387, 390, (121, 116, 126))
+(391, 402, (230, 224, 233))
+(403, 434, (121, 116, 126))
+(435, 486, (230, 224, 233))
+(487, 490, (121, 116, 126))
+(491, 570, (254, 247, 255))
+(571, 618, (101, 85, 143))
+(619, 666, (255, 255, 255))
+(667, 674, (101, 85, 143))
+(675, 699, (254, 247, 255))
+
+switch-redline-5.png 1004 600 row 301
+(360, 371, (254, 247, 255))
+(374, 378, (254, 247, 255))
+(379, 386, (227, 221, 228))
+(387, 390, (110, 105, 115))
+(391, 446, (73, 69, 79))
+(447, 458, (206, 200, 209))
+(459, 486, (230, 224, 233))
+(487, 490, (121, 116, 126))
+(491, 570, (254, 247, 255))
+(571, 614, (101, 85, 143))
+(615, 670, (234, 221, 255))
+(671, 674, (101, 85, 143))
+(675, 682, (236, 228, 242))
+(683, 699, (254, 247, 255))
+
+switch-redline-6.png 1004 600 row 301
+(342, 354, (254, 247, 255))
+(355, 358, (121, 116, 126))
+(359, 362, (230, 224, 233))
+(363, 383, (121, 116, 126))
+(385, 388, (230, 224, 233))
+(390, 410, (121, 116, 126))
+(411, 454, (230, 224, 233))
+(455, 458, (121, 116, 126))
+(459, 485, (254, 247, 255))
+(486, 488, (50, 47, 53))
+(489, 494, (254, 247, 255))
+(500, 506, (50, 47, 53))
+(508, 537, (254, 247, 255))
+(538, 585, (101, 85, 143))
+(586, 598, (255, 255, 255))
+(603, 610, (255, 255, 255))
+(616, 633, (255, 255, 255))
+(634, 641, (101, 85, 143))
+(642, 659, (254, 247, 255))
+
+switch-redline-7.png 1004 600 row 296
+(340, 342, (254, 247, 255))
+(345, 353, (254, 247, 255))
+(355, 361, (227, 221, 228))
+(363, 366, (110, 105, 115))
+(367, 377, (75, 66, 75))
+(380, 383, (73, 69, 79))
+(385, 387, (230, 224, 233))
+(389, 398, (73, 69, 79))
+(400, 402, (230, 224, 233))
+(404, 407, (73, 69, 79))
+(410, 419, (73, 69, 79))
+(422, 432, (206, 200, 209))
+(434, 459, (230, 224, 233))
+(462, 464, (121, 116, 126))
+(466, 487, (254, 247, 255))
+(491, 495, (50, 47, 53))
+(496, 505, (254, 247, 255))
+(508, 510, (50, 47, 53))
+(513, 545, (254, 247, 255))
+(547, 589, (101, 85, 143))
+(592, 601, (234, 221, 255))
+(604, 623, (234, 221, 255))
+(629, 631, (234, 221, 255))
+(634, 643, (234, 221, 255))
+(646, 648, (101, 85, 143))
+(650, 656, (236, 228, 242))
+(658, 679, (254, 247, 255))
+

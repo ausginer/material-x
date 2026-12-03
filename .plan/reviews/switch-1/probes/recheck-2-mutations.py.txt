@@ -1,0 +1,45 @@
+# The second recheck's mutations of mx-switch's activator (#455), each run on
+# tests/switch/'s browser files in Chromium, Firefox and WebKit, one at a time.
+import subprocess, sys, re, os
+ROOT = '/workspaces/worktrees/h/packages/material-x/'
+CORE = 'src/core/elements/HostCheckableCore.ts'
+FOCUS = """  useEvents(
+    host,
+    {
+      focus() {
+        host.focus();
+      },
+    },
+    activator,
+  );
+"""
+M = [
+ ('M5-NO-REDIRECT', 'a press that focuses the activator leaves focus there', [(CORE, FOCUS, '')]),
+ ('M6-NOT-DISABLED', 'the activator stays enabled while the host is disabled', [(CORE, '      activator.disabled = isDisabled;\n', '')]),
+ ('M7-KEYS-AT-HOST', 'the keys click the host, so their click is replaced', [(CORE, """        event.preventDefault();
+        activator.click();""", """        event.preventDefault();
+        host.click();"""), (CORE, """          releaseSpace();
+          activator.click();""", """          releaseSpace();
+          host.click();""")]),
+ ('M8-NOT-HIDDEN', 'the activator without aria-hidden', [(CORE, "  activator.ariaHidden = 'true';\n", '')]),
+ ('M9-TABBABLE', 'the activator without tabindex -1', [(CORE, '  activator.tabIndex = -1;\n', '')]),
+]
+only = sys.argv[1:]
+for mid, what, edits in M:
+    if only and mid not in only: continue
+    saved = {}
+    for path, old, new in edits:
+        p = ROOT + path; saved.setdefault(p, open(p).read()); cur = open(p).read()
+        assert cur.count(old) == 1, (mid, old)
+        open(p, 'w').write(cur.replace(old, new))
+    print(f'## {mid}: {what}', flush=True)
+    try:
+        for engine in ['chromium', 'firefox', 'webkit']:
+            proj = 'browser' if engine == 'chromium' else 'browser*'
+            out = subprocess.run(['aube','exec','vitest','run','-c','vitest.config.ts','--project',proj,'tests/switch/'], cwd=ROOT, capture_output=True, text=True, timeout=600, env=dict(os.environ, MX_TEST_ENGINES=engine)).stdout
+            out = re.sub(r'\x1b\[[0-9;]*m','',out)
+            print(f'{engine}: tests/switch/ browser files')
+            print('\n'.join(re.sub(r' \d+ms$', '', l.strip()) for l in out.splitlines() if re.search(r'^\s+×|^\s+Tests ', l)), flush=True)
+    finally:
+        for p, src in saved.items(): open(p, 'w').write(src)
+    print(flush=True)

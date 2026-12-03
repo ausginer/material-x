@@ -1,0 +1,125 @@
+# tree.txt: .plan/switch-1/probes/tree.ts, run 2026-12-02 by the implementer in slot h from the repository root at b1564f535, as `node .plan/switch-1/probes/tree.ts <engine>`, one engine at a time.
+# Stage 1 of the switch plan (RD-93 property 3, SW-D2): a host whose internals carry the role switch, named four ways; its shadow parts, a press target and a handle with the two icon slots, have no role.
+#
+# Reading:
+# - Each host is one `switch` node in Chromium, Firefox and WebKit, named by a host aria-label (N0), a <label for> (N1), a wrapping <label> (N2) and a host aria-labelledby (N3, N4). Its parent is the form, or the wrapping label, so no generic or group node is around it.
+# - The handle and the target are ignored (Chromium, WebKit) or have no accessible (Firefox): no second node.
+# - A <label for> and a wrapping <label> focus the host and fire its click in each engine.
+# - The checked state follows internals.ariaChecked in Chromium and Firefox. WebKit's inspector reports no checked state for any switch, the native one included, so it isn't read there.
+# - Disabled and invalid are read in Chromium and WebKit; Firefox's Marionette reports neither for any element here. Required is read in Firefox and WebKit; Chromium's CDP reports it for no switch, the native required one included.
+# So the stopping boundary's first item doesn't apply: no source of SW-D2 leaves the host unnamed, and there is no second node.
+
+# chromium 158.0.8127.18
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  -- unchecked
+  c0 aria host                             {"role":"switch","name":"N0","ignored":false,"checked":"false","invalid":"false","focusable":true,"parent":"form"}
+  c0 aria handle                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c0 aria target                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c1 for host                              {"role":"switch","name":"N1","ignored":false,"checked":"false","invalid":"false","focusable":true,"parent":"form"}
+  c1 for handle                            {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c1 for target                            {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c2 wrap host                             {"role":"switch","name":"N2","ignored":false,"checked":"false","invalid":"false","focusable":true,"parent":"LabelText"}
+  c2 wrap handle                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c2 wrap target                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c3 by host                               {"role":"switch","name":"N3","ignored":false,"checked":"false","invalid":"false","focusable":true,"parent":"form"}
+  c3 by handle                             {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c3 by target                             {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c4 by, disabled, invalid, required host  {"role":"switch","name":"N4","ignored":false,"checked":"false","disabled":true,"invalid":"true","parent":"form"}
+  c4 by, disabled, invalid, required handle {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c4 by, disabled, invalid, required target {"role":"none","name":"","ignored":true,"parent":"switch"}
+  native switch                            {"role":"switch","name":"NN","ignored":false,"checked":"false","invalid":"false","focusable":true,"parent":"form"}
+  native switch, required                  {"role":"switch","name":"NR","ignored":false,"checked":"false","invalid":"true","focusable":true,"parent":"form"}
+  -- checked
+  c0 aria host                             {"role":"switch","name":"N0","ignored":false,"checked":"true","invalid":"false","focusable":true,"parent":"form"}
+  c0 aria handle                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c0 aria target                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c1 for host                              {"role":"switch","name":"N1","ignored":false,"checked":"true","invalid":"false","focusable":true,"parent":"form"}
+  c1 for handle                            {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c1 for target                            {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c2 wrap host                             {"role":"switch","name":"N2","ignored":false,"checked":"true","invalid":"false","focusable":true,"parent":"LabelText"}
+  c2 wrap handle                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c2 wrap target                           {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c3 by host                               {"role":"switch","name":"N3","ignored":false,"checked":"true","invalid":"false","focusable":true,"parent":"form"}
+  c3 by handle                             {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c3 by target                             {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c4 by, disabled, invalid, required host  {"role":"switch","name":"N4","ignored":false,"checked":"true","disabled":true,"invalid":"true","parent":"form"}
+  c4 by, disabled, invalid, required handle {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c4 by, disabled, invalid, required target {"role":"none","name":"","ignored":true,"parent":"switch"}
+  native switch                            {"role":"switch","name":"NN","ignored":false,"checked":"true","invalid":"false","focusable":true,"parent":"form"}
+  native switch, required                  {"role":"switch","name":"NR","ignored":false,"checked":"false","invalid":"true","focusable":true,"parent":"form"}
+# firefox 159.0
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  -- unchecked
+  c0 aria host                             {"description":"","accessibilityId":"fbce188c-0de7-4ab3-88fe-2a260379fea3","label":"N0","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"false","required":"false"}
+  c0 aria handle                           {"accessible":null}
+  c0 aria target                           {"accessible":null}
+  c1 for host                              {"description":"","accessibilityId":"6ff2b64b-4fa3-494b-bbdc-e44cb2429654","label":"N1","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"false","required":"false"}
+  c1 for handle                            {"accessible":null}
+  c1 for target                            {"accessible":null}
+  c2 wrap host                             {"description":"","accessibilityId":"30c5ca52-69ce-419c-bbe1-04c68aac63bd","label":"N2","role":"switch","parent":"5206d514-e68f-46a6-a909-2e5711acac53","children":[],"checked":"false","required":"false"}
+  c2 wrap handle                           {"accessible":null}
+  c2 wrap target                           {"accessible":null}
+  c3 by host                               {"description":"","accessibilityId":"44deca82-cc84-4821-8cf2-63ccdce99288","label":"N3","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"false","required":"false"}
+  c3 by handle                             {"accessible":null}
+  c3 by target                             {"accessible":null}
+  c4 by, disabled, invalid, required host  {"description":"","accessibilityId":"270d1e0b-e944-43b3-b3ee-e6a458170980","label":"N4","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"false","required":"true"}
+  c4 by, disabled, invalid, required handle {"accessible":null}
+  c4 by, disabled, invalid, required target {"accessible":null}
+  native switch                            {"description":"","accessibilityId":"a518247a-ac3b-40c6-90fe-d7420e0c2f65","label":"NN","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"false","required":"false"}
+  native switch, required                  {"description":"","accessibilityId":"c7d492e7-5b46-4675-99ec-4f6fb7e0ef3b","label":"NR","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"false","required":"true"}
+  -- checked
+  c0 aria host                             {"description":"","accessibilityId":"fbce188c-0de7-4ab3-88fe-2a260379fea3","label":"N0","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"true","required":"false"}
+  c0 aria handle                           {"accessible":null}
+  c0 aria target                           {"accessible":null}
+  c1 for host                              {"description":"","accessibilityId":"6ff2b64b-4fa3-494b-bbdc-e44cb2429654","label":"N1","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"true","required":"false"}
+  c1 for handle                            {"accessible":null}
+  c1 for target                            {"accessible":null}
+  c2 wrap host                             {"description":"","accessibilityId":"30c5ca52-69ce-419c-bbe1-04c68aac63bd","label":"N2","role":"switch","parent":"5206d514-e68f-46a6-a909-2e5711acac53","children":[],"checked":"true","required":"false"}
+  c2 wrap handle                           {"accessible":null}
+  c2 wrap target                           {"accessible":null}
+  c3 by host                               {"description":"","accessibilityId":"44deca82-cc84-4821-8cf2-63ccdce99288","label":"N3","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"true","required":"false"}
+  c3 by handle                             {"accessible":null}
+  c3 by target                             {"accessible":null}
+  c4 by, disabled, invalid, required host  {"description":"","accessibilityId":"270d1e0b-e944-43b3-b3ee-e6a458170980","label":"N4","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"true","required":"true"}
+  c4 by, disabled, invalid, required handle {"accessible":null}
+  c4 by, disabled, invalid, required target {"accessible":null}
+  native switch                            {"description":"","accessibilityId":"a518247a-ac3b-40c6-90fe-d7420e0c2f65","label":"NN","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"true","required":"false"}
+  native switch, required                  {"description":"","accessibilityId":"c7d492e7-5b46-4675-99ec-4f6fb7e0ef3b","label":"NR","role":"switch","parent":"b2f0c2b2-5c79-4813-8210-1880e6723649","children":[],"checked":"false","required":"true"}
+# webkit 27.2
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  -- unchecked
+  c0 aria host                             {"exists":true,"role":"switch","name":"N0","required":false,"focused":false,"parent":"form"}
+  c0 aria handle                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c0 aria target                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c1 for host                              {"exists":true,"role":"switch","name":"N1","required":false,"focused":false,"parent":"form"}
+  c1 for handle                            {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c1 for target                            {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c2 wrap host                             {"exists":true,"role":"switch","name":"N2","required":false,"focused":true,"parent":""}
+  c2 wrap handle                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c2 wrap target                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c3 by host                               {"exists":true,"role":"switch","name":"N3","required":false,"focused":false,"parent":"form"}
+  c3 by handle                             {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c3 by target                             {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c4 by, disabled, invalid, required host  {"exists":true,"role":"switch","name":"N4","disabled":true,"invalid":"true","required":true,"parent":"form"}
+  c4 by, disabled, invalid, required handle {"exists":true,"role":"","name":"","ignored":true,"disabled":true,"parent":"switch"}
+  c4 by, disabled, invalid, required target {"exists":true,"role":"","name":"","ignored":true,"disabled":true,"parent":"switch"}
+  native switch                            {"exists":true,"role":"switch","name":"NN","required":false,"focused":false,"parent":"form"}
+  native switch, required                  {"exists":true,"role":"switch","name":"NR","invalid":"true","required":true,"focused":false,"parent":"form"}
+  -- checked
+  c0 aria host                             {"exists":true,"role":"switch","name":"N0","required":false,"focused":false,"parent":"form"}
+  c0 aria handle                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c0 aria target                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c1 for host                              {"exists":true,"role":"switch","name":"N1","required":false,"focused":false,"parent":"form"}
+  c1 for handle                            {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c1 for target                            {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c2 wrap host                             {"exists":true,"role":"switch","name":"N2","required":false,"focused":true,"parent":""}
+  c2 wrap handle                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c2 wrap target                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c3 by host                               {"exists":true,"role":"switch","name":"N3","required":false,"focused":false,"parent":"form"}
+  c3 by handle                             {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c3 by target                             {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c4 by, disabled, invalid, required host  {"exists":true,"role":"switch","name":"N4","disabled":true,"invalid":"true","required":true,"parent":"form"}
+  c4 by, disabled, invalid, required handle {"exists":true,"role":"","name":"","ignored":true,"disabled":true,"parent":"switch"}
+  c4 by, disabled, invalid, required target {"exists":true,"role":"","name":"","ignored":true,"disabled":true,"parent":"switch"}
+  native switch                            {"exists":true,"role":"switch","name":"NN","required":false,"focused":false,"parent":"form"}
+  native switch, required                  {"exists":true,"role":"switch","name":"NR","invalid":"true","required":true,"focused":false,"parent":"form"}
