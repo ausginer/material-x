@@ -1,0 +1,36 @@
+
+# chromium 158.0.8127.18
+tab stops: a-plain>a, instance, a-inert>a, a-aria-hidden>a, instance, button-plain>button, instance, button-inert>button, button-aria-hidden>button, instance, body, before
+a-plain: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: hash #a-plain
+a-inert: pointer over the instance: host :hover true, target :hover true, instance :hover false, hit probe-link-card, hit in shadow host; click: hash #a-inert
+a-aria-hidden: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: hash #a-aria-hidden
+button-plain: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: card's button clicked 1
+button-inert: pointer over the instance: host :hover true, target :hover true, instance :hover false, hit probe-button-card, hit in shadow host; click: card's button clicked 1
+button-aria-hidden: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: card's button clicked 1
+AX link name "Get started Buttons" focusable true children [none(ignored)]
+AX link name "Buttons" focusable true children [none(ignored)]
+AX link name "Buttons" focusable true children [none(ignored)]
+AX button name "Get started Buttons" focusable true children [none(ignored)]
+AX button name "Buttons" focusable true children [none(ignored)]
+AX button name "Get started Buttons" focusable true children [none(ignored)]
+AX button name "Get started" focusable true children [StaticText]
+AX button name "Get started" focusable true children [StaticText]
+AX button name "Get started" focusable true children [StaticText]
+
+# firefox 159.0
+tab stops: a-plain>a, instance, a-inert>a, a-aria-hidden>a, instance, button-plain>button, instance, button-inert>button, button-aria-hidden>button, instance, body, before
+a-plain: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow host; click: hash #a-plain
+a-inert: pointer over the instance: host :hover true, target :hover true, instance :hover false, hit probe-link-card, hit in shadow host; click: hash #a-inert
+a-aria-hidden: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow host; click: hash #a-aria-hidden
+button-plain: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow host; click: card's button clicked 1
+button-inert: pointer over the instance: host :hover true, target :hover true, instance :hover false, hit probe-button-card, hit in shadow host; click: card's button clicked 1
+button-aria-hidden: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow host; click: card's button clicked 1
+
+# webkit 27.2
+tab stops: a-plain>a, instance, a-inert>a, a-aria-hidden>a, instance, button-plain>button, instance, button-inert>button, button-aria-hidden>button, instance, body, before
+a-plain: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: hash #a-plain
+a-inert: pointer over the instance: host :hover true, target :hover true, instance :hover false, hit probe-link-card, hit in shadow host; click: hash #a-inert
+a-aria-hidden: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: hash #a-aria-hidden
+button-plain: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: card's button clicked 1
+button-inert: pointer over the instance: host :hover true, target :hover true, instance :hover false, hit probe-button-card, hit in shadow host; click: card's button clicked 1
+button-aria-hidden: pointer over the instance: host :hover true, target :hover true, instance :hover true, hit instance, hit in shadow instance; click: card's button clicked 1
