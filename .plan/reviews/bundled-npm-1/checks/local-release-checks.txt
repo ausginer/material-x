@@ -1,0 +1,45 @@
+# Local release checks at 3d9592724, worktree b: node v26.13.1, npm 11.20.0, the npm on PATH, as on GitHub's runner in run 47377496591.
+
+$ aube exec just release-check box-quad   # exit 0
+node .scripts/release-check.ts local box-quad
+### @ydinjs/box-quad@1.0.0
+
+- tarball: `ydinjs-box-quad-1.0.0.tgz`
+- shasum (SHA-1), as npm shows it: `58d3073cb6c1a2f1a5525496e5696ade84f0c60c`
+- integrity: `sha512-Cq5LGDEKnAV9glwLu/Pu3z9D22q5IXiY28c9ceSx28A5Azv43KvJOkTpvkbAqmhvCs26TkXwp/rABP7AisDNYA==`
+- sha256: `83f6518241b4bf4ebed395c26e2e1af6e8c695b2c2371648bf66beb088e74ef6`
+
+- `LICENSE`
+- `index.js`
+- `package.json`
+- `index.js.map`
+- `CHANGELOG.md`
+- `README.md`
+- `index.d.ts`
+
+$ aube exec just release-check core   # exit 1; the first 12 lines and the last 12
+node .scripts/release-check.ts local core
+::error title=release-check pack-required::the pack holds no CHANGELOG.md
+::error title=release-check pack-files::Justfile matches no entry of the manifest's files
+::error title=release-check pack-files::utils/ActiveDescendant.js matches no entry of the manifest's files
+::error title=release-check pack-files::traits/attribute-traits.js matches no entry of the manifest's files
+::error title=release-check pack-files::attribute.js matches no entry of the manifest's files
+::error title=release-check pack-files::utils/AttributeClaimer.js matches no entry of the manifest's files
+::error title=release-check pack-files::traits/checkable.js matches no entry of the manifest's files
+::error title=release-check pack-files::traits/composition.js matches no entry of the manifest's files
+::error title=release-check pack-files::traits/disableable.js matches no entry of the manifest's files
+::error title=release-check pack-files::utils/DOM.js matches no entry of the manifest's files
+::error title=release-check pack-files::element.js matches no entry of the manifest's files
+…
+- `pack-excluded`: src/controllers/useSlot.ts is a source, test or record file
+- `pack-excluded`: tests/traits/validatable.browser.test.ts is a source, test or record file
+- `pack-files`: traits/validatable.d.ts matches no entry of the manifest's files
+- `pack-excluded`: tests/traits/validatable.declaration.test.ts is a source, test or record file
+- `pack-excluded`: src/traits/validatable.ts is a source, test or record file
+- `pack-files`: traits/valuable.d.ts matches no entry of the manifest's files
+- `pack-excluded`: src/traits/valuable.ts is a source, test or record file
+- `pack-files`: vite.config.ts matches no entry of the manifest's files
+- `pack-files`: vitest.config.ts matches no entry of the manifest's files
+- `repository-url`: repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+- `repository-directory`: repository.directory is undefined, not packages/core
+error: recipe `release-check` failed on line 133 with exit code 1

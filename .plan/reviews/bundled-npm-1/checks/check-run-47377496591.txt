@@ -1,0 +1,28 @@
+# release.yml run 47377496591 on repo/bundled-npm-1 at 3d9592724 (workflow_dispatch, package=core), job prepare: the setup-node line, the pack step's first lines, and its first and last errors. Read with gh run view --log.
+180:prepare	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-04T16:34:48.5408961Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+prepare	Size	2026-12-04T16:35:10.4967722Z   
+prepare	Pack and check the tarball	﻿2026-12-04T16:35:10.5123067Z ##[group]Run echo "npm $(npm --version)"
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5123367Z ^[[36;1mecho "npm $(npm --version)"^[[0m
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5123600Z ^[[36;1mmkdir -p "$RUNNER_TEMP/release"^[[0m
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5124084Z ^[[36;1mfilename="$(cd "$DIRECTORY" && npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/release" | jq -r '.[0].filename')"^[[0m
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5124565Z ^[[36;1mtarball="$RUNNER_TEMP/release/$filename"^[[0m
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5124949Z ^[[36;1mnode .scripts/release-check.ts package --directory "$DIRECTORY" --tarball "$tarball"^[[0m
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5164535Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5164835Z env:
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5164999Z   NODE_VERSION: 26
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5165179Z   AUBE_VERSION: 2.10.0
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5165364Z   NPM_MIN_VERSION: 11.15.0
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5165569Z   DIRECTORY: packages/core
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5165943Z ##[endgroup]
+prepare	Pack and check the tarball	2026-12-04T16:35:10.5957772Z npm 11.20.0
+prepare	Pack and check the tarball	2026-12-04T16:35:10.8072684Z npm warn Unknown project config "strictDepBuilds". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+567:prepare	Pack and check the tarball	2026-12-04T16:35:14.5201682Z ##[error]the pack holds no CHANGELOG.md
+568:prepare	Pack and check the tarball	2026-12-04T16:35:14.5209627Z ##[error]Justfile matches no entry of the manifest's files
+569:prepare	Pack and check the tarball	2026-12-04T16:35:14.5211206Z ##[error]utils/ActiveDescendant.js matches no entry of the manifest's files
+570:prepare	Pack and check the tarball	2026-12-04T16:35:14.5212784Z ##[error]traits/attribute-traits.js matches no entry of the manifest's files
+…
+743:prepare	Pack and check the tarball	2026-12-04T16:35:14.5436938Z ##[error]vitest.config.ts matches no entry of the manifest's files
+744:prepare	Pack and check the tarball	2026-12-04T16:35:14.5438005Z ##[error]repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+745:prepare	Pack and check the tarball	2026-12-04T16:35:14.5438999Z ##[error]repository.directory is undefined, not packages/core
+927:prepare	Pack and check the tarball	2026-12-04T16:35:14.5530992Z ##[error]Process completed with exit code 1.
+# ##[error] lines in the job: 180
