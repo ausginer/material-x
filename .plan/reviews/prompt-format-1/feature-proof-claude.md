@@ -68,7 +68,7 @@
 
 ### reviewer-2 — tier C: RD-103's quotation of the old §Architecture challenges carries a broken link
 
-- **Finding:** `RD-103.md:38` quotes _"Start a fresh architect using [coordinator-setup.md](coordinator-setup.md), end its prompt…"_ with the link target unchanged. From `.plan/decisions/`, the target is `.plan/decisions/coordinator-setup.md`, which doesn't exist.
+- **Finding:** `RD-103.md:38` quotes _"Start a fresh architect using `[coordinator-setup.md](coordinator-setup.md)`, end its prompt…"_ with the link target unchanged. From `.plan/decisions/`, the target is `.plan/decisions/coordinator-setup.md`, which doesn't exist.
 - **Current contract:** `handoff.md` §Markdown, step 2: validate changed links and anchors. RD-101:32 quotes the same document with its link re-pointed to `../../.agents/docs/coordinator-setup.md`.
 - **Why it is a problem:** a reader of the record who follows the link gets a 404. It doesn't affect behaviour.
 - **Evidence:** `grep -oE '\]\([^)]+\)' .plan/decisions/RD-103.md` gives `](coordinator-setup.md)`, and `ls .plan/decisions/coordinator-setup.md` reports no such file.

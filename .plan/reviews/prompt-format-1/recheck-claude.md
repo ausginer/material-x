@@ -21,7 +21,7 @@
 
 ## reviewer-3
 
-`agent-workflow.md:149` now reads _"There is no challenger role definition. `cl challenger` starts a fresh architect as `Mx Architect Challenger` ([coordinator-setup.md](coordinator-setup.md#start-a-role-session))."_ The false clause about a launcher profile is gone. The anchor `#start-a-role-session` resolves (`coordinator-setup.md:65`). Both now agree with `cl.sh:31` about the profile and its name. **Resolved** as to the profile. The new wording adds recheck-1.
+`agent-workflow.md:149` now reads _"There is no challenger role definition. `cl challenger` starts a fresh architect as `Mx Architect Challenger` ([coordinator-setup.md](../../../.agents/docs/coordinator-setup.md#start-a-role-session))."_ The false clause about a launcher profile is gone. The anchor `#start-a-role-session` resolves (`coordinator-setup.md:65`). Both now agree with `cl.sh:31` about the profile and its name. **Resolved** as to the profile. The new wording adds recheck-1.
 
 ## Findings
 
@@ -35,7 +35,7 @@
 
 ### recheck-2 — tier C: the ruling's quotation of the old line carries a broken link
 
-- **Finding:** the ruling's section on reviewer-3 quotes _"Start a fresh architect using [coordinator-setup.md](coordinator-setup.md)…"_ with the link target unchanged. From `.plan/reviews/prompt-format-1/`, the target doesn't exist.
+- **Finding:** the ruling's section on reviewer-3 quotes _"Start a fresh architect using `[coordinator-setup.md](coordinator-setup.md)`…"_ with the link target unchanged. From `.plan/reviews/prompt-format-1/`, the target doesn't exist.
 - **Current contract:** `handoff.md` §Markdown, step 2. This is the same defect as reviewer-2, which the same commit repaired in RD-103.
 - **Evidence:** `grep -oE '\]\([^)]+\)' .plan/reviews/prompt-format-1/feature-proof-ruling-claude.md` gives `](coordinator-setup.md)`, and there is no `.plan/reviews/prompt-format-1/coordinator-setup.md`.
 - **Required property:** every link in the ruling resolves from its directory.
