@@ -1,0 +1,65 @@
+Readings for the finding on @ydinjs/core's pack contents, by the architect on
+2026-12-04, in worktree d at origin/main a3eb330fa, with the worktree's
+dependencies installed. aube 2.10.0, the version that the root package.json's
+packageManager and the workflows pin. One run each.
+
+The observation is from #497's feature proof
+(.plan/reviews/api-reference-modules-1/feature-proof-claude.md): core's
+package.json has no `files`. Of the packages that aren't private, box-quad,
+material-x, vite-traits-plugin and size-limit-preset-rolldown list `files`,
+and core doesn't.
+
+1. The pack at a3eb330fa.
+   $ aube exec just release-check core
+   It builds core, packs it and checks the tarball (releasing.md, step 6).
+   exit=1. The problems are in release-check-core.txt:
+   - pack-excluded, 68: 32 files under src/ and 36 under tests/;
+   - pack-files, 108: the 96 built files (32 modules, each .js, .js.map and
+     .d.ts, at the top level and under controllers/, traits/ and utils/),
+     docs/check-exports.ts, and the package's configuration files:
+     .oxlintrc.json, .size-limit.json, Justfile, eslint.config.ts, files.json,
+     project.json, tsconfig.json, tsdown.config.ts, typedoc.json,
+     vite.config.ts and vitest.config.ts;
+   - pack-required, 1: the pack holds no CHANGELOG.md, and core has none;
+   - repository-url and repository-directory: the manifest has no
+     `repository`.
+   No side-effects, access, private or registry problem.
+   So without `files` the packer packs the package directory, git-ignored
+   built files included: it doesn't fall back to .gitignore.
+
+2. What `exports` names: 33 entries, the 32 built modules and
+   ./package.json. files.json is an input of tsdown.config.ts.
+
+3. Patterns for `files`, each in a scratch edit of packages/core/package.json
+   with a scratch CHANGELOG.md, restored after:
+   $ aube pack --dry-run
+   | files                                              | packed besides LICENSE, README.md, package.json |
+   | ["*.{d.ts.map,d.ts,js.map,js}"]                    | nothing                                         |
+   | ["controllers/*.{d.ts.map,d.ts,js.map,js}",        | nothing                                         |
+   |  "traits/*.{…}", "utils/*.{…}", "*.{…}"]           |                                                 |
+   | ["*.{js,d.ts}"]                                    | nothing                                         |
+   | ["**/*.{d.ts.map,d.ts,js.map,js}"]                 | nothing                                         |
+   | ["*.js"]                                           | the 3 top-level .js                             |
+   | ["*.js","*.d.ts","*.js.map"]                       | the 9 top-level built files                     |
+   | ["controllers/*.js","controllers/*.d.ts",          | the 96 built files                              |
+   |  "controllers/*.js.map", the same for traits/ and  |                                                 |
+   |  utils/, "*.js","*.d.ts","*.js.map"]               |                                                 |
+   | ["**/*.js","**/*.d.ts","**/*.js.map"]              | the 96 built files and files of vitest's cache  |
+   |                                                    | under node_modules/.vite/                       |
+   | ["*.js","*.d.ts","*.js.map","controllers",         | the 96 built files and CHANGELOG.md             |
+   |  "traits","utils","CHANGELOG.md"]                  |                                                 |
+   The top level has 3 modules: attribute, element and emitter.
+   So at aube 2.10.0:
+   - an entry with braces matches nothing;
+   - an entry without a directory matches the top level only;
+   - CHANGELOG.md is packed only when `files` lists it. No pattern without it
+     packed the scratch CHANGELOG.md.
+   No build writes a .d.ts.map in core.
+
+4. The shape of `files`, as the owner's stated preference, relayed by the
+   coordinator on 2026-12-04. It is input, not a decision: one entry for the
+   top level and one for each subdirectory that the build writes, each of the
+   form `<dir>/*.{d.ts.map,d.ts,js.map,js}`, with the packer relied on for
+   package.json and LICENSE. Reading 3 bears on it: at aube 2.10.0 the brace
+   form packs no built file, the same entries without braces pack the 96, and
+   CHANGELOG.md needs its own entry, as box-quad lists it.
