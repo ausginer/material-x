@@ -127,14 +127,14 @@ function animationOf(element: Element): Animation {
   return animations[0]!;
 }
 
-/** The value with the running animation paused at `ms`. */
-function valueAt(element: Element, ms: number): number {
+/** The value of `property` with the running animation paused at `ms`. */
+function valueAt(element: Element, ms: number, property = PROPERTY): number {
   const animation = animationOf(element);
 
   animation.pause();
   animation.currentTime = ms;
 
-  return parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY));
+  return parseFloat(getComputedStyle(element).getPropertyValue(property));
 }
 
 function endOf(element: Element): number {
@@ -262,14 +262,39 @@ describe('Spring', () => {
   it('should move to its target at once under reduced motion', () => {
     const element = createElement(FAST_SPATIAL);
 
-    // Every query matches, `prefers-reduced-motion: reduce` among them. The
-    // stub runs in every engine, where emulating the media feature doesn't.
-    vi.spyOn(MediaQueryList.prototype, 'matches', 'get').mockReturnValue(true);
+    // Only the reduced-motion query matches, compared as the engine
+    // serializes it. The stub runs in every engine, where emulating the media
+    // feature doesn't.
+    const matchMedia = window.matchMedia.bind(window);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').media;
+
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => {
+      const list = matchMedia(query);
+
+      return list.media === reduce
+        ? Object.create(list, { matches: { value: true } })
+        : list;
+    });
     createSpring(element).to(1);
 
     expect(
       parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY)),
     ).toBe(1);
+  });
+
+  it('should move a standard property by its CSS name', () => {
+    const element = createElement(FAST_SPATIAL);
+    new Spring(element, 'flex-grow', '--k', '--z').to(1);
+
+    for (const ms of [50, 139, 250]) {
+      const [x] = oracle(FAST_SPATIAL, -1, 0, ms / 1000);
+
+      expect(
+        Math.abs(valueAt(element, ms, 'flex-grow') - (1 + x)),
+      ).toBeLessThanOrEqual(TOLERANCE + PRECISION);
+    }
+
+    expect(valueAt(element, 348, 'flex-grow')).toBe(1);
   });
 
   it('should keep one animation and write no attribute', async () => {

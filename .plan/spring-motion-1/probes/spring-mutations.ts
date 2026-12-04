@@ -141,6 +141,28 @@ const mutations: readonly Mutation[] = [
     expected: 'R9',
   },
   {
+    name: 'the CSS name given unchanged to the keyframes',
+    file: SPRING,
+    edits: [
+      [
+        'const property = this.#keyframeProperty;',
+        'const property = this.#property;',
+      ],
+    ],
+    expected: 'R13',
+  },
+  {
+    name: 'another media query than prefers-reduced-motion',
+    file: SPRING,
+    edits: [
+      [
+        "const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';",
+        "const REDUCED_MOTION = '(prefers-color-scheme: dark)';",
+      ],
+    ],
+    expected: 'R8',
+  },
+  {
     name: 'one hand-written row kept in the table',
     file: TABLE,
     edits: [

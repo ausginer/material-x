@@ -68,3 +68,16 @@ Brotli, with size-limit and the Rolldown preset. No limit applies before the fir
 ## The loading indicator's baseline, re-recorded
 
 **Dated 2026-12-04,** under the architect's [ruling](spring-motion-plan.md#ruling-on-the-loading-indicators-baseline-2026-12-04). `git diff --quiet origin/main...origin/core/spring-motion-1 -- .github/` exited 0, so #524 took the `record-baselines` label. The baselines run 47435649422 succeeded and opened #527, at `41b6ca860`, which is the owner's to merge. It changes one baseline: `packages/material-x/tests/loading-indicator/__screenshots__/loading-indicator.visual.browser.test.ts/loading-indicators-chromium-linux.png`. No other baseline changed.
+
+## Remediation of the feature proof
+
+**Dated 2026-12-04,** on items 1 to 4 of the plan's [rulings on the feature proof](spring-motion-plan.md#rulings-on-the-feature-proof-2026-12-04), from `e8b2f491d`. The [feature proof](../reviews/spring-motion-1/feature-proof-claude.md) found `reviewer-1` to `reviewer-4`.
+
+- **`reviewer-1`.** `Spring` takes the property's CSS name. It reads the name with `getPropertyValue`, and its keyframes take the name that a keyframe object takes: a custom property's as it is, and a standard property's in camelCase, so `flexGrow` for `flex-grow`. The constructor converts the name once. The JSDoc says that the name is the CSS name, and it names `flex-grow`.
+  - **R13,** _should move a standard property by its CSS name_, with no engine condition, moves `flex-grow` on the fast spatial spring. At 50, 139 and 250 ms its value is the closed form's within the rows' tolerance, and at 348 ms it is 1.
+  - **Witness:** with the CSS name given unchanged to the keyframes, R13 fails and no other row does.
+- **`reviewer-2`.** R8's stub wraps `matchMedia`. For a query whose `media` equals the engine's serialization of `(prefers-reduced-motion: reduce)`, it returns the engine's list with `matches` true. For every other query, it returns the engine's list unchanged. The row still has no engine condition.
+  - **Witness:** with the class reading `(prefers-color-scheme: dark)`, R8 fails in Chromium and no other row does.
+- **`reviewer-4`.** `@ydinjs/core` moved from `dependencies` to `devDependencies` in `packages/tproc/package.json`, as `repo:RD-115` decides, and the lockfile records it. tproc builds, and T1's 13 rows pass. A search of tproc's build output, its `.js` and `.d.ts` files outside `src`, `tests`, `scripts` and `node_modules`, finds no `@ydinjs/core`.
+- **`reviewer-3`** changes no code: `repo:RD-114` states the tolerance that E2 tests.
+- **Runs, in Chromium:** `packages/core/tests/utils/spring.browser.test.ts`, 39 rows, and `packages/tproc/tests/default/motion-effects.node.test.ts`, 13 rows. Format, lint and typecheck pass on the changed files. [`checks/spring-mutations.txt`](checks/spring-mutations.txt) is rerun with the two new mutations: every mutation fails the rows the plan names. The recheck repeats R13's and R8's mutations in the three engines.

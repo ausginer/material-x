@@ -217,16 +217,19 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  * `currentTime` is the state: pausing or seeking it moves where the next spring
  * starts. The class writes no attribute and no inline style.
  *
- * The property holds a `<number>`: a custom property registered with `syntax:
- * '<number>'`, or a property such as `opacity`. A custom property that isn't
- * registered doesn't interpolate. The spring's stiffness and damping are read
- * from two custom properties of the element, at each {@link Spring.to}, so the
- * element is connected then. Under `prefers-reduced-motion: reduce` the value
- * moves to its target at once.
+ * The property is named as in CSS, and holds a `<number>`: a custom property
+ * registered with `syntax: '<number>'`, or a property such as `opacity` or
+ * `flex-grow`. A custom property that isn't registered doesn't interpolate.
+ * The spring's stiffness and damping are read from two custom properties of the
+ * element, at each {@link Spring.to}, so the element is connected then. Under
+ * `prefers-reduced-motion: reduce` the value moves to its target at once.
  */
 export class Spring {
   readonly #element: Element;
   readonly #property: string;
+  // The name that a keyframe object takes: a custom property's as it is, and
+  // a standard property's in camelCase, as `flexGrow` for `flex-grow`.
+  readonly #keyframeProperty: string;
   readonly #stiffness: string;
   readonly #damping: string;
   #animation: Animation | undefined;
@@ -236,7 +239,8 @@ export class Spring {
 
   /**
    * @param element - The element whose property moves.
-   * @param property - The property's name, such as `--press` or `opacity`.
+   * @param property - The property's CSS name, such as `--press`, `opacity`
+   *   or `flex-grow`.
    * @param stiffness - The name of the custom property that holds the
    *   spring's stiffness, a finite number greater than 0.
    * @param damping - The name of the custom property that holds the spring's
@@ -250,6 +254,11 @@ export class Spring {
   ) {
     this.#element = element;
     this.#property = property;
+    this.#keyframeProperty = property.startsWith('--')
+      ? property
+      : property.replace(/-([a-z])/gu, (_, letter: string) =>
+          letter.toUpperCase(),
+        );
     this.#stiffness = stiffness;
     this.#damping = damping;
   }
@@ -316,7 +325,7 @@ export class Spring {
   }
 
   #play(target: number, motion: SpringMotion | undefined): void {
-    const property = this.#property;
+    const property = this.#keyframeProperty;
     const duration = motion?.duration ?? 0;
     let keyframes: Keyframe[] = [{ [property]: target }];
 
