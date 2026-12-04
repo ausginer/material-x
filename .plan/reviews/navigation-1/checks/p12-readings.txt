@@ -1,0 +1,45 @@
+# Feature proof of #515 at ef27944a6: P12 readings, from p12-probe-1.ts and p12-probe-2.ts, each run as
+# tests/navigation/zz-probe.browser.test.ts with MX_TEST_ENGINES=<engine> aube exec just test --silent=false <file>.
+# The file was removed after the runs.
+
+## p12-probe-1.ts
+
+PROBE-P12 firefox { "scaleBefore": "0 1", "t0": { "scale": "0 1", "transition": "scale 0.35s cubic-bezier(0.42, 1.67, 0.21, 0.9)", "shadowRoot": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ], "document": [], "indicatorSubtree": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ], "anchorSubtree": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ] }, "samples": [ "30ms: 0.19394 1", "60ms: 0.567128 1", "120ms: 1.07442 1", "400ms: 1" ]}
+PROBE-RM firefox { "t0": { "matches": true, "scale": "1", "transitionProperty": "none", "shadowRoot": [] }, "at60": "1", "at460": "1"}
+PROBE-P3 firefox ltr {"ends":[165.8000030517578,165.81668090820312],"diff":-0.0166778564453125,"widths":[142.21665954589844,148.23333740234375,140.0500030517578,137.88333129882812]}
+PROBE-P3 firefox rtl {"ends":[165.8000030517578,165.81666564941406],"diff":-0.01666259765625,"widths":[142.21665954589844,148.23333740234375,140.0500030517578,137.88333129882812]}
+
+PROBE-P12 webkit { "scaleBefore": "0 1", "t0": { "scale": "0 1", "transition": "scale 0.35s cubic-bezier(0.42, 1.67, 0.21, 0.9)", "shadowRoot": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ], "document": [], "indicatorSubtree": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ], "anchorSubtree": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ] }, "samples": [ "30ms: 0.35183 1", "60ms: 0.691494 1", "120ms: 1.083832 1", "400ms: 1" ]}
+PROBE-RM webkit { "t0": { "matches": true, "scale": "0 1", "transitionProperty": "scale", "shadowRoot": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ] }, "at60": "0.691494 1", "at460": "1"}
+PROBE-P3 webkit ltr {"ends":[165.8125,165.828125],"diff":-0.015625,"widths":[142.203125,148.234375,140.046875,137.875]}
+PROBE-P3 webkit rtl {"ends":[165.8125,165.828125],"diff":-0.015625,"widths":[142.203125,148.234375,140.046875,137.875]}
+
+PROBE-P12 chromium { "scaleBefore": "0 1", "t0": { "scale": "0 1", "transition": "scale 0.35s cubic-bezier(0.42, 1.67, 0.21, 0.9)", "shadowRoot": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ], "document": [], "indicatorSubtree": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ], "anchorSubtree": [ { "type": "CSSTransition", "property": "scale", "target": "indicator", "pseudo": "::before", "playState": "running", "duration": 350, "easing": "cubic-bezier(0.42, 1.67, 0.21, 0.9)" } ] }, "samples": [ "30ms: 0.190126 1", "60ms: 0.563934 1", "120ms: 1.07422 1", "400ms: 1" ]}
+PROBE-RM chromium { "t0": { "matches": true, "scale": "1", "transitionProperty": "none", "shadowRoot": [] }, "at60": "1", "at460": "1"}
+PROBE-P3 chromium ltr {"ends":[165.8125,165.828125],"diff":-0.015625,"widths":[142.203125,148.234375,140.046875,137.875]}
+PROBE-P3 chromium rtl {"ends":[165.8125,165.828125],"diff":-0.015625,"widths":[142.203125,148.234375,140.046875,137.875]}
+
+## p12-probe-2.ts, at the head
+PROBE-ROW firefox {"found":false,"scaleAfter":"1"}
+PROBE-PREREAD firefox {"before":"0 1","found":true}
+PROBE-FRAME firefox {"found":true}
+PROBE-RM2 firefox {"found":false,"scale":"1","tp":"none"}
+PROBE-RMB firefox {"found":false,"scale":"1","tp":"none"}
+PROBE-ROW webkit {"found":true,"scaleAfter":"0 1"}
+PROBE-PREREAD webkit {"before":"0 1","found":true}
+PROBE-FRAME webkit {"found":true}
+PROBE-RM2 webkit {"found":true,"scale":"0 1","tp":"scale"}
+PROBE-RMB webkit {"found":true,"scale":"0 1","tp":"scale"}
+PROBE-ROW chromium {"found":true,"scaleAfter":"0 1"}
+PROBE-PREREAD chromium {"before":"0 1","found":true}
+PROBE-FRAME chromium {"found":true}
+PROBE-RM2 chromium {"found":false,"scale":"1","tp":"none"}
+PROBE-RMB chromium {"found":false,"scale":"1","tp":"none"}
+
+## p12-probe-2.ts, with the reduced-motion rule removed from styles/item/main.styles.css (restored after)
+PROBE-RM2 chromium {"found":true,"scale":"0 1","tp":"scale"}
+PROBE-RMB chromium {"found":true,"scale":"0 1","tp":"scale"}
+PROBE-RM2 firefox {"found":true,"scale":"0 1","tp":"scale"}
+PROBE-RMB firefox {"found":true,"scale":"0 1","tp":"scale"}
+PROBE-RM2 webkit {"found":true,"scale":"0 1","tp":"scale"}
+PROBE-RMB webkit {"found":true,"scale":"0 1","tp":"scale"}
