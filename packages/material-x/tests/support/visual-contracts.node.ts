@@ -78,6 +78,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     linearProgressIndicator,
     circularProgressIndicator,
     switchDefault,
+    split,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -114,11 +115,13 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/progress-indicator/styles/linear/tokens.ts'),
     import('../../src/progress-indicator/styles/circular/tokens.ts'),
     import('../../src/switch/styles/default/tokens.ts'),
+    import('../../src/button/styles/split/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
   // [xsmall, small, medium, large, xlarge]. The extended FAB's array starts with
-  // its small size and ends with large and medium.
+  // its small size and ends with large and medium. The split button's starts
+  // with its small size and goes on with xsmall, medium, large and xlarge.
   return {
     'button.size.xsmall': size.mainTokens[0]!,
     'button.size.small': size.defaultSizeMainTokens,
@@ -135,6 +138,11 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'button-group.standard.medium': standard.standardTokens[2]!,
     'button-group.standard.large': standard.standardTokens[3]!,
     'button-group.standard.xlarge': standard.standardTokens[4]!,
+    'split-button.xsmall': split.sizeTokens[1]!,
+    'split-button.small': split.sizeTokens[0]!,
+    'split-button.medium': split.sizeTokens[2]!,
+    'split-button.large': split.sizeTokens[3]!,
+    'split-button.xlarge': split.sizeTokens[4]!,
     'button-group.connected.xsmall': connected.connectedTokens[0]!,
     'button-group.connected.small': connected.connectedTokens[1]!,
     'button-group.connected.medium': connected.connectedTokens[2]!,

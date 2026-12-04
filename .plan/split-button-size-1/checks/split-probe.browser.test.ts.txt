@@ -1,0 +1,78 @@
+/*
+ * The split button's geometry at each size: paddings, chevron size and
+ * position, part widths, and the inner and outer corners at rest, hovered,
+ * pressed and open. It reads the rendered boxes and computed styles only, and
+ * fails with its readings as JSON so the run prints them.
+ */
+import { it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/button/split-button.ts';
+import { settleAnimations } from '../browser.ts';
+
+const SIZES = ['xsmall', 'small', 'medium', 'large', 'xlarge'] as const;
+const round = (n: number) => Math.round(n * 100) / 100;
+
+it('reads the split button', async () => {
+  const out: Record<string, unknown>[] = [];
+  for (const size of SIZES) {
+    const split = document.createElement('mx-split-button');
+    if (size !== 'small') split.setAttribute('size', size);
+    split.setAttribute('secondarylabel', 'More');
+    split.textContent = 'Save';
+    document.body.append(split);
+    const lead = split.shadowRoot!.querySelector<HTMLElement>('[part=leading]')!;
+    const trail = split.shadowRoot!.querySelector<HTMLElement>('[part=trailing]')!;
+    const chevron = split.shadowRoot!.querySelector<HTMLElement>('mx-icon')!;
+    const leadBox = () => lead.shadowRoot!.querySelector<HTMLElement>('.host')!;
+    const trailBox = () => trail.shadowRoot!.querySelector<HTMLElement>('.host')!;
+    const settle = async () => {
+      for (const e of [split, lead, trail, chevron, leadBox(), trailBox()]) await settleAnimations(e);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    };
+    // Corners as [start-start, start-end, end-end, end-start] in LTR:
+    // top-left, top-right, bottom-right, bottom-left.
+    const corners = (e: HTMLElement) => {
+      const s = getComputedStyle(e);
+      return [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map((v) => round(parseFloat(v)));
+    };
+    const both = () => ({ leading: corners(leadBox()), trailing: corners(trailBox()) });
+    const chevronOffset = () => {
+      const t = trailBox().getBoundingClientRect();
+      const c = chevron.getBoundingClientRect();
+      return round(c.left + c.width / 2 - (t.left + t.width / 2));
+    };
+    await settle();
+    const row: Record<string, unknown> = {
+      size,
+      hostSizeState: SIZES.filter((s) => split.matches(`:state(${s})`)),
+      height: round(leadBox().getBoundingClientRect().height),
+      leadingPadding: [getComputedStyle(leadBox()).paddingInlineStart, getComputedStyle(leadBox()).paddingInlineEnd],
+      trailingPadding: [getComputedStyle(trailBox()).paddingInlineStart, getComputedStyle(trailBox()).paddingInlineEnd],
+      trailingWidth: round(trailBox().getBoundingClientRect().width),
+      chevronSize: [round(chevron.getBoundingClientRect().width), round(chevron.getBoundingClientRect().height)],
+      chevronOffsetAtRest: chevronOffset(),
+      rest: both(),
+    };
+    await userEvent.hover(leadBox());
+    await settle();
+    row.leadingHovered = both();
+    await userEvent.hover(trailBox());
+    await settle();
+    row.trailingHovered = both();
+    for (const [name, box] of [['leadingPressed', leadBox], ['trailingPressed', trailBox]] as const) {
+      const r = box().getBoundingClientRect();
+      await commands.pointerPress(r.left + r.width / 2, r.top + r.height / 2);
+      await settle();
+      row[name] = both();
+      await commands.pointerRelease();
+    }
+    await userEvent.unhover(trailBox());
+    split.toggleAttribute('open', true);
+    await settle();
+    row.open = both();
+    row.chevronOffsetOpen = chevronOffset();
+    out.push(row);
+    split.remove();
+  }
+  throw new Error(`PROBE ${JSON.stringify(out)}`);
+});
