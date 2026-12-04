@@ -1,0 +1,23 @@
+# PR #498 recheck, worktree h at 9126ff6fa (detached), one run each.
+
+== 1. From a clean state
+$ aube exec just clean-build
+exit=0. Absent afterwards: packages/core/index.d.ts, packages/vite-traits-plugin/index.d.ts,
+packages/vite-custom-element-assets/index.d.ts, packages/material-x/custom-elements.json.
+$ aube exec just typecheck   (sampled: peak summed VmRSS of the process tree, each tsrs with its cwd, every 100 ms)
+nx run-many -t typecheck --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x --skipNxCache
+ NX   16 tasks: 16 succeeded
+nx run @ydinjs/material-x:build:cem --skipNxCache
+tsrs -p tsconfig.json --noEmit
+exit=0 ms=9956 peak_rss_mb=1606
+last package-check tsrs sample at 6528 ms; root tsrs from 8397 ms, peak 1005 MB
+Written again: both plugins' index.d.ts and custom-elements.json.
+
+== 2. The build tasks of the package checks: nx run-many -t typecheck <the nine> --graph=stdout
+16 tasks; builds: @ydinjs/box-quad, core, drag, tproc, vite-custom-element-assets, vite-traits-plugin, size-limit-preset-rolldown.
+The recipe's other lines: nx run @ydinjs/material-x:build:cem, then tsrs -p tsconfig.json --noEmit. No other build of either plugin.
+
+== 3. #489's witness: appended 'export const witness489review: number = "not a number";' to .scripts/finding.ts
+.scripts/finding.ts(381,14): error TS2322: Type 'string' is not assignable to type 'number'.
+error: recipe `typecheck` failed on line 152 with exit code 2
+exit=2. Restored from a copy; the recipe then: exit=0.
