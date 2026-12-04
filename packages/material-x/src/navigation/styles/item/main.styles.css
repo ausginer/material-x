@@ -1,9 +1,10 @@
 /*
  * A navigation item. Its container gives it each value that differs between
  * containers, as private custom properties on the item's host: the item's
- * structure, the type of its label, its colours, its state layers and its
- * badge's offsets. The container gives it its layout too, which the item
- * mirrors as the `vertical` or `horizontal` state.
+ * structure, the type of its label, its colours and its state layers. The
+ * container gives it its layout too, which the item
+ * mirrors as the `vertical` or `horizontal` state. A property that only some
+ * containers set is read with the value of the containers that don't.
  *
  * The anchor is the item's box and a grid, whose items are the active
  * indicator, the icon, the label and the badge. The indicator paints its fill
@@ -52,9 +53,9 @@
 }
 
 /*
- * Vertical: the icon centred in the indicator, and the label below it. The
- * tracks have fixed sizes, so that in a bar made taller by another item's
- * label, the item keeps its content at the top.
+ * Vertical: the icon centred in the indicator, and the label below it, inside
+ * the item's inline padding. The tracks have fixed sizes, so that in a bar
+ * made taller by another item's label, the item keeps its content at the top.
  */
 :host(:state(vertical)) .host {
   grid-template-columns: minmax(0, 1fr) var(--_item-icon-size) minmax(0, 1fr);
@@ -69,7 +70,9 @@
     '. . .'
     'label label label';
   align-content: start;
+  min-block-size: var(--_item-container-height, auto);
   padding-block: var(--_container-between-space);
+  padding-inline: var(--_leading-space, 0) var(--_trailing-space, 0);
 }
 
 :host(:state(vertical)) .indicator {
@@ -81,23 +84,32 @@
 /*
  * Horizontal: the icon and the label side by side, in an indicator as wide as
  * both with its spaces. The item centres them on the block axis.
+ *
+ * The last track follows the indicator. It is empty where the item is as wide
+ * as its content. A container whose item spans it makes the track take the
+ * rest of the item's width, so that the indicator keeps hugging the icon and
+ * the label at the item's inline start. Such a container also stretches the
+ * indicator over the item's block size, which a wrapped label makes taller
+ * than the indicator's own.
  */
 :host(:state(horizontal)) .host {
   grid-template-columns:
     var(--_active-indicator-leading-space) var(--_item-icon-size)
     var(--_active-indicator-icon-label-space) auto
-    var(--_active-indicator-trailing-space);
+    var(--_active-indicator-trailing-space) var(--_indicator-end-track, 0px);
   grid-template-rows: 1fr var(--_item-icon-size) 1fr;
   grid-template-areas:
-    '. . . label .'
-    '. icon . label .'
-    '. . . label .';
+    '. . . label . .'
+    '. icon . label . .'
+    '. . . label . .';
   padding-inline: var(--_padding-inline);
 }
 
 :host(:state(horizontal)) .indicator {
-  grid-area: 1 / 1 / -1 / -1;
-  align-self: center;
+  grid-area: 1 / 1 / -1 / 6;
+  align-self: var(--_indicator-align, center);
+  block-size: auto;
+  min-block-size: var(--_active-indicator-height);
 }
 
 .indicator {
@@ -213,7 +225,7 @@
 
 /*
  * The badge's slot is the icon's box. The badge's bottom leading corner is
- * the container's offsets away from the icon's top trailing corner, inward on
+ * the item's offsets away from the icon's top trailing corner, inward on
  * the inline axis and down on the block axis. A large badge, which has text,
  * takes the large offsets.
  */
@@ -225,12 +237,12 @@
 
   &::slotted(*) {
     position: absolute;
-    inset-inline-start: calc(100% - var(--_item-badge-offset-inline));
-    inset-block-end: calc(100% - var(--_item-badge-offset-block));
+    inset-inline-start: calc(100% - var(--_badge-offset-inline));
+    inset-block-end: calc(100% - var(--_badge-offset-block));
   }
 
   &::slotted(:state(large)) {
-    inset-inline-start: calc(100% - var(--_item-badge-large-offset-inline));
-    inset-block-end: calc(100% - var(--_item-badge-large-offset-block));
+    inset-inline-start: calc(100% - var(--_badge-large-offset-inline));
+    inset-block-end: calc(100% - var(--_badge-large-offset-block));
   }
 }

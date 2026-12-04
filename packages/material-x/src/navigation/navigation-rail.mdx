@@ -1,0 +1,199 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './navigation-rail.stories';
+
+export const TAG = 'mx-navigation-rail';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/navigation/navigation-rail.js';
+import '@ydinjs/material-x/navigation/navigation-item.js';`;
+export const usageSnippet = `<mx-navigation-rail aria-label="Main">
+  <mx-icon-button slot="menu" color="standard" aria-label="Navigation menu" aria-expanded="false">
+    <mx-icon>menu</mx-icon>
+  </mx-icon-button>
+  <mx-fab slot="fab" aria-label="Compose" extended="closed">
+    <mx-icon slot="icon">edit</mx-icon>
+    Compose
+  </mx-fab>
+  <mx-navigation-item href="/" selected>
+    <mx-icon slot="icon">home</mx-icon>
+    Home
+  </mx-navigation-item>
+  <mx-navigation-item href="/inbox">
+    <mx-icon slot="icon">inbox</mx-icon>
+    Inbox
+  </mx-navigation-item>
+</mx-navigation-rail>`;
+export const toggleSnippet = `const rail = document.querySelector('mx-navigation-rail');
+const menu = rail.querySelector('[slot="menu"]');
+const fab = rail.querySelector('[slot="fab"]');
+menu.addEventListener('click', () => {
+  const expanded = !rail.expanded;
+  rail.expanded = expanded;
+  menu.setAttribute('aria-expanded', String(expanded));
+  menu.querySelector('mx-icon').textContent = expanded ? 'menu_open' : 'menu';
+  fab.extended = expanded ? 'open' : 'closed';
+});`;
+export const placementSnippet = `mx-navigation-rail {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-end: 1px solid var(--md-sys-color-outline-variant);
+}
+main {
+  margin-inline-start: 96px;
+}
+mx-navigation-rail[expanded] ~ main {
+  margin-inline-start: 220px;
+}`;
+export const windowSizeSnippet = `const rail = document.querySelector('mx-navigation-rail');
+const bar = document.querySelector('mx-navigation-bar');
+const medium = matchMedia('(width >= 600px)');
+function update() {
+  rail.hidden = !medium.matches;
+  bar.hidden = medium.matches;
+}
+medium.addEventListener('change', update);
+update();`;
+export const widerSnippet = `mx-navigation-rail[expanded] {
+  inline-size: 300px;
+}`;
+
+<Meta of={Stories} />
+
+# Navigation rail
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar">navigation bar</LinkTo>. Each item needs `href`, a label and an icon.
+
+## Examples
+
+### Collapsed
+
+<Canvas of={Stories.Collapsed} />
+
+### Expanded
+
+<Canvas of={Stories.Expanded} />
+
+### A menu button only
+
+<Canvas of={Stories.MenuOnly} />
+
+### A FAB only
+
+<Canvas of={Stories.FABOnly} />
+
+### A wider expanded rail
+
+<Canvas of={Stories.Wider} />
+
+## Playground
+
+<LinkTo kind="Navigation rail" story="Playground">
+  Playground
+</LinkTo>
+
+## Expanding and collapsing
+
+- Omitted, `expanded` gives the collapsed rail: 96px wide, with the label below each icon.
+- `expanded` gives the expanded rail: 220px wide, with the label beside each icon. Each item spans the rail, and its indicator hugs the icon and the label.
+- The page expands and collapses the rail. The rail never changes `expanded` itself, and writes no attribute of the elements in its slots. The page's handler on the menu button sets `expanded`, and also the button's `aria-expanded` and icon, and the FAB's `extended`:
+
+<Source code={toggleSnippet} language="js" />
+
+- The rail's width changes with a transition, and its items change their layout at once. Each icon keeps its place on the inline axis. With reduced motion, the width changes at once.
+- A page may add destinations while the rail is expanded, and remove them when it collapses.
+- The expanded rail is 220px wide unless the page sets its `inline-size`, and never wider than 360px:
+
+<Source code={widerSnippet} language="css" />
+
+## Position and window size
+
+- The rail doesn't position itself. The page places it on the window's leading edge, sets its block size, and moves its own content by the rail's width. A divider on the rail's inline end is a border:
+
+<Source code={placementSnippet} language="css" />
+
+- When the rail's content is taller than the rail, the rail scrolls it.
+- The rail states no breakpoint. Material uses the rail from medium windows, 600px and wider, and the <LinkTo kind="Navigation bar">navigation bar</LinkTo> below them. A medium window may show the bar with horizontal items instead. The page shows the rail or the bar by its own window size class, never both:
+
+<Source code={windowSizeSnippet} language="js" />
+
+## Menu and FAB
+
+- The `menu` slot takes the menu button, an `mx-icon-button`. The page names it and gives it its handler.
+- The `fab` slot takes an `mx-fab`. In the rail, the FAB rests at elevation level 0. A page's own `--md-fab-level` on the FAB wins.
+
+## Badges and selection
+
+The items take badges and selection as on the <LinkTo kind="Navigation bar">navigation bar</LinkTo>. In both rails, a badge sits at its icon's top trailing corner.
+
+<Canvas of={Stories.Badges} />
+
+## Accessibility
+
+- **Landmark:** the rail is a `navigation` landmark. Name it with `aria-label`, such as `"Main"`.
+- **Menu button:** the page keeps its `aria-expanded` in step with the rail's `expanded`.
+- **Items:** each item is a link, named by its label and its badge. A selected item's link has `aria-current="page"`.
+- **Keyboard:** Tab moves to the menu button, the FAB, then each item in order. Enter follows an item's link. Space doesn't, as on the navigation bar. The rail adds no arrow keys.
+
+## Content guidelines
+
+- Keep labels short. A label isn't truncated: a long one wraps, and the item grows.
+
+## Anatomy
+
+- `mx-navigation-rail`: the container.
+  - `menu` slot: the menu button;
+  - `fab` slot: the FAB;
+  - default slot: the items.
+- `mx-navigation-item`: as on the navigation bar.
+
+## Theming
+
+Uses Material 3 Expressive navigation rail tokens and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/navigation-rail/overview](https://m3.material.io/components/navigation-rail/overview)
+- Deltas:
+  - The modal expanded rail isn't available yet.
+  - Space doesn't follow an item's link, and arrow keys don't move between the items.
+  - In the expanded rail, the badge stays at the icon's corner, as the page's figures draw it, rather than beside the label.
+  - Items are aligned to the rail's top only.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

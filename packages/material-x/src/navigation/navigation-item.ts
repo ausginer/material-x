@@ -1,12 +1,12 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { setOwnARIA, useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
+import { useContext } from '@ydinjs/core/controllers/useContext.js';
 import {
   ControlledElement,
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { converters } from '@ydinjs/core/traits/attribute-traits.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -20,13 +20,8 @@ import type {
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject, Simplify } from 'type-fest';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
-import { useContext } from '../core/utils/useContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import {
-  NAVIGATION_CTX,
-  NAVIGATION_ELEMENTS,
-  NavigationLike,
-} from './navigation-context.ts';
+import { NAVIGATION_CTX, NAVIGATION_ELEMENTS } from './navigation-context.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
 
@@ -46,11 +41,12 @@ const NavigationItemConstructor: Composed<
 /**
  * @tag mx-navigation-item
  *
- * @summary A destination of a navigation bar: a link with an icon and a label.
+ * @summary A destination of a navigation bar or a navigation rail: a link with
+ * an icon and a label.
  *
  * @description
- * The item belongs in an `mx-navigation-bar`, which lays it out and gives it
- * its colours. It needs `href`, a label and an icon. Enter follows the link and
+ * The item belongs in an `mx-navigation-bar` or an `mx-navigation-rail`, which
+ * lays it out and gives it its colours. It needs `href`, a label and an icon. Enter follows the link and
  * Space doesn't, as for any link. The page selects the item of the current
  * destination, and the item never changes `selected` itself.
  *
@@ -94,17 +90,21 @@ export default class NavigationItem extends NavigationItemConstructor {
       }),
     });
 
-    useContext(
-      this,
-      NAVIGATION_CTX,
-      NAVIGATION_ELEMENTS,
-      converters(NavigationLike),
-      (_, __, layout) => {
-        const isHorizontal = layout === 'horizontal';
-        toggleState(innards, 'horizontal', isHorizontal);
-        toggleState(innards, 'vertical', !isHorizontal);
-      },
-    );
+    const setLayout = (isHorizontal: boolean): void => {
+      toggleState(innards, 'horizontal', isHorizontal);
+      toggleState(innards, 'vertical', !isHorizontal);
+    };
+
+    // A connection that no container answers drops the layout that an earlier
+    // container gave, and the item is vertical.
+    useContext(this, NAVIGATION_CTX, NAVIGATION_ELEMENTS, (subscribe) => {
+      if (subscribe) {
+        return subscribe(setLayout);
+      }
+
+      setLayout(false);
+      return undefined;
+    });
   }
 }
 
