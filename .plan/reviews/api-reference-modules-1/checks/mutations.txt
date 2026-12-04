@@ -1,0 +1,55 @@
+# Feature proof of #497 at 626a73bc9: the check's mutations, run by the reviewer from packages/core
+# TypeDoc 0.28.20, Node v26.13.1. Each mutation is undone before the next; only the review's own folder is untracked after the last.
+# The 10 warnings of the unmutated build are left out; only error lines and the summary line are kept.
+
+## Unmutated
+$ aube exec typedoc --options typedoc.json --out <scratch> 
+[warning] Found 0 errors and 10 warnings
+exit 0
+
+## W1 (#472 property 1): traits/validatable left out of the entry points
+$ aube exec typedoc --options typedoc.json --out <scratch> --exclude ./src/traits/validatable.ts
+[error] No module for the subpath traits/validatable
+[error] Found 1 errors and 10 warnings
+exit 4
+
+## W2 (#472 property 2): /** @module piirre */ at the top of src/traits/composition.ts
+$ aube exec typedoc --options typedoc.json --out <scratch> 
+[error] No module for the subpath traits/composition
+[error] The module piirre is no subpath of exports
+[error] Found 2 errors and 10 warnings
+exit 4
+
+## M3 (not in the report): an export ./traits/foo.js added to package.json, with no module
+$ aube exec typedoc --options typedoc.json --out <scratch> 
+[error] No module for the subpath traits/foo
+[error] Found 1 errors and 10 warnings
+exit 4
+
+## M3 through nx, as just docs-dev runs it
+$ aube exec nx run-many -t docs:api:prepare --projects=core --skipNxCache --outputStyle=static
+[error] No module for the subpath traits/foo
+[error] Found 1 errors and 10 warnings
+error: recipe `docs-api-prepare` failed on line 20 with exit code 4
+ NX   Running target docs:api:prepare for project @ydinjs/core and 2 tasks it depends on failed
+exit 1
+
+## M4 (not in the report): a module src/utils/internal.ts that no export names
+$ aube exec typedoc --options typedoc.json --out <scratch> 
+[error] The module utils/internal is no subpath of exports
+[error] Found 1 errors and 10 warnings
+exit 4
+
+## M5 (not in the report): the export ./traits/nameable.js removed from package.json, its module kept
+$ aube exec typedoc --options typedoc.json --out <scratch> 
+[error] The module traits/nameable is no subpath of exports
+[error] Found 1 errors and 10 warnings
+exit 4
+
+## From the repository root: aube exec typedoc --options packages/core/typedoc.json --out <scratch>
+[warning] Found 0 errors and 10 warnings
+exit 0
+module pages: 32
+
+$ git status --short   # after the last mutation: only this review's own folder
+?? .plan/reviews/api-reference-modules-1/

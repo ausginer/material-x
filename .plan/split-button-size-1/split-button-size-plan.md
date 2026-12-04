@@ -4,6 +4,8 @@
 
 **Amended the same day after the feature proof of #477 at `feb8e4540`:** the [rulings](#rulings-on-the-feature-proof) on review-2 to review-5 change SB-D4 for a square split button, add SB-T7, change SB-T5's pressed rows and SB-T6, and amend #473 to revision 2. **The remediation is ready for the implementer** ([below](#the-remediation)). Nothing waits on the owner.
 
+**#477's closure acceptance is recorded here,** at `6b4d08b0c`, where `verify` passed ([record](#closure-acceptance-of-477-on-2026-12-03)).
+
 ## The answer in short
 
 - **The split button's host takes its size as a custom state,** as the connected group's host already does. Then its per-size sheet applies, and both parts get the split button's paddings at every size.
@@ -214,6 +216,57 @@ It adds 10 rows.
 
 **After the rows,** the pull request needs `verify` again on its new head, and the recheck reads the witness in the three engines. This ruling's commit wasn't pushed alone, so that `verify`'s run on `54bd02f07` wasn't cancelled. It goes with the implementer's rows.
 
+## Closure acceptance of #477 on 2026-12-03
+
+**Accepted by the architect at `6b4d08b0c`, where `verify`'s run 47194172561 passed,** on the coordinator's task. The run's first attempt failed one WebKit row in `tests/menu/menu.browser.test.ts`, outside the unit, and its second attempt passed. #477 merged through the merge queue as `8b9a926c9`, whose run 47320942899 passed. #477 implements this plan, and closes #471 at revision 1, #473 at revision 3 and #143 (`repo:RF-89`) at revision 0. The acceptance was given before the merge, while the run was in progress, on the condition that it passed, and the coordinator read the run. The record was written after the merge, because a commit on `material-x/split-button-size-1` would have moved the head and restarted `verify`. For the same reason, the acceptance comments were posted after the merge, which had closed the three issues: [#143](https://github.com/ausginer/material-x/issues/143#issuecomment-7409986367), [#471](https://github.com/ausginer/material-x/issues/471#issuecomment-7409986986) and [#473](https://github.com/ausginer/material-x/issues/473#issuecomment-7409987517).
+
+- **The head.** After the plan (`540dd608a`), the branch has:
+  - the unit, `feb8e4540`;
+  - a merge of `main`, `e10efafbf`, which brought #469's theme and #467's height rule and changed none of the unit's mechanisms;
+  - review-1's fix, `8ff6b8123`: the offset rows compare within one layout unit, 1/60px;
+  - SB-V1's baseline, `8776b8e66`, recorded on GitHub's runner by #479, which the owner merged into the branch;
+  - the [rulings on the feature proof](#rulings-on-the-feature-proof), `a1b6c0e55`, and their remediation, `54bd02f07`;
+  - the [ruling on the recheck](#ruling-on-the-recheck), `b62033a32`, and its rows, `6b4d08b0c`.
+- **The deliverables,** each present at the head:
+  - **SB-D1 to SB-D4:** the host's size state, the chevron's size through the icon button's own icon size, the chevron's offset while closed, and the corners declared on the parts. A pressed part keeps its resting outer corners in either shape, and an open trailing part is a pill in either shape, pressed or not;
+  - **the rows:**
+    - SB-T0 in the bridge;
+    - SB-T1 to SB-T7 in `tests/button/split-button.spec.browser.test.ts`, 127 rows, with the held-press readings, SB-T6's restored pointer events and SB-T7's square rows;
+    - the RTL file's split row _"while pressed"_;
+    - SB-V1;
+  - **the report,** with the witnesses, deviations and sizes, for the unit and each remediation.
+- **The rulings are carried out:** review-1, review-2 to review-5, deviation 3, and recheck-1. #471 needed no amendment. #473 was amended to revision 2 for review-2 to review-5, and to revision 3 for recheck-1.
+- **One visual baseline is added, and none changes:** `split-button-sizes-chromium-linux.png`, SB-V1's, from #479. The branch's diff against `main` has no other file under `__screenshots__`. The remediations draw no pressed or square part in SB-V1, so its baseline stands, and CI's `chromium` job passes it.
+- **What the acceptance rests on:**
+  - **Reviewer B's feature proof at `feb8e4540`, in Chromium, Firefox and WebKit.** Material's paddings, chevron size and offset, trailing width and corners were rendered at every size, at rest, hovered, keyboard-focused, pressed and open. Each mechanism's mutation failed the same rows in the three engines. It routed review-1 to the implementer and review-2 to review-5 to the architect.
+  - **The recheck at `54bd02f07`, in the three engines:**
+    - review-1 to review-5 are resolved;
+    - each remediation's mutation fails the same rows in each engine, apart from the pressed selector's in WebKit, which the rows' comment and #473 property 4 explain;
+    - the probe's 300 readings per engine, of both shapes at every size, match #473 r2;
+    - it routed recheck-1.
+  - **Recheck-2 at `6b4d08b0c`:**
+    - the ten rows follow #473 r3 property 5 and the ruling;
+    - moving the open rule before the square pressed rule fails the same five square rows in each engine;
+    - nothing under `packages/material-x/src`, `packages/tproc` or `packages/core` changed after `54bd02f07`;
+    - the spec and RTL files pass, 195 of 195, in Chromium.
+  - **The reviews** are committed with this record: the [feature proof](../reviews/split-button-size-1/feature-proof-claude.md) and the [recheck](../reviews/split-button-size-1/recheck-claude.md). The coordinator relayed recheck-2, and it isn't committed.
+  - **Engines.** `verify`'s run on the head gives the three engines and the static checks. I ran no tests myself.
+- **Size,** from the report: `button/split-button` 7849 → 8022 B Brotli, +173, and `complete` +25 then +59 at the two readings. Both carry noise from rows that don't import the split button. No limit applies before the first release (`repo:RD-24`).
+- **`main` moved after the branch's last merge,** by #476, #482, #484 and #485.
+  - #476 adds `md.comp.chips` and changes no existing token's selection or CSS value (its feature proof).
+  - The others change records, documentation and the merge queue.
+  - None changes what the rows read. A merge of `main` without a conflict keeps this acceptance (`repo:RD-96` property 2.2).
+- **Before the merge, the pull request's description was brought up to date,** as asked here. It isn't a commit, so `verify` didn't restart. It said:
+  - _"full outer corners while pressed"_, where a square part keeps its square corners;
+  - _"SB-T1 to SB-T6"_, where SB-T7 was added;
+  - that SB-V1's baseline isn't recorded yet, where #479 recorded it.
+
+  `Closes #471`, `Closes #473` and `Closes #143` stayed, and the merge closed the three issues.
+
+- **Not findings of this unit:**
+  - WebKit keeps `:hover` on a part after a press released off it while the pointer moves away. That is the engine's hover tracking under Playwright. Each row builds a fresh fixture, so no row reads it.
+  - The cancelled `webkit` jobs on earlier heads are #480's timeout, which #483 fixes.
+
 ## The amendments
 
 - **#471, revision 1, by the architect, with this plan.** The trailing part's paddings that r0's property 2 required are Material's tokens, which the page's redline draws only for an open split button. A closed one's chevron is off centre (reading 4). Property 2 now requires the offset while closed and the tokens' paddings while open. The witnesses now take each value from tproc as the `test-visual-contract` skill says, where r0 named `resolveMaterialTokens` for each. _What happens_ gains the offset, and _Evidence_ the probe and this plan.
@@ -231,3 +284,4 @@ It adds 10 rows.
 - **2026-12-03** — written, with #471 and #473 amended to revision 1.
 - **2026-12-03** — the [rulings](#rulings-on-the-feature-proof) on review-2 to review-5 and deviation 3, and [the remediation](#the-remediation). SB-D4 gives a pressed part its resting outer corners in either shape, where it said full. SB-T5's witness and its pressed rows, and SB-T6, change, and SB-T7 is new. The paragraph on the group's override now says that it reaches hovered and focused corners. #473 is amended to revision 2.
 - **2026-12-03** — the [ruling on the recheck](#ruling-on-the-recheck): an open trailing part that is pressed stays a pill, with a held-press row per size in SB-T5 and SB-T7. #473 is amended to revision 3.
+- **2026-12-04, #477's closure acceptance of 2026-12-03** ([above](#closure-acceptance-of-477-on-2026-12-03)), recorded here on the coordinator's direction after the merge, with the merge, the run's two attempts, the comments and the committed reviews. Nothing else in the plan changed.
