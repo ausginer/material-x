@@ -1,0 +1,61 @@
+Reading for #508: does @ydinjs/material-x's published surface need
+@ydinjs/vite-traits-plugin? By the architect on 2026-12-04, in worktree d at
+origin/main c6b429544, with the worktree's dependencies installed. aube
+2.10.0, npm 11.20.0.
+
+#508 r0 left it unread: whether any module of material-x's build calls
+`@trait`, `@attribute()`, `converters()` or `compose()` at runtime. The
+coordinator asked for this reading with the owner's answer to #508's Q1. The
+owner then withdrew his remark that material-x's release also waits for the
+plugin's: the plugin is needed only for the repository's own build of
+material-x. This reading confirms that.
+
+1. The build.
+   $ aube exec -- nx run-many -t build --projects=@ydinjs/material-x --skipNxCache
+   4 tasks, success. material-x's build runs the plugin, as core's does.
+
+2. The pack: what a release publishes.
+   $ npm pack --dry-run --ignore-scripts --json   # in packages/material-x
+   331 files: the built .js, .js.map and .d.ts of the components, the CSS,
+   react.d.ts, custom-elements.json, README.md and package.json. No LICENSE,
+   because main's is still a symbolic link (repo:RD-100 property 2, #502).
+
+3. The built .js files of the pack, read for core's trait API.
+   - They import from @ydinjs/core: attribute.js, element.js, emitter.js,
+     controllers/*, utils/*, and traits/*.
+   - From traits/composition.js they import `impl` only, 25 modules, called
+     in each component's static block. `impl` defines brand properties and
+     doesn't throw (packages/core/src/traits/composition.ts, `impl`).
+   - From the other trait modules they import the trait's brand (`$disableable`
+     and so on), its `use*` controller, and names that the plugin generated in
+     core's build: `__mxflat_<Trait>_observedAttributes_<hash>` and
+     `__mxflat_converters_<Trait>__<hash>`. Those names are in core's own
+     built output, which core's tarball publishes.
+   - No built module calls `compose(`, `trait(` or `converters(`, and none has
+     `@trait` or `@attribute`.
+   So material-x's modules run with core's published build and need no build
+   step of their consumer.
+
+4. The pack's declarations.
+   - 28 import the type `Composed` from @ydinjs/core/traits/composition.js:
+     a type of core's, not of the plugin.
+   - None names vite-traits-plugin.
+
+5. What material-x documents.
+   - package.json `exports`: the components, ./react.js,
+     ./preflight-restore.css and ./package.json. No trait module and no
+     component base. material-x's src/core isn't a public entry.
+   - README.md and every .mdx under packages/material-x/src name neither the
+     plugin nor subclassing.
+
+6. What material-x's release needs on the registry.
+   - dependencies: @ydinjs/core 0.1.0. peerDependencies: @ydinjs/drag 0.1.0,
+     optional. .scripts/release-check.ts reads dependencies, peerDependencies
+     and optionalDependencies, and releasing.md requires every @ydinjs/*
+     dependency to be an exact version that is on the registry.
+   - So material-x's release waits for core's, and for drag's.
+
+Result: material-x's published surface doesn't need the plugin, at runtime,
+in its declarations or in its documentation. Its release has no relation of
+its own to the plugin's. It waits for core's and drag's, through the exact
+versions it depends on (6).
