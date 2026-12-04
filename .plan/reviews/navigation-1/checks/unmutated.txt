@@ -1,0 +1,118 @@
+# Feature proof of #515 at ef27944a6: the affected files, unmutated, one engine at a time, in packages/material-x.
+# Playwright's Chromium, Firefox and WebKit, headless, Linux. MX_TEST_ENGINES selects the engine.
+
+## chromium: aube exec just test --project browser --project spec tests/navigation tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/preflight-restore.browser.test.ts
+ Test Files  6 passed (6)
+      Tests  219 passed (219)
+
+## chromium: aube exec just test --project node tests/support/visual-contracts.node.test.ts tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts tests/preflight-restore.node.test.ts
+ Test Files  4 passed (4)
+      Tests  89 passed (89)
+
+## firefox, run 1: MX_TEST_ENGINES=firefox aube exec just test tests/navigation
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:220 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:248 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > ltr > should keep the items’ widths and center them as the bar widens
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > rtl > should keep the items’ widths and center them as the bar widens
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+ Test Files  2 failed | 1 passed (3)
+      Tests  9 failed | 96 passed | 1 skipped (106)
+
+## firefox, run 2: MX_TEST_ENGINES=firefox aube exec just test tests/navigation
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:220 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:248 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > ltr > should keep the items’ widths and center them as the bar widens
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > rtl > should keep the items’ widths and center them as the bar widens
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an active item
+ Test Files  2 failed | 1 passed (3)
+      Tests  10 failed | 95 passed | 1 skipped (106)
+
+## firefox, run 3: MX_TEST_ENGINES=firefox aube exec just test tests/navigation
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:220 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:248 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > ltr > should keep the items’ widths and center them as the bar widens
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > rtl > should keep the items’ widths and center them as the bar widens
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an active item
+ Test Files  2 failed | 1 passed (3)
+      Tests  12 failed | 93 passed | 1 skipped (106)
+
+## webkit, run 1: MX_TEST_ENGINES=webkit aube exec just test tests/navigation
+ FAIL  |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion
+ FAIL  |spec/webkit (webkit)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 103 passed | 1 skipped (106)
+
+## webkit, run 2: MX_TEST_ENGINES=webkit aube exec just test tests/navigation
+ FAIL  |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 104 passed | 1 skipped (106)
+
+## webkit, run 3: MX_TEST_ENGINES=webkit aube exec just test tests/navigation
+ FAIL  |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 104 passed | 1 skipped (106)
+
+## firefox, run 1: the failure messages
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:220 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+TypeError: can't access property "currentTime", transition is undefined
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:248 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+TypeError: can't access property "pause", transition is undefined
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr
+ FAIL  |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl
+TypeError: can't access property "pause", transition is undefined
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+AssertionError: expected [ …(4) ] to deeply equal [ [ 16, 4, 16 ], [ 16, 4, 16 ], …(2) ]
+      16,
+      16,
+      4,
+      16,
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > ltr > should keep the items’ widths and center them as the bar widens
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > rtl > should keep the items’ widths and center them as the bar widens
+AssertionError: expected [ [ 142.21665954589844, …(3) ], false ] to deeply equal [ [ 142.21665954589844, …(3) ], true ]
+      142.21665954589844,
+      148.23333740234375,
+      140.0500030517578,
+      137.88333129882812,
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+AssertionError: expected [ [ 15.999984741210938, …(2) ], …(3) ] to deeply equal [ [ 16, 4, 16 ], [ 16, 4, 16 ], …(2) ]
+      16,
+      16,
+      4,
+ FAIL  |spec/firefox (firefox)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+AssertionError: expected [ [ 15.999984741210938, …(2) ], …(3) ] to deeply equal [ [ 16, 4, 16 ], [ 16, 4, 16 ], …(2) ]
+      16,
+      16,
+      4,
+      16,
+      16,
+      16,
+
+## webkit, runs 1 to 3: the failure messages
+ FAIL  |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion
+AssertionError: expected [ CSSTransition{}, [ +0, 1 ] ] to deeply equal [ undefined, [ 1, 1 ] ]
+ FAIL  |spec/webkit (webkit)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item
+AssertionError: expected [ 64, 74, 51, 0.09 ] to deeply equal [ 64, 74, 51, 0.1 ]
+ FAIL  |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion
+AssertionError: expected [ CSSTransition{}, [ +0, 1 ] ] to deeply equal [ undefined, [ 1, 1 ] ]
+ FAIL  |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion
+AssertionError: expected [ CSSTransition{}, [ +0, 1 ] ] to deeply equal [ undefined, [ 1, 1 ] ]
+
+## webkit: the reduced-motion row alone (-t 'full indicator at once')
+ ✓ |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion
+ ✓ |spec/webkit (webkit)| tests/loading-indicator/loading-indicator.spec.browser.test.ts:186 > mx-loading-indicator visual contract > container > should give the contained container the full shape

@@ -73,6 +73,7 @@ const ITEM_NESTED: readonly Violation[] = [
 
 const ICON = '<mx-icon aria-hidden="true">check</mx-icon>';
 const ICON_SLOT = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
+const NAV_ICON = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const LABEL_SLOT = '<span slot="label">Name</span>';
 /** A named menu of two items and a disabled one, with a separator. */
 const MENU =
@@ -594,6 +595,26 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'disabled',
       html: `<mx-multiline-text-field disabled value="v">${LABEL_SLOT}</mx-multiline-text-field>`,
+    },
+  ],
+  'mx-navigation-bar': [
+    {
+      state: 'named, with vertical items',
+      html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-bar>`,
+    },
+    {
+      state: 'named, with horizontal items',
+      html: `<mx-navigation-bar aria-label="Main" layout="horizontal"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-bar>`,
+    },
+  ],
+  'mx-navigation-item': [
+    {
+      state: 'unselected',
+      html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a">${NAV_ICON}A</mx-navigation-item></mx-navigation-bar>`,
+    },
+    {
+      state: 'selected',
+      html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item></mx-navigation-bar>`,
     },
   ],
   'mx-top-app-bar': [

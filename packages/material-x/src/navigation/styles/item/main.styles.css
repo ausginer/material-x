@@ -1,0 +1,236 @@
+/*
+ * A navigation item. Its container gives it each value that differs between
+ * containers, as private custom properties on the item's host: the item's
+ * structure, the type of its label, its colours, its state layers and its
+ * badge's offsets. The container gives it its layout too, which the item
+ * mirrors as the `vertical` or `horizontal` state.
+ *
+ * The anchor is the item's box and a grid, whose items are the active
+ * indicator, the icon, the label and the badge. The indicator paints its fill
+ * with `::before`, and holds the ripple, which draws the hovered and pressed
+ * state layers, and the focused one with the keyboard's focus. So every state
+ * layer has the indicator's box and shape, selected or not.
+ */
+:host {
+  --_shape-full: calc(var(--_active-indicator-height) / 2);
+  /* The block space between the indicator's edge and the icon's. */
+  --_indicator-space: calc(
+    (var(--_active-indicator-height) - var(--_item-icon-size)) / 2
+  );
+  --_icon-color: var(--_item-inactive-icon-color);
+  --_label-color: var(--_item-inactive-label-text-color);
+  --_focus-layer-color: var(--_item-inactive-focused-state-layer-color);
+  --_ripple-color: var(--_item-inactive-hovered-state-layer-color);
+  --_ripple-opacity: var(--_item-hovered-state-layer-opacity);
+
+  display: contents;
+}
+
+:host(:state(selected)) {
+  --_icon-color: var(--_item-active-icon-color);
+  --_label-color: var(--_item-active-label-text-color);
+  --_focus-layer-color: var(--_item-active-focused-state-layer-color);
+  --_ripple-color: var(--_item-active-hovered-state-layer-color);
+}
+
+:host(:active) {
+  --_ripple-color: var(--_item-inactive-pressed-state-layer-color);
+  --_ripple-opacity: var(--_item-pressed-state-layer-opacity);
+}
+
+:host(:state(selected):active) {
+  --_ripple-color: var(--_item-active-pressed-state-layer-color);
+}
+
+.host {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * Vertical: the icon centred in the indicator, and the label below it. The
+ * tracks have fixed sizes, so that in a bar made taller by another item's
+ * label, the item keeps its content at the top.
+ */
+:host(:state(vertical)) .host {
+  grid-template-columns: minmax(0, 1fr) var(--_item-icon-size) minmax(0, 1fr);
+  grid-template-rows:
+    var(--_indicator-space) var(--_item-icon-size)
+    var(--_indicator-space) var(--_active-indicator-icon-label-space)
+    auto;
+  grid-template-areas:
+    '. . .'
+    '. icon .'
+    '. . .'
+    '. . .'
+    'label label label';
+  align-content: start;
+  padding-block: var(--_container-between-space);
+}
+
+:host(:state(vertical)) .indicator {
+  grid-area: 1 / 1 / 4 / -1;
+  justify-self: center;
+  inline-size: var(--_active-indicator-width);
+}
+
+/*
+ * Horizontal: the icon and the label side by side, in an indicator as wide as
+ * both with its spaces. The item centres them on the block axis.
+ */
+:host(:state(horizontal)) .host {
+  grid-template-columns:
+    var(--_active-indicator-leading-space) var(--_item-icon-size)
+    var(--_active-indicator-icon-label-space) auto
+    var(--_active-indicator-trailing-space);
+  grid-template-rows: 1fr var(--_item-icon-size) 1fr;
+  grid-template-areas:
+    '. . . label .'
+    '. icon . label .'
+    '. . . label .';
+  padding-inline: var(--_padding-inline);
+}
+
+:host(:state(horizontal)) .indicator {
+  grid-area: 1 / 1 / -1 / -1;
+  align-self: center;
+}
+
+.indicator {
+  position: relative;
+  block-size: var(--_active-indicator-height);
+  border-radius: var(--_item-active-indicator-shape);
+
+  /* The fill, drawn only while the item is selected. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--_item-active-indicator-color);
+    /* The fill grows on the inline axis only. */
+    scale: 0 1;
+  }
+}
+
+/* A horizontal indicator grows from the icon's centre. */
+:host(:state(horizontal)) .indicator::before {
+  transform-origin: calc(
+      var(--_active-indicator-leading-space) + var(--_item-icon-size) / 2
+    )
+    center;
+}
+
+:host(:state(horizontal)) .indicator:dir(rtl)::before {
+  transform-origin: calc(
+      100% - var(--_active-indicator-leading-space) - var(--_item-icon-size) / 2
+    )
+    center;
+}
+
+/*
+ * Only the selected state has a transition, so the indicator grows when the
+ * item becomes selected and disappears at once when it stops being selected.
+ */
+:host(:state(selected)) .indicator::before {
+  scale: 1;
+  transition: scale var(--_indicator-duration) var(--_indicator-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(:state(selected)) .indicator::before {
+    transition: none;
+  }
+}
+
+.host:focus-visible .indicator {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+}
+
+/*
+ * The focused state layer, while the item has the keyboard's focus. It is
+ * more specific than the ripple's hover rule, so it shows over hover. The
+ * press wave is the ripple's `::after` and stays as it is.
+ */
+:host .host:focus-visible .indicator > .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_item-focused-state-layer-opacity);
+}
+
+/*
+ * The icon and the label are positioned, so that they paint above the
+ * indicator, which is positioned for the ripple.
+ */
+.icon {
+  position: relative;
+  display: flex;
+  grid-area: icon;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--_item-icon-size);
+  color: var(--_icon-color);
+}
+
+/*
+ * The selected icon is filled (`components/navigation-bar`, "Accessibility",
+ * "Visual indicators"). `mx-icon` inherits the variation.
+ */
+:host(:state(selected)) .icon {
+  font-variation-settings: var(
+    --md-navigation-item-selected-icon-variation,
+    'FILL' 1
+  );
+}
+
+/* The label wraps, and is never cut or truncated. */
+.label {
+  position: relative;
+  display: block;
+  grid-area: label;
+  color: var(--_label-color);
+  font-family: var(--_label-text-font-font-name);
+  font-size: var(--_label-text-font-font-size);
+  font-weight: var(--_label-text-font-font-weight);
+  line-height: var(--_label-text-font-line-height);
+  letter-spacing: var(--_label-text-font-font-tracking);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+:host(:state(selected)) .label {
+  font-weight: var(--_item-active-label-text-weight);
+}
+
+:host(:state(horizontal)) .label {
+  align-self: center;
+  text-align: start;
+}
+
+/*
+ * The badge's slot is the icon's box. The badge's bottom leading corner is
+ * the container's offsets away from the icon's top trailing corner, inward on
+ * the inline axis and down on the block axis. A large badge, which has text,
+ * takes the large offsets.
+ */
+.badge {
+  position: absolute;
+  display: block;
+  grid-area: icon;
+  inset: 0;
+
+  &::slotted(*) {
+    position: absolute;
+    inset-inline-start: calc(100% - var(--_item-badge-offset-inline));
+    inset-block-end: calc(100% - var(--_item-badge-offset-block));
+  }
+
+  &::slotted(:state(large)) {
+    inset-inline-start: calc(100% - var(--_item-badge-large-offset-inline));
+    inset-block-end: calc(100% - var(--_item-badge-large-offset-block));
+  }
+}

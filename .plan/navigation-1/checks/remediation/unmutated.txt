@@ -1,0 +1,21 @@
+# Remediation of #515's feature proof, at 299c43eaf: tests/navigation unmutated, three runs per engine, in packages/material-x
+# Chromium: aube exec just test --project browser --project spec tests/navigation -> 4 files, 106 passed
+
+== firefox, run 1: MX_TEST_ENGINES=firefox aube exec just test tests/navigation
+ Test Files  4 passed (4)
+      Tests  105 passed | 1 skipped (106)
+== firefox, run 2: MX_TEST_ENGINES=firefox aube exec just test tests/navigation
+ Test Files  4 passed (4)
+      Tests  105 passed | 1 skipped (106)
+== firefox, run 3: MX_TEST_ENGINES=firefox aube exec just test tests/navigation
+ Test Files  4 passed (4)
+      Tests  105 passed | 1 skipped (106)
+== webkit, run 1: MX_TEST_ENGINES=webkit aube exec just test tests/navigation
+ Test Files  4 passed (4)
+      Tests  105 passed | 1 skipped (106)
+== webkit, run 2: MX_TEST_ENGINES=webkit aube exec just test tests/navigation
+ Test Files  4 passed (4)
+      Tests  105 passed | 1 skipped (106)
+== webkit, run 3: MX_TEST_ENGINES=webkit aube exec just test tests/navigation
+ Test Files  4 passed (4)
+      Tests  105 passed | 1 skipped (106)

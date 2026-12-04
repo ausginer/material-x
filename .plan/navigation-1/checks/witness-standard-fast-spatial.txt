@@ -1,0 +1,30 @@
+# Witness: standard-fast-spatial
+# Mutation in packages/material-x/src/navigation/styles/item/tokens.ts:
+#   -      'indicator.duration': motionEffects['expressive.fast-spatial.duration'],
+#   -      'indicator.easing': motionEffects['expressive.fast-spatial'],
+#   +      'indicator.duration': motionEffects['standard.fast-spatial.duration'],
+#   +      'indicator.easing': motionEffects['standard.fast-spatial'],
+# Command: aube exec just test-behavior tests/navigation/navigation-item.browser.test.ts --reporter=verbose  (Chromium)
+
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:19 > mx-navigation-item link > should give its anchor its href 94ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:25 > mx-navigation-item link > should follow a change of href 66ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:33 > mx-navigation-item link > should remove the href of its anchor when its href is removed 66ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:41 > mx-navigation-item link > should give its anchor its target, and follow its changes and removal 68ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:56 > mx-navigation-item link > should give a selected item’s anchor aria-current="page" 66ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:64 > mx-navigation-item link > should remove aria-current when selected is removed 65ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:72 > mx-navigation-item link > should have the selected state while selected 68ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:84 > mx-navigation-item link > should be a link named by its label 69ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:92 > mx-navigation-item link > should be named by its label, then its badge’s text 68ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:101 > mx-navigation-item link > should be named by its label, then its badge’s label 67ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:112 > mx-navigation-item keyboard > should visit the items in order with Tab, one stop each 146ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:128 > mx-navigation-item keyboard > should follow the link with Enter 100ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:138 > mx-navigation-item keyboard > should not follow the link with Space, and leave its default alone 133ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:159 > mx-navigation-item keyboard > should not change its own selected when activated 132ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:220 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre 70ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:248 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration 69ms
+ × |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:265 > mx-navigation-item selection motion > should take the expressive fast spatial duration and easing 140ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr 74ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:285 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl 66ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:302 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion 67ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 19 passed (20)
