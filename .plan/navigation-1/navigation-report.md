@@ -4,6 +4,8 @@
 
 **Answered 2026-12-03:** the owner took (a) for 481-Q1 to 481-Q4 and 481-Q5, which asked for N1 and N2 to be planned, as recorded on #481. N1 is planned on `material-x/badge-1` as `repo:RD-98`. N2 is planned in [`navigation-bar-plan.md`](navigation-bar-plan.md) as [`repo:RD-99`](../decisions/RD-99.md). Under 481-Q1 (a), the bar and the rail share `NavigationCore` and one item element, as that plan says. The report below is as written before the answers.
 
+**Dated 2026-12-04 by the architect:** N3 is planned in [`navigation-rail-plan.md`](../navigation-rail-1/navigation-rail-plan.md) as [`repo:RD-105`](../decisions/RD-105.md), on `material-x/navigation-rail-1`, for #521. It takes Tab without arrows for the rail, which [Selection and keyboard](#selection-and-keyboard) left to its plan.
+
 ## The answer in short
 
 - **The navigation bar and the navigation rail share one item:** an icon that fills when selected, a label, a pill-shaped active indicator, a badge on the icon, and a destination. The bar already uses both of the item's layouts, vertical and horizontal, so **the bar's unit builds the shared item, and the rail reuses it.** No unit with no element of its own comes first.
