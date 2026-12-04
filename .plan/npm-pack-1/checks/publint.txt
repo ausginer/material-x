@@ -1,0 +1,33 @@
+The publint recipe on npm's pack, for review finding reviewer-1 of #504, by
+the implementer on 2026-12-04, in worktree f on repo/npm-pack-1 at d7fc292e2
+with the remediation applied, uncommitted.
+npm 11.20.0 (the development image's), aube 2.10.0. One run each.
+
+The recipe packs with `npm pack --ignore-scripts` into a temporary directory
+and runs publint on that tarball.
+
+1. $ aube exec just build        # from packages/material-x
+   exit=0
+
+2. $ aube exec just publint      # from packages/material-x
+   exit=0. The twelve "npm warn Unknown project config" lines, for aube's
+   keys in .npmrc, and the per-file lines of npm's "Tarball Contents" are
+   left out below: 332 files, LICENSE and README.md among them.
+
+   npm notice
+   npm notice 📦  @ydinjs/material-x@0.1.0
+   npm notice Tarball Contents
+   npm notice Tarball Details
+   npm notice name: @ydinjs/material-x
+   npm notice version: 0.1.0
+   npm notice filename: ydinjs-material-x-0.1.0.tgz
+   npm notice package size: 200.6 kB
+   npm notice unpacked size: 997.8 kB
+   npm notice shasum: 9f10b2c830a3480465b727a8cfed0be163f7c3dc
+   npm notice integrity: sha512-kyn40fqNQynEI[...]RsquCZ5l4ScTw==
+   npm notice total files: 332
+   npm notice
+   Running publint v0.3.25 for <pack_dir>/ydinjs-material-x-0.1.0.tgz...
+   Unpacking tarball...
+   Linting...
+   All good!

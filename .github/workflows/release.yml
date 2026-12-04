@@ -132,9 +132,10 @@ jobs:
             echo "The package has no size rows"
           fi
       # Steps 5 to 7: the pack, its checks, and a consumer's install and
-      # type-check of it. npm packs, with no lifecycle script, and its JSON
-      # names the tarball without its directory (`repo:RD-100` property 2). The script writes the tarball's sha256 beside it, and
-      # its `shasum` and `integrity`, as npm shows them, to the summary.
+      # type-check of it. npm packs, with no lifecycle script (`repo:RD-100`
+      # property 2), and its JSON names the tarball without its directory. The
+      # script writes the tarball's sha256 beside it, and its `shasum` and
+      # `integrity`, as npm shows them, to the summary.
       - id: package
         name: Pack and check the tarball
         env:
