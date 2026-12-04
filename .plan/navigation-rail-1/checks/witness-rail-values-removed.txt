@@ -1,0 +1,110 @@
+Tests  109 failed | 35 passed (144)
+tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
+tests/navigation/navigation-rail.browser.test.ts:237 > mx-navigation-rail width transition > should take the expressive default spatial duration and easing
+tests/navigation/navigation-rail.browser.test.ts:256 > mx-navigation-rail width transition > should be between the two widths at a tenth of the transition, with horizontal items
+tests/navigation/navigation-rail.browser.test.ts:273 > mx-navigation-rail width transition > should run the transition back when expanded is removed
+tests/navigation/navigation-rail.browser.test.ts:295 > mx-navigation-rail overflow > should keep its block size and scroll its content
+tests/navigation/navigation-rail.spec.browser.test.ts:152 > mx-navigation-rail container contract > should be the collapsed width
+tests/navigation/navigation-rail.spec.browser.test.ts:161 > mx-navigation-rail container contract > should be the expanded minimum width
+tests/navigation/navigation-rail.spec.browser.test.ts:174 > mx-navigation-rail container contract > should take a page’s inline size of 480px, up to the maximum
+tests/navigation/navigation-rail.spec.browser.test.ts:189 > mx-navigation-rail container contract > should render the collapsed container color
+tests/navigation/navigation-rail.spec.browser.test.ts:189 > mx-navigation-rail container contract > should render the expanded container color
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu false and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu true and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed rtl > should place the header with menu false and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed rtl > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed rtl > should place the header with menu true and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed rtl > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded ltr > should place the header with menu false and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded ltr > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded ltr > should place the header with menu true and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded ltr > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded rtl > should place the header with menu false and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded rtl > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded rtl > should place the header with menu true and FAB false, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded rtl > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:328 > mx-navigation-rail collapsed items > 3 items, ltr > should make each item vertical, as wide as the rail and at least the item height
+tests/navigation/navigation-rail.spec.browser.test.ts:328 > mx-navigation-rail collapsed items > 3 items, rtl > should make each item vertical, as wide as the rail and at least the item height
+tests/navigation/navigation-rail.spec.browser.test.ts:328 > mx-navigation-rail collapsed items > 7 items, ltr > should make each item vertical, as wide as the rail and at least the item height
+tests/navigation/navigation-rail.spec.browser.test.ts:328 > mx-navigation-rail collapsed items > 7 items, rtl > should make each item vertical, as wide as the rail and at least the item height
+tests/navigation/navigation-rail.spec.browser.test.ts:349 > mx-navigation-rail collapsed items > 3 items, ltr > should size the indicator and center it on the icon
+tests/navigation/navigation-rail.spec.browser.test.ts:349 > mx-navigation-rail collapsed items > 3 items, rtl > should size the indicator and center it on the icon
+tests/navigation/navigation-rail.spec.browser.test.ts:349 > mx-navigation-rail collapsed items > 7 items, ltr > should size the indicator and center it on the icon
+tests/navigation/navigation-rail.spec.browser.test.ts:349 > mx-navigation-rail collapsed items > 7 items, rtl > should size the indicator and center it on the icon
+tests/navigation/navigation-rail.spec.browser.test.ts:380 > mx-navigation-rail collapsed items > 3 items, ltr > should place the indicator and the label on the block axis
+tests/navigation/navigation-rail.spec.browser.test.ts:380 > mx-navigation-rail collapsed items > 3 items, rtl > should place the indicator and the label on the block axis
+tests/navigation/navigation-rail.spec.browser.test.ts:380 > mx-navigation-rail collapsed items > 7 items, ltr > should place the indicator and the label on the block axis
+tests/navigation/navigation-rail.spec.browser.test.ts:380 > mx-navigation-rail collapsed items > 7 items, rtl > should place the indicator and the label on the block axis
+tests/navigation/navigation-rail.spec.browser.test.ts:402 > mx-navigation-rail collapsed items > 3 items, ltr > should keep the label inside the leading and trailing spaces
+tests/navigation/navigation-rail.spec.browser.test.ts:402 > mx-navigation-rail collapsed items > 3 items, rtl > should keep the label inside the leading and trailing spaces
+tests/navigation/navigation-rail.spec.browser.test.ts:402 > mx-navigation-rail collapsed items > 7 items, ltr > should keep the label inside the leading and trailing spaces
+tests/navigation/navigation-rail.spec.browser.test.ts:402 > mx-navigation-rail collapsed items > 7 items, rtl > should keep the label inside the leading and trailing spaces
+tests/navigation/navigation-rail.spec.browser.test.ts:423 > mx-navigation-rail collapsed items > 3 items, ltr > should set the items apart by the collapsed item space
+tests/navigation/navigation-rail.spec.browser.test.ts:423 > mx-navigation-rail collapsed items > 3 items, rtl > should set the items apart by the collapsed item space
+tests/navigation/navigation-rail.spec.browser.test.ts:423 > mx-navigation-rail collapsed items > 7 items, ltr > should set the items apart by the collapsed item space
+tests/navigation/navigation-rail.spec.browser.test.ts:423 > mx-navigation-rail collapsed items > 7 items, rtl > should set the items apart by the collapsed item space
+tests/navigation/navigation-rail.spec.browser.test.ts:441 > mx-navigation-rail collapsed items > should set the label in label-medium
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 220 px, ltr > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 220 px, rtl > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 360 px, ltr > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 360 px, rtl > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 220 px, ltr > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 220 px, rtl > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 360 px, ltr > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 360 px, rtl > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 220 px, ltr > should place each icon’s centre where the collapsed rail places it
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 220 px, rtl > should place each icon’s centre where the collapsed rail places it
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 360 px, ltr > should place each icon’s centre where the collapsed rail places it
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 360 px, rtl > should place each icon’s centre where the collapsed rail places it
+tests/navigation/navigation-rail.spec.browser.test.ts:546 > mx-navigation-rail expanded items > should set the label in label-large
+tests/navigation/navigation-rail.spec.browser.test.ts:564 > mx-navigation-rail collapsed selection > should paint the indicator of the selected item only
+tests/navigation/navigation-rail.spec.browser.test.ts:564 > mx-navigation-rail expanded selection > should paint the indicator of the selected item only
+tests/navigation/navigation-rail.spec.browser.test.ts:585 > mx-navigation-rail collapsed selection > should color the icon and the label of item 0 with the inactive tokens
+tests/navigation/navigation-rail.spec.browser.test.ts:585 > mx-navigation-rail collapsed selection > should color the icon and the label of item 1 with the active tokens
+tests/navigation/navigation-rail.spec.browser.test.ts:585 > mx-navigation-rail expanded selection > should color the icon and the label of item 0 with the inactive tokens
+tests/navigation/navigation-rail.spec.browser.test.ts:585 > mx-navigation-rail expanded selection > should color the icon and the label of item 1 with the active tokens
+tests/navigation/navigation-rail.spec.browser.test.ts:605 > mx-navigation-rail collapsed selection > should fill the selected icon and give its label its type’s emphasized weight
+tests/navigation/navigation-rail.spec.browser.test.ts:605 > mx-navigation-rail expanded selection > should fill the selected icon and give its label its type’s emphasized weight
+tests/navigation/navigation-rail.spec.browser.test.ts:620 > mx-navigation-rail collapsed selection > should give an unselected item the variation and weight of its type
+tests/navigation/navigation-rail.spec.browser.test.ts:620 > mx-navigation-rail expanded selection > should give an unselected item the variation and weight of its type
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the collapsed rail’s focused state layer of an active item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the collapsed rail’s focused state layer of an inactive item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the collapsed rail’s hovered state layer of an active item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the collapsed rail’s hovered state layer of an inactive item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the collapsed rail’s pressed state layer of an active item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the collapsed rail’s pressed state layer of an inactive item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the expanded rail’s focused state layer of an active item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the expanded rail’s focused state layer of an inactive item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the expanded rail’s hovered state layer of an active item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the expanded rail’s hovered state layer of an inactive item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the expanded rail’s pressed state layer of an active item
+tests/navigation/navigation-rail.spec.browser.test.ts:712 > mx-navigation-rail state layers > should draw the expanded rail’s pressed state layer of an inactive item
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the collapsed rail’s focused state layer of an active item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the collapsed rail’s focused state layer of an inactive item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the collapsed rail’s hovered state layer of an active item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the collapsed rail’s hovered state layer of an inactive item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the collapsed rail’s pressed state layer of an active item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the collapsed rail’s pressed state layer of an inactive item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the expanded rail’s focused state layer of an active item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the expanded rail’s focused state layer of an inactive item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the expanded rail’s hovered state layer of an active item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the expanded rail’s hovered state layer of an inactive item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the expanded rail’s pressed state layer of an active item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:738 > mx-navigation-rail state layers > should draw the expanded rail’s pressed state layer of an inactive item in the indicator’s box and shape
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, ltr > should draw the hovered state layer in the indicator’s box with the pointer past the indicator
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, ltr > should draw the pressed state layer in the indicator’s box with the pointer past the indicator
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, rtl > should draw the hovered state layer in the indicator’s box with the pointer past the indicator
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, rtl > should draw the pressed state layer in the indicator’s box with the pointer past the indicator
+tests/navigation/navigation-rail.spec.browser.test.ts:804 > mx-navigation-rail label > should wrap a long collapsed label, uncut, and grow the item
+tests/navigation/navigation-rail.spec.browser.test.ts:834 > mx-navigation-rail label > should wrap a long expanded label inside the indicator, uncut, and grow the item
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a large badge at its offset from the icon in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a large badge at its offset from the icon in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a small badge at its offset from the icon in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a small badge at its offset from the icon in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a large badge at its offset from the icon in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a large badge at its offset from the icon in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a small badge at its offset from the icon in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a small badge at its offset from the icon in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:930 > mx-navigation-rail FAB > should rest the FAB at level 0

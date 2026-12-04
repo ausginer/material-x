@@ -1,0 +1,2 @@
+Tests  1 failed | 143 passed (144)
+tests/navigation/navigation-rail.spec.browser.test.ts:930 > mx-navigation-rail FAB > should rest the FAB at level 0

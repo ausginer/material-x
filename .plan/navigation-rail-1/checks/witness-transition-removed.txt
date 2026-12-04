@@ -1,0 +1,4 @@
+Tests  3 failed | 141 passed (144)
+tests/navigation/navigation-rail.browser.test.ts:237 > mx-navigation-rail width transition > should take the expressive default spatial duration and easing
+tests/navigation/navigation-rail.browser.test.ts:256 > mx-navigation-rail width transition > should be between the two widths at a tenth of the transition, with horizontal items
+tests/navigation/navigation-rail.browser.test.ts:273 > mx-navigation-rail width transition > should run the transition back when expanded is removed
