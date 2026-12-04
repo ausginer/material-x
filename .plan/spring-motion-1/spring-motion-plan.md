@@ -165,3 +165,26 @@ These are the architect's recommendations for the next plans, not decisions.
 
 - **A curve of the morph's own** would bring back a hand-written bezier, which `RD-107` point 1 removes from the table and `RD-83` rejected for this indicator. `RD-83` point 4 still holds: the turn and the morph run on `expressive.fast-spatial`'s curve, which is now the spring's.
 - **The implementer** re-records the row's baselines through `record-baselines`, and checks that only this row's baselines change. The report states which baselines changed and links this ruling. Another baseline that changes is still the stopping condition.
+
+## Rulings on the feature proof, 2026-12-04
+
+**By the architect,** on the four findings of the [feature proof](../reviews/spring-motion-1/feature-proof-claude.md), which read `27dc05b9a`, relayed by the coordinator. `verify` 47437043646 passed on that head in the three engines. The reviewer's tiers stand. `reviewer-1` and `reviewer-2` are defects that this branch repairs, so no finding outlives it. `reviewer-3` and `reviewer-4` are decisions.
+
+| Finding | Tier | Ruling | Who |
+| --- | --- | --- | --- |
+| `reviewer-1` | A | A defect against `RD-106` point 5. The property's name is its CSS name, as `RD-106`'s dated note states. | The implementer, on this branch |
+| `reviewer-2` | B | A defect in R8's witness. | The implementer, on this branch |
+| `reviewer-3` | C | [`repo:RD-114`](../decisions/RD-114.md) states the last segment's tolerance that E2 tests. No code changes. | Recorded here |
+| `reviewer-4` | C | [`repo:RD-115`](../decisions/RD-115.md): core is a development dependency of tproc. | The implementer, on this branch |
+
+**The work, on this branch:**
+
+1. **`reviewer-1`.** The class takes the property's CSS name, reads it with `getPropertyValue`, and gives its keyframes the name that a keyframe object takes. The JSDoc says the name is the CSS name.
+   - **Row R13,** with no engine condition: `flex-grow`, a standard property whose value is a number and whose name has a hyphen, moves as a spring. Paused and seeked to a time inside the spring, its value is the closed form's within the rows' tolerance. At the end it is the target.
+   - **Witness:** with the name given unchanged to the keyframes, R13 fails. The other rows don't change.
+2. **`reviewer-2`.** R8 still runs with no engine condition, and holds under a stub. The stub reports a match only for the query `(prefers-reduced-motion: reduce)`, compared as the engine serializes a query's `media`, and no match for any other query.
+   - **Witness:** the reviewer's mutation, which reads another query than `prefers-reduced-motion: reduce`, fails R8 in Chromium.
+3. **`reviewer-4`.** `packages/tproc/package.json` moves `@ydinjs/core` from `dependencies` to `devDependencies`. tproc builds, and T1 passes. The report states that a search of tproc's build output finds no `@ydinjs/core`.
+4. **The report** adds a section for this pass: R13's and R8's witnesses, Chromium's run of the affected files, and `verify`'s state on the new head. `RD-115`'s status sentence is added once its implementation is pushed, with #524. `RD-114` already holds.
+
+**Then a recheck** reads the repairs, and repeats R13's and R8's mutations in the three engines, because both read engine mechanisms: keyframe property names, and `matchMedia`.
