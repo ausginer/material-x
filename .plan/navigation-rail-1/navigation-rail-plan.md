@@ -1,6 +1,6 @@
 # `mx-navigation-rail` — plan
 
-**Status: decided as [`repo:RD-105`](../decisions/RD-105.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-04, on the coordinator's task for #521, on `material-x/navigation-rail-1` from `origin/main` at `138bb965a`. It is unit N3 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), and builds on N2's [`navigation-bar-plan.md`](../navigation-1/navigation-bar-plan.md) and [`repo:RD-99`](../decisions/RD-99.md), merged in #515. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-105`](../decisions/RD-105.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-04, on the coordinator's task for #521, on `material-x/navigation-rail-1` from `origin/main` at `138bb965a`. It is unit N3 of the [navigation report](../navigation-1/navigation-report.md#units-and-order), and builds on N2's [`navigation-bar-plan.md`](../navigation-1/navigation-bar-plan.md) and [`repo:RD-99`](../decisions/RD-99.md), merged in #515. Where the decision and this plan differ, the decision governs. Size: large. **Amended 2026-12-04** on the feature proof of #525, under [Rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-04): R9, R15, R16, V2, V3 and the documentation pages.
 
 **Not in this unit:** the modal expanded rail, which is N4. Also left out, and each can be added later without changing this surface:
 
@@ -21,7 +21,7 @@
     - a FAB only: the FAB's top at 44, the first item's at 140;
     - a menu only: the menu's icon centred at 72, the first item's top at 140;
     - a menu and a FAB: the FAB's top at 104, the first item's at 200. So the menu takes a 56-high row from 44 to 100, and the FAB starts 4 below it. The menu's centre and the FAB's start are at 48 and at 20 from the inline start, in both rails. No token gives the row or the 4.
-  - _Anatomy_, `specs-3`, _Color_, `specs-4`, and _Badges_, `guidelines-23`: in both rails the badge overlaps the icon's top trailing corner. _Badges_' text says that in an expanded rail it _"should be placed next to the label text"_. The figures win (`RD-105` _Rejected_).
+  - _Anatomy_, `specs-3`, _Color_, `specs-4`, and _Badges_, `guidelines-23`: in both rails the badge overlaps the icon's top trailing corner. _Badges_' text says that in an expanded rail it _"should be placed next to the label text"_. The text wins, with the badges page's _Do_ and _Don't_ (`RD-105` property 7, amended 2026-12-04). Until then, the figures won.
   - _Color_: the legend gives an expanded selected label _"On secondary container (horizontal)"_. The store has one `item.active.label-text.color`, `secondary`, and the figures `specs-6` and `specs-7` draw the expanded selected label lighter than the unselected one, which is `secondary` and not `on-secondary-container`. The rows read the store. The legend's container colour, _"Surface container (optional)"_, is the store's `surface` too.
   - _States_ and figure `specs-6`: the target spans the rail's width, and the hovered and pressed layers are drawn in the hugging indicator while the pointer is beside it.
   - _Guidelines_: _Menu_, _"When the navigation rail is expanded, the menu icon should change"_; _FAB_, _"the FAB's resting elevation should be level 0"_; _Presentation_, the FAB _"should transition into an extended FAB"_, and the page's content adjusts; _Label text_, no truncation, and wrap if needed; _Resizing_, never the rail and the bar at once.
@@ -92,14 +92,14 @@ Every row compares rendered values with tproc's as the `test-visual-contract` sk
 | R6 | **Selection.** In each rail, a selected item has the indicator colour, the `active` icon and label colours, `'FILL' 1`, and its own type's emphasized weight. An unselected one has no painted indicator and the `inactive` colours. | A spec row per rail, for a selected and an unselected item. It fails with the bar's colours, or with `label-medium`'s weight in the expanded rail. |
 | R7 | **States in the indicator's box.** Hovered with real pointer input, focused with Tab and pressed with the pointer commands, selected and unselected, in each rail: the state layer's colour and opacity are the set's, and its box and radius are the indicator's. In the expanded rail, a pointer over the item's box past its indicator's end hovers it, and the state layer is still the indicator's box. A click there follows the link. | Spec rows per state and rail, and a browser row for the click. It fails if the item's box ends with its indicator, or if the state layer covers the item. |
 | R8 | **Labels wrap.** A collapsed label longer than the item's content box wraps, isn't clipped and has no ellipsis, and the item grows taller than `item.container.height`. An expanded label longer than a 220px rail allows wraps inside the indicator, and the item grows. | A spec row per rail. It fails with `nowrap` or `text-overflow: ellipsis`. |
-| R9 | **The badge.** A small and a large `mx-badge` in each rail: the badge's bottom leading corner is at the badges page's offset from the icon's top trailing corner. | A spec row per badge size and rail. It fails if the expanded badge follows the label. |
+| R9 | **The badge** _(amended 2026-12-04)_. A small and a large `mx-badge`, the large one with `3` and with `999+`. Collapsed: the badge's bottom leading corner is at the badges page's offset from the icon's top trailing corner. Expanded: the badge's inline start is `item.horizontal.icon-label-space` after the label's inline end, its block centre is the label's, and the indicator ends `item.active-indicator.trailing-space` after the badge. The badge's box doesn't intersect the label's. | A spec row per badge size and rail. It fails if the expanded badge stays on the icon, or if the indicator ends at the label. |
 | R10 | **The FAB rests at level 0.** A slotted `mx-fab` has no shadow at rest. A page's `--md-fab-level` on the FAB wins. | A spec row. It fails without the rail's value. |
 | R11 | **Layout by context.** An item in a collapsed rail has `vertical`. Setting `expanded` gives it `horizontal`, and removing it gives `vertical` again. An item appended to an expanded rail is `horizontal` at once. An item moved from a horizontal bar to a collapsed rail is `vertical`. The rail has no `layout` attribute or property, and the bar's P10 rows still pass. | Browser rows. It fails if an item connects vertical in an expanded rail. |
 | R12 | **The page owns the state.** Clicking the menu button and activating the FAB leave `expanded` as it was. Changing `expanded` changes no attribute of the menu button, the FAB or any item. | Browser rows that compare each slotted element's attributes before and after. |
 | R13 | **The landmark.** The rail's internals give the role `navigation`, and its host has no `role` attribute. In Chromium's own tree, the rail's node is `navigation`, named by its `aria-label`. | Two browser rows in `navigation-rail.browser.test.ts`, as the bar's P11, the tree row under `describe.runIf(server.browser === 'chromium')`. Both fail with the internals' role removed. |
 | R14 | **Keyboard.** Tab visits the menu, the FAB, then each item, one stop each, in each rail. No arrow key moves focus. | Browser rows with real key presses. |
-| R15 | **The width's transition.** With motion on, setting `expanded` starts a transition of the rail's inline size with `expressive.default-spatial`'s duration and easing. Sought to a tenth of its duration, the width is strictly between the collapsed and the expanded width, and the items are already horizontal. Removing `expanded` runs it back. The rail clips its content on the inline axis. With reduced motion, the width is the new one at once. | Browser rows that seek the transition through `getAnimations()`, and one that compares its duration and easing with tproc's pair, imported from `@ydinjs/tproc/default/motion-effects.js`. A reduced-motion file, as the item's. It fails without the transition, or with another pair. |
-| R16 | **Overflow on the block axis.** A rail 400px tall with seven items, a menu and a FAB scrolls its content, and the document doesn't scroll. | A browser row: the rail's `scrollHeight` exceeds its `clientHeight` and setting `scrollTop` moves the items. |
+| R15 | **The width's transition.** With motion on, setting `expanded` starts a transition of the rail's inline size with `expressive.default-spatial`'s duration and easing. Sought to a tenth of its duration, the width is strictly between the collapsed and the expanded width, and the items are already horizontal. Removing `expanded` runs it back. While it runs, in either direction, the rail is never wider than `.maximum`, also from a page's inline size of 480px _(amended 2026-12-04)_. The rail clips its content on the inline axis. With reduced motion, the width is the new one at once. | Browser rows that seek the transition through `getAnimations()`, and one that compares its duration and easing with tproc's pair, imported from `@ydinjs/tproc/default/motion-effects.js`. A reduced-motion file, as the item's. Each row toggles a rail whose style has been computed, as a page's rail is when its user activates the menu _(amended 2026-12-04)_. A row samples the width on each frame of a collapse from a page's 480px. It fails without the transition, or with another pair. The reduced-motion row fails without the reduced-motion rule, in each engine. |
+| R16 | **Overflow on the block axis.** A rail 400px tall with seven items, a menu and a FAB scrolls its content, and the document doesn't scroll. | A browser row: the rail's `scrollHeight` exceeds its `clientHeight`, and user input on the rail, such as the wheel over it or a key that scrolls, moves the items _(amended 2026-12-04)_. It fails with `overflow-y: hidden`. |
 | R17 | **The bar is unchanged.** Every row of the bar's plan passes, and its four baselines don't change. | The bar's existing files, and the `record-baselines` run, which must add the rail's baselines and change none of the bar's. |
 
 **Witnesses for the implementer's report, in Chromium:**
@@ -121,7 +121,7 @@ Every row compares rendered values with tproc's as the `test-visual-contract` sk
 
 - **V1:** a collapsed rail 600px tall with a menu, a FAB and four items. The second is selected, the third has a small badge, and the fourth a large badge with `3`.
 - **V2:** V1 expanded, after the transition, with the FAB `extended="open"` and a label.
-- **V3:** V2 with `dir="rtl"`, and a large badge with `999+`.
+- **V3:** V2 with `dir="rtl"`, and a large badge with `999+`. The menu's `menu_open` icon is mirrored, as the documentation's handler mirrors it _(amended 2026-12-04)_.
 - **V4:** V1 in forced colors, through the existing emulation command. No row asserts it, and the owner reads it.
 
 ## Rows by layer
@@ -140,8 +140,8 @@ Every row compares rendered values with tproc's as the `test-visual-contract` sk
 
 - **`src/navigation/navigation-rail.mdx`** and **`navigation-rail.stories.tsx`:**
   - the collapsed and the expanded rail, with a menu, a FAB and both;
-  - the page's handler on the menu button, which sets `expanded`, the button's `aria-expanded` and its icon (`menu` and `menu_open`), and the FAB's `extended`;
-  - placing the rail on the leading edge, full height and fixed while the page scrolls, and a divider as a border on its inline end;
+  - the page's handler on the menu button, which sets `expanded`, the button's `aria-expanded` and its icon (`menu` and `menu_open`), and the FAB's `extended`. In a right-to-left page the page mirrors `menu_open` _(amended 2026-12-04)_;
+  - placing the rail on the leading edge, full height and fixed while the page scrolls, and a divider as a border on its inline end. The page's content beside it follows the rail's actual width, while the width transitions and at a wider expanded width _(amended 2026-12-04)_;
   - showing the rail from medium windows and the bar below them, never both, by the page's own query;
   - an expanded rail's extra destinations, which the page adds while it is expanded;
   - a wider expanded rail through `inline-size` on `mx-navigation-rail[expanded]`, up to 360px;
@@ -174,3 +174,34 @@ The implementer stops and returns to the architect if any of these happen:
 - the width's transition needs a feature that isn't Baseline, or script;
 - Tab doesn't visit the menu, the FAB and the items in that order in an engine;
 - the FAB's resting level can't be set from the rail without changing `mx-fab`.
+
+## Rulings on the feature proof, 2026-12-04
+
+**By the architect, on the coordinator's task, on `material-x/navigation-rail-1` at `55169643e`,** from the [feature proof](../reviews/navigation-rail-1/feature-proof-claude.md), read at `7dfd4fb90`, and `verify` [47432223718](https://github.com/ausginer/material-x/actions/runs/47432223718) on that commit. `RD-105` is amended for reviewer-3 and reviewer-5. The rows and the documentation above now say what holds, each marked _amended 2026-12-04_.
+
+| Finding | Ruling | To |
+| --- | --- | --- |
+| reviewer-1 (B) | Confirmed. The element transitions in the three engines, and the rows toggle a rail that Firefox hasn't styled yet. R15's rows toggle a rail whose style has been computed, which is the state of a page's rail when its user activates the menu. | Implementer |
+| reviewer-2 (B) | Confirmed, with reviewer-1's cause. The reduced-motion row fails without the reduced-motion rule, in each engine. | Implementer |
+| reviewer-3 (A) | Confirmed, a defect of the element. `RD-105` property 5 now says that the width never passes `.maximum` while it changes, and R15 has a row for it. | Implementer |
+| reviewer-4 (B) | Confirmed. R16's row scrolls the rail by user input, and fails with `overflow-y: hidden`. | Implementer |
+| reviewer-5 (A) | Decided: in the expanded rail the badge follows the label (`RD-105` property 7, amended). R9 says where. The bar's badge stays on the icon in both its layouts, because the bar's page draws its horizontal badge there, so the bar's rows and baselines don't change (R17). | Implementer |
+| reviewer-6 (B) | Confirmed. V3's baseline shows that the package's icon font doesn't mirror `menu_open` in a right-to-left page. `foundations/layout/bidirectionality-rtl` mirrors directional icons, and `specs-3` draws the arrow towards the rail's inline start, the way it collapses. `RD-105` property 3 gives the icon to the page, so the page mirrors it: the documentation's handler, the stories and V3's fixture do, with the page's own CSS on its icon. `mx-icon` doesn't change in this unit. | Implementer |
+| reviewer-7 (B) | Confirmed. The documented placement keeps the page's content beside the rail's actual width, while the width transitions, and at `widerSnippet`'s width. | Implementer |
+| reviewer-8 (C) | Confirmed. The line wraps at 80, as the comment's others do. | Implementer |
+
+**The FAB in forced colors** (the coordinator's additional observation, from #526's V4): not a finding of this unit. [#240](https://github.com/ausginer/material-x/issues/240), `repo:RF-133`, already lists the FAB with no container and no outline in forced colors, with the filled buttons. V4 records the rail's FAB as it is, and the owner reads V4 knowing #240.
+
+**The baselines.** The badge's place changes V2 and V3, and the mirrored icon changes V3. So #526's V2 and V3 no longer hold, and #526 isn't merged. After the repair, the `baselines` run proposes the rail's four baselines again. V1 and V4 shouldn't change from #526's.
+
+**Witnesses for the implementer's report, in Chromium,** beside the plan's:
+
+- the expanded badge left on the icon's corner: R9's expanded rows fail;
+- the expanded badge's placement applied to the bar's horizontal items: the bar's badge rows fail (R17);
+- `max-inline-size` under `[expanded]` only, as at `7dfd4fb90`: R15's collapse row from 480px fails;
+- the reduced-motion rule removed: the reduced-motion row fails;
+- `overflow-y: hidden` on the rail: R16's row fails.
+
+The feature proof's recheck repeats the reduced-motion and `overflow-y: hidden` mutations in Firefox, and reads V2 and V3 as proposed again.
+
+**The stopping boundary adds one case:** the expanded badge can't follow the label without a second template, or without a change to a bar row.
