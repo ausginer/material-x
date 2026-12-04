@@ -1,6 +1,6 @@
 # Spring motion, unit S1 — report
 
-**Implemented by the implementer on 2026-12-04,** on `core/spring-motion-1` from the plan's commit `ac9a42e55`, against [`repo:RD-106`](../decisions/RD-106.md) and points 1, 2 and 5 of [`repo:RD-107`](../decisions/RD-107.md), with the [plan](spring-motion-plan.md)'s sections _S1: required properties and their witnesses_, _S1: work_ and _S1: stopping boundary_. No stopping condition was met.
+**Implemented by the implementer on 2026-12-04,** on `core/spring-motion-1` from the plan's commit `ac9a42e55`, against [`repo:RD-106`](../decisions/RD-106.md) and points 1, 2 and 5 of [`repo:RD-107`](../decisions/RD-107.md), with the [plan](spring-motion-plan.md)'s sections _S1: required properties and their witnesses_, _S1: work_ and _S1: stopping boundary_. No stopping condition was met. The pull request is #524, and it says `Refs #520`.
 
 ## What changed
 
