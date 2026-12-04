@@ -52,7 +52,7 @@
 
 ### reviewer-1 — tier C: `agent-workflow.md` points to a bootstrap procedure that `coordinator-setup.md` no longer has
 
-- **Finding:** `agent-workflow.md:159`, §Agent configuration, says _"Use the launch and bootstrap procedure in [coordinator-setup.md](coordinator-setup.md)."_ After #519, `coordinator-setup.md` has no bootstrap: step 3 says to send a role session nothing before its first task, and the word _bootstrap_ doesn't occur in the file.
+- **Finding:** `agent-workflow.md:159`, §Agent configuration, says _"Use the launch and bootstrap procedure in [coordinator-setup.md](../../../.agents/docs/coordinator-setup.md)."_ After #519, `coordinator-setup.md` has no bootstrap: step 3 says to send a role session nothing before its first task, and the word _bootstrap_ doesn't occur in the file.
 - **Current contract:** RD-104 property 2: no first message. The record calls that message the _bootstrap message_ (RD-101 property 3, and close-Q1 (a), _"re-sending the bootstrap message after each `/clear`"_).
 - **Why it is a problem:** an owner or coordinator who follows the pointer looks for a bootstrap step that RD-104 removed. A reader of `agent-workflow.md` alone could still assume that a role session needs a first message. Nothing behaves differently, so the tier is C.
 - **Evidence:** the line is outside the diff. `git log -S'launch and bootstrap procedure'` traces it to `1c25e576c` (#11), so it predates RD-101 and RD-103. #519 removes the step that it named. `grep -n bootstrap .agents/docs/coordinator-setup.md` at `49ab8e81b` finds nothing.
