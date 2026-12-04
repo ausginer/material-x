@@ -1,6 +1,6 @@
 # `mx-navigation-bar` and `mx-navigation-item` — implementation report
 
-**The implementer's report on [`repo:RD-99`](../decisions/RD-99.md) and its [plan](navigation-bar-plan.md),** unit N2, on `material-x/navigation-1` from `54705a5ba`, which had merged `origin/main` at `aa047cd79`. It covers the plan's _Work_ items 1 to 4. **Completed 2026-12-04** on the same branch, after the architect's [rulings](navigation-bar-plan.md#rulings-on-the-implementers-stops-2026-12-04) at `5e6aea26e` and a merge of `origin/main` at `ddf100709`, which has N1, the badge (#492): the rows of P11 and P12 that the rulings name, and the badge's rows P7, P8 and V1 to V3.
+**The implementer's report on [`repo:RD-99`](../decisions/RD-99.md) and its [plan](navigation-bar-plan.md),** unit N2, on `material-x/navigation-1` from `54705a5ba`, which had merged `origin/main` at `aa047cd79`. It covers the plan's _Work_ items 1 to 4. **Completed 2026-12-04** on the same branch, after the architect's [rulings](navigation-bar-plan.md#rulings-on-the-implementers-stops-2026-12-04) at `5e6aea26e` and a merge of `origin/main` at `5e8bba8ae` (`0ab32ae0d`), which has N1, the badge (#492), as `ddf100709`: the rows of P11 and P12 that the rulings name, and the badge's rows P7, P8 and V1 to V3.
 
 ## What landed
 
@@ -32,7 +32,7 @@
 - **The state layers' opacities.** `md.comp.nav-bar` gives them for an active item only: `item.active.{hovered,focused,pressed}.state-layer.opacity`. The bar's grouper renames them `item.{state}.state-layer.opacity`, and the item draws them selected or not. The rows read the renamed tokens from the package's `effective`.
 - **`'FILL' 1` is the item sheet's fallback** of `--md-navigation-item-selected-icon-variation`, and isn't a container's value: it is the same in every container.
 - **No press-target row.** `press-target.fixtures.ts` lists the controls drawn under 48px in an axis. An item is the bar's height, 64px, and a vertical item in a 240px bar of five is 48px wide.
-- **Tolerances.** P2's equal widths and centred label allow 1/32px, because a share of the bar isn't a whole number of layout units. P3's two end spaces may differ by 1/64px, one layout unit, when the free space halves. P12's positions round to 1/100px, below the engine's layout precision, because `transform-origin` is serialized with fewer digits than a `DOMRect`.
+- **Tolerances.** P2's equal widths and centred label allow 1/32px, because a share of the bar isn't a whole number of layout units. P3's spans round to 1/60px, and its two end spaces may differ by 1/60px, one layout unit of the coarsest engine, when the free space halves: Firefox's layout unit is 1/60px, and Chromium's and WebKit's are 1/64px. A whole length that is one layout unit off in any engine stays off after the rounding. P12's positions round to 1/100px, below the engine's layout precision, because `transform-origin` is serialized with fewer digits than a `DOMRect`.
 - **The visual rows load a font of their own,** as the menu's and the switch's do. The shared test font is the static instance with no fill axis, so a selected icon would render outlined.
 - **What the rows read for "no painted indicator"** (P4): the fill's computed `scale` is `0 1`.
 - **P12's timing row reads the fill's computed `transition-duration` and `transition-timing-function`,** each compared with tproc's value as a probe computes it, as `switch.spec.browser.test.ts` compares the switch's handle. The fill declares one transition, so each property serializes one value.
@@ -89,7 +89,7 @@ Written after the merge of N1:
 
 ## Verification
 
-In Chromium, on the final tree, in `packages/material-x`:
+In Chromium, in `packages/material-x`, on the tree that was committed as `a2f5bcd62`. `verify` run 47363505244 on `a2f5bcd62` was cancelled by the next push. Run 47363562250 on `ef27944a6`, which added only `RD-99`'s status sentence, failed: in Firefox on 9 rows and in WebKit on 1, which the feature proof's reviewer-1, reviewer-2 and reviewer-4 name, and in Chromium on V1 to V4, which had no reference. [Remediation of the feature proof](#remediation-of-the-feature-proof) gives the head after the fixes and its run.
 
 | Command | Result |
 | --- | --- |
@@ -104,6 +104,33 @@ In Chromium, on the final tree, in `packages/material-x`:
 
 The visual rows weren't run: they run in CI only, and their baselines are recorded there. `traits-baseline.json` was updated with `-u`, and its diff only adds the two elements and `NavigationLike: false` to the others. After the merge, each side lacked the other's trait: `-u` adds `NavigationLike: false` to the badge and `BadgeLike: false` to the two navigation elements, and nothing else.
 
+## Remediation of the feature proof
+
+The [feature proof](../reviews/navigation-1/feature-proof-claude.md) at `29e4eb847` named reviewer-1 to reviewer-7. The fixes are in `299c43eaf`. None changes the plan, a contract or the elements' source: the source change is the page's snippets.
+
+| Finding | Fix |
+| --- | --- |
+| reviewer-1, reviewer-3: P12's rows depend on whether the fill has a computed style | `selectFromComputedStyle()` in `navigation.fixtures.ts` reads the fill's style, then sets `selected`. Every motion row and the reduced-motion row select through it, so the change has a before-change style in each engine and in any order. `fillTransition()` and `fillScale()` moved to the fixtures, and the spec file uses the same `fillScale()` |
+| reviewer-2: WebKit keeps the transition after the file's other motion rows | The reduced-motion row is in `navigation-item-reduced-motion.browser.test.ts`, of its own, as `select-motion.browser.test.ts` keeps the select's |
+| reviewer-4: P3 fails on Firefox's 1/60px layout unit | The placement row rounds its spans to 1/60px, and the centring row allows one 1/60px unit. _Deviations_, _Tolerances_, says why a unit off still fails |
+| reviewer-5: P5 reads the state layer mid-transition | `enterState()` finishes the item's CSS transitions after the frame, so each colour row reads the state layer at the end of its fade |
+| reviewer-6: no head or `verify` state | _Verification_ names `a2f5bcd62` and the runs. Below are this head's. The merge's parent is corrected to `5e8bba8ae` |
+| reviewer-7: the page's snippets on one line | A blank line in `layoutSnippet` ended the MDX module block, so the formatter reflowed the rest as a paragraph. The snippets have no blank line now, and keep their lines after `fmt` |
+
+**Unmutated, three runs per engine** ([transcript](checks/remediation/unmutated.txt)): `tests/navigation` passes in Chromium (106), and in Firefox and WebKit 105 with the Chromium tree row skipped, on each of the three runs.
+
+**Mutations in the three engines** ([transcript](checks/remediation/mutations.txt), with the review's runner, [`mutate.py`](checks/remediation/mutate.py)). Each engine fails the same rows:
+
+| Mutation | Rows that fail, in each engine |
+| --- | --- |
+| M1: the bar renders no package | 55 of 79, P3's 12 placement rows among them |
+| M2: the item's layout state always vertical | 16: P10's 4 and P3's 12 |
+| M5: the fill at `scale: 0` | 2: the midpoint and the tenth rows |
+| M6: `transition: none` | 5: the midpoint, tenth, timing and two horizontal rows |
+| M11: the reduced-motion rule removed | 1: the reduced-motion row |
+
+P5's colour rows passed in each of the three runs in Firefox and WebKit. A flake that is rarer than that isn't excluded by three runs.
+
 ## Next
 
-The pull request, with `record-baselines` for the four baselines, and `RD-99`'s status sentence. Then the feature proof, which repeats the P11 and P12 witnesses in Chromium, Firefox and WebKit and reads the landmark in Firefox's and WebKit's own trees with a probe.
+`verify` on the pushed head. PR #516's four baselines, which the owner merges into this branch, before the `chromium` job passes.
