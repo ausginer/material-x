@@ -54,7 +54,13 @@ async function createFixture({
   addBadge(items[3]!, count);
 
   if (expanded) {
-    menu!.querySelector('mx-icon')!.textContent = 'menu_open';
+    const menuIcon = menu!.querySelector('mx-icon')!;
+    menuIcon.textContent = 'menu_open';
+    // The page mirrors `menu_open`, a directional icon, as the documentation's
+    // handler does.
+    if (dir === 'rtl') {
+      menuIcon.style.scale = '-1 1';
+    }
     fab!.setAttribute('extended', 'open');
     fab!.append('Compose');
     await setExpanded(rail, true);

@@ -1,4 +1,4 @@
-Tests  16 failed | 128 passed (144)
+Tests  16 failed | 139 passed (155)
 tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu false and FAB true, and the first item after it
 tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu true and FAB true, and the first item after it
 tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed rtl > should place the header with menu false and FAB true, and the first item after it

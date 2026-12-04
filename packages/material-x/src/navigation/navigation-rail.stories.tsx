@@ -52,6 +52,10 @@ function Rail({
 
   return (
     <div style={{ blockSize: '640px', display: 'flex' }}>
+      {/* The page mirrors `menu_open`, a directional icon, right to left. */}
+      <style>
+        {`mx-navigation-rail[expanded] [slot='menu'] mx-icon:dir(rtl) { scale: -1 1; }`}
+      </style>
       <mx-navigation-rail
         aria-label="Main"
         expanded={expanded}

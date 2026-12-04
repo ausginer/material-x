@@ -62,7 +62,9 @@ function pick(
  * `container.elevation` is level 0. The 80dp narrow rail isn't drawn.
  *
  * `item.vertical.active-indicator.width` is the collapsed item's indicator
- * width, which the rail's column is computed from.
+ * width, which the rail's column is computed from. The expanded set's
+ * `container.width.maximum` is given on every rail, so that a collapse from a
+ * page's wider inline size starts at the maximum.
  */
 const COLLAPSED_TOKENS = {
   'container.color': ['default', 'container.color'],
@@ -80,7 +82,6 @@ const EXPANDED_TOKENS = {
   'container.color': ['default', 'container.color'],
   'container.shape': ['default', 'container.shape'],
   'container.width.minimum': ['default', 'container.width.minimum'],
-  'container.width.maximum': ['default', 'container.width.maximum'],
   'top-space': ['default', 'top-space'],
 } as const;
 
@@ -159,6 +160,7 @@ export const collapsedRailTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .adjustTokens(fixFullShape)
     .append('default', {
       'item.vertical.active-indicator.width': `${SET_NAME}.item.vertical.active-indicator.width`,
+      'container.width.maximum': `${SET_NAME}.expanded.container.width.maximum`,
     })
     .renderDeclarations(createRenderer(':host'))
     .build(),

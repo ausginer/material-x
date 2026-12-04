@@ -139,7 +139,7 @@ describe('resolveTokenContract', () => {
   it.each([
     ['collapsed', 'container.width', '96px'],
     ['expanded', 'container.width.minimum', '220px'],
-    ['expanded', 'container.width.maximum', '360px'],
+    ['collapsed', 'container.width.maximum', '360px'],
   ])(
     "should resolve the %s navigation rail's %s",
     async (rail, token, width) => {

@@ -284,6 +284,32 @@ describe('mx-navigation-rail width transition', () => {
     expect(width > collapsed && width < expanded).toBe(true);
   });
 
+  it('should stay within the maximum width on each frame of a collapse from a wider page width', async () => {
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: ['md.comp.nav-rail.expanded.container.width.maximum'],
+    });
+    const maximum = Number.parseFloat(
+      String(values['md.comp.nav-rail.expanded.container.width.maximum']),
+    );
+    const { rail } = await createRail({ expanded: true });
+    // As a page's rule on `mx-navigation-rail[expanded]`.
+    rail.style.inlineSize = '480px';
+    await widthTransition(rail)?.finished;
+
+    rail.toggleAttribute('expanded', false);
+    rail.style.inlineSize = '';
+    const widths = [rail.getBoundingClientRect().width];
+
+    while (widthTransition(rail)) {
+      // One sample per frame, in order.
+      // oxlint-disable-next-line no-await-in-loop
+      await nextFrame();
+      widths.push(rail.getBoundingClientRect().width);
+    }
+
+    expect(widths.filter((width) => width > maximum)).toEqual([]);
+  });
+
   it('should clip its content on the inline axis', async () => {
     const { rail } = await createRail();
 
@@ -302,13 +328,17 @@ describe('mx-navigation-rail overflow', () => {
     const overflows = rail.scrollHeight > rail.clientHeight;
     const { top } = anchorOf(items[0]!).getBoundingClientRect();
 
-    rail.scrollTop = 100;
-    await nextFrame();
+    // User input: the wheel over the rail. An engine can scroll smoothly,
+    // over several frames.
+    await userEvent.wheel(rail, { delta: { y: 100 } });
+    await expect
+      .poll(() => top - anchorOf(items[0]!).getBoundingClientRect().top)
+      .toBeGreaterThan(0);
 
     expect([
       overflows,
       rail.getBoundingClientRect().height,
-      top - anchorOf(items[0]!).getBoundingClientRect().top,
-    ]).toEqual([true, 400, 100]);
+      document.scrollingElement!.scrollTop,
+    ]).toEqual([true, 400, 0]);
   });
 });

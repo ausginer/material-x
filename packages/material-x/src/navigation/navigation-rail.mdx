@@ -46,17 +46,23 @@ menu.addEventListener('click', () => {
   menu.querySelector('mx-icon').textContent = expanded ? 'menu_open' : 'menu';
   fab.extended = expanded ? 'open' : 'closed';
 });`;
-export const placementSnippet = `mx-navigation-rail {
-  position: fixed;
-  inset-block: 0;
-  inset-inline-start: 0;
+export const mirrorSnippet = `mx-navigation-rail[expanded] [slot='menu'] mx-icon:dir(rtl) {
+  scale: -1 1;
+}`;
+export const placementSnippet = `body {
+  display: flex;
+  margin: 0;
+}
+mx-navigation-rail {
+  position: sticky;
+  inset-block-start: 0;
+  flex: none;
+  block-size: 100dvh;
   border-inline-end: 1px solid var(--md-sys-color-outline-variant);
 }
 main {
-  margin-inline-start: 96px;
-}
-mx-navigation-rail[expanded] ~ main {
-  margin-inline-start: 220px;
+  flex: 1;
+  min-inline-size: 0;
 }`;
 export const windowSizeSnippet = `const rail = document.querySelector('mx-navigation-rail');
 const bar = document.querySelector('mx-navigation-bar');
@@ -127,6 +133,10 @@ The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar
 
 <Source code={toggleSnippet} language="js" />
 
+- `menu_open` points towards the rail's inline start, the way the rail collapses. It is a directional icon, so in a right-to-left page the page mirrors it:
+
+<Source code={mirrorSnippet} language="css" />
+
 - The rail's width changes with a transition, and its items change their layout at once. Each icon keeps its place on the inline axis. With reduced motion, the width changes at once.
 - A page may add destinations while the rail is expanded, and remove them when it collapses.
 - The expanded rail is 220px wide unless the page sets its `inline-size`, and never wider than 360px:
@@ -135,7 +145,7 @@ The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar
 
 ## Position and window size
 
-- The rail doesn't position itself. The page places it on the window's leading edge, sets its block size, and moves its own content by the rail's width. A divider on the rail's inline end is a border:
+- The rail doesn't position itself. The page places it on the window's leading edge, sets its block size, and keeps it in view while the page scrolls. Placed beside the page's content in the flow, as here, the rail moves the content by its actual width, while the width changes and at a wider expanded width. A divider on the rail's inline end is a border:
 
 <Source code={placementSnippet} language="css" />
 

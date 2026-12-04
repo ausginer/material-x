@@ -1,0 +1,5 @@
+Tests  4 failed | 82 passed (86)
+tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in ltr
+tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in rtl
+tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in ltr
+tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in rtl

@@ -16,6 +16,11 @@
   display: block;
   box-sizing: border-box;
   inline-size: var(--_container-width);
+  /*
+   * On every rail and not only the expanded one, so that a collapse from a
+   * page's wider inline size starts at the maximum.
+   */
+  max-inline-size: var(--_container-width-maximum);
   padding-block-start: var(--_top-space);
   overflow-x: hidden;
   overflow-y: auto;
@@ -31,7 +36,6 @@
 
 :host([expanded]) {
   inline-size: var(--_container-width-minimum);
-  max-inline-size: var(--_container-width-maximum);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -88,4 +92,13 @@ slot:not([name]) {
   --_padding-inline: var(--_inset);
   --_indicator-end-track: minmax(0, 1fr);
   --_indicator-align: stretch;
+  /*
+   * The badge follows the label, inside the indicator, rather than overlapping
+   * the icon.
+   */
+  --_badge-area: badge;
+  --_badge-slot-position: relative;
+  --_badge-align: center;
+  --_badge-position: static;
+  --_badge-space: var(--_active-indicator-icon-label-space);
 }

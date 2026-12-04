@@ -177,6 +177,10 @@ export async function createRail({
   document.body.append(rail);
   await contextResolved();
   await nextFrame();
+  // A page's rail has had its style computed when its user activates the menu.
+  // An engine can start no transition on an element whose style it hasn't
+  // computed since its insertion.
+  rail.getBoundingClientRect();
 
   return { rail, items, menu: menuButton, fab: fabButton };
 }

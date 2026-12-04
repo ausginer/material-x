@@ -1,4 +1,4 @@
-# Applies each witness mutation to packages/material-x, runs the rail's three row files in Chromium, restores the file, and writes witness-<name>.txt beside this script.
+# Applies each witness mutation to packages/material-x, runs the rail's three row files in Chromium (or the files a mutation names), restores the file, and writes witness-<name>.txt beside this script.
 # Run: python3 witness-run.py [name ...]
 import subprocess, os, re, sys
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../packages/material-x')
@@ -22,15 +22,32 @@ M=[
   "{ role: 'navigation' },", "{},"),
  ('fab-level-not-set','src/navigation/styles/rail/main.styles.css',
   "::slotted(mx-fab) {\n  --md-fab-level: var(--_fab-level);\n}", ""),
+ ('expanded-badge-on-icon','src/navigation/styles/rail/main.styles.css',
+  "  --_badge-area: badge;\n  --_badge-slot-position: relative;\n  --_badge-align: center;\n  --_badge-position: static;\n  --_badge-space: var(--_active-indicator-icon-label-space);\n", ""),
+ ('expanded-badge-on-bar','src/navigation/styles/item/main.styles.css',
+  "  padding-inline: var(--_padding-inline);\n}",
+  "  padding-inline: var(--_padding-inline);\n  --_badge-area: badge;\n  --_badge-slot-position: relative;\n  --_badge-align: center;\n  --_badge-position: static;\n  --_badge-space: var(--_active-indicator-icon-label-space);\n}",
+  'tests/navigation/navigation-bar.spec.browser.test.ts tests/navigation/navigation-bar.browser.test.ts'.split()),
+ ('maximum-expanded-only','src/navigation/styles/rail/main.styles.css',
+  ("  max-inline-size: var(--_container-width-maximum);\n  padding-block-start", "  inline-size: var(--_container-width-minimum);\n}"),
+  ("  padding-block-start", "  inline-size: var(--_container-width-minimum);\n  max-inline-size: var(--_container-width-maximum);\n}")),
+ ('reduced-motion-rule-removed','src/navigation/styles/rail/main.styles.css',
+  "@media (prefers-reduced-motion: reduce) {\n  :host {\n    transition: none;\n  }\n}", ""),
+ ('overflow-y-hidden','src/navigation/styles/rail/main.styles.css',
+  "  overflow-y: auto;", "  overflow-y: hidden;"),
 ]
 only=sys.argv[1:]
-for name,f,a,b in M:
+for name,f,a,b,*files in M:
   if only and name not in only: continue
   p=os.path.join(ROOT,f); orig=open(p).read()
-  assert orig.count(a)==1,(name,a)
+  pairs=list(zip(a,b)) if isinstance(a,tuple) else [(a,b)]
+  mutated=orig
+  for x,y in pairs:
+    assert mutated.count(x)==1,(name,x)
+    mutated=mutated.replace(x,y)
   try:
-    open(p,'w').write(orig.replace(a,b))
-    r=subprocess.run(['aube','exec','just','test',*FILES],cwd=ROOT,env={**os.environ,'MX_TEST_ENGINES':'chromium','NO_COLOR':'1','FORCE_COLOR':'0'},capture_output=True,text=True,timeout=900)
+    open(p,'w').write(mutated)
+    r=subprocess.run(['aube','exec','just','test',*(files[0] if files else FILES)],cwd=ROOT,env={**os.environ,'MX_TEST_ENGINES':'chromium','NO_COLOR':'1','FORCE_COLOR':'0'},capture_output=True,text=True,timeout=900)
   finally:
     open(p,'w').write(orig)
   out=r.stdout+r.stderr

@@ -1,3 +1,3 @@
-Tests  2 failed | 142 passed (144)
+Tests  2 failed | 153 passed (155)
 tests/navigation/navigation-rail.browser.test.ts:136 > mx-navigation-rail landmark > should give the navigation role through its internals, and no role attribute
 tests/navigation/navigation-rail.browser.test.ts:150 > mx-navigation-rail landmark > Chromium's accessibility tree > should have the rail as navigation, named by its aria-label

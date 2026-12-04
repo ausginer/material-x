@@ -1,9 +1,10 @@
-Tests  109 failed | 35 passed (144)
+Tests  120 failed | 35 passed (155)
 tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
 tests/navigation/navigation-rail.browser.test.ts:237 > mx-navigation-rail width transition > should take the expressive default spatial duration and easing
 tests/navigation/navigation-rail.browser.test.ts:256 > mx-navigation-rail width transition > should be between the two widths at a tenth of the transition, with horizontal items
 tests/navigation/navigation-rail.browser.test.ts:273 > mx-navigation-rail width transition > should run the transition back when expanded is removed
-tests/navigation/navigation-rail.browser.test.ts:295 > mx-navigation-rail overflow > should keep its block size and scroll its content
+tests/navigation/navigation-rail.browser.test.ts:287 > mx-navigation-rail width transition > should stay within the maximum width on each frame of a collapse from a wider page width
+tests/navigation/navigation-rail.browser.test.ts:319 > mx-navigation-rail overflow > should keep its block size and scroll its content
 tests/navigation/navigation-rail.spec.browser.test.ts:152 > mx-navigation-rail container contract > should be the collapsed width
 tests/navigation/navigation-rail.spec.browser.test.ts:161 > mx-navigation-rail container contract > should be the expanded minimum width
 tests/navigation/navigation-rail.spec.browser.test.ts:174 > mx-navigation-rail container contract > should take a page’s inline size of 480px, up to the maximum
@@ -99,12 +100,22 @@ tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail s
 tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, rtl > should draw the pressed state layer in the indicator’s box with the pointer past the indicator
 tests/navigation/navigation-rail.spec.browser.test.ts:804 > mx-navigation-rail label > should wrap a long collapsed label, uncut, and grow the item
 tests/navigation/navigation-rail.spec.browser.test.ts:834 > mx-navigation-rail label > should wrap a long expanded label inside the indicator, uncut, and grow the item
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a large badge at its offset from the icon in ltr
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a large badge at its offset from the icon in rtl
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a small badge at its offset from the icon in ltr
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > collapsed > should place a small badge at its offset from the icon in rtl
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a large badge at its offset from the icon in ltr
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a large badge at its offset from the icon in rtl
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a small badge at its offset from the icon in ltr
-tests/navigation/navigation-rail.spec.browser.test.ts:904 > mx-navigation-rail badge > expanded > should place a small badge at its offset from the icon in rtl
-tests/navigation/navigation-rail.spec.browser.test.ts:930 > mx-navigation-rail FAB > should rest the FAB at level 0
+tests/navigation/navigation-rail.spec.browser.test.ts:918 > mx-navigation-rail badge > collapsed > should place a large badge with "3" at its offset from the icon in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:918 > mx-navigation-rail badge > collapsed > should place a large badge with "3" at its offset from the icon in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:918 > mx-navigation-rail badge > collapsed > should place a large badge with "999+" at its offset from the icon in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:918 > mx-navigation-rail badge > collapsed > should place a large badge with "999+" at its offset from the icon in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:918 > mx-navigation-rail badge > collapsed > should place a small badge with "" at its offset from the icon in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:918 > mx-navigation-rail badge > collapsed > should place a small badge with "" at its offset from the icon in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "3" after the label, on its block centre, in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "3" after the label, on its block centre, in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "999+" after the label, on its block centre, in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "999+" after the label, on its block centre, in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a small badge with "" after the label, on its block centre, in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a small badge with "" after the label, on its block centre, in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "3" in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "3" in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "999+" in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "999+" in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a small badge with "" in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a small badge with "" in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:980 > mx-navigation-rail FAB > should rest the FAB at level 0

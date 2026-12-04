@@ -1,2 +1,2 @@
-Tests  1 failed | 143 passed (144)
+Tests  1 failed | 154 passed (155)
 tests/navigation/navigation-rail.browser.test.ts:237 > mx-navigation-rail width transition > should take the expressive default spatial duration and easing

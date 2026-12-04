@@ -85,6 +85,9 @@
  * Horizontal: the icon and the label side by side, in an indicator as wide as
  * both with its spaces. The item centres them on the block axis.
  *
+ * The badge's track follows the label's. It is empty while the badge overlaps
+ * the icon, which a container changes with the badge's private properties.
+ *
  * The last track follows the indicator. It is empty where the item is as wide
  * as its content. A container whose item spans it makes the track take the
  * rest of the item's width, so that the indicator keeps hugging the icon and
@@ -95,18 +98,18 @@
 :host(:state(horizontal)) .host {
   grid-template-columns:
     var(--_active-indicator-leading-space) var(--_item-icon-size)
-    var(--_active-indicator-icon-label-space) auto
+    var(--_active-indicator-icon-label-space) auto auto
     var(--_active-indicator-trailing-space) var(--_indicator-end-track, 0px);
   grid-template-rows: 1fr var(--_item-icon-size) 1fr;
   grid-template-areas:
-    '. . . label . .'
-    '. icon . label . .'
-    '. . . label . .';
+    '. . . label badge . .'
+    '. icon . label badge . .'
+    '. . . label badge . .';
   padding-inline: var(--_padding-inline);
 }
 
 :host(:state(horizontal)) .indicator {
-  grid-area: 1 / 1 / -1 / 6;
+  grid-area: 1 / 1 / -1 / 7;
   align-self: var(--_indicator-align, center);
   block-size: auto;
   min-block-size: var(--_active-indicator-height);
@@ -224,19 +227,26 @@
 }
 
 /*
- * The badge's slot is the icon's box. The badge's bottom leading corner is
- * the item's offsets away from the icon's top trailing corner, inward on
- * the inline axis and down on the block axis. A large badge, which has text,
- * takes the large offsets.
+ * By default the badge's slot is the icon's box. The badge's bottom leading
+ * corner is the item's offsets away from the icon's top trailing corner,
+ * inward on the inline axis and down on the block axis. A large badge, which
+ * has text, takes the large offsets.
+ *
+ * A container that places the badge after the label sets its private
+ * properties: the slot takes the badge's track, in the flow and centred on the
+ * item's block, and the badge is in the slot's flow, after a space.
  */
 .badge {
-  position: absolute;
-  display: block;
-  grid-area: icon;
+  position: var(--_badge-slot-position, absolute);
+  display: flex;
+  grid-area: var(--_badge-area, icon);
+  /* Centring the absolute slot would shrink it from the icon's box. */
+  align-self: var(--_badge-align, auto);
   inset: 0;
 
   &::slotted(*) {
-    position: absolute;
+    position: var(--_badge-position, absolute);
+    margin-inline-start: var(--_badge-space, 0px);
     inset-inline-start: calc(100% - var(--_badge-offset-inline));
     inset-block-end: calc(100% - var(--_badge-offset-block));
   }

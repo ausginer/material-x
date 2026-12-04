@@ -892,25 +892,75 @@ function badgeOffset(
 const BADGES = [
   { size: 'small', text: '', offset: LITERALS.smallBadgeOffset.value },
   { size: 'large', text: '3', offset: LITERALS.largeBadgeOffset.value },
+  { size: 'large', text: '999+', offset: LITERALS.largeBadgeOffset.value },
 ] as const;
 
-describe('mx-navigation-rail badge', () => {
-  describe.each(RAILS)('%s', (state) => {
-    it.each(
-      BADGES.flatMap((badge) =>
-        (['ltr', 'rtl'] as const).map((dir) => ({ ...badge, dir })),
-      ),
-    )(
-      'should place a $size badge at its offset from the icon in $dir',
-      async ({ text, dir, offset }) => {
-        const { items } = await createRail({
-          expanded: state === 'expanded',
-          dir,
-        });
-        const badge = addBadge(items[0]!, text);
-        await nextFrame();
+const BADGE_CASES = BADGES.flatMap((badge) =>
+  (['ltr', 'rtl'] as const).map((dir) => ({ ...badge, dir })),
+);
 
-        expect(badgeOffset(badge, iconOf(items[0]!))).toEqual(offset);
+describe('mx-navigation-rail badge', () => {
+  async function createWithBadge(
+    expanded: boolean,
+    dir: 'ltr' | 'rtl',
+    text: string,
+  ) {
+    const { items } = await createRail({ expanded, dir });
+    const item = items[0]!;
+    const badge = addBadge(item, text);
+    await nextFrame();
+
+    return { item, badge };
+  }
+
+  describe('collapsed', () => {
+    it.each(BADGE_CASES)(
+      'should place a $size badge with "$text" at its offset from the icon in $dir',
+      async ({ text, dir, offset }) => {
+        const { item, badge } = await createWithBadge(false, dir, text);
+
+        expect(badgeOffset(badge, iconOf(item))).toEqual(offset);
+      },
+    );
+  });
+
+  describe('expanded', () => {
+    it.each(BADGE_CASES)(
+      'should place a $size badge with "$text" after the label, on its block centre, in $dir',
+      async ({ text, dir }) => {
+        const values = await resolveRail(['item.horizontal.icon-label-space']);
+        const { item, badge } = await createWithBadge(true, dir, text);
+        const anchor = anchorOf(item);
+        const label = part(item, '.label');
+        const [, labelEnd] = span(label, anchor);
+        const [badgeStart] = span(badge, anchor);
+        const [, labelCenter] = center(label);
+        const [, badgeCenter] = center(badge);
+
+        expect({
+          space: toCoarsestLayoutUnit(badgeStart - labelEnd),
+          block: toCoarsestLayoutUnit(badgeCenter - labelCenter),
+        }).toEqual({
+          space: values['item.horizontal.icon-label-space'],
+          block: 0,
+        });
+      },
+    );
+
+    it.each(BADGE_CASES)(
+      'should end the indicator its trailing space after a $size badge with "$text" in $dir',
+      async ({ text, dir }) => {
+        const values = await resolveRail([
+          'item.active-indicator.trailing-space',
+        ]);
+        const { item, badge } = await createWithBadge(true, dir, text);
+        const anchor = anchorOf(item);
+        const [, indicatorEnd] = span(indicatorOf(item), anchor);
+        const [, badgeEnd] = span(badge, anchor);
+
+        expect(toCoarsestLayoutUnit(indicatorEnd - badgeEnd)).toBe(
+          values['item.active-indicator.trailing-space'],
+        );
       },
     );
   });

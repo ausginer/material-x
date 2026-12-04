@@ -101,3 +101,78 @@ In Chromium, in `packages/material-x`, at `5f30f2bae`.
 ## Next
 
 `verify` on the pushed head, and the four rail baselines, which the `record-baselines` run proposes and the owner merges into this branch. Then a feature proof of the unit.
+
+## Repair of the feature proof, 2026-12-04
+
+**By the implementer, on `material-x/navigation-rail-1` from `0240da74b`,** on the coordinator's task. It repairs reviewer-1 to reviewer-8 of the [feature proof](../reviews/navigation-rail-1/feature-proof-claude.md), as the plan's _Rulings on the feature proof, 2026-12-04_ say, with `RD-105` properties 5 and 7 as amended. No stopping condition arose: the expanded badge follows the label with the item's one template, and no bar row changed. The sections above are as written at `5f30f2bae`.
+
+| Finding | Repair |
+| --- | --- |
+| reviewer-1 | `createRail()` lays the rail out once it is connected, so each row toggles a rail whose style has been computed. R15's tenth row and its row back pass in Firefox as well as Chromium |
+| reviewer-2 | The same fixture. The reduced-motion row fails without the reduced-motion rule (witness below) |
+| reviewer-3 | `max-inline-size: .maximum` is on every rail, not only `[expanded]`. Its variable moved from the expanded package to the collapsed one, which renders on `:host`, so `visual-contracts.node.test.ts` reads `container.width.maximum` from `navigation-rail.collapsed` now. A new R15 row samples the width on each frame of a collapse from a page's 480px, and finds none past 360 |
+| reviewer-4 | R16's row scrolls the rail with the wheel over it, through `userEvent.wheel`, polls until the items move, and reads that the document didn't scroll. It fails with `overflow-y: hidden` |
+| reviewer-5 | The item's horizontal grid has a badge track after the label's, empty while the badge overlaps the icon. Five private properties of the item's sheet place the badge (table below). The rail sets them on its expanded items. R9's expanded rows read the space after the label, the block centre, and the indicator's end after the badge, for a small badge, `3` and `999+` in each direction. The collapsed rows also take `999+` |
+| reviewer-6 | The documentation gives the page's rule that mirrors `menu_open` in a right-to-left page, `mx-navigation-rail[expanded] [slot='menu'] mx-icon:dir(rtl) { scale: -1 1; }`. The story carries the same rule, and V3's fixture sets `scale: -1 1` on its menu icon |
+| reviewer-7 | `placementSnippet` puts the rail beside `main` in a flex row on `body`, `position: sticky` and `100dvh` tall. The content then follows the rail's actual width, while it transitions and at `widerSnippet`'s width. The prose says so |
+| reviewer-8 | The item's JSDoc wraps at 80 |
+
+**The badge's private properties,** each read with the bar's value where the rail sets none:
+
+| Property | Fallback, the bar's | The expanded rail's |
+| --- | --- | --- |
+| `--_badge-area`, the slot's grid area | `icon` | `badge` |
+| `--_badge-slot-position`, the slot's `position` | `absolute` | `relative` |
+| `--_badge-align`, the slot's `align-self` | `auto` | `center` |
+| `--_badge-position`, the badge's `position` | `absolute` | `static` |
+| `--_badge-space`, the badge's `margin-inline-start` | `0px` | the horizontal set's `icon-label-space` |
+
+`--_badge-align` exists because centring the absolute slot would shrink it from the icon's box, which the bar's offsets are measured from. The space is the badge's margin and not the slot's, since the item has no `:has-slotted` polyfill. A horizontal indicator spans columns 1 to 7 now, the badge's track included.
+
+### Witnesses
+
+[`witness-run.py`](checks/witness-run.py) at this repair's commit ran the plan's eight witnesses again and the rulings' five, in Chromium. Each ran the rail's three row files, 155 rows, except the bar one, which ran the bar's spec and browser files, 86 rows. The transcripts are rewritten.
+
+| Mutation | Rows that fail | Transcript |
+| --- | --- | --- |
+| The rail's values removed | 120: the rows above with R9's rows as they are now, and R15's new collapse row | [witness-rail-values-removed.txt](checks/witness-rail-values-removed.txt) |
+| The context delivers the provider's `layout` attribute again | 28: the 16 above, and R9's 12 expanded rows | [witness-context-delivers-attribute.txt](checks/witness-context-delivers-attribute.txt) |
+| The expanded item's box ends with its indicator | 10, as above | [witness-expanded-box-ends-with-indicator.txt](checks/witness-expanded-box-ends-with-indicator.txt) |
+| The computed inset replaced by 16px | 16, as above | [witness-inset-16px.txt](checks/witness-inset-16px.txt) |
+| The transition removed | 3, as above | [witness-transition-removed.txt](checks/witness-transition-removed.txt) |
+| The pair changed to `expressive.fast-spatial` | 1, as above | [witness-pair-fast-spatial.txt](checks/witness-pair-fast-spatial.txt) |
+| The internals' role not given | 2, as above | [witness-role-not-given.txt](checks/witness-role-not-given.txt) |
+| The FAB's level not set by the rail | 1, as above | [witness-fab-level-not-set.txt](checks/witness-fab-level-not-set.txt) |
+| The expanded badge left on the icon's corner: the rail sets none of the badge's properties | 12: R9's expanded rows, the place and the indicator's end, for each badge and direction | [witness-expanded-badge-on-icon.txt](checks/witness-expanded-badge-on-icon.txt) |
+| The expanded badge's placement applied to the bar's horizontal items | 4: the bar's horizontal badge rows (R17) | [witness-expanded-badge-on-bar.txt](checks/witness-expanded-badge-on-bar.txt) |
+| `max-inline-size` under `[expanded]` only, as at `7dfd4fb90` | 1: R15's collapse row from 480px | [witness-maximum-expanded-only.txt](checks/witness-maximum-expanded-only.txt) |
+| The reduced-motion rule removed | 1: the reduced-motion row | [witness-reduced-motion-rule-removed.txt](checks/witness-reduced-motion-rule-removed.txt) |
+| `overflow-y: hidden` on the rail | 1: R16's row | [witness-overflow-y-hidden.txt](checks/witness-overflow-y-hidden.txt) |
+
+The rulings' Firefox repeats of the reduced-motion and `overflow-y: hidden` mutations belong to the recheck. Without a mutation, the rail's browser and reduced-motion files pass in Firefox here: 25 passed and R13's Chromium tree row skipped.
+
+### Size
+
+Brotli, against the figures above at `5f30f2bae`. No source changed between `5f30f2bae` and `0240da74b`.
+
+| Row                          | `5f30f2bae` | This repair | Change |
+| ---------------------------- | ----------: | ----------: | -----: |
+| `navigation/navigation-bar`  |        1458 |        1459 |     +1 |
+| `navigation/navigation-item` |        3806 |        3845 |    +39 |
+| `navigation/navigation-rail` |        1959 |        1985 |    +26 |
+| `complete`                   |       41183 |       41206 |    +23 |
+
+The item pays for the badge's track and its five properties, and the rail for setting them and the maximum on every rail.
+
+### Verification
+
+In Chromium, in `packages/material-x`:
+
+| Command | Result |
+| --- | --- |
+| `aube exec just test --project browser --project spec --project node` | 96 files: 5199 passed, 4 skipped |
+| `tests/navigation`, `tests/support`, axe, traits baseline and preflight restore | 11 files, 406 passed |
+| `aube exec just typecheck` | Pass |
+| `fmt`, `lint-fix`, `fmt`, `lint` on every changed file | No error |
+
+**Baselines.** V2 and V3 change: the expanded badges follow their labels, and V3's `menu_open` is mirrored. V1 and V4 shouldn't change. #526 isn't merged, and the `record-baselines` label proposes the four again. The bar's visual rows aren't touched.

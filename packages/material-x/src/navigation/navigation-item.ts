@@ -46,9 +46,10 @@ const NavigationItemConstructor: Composed<
  *
  * @description
  * The item belongs in an `mx-navigation-bar` or an `mx-navigation-rail`, which
- * lays it out and gives it its colours. It needs `href`, a label and an icon. Enter follows the link and
- * Space doesn't, as for any link. The page selects the item of the current
- * destination, and the item never changes `selected` itself.
+ * lays it out and gives it its colours. It needs `href`, a label and an icon.
+ * Enter follows the link and Space doesn't, as for any link. The page selects
+ * the item of the current destination, and the item never changes `selected`
+ * itself.
  *
  * @attr {string} href - The destination's URL.
  * @attr {string} target - Navigation target (for example `_blank`).
