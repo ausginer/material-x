@@ -1,6 +1,6 @@
 # `mx-navigation-bar` and `mx-navigation-item` — plan
 
-**Status: decided as [`repo:RD-99`](../decisions/RD-99.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-03, on the coordinator's task for #481, on `material-x/navigation-1` from `origin/main` at `67ec4a685`. It is unit N2 of the [navigation report](navigation-report.md#units-and-order). Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-99`](../decisions/RD-99.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-03, on the coordinator's task for #481, on `material-x/navigation-1` from `origin/main` at `67ec4a685`. It is unit N2 of the [navigation report](navigation-report.md#units-and-order). Where the decision and this plan differ, the decision governs. Size: large. **Amended 2026-12-04** on P11 and P12, under [Rulings on the implementer's stops](#rulings-on-the-implementers-stops-2026-12-04).
 
 **N2 is a unit of its own, on this branch, and N1, the badge, is another, on `material-x/badge-1`** ([`badge-plan.md`](https://github.com/ausginer/material-x/blob/material-x/badge-1/.plan/badge-1/badge-plan.md) there, `repo:RD-98`). The badge is its own public element and #420's member. It's small, and is reviewed and merged on its own. N2 needs it only for the badge slot's rows and the visual rows with badges. So the implementer may start N2 before N1 merges, and writes those rows once this branch has merged `origin/main` with N1. N2's pull request is opened after that merge.
 
@@ -99,7 +99,7 @@ The means of rendering the bar's packages onto the slotted items, a renderer as 
 - `'FILL' 1` (_Visual indicators_);
 - the selection motion's one axis (_Selection_).
 
-The motion's duration and easing are the expressive fast spatial ones, as the split button's press takes them (`motion-effects`).
+The motion's duration and easing are `expressive.fast-spatial`'s, 350ms and `cubic-bezier(0.42, 1.67, 0.21, 0.9)` (`motion-effects`), as the button's press, the list item's press and the FAB's unfold take them. It overshoots, as a spatial motion does.
 
 ## Required properties and their witnesses
 
@@ -117,8 +117,8 @@ Every row compares rendered values with tproc's as the `test-visual-contract` sk
 | P8 | **The link.** The anchor has the item's `href` and `target`, and they follow changes and removal. `selected` gives `aria-current="page"`, and its removal removes it. The item's accessible name is the label, then the badge's text or `label`. | Browser rows: attributes on the inner anchor, and `getByRole('link', { name })`. The badge's name row is written after N1 merges. |
 | P9 | **Keyboard.** Tab visits the items in order, one stop each. Enter follows the link, to a fragment URL in the row. Space doesn't follow it, and its default isn't prevented. No item changes its own `selected` on activation. | Browser rows with real key presses. |
 | P10 | **Layout by context.** An item in a bar has the `vertical` state. Setting `layout="horizontal"` gives it `horizontal`. Moving the item to another bar takes that bar's layout. | Browser rows. |
-| P11 | **The landmark.** The bar's role is `navigation`, and a page's `aria-label` names it. | A browser row with `getByRole('navigation', { name })`. |
-| P12 | **The selection motion.** With motion on, setting `selected` starts the indicator's animation. Sought to its midpoint, the indicator's block size is the full one, its inline size is strictly between 0 and the full one, and its centre is the icon's centre. With reduced motion, the indicator is full at once. | A browser row that seeks the animation through `getAnimations()`. It fails without the animation, or with an animation on both axes. |
+| P11 | **The landmark.** The bar's role is `navigation`, and a page's `aria-label` names it. | Two browser rows in `navigation-bar.browser.test.ts`. **The mechanism, in every engine:** the bar's internals' `role` is `navigation`, read with `internals()` from `@ydinjs/core/element.js` as `select-a11y.browser.test.ts` reads the select's, and the bar writes no `role` attribute on its host. **The tree, in Chromium:** under `describe.runIf(server.browser === 'chromium')`, as `list-roles.browser.test.ts` reads the list, `commands.readAccessibilityTree` gives the bar's node the role `navigation` and the name of the page's `aria-label`. Both fail with the internals' role removed. |
+| P12 | **The selection motion.** With motion on, setting `selected` starts the indicator's animation, with `expressive.fast-spatial`'s duration and easing. Sought to a tenth of its duration, the indicator's block scale is 1 and its inline scale is strictly between 0 and 1. Sought to its midpoint, its block scale is 1 and its centre is the icon's centre. With reduced motion, the indicator is full at once. | Browser rows that seek the animation through `getAnimations()`, and one that compares its duration and easing with tproc's `expressive.fast-spatial` pair, imported from `@ydinjs/tproc/default/motion-effects.js` and not repeated as a literal. It fails without the animation, with an animation on both axes, or with another pair. |
 
 **Witnesses for the implementer's report, in Chromium:**
 
@@ -126,9 +126,11 @@ Every row compares rendered values with tproc's as the `test-visual-contract` sk
 - the item's layout state ignored: P3 and P10 fail;
 - the state layer drawn on the item's box: P5 fails;
 - `aria-current` not written: P8 fails;
-- the selection animation on both axes: P12 fails.
+- the selection animation on both axes: P12 fails;
+- the internals' role not given: P11's two rows fail;
+- the item's pair changed to `standard.fast-spatial`: P12's timing row fails.
 
-**Engines.** Tab and focus, hover, the accessibility tree across shadow roots, and animations differ between engines, so the unit asks for a feature proof.
+**Engines.** Tab and focus, hover, the accessibility tree across shadow roots, and animations differ between engines, so the unit asks for a feature proof. **P11's tree row is the one row with an engine condition,** because Chromium's is the only engine tree that a row can read. The gate holds the role's mechanism in every engine. The feature proof reads the landmark in Firefox's and WebKit's own trees with a probe, as the badge's review read B5 with [`b5-engine-names.ts`](../reviews/badge-1/b5-engine-names.ts) on `main`.
 
 ## Visual rows
 
@@ -183,8 +185,31 @@ No limit applies before the first release (`repo:RD-24`). The report gives Brotl
 
 The implementer stops and returns to the architect if any of these happen:
 
-- a row needs an engine condition;
+- a row needs an engine condition, other than P11's Chromium tree row;
 - slotted grid items can't carry the layouts without a second template;
 - a value the item draws can't come from the container without importing its tokens;
 - the accessible name doesn't include the slotted label in an engine;
 - `layout` can't reach a moved item through context.
+
+## Rulings on the implementer's stops, 2026-12-04
+
+**By the architect, on the coordinator's task, on `material-x/navigation-1` at `cce66dd8f`,** from the [implementation report](navigation-bar-report.md#stopped) and its [P11 probe](checks/p11-landmark-chromium.txt). `RD-99` doesn't change: property 4 states the role and property 6 the inline-only growth, and neither names a motion or a witness.
+
+**P11.** The witness was _"A browser row with `getByRole('navigation', { name })`"_. Vitest's locators compute roles in page script and don't read a role that `ElementInternals` gives, so that row fails in every engine, with or without the defect. Only an engine's own tree shows the landmark, and the gate reads Chromium's alone. The rows follow the rule that the badge's B5 note states, in [`badge-plan.md`](../badge-1/badge-plan.md) on `main`: **the gate holds the mechanism in every engine, and Chromium's own tree where it can read it.** `mx-list`'s internals role is held the same way. The stopping condition _a row needs an engine condition_ doesn't apply to that Chromium row, and the plan's text says so.
+
+**P12.** The plan named the expressive fast spatial motion, and also called it _"the split button's press"_. Those two differed: the split button's menu button presses with `standard.fast-spatial`, the one pair in the package that isn't expressive. **The item takes `expressive.fast-spatial`,** as the implementer built it:
+
+- Material's _Motion physics system_ (`m3-spec/pages/styles/motion/overview.md`, _How it works_): _"All component motion is driven by two tokens: expressive fast spatial and expressive fast effects"_. Expressive _"should be used for most situations"_. Spatial springs are for size, and _"This spring overshoots the final value and bounces into place"_. The indicator's growth is a change of size.
+- It is the pair of every other component press and small move in the package: the button's press, the list item's press, the FAB's unfold, the button group's interaction and the text field's focus.
+- The motion sentence now names those, and not the split button.
+
+**The midpoint bound.** The row said that, sought to its midpoint, the inline size is _"strictly between 0 and the full one"_. With this pair the curve's output is 1.061 at half the duration: it reaches 1 at 28% and peaks near 1.09 at 40%. The bound was wrong, not the motion. The inline bound moves to a tenth of the duration, where both spatial pairs give about 0.40, so a later change of pair doesn't break it. The midpoint keeps the block scale and the centre. A row now holds the pair itself, which nothing held before.
+
+**Rows the implementer writes next,** with the badge's rows, now that #492 is on `main`:
+
+- `navigation-bar.browser.test.ts`, P11: _the bar's internals give the `navigation` role, and its host has no `role` attribute_, in every engine; and, under `describe.runIf(server.browser === 'chromium')`, _Chromium's tree has the bar as `navigation`, named by its `aria-label`_. Witness: the internals' role removed in `NavigationCore`. Both rows fail in Chromium, and the first in each engine.
+- `navigation-item.browser.test.ts`, P12:
+  - the existing midpoint row keeps its assertions, and its comment about the unasserted inline scale goes;
+  - a row at a tenth of the duration: the block scale is 1, and the inline scale is above 0 and below 1. Its witnesses are the plan's: no transition fails it, and the fill at `scale: 0` fails the block scale;
+  - a row that compares the transition's duration and easing with tproc's `expressive.fast-spatial` pair, from `motion-effects.js`, as the engine serializes them. Its witness is `standard.fast-spatial` in `styles/item/tokens.ts`, which keeps 350ms and fails on the easing.
+- The report records the three witnesses in Chromium. The feature proof repeats the P11 and P12 witnesses in the three engines, since both mechanisms differ between engines.
