@@ -148,3 +148,20 @@ These are the architect's recommendations for the next plans, not decisions.
 - A selection change keeps its shape transition at build time, and a press doesn't restart it. This is the risk that S2's plan reads first, in each engine.
 
 **S3, the switch handle.** The handle's size follows a press, and its position follows the selection. `md.comp.switch` names no spring, so the system fast spatial spring governs (`RD-107` point 4). Whether the position is a runtime value, for a selection toggled mid-flight, is S3's question.
+
+## Ruling on the loading indicator's baseline, 2026-12-04
+
+**By the architect,** on the stop that the [report](spring-motion-report.md)'s section _`verify` on `63c494d40`, and the stop_ records: `loading-indicator.visual.browser.test.ts`'s _should match the seven rest shapes, uncontained and contained_ differs from its baseline in Chromium, in `verify` run 47432176651 at `63c494d40`. **The baseline is re-recorded, and the morph keeps the table's row.** Pull request #524 takes `record-baselines`, as [test-architecture.md](../../.agents/docs/test-architecture.md#what-screenshots-prove--and-dont) asks of a unit that changes what a visual row draws. S1's branch changes nothing under `.github/`, so the label applies.
+
+- **The row draws a frame in the motion,** 500 ms into a tick, so it draws the curve. The plan's readings named the loading indicator as the one user of an easing alone, and the stopping boundary didn't foresee that a visual row captures its curve. The other visual rows that hold animations are the progress indicators', whose CSS is byte-identical, and the menu's, which finishes its animations before it draws.
+- **The derived curve is closer to the motion that `repo:RD-83` chose the row for.** `RD-83` took `expressive.fast-spatial`'s curve because its spring has Compose's damping ratio, so over the tick it overshoots as Compose's morph spring (damping 0.6, stiffness 200) does. Against that spring, [`morph-curve-fit.ts`](probes/morph-curve-fit.ts) ([output](checks/morph-curve-fit.txt)) reads:
+
+  | Over the 4666/7 ms tick | Peak | RMS error | Largest error | At 500 ms |
+  | --- | --- | --- | --- | --- |
+  | The bezier that the table had | 1.092 at 258 ms | 0.038 | 0.114 | 0.9965 |
+  | The derived `linear()` | 1.095 at 261 ms | 0.014 | 0.032 | 0.9922 |
+
+  Compose's spring peaks at 1.095 at 278 ms. Over 650 ms, the probe reproduces the research's reading of the bezier, an RMS error of 0.044, and the derived curve's is 0.023, below the research's fitted bezier's 0.024, which `RD-83` rejected as a number no token carries.
+
+- **A curve of the morph's own** would bring back a hand-written bezier, which `RD-107` point 1 removes from the table and `RD-83` rejected for this indicator. `RD-83` point 4 still holds: the turn and the morph run on `expressive.fast-spatial`'s curve, which is now the spring's.
+- **The implementer** re-records the row's baselines through `record-baselines`, and checks that only this row's baselines change. The report states which baselines changed and links this ruling. Another baseline that changes is still the stopping condition.
