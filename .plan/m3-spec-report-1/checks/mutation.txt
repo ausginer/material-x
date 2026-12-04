@@ -1,0 +1,19 @@
+The mutation of the plan's rows, run by the implementer on 2026-12-03 on `repo/m3-spec-report-1`.
+
+The mutation: `changedParts()`'s body in `.scripts/m3-spec/pull.ts` replaced by `main`'s comparison at
+`67ec4a685`, which splits each text with `tabsOf()`, drops the text above the first `## ` line, and
+returns the tabs that differ. Run, then reverted:
+
+  aube exec -- just test --project repo .scripts/m3-spec/tools.node.test.ts -t 'changedParts' --reporter verbose
+
+ × changedParts (#475) > should list a page of one section whose text changed
+ × changedParts (#475) > should name the text above the first tab when only the lead changed
+ ✓ changedParts (#475) > should list nothing when only the pull date changed
+ ✓ changedParts (#475) > should name only the tab that changed
+      Tests  2 failed | 2 passed | 25 skipped (29)
+
+The first two rows fail and the last two pass, as the plan says.
+
+After the revert, `aube exec -- just test --project repo .scripts/m3-spec/`:
+
+      Tests  87 passed (87)

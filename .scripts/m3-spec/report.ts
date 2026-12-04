@@ -14,7 +14,7 @@ export type PullReport = Readonly<{
   added: readonly string[];
   removed: readonly string[];
   changed: ReadonlyArray<
-    Readonly<{ address: string; tabs: readonly string[] }>
+    Readonly<{ address: string; parts: readonly string[] }>
   >;
   /** The addresses whose load requested no content file. */
   noContent: readonly string[];
@@ -51,7 +51,7 @@ export function report(result: PullReport): string {
     ...list('Pages removed', result.removed),
     ...list(
       'Pages changed',
-      result.changed.map((page) => `${page.address}: ${page.tabs.join(', ')}`),
+      result.changed.map((page) => `${page.address}: ${page.parts.join(', ')}`),
     ),
     ...list('Addresses that requested no content file', result.noContent),
     ...list(

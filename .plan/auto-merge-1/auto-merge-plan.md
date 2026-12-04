@@ -113,6 +113,14 @@ gh api -X PUT repos/ausginer/material-x/rulesets/20963220 --input ruleset.json
 
 The architect reads the ruleset back through the API, records it here, and adds a dated note to `repo:RD-6`.
 
+**Done 2026-12-03 by the owner.** The ruleset's `updated_at` is `2026-12-03T18:24:28.133Z`. The architect read it back at 18:25Z, as `Lodin`, with `gh api repos/ausginer/material-x/rulesets/20963220`:
+
+- **Its `name`, `target`, `enforcement`, `bypass_actors`, `conditions` and `rules`** equal the JSON above, key for key and value for value. The `strict_required_status_checks_policy` is `false`. The `merge_queue` rule is `SQUASH` and `ALLGREEN`, builds 2 entries, merges 1, and has a 120-minute check timeout.
+- **`gh api repos/ausginer/material-x/rules/branches/main`** gives this ruleset's six rules, `deletion`, `non_fast_forward`, `required_linear_history`, `pull_request`, `required_status_checks` and `merge_queue`, and no other ruleset's. `main` has no classic branch protection: `branches/main/protection` answers 404.
+- **The repository's three other rulesets,** _Backup preservation_, _Prototype preservation_ and _Release tags_, aren't among `main`'s rules.
+
+`repo:RD-6`'s status has the dated note. Step 3 follows.
+
 ## Step 3 — the acceptance readings
 
 The architect, on the first pull requests that the queue lands. The owner enqueues them, because the coordinator doesn't arm until step 4 merges. The readings go in `checks/queue-reading.md` on a branch of this unit's, with each run, commit and pull request named. **R1 to R7 hold, or the queue isn't adopted** (`RD-96` property 11).
@@ -138,11 +146,12 @@ After step 3 holds. A unit of its own on its own branch, because it changes proj
   - §Route one bounded task's last sentence says that starting another phase and releasing require authorization, and that a merge is armed as _Arm a pull request_ says, or is the owner's.
 - **`AGENTS.md` line 12:** _"The owner merges pull requests: leave it open for the owner, and do not merge it or enable auto-merge"_ becomes: only the coordinator arms a pull request for merging, as `coordinator.md` §Arm a pull request says. No other agent merges a pull request or enables auto-merge, and the owner merges the rest.
 - **`agent-workflow.md` §Stacks,** _Merge order_: the lower pull request merges first. The coordinator arms each one once its base is `main`, unless the owner reserves it.
-- **`.claude/agents/coordinator.md` line 40:** the checkpoint becomes _"before another phase, a release, or a merge that `coordinator.md` §Arm a pull request doesn't let you arm"_.
+- **`agent-workflow.md` §Authority and stopping boundary,** the sentence that says what `coordinator.md` owns: it owns the authorization required before another phase or a release, and no longer names a merge. A link to `coordinator.md` §Arm a pull request says which merges the coordinator arms. (Added 2026-12-03, on #482's feature proof, reviewer-1: the line said that `coordinator.md` owns _"the authorization required before another phase, a merge or a release"_.)
+- **`.claude/agents/coordinator.md` line 40:** the checkpoint becomes _"before another phase, a release, or a merge that `coordinator.md` §Arm a pull request doesn't let you arm"_, where `coordinator.md` §Arm a pull request is a link to `../../.agents/docs/coordinator.md#arm-a-pull-request`. (The link added 2026-12-03, on #482's feature proof, reviewer-2.)
 - **`releasing.md` step 1:** the owner tells the coordinator that a release starts, and merges the release pull request once the merge queue is empty. **Step 3:** after the release run has started, he tells the coordinator, and the freeze ends.
 - **`test-architecture.md` line 98:** one sentence: a unit that uses the label is armed only after its proposals have merged, linking `coordinator.md` §Arm a pull request.
-- **`work-queue.md` §Labels:** `hold` joins the list of labels that aren't queue labels. It is the owner's, and holds a pull request from being armed (`repo:RD-96`).
-- **`handoff.md` §Publish the branch:** `RD-96` property 10, the fetch and merge before a push, and the non-fast-forward resolved the same way, never by force.
+- **`work-queue.md` §Labels:** `hold` joins the list of labels that aren't queue labels. It is the owner's, and keeps a pull request from being armed, as `coordinator.md` §Arm a pull request says, with a link to that section. (Amended 2026-12-03, on #482's feature proof, reviewer-2 and reviewer-3. It said: _"It is the owner's, and holds a pull request from being armed (`repo:RD-96`)."_)
+- **`handoff.md` §Publish the branch:** `RD-96` property 10, the fetch and merge before a push, and the non-fast-forward resolved the same way, never by force. It cites `repo:RD-96` property 10 and doesn't link §Arm a pull request, which doesn't state property 10.
 - **`RD-96`'s status:** that it holds for properties 1 to 6, 10 and 13 by the pull request, and for property 7 by the owner's ruleset of step 2.
 
 The coordinator creates the label `hold` when this unit merges. `.coordinator/watch.sh` is then no longer used. It is local and untracked, so nothing in the tree removes it.
