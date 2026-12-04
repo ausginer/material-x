@@ -148,6 +148,19 @@ describe('mx-badge', () => {
       return link;
     }
 
+    // WebKit ignores `aria-hidden` on an element of `display: contents`, and
+    // reads the hidden text beside the label. The name rows compute the name
+    // in page script, which doesn't see that, so this row holds the slot's box.
+    // The slot is a flex item of the host, so its `inline` computes to `block`.
+    it('should give its slot a box', () => {
+      const badge = createBadge('3');
+      badge.setAttribute('label', '3 unread');
+
+      expect(
+        getComputedStyle(badge.shadowRoot!.querySelector('slot')!).display,
+      ).not.toBe('contents');
+    });
+
     it('should read its text after the destination', async () => {
       await renderInLink('<mx-badge>3</mx-badge>');
 

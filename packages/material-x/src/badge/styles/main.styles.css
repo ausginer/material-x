@@ -45,9 +45,14 @@
 /*
  * The slot has a box, because WebKit ignores `aria-hidden` on an element
  * without one, and the slot is hidden while `label` is set.
+ *
+ * Its line is trimmed to the text's cap height and baseline, so the host
+ * centres the digits. Untrimmed, the line box centres Roboto's ascent and
+ * descent, and an engine that rounds them sets the digits up to 1px high.
  */
 slot {
   display: inline;
+  text-box: trim-both cap alphabetic;
 }
 
 /* What the badge announces in place of its text, read and not painted. */

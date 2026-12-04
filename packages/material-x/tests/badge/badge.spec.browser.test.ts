@@ -23,6 +23,14 @@ const LARGE_PADDING = 4;
 /** The longest text Material allows, from components/badges, _Overview_. */
 const MAX_TEXT = '999+';
 
+/**
+ * Firefox's layout unit, 1/60px, the coarsest of the three engines. An engine
+ * rounds the badge's width to its layout unit and gives the text range's width
+ * unrounded, so WebKit reads `34.875` for `34.86279296875`. One unit holds that
+ * rounding, and a missing padding of 4px still fails.
+ */
+const LAYOUT_UNIT = 1 / 60;
+
 const LABEL_TEXT_TOKENS = [
   ['fontFamily', 'font-family', 'large.label-text.font'],
   ['fontWeight', 'font-weight', 'large.label-text.weight'],
@@ -38,13 +46,14 @@ afterEach(async () => {
 async function createBadge(
   text = '',
   style: Readonly<Record<string, string>> = {},
+  parent: ParentNode = document.body,
 ): Promise<Badge> {
   const badge = document.createElement('mx-badge');
   badge.textContent = text;
   for (const [property, value] of Object.entries(style)) {
     badge.style.setProperty(property, value);
   }
-  document.body.append(badge);
+  parent.append(badge);
   await whenFontsReady();
   await nextFrame();
   return badge;
@@ -146,13 +155,16 @@ describe('mx-badge visual contract', () => {
       const badge = await createBadge(MAX_TEXT);
       const range = document.createRange();
       range.selectNodeContents(badge);
-
-      expect(size(badge).width).toBe(
-        Math.max(
-          pixels((await resolveTokens('large.size'))['large.size']!),
-          range.getBoundingClientRect().width + 2 * LARGE_PADDING,
-        ),
+      const { width } = size(badge);
+      const expected = Math.max(
+        pixels((await resolveTokens('large.size'))['large.size']!),
+        range.getBoundingClientRect().width + 2 * LARGE_PADDING,
       );
+
+      expect(
+        Math.abs(width - expected),
+        `width: ${width} against ${expected}`,
+      ).toBeLessThanOrEqual(LAYOUT_UNIT);
     });
 
     it(`should keep ${MAX_TEXT} on one line`, async () => {
@@ -207,7 +219,14 @@ describe('mx-badge visual contract', () => {
     it.each(LABEL_TEXT_TOKENS)(
       'should set its text in the tokenized %s',
       async (key, property, token) => {
-        const badge = await createBadge('3');
+        // The test page's body font is Roboto, which `large.label-text.font`
+        // also names. The container's font differs from each token, so a
+        // property that the badge inherits instead of setting fails its row.
+        const container = document.createElement('div');
+        container.style.font = '400 20px / 30px serif';
+        container.style.letterSpacing = '2px';
+        document.body.append(container);
+        const badge = await createBadge('3', {}, container);
         const values = await resolveTokens(token);
 
         expect(getComputedStyle(badge)[key]).toBe(
