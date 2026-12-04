@@ -1,0 +1,62 @@
+$ aube exec just docs-api-build   # from packages/core, at the commit that records this transcript
+typedoc --options typedoc.json --out ../../.docs/api/core
+[info] Loaded plugin <repo>/packages/core/docs/check-exports.ts
+[warning] PropsOfList, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] AttributeKeys, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] MergeValue, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.MergeStatics but not included in the documentation
+[warning] Instances, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] Statics, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] AttributeDecorator, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.attribute but not included in the documentation
+[warning] Converters, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.converters but not included in the documentation
+[warning] TraitClass, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.trait.C but not included in the documentation
+[warning] WritablePrimitive, defined in @ydinjs/core/src/attribute.ts, is referenced by attribute.ConverterOf.to.__type.value but not included in the documentation
+[warning] The following symbols were marked as intentionally not exported, but were either not referenced in the documentation, or were exported:
+	$checkable
+	$disableable
+	$valuable
+	Branded
+	ConstructorStatics
+	FieldReadersFromConverters
+	FieldWritersFromConverters
+	PropsFromTraitFields
+	TraitListProps
+	TraitListStaticProps
+	TraitProps
+	TraitStaticProps
+[info] html generated at <repo>/.docs/api/core
+[warning] Found 0 errors and 10 warnings
+exit 0
+
+$ ls .docs/api/core/modules   # from the repository root: 32 module pages
+attribute.html
+controllers_useARIA.html
+controllers_useAttributes.html
+controllers_useCSSProps.html
+controllers_useClickActivation.html
+controllers_useConnected.html
+controllers_useContext.html
+controllers_useEvents.html
+controllers_useFormActivation.html
+controllers_useKeyboard.html
+controllers_useMutationObserver.html
+controllers_useResizeObserver.html
+controllers_useRovingTabindex.html
+controllers_useShadowDOM.html
+controllers_useSlot.html
+element.html
+emitter.html
+traits_attribute-traits.html
+traits_checkable.html
+traits_composition.html
+traits_disableable.html
+traits_linkable.html
+traits_nameable.html
+traits_selectable.html
+traits_typeable.html
+traits_validatable.html
+traits_valuable.html
+utils_ActiveDescendant.html
+utils_AttributeClaimer.html
+utils_DOM.html
+utils_Typeahead.html
+utils_runtime.html
