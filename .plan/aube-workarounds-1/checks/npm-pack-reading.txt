@@ -1,0 +1,57 @@
+Readings for repo:RD-100, by the architect on 2026-12-04, in worktree d on
+repo/aube-workarounds-1 from origin/main a3eb330fa, with the worktree's
+dependencies installed and core built by #499's release check. npm 11.20.0
+(/usr/local/bin/npm in the development image), aube 2.10.0. One run each.
+aube's readings of the same patterns are #499's, in
+.plan/core-pack-files-1/checks/reading.txt on core/pack-files-1.
+
+Each pattern was a scratch edit of packages/core/package.json, with a scratch
+packages/core/CHANGELOG.md, both restored after (git status clean):
+  $ npm pack --dry-run --ignore-scripts --json
+Core and the root name no prepack, prepare or postpack script.
+
+1. npm expands braces in `files`.
+   | files                                              | packed                                  |
+   | (none)                                             | 179: the 96 built files, 69 under src/, |
+   |                                                    | tests/ and docs/, README.md,            |
+   |                                                    | package.json, CHANGELOG.md and 11       |
+   |                                                    | configuration files                     |
+   | ["*.{d.ts.map,d.ts,js.map,js}"]                    | 11: the 9 top-level built files,        |
+   |                                                    | README.md, package.json                 |
+   | ["controllers/*.{d.ts.map,d.ts,js.map,js}",        | 98: the 96 built files, README.md,      |
+   |  "traits/*.{…}", "utils/*.{…}", "*.{…}"]           | package.json                            |
+   | ["*.{d.ts.map,d.ts,js.map,js}","LICENSE",          | the 9 top-level built files,            |
+   |  "CHANGELOG.md"]                                   | CHANGELOG.md, README.md, package.json   |
+   aube 2.10.0 packs no built file for either brace form (#499's reading 3).
+
+2. npm packs no symbolic link, LICENSE included, even when `files` lists it.
+   packages/core/LICENSE is a symbolic link to ../../LICENSE (git mode
+   120000). No run above packed it. aube packs it.
+   Each package's LICENSE:
+     box-quad                    a file
+     core, drag, material-x      a symbolic link to ../../LICENSE
+     mutator, size-limit-preset-rolldown, tproc,
+     vite-custom-element-assets, vite-traits-plugin
+                                 none
+   The release check requires LICENSE in the tarball (pack-required).
+   size-limit-preset-rolldown and vite-traits-plugin aren't private and have
+   none, so their release check fails today under either packer.
+
+3. npm packs CHANGELOG.md only when `files` lists it, or when there is no
+   `files`. aube packs it only when `files` lists it (#499's reading 3).
+
+4. Both packers give box-quad's tarball the same seven files:
+   CHANGELOG.md, LICENSE, README.md, index.d.ts, index.js, index.js.map,
+   package.json.
+   $ npm pack --dry-run --ignore-scripts --json      (in packages/box-quad)
+   $ aube pack --dry-run                             (in packages/box-quad)
+   npm's JSON has the keys id, name, version, size, unpackedSize, shasum,
+   integrity, filename, files, entryCount and bundled. `filename` is the key
+   that release.yml's prepare job and .scripts/release-check.ts read from
+   aube's JSON.
+
+5. The release check matches `files` with node:path's posix.matchesGlob,
+   which expands braces:
+   matchesGlob("a.js", "*.{d.ts.map,d.ts,js.map,js}")                      true
+   matchesGlob("controllers/a.d.ts", "controllers/*.{d.ts.map,d.ts,js.map,js}") true
+   So its pack-files check reads the brace form as npm packs it.
