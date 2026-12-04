@@ -1,0 +1,18 @@
+## chromium
+PROPERTY opacity: start 1; animations 1; keyframe props ["offset","easing","composite","opacity","computedOffset"]; duration 348; at 100 ms 0; at end 0
+PROPERTY flex-grow: start 0; animations 1; keyframe props ["offset","easing","composite","computedOffset"]; duration 348; at 100 ms 0; at end 0
+PROPERTY flexGrow: start 0; animations 1; keyframe props ["offset","easing","composite","flexGrow","computedOffset"]; duration 0; at 100 ms 5; at end 5
+PROPERTY z-index: start auto; animations 1; keyframe props ["offset","easing","composite","computedOffset"]; duration 0; at 100 ms auto; at end auto
+      Tests  4 passed (4)
+## firefox
+PROPERTY opacity: start 1; animations 1; keyframe props ["composite","easing","offset","computedOffset","opacity"]; duration 348; at 100 ms 0; at end 0
+PROPERTY flex-grow: start 0; animations 1; keyframe props ["composite","easing","offset","computedOffset"]; duration 348; at 100 ms 0; at end 0
+PROPERTY flexGrow: start 0; animations 1; keyframe props ["composite","easing","offset","computedOffset","flexGrow"]; duration 0; at 100 ms 5; at end 5
+PROPERTY z-index: start auto; animations 1; keyframe props ["composite","easing","offset","computedOffset"]; duration 0; at 100 ms auto; at end auto
+      Tests  4 passed (4)
+## webkit
+PROPERTY opacity: start 1; animations 1; keyframe props ["composite","easing","offset","computedOffset","opacity"]; duration 348; at 100 ms 0; at end 0
+PROPERTY flex-grow: start 0; animations 1; keyframe props ["composite","easing","offset","computedOffset"]; duration 348; at 100 ms 0; at end 0
+PROPERTY flexGrow: start 0; animations 1; keyframe props ["composite","easing","offset","computedOffset","flexGrow"]; duration 0; at 100 ms 5; at end 5
+PROPERTY z-index: start auto; animations 1; keyframe props ["composite","easing","offset","computedOffset"]; duration 0; at 100 ms auto; at end auto
+      Tests  4 passed (4)
