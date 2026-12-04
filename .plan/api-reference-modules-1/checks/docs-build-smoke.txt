@@ -1,0 +1,42 @@
+$ aube exec just docs-build   # from the repository root
+nx run-many -t build --projects=box-quad,core,drag,tproc,vite-custom-element-assets,vite-traits-plugin --skipNxCache
+
+ NX   7 tasks: 7 succeeded
+
+
+Re-run with --output-style=static to inline logs.
+
+  Run duration:      2.7s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     2.6s (3 tasks)
+  Recoverable time:  68ms (2% of the run)
+nx run @ydinjs/material-x:docs:build --skipNxCache --tui=false
+
+ NX   8 tasks: 8 succeeded
+
+
+Re-run with --output-style=static to inline logs.
+
+  Run duration:      12.9s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     12.8s (4 tasks)
+  Recoverable time:  43ms (0% of the run)
+nx run-many -t docs:api:build --projects=core,box-quad --skipNxCache --tui=false
+
+ NX   4 tasks: 4 succeeded
+
+
+Re-run with --output-style=static to inline logs.
+
+  Run duration:      5.0s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     5.0s (2 tasks)
+  Recoverable time:  <1ms
+node .scripts/docs-api.ts --out .docs/api
+exit 0
+
+$ aube exec just docs-smoke   # from the repository root
+node .scripts/docs-smoke.ts
+API sections linked from api/index.html: api/core/index.html, api/box-quad/index.html, api/material-x/index.html
+173 of 173 pages passed at http://mx-docs.test:<port>/material-x/ in 33.3 s
+exit 0
