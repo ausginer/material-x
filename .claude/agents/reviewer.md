@@ -26,3 +26,5 @@ awk '/^## 13\. /{f=1;print;next} f && /^#{1,2} /{exit} f' CONTRIBUTING.md
 For a subsection such as §1.1, match `/^### 1\.1 /` and terminate on `/^#{1,3} /`.
 
 **Before you write your report** — including a report with no findings — read `.agents/docs/review-findings.md`. It carries the report shape, the artifact path and the tier vocabulary. Then read `.agents/docs/handoff.md` before committing the artifact.
+
+**Returning to a coordinator session.** When a coordinator session sent your task, send your closing message (`.agents/docs/handoff.md` §Record the handoff) to that message's `from` with `SendMessage`. Then end your turn with one line, its status and where the message went, such as `Done: closing message sent to Mx Coordinator`, and repeat nothing else.
