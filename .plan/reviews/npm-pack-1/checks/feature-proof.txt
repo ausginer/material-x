@@ -1,0 +1,63 @@
+Feature proof of #504 (repo:RD-100 property 2), by the reviewer (Claude) on 2026-12-04,
+in worktree b at f9ac6a663, checked out detached. Development image: node v26.13.1, npm 11.20.0
+(/usr/local/bin/npm), aube 2.10.0. Pinned npm 11.21.2 installed for probes P1 and P2 only, with
+npm install -g --ignore-scripts --prefix <scratch>/prefix, from a scratch directory outside the checkout.
+aube install --frozen-lockfile before the runs. One run each. Every throwaway edit was restored, and
+git status was clean after each run.
+
+W1. core's local release check packs with npm (the PATH npm, 11.20.0).
+  $ aube exec just release-check core
+  exit=1, 179 problems; by check:
+        68 - `pack-excluded`
+       108 - `pack-files`
+         1 - `pack-required`
+         1 - `repository-directory`
+         1 - `repository-url`
+  The one pack-required problem: - `pack-required`: the pack holds no CHANGELOG.md
+  No problem names LICENSE: grep -ci license -> 0.
+  The set is #499's (core has no files), as the implementer's witness 1 reads it.
+
+W2. Each tarball holds LICENSE as a regular file, with the root's text (npm 11.20.0).
+  $ npm pack --ignore-scripts --json --pack-destination <scratch>/<p>   (in packages/<p>)
+  core       filename=ydinjs-core-0.1.0.tgz        -rw-r--r-- 0/0 11357 package/LICENSE   cmp root: same
+  drag       filename=ydinjs-drag-0.1.0.tgz        -rw-r--r-- 0/0 11357 package/LICENSE   cmp root: same
+  material-x filename=ydinjs-material-x-0.1.0.tgz  -rw-r--r-- 0/0 11357 package/LICENSE   cmp root: same
+  git ls-files -s packages | awk '$1==120000': empty (no symbolic link is tracked under packages/).
+
+W3. A braces edit to files packs the built files. packages/box-quad/package.json, throwaway:
+    "files": ["*.{d.ts,js.map,js}", "CHANGELOG.md"]
+  $ aube exec just release-check box-quad           -> exit=0, no problem
+  $ npm pack --dry-run --ignore-scripts --json      -> [CHANGELOG.md, LICENSE, README.md, index.d.ts, index.js, index.js.map, package.json]
+  $ aube pack --dry-run (control)                   -> CHANGELOG.md, LICENSE, README.md, package.json: no built file
+
+Mutations, each restored after.
+M1. packages/core/LICENSE back to a symbolic link to ../../LICENSE (the pre-change state).
+  $ aube exec just release-check core
+  exit=1, 180 problems: W1's 179 and
+    - `pack-required`: the pack holds no LICENSE
+  Killed.
+M2. .scripts/release-check.ts as at 9a567441a (local packs with aube), with W3's braces edit.
+  $ aube exec just release-check box-quad
+    - `consumer`: the exports don't type-check as a consumer imports them:
+    - `side-effects`: @ydinjs/box-quad doesn't resolve: publish the file that its export names
+  exit=1. Killed.
+M3. local passes npm's bare filename to checkTarball (join(packDirectory, filename) -> filename).
+  $ aube exec just release-check box-quad
+    Error: tar -tzf ydinjs-box-quad-1.0.0.tgz exited with 2 in .:
+    tar (child): ydinjs-box-quad-1.0.0.tgz: Cannot open: No such file or directory
+  exit=1. Killed: the deviation's join is load-bearing.
+
+Probes.
+P1. prepare's pack step, its three lines verbatim, under bash -eo pipefail, with npm 11.21.2 first on
+  PATH, RUNNER_TEMP, GITHUB_OUTPUT and GITHUB_STEP_SUMMARY in scratch, box-quad with W3's braces edit:
+  box-quad   -> $RUNNER_TEMP/release/ydinjs-box-quad-1.0.0.tgz; LICENSE a regular file; holds
+             CHANGELOG.md LICENSE README.md index.d.ts index.js index.js.map package.json
+             release-check.ts package: exit 0; GITHUB_OUTPUT tarball=ydinjs-box-quad-1.0.0.tgz (bare)
+  core, drag, material-x -> $RUNNER_TEMP/release/ydinjs-<p>-0.1.0.tgz; package/LICENSE -rw-r--r-- 11357
+  npm 11.21.2's filename is the bare name, as 11.20.0's is.
+P2. npm 11.21.2, packages/drag/LICENSE as a symbolic link: npm pack --dry-run lists no LICENSE ([]).
+  So the pinned npm also packs no link: RD-100's reading 2 holds at the workflow's version.
+P3. material-x's publint recipe packs with aube. File lists of the two packers for material-x today:
+  npm pack --dry-run: 332 files; aube pack tarball: 332 files; diff empty.
+
+Tests. $ aube exec -- vitest run .scripts/release-check.node.test.ts -> Tests  51 passed (51)
