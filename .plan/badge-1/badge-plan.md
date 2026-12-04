@@ -73,7 +73,12 @@ Each row compares rendered values with tproc's as the `test-visual-contract` ski
 **Ruling on owner-1, 2026-12-04, by the architect.** The owner found the large badge's digits set high in the proposed baselines. The [report](badge-report.md)'s fix is `text-box: trim-both cap alphabetic` on the slot, and it needs no decision and no question for the owner.
 
 - **It is within the floor.** Before 1.0.0, material-x uses any feature that is Baseline today, newly or widely available (`CONTRIBUTING.md`, _Language and platform_; `repo:RD-20`). `text-box` became Baseline newly available with Firefox 154, after Chrome 133 and Safari 18.2, as web.dev's roundup of August 2026 and caniuse give it. The test engines' Firefox 159 and WebKit report it supported.
-- **It changes no property.** `RD-98` and this plan state the badge's height, padding, width and one line, and nothing about where the digits sit in the line. The report reads those measurements as unchanged. The centring is a rendering correction, held by V1 and V2, whose baselines #493 recorded at `0938d0d7a`, with the fix. No layout row can hold it, as the report says.
+- **It changes no property.** `RD-98` and this plan state the badge's height, padding, width and one line, and nothing about where the digits sit in the line. The report reads those measurements as unchanged. The centring is a rendering correction. V1 and V2 hold its pixels, in the engine that the visual project runs, and their baselines #493 recorded at `0938d0d7a`, with the fix.
+- **The gate holds the trim in every engine,** as it holds B5's mechanism. The trimmed slot is shorter than its line and centred in the badge, and the untrimmed slot is as tall as the badge, so the slot's box tells the two apart. A browser row in `badge.browser.test.ts`, _should trim its text's line to the cap height and centre it_, on a large badge with `3` and one with `999+`:
+  - the slot's height, read with `getBoundingClientRect()`, is less than its computed `font-size`. A box from the cap height to the alphabetic baseline is shorter than 1em in any font, and the untrimmed slot is the line, which `large.label-text.line-height` sets above the font size;
+  - the gap from the badge's border box to the slot's box above and the gap below differ by at most 1px.
+  - **Its witness is M14,** the slot's `text-box` removed: the height fails in each engine. The gaps' witness is `align-items: flex-start` on the host, in the report's Chromium run.
+- **Corrected 2026-12-04, by the architect,** on recheck-1 of #492's recheck at `b6602c134` (`.plan/reviews/badge-1/recheck-claude.md`, its readings 2 and 5). The second bullet ended _"No layout row can hold it, as the report says."_ The report's reason, that the untrimmed slot fills the line box and is centred too, describes the untrimmed slot only. Trimmed, the slot is 7.2px to 8px tall and 4px to 4.4px from each edge in the three engines, and untrimmed it is 16px with no gap. Without a row, M14 failed V1 and V2 alone, which run in Chromium. The ruling had no third bullet.
 
 ## Visual rows
 
@@ -88,7 +93,7 @@ Each row compares rendered values with tproc's as the `test-visual-contract` ski
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | `badge` registered from `badge/styles/tokens.ts`'s exported signal |
 | spec | `tests/badge/badge.spec.browser.test.ts` | B2, B3, B6, B7 |
-| browser | `tests/badge/badge.browser.test.ts` | B1, B4, B5 |
+| browser | `tests/badge/badge.browser.test.ts` | B1, B4, B5, and the trim of the ruling on owner-1 |
 | visual | `tests/badge/badge.visual.browser.test.ts` | V1, V2 |
 | suites that list elements | `tests/axe.browser.test.ts`, `traits-baseline.browser.test.ts`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | `mx-badge`, as each suite lists the others. It is no press target |
 
