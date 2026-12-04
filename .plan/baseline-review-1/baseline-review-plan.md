@@ -1,6 +1,6 @@
 # Baseline inspection in review, and the review round — plan
 
-**Status: [`repo:RD-112`](../decisions/RD-112.md) is decided, and ready for an implementer. Two questions for the owner are open, [535-Q1](#535-q1--when-a-review-round-runs) and [535-Q2](#535-q2--der), and neither blocks `RD-112`.** Written by the architect on 2026-12-04, on the coordinator's task for #535, on `repo/baseline-review-1` from `origin/main` at `138bb965a`. Where the decision and this plan differ, the decision governs. Size: medium. The unit changes `.claude/` and `.agents/docs/`, so its pull request is owner-reserved.
+**Status: decided as [`repo:RD-112`](../decisions/RD-112.md), [`repo:RD-118`](../decisions/RD-118.md) and [`repo:RD-119`](../decisions/RD-119.md), with no question open. Ready for an implementer.** The owner answered [535-Q1](#535-q1--when-a-review-round-runs) and [535-Q2](#535-q2--der) on 2026-12-04, before the pull request, so their documentation joins this unit. He also authorized implementing `RD-112` (535-Q3). Written by the architect on 2026-12-04, on the coordinator's task for #535, on `repo/baseline-review-1` from `origin/main` at `138bb965a`. Where the decision and this plan differ, the decision governs. Size: medium. The unit changes `.claude/` and `.agents/docs/`, so its pull request is owner-reserved.
 
 ## Inputs
 
@@ -48,16 +48,29 @@ What the implementer writes in `.claude/agents/baselines.md`, within `RD-112`. I
 ## The other documents
 
 - **`reviewer.md`:** one paragraph. When the unit has a baselines proposal, launch `baselines` on it with only its own prompt, view each image that it holds, and report the confirmed defects as findings and its approvals as its own. When no proposal exists yet at the reviewed head, report the inspection pending. A recheck inspects the images that the remediation changed.
-- **`consolidator.md`:** `baselines` joins the lenses that a round launches, when the unit has a proposal. The paragraph that lists each lens's model gains it. A round's reviewer lens doesn't launch it: the consolidator launches every lens, so that each runs apart.
+- **`consolidator.md`:** no change for `RD-112`, since no round runs for a unit (`RD-118`, which amended `RD-112`). Until that answer, `baselines` was to join a round's lenses.
 - **`test-architecture.md` §What screenshots prove:** one sentence for `RD-112` property 1, after the sentence about the owner's review.
 - **`coordinator.md`:** route the inspection as `RD-112` property 2 says, and give the owner the inspection's result when the proposal is ready for him.
 - **`agent-workflow.md`:** a row in the roles table: `baselines`, _Inspection of a unit's proposed baselines, launched by its review_.
 - **The `test-component` skill:** the definition of done's _"baselines reviewed not blindly accepted"_ names the inspection in the unit's review and the owner's review of the proposal.
 - **No `cl` profile.** The pass never runs as a session of its own.
 
+## For `RD-118` and `RD-119`
+
+`RD-118` property 4 and `RD-119` properties 1 and 2 name every place. In short:
+
+- **`consolidator.md`:** it roots a sweep of `integrity` and `cleanup`, before each package's release and when the owner asks. `der` leaves its lenses, their `subagent_type`s, their models and its cadence.
+- **`agent-workflow.md`:** §Review round says what a sweep is and when it runs, under a title that names it. The roles table loses `der`.
+- **`coordinator.md`:** a sweep is routed to `consolidator` at those two points, and the feature proof is the review that accepts a unit.
+- **`releasing.md` §One release:** step 1 starts with the sweep, whose findings reach the owner with the release pull request.
+- **`coordinator-setup.md`:** `cl`'s profiles lose `der`.
+- **`CLAUDE.md`, `AGENTS.md` and `documentation.md`:** where they name a review round as a role's work, and `der`.
+- **`.claude/agents/der.md`** and **`.scripts/cl.sh`'s `der` profile** are deleted. `.scripts/cl.node.test.ts` names no profile, and runs as the change to `cl.sh` requires.
+- **`repo:RD-104`** has a dated note that names `RD-119`, whose status the pull request updates.
+
 ## Questions for the owner
 
-Neither question changes `RD-112`. Each answer is recorded as a decision on this branch, and its documentation joins this unit's pull request when it comes before the pull request opens. Otherwise it is a unit of its own.
+**Answered on 2026-12-04,** relayed by the coordinator: 535-Q1 (a), recorded as `RD-118`, and 535-Q2 (a), recorded as `RD-119`. The questions are kept as they were asked.
 
 ### 535-Q1 — When a review round runs
 
@@ -80,10 +93,10 @@ Neither question changes `RD-112`. Each answer is recorded as a decision on this
 
 For `RD-112`, on this branch:
 
-1. The documents above, in `.claude/agents/` and `.agents/docs/`, and the `test-component` skill.
+1. The documents above, in `.claude/agents/` and `.agents/docs/`, and the `test-component` skill. For `RD-118` and `RD-119`: the documents [above](#for-rd-118-and-rd-119), `CLAUDE.md`, `AGENTS.md`, the deletion of `der.md`, and `cl.sh` with its tests run.
 2. Markdown checks as `handoff.md` says: `oxfmt`, links by a scratch script, `git diff --check`.
 3. **A witness,** in a fresh process, because a changed role definition is stale in an existing session (`agent-workflow.md` §Agent configuration): a reviewer session in a slot launches `baselines` on #526, or on its successor if #526 has been re-recorded by then. The report shows that the pass ran at its declared model and effort, as far as the session's transcript shows them, and says what the transcript can't show. It also gives the images held and the defects the reviewer confirmed. The run writes nothing on #525's branch, and the report saves its output in `checks/`.
-4. `RD-112`'s status sentence once the pull request has its number. The pull request says `Closes #535`.
+4. The status sentences of `RD-112`, `RD-118` and `RD-119`, and `RD-104`'s dated note, once the pull request has its number. The pull request says `Closes #535`.
 
 ## Stopping boundary
 
@@ -91,7 +104,7 @@ The implementer stops and returns to the architect if:
 
 - a launched `baselines` pass doesn't run at its declared model or effort;
 - the pass can't read a proposal's images from its branch without writing to the tree;
-- a document outside the list above needs a change.
+- a document outside the lists above needs a change.
 
 ## Not in this unit
 
