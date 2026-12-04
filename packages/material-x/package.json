@@ -13,6 +13,7 @@
     "url": "git+https://github.com/ausginer/material-x.git"
   },
   "files": [
+    "badge",
     "button",
     "button-group",
     "card",
@@ -37,6 +38,10 @@
   ],
   "type": "module",
   "exports": {
+    "./badge/badge.js": {
+      "types": "./badge/badge.d.ts",
+      "default": "./badge/badge.js"
+    },
     "./button/button.js": {
       "types": "./button/button.d.ts",
       "default": "./button/button.js"

@@ -1,0 +1,65 @@
+Feature proof of #506 (#505, Q1 (a)), by the reviewer (Claude) on 2026-12-04, in worktree b at
+dd925a090, checked out detached. node v26.13.1, npm 11.20.0, aube 2.10.0. One run each.
+Every throwaway edit was restored, and git status was clean after each run.
+
+1. Readers of `private` (git grep, outside Markdown, m3-spec and class members):
+   .scripts/release-check.ts:661 (checkPack, step 6), its test at release-check.node.test.ts:503,
+   and packages/drag/tests/exports.node.test.ts:50, which asserts drag's own manifest.
+   No Justfile, nx.json, workflow or config reads it. Outside the tree, npm reads it:
+   - npm publish in a package directory skips a private workspace;
+   - libnpmpublish/lib/publish.js:15 (npm 11.20.0) throws "This package has been marked as private"
+     for every real publish, and publish.js:196-197 sends npm stage publish through the same libpub.
+
+2. Install and links.
+   $ aube install --frozen-lockfile --force   -> exit 0, git status clean
+   node_modules/@ydinjs/vite-traits-plugin -> ../../packages/vite-traits-plugin
+   node_modules/size-limit-preset-rolldown -> ../packages/size-limit-preset-rolldown
+   (and every other @ydinjs workspace link)
+   $ aube install                               -> "Already up to date", git status clean
+   package-lock.json holds no "private" key, here or on origin/main (grep -c: 0 and 0),
+   so the field can't drift the lockfile.
+
+3. Dependants.
+   $ aube exec just build                 -> 8 tasks: 8 succeeded, exit=0
+     (.scripts/tsdown-library.ts and vite-config.ts import the plugin through its link)
+   $ aube exec just typecheck             -> 16 tasks: 16 succeeded, exit=0
+   $ aube exec -- tsrs -p tsconfig.json --noEmit   (root, .scripts included) -> exit 0
+   $ aube exec just size   in packages/core      -> exit=0 (the preset runs)
+   $ aube exec just size   in packages/box-quad  -> exit=0
+   $ aube exec -- vitest run .scripts/release-check.node.test.ts -> 51 passed (51)
+
+4. Release paths.
+   $ aube exec just release-check vite-traits-plugin
+     - `pack-required`: the pack holds no README.md
+     - `pack-required`: the pack holds no LICENSE
+     - `pack-required`: the pack holds no CHANGELOG.md
+     - `repository-url`: repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+     - `repository-directory`: repository.directory is undefined, not packages/vite-traits-plugin
+     - `private`: the manifest has private: true
+     - `consumer`: the exports don't type-check as a consumer imports them:
+     exit=1
+   $ aube exec just release-check size-limit-preset-rolldown
+     - `package`: no workspace package is named size-limit-preset-rolldown
+     exit=1
+   $ npm publish --dry-run --ignore-scripts   (in each package)
+     npm warn publish Skipping workspace @ydinjs/vite-traits-plugin, marked as private
+     npm warn publish Skipping workspace size-limit-preset-rolldown, marked as private
+   $ npm publish ./<tarball> --dry-run --ignore-scripts   (outside the checkout)
+     + @ydinjs/vite-traits-plugin@0.1.0 / + size-limit-preset-rolldown@0.1.0: a dry run skips
+     libpub, so it can't show the refusal in 1. A real publish or stage would be read, not run.
+
+M1. "private": true removed from both manifests.
+   npm publish --dry-run --ignore-scripts -> + @ydinjs/vite-traits-plugin@0.1.0, + size-limit-preset-rolldown@0.1.0
+     (no skip)
+   aube exec just release-check vite-traits-plugin -> 6 problems, none of them `private`; exit=1
+   Killed: the field is the refusal that holds whatever else changes.
+
+5. What consumers read of the plugin.
+   packages/core/README.md:97: "`@ydinjs/vite-traits-plugin` is a required build step."
+     core has no `files`, and npm packs README.md in every case, so this sentence is in core's tarball.
+   README.md:3-11: "four packages", then five rows. tproc and vite-custom-element-assets are marked
+     Private, and the plugin isn't.
+   Registry, 2026-12-04: @ydinjs/core 404, @ydinjs/material-x 404, @ydinjs/vite-traits-plugin 404,
+     @ydinjs/box-quad 200.
+   #507 names only .agents/docs/architecture.md and trait-flattener-plugin.md.
+drag exports.node.test.ts: 3 passed (3)

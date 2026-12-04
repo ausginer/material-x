@@ -1,0 +1,201 @@
+# mx-badge recheck at b6602c134: tests/badge/badge.browser.test.ts and badge.spec.browser.test.ts, one engine at a time.
+# Each mutation applied by ../recheck-mutate.py (M5 reduced to the slot's display line; M14 added: the slot's text-box removed), then src/badge restored with git checkout.
+
+== chromium clean: Tests 44 passed (44)
+
+== chromium M1: Tests 20 failed | 24 passed (44)
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:36 > mx-badge > variant > should be large with text
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:51 > mx-badge > variant > should turn large when its text is set
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:69 > mx-badge > variant > should turn large when a text node is added
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:87 > mx-badge > variant > should turn large when its text node's data becomes text
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:96 > mx-badge > variant > should be large with text in a slotted element
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:106 > mx-badge > variant > should switch its rendered size with its variant
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:130 > mx-badge visual contract > large > should be a square of the tokenized size with one digit
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:137 > mx-badge visual contract > large > should keep the tokenized height with 999+
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:144 > mx-badge visual contract > large > should pad 999+ by 4px on each side
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:154 > mx-badge visual contract > large > should be as wide as 999+ and its padding
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:176 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:188 > mx-badge visual contract > large > should not clip 999+
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:194 > mx-badge visual contract > large > should have a full radius
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:210 > mx-badge visual contract > large > should draw its text in the tokenized color
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontFamily
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontWeight
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontSize
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized lineHeight
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized letterSpacing
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:251 > mx-badge visual contract > CSS properties > should draw the text in --md-badge-label-text-color
+
+== chromium M2: Tests 2 failed | 42 passed (44)
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:78 > mx-badge > variant > should turn small when its text node's data becomes white space
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:87 > mx-badge > variant > should turn large when its text node's data becomes text
+
+== chromium M3: Tests 1 failed | 43 passed (44)
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:43 > mx-badge > variant > should be large with text in its markup when it upgrades
+
+== chromium M4: Tests 1 failed | 43 passed (44)
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:172 > mx-badge > accessibility > should read its label in place of its text
+
+== chromium M5: Tests 1 failed | 43 passed (44)
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:155 > mx-badge > accessibility > should give its slot a box
+
+== chromium M6: Tests 2 failed | 42 passed (44)
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:265 > mx-badge visual contract > forced colors > should keep an edge on a small badge
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:265 > mx-badge visual contract > forced colors > should keep an edge on a large badge
+
+== chromium M7: Tests 1 failed | 43 passed (44)
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:176 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+
+== chromium M8: Tests 1 failed | 43 passed (44)
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:105 > mx-badge visual contract > small > should be a square of the tokenized size
+
+== chromium M9: Tests 2 failed | 42 passed (44)
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:121 > mx-badge > position > should lay out a small badge in flow
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:121 > mx-badge > position > should lay out a large badge in flow
+
+== chromium M10: Tests 2 failed | 42 passed (44)
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:144 > mx-badge visual contract > large > should pad 999+ by 4px on each side
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:154 > mx-badge visual contract > large > should be as wide as 999+ and its padding
+
+== chromium M11: Tests 1 failed | 43 passed (44)
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:243 > mx-badge visual contract > CSS properties > should fill a small badge with --md-badge-color
+
+== chromium M12: Tests 2 failed | 42 passed (44)
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:172 > mx-badge > accessibility > should read its label in place of its text
+   FAIL |browser (chromium)| tests/badge/badge.browser.test.ts:180 > mx-badge > accessibility > should read the label of a small badge
+
+== chromium M13: Tests 1 failed | 43 passed (44)
+   FAIL |spec (chromium)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontFamily
+
+== chromium M14: Tests 44 passed (44)
+
+== firefox clean: Tests 44 passed (44)
+
+== firefox M1: Tests 20 failed | 24 passed (44)
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:36 > mx-badge > variant > should be large with text
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:51 > mx-badge > variant > should turn large when its text is set
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:69 > mx-badge > variant > should turn large when a text node is added
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:87 > mx-badge > variant > should turn large when its text node's data becomes text
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:96 > mx-badge > variant > should be large with text in a slotted element
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:106 > mx-badge > variant > should switch its rendered size with its variant
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:130 > mx-badge visual contract > large > should be a square of the tokenized size with one digit
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:137 > mx-badge visual contract > large > should keep the tokenized height with 999+
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:144 > mx-badge visual contract > large > should pad 999+ by 4px on each side
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:154 > mx-badge visual contract > large > should be as wide as 999+ and its padding
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:176 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:188 > mx-badge visual contract > large > should not clip 999+
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:194 > mx-badge visual contract > large > should have a full radius
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:210 > mx-badge visual contract > large > should draw its text in the tokenized color
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontFamily
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontWeight
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontSize
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized lineHeight
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized letterSpacing
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:251 > mx-badge visual contract > CSS properties > should draw the text in --md-badge-label-text-color
+
+== firefox M2: Tests 2 failed | 42 passed (44)
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:78 > mx-badge > variant > should turn small when its text node's data becomes white space
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:87 > mx-badge > variant > should turn large when its text node's data becomes text
+
+== firefox M3: Tests 1 failed | 43 passed (44)
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:43 > mx-badge > variant > should be large with text in its markup when it upgrades
+
+== firefox M4: Tests 1 failed | 43 passed (44)
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:172 > mx-badge > accessibility > should read its label in place of its text
+
+== firefox M5: Tests 1 failed | 43 passed (44)
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:155 > mx-badge > accessibility > should give its slot a box
+
+== firefox M6: Tests 2 failed | 42 passed (44)
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:265 > mx-badge visual contract > forced colors > should keep an edge on a small badge
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:265 > mx-badge visual contract > forced colors > should keep an edge on a large badge
+
+== firefox M7: Tests 1 failed | 43 passed (44)
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:176 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+
+== firefox M8: Tests 1 failed | 43 passed (44)
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:105 > mx-badge visual contract > small > should be a square of the tokenized size
+
+== firefox M9: Tests 2 failed | 42 passed (44)
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:121 > mx-badge > position > should lay out a small badge in flow
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:121 > mx-badge > position > should lay out a large badge in flow
+
+== firefox M10: Tests 2 failed | 42 passed (44)
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:144 > mx-badge visual contract > large > should pad 999+ by 4px on each side
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:154 > mx-badge visual contract > large > should be as wide as 999+ and its padding
+
+== firefox M11: Tests 1 failed | 43 passed (44)
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:243 > mx-badge visual contract > CSS properties > should fill a small badge with --md-badge-color
+
+== firefox M12: Tests 2 failed | 42 passed (44)
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:172 > mx-badge > accessibility > should read its label in place of its text
+   FAIL |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:180 > mx-badge > accessibility > should read the label of a small badge
+
+== firefox M13: Tests 1 failed | 43 passed (44)
+   FAIL |spec/firefox (firefox)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontFamily
+
+== firefox M14: Tests 44 passed (44)
+
+== webkit clean: Tests 42 passed | 2 skipped (44)
+
+== webkit M1: Tests 20 failed | 22 passed | 2 skipped (44)
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:36 > mx-badge > variant > should be large with text
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:51 > mx-badge > variant > should turn large when its text is set
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:69 > mx-badge > variant > should turn large when a text node is added
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:87 > mx-badge > variant > should turn large when its text node's data becomes text
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:96 > mx-badge > variant > should be large with text in a slotted element
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:106 > mx-badge > variant > should switch its rendered size with its variant
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:130 > mx-badge visual contract > large > should be a square of the tokenized size with one digit
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:137 > mx-badge visual contract > large > should keep the tokenized height with 999+
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:144 > mx-badge visual contract > large > should pad 999+ by 4px on each side
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:154 > mx-badge visual contract > large > should be as wide as 999+ and its padding
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:176 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:188 > mx-badge visual contract > large > should not clip 999+
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:194 > mx-badge visual contract > large > should have a full radius
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:210 > mx-badge visual contract > large > should draw its text in the tokenized color
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontFamily
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontWeight
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontSize
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized lineHeight
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized letterSpacing
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:251 > mx-badge visual contract > CSS properties > should draw the text in --md-badge-label-text-color
+
+== webkit M2: Tests 2 failed | 40 passed | 2 skipped (44)
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:78 > mx-badge > variant > should turn small when its text node's data becomes white space
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:87 > mx-badge > variant > should turn large when its text node's data becomes text
+
+== webkit M3: Tests 1 failed | 41 passed | 2 skipped (44)
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:43 > mx-badge > variant > should be large with text in its markup when it upgrades
+
+== webkit M4: Tests 1 failed | 41 passed | 2 skipped (44)
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:172 > mx-badge > accessibility > should read its label in place of its text
+
+== webkit M5: Tests 1 failed | 41 passed | 2 skipped (44)
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:155 > mx-badge > accessibility > should give its slot a box
+
+== webkit M6: Tests 42 passed | 2 skipped (44)
+
+== webkit M7: Tests 1 failed | 41 passed | 2 skipped (44)
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:176 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+
+== webkit M8: Tests 1 failed | 41 passed | 2 skipped (44)
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:105 > mx-badge visual contract > small > should be a square of the tokenized size
+
+== webkit M9: Tests 2 failed | 40 passed | 2 skipped (44)
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:121 > mx-badge > position > should lay out a small badge in flow
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:121 > mx-badge > position > should lay out a large badge in flow
+
+== webkit M10: Tests 2 failed | 40 passed | 2 skipped (44)
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:144 > mx-badge visual contract > large > should pad 999+ by 4px on each side
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:154 > mx-badge visual contract > large > should be as wide as 999+ and its padding
+
+== webkit M11: Tests 1 failed | 41 passed | 2 skipped (44)
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:243 > mx-badge visual contract > CSS properties > should fill a small badge with --md-badge-color
+
+== webkit M12: Tests 2 failed | 40 passed | 2 skipped (44)
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:172 > mx-badge > accessibility > should read its label in place of its text
+   FAIL |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:180 > mx-badge > accessibility > should read the label of a small badge
+
+== webkit M13: Tests 1 failed | 41 passed | 2 skipped (44)
+   FAIL |spec/webkit (webkit)| tests/badge/badge.spec.browser.test.ts:220 > mx-badge visual contract > large > should set its text in the tokenized fontFamily
+
+== webkit M14: Tests 42 passed | 2 skipped (44)

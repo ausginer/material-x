@@ -1,0 +1,74 @@
+/*
+ * The host is the badge's box. It has no position of its own: the component
+ * whose slot takes it places it, at Material's place for that component.
+ *
+ * The small badge is a `size` square. The large one is `large.size` tall and
+ * at least as wide, and grows with its text, which stays on one line.
+ *
+ * The host's styles are defaults: a page rule on the badge overrides them, and
+ * the package's restore file undoes a page's universal reset (`RD-78`).
+ */
+:host {
+  --_shape-full: calc(var(--_size) / 2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: var(--_shape);
+  background-color: var(--md-badge-color, var(--_color));
+  vertical-align: middle;
+}
+
+/*
+ * The 4px inline padding is the badges page's _Measurements_, "Large badge
+ * padding between badge and text container", which no token gives.
+ */
+:host(:state(large)) {
+  --_shape-full: calc(var(--_large-size) / 2);
+  inline-size: auto;
+  min-inline-size: var(--_large-size);
+  block-size: var(--_large-size);
+  padding-inline: 4px;
+  border-radius: var(--_large-shape);
+  background-color: var(--md-badge-color, var(--_large-color));
+  color: var(--md-badge-label-text-color, var(--_large-label-text-color));
+  font-family: var(--_large-label-text-font);
+  font-weight: var(--_large-label-text-weight);
+  font-size: var(--_large-label-text-size);
+  line-height: var(--_large-label-text-line-height);
+  letter-spacing: var(--_large-label-text-tracking);
+  white-space: nowrap;
+}
+
+/*
+ * The slot has a box, because WebKit ignores `aria-hidden` on an element
+ * without one, and the slot is hidden while `label` is set.
+ *
+ * Its line is trimmed to the text's cap height and baseline, so the host
+ * centres the digits. Untrimmed, the line box centres Roboto's ascent and
+ * descent, and an engine that rounds them sets the digits up to 1px high.
+ */
+slot {
+  display: inline;
+  text-box: trim-both cap alphabetic;
+}
+
+/* What the badge announces in place of its text, read and not painted. */
+.label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Forced colors remove the fill, so the badge keeps its edge. */
+@media (forced-colors: active) {
+  :host {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

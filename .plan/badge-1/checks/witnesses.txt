@@ -1,0 +1,47 @@
+# mx-badge witnesses, Chromium, badge browser and spec rows. Each mutation restored after its run.
+
+== W1 the variant read once in the constructor (observer removed)
+1
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:36 > mx-badge > variant > should be large with text
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:51 > mx-badge > variant > should turn large when its text is set
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:69 > mx-badge > variant > should turn large when a text node is added
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:87 > mx-badge > variant > should turn large when its text node's data becomes text
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:96 > mx-badge > variant > should be large with text in a slotted element
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:106 > mx-badge > variant > should switch its rendered size with its variant
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:121 > mx-badge visual contract > large > should be a square of the tokenized size with one digit
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:128 > mx-badge visual contract > large > should keep the tokenized height with 999+
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:135 > mx-badge visual contract > large > should pad 999+ by 4px on each side
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:145 > mx-badge visual contract > large > should be as wide as 999+ and its padding
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:164 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:176 > mx-badge visual contract > large > should not clip 999+
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:182 > mx-badge visual contract > large > should have a full radius
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:198 > mx-badge visual contract > large > should draw its text in the tokenized color
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:208 > mx-badge visual contract > large > should set its text in the tokenized fontWeight
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:208 > mx-badge visual contract > large > should set its text in the tokenized fontSize
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:208 > mx-badge visual contract > large > should set its text in the tokenized lineHeight
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:208 > mx-badge visual contract > large > should set its text in the tokenized letterSpacing
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:232 > mx-badge visual contract > CSS properties > should draw the text in --md-badge-label-text-color
+Tests  19 failed | 24 passed (43)
+
+== W2 the slot not hidden while label is set
+1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:159 > mx-badge > accessibility > should read its label in place of its text
+Tests  1 failed | 42 passed (43)
+
+== W3 the forced-colors outline removed
+0
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:246 > mx-badge visual contract > forced colors > should keep an edge on a small badge
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:246 > mx-badge visual contract > forced colors > should keep an edge on a large badge
+Tests  2 failed | 41 passed (43)
+
+== W4 white-space: nowrap removed from the large badge
+1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |spec (chromium)| tests/badge/badge.spec.browser.test.ts:164 > mx-badge visual contract > large > should keep 999+ on one line in a narrow container that breaks words anywhere
+Tests  1 failed | 42 passed (43)
+
+== clean
+Tests  43 passed (43)

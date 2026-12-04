@@ -213,6 +213,24 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       ],
     },
   ],
+  'mx-badge': [
+    {
+      state: 'small, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge></mx-badge></a>',
+    },
+    {
+      state: 'small with a label, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge label="New notification"></mx-badge></a>',
+    },
+    {
+      state: 'large, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge>3</mx-badge></a>',
+    },
+    {
+      state: 'large with a label, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge label="3 unread">3</mx-badge></a>',
+    },
+  ],
   'mx-divider': [
     { state: 'decorative', html: '<mx-divider></mx-divider>', hasNoRule: true },
     {

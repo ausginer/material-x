@@ -1,5 +1,6 @@
 {
   "runtime": [
+    "badge/badge",
     "button/button",
     "button/icon-button",
     "button/link-button",
