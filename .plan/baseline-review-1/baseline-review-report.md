@@ -1,6 +1,6 @@
 # Baseline inspection in review, release sweeps and `der`'s retirement — report
 
-**Implemented by the implementer on 2026-12-04,** on `repo/baseline-review-1` from the plan's commit `79c13f8cb`, against [`repo:RD-112`](../decisions/RD-112.md), [`repo:RD-118`](../decisions/RD-118.md), [`repo:RD-119`](../decisions/RD-119.md) and the dated note in [`repo:RD-104`](../decisions/RD-104.md), with the [plan](baseline-review-plan.md)'s _Work_. No stopping condition was met. The owner confirmed the edits to `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/docs/` and `.scripts/cl.sh` to this implementer directly before they were made.
+**Implemented by the implementer on 2026-12-04,** on `repo/baseline-review-1` from the plan's commit `79c13f8cb`, against [`repo:RD-112`](../decisions/RD-112.md), [`repo:RD-118`](../decisions/RD-118.md), [`repo:RD-119`](../decisions/RD-119.md) and the dated note in [`repo:RD-104`](../decisions/RD-104.md), with the [plan](baseline-review-plan.md)'s _Work_. No stopping condition was met. The pull request is #539, and it says `Closes #535`. The owner confirmed the edits to `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/docs/` and `.scripts/cl.sh` to this implementer directly before they were made.
 
 ## What changed
 
