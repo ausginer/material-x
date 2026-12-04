@@ -8,8 +8,8 @@ The ripple is a **State Layer** interaction. In the Expressive system, it uses t
 
 | Parameter | Token | Value |
 | :-- | :-- | :-- |
-| **Fill Easing (Curve)** | `md.sys.motion.easing.emphasized.decelerate` | `cubic-bezier(0.31, 0.94, 0.34, 1.0)` |
-| **Fill Duration** | `md.sys.motion.duration.short3` | `150ms` |
+| **Fill Easing (Curve)** | `md.sys.motion.spring.fast.effects` | The spring, stiffness 3800 and damping 1, as a `linear()` easing |
+| **Fill Duration** | `md.sys.motion.spring.fast.effects` | `138ms`, the spring's settle time |
 | **Exit Duration** | `md.sys.motion.duration.short3` | `150ms` |
 | **Damping Ratio** | N/A | `1.0` (Critical Damping - No overshoot) |
 
@@ -58,8 +58,8 @@ This is considered spec-compatible as long as the implementation preserves the s
 
 For web component implementations, the following variables are considered spec-compliant for MD3 Expressive:
 
-- **Fill Easing:** `cubic-bezier(0.31, 0.94, 0.34, 1)`
-- **Fill Duration:** `150ms`
+- **Fill Easing:** the fast effects spring's `linear()` easing
+- **Fill Duration:** `138ms`
 - **Optional Drift Easing:** token-driven spatial motion for translation only
 - **Exit Duration:** `150ms`
 - **Pressed Opacity:** `0.12`
@@ -69,7 +69,7 @@ For web component implementations, the following variables are considered spec-c
 ## 5. Summary for AI Assistants
 
 - **CRITICAL:** Do not use a Spatial/Overshoot curve for the fill/grow phase.
-- **ACTUAL SPEC:** Use `cubic-bezier(0.31, 0.94, 0.34, 1)` (Fast Effects) for visible growth.
+- **ACTUAL SPEC:** Use the fast effects spring's `linear()` easing for visible growth.
 - **DRIFT:** A separate token-driven spatial curve is acceptable for translation toward center.
-- **TIMING:** Target fill duration is `150ms`; exit fade remains `150ms`.
+- **TIMING:** Target fill duration is `138ms`; exit fade remains `150ms`.
 - **OPACITY:** Fixed at `0.12` for the pressed ripple state, with no enter fade-in on the expanding circle.

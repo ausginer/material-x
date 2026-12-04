@@ -1,14 +1,18 @@
 import { computed, type ReadonlySignal } from '@preact/signals-core';
+import { springTransition } from '@ydinjs/core/utils/spring.js';
 import { t, type TokenPackage } from '@ydinjs/tproc/index.js';
 import type { TokenSet } from '@ydinjs/tproc/utils.js';
-import { SPRING_DURATION, springEasing } from './spring.ts';
+
+// Compose's `ProgressIndicatorDefaults.ProgressAnimationSpec`: a spring with
+// no bounce at `Spring.StiffnessVeryLow`, which stops within a visibility
+// threshold of 1/1000.
+const PROGRESS = springTransition({ stiffness: 50, damping: 1 }, 1 / 1000);
 
 /** The motion that both progress indicators share, as Compose gives it. */
 const SPECIAL_PROGRESS_INDICATOR_TOKENS: TokenSet = {
-  // Compose's `ProgressIndicatorDefaults.ProgressAnimationSpec`, a spring with
-  // no bounce at `StiffnessVeryLow`, for a change of a flat indicator's value.
-  'progress.duration': `${SPRING_DURATION}ms`,
-  'progress.easing': springEasing(),
+  // The progress spec, for a change of a flat indicator's value.
+  'progress.duration': `${PROGRESS.duration}ms`,
+  'progress.easing': PROGRESS.easing,
   // Compose's `WavyProgressIndicatorDefaults.ProgressAnimationSpec`, 500 ms
   // linear, for a change of a wavy indicator's value.
   'wavy.progress.duration': 'md.sys.motion.duration.long2',
