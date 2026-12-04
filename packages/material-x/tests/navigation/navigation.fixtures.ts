@@ -114,3 +114,33 @@ export function labelRect(item: HTMLElement): DOMRect {
   range.selectNodeContents(text);
   return range.getBoundingClientRect();
 }
+
+/** The fill of the indicator, its `::before`, and its running transition. */
+export function fillTransition(item: HTMLElement): Animation | undefined {
+  return item
+    .shadowRoot!.getAnimations()
+    .find(
+      (animation) =>
+        animation instanceof CSSTransition &&
+        animation.transitionProperty === 'scale' &&
+        (animation.effect as KeyframeEffect).pseudoElement === '::before',
+    );
+}
+
+/** The fill's scale on each axis. */
+export function fillScale(item: HTMLElement): readonly [number, number] {
+  const { scale } = getComputedStyle(indicatorOf(item), '::before');
+  const [x = 1, y = x] = scale === 'none' ? [] : scale.split(' ').map(Number);
+  return [x, y];
+}
+
+/**
+ * Selects an item whose fill has a computed style, so that the change has a
+ * before-change style to start a transition from. Whether an engine has
+ * computed the fill's style before differs between engines and with what ran
+ * earlier in the document.
+ */
+export function selectFromComputedStyle(item: HTMLElement): void {
+  fillScale(item);
+  item.toggleAttribute('selected', true);
+}

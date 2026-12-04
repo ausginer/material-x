@@ -36,10 +36,23 @@ export const placementSnippet = `mx-navigation-bar {
 }`;
 export const layoutSnippet = `const bar = document.querySelector('mx-navigation-bar');
 const medium = matchMedia('(width >= 600px)');
-
-function update() { if (medium.matches) { bar.setAttribute('layout', 'horizontal'); } else { bar.removeAttribute('layout'); } }
-
-medium.addEventListener('change', update); update();`; export const badgeSnippet = `<mx-navigation-item href="/inbox"> <mx-icon slot="icon">inbox</mx-icon> Inbox <mx-badge slot="badge" label="3 unread">3</mx-badge> </mx-navigation-item>`; export const variationSnippet = `mx-navigation-item { --md-navigation-item-selected-icon-variation: 'wght' 700; }`;
+function update() {
+  if (medium.matches) {
+    bar.setAttribute('layout', 'horizontal');
+  } else {
+    bar.removeAttribute('layout');
+  }
+}
+medium.addEventListener('change', update);
+update();`;
+export const badgeSnippet = `<mx-navigation-item href="/inbox">
+  <mx-icon slot="icon">inbox</mx-icon>
+  Inbox
+  <mx-badge slot="badge" label="3 unread">3</mx-badge>
+</mx-navigation-item>`;
+export const variationSnippet = `mx-navigation-item {
+  --md-navigation-item-selected-icon-variation: 'wght' 700;
+}`;
 
 <Meta of={Stories} />
 

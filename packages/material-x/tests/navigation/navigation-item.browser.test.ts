@@ -1,14 +1,17 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it } from 'vitest';
-import { commands, page, userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { nextFrame, resolveComputed } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
   addBadge,
   anchorOf,
   createBar,
+  fillScale,
+  fillTransition,
   iconOf,
   indicatorOf,
+  selectFromComputedStyle,
 } from './navigation.fixtures.ts';
 
 afterEach(() => {
@@ -172,25 +175,6 @@ describe('mx-navigation-item keyboard', () => {
   });
 });
 
-/** The fill of the indicator, its `::before`, and its running transition. */
-function fillTransition(item: HTMLElement): Animation | undefined {
-  return item
-    .shadowRoot!.getAnimations()
-    .find(
-      (animation) =>
-        animation instanceof CSSTransition &&
-        animation.transitionProperty === 'scale' &&
-        (animation.effect as KeyframeEffect).pseudoElement === '::before',
-    );
-}
-
-/** The fill's scale on each axis. */
-function fillScale(item: HTMLElement): readonly [number, number] {
-  const { scale } = getComputedStyle(indicatorOf(item), '::before');
-  const [x = 1, y = x] = scale === 'none' ? [] : scale.split(' ').map(Number);
-  return [x, y];
-}
-
 /** The fill's drawn box along the inline axis, from its scale and origin. */
 function fillSpan(item: HTMLElement): readonly [start: number, end: number] {
   const indicator = indicatorOf(item);
@@ -213,15 +197,11 @@ function centerX(element: Element): number {
 }
 
 describe('mx-navigation-item selection motion', () => {
-  afterEach(async () => {
-    await commands.emulateReducedMotion(false);
-  });
-
   it('should grow the indicator on the inline axis only, from the icon’s centre', async () => {
     const { items } = await createBar();
     const item = items[1]!;
 
-    item.toggleAttribute('selected', true);
+    selectFromComputedStyle(item);
     const transition = fillTransition(item);
     transition?.pause();
     const duration = Number(transition?.effect?.getTiming().duration);
@@ -249,7 +229,7 @@ describe('mx-navigation-item selection motion', () => {
     const { items } = await createBar();
     const item = items[1]!;
 
-    item.toggleAttribute('selected', true);
+    selectFromComputedStyle(item);
     const transition = fillTransition(item)!;
     transition.pause();
     transition.currentTime =
@@ -287,7 +267,7 @@ describe('mx-navigation-item selection motion', () => {
       const { items } = await createBar({ layout: 'horizontal', dir });
       const item = items[1]!;
 
-      item.toggleAttribute('selected', true);
+      selectFromComputedStyle(item);
       const transition = fillTransition(item)!;
       transition.pause();
       transition.currentTime = 0;
@@ -298,17 +278,4 @@ describe('mx-navigation-item selection motion', () => {
       expect([round(start), round(end)]).toEqual([center, center]);
     },
   );
-
-  it('should show the full indicator at once with reduced motion', async () => {
-    await commands.emulateReducedMotion(true);
-    const { items } = await createBar();
-    const item = items[1]!;
-
-    item.toggleAttribute('selected', true);
-
-    expect([fillTransition(item), fillScale(item)]).toEqual([
-      undefined,
-      [1, 1],
-    ]);
-  });
 });

@@ -12,6 +12,7 @@ import {
   addBadge,
   anchorOf,
   createBar,
+  fillScale,
   iconOf,
   indicatorOf,
   part,
@@ -87,6 +88,20 @@ function layoutOption(layout: Layout): 'horizontal' | undefined {
   return layout === 'horizontal' ? layout : undefined;
 }
 
+/**
+ * Layout units per pixel in the engine with the coarsest one: Firefox's is
+ * 1/60px, and Chromium's and WebKit's are 1/64px.
+ */
+const COARSEST_LAYOUT_UNITS = 60;
+
+/**
+ * A length rounded to the coarsest engine's layout unit. A whole length that is
+ * a layout unit off in any engine stays off by one.
+ */
+function toCoarsestLayoutUnit(value: number): number {
+  return Math.round(value * COARSEST_LAYOUT_UNITS) / COARSEST_LAYOUT_UNITS;
+}
+
 /** The inline span of a box, from the start of `frame` in its direction. */
 function span(
   element: Element,
@@ -111,13 +126,6 @@ function labelTextRect(item: HTMLElement): DOMRect {
     [...item.childNodes].find((node) => node.nodeType === Node.TEXT_NODE)!,
   );
   return range.getBoundingClientRect();
-}
-
-/** The fill's scale on each axis. */
-function fillScale(item: HTMLElement): readonly number[] {
-  const { scale } = getComputedStyle(indicatorOf(item), '::before');
-  const [x = 1, y = x] = scale === 'none' ? [] : scale.split(' ').map(Number);
-  return [x, y];
 }
 
 describe('mx-navigation-bar container contract', () => {
@@ -313,7 +321,7 @@ describe('mx-navigation-bar horizontal items', () => {
               start,
               labelStart - end,
               indicator.getBoundingClientRect().width - labelEnd,
-            ];
+            ].map(toCoarsestLayoutUnit);
           }),
         ).toEqual(
           items.map(() => [
@@ -386,7 +394,7 @@ describe('mx-navigation-bar horizontal items', () => {
       expect([
         items.map((item) => anchorOf(item).getBoundingClientRect().width),
         // The two ends' space can differ by a layout unit when it halves.
-        Math.abs(first - (900 - last)) <= 1 / 64,
+        Math.round(Math.abs(first - (900 - last)) * COARSEST_LAYOUT_UNITS) <= 1,
       ]).toEqual([narrow, true]);
     });
   });
@@ -504,6 +512,17 @@ async function enterState(
   }
 
   await nextFrame();
+  // The state layer fades in over a short transition, which the rows read at
+  // its end.
+  await Promise.all(
+    item
+      .shadowRoot!.getAnimations()
+      .filter((animation) => animation instanceof CSSTransition)
+      .map(async (animation) => {
+        animation.finish();
+        await animation.finished;
+      }),
+  );
 }
 
 describe('mx-navigation-bar state layers', () => {
