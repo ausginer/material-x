@@ -136,19 +136,7 @@ Name the recipient outside the prompt. Use an editable writing block when the UI
 
 Start each task prompt with `Could you please …`, followed by the concrete task. Keep the wording direct and concise.
 
-Every task prompt ends with its recipient stamp on the final line:
-
-```text
-— ARCHITECT
-— IMPLEMENTER
-— REVIEWER
-— INTEGRITY
-— CLEANUP
-— DER
-— CONSOLIDATOR
-```
-
-For an architect prompt, put `Bread rating: N/10` immediately before the stamp. It measures how much architectural reasoning the coordinator has preselected: 1/10 supplies the problem, evidence and constraints; 10/10 leaves only transcription. Aim low. Preserve an owner's concrete hypothesis as a hypothesis the architect can challenge, not a design silently chosen by the coordinator.
+**An architect prompt carries the input for the decision, and nothing of the coordinator's own.** The input is the question, the evidence, the governing records, and the owner's answers, constraints and hypotheses. An owner's hypothesis is written as his, for the architect to test or reject. The coordinator adds no direction: no solution or preferred option, no verdict that a rule, decision or precedent applies, no test form, row or witness, and no structure for the documents. It names a record that bears on the question as input, and whether the record applies is the architect's decision.
 
 An implementation prompt names the unit's branch, which holds its plan, the settled decisions and the implementation boundary. If their expression reveals a contradiction, ask for escalation rather than prescribing an improvised architecture. A review prompt asks what must hold, without prescribing a repair.
 
@@ -158,7 +146,7 @@ Use a challenge sparingly, mainly for initial architecture, a new feature or a m
 
 Explicitly limit the task to counterexamples, contradictory obligations, unjustified bounds and missing discriminating evidence. Isolated probes are allowed; production code, feature tests, existing contracts and decision registers stay unchanged. The report uses the artifact path and schema from [review-findings.md](review-findings.md), with local concern labels. The authoring architect adjudicates it; the challenger does not settle its own concerns.
 
-There is no challenger role definition or launcher profile. Start a fresh architect using [coordinator-setup.md](coordinator-setup.md), end its prompt with `— ARCHITECT`, and state these narrower task boundaries explicitly. A related recheck may reuse it; another independent opinion needs a fresh context.
+There is no challenger role definition. `cl --init challenger` creates an architect session named `Mx Architect Challenger`. For a later challenge, `cl challenger` resumes it and `/clear` gives it a fresh context ([coordinator-setup.md](coordinator-setup.md#start-a-role-session)). State these narrower task boundaries explicitly in its prompt. A related recheck may reuse it; another independent opinion needs a fresh context.
 
 ## Review round
 
