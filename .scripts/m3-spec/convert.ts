@@ -576,6 +576,9 @@ function renderItems(address: string, tab: ParsedTab, tabUrl: string): string {
 export const PRECEDENCE =
   'This is a copy. The official page wins wherever this copy differs.';
 
+/** The opening words of a page's attribution paragraph, which `head()` writes. */
+export const ATTRIBUTION = 'Material Design 3 content by Google LLC';
+
 function head(
   converted: Common,
   release: string,
@@ -595,7 +598,7 @@ function head(
           ),
         ]),
     '',
-    `Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release ${release}, pulled on ${pulled}.`,
+    `${ATTRIBUTION}, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release ${release}, pulled on ${pulled}.`,
   ];
   if (leftOut.length > 0) {
     lines.push(

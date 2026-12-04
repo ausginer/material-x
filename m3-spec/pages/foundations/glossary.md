@@ -2,7 +2,7 @@
 
 This is a copy. The official page wins wherever this copy differs. Official page: <https://m3.material.io/foundations/glossary>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 Get to know the key terms and concepts behind Material, from A to Z
 
@@ -138,9 +138,9 @@ A shortened version of the system token name (for example, **Secondary container
 
 #### Design tokens: Types
 
-- **Reference tokens**: All available tokenized values. (for example, **`md.ref.palette.secondary200` ⟨store 2026-11-19_06-20-01: not a token of the store⟩**)
+- **Reference tokens**: All available tokenized values. (for example, **`md.ref.palette.secondary200` ⟨store 2026-12-01_23-50-07: not a token of the store⟩**)
 - **Component tokens**: Component tokens define the design attributes of elements in a component, such as the color of a button container
-- **System tokens**: The choices or roles that make the system, from color to typography, elevation, and shape. (for example, **`md.sys.color.secondary-container` ⟨store 2026-11-19_06-20-01: md.ref.palette.secondary90⟩**)
+- **System tokens**: The choices or roles that make the system, from color to typography, elevation, and shape. (for example, **`md.sys.color.secondary-container` ⟨store 2026-12-01_23-50-07: md.ref.palette.secondary90⟩**)
 
 #### Design tokens: Value
 

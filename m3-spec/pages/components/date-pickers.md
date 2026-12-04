@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/date-pickers/guidelines>
 - Accessibility: <https://m3.material.io/components/date-pickers/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 ## Overview
 
@@ -47,7 +47,7 @@ M3: Date pickers have larger typography, no shadow, and new color mappings compa
 Select a component variant below to see its elements, attributes, [tokens](../foundations/design-tokens.md#overview), and their values.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"01c5310367774eb8","sets":["Date picker - Docked","Date picker - Modal","Date picker - Modal input"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Date picker - Docked** (`md.comp.date-picker.docked`)
 

@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/chips/guidelines>
 - Accessibility: <https://m3.material.io/components/chips/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 ## Overview
 
@@ -57,7 +57,7 @@ M3: Variants of chips updated to assist, filter, input, and suggestion chips
 Select a component variant below to see its elements, attributes, tokens, and values.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"484a63be03b01a17","sets":["Chip - Assist","Chip - Filter","Chip - Input","Chip - Suggestion"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Chip - Assist** (`md.comp.assist-chip`)
 

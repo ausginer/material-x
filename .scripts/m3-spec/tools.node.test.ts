@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { convertPage } from './convert.ts';
 import { renderIndex, type CopyManifest, type ManifestPage } from './copy.ts';
 import { stalePages } from './fresh.ts';
 import { pageImages } from './images.ts';
 import { rewriteLink, tabAnchors, tabSlug } from './links.ts';
 import {
+  changedParts,
   disallowed,
   inTarget,
   loadSources,
@@ -435,5 +437,124 @@ describe('report', () => {
         '- components/switch, Switch (baseline) (`md.comp.switch.baseline`): the set, marked (baseline)',
       ].join('\n'),
     );
+  });
+});
+
+type Section = readonly [name: string, html: string];
+
+/** A page's Markdown as `pull()` writes it, from a content file of these sections. */
+function pulledMarkdown(
+  pulled: string,
+  description: string | undefined,
+  ...sections: Section[]
+): string {
+  const conversion = convertPage(
+    {
+      address: 'components/switch',
+      content: {
+        title: 'Switch',
+        slug: 'switch',
+        updatedTimestamp: '2026-01-02T00:00:00Z',
+        ...(description === undefined ? {} : { description }),
+        sections: sections.map(([name, html]) => ({
+          name,
+          isVisible: true,
+          contentBlocks: [
+            {
+              pageContentBlockCanonId: `block-${name}`,
+              contentChunks: [
+                {
+                  contentChunkType: 'TEXT',
+                  htmlValue: html,
+                  updatedTimestamp: '2026-01-01T00:00:00Z',
+                },
+              ],
+            },
+          ],
+        })),
+      },
+      release: '2026-11-19_06-20-01',
+      pulled,
+    },
+    new Map([['switch', { address: 'components/switch', inCopy: true }]]),
+  );
+  if (conversion.kind !== 'page') {
+    throw new Error('components/switch is left out');
+  }
+  return conversion.markdown;
+}
+
+/** The report's _Pages changed_ list for one page's two texts. */
+function pagesChanged(before: string, after: string): string {
+  const parts = changedParts(before, after);
+  const text = report({
+    target: 'components/switch',
+    date: '2026-12-03',
+    release: 'r',
+    store: 'r',
+    previousReleases: [],
+    added: [],
+    removed: [],
+    changed: parts.length > 0 ? [{ address: 'components/switch', parts }] : [],
+    noContent: [],
+    pagesLeftOut: [],
+    partsLeftOut: [],
+    unruled: [],
+    hidden: [],
+    unknownLinks: [],
+    gaps: [],
+    setsLeftOut: [],
+  });
+  return text.slice(
+    text.indexOf('## Pages changed'),
+    text.indexOf('## Addresses that requested no content file'),
+  );
+}
+
+describe('changedParts (#475)', () => {
+  const tabs: Section[] = [
+    ['Overview', '<p>An overview.</p>'],
+    ['Specs', '<p>The specs.</p>'],
+  ];
+
+  it('should list a page of one section whose text changed', () => {
+    expect(
+      pagesChanged(
+        pulledMarkdown('2026-12-02', undefined, ['Tab 1', '<p>Old.</p>']),
+        pulledMarkdown('2026-12-03', undefined, ['Tab 1', '<p>New.</p>']),
+      ),
+    ).toBe('## Pages changed: 1\n\n- components/switch: the page\n\n');
+  });
+
+  it('should name the text above the first tab when only the lead changed', () => {
+    expect(
+      pagesChanged(
+        pulledMarkdown('2026-12-02', 'The old lead.', ...tabs),
+        pulledMarkdown('2026-12-03', 'The new lead.', ...tabs),
+      ),
+    ).toBe(
+      '## Pages changed: 1\n\n- components/switch: the text above the first tab\n\n',
+    );
+  });
+
+  it('should list nothing when only the pull date changed', () => {
+    expect(
+      pagesChanged(
+        pulledMarkdown('2026-12-02', 'The lead.', ...tabs),
+        pulledMarkdown('2026-12-03', 'The lead.', ...tabs),
+      ),
+    ).toBe('## Pages changed: 0\n\n\n');
+  });
+
+  it('should name only the tab that changed', () => {
+    expect(
+      pagesChanged(
+        pulledMarkdown('2026-12-02', 'The lead.', ...tabs),
+        pulledMarkdown('2026-12-03', 'The lead.', tabs[0]!, [
+          'Specs',
+          '<p>The new specs.</p>',
+        ]),
+      ),
+    ).toBe('## Pages changed: 1\n\n- components/switch: Specs\n\n');
   });
 });

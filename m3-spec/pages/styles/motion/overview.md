@@ -5,7 +5,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - How it works: <https://m3.material.io/styles/motion/overview/how-it-works>
 - Specs: <https://m3.material.io/styles/motion/overview/specs>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 The motion physics system makes a UI expressive and easy to use
 
@@ -70,7 +70,7 @@ On Jetpack Compose and Android Views (MDC-Android), these springs are available 
 
 There are tokens for **spatial** movement and **effects**, with three durations each: **default**, **fast**, and **slow**.
 
-For example, to apply fast, spatial, expressive motion, call the "expressive" motion scheme, then use the token: `md.sys.motion.spring.fast.spatial` ⟨store 2026-11-19_06-20-01: no CSS value⟩.
+For example, to apply fast, spatial, expressive motion, call the "expressive" motion scheme, then use the token: `md.sys.motion.spring.fast.spatial` ⟨store 2026-12-01_23-50-07: no CSS value⟩.
 
 Notice that the "expressive" scheme isn't part of the token itself. Rather, it's called at the product level and applied to all tokens. This makes it easier to swap schemes without changing assigned tokens.
 
@@ -179,7 +179,7 @@ The motion physics system is available on Jetpack Compose and Android Views (MDC
 The **spring composite** tokens are used in the motion physics system. These composites combine two **spring** tokens (damping and stiffness) into a single token for ease of use. The **easing**, **duration**, and **path** tokens are used by the legacy system, so can be ignored.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TYPE_UNSPECIFIED","componentId":"20543ce18892f7d9","sets":["Motion"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Motion** (`md.sys.motion`)
 

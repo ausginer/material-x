@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/carousel/guidelines>
 - Accessibility: <https://m3.material.io/components/carousel/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
 
 ## Overview
 
@@ -84,7 +84,7 @@ The Material Research Team conducted two studies (quantitative and qualitative) 
 Browse the component elements, attributes, tokens, and their values.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"43a124d2adc8a2ef"} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Carousel item** (`md.comp.carousel-item`)
 
@@ -465,7 +465,7 @@ Multi-browse carousel (left) and hero carousel (right):
 
 #### Container
 
-The carousel container holds all carousel items. The number of carousel items visible in the container can change based on the carousel [layout](../foundations/layout/layout-overview.md) and [breakpoint](../foundations/layout/breakpoints.md).
+The carousel container holds all carousel items. The number of carousel items visible in the container can change based on the carousel [layout](../foundations/layout/layout-overview.md#overview) and [breakpoint](../foundations/layout/breakpoints.md).
 
 ![An empty rectangle representing a carousel container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwusikhn-12.png?alt=media>) — 1352×760, `just m3-spec-images components/carousel` → `.m3-spec-cache/images/components/carousel/guidelines-7.png`
 

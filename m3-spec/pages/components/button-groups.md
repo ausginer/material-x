@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/button-groups/guidelines>
 - Accessibility: <https://m3.material.io/components/button-groups/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 Left out of this copy:
 
@@ -91,7 +91,7 @@ Configurations for both variants of button groups:
 Standard and connected button group tokens are organized by size. Select the variant and size from the token set menu. Go to the [button](buttons.md#specs) and [icon button](icon-buttons.md#specs) pages to view their tokens. [Learn about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"082d7fd6e058b011","sets":["Button group standard - Size - Xsmall","Button group standard - Size - Small","Button group standard - Size - Medium","Button group standard - Size - Large","Button group standard - Size - Xlarge","Button group connected - Size - Xsmall","Button group connected - Size - Small","Button group connected - Size - Medium","Button group connected - Size - Large","Button group connected - Size - Xlarge"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Button group standard - Size - Xsmall** (`md.comp.button-group.standard.xsmall`)
 

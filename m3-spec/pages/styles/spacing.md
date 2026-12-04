@@ -6,7 +6,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Applying spacing: <https://m3.material.io/styles/spacing/applying-spacing>
 - Tokens: <https://m3.material.io/styles/spacing/tokens>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 Spacing is the distance around and between component and layout elements
 
@@ -227,12 +227,12 @@ Components can be customized to adapt spacing to density settings
 ### System spacing tokens
 
 <!-- m3-spec:tokens {"type":"MEASUREMENT","componentId":"20543ce18892f7d9","sets":["Spacing"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 Gap: "Spacing", which matches 0 sets of the store.
 <!-- /m3-spec:tokens -->
 
-System spacing tokens are a linear range of spacing values recommended by Material. They’re intended to cover the majority of spacing needs within the design system. The base unit of measurement **`md.sys.measurement.space100` ⟨store 2026-11-19_06-20-01: 8px⟩** is **8dp**. [Learn more about design tokens](../foundations/design-tokens.md#overview)
+System spacing tokens are a linear range of spacing values recommended by Material. They’re intended to cover the majority of spacing needs within the design system. The base unit of measurement **`md.sys.measurement.space100` ⟨store 2026-12-01_23-50-07: 8px⟩** is **8dp**. [Learn more about design tokens](../foundations/design-tokens.md#overview)
 
 ![The spacing system tokens, built from 8dp (1x). The range covers 0x to 9x.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp47oayx-01.png?alt=media>) — 2048×600, `just m3-spec-images styles/spacing` → `.m3-spec-cache/images/styles/spacing/tokens-1.png`
 

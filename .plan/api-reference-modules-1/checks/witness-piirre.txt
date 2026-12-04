@@ -1,0 +1,8 @@
+# Witness 2: /** @module piirre */ added at the top of src/traits/composition.ts
+$ aube exec typedoc --options typedoc.json --out <scratch>   # from packages/core
+# The 10 warnings, the same as in docs-api-build.txt, are left out of this transcript.
+[info] Loaded plugin <repo>/packages/core/docs/check-exports.ts
+[error] No module for the subpath traits/composition
+[error] The module piirre is no subpath of exports
+[error] Found 2 errors and 10 warnings
+exit 4

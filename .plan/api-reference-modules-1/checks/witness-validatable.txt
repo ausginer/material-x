@@ -1,0 +1,7 @@
+# Witness 1: traits/validatable left out of the entry points
+$ aube exec typedoc --options typedoc.json --exclude ./src/traits/validatable.ts --out <scratch>   # from packages/core
+# The 10 warnings, the same as in docs-api-build.txt, are left out of this transcript.
+[info] Loaded plugin <repo>/packages/core/docs/check-exports.ts
+[error] No module for the subpath traits/validatable
+[error] Found 1 errors and 10 warnings
+exit 4
