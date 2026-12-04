@@ -44,6 +44,9 @@ env:
 # Each job's timeout-minutes is about twice its longest run observed on pull
 # request #27 (`.plan/ci-verification-1/ci-verification-report.md`), and
 # `docs`'s on its first runs (`.plan/docs-gate-1/docs-gate-report.md`).
+# `chromium`'s, `firefox`'s and `webkit`'s are twice their longest successful
+# runs in the 30 runs of `.plan/ci-timeouts-1/checks/test-job-reading.txt`,
+# rounded up to a whole minute.
 jobs:
   # Decides the run's mode (`repo:RD-15`). `reduced` only if the head commit
   # carries `[noci]` and every change since the last fully verified commit is a
@@ -213,7 +216,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       # The record resolver's `repo` tests read retired scopes from history.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -269,7 +272,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 33
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -299,7 +302,7 @@ jobs:
     needs: [scope, system-deps]
     if: github.event.pull_request.draft != true && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

@@ -2,13 +2,20 @@
 
 Read by the architect on 2026-12-03, as `Lodin` through `gh` and `git`, on `repo/auto-merge-1` in slot g, for [`repo:RD-96`](../../decisions/RD-96.md) property 11 and the [plan](../auto-merge-plan.md)'s step 3. The ruleset is step 2's, updated at `2026-12-03T18:24:28Z`. The owner enqueued #469 and #474. For R6's second case, the coordinator ran `gh pr merge --auto 476` on the owner's explicit direction, and armed nothing else.
 
+**R1 to R5 on #476 were read on 2026-12-03 by the architect, on `repo/auto-merge-2` in slot g,** after #476 landed, with the three pull requests that landed after it, #482, #484 and #485 ([below](#r1-to-r5-on-476)).
+
 ## The entries
 
 | Pull request | Head | Armed | Enqueued | Merge group commit, on | `merge_group` run | Landed |
 | --- | --- | --- | --- | --- | --- | --- |
 | #469 | `0decb14e6` | 18:02:48Z, before the queue existed | 18:37:04Z, at position 1 | `4abdd0e8a`, on `3d15cd7d9` | 47175884932, success | 18:54:13Z as `4abdd0e8a` |
 | #474 | `aa0ccd175` | 18:26:53Z, `gh pr merge --auto 474` | 18:41:26Z, at position 2 | `67ec4a685`, on `4abdd0e8a` | 47176691905, success | 18:58:50Z as `67ec4a685` |
-| #476 | `b6d71511e` | 19:45:04Z, `gh pr merge --auto 476`, after `verify` passed | 19:45:06Z, at position 1 | `cf991dc63`, on `67ec4a685` | 47188496234, in progress at 19:50:24Z | not yet |
+| #476 | `b6d71511e` | 19:45:04Z, `gh pr merge --auto 476`, after `verify` passed | 19:45:06Z, at position 1 | `cf991dc63`, on `67ec4a685` | 47188496234, success at 20:01:53Z | 20:02:18Z as `cf991dc63` |
+| #482 | `e84a3d0f2` | 20:02:12Z (`AutoMergeEnabledEvent`) | 20:02:39Z, at position 1 | `aa6a53d3c`, on `cf991dc63` | 47191681094, success at 20:19:05Z | 20:19:23Z as `aa6a53d3c` |
+| #484 | `c4d7d55a3` | enqueued at once, with no `AutoMergeEnabledEvent` | 20:03:08Z, at position 2 | `016020b42`, on `aa6a53d3c` | 47191773308, success at 20:04:52Z | 20:19:24Z as `016020b42` |
+| #485 | `a404270a7` | enqueued at once, with no `AutoMergeEnabledEvent` | 20:05:50Z, at position 3 | `d46c1b1be`, on `016020b42` | 47192275290, success at 20:07:24Z | 20:19:25Z as `d46c1b1be` |
+
+#476's last two cells said _"47188496234, in progress at 19:50:24Z"_ and _"not yet"_ until R1 to R5 were read on it. They and the rows of #482, #484 and #485 were written 2026-12-03 on `repo/auto-merge-2`, and _Still to read_ lost its item _"R1 to R5 on #476, when it lands"_. A position is counted from the queue's timeline events: #476 left the queue at 20:02:18Z, before #482 entered it.
 
 ## R1 to R7
 
@@ -30,6 +37,24 @@ Read by the architect on 2026-12-03, as `Lodin` through `gh` and `git`, on `repo
   - That is the shape of #470's merge into `repo/default-theme-1` at 17:53:21Z, before the queue: `d76217590` on `f77d01c29`, committed by GitHub.
   - The branch then has `a1b6c0e55` on `8776b8e66`. The head branch `baselines/material-x/split-button-size-1` was deleted at 19:44:15Z, and `git ls-remote` doesn't list it.
 
+## R1 to R5 on #476
+
+Read 2026-12-03 by the architect, on `repo/auto-merge-2`, at `origin/main` `d46c1b1be`.
+
+- **R1 — holds.** #476 landed as `cf991dc63`, the merge group's commit itself, tree `7c90a919d`, on which `merge_group` run 47188496234 passed at 20:01:53Z. `MergedEvent` at 20:02:18Z names `cf991dc63`.
+- **R2 — holds.** `cf991dc63` has one parent, `67ec4a685`. Its subject is #476's title and `(#476)`, and its body is the co-author trailer. `git rev-list --merges 67ec4a685..origin/main` is empty.
+- **R3 — holds.** Push run 47191566971 on `cf991dc63`, attempt 1, success, full mode. `deploy` published it: the `github-pages` deployment of `cf991dc63` was created at 20:05:10Z. `measurements` stored its reading: the run's `size-reading` artifact, 937 bytes. The next push run on `main`, on `aa6a53d3c`, started at 20:19:25Z, after this one ended at 20:18:41Z, so neither could cancel the other.
+- **R4 — holds for the head branch. The retarget is still PENDING.** `repo/tokens-42-1` was deleted at 20:02:20Z (`HeadRefDeletedEvent`), and `git ls-remote` doesn't list it. No pull request had it as its base.
+- **R5 — holds.** `Closes #460`: #460 closed as completed at 20:02:22Z (`ClosedEvent`, closer #476), and the _Work Queue_ project's workflow set its item from _In progress_ to _Done_ at 20:02:26Z.
+
+### What #482, #484 and #485 add
+
+- **No stack, and no failure.** Each has `main` as its base, and no pull request has its head branch as a base. Each left the queue with the reason _merged_, so R8 hasn't happened. Their head branches were deleted at 20:19:25Z to 20:19:27Z.
+- **R1 and R2 hold on each.** Each landed as its merge group's commit, `aa6a53d3c`, `016020b42` and `d46c1b1be`, each the child of the one before, with no merge commit.
+- **An entry lands only after the entries ahead of it.** #484's and #485's `merge_group` runs passed at 20:04:52Z and 20:07:24Z, and both landed at 20:19:24Z and 20:19:25Z, a second after #482, whose run passed at 20:19:05Z. Each group was built on the group ahead of it while that one was still in the queue, as #474's was on #469's.
+- **A `[noci]` entry behind an unlanded one is verified in reduced mode.** #484's and #485's runs chose reduced mode: _"[noci], and every path in the range is a record or Markdown"_. #482, the entry ahead, changes only Markdown, and its own run was full. The log doesn't print the base it found, so whether the range held #482's paths isn't read.
+- **R3 on the three is in progress.** Push runs 47194696884 on `016020b42` and 47194700711 on `d46c1b1be` passed in reduced mode, skipping `deploy` and `measurements` as `repo:RD-15` does on a `[noci]` push. Run 47194692842 on `aa6a53d3c` was still in progress at the reading.
+
 ## `RD-96` property 8, on the `merge_group` runs
 
 - Run 47175884932, on #469's group: `scope` chose full mode, because `4abdd0e8a`'s message carries no `[noci]`. Every full-mode job passed. In `chromium`, the Codecov step was skipped. `measurements`, `deploy` and `records` were skipped.
@@ -43,5 +68,4 @@ Read by the architect on 2026-12-03, as `Lodin` through `gh` and `git`, on `repo
 ## Still to read
 
 - **R4's retarget,** on the first landed pull request that has an upper pull request.
-- **R1 to R5 on #476,** when it lands.
 - **R8 and R9,** when they first happen.
