@@ -6,13 +6,13 @@ The plan for #489, read at revision 0. The finding's body has the properties and
 
 ## Readings
 
-At `6f55b885d`, in [`checks/reading.txt`](checks/reading.txt).
+At `6f55b885d`, in [`checks/reading.txt`](checks/reading.txt). Its reading 7, which reading 5 rests on, is corrected by the note at the file's end.
 
 1. **The root program passes `tsrs` today:** `tsrs -p tsconfig.json --noEmit` at the root exits 0, in about 2.8 s at a peak of about 1.0 GB. Material-x's own check takes about 3.1 s and 1.2 GB. `tsc` 7.0.2 over the same program reports TS2345 at `ripple.ts:177`.
 2. **A type error in `.scripts/finding.ts`** makes `tsrs` exit 2 and name the file. With the file restored, it exits 0.
 3. **The program reads generated files.** Besides its own include list, it reads the built declarations of box-quad, core, drag, tproc, vite-custom-element-assets and vite-traits-plugin, and material-x's `custom-elements.json`, which `.storybook/docs/` imports. The manifest is ignored by git and written by material-x's `build:cem`. Mutator exports its source, and material-x's `files.json` is tracked.
 4. **A missing input fails the check.** Without the manifest, `tsrs` exits 2 with TS2307 at `.storybook/docs/cem.ts`. An unresolved import is an error, so a missing build can make the check fail and never makes it pass.
-5. **The package checks build four of the inputs.** `typecheck` depends on `^build`, and material-x depends on core, drag and tproc, drag on box-quad. No package depends on the two Vite plugins, and no package check writes material-x's manifest.
+5. **The package checks build the six packages that the program reads.** `typecheck` depends on `^build`. Material-x depends on core, drag and tproc, and drag on box-quad. Box-quad, core, drag, tproc and material-x list `vite-traits-plugin` as an implicit dependency in their `project.json`, and material-x also lists `vite-custom-element-assets`, so `^build` builds the two Vite plugins too. No package check writes material-x's manifest.
 6. **The builds' cost,** with `--skipNxCache`, as every root recipe runs them: about 15.7 s for box-quad, core, drag and tproc, 4.8 s for the two Vite plugins, and 6.7 s for the manifest.
 7. **`verify` runs the root recipe in two jobs:** `static`, in a full run, and `records`, in a reduced one.
 
@@ -20,10 +20,10 @@ At `6f55b885d`, in [`checks/reading.txt`](checks/reading.txt).
 
 1. **The root `typecheck` recipe runs the check, after the package checks.** It isn't a recipe of its own, because #489's property 1 names the root recipe, and it isn't an Nx target: the root `package.json` sets `"nx": null`, so the root isn't a project. The recipe's lines run one after another, so the root check never runs beside a package check, which keeps `repo:RD-92`'s memory reason.
 2. **The checker is `tsrs`,** as `tsrs -p tsconfig.json --noEmit`. The program reaches material-x's source, so `repo:RD-92` property 7 applies. This plan edits property 7's list of checks to name it ([below](#the-decision)).
-3. **The recipe writes every input that the program reads, and builds none twice.** The package checks' `^build` builds box-quad, core, drag and tproc. After them, the recipe builds the two Vite plugins and runs material-x's `build:cem`, then checks.
-   - **Not `_package-builds` as a prerequisite.** With `--skipNxCache`, the package checks would build four of its six packages again, about 16 s in each of the two jobs.
-   - **This depends on the package checks' dependencies, and safely.** If a later change leaves one of the four unbuilt, the check fails with TS2307 and names the import (reading 4). It doesn't pass on a stale or missing declaration in a fresh checkout. The recipe's comment says which line builds which input.
-4. **No change to `verify`.** Both of its jobs run the root recipe, so both run the check with nothing else changed. The reduced run gains the two builds, the manifest and the check, about 15 s in the local readings, within `records`'s 10-minute timeout.
+3. **The recipe writes every input that the program reads, and builds none twice.** The package checks' `^build` builds the six packages whose declarations the program reads (reading 5). After them, the recipe runs material-x's `build:cem`, then checks.
+   - **Not `_package-builds` as a prerequisite.** With `--skipNxCache`, the package checks would build its six packages again, about 20 s in each of the two jobs.
+   - **This depends on the package checks' dependencies, and safely.** If a later change leaves one of the six unbuilt, the check fails with TS2307 and names the import (reading 4). It doesn't pass on a stale or missing declaration in a fresh checkout. The recipe's comment says which line builds which input.
+4. **No change to `verify`.** Both of its jobs run the root recipe, so both run the check with nothing else changed. The reduced run gains the manifest and the check, about 10 s in the local readings, within `records`'s 10-minute timeout.
 5. **The recipe's comment** says that it checks the nine packages and then the root program: the repository's own scripts, its Storybook configuration and its root configuration files.
 
 ## The decision
@@ -54,3 +54,7 @@ None for the owner.
 ## Revisions
 
 - **2026-12-04** — written, on `repo/scripts-typecheck-1`, with the edit of `repo:RD-92` property 7.
+- **2026-12-04, corrected** by the architect, on the coordinator's task, after reviewer-1 of #498's [feature proof](../reviews/scripts-typecheck-1/feature-proof-claude.md) at `48239d0ce`. The packages' `project.json` files list the two Vite plugins as implicit dependencies, at `6f55b885d` as now, so the package checks' `^build` already built them, and the recipe's line that built them again was removed at `690ae5c4b`. The finding's _reading 7_ is `checks/reading.txt`'s, which reading 5 rests on. The plan's own reading 7 stands. `repo:RD-92` property 7 names no build, and is unchanged. Until then:
+  - Reading 5 said: _"**The package checks build four of the inputs.** `typecheck` depends on `^build`, and material-x depends on core, drag and tproc, drag on box-quad. No package depends on the two Vite plugins, and no package check writes material-x's manifest."_
+  - Mechanism item 3's second and third sentences said: _"The package checks' `^build` builds box-quad, core, drag and tproc. After them, the recipe builds the two Vite plugins and runs material-x's `build:cem`, then checks."_ Its first bullet ended _"build four of its six packages again, about 16 s in each of the two jobs"_, and its second said _"one of the four unbuilt"_.
+  - Mechanism item 4 said that the reduced run gains _"the two builds, the manifest and the check, about 15 s"_.

@@ -68,3 +68,16 @@ process tree, sampled every 50 ms by a scratch script.
 9. Where verify runs the root recipe (.github/workflows/verify.yml).
    `records` (a reduced run) and `static` (a full run) each run
    `aube exec just typecheck`. `static` then runs `just typecheck-declarations`.
+
+Reading 7 corrected on 2026-12-04 by the architect, after #498's reviewer-1
+(.plan/reviews/scripts-typecheck-1/feature-proof-claude.md, its reading 5).
+Reading 7 named the workspace dependencies and missed the implicit
+dependencies in the packages' project.json files, which ^build follows too.
+At 6f55b885d:
+   $ git show 6f55b885d:packages/<name>/project.json   (implicitDependencies)
+   box-quad, core, drag, tproc: ["@ydinjs/vite-traits-plugin"]
+   material-x: ["@ydinjs/vite-custom-element-assets","@ydinjs/vite-traits-plugin"]
+So `nx run-many -t typecheck` over the nine packages builds box-quad, core,
+drag, tproc and the two Vite plugins, and not material-x's manifest. The
+review's run of it has the nine checks and seven builds, the seventh
+size-limit-preset-rolldown's.
