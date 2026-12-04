@@ -16,6 +16,8 @@
     "loading-indicator/loading-indicator",
     "menu/menu",
     "menu/menu-item",
+    "navigation/navigation-bar",
+    "navigation/navigation-item",
     "progress-indicator/linear-progress-indicator",
     "progress-indicator/circular-progress-indicator",
     "list/list",

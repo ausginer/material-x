@@ -61,6 +61,50 @@ describe('resolveTokenContract', () => {
     },
   );
 
+  it("should resolve the navigation bar's state layer opacities for any item", async () => {
+    const result = await resolveTokenContract({
+      contract: 'navigation-bar',
+      state: 'item',
+      tokens: [
+        'item.hovered.state-layer.opacity',
+        'item.focused.state-layer.opacity',
+        'item.pressed.state-layer.opacity',
+      ],
+    });
+
+    expect(result.values).toEqual({
+      'item.hovered.state-layer.opacity': '0.08',
+      'item.focused.state-layer.opacity': '0.1',
+      'item.pressed.state-layer.opacity': '0.1',
+    });
+  });
+
+  it("should leave the navigation bar's elevation out", async () => {
+    await expect(
+      resolveTokenContract({
+        contract: 'navigation-bar',
+        state: 'default',
+        tokens: ['container.elevation'],
+      }),
+    ).rejects.toThrow('Missing token "container.elevation"');
+  });
+
+  it.each([
+    ['vertical', '32px'],
+    ['horizontal', '40px'],
+  ])(
+    "should resolve the navigation bar's %s item set",
+    async (layout, height) => {
+      const result = await resolveTokenContract({
+        contract: `navigation-bar.item.${layout}`,
+        state: 'default',
+        tokens: ['active-indicator.height'],
+      });
+
+      expect(result.values['active-indicator.height']).toBe(height);
+    },
+  );
+
   it('should reject an unknown contract', async () => {
     await expect(
       resolveTokenContract({

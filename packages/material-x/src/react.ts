@@ -118,6 +118,18 @@ import type {
   MenuProperties,
 } from './menu/menu.ts';
 import type Menu from './menu/menu.ts';
+import type NavigationBar from './navigation/navigation-bar.ts';
+import type {
+  NavigationBarCSSProperties,
+  NavigationBarEvents,
+  NavigationBarProperties,
+} from './navigation/navigation-bar.ts';
+import type NavigationItem from './navigation/navigation-item.ts';
+import type {
+  NavigationItemCSSProperties,
+  NavigationItemEvents,
+  NavigationItemProperties,
+} from './navigation/navigation-item.ts';
 import type {
   CircularProgressIndicatorCSSProperties,
   CircularProgressIndicatorEvents,
@@ -296,6 +308,18 @@ type MultilineTextFieldJSX = JSXWrapper<
   TextFieldEvents
 >;
 
+type NavigationBarJSX = JSXWrapper<
+  NavigationBar,
+  NavigationBarProperties,
+  NavigationBarEvents
+>;
+
+type NavigationItemJSX = JSXWrapper<
+  NavigationItem,
+  NavigationItemProperties,
+  NavigationItemEvents
+>;
+
 type TopAppBarJSX = JSXWrapper<TopAppBar, TopAppBarProperties, TopAppBarEvents>;
 
 declare module 'react' {
@@ -327,6 +351,8 @@ declare module 'react' {
       'mx-loading-indicator': LoadingIndicatorJSX;
       'mx-menu': MenuJSX;
       'mx-menu-item': MenuItemJSX;
+      'mx-navigation-bar': NavigationBarJSX;
+      'mx-navigation-item': NavigationItemJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
       'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
@@ -353,6 +379,8 @@ declare module 'react' {
       LoadingIndicatorCSSProperties,
       MenuCSSProperties,
       MenuItemCSSProperties,
+      NavigationBarCSSProperties,
+      NavigationItemCSSProperties,
       LinearProgressIndicatorCSSProperties,
       CircularProgressIndicatorCSSProperties,
       ListItemCSSProperties,

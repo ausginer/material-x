@@ -24,6 +24,7 @@
     "list",
     "loading-indicator",
     "menu",
+    "navigation",
     "preflight-restore.css",
     "progress-indicator",
     "radio",
@@ -99,6 +100,14 @@
     "./menu/menu-item.js": {
       "types": "./menu/menu-item.d.ts",
       "default": "./menu/menu-item.js"
+    },
+    "./navigation/navigation-bar.js": {
+      "types": "./navigation/navigation-bar.d.ts",
+      "default": "./navigation/navigation-bar.js"
+    },
+    "./navigation/navigation-item.js": {
+      "types": "./navigation/navigation-item.d.ts",
+      "default": "./navigation/navigation-item.js"
     },
     "./progress-indicator/linear-progress-indicator.js": {
       "types": "./progress-indicator/linear-progress-indicator.d.ts",

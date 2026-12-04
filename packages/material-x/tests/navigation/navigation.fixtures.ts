@@ -1,0 +1,103 @@
+import '../../src/icon/icon.ts';
+import '../../src/navigation/navigation-bar.ts';
+import '../../src/navigation/navigation-item.ts';
+import { contextResolved, nextFrame } from '../browser.ts';
+
+export type BarOptions = Readonly<{
+  /** The bar's `layout`. Omitted, the items are vertical. */
+  layout?: 'horizontal';
+  /** The items' labels, one item each. */
+  labels?: readonly string[];
+  /** The index of the selected item, if any. */
+  selected?: number;
+  /** The bar's inline size, in pixels. Omitted, it is the page's. */
+  width?: number;
+  dir?: 'ltr' | 'rtl';
+  /** The icons' glyph. */
+  icon?: string;
+}>;
+
+export type Bar = Readonly<{
+  bar: HTMLElement;
+  items: readonly HTMLElement[];
+}>;
+
+export const LABELS: readonly string[] = ['Home', 'Search', 'Inbox', 'More'];
+
+export function createItem(label: string, icon = 'check'): HTMLElement {
+  const item = document.createElement('mx-navigation-item');
+  item.setAttribute('href', `#${label.toLowerCase().replaceAll(' ', '-')}`);
+  const glyph = document.createElement('mx-icon');
+  glyph.slot = 'icon';
+  glyph.textContent = icon;
+  item.append(glyph, label);
+  return item;
+}
+
+/**
+ * A bar with an item per label, in the page, once the items have their
+ * layout.
+ */
+export async function createBar({
+  layout,
+  labels = LABELS,
+  selected,
+  width,
+  dir,
+  icon,
+}: BarOptions = {}): Promise<Bar> {
+  const bar = document.createElement('mx-navigation-bar');
+  bar.setAttribute('aria-label', 'Main');
+
+  if (layout) {
+    bar.setAttribute('layout', layout);
+  }
+
+  if (width != null) {
+    bar.style.inlineSize = `${width}px`;
+  }
+
+  if (dir) {
+    bar.dir = dir;
+  }
+
+  const items = labels.map((label) => createItem(label, icon));
+
+  if (selected != null) {
+    items[selected]!.toggleAttribute('selected', true);
+  }
+
+  bar.append(...items);
+  document.body.append(bar);
+  await contextResolved();
+  await nextFrame();
+
+  return { bar, items };
+}
+
+/** An element of the item's shadow tree. */
+export function part(item: HTMLElement, selector: string): HTMLElement {
+  return item.shadowRoot!.querySelector<HTMLElement>(selector)!;
+}
+
+export function anchorOf(item: HTMLElement): HTMLAnchorElement {
+  return part(item, '.host') as HTMLAnchorElement;
+}
+
+export function indicatorOf(item: HTMLElement): HTMLElement {
+  return part(item, '.indicator');
+}
+
+export function iconOf(item: HTMLElement): HTMLElement {
+  return item.querySelector<HTMLElement>('[slot=icon]')!;
+}
+
+/** A range around the item's label text, which is its default slot's. */
+export function labelRect(item: HTMLElement): DOMRect {
+  const range = document.createRange();
+  const text = [...item.childNodes].find(
+    (node) => node.nodeType === Node.TEXT_NODE,
+  )!;
+  range.selectNodeContents(text);
+  return range.getBoundingClientRect();
+}

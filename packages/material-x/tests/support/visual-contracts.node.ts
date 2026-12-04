@@ -78,6 +78,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     circularProgressIndicator,
     switchDefault,
     split,
+    navigationBar,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -114,6 +115,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/progress-indicator/styles/circular/tokens.ts'),
     import('../../src/switch/styles/default/tokens.ts'),
     import('../../src/button/styles/split/tokens.ts'),
+    import('../../src/navigation/styles/bar/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -179,6 +181,9 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'card.elevated': elevatedCard.elevatedTokens,
     'card.outlined': outlinedCard.outlinedTokens,
     'top-app-bar.default': topAppBar.topAppBarTokens,
+    'navigation-bar': navigationBar.navigationBarTokens,
+    'navigation-bar.item.vertical': navigationBar.verticalItemTokens,
+    'navigation-bar.item.horizontal': navigationBar.horizontalItemTokens,
     divider: divider.defaultTokens,
     'loading-indicator': loadingIndicator.defaultTokens,
     'menu.common': menu.commonTokens,

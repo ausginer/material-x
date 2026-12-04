@@ -1,0 +1,24 @@
+/*
+ * The bar is a grid of one row, with a column for each item. Vertical items
+ * share the bar's width equally. Horizontal items keep their own width, and
+ * the bar centres them, which puts the rest of its width at its two ends.
+ */
+:host {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--_item-between-space);
+  min-block-size: var(--_container-height);
+  border-radius: var(--_container-shape-top-left)
+    var(--_container-shape-top-right) var(--_container-shape-bottom-right)
+    var(--_container-shape-bottom-left);
+  background-color: var(
+    --md-navigation-bar-container-color,
+    var(--_container-color)
+  );
+}
+
+:host([layout='horizontal']) {
+  grid-auto-columns: auto;
+  justify-content: center;
+}
