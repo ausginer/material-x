@@ -1,0 +1,7 @@
+# node .plan/roving-rtl-1/probes/native-radio-rtl.ts, run 2026-12-04 by the architect on repo/roving-rtl-finding-1 from origin/main at 138bb965a, in the devcontainer. Each cell is the focused/checked radio after the key, from b checked and focused; a, b, c are in tree order.
+chromium 158.0.8127.18 ltr: ArrowLeft=a/a ArrowRight=c/c ArrowUp=a/a ArrowDown=c/c
+chromium 158.0.8127.18 rtl: ArrowLeft=c/c ArrowRight=a/a ArrowUp=a/a ArrowDown=c/c
+firefox 159.0 ltr: ArrowLeft=a/a ArrowRight=c/c ArrowUp=a/a ArrowDown=c/c
+firefox 159.0 rtl: ArrowLeft=c/c ArrowRight=a/a ArrowUp=a/a ArrowDown=c/c
+webkit 27.2 ltr: ArrowLeft=a/a ArrowRight=c/c ArrowUp=a/a ArrowDown=c/c
+webkit 27.2 rtl: ArrowLeft=a/a ArrowRight=c/c ArrowUp=a/a ArrowDown=c/c
