@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import type Badge from '../../src/badge/badge.ts';
 import '../../src/badge/badge.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
 
 /** Lets the badge's mutation observer run. */
 async function settled(): Promise<void> {
@@ -134,6 +134,40 @@ describe('mx-badge', () => {
         transform: 'none',
         translate: 'none',
       });
+    });
+  });
+
+  describe('text', () => {
+    // A box from the cap height to the alphabetic baseline is shorter than
+    // 1em in any font. Untrimmed, the slot is the whole line, which the line
+    // height sets taller than the font size.
+    it("should trim its text's line to the cap height and centre it", async () => {
+      const badges = ['3', '999+'].map(createBadge);
+      await whenFontsReady();
+      await nextFrame();
+
+      expect(
+        badges.map((badge) => {
+          const slot = badge.shadowRoot!.querySelector('slot')!;
+          const box = badge.getBoundingClientRect();
+          const line = slot.getBoundingClientRect();
+
+          return {
+            text: badge.textContent,
+            shorterThanFontSize:
+              line.height < parseFloat(getComputedStyle(slot).fontSize),
+            gapsDifferBy1pxAtMost:
+              Math.abs(line.top - box.top - (box.bottom - line.bottom)) <= 1,
+          };
+        }),
+      ).toStrictEqual([
+        { text: '3', shorterThanFontSize: true, gapsDifferBy1pxAtMost: true },
+        {
+          text: '999+',
+          shorterThanFontSize: true,
+          gapsDifferBy1pxAtMost: true,
+        },
+      ]);
     });
   });
 

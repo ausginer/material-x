@@ -52,7 +52,16 @@ The [feature proof](../reviews/badge-1/feature-proof-claude.md) of `b967d8bcf` a
 
 **owner-1's cause.** The label's 16px line box centres Roboto's ascent and descent, not its digits. Each engine rounds them: Chromium gives an ascent of 10px and a descent of 3px and places the 13px content area 1px from the top, so the baseline is at 11px and the 8px digits have 3px above and 5px below. Firefox places them 4px and 4px, and WebKit 3.5px and 4.5px. The proposed Chromium baseline shows the 3 and 5 rows ([reading](checks/text-centre.txt), [probe](probes/ink-rows.py)).
 
-**owner-1's fix.** Trimmed to the cap height and the alphabetic baseline, the slot's box is 4.08px to 4.10px from the top and from the bottom in the three engines, and a local Chromium render of V1 puts the digits' ink 4 rows from each edge. The badge's height, padding, line height and width are unchanged, and RD-98's and Material's measurements hold. `text-box` is in each engine of Baseline's core set: Chrome 133, Safari 18.2 and Firefox 154. The test engines' `CSS.supports` reports it in Firefox 159 and WebKit. No layout row can hold the centring, because the untrimmed slot fills the line box and is centred too. V1 and V2 hold it, and need new baselines.
+**owner-1's fix.** Trimmed to the cap height and the alphabetic baseline, the slot's box is 4.08px to 4.10px from the top and from the bottom in the three engines, and a local Chromium render of V1 puts the digits' ink 4 rows from each edge. The badge's height, padding, line height and width are unchanged, and RD-98's and Material's measurements hold. `text-box` is in each engine of Baseline's core set: Chrome 133, Safari 18.2 and Firefox 154. The test engines' `CSS.supports` reports it in Firefox 159 and WebKit. A browser row holds the trim in every engine, as the plan's ruling on owner-1 gives it, and V1 and V2 hold the rendering.
+
+**The trim's row.** _should trim its text's line to the cap height and centre it_, in `badge.browser.test.ts`, on a large badge with `3` and one with `999+`. The slot's height is less than its computed `font-size`, and the gaps from the badge's border box to the slot's box, above and below, differ by at most 1px. Each witness fails its own assertion for both badges ([transcript](checks/trim-witnesses.txt)):
+
+| Mutation | Engine | Assertion that fails |
+| --- | --- | --- |
+| M14, the slot's `text-box` removed | Chromium, Firefox, WebKit | the slot shorter than its font size |
+| `align-items: flex-start` on the host | Chromium | the gaps within 1px |
+
+**Corrected 2026-12-04,** on recheck-1 of #492's recheck at `b6602c134` ([recheck](../reviews/badge-1/recheck-claude.md)). The fix's paragraph said _"No layout row can hold the centring, because the untrimmed slot fills the line box and is centred too."_ That reason describes only the untrimmed slot. Trimmed, the slot is shorter than its line and centred in the badge. Untrimmed, it is as tall as the badge, with no gap. So the slot's box tells the two apart.
 
 ## Deviations from the plan
 
