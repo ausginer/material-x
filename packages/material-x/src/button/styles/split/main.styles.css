@@ -1,16 +1,29 @@
 :host {
+  /*
+   * Material's offset of a closed split button's chevron from the trailing
+   * part's centre, toward the leading part ("Menu icon offset when
+   * unselected", components/split-button/specs, Measurements). No token gives
+   * it.
+   */
+  --_menu-icon-offset: 1px;
+
   display: contents;
 }
 
-mx-icon-button {
-  transition: border-radius var(--_menu-button-press-duration)
-    var(--_menu-button-press-easing);
+:host(:state(medium)) {
+  --_menu-icon-offset: 2px;
 }
 
-mx-icon-button:active,
-:host(:state(open)) mx-icon-button {
-  --_container-shape: var(--_shape-full);
-  --_inner-corner-corner-size: var(--_shape-full);
+:host(:state(large)) {
+  --_menu-icon-offset: 3px;
+}
+
+:host(:state(xlarge)) {
+  --_menu-icon-offset: 6px;
+}
+
+:host(:state(open)) {
+  --_menu-icon-offset: 0px;
 }
 
 mx-button {
@@ -18,15 +31,48 @@ mx-button {
   --_trailing-space: var(--_leading-button-trailing-space);
 }
 
+/*
+ * The offset moves padding from the start to the end, so the part's width
+ * doesn't change, the chevron mirrors with the direction, and the padding
+ * transition centres it as the split button opens.
+ */
 mx-icon-button {
-  --_leading-space: var(--_trailing-button-leading-space);
-  --_trailing-space: var(--_trailing-button-trailing-space);
+  --_leading-space: calc(
+    var(--_trailing-button-leading-space) - var(--_menu-icon-offset)
+  );
+  --_trailing-space: calc(
+    var(--_trailing-button-trailing-space) + var(--_menu-icon-offset)
+  );
+  --_icon-size: var(--_trailing-button-icon-size);
+
+  transition: border-radius var(--_menu-button-press-duration)
+    var(--_menu-button-press-easing);
+}
+
+/*
+ * A pressed part keeps the outer corners it has at rest, in place of the
+ * button's pressed shape.
+ */
+mx-button:active,
+mx-icon-button:active {
+  --_container-shape: var(--_shape-full);
+}
+
+mx-button:state(square):active,
+mx-icon-button:state(square):active {
+  --_container-shape: var(--_container-shape-square);
+}
+
+/*
+ * An open split button's trailing part is a pill, in any state. The rule has
+ * the pressed square rule's specificity and comes after it.
+ */
+:host(:state(open)) mx-icon-button {
+  --_container-shape: var(--_shape-full);
+  --_inner-corner: var(--_shape-full);
 }
 
 mx-icon {
-  /* TODO: switch mx-icon to --_icon-size. */
-  --md-icon-size: var(--_trailing-button-icon-size);
-
   transition: transform var(--_menu-button-press-duration)
     var(--_menu-button-press-easing);
 }

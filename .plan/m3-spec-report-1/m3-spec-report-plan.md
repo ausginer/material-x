@@ -2,6 +2,8 @@
 
 The plan for #475. The finding's body has the properties and the witnesses. This plan has the mechanism, the rows and what the next reports newly list. Read at `origin/main` `67ec4a685` on 2026-12-03, by the architect on `repo/m3-spec-report-1` in slot g. Size: small. The plan and its implementation share this branch and one pull request, whose description says `Closes #475`.
 
+**#475's closure acceptance is recorded here,** at `fed5e2d02`, where `verify` passed ([record](#closure-acceptance-of-475-on-2026-12-03)).
+
 ## Readings
 
 At `67ec4a685`. The copy and `.scripts/m3-spec/` are as they were at `3d15cd7d9`, where #475's evidence was read.
@@ -68,3 +70,31 @@ In `.scripts/m3-spec/tools.node.test.ts`, `describe('changedParts (#475)')`. Eac
 
 - `RD-94` property 7's other lists and the freshness check don't change.
 - No page of the copy is pulled again here. The next refresh shows the new lines.
+
+## Closure acceptance of #475 on 2026-12-03
+
+**Accepted by the architect at `fed5e2d02`, where `verify`'s run 47192463157 passed,** on the coordinator's task. #486 implements this plan and closes #475, read at revision 1. The body names `repo:RD-94` property 7, read at `fed5e2d02`, and no decision changes. #486 merged on 2026-12-03 as `6f55b885d`, after the merge queue's `verify` run 47197061211 passed on it. The acceptance was given before the merge, on the condition that `verify` passed on that head, and the record was written after it: a commit on `repo/m3-spec-report-1` would have moved the head and restarted `verify`.
+
+- **The head.** After the plan (`eebe3351a`), the branch has one commit, the implementation (`fed5e2d02`). Its base is `67ec4a685`. `main` was at `cf991dc63` when the head was read, and changed no file under `.scripts/` or `.plan/m3-spec-report-1/`. The merge changes none of the branch's own lines: `6f55b885d`'s files under `.scripts/` and `.plan/m3-spec-report-1/` are byte-identical to `fed5e2d02`'s.
+- **The deliverables** (_The mechanism_ and _The rows_), each present at the head:
+  - `changedParts(before, after)`, exported from `pull.ts`, which `pull()`'s _Pages changed_ calls. `tabsOf()` is gone;
+  - its parts: the text above the first `## ` line, then each tab keyed by its heading;
+  - the attribution paragraph left out of the first part, found by `ATTRIBUTION`, which `convert.ts` exports and `head()` writes the paragraph from;
+  - the first part named _the page_ when neither text has a tab, and _the text above the first tab_ otherwise;
+  - `PullReport`'s `changed` holding `parts` in place of `tabs`, and `report()` reading it;
+  - the four rows of `describe('changedParts (#475)')` in `tools.node.test.ts`. Each converts a fixture with `convertPage()` twice, compares the two texts with `changedParts()` and renders `report()`;
+  - the mutation's four results, in [`checks/mutation.txt`](checks/mutation.txt).
+- **The witnesses of #475 are the rows.** `RD-94` property 7's, for a page with one section, is the first row. Property 1's two are the second and the third. With `main`'s comparison in `changedParts()`, the first two rows fail and the last two pass.
+- **What the acceptance rests on:**
+  - the reviewer's feature proof at `fed5e2d02`, with no defect finding. The four rows prove the properties. The mutations M1, `main`'s comparison, M2, the attribution's filter removed, and M3, the first part always named _the text above the first tab_, are each killed. On #460's refresh, the new comparison lists 46 pages against `main`'s 43: the three more are `foundations/glossary`, `foundations/interaction/inputs` and `foundations/interaction/selection`, and no page whose only change is its attribution is listed. The coordinator relayed the proof, and it isn't committed in the record;
+  - the implementer's mutation, in `checks/mutation.txt`;
+  - this reading of the head. I ran no tests myself. `verify`'s run on the head ran the node test in its Chromium job.
+- **Not findings:**
+  - `changedParts()` leaves out every line above the first tab that starts with `ATTRIBUTION`'s words, and on a page with no tab every such line of the page. Each of the copy's 79 pages has exactly one, its attribution, at `fed5e2d02` and at `6f55b885d`, and _The mechanism_ item 3 finds the paragraph by its opening words;
+  - the pull request's _Checks_ report `tsc -p tsconfig.json`'s TS2345 at `ripple.ts:177`. That is TypeScript 7.0.2's reading of the import with `{ type: 'css' }`, and `repo:RD-92` property 2 makes `tsrs`, at 7.1, the checker of record for source. `tsrs` passes the root program at `fed5e2d02`. No check runs on that program, and #489 is registered for it.
+- **Owed after merge:** nothing from this unit. The next refresh's report shows the new lines (_What the next pulls' reports newly list_). #475 closed with the merge.
+
+## Revisions
+
+- **2026-12-03** — written, on `repo/m3-spec-report-1`.
+- **2026-12-04, #475's closure acceptance** ([above](#closure-acceptance-of-475-on-2026-12-03)), recorded here on the coordinator's direction after the merge. Nothing else in the plan changed.
