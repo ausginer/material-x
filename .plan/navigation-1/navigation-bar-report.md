@@ -1,6 +1,6 @@
 # `mx-navigation-bar` and `mx-navigation-item` — implementation report
 
-**The implementer's report on [`repo:RD-99`](../decisions/RD-99.md) and its [plan](navigation-bar-plan.md),** unit N2, on `material-x/navigation-1` from `54705a5ba`, which had merged `origin/main` at `aa047cd79`. It covers the plan's _Work_ items 1 to 3, except what needs `mx-badge`: N1 isn't on this branch yet. `verify`'s state and RD-99's status sentence are the coordinator's, once the pull request opens.
+**The implementer's report on [`repo:RD-99`](../decisions/RD-99.md) and its [plan](navigation-bar-plan.md),** unit N2, on `material-x/navigation-1` from `54705a5ba`, which had merged `origin/main` at `aa047cd79`. It covers the plan's _Work_ items 1 to 4. **Completed 2026-12-04** on the same branch, after the architect's [rulings](navigation-bar-plan.md#rulings-on-the-implementers-stops-2026-12-04) at `5e6aea26e` and a merge of `origin/main` at `ddf100709`, which has N1, the badge (#492): the rows of P11 and P12 that the rulings name, and the badge's rows P7, P8 and V1 to V3.
 
 ## What landed
 
@@ -14,7 +14,7 @@
 | `src/navigation/styles/bar/` | `navigationBarTokens`, `verticalItemTokens`, `horizontalItemTokens`, and the bar's sheet |
 | `src/navigation/navigation-bar.mdx`, `navigation-bar.stories.tsx` | The documentation page and its stories |
 | `files.json`, `package.json` (`files` and the two exports), `src/react.ts`, `preflight-restore.css` | The two entries, their JSX and CSS-property types, and the restore file's three lists |
-| `tests/navigation/` | `navigation.fixtures.ts`, the browser, spec and visual files |
+| `tests/navigation/` | `navigation.fixtures.ts` (with `addBadge`), the browser, spec and visual files |
 | `tests/support/visual-contracts.node.ts` and its test | The contracts `navigation-bar`, `navigation-bar.item.vertical` and `navigation-bar.item.horizontal` |
 | `tests/axe.browser.test.ts`, `tests/traits-baseline.browser.test.ts` and its snapshot | Four axe rows, and `NavigationLike` |
 | `tests/support/fonts/navigation-icons.woff2`, its `README.md` | Four Material Symbols glyphs with a `FILL` axis, for the visual rows |
@@ -35,15 +35,19 @@
 - **Tolerances.** P2's equal widths and centred label allow 1/32px, because a share of the bar isn't a whole number of layout units. P3's two end spaces may differ by 1/64px, one layout unit, when the free space halves. P12's positions round to 1/100px, below the engine's layout precision, because `transform-origin` is serialized with fewer digits than a `DOMRect`.
 - **The visual rows load a font of their own,** as the menu's and the switch's do. The shared test font is the static instance with no fill axis, so a selected icon would render outlined.
 - **What the rows read for "no painted indicator"** (P4): the fill's computed `scale` is `0 1`.
+- **P12's timing row reads the fill's computed `transition-duration` and `transition-timing-function`,** each compared with tproc's value as a probe computes it, as `switch.spec.browser.test.ts` compares the switch's handle. The fill declares one transition, so each property serializes one value.
+- **P7's offsets are measured from the slotted `mx-icon`'s box,** which is the icon's grid area.
 
 ## Stopped
 
-- **P11's browser row isn't written.** The plan's witness is `getByRole('navigation', { name })`. Vitest's locators compute roles in page script, and don't read a role that `ElementInternals` gives, so the row fails in every engine: the locator's ARIA tree lists the four links and no landmark. Only an engine's own tree shows the role. Chromium's, read through CDP, is `navigation` named `Main` ([probe transcript](checks/p11-landmark-chromium.txt)), but a row that reads it runs in Chromium only, which is the plan's first stopping condition, _a row needs an engine condition_. `list-roles.browser.test.ts` has such a row for `mx-list`'s internals role, with `describe.runIf(server.browser === 'chromium')`. Whether P11 takes that form, or another, is the architect's.
-- **P12's bound on the inline size at the midpoint isn't asserted.** The plan takes the expressive fast spatial motion, `cubic-bezier(0.42, 1.67, 0.21, 0.9)` over 350ms, which overshoots: at half the duration its output is 1.061, so the fill's inline scale is above 1, not strictly between 0 and 1. The plan says the motion is the one _"the split button's press takes"_, and the split button takes `standard.fast-spatial`, `cubic-bezier(0.27, 1.06, 0.18, 1)`, whose output at half the duration is 0.989. The item takes the expressive motion, as the plan names it. The row asserts the rest of P12: the transition starts, the block scale is 1 at the midpoint, and the fill's centre is the icon's. Which motion, or which point of it, is the architect's.
+Both stops of the first pass are settled by the architect's [rulings](navigation-bar-plan.md#rulings-on-the-implementers-stops-2026-12-04), and their rows are written:
+
+- **P11,** in `navigation-bar.browser.test.ts`: the bar's internals give the `navigation` role, and its host has no `role` attribute, in every engine. Under `describe.runIf(server.browser === 'chromium')`, Chromium's tree, read with `commands.readAccessibilityTree`, has the bar as `navigation`, named `Main` by its `aria-label`. The first pass's [probe](checks/p11-landmark-chromium.txt) is that row's precursor.
+- **P12,** in `navigation-item.browser.test.ts`: the midpoint row keeps its assertions, without its comment. At a tenth of the duration, the block scale is 1 and the inline scale is between 0 and 1. The fill's duration and easing are tproc's `expressive.fast-spatial` pair.
 
 ## Witnesses
 
-Each mutation was applied to the source, the rows ran in Chromium, and the source was restored. Each transcript lists every row with its result.
+Each mutation was applied to the source, the rows ran in Chromium, and the source was restored. The feature proof repeats P11's and P12's in the three engines, as the rulings ask. Each transcript lists every row with its result.
 
 | Mutation | Rows that fail | Transcript |
 | --- | --- | --- |
@@ -51,7 +55,11 @@ Each mutation was applied to the source, the rows ran in Chromium, and the sourc
 | The item's layout state ignored: the item is always vertical | P10: four rows. P3: all twelve rows | [witness-layout-state-ignored.txt](checks/witness-layout-state-ignored.txt) |
 | The state layer drawn on the item's box: the ripple in the anchor | P5: all twenty state-layer rows | [witness-state-layer-on-item-box.txt](checks/witness-state-layer-on-item-box.txt) |
 | `aria-current` not written | P8: _should give a selected item's anchor aria-current="page"_ | [witness-aria-current-not-written.txt](checks/witness-aria-current-not-written.txt) |
-| The selection animation on both axes: the fill at `scale: 0` | P12: _should grow the indicator on the inline axis only, from the icon's centre_ | [witness-animation-both-axes.txt](checks/witness-animation-both-axes.txt) |
+| The selection animation on both axes: the fill at `scale: 0` | P12: the midpoint row and the tenth row | [witness-animation-both-axes.txt](checks/witness-animation-both-axes.txt) |
+| No transition: `transition: none` in the selected rule | P12: the midpoint row, the tenth row, the timing row and the two horizontal rows | [witness-no-transition.txt](checks/witness-no-transition.txt) |
+| The item's pair changed to `standard.fast-spatial` in `styles/item/tokens.ts` | P12: the timing row, on the easing. The duration is 350ms in both | [witness-standard-fast-spatial.txt](checks/witness-standard-fast-spatial.txt) |
+| The internals' role not given: `useCore` without `role` in `NavigationCore` | P11: both rows | [witness-internals-role-removed.txt](checks/witness-internals-role-removed.txt) |
+| The badge offset on `left`, not `inset-inline-start` | P7: the four RTL rows | [witness-badge-offset-not-mirrored.txt](checks/witness-badge-offset-not-mirrored.txt) |
 | `white-space: nowrap` on the label | P6 | [witness-label-nowrap.txt](checks/witness-label-nowrap.txt) |
 | `text-overflow: ellipsis` on the label | P6 | [witness-label-ellipsis.txt](checks/witness-label-ellipsis.txt) |
 
@@ -61,24 +69,23 @@ P1's corners pass with the values removed: the bar's shape is `corner.none`, and
 
 Brotli bytes, `aube exec just size` and then `size-limit --json`, by composition (`CONTRIBUTING.md` §15). No limit applies before the first release (`repo:RD-24`). [Transcript](checks/size.txt).
 
-| Row                                | Bytes |
-| ---------------------------------- | ----- |
-| `navigation/navigation-bar`        | 1459  |
-| `navigation/navigation-item`       | 3814  |
-| `complete`                         | 40448 |
-| `complete` without the two entries | 39330 |
+| Row | Bytes, first pass | Bytes, after the badge's merge |
+| --- | --- | --- |
+| `navigation/navigation-bar` | 1459 | 1459 |
+| `navigation/navigation-item` | 3814 | 3824 |
+| `complete` | 40448 | 40775 |
+| `complete` without the two entries | 39330 | 39770 |
 
-`complete` grows by 1118 bytes. The bar's entry doesn't import the item's, so each row holds its own element only.
+`complete` grows by 1005 bytes after the merge, and by 1118 before it. The bar's entry doesn't import the item's, so each row holds its own element only. The navigation source didn't change between the readings, so the item's 10 bytes come from what `main` changed in the code it shares.
 
-## What remains for the badge
+## The badge
 
-Written once this branch merges `origin/main` with N1 (#492):
+Written after the merge of N1:
 
-- **P7,** in `navigation-bar.spec.browser.test.ts`: a small and a large `mx-badge` in the `badge` slot, in each layout, LTR and RTL, with the badge's bottom leading corner at the badges page's offsets from the icon's top trailing corner: 6px and 6px for a small badge, 12px in and 14px down for a large one. The literals take `source`, `reviewed` and `reason` there.
-- **P8's badge row,** in `navigation-item.browser.test.ts`: the link's name is the label, then the badge's text or its `label`.
-- **The badges of V1 to V3:** a small badge on the third item and a large one with `3` on the fourth, and `999+` in V3. The four baselines are recorded after that, with `record-baselines`.
-- **The documentation:** a story with badges. The page's badge section and snippet are written.
-- **What is already in place:** the `badge` slot, after the label in the template; its box, the icon's grid area; `::slotted(*)` with the small offsets and `::slotted(:state(large))` with the large ones; and the four offsets, which the bar gives as `--_item-badge-offset-inline`, `-block`, `--_item-badge-large-offset-inline` and `-block`. `::slotted(:state(large))` matches no element on this branch, so P7 is its first check.
+- **P7,** in `navigation-bar.spec.browser.test.ts`: a row per badge size, layout and direction. The badge's bottom leading corner is 6px in and 6px down from the icon's top trailing corner for a small badge, and 12px in and 14px down for a large one with `3`. The two offsets are `LITERALS` with `source`, `reviewed` and `reason`. `::slotted(:state(large))` is checked by the large rows.
+- **P8,** in `navigation-item.browser.test.ts`: the link is named `Search 3` with a badge whose text is `3`, and `Search 3 unread` with its `label`.
+- **V1 to V3:** a small badge on the third item and a large one with `3` on the fourth, and `999+` in V3. V4 is V1 in forced colors, so it has the badges too.
+- **The documentation:** the `Badges` story, a small badge with `label="New notification"` and a large one with `label="3 unread"`, shown in the page's badge section.
 
 ## Verification
 
@@ -89,12 +96,14 @@ In Chromium, on the final tree, in `packages/material-x`:
 | `aube exec just test-behavior tests/navigation tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/preflight-restore.browser.test.ts` | 5 files, 130 passed |
 | `aube exec just test-spec tests/navigation` | 1 file, 71 passed |
 | `aube exec just test --project node tests/support/visual-contracts.node.test.ts tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts tests/preflight-restore.node.test.ts` | 4 files, 85 passed |
-| `aube exec just test --project browser --project spec --project node` | 90 files, 4951 passed, 4 skipped |
+| `aube exec just test --project browser --project spec --project node`, first pass | 90 files, 4951 passed, 4 skipped |
+| The same, after the badge's merge and the new rows | 92 files: 5023 passed, 4 skipped, and `traits-baseline` failed on the merge's three entries, below. Rerun after `-u`: 1 passed |
+| `aube exec just test-behavior tests/navigation`, `test-spec tests/navigation`, after the new rows | 27 passed, 79 passed |
 | `aube exec just build`, `aube exec just typecheck` | Pass |
 | `fmt`, `lint-fix`, `fmt`, `lint` on every changed file | No error. `lint` names the `.css` and `.tpl.html` files as ignored |
 
-The visual rows weren't run: they run in CI only, and their baselines are recorded there. `traits-baseline.json` was updated with `-u`, and its diff only adds the two elements and `NavigationLike: false` to the others.
+The visual rows weren't run: they run in CI only, and their baselines are recorded there. `traits-baseline.json` was updated with `-u`, and its diff only adds the two elements and `NavigationLike: false` to the others. After the merge, each side lacked the other's trait: `-u` adds `NavigationLike: false` to the badge and `BadgeLike: false` to the two navigation elements, and nothing else.
 
 ## Next
 
-The architect: P11's row and P12's midpoint bound, above. Then the badge rows, once N1 merges.
+The pull request, with `record-baselines` for the four baselines, and `RD-99`'s status sentence. Then the feature proof, which repeats the P11 and P12 witnesses in Chromium, Firefox and WebKit and reads the landmark in Firefox's and WebKit's own trees with a probe.

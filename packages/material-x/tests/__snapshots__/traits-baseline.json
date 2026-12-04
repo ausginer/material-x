@@ -45,6 +45,7 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
+      "NavigationLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3173,6 +3174,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -3301,6 +3303,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,

@@ -1,0 +1,15 @@
+# Witness: internals-role-removed
+# Mutation in packages/material-x/src/navigation/NavigationCore.ts:
+#   -      { role: 'navigation' },
+#   +      {},
+# Command: aube exec just test-behavior tests/navigation/navigation-bar.browser.test.ts --reporter=verbose  (Chromium)
+
+ ✓ |browser (chromium)| tests/navigation/navigation-bar.browser.test.ts:13 > mx-navigation-bar layout > should give its items the vertical state by default 93ms
+ ✓ |browser (chromium)| tests/navigation/navigation-bar.browser.test.ts:19 > mx-navigation-bar layout > should give its items the horizontal state with layout="horizontal" 65ms
+ ✓ |browser (chromium)| tests/navigation/navigation-bar.browser.test.ts:25 > mx-navigation-bar layout > should follow a change of layout 67ms
+ ✓ |browser (chromium)| tests/navigation/navigation-bar.browser.test.ts:38 > mx-navigation-bar layout > should give a moved item the layout of its new bar 85ms
+ ✓ |browser (chromium)| tests/navigation/navigation-bar.browser.test.ts:52 > mx-navigation-bar layout > should give an item added later the layout 67ms
+ × |browser (chromium)| tests/navigation/navigation-bar.browser.test.ts:64 > mx-navigation-bar landmark > should give the navigation role through its internals, and no role attribute 122ms
+ × |browser (chromium)| tests/navigation/navigation-bar.browser.test.ts:78 > mx-navigation-bar landmark > Chromium's accessibility tree > should have the bar as navigation, named by its aria-label 77ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 5 passed (7)
