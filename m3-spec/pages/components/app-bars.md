@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/app-bars/guidelines>
 - Accessibility: <https://m3.material.io/components/app-bars/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 Left out of this copy:
 
@@ -110,7 +110,7 @@ Text labels, including supporting text, can be aligned to the leading edge or ce
 Select a token set to view in the table's menu. App bar token sets are organized into a common token set, and size-specific tokens. [Learn about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"3ec622835c7987b5","sets":["App bar - Common","App bar - Size - Small","App bar - Size - Medium Flexible","App bar - Size - Large Flexible"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **App bar - Common** (`md.comp.app-bar`)
 
@@ -173,7 +173,7 @@ Left out of this table, deprecated: `md.comp.app-bar.small.icon.size`.
 The default [search](search.md#overview) component tokens are used in the search app bar.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"07341534518f78d0"} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Search - View** (`md.comp.search-view`)
 

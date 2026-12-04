@@ -248,6 +248,22 @@ describe('convert', () => {
     });
   });
 
+  it('should keep a colorAndOpacity value as upstream gives it', () => {
+    const table = createTable();
+    edit(table, ['system', 'values', 0, 'tokenName']);
+    edit(table, ['system', 'values', 0, 'colorAndOpacity'], {
+      baseTokenName: 'md.comp.test.b',
+    });
+
+    expect(setFile([table]).tokens[0]?.['values']).toEqual([
+      {
+        contextTags: { 'motion.scheme': 'expressive' },
+        specificityScore: '1',
+        colorAndOpacity: { baseTokenName: 'md.comp.test.b' },
+      },
+    ]);
+  });
+
   it('should give byte-identical files for the same tables', () => {
     const first = convert([source(createTable())], options).files;
     const second = convert([source(createTable())], options).files;
@@ -495,6 +511,30 @@ describe('convert refusals', () => {
     refuses(
       table,
       'TOKEN_TABLE.c1: md.comp.test.a: values.customComposite.properties.damping: has 2 value fields (tokenName, numeric), not one',
+    );
+  });
+
+  it('should refuse a colorAndOpacity value with another key', () => {
+    const table = createTable();
+    edit(table, ['system', 'values', 0, 'tokenName']);
+    edit(table, ['system', 'values', 0, 'colorAndOpacity'], {
+      baseTokenName: 'md.comp.test.b',
+      opacity: 0.5,
+    });
+    refuses(
+      table,
+      'TOKEN_TABLE.c1: md.comp.test.a: values.colorAndOpacity.opacity: is not in the schema',
+    );
+  });
+
+  it('should refuse a resolvedValue with colorAndOpacity', () => {
+    const table = createTable();
+    edit(table, [...TREE, 'resolvedValue'], {
+      colorAndOpacity: { baseTokenName: 'md.comp.test.b' },
+    });
+    refuses(
+      table,
+      'TOKEN_TABLE.c1: md.comp.test.a: contextualReferenceTree.resolvedValue.colorAndOpacity: is not in the schema',
     );
   });
 

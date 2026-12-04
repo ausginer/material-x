@@ -5,7 +5,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Overview: <https://m3.material.io/foundations/design-tokens/overview>
 - How to use tokens: <https://m3.material.io/foundations/design-tokens/how-to-use-tokens>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
 
 Design tokens are the building blocks of all UI elements. The same tokens are used in designs, tools, and code.
 
@@ -13,7 +13,7 @@ Design tokens are the building blocks of all UI elements. The same tokens are us
 
 - Tokens point to style values like colors, fonts, and measurements
 - Use design tokens instead of hardcoded values
-- Each token is named for how or where it’s used (for example, **`md.comp.fab.primary.container.color` ⟨store 2026-11-19_06-20-01: md.sys.color.primary⟩** sets the container color for a FAB)
+- Each token is named for how or where it’s used (for example, **`md.comp.fab.primary.container.color` ⟨store 2026-12-01_23-50-07: md.sys.color.primary⟩** sets the container color for a FAB)
 - Even if a token’s end value is changed, its name and use remain the same
 - Material Design has three classes of tokens: [reference](design-tokens.md#overview), [system](design-tokens.md#overview), and [component](design-tokens.md#overview)
 
@@ -35,12 +35,12 @@ Design tokens are small, reusable design decisions that make up a design system'
 
 A design token consists of 2 things:
 
-1. A code-like name, such as **`md.ref.palette.secondary90` ⟨store 2026-11-19_06-20-01: #e8def8⟩**
+1. A code-like name, such as **`md.ref.palette.secondary90` ⟨store 2026-12-01_23-50-07: #e8def8⟩**
 2. An associated value, such as **#E8DEF8**
 
 The token's value can be one of several things: A color, typeface, measurement, or even another token.
 
-![Token `md.ref.palette.secondary90` ⟨store 2026-11-19_06-20-01: #e8def8⟩ with arrow pointing to lilac color swatch #E8DEF8.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2bj1kfh-tokens-what-are-tokens.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-2.png`
+![Token `md.ref.palette.secondary90` ⟨store 2026-12-01_23-50-07: #e8def8⟩ with arrow pointing to lilac color swatch #E8DEF8.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2bj1kfh-tokens-what-are-tokens.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-2.png`
 
 Example of a reference token and its color value
 
@@ -159,7 +159,7 @@ By providing a list of options, reference tokens give your team a starting point
 
 All reference tokens start with the prefix **ref**.
 
-![Token `md.ref.palette.secondary90` ⟨store 2026-11-19_06-20-01: #e8def8⟩ pointing to #E8DEF8. Toke `md.ref.typeface.plain-medium` ⟨store 2026-11-19_06-20-01: not a token of the store⟩ pointing to Roboto Medium](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7whio-tokens-ref.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-11.png`
+![Token `md.ref.palette.secondary90` ⟨store 2026-12-01_23-50-07: #e8def8⟩ pointing to #E8DEF8. Toke `md.ref.typeface.plain-medium` ⟨store 2026-12-01_23-50-07: not a token of the store⟩ pointing to Roboto Medium](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7whio-tokens-ref.png?alt=media>) — 1352×600, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-11.png`
 
 Color and typography reference tokens and their values
 
@@ -175,7 +175,7 @@ Whenever possible, system tokens should point to reference tokens rather than st
 
 All system tokens start with the prefix **sys**.
 
-![System token `md.sys.color.secondary-container` ⟨store 2026-11-19_06-20-01: md.ref.palette.secondary90⟩ pointing to token `md.ref.palette.secondary90` ⟨store 2026-11-19_06-20-01: #e8def8⟩ pointing to #E8DEF8. System token `md.sys.typescale.label-medium.font` ⟨store 2026-11-19_06-20-01: md.ref.typeface.plain⟩ pointing to token `md.ref.typeface.plain-medium` ⟨store 2026-11-19_06-20-01: not a token of the store⟩ pointing to Roboto Medium](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7wqsm-tokens-sys.png?alt=media>) — 1352×800, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-12.png`
+![System token `md.sys.color.secondary-container` ⟨store 2026-12-01_23-50-07: md.ref.palette.secondary90⟩ pointing to token `md.ref.palette.secondary90` ⟨store 2026-12-01_23-50-07: #e8def8⟩ pointing to #E8DEF8. System token `md.sys.typescale.label-medium.font` ⟨store 2026-12-01_23-50-07: md.ref.typeface.plain⟩ pointing to token `md.ref.typeface.plain-medium` ⟨store 2026-12-01_23-50-07: not a token of the store⟩ pointing to Roboto Medium](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fm2a7wqsm-tokens-sys.png?alt=media>) — 1352×800, `just m3-spec-images foundations/design-tokens` → `.m3-spec-cache/images/foundations/design-tokens/overview-12.png`
 
 System tokens, reference tokens, and their values
 

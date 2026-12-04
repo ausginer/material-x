@@ -64,7 +64,7 @@ A successful prototype is evidence for a design, not production acceptance. Its 
 
 Recover the authorized phase or unit, goal, governing plan, constraints and completion boundary from the owner's instruction and existing records. Do not require another brief when the plan is sufficient. A branch name alone does not authorize starting or skipping a phase.
 
-Within that boundary, prepare the next settled task through architectural work when needed, implementation, review and remediation. Ordinary implementation choices stay with the implementer. [coordinator.md](coordinator.md#route-one-bounded-task) owns what the coordinator asks the owner, routes to the architect and may not waive, and the authorization required before another phase, a merge or a release.
+Within that boundary, prepare the next settled task through architectural work when needed, implementation, review and remediation. Ordinary implementation choices stay with the implementer. [coordinator.md](coordinator.md#route-one-bounded-task) owns what the coordinator asks the owner, routes to the architect and may not waive, and the authorization required before another phase or a release. [Arm a pull request](coordinator.md#arm-a-pull-request) says which merges the coordinator arms, and the owner merges the rest.
 
 Stop at the authorized boundary and report behavior, reviewed revision, verification and its limits, pending findings and obligations. A completed agent run is not phase acceptance. Finalization follows [handoff.md](handoff.md).
 
@@ -101,7 +101,7 @@ Several units may be open at once, one in each session slot ([coordinator-setup.
 
 - **Opening one.** A unit that builds on another's unmerged work branches from that unit's branch, and its pull request's base is that branch. `verify` runs on it.
 - **While the lower pull request is open,** merge the lower branch into the upper one to bring its changes up.
-- **Merge order.** The lower pull request merges first. The owner merges each one.
+- **Merge order.** The lower pull request merges first. The coordinator arms each one once its base is `main`, unless the owner reserves it, as [`coordinator.md` §Arm a pull request](coordinator.md#arm-a-pull-request) says.
 - **An upper unit waits on decisions.** Its implementation starts after the lower unit's decisions that it builds on are committed, and its plan names them. Those decisions are on the lower unit's branch, with the lower unit's implementation. A plan and its own implementation are one unit, never a stack.
 - **After the lower one squash-merges:**
   1. retarget the upper pull request to `main` (`gh pr edit <number> --base main`), unless GitHub did it when the lower branch was deleted;

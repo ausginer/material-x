@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/tabs/guidelines>
 - Accessibility: <https://m3.material.io/components/tabs/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
 
 ## Overview
 
@@ -41,7 +41,7 @@ Tab icons and labels are positioned in the vertical center of the container
 Select a component variant below to see its elements, attributes, tokens, and their values.
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"6039f0080a95df1e","sets":["Tabs - Primary navigation","Tabs - Secondary navigation"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Tabs - Primary navigation** (`md.comp.primary-navigation-tab`)
 
@@ -387,7 +387,7 @@ Secondary tabs are found within other content to assist users with greater detai
 
 ### Responsive layout
 
-For fixed tabs, the maximum width for each tab should be determined by the width of the widest tab. The group of tabs should use a fluid [margin](https://m3.material.io/m3/pages/understanding-layout/spacing#38a538d7-991f-4c39-8449-195d32caf397) and align to the center or leading edge of the body region.
+For fixed tabs, the maximum width for each tab should be determined by the width of the widest tab. The group of tabs should use a fluid [margin](../foundations/layout/grids-spacing.md#spacing) and align to the center or leading edge of the body region.
 
 Avoid using more than four tabs at once. At five or more tabs, the container becomes cramped.
 

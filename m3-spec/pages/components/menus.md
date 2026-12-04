@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/menus/guidelines>
 - Accessibility: <https://m3.material.io/components/menus/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-11-19_06-20-01⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
 
 Left out of this copy:
 
@@ -95,7 +95,7 @@ Use vertical menus for a more expressive look and feel, including rounded corner
 Browse the component elements, attributes, tokens, and their values. [Learn about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"385a28e5d3bb3dd0","sets":["Menus - Common","Menus - Color - Vibrant","Menus - Color - Standard"]} -->
-Token values from tproc's store at release 2026-11-19_06-20-01, in the rendered context.
+Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
 
 **Menus - Common** (`md.comp.menus`)
 
@@ -657,15 +657,13 @@ Video: A menu for changing a font type opens instantly on a desktop UI. — 1352
 
 Desktop menus can open instantly
 
-#### Filtering
+#### Searching and filtering
 
-A menu can include a text field to filter options. This pattern is also known as autocomplete.
+A menu can be paired with a text field to help people choose the right option. This pattern is also known as a combo box or autocomplete.  
+As text is entered, the list highlights the nearest matching value, or filters to the items matching the input.  
+[More on this pattern at the W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 
-As someone types, the list of menu options filters to show relevant results. This helps people quickly find the right option from a long list.
-
-Menu items ease into their new position as the menu is filtered.
-
-Video: An animation showing a text field being typed into. As text is added, the list of menu items below filters down to show only matching options. — size not given, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmhloarxl-GM3_Menus_Guidelines%2025_IA_v01.mp4?alt=media>
+Video: An animation showing a text field being typed into. As text is added, the list of menu items below filters down to show only matching options. — 1352×1000, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmufvcs9i-Baseline%20%20-%20ComboBox%20-%20Guidelines%2013%20-%20IA%20-V01%20(1).mp4?alt=media>
 
 As a person types in the text field, the menu options filter to match the input
 

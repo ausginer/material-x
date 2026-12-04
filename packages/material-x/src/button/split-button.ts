@@ -12,7 +12,7 @@ import {
 import { converters } from '@ydinjs/core/traits/attribute-traits.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { Disableable } from '@ydinjs/core/traits/disableable.js';
-import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { Simplify } from 'type-fest';
 import '../button-group/connected-button-group.ts';
 import { useCore } from '../core/utils/useCore.ts';
@@ -116,6 +116,9 @@ export default class SplitButton extends SplitButtonConstructor {
         trailing.setAttribute('aria-expanded', String(open));
       },
       secondarylabel: transfer(trailing, 'aria-label'),
+      // The split button's per-size rules live behind `:host(:state(<size>))`,
+      // as a group's do. `small` is the default and has no rules.
+      size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     });
 
     const group = this.shadowRoot!.querySelector('mx-connected-button-group')!;

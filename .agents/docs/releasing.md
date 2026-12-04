@@ -18,7 +18,7 @@ Each package is released by [`.github/workflows/release.yml`](../../.github/work
 
 1. **Agents prepare the release pull request:** the version, the changelog section, on a first release the package's size ceilings at their readings (`repo:RD-27` property 2) and, for a package whose code runs in a browser, the `browserslist` field in its `package.json`, `baseline newly available` before 1.0.0 and `baseline <year>` for the major version's pinned year from 1.0.0, with a reading of the shipped code's platform features against that year at a major version's first release (`repo:RD-27` property 3), and whatever the package's own release plan requires.
    - `just release-check <name>` passes locally, and a [check run](#check-runs) passes on the pull request's head.
-   - The owner merges it, and `verify` passes on the merge commit _M_ on `main`.
+   - The owner tells the coordinator that a release starts, which freezes arming ([`coordinator.md` §Arm a pull request](coordinator.md#arm-a-pull-request)). He merges the release pull request once the merge queue is empty, and `verify` passes on the merge commit _M_ on `main`.
 2. **On a first release,** steps 1 and 2 of [the first publish](#the-first-publish-of-a-package). **On the second release,** [the trusted publisher](#the-trusted-publisher).
 3. **The owner pushes the tag at _M_,** while _M_ is still `main`'s head, and merges nothing until the release run has started:
 
@@ -27,7 +27,7 @@ Each package is released by [`.github/workflows/release.yml`](../../.github/work
    git push origin @ydinjs/<name>@<version>
    ```
 
-   The tag's run dispatches the release run on `main` within seconds.
+   The tag's run dispatches the release run on `main` within seconds. After the release run has started, he tells the coordinator, and the freeze ends.
 
 4. **Before approving, he checks two things:**
    1. **On GitHub,** in the `release` workflow's runs: the run that his tag dispatched is on the branch `main` and succeeded, and its summary names his tag and _M_. GitHub shows the branch. Only a run on `main` can stage, so the branch shows that `main`'s own workflow checked and staged the version.
