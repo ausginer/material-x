@@ -1,0 +1,59 @@
+# Feature proof of #525 at 7dfd4fb90: the rail's role and name, and each item link's role and name, in each engine's own
+# accessibility tree. node r13-engine-trees.ts <packages/material-x, built> <variant> <engine> [expanded].
+# 'head' is the build of 7dfd4fb90. 'internals-role-removed' is the build with { role: 'navigation' } removed from useCore's
+# options in src/navigation/NavigationCore.ts, restored and rebuilt after.
+
+# variant head, engine chromium, rail's role attribute: null
+ok   rail role "navigation" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox 3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant head, engine firefox, rail's role attribute: null
+ok   rail role "navigation" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox 3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant head, engine webkit, rail's role attribute: null
+ok   rail role "navigation" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox\n\n3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant head, expanded, engine chromium, rail's role attribute: null
+ok   rail role "navigation" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox 3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant head, expanded, engine firefox, rail's role attribute: null
+ok   rail role "navigation" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox 3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant head, expanded, engine webkit, rail's role attribute: null
+ok   rail role "navigation" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox\n\n3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant internals-role-removed, engine chromium, rail's role attribute: null
+DIFF rail role "generic" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox 3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant internals-role-removed, engine firefox, rail's role attribute: null
+DIFF rail role "generic" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox 3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
+# variant internals-role-removed, engine webkit, rail's role attribute: null
+DIFF rail role "group" name "Main" (R13: navigation, "Main")
+ok   i1 role "link" name "Home" (RD-99 P8: link, "Home")
+ok   i2 role "link" name "Search 3" (RD-99 P8: link, "Search 3")
+ok   i3 role "link" name "Inbox\n\n3 unread" (RD-99 P8: link, "Inbox 3 unread")
+ok   i4 role "link" name "More" (RD-99 P8: link, "More")
