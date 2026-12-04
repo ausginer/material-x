@@ -57,3 +57,10 @@ Brotli, with size-limit and the Rolldown preset. No limit applies before the fir
 
 - **Firefox and WebKit,** which CI runs.
 - **Visual rows,** which run only on GitHub's runner. The rows compare settled states, and S1 changes only the course of a transition, so no baseline is expected to change. If one does, that is the plan's stopping condition, and the unit returns to the architect.
+
+## `verify` on `63c494d40`, and the stop
+
+**Dated 2026-12-04.** `verify` run 47432176651 failed in two jobs. Firefox passed.
+
+- **WebKit, job 145388460471:** `top-app-bar.spec.browser.test.ts`'s _should change the color over the motion duration and easing_ compared the transition's easing as a string. WebKit serializes a timing's `linear()` with two decimals and the computed style with four, so the strings differed and the duration matched. The row now compares the stops as numbers, within the two decimals, in every engine. It passes in Chromium and in WebKit, the file run alone in each.
+- **Chromium's visual job, job 145388460435: a visual baseline changed,** the plan's stopping condition. `loading-indicator.visual.browser.test.ts`'s _should match the seven rest shapes, uncontained and contained_ differs from its baseline in 1350 pixels, a ratio of 0.03. The indicator's turn and morph take `expressive.fast-spatial`'s easing over their own tick of 4666/7 ms, and the row pauses them 500 ms into a tick. The derived `linear()` puts a different progress at that frame than the bezier did, so the shapes and their rotation move. The plan's readings named this module as the only one that uses an easing alone. Whether the baseline is re-recorded or the morph keeps a curve of its own is the architect's decision, so the unit returns to the architect.
