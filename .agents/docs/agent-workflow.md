@@ -156,6 +156,6 @@ When preparing a round, keep shared context to the revision, scope and canonical
 
 ## Agent configuration
 
-Model and effort are declared in `.claude/agents/*.md`; do not override or silently downgrade them. Use the launch and bootstrap procedure in [coordinator-setup.md](coordinator-setup.md).
+Model and effort are declared in `.claude/agents/*.md`; do not override or silently downgrade them. Start a role session as [coordinator-setup.md](coordinator-setup.md#start-a-role-session) says.
 
 A changed role or resident instruction may remain stale in an existing session. Use a fresh process when verifying such a change. Role write restrictions are not proof of an unchanged production tree; establish that from the diff against the reviewed baseline. A bare `@path` in a role file is not a resident import: dependencies must be explicit read instructions.
