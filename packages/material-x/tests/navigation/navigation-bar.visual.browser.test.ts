@@ -2,7 +2,7 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { commands, page } from 'vitest/browser';
 import { nextFrame, settleAnimations, whenFontsReady } from '../browser.ts';
 import navigationIconsFontUrl from '../support/fonts/navigation-icons.woff2?url';
-import { createBar } from './navigation.fixtures.ts';
+import { addBadge, createBar } from './navigation.fixtures.ts';
 
 /**
  * The family of `navigation-icons.woff2`, which has a fill axis, so that the
@@ -14,12 +14,14 @@ const ICONS = ['home', 'inbox', 'favorite', 'settings'];
 
 /**
  * A bar of four items with the second selected, each with its own icon, in
- * the page's direction or the one given.
+ * the page's direction or the one given. The third has a small badge, and the
+ * fourth a large one with the text given.
  */
 async function createFixture(
   layout: 'horizontal' | undefined,
   width: number,
   dir?: 'rtl',
+  count = '3',
 ): Promise<HTMLElement> {
   const { bar, items } = await createBar({
     layout,
@@ -34,6 +36,8 @@ async function createFixture(
   items.forEach((item, index) => {
     item.querySelector('mx-icon')!.textContent = ICONS[index]!;
   });
+  addBadge(items[2]!);
+  addBadge(items[3]!, count);
 
   for (const item of items) {
     // oxlint-disable-next-line no-await-in-loop
@@ -72,7 +76,7 @@ describe('mx-navigation-bar visual regression', () => {
   });
 
   it('should match a vertical bar right to left', async () => {
-    await createFixture(undefined, 400, 'rtl');
+    await createFixture(undefined, 400, 'rtl', '999+');
 
     await expect
       .element(page.getByTestId('bar'))

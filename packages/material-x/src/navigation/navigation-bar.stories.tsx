@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type JSX } from 'react';
+import '../badge/badge.ts';
 import '../icon/icon.ts';
 import './navigation-bar.ts';
 import './navigation-item.ts';
@@ -69,6 +70,29 @@ export const Vertical = (): JSX.Element => <Bar inlineSize="400px" />;
 
 export const Horizontal = (): JSX.Element => (
   <Bar layout="horizontal" inlineSize="720px" />
+);
+
+/**
+ * A small badge on the third item, and a large one, with a label, on the
+ * fourth.
+ */
+export const Badges = (): JSX.Element => (
+  <mx-navigation-bar aria-label="Main" style={{ inlineSize: '400px' }}>
+    {DESTINATIONS.map(([icon, label], index) => (
+      <mx-navigation-item key={icon} href={`#${icon}`} selected={index === 0}>
+        <mx-icon slot="icon">{icon}</mx-icon>
+        {label}
+        {index === 2 && (
+          <mx-badge slot="badge" label="New notification"></mx-badge>
+        )}
+        {index === 3 && (
+          <mx-badge slot="badge" label="3 unread">
+            3
+          </mx-badge>
+        )}
+      </mx-navigation-item>
+    ))}
+  </mx-navigation-bar>
 );
 
 /**

@@ -1,3 +1,4 @@
+import '../../src/badge/badge.ts';
 import '../../src/icon/icon.ts';
 import '../../src/navigation/navigation-bar.ts';
 import '../../src/navigation/navigation-item.ts';
@@ -32,6 +33,18 @@ export function createItem(label: string, icon = 'check'): HTMLElement {
   glyph.textContent = icon;
   item.append(glyph, label);
   return item;
+}
+
+/**
+ * Gives an item an `mx-badge` in its `badge` slot: a small badge without text,
+ * a large one with it.
+ */
+export function addBadge(item: HTMLElement, text = ''): HTMLElement {
+  const badge = document.createElement('mx-badge');
+  badge.slot = 'badge';
+  badge.textContent = text;
+  item.append(badge);
+  return badge;
 }
 
 /**

@@ -9,6 +9,7 @@ import {
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import {
+  addBadge,
   anchorOf,
   createBar,
   iconOf,
@@ -31,6 +32,20 @@ const LITERALS = {
       'https://m3.material.io/components/navigation-bar/accessibility, Visual indicators: “Use a filled icon with a bold label for selected destinations”',
     reviewed: '2026-12-04',
     reason: 'no token gives the icon’s fill',
+  },
+  smallBadgeOffset: {
+    value: { inline: 6, block: 6 },
+    source:
+      'https://m3.material.io/components/badges/specs, Measurements: “Small badge: distance from top trailing icon corner to bottom leading badge corner (HxW) 6x6dp”',
+    reviewed: '2026-12-04',
+    reason: 'no token gives a badge’s place on its icon',
+  },
+  largeBadgeOffset: {
+    value: { inline: 12, block: 14 },
+    source:
+      'https://m3.material.io/components/badges/specs, Measurements: “Large badge: distance from top trailing icon corner to bottom leading badge corner (HxW) 14x12dp”',
+    reviewed: '2026-12-04',
+    reason: 'no token gives a badge’s place on its icon',
   },
 } as const;
 
@@ -595,5 +610,51 @@ describe('mx-navigation-bar label', () => {
         bar.getBoundingClientRect().height >
         pixels(values['container.height']!),
     }).toEqual({ wraps: true, cut: false, overflow: 'clip', grows: true });
+  });
+});
+
+/*
+ * The badge's bottom leading corner, from the icon's top trailing corner:
+ * inward on the inline axis and down on the block axis.
+ */
+function badgeOffset(
+  badge: Element,
+  icon: Element,
+): Readonly<{ inline: number; block: number }> {
+  const b = badge.getBoundingClientRect();
+  const i = icon.getBoundingClientRect();
+  return {
+    inline:
+      getComputedStyle(badge).direction === 'rtl'
+        ? b.right - i.left
+        : i.right - b.left,
+    block: b.bottom - i.top,
+  };
+}
+
+const BADGES = [
+  { size: 'small', text: '', offset: LITERALS.smallBadgeOffset.value },
+  { size: 'large', text: '3', offset: LITERALS.largeBadgeOffset.value },
+] as const;
+
+describe('mx-navigation-bar badge', () => {
+  describe.each(['vertical', 'horizontal'] as const)('%s', (layout) => {
+    it.each(
+      BADGES.flatMap((badge) =>
+        (['ltr', 'rtl'] as const).map((dir) => ({ ...badge, dir })),
+      ),
+    )(
+      'should place a $size badge at its offset from the icon in $dir',
+      async ({ text, dir, offset }) => {
+        const { items } = await createBar({
+          layout: layoutOption(layout),
+          dir,
+        });
+        const badge = addBadge(items[0]!, text);
+        await nextFrame();
+
+        expect(badgeOffset(badge, iconOf(items[0]!))).toEqual(offset);
+      },
+    );
   });
 });

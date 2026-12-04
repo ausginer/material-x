@@ -1,8 +1,10 @@
+import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page, userEvent } from 'vitest/browser';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, resolveComputed } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
+  addBadge,
   anchorOf,
   createBar,
   iconOf,
@@ -84,6 +86,24 @@ describe('mx-navigation-item link', () => {
 
     await expect
       .element(page.getByRole('link', { name: 'Search' }))
+      .toHaveAttribute('href', '#search');
+  });
+
+  it('should be named by its label, then its badge’s text', async () => {
+    const { items } = await createBar();
+    addBadge(items[1]!, '3');
+
+    await expect
+      .element(page.getByRole('link', { name: 'Search 3' }))
+      .toHaveAttribute('href', '#search');
+  });
+
+  it('should be named by its label, then its badge’s label', async () => {
+    const { items } = await createBar();
+    addBadge(items[1]!, '3').setAttribute('label', '3 unread');
+
+    await expect
+      .element(page.getByRole('link', { name: 'Search 3 unread' }))
       .toHaveAttribute('href', '#search');
   });
 });
@@ -197,10 +217,6 @@ describe('mx-navigation-item selection motion', () => {
     await commands.emulateReducedMotion(false);
   });
 
-  /*
-   * The midpoint's inline scale isn't asserted: the expressive fast spatial
-   * easing overshoots, and is above 1 at half its duration.
-   */
   it('should grow the indicator on the inline axis only, from the icon’s centre', async () => {
     const { items } = await createBar();
     const item = items[1]!;
@@ -222,6 +238,47 @@ describe('mx-navigation-item selection motion', () => {
       block: 1,
       center: round(centerX(iconOf(item))),
     });
+  });
+
+  /*
+   * At a tenth of the duration, both spatial pairs' curves are near 0.40. The
+   * expressive pair overshoots 1 after 28% of the duration, so a later
+   * reading wouldn't bound the inline scale below 1.
+   */
+  it('should have grown the indicator only partly on the inline axis at a tenth of its duration', async () => {
+    const { items } = await createBar();
+    const item = items[1]!;
+
+    item.toggleAttribute('selected', true);
+    const transition = fillTransition(item)!;
+    transition.pause();
+    transition.currentTime =
+      Number(transition.effect!.getTiming().duration) / 10;
+    const [x, y] = fillScale(item);
+
+    expect({ block: y, inline: x > 0 && x < 1 }).toEqual({
+      block: 1,
+      inline: true,
+    });
+  });
+
+  it('should take the expressive fast spatial duration and easing', async () => {
+    const { items } = await createBar({ selected: 1 });
+    const style = getComputedStyle(indicatorOf(items[1]!), '::before');
+
+    expect([
+      style.transitionDuration,
+      style.transitionTimingFunction,
+    ]).toStrictEqual([
+      resolveComputed(
+        'transition-duration',
+        motionEffects['expressive.fast-spatial.duration'],
+      ),
+      resolveComputed(
+        'transition-timing-function',
+        motionEffects['expressive.fast-spatial'],
+      ),
+    ]);
   });
 
   it.each(['ltr', 'rtl'] as const)(

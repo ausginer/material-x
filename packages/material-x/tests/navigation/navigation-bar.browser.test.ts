@@ -1,4 +1,7 @@
+import { internals } from '@ydinjs/core/element.js';
 import { describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import type NavigationBar from '../../src/navigation/navigation-bar.ts';
 import { contextResolved } from '../browser.ts';
 import { createBar } from './navigation.fixtures.ts';
 
@@ -55,4 +58,31 @@ describe('mx-navigation-bar layout', () => {
 
     expect(layoutStates(item)).toEqual([false, true]);
   });
+});
+
+describe('mx-navigation-bar landmark', () => {
+  it('should give the navigation role through its internals, and no role attribute', async () => {
+    const { bar } = await createBar();
+
+    expect([
+      internals(bar as NavigationBar).role,
+      bar.getAttribute('role'),
+    ]).toEqual(['navigation', null]);
+  });
+
+  // The tree is read through CDP, which Playwright opens only in Chromium.
+  // Firefox's and WebKit's trees are read by the feature proof's probe.
+  describe.runIf(server.browser === 'chromium')(
+    "Chromium's accessibility tree",
+    () => {
+      it('should have the bar as navigation, named by its aria-label', async () => {
+        const { bar } = await createBar();
+        bar.id = 'bar';
+
+        const { role, name } = await commands.readAccessibilityTree('#bar');
+
+        expect({ role, name }).toEqual({ role: 'navigation', name: 'Main' });
+      });
+    },
+  );
 });
