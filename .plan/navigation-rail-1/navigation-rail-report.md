@@ -1,6 +1,6 @@
 # `mx-navigation-rail` — implementation report
 
-**The implementer's report on [`repo:RD-105`](../decisions/RD-105.md) and its [plan](navigation-rail-plan.md),** unit N3 of #521, on `material-x/navigation-rail-1` from `01d6720f0`. It covers the plan's _Work_ items 1 to 4. The implementation is `5f30f2bae`. N4, the modal rail, isn't in this unit.
+**The implementer's report on [`repo:RD-105`](../decisions/RD-105.md) and its [plan](navigation-rail-plan.md),** unit N3 of #521, on `material-x/navigation-rail-1` from `01d6720f0`. It covers the plan's _Work_ items 1 to 4. The implementation is `5f30f2bae`, in pull request #525. N4, the modal rail, isn't in this unit.
 
 ## What landed
 
