@@ -1,0 +1,18 @@
+$ aube exec just release-check vite-traits-plugin   # in worktree d at origin/main be29a3c5a
+node .scripts/release-check.ts local vite-traits-plugin
+::error title=release-check pack-required::the pack holds no README.md
+::error title=release-check pack-required::the pack holds no LICENSE
+::error title=release-check pack-required::the pack holds no CHANGELOG.md
+::error title=release-check repository-url::repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+::error title=release-check repository-directory::repository.directory is undefined, not packages/vite-traits-plugin
+::error title=release-check consumer::the exports don't type-check as a consumer imports them:%0Anode_modules/.aube/@ydinjs+vite-traits-plugin@file+59c4f5e68c09737b/node_modules/@ydinjs/vite-traits-plugin/index.d.ts(1,24): error TS2307: Cannot find module 'rolldown' or its corresponding type declarations.%0Anode_modules/.aube/@ydinjs+vite-traits-plugin@file+59c4f5e68c09737b/node_modules/@ydinjs/vite-traits-plugin/index.d.ts(2,36): error TS2307: Cannot find module 'vite' or its corresponding type declarations.%0A
+**The release check failed:**
+
+- `pack-required`: the pack holds no README.md
+- `pack-required`: the pack holds no LICENSE
+- `pack-required`: the pack holds no CHANGELOG.md
+- `repository-url`: repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+- `repository-directory`: repository.directory is undefined, not packages/vite-traits-plugin
+- `consumer`: the exports don't type-check as a consumer imports them:
+error: recipe `release-check` failed on line 133 with exit code 1
+exit=1

@@ -1,0 +1,69 @@
+Readings for the finding on the release checks of size-limit-preset-rolldown
+and @ydinjs/vite-traits-plugin, by the architect on 2026-12-04, in worktree d
+at origin/main be29a3c5a, with the worktree's dependencies installed.
+aube 2.10.0 and npm 11.20.0. One run each.
+
+The observation is from the architect's record of repo:RD-100 on
+repo/aube-workarounds-1 (#501): neither package is private, and neither has a
+LICENSE.
+
+1. The manifests and directories at be29a3c5a.
+   - Neither manifest has `private`. Both have publishConfig.access public,
+     license Apache-2.0, `files` [index.js, index.js.map, index.d.ts], and no
+     `repository`.
+   - size-limit-preset-rolldown's name is unscoped. vite-traits-plugin's is
+     @ydinjs/vite-traits-plugin. Its peers are rolldown ^1.1.4 and
+     vite ^8.1.4 || ^8.4.0-beta.1, neither optional.
+   - Neither directory has LICENSE, README.md or CHANGELOG.md.
+   - Of the other packages: box-quad's LICENSE is a regular file; core's,
+     drag's and material-x's are symbolic links to the root's;
+     vite-custom-element-assets, drag and tproc are private.
+
+2. The local release check.
+   $ aube exec just release-check size-limit-preset-rolldown
+   exit=1, with one problem: `package`, no workspace package is named
+   size-limit-preset-rolldown. checkLocal looks the name up as
+   `@ydinjs/<name>`, and the release tag's form is `@ydinjs/<name>@<version>`
+   (releasing.md), so neither the check nor the workflow can name this
+   package.
+   $ aube exec just release-check vite-traits-plugin
+   exit=1, with six problems:
+   - pack-required, 3: no README.md, no LICENSE, no CHANGELOG.md;
+   - repository-url and repository-directory: no `repository`;
+   - consumer: the consumer project's typecheck fails, TS2307 for 'rolldown'
+     and 'vite' in index.d.ts. checkConsumer installs the tarball alone and
+     declares none of its peers.
+   Transcripts: release-check-size-limit-preset-rolldown.txt and
+   release-check-vite-traits-plugin.txt.
+
+3. The tarball check of size-limit-preset-rolldown, which the local check
+   can't reach.
+   $ aube pack --pack-destination <scratch>
+   $ node .scripts/release-check.ts package \
+       --directory packages/size-limit-preset-rolldown --tarball <tarball>
+   exit=1, with the same five pack-required and repository problems as
+   vite-traits-plugin. The package mode runs no consumer check. Transcript:
+   release-check-size-limit-preset-rolldown.txt.
+
+4. The pack under npm, which repo:RD-100 property 2 makes the packer.
+   $ npm pack --dry-run --ignore-scripts --json   # in each package
+   Both list index.d.ts, index.js, index.js.map and package.json, and nothing
+   else: the same files as aube's pack. So the pack-required problems of 2
+   and 3 hold under either packer.
+
+5. The registry, on 2026-12-04: GET https://registry.npmjs.org/<name>
+   answered 404 for size-limit-preset-rolldown,
+   @ydinjs/size-limit-preset-rolldown and @ydinjs/vite-traits-plugin.
+
+6. What the record says of publishing them, at be29a3c5a.
+   - .agents/docs/architecture.md, its Overview, calls
+     @ydinjs/vite-traits-plugin public, the required compiler step that
+     flattens trait compositions, and vite-custom-element-assets private.
+   - repo:RD-26 and RF-66 (00-index.md, open) say that RF-66 must close before
+     @ydinjs/vite-traits-plugin is first published.
+   - The rolldown-peer-1 plan proposed peer checks to RD-27's consumer step,
+     and names vite-traits-plugin as the first released package with a
+     required peer. .scripts/release-check.ts has none of them (2).
+   - The queue has a release issue for box-quad, material-x and drag, and none
+     for either of these packages.
+   - No record names a release of size-limit-preset-rolldown.
