@@ -360,6 +360,93 @@ describe('mx-connected-button-group roving tabindex', () => {
   });
 });
 
+describe('mx-connected-button-group selection following focus', () => {
+  async function mountGroup(value?: string) {
+    const group = createConnected(['one', 'two', 'three']);
+    const outside = document.createElement('input');
+    document.body.append(outside);
+
+    if (value) {
+      group.setAttribute('value', value);
+    }
+
+    await contextResolved();
+
+    return {
+      group,
+      members: [...group.children] as HTMLElement[],
+      outside,
+    };
+  }
+
+  function recordSelection(target: HTMLElement): Event[] {
+    const events: Event[] = [];
+
+    for (const type of ['input', 'change']) {
+      target.addEventListener(type, (event) => {
+        events.push(event);
+      });
+    }
+
+    return events;
+  }
+
+  it('should dispatch input and then change at a button that an arrow focuses', async () => {
+    const { members } = await mountGroup();
+    const events = recordSelection(members[1]!);
+
+    members[0]!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+
+    expect(
+      events.map(({ type, bubbles, composed }) => ({
+        type,
+        bubbles,
+        composed,
+      })),
+    ).toEqual([
+      { type: 'input', bubbles: true, composed: true },
+      { type: 'change', bubbles: true, composed: false },
+    ]);
+  });
+
+  it('should dispatch nothing at the checked button that an arrow focuses', async () => {
+    const { members } = await mountGroup('two');
+    const events = recordSelection(members[1]!);
+
+    members[0]!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+
+    expect([document.activeElement, events]).toEqual([members[1], []]);
+  });
+
+  it('should keep the tab stop on the button of the value that the page sets', async () => {
+    const { group, members, outside } = await mountGroup('one');
+
+    group.addEventListener('change', (event) => {
+      group.setAttribute(
+        'value',
+        (event.target as HTMLElement).getAttribute('value')!,
+      );
+    });
+    members[0]!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    outside.focus();
+
+    expect(members.map((member) => member.tabIndex)).toEqual([-1, 0, -1]);
+  });
+
+  it('should give the tab stop back to the button of the value when focus leaves', async () => {
+    const { members, outside } = await mountGroup('one');
+
+    members[0]!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    outside.focus();
+
+    expect(members.map((member) => member.tabIndex)).toEqual([0, -1, -1]);
+  });
+});
+
 describe('mx-connected-button-group with members that cannot take focus', () => {
   /** The member that Tab reaches. */
   async function tabInto(group: HTMLElement): Promise<Element | null> {
