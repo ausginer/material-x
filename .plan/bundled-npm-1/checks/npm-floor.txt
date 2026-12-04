@@ -1,0 +1,29 @@
+$ node .plan/bundled-npm-1/checks/npm-floor.ts .github/workflows/release.yml   # node v26.13.1
+NPM_MIN_VERSION: 11.15.0
+step script:
+version="$(npm --version)"
+IFS=. read -r major minor patch <<< "${version%%-*}"
+IFS=. read -r min_major min_minor min_patch <<< "$NPM_MIN_VERSION"
+if (( major < min_major || (major == min_major && (minor < min_minor || (minor == min_minor && patch < min_patch))) )); then
+  echo "::error::npm $version is below $NPM_MIN_VERSION, which \`npm stage publish\` needs"
+  exit 1
+fi
+echo "npm $version"
+
+--- stub npm 11.14.0: exit 1
+::error::npm 11.14.0 is below 11.15.0, which `npm stage publish` needs
+--- stub npm 11.9.0: exit 1
+::error::npm 11.9.0 is below 11.15.0, which `npm stage publish` needs
+--- stub npm 11.15.0: exit 0
+npm 11.15.0
+--- stub npm 11.20.0: exit 0
+npm 11.20.0
+--- stub npm 12.0.0: exit 0
+npm 12.0.0
+
+--- control: a lexical comparison of 11.9.0 against 11.15.0
+$ [[ 11.9.0 < 11.15.0 ]] && echo below || echo 'not below'
+not below
+
+--- the development image's npm, with no stub
+npm --version: 11.20.0
