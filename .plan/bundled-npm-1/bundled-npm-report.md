@@ -1,6 +1,6 @@
 # Node's npm in the release workflow: implementation report
 
-**The implementer's report on [`repo:RD-102`](../decisions/RD-102.md),** on `repo/bundled-npm-1` from the architect's record at `0b39b3760`. Witness: [`checks/npm-floor.txt`](checks/npm-floor.txt), produced by [`checks/npm-floor.ts`](checks/npm-floor.ts).
+**The implementer's report on [`repo:RD-102`](../decisions/RD-102.md),** for #518, on `repo/bundled-npm-1` from the architect's record at `0b39b3760`. Witness: [`checks/npm-floor.txt`](checks/npm-floor.txt), produced by [`checks/npm-floor.ts`](checks/npm-floor.ts).
 
 ## What landed
 
