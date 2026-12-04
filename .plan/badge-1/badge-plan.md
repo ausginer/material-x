@@ -64,6 +64,17 @@ Each row compares rendered values with tproc's as the `test-visual-contract` ski
 
 **Engines.** B5 reads the accessibility tree across a shadow root, and the browsers build it differently, so the unit asks for a feature proof.
 
+**Note on B5's witness, 2026-12-04, by the architect,** on the [feature proof](../reviews/badge-1/feature-proof-claude.md)'s reviewer-2. The witness cell above claims too much. `toHaveAccessibleName` computes the name in page script, with `ivya`, and doesn't read the engine's own tree. So B5's name rows fail when the slot isn't hidden or `label` isn't read, in each engine. They can't fail for a defect that only an engine's own tree has. WebKit has one: it ignores `aria-hidden` on an element whose `display` is `contents`. With the slot's `display` removed, WebKit's own tree reads `Inbox 3 3 unread` ([probe](../reviews/badge-1/b5-engine-names.ts), reading 3: the `contents` rows of [`b5-engines.txt`](../reviews/badge-1/checks/b5-engines.txt)), and every name row passes.
+
+- **The gate holds the mechanism,** as it does for `mx-icon`'s slot (`IN-2` and `IN-5` in [`00-index.md`](../00-index.md), under `RF-137`). The row _should give its slot a box_ fails when the slot's `display` is `contents`, in every engine. Its witness is the slot's `display` removed.
+- **The row expects any value but `contents`,** not `inline` as `mx-icon`'s row does. The host is `inline-flex`, so the slot is a flex item and its `display: inline` computes to `block`. The property is that the slot has a box, and any value but `contents` gives it one. A row that expected `block` would fail when the host's own `display` changed, while the property still held.
+- **Firefox's and WebKit's own trees aren't read by the gate,** because the repository's rows can't read them. The probe above and its reading 3 are the evidence that B5 holds in those trees, at `b967d8bcf`. Chromium's own tree was read by the implementer's [CDP probe](probes/cdp-name.browser.test.ts).
+
+**Ruling on owner-1, 2026-12-04, by the architect.** The owner found the large badge's digits set high in the proposed baselines. The [report](badge-report.md)'s fix is `text-box: trim-both cap alphabetic` on the slot, and it needs no decision and no question for the owner.
+
+- **It is within the floor.** Before 1.0.0, material-x uses any feature that is Baseline today, newly or widely available (`CONTRIBUTING.md`, _Language and platform_; `repo:RD-20`). `text-box` became Baseline newly available with Firefox 154, after Chrome 133 and Safari 18.2, as web.dev's roundup of August 2026 and caniuse give it. The test engines' Firefox 159 and WebKit report it supported.
+- **It changes no property.** `RD-98` and this plan state the badge's height, padding, width and one line, and nothing about where the digits sit in the line. The report reads those measurements as unchanged. The centring is a rendering correction, held by V1 and V2, whose baselines #493 recorded at `0938d0d7a`, with the fix. No layout row can hold it, as the report says.
+
 ## Visual rows
 
 `tests/badge/badge.visual.browser.test.ts`, which adds two baselines and changes none. The pull request opens with `record-baselines` once the rows are in.
