@@ -1,0 +1,10 @@
+# P11 probe: Chromium's own accessibility tree, read through CDP (tests/support/accessibility-commands.node.ts)
+# A temporary file tests/navigation/zz-landmark-probe.browser.test.ts, removed after the run:
+#   const { bar } = await createBar(); bar.id = 'bar';
+#   const tree = await commands.readAccessibilityTree('#bar');
+#   expect([tree.role, tree.name]).toEqual(['navigation', 'Main']);
+# Command: aube exec just test-behavior tests/navigation/zz-landmark-probe.browser.test.ts --reporter=verbose (Chromium)
+
+{"role":"navigation","name":"Main","children":[{"role":"generic","name":""},{"role":"generic","name":""},{"role":"generic","name":""},{"role":"generic","name":""}]}
+ ✓ |browser (chromium)| tests/navigation/zz-landmark-probe.browser.test.ts:5 > should read the bar in Chromium’s own tree 123ms
+      Tests  1 passed (1)

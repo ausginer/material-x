@@ -1,0 +1,25 @@
+# Witness: animation-both-axes
+# Mutation in packages/material-x/src/navigation/styles/item/main.styles.css:
+#   -     scale: 0 1;
+#   +     scale: 0;
+# Command: aube exec just test-behavior tests/navigation/navigation-item.browser.test.ts --reporter=verbose  (Chromium)
+
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:17 > mx-navigation-item link > should give its anchor its href 116ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:23 > mx-navigation-item link > should follow a change of href 65ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:31 > mx-navigation-item link > should remove the href of its anchor when its href is removed 67ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:39 > mx-navigation-item link > should give its anchor its target, and follow its changes and removal 67ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:54 > mx-navigation-item link > should give a selected item’s anchor aria-current="page" 67ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:62 > mx-navigation-item link > should remove aria-current when selected is removed 66ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:70 > mx-navigation-item link > should have the selected state while selected 67ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:82 > mx-navigation-item link > should be a link named by its label 72ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:92 > mx-navigation-item keyboard > should visit the items in order with Tab, one stop each 129ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:108 > mx-navigation-item keyboard > should follow the link with Enter 100ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:118 > mx-navigation-item keyboard > should not follow the link with Space, and leave its default alone 100ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:139 > mx-navigation-item keyboard > should not change its own selected when activated 134ms
+ × |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:202 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre 137ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:226 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr 65ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:226 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl 66ms
+ ✓ |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:243 > mx-navigation-item selection motion > should show the full indicator at once with reduced motion 67ms
+ FAIL  |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:202 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)

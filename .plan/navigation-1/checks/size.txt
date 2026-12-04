@@ -1,0 +1,8 @@
+# Size reading, Brotli bytes, size-limit with size-limit-preset-rolldown (packages/material-x/.size-limit.ts)
+# Command: aube exec just size (build), then aube exec size-limit --json, in packages/material-x
+# The 'without navigation' figure is the same command with the two navigation entries removed from files.json for the run, then restored.
+
+navigation/navigation-bar      1459
+navigation/navigation-item     3814
+complete                       40448
+complete, without navigation   39330
