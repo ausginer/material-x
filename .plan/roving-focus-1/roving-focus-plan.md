@@ -1,0 +1,110 @@
+# Roving focus that selection may or may not follow — plan
+
+**Status: decided as [`repo:RD-111`](../decisions/RD-111.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-04, on the coordinator's task for #529, on `core/roving-focus-1` from `origin/main` at `138bb965a`. It is unit W2 of the landing site's components (`repo:RD-110`, on `repo/landing-design-1`, #528, not yet on `main`) and N5 of the [navigation report](../navigation-1/navigation-report.md#units-and-order). Where the decision and this plan differ, the decision governs. Size: medium.
+
+## Inputs
+
+- `RD-110` and the landing design plan's _The components the site needs_, on `repo/landing-design-1` at `4cd50b9dc`: W2 is what W4, tabs, needs. The toolbar (N7, J2) needs it too.
+- The navigation report's _Selection and keyboard_ and N5, with the owner's answers to 481-Q1 to 481-Q5, which don't bear on N5.
+- `packages/core/src/controllers/useRovingTabindex.ts`, its rows in `packages/core/tests/controllers/useRovingTabindex.browser.test.ts`, and its one user, `packages/material-x/src/button-group/connected-button-group.ts`, with its rows in `packages/material-x/tests/button-group/`.
+- `CONTRIBUTING.md` §4, §6, §7 and §8, and `repo:RD-75` on what `@ydinjs/core` holds.
+- No owner hypotheses for this unit.
+
+## Readings
+
+- **The spec copy at release `2026-12-01_23-50-07`,** read with the `use-m3-spec` skill:
+  - [`components/tabs`](https://m3.material.io/components/tabs/accessibility), _Accessibility_: _"Keyboard/Switch: Tab, Space/Enter, Arrow"_, and _"Don't use Space/Enter for navigating tabs. Space/Enter is only used for completing actions."_ Arrows move focus, and Space or Enter selects.
+  - The same page, _Guidelines_, on scrollable tabs: _"It's **not recommended** to loop a tab set where it scrolls infinitely. This can trap users who are navigating linearly with a screen reader."_ It is about a set whose scroll goes round, which a screen reader's linear reading never leaves. It isn't about arrow keys. The navigation report read it as _"Material advises against looping"_. That reading isn't kept: see `RD-111`'s _Rejected_ and the report's dated note.
+  - [`components/toolbars`](https://m3.material.io/components/toolbars/accessibility), _Accessibility_: _"Tab or Arrows: Navigate between interactive elements"_, _"Focus lands on the first interactive element"_, and the `toolbar` role on the web. The page has horizontal and vertical toolbars.
+- **The ARIA Authoring Practices,** read on 2026-12-04 by a fetch of the pattern pages:
+  - [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): _"When focus moves into the tab list, places focus on the active `tab` element."_ The arrows wrap at both ends. A horizontal tablist _"does not listen for Down Arrow or Up Arrow"_.
+  - [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/): in a horizontal toolbar, Left and Right move, and Up and Down _"can duplicate Left Arrow and Right Arrow, respectively, or can be reserved for operating controls"_. A vertical toolbar is the same with the axes exchanged. Wrapping is optional. _"Typically, disabled elements are not focusable"_.
+  - The tabs example's script wasn't read: its address answered 404.
+- **The controller as it is,** at `138bb965a`:
+  - It manages slotted elements that are `ControlledElement`, `Valuable`, `Checkable` and `Disableable`, and ignores the rest.
+  - Its tab stop is the item of the host's `value`, else the item focus chose last, else the first. Focus entering an item moves the tab stop there. It is chosen again on the host's `value` attribute and the other changes `RD-111` property 3 keeps.
+  - A key that lands on an item that isn't checked dispatches `input` (bubbling, composed) and then `change` (bubbling) at it. That is selection following focus, with no way to turn it off.
+  - The four arrows move in every direction, and all four are mirrored in RTL. `Home`, `End` and the arrows act on any `keydown` at the host, whatever its source and whether or not its default was prevented.
+  - The connected group's rows read the tab stop on `ArrowRight` and `End`. No group row reads the `input` and `change` that a key dispatches: core's rows read them.
+
+## The decision in short
+
+`RD-111` keeps one controller and moves three answers to the component that uses it: which slotted elements are its items, which item is current, and what a key's move selects. It adds the axis, the focus rule, and the conditions under which a key is the controller's.
+
+|  | Connected button group | Tabs (W4) | Toolbar (N7) |
+| --- | --- | --- | --- |
+| Items | its buttons | its tabs | its controls |
+| Current item | the button of `value` | the selected tab | none |
+| A key's move | dispatches `input` and `change` | moves focus only | moves focus only |
+| Axis | both | horizontal | horizontal or vertical |
+
+W4 and N7 decide their own columns. This table only shows that each has an answer.
+
+**The shape of the API is the implementer's,** within `CONTRIBUTING.md` and the properties: how the guard, the current item, the axis and the function are given, and how the component says that its current item may have changed. Two constraints:
+
+- **A component that gives none of them gets roving focus over every slotted element,** both axes, no current item and no selection.
+- **Saying that the current item may have changed is one call by the component.** The controller doesn't observe attributes on its behalf.
+
+## Required properties and their witnesses
+
+Every row is a browser row with real key presses and real focus, as the controller's rows are now. The core rows use fixture hosts. The rows name no engine.
+
+| # | Property (`RD-111`) | Witness |
+| --- | --- | --- |
+| R1 | **Any element is an item.** Slotted elements with no trait are managed when the component gives no guard. With a guard, only the elements it accepts are managed. | A row with plain focusable elements: one tab stop, and the arrows move between them. A row whose guard rejects one element: it gets no `tabIndex` from the controller. The first fails on the base. |
+| R2 | **The tab stop follows focus.** While focus is in an item that can take focus, that item is the tab stop, whatever the current item is. A focused item that is disabled loses it, as today. | A row: with the current item first, focus the third item and read the tab stop. A row: the component says its current item changed while focus is in another item, and the tab stop stays on the focused one. |
+| R3 | **The tab stop returns when focus leaves.** Focus leaves the items for an element outside the host: the tab stop is the current item. With no current item, it stays on the item focus was in last. | A row with a current item: arrow to another item, Tab out, Shift+Tab back, and focus is on the current item. The same with no current item, and focus is on the last focused one. The first fails on the base. |
+| R4 | **The component's signal.** With focus outside, the component changes its current item and says so: the tab stop moves to it at once, before any focus. | A row. It fails if the signal is ignored. |
+| R5 | **Selection follows focus only when asked.** Without a function, arrows, `Home` and `End` move focus and dispatch nothing at the item. With one, it is called once per key that moves focus, with the item, and `document.activeElement` is that item when it is called. Tab, a click and `focus()` don't call it. | Rows for each. The first fails on the base, which dispatches `input` and `change`. |
+| R6 | **The axis.** Horizontal: `ArrowLeft` and `ArrowRight` move, mirrored in RTL, and `ArrowUp` and `ArrowDown` move nothing and keep their default. Vertical: `ArrowUp` and `ArrowDown` move, and aren't mirrored in RTL, and `ArrowLeft` and `ArrowRight` move nothing and keep their default. Both: today's rows, unchanged. A change of axis between two keys applies to the second. | Rows per axis, in LTR and RTL. The horizontal and vertical rows fail on the base. |
+| R7 | **A prevented key is the item's.** An item's own `keydown` listener prevents an arrow's default: focus doesn't move. | A row with a listener on the item. It fails on the base. |
+| R8 | **A key from outside the items is ignored.** A focusable element in the host's shadow root, and a slotted element that the guard rejects, receive an arrow: focus doesn't move, and the default isn't prevented. | Two rows. They fail on the base. |
+| R9 | **The rest is unchanged:** `Home`, `End`, wrapping, modifiers, disabled and hidden items, display changes, late definitions, clones and the slot selector. | The existing rows, with their fixture host giving the guard, the current item and the function that the group gives. |
+| R10 | **The connected group keeps its behaviour** (`RD-111` property 7). An arrow onto a button that isn't checked dispatches `input`, with `bubbles` and `composed`, and then `change`, with `bubbles` and not `composed`, at that button. An arrow onto the checked button dispatches nothing. When the page sets `value` from them, the tab stop is the new button. When it doesn't, focus leaving the group returns the tab stop to the button of `value`. | Rows in `button-group.browser.test.ts`'s roving block. The events move from core's rows to the group's, since the group now dispatches them. |
+
+**Core rows that change,** and no others: the row that ignores elements without the traits, which becomes R1's guard row; the rows that read `input` and `change`, which become R5's function rows and R10's; and _"should give the tab stop back to the item of the host value when focus moved it away"_, where focus is on another item, so R2 now gives that item the tab stop. If another existing row has to change, that is a stop.
+
+**Witnesses for the implementer's report, in Chromium,** each mutation with the rows it fails:
+
+- the trait filter restored: R1;
+- the focused item not kept as the tab stop on a re-choice: R2;
+- no re-choice when focus leaves: R3 and R10's last row;
+- the component's signal ignored: R4;
+- the function called on `focusin` as well as on keys: R5;
+- the axis ignored, four arrows always: R6;
+- the prevented-default check removed: R7;
+- the source check removed: R8;
+- the group's function removed: R10.
+
+**Engines.** Focus, Tab order, `focusout`'s related target and its retargeting across shadow roots differ between engines, so the unit asks for a feature proof. No row has an engine condition.
+
+## Work
+
+1. `packages/core/src/controllers/useRovingTabindex.ts` as `RD-111` says, with its JSDoc. The published comment states the properties a caller relies on: the items, the tab stop's order, the axes, the key conditions and when the function is called.
+2. `packages/core/README.md`: the row's purpose becomes roving focus over a composite's items, with or without selection following focus.
+3. Core's rows as above.
+4. `packages/material-x/src/button-group/connected-button-group.ts`: the guard, the current item, the signal on `value`, and the function. R10's rows. Rebuild core before material-x's typecheck (`handoff.md`).
+5. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
+6. `RD-111`'s status sentence once the pull request has its number. The pull request says `Closes #529`.
+
+## Size
+
+No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `@ydinjs/core/controllers/useRovingTabindex.js`, and for material-x's `button-group/connected-button-group` and `complete`, by composition (`CONTRIBUTING.md` §15).
+
+## Not in this unit
+
+- **Tabs and toolbars,** and their roles, `aria-orientation` and activation. W4 and N7 use the controller.
+- **Leaving a nested group by an arrow,** such as a connected group inside a toolbar. Property 4 keeps a key that the inner group handles away from the outer one, and N7 decides what a toolbar does at an inner group's ends.
+- **A text field in a toolbar.** Its caret keys aren't prevented, so a horizontal toolbar would take `ArrowLeft` and `ArrowRight` from it. N7 decides, with the guard or a key condition of its own.
+- **Disabled items that take focus,** and a wrap option (`RD-111`, _Rejected_).
+- **`ArrowUp` and `ArrowDown` in RTL on both axes.** Today both are mirrored with the horizontal arrows, and rows read it. Native radio buttons, as far as is known here, mirror only the horizontal ones. The unit keeps today's behaviour, and the closing message proposes the question as a finding.
+
+## Stopping boundary
+
+The implementer stops and returns to the architect if any of these happen:
+
+- a row needs an engine condition;
+- focus leaving the items can't be told without a timer or a poll of `document.activeElement`;
+- the group's behaviour changes beyond `RD-111` property 7's one difference;
+- an existing row other than the three named above has to change;
+- the component's function needs more than the item.
