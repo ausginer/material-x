@@ -42,6 +42,25 @@ describe('resolveTokenContract', () => {
     expect(result.values['container.elevation']).toBe('1');
   });
 
+  it.each([
+    ['xsmall', '8px'],
+    ['small', '12px'],
+    ['medium', '12px'],
+    ['large', '20px'],
+    ['xlarge', '20px'],
+  ])(
+    "should resolve the %s split button's hovered inner corner",
+    async (size, corner) => {
+      const result = await resolveTokenContract({
+        contract: `split-button.${size}`,
+        state: 'hovered',
+        tokens: ['inner-corner.corner-size'],
+      });
+
+      expect(result.values['inner-corner.corner-size']).toBe(corner);
+    },
+  );
+
   it('should reject an unknown contract', async () => {
     await expect(
       resolveTokenContract({
