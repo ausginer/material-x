@@ -146,7 +146,7 @@ Use a challenge sparingly, mainly for initial architecture, a new feature or a m
 
 Explicitly limit the task to counterexamples, contradictory obligations, unjustified bounds and missing discriminating evidence. Isolated probes are allowed; production code, feature tests, existing contracts and decision registers stay unchanged. The report uses the artifact path and schema from [review-findings.md](review-findings.md), with local concern labels. The authoring architect adjudicates it; the challenger does not settle its own concerns.
 
-There is no challenger role definition. `cl challenger` starts a fresh architect as `Mx Architect Challenger` ([coordinator-setup.md](coordinator-setup.md#start-a-role-session)). State these narrower task boundaries explicitly in its prompt. A related recheck may reuse it; another independent opinion needs a fresh context.
+There is no challenger role definition. `cl --init challenger` creates an architect session named `Mx Architect Challenger`. For a later challenge, `cl challenger` resumes it and `/clear` gives it a fresh context ([coordinator-setup.md](coordinator-setup.md#start-a-role-session)). State these narrower task boundaries explicitly in its prompt. A related recheck may reuse it; another independent opinion needs a fresh context.
 
 ## Review round
 

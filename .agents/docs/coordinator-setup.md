@@ -98,7 +98,7 @@ A slot is a lowercase letter from `b` to `z`. No letter is the main slot, which 
 - **Never write into an existing file under `node_modules`.** It may be a hardlink of the store's, so a write in place changes the store and every slot that links it. A script that changes a dependency's file writes a new file and renames it over the old one, as `.scripts/link-tsserver.ts` does. Nobody edits a dependency's file by hand.
 - **`.claude/worktrees/` stays Claude Code's own,** for `isolation: "worktree"` and `EnterWorktree`. `cl` doesn't use it. A worktree there resolves packages upward into the main checkout's `node_modules`.
 
-An independent architecture challenge uses a fresh `architect` session with an explicit challenge prompt. `cl challenger` starts it as `Mx Architect Challenger`. Limit the task to evidence probes and a review report; the authoring architect keeps decision authority. See [Architecture challenges](agent-workflow.md#architecture-challenges).
+An independent architecture challenge uses a fresh `architect` session with an explicit challenge prompt. `cl --init challenger` creates it as `Mx Architect Challenger`, and for a later challenge `cl challenger` resumes it and `/clear` gives it a fresh context. Limit the task to evidence probes and a review report; the authoring architect keeps decision authority. See [Architecture challenges](agent-workflow.md#architecture-challenges).
 
 Review lenses use the consolidator's unnamed subagent path, without model overrides, as its role definition requires. Nothing checks that rule at dispatch.
 

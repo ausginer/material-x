@@ -24,4 +24,11 @@
 
 ## reviewer-3, tier C: no challenger launcher profile
 
-**Upheld and repaired.** `agent-workflow.md` §Architecture challenges said _"There is no challenger role definition or launcher profile. Start a fresh architect using [coordinator-setup.md](coordinator-setup.md), and state these narrower task boundaries explicitly in its prompt."_ `cl.sh` maps `challenger` to the `architect` agent and the name `Mx Architect Challenger`, and `coordinator-setup.md` §Start a role session lists the profile. The section now says that there is no challenger role definition, that `cl challenger` starts a fresh architect as `Mx Architect Challenger`, and links that section. The correction states a fact that was already true, and changes no rule.
+**Upheld and repaired.** `agent-workflow.md` §Architecture challenges said _"There is no challenger role definition or launcher profile. Start a fresh architect using [coordinator-setup.md](../../../.agents/docs/coordinator-setup.md), and state these narrower task boundaries explicitly in its prompt."_ `cl.sh` maps `challenger` to the `architect` agent and the name `Mx Architect Challenger`, and `coordinator-setup.md` §Start a role session lists the profile. The section now says that there is no challenger role definition, that `cl challenger` starts a fresh architect as `Mx Architect Challenger`, and links that section. The correction states a fact that was already true, and changes no rule.
+
+## The recheck's findings
+
+**Read at:** `4718b30cd`, the [recheck](recheck-claude.md). Both findings are upheld and repaired on the branch.
+
+- **recheck-1, tier C:** `cl challenger` resumes `Mx Architect Challenger` and doesn't create it (`cl.sh`, `coordinator-setup.md` §Start a role session). `agent-workflow.md` §Architecture challenges now says that `cl --init challenger` creates the session, and that for a later challenge `cl challenger` resumes it and `/clear` gives it a fresh context. `coordinator-setup.md`'s closing paragraph said the same thing as the old line, _"`cl challenger` starts it as `Mx Architect Challenger`"_, and now says what §Architecture challenges says. A second `--init` isn't the way to a fresh context, because two sessions with one title make `cl challenger` open the resume picker (§Session names).
+- **recheck-2, tier C:** the quotation above, in the section on reviewer-3, now links `../../../.agents/docs/coordinator-setup.md`. Its words are unchanged.
