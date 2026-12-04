@@ -1,0 +1,85 @@
+# B5 at b6602c134, each engine's own accessibility tree: node ../b5-engine-names.ts <built material-x> <variant> <engine>
+# variant head, engine chromium, slot of l2: block true
+ok   l1 <mx-badge>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l2 <mx-badge label="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l3 <mx-badge label="New notification"></mx-badge> -> "Inbox New notification" (B5: "Inbox New notification")
+ok   l4 <mx-badge></mx-badge> -> "Inbox " (B5: "Inbox")
+ok   l5 <mx-badge label="3 unread" data-remove>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l6 <mx-badge data-set="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l7 <mx-badge label="3 unread"><span>3</span></mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+# variant head, engine firefox, slot of l2: block true
+ok   l1 <mx-badge>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l2 <mx-badge label="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l3 <mx-badge label="New notification"></mx-badge> -> "Inbox New notification" (B5: "Inbox New notification")
+ok   l4 <mx-badge></mx-badge> -> "Inbox" (B5: "Inbox")
+ok   l5 <mx-badge label="3 unread" data-remove>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l6 <mx-badge data-set="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l7 <mx-badge label="3 unread"><span>3</span></mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+# variant head, engine webkit, slot of l2: block true
+ok   l1 <mx-badge>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l2 <mx-badge label="3 unread">3</mx-badge> -> "Inbox \n3 unread" (B5: "Inbox 3 unread")
+ok   l3 <mx-badge label="New notification"></mx-badge> -> "Inbox \nNew notification" (B5: "Inbox New notification")
+ok   l4 <mx-badge></mx-badge> -> "Inbox" (B5: "Inbox")
+ok   l5 <mx-badge label="3 unread" data-remove>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l6 <mx-badge data-set="3 unread">3</mx-badge> -> "Inbox \n3 unread" (B5: "Inbox 3 unread")
+ok   l7 <mx-badge label="3 unread"><span>3</span></mx-badge> -> "Inbox \n3 unread" (B5: "Inbox 3 unread")
+# variant contents, engine chromium, slot of l2: contents true
+ok   l1 <mx-badge>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l2 <mx-badge label="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l3 <mx-badge label="New notification"></mx-badge> -> "Inbox New notification" (B5: "Inbox New notification")
+ok   l4 <mx-badge></mx-badge> -> "Inbox " (B5: "Inbox")
+ok   l5 <mx-badge label="3 unread" data-remove>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l6 <mx-badge data-set="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l7 <mx-badge label="3 unread"><span>3</span></mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+# variant contents, engine firefox, slot of l2: contents true
+ok   l1 <mx-badge>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l2 <mx-badge label="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l3 <mx-badge label="New notification"></mx-badge> -> "Inbox New notification" (B5: "Inbox New notification")
+ok   l4 <mx-badge></mx-badge> -> "Inbox" (B5: "Inbox")
+ok   l5 <mx-badge label="3 unread" data-remove>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+ok   l6 <mx-badge data-set="3 unread">3</mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+ok   l7 <mx-badge label="3 unread"><span>3</span></mx-badge> -> "Inbox 3 unread" (B5: "Inbox 3 unread")
+# variant contents, engine webkit, slot of l2: contents true
+ok   l1 <mx-badge>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+DIFF l2 <mx-badge label="3 unread">3</mx-badge> -> "Inbox 3 3 unread" (B5: "Inbox 3 unread")
+ok   l3 <mx-badge label="New notification"></mx-badge> -> "Inbox New notification" (B5: "Inbox New notification")
+ok   l4 <mx-badge></mx-badge> -> "Inbox" (B5: "Inbox")
+ok   l5 <mx-badge label="3 unread" data-remove>3</mx-badge> -> "Inbox 3" (B5: "Inbox 3")
+DIFF l6 <mx-badge data-set="3 unread">3</mx-badge> -> "Inbox 3 3 unread" (B5: "Inbox 3 unread")
+DIFF l7 <mx-badge label="3 unread"><span>3</span></mx-badge> -> "Inbox 3 3 unread" (B5: "Inbox 3 unread")
+
+# The slot's box with and without its text-box trim: node ../slot-trim.ts <built material-x> <engine>
+# The probe's page sets body { font-family: Roboto } and loads no web font, so Chromium's glyph metrics differ from the test page's.
+# chromium, CSS.supports('text-box', 'trim-both cap alphabetic'): true
+trimmed   3    host h 16; slot top +4.391 bottom +4.406 h 7.203; range top +1.594 bottom +2.406
+trimmed   999+ host h 16; slot top +4.391 bottom +4.406 h 7.203; range top +1.594 bottom +2.406
+untrimmed 3    host h 16; slot top +0 bottom +0 h 16; range top +2 bottom +2
+untrimmed 999+ host h 16; slot top +0 bottom +0 h 16; range top +2 bottom +2
+# firefox, CSS.supports('text-box', 'trim-both cap alphabetic'): true
+trimmed   3    host h 16; slot top +4 bottom +4 h 8; range top +1 bottom +0
+trimmed   999+ host h 16; slot top +4 bottom +4 h 8; range top +1 bottom +0
+untrimmed 3    host h 16; slot top +0 bottom +0 h 16; range top +0.5 bottom +0.5
+untrimmed 999+ host h 16; slot top +0 bottom +0 h 16; range top +0.5 bottom +0.5
+# webkit, CSS.supports('text-box', 'trim-both cap alphabetic'): true
+trimmed   3    host h 16; slot top +4 bottom +4 h 8; range top +1 bottom +1
+trimmed   999+ host h 16; slot top +4 bottom +4 h 8; range top +1 bottom +1
+untrimmed 3    host h 16; slot top +0 bottom +0 h 16; range top +1 bottom +1
+untrimmed 999+ host h 16; slot top +0 bottom +0 h 16; range top +1 bottom +1
+
+# V1 and V2 at b6602c134 (recorded at 0938d0d7a, #493) against c5b8ae164's, rows 8-23 are the 16px box
+# V1, the brightest pixel per row inside the 3 badge, then 999+ (python3 -I ../../badge-1/probes/ink-rows.py); 79 is the fill
+## badges-old
+8 246 9 156 10 79 11 255 12 234 13 210 14 254 15 218 16 232 17 237 18 254 19 79 20 79 21 79 22 156 23 246
+8 246 9 156 10 79 11 251 12 240 13 234 14 243 15 255 16 232 17 237 18 251 19 79 20 79 21 79 22 156 23 246
+
+## badges
+8 246 9 156 10 79 11 79 12 255 13 234 14 210 15 254 16 218 17 232 18 237 19 254 20 79 21 79 22 156 23 246
+8 246 9 156 10 79 11 79 12 251 13 240 14 234 15 243 16 255 17 232 18 237 19 251 20 79 21 79 22 156 23 246
+
+# V2, the darkest pixel per row inside the 3 badge, then 999+ (columns 32-43 and 64-94, ../recheck-dark-rows.py); 255 is the canvas
+## badges-forced-colors-old
+6:255 7:255 8:24 9:7 10:80 11:4 12:52 13:65 14:2 15:55 16:41 17:47 18:2 19:255 20:77 21:78 22:3 23:24 24:255 25:255
+6:255 7:255 8:0 9:7 10:80 11:9 12:33 13:44 14:31 15:0 16:39 17:41 18:10 19:255 20:77 21:78 22:3 23:0 24:255 25:255
+## badges-forced-colors
+6:255 7:255 8:24 9:7 10:80 11:80 12:4 13:52 14:65 15:2 16:55 17:41 18:47 19:2 20:77 21:78 22:3 23:24 24:255 25:255
+6:255 7:255 8:0 9:7 10:80 11:80 12:9 13:33 14:44 15:31 16:0 17:39 18:41 19:10 20:77 21:78 22:3 23:0 24:255 25:255

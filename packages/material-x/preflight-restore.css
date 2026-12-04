@@ -16,6 +16,7 @@
  * component's element, such as `mx-card { padding: 8px; }`, still applies.
  */
 :where(
+  mx-badge,
   mx-button,
   mx-button-group,
   mx-card,
@@ -49,6 +50,7 @@
   mx-top-app-bar
 ),
 :where(
+  mx-badge,
   mx-button,
   mx-button-group,
   mx-card,
@@ -82,6 +84,7 @@
   mx-top-app-bar
 )::before,
 :where(
+  mx-badge,
   mx-button,
   mx-button-group,
   mx-card,

@@ -1,0 +1,102 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './badge.stories';
+
+export const TAG = 'mx-badge';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = "import '@ydinjs/material-x/badge/badge.js';";
+export const usageSnippet = `<mx-badge label="New notification"></mx-badge>
+<mx-badge label="3 unread">3</mx-badge>`;
+
+<Meta of={Stories} />
+
+# Badge
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use a small badge to show that something changed, such as a new notification, without a count.
+- Use a large badge to show a count, such as the number of unread messages.
+
+## When not to use
+
+- For text longer than four characters: Material limits a badge to four characters, including a **+**, such as `999+`.
+- To place an indicator anywhere on a page: a badge belongs to a component that places it, such as a navigation item.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Variants
+
+The badge's text selects its variant. With no text, or only white space, it is the small badge, a 6px dot. With text it is the large badge, 16px tall, which grows with its text and keeps it on one line. Changing the text changes the variant. The badge truncates nothing, so the page keeps the text to four characters, and shows a larger count as `999+`.
+
+A page styles the small badge as `mx-badge:not(:state(large))`, and the large one as `mx-badge:state(large)`.
+
+<Canvas of={Stories.Variants} />
+
+## Placement
+
+The badge has no position of its own: it is a box in the flow of its container. The component whose slot takes it puts it at Material's place for that component, at the upper trailing edge of the icon. The navigation item is the first such component.
+
+The story below places each badge in a wrapper of its own, `position: relative` around a 24px icon, with the badge `position: absolute` at the offsets of Material's measurements. That wrapper is the story's: the supported place for a badge is a host component's slot.
+
+<Canvas of={Stories.OnAnIcon} />
+
+## Accessibility
+
+- **Role:** The badge has no role. Its text is read where it stands in its container's accessible name, after the destination, as in "Inbox 3".
+- **Label:** `label` is what the badge announces in place of its text, as in "Inbox 3 unread", and its text isn't read then.
+- **Small badge:** A small badge has no text, and announces nothing without `label`. Material's announcement for it is "New notification", in the page's language: give it as `label`, such as `label="New notification"`.
+- **Contrast:** The default colours keep the 3:1 contrast that Material asks of a badge. A page that changes them keeps that contrast.
+- **Forced colors:** The fill is removed, and the badge keeps an edge in `CanvasText`.
+
+## Anatomy
+
+- The host is the badge's container. The default slot holds its text. It has no part.
+
+## Theming
+
+- `--md-badge-color` overrides the badge's colour, and `--md-badge-label-text-color` the colour of the large badge's text.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+<Canvas of={Stories.CustomColors} />
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/badges/overview](https://m3.material.io/components/badges/overview)
+- Material 3 specs: [https://m3.material.io/components/badges/specs](https://m3.material.io/components/badges/specs)
+- Deltas:
+  - The badge doesn't place itself: its host does, because only the host knows the icon's box.
+  - The badge gives no default announcement for a small badge, because the library doesn't localise. The page gives Material's "New notification" as `label`.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

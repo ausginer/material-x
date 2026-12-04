@@ -1,5 +1,11 @@
 // oxlint-disable typescript/no-namespace, no-unused-vars
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
+import type Badge from './badge/badge.ts';
+import type {
+  BadgeCSSProperties,
+  BadgeEvents,
+  BadgeProperties,
+} from './badge/badge.ts';
 import type Button from './button/button.ts';
 import type {
   ButtonCSSProperties,
@@ -186,6 +192,8 @@ type JSXWrapper<
   C
 >;
 
+type BadgeJSX = JSXWrapper<Badge, BadgeProperties, BadgeEvents>;
+
 type ButtonJSX = JSXWrapper<Button, ButtonProperties, ButtonEvents>;
 
 type IconButtonJSX = JSXWrapper<
@@ -301,6 +309,7 @@ type TopAppBarJSX = JSXWrapper<TopAppBar, TopAppBarProperties, TopAppBarEvents>;
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
+      'mx-badge': BadgeJSX;
       'mx-button': ButtonJSX;
       'mx-icon-button': IconButtonJSX;
       'mx-link-button': LinkButtonJSX;
@@ -336,6 +345,7 @@ declare module 'react' {
   }
   export interface CSSProperties
     extends
+      BadgeCSSProperties,
       ButtonCSSProperties,
       IconButtonCSSProperties,
       LinkButtonCSSProperties,

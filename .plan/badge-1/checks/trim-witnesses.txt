@@ -1,0 +1,36 @@
+# mx-badge: the row "should trim its text's line to the cap height and centre it", tests/badge/badge.browser.test.ts only, per engine.
+# Mutations by ../../reviews/badge-1/recheck-mutate.py with its path set to worktree c; MF, added for this run, sets the host's align-items to flex-start.
+# src/badge restored from a copy after each run. Run on 4af2b76a1 with the row added, before the commit.
+
+== chromium clean
+Tests  22 passed (22)
+== chromium M14 (the slot's text-box removed)
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:144 > mx-badge > text > should trim its text's line to the cap height and centre it
+Tests  1 failed | 21 passed (22)
+== firefox clean
+Tests  22 passed (22)
+== firefox M14 (the slot's text-box removed)
+FAIL  |browser/firefox (firefox)| tests/badge/badge.browser.test.ts:144 > mx-badge > text > should trim its text's line to the cap height and centre it
+Tests  1 failed | 21 passed (22)
+== webkit clean
+Tests  22 passed (22)
+== webkit M14 (the slot's text-box removed)
+FAIL  |browser/webkit (webkit)| tests/badge/badge.browser.test.ts:144 > mx-badge > text > should trim its text's line to the cap height and centre it
+Tests  1 failed | 21 passed (22)
+== chromium align-items: flex-start on the host
+FAIL  |browser (chromium)| tests/badge/badge.browser.test.ts:144 > mx-badge > text > should trim its text's line to the cap height and centre it
+Tests  1 failed | 21 passed (22)
+
+# The received values of the failing assertion, for the badge with 3 and the one with 999+:
+== chromium M14
++     "shorterThanFontSize": false,
++     "shorterThanFontSize": false,
+== firefox M14
++     "shorterThanFontSize": false,
++     "shorterThanFontSize": false,
+== webkit M14
++     "shorterThanFontSize": false,
++     "shorterThanFontSize": false,
+== chromium MF
++     "gapsDifferBy1pxAtMost": false,
++     "gapsDifferBy1pxAtMost": false,
