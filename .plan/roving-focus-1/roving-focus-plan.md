@@ -108,3 +108,49 @@ The implementer stops and returns to the architect if any of these happen:
 - the group's behaviour changes beyond `RD-111` property 7's one difference;
 - an existing row other than the three named above has to change;
 - the component's function needs more than the item.
+
+## The extension for search, and the repair of #536, 2026-12-04
+
+**By the architect,** on the owner's answers W2-Q3 (a) and 536-Q1 (a), relayed by the coordinator: both join this unit. [`repo:RD-116`](../decisions/RD-116.md) adds nested items and ends that stop, for search's S12 (`repo:RD-113` property 9, on `material-x/search-1` at `4af9ff1e7`). [`repo:RD-117`](../decisions/RD-117.md) repairs #536. The input is #538's head at `50fa24f75`, where `RD-111` is implemented. The API's shape is the implementer's, as it was for `RD-111`: how a component asks for nested items and stopping ends, and how it gives the end function.
+
+**What search takes from it,** so that W3's plan can read it: a guard for the interactive list items, nested items, the `vertical` axis, ends that stop, and an end function that focuses the field at the first item. ArrowDown in the field is the view's own key, because it doesn't come from an item. The view focuses the first item itself, and focus entering it makes it the tab stop (`RD-111` property 3). What ArrowDown does on the last item is W3's.
+
+### Required properties and their witnesses
+
+The rows are core's browser rows with fixture hosts, except R15's, and name no engine.
+
+| # | Property | Witness |
+| --- | --- | --- |
+| R11 | **Nested items are one group** (`RD-116` property 1). A host's slot holds two containers that its guard rejects, each with two items that the guard accepts. With nested items, the containers get no `tabIndex`, one of the four items is the tab stop, and ArrowDown from the first container's last item moves to the second container's first item. Without the request, only assigned elements are items, as before. | Rows. The first fails on `50fa24f75`. |
+| R12 | **Changes in the subtrees** (`RD-116` property 1). An item added inside a container is an item at once: with no item focused, it gets the tab stop when it comes first. A removed item leaves the group. `hidden` set on a container takes its items out of the keys and the tab stop, and its removal brings them back. An item's own `disabled` set inside a container takes it out. | A row each. They fail with the subtrees unobserved. |
+| R13 | **Ends that stop** (`RD-116` property 2). With stopping ends, ArrowUp on the first item and ArrowDown on the last move nothing and don't prevent the default. With an end function too, it is called once with the first end and the event, or the last end and the event, and focus moves only as it moves it. `Home` and `End` act as before. Without stopping ends, the arrows wrap, as before. | Rows on the `vertical` and `horizontal` axes. They fail on `50fa24f75`. |
+| R14 | **Vertical keys aren't mirrored on `both`** (`RD-117` property 1). In `rtl`, ArrowUp moves to the previous item and ArrowDown to the next, and ArrowLeft and ArrowRight stay mirrored. | Two rows that replace _"should mirror ArrowUp to next-item navigation in RTL"_ and _"should mirror ArrowDown to previous-item navigation in RTL"_. They fail on `50fa24f75`. |
+| R15 | **The group in `rtl`** (`RD-117` property 2). In `mx-connected-button-group` with `dir="rtl"`, ArrowUp moves focus to the previous button and ArrowDown to the next. | Two rows in `button-group-rtl.browser.test.ts`. They fail on `50fa24f75`. |
+
+**Core rows that change,** and no others: the two RTL rows that R14 replaces. Every other row of `RD-111`'s passes unchanged.
+
+**Witnesses for the report, in Chromium:**
+
+- nested items read from the assigned elements alone: R11 fails;
+- the subtrees unobserved: R12 fails;
+- an ancestor's `hidden` not read: R12's container row fails;
+- wrapping kept with stopping ends: R13 fails;
+- the end function not called: R13 fails;
+- ArrowUp and ArrowDown mirrored again on `both`: R14 and R15 fail.
+
+**Engines.** Mutation observation, `hidden` and the keys' order differ between engines, so the feature proof repeats R11's to R13's mutations in the three engines, as for `RD-111`.
+
+### Work
+
+1. `useRovingTabindex.ts` and its JSDoc, which states the nested items, the hiding rule, the stopping ends and the end function, and the `both` axis as `RD-117` says.
+2. The rows above, with the core rows that R14 replaces.
+3. The report gains a section for this pass: the API's additions, the witnesses and `verify`'s state on the new head. The size reading is taken again.
+4. The status sentences of `RD-116` and `RD-117`, with #538. The pull request's description gains `Closes #536`.
+
+### Stopping boundary
+
+`RD-111`'s stopping boundary applies, and the implementer also stops and returns to the architect if:
+
+- nested items need a shadow tree searched;
+- the subtrees can't be followed without polling;
+- an existing row other than the two that R14 replaces has to change.
