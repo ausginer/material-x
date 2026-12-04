@@ -13,6 +13,7 @@
     "url": "git+https://github.com/ausginer/material-x.git"
   },
   "files": [
+    "badge",
     "button",
     "button-group",
     "card",

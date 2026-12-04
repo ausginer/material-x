@@ -71,6 +71,26 @@ describe('resolveTokenContract', () => {
       }),
     ).rejects.toThrow('Missing token "unknown"');
   });
+
+  it("should resolve the badge's contract from its exported signal", async () => {
+    const result = await resolveTokenContract({
+      contract: 'badge',
+      state: 'default',
+      tokens: ['size', 'large.size'],
+    });
+
+    expect(result.values).toEqual({ size: '6px', 'large.size': '16px' });
+  });
+
+  it("should leave the badge label's duplicate type composite out", async () => {
+    await expect(
+      resolveTokenContract({
+        contract: 'badge',
+        state: 'default',
+        tokens: ['large.label-text.type'],
+      }),
+    ).rejects.toThrow('Missing token "large.label-text.type"');
+  });
 });
 
 describe('resolveMaterialTokens', () => {

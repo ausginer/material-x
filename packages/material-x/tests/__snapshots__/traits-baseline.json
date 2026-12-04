@@ -1,5 +1,92 @@
 [
   {
+    "tag": "mx-badge",
+    "className": "Badge",
+    "observedAttributes": [
+      "label"
+    ],
+    "reflection": [
+      {
+        "name": "label",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": true,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Badge"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Badge",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "label",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:BadgeLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-button",
     "className": "Button",
     "observedAttributes": [
@@ -124,6 +211,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -332,6 +420,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -453,6 +542,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": true,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -641,6 +731,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": true,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -860,6 +951,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -1024,6 +1116,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": true,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -1162,6 +1255,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": true,
       "LoadingIndicatorLike": false,
@@ -1321,6 +1415,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -1423,6 +1518,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -1581,6 +1677,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -1755,6 +1852,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -1936,6 +2034,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -2048,6 +2147,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -2138,6 +2238,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -2215,6 +2316,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -2339,6 +2441,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -2450,6 +2553,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": true,
@@ -2536,6 +2640,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -2622,6 +2727,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -2844,6 +2950,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -3063,6 +3170,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -3244,6 +3352,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -3521,6 +3630,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -3876,6 +3986,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -4052,6 +4163,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -4210,6 +4322,7 @@
       "SplitButtonLike": true,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -4420,6 +4533,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -4714,6 +4828,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -5045,6 +5160,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -5386,6 +5502,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
@@ -5569,6 +5686,7 @@
       "SplitButtonLike": false,
       "ButtonGroupLike": false,
       "CardLike": false,
+      "BadgeLike": false,
       "Indeterminable": false,
       "DividerLike": false,
       "LoadingIndicatorLike": false,
