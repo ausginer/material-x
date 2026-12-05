@@ -1,37 +1,37 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { commands, page, userEvent } from 'vitest/browser';
-import '../src/button-group/connected-button-group.ts';
-import '../src/button/button.ts';
-import '../src/button/icon-button.ts';
-import '../src/button/link-button.ts';
-import '../src/button/split-button.ts';
-import '../src/button/switch-button.ts';
-import '../src/button/switch-icon-button.ts';
-import '../src/card/card.ts';
-import '../src/checkbox/checkbox.ts';
-import '../src/fab/fab.ts';
-import '../src/icon/icon.ts';
-import '../src/list/list-button-item.ts';
-import '../src/list/list-item.ts';
-import '../src/list/list-link-item.ts';
-import '../src/list/list.ts';
-import '../src/list/sortable-list.ts';
-import '../src/loading-indicator/loading-indicator.ts';
-import '../src/menu/menu-item.ts';
-import '../src/menu/menu.ts';
-import '../src/navigation/navigation-bar.ts';
-import '../src/navigation/navigation-item.ts';
-import '../src/select/option.ts';
-import '../src/select/select.ts';
-import '../src/text-field/multiline-text-field.ts';
-import '../src/text-field/text-field.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/card/card.ts';
+import '../../src/checkbox/checkbox.ts';
+import '../../src/fab/fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/list/list.ts';
+import '../../src/list/sortable-list.ts';
+import '../../src/loading-indicator/loading-indicator.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/menu/menu.ts';
+import '../../src/navigation/navigation-bar.ts';
+import '../../src/navigation/navigation-item.ts';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
 import {
   contextResolved,
   nextFrame,
   settleAnimations,
   whenFontsReady,
-} from './browser.ts';
-import switchIconsFontUrl from './support/fonts/switch-icons.ttf?url';
+} from '../browser.ts';
+import switchIconsFontUrl from '../support/fonts/switch-icons.ttf?url';
 
 /**
  * `repo:RD-123`'s images: each family under forced colors, the emulation's

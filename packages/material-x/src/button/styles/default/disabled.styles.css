@@ -48,8 +48,8 @@
     color: Canvas;
   }
 
-  :host(:state(checked):disabled) .icon::slotted(*),
-  :host(:state(checked):state(disabled)) .icon::slotted(*) {
-    color: Canvas;
+  :host(:state(checked):disabled) ::slotted(*),
+  :host(:state(checked):state(disabled)) ::slotted(*) {
+    color: Canvas !important;
   }
 }

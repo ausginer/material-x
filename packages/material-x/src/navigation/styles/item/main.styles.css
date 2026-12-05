@@ -256,12 +256,23 @@
   }
 
   /*
-   * The icon and the label on the fill are drawn in system colors only, so they
-   * take no backplate, which Chromium paints in Canvas behind forced text and
-   * which would hide them on the fill.
+   * The icon and the label on the fill take no backplate, which Chromium
+   * paints in Canvas behind forced text and which would hide it on the fill.
+   * The elements assigned there are the author's, so the component draws them
+   * in the fill's content color over any color the author gives them, which
+   * only an important declaration in the shadow tree does (`RD-127`). Their
+   * descendants keep the author's colors, and media keep the forcing.
    */
   :host(:state(selected)) .icon,
   :host(:state(selected):state(horizontal)) .label {
     forced-color-adjust: none;
+
+    &::slotted(*) {
+      color: HighlightText !important;
+    }
+
+    &::slotted(:is(img, video)) {
+      forced-color-adjust: auto;
+    }
   }
 }
