@@ -100,6 +100,17 @@ The rule is about meaning, not byte count. Where both spellings are correct, the
 - Expose class-owned state through read-only views, and changes through methods. A `readonly` field or a getter is not a read-only view if callers can still write to the returned array, buffer, collection or record.
 - A read-only interface used by some callers does not make writable fields on the implementing class acceptable. The class's own public surface must preserve its ownership boundary.
 
+## Component encapsulation
+
+A component takes account of its host, its own shadow tree and the elements assigned to its slots, through a composing element's slot too, and of nothing else in the tree around it. Its script, its styles and the `@ydinjs/core` controllers that it uses don't read, query, observe or listen to the descendants of an assigned element, the host's parent or any other ancestor, the host's siblings, the document or the window. What the platform gives the host without the component asking for it isn't such a look: an inherited value, an event that reaches the host or its shadow tree, the form that the platform associates with the host, or a media query.
+
+- A component that needs more, such as items nested in its slotted elements, takes it only by a decision that names the exception and the need for it.
+- No component offers an attribute or a property that names an element outside the component, by id or by reference, for the component to find or act on, such as `popovertarget`, `commandfor` or `popoverTargetElement`. None forwards one to a native element of its shadow tree.
+- A native element of the page keeps its own such API, and a component that is its target does nothing for it: a page's `<button>` opens `mx-menu` with `popovertarget`, and the menu is a popover and nothing more.
+- A reference between two elements of the component's own shadow tree, such as an `aria-describedby` id, stays inside the component.
+
+The link between a parent and its children, in the next section, stands as that section states it.
+
 ## Parent and child components
 
 A parent component and the components it contains are linked through context: the parent calls `useProvider` and each child calls `useContext`. Don't link them through a module-level registry that maps a child to its parent or a parent to its children. A child resolves the context through the DOM tree when it connects, once the parent it names is defined, so the link keeps no module state and holds in whatever order the two are defined.
@@ -480,3 +491,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-11-29 | Reading one entry of a record | **Added:** a new entry's number comes from `.scripts/next-id.sh`, which any architect runs in any slot. No document named how a number is chosen: the main slot's architect, the only one who minted, read the highest number by hand. Record: `repo:RD-76` |
 | 2026-11-30 | Part I, CSS | **Added:** a component's `:host` styles are defaults that a page rule overrides, with no `!important` against the page and no element added only to keep page rules out, and a page undoes its universal reset with the package's restore file. No document stated it before. `mx-divider` and `mx-card` declared `!important` against a page's universal reset (`repo:RD-70`, `repo:RD-53`). Record: `repo:RD-78` |
 | 2026-11-30 | Part I, Shadow tree structure | **Changed:** the third bullet names `architecture.md`'s categories of material-x components, which replace the `.host` invariant and its exceptions. It said that these rules don't change the `.host` invariant, and that a template change states which case of the invariant the component is in. Record: `repo:RD-81` |
+| 2026-12-05 | Part I, Component encapsulation | **Added:** at the owner's direction, a component takes account of its host, its own shadow tree and the elements assigned to its slots, and of nothing else in the tree around it. An exception is a decision, and no component offers or forwards an API that names another element, such as `popovertarget` or `commandfor`. No document stated it before. Record: `repo:RD-125` |
