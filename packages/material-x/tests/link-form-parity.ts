@@ -119,8 +119,10 @@ async function readIn(
 }
 
 /**
- * Renders the button form and the link form with `attributes` and `content`
- * side by side, and reads each in `state`. A link row clicks nothing, since
+ * Renders the button form and then the link form with `attributes` and
+ * `content`, each alone at the same position, and reads each in `state`. Firefox
+ * gives a box whose width isn't a whole pixel a width that depends on where the
+ * box is, so the two forms are read in one place. A link row clicks nothing, since
  * the link form's `href` is the page's own.
  */
 export async function readBothForms(
@@ -144,10 +146,15 @@ export async function readBothForms(
     return element;
   });
   const fixture = document.createElement('div');
-  fixture.style.cssText = 'display: flex; gap: 64px; padding: 32px';
-  fixture.append(...forms);
+  fixture.style.cssText = 'display: flex; padding: 32px';
   document.body.append(fixture);
-  await nextFrame();
+  const drawings: Array<Readonly<Record<string, unknown>>> = [];
 
-  return [await readIn(forms[0]!, state), await readIn(forms[1]!, state)];
+  for (const form of forms) {
+    fixture.replaceChildren(form);
+    await nextFrame();
+    drawings.push(await readIn(form, state));
+  }
+
+  return [drawings[0], drawings[1]];
 }
