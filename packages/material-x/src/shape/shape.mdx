@@ -1,0 +1,95 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import * as Stories from './shape.stories';
+
+export const importSnippet = `import '@ydinjs/material-x/shape/cookie-9-sided.css';`;
+export const usageSnippet = `.avatar {
+  aspect-ratio: 1;
+  clip-path: var(--md-shape-cookie-9-sided);
+}`;
+export const morphSnippet = `.avatar {
+  clip-path: var(--md-shape-cookie-9-sided);
+  transition: clip-path 300ms;
+}
+
+.avatar:hover { clip-path: var(--md-shape-pixel-circle); }`; export const overrideSnippet = `:root { --md-shape-heart: var(--md-shape-circle); }`;
+
+<Meta of={Stories} />
+
+# Shape
+
+## Summary
+
+Material's 35 shapes, from Compose's `MaterialShapes`, as CSS custom properties. Each shape is a file, `@ydinjs/material-x/shape/<name>.css`, which defines `--md-shape-<name>` as a `polygon()`. Use it with `clip-path` on any element.
+
+<Canvas of={Stories.Gallery} />
+
+## When to use
+
+- To clip an image, an avatar, a swatch or a control to one of Material's shapes.
+- To morph an element from one shape to another with a CSS transition or animation.
+
+## When not to use
+
+- For a component's own shape, such as a button's corners: components set their shapes themselves.
+
+## Quick start
+
+### Import
+
+Import the file of each shape that the page uses, into the document. The rule is on `:root`, so a stylesheet of a shadow root can't hold it. The property inherits, so it reaches every element of the document, shadow trees included.
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="css" />
+
+## Names
+
+`<name>` is the shape's name in `MaterialShapes`, in kebab case, with each number as a word of its own: `circle`, `semi-circle`, `clam-shell`, `cookie-9-sided`, `clover-4-leaf`, `pixel-triangle`. The gallery above names all 35.
+
+## Proportions
+
+The shape fills the element's box. A box that isn't square stretches the shape, as Compose's `toShape()` does. For the shape's own proportions, give the box `aspect-ratio: 1`.
+
+<Canvas of={Stories.Proportions} />
+
+## Morphing
+
+Every shape is a `polygon()` of 120 points, so a transition or an animation between any two shapes interpolates them point by point. One pair, `boom` and `pixel-triangle`, crosses itself for part of the morph.
+
+<Source code={morphSnippet} language="css" />
+
+<Canvas of={Stories.Morph} />
+
+## Overriding a shape
+
+The file's rule is `:where(:root)`, which has no specificity, so a page's rule that sets the same property wins. Set it on an element to give its subtree another shape under the same name.
+
+<Source code={overrideSnippet} language="css" />
+
+## Accessibility
+
+- **Focus ring:** `clip-path` clips the element's outline and box shadow too, so a clipped control's focus ring disappears. Draw the ring on an element that isn't clipped, such as the control's label, with `:has(:focus-visible)`.
+- A shape changes nothing that assistive technology reads.
+
+<Canvas of={Stories.FocusRing} />
+
+## Material 3 reference and deltas
+
+- Material 3 shape: [https://m3.material.io/styles/shape/overview-principles](https://m3.material.io/styles/shape/overview-principles)
+- Deltas:
+  - Corners are rounded by circular arcs, with no smoothing.
+  - A shape is a polygon of 120 points, within 0.75% of the box's side of its rounded outline. Every corner is a point.
+  - A morph interpolates the points one by one, rather than matching the shapes' features as Compose's `Morph` does.
+  - A shape's outline reaches its box's sides along its longer side. Compose's `normalized()` leaves a shape short of them where its extreme lies on a rounded arc: Circle by about 0.8% of the side on each side.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

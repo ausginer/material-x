@@ -1,0 +1,13 @@
+Tests  12 failed | 143 passed (155)
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "3" after the label, on its block centre, in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "3" after the label, on its block centre, in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "999+" after the label, on its block centre, in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a large badge with "999+" after the label, on its block centre, in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a small badge with "" after the label, on its block centre, in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:929 > mx-navigation-rail badge > expanded > should place a small badge with "" after the label, on its block centre, in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "3" in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "3" in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "999+" in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a large badge with "999+" in rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a small badge with "" in ltr
+tests/navigation/navigation-rail.spec.browser.test.ts:951 > mx-navigation-rail badge > expanded > should end the indicator its trailing space after a small badge with "" in rtl

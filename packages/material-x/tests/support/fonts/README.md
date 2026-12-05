@@ -36,7 +36,11 @@ The glyphs `check` and `close` of the same family and axes, under the same licen
 
 ## `navigation-icons.woff2`
 
-The glyphs `favorite`, `home`, `inbox` and `settings` of the same family, with a variable `FILL` axis from 0 to 1 and the other axes at their defaults, under the same license. Retrieved on 2026-12-04 from `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=favorite,home,inbox,settings&display=block`, with a Chrome user agent, which serves WOFF2. Only `tests/navigation/navigation-bar.visual.browser.test.ts` loads it, as the family `Navigation Icons`, so that a selected item's icon renders filled. The shared subset is the static instance with no fill axis, for the reason given for `keyboard-arrow-down.ttf`.
+The glyphs `favorite`, `home`, `inbox` and `settings` of the same family, with a variable `FILL` axis from 0 to 1 and the other axes at their defaults, under the same license. Retrieved on 2026-12-04 from `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=favorite,home,inbox,settings&display=block`, with a Chrome user agent, which serves WOFF2. `tests/navigation/navigation-bar.visual.browser.test.ts` and `navigation-rail.visual.browser.test.ts` load it, as the family `Navigation Icons`, so that a selected item's icon renders filled. The shared subset is the static instance with no fill axis, for the reason given for `keyboard-arrow-down.ttf`.
+
+## `rail-icons.ttf`
+
+The glyphs `edit`, `menu` and `menu_open` of the shared subset's family and axes, under the same license. Retrieved on 2026-12-04 as above, with `icon_names=edit,menu,menu_open`. Only `tests/navigation/navigation-rail.visual.browser.test.ts` loads it, as the family `Rail Icons`, for the icons of the rail's menu button and FAB. `navigation-icons.woff2` doesn't hold these glyphs, and regenerating it can change the outlines that the bar's baselines render.
 
 ## Missing glyphs
 

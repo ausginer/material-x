@@ -111,6 +111,21 @@ A universal reset is such a rule. Tailwind's preflight, for example, sets `margi
 
 With a reset that isn't in a layer, import the file after it, without `layer()`. A rule of your own that names a component's element, such as `mx-card { … }`, still applies with the restore.
 
+## Shapes
+
+Material's 35 shapes, from Compose's `MaterialShapes`, are CSS files: `@ydinjs/material-x/shape/<name>.css` defines `--md-shape-<name>` as a `polygon()`. Import the files of the shapes that the page uses, into the document rather than into a shadow root's stylesheet, and clip any element with them:
+
+```css
+@import '@ydinjs/material-x/shape/cookie-9-sided.css';
+
+.avatar {
+  aspect-ratio: 1;
+  clip-path: var(--md-shape-cookie-9-sided);
+}
+```
+
+The shape fills the element's box, so a box that isn't square stretches it. Every shape has 120 points, so a transition between two of them morphs one into the other. `<name>` is the shape's name in kebab case, with each number as a word of its own, such as `circle`, `clam-shell` or `cookie-9-sided`.
+
 ## License
 
 Apache-2.0

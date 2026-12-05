@@ -1,0 +1,2 @@
+Tests  1 failed | 154 passed (155)
+tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion

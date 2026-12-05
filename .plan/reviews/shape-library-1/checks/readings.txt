@@ -1,0 +1,6 @@
+# Unmutated in Chromium at ece093b16 (after just build): tests/shape, package-entries, manifest-exports, tests/loading-indicator, preflight-restore.browser
+ Test Files  8 passed (8)
+      Tests  515 passed (515)
+# loading-indicator/ built at 801b1a758 and at ece093b16: diff -r reports no difference
+# shape/*.css Brotli q11: 35 files, min 399 (pixel-circle), max 591 (soft-boom), sum 18336, raw 55323
+# just clean-build removes shape/; just build writes 35 files; git check-ignore: .gitignore:14 /packages/material-x/shape

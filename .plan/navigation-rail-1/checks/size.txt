@@ -1,0 +1,9 @@
+# Size reading, Brotli bytes, size-limit with size-limit-preset-rolldown (packages/material-x/.size-limit.ts)
+# Command: aube exec just size (build), then aube exec size-limit --json, in packages/material-x
+# Base: packages/material-x's src, files.json, package.json and preflight-restore.css restored from 138bb965a for the run, then restored from the head.
+
+row                           138bb965a   5f30f2bae   change
+navigation/navigation-bar     1459        1458        -1
+navigation/navigation-item    3824        3806        -18
+navigation/navigation-rail    -           1959        new
+complete                      40775       41183       +408
