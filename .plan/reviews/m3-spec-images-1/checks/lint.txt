@@ -1,0 +1,15 @@
+# Lint of the changed files at c16f48d59, in worktree c, with the root Justfile's lint tools
+
+$ aube exec oxlint --ignore-pattern "packages/**" .
+.scripts/m3-spec/tools.node.test.ts:389:18: error typescript(require-await): Function has no 'await' expression.
+
+$ aube exec eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .scripts/m3-spec/
+/workspaces/worktrees/c/.scripts/m3-spec/tools.node.test.ts
+  400:11  error  Use object destructuring  @typescript-eslint/prefer-destructuring
+  456:11  error  Use object destructuring  @typescript-eslint/prefer-destructuring
+✖ 2 problems (2 errors, 0 warnings)
+  2 errors and 0 warnings potentially fixable with the `--fix` option.
+
+# CI: run 47544143977 on c16f48d59, job static (145748949711), step 'aube exec just lint':
+##[error].scripts/m3-spec/tools.node.test.ts:389:18: Function has no 'await' expression.
+##[error]Process completed with exit code 1.
