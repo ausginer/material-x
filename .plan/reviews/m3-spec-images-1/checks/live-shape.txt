@@ -1,0 +1,52 @@
+# fetchImage at c16f48d59 (worktree c), called for the 16 images that m3-spec/pages/styles/shape.md names, into an empty scratch directory instead of .m3-spec-cache/, on 2026-12-05T16:51Z. Twice. The probe:
+
+    import { readFile, readdir, stat } from 'node:fs/promises';
+    import { pathToFileURL } from 'node:url';
+    const root = '/workspaces/worktrees/c/';
+    const { fetchImage, pageImages } = await import(root + '.scripts/m3-spec/images.ts');
+    const { COPY } = await import(root + '.scripts/m3-spec/copy.ts');
+    const { pageFile } = await import(root + '.scripts/m3-spec/links.ts');
+    const dir = pathToFileURL(process.argv[2] + '/');
+    const md = await readFile(new URL(pageFile('styles/shape'), COPY), 'utf8');
+    const images = pageImages(md, 'styles/shape');
+    const fetched = await Promise.all(images.map((i: any) => fetchImage(i, dir)));
+    console.log(`images ${images.length}, fetched ${fetched.filter(Boolean).length}, exitCode ${process.exitCode}`);
+    for (const f of (await readdir(dir)).sort()) console.log(f, (await stat(new URL(f, dir))).size);
+
+## first run, empty directory
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc5xxg-3.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-3.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c73wle-8.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-5.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c80f7i-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-1.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc4dnp-6.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-4.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc5nak-4.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-4.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c881mj-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-2.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c8fgh9-2.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-5.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c35amt-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-1.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7pa01q8-4.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-3.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c3rf47-3.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-2.png states
+images 16, fetched 6, exitCode 1
+corner-radius-scale-10.png 157617
+corner-radius-scale-11.png 316596
+corner-radius-scale-6.png 315013
+corner-radius-scale-7.png 295422
+corner-radius-scale-8.png 18625
+corner-radius-scale-9.png 157839
+
+## second run, same directory
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c80f7i-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-1.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c881mj-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-2.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7pa01q8-4.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-3.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c73wle-8.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-5.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c8fgh9-2.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-5.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c3rf47-3.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-2.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c35amt-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-1.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc5nak-4.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-4.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc4dnp-6.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-4.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc5xxg-3.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-3.png states
+images 16, fetched 0, exitCode 1
+corner-radius-scale-10.png 157617
+corner-radius-scale-11.png 316596
+corner-radius-scale-6.png 315013
+corner-radius-scale-7.png 295422
+corner-radius-scale-8.png 18625
+corner-radius-scale-9.png 157839

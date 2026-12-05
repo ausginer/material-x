@@ -1,0 +1,22 @@
+# just m3-spec-images styles/shape, with #540's repair, on repo/m3-spec-images-1 on 2026-12-05. Before the first run, overview-principles-2.png in the cache held the two bytes {}; the six PNG files were in the cache from earlier runs on that day.
+
+$ node .scripts/m3-spec/images.ts styles/shape; echo "exit=$?"
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c35amt-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-1.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c3rf47-3.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-2.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc5xxg-3.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-3.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7pa01q8-4.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-3.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c80f7i-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-1.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc5nak-4.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-4.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c73wle-8.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-5.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c881mj-1.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-2.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c8fgh9-2.png?alt=media: 200, image/png, 2 bytes, not an image of the format that corner-radius-scale-5.png states
+https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fc4dnp-6.png?alt=media: 200, image/png, 2 bytes, not an image of the format that overview-principles-4.png states
+styles/shape: 16 images in /workspaces/worktrees/c/.m3-spec-cache/images/styles/shape/, 0 fetched
+exit=1
+
+# The witness: images.ts's fetchImage with main's two checks (any cached file kept; a body taken on its content type), then tools.node.test.ts
+ × |repo| .scripts/m3-spec/tools.node.test.ts:397 > fetchImage (#540) > should count a body that is not a PNG as not fetched, write no file and fail the run 12ms
+ × |repo| .scripts/m3-spec/tools.node.test.ts:418 > fetchImage (#540) > should fetch again an image whose cached file is not a PNG 3ms
+ × |repo| .scripts/m3-spec/tools.node.test.ts:453 > fetchImage (#540) > should refuse a PNG body under a GIF name 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 31 passed (34)

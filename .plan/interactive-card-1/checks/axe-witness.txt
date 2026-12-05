@@ -1,0 +1,4 @@
+# Item 5's witness, 2026-12-05, in slot h: the two 'inert content' fixtures of tests/axe.browser.test.ts without inert, then aube exec just test --project browser tests/axe.browser.test.ts (Chromium)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/axe.browser.test.ts:723 > axe-core > mx-button-card > should have exactly its listed violations: inert content
+      Tests  1 failed | 116 passed (117)
