@@ -84,7 +84,7 @@ Each question is in its decision with its options and costs. Here is each one, w
   - **(b) Rework the component** so that the page gives the scroll state, through an attribute that the page sets. **Cost:** the public `scrolled` state stops being automatic, every page writes a scroll listener, and the top app bar's 84 rows change.
   - **(c) Drop the scrolled state.** **Cost:** Material's on-scroll colour is lost.
 
-  **Recommendation: (a).** The state is the component's documented contract, and the bound keeps the exception to one element of the component's own tree. The architect records it as a decision on the owner's answer. It needs no code, so it can go with this unit or with any unit.
+  **Recommendation: (a).** The state is the component's documented contract, and the bound keeps the exception to one element of the component's own tree. The architect records it as a decision on the owner's answer. It needs no code, so it goes with this unit. Under (b) or (c) the work leaves the unit, and the architect registers it as a finding.
 
 None of the questions blocks Part A or the settled parts of Part B. Each answer changes only the item that it names.
 
@@ -140,6 +140,10 @@ The implementer stops and returns to the architect when:
 - the sizes grow by more than 1% in an entry, with no reason that the report can give.
 
 The unit is done when Part A and Part B hold, every row passes in the three engines on `verify`, and the report is written. Q5 doesn't hold up the unit.
+
+**The owner's review points are this unit's work items, not findings,** on his word of 2026-12-05, relayed by the coordinator. They are repaired in place on this branch. A finding is registered only for work that leaves the unit, such as F2 under Q5 (b) or (c).
+
+**The feature proof** reads the owner's four commits, `280b59fc6`, `3fc8a5f2c`, `3d734a2ea` and `4bedbc4a1`, together with the implementer's repairs, against `78e7529b7`. Where one of the owner's changes is meant to change behavior, a row may change with it, and the report names each changed row and the change that it follows. Part A restores the behavior of `78e7529b7` everywhere else.
 
 ## Out of scope
 
