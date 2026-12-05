@@ -1,0 +1,15 @@
+chromium 158.0.8127.18
+  slotted: document #slotted
+  slotted autofocus: shadow #field
+  shadow: shadow #own
+  shadow autofocus: shadow #field
+firefox 159.0
+  slotted: shadow #field
+  slotted autofocus: shadow #field
+  shadow: shadow #own
+  shadow autofocus: shadow #field
+webkit 27.2
+  slotted: shadow #field
+  slotted autofocus: shadow #field
+  shadow: shadow #own
+  shadow autofocus: shadow #field

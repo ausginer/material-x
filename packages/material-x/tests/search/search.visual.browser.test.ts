@@ -15,13 +15,15 @@ const ICON_FAMILY = 'Search Icons';
 
 /*
  * The page's rules: the icon font, the bar's width and the docked view's
- * anchor, a `<kbd>` hint in the page's font, and no caret, which blinks.
+ * anchor, a `<kbd>` hint in the page's font, no caret, which blinks, and the
+ * results on the view's surface, as the documentation sets them.
  */
 const PAGE_STYLE = `
   .search-fixture { --md-icon-font: '${ICON_FAMILY}'; }
   .search-fixture mx-search-bar::part(impl) { inline-size: 300px; anchor-name: --site-search; }
   .search-fixture mx-search-view::part(impl) { position-anchor: --site-search; }
   .search-fixture mx-search-view::part(field) { caret-color: transparent; }
+  .search-fixture mx-list-link-item { --md-list-item-container-color: transparent; }
   .search-fixture kbd { font: 500 12px/16px Roboto, sans-serif; padding: 0 4px; border: 1px solid currentColor; border-radius: 4px; }
 `;
 
@@ -120,6 +122,9 @@ async function openDocked(): Promise<Fixture> {
   fixture.view.append(createIconButton('trail', 'Clear'));
   fixture.view.showModal();
   await userEvent.keyboard('but');
+  // A field without focus draws no caret. Forced colors force `caret-color`,
+  // so the page's transparent caret doesn't hide it in V6.
+  fixture.view.shadowRoot!.querySelector<HTMLElement>('.field')!.blur();
   await settle(fixture);
   return fixture;
 }
@@ -168,8 +173,11 @@ describe('mx-search-bar and mx-search-view visual regression', () => {
     fixture.view.showModal();
     await settle(fixture);
 
+    // The full-screen dialog fills the window, past the frame's margins.
     await expect
-      .element(page.getByTestId('frame'))
+      .element(
+        page.elementLocator(fixture.view.shadowRoot!.querySelector('.host')!),
+      )
       .toMatchScreenshot('search-view-full-screen.png');
   });
 

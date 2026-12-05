@@ -1,9 +1,9 @@
 import { describe, expect, it, vi, type Mock } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
 import { findRole } from './search.a11y.ts';
-import { createBar, part } from './search.fixtures.ts';
+import { createBar, createPageText, part } from './search.fixtures.ts';
 
 describe('mx-search-bar button', () => {
   it('should be one tab stop', async () => {
@@ -44,6 +44,22 @@ describe('mx-search-bar button', () => {
 
     expect(button.getAttribute('aria-label')).toBe('Search the site');
   });
+
+  it.each([
+    ['aria-labelledby', 'ariaLabelledByElements'],
+    ['aria-describedby', 'ariaDescribedByElements'],
+  ] as const)(
+    'should give the button the elements that the host’s %s references',
+    async (name, property) => {
+      const { container, bar, button } = await createBar();
+      const text = createPageText('bar-reference', 'Site search');
+      container.before(text);
+      bar.setAttribute(name, text.id);
+      await nextFrame();
+
+      expect(button[property]).toEqual([text]);
+    },
+  );
 
   it('should pass the host’s aria-keyshortcuts to the button', async () => {
     const { bar, button } = await createBar();
@@ -94,34 +110,56 @@ describe('mx-search-bar activation', () => {
   );
 });
 
-describe('mx-search-bar accessibility tree', () => {
-  it('should expose a button named by its text, without the hidden trail', async () => {
-    const { bar } = await createBar({ trail: '⌘K' });
-    bar.id = 'bar';
-    bar.setAttribute('aria-keyshortcuts', 'Meta+K');
-    await nextFrame();
-    const button = findRole(
-      await commands.readAccessibilityTree('#bar'),
-      'button',
-    )!;
+// The rows read Chromium's tree, the only one a row can read.
+describe.runIf(server.browser === 'chromium')(
+  'mx-search-bar accessibility tree',
+  () => {
+    it('should expose a button named by its text, without the hidden trail', async () => {
+      const { bar } = await createBar({ trail: '⌘K' });
+      bar.id = 'bar';
+      bar.setAttribute('aria-keyshortcuts', 'Meta+K');
+      await nextFrame();
+      const button = findRole(
+        await commands.readAccessibilityTree('#bar'),
+        'button',
+      )!;
 
-    expect({
-      name: button.name,
-      haspopup: button.properties['hasPopup'],
-      keyshortcuts: button.properties['keyshortcuts'],
-    }).toEqual({ name: 'Search', haspopup: 'dialog', keyshortcuts: 'Meta+K' });
-  });
+      expect({
+        name: button.name,
+        haspopup: button.properties['hasPopup'],
+        keyshortcuts: button.properties['keyshortcuts'],
+      }).toEqual({
+        name: 'Search',
+        haspopup: 'dialog',
+        keyshortcuts: 'Meta+K',
+      });
+    });
 
-  it('should name the button by the host’s aria-label', async () => {
-    const { bar } = await createBar({ trail: '⌘K' });
-    bar.id = 'bar';
-    bar.setAttribute('aria-label', 'Search the site');
-    await nextFrame();
-    const button = findRole(
-      await commands.readAccessibilityTree('#bar'),
-      'button',
-    )!;
+    it('should name the button by the heading that the host’s aria-labelledby references', async () => {
+      const { container, bar } = await createBar({ trail: '⌘K' });
+      container.before(createPageText('bar-heading', 'Site search', 'h2'));
+      bar.id = 'bar';
+      bar.setAttribute('aria-labelledby', 'bar-heading');
+      await nextFrame();
+      const button = findRole(
+        await commands.readAccessibilityTree('#bar'),
+        'button',
+      )!;
 
-    expect(button.name).toBe('Search the site');
-  });
-});
+      expect(button.name).toBe('Site search');
+    });
+
+    it('should name the button by the host’s aria-label', async () => {
+      const { bar } = await createBar({ trail: '⌘K' });
+      bar.id = 'bar';
+      bar.setAttribute('aria-label', 'Search the site');
+      await nextFrame();
+      const button = findRole(
+        await commands.readAccessibilityTree('#bar'),
+        'button',
+      )!;
+
+      expect(button.name).toBe('Search the site');
+    });
+  },
+);

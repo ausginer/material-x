@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import { findRole } from './search.a11y.ts';
 import {
+  createPageText,
   createResults,
   createView,
   open,
@@ -204,6 +205,29 @@ describe('mx-search-view field', () => {
     ]).toEqual(['Site search', 'Site search']);
   });
 
+  it('should be named by the elements that the host’s aria-labelledby references', async () => {
+    const { view, opener, field, dialog } = await createView();
+    const heading = createPageText('view-heading', 'Site search', 'h2');
+    opener.before(heading);
+    view.setAttribute('aria-labelledby', heading.id);
+    await nextFrame();
+
+    expect([
+      field.ariaLabelledByElements,
+      dialog.ariaLabelledByElements,
+    ]).toEqual([[heading], [heading]]);
+  });
+
+  it('should be described by the elements that the host’s aria-describedby references', async () => {
+    const { view, opener, field } = await createView();
+    const text = createPageText('view-description', 'Search the docs');
+    opener.before(text);
+    view.setAttribute('aria-describedby', text.id);
+    await nextFrame();
+
+    expect(field.ariaDescribedByElements).toEqual([text]);
+  });
+
   it('should read the typed text as value', async () => {
     const view = await createView();
     await open(view);
@@ -306,33 +330,39 @@ describe('mx-search-view results', () => {
 });
 
 /*
- * Chromium's tree puts an open modal dialog under the document, beside the
- * inert page, and not under its host, so the rows read the tree from the root.
+ * The rows read Chromium's tree, the only one a row can read. It puts an open
+ * modal dialog under the document, beside the inert page, and not under its
+ * host, so the rows read the tree from the root.
  */
-describe('mx-search-view accessibility tree', () => {
-  it('should expose a dialog and a searchbox named by the placeholder', async () => {
-    const view = await createView({ placeholder: 'Search the site' });
-    await open(view);
-    const tree = await commands.readAccessibilityTree('html');
-    const dialog = findRole(tree, 'dialog')!;
-    const field = findRole(tree, 'searchbox')!;
+describe.runIf(server.browser === 'chromium')(
+  'mx-search-view accessibility tree',
+  () => {
+    it('should expose a dialog and a searchbox named by the placeholder', async () => {
+      const view = await createView({ placeholder: 'Search the site' });
+      await open(view);
+      const tree = await commands.readAccessibilityTree('html');
+      const dialog = findRole(tree, 'dialog')!;
+      const field = findRole(tree, 'searchbox')!;
 
-    expect([dialog.name, field.name]).toEqual([
-      'Search the site',
-      'Search the site',
-    ]);
-  });
+      expect([dialog.name, field.name]).toEqual([
+        'Search the site',
+        'Search the site',
+      ]);
+    });
 
-  it('should keep the lists and the links of the results inside the dialog', async () => {
-    const view = await createView({ results: 2 });
-    await open(view);
-    const dialog = findRole(
-      await commands.readAccessibilityTree('html'),
-      'dialog',
-    )!;
-    const list = findRole(dialog, 'list')!;
-    const links = list.children.flatMap((item) => findRole(item, 'link') ?? []);
+    it('should keep the lists and the links of the results inside the dialog', async () => {
+      const view = await createView({ results: 2 });
+      await open(view);
+      const dialog = findRole(
+        await commands.readAccessibilityTree('html'),
+        'dialog',
+      )!;
+      const list = findRole(dialog, 'list')!;
+      const links = list.children.flatMap(
+        (item) => findRole(item, 'link') ?? [],
+      );
 
-    expect(links.map((link) => link.name)).toEqual(['Result 1', 'Result 2']);
-  });
-});
+      expect(links.map((link) => link.name)).toEqual(['Result 1', 'Result 2']);
+    });
+  },
+);

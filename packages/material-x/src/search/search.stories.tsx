@@ -25,10 +25,14 @@ const PAGES = [
   'Text field',
 ] as const;
 
-/* The page's rules that set the bar's width and anchor a docked view on it. */
+/*
+ * The page's rules that set the bar's width, anchor a docked view on it, and
+ * put the results on the view's surface.
+ */
 const ANCHOR_STYLE = `
   .search-story mx-search-bar::part(impl) { inline-size: 300px; anchor-name: --story-search; }
   .search-story mx-search-view::part(impl) { position-anchor: --story-search; }
+  .search-story mx-list-link-item { --md-list-item-container-color: transparent; }
   .search-story kbd { font: inherit; font-size: 12px; padding: 0 4px; border: 1px solid currentColor; border-radius: 4px; }
 `;
 

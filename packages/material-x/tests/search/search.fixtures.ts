@@ -11,6 +11,18 @@ export function part(host: Element, selector: string): HTMLElement {
   return host.shadowRoot!.querySelector<HTMLElement>(selector)!;
 }
 
+/** An element of the page that a host's `aria-*` can reference by `id`. */
+export function createPageText(
+  id: string,
+  text: string,
+  tag = 'p',
+): HTMLElement {
+  const element = document.createElement(tag);
+  element.id = id;
+  element.textContent = text;
+  return element;
+}
+
 export function createIcon(slot: string, glyph = 'search'): HTMLElement {
   const icon = document.createElement('mx-icon');
   icon.slot = slot;

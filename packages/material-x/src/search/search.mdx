@@ -20,7 +20,7 @@ export const summary = declaration?.summary?.trim();
 
 export const importSnippet = `import '@ydinjs/material-x/search/search-bar.js';
 import '@ydinjs/material-x/search/search-view.js';`;
-export const usageSnippet = `<mx-search-bar id="search-bar" aria-keyshortcuts="Meta+K">
+export const usageSnippet = `<mx-search-bar id="search-bar" aria-keyshortcuts="Meta+K Control+K">
   <mx-icon slot="icon">search</mx-icon>
   Search
   <kbd slot="trail" aria-hidden="true">⌘K</kbd>
@@ -75,6 +75,9 @@ export const headerSnippet = `<mx-search-view placeholder="Search">
     <mx-icon>close</mx-icon>
   </mx-icon-button>
 </mx-search-view>`;
+export const surfaceSnippet = `#search mx-list-link-item {
+  --md-list-item-container-color: transparent;
+}`;
 export const closeSnippet = `view.addEventListener('close', () => {
   document.getElementById('search-bar').focus();
 });`;
@@ -141,6 +144,10 @@ The view holds no index and no ranking. The page puts its results in the default
 
 <Source code={resultsSnippet} language="js" />
 
+The view draws the results' surface, and gives the slotted content no style. A list item paints its own container colour, so give the items of the view's lists a transparent one, and the results lie on the view's surface:
+
+<Source code={surfaceSnippet} language="css" />
+
 ## Header actions
 
 The `lead` and `trail` slots take the header's actions: a search icon, or a back button that calls `close()`, and a clear button that sets `value`.
@@ -157,8 +164,8 @@ The `lead` and `trail` slots take the header's actions: a search icon, or a back
 
 ## Accessibility
 
-- **The bar** is a button with `aria-haspopup="dialog"`, named by its hinted text. Give a keyboard shortcut as `aria-keyshortcuts` on the bar, and hide its hint in `trail` with `aria-hidden`.
-- **The view** is a modal dialog. Its field has the role `searchbox`. `placeholder` names the field and the dialog, and `aria-label` on the view stands over it.
+- **The bar** is a button with `aria-haspopup="dialog"`, named by its hinted text, or by its own `aria-label` or `aria-labelledby`. Give each keyboard shortcut that the page's handler takes as `aria-keyshortcuts` on the bar, and hide its hint in `trail` with `aria-hidden`.
+- **The view** is a modal dialog. Its field has the role `searchbox`. `placeholder` names the field and the dialog, and `aria-label` or `aria-labelledby` on the view stands over it. `aria-describedby` on the view describes the field.
 - **Keyboard:** Enter and Space activate the bar. In the view, Tab moves between the field, the header's actions and the results, and Escape closes it.
 - **Results:** announce their number through a `role="status"` element.
 

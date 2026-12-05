@@ -1,4 +1,5 @@
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
+import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -12,6 +13,7 @@ import {
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useARIAReferences, withoutReferences } from './aria-references.ts';
 import template from './search-bar.tpl.html' with { type: 'html' };
 import styles from './styles/bar/main.css.ts' with { type: 'css' };
 
@@ -33,7 +35,8 @@ const SearchBarConstructor: Composed<
  * @description
  * The bar is a button with `aria-haspopup="dialog"`. It doesn't open a view by
  * itself: the page calls the view's `showModal()` on the bar's `click`. The
- * hinted text names the button. Give a keyboard shortcut as
+ * hinted text names the button, unless the bar has `aria-label` or
+ * `aria-labelledby`. Give a keyboard shortcut as
  * `aria-keyshortcuts`, and hide a hint of it in `trail` with `aria-hidden`.
  *
  * In a block container the bar is as wide as the container, up to 720px. Set
@@ -55,7 +58,9 @@ export default class SearchBar extends SearchBarConstructor {
 
     const target = this.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
 
-    useARIA(this, target);
+    useARIA(this, target, withoutReferences);
+    const resolveReferences = useARIAReferences(this, [target], [target]);
+    useEvents(this, { focus: resolveReferences }, target);
     useFocusForwarding(this, target);
     useRipple(this, target, target);
     useHasSlottedPolyfill(this);

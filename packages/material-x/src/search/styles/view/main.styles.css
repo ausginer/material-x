@@ -134,15 +134,22 @@
 /* Docked */
 
 :host([layout='docked']) .host {
-  inset: auto;
-  inset-block-start: anchor(top);
-  justify-self: anchor-center;
-  inline-size: clamp(
+  --_docked-inline-size: clamp(
     var(--_docked-container-min-width),
     anchor-size(width) + 2 *
       (var(--_bar-contained-leading-margin) - var(--_contained-leading-margin)),
     var(--_docked-container-max-width)
   );
+
+  inset: auto;
+  inset-block-start: anchor(top);
+  /*
+   * A physical inset from the anchor's centre places the view in either
+   * direction. Firefox places a right-to-left `justify-self: anchor-center`
+   * box off the window.
+   */
+  left: calc(anchor(center) - var(--_docked-inline-size) / 2);
+  inline-size: var(--_docked-inline-size);
   min-block-size: var(--_docked-container-min-height);
   max-block-size: calc(100dvh * 2 / 3);
 }
@@ -162,9 +169,22 @@
 }
 
 @media (forced-colors: active) {
-  .header,
-  :host([layout='docked']) .results {
+  .header {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
+  }
+
+  /*
+   * The docked results' edge is drawn over them, by the dialog, which isn't
+   * their scroll container, so that no slotted content paints over it and it
+   * doesn't scroll. It covers the dialog below the header and the gap.
+   */
+  :host([layout='docked']) .host::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--_height) + var(--_contained-docked-bar-results-gap)) 0 0;
+    border: 1px solid CanvasText;
+    border-radius: var(--_contained-docked-results-shape);
+    pointer-events: none;
   }
 }

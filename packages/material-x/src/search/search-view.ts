@@ -26,6 +26,7 @@ import {
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { useARIAReferences, withoutReferences } from './aria-references.ts';
 import template from './search-view.tpl.html' with { type: 'html' };
 import styles from './styles/view/main.css.ts' with { type: 'css' };
 
@@ -77,7 +78,8 @@ const SearchViewConstructor: Composed<
  * @attr {"docked"} layout - Docks the view on the page's anchor, under a scrim.
  * Omit for a full-screen view. The page chooses it by its window size class.
  * @attr {string} placeholder - The hinted search text, which names the field
- * and the view, unless the view has `aria-label` or `aria-labelledby`.
+ * and the view, unless the view has `aria-label` or `aria-labelledby`. The
+ * view's `aria-describedby` describes the field.
  *
  * @slot - The results.
  * @slot lead - The header's leading content, such as a search icon or a back
@@ -93,6 +95,7 @@ const SearchViewConstructor: Composed<
 export default class SearchView extends SearchViewConstructor {
   readonly #dialog: HTMLDialogElement;
   readonly #field: HTMLInputElement;
+  readonly #resolveReferences: () => void;
 
   constructor() {
     super();
@@ -106,10 +109,11 @@ export default class SearchView extends SearchViewConstructor {
 
     // The host's `aria-label` and `aria-labelledby` name both the field and
     // the dialog. Without them, `placeholder` does.
-    useARIA(this, field);
+    useARIA(this, field, withoutReferences);
     useARIA(this, dialog, (name, value) =>
-      name === 'aria-label' || name === 'aria-labelledby' ? value : null,
+      name === 'aria-label' ? value : null,
     );
+    this.#resolveReferences = useARIAReferences(this, [field, dialog], [field]);
     useFocusForwarding(this, field);
     useHasSlottedPolyfill(this);
 
@@ -147,6 +151,8 @@ export default class SearchView extends SearchViewConstructor {
 
   /** Opens the view as a modal dialog, and focuses the field. */
   showModal(): void {
+    // The page may have added a referenced element since the last change.
+    this.#resolveReferences();
     this.#dialog.showModal();
   }
 

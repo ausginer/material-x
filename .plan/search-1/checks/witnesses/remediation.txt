@@ -1,0 +1,43 @@
+# Remediation witnesses for #542's feature proof, items 7 to 9 and 14, on material-x/search-1 from 16bb3eae4, 2026-12-05.
+# Each block: the mutation, the project and engine, then the failing rows and the count, from vitest's output. Each file was written back after its run.
+
+## item 7: the docked view's physical left removed. Project: spec, Chromium unless named.
+     × should cover the top of a 300px anchor, centred on it
+     × should cover the top of a 500px anchor, centred on it
+     × should cover the top of a 800px anchor, centred on it
+     × should cover the top of a 300px anchor, centred on it
+     × should cover the top of a 500px anchor, centred on it
+     × should cover the top of a 800px anchor, centred on it
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 112 passed (118)
+
+## item 7: justify-self: anchor-center in place of the physical left, as at 16bb3eae4. Project: spec, Firefox.
+     × should cover the top of a 300px anchor, centred on it
+     × should cover the top of a 500px anchor, centred on it
+     × should cover the top of a 800px anchor, centred on it
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 115 passed (118)
+
+## item 14: inset-block-start: anchor(top) removed. Project: spec, Chromium unless named.
+     × should cover the top of a 300px anchor, centred on it
+     × should cover the top of a 500px anchor, centred on it
+     × should cover the top of a 800px anchor, centred on it
+     × should cover the top of a 300px anchor, centred on it
+     × should cover the top of a 500px anchor, centred on it
+     × should cover the top of a 800px anchor, centred on it
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 112 passed (118)
+
+## item 9: the docked results' edge as an outline on .results, as at d0616c5a5. Project: spec, the forced-colors row, Chromium unless named.
+     × should draw a CanvasText edge on each side beside every slotted item
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 117 skipped (118)
+
+## item 8: the host's aria-labelledby and aria-describedby copied as ids, and no element references. Project: browser, search-bar and search-view, Chromium unless named.
+     × should give the button the elements that the host’s aria-labelledby references
+     × should give the button the elements that the host’s aria-describedby references
+     × should name the button by the heading that the host’s aria-labelledby references
+     × should be named by the elements that the host’s aria-labelledby references
+     × should be described by the elements that the host’s aria-describedby references
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 55 passed (60)
