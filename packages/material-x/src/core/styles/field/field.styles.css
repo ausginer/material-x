@@ -190,15 +190,24 @@ slot:has-slotted {
 
 /*
  * The container and the active indicator are drawn at their own opacities, so
- * neither reaches the other or the content.
+ * neither reaches the other or the content. The state layer is the container's
+ * background image, so it covers the container under the content and the
+ * active indicator, and it is transparent where no state gives its opacity.
  */
 .notched-outline {
+  --_state-layer: color-mix(
+    in srgb,
+    var(--_state-layer-color) calc(var(--_state-layer-opacity, 0) * 100%),
+    transparent
+  );
+
   grid-area: 1 / 1 / 2 / -1;
   background-color: color-mix(
     in srgb,
     var(--_container-color) calc(var(--_container-opacity, 1) * 100%),
     transparent
   );
+  background-image: linear-gradient(var(--_state-layer), var(--_state-layer));
   max-height: 100%;
   border-block-end: var(--_active-indicator-thickness) solid
     color-mix(
@@ -264,7 +273,7 @@ slot:has-slotted {
   font-size: var(--_label-text-size);
   line-height: var(--_label-text-line-height);
   letter-spacing: var(--_label-text-tracking);
-  color: var(--_input-text-placeholder-color);
+  color: var(--_label-text-color);
   text-wrap: nowrap;
 }
 
@@ -314,16 +323,25 @@ slot:has-slotted {
     visibility: visible;
   }
 
+  /*
+   * The label scales from its bottom edge, so its line box ends at its resting
+   * bottom plus the translation, and is its resting line height scaled. The
+   * translation centres that box below the top padding, in the band of the
+   * populated line height (#162):
+   *
+   *   padding + (populated line height + scale × line height) / 2
+   *     − (margin + line height)
+   */
   .label :has-slotted {
-    color: var(--_label-text-color);
     translate: 0
       calc(
-        -1 *
-          var(
-            --md-text-field-input-line-height,
-            var(--_input-text-line-height)
-          ) +
-          var(--_container-focus-padding-block)
+        var(--_container-focus-padding-block) +
+          (
+            var(--_label-text-populated-line-height) +
+              var(--_label-text-populated-scale) *
+              var(--_label-text-line-height)
+          ) /
+          2 - var(--_default-margin-block) - var(--_label-text-line-height)
       );
     scale: var(--_label-text-populated-scale);
 

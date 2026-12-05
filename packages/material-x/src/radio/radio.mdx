@@ -106,6 +106,7 @@ field.addEventListener('change', () => {
 - **Focus indicator:** Drawn around the radio icon (not the full touch target).
 - **Name:** Provide an accessible name via a wrapping `<label>` or `aria-label`.
 - **Grouping:** `role="radiogroup"` is **not** provided automatically. Wrap a group in an element with `role="radiogroup"` and give it an accessible name, or assistive technology will announce each radio in isolation.
+- **Press target:** the radio takes presses 4 px past each edge of its 40 × 40 px box, a target of 48 px in each axis, without changing its layout. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by up to 4 px: a container whose end padding is at least that much doesn't scroll for it.
 - **Disabled:** `disabled` blocks interaction and form participation.
 
 > **Known gap.** Because roving tabindex and `radiogroup` semantics are absent, a bare set of `mx-radio` elements does not meet the expected radio-group interaction pattern. Until a grouping component exists, the host application must supply the wrapper role, the accessible name, and single-selection logic.

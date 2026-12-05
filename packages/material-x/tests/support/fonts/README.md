@@ -26,6 +26,18 @@ curl -sH 'User-Agent: Mozilla/5.0 Chrome/120' \
 
 The one glyph `keyboard_arrow_down` of the same family and axes, under the same license, retrieved on 2026-11-25 as above with `icon_names=keyboard_arrow_down`. Only `tests/axe.browser.test.ts` loads it, for the split button's icon: without the glyph the icon renders its name as text, and axe reports that the button's accessible name doesn't contain that text. The shared subset doesn't hold the glyph, because regenerating the subset can change the outlines that other tests and baselines render.
 
+## `menu-icons.ttf`
+
+The glyphs `chevron_right`, `content_copy`, `content_cut`, `content_paste` and `delete` of the same family and axes, under the same license. Retrieved on 2026-12-02 as above, with `icon_names=chevron_right,content_copy,content_cut,content_paste,delete`. Only `tests/menu/menu.visual.browser.test.ts` loads it, as the family `Menu Icons`, for the icons of its menu. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
+
+## `switch-icons.ttf`
+
+The glyphs `check` and `close` of the same family and axes, under the same license. Retrieved on 2026-12-02 as above, with `icon_names=check,close`. Only `tests/switch/switch.visual.browser.test.ts` loads it, as the family `Switch Icons`, for the icons of the switch's handle. The shared subset doesn't hold `close`, for the reason given for `keyboard-arrow-down.ttf`.
+
+## `navigation-icons.woff2`
+
+The glyphs `favorite`, `home`, `inbox` and `settings` of the same family, with a variable `FILL` axis from 0 to 1 and the other axes at their defaults, under the same license. Retrieved on 2026-12-04 from `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=favorite,home,inbox,settings&display=block`, with a Chrome user agent, which serves WOFF2. Only `tests/navigation/navigation-bar.visual.browser.test.ts` loads it, as the family `Navigation Icons`, so that a selected item's icon renders filled. The shared subset is the static instance with no fill axis, for the reason given for `keyboard-arrow-down.ttf`.
+
 ## Missing glyphs
 
 A component whose glyph is missing from the subset renders its ligature name as text, which is visible in review as stray letters instead of an icon. Add the glyph and regenerate rather than accepting such a baseline.

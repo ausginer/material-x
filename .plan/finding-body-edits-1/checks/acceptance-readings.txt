@@ -1,0 +1,48 @@
+# Architect's acceptance readings for #451 at 82da4e113, 2026-12-02
+
+## 1. The rows
+
+$ aube exec vitest run --project repo .scripts/finding.node.test.ts
+Test Files  1 passed (1)
+Tests  75 passed (75)
+
+## 2. The tool at 82da4e113 on every open finding
+
+$ gh issue list --state open --limit 1000 --json number,labels  # filtered for a tier: label
+$ node .scripts/finding.ts <n> | head -1  # for each
+read at 2026-12-02T20:28:27Z
+#447 r1 tier:B OPEN https://github.com/ausginer/material-x/issues/447
+#438 r0 tier:C OPEN https://github.com/ausginer/material-x/issues/438
+#437 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/437
+#435 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/435
+#428 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/428
+#426 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/426
+#414 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/414
+#409 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/409
+#401 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/401
+#365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365
+#326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326
+
+## 3. After #446 merges by squash
+
+#446's head f5a134932 is an ancestor of 82da4e113.
+$ T1=$(git merge-tree --write-tree origin/main origin/repo/finding-quote-edit-1)   # clean
+$ S=$(git commit-tree -p origin/main -m sim "$T1")                                 # a stand-in for the squash
+$ git merge-tree --write-tree --name-only "$S" 82da4e113
+origin/main at 5a6afab2d:
+.agents/docs/findings.md
+.plan/decisions/RD-56.md
+.scripts/finding.node.test.ts
+.scripts/finding.ts
+
+Auto-merging .agents/docs/findings.md
+CONFLICT (content): Merge conflict in .agents/docs/findings.md
+Auto-merging .plan/decisions/RD-56.md
+CONFLICT (content): Merge conflict in .plan/decisions/RD-56.md
+Auto-merging .scripts/finding.node.test.ts
+CONFLICT (content): Merge conflict in .scripts/finding.node.test.ts
+Auto-merging .scripts/finding.ts
+CONFLICT (content): Merge conflict in .scripts/finding.ts
+
+$ git log --oneline $(git merge-base origin/main 82da4e113)..origin/main -- <the four files>
+(none: main changed none of the four files after the branch's merge base)

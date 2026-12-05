@@ -71,7 +71,15 @@ async function loadRegistry(): Promise<ContractRegistry> {
     outlinedCard,
     topAppBar,
     divider,
+    badge,
     loadingIndicator,
+    menu,
+    progressIndicator,
+    linearProgressIndicator,
+    circularProgressIndicator,
+    switchDefault,
+    split,
+    navigationBar,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -101,12 +109,21 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/card/styles/outlined/tokens.ts'),
     import('../../src/top-app-bar/styles/default/tokens.ts'),
     import('../../src/divider/styles/default/tokens.ts'),
+    import('../../src/badge/styles/tokens.ts'),
     import('../../src/loading-indicator/styles/default/tokens.ts'),
+    import('../../src/menu/styles/default/tokens.ts'),
+    import('../../src/progress-indicator/styles/default/tokens.ts'),
+    import('../../src/progress-indicator/styles/linear/tokens.ts'),
+    import('../../src/progress-indicator/styles/circular/tokens.ts'),
+    import('../../src/switch/styles/default/tokens.ts'),
+    import('../../src/button/styles/split/tokens.ts'),
+    import('../../src/navigation/styles/bar/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
   // [xsmall, small, medium, large, xlarge]. The extended FAB's array starts with
-  // its small size and ends with large and medium.
+  // its small size and ends with large and medium. The split button's starts
+  // with its small size and goes on with xsmall, medium, large and xlarge.
   return {
     'button.size.xsmall': size.mainTokens[0]!,
     'button.size.small': size.defaultSizeMainTokens,
@@ -123,6 +140,11 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'button-group.standard.medium': standard.standardTokens[2]!,
     'button-group.standard.large': standard.standardTokens[3]!,
     'button-group.standard.xlarge': standard.standardTokens[4]!,
+    'split-button.xsmall': split.sizeTokens[1]!,
+    'split-button.small': split.sizeTokens[0]!,
+    'split-button.medium': split.sizeTokens[2]!,
+    'split-button.large': split.sizeTokens[3]!,
+    'split-button.xlarge': split.sizeTokens[4]!,
     'button-group.connected.xsmall': connected.connectedTokens[0]!,
     'button-group.connected.small': connected.connectedTokens[1]!,
     'button-group.connected.medium': connected.connectedTokens[2]!,
@@ -146,11 +168,9 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'select.filled': select.defaultTokens,
     'select.filled.error': select.defaultErrorTokens,
     'select.filled.disabled': select.defaultDisabledTokens,
-    'select.filled.menu': select.defaultMenuTokens,
     'select.outlined': outlinedSelect.outlinedTokens,
     'select.outlined.error': outlinedSelect.outlinedErrorTokens,
     'select.outlined.disabled': outlinedSelect.outlinedDisabledTokens,
-    'select.outlined.menu': outlinedSelect.outlinedMenuTokens,
     'list-item.default': listItem.listItemTokens,
     'list.reorder': listReorder.reorderTokens,
     elevation: elevation.elevationTokens,
@@ -163,8 +183,19 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'card.elevated': elevatedCard.elevatedTokens,
     'card.outlined': outlinedCard.outlinedTokens,
     'top-app-bar.default': topAppBar.topAppBarTokens,
+    'navigation-bar': navigationBar.navigationBarTokens,
+    'navigation-bar.item.vertical': navigationBar.verticalItemTokens,
+    'navigation-bar.item.horizontal': navigationBar.horizontalItemTokens,
     divider: divider.defaultTokens,
+    badge: badge.badgeTokens,
     'loading-indicator': loadingIndicator.defaultTokens,
+    'menu.common': menu.commonTokens,
+    'menu.standard': menu.standardTokens,
+    'menu.vibrant': menu.vibrantTokens,
+    'progress-indicator': progressIndicator.defaultTokens,
+    'progress-indicator.linear': linearProgressIndicator.linearTokens,
+    'progress-indicator.circular': circularProgressIndicator.circularTokens,
+    switch: switchDefault.defaultTokens,
     'icon-button.color.filled':
       icon.variantTokens[icon.VARIANTS.indexOf('filled')]!,
     'icon-button.color.tonal':

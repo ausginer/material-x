@@ -13,6 +13,7 @@
     "url": "git+https://github.com/ausginer/material-x.git"
   },
   "files": [
+    "badge",
     "button",
     "button-group",
     "card",
@@ -23,16 +24,24 @@
     "icon",
     "list",
     "loading-indicator",
+    "menu",
+    "navigation",
     "preflight-restore.css",
+    "progress-indicator",
     "radio",
     "react.d.ts",
     "select",
     "slider",
+    "switch",
     "text-field",
     "top-app-bar"
   ],
   "type": "module",
   "exports": {
+    "./badge/badge.js": {
+      "types": "./badge/badge.d.ts",
+      "default": "./badge/badge.js"
+    },
     "./button/button.js": {
       "types": "./button/button.d.ts",
       "default": "./button/button.js"
@@ -89,6 +98,30 @@
       "types": "./loading-indicator/loading-indicator.d.ts",
       "default": "./loading-indicator/loading-indicator.js"
     },
+    "./menu/menu.js": {
+      "types": "./menu/menu.d.ts",
+      "default": "./menu/menu.js"
+    },
+    "./menu/menu-item.js": {
+      "types": "./menu/menu-item.d.ts",
+      "default": "./menu/menu-item.js"
+    },
+    "./navigation/navigation-bar.js": {
+      "types": "./navigation/navigation-bar.d.ts",
+      "default": "./navigation/navigation-bar.js"
+    },
+    "./navigation/navigation-item.js": {
+      "types": "./navigation/navigation-item.d.ts",
+      "default": "./navigation/navigation-item.js"
+    },
+    "./progress-indicator/linear-progress-indicator.js": {
+      "types": "./progress-indicator/linear-progress-indicator.d.ts",
+      "default": "./progress-indicator/linear-progress-indicator.js"
+    },
+    "./progress-indicator/circular-progress-indicator.js": {
+      "types": "./progress-indicator/circular-progress-indicator.d.ts",
+      "default": "./progress-indicator/circular-progress-indicator.js"
+    },
     "./list/list.js": {
       "types": "./list/list.d.ts",
       "default": "./list/list.js"
@@ -124,6 +157,10 @@
     "./slider/slider.js": {
       "types": "./slider/slider.d.ts",
       "default": "./slider/slider.js"
+    },
+    "./switch/switch.js": {
+      "types": "./switch/switch.d.ts",
+      "default": "./switch/switch.js"
     },
     "./text-field/multiline-text-field.js": {
       "types": "./text-field/multiline-text-field.d.ts",

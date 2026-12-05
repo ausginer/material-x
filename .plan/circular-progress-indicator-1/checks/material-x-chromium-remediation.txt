@@ -1,0 +1,32 @@
+vitest run -c vitest.config.ts 
+
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+
+ Test Files  76 passed (76)
+      Tests  3674 passed | 2 expected fail | 2 skipped (3678)
+   Start at  16:34:21
+   Duration  215.80s (tests 96%, import 2%, worker 1%)
+

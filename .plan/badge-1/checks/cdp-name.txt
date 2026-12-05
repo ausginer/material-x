@@ -1,0 +1,9 @@
+{"html":"<mx-badge>3</mx-badge>","role":"link","name":"Inbox 3"}
+{"html":"<mx-badge label=\"3 unread\">3</mx-badge>","role":"link","name":"Inbox 3 unread"}
+✓ |browser (chromium)| tests/badge/zz-cdp.browser.test.ts:13 > should name <mx-badge>3</mx-badge> Inbox 3 in Chromium 123ms
+{"html":"<mx-badge label=\"New notification\"></mx-badge>","role":"link","name":"Inbox New notification"}
+✓ |browser (chromium)| tests/badge/zz-cdp.browser.test.ts:13 > should name <mx-badge label="3 unread">3</mx-badge> Inbox 3 unread in Chromium 85ms
+✓ |browser (chromium)| tests/badge/zz-cdp.browser.test.ts:13 > should name <mx-badge label="New notification"></mx-badge> Inbox New notification in Chromium 91ms
+{"html":"<mx-badge></mx-badge>","role":"link","name":"Inbox "}
+✓ |browser (chromium)| tests/badge/zz-cdp.browser.test.ts:13 > should name <mx-badge></mx-badge> Inbox in Chromium 92ms
+Tests  4 passed (4)

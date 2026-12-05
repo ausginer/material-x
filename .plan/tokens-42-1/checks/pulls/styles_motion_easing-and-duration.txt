@@ -1,0 +1,93 @@
+# Material 3 spec copy: pull report
+
+- target: styles/motion/easing-and-duration
+- date: 2026-12-03
+- site release: 2026-12-01_23-50-07; the copy's before the pull: 2026-11-19_06-20-01, 2026-12-01_23-50-07; the store's: 2026-12-01_23-50-07
+
+## Pages added: 0
+
+
+## Pages removed: 0
+
+
+## Pages changed: 0
+
+
+## Addresses that requested no content file: 0
+
+
+## Pages left out: 1
+
+- styles/motion/easing-and-duration: left out by the owner's ruling (450-Q4): material-x's motion comes from the springs-to-curves table of the motion overview
+
+## Parts left out: 0
+
+
+## Pages with hidden content left out: 0
+
+
+## Links to a page outside the manifest, kept at their absolute address: 0
+
+
+## Signals that no rule covers: 0
+
+
+## Sets and tokens left out of generated tables: 52
+
+- components/app-bars, App bar - Size - Small (`md.comp.app-bar.small`): 1 deprecated token
+- components/app-bars, Search - View (`md.comp.search-view`): 1 deprecated token
+- components/app-bars, Search - Bar (`md.comp.search-bar`): 1 deprecated token
+- components/bottom-sheets, Sheets - Bottom (`md.comp.sheet.bottom`): 2 deprecated tokens
+- components/buttons, Button - Color - Elevated (`md.comp.button.elevated`): 1 deprecated token
+- components/buttons, Button - Color - Filled (`md.comp.button.filled`): 1 deprecated token
+- components/buttons, Button - Color - Tonal (`md.comp.button.tonal`): 1 deprecated token
+- components/cards, Card - Elevated (`md.comp.elevated-card`): 1 deprecated token
+- components/cards, Card - Filled (`md.comp.filled-card`): 1 deprecated token
+- components/cards, Card - Outlined (`md.comp.outlined-card`): 1 deprecated token
+- components/carousel, Carousel item (`md.comp.carousel-item`): 1 deprecated token
+- components/checkbox, Checkbox (`md.comp.checkbox`): 16 deprecated tokens
+- components/chips, Chip - Assist (`md.comp.assist-chip`): 1 deprecated token
+- components/chips, Chip - Filter (`md.comp.filter-chip`): 16 deprecated tokens
+- components/chips, Chip - Input (`md.comp.input-chip`): 28 deprecated tokens
+- components/chips, Chip - Suggestion (`md.comp.suggestion-chip`): 1 deprecated token
+- components/date-pickers, Date picker - Docked (`md.comp.date-picker.docked`): 1 deprecated token
+- components/date-pickers, Date picker - Modal (`md.comp.date-picker.modal`): 4 deprecated tokens
+- components/date-pickers, Date picker - Modal input (`md.comp.date-input.modal`): 1 deprecated token
+- components/dialogs, Dialog - Basic (`md.comp.dialog`): 10 deprecated tokens
+- components/dialogs, Dialog - Full screen (`md.comp.full-screen-dialog`): 23 deprecated tokens
+- components/extended-fab, Extended FAB - Color - Primary (`md.comp.extended-fab.primary`): 26 deprecated tokens
+- components/extended-fab, Extended FAB - Color - Secondary (`md.comp.extended-fab.secondary`): 26 deprecated tokens
+- components/extended-fab, Extended FAB - Color - Tertiary (`md.comp.extended-fab.tertiary`): 26 deprecated tokens
+- components/floating-action-button, FAB - Color - Primary (`md.comp.fab.primary`): 19 deprecated tokens
+- components/floating-action-button, FAB - Color - Secondary (`md.comp.fab.secondary`): 19 deprecated tokens
+- components/floating-action-button, FAB - Color - Tertiary (`md.comp.fab.tertiary`): 19 deprecated tokens
+- components/lists, List - Common (`md.comp.list`): 6 deprecated tokens
+- components/loading-indicator, Loading indicator (`md.comp.loading-indicator`): 1 deprecated token
+- components/navigation-rail, Nav rail - Expanded (`md.comp.nav-rail.expanded`): 2 deprecated tokens
+- components/progress-indicators, Progress Indicator - Common (`md.comp.progress-indicator`): 4 deprecated tokens
+- components/progress-indicators, Progress indicator - Linear (`md.comp.progress-indicator.linear`): 7 deprecated tokens
+- components/progress-indicators, Progress indicator - Circular (`md.comp.progress-indicator.circular`): 4 deprecated tokens
+- components/search, Search - View (`md.comp.search-view`): 1 deprecated token
+- components/search, Search - Bar (`md.comp.search-bar`): 1 deprecated token
+- components/side-sheets, Sheets - Side (`md.comp.sheet.side`): 2 deprecated tokens
+- components/sliders, Slider (`md.comp.slider`): 43 deprecated tokens
+- components/split-button, Button - Color - Elevated (`md.comp.button.elevated`): 1 deprecated token
+- components/split-button, Button - Color - Filled (`md.comp.button.filled`): 1 deprecated token
+- components/split-button, Button - Color - Tonal (`md.comp.button.tonal`): 1 deprecated token
+- components/switch, Switch (`md.comp.switch`): 6 deprecated tokens
+- components/tabs, Tabs - Primary navigation (`md.comp.primary-navigation-tab`): 2 deprecated tokens
+- components/tabs, Tabs - Secondary navigation (`md.comp.secondary-navigation-tab`): 2 deprecated tokens
+- components/text-fields, Text field - Filled (`md.comp.filled-text-field`): 1 deprecated token
+- components/text-fields, Text field - Outlined (`md.comp.outlined-text-field`): 4 deprecated tokens
+- components/toolbars, Toolbar - Docked (`md.comp.toolbar.docked`): 1 deprecated token
+- components/toolbars, Toolbar - Floating (`md.comp.toolbar.floating`): 9 deprecated tokens
+- components/tooltips, Tooltip - Plain (`md.comp.plain-tooltip`): 5 deprecated tokens
+- components/tooltips, Tooltip - Rich (`md.comp.rich-tooltip`): 1 deprecated token
+- styles/color/static, Color schemes (`md.sys.color`): 2 deprecated tokens
+- styles/elevation, Elevation (`md.sys.elevation`): 1 deprecated token
+- styles/typography, Type scale (`md.sys.typescale`): 3 deprecated tokens
+
+## Gaps of the token modules: 2
+
+- components/icon-buttons, TOKEN_TABLE 0fe2282006ae098b: "Icon button", which matches 0 sets of the store
+- styles/spacing, MEASUREMENT 20543ce18892f7d9: "Spacing", which matches 0 sets of the store

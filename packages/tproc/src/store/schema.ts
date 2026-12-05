@@ -100,6 +100,15 @@ export type MotionPath = Readonly<{
   standardPath: string;
 }>;
 
+/**
+ * A color given as another token's color, which the CSS layer reads as a
+ * one-hop reference to `baseTokenName`. Upstream resolves it to a `color`, so a
+ * resolved value never has it.
+ */
+export type ColorAndOpacity = Readonly<{
+  baseTokenName: string;
+}>;
+
 /** A `customComposite` property: exactly one value field, as a value has. */
 export type CompositeProperty = Literal &
   Readonly<{
@@ -116,6 +125,7 @@ export type CustomComposite = Readonly<{
  */
 export type Literal = Readonly<{
   color?: TokenColor;
+  colorAndOpacity?: ColorAndOpacity;
   length?: TokenLength;
   shape?: TokenShape;
   type?: TokenType;
@@ -139,9 +149,10 @@ export type Literal = Readonly<{
 
 /**
  * A resolved value's literal fields. They are a value's, except that a resolved
- * `type` holds literals where a value's holds references.
+ * `type` holds literals where a value's holds references, and a resolved value
+ * has no `colorAndOpacity`.
  */
-export type ResolvedLiteral = Omit<Literal, 'type'> &
+export type ResolvedLiteral = Omit<Literal, 'type' | 'colorAndOpacity'> &
   Readonly<{
     type?: ResolvedTokenType;
   }>;
@@ -262,6 +273,8 @@ export type ManifestTable = Readonly<{
   kind: string;
   componentId: string;
   componentName: string;
+  /** The sets that the table carries, in upstream's order (`RD-94` property 15). */
+  tokenSetNames: readonly string[];
 }>;
 
 export type ManifestFile = Readonly<{
@@ -285,4 +298,4 @@ export type Manifest = Readonly<{
   files: readonly ManifestFile[];
 }>;
 
-export const STORE_VERSION = 2;
+export const STORE_VERSION = 4;

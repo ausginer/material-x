@@ -64,7 +64,7 @@ A successful prototype is evidence for a design, not production acceptance. Its 
 
 Recover the authorized phase or unit, goal, governing plan, constraints and completion boundary from the owner's instruction and existing records. Do not require another brief when the plan is sufficient. A branch name alone does not authorize starting or skipping a phase.
 
-Within that boundary, prepare the next settled task through architectural work when needed, implementation, review and remediation. Ordinary implementation choices stay with the implementer. [coordinator.md](coordinator.md#route-one-bounded-task) owns what the coordinator asks the owner, routes to the architect and may not waive, and the authorization required before another phase, a merge or a release.
+Within that boundary, prepare the next settled task through architectural work when needed, implementation, review and remediation. Ordinary implementation choices stay with the implementer. [coordinator.md](coordinator.md#route-one-bounded-task) owns what the coordinator asks the owner, routes to the architect and may not waive, and the authorization required before another phase or a release. [Arm a pull request](coordinator.md#arm-a-pull-request) says which merges the coordinator arms, and the owner merges the rest.
 
 Stop at the authorized boundary and report behavior, reviewed revision, verification and its limits, pending findings and obligations. A completed agent run is not phase acceptance. Finalization follows [handoff.md](handoff.md).
 
@@ -101,7 +101,7 @@ Several units may be open at once, one in each session slot ([coordinator-setup.
 
 - **Opening one.** A unit that builds on another's unmerged work branches from that unit's branch, and its pull request's base is that branch. `verify` runs on it.
 - **While the lower pull request is open,** merge the lower branch into the upper one to bring its changes up.
-- **Merge order.** The lower pull request merges first. The owner merges each one.
+- **Merge order.** The lower pull request merges first. The coordinator arms each one once its base is `main`, unless the owner reserves it, as [`coordinator.md` §Arm a pull request](coordinator.md#arm-a-pull-request) says.
 - **An upper unit waits on decisions.** Its implementation starts after the lower unit's decisions that it builds on are committed, and its plan names them. Those decisions are on the lower unit's branch, with the lower unit's implementation. A plan and its own implementation are one unit, never a stack.
 - **After the lower one squash-merges:**
   1. retarget the upper pull request to `main` (`gh pr edit <number> --base main`), unless GitHub did it when the lower branch was deleted;
@@ -136,19 +136,7 @@ Name the recipient outside the prompt. Use an editable writing block when the UI
 
 Start each task prompt with `Could you please …`, followed by the concrete task. Keep the wording direct and concise.
 
-Every task prompt ends with its recipient stamp on the final line:
-
-```text
-— ARCHITECT
-— IMPLEMENTER
-— REVIEWER
-— INTEGRITY
-— CLEANUP
-— DER
-— CONSOLIDATOR
-```
-
-For an architect prompt, put `Bread rating: N/10` immediately before the stamp. It measures how much architectural reasoning the coordinator has preselected: 1/10 supplies the problem, evidence and constraints; 10/10 leaves only transcription. Aim low. Preserve an owner's concrete hypothesis as a hypothesis the architect can challenge, not a design silently chosen by the coordinator.
+**An architect prompt carries the input for the decision, and nothing of the coordinator's own.** The input is the question, the evidence, the governing records, and the owner's answers, constraints and hypotheses. An owner's hypothesis is written as his, for the architect to test or reject. The coordinator adds no direction: no solution or preferred option, no verdict that a rule, decision or precedent applies, no test form, row or witness, and no structure for the documents. It names a record that bears on the question as input, and whether the record applies is the architect's decision.
 
 An implementation prompt names the unit's branch, which holds its plan, the settled decisions and the implementation boundary. If their expression reveals a contradiction, ask for escalation rather than prescribing an improvised architecture. A review prompt asks what must hold, without prescribing a repair.
 
@@ -158,7 +146,7 @@ Use a challenge sparingly, mainly for initial architecture, a new feature or a m
 
 Explicitly limit the task to counterexamples, contradictory obligations, unjustified bounds and missing discriminating evidence. Isolated probes are allowed; production code, feature tests, existing contracts and decision registers stay unchanged. The report uses the artifact path and schema from [review-findings.md](review-findings.md), with local concern labels. The authoring architect adjudicates it; the challenger does not settle its own concerns.
 
-There is no challenger role definition or launcher profile. Start a fresh architect using [coordinator-setup.md](coordinator-setup.md), end its prompt with `— ARCHITECT`, and state these narrower task boundaries explicitly. A related recheck may reuse it; another independent opinion needs a fresh context.
+There is no challenger role definition. `cl --init challenger` creates an architect session named `Mx Architect Challenger`. For a later challenge, `cl challenger` resumes it and `/clear` gives it a fresh context ([coordinator-setup.md](coordinator-setup.md#start-a-role-session)). State these narrower task boundaries explicitly in its prompt. A related recheck may reuse it; another independent opinion needs a fresh context.
 
 ## Review round
 
@@ -168,6 +156,6 @@ When preparing a round, keep shared context to the revision, scope and canonical
 
 ## Agent configuration
 
-Model and effort are declared in `.claude/agents/*.md`; do not override or silently downgrade them. Use the launch and bootstrap procedure in [coordinator-setup.md](coordinator-setup.md).
+Model and effort are declared in `.claude/agents/*.md`; do not override or silently downgrade them. Start a role session as [coordinator-setup.md](coordinator-setup.md#start-a-role-session) says.
 
 A changed role or resident instruction may remain stale in an existing session. Use a fresh process when verifying such a change. Role write restrictions are not proof of an unchanged production tree; establish that from the diff against the reviewed baseline. A bare `@path` in a role file is not a resident import: dependencies must be explicit read instructions.

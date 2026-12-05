@@ -124,6 +124,7 @@ Use the live example below to inspect interaction states:
 - **A late `<label>`:** A `<label>` or a referenced element that appears after the slider is read when the slider takes focus.
 - **Keyboard:** The native range's keys. In WebKit the horizontal arrow keys don't mirror from right to left: `ArrowRight` increases the value there.
 - **Value:** `valuetext` is announced in place of the number. A host `aria-valuetext` replaces it for assistive technology only.
+- **Press target:** at the default size and `small`, the slider takes presses 2 px above and below its 44 px track, a target 48 px high and as wide as the track, without changing its layout. A press there sets the value at its position along the track. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end padding edge, it lengthens the scrollable area by up to 2 px: a container whose block-end padding is at least that much doesn't scroll for it.
 
 ## Content guidelines
 

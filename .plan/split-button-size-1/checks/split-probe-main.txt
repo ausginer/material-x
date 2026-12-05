@@ -1,0 +1,50 @@
+Probe: .plan/split-button-size-1/checks/split-probe.browser.test.ts.txt, copied to packages/material-x/tests/button/zz-split-probe.browser.test.ts and run with
+  aube exec vitest run -c vitest.config.ts --project browser tests/button/zz-split-probe.browser.test.ts
+from packages/material-x, then deleted. Read at 48d1729c0 (origin/main), Chromium, 2026-12-03.
+Corners are [top-left, top-right, bottom-right, bottom-left] in px, LTR. chevronOffset is the chevron's centre minus the trailing part's centre, in px; negative is toward the leading part.
+
+{ "size": "xsmall", "hostSizeState": [], "height": 32, "leadingPadding": ["16px", "12px" ], "trailingPadding": ["13px", "13px" ], "trailingWidth": 50, "chevronSize": [24, 24 ], "chevronOffsetAtRest": 0, "rest": { "leading": [16, 8, 8, 16 ], "trailing": [8, 16, 16, 8 ]
+ }, "leadingHovered": { "leading": [16, 8, 8, 16 ], "trailing": [8, 16, 16, 8 ]
+ }, "trailingHovered": { "leading": [16, 8, 8, 16 ], "trailing": [8, 16, 16, 8 ]
+ }, "leadingPressed": { "leading": [8, 4, 4, 8 ], "trailing": [8, 16, 16, 8 ]
+ }, "trailingPressed": { "leading": [16, 8, 8, 16 ], "trailing": [16, 16, 16, 16 ]
+ }, "open": { "leading": [16, 8, 8, 16 ], "trailing": [16, 16, 16, 16 ]
+ }, "chevronOffsetOpen": 0
+}
+
+{ "size": "small", "hostSizeState": [], "height": 40, "leadingPadding": ["16px", "12px" ], "trailingPadding": ["13px", "13px" ], "trailingWidth": 50, "chevronSize": [24, 24 ], "chevronOffsetAtRest": 0, "rest": { "leading": [20, 8, 8, 20 ], "trailing": [8, 20, 20, 8 ]
+ }, "leadingHovered": { "leading": [20, 8, 8, 20 ], "trailing": [8, 20, 20, 8 ]
+ }, "trailingHovered": { "leading": [20, 8, 8, 20 ], "trailing": [8, 20, 20, 8 ]
+ }, "leadingPressed": { "leading": [8, 4, 4, 8 ], "trailing": [8, 20, 20, 8 ]
+ }, "trailingPressed": { "leading": [20, 8, 8, 20 ], "trailing": [20, 20, 20, 20 ]
+ }, "open": { "leading": [20, 8, 8, 20 ], "trailing": [20, 20, 20, 20 ]
+ }, "chevronOffsetOpen": 0
+}
+
+{ "size": "medium", "hostSizeState": [], "height": 56, "leadingPadding": ["16px", "12px" ], "trailingPadding": ["13px", "13px" ], "trailingWidth": 50, "chevronSize": [24, 24 ], "chevronOffsetAtRest": 0, "rest": { "leading": [28, 8, 8, 28 ], "trailing": [8, 28, 28, 8 ]
+ }, "leadingHovered": { "leading": [28, 8, 8, 28 ], "trailing": [8, 28, 28, 8 ]
+ }, "trailingHovered": { "leading": [28, 8, 8, 28 ], "trailing": [8, 28, 28, 8 ]
+ }, "leadingPressed": { "leading": [12, 4, 4, 12 ], "trailing": [8, 28, 28, 8 ]
+ }, "trailingPressed": { "leading": [28, 8, 8, 28 ], "trailing": [28, 28, 28, 28 ]
+ }, "open": { "leading": [28, 8, 8, 28 ], "trailing": [28, 28, 28, 28 ]
+ }, "chevronOffsetOpen": 0
+}
+
+{ "size": "large", "hostSizeState": [], "height": 96, "leadingPadding": ["16px", "12px" ], "trailingPadding": ["13px", "13px" ], "trailingWidth": 58, "chevronSize": [32, 32 ], "chevronOffsetAtRest": 0, "rest": { "leading": [48, 16, 16, 48 ], "trailing": [16, 48, 48, 16 ]
+ }, "leadingHovered": { "leading": [48, 16, 16, 48 ], "trailing": [16, 48, 48, 16 ]
+ }, "trailingHovered": { "leading": [48, 16, 16, 48 ], "trailing": [16, 48, 48, 16 ]
+ }, "leadingPressed": { "leading": [16, 12, 12, 16 ], "trailing": [16, 48, 48, 16 ]
+ }, "trailingPressed": { "leading": [48, 16, 16, 48 ], "trailing": [48, 48, 48, 48 ]
+ }, "open": { "leading": [48, 16, 16, 48 ], "trailing": [48, 48, 48, 48 ]
+ }, "chevronOffsetOpen": 0
+}
+
+{ "size": "xlarge", "hostSizeState": [], "height": 136, "leadingPadding": ["16px", "12px" ], "trailingPadding": ["13px", "13px" ], "trailingWidth": 66, "chevronSize": [40, 40 ], "chevronOffsetAtRest": 0, "rest": { "leading": [68, 20, 20, 68 ], "trailing": [20, 68, 68, 20 ]
+ }, "leadingHovered": { "leading": [68, 20, 20, 68 ], "trailing": [20, 68, 68, 20 ]
+ }, "trailingHovered": { "leading": [68, 20, 20, 68 ], "trailing": [20, 68, 68, 20 ]
+ }, "leadingPressed": { "leading": [16, 16, 16, 16 ], "trailing": [20, 68, 68, 20 ]
+ }, "trailingPressed": { "leading": [68, 20, 20, 68 ], "trailing": [68, 68, 68, 68 ]
+ }, "open": { "leading": [68, 20, 20, 68 ], "trailing": [68, 68, 68, 68 ]
+ }, "chevronOffsetOpen": 0
+}
+

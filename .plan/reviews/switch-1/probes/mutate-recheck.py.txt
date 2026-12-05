@@ -1,0 +1,37 @@
+import subprocess, sys, re, os
+ROOT = '/workspaces/worktrees/h/packages/material-x/'
+CORE = 'src/core/elements/HostCheckableCore.ts'
+CSS = 'src/switch/styles/default/main.styles.css'
+SB = 'tests/switch/switch.browser.test.ts'
+SP = 'tests/switch/switch.spec.browser.test.ts'
+W = [
+ ('R3-TASK', [(CORE, "      command() {\n        host.dispatchEvent(", "      async command() {\n        await new Promise((r) => setTimeout(r));\n        host.dispatchEvent(")], SB, 'returns'),
+ ('R3-CANCEL', [(CORE, "          activator.click();", "          host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));\n          host.dispatchEvent(new Event('change', { bubbles: true }));")], SB, 'cancels the click'),
+ ('R4-RING', [(CSS, "  :host(:focus-visible) {\n    outline-color: Highlight;\n  }\n", "")], SP, 'Highlight in forced colours'),
+ ('R1-REST', [(CSS, "  --_rest-inline-size: var(--_with-icon-handle-width);\n  --_rest-block-size: var(--_with-icon-handle-height);", "  --_handle-inline-size: var(--_with-icon-handle-width);\n  --_handle-block-size: var(--_with-icon-handle-height);"), (CSS, ":host(:state(pressed):not(:disabled)) {", ":host(:state(pressed)) {")], SP, 'Space is held'),
+ ('R5-SPACE', [(CORE, "        // The page doesn't scroll.\n        event.preventDefault();\n", "")], SB, "Space's keydown default"),
+ ('R6-RELEASE', [(CORE, "      if (isDisabled) {\n        releaseSpace();\n      }\n", "")], SB, 'once disabled while Space is held'),
+ ('R8-PRESSED-NOT', [(CSS, ":host(:state(pressed):not(:disabled)) {", ":host(:state(pressed)) {")], SB, 'interaction states'),
+ ('R8-FOCUS-NOT', [(CSS, ":host(:focus-visible:not(:disabled)) {", ":host(:focus-visible) {"), (CSS, ":host(:state(checked):focus-visible:not(:disabled)) {", ":host(:state(checked):focus-visible) {")], SB, 'interaction states'),
+]
+engine = sys.argv[1]; only = sys.argv[2:]
+env = dict(os.environ, MX_TEST_ENGINES=engine)
+for wid, changes, test, name in W:
+    if only and wid not in only: continue
+    originals = {}
+    for path, old, new in changes:
+        p = ROOT + path
+        src = originals.setdefault(p, open(p).read())
+        cur = open(p).read()
+        assert cur.count(old) == 1, (wid, old)
+        open(p, 'w').write(cur.replace(old, new))
+    proj = ('spec' if test == SP else 'browser') + ('' if engine == 'chromium' else f'/{engine}')
+    try:
+        out = subprocess.run(['aube','exec','vitest','run','-c','vitest.config.ts','--project',proj,test,'-t',name],
+                             cwd=ROOT, env=env, capture_output=True, text=True, timeout=500).stdout
+    finally:
+        for p, src in originals.items(): open(p, 'w').write(src)
+    out = re.sub(r'\x1b\[[0-9;]*m','',out)
+    fails = [l.strip() for l in out.splitlines() if re.search(r'^\s+×', l)]
+    tot = [l.strip() for l in out.splitlines() if 'Tests ' in l]
+    print(f'{engine} {wid}: {tot} {fails}', flush=True)

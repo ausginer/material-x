@@ -16,12 +16,13 @@
  * - A `release` command given both a tag and a package, or neither, is refused.
  *   Empty values count as not given, as a dispatch's unset inputs are.
  * - `package --directory <dir> --tarball <file>`: steps 6 and 7, on the tarball
- *   that `aube pack` wrote. It writes `<file>.sha256` in `sha256sum`'s format.
+ *   that `npm pack` wrote. It writes `<file>.sha256` in `sha256sum`'s format.
  *   Step 7 also checks a manifest's `"sideEffects": false`: a bare import of
  *   each export, bundled by rolldown, must emit nothing (`repo:RD-30`).
  * - `local <name>`: what `just release-check` runs. It builds the package, runs
- *   its `size` script if it has one, packs it into a temporary directory, and
- *   runs `package` on the tarball.
+ *   its `size` script if it has one, packs it with npm and no lifecycle script
+ *   into a temporary directory (`repo:RD-100` property 2), and runs `package`
+ *   on the tarball.
  *
  * The registry is read over HTTPS from the endpoint that `npm view` reads, and
  * the Actions API through `gh`. It writes `name`, `directory`, `version`,
@@ -1171,9 +1172,10 @@ async function checkLocal(name: string): Promise<Problem[]> {
   const packDirectory = await mkdtemp(join(tmpdir(), 'release-pack-'));
 
   try {
+    // npm's JSON names the tarball without its directory.
     const [{ filename }] = JSON.parse(
       await runChecked(
-        'aube',
+        'npm',
         [
           'pack',
           '--ignore-scripts',
@@ -1185,7 +1187,11 @@ async function checkLocal(name: string): Promise<Problem[]> {
       ),
     ) as [Readonly<{ filename: string }>];
 
-    return await checkTarball(directory, filename, manifest.version);
+    return await checkTarball(
+      directory,
+      join(packDirectory, filename),
+      manifest.version,
+    );
   } finally {
     await rm(packDirectory, { recursive: true, force: true });
   }

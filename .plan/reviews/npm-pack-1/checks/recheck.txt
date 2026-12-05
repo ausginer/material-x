@@ -1,0 +1,30 @@
+Recheck of #504 (reviewer-1, reviewer-2, RD-100's clarification), by the reviewer (Claude) on
+2026-12-04, in worktree b at 4a8fc4657, checked out detached. node v26.13.1, npm 11.20.0, aube 2.10.0.
+One run each, from packages/material-x after aube exec just build (exit=0).
+Every throwaway edit of package.json or the Justfile was restored, and git status was clean after.
+
+W. The publint witness, unmutated.
+   $ aube exec just publint
+   npm notice total files: 332 / Running publint v0.3.25 for <pack_dir>/ydinjs-material-x-0.1.0.tgz... / All good! / exit=0
+
+A discriminating input: braces over files in material-x's `files` (throwaway):
+   "button" replaced by "button/*.{js,ts,map}" and "button/styles"
+   npm pack --dry-run --ignore-scripts --json -> entryCount 332, the unedited count.
+B2. Recipe unmutated (npm):  total files 332, All good!, exit=0
+M3. Recipe packs with aube (`npm pack` -> `aube pack` on Justfile:45):
+    exit=1, 12 errors, the first:
+    1. pkg.exports["./button/button.js"].types is ./button/button.d.ts but the file does not exist.
+    Killed.
+M2. Recipe packs with aube, no edit of files: All good!, exit=0. Survives, and is equivalent today:
+    the two packers give material-x the same 332 files (the feature proof's P3).
+
+B1. A reading, not a mutation: "{button,button-group}" as one entry for the two directories.
+    npm packs 239 files, without the two directories' contents, and publint reports 16 missing
+    export files under the npm recipe too. So braces naming directories don't select their
+    contents under npm either. M3 uses braces over files for that reason.
+
+Static.
+   release.yml:134-138: 72, 76, 78, 74, 55 columns. The parenthetical now follows "no lifecycle script".
+   packages/material-x/Justfile:37-39: 78, 75, 8 columns. It cites repo:RD-100 property 2.
+   git grep for (aube|npm|pnpm|yarn) pack outside .plan and Markdown: release.yml:145,
+   release-check.ts:1180 and material-x/Justfile:45, all npm. No pack site is left over.

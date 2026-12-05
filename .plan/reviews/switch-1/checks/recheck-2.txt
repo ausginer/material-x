@@ -1,0 +1,302 @@
+The second recheck of #455, read 2026-12-02 in slot h at ee92ad12c
+(material-x/switch-1), one engine at a time with nothing else running.
+Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+
+## The affected files, unmutated
+
+- Chromium: tests/switch/ (browser and spec), axe, validatable and
+  traits-baseline: 7 files, 374 rows pass. The node project: 6 files, 78 pass.
+- Firefox, tests/switch/ (browser and spec): 4 files, 137 pass, 10 skipped.
+- WebKit, the same: 4 files, 136 pass, 11 skipped.
+  (No verify run exists on ee92ad12c, so these are read locally.)
+
+## The implementer's four witnesses (../../../switch-1/probes/witness-click.py.txt), repeated
+## W1: without the cancel check: input and change fired by the activator's click listener, not its command
+chromium: tests/switch/switch.browser.test.ts -t "cancel"
+× should fire neither input nor change when a listener cancels the click
+× should fire neither input nor change when a window capture listener cancels a press on the track
+× should fire neither input nor change when a window capture listener cancels a press on the target
+Tests  3 failed | 1 passed | 52 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "cancel"
+× should fire neither input nor change when a listener cancels the click
+× should fire neither input nor change when a window capture listener cancels a press on the track
+× should fire neither input nor change when a window capture listener cancels a press on the target
+Tests  3 failed | 1 passed | 52 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "cancel"
+× should fire neither input nor change when a listener cancels the click
+× should fire neither input nor change when a window capture listener cancels a press on the track
+× should fire neither input nor change when a window capture listener cancels a press on the target
+Tests  3 failed | 1 passed | 52 skipped (56)
+## W2: with input and change a task after the command
+chromium: tests/switch/switch.browser.test.ts -t "returns"
+× should fire input and change after the window's click listeners and before click() returns
+× should fire input and change after the window's click listeners and before dispatchEvent() returns
+Tests  2 failed | 54 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "returns"
+× should fire input and change after the window's click listeners and before click() returns
+× should fire input and change after the window's click listeners and before dispatchEvent() returns
+Tests  2 failed | 54 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "returns"
+× should fire input and change after the window's click listeners and before click() returns
+× should fire input and change after the window's click listeners and before dispatchEvent() returns
+Tests  2 failed | 54 skipped (56)
+## W3: with every click not aimed at the activator replaced at the host, as at 7182ee982
+chromium: tests/switch/switch.browser.test.ts -t "mx-switch click"
+× should give each listener the press’s own click once, with Shift held, on the track
+× should give each listener the press’s own click once, with Shift held, on the target
+× should fire neither input nor change when a window capture listener cancels a <label>’s click
+Tests  3 failed | 7 passed | 46 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "mx-switch click"
+× should give each listener the press’s own click once, with Shift held, on the track
+× should give each listener the press’s own click once, with Shift held, on the target
+× should fire neither input nor change when a window capture listener cancels a <label>’s click
+Tests  3 failed | 7 passed | 46 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "mx-switch click"
+× should give each listener the press’s own click once, with Shift held, on the track
+× should give each listener the press’s own click once, with Shift held, on the target
+× should fire neither input nor change when a window capture listener cancels a <label>’s click
+Tests  3 failed | 7 passed | 46 skipped (56)
+## W4: with a click aimed at the host replaced without reading whether it was cancelled
+chromium: tests/switch/switch.browser.test.ts -t "label"
+× should fire neither input nor change when a window capture listener cancels a <label>’s click
+Tests  1 failed | 1 passed | 54 skipped (56)
+firefox: tests/switch/switch.browser.test.ts -t "label"
+× should fire neither input nor change when a window capture listener cancels a <label>’s click
+Tests  1 failed | 1 passed | 54 skipped (56)
+webkit: tests/switch/switch.browser.test.ts -t "label"
+× should fire neither input nor change when a window capture listener cancels a <label>’s click
+Tests  1 failed | 1 passed | 54 skipped (56)
+
+W3 at the head also fails the <label> row: the record's W3 reading
+(2 failed | 8 passed) was read before the label row's change.
+
+## The second recheck's mutations (../probes/recheck-2-mutations.py.txt)
+## M5-NO-REDIRECT: a press that focuses the activator leaves focus there
+chromium: tests/switch/ browser files
+× should take focus on a press where a native checkbox does, with no ring
+Tests  1 failed | 74 passed (75)
+firefox: tests/switch/ browser files
+× should take focus on a press where a native checkbox does, with no ring
+Tests  1 failed | 64 passed | 10 skipped (75)
+webkit: tests/switch/ browser files
+× should take focus on a press where a native checkbox does, with no ring
+Tests  1 failed | 64 passed | 10 skipped (75)
+
+## M6-NOT-DISABLED: the activator stays enabled while the host is disabled
+chromium: tests/switch/ browser files
+× should fire nothing on a press
+× should fire nothing on a press
+Tests  2 failed | 73 passed (75)
+firefox: tests/switch/ browser files
+× should fire nothing on a press
+× should fire nothing on a press
+Tests  2 failed | 63 passed | 10 skipped (75)
+webkit: tests/switch/ browser files
+× should fire nothing on a press
+× should fire nothing on a press
+Tests  2 failed | 63 passed | 10 skipped (75)
+
+## M7-KEYS-AT-HOST: the keys click the host, so their click is replaced
+chromium: tests/switch/ browser files
+× should give a window capture listener one click on Space, and fire input and change when it stops it
+× should give a window capture listener one click on Enter, and fire input and change when it stops it
+Tests  2 failed | 73 passed (75)
+firefox: tests/switch/ browser files
+× should give a window capture listener one click on Space, and fire input and change when it stops it
+× should give a window capture listener one click on Enter, and fire input and change when it stops it
+Tests  2 failed | 63 passed | 10 skipped (75)
+webkit: tests/switch/ browser files
+× should give a window capture listener one click on Space, and fire input and change when it stops it
+× should give a window capture listener one click on Enter, and fire input and change when it stops it
+Tests  2 failed | 63 passed | 10 skipped (75)
+
+## M8-NOT-HIDDEN: the activator without aria-hidden
+chromium: tests/switch/ browser files
+Tests  75 passed (75)
+firefox: tests/switch/ browser files
+Tests  65 passed | 10 skipped (75)
+webkit: tests/switch/ browser files
+Tests  65 passed | 10 skipped (75)
+
+## M9-TABBABLE: the activator without tabindex -1
+chromium: tests/switch/ browser files
+Tests  75 passed (75)
+firefox: tests/switch/ browser files
+Tests  65 passed | 10 skipped (75)
+webkit: tests/switch/ browser files
+× should move and resize the handle on the fast spatial duration when checked changes
+Tests  1 failed | 64 passed | 10 skipped (75)
+
+M9's one WebKit failure is the motion row read below, which fails without a
+mutation too.
+
+## The accessibility tree, with the activator (../probes/recheck-2-tree.ts)
+
+The implementer's stand-in, with its parts inside
+<button class="activator" type="button" tabindex="-1">, with aria-hidden="true"
+(hidden) and without it (exposed). The c0 host's and handle's lines, and each
+case's activator.
+# chromium hidden
+# chromium 158.0.8127.18
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  c0 aria host                             {"role":"switch","name":"N0","ignored":false,"checked":"false","invalid":"false","focusable":true,"parent":"form"}
+  c0 aria handle                           {"role":"none","name":"","ignored":true,"parent":"none"}
+  c0 aria activator                        {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c1 for activator                         {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c2 wrap activator                        {"role":"none","name":"","ignored":true,"parent":"switch"}
+  c3 by activator                          {"role":"none","name":"","ignored":true,"parent":"switch"}
+# chromium exposed
+# chromium 158.0.8127.18
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  c0 aria host                             {"role":"switch","name":"N0","ignored":false,"checked":"false","invalid":"false","focusable":true,"parent":"form"}
+  c0 aria handle                           {"role":"none","name":"","ignored":true,"parent":"button"}
+  c0 aria activator                        {"role":"button","name":"","ignored":false,"invalid":"false","focusable":true,"parent":"switch"}
+  c1 for activator                         {"role":"button","name":"","ignored":false,"invalid":"false","focusable":true,"parent":"switch"}
+  c2 wrap activator                        {"role":"button","name":"","ignored":false,"invalid":"false","focusable":true,"parent":"switch"}
+  c3 by activator                          {"role":"button","name":"","ignored":false,"invalid":"false","focusable":true,"parent":"switch"}
+# firefox hidden
+# firefox 159.0
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  c0 aria host                             {"description":"","accessibilityId":"592f9bdd-b99a-4d92-b6f1-09c5950dd809","label":"N0","role":"switch","parent":"54715c79-fd84-4ed1-8c6e-801aaa00f904","children":[],"checked":"false","required":"false"}
+  c0 aria handle                           {"accessible":null}
+  c0 aria activator                        {"accessible":null}
+  c1 for activator                         {"accessible":null}
+  c2 wrap activator                        {"accessible":null}
+  c3 by activator                          {"accessible":null}
+# firefox exposed
+# firefox 159.0
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  c0 aria host                             {"description":"","accessibilityId":"e0eb1eba-3e66-40c5-93b1-79bc538e3b9a","label":"N0","role":"switch","parent":"60a72c37-7913-400c-b318-b9e37072a632","children":["db9182a5-ecd8-4e2e-9ed9-e9d61d53db25"],"checked":"false","required":"false"}
+  c0 aria handle                           {"accessible":null}
+  c0 aria activator                        {"description":"","accessibilityId":"db9182a5-ecd8-4e2e-9ed9-e9d61d53db25","label":null,"role":"button","parent":"e0eb1eba-3e66-40c5-93b1-79bc538e3b9a","children":[],"pressed":"undefined","required":"false"}
+  c1 for activator                         {"description":"","accessibilityId":"1c040780-6f7c-47f0-87a5-5abb9661c46c","label":null,"role":"button","parent":"9e277735-55f2-4311-b9c3-84cd1fce37df","children":[],"pressed":"undefined","required":"false"}
+  c2 wrap activator                        {"description":"","accessibilityId":"8866a339-8f53-4890-b249-4aafcb094143","label":null,"role":"button","parent":"78c4a84f-bc12-4054-a049-f4dd57790af8","children":[],"pressed":"undefined","required":"false"}
+  c3 by activator                          {"description":"","accessibilityId":"4c6083ba-4978-4c46-9166-60fdbffc5579","label":null,"role":"button","parent":"aa070f5a-b1e2-44eb-92e6-42821cd031fa","children":[],"pressed":"undefined","required":"false"}
+# webkit hidden
+# webkit 27.2
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  c0 aria host                             {"exists":true,"role":"switch","name":"N0","required":false,"focused":false,"parent":"form"}
+  c0 aria handle                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c0 aria activator                        {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+  c1 for activator                         {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+  c2 wrap activator                        {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+  c3 by activator                          {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+# webkit exposed
+# webkit 27.2
+  label activation: c1 focused=true host click=true; c2 focused=true host click=true
+  c0 aria host                             {"exists":true,"role":"switch","name":"N0","required":false,"focused":false,"parent":"form"}
+  c0 aria handle                           {"exists":true,"role":"","name":"","ignored":true,"parent":"switch"}
+  c0 aria activator                        {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+  c1 for activator                         {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+  c2 wrap activator                        {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+  c3 by activator                          {"exists":true,"role":"button","name":"","ignored":true,"focused":false,"parent":"switch"}
+
+## The probes (../probes/recheck-2-probe.browser.test.ts.txt, and the first
+## recheck's ../probes/recheck-probe.browser.test.ts.txt), at the head
+## chromium
+# Tab and Shift+Tab through the switch
+  "sw after body | after sw before"
+# focus events on a press
+  "mx-switch: [doc:focus host:focus] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+# a wrapping label
+  "sw: click(span,trusted=true),input,change | txt: click(button,trusted=false),input,change"
+# the activator and the target
+  "host 48,48,52x32; activator 48,48,52x32; overflow visible; display block; hit 7px above: press-target"
+# capture cancel of the first click (once)
+  "mx-switch: cap-cancel | mx-checkbox: cap-cancel | native: cap-cancel"
+# capture stopPropagation at window (once)
+  "mx-switch: cap-stop,input,change | mx-checkbox: cap-stop,input,change | native: cap-stop,input,change"
+# clicks seen per press: window capture, document bubble, host
+  "mx-switch: wcap(trusted=true,x=74,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=74,detail=1,shift=true),input,change | mx-checkbox: wcap(trusted=true,x=68,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=68,detail=1,shift=true),input,change | native: wcap(trusted=true,x=54,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=54,detail=1,shift=true),input,change"
+## firefox
+# Tab and Shift+Tab through the switch
+  "sw after body | after sw before"
+# focus events on a press
+  "mx-switch: [doc:focus host:focus] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+# a wrapping label
+  "sw: click(span,trusted=true),input,change | txt: click(button,trusted=false),input,change"
+# the activator and the target
+  "host 48,48,52x32; activator 48,48,52x32; overflow visible; display block; hit 7px above: press-target"
+# capture cancel of the first click (once)
+  "mx-switch: cap-cancel | mx-checkbox: cap-cancel | native: cap-cancel"
+# capture stopPropagation at window (once)
+  "mx-switch: cap-stop,input,change | mx-checkbox: cap-stop,input,change | native: cap-stop,input,change"
+# clicks seen per press: window capture, document bubble, host
+  "mx-switch: wcap(trusted=true,x=74,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=74,detail=1,shift=true),input,change | mx-checkbox: wcap(trusted=true,x=68,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=68,detail=1,shift=true),input,change | native: wcap(trusted=true,x=55,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=55,detail=1,shift=true),input,change"
+## webkit
+# Tab and Shift+Tab through the switch
+  "sw after body | after sw before"
+# focus events on a press
+  "mx-switch: [doc:focus host:focus] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+# a wrapping label
+  "sw: click(span,trusted=true),input,change | txt: click(button,trusted=false),input,change"
+# the activator and the target
+  "host 48,48,52x32; activator 48,48,52x32; overflow visible; display block; hit 7px above: press-target"
+# capture cancel of the first click (once)
+  "mx-switch: cap-cancel | mx-checkbox: cap-cancel | native: cap-cancel"
+# capture stopPropagation at window (once)
+  "mx-switch: cap-stop,input,change | mx-checkbox: cap-stop,input,change | native: cap-stop,input,change"
+# clicks seen per press: window capture, document bubble, host
+  "mx-switch: wcap(trusted=true,x=74,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=74,detail=1,shift=true),input,change | mx-checkbox: wcap(trusted=true,x=68,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=68,detail=1,shift=true),input,change | native: wcap(trusted=true,x=54,detail=1),host(trusted=true,shift=true),dbub(trusted=true,x=54,detail=1,shift=true),input,change"
+
+### The focus events of a press, against e76d09ca4's source and under M5
+(e76d09ca4's HostCheckableCore.ts, src/switch/ and press-target sheet checked
+out over the head, then restored.)
+### E76 chromium: "mx-switch: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+### E76 firefox: "mx-switch: [doc:focus doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+### E76 webkit: "mx-switch: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+### M5 chromium: "mx-switch: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+### M5 firefox: "mx-switch: [doc:focus doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+### M5 webkit: "mx-switch: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false || input: [doc:focus host:focus doc:focusin host:focusin] active=sw visible=false"
+
+### Tab and Shift+Tab under M9 (the activator without tabindex -1)
+### M9 chromium: "sw sw sw | before body after"
+### M9 firefox: "sw sw sw | before body after"
+### M9 webkit: "sw sw sw | before body after"
+
+## Console messages of a press (../probes/recheck-2-console.ts)
+# chromium 158.0.8127.18
+  redirect: active=redirect console=[]
+  stay: active=stay console=[]
+  native: active=native console=[]
+# firefox 159.0
+  redirect: active=redirect console=[]
+  stay: active=stay console=[]
+  native: active=native console=[]
+# webkit 27.2
+  redirect: active=redirect console=[]
+  stay: active=stay console=[]
+  native: active=native console=[]
+Playwright's console event; a DevTools issue that isn't a console message
+isn't read.
+
+## The visual rows, Chromium, locally
+switch.visual.browser.test.ts recorded with -u over e76d09ca4's source (the
+HostCheckableCore.ts, src/switch/ and press-target sheet checked out), then
+recorded again, into an empty directory, over the head's. cmp of each pair:
+  same bytes: switch-disabled-chromium-linux.png
+  same bytes: switch-focused-selected-chromium-linux.png
+  same bytes: switch-focused-unselected-chromium-linux.png
+  same bytes: switch-forced-colors-chromium-linux.png
+  same bytes: switch-hovered-selected-chromium-linux.png
+  same bytes: switch-hovered-unselected-chromium-linux.png
+  same bytes: switch-pressed-selected-chromium-linux.png
+  same bytes: switch-pressed-unselected-chromium-linux.png
+  same bytes: switch-states-ltr-chromium-linux.png
+  same bytes: switch-states-rtl-chromium-linux.png
+The run over the head against e76d09ca4's images also passed, 10 of 10. The
+images were then deleted.
+
+## switch-motion.browser.test.ts, unmutated, WebKit, eight runs at the head
+1: Tests  5 passed (5)
+2: Tests  5 passed (5)
+3: Tests  1 failed | 4 passed (5)
+4: Tests  5 passed (5)
+5: Tests  5 passed (5)
+6: Tests  1 failed | 4 passed (5)
+7: Tests  5 passed (5)
+8: Tests  5 passed (5)
+      2 AssertionError: expected [ 350, 350, 350, 15 ] to strictly equal [ 350, 350, 350 ]
+      2 × should move and resize the handle on the fast spatial duration when checked changes
+CI's webkit job on bdc063a06 (run 46981250218, e76d09ca4's source with the
+recheck's record) failed the same row.

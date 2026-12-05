@@ -1,0 +1,27 @@
+# P0: just update-tokens --release 2026-11-19_06-20-01, the store's own release, on repo/spec-copy-1 at f682d846b with RD-94 property 15's change, 2026-12-02.
+# git status after the update: only manifest.json among the store's files
+ M packages/tproc/tokens/manifest.json
+# git diff --stat packages/tproc/tokens/sets context.json NOTICE: empty, so no set file and no generated CSS changes
+# manifest lines changed other than the new tokenSetNames rows
+-  "storeVersion": 2,
++  "storeVersion": 3,
+-  "fetchDate": "2026-11-27",
++  "fetchDate": "2026-12-02",
+# the update's report
+# Token store conversion
+
+- release: 2026-11-19_06-20-01
+- database 41.1.12 (version 4ae102170fee99b1, published 2026-11-12T16:31:36.692418Z)
+- sets: 180
+- covered copies: 2162, of 335 tokens. Each is a table's copy of another table's token, kept from the copy that covers it.
+- conflicts: 0. A token, set, context or group conflict keeps the table read first. A value conflict is a child node stored without its value's index.
+
+Against the store it replaces: release 2026-11-19_06-20-01, database 41.1.12.
+
+## Tokens added: 0
+
+## Tokens removed: 0
+
+## Deprecations added: 0
+
+## Selected values changed, in the rendered context: 0

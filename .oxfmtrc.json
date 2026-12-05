@@ -2,6 +2,7 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [
     "packages/tproc/tokens",
+    "/m3-spec",
     "packages/material-x/tests/__snapshots__",
     ".plan/free-drag.json",
     ".plan/sortable-basic.json",
@@ -14,5 +15,6 @@
   "printWidth": 80,
   "trailingComma": "all",
   "embeddedLanguageFormatting": "auto",
-  "proseWrap": "never"
+  "proseWrap": "never",
+  "insertFinalNewline": true
 }

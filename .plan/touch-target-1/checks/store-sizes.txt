@@ -1,0 +1,126 @@
+# The sizes of material-x's controls in the token store, read 2026-12-02 by the architect on material-x/touch-target-1
+
+Source: packages/tproc/tokens at the store's release 2026-11-19_06-20-01 (database 41.1.12), through
+packages/tproc/src/store/index.ts, with probes/sizes.ts.txt. Each line is a token and its value in the
+rendered context, in dp. Deprecated tokens are skipped.
+
+## No general target token
+
+Every token name in tokens/sets/*.json matched against target|touch|interactive: one token,
+md.comp.search-bar.contained.avatar.target-size. No component set that material-x draws has one.
+
+## md.comp.button.xsmall
+md.comp.button.xsmall.container.height 32
+
+## md.comp.button.small
+md.comp.button.small.container.height 40
+
+## md.comp.button.medium
+md.comp.button.medium.container.height 56
+
+## md.comp.icon-button.xsmall
+md.comp.icon-button.xsmall.default.leading-space 6
+md.comp.icon-button.xsmall.default.trailing-space 6
+md.comp.icon-button.xsmall.wide.trailing-space 10
+md.comp.icon-button.xsmall.wide.leading-space 10
+md.comp.icon-button.xsmall.narrow.trailing-space 4
+md.comp.icon-button.xsmall.narrow.leading-space 4
+md.comp.icon-button.xsmall.container.height 32
+
+## md.comp.icon-button.small
+md.comp.icon-button.small.default.trailing-space 8
+md.comp.icon-button.small.default.leading-space 8
+md.comp.icon-button.small.container.height 40
+md.comp.icon-button.small.narrow.leading-space 4
+md.comp.icon-button.small.narrow.trailing-space 4
+md.comp.icon-button.small.wide.leading-space 14
+md.comp.icon-button.small.wide.trailing-space 14
+
+## md.comp.icon-button.medium
+md.comp.icon-button.medium.container.height 56
+
+## md.comp.split-button.xsmall
+md.comp.split-button.xsmall.leading-button.leading-space 12
+md.comp.split-button.xsmall.leading-button.trailing-space 10
+md.comp.split-button.xsmall.trailing-button.icon.size 22
+md.comp.split-button.xsmall.trailing-button.trailing-space 13
+md.comp.split-button.xsmall.trailing-button.leading-space 13
+md.comp.split-button.xsmall.container.height 32
+md.comp.split-button.xsmall.between-space 2
+
+## md.comp.split-button.small
+md.comp.split-button.small.container.height 40
+md.comp.split-button.small.between-space 2
+md.comp.split-button.small.leading-button.leading-space 16
+md.comp.split-button.small.leading-button.trailing-space 12
+md.comp.split-button.small.trailing-button.icon.size 22
+md.comp.split-button.small.trailing-button.leading-space 13
+md.comp.split-button.small.trailing-button.trailing-space 13
+
+## md.comp.button-group.connected.xsmall
+md.comp.button-group.connected.xsmall.container.height 32
+md.comp.button-group.connected.xsmall.between-space 2
+
+## md.comp.button-group.connected.small
+md.comp.button-group.connected.small.container.height 40
+md.comp.button-group.connected.small.between-space 2
+
+## md.comp.button-group.standard.xsmall
+md.comp.button-group.standard.xsmall.container.height 32
+md.comp.button-group.standard.xsmall.between-space 18
+
+## md.comp.button-group.standard.small
+md.comp.button-group.standard.small.container.height 40
+md.comp.button-group.standard.small.between-space 12
+
+## md.comp.checkbox
+md.comp.checkbox.container.size 18
+md.comp.checkbox.state-layer.size 40
+
+## md.comp.radio-button
+md.comp.radio-button.state-layer.size 40
+
+## md.comp.slider.xsmall
+md.comp.slider.xsmall.active.handle.height 44
+
+## md.comp.slider.small
+md.comp.slider.small.active.handle.height 44
+
+## md.comp.slider.medium
+md.comp.slider.medium.active.handle.height 52
+
+## md.comp.fab
+md.comp.fab.container.height 56
+
+## md.comp.fab.medium
+md.comp.fab.medium.container.height 80
+
+## md.comp.extended-fab.small
+md.comp.extended-fab.small.container.height 56
+
+## md.comp.list
+md.comp.list.list-item.one-line.container.height 56
+
+## md.comp.menus
+md.comp.menus.menu-item.height 44
+
+## md.comp.icon-button.xsmall
+md.comp.icon-button.xsmall.icon.size 20
+
+## md.comp.icon-button.small
+md.comp.icon-button.small.icon.size 24
+
+## Derived
+
+- An icon button's width is its leading space, its icon and its trailing space: xsmall narrow 28,
+  default 32, wide 40, by 32 high; small narrow 32, default 40, wide 52, by 40 high.
+- A split button's trailing part is 13 + 22 + 13 = 48 wide at xsmall and at small.
+- The text fields and the select have no container-height token: the package gives 56 by hand
+  (repo:RD-86 property 5's table names the select's).
+- Below 48 in an axis: the xsmall and small buttons and icon buttons, the checkbox's and the radio's
+  40 state layer, and the xsmall and small sliders' 44 handle height, which is the track's box.
+  The menu item is 44. Every other size here is 48 or more.
+- The inline extension of a 48 target beyond an icon button, (48 - width) / 2: xsmall narrow 10,
+  default 8, wide 4; small narrow 8, default 4, wide 0. A standard group's between-space, 18 at
+  xsmall and 12 at small, is larger than each of its size's extensions. A connected group's, 2,
+  isn't.

@@ -1,0 +1,33 @@
+# just m3-spec-images styles/shape, read at 9a0357551 on 2026-12-05T15:02Z, with an empty cache for the page
+$ node .scripts/m3-spec/images.ts styles/shape; echo "exit=$?"
+styles/shape: 16 images in /workspaces/worktrees/h/.m3-spec-cache/images/styles/shape/, 16 fetched
+exit=0
+
+# Each file: its size in bytes and its first bytes
+corner-radius-scale-1.png 2  { }
+corner-radius-scale-10.png 157617  211 P N G
+corner-radius-scale-11.png 316596  211 P N G
+corner-radius-scale-2.png 2  { }
+corner-radius-scale-3.png 2  { }
+corner-radius-scale-4.png 2  { }
+corner-radius-scale-5.png 2  { }
+corner-radius-scale-6.png 315013  211 P N G
+corner-radius-scale-7.png 295422  211 P N G
+corner-radius-scale-8.png 18625  211 P N G
+corner-radius-scale-9.png 157839  211 P N G
+overview-principles-1.png 2  { }
+overview-principles-2.png 2  { }
+overview-principles-3.png 2  { }
+overview-principles-4.png 2  { }
+overview-principles-5.png 2  { }
+
+# The same run again: no file is fetched again, so the two-byte files stay
+styles/shape: 16 images in /workspaces/worktrees/h/.m3-spec-cache/images/styles/shape/, 0 fetched
+exit=0
+
+# overview-principles-2.png's address, from m3-spec/pages/styles/shape.md, fetched with curl
+$ curl -sS -D - -o body "https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0c3rf47-3.png?alt=media"
+HTTP/2 200 
+content-type: image/png
+content-length: 2
+body:  { }

@@ -1,0 +1,21 @@
+M1-field-allowlist	.scripts/m3-spec/convert.ts	    if (!fields.kept.includes(key) && !fields.dropped.includes(key)) {	    if (false) {
+M2-email-scan	.scripts/m3-spec/convert.ts	    /[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/iu,	    /(?!)/u,
+M3-tracking	.scripts/m3-spec/links.ts	const TRACKING = /^(?:utm_.*|gl|hl|gclid|fbclid|_ga|_gl)$/u;	const TRACKING = /(?!)/u;
+M4-hidden-block	.scripts/m3-spec/convert.ts	        if (block['isHidden'] === true) {	        if (false) {
+M5-baseline-part	.scripts/m3-spec/convert.ts	    if (heading && isComponentPage(address) && BASELINE.test(heading.text)) {	    if (false) {
+M6-baseline-set	.scripts/m3-spec/build.ts	    if (!set || isLeftOutSet(set.displayName)) {	    if (!set) {
+M6b-deprecated-token	.scripts/m3-spec/build.ts	      .filter((token) => !build.store.isTokenDeprecated(token))	      .filter(() => true)
+M7-variant-table	.scripts/m3-spec/convert.ts	  if (m3 < 0 || expressive < 0) {	  if (true) {
+M8-page-left-out	.scripts/m3-spec/convert.ts	  if (isComponentPage(address) && notRecommended.some(Boolean)) {	  if (false) {
+M9-fresh-chunk	.scripts/m3-spec/fresh.ts	      if (latestChunk(content) !== page.latestChunkTimestamp) {	      if (false) {
+M10-precedence	.scripts/m3-spec/convert.ts	          `${PRECEDENCE} Official pages:`,	          'Official pages:',
+M11-robots	.scripts/m3-spec/pull.ts	      rules.push(new RegExp(`^${pattern}`, 'u'));	      void `^${pattern}`;
+M12-element-refusal	.scripts/m3-spec/html.ts	  if (!ELEMENTS.has(element.tagName)) {	  if (false) {
+M14-two-releases	.scripts/m3-spec/pull.ts	  if (releases.size > 1) {	  if (false) {
+M16-plaintext-element	.scripts/m3-spec/html.ts	    if (node.nodeName !== '#text') {	    if (false) {
+M17-utm-scan	.scripts/m3-spec/convert.ts	    /utm_/u,	    /(?!)/u,
+M19-hidden-section	.scripts/m3-spec/convert.ts	    if (section['isVisible'] === false) {	    if (false) {
+M20-fresh-page-ts	.scripts/m3-spec/fresh.ts	      if (content.updatedTimestamp !== page.updatedTimestamp) {	      if (false) {
+M21-attr-href-only	.scripts/m3-spec/html.ts	        const href = attribute(node, 'href');	        const href = attribute(node, 'href') ?? attribute(node, 'id');
+M22-noContent	.scripts/m3-spec/pull.ts	        noContent.push(`${SITE}${address}`);	        void address;
+M23-store-tables	packages/tproc/scripts/convert.ts	      tableSetNames[i]!.push(set.tokenSetName);	      void i;

@@ -18,7 +18,7 @@ Each package is released by [`.github/workflows/release.yml`](../../.github/work
 
 1. **Agents prepare the release pull request:** the version, the changelog section, on a first release the package's size ceilings at their readings (`repo:RD-27` property 2) and, for a package whose code runs in a browser, the `browserslist` field in its `package.json`, `baseline newly available` before 1.0.0 and `baseline <year>` for the major version's pinned year from 1.0.0, with a reading of the shipped code's platform features against that year at a major version's first release (`repo:RD-27` property 3), and whatever the package's own release plan requires.
    - `just release-check <name>` passes locally, and a [check run](#check-runs) passes on the pull request's head.
-   - The owner merges it, and `verify` passes on the merge commit _M_ on `main`.
+   - The owner tells the coordinator that a release starts, which freezes arming ([`coordinator.md` §Arm a pull request](coordinator.md#arm-a-pull-request)). He merges the release pull request once the merge queue is empty, and `verify` passes on the merge commit _M_ on `main`.
 2. **On a first release,** steps 1 and 2 of [the first publish](#the-first-publish-of-a-package). **On the second release,** [the trusted publisher](#the-trusted-publisher).
 3. **The owner pushes the tag at _M_,** while _M_ is still `main`'s head, and merges nothing until the release run has started:
 
@@ -27,7 +27,7 @@ Each package is released by [`.github/workflows/release.yml`](../../.github/work
    git push origin @ydinjs/<name>@<version>
    ```
 
-   The tag's run dispatches the release run on `main` within seconds.
+   The tag's run dispatches the release run on `main` within seconds. After the release run has started, he tells the coordinator, and the freeze ends.
 
 4. **Before approving, he checks two things:**
    1. **On GitHub,** in the `release` workflow's runs: the run that his tag dispatched is on the branch `main` and succeeded, and its summary names his tag and _M_. GitHub shows the branch. Only a run on `main` can stage, so the branch shows that `main`'s own workflow checked and staged the version.
@@ -61,7 +61,7 @@ gh workflow run release.yml --ref main -f tag=@ydinjs/<name>@<version>
 
 **`dispatch`** is the only job a tag push runs, with `actions: write` and no checkout. It dispatches `release.yml` on `main` with the tag as the `tag` input. So the release runs `main`'s workflow file, and the tagged commit's own file runs nothing.
 
-**`prepare`** runs on a dispatched run, a release or a check, with `contents: read` and `actions: read`. A failed check names itself in an error annotation and in the job summary.
+**`prepare`** runs on a dispatched run, a release or a check, with `contents: read` and `actions: read`. It uses the npm that Node ships, installs none, and prints its version before it packs. A failed check names itself in an error annotation and in the job summary.
 
 1. **The release.** The run names a `tag` or a `package`, not both and not neither. The tag names a workspace package and a semver version, and the package's `package.json` has that version. A check run takes the package from its input and the version from the manifest.
 2. **The commit**, on a release run only:
@@ -92,7 +92,7 @@ Steps 1, 2, 6 and 7 are [`.scripts/release-check.ts`](../../.scripts/release-che
 
 **`stage`** runs only on a release run on `main`, after `prepare`, in the environment `npm`, with `id-token: write` and `actions: read`. It has no checkout.
 
-1. It installs the npm version that the workflow pins.
+1. It checks that the npm that Node ships is 11.15.0 or later, which `npm stage publish` needs. It compares the parts of the version as numbers. Below that floor it fails with an error annotation that names the version it found, and stages nothing.
 2. It downloads the artifact and checks the sha256 that `prepare` recorded.
 3. It runs `npm stage publish` on the tarball, with `--access public`, the dist-tag and `--provenance`.
 4. Its summary gives the stage id, the `shasum`, the tag, the commit, the transparency log's link that npm prints, and the package's npm page.

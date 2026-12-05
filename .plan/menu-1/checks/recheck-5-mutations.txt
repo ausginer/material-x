@@ -1,0 +1,79 @@
+# recheck-5-mutations.py at a30a7f8b2, run 2026-12-02 by the reviewer in slot e, one engine at a time with nothing else running (Playwright's Linux builds).
+
+unmutated	chromium	Tests  225 passed (225)
+m5-block-8	chromium	Tests  6 failed | 219 passed (225)
+    × should pad the container by its block padding
+    × should pad the menu container by its block padding
+m5-block-end	chromium	Tests  6 failed | 219 passed (225)
+    × should pad the container by its block padding
+    × should pad the menu container by its block padding
+m5-divider-none	chromium	Tests  4 failed | 221 passed (225)
+    × should end the line its inline space from the container’s end
+    × should space the line from the item above
+    × should space the line from the item below
+    × should start the line its inline space from the container’s start
+m5-divider-block	chromium	Tests  2 failed | 223 passed (225)
+    × should space the line from the item above
+    × should space the line from the item below
+m5-divider-inline	chromium	Tests  2 failed | 223 passed (225)
+    × should end the line its inline space from the container’s end
+    × should start the line its inline space from the container’s start
+m5-divider-below	chromium	Tests  1 failed | 224 passed (225)
+    × should space the line from the item below
+m5-divider-end	chromium	Tests  1 failed | 224 passed (225)
+    × should end the line its inline space from the container’s end
+
+unmutated	firefox	Tests  225 passed (225)
+m5-block-8	firefox	Tests  6 failed | 219 passed (225)
+    × should pad the container by its block padding
+    × should pad the menu container by its block padding
+m5-block-end	firefox	Tests  6 failed | 219 passed (225)
+    × should pad the container by its block padding
+    × should pad the menu container by its block padding
+m5-divider-none	firefox	Tests  4 failed | 221 passed (225)
+    × should end the line its inline space from the container’s end
+    × should space the line from the item above
+    × should space the line from the item below
+    × should start the line its inline space from the container’s start
+m5-divider-block	firefox	Tests  2 failed | 223 passed (225)
+    × should space the line from the item above
+    × should space the line from the item below
+m5-divider-inline	firefox	Tests  2 failed | 223 passed (225)
+    × should end the line its inline space from the container’s end
+    × should start the line its inline space from the container’s start
+m5-divider-below	firefox	Tests  1 failed | 224 passed (225)
+    × should space the line from the item below
+m5-divider-end	firefox	Tests  1 failed | 224 passed (225)
+    × should end the line its inline space from the container’s end
+
+unmutated	webkit	Tests  225 passed (225)
+m5-block-8	webkit	Tests  6 failed | 219 passed (225)
+    × should pad the container by its block padding
+    × should pad the menu container by its block padding
+m5-block-end	webkit	Tests  7 failed | 218 passed (225)
+    × should pad the container by its block padding
+    × should pad the menu container by its block padding
+    × should space the line from the item above
+m5-divider-none	webkit	Tests  4 failed | 221 passed (225)
+    × should end the line its inline space from the container’s end
+    × should space the line from the item above
+    × should space the line from the item below
+    × should start the line its inline space from the container’s start
+m5-divider-block	webkit	Tests  2 failed | 223 passed (225)
+    × should space the line from the item above
+    × should space the line from the item below
+m5-divider-inline	webkit	Tests  2 failed | 223 passed (225)
+    × should end the line its inline space from the container’s end
+    × should start the line its inline space from the container’s start
+m5-divider-below	webkit	Tests  1 failed | 224 passed (225)
+    × should space the line from the item below
+m5-divider-end	webkit	Tests  1 failed | 224 passed (225)
+    × should end the line its inline space from the container’s end
+
+# WebKit, m5-block-end: the first run above also failed "should space the line from the item above", which the mutation doesn't reach.
+# Not reproduced in 10 more runs of m5-block-end in WebKit: the two files 7 times (the 6 block padding rows fail, nothing else),
+# the menu file alone twice (its 2 block padding rows fail), and the menu file's divider rows alone once (all 4 pass).
+# 4 more unmutated WebKit runs of the two files pass 225 of 225. The first run's assertion text wasn't kept: the script prints row names only.
+# One of the menu-file-alone runs also failed "should draw a pressed item's state layer", a row that this unit doesn't change.
+
+# Unmutated, Chromium: aube exec just test tests/menu tests/select tests/divider -> 10 files passed, 510 passed | 1 skipped (511).

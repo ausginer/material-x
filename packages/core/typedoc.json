@@ -2,9 +2,10 @@
   "$schema": "https://typedoc.org/schema.json",
   "name": "@ydinjs/core",
   "tsconfig": "./tsconfig.json",
-  "entryPoints": ["./docs/api.ts"],
+  "entryPoints": ["./src/**/*.ts"],
   "entryPointStrategy": "resolve",
   "readme": "none",
+  "skipErrorChecking": true,
   "excludePrivate": true,
   "excludeProtected": true,
   "excludeInternal": true,
@@ -24,5 +25,6 @@
     "TraitProps",
     "TraitStaticProps"
   ],
-  "sort": ["source-order"]
+  "sort": ["source-order"],
+  "plugin": ["./docs/check-exports.ts"]
 }

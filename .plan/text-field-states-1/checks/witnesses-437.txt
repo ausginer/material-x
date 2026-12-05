@@ -1,0 +1,89 @@
+# #437 and the feature proof's proof-1: the rows' witnesses and the 144-case dumps, in Chromium (Playwright's build), on material-x/text-field-states-1.
+# Rows: 'hovered and focused' in tests/text-field/text-field.spec.browser.test.ts and tests/select/select.spec.browser.test.ts, as at d603e2e74.
+# Each reading swaps only src/core/styles/field/utils.ts, but the last, which takes 849fa8fde's whole src tree. Vitest's lines without timings.
+
+## before both repairs (e8923dc46's utils.ts)
+     × should draw the empty mx-text-field filled label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-text-field filled label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-text-field filled trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-text-field filled trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-text-field filled active indicator colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-text-field filled active indicator colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field filled label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field filled label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field filled trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field filled trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field filled active indicator colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field filled active indicator colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the empty mx-text-field outlined label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the populated mx-text-field outlined label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-text-field outlined trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-text-field outlined trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-text-field outlined outline colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-text-field outlined outline colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field outlined label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field outlined label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field outlined trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field outlined trailing icon colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field outlined outline colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field outlined outline colour when hovered and focused, in error: true, as when only focused (#437)
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  28 failed | 40 passed | 322 skipped (390)
+     × should draw the empty filled select label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated filled select label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty filled select dropdown arrow colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated filled select dropdown arrow colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty filled select active indicator colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated filled select active indicator colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty outlined select label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated outlined select label colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty outlined select dropdown arrow colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated outlined select dropdown arrow colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the empty outlined select outline colour when hovered and focused, in error: true, as when only focused (#437)
+     × should draw the populated outlined select outline colour when hovered and focused, in error: true, as when only focused (#437)
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed | 24 passed | 88 skipped (124)
+## proof-1's repair alone
+     × should draw the empty mx-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the populated mx-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 64 passed | 322 skipped (390)
+      Tests  36 passed | 88 skipped (124)
+## 849fa8fde's src tree
+     × should draw the empty mx-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the populated mx-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the empty mx-multiline-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+     × should draw the populated mx-multiline-text-field outlined label colour when hovered and focused, in error: false, as when only focused (#437)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 64 passed | 322 skipped (390)
+      Tests  36 passed | 88 skipped (124)
+
+## The review's dump probe (reviews/probes/review-dump.browser.test.ts.txt), compared with its compare.mjs
+# RF-100: #165 reverted (its three lines as before c745267ce) against proof-1's repair, both without #437's:
+cases 144, differing 0
+# proof-1's repair against proof-1's and #437's (e264f783f's utils.ts): the cases that differ
+mx-text-field outlined empty hover focus
+  --_label-text-color: #191d13 -> #3e6700
+  .label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+  label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+mx-text-field outlined populated hover focus
+  --_label-text-color: #191d13 -> #3e6700
+  .label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+  label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+mx-multiline-text-field outlined empty hover focus
+  --_label-text-color: #191d13 -> #3e6700
+  .label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+  label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+mx-multiline-text-field outlined populated hover focus
+  --_label-text-color: #191d13 -> #3e6700
+  .label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+  label color: rgb(25, 29, 19) -> rgb(62, 103, 0)
+cases 144, differing 4
+# e264f783f's utils.ts against the same with a plain :not(:focus-within) for the scoped hover guard, in place of the :where():
+cases 144, differing 0

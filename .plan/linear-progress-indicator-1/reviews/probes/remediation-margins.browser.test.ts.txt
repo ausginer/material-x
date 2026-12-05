@@ -1,0 +1,56 @@
+/**
+ * Recheck probe: how far each remediation row's reading is from its expected
+ * value, against the row's tolerance (1px for the line's ends, 0.01px for the
+ * stop indicator's box). Copied into
+ * packages/material-x/tests/progress-indicator/ to run, then removed.
+ */
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createIndicator, pauseAt, read, runs, WIDTH } from './drawing.ts';
+
+const spring = (ms: number) => {
+  const x = Math.sqrt(50) * (ms / 1000);
+  return 1 - (1 + x) * Math.exp(-x);
+};
+
+it.each([
+  ['over max', '0', '2', spring(200)],
+  ['under 0', '1', '-1', 1 - spring(200)],
+])('margin: clamp %s', async (label, from, to, head) => {
+  const indicator = createIndicator({ value: from });
+  await nextFrame();
+  await nextFrame();
+  indicator.setAttribute('value', to);
+  pauseAt(indicator, 200);
+  const [line] = runs(await read(indicator), 'active');
+  const end = Math.min(Math.max(head * WIDTH, 2), WIDTH - 2) + 2;
+  console.log(
+    JSON.stringify({
+      label,
+      start: line?.start,
+      end: line?.end,
+      expectedEnd: end,
+      error: line ? Math.abs(line.end - end) : null,
+    }),
+  );
+  expect(true).toBe(true);
+});
+
+it('margin: wavy stop at 0.99', async () => {
+  const indicator = createIndicator({ value: '0.99', wavy: '' });
+  await nextFrame();
+  const host = indicator.getBoundingClientRect();
+  const stop = indicator
+    .shadowRoot!.querySelector('.stop')!
+    .getBoundingClientRect();
+  const size = Math.min(4, 0.01 * WIDTH);
+  console.log(
+    JSON.stringify({
+      label: 'stop',
+      endError: Math.abs(stop.right - host.right),
+      widthError: Math.abs(stop.width - size),
+      heightError: Math.abs(stop.height - size),
+    }),
+  );
+  expect(true).toBe(true);
+});

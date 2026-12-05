@@ -1,0 +1,73 @@
+Probes of #429's second recheck at 72b9c236a. Each was copied into tests/select/, run in one engine with --silent=false, and removed.
+
+== probe 1: a disabled option's icons (tests/select/zz-recheck2-probe.browser.test.ts)
+
+import { expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import { expectedColor, nextFrame, paintedColor, settleAnimations } from '../browser.ts';
+
+for (const style of ['standard', 'vibrant'] as const) {
+  it(`probe disabled option icons, ${style}`, async () => {
+    const select = document.createElement('mx-select');
+    select.innerHTML = `<span slot="label">L</span>
+      <mx-option disabled><mx-icon slot="lead">search</mx-icon>Apple<mx-icon slot="trail">check</mx-icon></mx-option>
+      <mx-option>Banana</mx-option><mx-option>Cherry</mx-option>`;
+    select.style.inlineSize = '240px';
+    if (style === 'vibrant') select.setAttribute('color', 'vibrant');
+    select.setAttribute('value', 'Banana');
+    document.body.append(select);
+    await nextFrame();
+    select.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await settleAnimations(select);
+    const option = select.querySelector('mx-option')!;
+    const out: Record<string, unknown> = {};
+    for (const part of ['leading-icon', 'trailing-icon', 'label-text']) {
+      const tokens = [`menu-item.disabled.${part}.color`, `menu-item.disabled.${part}.opacity`];
+      const { values } = await commands.resolveTokenContract({ contract: `menu.${style}`, state: 'default', tokens });
+      const el = part === 'label-text' ? option : option.querySelector(`[slot=${part === 'leading-icon' ? 'lead' : 'trail'}]`)!;
+      const actual = paintedColor(el as HTMLElement, 'color');
+      const expected = expectedColor(values[tokens[0]!]!, values[tokens[1]!]);
+      out[part] = { actual, expected, equal: JSON.stringify(actual) === JSON.stringify(expected) };
+    }
+    console.log(style, JSON.stringify(out));
+    select.remove();
+    expect(true).toBe(true);
+  });
+}
+
+== probe 2: the active option disabled while the menu is open (tests/select/zz-recheck2-probe2.browser.test.ts)
+
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+for (const value of ['Banana', 'none']) {
+  it(`probe active option disabled while open, selected=${value}`, async () => {
+    const select = document.createElement('mx-select');
+    select.innerHTML = `<span slot="label">L</span>
+      <mx-option>Apple</mx-option><mx-option>Banana</mx-option><mx-option>Cherry</mx-option>`;
+    select.style.inlineSize = '240px';
+    if (value !== 'none') select.setAttribute('value', value);
+    document.body.append(select);
+    await nextFrame();
+    select.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await settleAnimations(select);
+    const options = [...select.querySelectorAll('mx-option')];
+    const active = options.find((o) => o.matches(':state(active)'))!;
+    const before = getComputedStyle(active, '::before').opacity;
+    active.toggleAttribute('disabled', true);
+    await nextFrame();
+    console.log(JSON.stringify({
+      value, active: active.textContent, selected: active.matches(':state(selected)'),
+      stillActive: active.matches(':state(active)'),
+      beforeOpacityEnabled: before, beforeOpacityDisabled: getComputedStyle(active, '::before').opacity,
+    }));
+    select.remove();
+    expect(true).toBe(true);
+  });
+}

@@ -1,0 +1,89 @@
+# Witness: badge-offset-not-mirrored
+# Mutation in packages/material-x/src/navigation/styles/item/main.styles.css:
+#   -    inset-inline-start: calc(100% - var(--_item-badge-offset-inline));
+#   +    left: calc(100% - var(--_item-badge-offset-inline));
+#   -    inset-inline-start: calc(100% - var(--_item-badge-large-offset-inline));
+#   +    left: calc(100% - var(--_item-badge-large-offset-inline));
+# Command: aube exec just test-spec tests/navigation/navigation-bar.spec.browser.test.ts --reporter=verbose  (Chromium)
+
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:125 > mx-navigation-bar container contract > should be the container height with a one-line label, vertical 87ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:125 > mx-navigation-bar container contract > should be the container height with a one-line label, horizontal 65ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:136 > mx-navigation-bar container contract > should be as wide as its containing block 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:146 > mx-navigation-bar container contract > should render the container color 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:155 > mx-navigation-bar container contract > should draw no shadow 66ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:170 > mx-navigation-bar container contract > should render the top-left corner 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:170 > mx-navigation-bar container contract > should render the top-right corner 68ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:170 > mx-navigation-bar container contract > should render the bottom-right corner 64ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:170 > mx-navigation-bar container contract > should render the bottom-left corner 70ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:180 > mx-navigation-bar container contract > should render --md-navigation-bar-container-color 64ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:198 > mx-navigation-bar vertical items > 3 items > should share the bar’s width equally 66ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:211 > mx-navigation-bar vertical items > 3 items > should size the indicator and center it on the icon 84ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:244 > mx-navigation-bar vertical items > 3 items > should place the indicator and the label on the block axis 69ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:271 > mx-navigation-bar vertical items > 3 items > should center the label 64ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:198 > mx-navigation-bar vertical items > 4 items > should share the bar’s width equally 66ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:211 > mx-navigation-bar vertical items > 4 items > should size the indicator and center it on the icon 69ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:244 > mx-navigation-bar vertical items > 4 items > should place the indicator and the label on the block axis 65ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:271 > mx-navigation-bar vertical items > 4 items > should center the label 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:198 > mx-navigation-bar vertical items > 5 items > should share the bar’s width equally 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:211 > mx-navigation-bar vertical items > 5 items > should size the indicator and center it on the icon 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:244 > mx-navigation-bar vertical items > 5 items > should place the indicator and the label on the block axis 66ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:271 > mx-navigation-bar vertical items > 5 items > should center the label 66ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 600px 71ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px 63ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:329 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 600px 68ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:329 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 900px 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:353 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 600px 65ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:353 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 900px 68ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > ltr > should keep the items’ widths and center them as the bar widens 82ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px 72ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:295 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px 63ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:329 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 600px 69ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:329 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 900px 68ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:353 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 600px 63ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:353 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 900px 65ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:372 > mx-navigation-bar horizontal items > rtl > should keep the items’ widths and center them as the bar widens 85ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:401 > mx-navigation-bar vertical selection > should paint the indicator of the selected item only 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:423 > mx-navigation-bar vertical selection > should color the icon and the label of item 1 with the active tokens 66ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:423 > mx-navigation-bar vertical selection > should color the icon and the label of item 0 with the inactive tokens 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:440 > mx-navigation-bar vertical selection > should fill the selected icon and bold its label 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:453 > mx-navigation-bar vertical selection > should give an unselected item the variation and weight of its type 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:471 > mx-navigation-bar vertical selection > should render --md-navigation-item-selected-icon-variation 69ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:401 > mx-navigation-bar horizontal selection > should paint the indicator of the selected item only 65ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:423 > mx-navigation-bar horizontal selection > should color the icon and the label of item 1 with the active tokens 67ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:423 > mx-navigation-bar horizontal selection > should color the icon and the label of item 0 with the inactive tokens 69ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:440 > mx-navigation-bar horizontal selection > should fill the selected icon and bold its label 64ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:453 > mx-navigation-bar horizontal selection > should give an unselected item the variation and weight of its type 70ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:471 > mx-navigation-bar horizontal selection > should render --md-navigation-item-selected-icon-variation 63ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item 151ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item 167ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item 117ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item 116ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item 135ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item 147ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an active item 150ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an inactive item 151ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an active item 156ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:533 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an inactive item 133ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item in the indicator’s box and shape 160ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item in the indicator’s box and shape 150ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item in the indicator’s box and shape 123ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item in the indicator’s box and shape 129ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item in the indicator’s box and shape 132ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item in the indicator’s box and shape 135ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an active item in the indicator’s box and shape 164ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an inactive item in the indicator’s box and shape 149ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an active item in the indicator’s box and shape 119ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:556 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an inactive item in the indicator’s box and shape 117ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:577 > mx-navigation-bar state layers > should draw the focus indicator around the vertical indicator 116ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:577 > mx-navigation-bar state layers > should draw the focus indicator around the horizontal indicator 116ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:591 > mx-navigation-bar label > should wrap a long label in a narrow bar, uncut, and grow the bar 66ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in ltr 84ms
+ × |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in rtl 145ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in ltr 87ms
+ × |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in rtl 89ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in ltr 78ms
+ × |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in rtl 86ms
+ ✓ |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in ltr 80ms
+ × |spec (chromium)| tests/navigation/navigation-bar.spec.browser.test.ts:647 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in rtl 88ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 75 passed (79)

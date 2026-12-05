@@ -9,8 +9,13 @@
    * pressed and selected sizes, and `--_shape-full`, resolve against the
    * button's own height. `--md-button-group-inner-corner-size` overrides the
    * resting inner corners only.
+   *
+   * A member's press target is extended along the block axis only: the
+   * members stand 2px apart, so an inline extension would take presses inside
+   * the neighbour's box.
    */
   ::slotted(*) {
+    --_press-target-min-inline-size: 0px;
     --_inner-corner: var(
       --md-button-group-inner-corner-size,
       var(--_inner-corner-corner-size)

@@ -1,0 +1,26 @@
+# The reviewer's live readings at 9c864491a, slot h, 2026-12-02, with gh api graphql (read only).
+
+## 1. GitHub's versions: newest first, the newest at lastEditedAt, the oldest the posted text (createdAt, author)
+# #414 and every open issue with a tier: label: 447 438 437 435 428 426 414 409 403 401 365 326. Each body and comment with versions:
+ok #414 body: versions 7, newest 2026-12-02T18:14:33Z = lastEditedAt 2026-12-02T18:14:33Z, oldest 2026-12-01T17:07:55Z by Lodin = created 2026-12-01T17:07:55Z by Lodin, newest-first true
+ok #414 comment 1: versions 2, newest 2026-12-02T17:57:40Z = lastEditedAt 2026-12-02T17:57:40Z, oldest 2026-12-01T17:12:58Z by Lodin = created 2026-12-01T17:12:58Z by Lodin, newest-first true
+ok #409 body: versions 4, newest 2026-12-01T17:06:28Z = lastEditedAt 2026-12-01T17:06:28Z, oldest 2026-12-01T15:47:19Z by Lodin = created 2026-12-01T15:47:19Z by Lodin, newest-first true
+ok #401 body: versions 6, newest 2026-12-02T14:06:39Z = lastEditedAt 2026-12-02T14:06:39Z, oldest 2026-12-01T13:30:26Z by Lodin = created 2026-12-01T13:30:26Z by Lodin, newest-first true
+ok #365 body: versions 3, newest 2026-11-29T15:05:00Z = lastEditedAt 2026-11-29T15:05:00Z, oldest 2026-11-29T14:37:57Z by Lodin = created 2026-11-29T14:37:57Z by Lodin, newest-first true
+ok #326 body: versions 2, newest 2026-12-02T12:18:47Z = lastEditedAt 2026-12-02T12:18:47Z, oldest 2026-11-27T10:27:35Z by Lodin = created 2026-11-27T10:27:35Z by Lodin, newest-first true
+issues 12, edited items 6, odd 0
+
+## 2. The tool at 9c864491a against bc9ca554a's (written out with git show, then removed), for the same issues: first and last line of the head's output
+#447: #447 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/447 / exit 0
+#438: #438 r0 tier:C OPEN https://github.com/ausginer/material-x/issues/438 / exit 0
+#437: #437 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/437 / exit 0
+#435: #435 r0 tier:B OPEN https://github.com/ausginer/material-x/issues/435 / exit 0
+#428: #428 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/428 / exit 0
+#426: #426 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/426 / exit 0
+#414: #414 r4 tier:A OPEN https://github.com/ausginer/material-x/issues/414 / exit 0
+#409: #409 r3 tier:B OPEN https://github.com/ausginer/material-x/issues/409 / exit 0
+#403: #403 r0 tier:A OPEN https://github.com/ausginer/material-x/issues/403 / exit 0
+#401: #401 r5 tier:A OPEN https://github.com/ausginer/material-x/issues/401 / exit 0
+#365: #365 r2 tier:A OPEN https://github.com/ausginer/material-x/issues/365 / exit 0
+#326: #326 r1 tier:A OPEN https://github.com/ausginer/material-x/issues/326 / exit 0
+# Each issue's output and exit code are identical with both tools.

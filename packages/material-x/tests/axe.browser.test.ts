@@ -73,7 +73,11 @@ const ITEM_NESTED: readonly Violation[] = [
 
 const ICON = '<mx-icon aria-hidden="true">check</mx-icon>';
 const ICON_SLOT = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
+const NAV_ICON = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const LABEL_SLOT = '<span slot="label">Name</span>';
+/** A named menu of two items and a disabled one, with a separator. */
+const MENU =
+  '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
 /** A family of its own, so the document's icon font renders the other icons. */
 const ARROW_FAMILY = 'Keyboard Arrow Down';
 const ARROW_STYLE = `style="--md-icon-font: ${ARROW_FAMILY}"`;
@@ -209,6 +213,24 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       ],
     },
   ],
+  'mx-badge': [
+    {
+      state: 'small, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge></mx-badge></a>',
+    },
+    {
+      state: 'small with a label, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge label="New notification"></mx-badge></a>',
+    },
+    {
+      state: 'large, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge>3</mx-badge></a>',
+    },
+    {
+      state: 'large with a label, in a link',
+      html: '<a href="#inbox">Inbox <mx-badge label="3 unread">3</mx-badge></a>',
+    },
+  ],
   'mx-divider': [
     { state: 'decorative', html: '<mx-divider></mx-divider>', hasNoRule: true },
     {
@@ -240,6 +262,48 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'contained',
       html: '<mx-loading-indicator contained aria-label="Loading"></mx-loading-indicator>',
+    },
+  ],
+  'mx-linear-progress-indicator': [
+    // axe doesn't see the `progressbar` role, which is the internals', so its
+    // `aria-progressbar-name` rule doesn't report the unnamed indicator.
+    {
+      state: 'unnamed',
+      html: '<mx-linear-progress-indicator></mx-linear-progress-indicator>',
+      hasNoRule: true,
+    },
+    {
+      state: 'named',
+      html: '<mx-linear-progress-indicator aria-label="Loading"></mx-linear-progress-indicator>',
+    },
+    {
+      state: 'determinate',
+      html: '<mx-linear-progress-indicator value="0.4" aria-label="Uploading"></mx-linear-progress-indicator>',
+    },
+    {
+      state: 'indeterminate and wavy',
+      html: '<mx-linear-progress-indicator wavy aria-label="Loading"></mx-linear-progress-indicator>',
+    },
+  ],
+  'mx-circular-progress-indicator': [
+    // axe doesn't see the `progressbar` role, which is the internals', so its
+    // `aria-progressbar-name` rule doesn't report the unnamed indicator.
+    {
+      state: 'unnamed',
+      html: '<mx-circular-progress-indicator></mx-circular-progress-indicator>',
+      hasNoRule: true,
+    },
+    {
+      state: 'named',
+      html: '<mx-circular-progress-indicator aria-label="Loading"></mx-circular-progress-indicator>',
+    },
+    {
+      state: 'determinate',
+      html: '<mx-circular-progress-indicator value="0.4" aria-label="Uploading"></mx-circular-progress-indicator>',
+    },
+    {
+      state: 'indeterminate and wavy',
+      html: '<mx-circular-progress-indicator wavy aria-label="Loading"></mx-circular-progress-indicator>',
     },
   ],
   'mx-radio': [
@@ -373,6 +437,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-sortable-list><mx-list-button-item>A</mx-list-button-item><mx-list-button-item disabled>B</mx-list-button-item></mx-sortable-list>',
     },
   ],
+  'mx-menu': [
+    {
+      state: 'closed',
+      html: MENU,
+    },
+    {
+      state: 'open',
+      html: MENU,
+      change(fixture) {
+        fixture.querySelector('mx-menu')!.showPopover();
+      },
+    },
+  ],
+  'mx-menu-item': [
+    {
+      state: 'in an open menu',
+      html: MENU,
+      change(fixture) {
+        fixture.querySelector('mx-menu')!.showPopover();
+      },
+    },
+  ],
   'mx-select': [
     {
       state: 'with a label',
@@ -394,12 +480,12 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       violations: [
         {
           rule: 'aria-input-field-name',
-          target: 'mx-select > .menu',
+          target: 'mx-select > mx-menu',
           owner: 'repo:RD-72',
         },
         {
           rule: 'aria-required-children',
-          target: 'mx-select > .menu',
+          target: 'mx-select > mx-menu',
           owner: 'repo:RD-72',
         },
       ],
@@ -449,6 +535,28 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-slider value="40" error>${LABEL_SLOT}</mx-slider>`,
     },
   ],
+  'mx-switch': [
+    {
+      state: 'unchecked',
+      html: '<mx-switch aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'checked, with icons',
+      html: '<mx-switch checked aria-label="Wi-Fi"><mx-icon slot="selected-icon">check</mx-icon><mx-icon slot="unselected-icon">close</mx-icon></mx-switch>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-switch disabled aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'required with an error',
+      html: '<mx-switch error required aria-label="Wi-Fi"></mx-switch>',
+    },
+    {
+      state: 'with a label element',
+      html: '<label for="s">Wi-Fi</label><mx-switch id="s"></mx-switch>',
+    },
+  ],
   'mx-text-field': [
     {
       state: 'with a label',
@@ -487,6 +595,26 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'disabled',
       html: `<mx-multiline-text-field disabled value="v">${LABEL_SLOT}</mx-multiline-text-field>`,
+    },
+  ],
+  'mx-navigation-bar': [
+    {
+      state: 'named, with vertical items',
+      html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-bar>`,
+    },
+    {
+      state: 'named, with horizontal items',
+      html: `<mx-navigation-bar aria-label="Main" layout="horizontal"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-bar>`,
+    },
+  ],
+  'mx-navigation-item': [
+    {
+      state: 'unselected',
+      html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a">${NAV_ICON}A</mx-navigation-item></mx-navigation-bar>`,
+    },
+    {
+      state: 'selected',
+      html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item></mx-navigation-bar>`,
     },
   ],
   'mx-top-app-bar': [

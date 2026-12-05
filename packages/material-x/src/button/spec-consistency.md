@@ -69,7 +69,7 @@ Exact match. The `border-radius` transition in `default/main.styles.css` animate
 | Filled | Primary / On primary | dark fill, white label | ✅ |
 | Elevated | Surface container low / Primary | light fill, primary label, shadow | ✅ |
 | Tonal | Secondary container / On secondary container | tonal fill, dark label | ✅ |
-| Outlined | Outline variant border / On surface variant | transparent, 1px outline, variant label | ✅ |
+| Outlined | Outline variant border / On surface variant | transparent, outline-variant border of the size's width (1px at XS, S and M, 2px at L, 3px at XL), variant label; a checked outlined switch button draws no visible outline | ✅ |
 | Text | Primary label, invisible container | transparent, primary label, no border | ✅ |
 
 ### Disabled colors

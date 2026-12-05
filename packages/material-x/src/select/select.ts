@@ -28,9 +28,9 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import { useNotchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
-import '../core/styles/elevation/elevation.runtime.ts';
-import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import { useCore } from '../core/utils/useCore.ts';
+import '../menu/menu.ts';
+import type { MenuLike, MenuLikeProps } from '../menu/menu-like.ts';
 import Option, { label } from './option.ts';
 import { SELECT_CTX } from './select-context.ts';
 import type { SelectLike, SelectLikeProps } from './select-like.ts';
@@ -44,7 +44,10 @@ export type {
   OptionProperties,
 } from './option.ts';
 
+export type { MenuColor } from '../menu/menu-like.ts';
+
 export type SelectProperties = SelectLikeProps &
+  MenuLikeProps &
   ValuableProps &
   DisableableProps &
   NameableProps &
@@ -71,6 +74,7 @@ const SelectConstructor: Composed<
   ControlledElementConstructor,
   [
     typeof SelectLike,
+    typeof MenuLike,
     typeof Valuable,
     typeof Disableable,
     typeof Nameable,
@@ -160,6 +164,8 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * @attr {string} value - The value of the selected option. No option is
  *   selected while no option has it.
  * @attr {boolean} outlined - Enables outlined style.
+ * @attr {"vibrant"} color - Draws the menu in the vibrant colour style. Omit
+ *   for the standard one.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data. The form value is the
  *   selected option's value, and nothing is submitted while none is selected.
@@ -178,7 +184,7 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * @csspart label - The label's container.
  * @csspart lead - The leading icon's container.
  * @csspart support - The supporting text's container.
- * @csspart menu - The menu, a popover listbox.
+ * @csspart menu - The menu, an `mx-menu` that is a popover listbox.
  *
  * @cssprop --md-text-field-container-height - Overrides field height.
  * @cssprop --md-text-field-input-line-height - Overrides the value's line
@@ -233,7 +239,7 @@ export default class Select extends SelectConstructor {
       this,
       [selectTemplate],
       { role: 'combobox', ariaHasPopup: 'listbox', ariaExpanded: 'false' },
-      [elevationStyles, defaultStyles, outlinedStyles],
+      [defaultStyles, outlinedStyles],
     );
 
     const root = this.shadowRoot!;
@@ -310,6 +316,13 @@ export default class Select extends SelectConstructor {
       error: via(Bool, (_, value) => {
         toggleState(innards, 'error', value);
       }),
+      color: (_, value) => {
+        if (value == null) {
+          menu.removeAttribute('color');
+        } else {
+          menu.setAttribute('color', value);
+        }
+      },
     });
 
     use(this, {

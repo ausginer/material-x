@@ -1,0 +1,40 @@
+Witnesses for #502 (repo:RD-100 property 2), by the implementer on 2026-12-04,
+in worktree f on repo/npm-pack-1, from origin/repo/aube-workarounds-1 at
+9a567441a, which already holds origin/main. The change applied, uncommitted.
+npm 11.20.0 (/usr/local/bin/npm in the development image), aube 2.10.0.
+One run each.
+
+1. The local release check of core packs with npm.
+   $ aube exec just release-check core
+   exit=1, 179 problems, none of them for LICENSE. They are #499's: core has
+   no `files`, so npm packs src/, tests/ and the configuration files
+   (pack-excluded, pack-files), and no CHANGELOG.md (pack-required); and
+   repository-url, repository-directory. That set is npm's pack of a manifest
+   without `files` (RD-100's reading 1, row "(none)").
+
+2. Each changed package's tarball holds LICENSE as a file.
+   In packages/<p>:
+   $ npm pack --ignore-scripts --json --pack-destination <scratch>
+   $ tar -tvzf <scratch>/<filename> package/LICENSE
+   core:       -rw-r--r-- 0/0 11357 1985-10-26 08:15 package/LICENSE
+   drag:       -rw-r--r-- 0/0 11357 1985-10-26 08:15 package/LICENSE
+   material-x: -rw-r--r-- 0/0 11357 1985-10-26 08:15 package/LICENSE
+   Each package's LICENSE is byte-identical to the root's (cmp).
+
+3. A package whose `files` uses braces packs its built files.
+   A throwaway edit of packages/box-quad/package.json, restored after
+   (git status shows only this unit's files):
+     "files": ["*.{d.ts,js.map,js}", "CHANGELOG.md"]
+   $ aube exec just release-check box-quad
+   exit=0, no problem.
+   $ npm pack --dry-run --ignore-scripts --json      (in packages/box-quad)
+   ["CHANGELOG.md","LICENSE","README.md","index.d.ts","index.js","index.js.map","package.json"]
+
+4. npm's JSON names the tarball without its directory; aube's named its path.
+   In packages/box-quad, with --pack-destination <scratch>:
+   npm pack --ignore-scripts --json   -> "filename": "ydinjs-box-quad-1.0.0.tgz"
+   aube pack --ignore-scripts --json  -> "filename": "<scratch>/ydinjs-box-quad-1.0.0.tgz"
+
+5. The release check's tests.
+   $ aube exec -- vitest run .scripts/release-check.node.test.ts
+   51 passed.

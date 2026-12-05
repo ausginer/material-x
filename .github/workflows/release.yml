@@ -49,9 +49,10 @@ env:
   # The aube that `package.json`'s `packageManager` names, installed with npm's
   # one command outside the checkout (`repo:RD-16` property 9).
   AUBE_VERSION: 2.10.0
-  # The npm that stages the tarball: `npm stage publish` needs 11.15.0 or later
+  # Both jobs run the npm that Node ships. `stage` checks it against this
+  # floor first, because `npm stage publish` needs 11.15.0 or later
   # (`repo:RD-27` property 6).
-  NPM_VERSION: 11.21.2
+  NPM_MIN_VERSION: 11.15.0
 
 # No cache of any kind: a release reads nothing that another workflow wrote.
 jobs:
@@ -127,15 +128,20 @@ jobs:
             echo "The package has no size rows"
           fi
       # Steps 5 to 7: the pack, its checks, and a consumer's install and
-      # type-check of it. The script writes the tarball's sha256 beside it, and
-      # its `shasum` and `integrity`, as npm shows them, to the summary.
+      # type-check of it. npm packs, with no lifecycle script (`repo:RD-100`
+      # property 2), and its JSON names the tarball without its directory. The
+      # step prints npm's version first, the run's only record of which npm
+      # packed. The script writes the tarball's sha256 beside it, and its
+      # `shasum` and `integrity`, as npm shows them, to the summary.
       - id: package
         name: Pack and check the tarball
         env:
           DIRECTORY: ${{ steps.release.outputs.directory }}
         run: |
+          echo "npm $(npm --version)"
           mkdir -p "$RUNNER_TEMP/release"
-          tarball="$(cd "$DIRECTORY" && aube pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/release" | jq -r '.[0].filename')"
+          filename="$(cd "$DIRECTORY" && npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/release" | jq -r '.[0].filename')"
+          tarball="$RUNNER_TEMP/release/$filename"
           node .scripts/release-check.ts package --directory "$DIRECTORY" --tarball "$tarball"
       # Step 8: the tarball and its sha256 for `stage`.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -162,9 +168,18 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: https://registry.npmjs.org
-      - name: Install npm
-        working-directory: ${{ runner.temp }}
-        run: npm install -g "npm@$NPM_VERSION"
+      # It runs before the download, so an npm below the floor stages
+      # nothing. The parts compare as numbers, so 11.9.0 is below 11.15.0.
+      - name: Check npm's version
+        run: |
+          version="$(npm --version)"
+          IFS=. read -r major minor patch <<< "${version%%-*}"
+          IFS=. read -r min_major min_minor min_patch <<< "$NPM_MIN_VERSION"
+          if (( major < min_major || (major == min_major && (minor < min_minor || (minor == min_minor && patch < min_patch))) )); then
+            echo "::error::npm $version is below $NPM_MIN_VERSION, which \`npm stage publish\` needs"
+            exit 1
+          fi
+          echo "npm $version"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release

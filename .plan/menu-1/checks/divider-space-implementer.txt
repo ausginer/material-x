@@ -1,0 +1,10 @@
+# RD-91 property 10's divider space: the four rows' witness, in Chromium (Playwright's build), on material-x/menu-1 at 6f6f7fdd1 with the change.
+# The menu's spec with 'menu.divider.space.block' and 'menu.divider.space.inline' removed from src/menu/styles/default/tokens.ts. Vitest's lines without timings.
+     × should space the line from the item above
+     × should space the line from the item below
+     × should start the line its inline space from the container’s start
+     × should end the line its inline space from the container’s end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 48 passed (52)
+
+# With them: tests/menu/menu.spec.browser.test.ts 52 of 52 pass; tests/menu, tests/select and tests/divider pass 227 with 1 skipped in the browser project, and 283 in the spec project.

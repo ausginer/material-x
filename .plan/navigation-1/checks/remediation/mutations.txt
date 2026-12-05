@@ -1,0 +1,255 @@
+# Remediation of #515's feature proof, at 299c43eaf: the review's mutate.py, with its paths set to this worktree and M11 run on navigation-item-reduced-motion.browser.test.ts
+# python3 mutate.py <engine> bar-values-removed layout-state-ignored animation-both-axes no-transition reduced-motion-rule-removed
+
+## bar-values-removed [chromium] ['Tests  55 failed | 24 passed (79)']
+   x tests/navigation/navigation-bar.spec.browser.test.ts:133 > mx-navigation-bar container contract > should be the container height with a one-line label, horizontal
+   x tests/navigation/navigation-bar.spec.browser.test.ts:133 > mx-navigation-bar container contract > should be the container height with a one-line label, vertical
+   x tests/navigation/navigation-bar.spec.browser.test.ts:154 > mx-navigation-bar container contract > should render the container color
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 3 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 4 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 5 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 3 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 4 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 5 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:409 > mx-navigation-bar horizontal selection > should paint the indicator of the selected item only
+   x tests/navigation/navigation-bar.spec.browser.test.ts:409 > mx-navigation-bar vertical selection > should paint the indicator of the selected item only
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar horizontal selection > should color the icon and the label of item 0 with the inactive tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar horizontal selection > should color the icon and the label of item 1 with the active tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar vertical selection > should color the icon and the label of item 0 with the inactive tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar vertical selection > should color the icon and the label of item 1 with the active tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:448 > mx-navigation-bar horizontal selection > should fill the selected icon and bold its label
+   x tests/navigation/navigation-bar.spec.browser.test.ts:448 > mx-navigation-bar vertical selection > should fill the selected icon and bold its label
+   x tests/navigation/navigation-bar.spec.browser.test.ts:461 > mx-navigation-bar horizontal selection > should give an unselected item the variation and weight of its type
+   x tests/navigation/navigation-bar.spec.browser.test.ts:461 > mx-navigation-bar vertical selection > should give an unselected item the variation and weight of its type
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in rtl
+## layout-state-ignored [chromium] ['Tests  16 failed | 70 passed (86)']
+   x tests/navigation/navigation-bar.browser.test.ts:19 > mx-navigation-bar layout > should give its items the horizontal state with layout="horizontal"
+   x tests/navigation/navigation-bar.browser.test.ts:25 > mx-navigation-bar layout > should follow a change of layout
+   x tests/navigation/navigation-bar.browser.test.ts:38 > mx-navigation-bar layout > should give a moved item the layout of its new bar
+   x tests/navigation/navigation-bar.browser.test.ts:52 > mx-navigation-bar layout > should give an item added later the layout
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 900px
+## animation-both-axes [chromium] ['Tests  2 failed | 17 passed (19)']
+   x tests/navigation/navigation-item.browser.test.ts:200 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+   x tests/navigation/navigation-item.browser.test.ts:228 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+## no-transition [chromium] ['Tests  5 failed | 14 passed (19)']
+   x tests/navigation/navigation-item.browser.test.ts:200 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+   x tests/navigation/navigation-item.browser.test.ts:228 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+   x tests/navigation/navigation-item.browser.test.ts:245 > mx-navigation-item selection motion > should take the expressive fast spatial duration and easing
+   x tests/navigation/navigation-item.browser.test.ts:265 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr
+   x tests/navigation/navigation-item.browser.test.ts:265 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl
+## reduced-motion-rule-removed [chromium] ['Tests  1 failed (1)']
+   x tests/navigation/navigation-item-reduced-motion.browser.test.ts:21 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+## bar-values-removed [firefox] ['Tests  55 failed | 24 passed (79)']
+   x tests/navigation/navigation-bar.spec.browser.test.ts:133 > mx-navigation-bar container contract > should be the container height with a one-line label, horizontal
+   x tests/navigation/navigation-bar.spec.browser.test.ts:133 > mx-navigation-bar container contract > should be the container height with a one-line label, vertical
+   x tests/navigation/navigation-bar.spec.browser.test.ts:154 > mx-navigation-bar container contract > should render the container color
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 3 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 4 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 5 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 3 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 4 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 5 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:409 > mx-navigation-bar horizontal selection > should paint the indicator of the selected item only
+   x tests/navigation/navigation-bar.spec.browser.test.ts:409 > mx-navigation-bar vertical selection > should paint the indicator of the selected item only
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar horizontal selection > should color the icon and the label of item 0 with the inactive tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar horizontal selection > should color the icon and the label of item 1 with the active tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar vertical selection > should color the icon and the label of item 0 with the inactive tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar vertical selection > should color the icon and the label of item 1 with the active tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:448 > mx-navigation-bar horizontal selection > should fill the selected icon and bold its label
+   x tests/navigation/navigation-bar.spec.browser.test.ts:448 > mx-navigation-bar vertical selection > should fill the selected icon and bold its label
+   x tests/navigation/navigation-bar.spec.browser.test.ts:461 > mx-navigation-bar horizontal selection > should give an unselected item the variation and weight of its type
+   x tests/navigation/navigation-bar.spec.browser.test.ts:461 > mx-navigation-bar vertical selection > should give an unselected item the variation and weight of its type
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in rtl
+## layout-state-ignored [firefox] ['Tests  16 failed | 69 passed | 1 skipped (86)']
+   x tests/navigation/navigation-bar.browser.test.ts:19 > mx-navigation-bar layout > should give its items the horizontal state with layout="horizontal"
+   x tests/navigation/navigation-bar.browser.test.ts:25 > mx-navigation-bar layout > should follow a change of layout
+   x tests/navigation/navigation-bar.browser.test.ts:38 > mx-navigation-bar layout > should give a moved item the layout of its new bar
+   x tests/navigation/navigation-bar.browser.test.ts:52 > mx-navigation-bar layout > should give an item added later the layout
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 900px
+## animation-both-axes [firefox] ['Tests  2 failed | 17 passed (19)']
+   x tests/navigation/navigation-item.browser.test.ts:200 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+   x tests/navigation/navigation-item.browser.test.ts:228 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+## no-transition [firefox] ['Tests  5 failed | 14 passed (19)']
+   x tests/navigation/navigation-item.browser.test.ts:200 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+   x tests/navigation/navigation-item.browser.test.ts:228 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+   x tests/navigation/navigation-item.browser.test.ts:245 > mx-navigation-item selection motion > should take the expressive fast spatial duration and easing
+   x tests/navigation/navigation-item.browser.test.ts:265 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr
+   x tests/navigation/navigation-item.browser.test.ts:265 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl
+## reduced-motion-rule-removed [firefox] ['Tests  1 failed (1)']
+   x tests/navigation/navigation-item-reduced-motion.browser.test.ts:21 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+## bar-values-removed [webkit] ['Tests  55 failed | 24 passed (79)']
+   x tests/navigation/navigation-bar.spec.browser.test.ts:133 > mx-navigation-bar container contract > should be the container height with a one-line label, horizontal
+   x tests/navigation/navigation-bar.spec.browser.test.ts:133 > mx-navigation-bar container contract > should be the container height with a one-line label, vertical
+   x tests/navigation/navigation-bar.spec.browser.test.ts:154 > mx-navigation-bar container contract > should render the container color
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 3 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 4 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:219 > mx-navigation-bar vertical items > 5 items > should size the indicator and center it on the icon
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 3 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 4 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:252 > mx-navigation-bar vertical items > 5 items > should place the indicator and the label on the block axis
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:409 > mx-navigation-bar horizontal selection > should paint the indicator of the selected item only
+   x tests/navigation/navigation-bar.spec.browser.test.ts:409 > mx-navigation-bar vertical selection > should paint the indicator of the selected item only
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar horizontal selection > should color the icon and the label of item 0 with the inactive tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar horizontal selection > should color the icon and the label of item 1 with the active tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar vertical selection > should color the icon and the label of item 0 with the inactive tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:431 > mx-navigation-bar vertical selection > should color the icon and the label of item 1 with the active tokens
+   x tests/navigation/navigation-bar.spec.browser.test.ts:448 > mx-navigation-bar horizontal selection > should fill the selected icon and bold its label
+   x tests/navigation/navigation-bar.spec.browser.test.ts:448 > mx-navigation-bar vertical selection > should fill the selected icon and bold its label
+   x tests/navigation/navigation-bar.spec.browser.test.ts:461 > mx-navigation-bar horizontal selection > should give an unselected item the variation and weight of its type
+   x tests/navigation/navigation-bar.spec.browser.test.ts:461 > mx-navigation-bar vertical selection > should give an unselected item the variation and weight of its type
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal focused state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the horizontal hovered state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:552 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical focused state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical focused state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical hovered state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an active item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:575 > mx-navigation-bar state layers > should draw the vertical pressed state layer of an inactive item in the indicator’s box and shape
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a large badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > horizontal > should place a small badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a large badge at its offset from the icon in rtl
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in ltr
+   x tests/navigation/navigation-bar.spec.browser.test.ts:666 > mx-navigation-bar badge > vertical > should place a small badge at its offset from the icon in rtl
+## layout-state-ignored [webkit] ['Tests  16 failed | 69 passed | 1 skipped (86)']
+   x tests/navigation/navigation-bar.browser.test.ts:19 > mx-navigation-bar layout > should give its items the horizontal state with layout="horizontal"
+   x tests/navigation/navigation-bar.browser.test.ts:25 > mx-navigation-bar layout > should follow a change of layout
+   x tests/navigation/navigation-bar.browser.test.ts:38 > mx-navigation-bar layout > should give a moved item the layout of its new bar
+   x tests/navigation/navigation-bar.browser.test.ts:52 > mx-navigation-bar layout > should give an item added later the layout
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > ltr > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:303 > mx-navigation-bar horizontal items > rtl > should place the icon and the label in the indicator at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > ltr > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:337 > mx-navigation-bar horizontal items > rtl > should center the indicator in the bar’s block size at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > ltr > should make each item wider than its indicator on each side at 900px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 600px
+   x tests/navigation/navigation-bar.spec.browser.test.ts:361 > mx-navigation-bar horizontal items > rtl > should make each item wider than its indicator on each side at 900px
+## animation-both-axes [webkit] ['Tests  2 failed | 17 passed (19)']
+   x tests/navigation/navigation-item.browser.test.ts:200 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+   x tests/navigation/navigation-item.browser.test.ts:228 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+## no-transition [webkit] ['Tests  5 failed | 14 passed (19)']
+   x tests/navigation/navigation-item.browser.test.ts:200 > mx-navigation-item selection motion > should grow the indicator on the inline axis only, from the icon’s centre
+   x tests/navigation/navigation-item.browser.test.ts:228 > mx-navigation-item selection motion > should have grown the indicator only partly on the inline axis at a tenth of its duration
+   x tests/navigation/navigation-item.browser.test.ts:245 > mx-navigation-item selection motion > should take the expressive fast spatial duration and easing
+   x tests/navigation/navigation-item.browser.test.ts:265 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in ltr
+   x tests/navigation/navigation-item.browser.test.ts:265 > mx-navigation-item selection motion > should grow a horizontal indicator from the icon’s centre in rtl
+## reduced-motion-rule-removed [webkit] ['Tests  1 failed (1)']
+   x tests/navigation/navigation-item-reduced-motion.browser.test.ts:21 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion

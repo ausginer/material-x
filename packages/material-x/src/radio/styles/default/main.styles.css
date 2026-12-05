@@ -18,13 +18,14 @@
   border-radius: calc(var(--_state-layer-size) / 2);
 }
 
+/*
+ * The input draws nothing and is the press target, which the shared sheet
+ * sizes and places on the host's box.
+ */
 .input {
   all: unset;
-  inline-size: var(--_state-layer-size);
-  aspect-ratio: 1;
 }
 
-.input,
 .on,
 .off {
   grid-area: 1 / 1;

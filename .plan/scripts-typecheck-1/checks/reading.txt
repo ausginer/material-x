@@ -1,0 +1,83 @@
+Readings for #489's plan, by the architect on 2026-12-04, in worktree f at
+origin/main 6f55b885d (repo/scripts-typecheck-1 before the plan's commit), with
+the worktree's dependencies installed. One run each unless stated, on a loaded
+host. Time is wall time; memory is the peak summed VmRSS of the command's
+process tree, sampled every 50 ms by a scratch script.
+
+1. The checker.
+   $ aube exec -- tsrs --version
+   Version 7.1.0-beta (tsrs 7.1.0-beta.tsrs8, microsoft/TypeScript@3e9236361fa9)
+
+2. The root program at the head, with the packages built.
+   $ aube exec -- tsrs -p tsconfig.json --noEmit
+   exit=0 ms=2876 peak_rss_mb=1029
+   exit=0 ms=2733 peak_rss_mb=1022   (second run)
+   For comparison, in packages/material-x:
+   $ aube exec -- tsrs -p tsconfig.json --noEmit
+   exit=0 ms=3099 peak_rss_mb=1153
+
+3. Microsoft's tsc 7.0.2 over the same program.
+   $ aube exec -- tsc -p tsconfig.json
+   packages/material-x/src/core/animations/ripple/ripple.ts(177,44): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CSSStyleSheet'.
+   exit=1
+
+4. A type error in a file that no package's program includes.
+   Appended to .scripts/finding.ts:
+     export const witness489: number = "not a number";
+   $ aube exec -- tsrs -p tsconfig.json --noEmit
+   .scripts/finding.ts(381,14): error TS2322: Type 'string' is not assignable to type 'number'.
+   exit=2
+   With the file restored: exit=0.
+
+5. What the root program reads outside its own include list.
+   $ aube exec -- tsc -p tsconfig.json --listFilesOnly
+   1477 files. Outside node_modules and the include list, grouped:
+   - built declarations at the package roots of box-quad, core, drag, tproc,
+     vite-custom-element-assets and vite-traits-plugin;
+   - packages/material-x/src (184 files) and tests (4), drag's tests (3),
+     tproc's src (14), store (3) and scripts (1), mutator's src (3);
+   - packages/material-x/custom-elements.json and files.json.
+   files.json is tracked. custom-elements.json is ignored (.gitignore line 13)
+   and written by material-x's build-cem recipe; .storybook/docs/cem.ts,
+   ApiTables.tsx and SummaryOrWarning.tsx import it.
+   mutator's package.json exports its source, so mutator needs no build.
+
+6. Without the manifest.
+   packages/material-x/custom-elements.json moved aside, then restored
+   (sha256 checked):
+   $ aube exec -- tsrs -p tsconfig.json --noEmit
+   .storybook/docs/cem.ts(2,26): error TS2307: Cannot find module '../../packages/material-x/custom-elements.json' or its corresponding type declarations.
+   exit=2
+
+7. Which builds the package checks already make.
+   nx.json's targetDefaults give typecheck dependsOn ["^build"]. The
+   workspace dependencies: drag <- box-quad; material-x <- core, drag, tproc;
+   no package depends on vite-custom-element-assets, vite-traits-plugin or
+   mutator. So `nx run-many -t typecheck` over the nine packages builds
+   box-quad, core, drag and tproc, and not the two Vite plugins or
+   material-x's manifest.
+
+8. The builds' cost.
+   $ aube exec -- nx run-many -t build --projects=box-quad,core,drag,tproc --skipNxCache --tui=false
+   exit=0 ms=15720
+   $ aube exec -- nx run-many -t build --projects=vite-custom-element-assets,vite-traits-plugin --skipNxCache --tui=false
+   exit=0 ms=4830
+   $ aube exec -- nx run @ydinjs/material-x:build:cem --skipNxCache --tui=false
+   exit=0 ms=6741
+
+9. Where verify runs the root recipe (.github/workflows/verify.yml).
+   `records` (a reduced run) and `static` (a full run) each run
+   `aube exec just typecheck`. `static` then runs `just typecheck-declarations`.
+
+Reading 7 corrected on 2026-12-04 by the architect, after #498's reviewer-1
+(.plan/reviews/scripts-typecheck-1/feature-proof-claude.md, its reading 5).
+Reading 7 named the workspace dependencies and missed the implicit
+dependencies in the packages' project.json files, which ^build follows too.
+At 6f55b885d:
+   $ git show 6f55b885d:packages/<name>/project.json   (implicitDependencies)
+   box-quad, core, drag, tproc: ["@ydinjs/vite-traits-plugin"]
+   material-x: ["@ydinjs/vite-custom-element-assets","@ydinjs/vite-traits-plugin"]
+So `nx run-many -t typecheck` over the nine packages builds box-quad, core,
+drag, tproc and the two Vite plugins, and not material-x's manifest. The
+review's run of it has the nine checks and seven builds, the seventh
+size-limit-preset-rolldown's.

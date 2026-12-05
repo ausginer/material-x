@@ -27,6 +27,7 @@ import {
   type ValidatableProps,
 } from '@ydinjs/core/traits/validatable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
+import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import { useCore } from '../core/utils/useCore.ts';
 import type { SliderLike, SliderLikeProps } from './slider-like.ts';
 import sliderTemplate from './slider.tpl.html' with { type: 'html' };
@@ -220,7 +221,9 @@ export default class Slider extends SliderConstructor {
       this,
       [sliderTemplate],
       { role: 'none' },
-      [defaultStyles, sizeStyles],
+      // After the slider's sheets, whose `all: unset` on the input would
+      // otherwise reset the press target's position and insets.
+      [defaultStyles, sizeStyles, pressTargetStyles],
       { delegatesFocus: true },
     );
 

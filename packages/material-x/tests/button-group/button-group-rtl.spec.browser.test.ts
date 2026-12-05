@@ -319,7 +319,7 @@ describe.each(DIRECTIONS)('mx-split-button corners with $name', (direction) => {
     return corners[index === 0 ? 2 : 0]!;
   }
 
-  describe.each(PARTS)('$part button', ({ part, index }) => {
+  describe.each(PARTS)('$part button', ({ index }) => {
     it('should have its outer corners at the outer side at rest', async () => {
       const inner = await restingInner(index);
       const [, members] = await create('mx-split-button', direction);
@@ -335,15 +335,16 @@ describe.each(DIRECTIONS)('mx-split-button corners with $name', (direction) => {
     it('should have its outer corners at the outer side while pressed', async () => {
       const [, members] = await create('mx-split-button', direction);
       const button = members[index]!;
-      // The trailing button is a pill while it is pressed.
-      const [inner, outer] =
-        part === 'leading'
-          ? [await innerCorner('pressed'), await pressedOuterCorner()]
-          : [fullOf(button), fullOf(button)];
+      // A pressed part keeps its full outer corners.
+      const inner = await cornerLength(
+        'split-button.small',
+        'pressed',
+        'inner-corner.corner-size',
+      );
 
       expect(
         await whilePressed(button, async () => await readCorners(button)),
-      ).toEqual(inDirection(sidesOf(index, inner, outer), rtl));
+      ).toEqual(inDirection(sidesOf(index, inner, fullOf(button)), rtl));
     });
   });
 

@@ -1,0 +1,189 @@
+# #472 probe at 6f55b885d (origin/main), TypeDoc 0.28.20, v26.13.1, run from packages/core
+
+## Current options (docs/api.ts)
+$ aube exec typedoc --options typedoc.json --json <scratch>/base.json
+[warning] PropsOfList, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits.Props but not included in the documentation
+[warning] AttributeKeys, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits.Props but not included in the documentation
+[warning] MergeValue, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.MergeStatics but not included in the documentation
+[warning] Instances, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.Composed but not included in the documentation
+[warning] Statics, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.Composed but not included in the documentation
+[warning] AttributeDecorator, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits.attribute but not included in the documentation
+[warning] Converters, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits.converters but not included in the documentation
+[warning] Typeable, defined in @ydinjs/core/src/traits/typeable.ts, is referenced by useFormActivation.useFormActivation.host but not included in the documentation
+[warning] TraitClass, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.trait.C but not included in the documentation
+[warning] WritablePrimitive, defined in @ydinjs/core/src/attribute.ts, is referenced by attribute.ConverterOf.to.__type.value but not included in the documentation
+[warning] The following symbols were marked as intentionally not exported, but were either not referenced in the documentation, or were exported:
+	$checkable
+	$disableable
+	$valuable
+	Branded
+	ConstructorStatics
+	FieldReadersFromConverters
+	FieldWritersFromConverters
+	PropsFromTraitFields
+	TraitListProps
+	TraitListStaticProps
+	TraitProps
+	TraitStaticProps
+[info] json generated at <scratch>/base.json
+[warning] Found 0 errors and 11 warnings
+exit 0
+modules 29: attribute useARIA useAttributes useCSSProps useClickActivation useConnected useContext useEvents useFormActivation useKeyboard useMutationObserver useResizeObserver useRovingTabindex useShadowDOM useSlot element emitter traits checkable piirre disableable linkable selectable valuable ActiveDescendant AttributeClaimer DOM Typeahead runtime
+
+## Derived entry points and the check
+$ aube exec typedoc --options ../../.plan/api-reference-modules-1/probes/typedoc.config.ts --json <scratch>/derived.json
+[info] Loaded plugin .plan/api-reference-modules-1/probes/check.ts
+[info] 32 modules: attribute controllers/useARIA controllers/useAttributes controllers/useClickActivation controllers/useConnected controllers/useContext controllers/useCSSProps controllers/useEvents controllers/useFormActivation controllers/useKeyboard controllers/useMutationObserver controllers/useResizeObserver controllers/useRovingTabindex controllers/useShadowDOM controllers/useSlot element emitter traits/attribute-traits traits/checkable traits/composition traits/disableable traits/linkable traits/nameable traits/selectable traits/typeable traits/validatable traits/valuable utils/ActiveDescendant utils/AttributeClaimer utils/DOM utils/runtime utils/Typeahead
+[warning] PropsOfList, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] AttributeKeys, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] MergeValue, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.MergeStatics but not included in the documentation
+[warning] Instances, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] Statics, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] AttributeDecorator, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.attribute but not included in the documentation
+[warning] Converters, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.converters but not included in the documentation
+[warning] TraitClass, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.trait.C but not included in the documentation
+[warning] WritablePrimitive, defined in @ydinjs/core/src/attribute.ts, is referenced by attribute.ConverterOf.to.__type.value but not included in the documentation
+[warning] The following symbols were marked as intentionally not exported, but were either not referenced in the documentation, or were exported:
+	$checkable
+	$disableable
+	$valuable
+	Branded
+	ConstructorStatics
+	FieldReadersFromConverters
+	FieldWritersFromConverters
+	PropsFromTraitFields
+	TraitListProps
+	TraitListStaticProps
+	TraitProps
+	TraitStaticProps
+[info] json generated at <scratch>/derived.json
+[warning] Found 0 errors and 10 warnings
+exit 0
+
+## Mutation: PROBE_DROP=traits/validatable
+$ PROBE_DROP=traits/validatable aube exec typedoc ...
+[info] Loaded plugin .plan/api-reference-modules-1/probes/check.ts
+[error] no module for traits/validatable
+[info] 31 modules: attribute controllers/useARIA controllers/useAttributes controllers/useClickActivation controllers/useConnected controllers/useContext controllers/useCSSProps controllers/useEvents controllers/useFormActivation controllers/useKeyboard controllers/useMutationObserver controllers/useResizeObserver controllers/useRovingTabindex controllers/useShadowDOM controllers/useSlot element emitter traits/attribute-traits traits/checkable traits/composition traits/disableable traits/linkable traits/nameable traits/selectable traits/typeable traits/valuable utils/ActiveDescendant utils/AttributeClaimer utils/DOM utils/runtime utils/Typeahead
+[warning] PropsOfList, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] AttributeKeys, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] MergeValue, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.MergeStatics but not included in the documentation
+[warning] Instances, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] Statics, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] AttributeDecorator, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.attribute but not included in the documentation
+[warning] Converters, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.converters but not included in the documentation
+[warning] TraitClass, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.trait.C but not included in the documentation
+[warning] WritablePrimitive, defined in @ydinjs/core/src/attribute.ts, is referenced by attribute.ConverterOf.to.__type.value but not included in the documentation
+[warning] The following symbols were marked as intentionally not exported, but were either not referenced in the documentation, or were exported:
+	$checkable
+	$disableable
+	$valuable
+	Branded
+	ConstructorStatics
+	FieldReadersFromConverters
+	FieldWritersFromConverters
+	PropsFromTraitFields
+	TraitListProps
+	TraitListStaticProps
+	TraitProps
+	TraitStaticProps
+[error] Found 1 errors and 10 warnings
+exit 4
+
+## Glob entry point, with typedoc.json otherwise unchanged
+$ aube exec typedoc --options typedoc.json --entryPoints './src/**/*.ts' --plugin ../../.plan/api-reference-modules-1/probes/check.ts --json <scratch>/glob.json
+[info] Loaded plugin .plan/api-reference-modules-1/probes/check.ts
+[info] 32 modules: attribute element emitter controllers/useARIA controllers/useAttributes controllers/useCSSProps controllers/useClickActivation controllers/useConnected controllers/useContext controllers/useEvents controllers/useFormActivation controllers/useKeyboard controllers/useMutationObserver controllers/useResizeObserver controllers/useRovingTabindex controllers/useShadowDOM controllers/useSlot traits/attribute-traits traits/checkable traits/composition traits/disableable traits/linkable traits/nameable traits/selectable traits/typeable traits/validatable traits/valuable utils/ActiveDescendant utils/AttributeClaimer utils/DOM utils/Typeahead utils/runtime
+[warning] PropsOfList, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] AttributeKeys, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] MergeValue, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.MergeStatics but not included in the documentation
+[warning] Instances, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] Statics, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.Composed but not included in the documentation
+[warning] AttributeDecorator, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.attribute but not included in the documentation
+[warning] Converters, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.converters but not included in the documentation
+[warning] TraitClass, defined in @ydinjs/core/src/traits/composition.ts, is referenced by traits/composition.trait.C but not included in the documentation
+[warning] WritablePrimitive, defined in @ydinjs/core/src/attribute.ts, is referenced by attribute.ConverterOf.to.__type.value but not included in the documentation
+[warning] The following symbols were marked as intentionally not exported, but were either not referenced in the documentation, or were exported:
+	$checkable
+	$disableable
+	$valuable
+	Branded
+	ConstructorStatics
+	FieldReadersFromConverters
+	FieldWritersFromConverters
+	PropsFromTraitFields
+	TraitListProps
+	TraitListStaticProps
+	TraitProps
+	TraitStaticProps
+[info] json generated at <scratch>/glob.json
+[warning] Found 0 errors and 10 warnings
+exit 0
+
+## Mutation: src/traits/composition.ts opens with a /** @module piirre */ comment, glob entry point
+$ aube exec typedoc --options typedoc.json --entryPoints './src/**/*.ts' --plugin ../../.plan/api-reference-modules-1/probes/check.ts --json <scratch>/module-tag.json
+[info] Loaded plugin .plan/api-reference-modules-1/probes/check.ts
+[error] no module for traits/composition
+[error] module piirre is no subpath
+[info] 32 modules: attribute element emitter controllers/useARIA controllers/useAttributes controllers/useCSSProps controllers/useClickActivation controllers/useConnected controllers/useContext controllers/useEvents controllers/useFormActivation controllers/useKeyboard controllers/useMutationObserver controllers/useResizeObserver controllers/useRovingTabindex controllers/useShadowDOM controllers/useSlot traits/attribute-traits traits/checkable piirre traits/disableable traits/linkable traits/nameable traits/selectable traits/typeable traits/validatable traits/valuable utils/ActiveDescendant utils/AttributeClaimer utils/DOM utils/Typeahead utils/runtime
+[warning] PropsOfList, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] AttributeKeys, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.Props but not included in the documentation
+[warning] MergeValue, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.MergeStatics but not included in the documentation
+[warning] Instances, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.Composed but not included in the documentation
+[warning] Statics, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.Composed but not included in the documentation
+[warning] AttributeDecorator, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.attribute but not included in the documentation
+[warning] Converters, defined in @ydinjs/core/src/traits/attribute-traits.ts, is referenced by traits/attribute-traits.converters but not included in the documentation
+[warning] TraitClass, defined in @ydinjs/core/src/traits/composition.ts, is referenced by piirre.trait.C but not included in the documentation
+[warning] WritablePrimitive, defined in @ydinjs/core/src/attribute.ts, is referenced by attribute.ConverterOf.to.__type.value but not included in the documentation
+[warning] The following symbols were marked as intentionally not exported, but were either not referenced in the documentation, or were exported:
+	$checkable
+	$disableable
+	$valuable
+	Branded
+	ConstructorStatics
+	FieldReadersFromConverters
+	FieldWritersFromConverters
+	PropsFromTraitFields
+	TraitListProps
+	TraitListStaticProps
+	TraitProps
+	TraitStaticProps
+[error] Found 2 errors and 10 warnings
+exit 4
+
+## HTML: glob entry point
+$ aube exec typedoc --options typedoc.json --entryPoints './src/**/*.ts' --out <scratch>/html
+exit 0
+$ grep -o 'href="modules/[^"]*"' <scratch>/html/index.html
+href="modules/attribute.html"
+href="modules/controllers_useARIA.html"
+href="modules/controllers_useAttributes.html"
+href="modules/controllers_useCSSProps.html"
+href="modules/controllers_useClickActivation.html"
+href="modules/controllers_useConnected.html"
+href="modules/controllers_useContext.html"
+href="modules/controllers_useEvents.html"
+href="modules/controllers_useFormActivation.html"
+href="modules/controllers_useKeyboard.html"
+href="modules/controllers_useMutationObserver.html"
+href="modules/controllers_useResizeObserver.html"
+href="modules/controllers_useRovingTabindex.html"
+href="modules/controllers_useShadowDOM.html"
+href="modules/controllers_useSlot.html"
+href="modules/element.html"
+href="modules/emitter.html"
+href="modules/traits_attribute-traits.html"
+href="modules/traits_checkable.html"
+href="modules/traits_composition.html"
+href="modules/traits_disableable.html"
+href="modules/traits_linkable.html"
+href="modules/traits_nameable.html"
+href="modules/traits_selectable.html"
+href="modules/traits_typeable.html"
+href="modules/traits_validatable.html"
+href="modules/traits_valuable.html"
+href="modules/utils_ActiveDescendant.html"
+href="modules/utils_AttributeClaimer.html"
+href="modules/utils_DOM.html"
+href="modules/utils_Typeahead.html"
+href="modules/utils_runtime.html"

@@ -1,0 +1,51 @@
+# PR #498 feature proof, worktree h at 48239d0ce (detached), one run each, aube exec just typecheck unless stated.
+# Memory: peak summed VmRSS of the recipe's process tree, and each tsrs process with its cwd, sampled every 100 ms.
+
+== 1. The recipe at the head, packages already built
+ NX   16 tasks: 16 succeeded
+ NX   2 tasks: 2 succeeded
+tsrs -p tsconfig.json --noEmit
+exit=0 ms=10967 peak_rss_mb=1588
+last package-check tsrs sample at 6274 ms; root tsrs sampled from 9407 to 10848 ms, peak 1024 MB
+most tsrs processes alive in one sample: 1
+
+== 2. W1: appended 'export const witness489review: number = "not a number";' to .scripts/finding.ts, recipe run, file restored from a copy
+.scripts/finding.ts(381,14): error TS2322: Type 'string' is not assignable to type 'number'.
+error: recipe `typecheck` failed on line 152 with exit code 2
+
+== 2. SB: appended 'export const witness489review: number = "not a number";' to .storybook/docs/cem.ts, recipe run, file restored from a copy
+.storybook/docs/cem.ts(168,14): error TS2322: Type 'string' is not assignable to type 'number'.
+error: recipe `typecheck` failed on line 152 with exit code 2
+
+== 2. SBX: appended 'export const witness489review: number = "not a number";' to .storybook/docs/ApiTables.tsx, recipe run, file restored from a copy
+.storybook/docs/ApiTables.tsx(159,14): error TS2322: Type 'string' is not assignable to type 'number'.
+error: recipe `typecheck` failed on line 152 with exit code 2
+
+== 2. CFG: appended 'export const witness489review: number = "not a number";' to vite.config.ts, recipe run, file restored from a copy
+vite.config.ts(10,14): error TS2322: Type 'string' is not assignable to type 'number'.
+error: recipe `typecheck` failed on line 152 with exit code 2
+
+== 3. MCEM: the recipe's build:cem line removed (sed also removed two identical lines of other recipes, which typecheck doesn't run), custom-elements.json removed
+.storybook/docs/cem.ts(2,26): error TS2307: Cannot find module '../../packages/material-x/custom-elements.json' or its corresponding type declarations.
+error: recipe `typecheck` failed on line 151 with exit code 2
+Justfile restored with git checkout; the restored recipe: exit=0, custom-elements.json written again
+
+== 4. MPLUG: the recipe's plugin build line removed, both plugins' clean:build run (index.d.ts gone in both), recipe run
+exit=0. The package checks' typecheck ran 16 tasks, the plugin builds among them. Justfile restored.
+
+== 5. The typecheck task graph (nx run-many -t typecheck ... --graph=stdout)
+@ydinjs/{box-quad,core,drag,tproc,vite-custom-element-assets,vite-traits-plugin}:build, size-limit-preset-rolldown:build, and the nine typecheck tasks.
+nx graph: implicit dependencies on @ydinjs/vite-traits-plugin from box-quad, core, drag, tproc and material-x (project.json), and on @ydinjs/vite-custom-element-assets from material-x. The same at 6f55b885d.
+
+== 6. The plugin build line alone: nx run-many -t build --projects=vite-custom-element-assets,vite-traits-plugin --skipNxCache
+exit=0 ms=1413; exit=0 ms=1724
+
+== 7. From a clean state: aube exec just clean-build (core's index.d.ts, vite-traits-plugin's index.d.ts and custom-elements.json gone), then the recipe
+exit=0 ms=17170 peak_rss_mb=1592
+last package-check tsrs sample at 11151 ms; root tsrs from 15116 ms, peak 1024 MB
+
+== 8. tsc 7.0.2 over the root program: aube exec -- tsc -p tsconfig.json
+packages/material-x/src/core/animations/ripple/ripple.ts(177,44): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CSSStyleSheet'.
+exit=1
+
+git status after every run: clean (build outputs are ignored).

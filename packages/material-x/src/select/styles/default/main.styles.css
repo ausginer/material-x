@@ -1,6 +1,6 @@
 /*
  * What the select adds to the field: the value's text in the input's cell,
- * the dropdown arrow in the trailing column, and the menu.
+ * the dropdown arrow in the trailing column, and the menu's placement.
  *
  * The host is the focus target, and the field draws the focus as the text
  * field does, by `:focus-within`.
@@ -14,14 +14,6 @@
   --_trailing-icon-gap: var(
     --md-text-field-container-padding-inline,
     var(--_container-padding-inline)
-  );
-  /* The elevation's layers are computed where the level is set, and the menu
-   * draws them. */
-  --_level: var(--_menu-container-elevation);
-  --_shadow-color: var(--_menu-container-shadow-color);
-  --_menu-min-block-size: calc(
-    3 * var(--_menu-list-item-container-height) + 2 *
-      var(--_menu-container-padding-block)
   );
 
   outline: none;
@@ -54,7 +46,7 @@
   margin-inline-start: var(--_trailing-icon-gap);
   background-color: var(--_trailing-icon-color);
   clip-path: polygon(29.1667% 41.6667%, 50% 62.5%, 70.8333% 41.6667%);
-  transition: rotate var(--_menu-spatial-duration) var(--_menu-spatial-easing);
+  transition: rotate var(--_arrow-duration) var(--_arrow-easing);
 }
 
 :host(:state(open))::after {
@@ -73,15 +65,21 @@
 
 /* =======================
  * Menu
- * ======================= */
+ * =======================
+ *
+ * The menu is an `mx-menu`, which draws its surface, its elevation and its
+ * motion. These rules are the select's placement, which stand over the
+ * menu's own: at the field, at least as wide as it, and with room for at
+ * least three options. The custom properties that the calculations read are
+ * the menu's own. A change to `mx-menu` or to its items' styles runs the
+ * select's rows, because the select draws through them.
+ */
 .menu {
-  box-sizing: border-box;
-  margin: 0;
-  border: none;
-  padding: var(--_menu-container-padding-block) 0;
-  inset: auto;
+  --_menu-min-block-size: calc(
+    3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
+  );
+
   position-anchor: --field;
-  position-area: block-end span-inline-end;
   position-try-fallbacks:
     flip-block,
     flip-inline,
@@ -92,59 +90,20 @@
     --shrunk flip-block flip-inline,
     --fit,
     --fit flip-inline;
-  position-visibility: anchors-visible;
   min-inline-size: anchor-size(width);
   max-block-size: var(--md-select-menu-max-block-size, none);
-  border-radius: var(--_menu-container-shape);
-  background-color: var(--_menu-container-color);
-  box-shadow:
-    var(--_elevation-umbra), var(--_elevation-penumbra),
-    var(--_elevation-ambient);
-  transform-origin: top;
-  transition:
-    opacity var(--_menu-effects-duration) var(--_menu-effects-easing),
-    scale var(--_menu-spatial-duration) var(--_menu-spatial-easing),
-    display var(--_menu-spatial-duration) allow-discrete,
-    overlay var(--_menu-spatial-duration) allow-discrete;
 }
 
-/* The menu's slot is its scroll container, because Chromium resets the scroll
- * position of an anchored element while an animation runs on it. */
-.menu:popover-open {
-  display: flex;
-  flex-direction: column;
-}
-
+/* The select's slot is the options' scroll container, inside the menu's own,
+ * which then doesn't scroll. So the select reveals the active option in its
+ * own tree. The menu's rule for its slotted children matches the options and
+ * not this slot, which keeps its initial `flex-shrink` and, as a scroll
+ * container, shrinks to the menu's bounded size (RD-91 7.5). */
 .menu slot {
+  display: block;
   min-block-size: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-
-.menu:not(:popover-open) {
-  opacity: 0;
-  scale: 1 0.8;
-}
-
-/* The entry is an animation, because a transition from `@starting-style`
- * resets the menu's scroll position after its first frame in Chromium, which
- * would lose the active option's place. */
-.menu:popover-open {
-  animation:
-    menu-fade var(--_menu-effects-duration) var(--_menu-effects-easing),
-    menu-grow var(--_menu-spatial-duration) var(--_menu-spatial-easing);
-}
-
-@keyframes menu-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes menu-grow {
-  from {
-    scale: 1 0.8;
-  }
 }
 
 /* In an RTL select, the logical area follows the document's direction, and
@@ -166,12 +125,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :host::after,
-  .menu {
+  :host::after {
     transition-duration: 0s;
-  }
-
-  .menu:popover-open {
-    animation-duration: 0s;
   }
 }

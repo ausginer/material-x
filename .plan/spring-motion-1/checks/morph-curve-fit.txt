@@ -1,0 +1,6 @@
+tick 650.0 ms; Compose's spring peaks at 1.095 @ 277.5 ms
+  bezier (0.42, 1.67, 0.21, 0.9): peak 1.092 @ 251 ms, rms 0.044, max 0.121
+  derived linear(), 348 ms spring: peak 1.095 @ 254 ms, rms 0.023, max 0.051
+tick 666.6 ms; Compose's spring peaks at 1.095 @ 277.5 ms
+  bezier (0.42, 1.67, 0.21, 0.9): peak 1.092 @ 257.5 ms, rms 0.038, max 0.114, at 500 ms 0.9965
+  derived linear(), 348 ms spring: peak 1.095 @ 260.5 ms, rms 0.014, max 0.032, at 500 ms 0.9922

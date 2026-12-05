@@ -136,9 +136,20 @@ release-check NAME:
 # Type checking
 # ---------------------------------------------------------------------------
 
-# Type-check all packages
+# Type-check the nine packages, then the root program: the repository's own
+# scripts, its Storybook configuration and its root configuration files. The
+# root check runs after the package checks, never beside one (`repo:RD-92`).
+#
+# The root program reads the built declarations of six packages and
+# material-x's custom elements manifest. The package checks build the six,
+# through `typecheck`'s `^build`: box-quad, core, drag and tproc, and the two
+# Vite plugins, which the packages list as implicit dependencies. The next line
+# writes the manifest, which `.storybook/docs/` imports. A missing input fails
+# the check with TS2307.
 typecheck:
     nx run-many -t typecheck --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x --skipNxCache
+    nx run @ydinjs/material-x:build:cem --skipNxCache
+    tsrs -p tsconfig.json --noEmit
 
 # Type-check every built declaration file as a consumer reads it: with
 # `skipLibCheck` off and no ambient `types` (`repo:RF-51`). It builds every
@@ -196,3 +207,28 @@ oxlint-migrate:
 # Walk a cants call graph from a root callable — `just calls --help` for options
 calls *ARGS:
     node .scripts/call-graph.ts {{ ARGS }}
+
+# ---------------------------------------------------------------------------
+# Material 3 spec copy (`repo:RD-94`)
+# ---------------------------------------------------------------------------
+
+# Pull spec pages into m3-spec/: all, a section or a page, such as
+# `components/switch`. It loads each page in Chromium and runs the build.
+m3-spec-pull *ARGS:
+    node .scripts/m3-spec/pull.ts {{ ARGS }}
+
+# Write the copy's token values from tproc's committed store, offline
+m3-spec-build:
+    node .scripts/m3-spec/build.ts
+
+# Fail when the build would change the copy
+m3-spec-check:
+    node .scripts/m3-spec/build.ts --check
+
+# List the copy's pages whose content changed at the site's current release
+m3-spec-fresh:
+    node .scripts/m3-spec/fresh.ts
+
+# Download one page's images into the git-ignored .m3-spec-cache/
+m3-spec-images PAGE:
+    node .scripts/m3-spec/images.ts {{ PAGE }}

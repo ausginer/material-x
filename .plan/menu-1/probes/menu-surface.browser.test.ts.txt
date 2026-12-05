@@ -1,0 +1,157 @@
+// Copied into packages/material-x/tests/select/ to run, and removed after.
+// Two facts that mx-menu's design rests on, in each engine:
+// 1. Whether a `popovertarget` or `commandfor` invoker is the implicit anchor
+//    of the popover that it opens, when the popover is a custom element's host
+//    whose shadow styles place it with `position-area` and name no anchor.
+// 2. Whether a composing element's own slot, slotted into a menu whose slot
+//    is a flex column scroll container, can be the scroll container itself:
+//    it shrinks to the menu's bounded size, and the menu's slot doesn't scroll.
+import { afterEach, expect, it } from 'vitest';
+
+const frame = async () =>
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+
+const MENU_STYLES = `
+  :host {
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    padding: 8px 0;
+    inset: auto;
+    position-area: block-end span-inline-end;
+  }
+  :host(:popover-open) {
+    display: flex;
+    flex-direction: column;
+    max-block-size: 200px;
+  }
+  .scroller {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+  ::slotted(*) {
+    flex-shrink: 0;
+  }
+`;
+
+class ProbeMenu extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML =
+      `<style>${MENU_STYLES}</style><slot class="scroller"></slot>`;
+  }
+}
+
+class ProbeSelect extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = `
+      <style>
+        :host { display: block; position: absolute; left: 300px; top: 50px; }
+        probe-menu > slot {
+          display: block;
+          flex: 0 1 auto;
+          min-block-size: 0;
+          overflow-y: auto;
+        }
+      </style>
+      <probe-menu popover><slot></slot></probe-menu>`;
+  }
+
+  get menu(): HTMLElement {
+    return this.shadowRoot!.querySelector('probe-menu')!;
+  }
+}
+
+customElements.define('probe-menu', ProbeMenu);
+customElements.define('probe-select', ProbeSelect);
+
+const items = (n: number) =>
+  Array.from(
+    { length: n },
+    (_, i) => `<div style="block-size: 40px">item ${i}</div>`,
+  ).join('');
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+
+for (const invoker of ['popovertarget', 'commandfor'] as const) {
+  it(`reads the implicit anchor of a ${invoker} invoker`, async () => {
+    const attribute =
+      invoker === 'popovertarget'
+        ? 'popovertarget="m"'
+        : 'commandfor="m" command="toggle-popover"';
+    document.body.innerHTML = `
+      <button style="position: absolute; left: 200px; top: 100px; block-size: 40px" ${attribute}>open</button>
+      <probe-menu id="m" popover>${items(3)}</probe-menu>`;
+    const button = document.querySelector('button')!;
+    const menu = document.querySelector<HTMLElement>('probe-menu')!;
+
+    button.click();
+    await frame();
+
+    const b = button.getBoundingClientRect();
+    const m = menu.getBoundingClientRect();
+    const result = {
+      open: menu.matches(':popover-open'),
+      menuTop: Math.round(m.top),
+      buttonBottom: Math.round(b.bottom),
+      menuLeft: Math.round(m.left),
+      buttonLeft: Math.round(b.left),
+    };
+    console.log(`PROBE ${invoker} ${JSON.stringify(result)}`);
+    expect(result.open).toBe(true);
+  });
+}
+
+it('reads a slotted scroll container in a bounded menu', async () => {
+  document.body.innerHTML = `<probe-select>${items(20)}</probe-select>`;
+  const select = document.querySelector<ProbeSelect>('probe-select')!;
+  const menu = select.menu;
+  const own = menu.querySelector('slot')!;
+  const inner = menu.shadowRoot!.querySelector<HTMLElement>('.scroller')!;
+
+  menu.showPopover();
+  await frame();
+
+  own.scrollTop = 200;
+  await frame();
+
+  const result = {
+    menuHeight: Math.round(menu.getBoundingClientRect().height),
+    ownClient: own.clientHeight,
+    ownScroll: own.scrollHeight,
+    ownScrollTop: own.scrollTop,
+    innerClient: inner.clientHeight,
+    innerScroll: inner.scrollHeight,
+    innerScrollTop: inner.scrollTop,
+  };
+  console.log(`PROBE nested ${JSON.stringify(result)}`);
+  expect(result.ownScrollTop).toBeGreaterThan(0);
+});
+
+it('reads the menu slot as the scroll container when nothing scrolls in it', async () => {
+  document.body.innerHTML = `<probe-menu popover>${items(20)}</probe-menu>`;
+  const menu = document.querySelector<HTMLElement>('probe-menu')!;
+  const inner = menu.shadowRoot!.querySelector<HTMLElement>('.scroller')!;
+
+  menu.showPopover();
+  await frame();
+  inner.scrollTop = 200;
+  await frame();
+
+  const result = {
+    menuHeight: Math.round(menu.getBoundingClientRect().height),
+    innerClient: inner.clientHeight,
+    innerScroll: inner.scrollHeight,
+    innerScrollTop: inner.scrollTop,
+    firstItemHeight: Math.round(
+      menu.firstElementChild!.getBoundingClientRect().height,
+    ),
+  };
+  console.log(`PROBE standalone ${JSON.stringify(result)}`);
+  expect(result.innerScrollTop).toBeGreaterThan(0);
+});

@@ -62,7 +62,7 @@ A finalized handoff identifies:
 
 Use the existing scoped record vocabulary from [review-findings.md](review-findings.md); do not add another identifier register. A finding that outlives the unit is proposed in the closing message, and the architect opens its issue ([findings.md](findings.md#registering)). No role other than the architect writes a finding's number. Reviews preserve the commit actually read and their independent scope.
 
-The closing message is normally three to five short lines: status, resulting commit or reviewed revision, record path, and next action or blocker. State missing verification plainly. The message returns to the coordinator as [coordinator-setup.md](coordinator-setup.md) describes: the owner relays it, or you send it with `SendMessage` when a `coordinator` session sent the task.
+The closing message is normally three to five short lines: status, resulting commit or reviewed revision, record path, and next action or blocker. State missing verification plainly. The message returns to the coordinator as [coordinator-setup.md](coordinator-setup.md) describes: the owner relays it, or, when a `coordinator` session sent the task, you send it as your role definition's _Returning to a coordinator session_ says.
 
 Before returning, save cited evidence in the owning record and stop the unit's background processes. The agent that created a scratch probe, worktree or build directory removes it after that, once it is no longer needed, and removes nothing it did not create. Preserve unrelated edits, other sessions' work and shared caches; state the owner and purpose of retained scratch work.
 
@@ -80,6 +80,8 @@ For a runnable prototype in an assigned isolated worktree, follow [Architecture 
 ## Publish the branch
 
 **A finalized handoff is pushed, not only committed.** Once the unit's last commit is in, `git push` the current work branch to `origin`, and push nothing else; the next role needs the finished state, not the intermediate ones.
+
+**Fetch before each push** (`repo:RD-96` property 10). Run `git fetch origin`, and when `origin/<branch>` has commits that your branch doesn't, merge it into your branch before you push. Resolve a push rejected as a non-fast-forward the same way, never by a force-push.
 
 **A pull request whose unit changes what a visual row draws opens with the `record-baselines` label,** unless its branch changes `.github/`, as [test-architecture.md](test-architecture.md#what-screenshots-prove--and-dont) says.
 

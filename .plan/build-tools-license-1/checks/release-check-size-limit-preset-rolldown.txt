@@ -1,0 +1,24 @@
+$ aube exec just release-check size-limit-preset-rolldown   # in worktree d at origin/main be29a3c5a
+node .scripts/release-check.ts local size-limit-preset-rolldown
+::error title=release-check package::no workspace package is named size-limit-preset-rolldown
+**The release check failed:**
+
+- `package`: no workspace package is named size-limit-preset-rolldown
+error: recipe `release-check` failed on line 133 with exit code 1
+exit=1
+
+$ aube pack --pack-destination <scratch>   # in packages/size-limit-preset-rolldown
+$ node .scripts/release-check.ts package --directory packages/size-limit-preset-rolldown --tarball <scratch>/size-limit-preset-rolldown-0.1.0.tgz
+::error title=release-check pack-required::the pack holds no README.md
+::error title=release-check pack-required::the pack holds no LICENSE
+::error title=release-check pack-required::the pack holds no CHANGELOG.md
+::error title=release-check repository-url::repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+::error title=release-check repository-directory::repository.directory is undefined, not packages/size-limit-preset-rolldown
+**The release check failed:**
+
+- `pack-required`: the pack holds no README.md
+- `pack-required`: the pack holds no LICENSE
+- `pack-required`: the pack holds no CHANGELOG.md
+- `repository-url`: repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+- `repository-directory`: repository.directory is undefined, not packages/size-limit-preset-rolldown
+exit=1

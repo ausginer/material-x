@@ -1,0 +1,169 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './navigation-bar.stories';
+
+export const TAG = 'mx-navigation-bar';
+export const ITEM_TAG = 'mx-navigation-item';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/navigation/navigation-bar.js';
+import '@ydinjs/material-x/navigation/navigation-item.js';`;
+export const usageSnippet = `<mx-navigation-bar aria-label="Main">
+  <mx-navigation-item href="/" selected>
+    <mx-icon slot="icon">home</mx-icon>
+    Home
+  </mx-navigation-item>
+  <mx-navigation-item href="/inbox">
+    <mx-icon slot="icon">inbox</mx-icon>
+    Inbox
+  </mx-navigation-item>
+</mx-navigation-bar>`;
+export const placementSnippet = `mx-navigation-bar {
+  position: fixed;
+  inset: auto 0 0;
+}`;
+export const layoutSnippet = `const bar = document.querySelector('mx-navigation-bar');
+const medium = matchMedia('(width >= 600px)');
+function update() {
+  if (medium.matches) {
+    bar.setAttribute('layout', 'horizontal');
+  } else {
+    bar.removeAttribute('layout');
+  }
+}
+medium.addEventListener('change', update);
+update();`;
+export const badgeSnippet = `<mx-navigation-item href="/inbox">
+  <mx-icon slot="icon">inbox</mx-icon>
+  Inbox
+  <mx-badge slot="badge" label="3 unread">3</mx-badge>
+</mx-navigation-item>`;
+export const variationSnippet = `mx-navigation-item {
+  --md-navigation-item-selected-icon-variation: 'wght' 700;
+}`;
+
+<Meta of={Stories} />
+
+# Navigation bar
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+Each item needs `href`, a label and an icon. An item without one of them isn't supported.
+
+## Examples
+
+### Vertical items
+
+<Canvas of={Stories.Vertical} />
+
+### Horizontal items
+
+<Canvas of={Stories.Horizontal} />
+
+### Selected icon without a fill axis
+
+<Canvas of={Stories.SelectedIconVariation} />
+
+## Playground
+
+<LinkTo kind="Navigation bar" story="Playground">
+  Playground
+</LinkTo>
+
+## Layout
+
+- Omitted, `layout` gives vertical items: the label below the icon. The items share the bar's width equally.
+- `layout="horizontal"` gives horizontal items: the icon beside the label. The items keep their width, and the bar centres them.
+- The bar states no breakpoint. Material uses the bar with vertical items in compact windows, under 600px, and with horizontal items in medium windows, from 600px to 839px. Expanded and wider windows use a navigation rail. The page sets `layout` by its own window size class:
+
+<Source code={layoutSnippet} language="js" />
+
+## Position and selection
+
+- The bar is as wide as its containing block, and doesn't position itself. The page places it at the window's bottom.
+
+<Source code={placementSnippet} language="css" />
+
+- The page selects the item of the current destination with `selected`. Neither the bar nor the item changes `selected`, and the bar doesn't keep one item selected. A page that routes in script sets `selected` when the route changes.
+
+## Badges
+
+The `badge` slot of an item takes an `mx-badge`, which the item places at its icon's top trailing corner. The badge is read after the label.
+
+<Source code={badgeSnippet} language="html" />
+
+<Canvas of={Stories.Badges} />
+
+## Selected icon
+
+A selected item's icon takes `font-variation-settings: 'FILL' 1`, which fills a Material Symbols icon. For an icon font with no fill axis, set another variation, or put another icon in the slot when the item is selected.
+
+<Source code={variationSnippet} language="css" />
+
+## Accessibility
+
+- **Landmark:** the bar is a `navigation` landmark. Name it with `aria-label`, such as `"Main"`.
+- **Items:** each item is a link, named by its label and its badge. A selected item's link has `aria-current="page"`.
+- **Keyboard:** Tab moves to each item in order. Enter follows the link. Space doesn't: on the web, Space on a link scrolls the page, as in every browser, and the link pattern activates with Enter only.
+- **Selection** shows through the filled icon and the bold label as well as the indicator, so it stays visible in forced colors.
+
+## Content guidelines
+
+- Keep labels short. A label isn't truncated: a long one wraps, and the bar grows.
+
+## Anatomy
+
+- `mx-navigation-bar`: the container. Its default slot takes the items.
+- `mx-navigation-item`:
+  - `icon` slot: the icon, an `mx-icon`;
+  - default slot: the label;
+  - `badge` slot: an `mx-badge`;
+  - the active indicator, around the icon in vertical items and around the icon and the label in horizontal ones.
+
+## Theming
+
+Uses Material 3 Expressive navigation bar tokens and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+<ApiTables tag={ITEM_TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/navigation-bar/overview](https://m3.material.io/components/navigation-bar/overview)
+- Deltas:
+  - Space doesn't follow an item's link, as Material's keyboard table says it should.
+  - The bar draws no shadow.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

@@ -1,5 +1,11 @@
 // oxlint-disable typescript/no-namespace, no-unused-vars
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
+import type Badge from './badge/badge.ts';
+import type {
+  BadgeCSSProperties,
+  BadgeEvents,
+  BadgeProperties,
+} from './badge/badge.ts';
 import type Button from './button/button.ts';
 import type {
   ButtonCSSProperties,
@@ -108,6 +114,40 @@ import type {
   LoadingIndicatorProperties,
 } from './loading-indicator/loading-indicator.ts';
 import type LoadingIndicator from './loading-indicator/loading-indicator.ts';
+import type MenuItem from './menu/menu-item.ts';
+import type {
+  MenuCSSProperties,
+  MenuEvents,
+  MenuItemCSSProperties,
+  MenuItemEvents,
+  MenuItemProperties,
+  MenuProperties,
+} from './menu/menu.ts';
+import type Menu from './menu/menu.ts';
+import type NavigationBar from './navigation/navigation-bar.ts';
+import type {
+  NavigationBarCSSProperties,
+  NavigationBarEvents,
+  NavigationBarProperties,
+} from './navigation/navigation-bar.ts';
+import type NavigationItem from './navigation/navigation-item.ts';
+import type {
+  NavigationItemCSSProperties,
+  NavigationItemEvents,
+  NavigationItemProperties,
+} from './navigation/navigation-item.ts';
+import type {
+  CircularProgressIndicatorCSSProperties,
+  CircularProgressIndicatorEvents,
+  CircularProgressIndicatorProperties,
+} from './progress-indicator/circular-progress-indicator.ts';
+import type CircularProgressIndicator from './progress-indicator/circular-progress-indicator.ts';
+import type {
+  LinearProgressIndicatorCSSProperties,
+  LinearProgressIndicatorEvents,
+  LinearProgressIndicatorProperties,
+} from './progress-indicator/linear-progress-indicator.ts';
+import type LinearProgressIndicator from './progress-indicator/linear-progress-indicator.ts';
 import type Radio from './radio/radio.ts';
 import type {
   RadioCSSProperties,
@@ -132,6 +172,12 @@ import type {
   SliderEvents,
   SliderProperties,
 } from './slider/slider.ts';
+import type Switch from './switch/switch.ts';
+import type {
+  SwitchCSSProperties,
+  SwitchEvents,
+  SwitchProperties,
+} from './switch/switch.ts';
 import type MultilineTextField from './text-field/multiline-text-field.ts';
 import type TextField from './text-field/text-field.ts';
 import type {
@@ -157,6 +203,8 @@ type JSXWrapper<
     },
   C
 >;
+
+type BadgeJSX = JSXWrapper<Badge, BadgeProperties, BadgeEvents>;
 
 type ButtonJSX = JSXWrapper<Button, ButtonProperties, ButtonEvents>;
 
@@ -208,6 +256,21 @@ type LoadingIndicatorJSX = JSXWrapper<
   LoadingIndicatorEvents
 >;
 
+type MenuJSX = JSXWrapper<Menu, MenuProperties, MenuEvents>;
+
+type MenuItemJSX = JSXWrapper<MenuItem, MenuItemProperties, MenuItemEvents>;
+type LinearProgressIndicatorJSX = JSXWrapper<
+  LinearProgressIndicator,
+  LinearProgressIndicatorProperties,
+  LinearProgressIndicatorEvents
+>;
+
+type CircularProgressIndicatorJSX = JSXWrapper<
+  CircularProgressIndicator,
+  CircularProgressIndicatorProperties,
+  CircularProgressIndicatorEvents
+>;
+
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
@@ -221,6 +284,8 @@ type SelectJSX = JSXWrapper<Select, SelectProperties, SelectEvents>;
 type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
 
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
+
+type SwitchJSX = JSXWrapper<Switch, SwitchProperties, SwitchEvents>;
 
 type ListJSX = JSXWrapper<List, ListProperties, ListEvents>;
 
@@ -251,11 +316,24 @@ type MultilineTextFieldJSX = JSXWrapper<
   TextFieldEvents
 >;
 
+type NavigationBarJSX = JSXWrapper<
+  NavigationBar,
+  NavigationBarProperties,
+  NavigationBarEvents
+>;
+
+type NavigationItemJSX = JSXWrapper<
+  NavigationItem,
+  NavigationItemProperties,
+  NavigationItemEvents
+>;
+
 type TopAppBarJSX = JSXWrapper<TopAppBar, TopAppBarProperties, TopAppBarEvents>;
 
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
+      'mx-badge': BadgeJSX;
       'mx-button': ButtonJSX;
       'mx-icon-button': IconButtonJSX;
       'mx-link-button': LinkButtonJSX;
@@ -277,8 +355,15 @@ declare module 'react' {
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
+      'mx-switch': SwitchJSX;
       'mx-icon': IconJSX;
       'mx-loading-indicator': LoadingIndicatorJSX;
+      'mx-menu': MenuJSX;
+      'mx-menu-item': MenuItemJSX;
+      'mx-navigation-bar': NavigationBarJSX;
+      'mx-navigation-item': NavigationItemJSX;
+      'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
+      'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
       'mx-top-app-bar': TopAppBarJSX;
@@ -286,6 +371,7 @@ declare module 'react' {
   }
   export interface CSSProperties
     extends
+      BadgeCSSProperties,
       ButtonCSSProperties,
       IconButtonCSSProperties,
       LinkButtonCSSProperties,
@@ -301,6 +387,12 @@ declare module 'react' {
       IconCSSProperties,
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
+      MenuCSSProperties,
+      MenuItemCSSProperties,
+      NavigationBarCSSProperties,
+      NavigationItemCSSProperties,
+      LinearProgressIndicatorCSSProperties,
+      CircularProgressIndicatorCSSProperties,
       ListItemCSSProperties,
       ListButtonItemCSSProperties,
       ListLinkItemCSSProperties,
@@ -309,6 +401,7 @@ declare module 'react' {
       SelectCSSProperties,
       OptionCSSProperties,
       SliderCSSProperties,
+      SwitchCSSProperties,
       TextFieldCSSProperties,
       TopAppBarCSSProperties {}
 }

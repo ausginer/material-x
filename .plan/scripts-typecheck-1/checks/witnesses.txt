@@ -1,0 +1,49 @@
+Witnesses for #489, by the implementer on 2026-12-04, in worktree f on
+repo/scripts-typecheck-1 at fc481ffd3 (origin/main 63ccb46fa merged into the
+plan's 84d697d7f), with the Justfile change of this unit applied and its
+dependencies installed. One run each, on a loaded host.
+
+1. The root recipe at the head, with the packages already built.
+   $ aube exec just typecheck
+   The nine package checks, the two Vite plugins' builds, material-x's
+   build:cem, then: tsrs -p tsconfig.json --noEmit
+   exit=0 real=10.2s
+
+2. A type error in a file that no package's program includes.
+   Appended to .scripts/finding.ts:
+     export const witness489: number = "not a number";
+   $ aube exec just typecheck
+   .scripts/finding.ts(380,14): error TS2322: Type 'string' is not assignable to type 'number'.
+   error: recipe `typecheck` failed on line 152 with exit code 2
+   exit=2
+   The file was restored from a copy; git status shows only the Justfile.
+
+3. From a clean state.
+   $ aube exec just clean-build
+   exit=0. It also removes packages/material-x/custom-elements.json, and the
+   core build's root declarations are gone.
+   $ aube exec just typecheck
+   exit=0 real=11.7s, and custom-elements.json is written again.
+
+After #498's reviewer-1 (.plan/reviews/scripts-typecheck-1/feature-proof-claude.md),
+which found that the package checks' ^build already builds the two Vite
+plugins: box-quad, core, drag, tproc and material-x list vite-traits-plugin
+as an implicit dependency, and material-x lists vite-custom-element-assets.
+The recipe's line that built the two plugins is removed. Same worktree, on
+the branch at 537286906 plus that change.
+
+4. From a clean state, without the plugin build line.
+   $ aube exec just clean-build
+   exit=0. Afterwards neither plugin has its root declarations, and
+   packages/material-x/custom-elements.json is absent.
+   $ aube exec just typecheck
+   exit=0 real=10.2s. packages/vite-traits-plugin/index.d.ts is written again
+   by the package checks.
+
+5. A type error in .scripts/finding.ts, without the plugin build line.
+   Appended: export const witness489: number = "not a number";
+   $ aube exec just typecheck
+   .scripts/finding.ts(380,14): error TS2322: Type 'string' is not assignable to type 'number'.
+   error: recipe `typecheck` failed on line 152 with exit code 2
+   exit=2
+   The file was restored from a copy.

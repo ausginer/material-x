@@ -22,6 +22,7 @@ import { useRipple } from '../core/animations/ripple/ripple.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
 import focusStyles from '../core/styles/focus/focus.css.ts' with { type: 'css' };
+import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import {
   useFocusForwarding,
   type FocusForwarding,
@@ -81,7 +82,9 @@ export type ButtonCoreResult<T extends HTMLElement> = readonly [
 export type DisabledTreatment = (disabled: boolean) => void;
 
 /**
- * Sets up a button's shadow root and its `.host` target.
+ * Sets up a button's shadow root and its `.host` target. The template puts an
+ * empty `.press-target` element inside `.host`, which takes presses in the
+ * 48px area around a button drawn smaller.
  *
  * A button's `disabled`, `color`, `size` and `shape` each have two sources:
  * the button's own attribute and the value of its button group. Each
@@ -120,6 +123,7 @@ export function useButtonCore<T extends HTMLElement = HTMLButtonElement>(
       defaultStyles,
       elevationStyles,
       focusStyles,
+      pressTargetStyles,
       sizeStyles,
       ...styles,
       disabledStyles,

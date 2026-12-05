@@ -1,0 +1,48 @@
+# Mutations of the feature proof for #455, read 2026-12-02 in slot h at c8b66d64c.
+# Script: ../probes/mutate.py.txt, run as `python3 -I mutate.py <engine> [ids]`,
+# one engine at a time with nothing else running. Each mutation is applied to the
+# working tree, the named file runs with `-t <name>`, and the file is restored.
+# The tree was clean after every run (`git status --short` empty).
+#
+# SW-T1 to SW-T9 and A11Y are the implementer's (../../switch-1/checks/witnesses.txt),
+# read here in Firefox and WebKit; their Chromium reading is the implementer's record.
+# A11Y runs the whole a11y file (-t accessibility): the tree rows are Chromium-only, so
+# in Firefox and WebKit the platform rows are the ones that can catch it.
+# R-SPACE and R-FIELDSET are the reviewer's, read in the three engines:
+#   R-SPACE    removes `event.preventDefault()` from Space's keydown (SW-D2: the page doesn't scroll)
+#   R-FIELDSET makes formDisabled read the host's own `disabled` attribute instead of `:disabled`
+#
+# Line format: engine id: [vitest summary] [failing rows]
+
+firefox SW-T1: ['Tests  1 failed | 9 passed | 29 skipped (39)'] ['× should fire neither input nor change when a listener cancels the click 209ms']
+firefox SW-T2: ['Tests  1 failed | 9 passed | 29 skipped (39)'] ['× should submit nothing while unchecked, from the start or after checked 134ms']
+firefox SW-T3: ['Tests  2 failed | 3 passed | 34 skipped (39)'] ['× should write tabindex="0" while the consumer has set none 144ms', '× should be reached by Tab 111ms']
+firefox SW-T4: ['Tests  1 failed | 3 passed | 35 skipped (39)'] ['× should follow error with :state(error) both ways 186ms']
+firefox SW-T5: ['Tests  1 failed | 1 passed | 37 skipped (39)'] ['× should size the unselected handle by whether unselected-icon has content 179ms']
+firefox SW-T6: ['Tests  2 failed | 2 passed | 35 skipped (39)'] ['× should centre the unselected handle half the track height from its inline edge 151ms', '× should centre the selected handle half the track height from its inline edge 106ms']
+firefox SW-T7: ['Tests  3 failed | 2 passed (5)'] ['× should run no transition of the handle when checked changes 208ms', '× should run no transition of the handle when pressed 262ms', '× should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401) 213ms']
+firefox SW-T9: ['Tests  3 failed | 3 passed | 33 skipped (39)'] ['× should take a press 7px above its top edge 262ms', '× should take a press 7px below its bottom edge 130ms', '× should match :hover with the pointer 7px above its top edge 89ms']
+firefox A11Y: ['Tests  1 failed | 3 passed | 10 skipped (14)'] ['× should be a switch, unchecked until checked 181ms']
+firefox R-SPACE: ['Tests  1 passed | 38 skipped (39)'] []
+firefox R-FIELDSET: ['Tests  1 failed | 13 skipped (14)'] ['× should be disabled through its internals while its own or a fieldset’s disabled is set 176ms']
+webkit SW-T1: ['Tests  1 failed | 9 passed | 29 skipped (39)'] ['× should fire neither input nor change when a listener cancels the click 172ms']
+webkit SW-T2: ['Tests  1 failed | 9 passed | 29 skipped (39)'] ['× should submit nothing while unchecked, from the start or after checked 105ms']
+webkit SW-T3: ['Tests  2 failed | 3 passed | 34 skipped (39)'] ['× should write tabindex="0" while the consumer has set none 144ms', '× should be reached by Tab 71ms']
+webkit SW-T4: ['Tests  1 failed | 3 passed | 35 skipped (39)'] ['× should follow error with :state(error) both ways 107ms']
+webkit SW-T5: ['Tests  1 failed | 1 passed | 37 skipped (39)'] ['× should size the unselected handle by whether unselected-icon has content 168ms']
+webkit SW-T6: ['Tests  2 failed | 2 passed | 35 skipped (39)'] ['× should centre the unselected handle half the track height from its inline edge 147ms', '× should centre the selected handle half the track height from its inline edge 73ms']
+webkit SW-T7: ['Tests  4 failed | 1 passed (5)'] ['× should move and resize the handle on the fast spatial duration when checked changes 266ms', '× should run no transition of the handle when checked changes 145ms', '× should run no transition of the handle when pressed 160ms', '× should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401) 179ms']
+webkit SW-T9: ['Tests  3 failed | 3 passed | 33 skipped (39)'] ['× should take a press 7px above its top edge 136ms', '× should take a press 7px below its bottom edge 70ms', '× should match :hover with the pointer 7px above its top edge 72ms']
+webkit A11Y: ['Tests  1 failed | 3 passed | 10 skipped (14)'] ['× should be a switch, unchecked until checked 195ms']
+webkit R-SPACE: ['Tests  1 passed | 38 skipped (39)'] []
+webkit R-FIELDSET: ['Tests  1 failed | 13 skipped (14)'] ['× should be disabled through its internals while its own or a fieldset’s disabled is set 214ms']
+chromium R-SPACE: ['Tests  1 passed | 38 skipped (39)'] []
+chromium R-FIELDSET: ['Tests  1 failed | 2 passed | 11 skipped (14)'] ['× should be disabled through its internals while its own or a fieldset’s disabled is set 195ms']
+
+# Notes
+# - R-SPACE survives in the three engines: reviewer-5.
+# - WebKit SW-T7's first run also failed the row without reduced motion ("should move
+#   and resize the handle on the fast spatial duration when checked changes"). Two
+#   further mutated runs of the file failed only the three reduced-motion rows, the row
+#   alone passed under the mutation, and the file passed unmutated twice in WebKit. Read
+#   as a one-off; not a finding.

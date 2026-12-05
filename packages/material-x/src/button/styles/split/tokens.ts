@@ -1,7 +1,11 @@
 import { computed, type ReadonlySignal } from '@preact/signals-core';
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { t } from '@ydinjs/tproc/index.js';
-import type { TokenPackage } from '@ydinjs/tproc/TokenPackage.js';
+import { pseudoClass, selector } from '@ydinjs/tproc/selector.js';
+import type {
+  DeclarationBlockRenderer,
+  TokenPackage,
+} from '@ydinjs/tproc/TokenPackage.js';
 import {
   createAllowedTokensSelector,
   createDefaultFirstSorter,
@@ -11,7 +15,6 @@ import type { TupleToUnion } from 'type-fest';
 import {
   mainTokenSelector,
   createButtonExtensions,
-  createScopedDeclarationRenderer,
   fixFullShape,
   groupButtonTokens,
 } from '../utils.ts';
@@ -43,6 +46,48 @@ function isDefaultSize(size: Sizes) {
   return size === 'small';
 }
 
+const PARTS = ':is(mx-button, mx-icon-button)';
+
+/**
+ * Renders a size's declarations onto the split button's two parts. A
+ * declaration from the split button's tree beats the connected group's
+ * `::slotted` declarations and the values that a part inherits from the group,
+ * whatever their specificity. A hovered part of an enabled split button, and a
+ * part with the keyboard's focus, take the hovered package: Material gives no
+ * focused inner corner and draws it as the hovered one. A part's host matches
+ * `:focus` and never `:focus-visible`, so the keyboard's focus is the group's
+ * `focus-visible` state.
+ *
+ * Each state's selector is one pseudo-class more specific than its size's
+ * resting one, and pressed, rendered after hovered and focused, wins over them.
+ */
+function createPartRenderer(size: Sizes): DeclarationBlockRenderer {
+  const host = selector(
+    ':host',
+    isDefaultSize(size) ? null : pseudoClass('state', size),
+  );
+
+  return (path, declarations) => {
+    switch (path) {
+      case 'default':
+        return { path, declarations, selectors: [`${host} ${PARTS}`] };
+      case 'hovered':
+        return {
+          path,
+          declarations,
+          selectors: [
+            `${host} ${PARTS}:hover:where(:not(:state(disabled)))`,
+            `${host} :where(mx-connected-button-group:state(focus-visible)) > ${PARTS}:focus`,
+          ],
+        };
+      case 'pressed':
+        return { path, declarations, selectors: [`${host} ${PARTS}:active`] };
+      default:
+        return null;
+    }
+  };
+}
+
 const createPackage = (
   size: Sizes,
   adjuster: ProcessorAdjuster = (processor) => processor,
@@ -54,16 +99,7 @@ const createPackage = (
       .select(sizeAllowedTokensSelector)
       .extend(createButtonExtensions())
       .adjustTokens(fixFullShape)
-      .renderDeclarations(
-        createScopedDeclarationRenderer(
-          isDefaultSize(size)
-            ? undefined
-            : {
-                name: 'size',
-                value: size,
-              },
-        ),
-      ),
+      .renderDeclarations(createPartRenderer(size)),
   ).build();
 
 export const sizeTokens: ReadonlyArray<ReadonlySignal<TokenPackage>> =

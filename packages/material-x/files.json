@@ -1,5 +1,6 @@
 {
   "runtime": [
+    "badge/badge",
     "button/button",
     "button/icon-button",
     "button/link-button",
@@ -14,6 +15,12 @@
     "fab/fab",
     "icon/icon",
     "loading-indicator/loading-indicator",
+    "menu/menu",
+    "menu/menu-item",
+    "navigation/navigation-bar",
+    "navigation/navigation-item",
+    "progress-indicator/linear-progress-indicator",
+    "progress-indicator/circular-progress-indicator",
     "list/list",
     "list/list-item",
     "list/list-button-item",
@@ -23,6 +30,7 @@
     "select/option",
     "select/select",
     "slider/slider",
+    "switch/switch",
     "text-field/multiline-text-field",
     "text-field/text-field",
     "top-app-bar/top-app-bar"

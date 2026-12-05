@@ -1,0 +1,45 @@
+chromium | recheck-1 the selected disabled option draws its state layer | Tests  8 failed | 20 passed | 171 skipped (199)
+    × should draw no state layer on hover 154ms
+    × should draw no state layer on hover 156ms
+    × should draw no state layer on hover 160ms
+    × should draw no state layer on hover 216ms
+    × should draw no state layer on press 149ms
+    × should draw no state layer on press 153ms
+    × should draw no state layer on press 161ms
+    × should draw no state layer on press 170ms
+chromium | recheck-2 r-abort-toggle: beforetoggle ends no listener | Tests  1 failed | 43 passed (44)
+    × should end it when it closes 190ms
+chromium | recheck-2 r-abort-disconnect: disconnecting ends no listener | Tests  1 failed | 43 passed (44)
+    × should end it when it is removed while open 187ms
+chromium | recheck-3 a cancelled opening keeps its listener | Tests  1 failed | 43 passed (44)
+    × should hold none when a listener cancels its opening 112ms
+firefox | recheck-1 the selected disabled option draws its state layer | Tests  8 failed | 20 passed | 171 skipped (199)
+    × should draw no state layer on hover 143ms
+    × should draw no state layer on hover 199ms
+    × should draw no state layer on hover 214ms
+    × should draw no state layer on hover 402ms
+    × should draw no state layer on press 154ms
+    × should draw no state layer on press 203ms
+    × should draw no state layer on press 225ms
+    × should draw no state layer on press 308ms
+firefox | recheck-2 r-abort-toggle: beforetoggle ends no listener | Tests  1 failed | 43 passed (44)
+    × should end it when it closes 219ms
+firefox | recheck-2 r-abort-disconnect: disconnecting ends no listener | Tests  1 failed | 43 passed (44)
+    × should end it when it is removed while open 205ms
+firefox | recheck-3 a cancelled opening keeps its listener | Tests  1 failed | 43 passed (44)
+    × should hold none when a listener cancels its opening 116ms
+webkit | recheck-1 the selected disabled option draws its state layer | Tests  8 failed | 20 passed | 171 skipped (199)
+    × should draw no state layer on hover 147ms
+    × should draw no state layer on hover 148ms
+    × should draw no state layer on hover 150ms
+    × should draw no state layer on hover 240ms
+    × should draw no state layer on press 104ms
+    × should draw no state layer on press 124ms
+    × should draw no state layer on press 133ms
+    × should draw no state layer on press 134ms
+webkit | recheck-2 r-abort-toggle: beforetoggle ends no listener | Tests  1 failed | 43 passed (44)
+    × should end it when it closes 165ms
+webkit | recheck-2 r-abort-disconnect: disconnecting ends no listener | Tests  1 failed | 43 passed (44)
+    × should end it when it is removed while open 229ms
+webkit | recheck-3 a cancelled opening keeps its listener | Tests  1 failed | 43 passed (44)
+    × should hold none when a listener cancels its opening 127ms

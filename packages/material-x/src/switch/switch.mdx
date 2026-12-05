@@ -1,0 +1,163 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './switch.stories';
+
+export const TAG = 'mx-switch';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = "import '@ydinjs/material-x/switch/switch.js';";
+export const usageSnippet = `<label for="wifi">Wi-Fi</label>
+<mx-switch id="wifi" name="wifi"></mx-switch>`;
+export const iconsSnippet = `<mx-switch aria-label="Wi-Fi">
+  <mx-icon slot="selected-icon">check</mx-icon>
+  <mx-icon slot="unselected-icon">close</mx-icon>
+</mx-switch>`;
+export const changeSnippet = `wifi.addEventListener('change', () => {
+  wifi.checked = !wifi.checked;
+});`;
+
+<Meta of={Stories} />
+
+# Switch
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for one setting that is on or off and takes effect at once, such as Wi-Fi.
+
+## When not to use
+
+- For a choice that a form submits later, or one of several independent options. Use `mx-checkbox`.
+- For an on/off button in a toolbar or a button group. Use `mx-switch-button`.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Variants
+
+### Selection
+
+<Canvas of={Stories.Selection} />
+
+### Icons
+
+Put an icon in the `selected-icon` slot, the `unselected-icon` slot, or both. Each shows only in its selection, centred on the handle, at the icon size and in the icon colour of the state, which a slotted `mx-icon` inherits. An unselected handle grows from 16 to 24 px while `unselected-icon` has content.
+
+<Source code={iconsSnippet} language="html" />
+
+<Canvas of={Stories.WithIcons} />
+
+<Canvas of={Stories.WithSelectedIconOnly} />
+
+### With label
+
+Name the switch with a `<label for>`, a wrapping `<label>`, `aria-label` or `aria-labelledby` on the host.
+
+<Canvas of={Stories.WithLabel} />
+
+### Right to left
+
+The handle starts at the inline start, so it is at the right while unselected.
+
+<Canvas of={Stories.RightToLeft} />
+
+## States
+
+<Canvas of={Stories.Disabled} />
+
+Use the live example below to inspect interaction states:
+
+- click, or press `Space` or `Enter`, to activate it
+- hover with a pointer, and press and hold, to inspect the hover and pressed states
+- move focus with `Tab` / `Shift+Tab` to inspect keyboard focus
+
+<LinkTo kind="Switch" story="Playground">
+  Playground
+</LinkTo>
+
+## Value and events
+
+- **The switch is controlled.** Activation fires `click`, `input` and `change`, in that order, and doesn't change `checked`. `input` and `change` fire after every `click` listener and before `click()` returns, as on a native checkbox. Set `checked` in the `change` handler:
+
+<Source code={changeSnippet} language="js" />
+
+- **Activation:** a click on the switch or on its `<label>`, `Space` when it is released, and `Enter` when it is pressed. `Space` doesn't scroll the page.
+- A `click` listener that calls `preventDefault()` stops `input` and `change`. One that stops the `click`'s propagation doesn't.
+- **A disabled switch**, by its own `disabled` or a disabled `<fieldset>`, takes no focus and fires nothing.
+- **The form value** is `value`, or `"on"` without it, under `name` while `checked` is set, and nothing while it isn't. A form reset leaves `checked` as it is.
+
+## Validation
+
+The element has no native validators: its validity and its error display are both yours to set.
+
+- **Validity:** `setCustomValidity(message)` makes the element invalid with a non-empty message, and valid with `''`. `validity`, `validationMessage`, `willValidate`, `checkValidity()` and `reportValidity()` behave as a native control's.
+- **`error`** matches `:state(error)` and announces the switch as invalid. It draws no error appearance, because Material gives the switch none.
+- **`required`** announces the switch as required and does nothing else.
+- **Form reset** leaves custom validity and `error` as they are.
+- Set `error` and `required` rather than `aria-invalid` and `aria-required` on the host.
+
+## Accessibility
+
+- **Role:** the host itself is the `switch`, with its checked state. Assistive technology meets one node, with no node inside it.
+- **Name:** a `<label for>`, a wrapping `<label>`, a host `aria-label` or a host `aria-labelledby`. A slotted icon isn't part of the name.
+- **Keyboard:** focusable with `Tab`; `Space` and `Enter` activate it. A `tabindex` that you set on the host stands.
+- **Focus indicator:** drawn around the track on keyboard focus.
+- **Press target:** the switch takes presses 8 px above and below its 52 × 32 px box, a target of 48 px in each axis, without changing its layout. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there instead of the switch. A control within 8 px above or below the switch that is painted under it is covered by the target, so the switch takes the presses there. Where the target reaches past a scroll container's block-end padding edge, it lengthens the scrollable area by up to 8 px: a container whose block-end padding is at least 8 px doesn't scroll for it.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, the handle moves and resizes at once.
+- **Forced colours:** the track, the handle and the icons take system colours, and a selected track is `Highlight`.
+
+## Content guidelines
+
+- Name the setting, not the action: "Wi-Fi", not "Turn on Wi-Fi".
+- Keep the label short, and use sentence case.
+
+## Anatomy
+
+- The host: the track, 52 × 32 px.
+- The handle, with the state layer around it.
+- `selected-icon` and `unselected-icon` slots: the handle's icons.
+
+## Theming
+
+- Uses CSS custom properties for the colours of the track, the outline, the handle and the icons.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/switch/overview](https://m3.material.io/components/switch/overview)
+- Material 3 guidelines: [https://m3.material.io/components/switch/guidelines](https://m3.material.io/components/switch/guidelines)
+- Deltas:
+  - The switch is controlled: the application sets `checked`.
+  - The handle doesn't follow a drag.
+  - API metadata in this page is generated from the local CEM output.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

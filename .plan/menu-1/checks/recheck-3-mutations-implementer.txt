@@ -1,0 +1,48 @@
+# #429 recheck3-1, run by the implementer in slot b from 030d9d1ff, one engine at a time
+# Command: MX_TEST_ENGINES=<engine> aube exec just test tests/select/select.spec.browser.test.ts (packages/material-x)
+# r3-specificity: the option's active rule as :host(:state(active):not([disabled])), without :where, at 0,3,0
+
+chromium | unmutated
+      Tests  169 passed (169)
+
+chromium | r3-specificity
+      Tests  8 failed | 161 passed (169)
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, standard > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, standard > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, vibrant > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, vibrant > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, standard > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, standard > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec (chromium)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a selected active item’s trailing icon in the selected colour
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+firefox | unmutated
+      Tests  169 passed (169)
+
+firefox | r3-specificity
+      Tests  8 failed | 161 passed (169)
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, standard > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, standard > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, vibrant > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, vibrant > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, standard > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, standard > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/firefox (firefox)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a selected active item’s trailing icon in the selected colour
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+webkit | unmutated
+      Tests  169 passed (169)
+
+webkit | r3-specificity
+      Tests  8 failed | 161 passed (169)
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, standard > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, standard > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, vibrant > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select filled menu contract, vibrant > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, standard > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, standard > should draw a selected active item’s trailing icon in the selected colour
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a selected active item’s leading icon in the selected colour
+ FAIL  |spec/webkit (webkit)| tests/select/select.spec.browser.test.ts:547 > select outlined menu contract, vibrant > should draw a selected active item’s trailing icon in the selected colour
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯

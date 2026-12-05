@@ -128,6 +128,10 @@
       "types": "./utils/runtime.d.ts",
       "default": "./utils/runtime.js"
     },
+    "./utils/spring.js": {
+      "types": "./utils/spring.d.ts",
+      "default": "./utils/spring.js"
+    },
     "./utils/Typeahead.js": {
       "types": "./utils/Typeahead.d.ts",
       "default": "./utils/Typeahead.js"

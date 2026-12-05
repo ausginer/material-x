@@ -34,15 +34,15 @@ clean-build:
 size *ARGS: build
     size-limit {{ ARGS }}
 
-# Run publint on the tarball that `aube pack` writes, which holds the files a
-# release publishes. Given no tarball, publint packs with `npm pack`, which
-# `RD-16` property 1 doesn't allow (`repo:RF-55`). Build first.
+# Run publint on the tarball that `npm pack --ignore-scripts` writes, which is
+# the pack a release checks and publishes (`repo:RD-100` property 2). Build
+# first.
 publint:
     #!/usr/bin/env bash
     set -euo pipefail
     pack_dir="$(mktemp -d)"
     trap 'rm -rf "${pack_dir:?}"' EXIT
-    aube pack --ignore-scripts --pack-destination "${pack_dir:?}" > /dev/null
+    npm pack --ignore-scripts --pack-destination "${pack_dir:?}" > /dev/null
     publint run "${pack_dir:?}"/*.tgz
 
 # Generate Storybook themes
@@ -77,7 +77,7 @@ test-spec *ARGS:
 
 # Type-check
 typecheck:
-    tsc -p tsconfig.json --noEmit
+    tsrs -p tsconfig.json --noEmit
 
 # Format files (paths are relative to this package)
 fmt *FILES:

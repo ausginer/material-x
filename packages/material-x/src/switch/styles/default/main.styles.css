@@ -1,0 +1,337 @@
+/*
+ * The host is the track: its box is `track.width` by `track.height`, and the
+ * unselected outline is an inset shadow, so the box doesn't change with it.
+ * The host is the press target's containing block.
+ *
+ * `.handle` is the state layer's box, a circle of `state-layer.size` centred
+ * on the handle's centre. It carries the ripple, which draws the hover and
+ * focus layers and the press wave, and draws the handle itself as `::before`,
+ * with the icons centred over it. The handle's centre is half of
+ * `track.height` from the track's inline start while unselected, and from its
+ * inline end while selected, whatever the handle's size.
+ *
+ * The state rules set the variables below, by selection and state, and the
+ * drawing reads them:
+ *
+ * - `--_track` and `--_outline`, the track's colour and outline colour;
+ * - `--_handle-color`, `--_handle-inline-size` and `--_handle-block-size`, the
+ *   handle's; `--_rest-inline-size` and `--_rest-block-size`, the unselected
+ *   handle's at rest, which slotted content in `unselected-icon` sets, so that
+ *   no rule of a state competes with it;
+ * - `--_icon-color` and `--_icon-size`, the slotted icon's;
+ * - `--_ripple-color` and `--_ripple-opacity`, the hover layer's, which the
+ *   ripple reads; `--_focus-color` and `--_focus-opacity`, the focus layer's;
+ *   and `--_press-color` and `--_press-opacity`, the press wave's;
+ * - `--_centre`, the handle's centre from the track's inline start.
+ */
+:host {
+  --_track: var(--_unselected-track-color);
+  --_outline: var(--_unselected-track-outline-color);
+  --_handle-color: var(--_unselected-handle-color);
+  --_rest-inline-size: var(--_unselected-handle-width);
+  --_rest-block-size: var(--_unselected-handle-height);
+  --_handle-inline-size: var(--_rest-inline-size);
+  --_handle-block-size: var(--_rest-block-size);
+  --_icon-color: var(--_unselected-icon-color);
+  --_icon-size: var(--_unselected-icon-size);
+  --_ripple-color: var(--_unselected-hover-state-layer-color);
+  --_ripple-opacity: var(--_unselected-hover-state-layer-opacity);
+  --_press-color: var(--_unselected-pressed-state-layer-color);
+  --_press-opacity: var(--_unselected-pressed-state-layer-opacity);
+  --_focus-color: var(--_unselected-focus-state-layer-color);
+  --_focus-opacity: var(--_unselected-focus-state-layer-opacity);
+  --_centre: calc(var(--_track-height) / 2);
+
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+  inline-size: var(--_track-width);
+  block-size: var(--_track-height);
+  flex-shrink: 0;
+  border-radius: var(--_track-shape);
+  background-color: var(--_track);
+  box-shadow: inset 0 0 0 var(--_track-outline-width) var(--_outline);
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:host(:focus-visible) {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-offset);
+}
+
+:host:has(.unselected-icon:has-slotted) {
+  --_rest-inline-size: var(--_with-icon-handle-width);
+  --_rest-block-size: var(--_with-icon-handle-height);
+}
+
+/* A selected track has no outline in any state. */
+:host(:state(checked)) {
+  --_track: var(--_selected-track-color);
+  --_outline: transparent;
+  --_handle-color: var(--_selected-handle-color);
+  --_handle-inline-size: var(--_selected-handle-width);
+  --_handle-block-size: var(--_selected-handle-height);
+  --_icon-color: var(--_selected-icon-color);
+  --_icon-size: var(--_selected-icon-size);
+  --_ripple-color: var(--_selected-hover-state-layer-color);
+  --_ripple-opacity: var(--_selected-hover-state-layer-opacity);
+  --_press-color: var(--_selected-pressed-state-layer-color);
+  --_press-opacity: var(--_selected-pressed-state-layer-opacity);
+  --_focus-color: var(--_selected-focus-state-layer-color);
+  --_focus-opacity: var(--_selected-focus-state-layer-opacity);
+  --_centre: calc(var(--_track-width) - var(--_track-height) / 2);
+}
+
+/*
+ * The interaction states, of an enabled switch, in rising precedence: hovered,
+ * focused and pressed. Pressed is a pointer's press, or `Space` held down.
+ * Each selection's rules have one specificity, so their order is their
+ * precedence, and a selected rule outranks an unselected one.
+ */
+:host(:hover:not(:disabled)) {
+  --_track: var(--_unselected-hover-track-color);
+  --_outline: var(--_unselected-hover-track-outline-color);
+  --_handle-color: var(--_unselected-hover-handle-color);
+  --_icon-color: var(--_unselected-hover-icon-color);
+}
+
+:host(:state(checked):hover:not(:disabled)) {
+  --_track: var(--_selected-hover-track-color);
+  --_outline: transparent;
+  --_handle-color: var(--_selected-hover-handle-color);
+  --_icon-color: var(--_selected-hover-icon-color);
+}
+
+:host(:focus-visible:not(:disabled)) {
+  --_track: var(--_unselected-focus-track-color);
+  --_outline: var(--_unselected-focus-track-outline-color);
+  --_handle-color: var(--_unselected-focus-handle-color);
+  --_icon-color: var(--_unselected-focus-icon-color);
+}
+
+:host(:state(checked):focus-visible:not(:disabled)) {
+  --_track: var(--_selected-focus-track-color);
+  --_outline: transparent;
+  --_handle-color: var(--_selected-focus-handle-color);
+  --_icon-color: var(--_selected-focus-icon-color);
+}
+
+:host(:active:not(:disabled)),
+:host(:state(pressed):not(:disabled)) {
+  --_track: var(--_unselected-pressed-track-color);
+  --_outline: var(--_unselected-pressed-track-outline-color);
+  --_handle-color: var(--_unselected-pressed-handle-color);
+  --_handle-inline-size: var(--_pressed-handle-width);
+  --_handle-block-size: var(--_pressed-handle-height);
+  --_icon-color: var(--_unselected-pressed-icon-color);
+}
+
+:host(:state(checked):active:not(:disabled)),
+:host(:state(checked):state(pressed):not(:disabled)) {
+  --_track: var(--_selected-pressed-track-color);
+  --_outline: transparent;
+  --_handle-color: var(--_selected-pressed-handle-color);
+  --_icon-color: var(--_selected-pressed-icon-color);
+}
+
+/* Each part is drawn in its colour at its disabled opacity. */
+:host(:disabled) {
+  --_track: color-mix(
+    in srgb,
+    var(--_disabled-unselected-track-color)
+      calc(var(--_disabled-track-opacity) * 100%),
+    transparent
+  );
+  --_outline: color-mix(
+    in srgb,
+    var(--_disabled-unselected-track-outline-color)
+      calc(var(--_disabled-track-opacity) * 100%),
+    transparent
+  );
+  --_handle-color: color-mix(
+    in srgb,
+    var(--_disabled-unselected-handle-color)
+      calc(var(--_disabled-unselected-handle-opacity) * 100%),
+    transparent
+  );
+  --_icon-color: color-mix(
+    in srgb,
+    var(--_disabled-unselected-icon-color)
+      calc(var(--_disabled-unselected-icon-opacity) * 100%),
+    transparent
+  );
+}
+
+:host(:disabled:state(checked)) {
+  --_track: color-mix(
+    in srgb,
+    var(--_disabled-selected-track-color)
+      calc(var(--_disabled-track-opacity) * 100%),
+    transparent
+  );
+  --_outline: transparent;
+  --_handle-color: color-mix(
+    in srgb,
+    var(--_disabled-selected-handle-color)
+      calc(var(--_disabled-selected-handle-opacity) * 100%),
+    transparent
+  );
+  --_icon-color: color-mix(
+    in srgb,
+    var(--_disabled-selected-icon-color)
+      calc(var(--_disabled-selected-icon-opacity) * 100%),
+    transparent
+  );
+}
+
+/*
+ * The core's activator wraps every part, and fills the host's box with no
+ * paint of its own, so it is the parts' containing block, as the host was.
+ */
+.activator {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.handle {
+  position: absolute;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  inset-block-start: calc(
+    (var(--_track-height) - var(--_state-layer-size)) / 2
+  );
+  inset-inline-start: calc(var(--_centre) - var(--_state-layer-size) / 2);
+  inline-size: var(--_state-layer-size);
+  block-size: var(--_state-layer-size);
+  border-radius: var(--_state-layer-shape);
+  pointer-events: none;
+  transition: inset-inline-start var(--_handle-duration) var(--_handle-easing);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: var(--_handle-inline-size);
+    block-size: var(--_handle-block-size);
+    border-radius: var(--_handle-shape);
+    background-color: var(--_handle-color);
+    transition-property: inline-size, block-size;
+    transition-duration: var(--_handle-duration);
+    transition-timing-function: var(--_handle-easing);
+  }
+}
+
+/*
+ * The state layer is under the handle. The focus layer and the press wave are
+ * more specific than the ripple's own rules: the focus layer shows over the
+ * hover layer, and the press wave draws the pressed state layer, hovered or
+ * not. The ripple's fade animates the opacity from this value.
+ */
+.ripple {
+  z-index: -1;
+
+  :host(:disabled) & {
+    display: none;
+  }
+}
+
+:host(:focus-visible) .handle .ripple::before {
+  background-color: var(--_focus-color);
+  opacity: var(--_focus-opacity);
+}
+
+:host .handle .ripple::after {
+  background-color: var(--_press-color);
+  opacity: var(--_press-opacity);
+}
+
+slot {
+  display: none;
+}
+
+:host(:state(checked)) .selected-icon,
+:host(:not(:state(checked))) .unselected-icon {
+  display: contents;
+}
+
+::slotted(*) {
+  position: relative;
+  font-size: var(--_icon-size);
+  color: var(--_icon-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle,
+  .handle::before {
+    transition-duration: 0s;
+  }
+}
+
+/*
+ * The platform's colours would paint the track and the handle `Canvas`, so the
+ * switch sets system colours itself, the focus ring's included: selection
+ * shows by colour as well as by the handle's place. The ring's rule comes
+ * after `:host(:focus-visible)`'s at its specificity. The ripple hides itself.
+ */
+@media (forced-colors: active) {
+  :host {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    box-shadow: inset 0 0 0 var(--_track-outline-width) CanvasText;
+  }
+
+  :host(:focus-visible) {
+    outline-color: Highlight;
+  }
+
+  .handle::before {
+    background-color: CanvasText;
+  }
+
+  ::slotted(*) {
+    color: Canvas;
+  }
+
+  :host(:state(checked)) {
+    background-color: Highlight;
+    box-shadow: none;
+
+    .handle::before {
+      background-color: HighlightText;
+    }
+
+    ::slotted(*) {
+      color: Highlight;
+    }
+  }
+
+  :host(:disabled) {
+    box-shadow: inset 0 0 0 var(--_track-outline-width) GrayText;
+
+    .handle::before {
+      background-color: GrayText;
+    }
+  }
+
+  :host(:disabled:state(checked)) {
+    background-color: GrayText;
+    box-shadow: none;
+
+    .handle::before {
+      background-color: Canvas;
+    }
+
+    ::slotted(*) {
+      color: GrayText;
+    }
+  }
+}

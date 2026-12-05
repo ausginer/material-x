@@ -55,10 +55,15 @@ const { ButtonGroupLike } =
   await import('../src/button-group/ButtonGroupCore.ts');
 const { CardLike } = await import('../src/card/card-like.ts');
 const { Indeterminable } = await import('../src/checkbox/indeterminable.ts');
+const { BadgeLike } = await import('../src/badge/badge-like.ts');
 const { DividerLike } = await import('../src/divider/divider-like.ts');
 const { LoadingIndicatorLike } =
   await import('../src/loading-indicator/loading-indicator-like.ts');
+const { ProgressIndicatorLike } =
+  await import('../src/progress-indicator/progress-indicator-like.ts');
 const { TextFieldLike } = await import('../src/text-field/TextFieldCore.ts');
+const { NavigationLike } =
+  await import('../src/navigation/navigation-context.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
 
@@ -79,10 +84,13 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   SplitButtonLike,
   ButtonGroupLike,
   CardLike,
+  BadgeLike,
   Indeterminable,
   DividerLike,
   LoadingIndicatorLike,
+  ProgressIndicatorLike,
   TextFieldLike,
+  NavigationLike,
   FocusForwarding,
 };
 

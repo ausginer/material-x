@@ -1,0 +1,24 @@
+# owner-1: where the large badge's digits sit in its 16px box.
+
+## Ink rows, from probes/ink-rows.py, `3` then `999+` on each line (each row's brightest pixel inside the badge; 79 is the fill, above ~200 is text)
+## Box rows 8-23. Rows 8, 9, 22 and 23 are the rounded edge.
+
+# baselines/material-x/badge-1 at c5b8ae164, badges-chromium-linux.png, untrimmed (GitHub's runner)
+8 246 9 156 10 79 11 255 12 234 13 210 14 254 15 218 16 232 17 237 18 254 19 79 20 79 21 79 22 156 23 246  8 246 9 156 10 79 11 251 12 240 13 234 14 243 15 255 16 232 17 237 18 251 19 79 20 79 21 79 22 156 23 246 
+# -> ink rows 11-18: 3 rows above the text, 5 below.
+
+# local Chromium render of V1 with the slot's text-box trim (this branch, before the commit)
+8 246 9 156 10 79 11 79 12 249 13 239 14 226 15 255 16 236 17 255 18 242 19 250 20 79 21 79 22 156 23 246  8 246 9 156 10 79 11 79 12 248 13 252 14 254 15 255 16 255 17 252 18 241 19 250 20 79 21 79 22 156 23 246 
+# -> ink rows 12-19: 4 rows above, 4 below.
+
+## Untrimmed metrics, a scratch probe: `500 11px Roboto`, line-height 16px, the badge's text range against its box
+chromium: content area top 1, height 13; canvas font ascent 10, descent 3; digit ink ascent 8  -> baseline 11, ink 3 above, 5 below
+firefox:  content area top 1, height 14; canvas font ascent 11, descent 3; digit ink ascent 8  -> baseline 12, ink 4 above, 4 below
+webkit:   content area top 1.5, height 13; canvas font ascent 10, descent 3; digit ink ascent 8 -> baseline 11.5, ink 3.5 above, 4.5 below
+
+## Trimmed (`text-box: trim-both cap alphabetic` on the slot), the slot's box against the badge's, `3` and `999+` alike
+chromium: above 4.078125, below 4.09375
+firefox:  above 4.0833282470703125, below 4.100006103515625
+webkit:   above 4.09375, below 4.09375
+
+## CSS.supports('text-box', 'trim-both cap alphabetic'): true in Firefox 159 and WebKit (Safari 27.2 UA); Chromium is the visual engine and renders it above.

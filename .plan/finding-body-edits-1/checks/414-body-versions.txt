@@ -1,0 +1,29 @@
+# #414's body versions and comments, read 2026-12-02 by the architect on repo/finding-body-edits-1, with gh api graphql.
+# Body versions, newest first: editedAt, deletedAt, editor, the saved text's length (diff), and its last two non-blank lines. No other text is kept.
+
+lastEditedAt 2026-12-02T18:14:33Z editor Lodin totalCount 7
+2026-12-02T18:14:33Z deletedAt=null editor=Lodin length=8764 ends: Revision 4 | — ARCHITECT
+2026-12-02T18:06:07Z deletedAt=null editor=Lodin length=8764 ends: Revision 3 | — ARCHITECT
+2026-12-02T17:58:47Z deletedAt=null editor=Lodin length=8529 ends: Revision 2 | — ARCHITECT
+2026-12-02T17:58:31Z deletedAt=null editor=Lodin length=8530 ends: Revision 2 | — ARCHITECT
+2026-12-02T10:58:45Z deletedAt=null editor=Lodin length=8564 ends: Revision 2 | — ARCHITECT
+2026-12-01T17:12:56Z deletedAt=null editor=Lodin length=6473 ends: Revision 1 | — ARCHITECT
+2026-12-01T17:07:55Z deletedAt=null editor=Lodin length=5864 ends: Revision 0 | — ARCHITECT
+
+# Comments, oldest first: createdAt, author, first line, and any line that starts with "Edited:".
+
+2026-12-01T17:12:58Z Lodin ### Amendment 1 
+2026-12-01T17:15:20Z Lodin Repair planned in the mx-menu unit (#419), which moves the s 
+2026-12-02T10:58:47Z Lodin ### Amendment 2 
+2026-12-02T12:21:18Z Lodin The owner answered Q3 on 2026-12-02: (a), a literal from the 
+2026-12-02T18:06:08Z Lodin ### Amendment 3 
+2026-12-02T18:14:34Z Lodin ### Amendment 4 Edited: Amendment 1 at 2026-12-02T17:57:40Z
+
+# #447 property 3 applied by hand. k counts the amendments posted before the edit's second.
+# The opening text (2026-12-01T17:07:55Z) ends with Revision 0, so every edit is checked.
+#   2026-12-01T17:12:56Z  k=0  needs Revision 1  saved Revision 1  passes
+#   2026-12-02T10:58:45Z  k=1  needs Revision 2  saved Revision 2  passes
+#   2026-12-02T17:58:31Z  k=2  needs Revision 3  saved Revision 2  refused unless "Edited: the body at 2026-12-02T17:58:31Z"
+#   2026-12-02T17:58:47Z  k=2  needs Revision 3  saved Revision 2  refused unless "Edited: the body at 2026-12-02T17:58:47Z"
+#   2026-12-02T18:06:07Z  k=2  needs Revision 3  saved Revision 3  passes
+#   2026-12-02T18:14:33Z  k=3  needs Revision 4  saved Revision 4  passes

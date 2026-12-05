@@ -1,0 +1,7 @@
+$ bash .plan/reviews/bundled-npm-1/floor-probe.sh   # at 3d9592724: the step script, read from release.yml, under bash --noprofile --norc -eo pipefail, with a stub npm first on PATH
+11.15.0-pre.0 -> exit 0 : npm 11.15.0-pre.0
+11.14.99 -> exit 1 : ::error::npm 11.14.99 is below 11.15.0, which `npm stage publish` needs
+10.99.99 -> exit 1 : ::error::npm 10.99.99 is below 11.15.0, which `npm stage publish` needs
+11.15.1 -> exit 0 : npm 11.15.1
+11.16.0 -> exit 0 : npm 11.16.0
+13.0.0 -> exit 0 : npm 13.0.0

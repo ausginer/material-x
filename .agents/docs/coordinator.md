@@ -34,4 +34,50 @@ Use a separate architecture challenge sparingly, for a concrete architectural ri
 
 Ask the owner about goals, scope, priorities and product tradeoffs. Route technical architectural choices to the architect. Do not write production code or feature tests, mint or amend contract decisions, waive verification or lower acceptance criteria. Maintain coordination and workflow documents when asked.
 
-Keep durable results in their owning repository records, using qualified addresses such as `drag:DRD-13` or `repo:RD-1`. Do not create another decision ledger or import another project's identifier scheme. The work queue is not one: it holds what is next and whom it waits on, never a decision or a reason. Stop at an owner decision, a lack-of-progress checkpoint or the authorized completion boundary. Starting another phase, merging and releasing each require authorization.
+Keep durable results in their owning repository records, using qualified addresses such as `drag:DRD-13` or `repo:RD-1`. Do not create another decision ledger or import another project's identifier scheme. The work queue is not one: it holds what is next and whom it waits on, never a decision or a reason. Stop at an owner decision, a lack-of-progress checkpoint or the authorized completion boundary. Starting another phase and releasing each require authorization. A merge is armed as [Arm a pull request](#arm-a-pull-request) says, or is the owner's.
+
+## Arm a pull request
+
+**You alone arm a pull request, and only one whose base is `main`** (`repo:RD-96`). To arm is to run `gh pr merge --auto <number>`. `main` requires a merge queue, so `gh` enqueues the pull request once its required checks pass, and the queue lands it by its own merge method, squash. If the owner removes the queue and the fallback of `repo:RD-96` property 12 applies, the command is `gh pr merge --auto --squash <number>`. No other role arms, enqueues or merges a pull request. Never merge directly, never pass `--admin`, and never arm a pull request whose base is another branch, such as the upper pull request of a stack or a baselines proposal.
+
+**Arm a pull request when every condition holds:**
+
+1. it isn't a draft;
+2. the review that the unit's routing names, a feature proof or a consolidated round, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict;
+3. `verify` passed on the head;
+4. no question of the owner's is open on the unit, and the owner has had your [architect summary](#explain-architectural-decisions-before-implementation) of the unit, when the unit had an architect report;
+5. it isn't owner-reserved;
+6. when its unit uses `record-baselines`, no pull request whose base is the unit's branch is open, and no run of `baselines.yml` for the branch is queued or in progress;
+7. no release freeze is in force.
+
+**Owner-reserved pull requests.** The owner merges these, and you never arm or enqueue one:
+
+1. a baselines proposal, a pull request whose head is `baselines/*` (`repo:RD-13`, `repo:RD-77`);
+2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
+3. a pull request that changes anything under `.github/`, or `.npmrc`;
+4. a release pull request, one that changes the `version` of a package's `package.json` or a package's `CHANGELOG.md`;
+5. a pull request with the label `hold`.
+
+Decide 2 to 4 from what is pushed, as `repo:RD-77` property 5 decides `.github/`. Run this, with the pull request's head branch, in Bash, from whatever checkout you work in:
+
+```sh
+git fetch origin main <head> &&
+  paths="$(git diff --name-only origin/main...origin/<head>)" &&
+  versions="$(git diff origin/main...origin/<head> -- 'packages/*/package.json')" &&
+  ! grep -qE '^(AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|\.npmrc|\.scripts/cl\.sh|packages/[^/]+/CHANGELOG\.md)$|^(\.agents/docs|\.claude|\.codex|\.devcontainer|\.github)/' <<< "$paths" &&
+  ! grep -qE '^[-+][[:space:]]*"version":' <<< "$versions"
+```
+
+It exits 0 only when the fetch and both diffs succeed and no reserved path or version change is in the pull request. Any other exit makes the pull request owner-reserved, a failed fetch or diff included.
+
+**`hold` is the owner's label.** The owner adds and removes it, and you add it only when the owner tells you to in chat. It is a coordination signal, and GitHub doesn't enforce it. Disarm a pull request that has it with `gh pr merge --disable-auto <number>`. A pull request that the queue already holds is removed with the queue's _Remove from queue_ on GitHub, because `gh` can't remove one.
+
+**Around an armed pull request:**
+
+- **The audit comment.** When you arm a pull request, comment on it with the head _A_, the review that accepted it, by path or link, and the `verify` run on the head. End the comment with `— COORDINATOR`.
+- **Nothing is routed to an armed branch.** Disarm the pull request before you route a task that pushes to its branch, and when a question of the owner's opens on the unit.
+- **Bringing `main` into a branch and retargeting a stack stay yours.** Merge `main` into a branch only when no session has an open task on that branch. A merge without a conflict keeps the acceptance. When the merge conflicts, disarm the pull request, and route the resolution to the implementer and then to a recheck.
+- **The merge digest.** Your next message to the owner lists each pull request that merged since the last digest, with its commit on `main`.
+- **A merged mistake is undone by a revert pull request,** never by a push to `main` or a rewrite. You may arm a revert without a review, once `verify` passes on it, when its diff is exactly `git revert` of one squash commit that you armed yourself. Every other revert meets the conditions above.
+
+**A release freezes arming.** From the owner's word that a release starts until his word that the release run has started, arm nothing, and disarm each armed pull request that the queue doesn't hold yet. The owner merges the release pull request once the queue is empty, so `main` stays at its merge commit until the tag's run starts (`repo:RD-27`, [releasing.md](releasing.md#one-release)).
