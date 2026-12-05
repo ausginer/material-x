@@ -1,0 +1,124 @@
+# PR #546: feature proof of `mx-link-icon-button` and `mx-link-fab` (`repo:RD-122`, `repo:RD-124`, #534, W7), without LF-4
+
+**Files read at:** `e4b47b883`, the head of PR #546 (`material-x/link-icon-button-1`), checked out in worktree f. The branch's base is `9a0357551`. `origin/main` is now at `863c09c7b`, which the branch hasn't merged. The branch didn't change during the review.
+
+**Subject:**
+
+- [`repo:RD-122`](../../decisions/RD-122.md) and [`repo:RD-124`](../../decisions/RD-124.md);
+- [the plan](../../link-icon-button-1/link-forms-plan.md), rows LF-1 to LF-5, with its [rulings of 2026-12-05](../../link-icon-button-1/link-forms-plan.md#rulings-on-the-implementations-two-stops-2026-12-05);
+- [the implementer's report](../../link-icon-button-1/link-forms-report.md), with its stops and [the rulings' pass](../../link-icon-button-1/link-forms-report.md#the-rulings-pass-2026-12-05);
+- the change from `9a0357551` to `e4b47b883`: 39 files.
+
+**Not in scope:** LF-4 and the rail's `fab` selector, which wait for #525, as the task says. `accessibility.md`'s line on the disabled link's role, which the implementer names as open, belongs to the documentation unit in the plan's _Owed after the merge_.
+
+The browsers are Playwright's Chromium, Firefox and WebKit, headless, on Linux.
+
+**Verdict: findings.** The two elements meet RD-122 (LF-1 to LF-3 and LF-5) and RD-124 in the three engines, and every mutation that removes a required property's mechanism fails its rows in each engine. `verify` fails on the head for two reasons that this unit's own files cause:
+
+- reviewer-1 (B): four LF-2 rows of the open extended link FAB fail in Firefox, in CI and locally. The link FAB draws `mx-fab`'s width. The row compares a value that, in Firefox, depends on where the element is on the page.
+- reviewer-2 (B): CI's `docs` job fails. `link-icon-button.mdx` and `link-fab.mdx` each declare `<Meta>` twice, with a stray `# Link Button` heading between the two declarations.
+- reviewer-3 (C): the implementer's report miscounts the parity rows, and its rulings' pass doesn't give the head or `verify`'s state.
+
+## `verify`
+
+Run [47537563012](https://github.com/ausginer/material-x/actions/runs/47537563012) on `e4b47b883`. Every job that a full run needs ran.
+
+- passed: `scope`, `static`, `system-deps` (3), `chromium`, `webkit` and `measurements`;
+- skipped: `records` and `deploy`;
+- **`docs` failed:** Storybook's indexer stopped with _"Unable to index files: ./src/button/link-icon-button.mdx: Meta can only be declared once; ./src/fab/link-fab.mdx: Meta can only be declared once"_ (reviewer-2). The coordinator's task doesn't mention this failure.
+- **`firefox` failed:** 1 file of 187 failed, `tests/fab/link-fab.spec.browser.test.ts`, with 4 rows (reviewer-1). Every other file passed.
+- **`verify` failed.** Nothing is accepted until a run on a later head passes.
+
+**The affected files in CI's `firefox` and `webkit` jobs:** in each engine, these files passed: core's `traits/linkable.browser.test.ts`; and material-x's `link-icon-button.browser`, `link-icon-button.spec.browser`, `link-fab.browser`, `fab.spec.browser`, `button.browser`, `button-group-disabled.browser`, `list-roles.browser`, `aria-own-value.browser`, `focus-forwarding.browser`, `press-target.browser` and `core/press-target.spec.browser`. `link-fab.spec.browser` passed in WebKit and failed reviewer-1's 4 rows in Firefox. `axe.browser.test.ts` runs in Chromium only, by its own `runIf`. The rows that read Chromium's accessibility tree are skipped in the other two engines by their stated condition.
+
+## Baselines
+
+No baselines proposal exists for this branch, and none is expected: the unit has no visual row, and CI's `chromium` job, which runs the visual rows, passed on the head. So no `baselines` pass was launched.
+
+## Readings
+
+1. **The affected files, unmutated, in Chromium** ([transcript](checks/unmutated.txt)): the test files that the unit adds or changes, and the files that test `linkable.ts`, `fab.ts` and the elements that use them, 30 files. 2273 rows passed and 2 were skipped.
+
+2. **Firefox's failure, reproduced in its file:** `link-fab.spec.browser.test.ts` fails the same 4 rows as in CI, with the same values ([transcript](checks/unmutated.txt)). The analysis is in reviewer-1.
+
+3. **Mutations, repeated in the three engines.** [`mutate.mjs`](probes/mutate.mjs) applies one mutation and [`run.sh`](probes/run.sh) runs its files in one engine at a time, then restores the tree with `git checkout` ([transcript](checks/mutations.txt)). In Firefox, `link-fab.spec.browser.test.ts` fails reviewer-1's 4 rows without a mutation as well, and the counts below include them where they apply.
+
+   | Mutation | Property | Chromium | Firefox | WebKit |
+   | --- | --- | --- | --- | --- |
+   | M1: the icon sheet left out of the link icon button | LF-2 | 60 of 60 parity rows | the same 60 | the same 60 |
+   | M2: the size sheet left out of the link icon button | LF-2 | **none** | **none** | **none** |
+   | M3: the link FAB's `cursor` rule left out | LF-2 | 23 of 33 | 27: the same 23 and reviewer-1's 4 | the same 23 |
+   | M4: `text-decoration: underline` on both anchors | LF-2 | 93 of 93 | the same 93 | the same 93 |
+   | M5: the press target left out of the link icon button's template | LF-2 | 106: the 60 parity rows and 46 press-target rows | the same 106 | the same 106 |
+   | M6 (this review's): `useLinkable` left out of the link FAB | LF-1 | 8, among them the 2 rows of Chromium's tree | 6. The tree rows are skipped | the same as Firefox |
+   | M7 (this review's): `useDownloadable` left out | LF-1 | 2: the `download` rows | the same 2 | the same 2 |
+   | M8 (this review's): the link icon button's shadow root doesn't delegate focus | LF-1 | **none** | **none** | **none** |
+   | M9 (this review's): no `role="link"` while disabled | LF-3, RD-124 p1 | 3: core's role row, the link icon button's role row and the list-roles row. In `axe.browser.test.ts`, 1: the disabled link icon button with `aria-prohibited-attr` ([transcript](checks/axe-M9.txt)) | the same 3 | the same 3 |
+   | M10 (this review's): the disabled anchor's `click` neither prevented nor stopped | LF-3 | 11 | the same 11 | the same 11 |
+   | M11 (this review's): the disabled anchor keeps `href` | LF-3 | 20 | the same 20 | the same 20 |
+   | M12 (this review's): a `click` listener on the anchor while enabled, as at `81f8bdc38` | RD-124 p2 | 3: the _"should not be a link without href"_ rows of the link icon button, `mx-link-button` and `mx-list-link-item` | not run. The tree rows exist in Chromium only | not run |
+   | M13 (this review's): the role kept after re-enable | LF-3, RD-124 p1 | 2: core's and the link icon button's re-enable rows | the same 2 | the same 2 |
+   | M14 (this review's): `tabIndex` not set to `-1` while disabled | LF-3 | 21 | the same 21 | the same 21 |
+
+   **Mutation results don't differ between engines.** The only differences are the tree rows, which are skipped outside Chromium by their stated condition, and reviewer-1's rows.
+
+   **Read from the implementer's Chromium record:** the witness of the rulings' pass, `linkable.ts` at `81f8bdc38`, with seven rows failing. M9, M12 and M13 together cover its mechanisms, in the engines that show them.
+
+4. **M2, the size sheet, is equivalent.** The implementer's reason is that the icon sheet sets each property that the size sheet sets, except the label's. [A probe](probes/icon-button-size-sheet.spec.browser.test.ts.txt) read `mx-icon-button`'s LF-2 values at rest for 150 combinations of `size`, `color`, `width` and `shape`, with and without the size sheet. The two readings are byte-identical ([reading](checks/size-sheet.txt)). Without the sheet, the button form draws the same, so no row of the link form can fail. The plan's witness can't be made, and this isn't a blind spot of the instrument.
+
+5. **M8, `delegatesFocus`, survives in each engine.** `useFocusForwarding` gives `focus()` and Tab what LF-1 asks for, so no LF-1 row depends on the shadow root's `delegatesFocus`. RD-122 property 2 names that flag. The behavior that LF-1 requires holds, and `mx-link-button` and `mx-icon-button` share it through `useButtonCore`. This isn't a finding.
+
+6. **`target=""` after the host's `target` is removed.** `Linkable` writes `target=""` rather than removing the attribute. The report says that the empty value names no browsing context. A [probe](probes/base-target.browser.test.ts.txt) put a `<base target>` that names an iframe on the page, then removed the host's `target` and pressed Enter on the link. The plain `<a>`, `mx-link-fab` and `mx-link-button` each navigated the iframe, in each engine ([reading](checks/base-target.txt)). So the engines treat the empty value as no `target`, and LF-1's _"removed"_ holds in what the user sees. This isn't a finding.
+
+7. **The rest of the source, read against the decisions:**
+   - `useDisableableLinkable` listens for `click` only while disabled, through an `AbortController`. Its role, `aria-disabled`, `tabIndex` and `href` writes are those of RD-124 property 1. `Linkable` is unchanged, as the rulings say.
+   - `Downloadable` is composed by `mx-link-icon-button` only (RD-122 property 10).
+   - `useFABCore` is `mx-fab`'s former constructor, in the same order. `mx-fab` adds `useDisableable` and `mx-link-fab` adds `useLinkable`. `fab/fab` grows by 10 bytes (LF-5). `fab.spec.browser.test.ts` and every other `mx-fab` row pass unedited.
+   - `button-group-disabled.browser.test.ts` now runs its `mx-link-button` rows for both link elements. The names and assertions are unchanged.
+   - `traits-baseline.json` gains the two elements and loses no line.
+
+## Findings
+
+### reviewer-1 (B): LF-2's open extended link FAB rows fail in Firefox, because the compared width depends on the element's position
+
+- **Finding:** `link-fab.spec.browser.test.ts`'s rows _"should draw mx-fab's values with { extended: 'open' }"_ at rest, hovered and focused, and with `{ size: 'medium', extended: 'open' }` at rest, fail in Firefox, in CI's run 47537563012 and locally. Each row fails on `width`, for example 133.40000915527344 against `mx-fab`'s 133.39999389648438.
+- **Current behavior:** `readDrawing` in `tests/link-form-parity.ts` reads the `.host`'s `getBoundingClientRect().width`. `readBothForms` puts the button form and the link form side by side, so the two forms are at different horizontal positions.
+- **Evidence** ([probe](probes/fab-width-by-position.spec.browser.test.ts.txt), [reading](checks/fab-width-by-position.txt)): two open extended FABs in the same fixture, at `left` 56 and 253.4:
+
+  | Pair                         | First width        | Second width       |
+  | ---------------------------- | ------------------ | ------------------ |
+  | `mx-fab`, `mx-link-fab`      | 133.39999389648438 | 133.40000915527344 |
+  | `mx-link-fab`, `mx-fab`      | 133.39999389648438 | 133.40000915527344 |
+  | `mx-fab`, `mx-fab`           | 133.39999389648438 | 133.40000915527344 |
+  | `mx-link-fab`, `mx-link-fab` | 133.39999389648438 | 133.40000915527344 |
+
+  In each pair, the computed `width` is `101.4px` for both elements and `offsetWidth` is 133. In Chromium and WebKit, the two widths are equal in each pair. So in Firefox, the second position gives the larger value, whichever form is there. The link FAB draws `mx-fab`'s width, and the difference comes from the instrument.
+
+- **Why it is a problem:** the rows fail on a correct implementation, and they keep `verify` red. The LF-2 instrument isn't sound in Firefox for widths that aren't whole pixels.
+- **Required property:** LF-2's rows compare the two forms on values that don't depend on the element's position on the page, and pass in each engine when the link form draws its button form's values. They still fail under M1, M3, M4 and M5.
+
+### reviewer-2 (B): the two documentation pages declare `<Meta>` twice, and CI's `docs` job fails
+
+- **Finding:** `packages/material-x/src/button/link-icon-button.mdx` (lines 26 to 30) and `packages/material-x/src/fab/link-fab.mdx` (lines 25 to 29) each contain `<Meta of={Stories} />`, then `# Link Button`, then `<Meta of={Stories} />` again, before their own `# Link Icon Button` or `# Link FAB` heading. `link-button.mdx` has the same opening once.
+- **Evidence:** CI's `docs` job on `e4b47b883`: _"Unable to index files: - ./src/button/link-icon-button.mdx: Meta can only be declared once - ./src/fab/link-fab.mdx: Meta can only be declared once"_, then _"Storybook exited with an error"_ and `docs-build` failed. Because `docs` failed, `deploy` was skipped.
+- **Why it is a problem:** the documentation site isn't built while the pages are in this state, and `verify` fails. If Storybook indexed them, each page would open with a second H1, _"Link Button"_, which names a different element.
+- **Required property:** each page declares its meta once and has one H1 that names its element (the plan's Work, item 2). `docs-build` passes.
+
+### reviewer-3 (C): the implementer's report miscounts the parity rows and doesn't give its head or `verify`'s state
+
+- **Finding:**
+  - _Rows_ says _"The link icon button: 93 rows"_. `link-icon-button.spec.browser.test.ts` has 60 rows, and the two parity files have 93 together. The parity files haven't changed since `81f8bdc38`. The witness table's counts don't match them: _55_ for the icon sheet and for the press target, where M1 and M5 fail all 60 parity rows here, and _"all 88 rows then present"_, where M4 fails 93.
+  - _The rulings' pass_ gives its verification in Chromium, but not its head or `verify`'s state there. The first pass's _Engines_ says that `verify` hasn't run. Run 47537563012 on `e4b47b883` has failed since then.
+- **Why it is a problem:** [handoff.md](../../../.agents/docs/handoff.md#record-the-handoff) requires a unit with a pull request to give its head and `verify`'s state. A reader of the record can't tell that `verify` is red, or which rows the counts refer to.
+- **Required property:** the report's counts match the files at its head, and its latest pass gives the head and `verify`'s state there.
+
+## Not read
+
+- Firefox's and WebKit's accessibility trees and screen readers. RD-124's reading ([transcript](../../link-icon-button-1/checks/disabled-anchor.txt)) covers the role on plain anchors in the three engines, and this review didn't repeat it on the elements.
+- axe outside Chromium. The repository's axe file runs in Chromium only.
+- Forced colors (`RF-133`), touch, Safari and a real download.
+- Size: `measurements` passed, and the report's Brotli figures were not measured again.
+
+## Next
+
+The implementer repairs reviewer-1 to reviewer-3 on this branch. A recheck reads them, and the gate waits for a passing `verify` on that head. LF-4 waits for #525.
