@@ -113,7 +113,7 @@ A component takes account of its host, its own shadow tree and the elements assi
 
 A parent component tracks its own children among the elements assigned to its slots and updates them itself. A child names no parent, looks up none and asks none for anything. Don't link them through context, with `useProvider` and `useContext`, or through a module-level registry that maps a child to its parent or a parent to its children. The link holds in whatever order the two are defined and connected.
 
-- A parent reaches a child's internals only through package-internal accessors of the child's class, as `@ydinjs/core`'s `use` and `internals` reach an element: a binding that the class sets in its static block over a `#private` member. No material-x entry exports one.
+- A parent reaches a child's internals only through package-internal accessors, as `@ydinjs/core`'s `use` and `internals` reach an element. An accessor isn't a public member of the child, and no material-x entry exports one.
 - A parent writes no attribute and no inline style on a child. A state that only the parent gives, such as a group's first and last member, is a custom state that the parent writes on the child's internals, under a name that the child never writes. A state with a source of its own in the child, such as `disabled`, takes the parent's value through the child's accessor, and the child alone writes the state.
 - A child tells its parent something by an event on its own host, or through a callback that the parent registered with the child's accessor.
 
