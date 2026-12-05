@@ -81,6 +81,35 @@ function createSplitButtonCase(
   };
 }
 
+const CONNECTED_GROUP_OF_THREE_HTML =
+  '<mx-button>A</mx-button><mx-button>B</mx-button><mx-button>C</mx-button>';
+
+// A member that is alone in a connected group has no inner corner, so only a
+// member beside another shows the pressed inner corners.
+function createConnectedMemberCase(
+  position: 'first' | 'middle',
+): DisabledPressCase {
+  return {
+    name: `mx-button, the ${position} of three in a disabled mx-connected-button-group`,
+    create: async () =>
+      await createDisabledFixture(
+        CONNECTED_GROUP_OF_THREE_HTML,
+        position === 'first'
+          ? 'mx-button:first-child'
+          : 'mx-button:nth-child(2)',
+        'mx-connected-button-group',
+        (element) => [
+          [
+            ...element.parentElement!.querySelectorAll<HTMLElement>(
+              'mx-button',
+            ),
+          ],
+          element,
+        ],
+      ),
+  };
+}
+
 const BUTTON_CASES: readonly DisabledPressCase[] = SOURCES.flatMap((source) =>
   ELEMENTS.map(([tag, html]) => createCase(tag, html, source)),
 );
@@ -89,6 +118,8 @@ describeDisabledPress([
   ...BUTTON_CASES,
   createSplitButtonCase('mx-button'),
   createSplitButtonCase('mx-icon-button'),
+  createConnectedMemberCase('first'),
+  createConnectedMemberCase('middle'),
 ]);
 
 describeDisabledLinkFocus(

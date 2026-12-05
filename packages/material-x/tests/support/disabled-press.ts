@@ -30,13 +30,13 @@ export type DisabledSource =
   | null;
 
 /**
- * Connects `html` and disables its element `tag`: by its own `disabled`, or by
- * a group with `disabled` around `html`. `selectParts` picks the hosts that
- * draw a `.host` and the one that is pressed.
+ * Connects `html` and disables the element that `selector` matches: by its own
+ * `disabled`, or by a group with `disabled` around `html`. `selectParts` picks
+ * the hosts that draw a `.host` and the one that is pressed.
  */
 export async function createDisabledFixture(
   html: string,
-  tag: string,
+  selector: string,
   source: DisabledSource,
   selectParts: (
     element: HTMLElement,
@@ -50,7 +50,7 @@ export async function createDisabledFixture(
   wrapper.innerHTML =
     source == null ? html : `<${source} disabled>${html}</${source}>`;
   document.body.append(outside, wrapper);
-  const element = wrapper.querySelector<HTMLElement>(tag)!;
+  const element = wrapper.querySelector<HTMLElement>(selector)!;
 
   if (source == null) {
     element.toggleAttribute('disabled', true);
