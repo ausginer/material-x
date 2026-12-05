@@ -92,6 +92,7 @@ The rule is about meaning, not byte count. Where both spellings are correct, the
 
 - Declare top-level functions with `function`. Declare internal functions — those created inside another function — as arrow functions. Object methods stay shorthand.
 - Always brace block statements. No one-liners.
+- **Give a value one name.** A local variable that holds the same reference as an expression already in scope is an alias, such as `const root = host.shadowRoot!`, and a component uses the shadow root that `useCore` or its core returns rather than reading `shadowRoot` again. A local variable stays when it keeps a value that later changes, narrows a type that the compiler doesn't keep across a closure, or holds the result of a call that would otherwise run again on each event or frame. Record: `repo:RD-128`.
 - Dispatch an event that carries data of its own as an instance of a named class extending `Event`. Dispatch an event without data as a plain `Event`. State the event's flags where it is dispatched or in its class, with no shared defaults, base class or factory.
 
 ## Class encapsulation
@@ -99,6 +100,7 @@ The rule is about meaning, not byte count. Where both spellings are correct, the
 - Keep mutable class state in `#private` fields. Public instance and static fields must be `readonly`.
 - Expose class-owned state through read-only views, and changes through methods. A `readonly` field or a getter is not a read-only view if callers can still write to the returned array, buffer, collection or record.
 - A read-only interface used by some callers does not make writable fields on the implementing class acceptable. The class's own public surface must preserve its ownership boundary.
+- **A custom element's logic is in its constructor.** Its state is in the constructor's local variables, and its handlers are closures over them. A `#private` field, method or accessor exists only for a member outside the constructor that reads it: a public getter, setter or method, such as `TextFieldCore`'s `value`, or a package-internal accessor in a static block, such as `mx-option`'s `label`. Record: `repo:RD-128`.
 
 ## Component encapsulation
 
@@ -129,6 +131,7 @@ Follow the [technical English guide](.agents/docs/technical-english.md). Choose 
 - Prefer CSS classes over inline styles.
 - Files with a `.css.ts` extension are compiled to CSS for browser use rather than executed as modules.
 - **A component's `:host` styles are defaults that a page rule overrides,** as a native element's user-agent styles are. A page rule is any rule of the document that reaches a component's element or its `::before` or `::after`, a universal reset such as Tailwind's preflight included. A component's stylesheet declares nothing `!important` against one, and it doesn't add an element, a `display: contents` host or a pseudo-element only to keep page rules out. A page undoes its universal reset on the components with the package's restore file. Record: `repo:RD-78`.
+- **Nest the rules of a component's sheet under a host selector that they share.** Two or more rules that select elements of the shadow tree under the same `:host` or `:host(…)` selector are one rule of that selector with the rules nested in it: `:host(:state(horizontal)) { .indicator::before {…} .indicator:dir(rtl)::before {…} }`. A rule that styles the host itself or its pseudo-elements keeps its own `:host(…)` selector, because a nested `&` can't add a pseudo-class or a pseudo-element to the featureless host. Grouping doesn't change which declaration wins: a rule doesn't move past another rule of equal specificity that sets the same property. Record: `repo:RD-128`.
 
 ## Shadow tree structure
 
@@ -497,3 +500,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-12-05 | Part I, Component encapsulation | **Added:** at the owner's direction, a component takes account of its host, its own shadow tree and the elements assigned to its slots, and of nothing else in the tree around it. An exception is a decision, and no component offers or forwards an API that names another element, such as `popovertarget` or `commandfor`. No document stated it before. Record: `repo:RD-125` |
 | 2026-12-05 | Part I, Parent and child components | **Changed:** at the owner's direction, a parent tracks its own children among its slots' elements and updates them through the child's package-internal accessors, with custom states for what only it gives, and no context links them. It said that a parent and its children are linked through context, the parent calling `useProvider` and each child `useContext`, and that a child resolves the context through the DOM tree when it connects, once the parent it names is defined. The ban on a module-level registry stands. Record: `repo:RD-125` Q1, `repo:RD-126` |
 | 2026-12-05 | Part I, Component encapsulation | **Clarified:** a global attribute that the page writes on the host, such as `aria-labelledby`, is the host's, and a component may give its host's reflected element references and `labels` to an element of its shadow tree, reading nothing of the referenced elements. The section said nothing of it. Record: `repo:RD-125` |
+| 2026-12-05 | Part I, Class encapsulation; Shape; CSS | **Added:** at the owner's direction in his review of 2026-12-05, a custom element's logic is in its constructor, with a `#private` member only for a member outside it that reads one; a value gets one name, and a component uses the shadow root that its core returns; a component's sheet nests its rules under a host selector that they share. No document stated them before. Record: `repo:RD-128` |
