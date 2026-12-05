@@ -1,0 +1,105 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './link-fab.stories';
+import './link-fab.ts';
+
+export const TAG = 'mx-link-fab';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = "import '@ydinjs/material-x/fab/link-fab.js';";
+export const usageSnippet =
+  '<mx-link-fab href="/docs/start" extended="open"><mx-icon slot="icon">arrow_forward</mx-icon>Get started</mx-link-fab>';
+
+<Meta of={Stories} />
+
+# Link Button
+
+<Meta of={Stories} />
+
+# Link FAB
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use when a screen's most important action is to go somewhere, such as a FAB that starts a guide.
+- Use in the `fab` slot of a navigation rail as `mx-fab` is used there.
+
+## When not to use
+
+- An action that happens in place, such as composing a message. Use `mx-fab`.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Variants
+
+### Colors
+
+<Canvas of={Stories.Color} />
+
+### Extended
+
+<Canvas of={Stories.Extended} />
+
+## States
+
+It draws the states of `mx-fab`: hover, keyboard focus and press. It has no disabled state, as Material's FAB has none.
+
+<LinkTo kind="FAB / Link" story="Playground">
+  Playground
+</LinkTo>
+
+## Accessibility
+
+- **Semantics:** a native anchor. With `href`, it is a link and a tab stop. Without `href`, it is neither.
+- **Name:** An open extended link FAB is named by its label. Otherwise set `aria-label`, and name the destination, such as "Get started". The icon's content isn't part of the name.
+- **Keyboard:** `Enter` follows the link and `Space` doesn't, as on every link. A middle click, the context menu and dragging the address work as on any link.
+
+## Anatomy
+
+- `icon` slot: the leading icon.
+- `default` slot: the extended label.
+- `impl` CSS part: the internal anchor.
+
+## Theming
+
+- Uses the eight CSS custom properties of `mx-fab`.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/floating-action-button/overview](https://m3.material.io/components/floating-action-button/overview)
+- Deltas:
+  - Material 3 has no link form of the FAB. This element is `mx-fab` drawn from an anchor, with `href` and `target`.
+  - It has no `disabled`.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

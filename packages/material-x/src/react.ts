@@ -27,6 +27,12 @@ import type {
   LinkButtonEvents,
   LinkButtonProps,
 } from './button/link-button.ts';
+import type LinkIconButton from './button/link-icon-button.ts';
+import type {
+  LinkIconButtonCSSProperties,
+  LinkIconButtonEvents,
+  LinkIconButtonProperties,
+} from './button/link-icon-button.ts';
 import type SplitButton from './button/split-button.ts';
 import type {
   SplitButtonCSSProperties,
@@ -72,6 +78,12 @@ import type {
 } from './divider/divider.ts';
 import type FAB from './fab/fab.ts';
 import type { FABCSSProperties, FABEvents, FABProperties } from './fab/fab.ts';
+import type LinkFAB from './fab/link-fab.ts';
+import type {
+  LinkFABCSSProperties,
+  LinkFABEvents,
+  LinkFABProperties,
+} from './fab/link-fab.ts';
 import type Icon from './icon/icon.ts';
 import type {
   IconCSSProperties,
@@ -215,6 +227,11 @@ type IconButtonJSX = JSXWrapper<
 >;
 
 type LinkButtonJSX = JSXWrapper<LinkButton, LinkButtonProps, LinkButtonEvents>;
+type LinkIconButtonJSX = JSXWrapper<
+  LinkIconButton,
+  LinkIconButtonProperties,
+  LinkIconButtonEvents
+>;
 
 type SplitButtonJSX = JSXWrapper<
   SplitButton,
@@ -247,6 +264,7 @@ type ConnectedButtonGroupJSX = JSXWrapper<
 >;
 
 type FABJSX = JSXWrapper<FAB, FABProperties, FABEvents>;
+type LinkFABJSX = JSXWrapper<LinkFAB, LinkFABProperties, LinkFABEvents>;
 
 type IconJSX = JSXWrapper<Icon, IconProperties, IconEvents>;
 
@@ -337,6 +355,7 @@ declare module 'react' {
       'mx-button': ButtonJSX;
       'mx-icon-button': IconButtonJSX;
       'mx-link-button': LinkButtonJSX;
+      'mx-link-icon-button': LinkIconButtonJSX;
       'mx-split-button': SplitButtonJSX;
       'mx-switch-button': SwitchButtonJSX;
       'mx-switch-icon-button': SwitchIconButtonJSX;
@@ -346,6 +365,7 @@ declare module 'react' {
       'mx-checkbox': CheckboxJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;
+      'mx-link-fab': LinkFABJSX;
       'mx-list': ListJSX;
       'mx-list-item': ListItemJSX;
       'mx-list-button-item': ListButtonItemJSX;
@@ -375,6 +395,7 @@ declare module 'react' {
       ButtonCSSProperties,
       IconButtonCSSProperties,
       LinkButtonCSSProperties,
+      LinkIconButtonCSSProperties,
       SplitButtonCSSProperties,
       SwitchButtonCSSProperties,
       SwitchIconButtonCSSProperties,
@@ -384,6 +405,7 @@ declare module 'react' {
       CheckboxCSSProperties,
       DividerCSSProperties,
       FABCSSProperties,
+      LinkFABCSSProperties,
       IconCSSProperties,
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
