@@ -145,6 +145,13 @@ afterEach(() => {
   scrollTo({ top: 0, behavior: 'instant' });
 });
 
+/** The numbers of a `linear()` easing: each stop's value and its offsets. */
+function linearStops(easing: string): readonly number[] {
+  return [...easing.matchAll(/-?[\d.]+/gu)].map(([number]) =>
+    Number.parseFloat(number),
+  );
+}
+
 describe('mx-top-app-bar container contract', () => {
   it('should render the container color at rest', async () => {
     const values = await resolveTokens(['container.color']);
@@ -211,9 +218,9 @@ describe('mx-top-app-bar container contract', () => {
 
     expect(
       transitions.map((transition) => {
-        const { duration, easing } = transition.effect!.getTiming();
+        const { duration } = transition.effect!.getTiming();
 
-        return [transition.transitionProperty, duration, easing];
+        return [transition.transitionProperty, duration];
       }),
     ).toEqual([
       [
@@ -224,12 +231,24 @@ describe('mx-top-app-bar container contract', () => {
             motionEffects[`${SCROLL_MOTION}.duration`],
           ),
         ) * 1000,
-        resolveComputed(
-          'transition-timing-function',
-          motionEffects[SCROLL_MOTION],
-        ),
       ],
     ]);
+
+    // WebKit serializes a timing's `linear()` with two decimals, and its
+    // computed style with more, so the stops are compared as numbers.
+    const easing = linearStops(transitions[0]!.effect!.getTiming().easing!);
+    const expected = linearStops(
+      resolveComputed(
+        'transition-timing-function',
+        motionEffects[SCROLL_MOTION],
+      ),
+    );
+
+    expect(easing).toHaveLength(expected.length);
+
+    for (const [i, value] of expected.entries()) {
+      expect(Math.abs(easing[i]! - value)).toBeLessThanOrEqual(0.0051);
+    }
   });
 });
 

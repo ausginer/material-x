@@ -1,0 +1,336 @@
+# chromium — python3 mutate.py chromium (M19 in chromium: python3 mutate.py chromium M19-group-signal-removed)
+## base [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  149 passed (149)']
+## base [chromium] tests/button-group ['Tests  317 passed (317)']
+## M1-trait-filter [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  25 failed | 124 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1392 > useRovingTabindex > items without a guard > should give the slotted elements one tab stop
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1401 > useRovingTabindex > items without a guard > should move between the slotted elements with an arrow key
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1492 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowLeft}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowRight}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {End}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {Home}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1558 > useRovingTabindex > selection following focus > should call the function once focus is on the item
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowLeft} along a horizontal axis in ltr
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowRight} along a horizontal axis in rtl
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowUp} along a vertical axis in ltr
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowUp} along a vertical axis in rtl
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowDown} along a vertical axis in ltr
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowDown} along a vertical axis in rtl
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowLeft} along a horizontal axis in rtl
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowRight} along a horizontal axis in ltr
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1641 > useRovingTabindex > axis > should read the axis at each key
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1914 > useRovingTabindex > ends that stop > should leave the default to the end function
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1929 > useRovingTabindex > ends that stop > should move to item 0 on {Home}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1929 > useRovingTabindex > ends that stop > should move to item 2 on {End}
+## M2-focused-not-kept [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1428 > useRovingTabindex > the tab stop while focus is in an item > should stay on the focused item when the current item changes
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:760 > useRovingTabindex > items upgraded after the slot change > next to a created item > should keep the tab stop on the focused item rather than the item of the host value
+## M3-no-rechoice-on-leave [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1466 > useRovingTabindex > focus leaving the items > should give the tab stop back to the current item
+## M3-no-rechoice-on-leave [chromium] tests/button-group ['Tests  1 failed | 316 passed (317)']
+   x |browser (chromium)| tests/button-group/button-group.browser.test.ts:439 > mx-connected-button-group selection following focus > should give the tab stop back to the button of the value when focus leaves
+## M4-signal-ignored [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 146 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1492 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:301 > useRovingTabindex > slot and tab stop management > should fall back to the first enabled item when neither value nor active item is usable
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:388 > useRovingTabindex > slot and tab stop management > should move the tab stop to the first item when the host value stops matching and focus chose none
+## M4-signal-ignored [chromium] tests/button-group ['Tests  317 passed (317)']
+## M5-function-on-focusin [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  6 failed | 143 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowLeft}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowRight}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {End}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {Home}
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1558 > useRovingTabindex > selection following focus > should call the function once focus is on the item
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1568 > useRovingTabindex > selection following focus > should not call the function when Tab, a click or a script moves focus
+## M6-axis-ignored [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  5 failed | 144 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowDown} to the page along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowLeft} to the page along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowRight} to the page along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowUp} to the page along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1641 > useRovingTabindex > axis > should read the axis at each key
+## M7-prevented-check-removed [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1656 > useRovingTabindex > keys that are not the controller's > should leave an arrow that an item prevented to the item
+## M8-source-check-removed [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1670 > useRovingTabindex > keys that are not the controller's > should ignore an arrow from the host's shadow root
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1685 > useRovingTabindex > keys that are not the controller's > should ignore an arrow from a slotted element that the guard rejects
+## M9-group-function-removed [chromium] tests/button-group ['Tests  2 failed | 315 passed (317)']
+   x |browser (chromium)| tests/button-group/button-group.browser.test.ts:394 > mx-connected-button-group selection following focus > should dispatch input and then change at a button that an arrow focuses
+   x |browser (chromium)| tests/button-group/button-group.browser.test.ts:423 > mx-connected-button-group selection following focus > should keep the tab stop on the button of the value that the page sets
+## M10-nested-from-assigned [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  9 failed | 140 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1738 > useRovingTabindex > nested items > should give the containers' items one tab stop
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1744 > useRovingTabindex > nested items > should move from one container's last item to the next container's first
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1766 > useRovingTabindex > nested items > should give the tab stop to an item added first in a container
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1776 > useRovingTabindex > nested items > should take a removed item out of the group
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1794 > useRovingTabindex > nested items > should give the items of a container back when it is shown
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1805 > useRovingTabindex > nested items > should pass the items of a hidden container on an arrow key
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1816 > useRovingTabindex > nested items > should take an item disabled in a container out of the tab stop
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1825 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+## M11-subtrees-unobserved [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 146 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1766 > useRovingTabindex > nested items > should give the tab stop to an item added first in a container
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1776 > useRovingTabindex > nested items > should take a removed item out of the group
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+## M12-ancestor-not-read [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1805 > useRovingTabindex > nested items > should pass the items of a hidden container on an arrow key
+## M13-wrap-with-stops [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  9 failed | 140 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowDown} at the last end along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowLeft} at the first end along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowRight} at the last end along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowUp} at the first end along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+## M14-end-function-not-called [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  6 failed | 143 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1914 > useRovingTabindex > ends that stop > should leave the default to the end function
+## M15-vertical-mirrored-on-both [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1360 > useRovingTabindex > RTL behavior > should not mirror ArrowUp in RTL
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1375 > useRovingTabindex > RTL behavior > should not mirror ArrowDown in RTL
+## M15-vertical-mirrored-on-both [chromium] tests/button-group ['Tests  2 failed | 315 passed (317)']
+   x |browser (chromium)| tests/button-group/button-group-rtl.browser.test.ts:69 > mx-connected-button-group vertical arrow keys, dir="rtl" on the group > should move focus to button 0 on ArrowUp
+   x |browser (chromium)| tests/button-group/button-group-rtl.browser.test.ts:69 > mx-connected-button-group vertical arrow keys, dir="rtl" on the group > should move focus to button 2 on ArrowDown
+## M16-nested-late-not-awaited [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1825 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+## M17-end-key-prevented [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  4 failed | 145 passed (149)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowDown} at the last end along a vertical axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowLeft} at the first end along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowRight} at the last end along a horizontal axis
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowUp} at the first end along a vertical axis
+## M18-ancestor-display-not-read [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  149 passed (149)']
+## M19-group-signal-removed [chromium] tests/button-group ['Tests  317 passed (317)']
+
+# firefox — python3 mutate.py firefox (M19 in chromium: python3 mutate.py chromium M19-group-signal-removed)
+## base [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  149 passed (149)']
+## base [firefox] tests/button-group ['Tests  317 passed (317)']
+## M1-trait-filter [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  25 failed | 124 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1392 > useRovingTabindex > items without a guard > should give the slotted elements one tab stop
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1401 > useRovingTabindex > items without a guard > should move between the slotted elements with an arrow key
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1492 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowLeft}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowRight}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {End}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {Home}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1558 > useRovingTabindex > selection following focus > should call the function once focus is on the item
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowLeft} along a horizontal axis in ltr
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowRight} along a horizontal axis in rtl
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowUp} along a vertical axis in ltr
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowUp} along a vertical axis in rtl
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowDown} along a vertical axis in ltr
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowDown} along a vertical axis in rtl
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowLeft} along a horizontal axis in rtl
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowRight} along a horizontal axis in ltr
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1641 > useRovingTabindex > axis > should read the axis at each key
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1914 > useRovingTabindex > ends that stop > should leave the default to the end function
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1929 > useRovingTabindex > ends that stop > should move to item 0 on {Home}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1929 > useRovingTabindex > ends that stop > should move to item 2 on {End}
+## M2-focused-not-kept [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1428 > useRovingTabindex > the tab stop while focus is in an item > should stay on the focused item when the current item changes
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:760 > useRovingTabindex > items upgraded after the slot change > next to a created item > should keep the tab stop on the focused item rather than the item of the host value
+## M3-no-rechoice-on-leave [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1466 > useRovingTabindex > focus leaving the items > should give the tab stop back to the current item
+## M3-no-rechoice-on-leave [firefox] tests/button-group ['Tests  1 failed | 316 passed (317)']
+   x |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:439 > mx-connected-button-group selection following focus > should give the tab stop back to the button of the value when focus leaves
+## M4-signal-ignored [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 146 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1492 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:301 > useRovingTabindex > slot and tab stop management > should fall back to the first enabled item when neither value nor active item is usable
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:388 > useRovingTabindex > slot and tab stop management > should move the tab stop to the first item when the host value stops matching and focus chose none
+## M4-signal-ignored [firefox] tests/button-group ['Tests  317 passed (317)']
+## M5-function-on-focusin [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  6 failed | 143 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowLeft}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowRight}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {End}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {Home}
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1558 > useRovingTabindex > selection following focus > should call the function once focus is on the item
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1568 > useRovingTabindex > selection following focus > should not call the function when Tab, a click or a script moves focus
+## M6-axis-ignored [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  5 failed | 144 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowDown} to the page along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowLeft} to the page along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowRight} to the page along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowUp} to the page along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1641 > useRovingTabindex > axis > should read the axis at each key
+## M7-prevented-check-removed [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1656 > useRovingTabindex > keys that are not the controller's > should leave an arrow that an item prevented to the item
+## M8-source-check-removed [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1670 > useRovingTabindex > keys that are not the controller's > should ignore an arrow from the host's shadow root
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1685 > useRovingTabindex > keys that are not the controller's > should ignore an arrow from a slotted element that the guard rejects
+## M9-group-function-removed [firefox] tests/button-group ['Tests  2 failed | 315 passed (317)']
+   x |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:394 > mx-connected-button-group selection following focus > should dispatch input and then change at a button that an arrow focuses
+   x |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:423 > mx-connected-button-group selection following focus > should keep the tab stop on the button of the value that the page sets
+## M10-nested-from-assigned [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  9 failed | 140 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1738 > useRovingTabindex > nested items > should give the containers' items one tab stop
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1744 > useRovingTabindex > nested items > should move from one container's last item to the next container's first
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1766 > useRovingTabindex > nested items > should give the tab stop to an item added first in a container
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1776 > useRovingTabindex > nested items > should take a removed item out of the group
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1794 > useRovingTabindex > nested items > should give the items of a container back when it is shown
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1805 > useRovingTabindex > nested items > should pass the items of a hidden container on an arrow key
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1816 > useRovingTabindex > nested items > should take an item disabled in a container out of the tab stop
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1825 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+## M11-subtrees-unobserved [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 146 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1766 > useRovingTabindex > nested items > should give the tab stop to an item added first in a container
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1776 > useRovingTabindex > nested items > should take a removed item out of the group
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+## M12-ancestor-not-read [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1805 > useRovingTabindex > nested items > should pass the items of a hidden container on an arrow key
+## M13-wrap-with-stops [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  9 failed | 140 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowDown} at the last end along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowLeft} at the first end along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowRight} at the last end along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowUp} at the first end along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+## M14-end-function-not-called [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  6 failed | 143 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1914 > useRovingTabindex > ends that stop > should leave the default to the end function
+## M15-vertical-mirrored-on-both [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1360 > useRovingTabindex > RTL behavior > should not mirror ArrowUp in RTL
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1375 > useRovingTabindex > RTL behavior > should not mirror ArrowDown in RTL
+## M15-vertical-mirrored-on-both [firefox] tests/button-group ['Tests  2 failed | 315 passed (317)']
+   x |browser/firefox (firefox)| tests/button-group/button-group-rtl.browser.test.ts:69 > mx-connected-button-group vertical arrow keys, dir="rtl" on the group > should move focus to button 0 on ArrowUp
+   x |browser/firefox (firefox)| tests/button-group/button-group-rtl.browser.test.ts:69 > mx-connected-button-group vertical arrow keys, dir="rtl" on the group > should move focus to button 2 on ArrowDown
+## M16-nested-late-not-awaited [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1825 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+## M17-end-key-prevented [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  4 failed | 145 passed (149)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowDown} at the last end along a vertical axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowLeft} at the first end along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowRight} at the last end along a horizontal axis
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowUp} at the first end along a vertical axis
+## M18-ancestor-display-not-read [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  149 passed (149)']
+## M19-group-signal-removed [firefox] tests/button-group ['Tests  317 passed (317)']
+
+# webkit — python3 mutate.py webkit (M19 in chromium: python3 mutate.py chromium M19-group-signal-removed)
+## base [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  149 passed (149)']
+## base [webkit] tests/button-group ['Tests  317 passed (317)']
+## M1-trait-filter [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  25 failed | 124 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1392 > useRovingTabindex > items without a guard > should give the slotted elements one tab stop
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1401 > useRovingTabindex > items without a guard > should move between the slotted elements with an arrow key
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1492 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowLeft}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowRight}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {End}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {Home}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1558 > useRovingTabindex > selection following focus > should call the function once focus is on the item
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowLeft} along a horizontal axis in ltr
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowRight} along a horizontal axis in rtl
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowUp} along a vertical axis in ltr
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 0 on {ArrowUp} along a vertical axis in rtl
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowDown} along a vertical axis in ltr
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowDown} along a vertical axis in rtl
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowLeft} along a horizontal axis in rtl
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1605 > useRovingTabindex > axis > should move to item 2 on {ArrowRight} along a horizontal axis in ltr
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1641 > useRovingTabindex > axis > should read the axis at each key
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1914 > useRovingTabindex > ends that stop > should leave the default to the end function
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1929 > useRovingTabindex > ends that stop > should move to item 0 on {Home}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1929 > useRovingTabindex > ends that stop > should move to item 2 on {End}
+## M2-focused-not-kept [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1428 > useRovingTabindex > the tab stop while focus is in an item > should stay on the focused item when the current item changes
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:760 > useRovingTabindex > items upgraded after the slot change > next to a created item > should keep the tab stop on the focused item rather than the item of the host value
+## M3-no-rechoice-on-leave [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1466 > useRovingTabindex > focus leaving the items > should give the tab stop back to the current item
+## M3-no-rechoice-on-leave [webkit] tests/button-group ['Tests  1 failed | 316 passed (317)']
+   x |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:439 > mx-connected-button-group selection following focus > should give the tab stop back to the button of the value when focus leaves
+## M4-signal-ignored [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 146 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1492 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:301 > useRovingTabindex > slot and tab stop management > should fall back to the first enabled item when neither value nor active item is usable
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:388 > useRovingTabindex > slot and tab stop management > should move the tab stop to the first item when the host value stops matching and focus chose none
+## M4-signal-ignored [webkit] tests/button-group ['Tests  317 passed (317)']
+## M5-function-on-focusin [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  6 failed | 143 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowLeft}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {ArrowRight}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {End}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1546 > useRovingTabindex > selection following focus > should call the function once with the item on {Home}
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1558 > useRovingTabindex > selection following focus > should call the function once focus is on the item
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1568 > useRovingTabindex > selection following focus > should not call the function when Tab, a click or a script moves focus
+## M6-axis-ignored [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  5 failed | 144 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowDown} to the page along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowLeft} to the page along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowRight} to the page along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1626 > useRovingTabindex > axis > should leave {ArrowUp} to the page along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1641 > useRovingTabindex > axis > should read the axis at each key
+## M7-prevented-check-removed [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1656 > useRovingTabindex > keys that are not the controller's > should leave an arrow that an item prevented to the item
+## M8-source-check-removed [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1670 > useRovingTabindex > keys that are not the controller's > should ignore an arrow from the host's shadow root
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1685 > useRovingTabindex > keys that are not the controller's > should ignore an arrow from a slotted element that the guard rejects
+## M9-group-function-removed [webkit] tests/button-group ['Tests  2 failed | 315 passed (317)']
+   x |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:394 > mx-connected-button-group selection following focus > should dispatch input and then change at a button that an arrow focuses
+   x |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:423 > mx-connected-button-group selection following focus > should keep the tab stop on the button of the value that the page sets
+## M10-nested-from-assigned [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  9 failed | 140 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1738 > useRovingTabindex > nested items > should give the containers' items one tab stop
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1744 > useRovingTabindex > nested items > should move from one container's last item to the next container's first
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1766 > useRovingTabindex > nested items > should give the tab stop to an item added first in a container
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1776 > useRovingTabindex > nested items > should take a removed item out of the group
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1794 > useRovingTabindex > nested items > should give the items of a container back when it is shown
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1805 > useRovingTabindex > nested items > should pass the items of a hidden container on an arrow key
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1816 > useRovingTabindex > nested items > should take an item disabled in a container out of the tab stop
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1825 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+## M11-subtrees-unobserved [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 146 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1766 > useRovingTabindex > nested items > should give the tab stop to an item added first in a container
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1776 > useRovingTabindex > nested items > should take a removed item out of the group
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+## M12-ancestor-not-read [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1785 > useRovingTabindex > nested items > should take the items of a hidden container out of the tab stop
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1805 > useRovingTabindex > nested items > should pass the items of a hidden container on an arrow key
+## M13-wrap-with-stops [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  9 failed | 140 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowDown} at the last end along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowLeft} at the first end along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowRight} at the last end along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowUp} at the first end along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+## M14-end-function-not-called [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  6 failed | 143 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowLeft} along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the first end on {ArrowUp} along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowDown} along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1884 > useRovingTabindex > ends that stop > should call the end function once with the last end on {ArrowRight} along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1900 > useRovingTabindex > ends that stop > should move focus only as the end function moves it
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1914 > useRovingTabindex > ends that stop > should leave the default to the end function
+## M15-vertical-mirrored-on-both [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 147 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1360 > useRovingTabindex > RTL behavior > should not mirror ArrowUp in RTL
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1375 > useRovingTabindex > RTL behavior > should not mirror ArrowDown in RTL
+## M15-vertical-mirrored-on-both [webkit] tests/button-group ['Tests  2 failed | 315 passed (317)']
+   x |browser/webkit (webkit)| tests/button-group/button-group-rtl.browser.test.ts:69 > mx-connected-button-group vertical arrow keys, dir="rtl" on the group > should move focus to button 0 on ArrowUp
+   x |browser/webkit (webkit)| tests/button-group/button-group-rtl.browser.test.ts:69 > mx-connected-button-group vertical arrow keys, dir="rtl" on the group > should move focus to button 2 on ArrowDown
+## M16-nested-late-not-awaited [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 148 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1825 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+## M17-end-key-prevented [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  4 failed | 145 passed (149)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowDown} at the last end along a vertical axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowLeft} at the first end along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowRight} at the last end along a horizontal axis
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1868 > useRovingTabindex > ends that stop > should move nothing on {ArrowUp} at the first end along a vertical axis
+## M18-ancestor-display-not-read [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  149 passed (149)']
+## M19-group-signal-removed [webkit] tests/button-group ['Tests  317 passed (317)']
+

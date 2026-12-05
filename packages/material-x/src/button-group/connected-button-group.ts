@@ -1,3 +1,4 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
@@ -6,7 +7,10 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { Checkable } from '@ydinjs/core/traits/checkable.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Disableable } from '@ydinjs/core/traits/disableable.js';
+import { Valuable } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
@@ -21,6 +25,17 @@ import connectedStyles from './styles/connected/main.css.ts' with { type: 'css' 
 export type ConnectedButtonGroupProperties = ButtonGroupCoreProps;
 export type ConnectedButtonGroupEvents = ButtonGroupCoreEvents;
 export type ConnectedButtonGroupCSSProperties = ButtonGroupCoreCSSProperties;
+
+type Member = ControlledElement & Checkable & Valuable & Disableable;
+
+function isMember(element: Element): element is Member {
+  return (
+    element instanceof ControlledElement &&
+    element instanceof Valuable &&
+    element instanceof Checkable &&
+    element instanceof Disableable
+  );
+}
 
 const ConnectedButtonGroupConstructor: Composed<
   ControlledElementConstructor,
@@ -61,7 +76,23 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       connectedStyles,
     ]);
 
-    useRovingTabindex(this);
+    const updateTabStop = useRovingTabindex(this, {
+      isItem: isMember,
+      getCurrent: (members) =>
+        members.find((member) => member.value === this.value),
+      // Selection follows focus, as in a native radio group. The group is
+      // controlled: it dispatches the events and leaves `value` to the page.
+      onKeyFocus(member) {
+        if (!member.checked) {
+          member.dispatchEvent(
+            new Event('input', { bubbles: true, composed: true }),
+          );
+          member.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      },
+    });
+
+    useAttributes(this, { value: updateTabStop });
 
     const innards = internals(this);
     // A member's host matches `:focus` and never `:focus-visible`, so CSS can't

@@ -120,7 +120,7 @@ All controllers are registered with `use(host, controller)` in the constructor.
 | `@ydinjs/core/controllers/useCSSProps.js` | Read and parse the host's computed CSS variables; `parseMs` reads a CSS time in milliseconds |
 | `@ydinjs/core/controllers/useConnected.js` | Connected / disconnected callbacks |
 | `@ydinjs/core/controllers/useSlot.js` | React to slot content changes |
-| `@ydinjs/core/controllers/useRovingTabindex.js` | Keyboard focus management for groups |
+| `@ydinjs/core/controllers/useRovingTabindex.js` | Roving focus over a composite's items, with or without selection following focus |
 | `@ydinjs/core/controllers/useKeyboard.js` | Keyboard event handling |
 | `@ydinjs/core/controllers/useMutationObserver.js` | DOM mutation tracking |
 | `@ydinjs/core/controllers/useResizeObserver.js` | Element resize tracking |
@@ -139,6 +139,7 @@ toggleState(internals, 'checked', true); // add/remove a custom state from Eleme
 | `@ydinjs/core/utils/ActiveDescendant.js` | The active item of a widget whose focus stays on one element: `aria-activedescendant`, clamped navigation and scrolling the item into view |
 | `@ydinjs/core/utils/Typeahead.js` | Find the item that the user's typing names, as a listbox's or a menu's typeahead |
 | `@ydinjs/core/utils/AttributeClaimer.js` | Write attributes on a consumer's element only while the consumer hasn't |
+| `@ydinjs/core/utils/spring.js` | `Spring` moves a numeric CSS property as a damped spring with Web Animations, keeping its velocity when its target changes. `springTransition` draws a spring as a CSS `linear()` easing and its duration |
 
 ## Building a Component
 

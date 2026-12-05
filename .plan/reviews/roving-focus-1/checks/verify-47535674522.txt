@@ -1,0 +1,75 @@
+# verify run 47535674522 on 46b52fc30
+scope success 145722512072
+static success 145722627730
+system-deps (webkit) success 145722627749
+system-deps (chromium) success 145722627753
+system-deps (firefox) success 145722627819
+records skipped 145722629053
+measurements success 145722703150
+chromium success 145722703219
+docs success 145722703221
+webkit success 145722703271
+firefox success 145722703274
+deploy skipped 145723307901
+verify success 145727587852
+== firefox
+↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (109 tests | 109 skipped)
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (35 tests) 2490ms
+✓  browser/material-x/firefox (firefox)  tests/button/SwitchCore.browser.test.ts (46 tests) 2641ms
+✓  browser/material-x/firefox (firefox)  tests/press-target.browser.test.ts (268 tests | 2 skipped) 23156ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-leave.browser.test.ts (18 tests) 1003ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-disabled.browser.test.ts (50 tests) 2616ms
+✓  browser/material-x/firefox (firefox)  tests/slotted-content.browser.test.ts (29 tests) 3022ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-target.browser.test.ts (27 tests) 2746ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-rtl.browser.test.ts (8 tests) 686ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 264ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-order.browser.test.ts (2 tests) 180ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 119ms
+✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 7603ms
+✓  spec/material-x/firefox (firefox)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4874ms
+✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6736ms
+✓  spec/material-x/firefox (firefox)  tests/core/press-target.spec.browser.test.ts (27 tests) 1410ms
+✓  browser/core/firefox (firefox)  tests/controllers/useRovingTabindex.browser.test.ts (152 tests) 4506ms
+Test Files  182 passed | 1 skipped (183)
+Tests  6567 passed | 1 expected fail | 298 skipped (6866)
+== webkit
+↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (109 tests | 109 skipped)
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (35 tests) 2409ms
+✓  browser/material-x/webkit (webkit)  tests/button/SwitchCore.browser.test.ts (46 tests) 2638ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-leave.browser.test.ts (18 tests) 920ms
+✓  browser/material-x/webkit (webkit)  tests/press-target.browser.test.ts (268 tests | 2 skipped) 23350ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-disabled.browser.test.ts (50 tests) 2547ms
+✓  browser/material-x/webkit (webkit)  tests/slotted-content.browser.test.ts (29 tests) 3371ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-target.browser.test.ts (27 tests) 3166ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 323ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-rtl.browser.test.ts (8 tests) 768ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-order.browser.test.ts (2 tests) 190ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 132ms
+✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 7174ms
+✓  spec/material-x/webkit (webkit)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4796ms
+✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6687ms
+✓  spec/material-x/webkit (webkit)  tests/core/press-target.spec.browser.test.ts (27 tests) 1376ms
+✓  browser/core/webkit (webkit)  tests/controllers/useRovingTabindex.browser.test.ts (152 tests) 4406ms
+Test Files  182 passed | 1 skipped (183)
+Tests  6547 passed | 7 expected fail | 312 skipped (6866)
+== chromium
+✓  browser/material-x (chromium)  tests/axe.browser.test.ts (109 tests) 11553ms
+✓  browser/material-x (chromium)  tests/button-group/button-group.browser.test.ts (35 tests) 2451ms
+✓  browser/material-x (chromium)  tests/button/SwitchCore.browser.test.ts (46 tests) 2612ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-leave.browser.test.ts (18 tests) 928ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-disabled.browser.test.ts (50 tests) 2541ms
+✓  browser/material-x (chromium)  tests/press-target.browser.test.ts (268 tests | 2 skipped) 26488ms
+✓  browser/material-x (chromium)  tests/slotted-content.browser.test.ts (29 tests) 3003ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-target.browser.test.ts (27 tests) 3730ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 204ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-order.browser.test.ts (2 tests) 166ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-rtl.browser.test.ts (8 tests) 747ms
+✓  browser/material-x (chromium)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 85ms
+✓  spec/material-x (chromium)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 9303ms
+✓  spec/material-x (chromium)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4998ms
+✓  spec/material-x (chromium)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 7227ms
+✓  spec/material-x (chromium)  tests/core/press-target.spec.browser.test.ts (27 tests) 1462ms
+✓  visual/material-x (chromium)  tests/button-group/button-group.visual.browser.test.ts (4 tests) 632ms
+✓  browser/core (chromium)  tests/controllers/useRovingTabindex.browser.test.ts (152 tests) 4607ms
+Test Files  259 passed (259)
+Tests  8181 passed | 16 skipped (8197)

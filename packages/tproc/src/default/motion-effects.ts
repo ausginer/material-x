@@ -1,28 +1,52 @@
-const motionEffects = {
-  'expressive.fast-spatial': `cubic-bezier(0.42, 1.67, 0.21, 0.9)`,
-  'expressive.fast-spatial.duration': `350ms`,
-  'expressive.default-spatial': `cubic-bezier(0.38, 1.21, 0.22, 1)`,
-  'expressive.default-spatial.duration': `500ms`,
-  'expressive.slow-spatial': `cubic-bezier(0.39, 1.29, 0.35, 0.98)`,
-  'expressive.slow-spatial.duration': `650ms`,
-  'expressive.fast-effects': `cubic-bezier(0.31, 0.94, 0.34, 1)`,
-  'expressive.fast-effects.duration': `150ms`,
-  'expressive.default-effects': `cubic-bezier(0.34, 0.8, 0.34, 1)`,
-  'expressive.default-effects.duration': `200ms`,
-  'expressive.slow-effects': `cubic-bezier(0.34, 0.88, 0.34, 1)`,
-  'expressive.slow-effects.duration': `300ms`,
-  'standard.fast-spatial': `cubic-bezier(0.27, 1.06, 0.18, 1)`,
-  'standard.fast-spatial.duration': `350ms`,
-  'standard.default-spatial': `cubic-bezier(0.27, 1.06, 0.18, 1)`,
-  'standard.default-spatial.duration': `500ms`,
-  'standard.slow-spatial': `cubic-bezier(0.27, 1.06, 0.18, 1)`,
-  'standard.slow-spatial.duration': `750ms`,
-  'standard.fast-effects': `cubic-bezier(0.31, 0.94, 0.34, 1)`,
-  'standard.fast-effects.duration': `150ms`,
-  'standard.default-effects': `cubic-bezier(0.34, 0.8, 0.34, 1)`,
-  'standard.default-effects.duration': `200ms`,
-  'standard.slow-effects': `cubic-bezier(0.34, 0.88, 0.34, 1)`,
-  'standard.slow-effects.duration': `300ms`,
-} as const;
+import { springTransition } from '@ydinjs/core/utils/spring.js';
+import store from '../store/index.ts';
+
+type MotionScheme = 'expressive' | 'standard';
+type Speed = 'fast' | 'default' | 'slow';
+type Kind = 'spatial' | 'effects';
+type MotionEffect = `${MotionScheme}.${Speed}-${Kind}`;
+
+type MotionEffects = Readonly<
+  Record<MotionEffect | `${MotionEffect}.duration`, string>
+>;
+
+function parameter(
+  scheme: MotionScheme,
+  speed: Speed,
+  kind: Kind,
+  name: 'stiffness' | 'damping',
+): number {
+  const token = store.getToken(
+    `md.sys.motion.spring.${speed}.${kind}.${name}`,
+  )!;
+
+  return store.select(token, { 'motion.scheme': scheme })!.value.numeric!;
+}
+
+/**
+ * Each Material 3 spring as a CSS transition, in each motion scheme: a
+ * `linear()` easing under `<scheme>.<speed>-<kind>`, and its duration under
+ * `<scheme>.<speed>-<kind>.duration`. The values are derived from the spring
+ * tokens' stiffness and damping at build time, and the built module holds them
+ * as literals, so it reads no store.
+ */
+const motionEffects: MotionEffects = Object.fromEntries(
+  (['expressive', 'standard'] as const).flatMap((scheme) =>
+    (['spatial', 'effects'] as const).flatMap((kind) =>
+      (['fast', 'default', 'slow'] as const).flatMap((speed) => {
+        const { easing, duration } = springTransition({
+          stiffness: parameter(scheme, speed, kind, 'stiffness'),
+          damping: parameter(scheme, speed, kind, 'damping'),
+        });
+        const key = `${scheme}.${speed}-${kind}`;
+
+        return [
+          [key, easing],
+          [`${key}.duration`, `${duration}ms`],
+        ];
+      }),
+    ),
+  ),
+) as MotionEffects;
 
 export default motionEffects;

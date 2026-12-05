@@ -6,6 +6,8 @@
 
 **Dated 2026-12-04 by the architect:** N3 is planned in [`navigation-rail-plan.md`](../navigation-rail-1/navigation-rail-plan.md) as [`repo:RD-105`](../decisions/RD-105.md), on `material-x/navigation-rail-1`, for #521. It takes Tab without arrows for the rail, which [Selection and keyboard](#selection-and-keyboard) left to its plan.
 
+**Dated 2026-12-04 by the architect, on `core/roving-focus-1`:** N5 is planned in [`roving-focus-plan.md`](../roving-focus-1/roving-focus-plan.md) as [`repo:RD-111`](../decisions/RD-111.md). The plan doesn't keep two of this report's sentences. _"Material advises against looping"_, under _Selection and keyboard_, took the tabs page's sentence about a set that scrolls round to be about arrow keys, and `RD-111` keeps wrapping. N5's _"The connected button group's behaviour doesn't change"_ has one exception, which `RD-111` property 7 states.
+
 ## The answer in short
 
 - **The navigation bar and the navigation rail share one item:** an icon that fills when selected, a label, a pill-shaped active indicator, a badge on the icon, and a destination. The bar already uses both of the item's layouts, vertical and horizontal, so **the bar's unit builds the shared item, and the rail reuses it.** No unit with no element of its own comes first.
@@ -151,6 +153,8 @@ The tier uses `findings.md`'s scale for what a consumer lacks until the unit lan
 - **The modal rail apart from N3,** because it is the first modal surface in the library and carries its own focus and dismissal rows.
 - **N5 before tabs and toolbars,** which both depend on it. It is independent of N1 to N4 and can run beside them in another slot.
 - **App bars last,** because the small one exists and the rest are extensions of it. N8 depends on nothing here, so the owner may move it earlier.
+
+**Dated 2026-12-04 by the architect, on `repo/landing-design-1`:** **the site moves N5 and N6 before N4.** [`RD-110`](../decisions/RD-110.md) makes roving focus and tabs two of the units that the landing site waits for, and the site doesn't need the modal rail. If search comes before N4, search builds the first modal surface.
 
 **No base unit comes before the members.** The item is built with the bar, which is the first to need it and has both of its layouts. A unit that builds the item with no container would have nothing to render it in and no row to read it by. The badge and roving focus are units of their own because they have public surface and witnesses of their own.
 

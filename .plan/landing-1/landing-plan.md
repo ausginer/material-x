@@ -2,6 +2,8 @@
 
 **Status: decided as `repo:RD-47`, `RD-48` and `RD-49`, with no question open.** Written by the architect on 2026-11-22, on the coordinator's task for #54, on `repo/landing-1` from `origin/main` at `23b245efb`. The owner answered Q1 to Q5, then Q5b and Q6, the same day, in chat, relayed by the coordinator, and asked for a theme picker. In the [index](../decisions/), `RD-47` records the components, the hosting and the order, `RD-48` the theme and the switch, and `RD-49` the picker. The [answers below](#the-owners-answers) say what each one changed here. This plan builds nothing: the components and the page are later units.
 
+**Dated 2026-12-04 by the architect, on `repo/landing-design-1`:** **the round-3 design replaces this plan's page.** [`landing-design-plan.md`](../landing-design-1/landing-design-plan.md) holds the reading, and [`RD-108`](../decisions/RD-108.md) to [`RD-110`](../decisions/RD-110.md) decide it. [The page](#the-page), _Not needed by a one-page site_, [Order](#order)'s item 6 and the picker's place after the site no longer hold. The hosting, the build, the theme's source and the type scale do.
+
 **The owner's goal:** a landing page for `@ydinjs` built from material-x components, with no separate documentation program. Storybook isn't that page: it is slow to use (#169's trace puts the time in `sb-manager`), and it presents stories, not the project. **The owner starts on the page only once the components it needs exist.** Until then the project stays with Storybook, and this plan's component list is also the list of further work.
 
 ## The answer in short
