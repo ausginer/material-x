@@ -1,0 +1,199 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './search.stories';
+
+export const BAR_TAG = 'mx-search-bar';
+export const VIEW_TAG = 'mx-search-view';
+
+export const declaration = getDeclarationByTag(VIEW_TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/search/search-bar.js';
+import '@ydinjs/material-x/search/search-view.js';`;
+export const usageSnippet = `<mx-search-bar id="search-bar" aria-keyshortcuts="Meta+K">
+  <mx-icon slot="icon">search</mx-icon>
+  Search
+  <kbd slot="trail" aria-hidden="true">⌘K</kbd>
+</mx-search-bar>
+<mx-search-view id="search" layout="docked" placeholder="Search">
+  <mx-icon slot="lead">search</mx-icon>
+  <p role="status"></p>
+  <mx-list><!-- the page's results --></mx-list>
+</mx-search-view>`;
+export const openSnippet = `const view = document.getElementById('search');
+document.getElementById('search-bar').addEventListener('click', () => {
+  view.showModal();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
+    event.preventDefault();
+    view.showModal();
+  }
+});`;
+export const anchorSnippet = `#search-bar::part(impl) {
+  anchor-name: --site-search;
+}
+#search::part(impl) {
+  position-anchor: --site-search;
+}`;
+export const layoutSnippet = `const view = document.getElementById('search');
+const medium = matchMedia('(width >= 600px)');
+function update() {
+  if (medium.matches) {
+    view.setAttribute('layout', 'docked');
+  } else {
+    view.removeAttribute('layout');
+  }
+}
+medium.addEventListener('change', update);
+update();`;
+export const resultsSnippet = `view.addEventListener('input', () => {
+  const results = search(view.value); // the page's own index
+  list.replaceChildren(...results.map(toListLinkItem));
+  status.textContent = \`\${results.length} results\`;
+});
+view.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    // Execute the search, such as by following the first result.
+  }
+});`;
+export const headerSnippet = `<mx-search-view placeholder="Search">
+  <mx-icon-button slot="lead" color="standard" aria-label="Back" onclick="this.parentElement.close()">
+    <mx-icon>arrow_back</mx-icon>
+  </mx-icon-button>
+  <mx-icon-button slot="trail" color="standard" aria-label="Clear" onclick="this.parentElement.value = ''">
+    <mx-icon>close</mx-icon>
+  </mx-icon-button>
+</mx-search-view>`;
+export const closeSnippet = `view.addEventListener('close', () => {
+  document.getElementById('search-bar').focus();
+});`;
+
+<Meta of={Stories} />
+
+# Search
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={VIEW_TAG} />
+
+Search is two elements. `mx-search-bar` is an entry point that the page places: a button. `mx-search-view` is focused search: a modal dialog with a search field, the page's header actions and the page's results. Neither refers to the other, so any entry point can open the view: the bar, an icon button in a compact window, or a keyboard shortcut.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page opens the view with `showModal()`, from the bar's `click` and from any other entry point:
+
+<Source code={openSnippet} language="js" />
+
+## Examples
+
+### Docked
+
+<Canvas of={Stories.Docked} />
+
+### Full-screen
+
+<Canvas of={Stories.FullScreen} />
+
+### The bar
+
+<Canvas of={Stories.Bar} />
+
+## Playground
+
+<LinkTo kind="Search" story="Playground">
+  Playground
+</LinkTo>
+
+## Layouts
+
+- Omitted, `layout` gives a full-screen view, which fills the window. Material uses it in compact windows.
+- `layout="docked"` docks the view on the bar, under a scrim. Material uses it in medium and expanded windows. The view covers the top of its anchor, centred on it, between 360px and 720px wide, and its results scroll below.
+- The view states no breakpoint. The page sets `layout` by its own window size class:
+
+<Source code={layoutSnippet} language="js" />
+
+A docked view sits on an anchor that the page names, with two rules. A docked view without an anchor isn't supported.
+
+<Source code={anchorSnippet} language="css" />
+
+## Results
+
+The view holds no index and no ranking. The page puts its results in the default slot, such as an `mx-list` of `mx-list-link-item` elements, and changes them as the user types. Announce a change of results with a `role="status"` element among them. Enter in the field reaches the page as `keydown`.
+
+<Source code={resultsSnippet} language="js" />
+
+## Header actions
+
+The `lead` and `trail` slots take the header's actions: a search icon, or a back button that calls `close()`, and a clear button that sets `value`.
+
+<Source code={headerSnippet} language="html" />
+
+## Opening and closing
+
+- Opening focuses the field and makes the page outside the view inert.
+- Escape and `close()` close the view, and so does a click on the scrim of a docked view. The text stays.
+- Closing returns focus to the element that had it when the view opened, and fires `close`. A view opened by a shortcut returns focus to where the user was. A page that wants the bar focused focuses it on `close`:
+
+<Source code={closeSnippet} language="js" />
+
+## Accessibility
+
+- **The bar** is a button with `aria-haspopup="dialog"`, named by its hinted text. Give a keyboard shortcut as `aria-keyshortcuts` on the bar, and hide its hint in `trail` with `aria-hidden`.
+- **The view** is a modal dialog. Its field has the role `searchbox`. `placeholder` names the field and the dialog, and `aria-label` on the view stands over it.
+- **Keyboard:** Enter and Space activate the bar. In the view, Tab moves between the field, the header's actions and the results, and Escape closes it.
+- **Results:** announce their number through a `role="status"` element.
+
+## Anatomy
+
+- `mx-search-bar`, the bar's button:
+  - `icon` slot: the leading icon;
+  - default slot: the hinted text;
+  - `trail` slot: trailing content that isn't interactive, such as a keyboard hint.
+- `mx-search-view`, the dialog:
+  - the header: the `lead` slot, the field and the `trail` slot;
+  - default slot: the results.
+
+## Theming
+
+Uses Material 3 Expressive search bar and search view tokens, in the contained style, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={BAR_TAG} />
+
+<ApiTables tag={VIEW_TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/search/overview](https://m3.material.io/components/search/overview)
+- Deltas:
+  - The bar and the view draw no shadow.
+  - The divided style isn't built.
+  - Not built yet: interactive actions on the bar, such as an avatar, the motion of the bar into the view, and the search app bar.
+  - The arrow keys don't move between the results yet.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

@@ -7,6 +7,7 @@ import '../src/button/switch-icon-button.ts';
 import '../src/checkbox/checkbox.ts';
 import '../src/icon/icon.ts';
 import '../src/radio/radio.ts';
+import '../src/search/search-bar.ts';
 import '../src/slider/slider.ts';
 
 /*

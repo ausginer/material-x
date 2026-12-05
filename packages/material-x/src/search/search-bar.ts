@@ -1,0 +1,71 @@
+import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
+import {
+  ControlledElement,
+  type ControlledElementConstructor,
+} from '@ydinjs/core/element.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import type { EmptyObject } from 'type-fest';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
+import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import {
+  type FocusForwarding,
+  useFocusForwarding,
+} from '../core/traits/focus-forwarding.ts';
+import { useCore } from '../core/utils/useCore.ts';
+import template from './search-bar.tpl.html' with { type: 'html' };
+import styles from './styles/bar/main.css.ts' with { type: 'css' };
+
+export type SearchBarProperties = EmptyObject;
+export type SearchBarEvents = EmptyObject;
+export type SearchBarCSSProperties = EmptyObject;
+
+const SearchBarConstructor: Composed<
+  ControlledElementConstructor,
+  [typeof FocusForwarding]
+> = compose(ControlledElement);
+
+/**
+ * @tag mx-search-bar
+ *
+ * @summary Search bars are an entry point to search: a button that opens the
+ * page's `mx-search-view`.
+ *
+ * @description
+ * The bar is a button with `aria-haspopup="dialog"`. It doesn't open a view by
+ * itself: the page calls the view's `showModal()` on the bar's `click`. The
+ * hinted text names the button. Give a keyboard shortcut as
+ * `aria-keyshortcuts`, and hide a hint of it in `trail` with `aria-hidden`.
+ *
+ * In a block container the bar is as wide as the container, up to 720px. Set
+ * another width on its part `impl`.
+ *
+ * @slot - The hinted search text, which names the button.
+ * @slot icon - The leading icon, such as a search icon.
+ * @slot trail - Trailing content that isn't interactive, such as a keyboard
+ * hint.
+ *
+ * @csspart impl - The native button element.
+ *
+ * @event click - Fired when the bar is activated.
+ */
+export default class SearchBar extends SearchBarConstructor {
+  constructor() {
+    super();
+    useCore(this, [template], {}, [styles], { delegatesFocus: true });
+
+    const target = this.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
+
+    useARIA(this, target);
+    useFocusForwarding(this, target);
+    useRipple(this, target, target);
+    useHasSlottedPolyfill(this);
+  }
+}
+
+customElements.define('mx-search-bar', SearchBar);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'mx-search-bar': SearchBar;
+  }
+}

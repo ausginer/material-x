@@ -1,0 +1,338 @@
+import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import { findRole } from './search.a11y.ts';
+import {
+  createResults,
+  createView,
+  open,
+  type View,
+} from './search.fixtures.ts';
+
+/** The element that has focus, through the shadow roots that hold it. */
+function deepActiveElement(): Element | null {
+  let active = document.activeElement;
+
+  while (active?.shadowRoot?.activeElement) {
+    active = active.shadowRoot.activeElement;
+  }
+
+  return active;
+}
+
+/** The host of the shadow tree that holds focus, such as an icon button. */
+function focusedHost(): Element {
+  const active = deepActiveElement()!;
+  const root = active.getRootNode();
+  return root instanceof ShadowRoot ? root.host : active;
+}
+
+describe('mx-search-view opening', () => {
+  it('should open as a modal dialog', async () => {
+    const view = await createView();
+    await open(view);
+
+    expect(view.dialog.matches(':modal')).toBe(true);
+  });
+
+  it('should focus the field', async () => {
+    const view = await createView();
+    await open(view);
+
+    expect(deepActiveElement()).toBe(view.field);
+  });
+
+  it('should focus the field with a focusable lead', async () => {
+    const view = await createView({ lead: 'button' });
+    await open(view);
+
+    expect(deepActiveElement()).toBe(view.field);
+  });
+
+  it('should keep focus from a button of the page outside the view', async () => {
+    const view = await createView();
+    const outside = document.createElement('button');
+    document.body.append(outside);
+    await open(view);
+    outside.focus();
+
+    expect([outside.matches(':focus'), deepActiveElement()]).toEqual([
+      false,
+      view.field,
+    ]);
+  });
+
+  it('should focus the field on the host’s focus()', async () => {
+    const view = await createView();
+    await open(view);
+    view.field.blur();
+    view.view.focus();
+
+    expect(deepActiveElement()).toBe(view.field);
+  });
+});
+
+async function closeBy(
+  how: 'Escape' | 'close()' | 'scrim',
+  view: View,
+): Promise<void> {
+  if (how === 'Escape') {
+    await userEvent.keyboard('{Escape}');
+  } else if (how === 'close()') {
+    view.view.close();
+  } else {
+    // A point of the scrim, below the docked view and beside the anchor.
+    await commands.pointerPress(4, innerHeight - 4);
+    await commands.pointerRelease();
+  }
+
+  await nextFrame();
+}
+
+const CLOSINGS = [
+  [undefined, 'Escape'],
+  [undefined, 'close()'],
+  ['docked', 'Escape'],
+  ['docked', 'close()'],
+  ['docked', 'scrim'],
+] as const;
+
+describe.each(CLOSINGS)(
+  'mx-search-view closing, %s layout, by %s',
+  (layout, how) => {
+    afterEach(async () => {
+      await commands.pointerRelease().catch(() => {});
+    });
+
+    it('should close the view', async () => {
+      const view = await createView({ layout });
+      await open(view);
+      await userEvent.keyboard('abc');
+      await closeBy(how, view);
+
+      expect(view.dialog.open).toBe(false);
+    });
+
+    it('should keep the text', async () => {
+      const view = await createView({ layout });
+      await open(view);
+      await userEvent.keyboard('abc');
+      await closeBy(how, view);
+
+      expect(view.view.value).toBe('abc');
+    });
+
+    it('should return focus to the element that had it', async () => {
+      const view = await createView({ layout });
+      await open(view);
+      await userEvent.keyboard('abc');
+      await closeBy(how, view);
+
+      expect(document.activeElement).toBe(view.opener);
+    });
+
+    it('should fire close once at the host', async () => {
+      const view = await createView({ layout });
+      const close: Mock<EventListener> = vi.fn();
+      view.view.addEventListener('close', close);
+      await open(view);
+      await userEvent.keyboard('abc');
+      await closeBy(how, view);
+      await nextFrame();
+
+      expect(close).toHaveBeenCalledOnce();
+    });
+  },
+);
+
+describe('mx-search-view light dismiss', () => {
+  it('should stay open on a click outside the full-screen view', async () => {
+    const view = await createView();
+    await open(view);
+    await commands.pointerPress(4, innerHeight - 4);
+    await commands.pointerRelease();
+    await nextFrame();
+
+    expect(view.dialog.open).toBe(true);
+  });
+
+  it('should stay open on a click in the docked view', async () => {
+    const view = await createView({ layout: 'docked', results: 3 });
+    await open(view);
+    await userEvent.click(view.field);
+
+    expect(view.dialog.open).toBe(true);
+  });
+});
+
+describe('mx-search-view field', () => {
+  it('should be a text input with the searchbox role', async () => {
+    const { field } = await createView();
+
+    expect([field.type, field.getAttribute('role')]).toEqual([
+      'text',
+      'searchbox',
+    ]);
+  });
+
+  it('should take the placeholder', async () => {
+    const { field } = await createView({ placeholder: 'Search the site' });
+
+    expect(field.placeholder).toBe('Search the site');
+  });
+
+  it('should be named by the placeholder', async () => {
+    const { field, dialog } = await createView({
+      placeholder: 'Search the site',
+    });
+
+    expect([
+      field.getAttribute('aria-label'),
+      dialog.getAttribute('aria-label'),
+    ]).toEqual(['Search the site', 'Search the site']);
+  });
+
+  it('should be named by the host’s aria-label', async () => {
+    const { view, field, dialog } = await createView();
+    view.setAttribute('aria-label', 'Site search');
+    await nextFrame();
+
+    expect([
+      field.getAttribute('aria-label'),
+      dialog.getAttribute('aria-label'),
+    ]).toEqual(['Site search', 'Site search']);
+  });
+
+  it('should read the typed text as value', async () => {
+    const view = await createView();
+    await open(view);
+    await userEvent.keyboard('tokens');
+
+    expect(view.view.value).toBe('tokens');
+  });
+
+  it('should set the text through value', async () => {
+    const view = await createView();
+    view.view.value = 'tokens';
+
+    expect(view.field.value).toBe('tokens');
+  });
+
+  it('should fire input at the host’s listeners as the user types', async () => {
+    const view = await createView();
+    const input: Mock<EventListener> = vi.fn();
+    view.view.addEventListener('input', input);
+    await open(view);
+    await userEvent.keyboard('ab');
+
+    expect(input).toHaveBeenCalledTimes(2);
+  });
+
+  it('should neither close nor fire anything of the view’s on Enter', async () => {
+    const view = await createView();
+    const close: Mock<EventListener> = vi.fn();
+    view.view.addEventListener('close', close);
+    await open(view);
+    await userEvent.keyboard('ab{Enter}');
+    await nextFrame();
+
+    expect([view.dialog.open, close.mock.calls.length]).toEqual([true, 0]);
+  });
+
+  it('should give the page Enter as keydown', async () => {
+    const view = await createView();
+    const keys: string[] = [];
+    view.view.addEventListener('keydown', (event) => {
+      keys.push(event.key);
+    });
+    await open(view);
+    await userEvent.keyboard('{Enter}');
+
+    expect(keys).toEqual(['Enter']);
+  });
+});
+
+describe('mx-search-view closedby', () => {
+  it.each([
+    [undefined, 'closerequest'],
+    ['docked', 'any'],
+  ] as const)('should close a %s view by %s', async (layout, closedby) => {
+    const { dialog } = await createView({ layout });
+
+    expect(dialog.getAttribute('closedby')).toBe(closedby);
+  });
+});
+
+describe('mx-search-view results', () => {
+  it('should lay out the slotted content in the results, in order', async () => {
+    const view = await createView();
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.textContent = '3 results';
+    const list = createResults(3);
+    view.view.append(status, list);
+    await open(view);
+    const results = view.results.getBoundingClientRect();
+    const statusBox = status.getBoundingClientRect();
+    const listBox = list.getBoundingClientRect();
+
+    expect([
+      view.results.assignedElements(),
+      statusBox.top >= results.top,
+      listBox.top >= statusBox.bottom,
+    ]).toEqual([[status, list], true, true]);
+  });
+
+  it('should move Tab from the field through the trail to the results', async () => {
+    const view = await createView({ trail: 'button', results: 2 });
+    await open(view);
+    const stops: Element[] = [];
+
+    for (let index = 0; index < 3; index += 1) {
+      // Each Tab moves from where the one before left focus.
+      // oxlint-disable-next-line no-await-in-loop
+      await userEvent.keyboard(TAB);
+      stops.push(focusedHost());
+    }
+
+    const items = view.list!.querySelectorAll('mx-list-link-item');
+    expect(stops).toEqual([
+      view.view.querySelector('mx-icon-button'),
+      items[0],
+      items[1],
+    ]);
+  });
+});
+
+/*
+ * Chromium's tree puts an open modal dialog under the document, beside the
+ * inert page, and not under its host, so the rows read the tree from the root.
+ */
+describe('mx-search-view accessibility tree', () => {
+  it('should expose a dialog and a searchbox named by the placeholder', async () => {
+    const view = await createView({ placeholder: 'Search the site' });
+    await open(view);
+    const tree = await commands.readAccessibilityTree('html');
+    const dialog = findRole(tree, 'dialog')!;
+    const field = findRole(tree, 'searchbox')!;
+
+    expect([dialog.name, field.name]).toEqual([
+      'Search the site',
+      'Search the site',
+    ]);
+  });
+
+  it('should keep the lists and the links of the results inside the dialog', async () => {
+    const view = await createView({ results: 2 });
+    await open(view);
+    const dialog = findRole(
+      await commands.readAccessibilityTree('html'),
+      'dialog',
+    )!;
+    const list = findRole(dialog, 'list')!;
+    const links = list.children.flatMap((item) => findRole(item, 'link') ?? []);
+
+    expect(links.map((link) => link.name)).toEqual(['Result 1', 'Result 2']);
+  });
+});

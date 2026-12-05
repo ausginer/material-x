@@ -1,0 +1,170 @@
+/*
+ * The view is its dialog: a column of the header, which holds the bar, and
+ * the results, which scroll while the header stays. Full-screen, the view
+ * fills the window and the bar sits in the middle of the header. Docked, the
+ * header covers the page's anchor, centred on it, and widens on each side by
+ * the bar's margin less the view's.
+ */
+:host {
+  --_shape-full: calc(var(--_height) / 2);
+  display: contents;
+}
+
+:host(:not([layout='docked'])) {
+  --_height: var(--_contained-full-screen-bar-container-height);
+  --_shape: var(--_bar-container-shape);
+}
+
+:host([layout='docked']) {
+  --_height: var(--_docked-header-container-height);
+  --_shape: var(--_contained-docked-bar-shape);
+}
+
+.host {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-inline-size: none;
+  max-block-size: none;
+  box-sizing: border-box;
+  overflow: visible;
+  background-color: transparent;
+  color: var(--_header-input-text-color);
+}
+
+.host[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.host::backdrop {
+  background-color: transparent;
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  block-size: var(--_height);
+  padding-inline: var(--_leading-space) var(--_trailing-space);
+  border-radius: var(--_shape);
+  background-color: var(--_container-color);
+}
+
+.lead,
+.trail {
+  display: none;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  inline-size: var(--_icon-size);
+  font-size: var(--_icon-size);
+}
+
+.lead.has-slotted,
+.trail.has-slotted {
+  display: flex;
+}
+
+.lead {
+  margin-inline-end: var(--_leading-icon-leading-icon-label-space);
+  color: var(--_header-leading-icon-color);
+}
+
+.trail {
+  margin-inline-start: var(--_trailing-icon-label-trailing-icon-space);
+  color: var(--_header-trailing-icon-color);
+}
+
+.field {
+  all: unset;
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--_header-input-text-color);
+  font-family: var(--_header-input-text-font);
+  font-size: var(--_header-input-text-size);
+  font-weight: var(--_header-input-text-weight);
+  line-height: var(--_header-input-text-line-height);
+  letter-spacing: var(--_header-input-text-tracking);
+}
+
+/* The placeholder lies on the field's line, which sets its line height. */
+.field::placeholder {
+  color: var(--_header-supporting-text-color);
+  font-family: var(--_header-supporting-text-font);
+  font-size: var(--_header-supporting-text-size);
+  font-weight: var(--_header-supporting-text-weight);
+  letter-spacing: var(--_header-supporting-text-tracking);
+  opacity: 1;
+}
+
+.results {
+  display: block;
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+/* Full-screen */
+
+:host(:not([layout='docked'])) .host {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--_full-screen-container-shape-top-left)
+    var(--_full-screen-container-shape-top-right)
+    var(--_full-screen-container-shape-bottom-right)
+    var(--_full-screen-container-shape-bottom-left);
+  background-color: var(--_contained-background-color);
+}
+
+:host(:not([layout='docked'])) .header {
+  margin-block: calc(
+    (
+        var(--_full-screen-header-container-height) -
+          var(--_contained-full-screen-bar-container-height)
+      ) /
+      2
+  );
+  margin-inline: var(--_contained-leading-margin)
+    var(--_contained-trailing-margin);
+}
+
+/* Docked */
+
+:host([layout='docked']) .host {
+  inset: auto;
+  inset-block-start: anchor(top);
+  justify-self: anchor-center;
+  inline-size: clamp(
+    var(--_docked-container-min-width),
+    anchor-size(width) + 2 *
+      (var(--_bar-contained-leading-margin) - var(--_contained-leading-margin)),
+    var(--_docked-container-max-width)
+  );
+  min-block-size: var(--_docked-container-min-height);
+  max-block-size: calc(100dvh * 2 / 3);
+}
+
+:host([layout='docked']) .host::backdrop {
+  background-color: color-mix(
+    in srgb,
+    var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
+    transparent
+  );
+}
+
+:host([layout='docked']) .results {
+  margin-block-start: var(--_contained-docked-bar-results-gap);
+  border-radius: var(--_contained-docked-results-shape);
+  background-color: var(--_container-color);
+}
+
+@media (forced-colors: active) {
+  .header,
+  :host([layout='docked']) .results {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

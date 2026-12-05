@@ -1,0 +1,11 @@
+mutation: full-screen-bar-margins-24px in src/search/styles/view/main.styles.css
+rows: tests/search/search-view.spec.browser.test.ts -t "should place the bar at the margins"
+exit: 1
+
+     × should place the bar at the margins from the window’s sides 297ms
+     × should place the bar at the margins from the window’s sides 97ms
+      Tests  2 failed | 115 skipped (117)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:152 > mx-search-view full-screen, ltr > should place the bar at the margins from the window’s sides
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:152 > mx-search-view full-screen, rtl > should place the bar at the margins from the window’s sides
+AssertionError: expected [ 24, 24 ] to deeply equal [ 12, 12 ]

@@ -1,0 +1,11 @@
+mutation: field-type-search in src/search/search-view.tpl.html
+rows: tests/search/search-view.browser.test.ts -t "should keep the text"
+exit: 1
+
+     × should keep the text 297ms
+     × should keep the text 138ms
+      Tests  2 failed | 3 passed | 37 skipped (42)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:108 > mx-search-view closing, undefined layout, by Escape > should keep the text
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:108 > mx-search-view closing, docked layout, by Escape > should keep the text
+AssertionError: expected '' to be 'abc' // Object.is equality

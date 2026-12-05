@@ -1,0 +1,16 @@
+mutation: docked-width-not-clamped in src/search/styles/view/main.styles.css
+rows: tests/search/search-view.spec.browser.test.ts -t "should widen the header"
+exit: 1
+
+     × should widen the header from a 300px anchor 266ms
+     × should widen the header from a 800px anchor 87ms
+     × should widen the header from a 300px anchor 83ms
+     × should widen the header from a 800px anchor 88ms
+      Tests  4 failed | 2 passed | 111 skipped (117)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:240 > mx-search-view docked, ltr > should widen the header from a 300px anchor
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:240 > mx-search-view docked, rtl > should widen the header from a 300px anchor
+AssertionError: expected 324 to be 360 // Object.is equality
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:240 > mx-search-view docked, ltr > should widen the header from a 800px anchor
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:240 > mx-search-view docked, rtl > should widen the header from a 800px anchor
+AssertionError: expected 824 to be 720 // Object.is equality
