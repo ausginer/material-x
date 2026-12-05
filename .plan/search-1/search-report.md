@@ -85,6 +85,15 @@ Brotli, by composition ([`checks/size.txt`](checks/size.txt)): `search/search-ba
 
 `RD-113` property 4 says that a host `aria-labelledby` names the field and the dialog, in every engine. The elements reach them (item 8), and the bar's tree row passes. But in Chromium's tree, **an open modal dialog's name doesn't come from an element of the page outside it**. The view makes the page inert, and Chromium names neither the dialog nor the field by the heading: [probe](probes/labelledby-inert.browser.test.ts.txt), [output](checks/labelledby-inert.txt), with plain elements of the document and no shadow tree. The same `aria-labelledby` names both after `show()`. The view's tree row for it was written and removed, because it can't pass in Chromium. Firefox's and WebKit's trees weren't read: the feature proof's `engine-trees.ts` found no nodes in this slot's build, and it wasn't debugged. **For the architect:** whether property 4 holds only while the view is closed, or for a heading inside the view, or names something else, such as the `aria-label` that the page copies.
 
+### Item 17: a label in the view
+
+On the architect's [ruling](search-plan.md#the-remediations-return) and `RD-113` property 4 as amended a second time at `051d04e6a`.
+
+- **Row:** `search-view.browser.test.ts`, in Chromium's tree, _"should name the dialog and the searchbox by a heading in the view that the host's aria-labelledby references"_: an `<h2>` slotted into the view, referenced by the host's `aria-labelledby`, names the open dialog and its searchbox _Site search_. Chromium names the open view by a slotted element, so the stopping condition of item 17 didn't arise.
+- **Witness**, [`checks/witnesses/item-17.txt`](checks/witnesses/item-17.txt): with the ids copied as at `16bb3eae4`, the row fails, and both read the placeholder, _Search_.
+- **Documentation:** `search.mdx`'s _Accessibility_ says that the view's `aria-labelledby` references an element in the view, that the open view makes the page inert and Chrome doesn't name it by an element there, and that `aria-label` names it by text outside the view.
+- **Verification:** the view's three tree rows in Chromium, which pass. Nothing else changed, so nothing else ran, and no source changed, so the size doesn't change.
+
 ### Witnesses, in Chromium unless named
 
 Transcript: [`checks/witnesses/remediation.txt`](checks/witnesses/remediation.txt).

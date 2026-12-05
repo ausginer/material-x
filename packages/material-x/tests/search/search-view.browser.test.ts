@@ -350,6 +350,20 @@ describe.runIf(server.browser === 'chromium')(
       ]);
     });
 
+    // The open view makes the page inert, and Chromium names it by no element
+    // there, so the heading is slotted into the view.
+    it('should name the dialog and the searchbox by a heading in the view that the host’s aria-labelledby references', async () => {
+      const view = await createView({ results: 1 });
+      view.view.prepend(createPageText('view-heading', 'Site search', 'h2'));
+      view.view.setAttribute('aria-labelledby', 'view-heading');
+      await open(view);
+      const tree = await commands.readAccessibilityTree('html');
+      const dialog = findRole(tree, 'dialog')!;
+      const field = findRole(tree, 'searchbox')!;
+
+      expect([dialog.name, field.name]).toEqual(['Site search', 'Site search']);
+    });
+
     it('should keep the lists and the links of the results inside the dialog', async () => {
       const view = await createView({ results: 2 });
       await open(view);
