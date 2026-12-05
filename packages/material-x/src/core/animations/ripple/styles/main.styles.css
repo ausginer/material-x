@@ -34,7 +34,8 @@
     transform-origin: center center;
   }
 
-  :host([disabled]) & {
+  :host([disabled]) &,
+  :host(:state(disabled)) & {
     display: none;
   }
 

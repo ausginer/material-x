@@ -147,7 +147,7 @@ function expectedDisabled(elementName: string, disabled: boolean) {
 
   return [
     disabled,
-    disabled ? ['true', '-1', null] : [null, null, HREF],
+    disabled ? ['true', null, null] : [null, null, HREF],
   ] as const;
 }
 

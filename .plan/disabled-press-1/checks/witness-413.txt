@@ -1,0 +1,5 @@
+# tests/button-group/button-group-leave.browser.test.ts, Chromium, 2026-12-05. DP-D4 reverted: useDisableableLinkable sets target.tabIndex = -1 again; core rebuilt, then restored and rebuilt.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+Tests  2 failed | 16 passed (18)

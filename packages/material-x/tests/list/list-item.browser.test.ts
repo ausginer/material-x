@@ -5,6 +5,11 @@ import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/list/list.ts';
 import { nextFrame, pixels } from '../browser.ts';
+import {
+  createDisabledFixture,
+  describeDisabledLinkFocus,
+  DISABLED_PRESS_HREF,
+} from '../support/disabled-press.ts';
 
 function createItem(
   tag: 'mx-list-item' | 'mx-list-button-item' | 'mx-list-link-item',
@@ -275,3 +280,16 @@ describe.each(['mx-list-button-item', 'mx-list-link-item'] as const)(
     });
   },
 );
+
+// #166: a disabled link item takes no focus from a press or from `focus()`.
+describeDisabledLinkFocus([
+  {
+    name: 'mx-list-link-item in an mx-list',
+    create: async () =>
+      await createDisabledFixture(
+        `<mx-list><mx-list-link-item href="${DISABLED_PRESS_HREF}">Item</mx-list-link-item></mx-list>`,
+        'mx-list-link-item',
+        null,
+      ),
+  },
+]);
