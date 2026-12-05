@@ -86,3 +86,29 @@ The implementer stops and returns to the architect if:
 - **RTL** is `repo:RF-134`.
 - **A real contrast theme, Windows and Safari.** The readings are the engines' emulation.
 - **Hover and press in forced colors** (`RD-123` property 10).
+
+## Rulings on the feature proof (2026-12-05)
+
+**By the architect, on the coordinator's task,** on the [feature proof](../reviews/forced-colors-1/feature-proof-claude.md) of #557 at `e40026037`, read at `bba18b5a1`, and on #240 at revision 1. #240 is amended to revision 2 for `reviewer-1`, `reviewer-4` and `reviewer-6`. The review's confirmations stand: the cards, and the dashed error edge in its five forms, are consistent with `RD-123`.
+
+| Finding | Ruling | Route |
+| --- | --- | --- |
+| `reviewer-1` (A) | The implementer's `forced-color-adjust: none` on the five parts is ruled. On the checkbox's mark it is within `RD-123` property 2 as written, because the rule draws the mark entirely in system colors and nothing is slotted there. On the four parts that hold slotted content, [`repo:RD-127`](../decisions/RD-127.md) decides it: `none` stays, the component draws each assigned element in the fill's content color over any color the author gives it, an assigned avatar is a `Canvas` surface under `CanvasText`, and an assigned image or video keeps `auto`. The descendants of an assigned element are the author's. The [reading](checks/backplate.txt) shows why no other form is readable in both engines | The implementer, work items 2 and 6 below |
+| `reviewer-2` (B) | The rows' place is changed, not the workflow, so this unit doesn't wait on `.github/`. `baselines.yml`'s pathspec `'packages/*/tests/**/__screenshots__/**'` misses `tests/__screenshots__`, which is a defect of the workflow whatever this unit does. Its repair is the owner's, and it is proposed to him as a finding. `split-button-sizes-chromium-linux.png` in #558 is #552's noise and not this unit's change. #240's witness 1 reads the proposal that merges with the unit, and #558 isn't it, because it lacks the unit's 24 images | The implementer, work item 1. The coordinator, for the new `record-baselines` run, #558's replacement and the split button's image under #552. The owner, for the pathspec |
+| `reviewer-3` (B) | No contract change: #240's witness 3 already asks for the selected option's `HighlightText` content and for a disabled selected option's `GrayText` fill and `Canvas` content. The rows are missing | The implementer, work item 3 |
+| `reviewer-4` (B) | The pixel rows must fail without the mark's `none` in both engines, which both show (Firefox: 72 and 108 pixels against 315 and 306). #240's witness 3 now asks for content on the fill to be read by its pixels | The implementer, work item 4 |
+| `reviewer-5` (C) | The report is the record that the acceptance reads, so it states what holds at the head that the pull request proposes | The implementer, work item 5 |
+| `reviewer-6` (C) | #240's witnesses now name the rows that pass at `9a0357551` too: the box rows, the absent edges, the error field's unmoved box and the unchecked box's edge. Each guards a state that already holds there | None: #240 at revision 2 |
+
+**Work, on this branch, in order:**
+
+1. **Move** `tests/forced-colors.spec.browser.test.ts` and `tests/forced-colors.visual.browser.test.ts` into `packages/material-x/tests/forced-colors/`, so that `baselines.yml`'s pathspec collects the visual rows' images. The two files stay together. Nothing in `.github/` changes, so the pull request keeps `record-baselines`.
+2. **`RD-127` properties 1 and 2** in the four parts' sheets, with the rows of #240's witness 11. The probe's second test shows that a shadow style reaches an assigned element over an inline `!important` ([reading](checks/backplate.txt)). The mechanism is the implementer's.
+3. **`reviewer-3`'s rows:** the selected option's content in `HighlightText`, and a disabled selected option, `GrayText` under `Canvas`, each failing without its declaration in each engine that emulates forced colors.
+4. **The pixel rows of #240's witness 3:** the checked and the indeterminate box fail without the mark's `none` in both engines, with a comment that says what each engine paints. A row reads the text of an element assigned to a selected list item on its fill, and fails without the slot's `none` in an engine that paints a backplate, which the reading shows Chromium does and Firefox doesn't.
+5. **The report** at the new head: the number of images, the navigation bar's image that changes as `RD-123` property 4 asks, the sizes at that head, and what items 1 to 4 changed. `RD-127`'s status sentence gets _"**Implemented** by #557"_.
+6. **The documentation patch,** [`accessibility-forced-colors.md`](accessibility-forced-colors.md), gains `RD-127` property 3's text.
+
+**Stopping boundary,** besides the plan's: an assigned element that the component can't draw in the content color in one of the two engines; an assigned avatar that can't be a `Canvas` surface without moving a box.
+
+**Next:** the implementer, then a feature proof of the repairs. The `baselines` inspection of `repo:RD-112` stays pending until its agent reaches `main` (#539).

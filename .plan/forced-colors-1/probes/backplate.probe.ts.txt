@@ -1,0 +1,93 @@
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { capture, nextFrame } from './browser.ts';
+
+// Each case is a 160x40 box filled with Highlight under forced colors, with a
+// line of text in it. The counts say which system colors are painted.
+const CASES: Record<string, string> = {
+  autoHighlightText: `<div class="box" style="color: HighlightText">Selected item</div>`,
+  autoCanvasText: `<div class="box" style="color: CanvasText">Selected item</div>`,
+  autoAuthorRed: `<div class="box"><span style="color: rgb(200, 0, 0)">Selected item</span></div>`,
+  noneHighlightText: `<div class="box" style="forced-color-adjust: none; color: HighlightText">Selected item</div>`,
+  noneThenAutoChildInherit: `<div class="box" style="forced-color-adjust: none; color: HighlightText"><span style="forced-color-adjust: auto">Selected item</span></div>`,
+  noneThenAutoInlineRed: `<div class="box" style="forced-color-adjust: none; color: HighlightText"><span class="t" style="forced-color-adjust: auto; color: rgb(200, 0, 0)">Selected item</span></div>`,
+  noneThenAutoBlockInherit: `<div class="box" style="forced-color-adjust: none; color: HighlightText"><div style="forced-color-adjust: auto">Selected item</div></div>`,
+  noneThenAutoInlineBlockInherit: `<div class="box" style="forced-color-adjust: none; color: HighlightText"><span style="forced-color-adjust: auto; display: inline-block">Selected item</span></div>`,
+  noneInheritedBlockRed: `<div class="box" style="forced-color-adjust: none; color: HighlightText"><div style="color: rgb(200, 0, 0)">Selected item</div></div>`,
+  noneThenAutoChildCanvasText: `<div class="box" style="forced-color-adjust: none; color: HighlightText"><span style="forced-color-adjust: auto; color: CanvasText">Selected item</span></div>`,
+};
+
+function systemColors(): Record<string, string> {
+  const probe = document.createElement('div');
+  probe.style.forcedColorAdjust = 'none';
+  document.body.append(probe);
+  const out: Record<string, string> = {};
+  for (const name of ['Canvas', 'CanvasText', 'Highlight', 'HighlightText']) {
+    probe.style.color = name;
+    out[name] = getComputedStyle(probe).color;
+  }
+  probe.remove();
+  return out;
+}
+
+function rgb(value: string): number[] {
+  return value.match(/\d+/g)!.slice(0, 3).map(Number);
+}
+
+afterEach(async () => {
+  await commands.emulateForcedColors(false);
+});
+
+it('counts the system colors painted on a Highlight fill', async () => {
+  await commands.emulateForcedColors(true);
+  await nextFrame();
+  const colors = systemColors();
+  const out: Record<string, unknown> = { colors };
+  for (const [name, html] of Object.entries(CASES)) {
+    const frame = document.createElement('div');
+    frame.style.cssText = 'padding: 8px; inline-size: max-content';
+    frame.innerHTML = html;
+    const box = frame.querySelector<HTMLElement>('.box')!;
+    box.style.cssText += '; background-color: Highlight; inline-size: 160px; block-size: 40px; line-height: 40px; font: 16px/40px sans-serif; padding-inline: 12px';
+    document.body.append(frame);
+    await nextFrame();
+    const { data } = await capture(box);
+    const counts: Record<string, number> = { other: 0 };
+    for (const key of Object.keys(colors)) counts[key] = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const hit = Object.entries(colors).find(([, c]) => {
+        const [r, g, b] = rgb(c);
+        return Math.abs(data[i]! - r!) + Math.abs(data[i + 1]! - g!) + Math.abs(data[i + 2]! - b!) < 24;
+      });
+      counts[hit ? hit[0] : 'other']! += 1;
+      if (!hit && Math.abs(data[i]! - 200) + data[i + 1]! + data[i + 2]! < 60) counts.red = (counts.red ?? 0) + 1;
+    }
+    const t = frame.querySelector('.t');
+    if (t) counts.textColor = getComputedStyle(t).color as never;
+    out[name] = counts;
+    frame.remove();
+  }
+  expect(JSON.stringify(out, null, 1)).toBe('');
+});
+
+// A shadow part that holds a slot, on a Highlight fill with
+// forced-color-adjust: none, and an assigned element that the author colors
+// red inline. The shadow style draws the assigned element in HighlightText.
+it('reads an author-colored assigned element on the fill', async () => {
+  const host = document.createElement('div');
+  host.attachShadow({ mode: 'open' }).innerHTML = `<style>
+    @media (forced-colors: active) {
+      .part { forced-color-adjust: none; background-color: Highlight; color: HighlightText; }
+      ::slotted(*) { color: HighlightText !important; }
+    }
+  </style><div class="part"><slot></slot></div>`;
+  host.innerHTML = `<span class="a" style="color: rgb(200, 0, 0) !important">Assigned <b class="d" style="color: rgb(200, 0, 0)">nested</b></span>`;
+  document.body.append(host);
+  await commands.emulateForcedColors(true);
+  await nextFrame();
+  const read = (selector: string) => {
+    const s = getComputedStyle(host.querySelector(selector)!);
+    return `${s.color} fca=${s.forcedColorAdjust}`;
+  };
+  expect(JSON.stringify({ assigned: read('.a'), descendant: read('.d') })).toBe('');
+});
