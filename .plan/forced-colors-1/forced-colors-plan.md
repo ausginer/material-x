@@ -112,3 +112,11 @@ The implementer stops and returns to the architect if:
 **Stopping boundary,** besides the plan's: an assigned element that the component can't draw in the content color in one of the two engines; an assigned avatar that can't be a `Canvas` surface without moving a box.
 
 **Next:** the implementer, then a feature proof of the repairs. The `baselines` inspection of `repo:RD-112` stays pending until its agent reaches `main` (#539).
+
+## The remediation's `!important` and the surviving mutations (2026-12-05)
+
+**By the architect, on the coordinator's task,** on the report's section _The feature proof's remediation_ at `048bfa3a3`.
+
+- **The seven `!important` declarations** aren't settled by `repo:RD-78` as written: its definition of a page rule doesn't reach an assigned element, and its reason does. The owner ruled `RD-78`, so [`repo:RD-127`](../decisions/RD-127.md) Q1 asks him, and recommends (b): no `!important`, and an assigned element that the author colors is the author's. #240's _Questions_ links it. Under (b), the implementer drops `!important` from the seven declarations and reads witness 11 with an assigned element that the author doesn't color. Under (a), the declarations stay, and `RD-78`'s exception is written into `CONTRIBUTING.md` §CSS in a documentation unit of its own.
+- **M3 and M6 surviving is accepted, and no row is owed.** In both engines' emulated palettes, `Canvas` and `HighlightText` compute to the same color, so a computed color or a pixel can't separate a disabled selected element's content from a selected one's. The rows assert `Canvas`, and they fail at `9a0357551`, where that content was a forced mix. They would separate the two in a palette where the colors differ. The same holds for every _"`GrayText` under `Canvas`"_ row of `RD-123` property 4.
+- **Next:** the feature proof of the repairs waits for Q1's answer, because (b) changes the seven declarations and witness 11's rows.
