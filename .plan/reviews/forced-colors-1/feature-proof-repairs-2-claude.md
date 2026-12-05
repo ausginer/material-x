@@ -125,3 +125,19 @@ Neither finding changes an image. F3 or F5 would change `forced-colors-fields` a
   - WebKit, Safari, Windows and a real contrast theme;
   - a pixel comparison with CI's rendering;
   - the probe under F3 and F5 in Firefox, where the spec rows alone were run.
+
+## Recheck at `b6f58588b` (2026-12-05)
+
+**Files read at:** `b6f58588b`, on the coordinator's task. The commit is the implementer's repair of reviewer-1 and reviewer-2 above, from `c96958b17`. It changes the spec file, the fonts README and the report's _The second repairs' feature proof_, with the implementer's transcript and probe. No source changes. Evidence: [`checks/recheck-b6f58588b.txt`](checks/recheck-b6f58588b.txt).
+
+**Verdict: both findings are repaired, and I have no further findings. #557 is accepted at `b6f58588b` with #558, once `verify` passes on the head that merges #558.** #558's 26 images, which I approved at `5028e0059`, stand: no source or visual fixture has changed since their recorded commit `1e371e9e7`.
+
+- **reviewer-1 (B): repaired.** Six rows read a disabled field's edge under forced colors as `GrayText`: the filled field's `.notched-outline` bottom border, and the bottom border of each of the outlined field's three outline pieces, for `mx-text-field`, `mx-multiline-text-field` and `mx-select`. Unmutated, 186 rows pass in Chromium and in Firefox. F3 fails the three filled rows, and F5 the three outlined rows, in both engines (§2). With the unit's sixteen sheets as at `9a0357551`, the six new rows fail in both engines, as the general rule asks. The six content rows fail too, the four image rows pass, and 130 rows fail in all (§3). The implementer took these rows from the earlier reviewer-1's _Required property_ without the architect. They add to #240's witness 4 as the content rows do, and they assert what `RD-123` property 5 states, so no contract question is left open.
+- **reviewer-2 (C): repaired.** The README names the three files that load `keyboard-arrow-down.ttf`, and the family each loads it as. Each name matches the file's `ARROW_FAMILY`: `Keyboard Arrow Down` in `axe.browser` and `forced-colors.visual`, and `Split Arrow` in `split-button.visual`.
+- **The report's new section** matches the diff and my runs.
+
+**`verify`:** run [47575233238](https://github.com/ausginer/material-x/actions/runs/47575233238) on `b6f58588b` **failed** in `chromium` alone, on 26 of 9332 rows (§1). They are the 24 rows of `forced-colors.visual` and the navigation bar's and rail's forced-colors rows, whose images #558 holds. #552's split-button row passed. In `chromium`, `firefox` and `webkit`, the affected files pass: `forced-colors.spec.browser` (186, skipped by design in WebKit) and the browser and spec files of `tests/select` and `tests/text-field`. `docs` and `measurements` pass.
+
+**Mutations repeated in Chromium and Firefox:** none, F3 and F5. The rest are unchanged from above, because no source changed.
+
+**Not covered:** the whole affected set locally, which CI ran on this head; and the rest of _Scope_ above.
