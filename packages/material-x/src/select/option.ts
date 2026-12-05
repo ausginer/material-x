@@ -15,8 +15,8 @@ import type {
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { readLabel } from '../menu/menu-item-core.ts';
 import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
+import { readLabel } from '../menu/utils.ts';
 import optionTemplate from './option.tpl.html' with { type: 'html' };
 import { SELECT_CTX, SELECT_ELEMENTS } from './select-context.ts';
 import defaultStyles from './styles/option/main.css.ts' with { type: 'css' };

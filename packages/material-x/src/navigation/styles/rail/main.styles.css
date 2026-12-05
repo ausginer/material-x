@@ -78,27 +78,29 @@ slot:not([name]) {
   row-gap: var(--_item-vertical-space);
 }
 
-/* Expanded items touch each other. */
-:host([expanded]) slot:not([name]) {
-  row-gap: 0;
-}
+:host([expanded]) {
+  /* Expanded items touch each other. */
+  slot:not([name]) {
+    row-gap: 0;
+  }
 
-/*
- * An expanded item spans the rail, which is its target, and its indicator
- * hugs the icon and the label at the item's inline start. The item's padding
- * on each side is the indicator's inset.
- */
-:host([expanded]) ::slotted(mx-navigation-item) {
-  --_padding-inline: var(--_inset);
-  --_indicator-end-track: minmax(0, 1fr);
-  --_indicator-align: stretch;
   /*
-   * The badge follows the label, inside the indicator, rather than overlapping
-   * the icon.
+   * An expanded item spans the rail, which is its target, and its indicator
+   * hugs the icon and the label at the item's inline start. The item's padding
+   * on each side is the indicator's inset.
    */
-  --_badge-area: badge;
-  --_badge-slot-position: relative;
-  --_badge-align: center;
-  --_badge-position: static;
-  --_badge-space: var(--_active-indicator-icon-label-space);
+  ::slotted(mx-navigation-item) {
+    --_padding-inline: var(--_inset);
+    --_indicator-end-track: minmax(0, 1fr);
+    --_indicator-align: stretch;
+    /*
+     * The badge follows the label, inside the indicator, rather than overlapping
+     * the icon.
+     */
+    --_badge-area: badge;
+    --_badge-slot-position: relative;
+    --_badge-align: center;
+    --_badge-position: static;
+    --_badge-space: var(--_active-indicator-icon-label-space);
+  }
 }

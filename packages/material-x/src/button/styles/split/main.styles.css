@@ -64,12 +64,19 @@
 }
 
 /*
- * An open split button's trailing part is a pill, in any state. The rule has
- * the pressed square rule's specificity and comes after it.
+ * An open split button's trailing part is a pill, in any state, and its
+ * chevron is turned. The pill's rule has the pressed square rule's
+ * specificity and comes after it.
  */
-:host(:state(open)) .tail {
-  --_container-shape: var(--_shape-full);
-  --_inner-corner: var(--_shape-full);
+:host(:state(open)) {
+  .tail {
+    --_container-shape: var(--_shape-full);
+    --_inner-corner: var(--_shape-full);
+  }
+
+  .arrow {
+    transform: rotate(180deg);
+  }
 }
 
 .arrow {
@@ -77,7 +84,6 @@
     var(--_menu-button-press-easing);
 }
 
-.arrow:active,
-:host(:state(open)) .arrow {
+.arrow:active {
   transform: rotate(180deg);
 }

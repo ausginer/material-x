@@ -16,9 +16,9 @@ import type {
 import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { readLabel } from './menu-item-core.ts';
 import menuItemTemplate from './menu-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
+import { readLabel } from './utils.ts';
 
 export type MenuItemProperties = DisableableProps;
 export type MenuItemEvents = Readonly<{

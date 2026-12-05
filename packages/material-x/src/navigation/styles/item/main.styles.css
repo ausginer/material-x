@@ -57,28 +57,30 @@
  * the item's inline padding. The tracks have fixed sizes, so that in a bar
  * made taller by another item's label, the item keeps its content at the top.
  */
-:host(:state(vertical)) .host {
-  grid-template-columns: minmax(0, 1fr) var(--_item-icon-size) minmax(0, 1fr);
-  grid-template-rows:
-    var(--_indicator-space) var(--_item-icon-size)
-    var(--_indicator-space) var(--_active-indicator-icon-label-space)
-    auto;
-  grid-template-areas:
-    '. . .'
-    '. icon .'
-    '. . .'
-    '. . .'
-    'label label label';
-  align-content: start;
-  min-block-size: var(--_item-container-height, auto);
-  padding-block: var(--_container-between-space);
-  padding-inline: var(--_leading-space, 0) var(--_trailing-space, 0);
-}
+:host(:state(vertical)) {
+  .host {
+    grid-template-columns: minmax(0, 1fr) var(--_item-icon-size) minmax(0, 1fr);
+    grid-template-rows:
+      var(--_indicator-space) var(--_item-icon-size)
+      var(--_indicator-space) var(--_active-indicator-icon-label-space)
+      auto;
+    grid-template-areas:
+      '. . .'
+      '. icon .'
+      '. . .'
+      '. . .'
+      'label label label';
+    align-content: start;
+    min-block-size: var(--_item-container-height, auto);
+    padding-block: var(--_container-between-space);
+    padding-inline: var(--_leading-space, 0) var(--_trailing-space, 0);
+  }
 
-:host(:state(vertical)) .indicator {
-  grid-area: 1 / 1 / 4 / -1;
-  justify-self: center;
-  inline-size: var(--_active-indicator-width);
+  .indicator {
+    grid-area: 1 / 1 / 4 / -1;
+    justify-self: center;
+    inline-size: var(--_active-indicator-width);
+  }
 }
 
 /*
@@ -95,24 +97,47 @@
  * indicator over the item's block size, which a wrapped label makes taller
  * than the indicator's own.
  */
-:host(:state(horizontal)) .host {
-  grid-template-columns:
-    var(--_active-indicator-leading-space) var(--_item-icon-size)
-    var(--_active-indicator-icon-label-space) auto auto
-    var(--_active-indicator-trailing-space) var(--_indicator-end-track, 0px);
-  grid-template-rows: 1fr var(--_item-icon-size) 1fr;
-  grid-template-areas:
-    '. . . label badge . .'
-    '. icon . label badge . .'
-    '. . . label badge . .';
-  padding-inline: var(--_padding-inline);
-}
+:host(:state(horizontal)) {
+  .host {
+    grid-template-columns:
+      var(--_active-indicator-leading-space) var(--_item-icon-size)
+      var(--_active-indicator-icon-label-space) auto auto
+      var(--_active-indicator-trailing-space) var(--_indicator-end-track, 0px);
+    grid-template-rows: 1fr var(--_item-icon-size) 1fr;
+    grid-template-areas:
+      '. . . label badge . .'
+      '. icon . label badge . .'
+      '. . . label badge . .';
+    padding-inline: var(--_padding-inline);
+  }
 
-:host(:state(horizontal)) .indicator {
-  grid-area: 1 / 1 / -1 / 7;
-  align-self: var(--_indicator-align, center);
-  block-size: auto;
-  min-block-size: var(--_active-indicator-height);
+  .indicator {
+    grid-area: 1 / 1 / -1 / 7;
+    align-self: var(--_indicator-align, center);
+    block-size: auto;
+    min-block-size: var(--_active-indicator-height);
+  }
+
+  /* A horizontal indicator grows from the icon's centre. */
+  .indicator::before {
+    transform-origin: calc(
+        var(--_active-indicator-leading-space) + var(--_item-icon-size) / 2
+      )
+      center;
+  }
+
+  .indicator:dir(rtl)::before {
+    transform-origin: calc(
+        100% - var(--_active-indicator-leading-space) - var(--_item-icon-size) /
+          2
+      )
+      center;
+  }
+
+  .label {
+    align-self: center;
+    text-align: start;
+  }
 }
 
 .indicator {
@@ -132,28 +157,30 @@
   }
 }
 
-/* A horizontal indicator grows from the icon's centre. */
-:host(:state(horizontal)) .indicator::before {
-  transform-origin: calc(
-      var(--_active-indicator-leading-space) + var(--_item-icon-size) / 2
-    )
-    center;
-}
+:host(:state(selected)) {
+  /*
+   * Only the selected state has a transition, so the indicator grows when the
+   * item becomes selected and disappears at once when it stops being selected.
+   */
+  .indicator::before {
+    scale: 1;
+    transition: scale var(--_indicator-duration) var(--_indicator-easing);
+  }
 
-:host(:state(horizontal)) .indicator:dir(rtl)::before {
-  transform-origin: calc(
-      100% - var(--_active-indicator-leading-space) - var(--_item-icon-size) / 2
-    )
-    center;
-}
+  /*
+   * The selected icon is filled (`components/navigation-bar`, "Accessibility",
+   * "Visual indicators"). `mx-icon` inherits the variation.
+   */
+  .icon {
+    font-variation-settings: var(
+      --md-navigation-item-selected-icon-variation,
+      'FILL' 1
+    );
+  }
 
-/*
- * Only the selected state has a transition, so the indicator grows when the
- * item becomes selected and disappears at once when it stops being selected.
- */
-:host(:state(selected)) .indicator::before {
-  scale: 1;
-  transition: scale var(--_indicator-duration) var(--_indicator-easing);
+  .label {
+    font-weight: var(--_item-active-label-text-weight);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -191,17 +218,6 @@
   color: var(--_icon-color);
 }
 
-/*
- * The selected icon is filled (`components/navigation-bar`, "Accessibility",
- * "Visual indicators"). `mx-icon` inherits the variation.
- */
-:host(:state(selected)) .icon {
-  font-variation-settings: var(
-    --md-navigation-item-selected-icon-variation,
-    'FILL' 1
-  );
-}
-
 /* The label wraps, and is never cut or truncated. */
 .label {
   position: relative;
@@ -215,15 +231,6 @@
   letter-spacing: var(--_label-text-font-font-tracking);
   text-align: center;
   overflow-wrap: anywhere;
-}
-
-:host(:state(selected)) .label {
-  font-weight: var(--_item-active-label-text-weight);
-}
-
-:host(:state(horizontal)) .label {
-  align-self: center;
-  text-align: start;
 }
 
 /*

@@ -52,7 +52,7 @@ function isInFlatTree(node: Node, root: Node): boolean {
 }
 
 // `mx-select` composes this element as its popup, and draws its options with
-// the item's core and styles. A change to this file, to `menu-item-core.ts` or
+// the item's core and styles. A change to this file, to `utils.ts` or
 // to `styles/` runs the select's rows too (RD-91).
 const MenuConstructor: Composed<
   ControlledElementConstructor,
