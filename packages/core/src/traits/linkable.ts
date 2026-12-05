@@ -45,14 +45,16 @@ export function useLinkable(
  * from each of its sources.
  *
  * @remarks
- * Call after {@link useLinkable}. While disabled: clears `href`, sets
- * `tabIndex` to `-1`, sets `role="link"` and the component's own
- * `aria-disabled`, and stops each `click` on the anchor, preventing its default.
- * The role keeps the anchor a link without `href`, so a host's `aria-label`
- * names it and `aria-disabled` applies. On re-enable: removes the role and that
- * `aria-disabled`, stops listening, and restores the host's `href` and
- * `tabindex`. A host's `aria-disabled` is `useARIA`'s. An enabled anchor
- * without `href` has no link role, as a plain `<a>` has none.
+ * Call after {@link useLinkable}. While disabled: clears `href`, removes
+ * `tabindex`, sets `role="link"` and the component's own `aria-disabled`, and
+ * stops each `click` on the anchor, preventing its default. An anchor without
+ * `href` and `tabindex` can't take focus, from a press, <kbd>Tab</kbd> or
+ * `focus()`, as a disabled native button can't. The role keeps the anchor a
+ * link without `href`, so a host's `aria-label` names it and `aria-disabled`
+ * applies. On re-enable: removes the role and that `aria-disabled`, stops
+ * listening, and restores the host's `href` and `tabindex`. A host's
+ * `aria-disabled` is `useARIA`'s. An enabled anchor without `href` has no link
+ * role, as a plain `<a>` has none.
  *
  * @param host - Host element that owns the navigation attributes.
  * @param target - Shadow-DOM anchor that performs native navigation.
@@ -87,7 +89,7 @@ export function useDisableableLinkable(
       target.addEventListener('click', stopClick, { signal: clicks.signal });
       setAttribute(target, 'role', 'link');
       setOwnARIA(target, 'aria-disabled', 'true');
-      target.tabIndex = -1;
+      setAttribute(target, 'tabindex', null);
       setAttribute(target, 'href', null);
     } else {
       clicks?.abort();

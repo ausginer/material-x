@@ -1,0 +1,18 @@
+// Run from packages/material-x: node persist.mjs. Chromium: a full-page capture of a page taller than the viewport paints without forced colors, and later viewport captures too, until an element capture.
+import { createRequire } from 'node:module';
+const require = createRequire(`${process.cwd()}/package.json`);
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const probe = async (p, tag) => { const png = await p.screenshot({ clip: { x: 0, y: 0, width: 40, height: 20 } }); const px = await p.evaluate(async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = new OffscreenCanvas(40, 20).getContext('2d'); c.drawImage(i, 0, 0); return [...c.getImageData(5, 5, 1, 1).data].slice(0, 3).join(','); }, png.toString('base64')); console.log(tag, px); };
+for (const how of ['context', 'emulateMedia']) {
+  const p = await b.newPage({ viewport: { width: 300, height: 200 }, ...(how === 'context' && { forcedColors: 'active' }) });
+  await p.setContent('<body style="margin:0"><div style="background:#3a6;height:40px"></div><div style="height:1500px"></div><div id=low style="background:#3a6;height:40px"></div>');
+  if (how === 'emulateMedia') await p.emulateMedia({ forcedColors: 'active' });
+  await probe(p, `${how}: before`);
+  await p.screenshot({ fullPage: true });
+  await probe(p, `${how}: after a full-page capture`);
+  await p.locator('#low').screenshot();
+  await probe(p, `${how}: after an element capture below the fold`);
+  await p.close();
+}
+await b.close();

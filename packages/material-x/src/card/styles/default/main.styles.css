@@ -30,3 +30,14 @@ slot {
 ::slotted(mx-divider:not(:state(vertical))) {
   margin-inline: calc(-1 * var(--md-card-padding-inline, 16px));
 }
+
+/*
+ * Forced colors replace the filled and the elevated card's fill and elevation,
+ * so the container keeps an edge, as the outlined card's.
+ */
+@media (forced-colors: active) {
+  :host(:not(:state(outlined))) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

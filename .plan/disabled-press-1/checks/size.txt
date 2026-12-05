@@ -1,0 +1,20 @@
+# node .scripts/size-reading.ts, Brotli bytes, 2026-12-05. before: packages/core/src and packages/material-x/src at ec82621aa (origin/main 863c09c7b merged); after: the same at 6b2270f6c, which this unit's later commits don't change. Same worktree, same build. Rows whose two figures are equal are listed after the table.
+row	before	after	delta	limit
+material-x button/button	5520	5552	+32	-
+material-x button/icon-button	5759	5804	+45	-
+material-x button/link-button	5473	5491	+18	-
+material-x button/switch-button	6077	6107	+30	-
+material-x button/switch-icon-button	6474	6487	+13	-
+material-x button/split-button	8577	8624	+47	-
+material-x button-group/button-group	3573	3589	+16	-
+material-x button-group/connected-button-group	4639	4645	+6	-
+material-x checkbox/checkbox	4698	4726	+28	-
+material-x fab/fab	4580	4587	+7	-
+material-x navigation/navigation-item	4268	4284	+16	-
+material-x list/list-button-item	5452	5491	+39	-
+material-x list/list-link-item	5679	5682	+3	-
+material-x radio/radio	4230	4257	+27	-
+material-x switch/switch	5295	5316	+21	-
+material-x text-field/text-field	9230	9249	+19	-
+material-x complete	41255	41366	+111	-
+unchanged: 31 rows: index, element, emitter, badge/badge, card/card, divider/divider, icon/icon, loading-indicator/loading-indicator, menu/menu, menu/menu-item, navigation/navigation-bar, progress-indicator/linear-progress-indicator, progress-indicator/circular-progress-indicator, list/list, list/list-item, list/sortable-list, select/option, select/select, slider/slider, text-field/multiline-text-field, top-app-bar/top-app-bar, draggable alone, draggable + lift, example: resize handle, example: drop zone, example: canvas group, freeDrag, freeDrag + bounds + landing, sortable + y, sortable + xy, complete

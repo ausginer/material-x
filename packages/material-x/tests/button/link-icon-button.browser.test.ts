@@ -77,10 +77,10 @@ describe('mx-link-icon-button disabled', () => {
     expect(getAnchor(element).hasAttribute('role')).toBe(false);
   });
 
-  it('should remove the anchor from the tab order', () => {
+  it('should leave the disabled anchor with no tabindex', () => {
     const element = create({ href: HREF, disabled: '' });
 
-    expect(getAnchor(element).tabIndex).toBe(-1);
+    expect(getAnchor(element)).not.toHaveAttribute('tabindex');
   });
 
   it('should stop a click on the anchor', () => {

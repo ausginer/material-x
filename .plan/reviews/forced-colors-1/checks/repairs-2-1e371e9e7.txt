@@ -1,0 +1,553 @@
+# Feature proof of #557's second repairs, at 1e371e9e7, slot g, 2026-12-05.
+# Playwright's Chromium 158 and Firefox 159, one engine at a time, with nothing else running.
+
+## §1 verify 47570425687 on 1e371e9e7 (pull_request)
+
+head 1e371e9e73a93ecbbe6ec130c132f789ef7f1a1d, failure
+  firefox 145831993479: success
+  chromium 145831993504: failure
+  docs 145831993505: success
+  measurements 145831993519: success
+  webkit 145831993546: success
+
+### job 145831993504
+ Test Files  3 failed | 271 passed (274)
+      Tests  26 failed | 9275 passed | 25 skipped (9326)
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field  
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field  error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field outlined 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field outlined error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field  
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field  error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field outlined 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field outlined error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match a sortable list in flight
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the  fields at rest, with error and disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the FABs in every color, size and extended form
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the buttons and the icon buttons in every color 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the buttons and the icon buttons in every color disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the cards
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the checkbox in each state
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the connected button group and the open split button
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the list items selected, disabled and both
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the loading indicator, uncontained and contained
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the navigation items, vertical and horizontal
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the open menu with a disabled item
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the open select with a selected, an active and a disabled option
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the outlined fields at rest, with error and disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the switch buttons unchecked and checked, in every color 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the switch buttons unchecked and checked, in every color disabled
+ FAIL   visual/material-x (chromium)  tests/navigation/navigation-bar.visual.browser.test.ts > mx-navigation-bar visual regression > should match a vertical bar in forced colors
+ FAIL   visual/material-x (chromium)  tests/navigation/navigation-rail.visual.browser.test.ts > mx-navigation-rail visual regression > should match a collapsed rail in forced colors
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (119 tests)
+ ✓  browser/material-x (chromium)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x (chromium)  tests/select/select-a11y.browser.test.ts (30 tests)
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x (chromium)  tests/select/select.browser.test.ts (111 tests | 1 skipped)
+ ✓  browser/material-x (chromium)  tests/text-field/text-field.browser.test.ts (62 tests)
+ ✓  spec/material-x (chromium)  tests/forced-colors/forced-colors.spec.browser.test.ts (180 tests)
+ ✓  spec/material-x (chromium)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x (chromium)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+ ✓  visual/material-x (chromium)  tests/select/select.visual.browser.test.ts (4 tests)
+
+### job 145831993479
+ Test Files  192 passed | 1 skipped (193)
+      Tests  7252 passed | 1 expected fail | 325 skipped (7578)
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (119 tests | 119 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select.browser.test.ts (111 tests | 1 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/text-field/text-field.browser.test.ts (62 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (180 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+
+### job 145831993546
+ Test Files  191 passed | 2 skipped (193)
+      Tests  7050 passed | 7 expected fail | 521 skipped (7578)
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (119 tests | 119 skipped)
+ ↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (180 tests | 180 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select.browser.test.ts (111 tests | 3 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/text-field/text-field.browser.test.ts (62 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+
+## §2 Mutations, Chromium (probes/repairs-2-mutations.sh, ENGINES=chromium)
+
+== chromium: none
+      Tests  180 passed (180)
+== chromium: F1 disabled field: content opacity 1
+  removes: opacity: 1;
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+      Tests  6 failed | 174 passed (180)
+== chromium: F2 disabled field: content GrayText
+  removes: color: GrayText;
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+      Tests  6 failed | 174 passed (180)
+== chromium: F3 disabled field: edge GrayText
+  removes: border-block-end-color: GrayText;
+      Tests  180 passed (180)
+== chromium: F5 disabled outlined field: edge GrayText
+  applies: 141s/solid GrayText/solid/
+      Tests  180 passed (180)
+== chromium: F4 disabled field: the block back in the field sheet, as at 58d1a647b
+ 2 files changed, 20 insertions(+), 28 deletions(-)
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+      Tests  6 failed | 174 passed (180)
+== chromium: M8 list item: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected list item
+      Tests  1 failed | 179 passed (180)
+== chromium: Mb checked button: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a checked mx-switch-button
+      Tests  1 failed | 179 passed (180)
+== chromium: Mn navigation item: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected mx-navigation-item's icon
+      Tests  1 failed | 179 passed (180)
+== chromium: Mo option: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected mx-option
+      Tests  1 failed | 179 passed (180)
+== chromium: S0 the unit's sixteen sheets as at 9a0357551
+ 16 files changed, 25 insertions(+), 469 deletions(-)
+         × should draw the error edge unlike the edge at rest, focused and disabled
+         × should draw the focused error edge unlike the error edge and the focused one
+         × should have a 1px CanvasText edge
+       × should draw a block assigned to a selected list item on the fill, with no backplate
+       × should draw a disabled mx-menu-item in GrayText
+       × should draw a disabled mx-option in GrayText
+       × should draw an element assigned to a disabled selected mx-connected-button-group's button's la…, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-button-item's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-button-item's lead icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-button-item's trail icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-link-item's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-link-item's lead icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-option's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-option's lead icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-button's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a selected horizontal mx-navigation-item's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-connected-button-group's button's la…, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-button-item's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-button-item's lead icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-button-item's trail icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-link-item's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-link-item's lead icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-navigation-item's icon in a rail, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-navigation-item's icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-option's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-option's lead icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-button's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+       × should draw the arrow of a select  in CanvasText
+       × should draw the arrow of a select disabled in GrayText
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+       × should draw the error edge of mx-checkbox unlike its edge focused
+       × should draw the error edge of mx-checkbox unlike its edge rest
+       × should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+       × should draw the icon of a checked mx-switch-icon-button in HighlightText
+       × should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail
+       × should draw the lifted item as a Canvas surface with a CanvasText edge
+       × should fill a checked mx-checkbox with Highlight under a HighlightText mark
+       × should fill a disabled checked mx-checkbox with GrayText under a Canvas mark
+       × should fill a disabled selected mx-list-button-item with GrayText under a Canvas label
+       × should fill a disabled selected mx-option with GrayText under a Canvas label
+       × should fill a indeterminate mx-checkbox with Highlight under a HighlightText mark
+       × should fill a selected mx-list-button-item with Highlight under a HighlightText label
+       × should fill a selected mx-list-link-item with Highlight under a HighlightText label
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar 
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar layout="horizontal"
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail 
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail expanded
+       × should fill a selected mx-option with Highlight under a HighlightText label
+       × should fill mx-connected-button-group's checked but… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button , checked with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button color="elevated", chec… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button color="outlined", chec… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button color="tonal", checked with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button , checked with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button color="outlined",… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button color="standard",… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button color="tonal", ch… with Highlight and draw its content in HighlightText
+       × should fill the disabled mx-switch-button, checked with GrayText and draw its content in Canvas
+       × should fill the disabled mx-switch-icon-button, checked with GrayText and draw its content in Canvas
+       × should fill the selected option and outline the active one when they are two
+       × should fill the selected option that is active and outline it
+       × should give an open mx-menu's surface a CanvasText edge
+       × should give the disabled mx-button  a 1px GrayText edge
+       × should give the disabled mx-button color="elevated" a 1px GrayText edge
+       × should give the disabled mx-button color="tonal" a 1px GrayText edge
+       × should give the disabled mx-fab a 1px GrayText edge
+       × should give the disabled mx-icon-button  a 1px GrayText edge
+       × should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+       × should give the disabled mx-link-button a 1px GrayText edge
+       × should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+       × should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+       × should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+       × should give the drop zone a CanvasText edge
+       × should give the open select's surface a CanvasText edge
+       × should paint the checked box
+       × should paint the indeterminate box
+      Tests  124 failed | 56 passed (180)
+
+## §3 Mutations, Firefox (ENGINES=firefox)
+
+== firefox: none
+      Tests  180 passed (180)
+== firefox: F1 disabled field: content opacity 1
+  removes: opacity: 1;
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+      Tests  6 failed | 174 passed (180)
+== firefox: F2 disabled field: content GrayText
+  removes: color: GrayText;
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+      Tests  6 failed | 174 passed (180)
+== firefox: F3 disabled field: edge GrayText
+  removes: border-block-end-color: GrayText;
+      Tests  180 passed (180)
+== firefox: F5 disabled outlined field: edge GrayText
+  applies: 141s/solid GrayText/solid/
+      Tests  180 passed (180)
+== firefox: F4 disabled field: the block back in the field sheet, as at 58d1a647b
+ 2 files changed, 20 insertions(+), 28 deletions(-)
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+      Tests  6 failed | 174 passed (180)
+== firefox: M8 list item: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected list item
+      Tests  1 failed | 179 passed (180)
+== firefox: Mb checked button: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a checked mx-switch-button
+      Tests  1 failed | 179 passed (180)
+== firefox: Mn navigation item: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected mx-navigation-item's icon
+      Tests  1 failed | 179 passed (180)
+== firefox: Mo option: image auto
+  removes: forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected mx-option
+      Tests  1 failed | 179 passed (180)
+== firefox: S0 the unit's sixteen sheets as at 9a0357551
+ 16 files changed, 25 insertions(+), 469 deletions(-)
+         × should draw the error edge unlike the edge at rest, focused and disabled
+         × should draw the focused error edge unlike the error edge and the focused one
+         × should have a 1px CanvasText edge
+       × should draw a block assigned to a selected list item on the fill, with no backplate
+       × should draw a disabled mx-menu-item in GrayText
+       × should draw a disabled mx-option in GrayText
+       × should draw an element assigned to a disabled selected mx-connected-button-group's button's la…, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-button-item's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-button-item's lead icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-button-item's trail icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-link-item's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-list-link-item's lead icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-option's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-option's lead icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-button's label, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a selected horizontal mx-navigation-item's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-connected-button-group's button's la…, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-button-item's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-button-item's lead icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-button-item's trail icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-link-item's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-list-link-item's lead icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-navigation-item's icon in a rail, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-navigation-item's icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-option's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-option's lead icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-button's label, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+       × should draw the arrow of a select  in CanvasText
+       × should draw the arrow of a select disabled in GrayText
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+       × should draw the error edge of mx-checkbox unlike its edge focused
+       × should draw the error edge of mx-checkbox unlike its edge rest
+       × should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+       × should draw the icon of a checked mx-switch-icon-button in HighlightText
+       × should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail
+       × should draw the lifted item as a Canvas surface with a CanvasText edge
+       × should fill a checked mx-checkbox with Highlight under a HighlightText mark
+       × should fill a disabled checked mx-checkbox with GrayText under a Canvas mark
+       × should fill a disabled selected mx-list-button-item with GrayText under a Canvas label
+       × should fill a disabled selected mx-option with GrayText under a Canvas label
+       × should fill a indeterminate mx-checkbox with Highlight under a HighlightText mark
+       × should fill a selected mx-list-button-item with Highlight under a HighlightText label
+       × should fill a selected mx-list-link-item with Highlight under a HighlightText label
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar 
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar layout="horizontal"
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail 
+       × should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail expanded
+       × should fill a selected mx-option with Highlight under a HighlightText label
+       × should fill mx-connected-button-group's checked but… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button , checked with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button color="elevated", chec… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button color="outlined", chec… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-button color="tonal", checked with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button , checked with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button color="outlined",… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button color="standard",… with Highlight and draw its content in HighlightText
+       × should fill mx-switch-icon-button color="tonal", ch… with Highlight and draw its content in HighlightText
+       × should fill the disabled mx-switch-button, checked with GrayText and draw its content in Canvas
+       × should fill the disabled mx-switch-icon-button, checked with GrayText and draw its content in Canvas
+       × should fill the selected option and outline the active one when they are two
+       × should fill the selected option that is active and outline it
+       × should give an open mx-menu's surface a CanvasText edge
+       × should give the disabled mx-button  a 1px GrayText edge
+       × should give the disabled mx-button color="elevated" a 1px GrayText edge
+       × should give the disabled mx-button color="tonal" a 1px GrayText edge
+       × should give the disabled mx-fab a 1px GrayText edge
+       × should give the disabled mx-icon-button  a 1px GrayText edge
+       × should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+       × should give the disabled mx-link-button a 1px GrayText edge
+       × should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+       × should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+       × should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+       × should give the drop zone a CanvasText edge
+       × should give the open select's surface a CanvasText edge
+       × should paint the checked box
+       × should paint the indeterminate box
+      Tests  124 failed | 56 passed (180)
+
+## §4 The disabled field (probes/disabled-field-content-2.probe.ts.txt)
+
+=== chromium, unmutated
+READ <mx-text-field  disabled>
+  GrayText=rgb(96, 0, 0)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=solid 1px rgb(96, 0, 0); first child border-top=none 0px rgb(0, 0, 0)
+  mx-icon[slot=lead] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  input.input "[input value]" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Name" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Support" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "$" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "kg" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "0/9" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+READ <mx-text-field outlined disabled>
+  GrayText=rgb(96, 0, 0)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(96, 0, 0)
+  mx-icon[slot=lead] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  input.input "[input value]" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Name" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Support" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "$" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "kg" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "0/9" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+READ <mx-multiline-text-field  disabled>
+  GrayText=rgb(96, 0, 0)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=solid 1px rgb(96, 0, 0); first child border-top=none 0px rgb(0, 0, 0)
+  mx-icon[slot=lead] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  textarea.input "[textarea value]" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Name" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Support" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "$" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "kg" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "0/9" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+READ <mx-multiline-text-field outlined disabled>
+  GrayText=rgb(96, 0, 0)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(96, 0, 0)
+  mx-icon[slot=lead] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  textarea.input "[textarea value]" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Name" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Support" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "$" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "kg" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "0/9" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+READ <mx-select  disabled>
+  GrayText=rgb(96, 0, 0)
+  parts: input=yes label=yes prefix=NO suffix=NO lead=yes trail=NO support=yes counter=NO
+  edge: .notched-outline border-bottom=solid 1px rgb(96, 0, 0); first child border-top=none 0px rgb(0, 0, 0)
+  mx-icon[slot=lead] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Name" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  slot opacity=
+  span "Support" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+READ <mx-select outlined disabled>
+  GrayText=rgb(96, 0, 0)
+  parts: input=yes label=yes prefix=NO suffix=NO lead=yes trail=NO support=yes counter=NO
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(96, 0, 0)
+  mx-icon[slot=lead] color=rgb(96, 0, 0) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon "check" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  span "Name" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+  slot opacity=
+  span "Support" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=1.00
+      Tests  6 passed (6)
+=== firefox, unmutated
+READ <mx-text-field  disabled>
+  GrayText=rgb(109, 109, 109)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=solid 1px rgb(109, 109, 109); first child border-top=none 0px rgb(0, 0, 0)
+  mx-icon[slot=lead] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  input.input "[input value]" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Name" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Support" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "$" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "kg" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "0/9" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+READ <mx-text-field outlined disabled>
+  GrayText=rgb(109, 109, 109)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(109, 109, 109)
+  mx-icon[slot=lead] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  input.input "[input value]" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Name" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Support" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "$" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "kg" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "0/9" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+READ <mx-multiline-text-field  disabled>
+  GrayText=rgb(109, 109, 109)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=solid 1px rgb(109, 109, 109); first child border-top=none 0px rgb(0, 0, 0)
+  mx-icon[slot=lead] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  textarea.input "[textarea value]" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Name" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Support" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "$" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "kg" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "0/9" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+READ <mx-multiline-text-field outlined disabled>
+  GrayText=rgb(109, 109, 109)
+  parts: input=yes label=yes prefix=yes suffix=yes lead=yes trail=yes support=yes counter=yes
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(109, 109, 109)
+  mx-icon[slot=lead] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon[slot=trail] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  textarea.input "[textarea value]" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Name" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Support" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "$" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "kg" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "0/9" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+READ <mx-select  disabled>
+  GrayText=rgb(109, 109, 109)
+  parts: input=yes label=yes prefix=NO suffix=NO lead=yes trail=NO support=yes counter=NO
+  edge: .notched-outline border-bottom=solid 1px rgb(109, 109, 109); first child border-top=none 0px rgb(0, 0, 0)
+  mx-icon[slot=lead] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Name" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  slot opacity=
+  span "Support" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+READ <mx-select outlined disabled>
+  GrayText=rgb(109, 109, 109)
+  parts: input=yes label=yes prefix=NO suffix=NO lead=yes trail=NO support=yes counter=NO
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(109, 109, 109)
+  mx-icon[slot=lead] color=rgb(109, 109, 109) opacity=1 effective=1.00 forced-color-adjust=auto
+  mx-icon "check" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  span "Name" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+  slot opacity=
+  span "Support" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=1.00
+      Tests  6 passed (6)
+=== chromium, with F3 and F5
+-      border-block-end-color: GrayText;
+-    --_notched-outline-border: var(--_outline-width) solid GrayText;
++    --_notched-outline-border: var(--_outline-width) solid;
+READ <mx-text-field  disabled>
+  edge: .notched-outline border-bottom=solid 1px rgb(0, 0, 0); first child border-top=none 0px rgb(0, 0, 0)
+READ <mx-text-field outlined disabled>
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(0, 0, 0)
+READ <mx-multiline-text-field  disabled>
+  edge: .notched-outline border-bottom=solid 1px rgb(0, 0, 0); first child border-top=none 0px rgb(0, 0, 0)
+READ <mx-multiline-text-field outlined disabled>
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(0, 0, 0)
+READ <mx-select  disabled>
+  edge: .notched-outline border-bottom=solid 1px rgb(0, 0, 0); first child border-top=none 0px rgb(0, 0, 0)
+READ <mx-select outlined disabled>
+  edge: .notched-outline border-bottom=none 0px rgb(0, 0, 0); first child border-top=solid 1px rgb(0, 0, 0)
+      Tests  6 passed (6)
+
+## §5 #558's field images (probes/png-colors.mjs.txt)
+
+PR #558 at 5028e0059, images read with git show into a scratch directory. Boxes are x0 y0 x1 y1 in image pixels.
+forced-colors-fields, rest column, first field's bottom edge (12 60 210 70): 744x284 (255,255,255)×1990 (0,0,0)×199
+forced-colors-fields, disabled column, first field's bottom edge (444 60 640 70): 744x284 (255,255,255)×1970 (96,0,0)×197
+forced-colors-fields, disabled column, first field's label (455 25 520 50): 744x284 (255,255,255)×1387 (195,79,23)×23 (96,0,0)×20 (250,255,255)×19 (130,143,215)×14 (250,223,159)×13
+forced-colors-fields, disabled column, select's bottom edge (444 240 640 255): 744x284 (255,255,255)×2955 (96,0,0)×197
+forced-colors-fields, disabled column, select's arrow (610 215 630 230): 744x284 (255,255,255)×306 (96,0,0)×20 (175,127,127)×10
+forced-colors-fields-outlined, rest column, first field's bottom edge (12 60 210 70): 744x284 (255,255,255)×1974 (0,0,0)×196 (240,240,240)×2 (167,167,167)×2 (162,162,162)×2 (232,232,232)×2
+forced-colors-fields-outlined, disabled column, first field's bottom edge (444 60 640 70): 744x284 (255,255,255)×1958 (96,0,0)×196 (241,232,232)×2 (106,16,16)×2 (105,15,15)×1 (246,240,240)×1
+forced-colors-fields-outlined, disabled column, first field's label (455 25 520 50): 744x284 (255,255,255)×1387 (195,79,23)×23 (96,0,0)×20 (250,255,255)×19 (130,143,215)×14 (250,223,159)×13
+forced-colors-fields-outlined, disabled column, select's bottom edge (444 240 640 255): 744x284 (255,255,255)×2939 (96,0,0)×200 (241,232,232)×2 (106,16,16)×2 (105,15,15)×1 (246,240,240)×1
+forced-colors-fields-outlined, disabled column, select's arrow (610 215 630 230): 744x284 (255,255,255)×306 (96,0,0)×20 (175,127,127)×10
+
+## §6 The affected files, unmutated, Chromium
+
+MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/forced-colors/forced-colors.spec.browser.test.ts tests/select/{option,select-a11y,select-motion,select,select.spec}.browser.test.ts tests/text-field/text-field{,.spec}.browser.test.ts tests/axe.browser.test.ts
+ Test Files  9 passed (9)
+      Tests  1110 passed | 1 skipped (1111)

@@ -1,0 +1,258 @@
+# tests/forced-colors.spec.browser.test.ts at the head of material-x/forced-colors-1, run against the fifteen sheets at 9a0357551, 2026-12-05:
+#   git checkout 9a0357551 -- <the sheets>; MX_TEST_ENGINES=chromium,firefox aube exec vitest run -c vitest.config.ts --project 'spec*' --reporter=verbose tests/forced-colors.spec.browser.test.ts
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-button  > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-button  > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-link-button > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-link-button > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-icon-button  > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-icon-button  > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab  > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab  > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab tonal > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab tonal > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab size="large" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab size="large" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-card  > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-card  > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-card variant="elevated" > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-card variant="elevated" > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-loading-indicator contained > should have a 1px CanvasText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-loading-indicator contained > should keep its box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:287 > forced colors > a container (RD-123 property 3) > should give mx-button text no edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:287 > forced colors > a container (RD-123 property 3) > should give mx-icon-button standard no edge
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:287 > forced colors > a container (RD-123 property 3) > should give mx-switch-icon-button standard, uncheck… no edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button , checked with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="tonal", checked with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="elevated", chec… with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="outlined", chec… with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button , checked with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="tonal", ch… with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="outlined",… with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="standard",… with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-connected-button-group's checked but… with Highlight and draw its content in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:310 > forced colors > a selected state (RD-123 property 4) > should draw the icon of a checked mx-switch-icon-button in HighlightText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:310 > forced colors > a selected state (RD-123 property 4) > should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:325 > forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-button, checked with GrayText and draw its content in Canvas
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:325 > forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-icon-button, checked with GrayText and draw its content in Canvas
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:340 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-button-item with Highlight under a HighlightText label
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:340 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-link-item with Highlight under a HighlightText label
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:356 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled selected mx-list-button-item with GrayText under a Canvas label
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:371 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar 
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:371 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar layout="horizontal"
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:396 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a checked mx-checkbox with Highlight under a HighlightText mark
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:396 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a indeterminate mx-checkbox with Highlight under a HighlightText mark
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:410 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:410 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the indeterminate box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:430 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled checked mx-checkbox with GrayText under a Canvas mark
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:442 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should give an unchecked mx-checkbox a CanvasText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:455 > forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-menu-item in GrayText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:467 > forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-option in GrayText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-text-field  > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-text-field  > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-text-field  > should keep the error field's box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should keep the error field's box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should keep the error field's box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should keep the error field's box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-select  > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-select  > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-select  > should keep the error field's box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec (chromium)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-select outlined > should keep the error field's box
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:573 > forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge rest
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:573 > forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge focused
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:632 > forced colors > an open select (RD-123 property 7) > should fill the selected option that is active and outline it
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:642 > forced colors > an open select (RD-123 property 7) > should fill the selected option and outline the active one when they are two
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:657 > forced colors > an open select (RD-123 property 7) > should give the open select's surface a CanvasText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:668 > forced colors > an open select (RD-123 property 7) > should give an open mx-menu's surface a CanvasText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:684 > forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select  in CanvasText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:684 > forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select disabled in GrayText
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:724 > forced colors > a sortable list in flight (RD-123 property 9) > should draw the lifted item as a Canvas surface with a CanvasText edge
+ × |spec (chromium)| tests/forced-colors.spec.browser.test.ts:735 > forced colors > a sortable list in flight (RD-123 property 9) > should give the drop zone a CanvasText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-button  > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-button  > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-link-button > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-link-button > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-icon-button  > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-icon-button  > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab  > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab  > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab tonal > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab tonal > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab size="large" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab size="large" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-card  > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-card  > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-card variant="elevated" > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-card variant="elevated" > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:262 > forced colors > a container (RD-123 property 3) > mx-loading-indicator contained > should have a 1px CanvasText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:269 > forced colors > a container (RD-123 property 3) > mx-loading-indicator contained > should keep its box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:278 > forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:287 > forced colors > a container (RD-123 property 3) > should give mx-button text no edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:287 > forced colors > a container (RD-123 property 3) > should give mx-icon-button standard no edge
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:287 > forced colors > a container (RD-123 property 3) > should give mx-switch-icon-button standard, uncheck… no edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button , checked with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="tonal", checked with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="elevated", chec… with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="outlined", chec… with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button , checked with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="tonal", ch… with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="outlined",… with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="standard",… with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:297 > forced colors > a selected state (RD-123 property 4) > should fill mx-connected-button-group's checked but… with Highlight and draw its content in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:310 > forced colors > a selected state (RD-123 property 4) > should draw the icon of a checked mx-switch-icon-button in HighlightText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:310 > forced colors > a selected state (RD-123 property 4) > should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:325 > forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-button, checked with GrayText and draw its content in Canvas
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:325 > forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-icon-button, checked with GrayText and draw its content in Canvas
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:340 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-button-item with Highlight under a HighlightText label
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:340 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-link-item with Highlight under a HighlightText label
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:356 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled selected mx-list-button-item with GrayText under a Canvas label
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:371 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar 
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:371 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar layout="horizontal"
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:396 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a checked mx-checkbox with Highlight under a HighlightText mark
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:396 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a indeterminate mx-checkbox with Highlight under a HighlightText mark
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:410 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:410 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the indeterminate box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:430 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled checked mx-checkbox with GrayText under a Canvas mark
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:442 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should give an unchecked mx-checkbox a CanvasText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:455 > forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-menu-item in GrayText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:467 > forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-option in GrayText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-text-field  > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-text-field  > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-text-field  > should keep the error field's box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should keep the error field's box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should keep the error field's box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should keep the error field's box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-select  > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-select  > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-select  > should keep the error field's box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:543 > forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the error edge unlike the edge at rest, focused and disabled
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:556 > forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the focused error edge unlike the error edge and the focused one
+ ✓ |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:564 > forced colors > an error field (RD-123 property 6) > mx-select outlined > should keep the error field's box
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:573 > forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge rest
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:573 > forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge focused
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:632 > forced colors > an open select (RD-123 property 7) > should fill the selected option that is active and outline it
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:642 > forced colors > an open select (RD-123 property 7) > should fill the selected option and outline the active one when they are two
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:657 > forced colors > an open select (RD-123 property 7) > should give the open select's surface a CanvasText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:668 > forced colors > an open select (RD-123 property 7) > should give an open mx-menu's surface a CanvasText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:684 > forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select  in CanvasText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:684 > forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select disabled in GrayText
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:724 > forced colors > a sortable list in flight (RD-123 property 9) > should draw the lifted item as a Canvas surface with a CanvasText edge
+ × |spec/firefox (firefox)| tests/forced-colors.spec.browser.test.ts:735 > forced colors > a sortable list in flight (RD-123 property 9) > should give the drop zone a CanvasText edge
+⎯⎯⎯⎯⎯⎯ Failed Tests 174 ⎯⎯⎯⎯⎯⎯
+      Tests  174 failed | 80 passed (254)

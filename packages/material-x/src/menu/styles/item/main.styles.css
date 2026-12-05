@@ -238,3 +238,14 @@ slot.label {
   font-size: var(--_menu-item-trailing-icon-size);
   color: var(--_item-trail-icon-color);
 }
+
+/* Forced colors replace a mix, so a disabled item's parts take GrayText. */
+@media (forced-colors: active) {
+  :host([disabled]) {
+    --_item-label-color: GrayText;
+    --_item-support-color: GrayText;
+    --_item-trail-text-color: GrayText;
+    --_item-lead-color: GrayText;
+    --_item-trail-icon-color: GrayText;
+  }
+}

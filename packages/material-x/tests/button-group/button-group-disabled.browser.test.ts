@@ -128,7 +128,7 @@ function readAnchor(anchor: HTMLElement) {
 
 function expectedAnchor(disabled: boolean) {
   return disabled
-    ? (['true', '-1', null] as const)
+    ? (['true', null, null] as const)
     : ([null, null, HREF] as const);
 }
 

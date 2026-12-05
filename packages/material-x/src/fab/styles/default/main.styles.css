@@ -42,3 +42,23 @@
   color: var(--_icon-color);
   font-size: var(--md-fab-icon-size, var(--_icon-size));
 }
+
+/*
+ * Forced colors replace the container's fill and its elevation, so the
+ * container keeps an edge. The focus indicator replaces it while it shows.
+ */
+@media (forced-colors: active) {
+  .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .host:disabled {
+    outline-color: GrayText;
+    color: GrayText;
+  }
+
+  .host:disabled .icon::slotted(*) {
+    color: GrayText;
+  }
+}

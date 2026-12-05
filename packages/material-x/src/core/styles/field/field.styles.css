@@ -431,3 +431,15 @@ slot:has-slotted {
       var(--_supporting-text-padding-inline);
   }
 }
+
+/*
+ * Forced colors replace the container's fill and the error color, so an error
+ * field draws its edge dashed, at the width that its focus gives it. The
+ * disabled field's forced colors are in the disabled sheet, which is adopted
+ * after this one.
+ */
+@media (forced-colors: active) {
+  :host(:state(error):not(:disabled, :state(outlined))) .notched-outline {
+    border-block-end-style: dashed;
+  }
+}

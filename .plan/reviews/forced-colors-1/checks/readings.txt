@@ -1,0 +1,86 @@
+# Readings of the feature proof of PR #557 at e40026037, 2026-12-05. Playwright's Chromium 158 and Firefox 159, headless, Linux.
+
+## 1. Slotted author colors under forced colors (probes/slotted-colors.probe.ts.txt)
+Each span is light-DOM content with style="color: rgb(200, 0, 0)". Computed color and forced-color-adjust after emulateForcedColors(true).
+  a  selected mx-list-button-item, default slot        chromium: rgb(200, 0, 0) fca=none   firefox: rgb(200, 0, 0) fca=none
+  b  selected mx-list-button-item, support slot        chromium: rgb(200, 0, 0) fca=none   firefox: rgb(200, 0, 0) fca=none
+  c  unselected mx-list-button-item, default slot      chromium: rgb(0, 0, 0) fca=auto     firefox: rgb(0, 0, 0) fca=auto
+  d  checked mx-switch-button, label                   chromium: rgb(200, 0, 0) fca=none   firefox: rgb(200, 0, 0) fca=none
+  e  unchecked mx-switch-button, label                 chromium: rgb(0, 0, 0) fca=auto     firefox: rgb(0, 0, 0) fca=auto
+  g  selected horizontal mx-navigation-item, label     chromium: rgb(200, 0, 0) fca=none   firefox: rgb(200, 0, 0) fca=none
+  h  selected mx-option, label                         chromium: rgb(200, 0, 0) fca=none   firefox: rgb(200, 0, 0) fca=none
+  unchecked mx-checkbox's .icon: author white, fca=none, clipped by inset(0 100% 0 0), so it isn't drawn.
+
+## 2. The checkbox's painted pixels (probes/checkbox-paint.probe.ts.txt): non-white pixels of the fixture, forced colors on
+                         checked  indeterminate
+  chromium, head            314       300
+  chromium, mark auto         0         0
+  firefox, head             315       306
+  firefox, mark auto         72       108
+  "mark auto": the .icon rule's forced-color-adjust: none removed. The row's threshold is 81.
+
+## 3. verify run 47544832609 on e40026037 (pull_request), conclusion failure
+  scope, static, system-deps (3), docs, measurements: success; records, deploy: skipped
+  chromium: failure. Test Files 2 failed | 259 passed (261); Tests 25 failed | 8307 passed | 16 skipped (8348)
+    24: tests/forced-colors.visual.browser.test.ts, every row: "No existing reference screenshot found."
+    1:  tests/navigation/navigation-bar.visual.browser.test.ts > should match a vertical bar in forced colors: 1618 pixels (ratio 0.07) differ
+    tests/forced-colors.spec.browser.test.ts (127 tests) passed; tests/button/split-button.visual.browser.test.ts passed
+  firefox: success. Test Files 183 passed | 1 skipped (184); Tests 6694 passed | 1 expected fail | 298 skipped (6993)
+    spec/material-x/firefox tests/forced-colors.spec.browser.test.ts (127 tests) passed
+  webkit: success. Test Files 182 passed | 2 skipped (184); Tests 6547 passed | 7 expected fail | 439 skipped (6993)
+    spec/material-x/webkit tests/forced-colors.spec.browser.test.ts (127 tests | 127 skipped)
+
+## 4. baselines run 47544876199 on e40026037 and PR #558 (head d7261d6746, base material-x/forced-colors-1)
+  record: "aube exec -- just test --project visual/material-x --update": Test Files 18 passed (18), Tests 84 passed (84),
+    tests/forced-colors.visual.browser.test.ts (24 tests) passed, so its 24 images were written.
+  "Collect the added and changed baselines" ran
+    git status --porcelain --untracked-files=all -- 'packages/*/tests/**/__screenshots__/**'
+  and listed two files:
+    packages/material-x/tests/button/__screenshots__/split-button.visual.browser.test.ts/split-button-sizes-chromium-linux.png
+    packages/material-x/tests/navigation/__screenshots__/navigation-bar.visual.browser.test.ts/navigation-bar-forced-colors-chromium-linux.png
+  The pathspec in a scratch repository, with an untracked file in each place:
+    packages/material-x/tests/__screenshots__/forced-colors.visual.browser.test.ts/x-chromium-linux.png   not listed
+    packages/material-x/tests/button/__screenshots__/a/y.png                                             listed
+  Pixel differences between e40026037's image and #558's (pngjs):
+    split-button-sizes:            829x456, 5 pixels differ, max channel delta 9, scattered from (15,69) to (813,328)
+    navigation-bar-forced-colors:  400x64, 1620 pixels differ, max delta 255, within (122,6)-(177,37): the selected item's indicator
+
+## 5. Local runs, unmutated, Chromium
+  tests/forced-colors.spec.browser.test.ts: 127 passed, in each of 5 whole-file runs.
+  tests/button tests/button-group tests/card tests/checkbox tests/fab tests/list tests/menu tests/navigation tests/select
+    tests/text-field tests/loading-indicator tests/forced-colors.spec.browser.test.ts tests/axe.browser.test.ts:
+    Test Files 52 passed (52), Tests 3193 passed | 1 skipped (3194).
+  During the mutation series, one Chromium run of the M4-checkbox-disabled-checked mutation also failed
+    "should give the drop zone a CanvasText edge", which that mutation doesn't touch. The row passed in the
+    other 33 mutation runs, in 6 runs of the sortable rows alone and in the 5 whole-file runs.
+
+## 6. Sizes: just size-reading, brotli, material-x rows that change. Base: the unit's fifteen sheets at the merge base 6be37e8a5, the rest of e40026037's tree.
+badge/badge                              1275 1277 2
+button/button                            5520 5695 175
+button/icon-button                       5759 5947 188
+button/link-button                       5473 5653 180
+button/switch-button                     6077 6251 174
+button/switch-icon-button                6474 6658 184
+button/split-button                      8857 9065 208
+button-group/button-group                3573 3757 184
+button-group/connected-button-group      4925 5109 184
+card/card                                1303 1343 40
+checkbox/checkbox                        4698 4818 120
+fab/fab                                  4580 4629 49
+loading-indicator/loading-indicator      4174 4191 17
+menu/menu                                4492 4546 54
+menu/menu-item                           2084 2116 32
+navigation/navigation-bar                1459 1454 -5
+navigation/navigation-item               4268 4301 33
+progress-indicator/linear-progress-indicator 2679 2693 14
+progress-indicator/circular-progress-indicator 3264 3257 -7
+list/list-item                           3075 3067 -8
+list/list-button-item                    5452 5578 126
+list/list-link-item                      5679 5804 125
+list/sortable-list                       10421 10465 44
+radio/radio                              4230 4249 19
+select/option                            2185 2307 122
+select/select                            8931 9214 283
+text-field/multiline-text-field          4874 4985 111
+text-field/text-field                    9230 9490 260
+complete                                 41599 42098 499

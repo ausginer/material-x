@@ -1,0 +1,208 @@
+# #559 recheck at 337520e09 (material-x/disabled-press-1), slot e, 2026-12-05.
+# probes/recheck-mutations.sh, one engine at a time; each block runs
+# tests/button/button-disabled-press.browser.test.ts, then probes/connected-inner-corner.browser.test.ts.
+# Modes: none; both = the implementer's witness (renderer and sheet);
+# renderer = selector(pressedState, notDisabled) -> pressedState in src/button-group/styles/utils.ts;
+# sheet = ::slotted(:active:where(:not(:state(disabled)))) -> ::slotted(:active) in src/button-group/styles/connected/main.styles.css.
+
+## Chromium, the affected files unmutated
+$ aube exec just test tests/button/button-disabled-press.browser.test.ts tests/fab/fab-disabled-press.browser.test.ts tests/list/list-item.browser.test.ts
+ Test Files  3 passed (3)
+      Tests  175 passed (175)
+
+== chromium: none
+      Tests  145 passed (145)
+ Test Files  1 passed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: same
+READ inner-corner=12px disabled=true press=1: same
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: same
+READ inner-corner=null disabled=true press=1: same
+== chromium: both
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+      Tests  2 failed | 143 passed (145)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 4px 4px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+== chromium: renderer
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 143 passed (145)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: same
+READ inner-corner=12px disabled=true press=1: same
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+== chromium: sheet
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  145 passed (145)
+ Test Files  1 passed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 8px 8px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 8px 8px 8px 8px | 12px 20px 20px 12px]
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: same
+READ inner-corner=null disabled=true press=1: same
+== firefox: none
+      Tests  145 passed (145)
+ Test Files  1 passed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: same
+READ inner-corner=12px disabled=true press=1: same
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: same
+READ inner-corner=null disabled=true press=1: same
+== firefox: both
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+      Tests  2 failed | 143 passed (145)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 4px 4px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+== firefox: renderer
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 143 passed (145)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: same
+READ inner-corner=12px disabled=true press=1: same
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+== firefox: sheet
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  145 passed (145)
+ Test Files  1 passed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 8px 8px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 8px 8px 8px 8px | 12px 20px 20px 12px]
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: same
+READ inner-corner=null disabled=true press=1: same
+== webkit: none
+      Tests  1 failed | 144 passed (145)
+     × should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should start no ripple when pressed
+ Test Files  1 failed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: same
+READ inner-corner=12px disabled=true press=1: same
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: same
+READ inner-corner=null disabled=true press=1: same
+== webkit: both
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+      Tests  2 failed | 143 passed (145)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 4px 4px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+== webkit: renderer
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 143 passed (145)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: same
+READ inner-corner=12px disabled=true press=1: same
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+== webkit: sheet
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  145 passed (145)
+ Test Files  1 passed (1)
+READ inner-corner=12px disabled=false press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[8px 4px 4px 8px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=false press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 4px 4px 4px 4px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=0: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 8px 8px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px]
+READ inner-corner=12px disabled=true press=1: CHANGED rest[20px 12px 12px 20px | 12px 12px 12px 12px | 12px 20px 20px 12px] pressed[20px 12px 12px 20px | 8px 8px 8px 8px | 12px 20px 20px 12px]
+READ inner-corner=null disabled=false press=0: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=false press=1: CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]
+READ inner-corner=null disabled=true press=0: same
+READ inner-corner=null disabled=true press=1: same
+
+## WebKit, button-disabled-press unmutated, repeated after the one failure in 'webkit: none' above
+full file, 3 runs: 145 passed, 145 passed, 145 passed
+-t 'split-button', 8 runs: 14 passed each
+The failure's message wasn't captured: the script keeps only the FAIL and × lines.
+
+## verify 47562317696 on 337520e09 (pull_request): success
+scope	success	145806181708
+static	success	145806297288
+system-deps (chromium)	success	145806297301
+system-deps (webkit)	success	145806297305
+system-deps (firefox)	success	145806297402
+records	skipped	145806298308
+measurements	success	145806381108
+chromium	success	145806381110
+docs	success	145806381124
+webkit	success	145806381147
+firefox	success	145806381171
+deploy	skipped	145806972698
+verify	success	145811555509
+-- chromium
+✓  browser/material-x (chromium)  tests/list/list-item.browser.test.ts (23 tests)
+✓  browser/material-x (chromium)  tests/fab/fab-disabled-press.browser.test.ts (7 tests)
+✓  browser/material-x (chromium)  tests/button/button-disabled-press.browser.test.ts (145 tests)
+Test Files  268 passed (268)
+-- firefox
+✓  browser/material-x/firefox (firefox)  tests/list/list-item.browser.test.ts (23 tests)
+✓  browser/material-x/firefox (firefox)  tests/button/button-disabled-press.browser.test.ts (145 tests)
+✓  browser/material-x/firefox (firefox)  tests/fab/fab-disabled-press.browser.test.ts (7 tests)
+Test Files  188 passed | 1 skipped (189)
+-- webkit
+✓  browser/material-x/webkit (webkit)  tests/list/list-item.browser.test.ts (23 tests)
+✓  browser/material-x/webkit (webkit)  tests/fab/fab-disabled-press.browser.test.ts (7 tests)
+✓  browser/material-x/webkit (webkit)  tests/button/button-disabled-press.browser.test.ts (145 tests)
+Test Files  188 passed | 1 skipped (189)

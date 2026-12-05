@@ -1,0 +1,118 @@
+// Feature proof of #557's second repairs, at 1e371e9e7: under forced colors,
+// what a disabled field draws its text and icons in, with the markup of the
+// disabled-field spec rows, and which of the rows' eight content parts each
+// field has. Adapted from disabled-field-content.probe.ts.txt. For each element of the shadow tree, and each slotted or
+// light-DOM element, that has its own text, logs its computed `color` and
+// `opacity`, and the product of the opacities up its composed ancestors; and
+// each element without text whose `opacity` isn't 1.
+// Copy to packages/material-x/tests/forced-colors/disabled-field-content-2.browser.test.ts
+// and run one engine at a time:
+//   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts \
+//     tests/forced-colors/disabled-field-content-2.browser.test.ts --silent=false
+// Reading: ../checks/repairs-2-1e371e9e7.txt §4.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/icon/icon.ts';
+import { contextResolved, nextFrame, resolveComputed } from '../browser.ts';
+
+function parentOf(node: Element): Element | null {
+  if (node.assignedSlot) return node.assignedSlot;
+  if (node.parentElement) return node.parentElement;
+  const root = node.getRootNode();
+  return root instanceof ShadowRoot ? root.host : null;
+}
+
+function effectiveOpacity(node: Element): number {
+  let value = 1;
+  for (let n: Element | null = node; n; n = parentOf(n)) {
+    value *= Number(getComputedStyle(n).opacity);
+  }
+  return value;
+}
+
+function ownText(node: Element): string {
+  return [...node.childNodes]
+    .filter((c) => c.nodeType === Node.TEXT_NODE)
+    .map((c) => c.textContent!.trim())
+    .join('')
+    .slice(0, 20);
+}
+
+function walk(root: Element | ShadowRoot, out: Element[]): void {
+  for (const element of root.querySelectorAll('*')) {
+    out.push(element);
+    if (element.shadowRoot) walk(element.shadowRoot, out);
+  }
+}
+
+// The spec row's markup.
+const FIELD = (tag: string, variant: string) => {
+  const slots =
+    tag === 'mx-select'
+      ? '<mx-option>Apple</mx-option>'
+      : '<span slot="prefix">$</span><span slot="suffix">kg</span><span slot="counter">0/9</span>';
+  return `<${tag} ${variant} disabled><mx-icon slot="lead" aria-hidden="true">check</mx-icon><span slot="label">Name</span><mx-icon slot="trail" aria-hidden="true">check</mx-icon><span slot="support">Support</span>${slots}</${tag}>`;
+};
+
+const CONTENT = ['input', 'label', 'prefix', 'suffix', 'lead', 'trail', 'support', 'counter'];
+
+const CASES = [
+  FIELD('mx-text-field', ''),
+  FIELD('mx-text-field', 'outlined'),
+  FIELD('mx-multiline-text-field', ''),
+  FIELD('mx-multiline-text-field', 'outlined'),
+  FIELD('mx-select', ''),
+  FIELD('mx-select', 'outlined'),
+];
+
+for (const html of CASES) {
+  it(html.slice(0, 60), async () => {
+    const fixture = document.createElement('div');
+    fixture.innerHTML = html;
+    document.body.append(fixture);
+    await contextResolved();
+    await nextFrame();
+    await commands.emulateForcedColors(true);
+    await nextFrame();
+    for (const a of document.getAnimations()) a.finish();
+    // The label's slot transitions `color` when forced colors start, after
+    // the animations above are finished: a read before it ends is mid-flight.
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const all: Element[] = [fixture];
+    walk(fixture, all);
+    const field = fixture.firstElementChild!;
+    const lines = [
+      `GrayText=${resolveComputed('color', 'GrayText')}`,
+      `parts: ${CONTENT.map((name) => `${name}=${field.shadowRoot!.querySelector(`.${name}`) ? 'yes' : 'NO'}`).join(' ')}`,
+    ];
+    const outline = field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
+    const outlineStyle = getComputedStyle(outline);
+    const start = outline.firstElementChild ? getComputedStyle(outline.firstElementChild) : null;
+    lines.push(`edge: .notched-outline border-bottom=${outlineStyle.borderBottomStyle} ${outlineStyle.borderBottomWidth} ${outlineStyle.borderBottomColor}; first child border-top=${start ? `${start.borderTopStyle} ${start.borderTopWidth} ${start.borderTopColor}` : 'none'}`);
+    for (const icon of field.querySelectorAll('mx-icon')) {
+      const style = getComputedStyle(icon);
+      lines.push(`mx-icon[slot=${icon.slot}] color=${style.color} opacity=${style.opacity} effective=${effectiveOpacity(icon).toFixed(2)} forced-color-adjust=${style.forcedColorAdjust}`);
+    }
+    for (const element of all) {
+      const text =
+        element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement
+          ? `[${element.localName} value]`
+          : ownText(element);
+      const style = getComputedStyle(element);
+      if (!text && style.opacity !== '1') {
+        lines.push(`${element.localName}${element.id ? '#' + element.id : ''}${element.className ? '.' + String(element.className).split(' ')[0] : ''} opacity=${style.opacity}`);
+      }
+      if (!text) continue;
+      lines.push(
+        `${element.localName}${element.className ? '.' + String(element.className).split(' ')[0] : ''} "${text}" color=${style.color} -webkit-text-fill-color=${style.getPropertyValue('-webkit-text-fill-color')} opacity=${style.opacity} effective=${effectiveOpacity(element).toFixed(2)}`,
+      );
+    }
+    console.log(`READ ${html}\n  ${lines.join('\n  ')}`);
+    await commands.emulateForcedColors(false);
+    fixture.remove();
+  });
+}

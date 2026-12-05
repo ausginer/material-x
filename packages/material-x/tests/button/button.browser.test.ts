@@ -311,13 +311,13 @@ describe('mx-link-button', () => {
     expect(anchor.getAttribute('aria-disabled')).toBe('true');
   });
 
-  it('should remove the disabled anchor from the tab order', () => {
+  it('should leave the disabled anchor with no tabindex', () => {
     const element = createElement('mx-link-button');
     element.href = '/destination';
 
     element.disabled = true;
 
-    expect(getNativeAnchor(element).tabIndex).toBe(-1);
+    expect(getNativeAnchor(element)).not.toHaveAttribute('tabindex');
   });
 
   it('should suppress click propagation when disabled', () => {
