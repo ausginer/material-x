@@ -1,0 +1,36 @@
+import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+import { gzipSync } from 'node:zlib';
+const require = createRequire(process.cwd() + '/package.json');
+const m = require('@minify-html/node');
+const esbuild = require('/workspaces/material-x/node_modules/esbuild');
+const B = 'origin/material-x/owner-review-2026-12-05';
+const cfg = { minify_css: true, minify_js: true, keep_comments: false, keep_ssi_comments: true, allow_removing_spaces_between_attributes: true };
+const min = (s) => m.minify(Buffer.from(s), cfg).toString().replace(/>\s+</gu, '><');
+const show = (p) => execSync(`git -C /workspaces/material-x show ${B}:${p}`).toString();
+const parts = {
+  ripple: '<div class="ripple"></div>',
+  outline: `<div class="notched-outline">\n  <div></div>\n  <div></div>\n  <div></div>\n</div>`,
+  notify: '<div class="aria-notify" aria-live="polite"></div>',
+};
+const files = execSync(`git -C /workspaces/material-x grep -l -E 'class="(ripple|notched-outline|aria-notify)' ${B} -- 'packages/material-x/src/**/*.tpl.html'`).toString().trim().split('\n').map(l => l.slice(B.length + 1));
+const mod = (html) => `const tpl=document.createElement("template");tpl.innerHTML=${JSON.stringify(html)};export default tpl;`;
+let inline = '', dynamic = '';
+const counts = {};
+for (const f of files) {
+  const src = show(f);
+  let marked = min(src);
+  const a = marked;
+  for (const [name, html] of Object.entries(parts)) {
+    const mh = min(html);
+    if (marked.includes(mh)) { counts[name] = (counts[name] ?? 0) + 1; marked = marked.replace(mh, `<!--#${name}-->`); }
+  }
+  inline += mod(a) + '\n'; dynamic += mod(marked) + '\n';
+}
+const fill = `export function fill(node,parts,active=new Set){const markers=[];const w=document.createTreeWalker(node,NodeFilter.SHOW_COMMENT);while(w.nextNode())markers.push(w.currentNode);const out=[];for(const marker of markers){const name=marker.data.slice(1);const part=parts[name];if(!part)continue;if(active.has(name))throw new Error("part cycle: "+[...active,name].join(" > "));const clone=part.content.cloneNode(true);active.add(name);fill(clone,parts,active);active.delete(name);out.push(...clone.children);marker.replaceWith(clone)}return out}`;
+const fillMin = esbuild.transformSync(fill, { minify: true }).code;
+const partMods = Object.values(parts).map(h => mod(min(h))).join('\n');
+const dyn = dynamic + partMods + '\n' + fillMin;
+console.log('templates with parts:', files.length, counts);
+for (const [n, s] of [['inline', inline], ['dynamic', dyn], ['  of which fill()', fillMin], ['  of which part modules', partMods]]) console.log(n.padEnd(26), String(Buffer.byteLength(s)).padStart(6), 'B raw', String(gzipSync(s).length).padStart(6), 'B gzip');
+console.log('per use, raw: ripple', min(parts.ripple).length, 'vs marker', '<!--#ripple-->'.length, '| outline', min(parts.outline).length, 'vs', '<!--#outline-->'.length, '| notify', min(parts.notify).length, 'vs', '<!--#notify-->'.length);
