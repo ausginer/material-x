@@ -1,0 +1,372 @@
+
+## chromium 158.0.8127.18, none, matches forced: false
+0 button filled rest: hover differs, press differs, focus differs
+2 button elevated rest: hover differs, press differs, focus differs
+4 button tonal rest: hover differs, press differs, focus differs
+6 button outlined rest: hover differs, press differs, focus differs, rest changed after the press
+8 button text rest: hover differs, press differs, focus differs
+11 link-button filled rest: hover differs, press differs, focus differs
+13 icon-button filled rest: hover differs, press differs, focus differs
+15 icon-button tonal rest: hover differs, press differs, focus differs
+17 icon-button outlined rest: hover differs, press differs, focus differs, rest changed after the press
+19 icon-button standard rest: hover differs, press differs, focus differs
+21 switch-button filled off: hover differs, press differs, focus differs
+22 switch-button filled on: hover differs, press differs, focus differs
+23 switch-button tonal off: hover differs, press differs, focus differs
+24 switch-button tonal on: hover differs, press differs, focus differs
+25 switch-button outlined off: hover differs, press differs, focus differs, rest changed after the press
+26 switch-button outlined on: hover differs, press differs, focus differs
+27 switch-button elevated off: hover differs, press differs, focus differs
+28 switch-button elevated on: hover differs, press differs, focus differs
+29 switch-button text off: hover differs, press differs, focus differs
+30 switch-button text on: hover differs, press differs, focus differs
+31 switch-icon-button filled off: hover differs, press differs, focus differs
+32 switch-icon-button filled on: hover differs, press differs, focus differs
+33 switch-icon-button tonal off: hover differs, press differs, focus differs
+34 switch-icon-button tonal on: hover differs, press differs, focus differs
+35 switch-icon-button outlined off: hover differs, press differs, focus differs, rest changed after the press
+36 switch-icon-button outlined on: hover differs, press differs, focus differs
+37 switch-icon-button standard off: hover differs, press differs, focus differs
+38 switch-icon-button standard on: hover differs, press differs, focus differs
+39 split-button rest: hover differs, press differs, focus SAME
+46 fab primary rest: hover differs, press differs, focus differs
+47 fab color=secondary rest: hover differs, press differs, focus differs
+48 fab tonal rest: hover differs, press differs, focus differs
+49 fab primary extended: hover differs, press differs, focus differs
+51 checkbox off: hover differs, press differs, focus differs
+52 checkbox on: hover differs, press differs, focus differs
+58 radio off: hover differs, press differs, focus differs
+59 radio on: hover differs, press differs, focus differs
+62 switch off: hover differs, press differs, focus differs
+63 switch on: hover differs, press differs, focus differs, rest changed after the press
+66 text-field filled rest: hover differs, press differs, focus differs
+69 text-field outlined rest: hover differs, press differs, focus differs
+72 multiline filled rest: hover differs, press differs, focus differs
+76 select filled rest: hover differs, press differs, focus differs
+84 list button item rest: hover differs, press differs, focus SAME
+85 list button item selected: hover differs, press differs, focus SAME
+87 list link item rest: hover differs, press differs, focus SAME
+90 navigation item rest: hover differs, press differs, focus SAME
+98 slider rest: hover SAME, press differs, focus differs, rest changed after the press
+menu open: true
+
+## chromium 158.0.8127.18, forced-light, matches forced: true
+IDENTICAL button filled: rest = square
+IDENTICAL switch-button filled: off = on
+IDENTICAL switch-button tonal: off = on
+IDENTICAL switch-button elevated: off = on
+IDENTICAL switch-button text: off = on
+IDENTICAL switch-icon-button filled: off = on
+IDENTICAL switch-icon-button tonal: off = on
+IDENTICAL switch-icon-button standard: off = on
+IDENTICAL connected group: a = b
+IDENTICAL checkbox: off = error off
+IDENTICAL checkbox: on = error on
+IDENTICAL text-field filled: rest = error
+IDENTICAL text-field outlined: rest = error
+IDENTICAL multiline filled: rest = error
+IDENTICAL multiline outlined: rest = error
+IDENTICAL select filled: rest = error
+IDENTICAL select outlined: rest = error
+IDENTICAL card: filled = elevated
+IDENTICAL list button item: rest = selected
+IDENTICAL list link item: rest = selected
+IDENTICAL loading indicator: rest = contained
+0 button filled rest: hover SAME, press SAME, focus differs
+2 button elevated rest: hover SAME, press SAME, focus differs
+4 button tonal rest: hover SAME, press SAME, focus differs
+6 button outlined rest: hover SAME, press differs, focus differs
+8 button text rest: hover SAME, press SAME, focus differs
+11 link-button filled rest: hover SAME, press SAME, focus differs
+13 icon-button filled rest: hover SAME, press SAME, focus differs
+15 icon-button tonal rest: hover SAME, press SAME, focus differs
+17 icon-button outlined rest: hover SAME, press differs, focus differs
+19 icon-button standard rest: hover SAME, press SAME, focus differs
+21 switch-button filled off: hover SAME, press SAME, focus differs
+22 switch-button filled on: hover SAME, press SAME, focus differs
+23 switch-button tonal off: hover SAME, press SAME, focus differs
+24 switch-button tonal on: hover SAME, press SAME, focus differs
+25 switch-button outlined off: hover SAME, press differs, focus differs
+26 switch-button outlined on: hover SAME, press differs, focus differs
+27 switch-button elevated off: hover SAME, press SAME, focus differs
+28 switch-button elevated on: hover SAME, press SAME, focus differs
+29 switch-button text off: hover SAME, press SAME, focus differs
+30 switch-button text on: hover SAME, press SAME, focus differs
+31 switch-icon-button filled off: hover SAME, press SAME, focus differs
+32 switch-icon-button filled on: hover SAME, press SAME, focus differs
+33 switch-icon-button tonal off: hover SAME, press SAME, focus differs
+34 switch-icon-button tonal on: hover SAME, press SAME, focus differs
+35 switch-icon-button outlined off: hover SAME, press differs, focus differs
+36 switch-icon-button outlined on: hover SAME, press differs, focus differs
+37 switch-icon-button standard off: hover SAME, press SAME, focus differs
+38 switch-icon-button standard on: hover SAME, press SAME, focus differs
+39 split-button rest: hover SAME, press SAME, focus SAME
+46 fab primary rest: hover SAME, press SAME, focus differs
+47 fab color=secondary rest: hover SAME, press SAME, focus differs
+48 fab tonal rest: hover SAME, press SAME, focus differs
+49 fab primary extended: hover SAME, press SAME, focus differs
+51 checkbox off: hover SAME, press SAME, focus differs
+52 checkbox on: hover SAME, press SAME, focus differs
+58 radio off: hover SAME, press SAME, focus differs
+59 radio on: hover SAME, press SAME, focus differs
+62 switch off: hover SAME, press differs, focus differs
+63 switch on: hover SAME, press differs, focus differs
+66 text-field filled rest: hover SAME, press differs, focus differs
+69 text-field outlined rest: hover SAME, press differs, focus differs
+72 multiline filled rest: hover SAME, press differs, focus differs
+76 select filled rest: hover SAME, press differs, focus differs
+84 list button item rest: hover SAME, press SAME, focus SAME
+85 list button item selected: hover SAME, press SAME, focus SAME
+87 list link item rest: hover SAME, press SAME, focus SAME
+90 navigation item rest: hover SAME, press SAME, focus SAME
+98 slider rest: hover SAME, press differs, focus differs, rest changed after the press
+menu open: true
+
+## chromium 158.0.8127.18, forced-dark, matches forced: true
+IDENTICAL button filled: rest = square
+IDENTICAL switch-button filled: off = on
+IDENTICAL switch-button tonal: off = on
+IDENTICAL switch-button elevated: off = on
+IDENTICAL switch-button text: off = on
+IDENTICAL switch-icon-button filled: off = on
+IDENTICAL switch-icon-button tonal: off = on
+IDENTICAL switch-icon-button standard: off = on
+IDENTICAL connected group: a = b
+IDENTICAL checkbox: off = error off
+IDENTICAL checkbox: on = error on
+IDENTICAL text-field filled: rest = error
+IDENTICAL text-field outlined: rest = error
+IDENTICAL multiline filled: rest = error
+IDENTICAL multiline outlined: rest = error
+IDENTICAL select filled: rest = error
+IDENTICAL select outlined: rest = error
+IDENTICAL card: filled = elevated
+IDENTICAL list button item: rest = selected
+IDENTICAL list link item: rest = selected
+IDENTICAL loading indicator: rest = contained
+0 button filled rest: hover SAME, press SAME, focus differs
+2 button elevated rest: hover SAME, press SAME, focus differs
+4 button tonal rest: hover SAME, press SAME, focus differs
+6 button outlined rest: hover SAME, press differs, focus differs, rest changed after the press
+8 button text rest: hover SAME, press SAME, focus differs
+11 link-button filled rest: hover SAME, press SAME, focus differs
+13 icon-button filled rest: hover SAME, press SAME, focus differs
+15 icon-button tonal rest: hover SAME, press SAME, focus differs
+17 icon-button outlined rest: hover SAME, press differs, focus differs, rest changed after the press
+19 icon-button standard rest: hover SAME, press SAME, focus differs
+21 switch-button filled off: hover SAME, press SAME, focus differs
+22 switch-button filled on: hover SAME, press SAME, focus differs
+23 switch-button tonal off: hover SAME, press SAME, focus differs
+24 switch-button tonal on: hover SAME, press SAME, focus differs
+25 switch-button outlined off: hover SAME, press differs, focus differs, rest changed after the press
+26 switch-button outlined on: hover SAME, press differs, focus differs, rest changed after the press
+27 switch-button elevated off: hover SAME, press SAME, focus differs
+28 switch-button elevated on: hover SAME, press SAME, focus differs
+29 switch-button text off: hover SAME, press SAME, focus differs
+30 switch-button text on: hover SAME, press SAME, focus differs
+31 switch-icon-button filled off: hover SAME, press SAME, focus differs
+32 switch-icon-button filled on: hover SAME, press SAME, focus differs
+33 switch-icon-button tonal off: hover SAME, press SAME, focus differs
+34 switch-icon-button tonal on: hover SAME, press SAME, focus differs
+35 switch-icon-button outlined off: hover SAME, press differs, focus differs, rest changed after the press
+36 switch-icon-button outlined on: hover SAME, press differs, focus differs, rest changed after the press
+37 switch-icon-button standard off: hover SAME, press SAME, focus differs
+38 switch-icon-button standard on: hover SAME, press SAME, focus differs
+39 split-button rest: hover SAME, press SAME, focus SAME
+46 fab primary rest: hover SAME, press SAME, focus differs
+47 fab color=secondary rest: hover SAME, press SAME, focus differs
+48 fab tonal rest: hover SAME, press SAME, focus differs
+49 fab primary extended: hover SAME, press SAME, focus differs
+51 checkbox off: hover SAME, press SAME, focus differs
+52 checkbox on: hover SAME, press SAME, focus differs
+58 radio off: hover SAME, press SAME, focus differs
+59 radio on: hover SAME, press SAME, focus differs
+62 switch off: hover SAME, press differs, focus differs
+63 switch on: hover SAME, press differs, focus differs
+66 text-field filled rest: hover SAME, press differs, focus differs
+69 text-field outlined rest: hover SAME, press differs, focus differs
+72 multiline filled rest: hover SAME, press differs, focus differs
+76 select filled rest: hover SAME, press differs, focus differs
+84 list button item rest: hover SAME, press SAME, focus SAME
+85 list button item selected: hover SAME, press SAME, focus SAME
+87 list link item rest: hover SAME, press SAME, focus SAME
+90 navigation item rest: hover SAME, press SAME, focus SAME
+98 slider rest: hover SAME, press differs, focus differs, rest changed after the press
+menu open: true
+
+## firefox 159.0, none, matches forced: false
+0 button filled rest: hover differs, press differs, focus differs
+2 button elevated rest: hover differs, press differs, focus differs
+4 button tonal rest: hover differs, press differs, focus differs
+6 button outlined rest: hover differs, press differs, focus differs
+8 button text rest: hover differs, press differs, focus differs
+11 link-button filled rest: hover differs, press differs, focus differs, rest changed after the press
+13 icon-button filled rest: hover differs, press differs, focus differs
+15 icon-button tonal rest: hover differs, press differs, focus differs
+17 icon-button outlined rest: hover differs, press differs, focus differs
+19 icon-button standard rest: hover differs, press differs, focus differs
+21 switch-button filled off: hover differs, press differs, focus differs
+22 switch-button filled on: hover differs, press differs, focus differs
+23 switch-button tonal off: hover differs, press differs, focus differs
+24 switch-button tonal on: hover differs, press differs, focus differs
+25 switch-button outlined off: hover differs, press differs, focus differs
+26 switch-button outlined on: hover differs, press differs, focus differs
+27 switch-button elevated off: hover differs, press differs, focus differs
+28 switch-button elevated on: hover differs, press differs, focus differs
+29 switch-button text off: hover differs, press differs, focus differs
+30 switch-button text on: hover differs, press differs, focus differs
+31 switch-icon-button filled off: hover differs, press differs, focus differs
+32 switch-icon-button filled on: hover differs, press differs, focus differs
+33 switch-icon-button tonal off: hover differs, press differs, focus differs
+34 switch-icon-button tonal on: hover differs, press differs, focus differs
+35 switch-icon-button outlined off: hover differs, press differs, focus differs
+36 switch-icon-button outlined on: hover differs, press differs, focus differs
+37 switch-icon-button standard off: hover differs, press differs, focus differs
+38 switch-icon-button standard on: hover differs, press differs, focus differs
+39 split-button rest: hover differs, press differs, focus SAME
+46 fab primary rest: hover differs, press differs, focus SAME
+47 fab color=secondary rest: hover differs, press differs, focus SAME
+48 fab tonal rest: hover differs, press differs, focus SAME
+49 fab primary extended: hover differs, press differs, focus SAME
+51 checkbox off: hover differs, press differs, focus differs
+52 checkbox on: hover differs, press differs, focus differs
+58 radio off: hover differs, press differs, focus differs
+59 radio on: hover differs, press differs, focus differs
+62 switch off: hover differs, press differs, focus differs
+63 switch on: hover differs, press differs, focus differs
+66 text-field filled rest: hover differs, press differs, focus differs
+69 text-field outlined rest: hover differs, press differs, focus differs
+72 multiline filled rest: hover differs, press differs, focus differs
+76 select filled rest: hover differs, press differs, focus differs
+84 list button item rest: hover differs, press differs, focus SAME
+85 list button item selected: hover differs, press differs, focus SAME
+87 list link item rest: hover differs, press differs, focus differs, rest changed after the press
+90 navigation item rest: hover differs, press differs, focus SAME
+98 slider rest: hover SAME, press differs, focus differs, rest changed after the press
+menu open: true
+
+## firefox 159.0, forced-light, matches forced: true
+IDENTICAL switch-icon-button standard: off = on
+IDENTICAL checkbox: off = error off
+IDENTICAL checkbox: on = error on
+IDENTICAL text-field filled: rest = error
+IDENTICAL text-field outlined: rest = error
+IDENTICAL multiline filled: rest = error
+IDENTICAL multiline outlined: rest = error
+IDENTICAL select filled: rest = error
+IDENTICAL select outlined: rest = error
+IDENTICAL card: filled = elevated
+IDENTICAL list link item: rest = selected
+IDENTICAL loading indicator: rest = contained
+0 button filled rest: hover differs, press differs, focus SAME
+2 button elevated rest: hover differs, press differs, focus SAME
+4 button tonal rest: hover differs, press differs, focus SAME
+6 button outlined rest: hover differs, press differs, focus SAME
+8 button text rest: hover SAME, press SAME, focus SAME
+11 link-button filled rest: hover SAME, press differs, focus differs, rest changed after the press
+13 icon-button filled rest: hover differs, press differs, focus SAME
+15 icon-button tonal rest: hover differs, press differs, focus SAME
+17 icon-button outlined rest: hover differs, press differs, focus SAME
+19 icon-button standard rest: hover SAME, press SAME, focus SAME
+21 switch-button filled off: hover differs, press differs, focus SAME
+22 switch-button filled on: hover differs, press differs, focus SAME
+23 switch-button tonal off: hover differs, press differs, focus SAME
+24 switch-button tonal on: hover differs, press differs, focus SAME
+25 switch-button outlined off: hover differs, press differs, focus SAME
+26 switch-button outlined on: hover differs, press differs, focus SAME
+27 switch-button elevated off: hover differs, press differs, focus SAME
+28 switch-button elevated on: hover differs, press differs, focus SAME
+29 switch-button text off: hover differs, press differs, focus SAME
+30 switch-button text on: hover differs, press differs, focus SAME
+31 switch-icon-button filled off: hover differs, press differs, focus SAME
+32 switch-icon-button filled on: hover differs, press differs, focus SAME
+33 switch-icon-button tonal off: hover differs, press differs, focus SAME
+34 switch-icon-button tonal on: hover differs, press differs, focus SAME
+35 switch-icon-button outlined off: hover differs, press differs, focus SAME
+36 switch-icon-button outlined on: hover differs, press differs, focus SAME
+37 switch-icon-button standard off: hover SAME, press SAME, focus SAME
+38 switch-icon-button standard on: hover SAME, press SAME, focus SAME
+39 split-button rest: hover differs, press differs, focus SAME
+46 fab primary rest: hover differs, press differs, focus SAME
+47 fab color=secondary rest: hover differs, press differs, focus SAME
+48 fab tonal rest: hover differs, press differs, focus SAME
+49 fab primary extended: hover differs, press differs, focus SAME
+51 checkbox off: hover SAME, press SAME, focus differs
+52 checkbox on: hover SAME, press SAME, focus differs
+58 radio off: hover SAME, press SAME, focus differs
+59 radio on: hover SAME, press SAME, focus differs
+62 switch off: hover SAME, press differs, focus SAME
+63 switch on: hover SAME, press differs, focus SAME
+66 text-field filled rest: hover SAME, press differs, focus differs
+69 text-field outlined rest: hover SAME, press differs, focus differs
+72 multiline filled rest: hover SAME, press differs, focus differs
+76 select filled rest: hover SAME, press differs, focus differs
+84 list button item rest: hover differs, press differs, focus SAME
+85 list button item selected: hover differs, press differs, focus SAME
+87 list link item rest: hover SAME, press differs, focus differs, rest changed after the press
+90 navigation item rest: hover SAME, press SAME, focus SAME
+98 slider rest: hover SAME, press differs, focus differs, rest changed after the press
+menu open: true
+
+## firefox 159.0, forced-dark, matches forced: true
+IDENTICAL switch-icon-button standard: off = on
+IDENTICAL checkbox: off = error off
+IDENTICAL checkbox: on = error on
+IDENTICAL text-field filled: rest = error
+IDENTICAL text-field outlined: rest = error
+IDENTICAL multiline filled: rest = error
+IDENTICAL multiline outlined: rest = error
+IDENTICAL select filled: rest = error
+IDENTICAL select outlined: rest = error
+IDENTICAL card: filled = elevated
+IDENTICAL list link item: rest = selected
+IDENTICAL loading indicator: rest = contained
+0 button filled rest: hover differs, press differs, focus SAME
+2 button elevated rest: hover differs, press differs, focus SAME
+4 button tonal rest: hover differs, press differs, focus SAME
+6 button outlined rest: hover differs, press differs, focus SAME
+8 button text rest: hover SAME, press SAME, focus SAME
+11 link-button filled rest: hover SAME, press differs, focus differs, rest changed after the press
+13 icon-button filled rest: hover differs, press differs, focus SAME
+15 icon-button tonal rest: hover differs, press differs, focus SAME
+17 icon-button outlined rest: hover differs, press differs, focus SAME
+19 icon-button standard rest: hover SAME, press SAME, focus SAME
+21 switch-button filled off: hover differs, press differs, focus SAME
+22 switch-button filled on: hover differs, press differs, focus SAME
+23 switch-button tonal off: hover differs, press differs, focus SAME
+24 switch-button tonal on: hover differs, press differs, focus SAME
+25 switch-button outlined off: hover differs, press differs, focus SAME
+26 switch-button outlined on: hover differs, press differs, focus SAME
+27 switch-button elevated off: hover differs, press differs, focus SAME
+28 switch-button elevated on: hover differs, press differs, focus SAME
+29 switch-button text off: hover differs, press differs, focus SAME
+30 switch-button text on: hover differs, press differs, focus SAME
+31 switch-icon-button filled off: hover differs, press differs, focus SAME
+32 switch-icon-button filled on: hover differs, press differs, focus SAME
+33 switch-icon-button tonal off: hover differs, press differs, focus SAME
+34 switch-icon-button tonal on: hover differs, press differs, focus SAME
+35 switch-icon-button outlined off: hover differs, press differs, focus SAME
+36 switch-icon-button outlined on: hover differs, press differs, focus SAME
+37 switch-icon-button standard off: hover SAME, press SAME, focus SAME
+38 switch-icon-button standard on: hover SAME, press SAME, focus SAME
+39 split-button rest: hover differs, press differs, focus SAME
+46 fab primary rest: hover differs, press differs, focus SAME
+47 fab color=secondary rest: hover differs, press differs, focus SAME
+48 fab tonal rest: hover differs, press differs, focus SAME
+49 fab primary extended: hover differs, press differs, focus SAME
+51 checkbox off: hover SAME, press SAME, focus differs
+52 checkbox on: hover SAME, press SAME, focus differs
+58 radio off: hover SAME, press SAME, focus differs
+59 radio on: hover SAME, press SAME, focus differs
+62 switch off: hover SAME, press differs, focus SAME
+63 switch on: hover SAME, press differs, focus SAME
+66 text-field filled rest: hover SAME, press differs, focus differs
+69 text-field outlined rest: hover SAME, press differs, focus differs
+72 multiline filled rest: hover SAME, press differs, focus differs
+76 select filled rest: hover SAME, press differs, focus differs
+84 list button item rest: hover differs, press differs, focus SAME
+85 list button item selected: hover differs, press differs, focus SAME
+87 list link item rest: hover SAME, press differs, focus differs, rest changed after the press
+90 navigation item rest: hover SAME, press SAME, focus SAME
+98 slider rest: hover SAME, press differs, focus differs, rest changed after the press
+menu open: true
