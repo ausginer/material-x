@@ -1,0 +1,75 @@
+# Feature proof of #542 at 46120208f: ../search-probe.browser.test.ts, copied into tests/search as zz-search-probe.browser.test.ts,
+# run alone in each engine (MX_TEST_ENGINES=<engine> aube exec just test <file>), and removed. Rows that read a value expect
+# 'see the transcript', so they fail and print what they read. Rows under 'what the visual rows capture' run in Chromium only,
+# and are the 4 skipped in Firefox and WebKit. The 3 rows that passed in each engine are the reporter's unlisted passes:
+# 'returns focus to the bar that opened a undefined view, by Escape', the same for a docked view, and
+# 'closes a docked view on a click on the scrim, and returns focus to the bar'.
+## chromium
+  × places a docked view on the bar through the parts, centred, with the header widened 179ms
+  × reads the docked view on a 300px anchor, ltr 90ms
+  × reads the docked view on a 300px anchor, rtl 104ms
+  × reads the docked view without anchor(top), as V3 of the mutations, ltr 96ms
+  × reads an open undefined view with and without hidden 154ms
+  × reads an open docked view with and without hidden 139ms
+  × reads the results surface: the docked results and a slotted list item 111ms
+  × reads V4's frame against the full-screen dialog in a 412x915 window 92ms
+  × reads the field's caret in forced colors, as V6 sets it 85ms
+  × reads the docked results' outline beside a row and between rows, in forced colors, from a screenshot 249ms
+-- engines > places a docked view on the bar through the parts, centred, with the header widened
+   [ 0, - 0, + 6, 360, ]
+-- docked placement > reads the docked view on a 300px anchor, ltr
+   (the same reading as the next row: vitest prints one error for identical failures)
+-- docked placement > reads the docked view on a 300px anchor, rtl
+   { "anchor": [ 490, 64, 300, ], "computed": [ "anchor-center", "64px", "0px", "0px", "64px", ], "header": [ 460, 64, 360, ], }
+-- docked placement > reads the docked view without anchor(top), as V3 of the mutations, ltr
+   { "anchor": [ 490, 64, 300, ], "computed": [ "anchor-center", "0px", "0px", "0px", "0px", ], "header": [ 460, 0, 360, ], }
+-- hidden > reads an open undefined view with and without hidden
+   (the same reading as the next row: vitest prints one error for identical failures)
+-- hidden > reads an open docked view with and without hidden
+   { "after": 1, "hidden": [ true, 0, "none", ], "open": 1, }
+-- what the visual rows capture > reads the results surface: the docked results and a slotted list item
+   { - "item": "see the transcript", - "results": "see the transcript", + "item": "color(srgb 0.976471 0.980392 0.937255)", + "results": "rgb(232, 233, 222)", }
+-- what the visual rows capture > reads V4's frame against the full-screen dialog in a 412x915 window
+   { "bodyMargin": "0px", "dialog": [ 0, 412, ], "field": [ 28, 384, 356, ], "frame": [ 24, 388, ], "header": [ 12, 400, ], }
+-- what the visual rows capture > reads the field's caret in forced colors, as V6 sets it
+   { "before": "rgba(0, 0, 0, 0)", "forced": "rgb(0, 0, 0)", }
+-- what the visual rows capture > reads the docked results' outline beside a row and between rows, in forced colors, from a screenshot
+   { "header": [ 11, 11, 11, ], "item": [ 0, 122, 360, 178, ], "itemStyle": [ "relative", "color(srgb 0.976471 0.980392 0.937255)", "auto", ], "leftEdgeBesideRow": [ 249, 250, 239, ], "leftEdgeBetweenRows": [ 0, 0, 0, ], "results": [ 0, 122, 360, 304, ], "rightEdgeBesideRow": [ 249, 250, 239, ], "screenshot": [ 1280, 768, 1280, 720, ], }
+## firefox
+  × places a docked view on the bar through the parts, centred, with the header widened 226ms
+  × reads the docked view on a 300px anchor, ltr 192ms
+  × reads the docked view on a 300px anchor, rtl 246ms
+  × reads the docked view without anchor(top), as V3 of the mutations, ltr 276ms
+  × reads an open undefined view with and without hidden 340ms
+  × reads an open docked view with and without hidden 148ms
+-- engines > places a docked view on the bar through the parts, centred, with the header widened
+   [ 0, - 0, + 6, 360, ]
+-- docked placement > reads the docked view on a 300px anchor, ltr
+   { "anchor": [ 490, 64, 300, ], "computed": [ "anchor-center", "64px", "0px", "0px", "64px", ], "header": [ 460, 64, 360, ], }
+-- docked placement > reads the docked view on a 300px anchor, rtl
+   { "anchor": [ 490, 64, 300, ], "computed": [ "anchor-center", "64px", "0px", "0px", "64px", ], "header": [ -460, 64, 360, ], }
+-- docked placement > reads the docked view without anchor(top), as V3 of the mutations, ltr
+   { "anchor": [ 490, 64, 300, ], "computed": [ "anchor-center", "120px", "0px", "0px", "120px", ], "header": [ 460, 120, 360, ], }
+-- hidden > reads an open undefined view with and without hidden
+   (the same reading as the next row: vitest prints one error for identical failures)
+-- hidden > reads an open docked view with and without hidden
+   { "after": 1, "hidden": [ true, 0, "none", ], "open": 1, }
+## webkit
+  × places a docked view on the bar through the parts, centred, with the header widened 192ms
+  × reads the docked view on a 300px anchor, ltr 112ms
+  × reads the docked view on a 300px anchor, rtl 102ms
+  × reads the docked view without anchor(top), as V3 of the mutations, ltr 97ms
+  × reads an open undefined view with and without hidden 147ms
+  × reads an open docked view with and without hidden 141ms
+-- engines > places a docked view on the bar through the parts, centred, with the header widened
+   [ 0, - 0, + 6, 360, ]
+-- docked placement > reads the docked view on a 300px anchor, ltr
+   (the same reading as the next row: vitest prints one error for identical failures)
+-- docked placement > reads the docked view on a 300px anchor, rtl
+   { "anchor": [ 490, 64, 300, ], "computed": [ "anchor-center", "64px", "0px", "0px", "64px", ], "header": [ 460, 64, 360, ], }
+-- docked placement > reads the docked view without anchor(top), as V3 of the mutations, ltr
+   { "anchor": [ 490, 64, 300, ], "computed": [ "anchor-center", "0px", "0px", "0px", "0px", ], "header": [ 460, 64, 360, ], }
+-- hidden > reads an open undefined view with and without hidden
+   (the same reading as the next row: vitest prints one error for identical failures)
+-- hidden > reads an open docked view with and without hidden
+   { "after": 1, "hidden": [ true, 0, "none", ], "open": 1, }

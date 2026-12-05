@@ -105,6 +105,45 @@ describe('resolveTokenContract', () => {
     },
   );
 
+  it.each([
+    ['hovered', '0.08'],
+    ['pressed', '0.1'],
+  ])(
+    "should resolve the search bar's %s state layer opacity",
+    async (state, opacity) => {
+      const result = await resolveTokenContract({
+        contract: 'search-bar',
+        state,
+        tokens: ['state-layer.opacity'],
+      });
+
+      expect(result.values['state-layer.opacity']).toBe(opacity);
+    },
+  );
+
+  it.each(['search-bar', 'search-view'])(
+    "should leave the %s's elevation out",
+    async (contract) => {
+      await expect(
+        resolveTokenContract({
+          contract,
+          state: 'default',
+          tokens: ['container.elevation'],
+        }),
+      ).rejects.toThrow('Missing token "container.elevation"');
+    },
+  );
+
+  it("should resolve the search view's full-screen header height", async () => {
+    const result = await resolveTokenContract({
+      contract: 'search-view',
+      state: 'default',
+      tokens: ['full-screen.header.container.height'],
+    });
+
+    expect(result.values['full-screen.header.container.height']).toBe('72px');
+  });
+
   it("should resolve the navigation rail's state layer opacities for any item", async () => {
     const result = await resolveTokenContract({
       contract: 'navigation-rail',

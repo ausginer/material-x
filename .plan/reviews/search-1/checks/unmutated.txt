@@ -1,0 +1,16 @@
+# Feature proof of #542 at 46120208f: the affected files, unmutated, in Chromium (MX_TEST_ENGINES unset), from packages/material-x:
+# aube exec just test tests/search/ tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/press-target.browser.test.ts tests/preflight-restore.browser.test.ts tests/support/visual-contracts.node.test.ts tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts tests/preflight-restore.node.test.ts --project browser --project spec --project node
+# The visual file runs in CI only. core was rebuilt first: the slot's build predated main's spring utilities.
+ Test Files  12 passed (12)
+      Tests  693 passed | 2 skipped (695)
+
+# tests/core/hidden.browser.test.ts, which iterates files.json's runtime entries, alone in each engine (MX_TEST_ENGINES=<engine>):
+## chromium
+      Tests  1 failed | 228 passed (229)
+ FAIL  |browser (chromium)| tests/core/hidden.browser.test.ts:72 > hidden > mx-search-view > should have a box without it
+## firefox
+      Tests  1 failed | 228 passed (229)
+ FAIL  |browser/firefox (firefox)| tests/core/hidden.browser.test.ts:72 > hidden > mx-search-view > should have a box without it
+## webkit
+      Tests  1 failed | 228 passed (229)
+ FAIL  |browser/webkit (webkit)| tests/core/hidden.browser.test.ts:72 > hidden > mx-search-view > should have a box without it

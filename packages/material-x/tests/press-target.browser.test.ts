@@ -292,6 +292,7 @@ describe('press target', () => {
       { size: 'medium', 'aria-label': 'G' },
       '',
     ],
+    ['mx-search-bar', 'block', {}, 'Search'],
   ] as const)(
     "%s, its %s axis, which isn't extended",
     (name, axis, attributes, text) => {

@@ -1,0 +1,235 @@
+== chromium: none
+      Tests  184 passed (184)
+ Test Files  3 passed (3)
+== chromium: item 7: the physical left removed
+ 1 file changed, 1 deletion(-)
+      Tests  6 failed | 178 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+== chromium: item 7: justify-self: anchor-center in its place
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  184 passed (184)
+ Test Files  3 passed (3)
+== chromium: items 8 and 17: the ids copied, no element references
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+      Tests  6 failed | 178 passed (184)
+ Test Files  2 failed | 1 passed (3)
+FAIL tests/search/search-bar.browser.test.ts:138 > mx-search-bar accessibility tree > should name the button by the heading that the host’s aria-labelledby references
+FAIL tests/search/search-bar.browser.test.ts:52 > mx-search-bar button > should give the button the elements that the host’s aria-describedby references
+FAIL tests/search/search-bar.browser.test.ts:52 > mx-search-bar button > should give the button the elements that the host’s aria-labelledby references
+FAIL tests/search/search-view.browser.test.ts:208 > mx-search-view field > should be named by the elements that the host’s aria-labelledby references
+FAIL tests/search/search-view.browser.test.ts:221 > mx-search-view field > should be described by the elements that the host’s aria-describedby references
+FAIL tests/search/search-view.browser.test.ts:438 > mx-search-view accessibility tree > should name the dialog and the searchbox by a heading in the view that the host’s aria-labelledby references
+== chromium: item 9: no forced-colors edge on the dialog's ::after
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 183 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:524 > mx-search-view docked results in forced colors > should draw a CanvasText edge on each side beside every slotted item
+== chromium: item 14: inset-block-start: anchor(top) removed
+ 1 file changed, 1 deletion(-)
+      Tests  6 failed | 178 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+== chromium: S12 W1: no ArrowDown listener on the field
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  5 failed | 179 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:363 > mx-search-view arrow keys (S12) > should focus the first item of the results on ArrowDown in the field
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== chromium: S12 W2: nested: false
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 181 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== chromium: S12 W3: the ends wrap
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 182 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+== chromium: S12 W4: the end function doesn't focus the field
+ 1 file changed, 1 deletion(-)
+      Tests  1 failed | 183 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+== chromium: S12 W5: the field's ArrowDown takes a disabled item
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 183 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+== chromium: S12 W6: no roving focus (no item accepted)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 181 passed (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== firefox: none
+      Tests  178 passed | 6 skipped (184)
+ Test Files  3 passed (3)
+== firefox: item 7: the physical left removed
+ 1 file changed, 1 deletion(-)
+      Tests  6 failed | 172 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+== firefox: item 7: justify-self: anchor-center in its place
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 175 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+== firefox: items 8 and 17: the ids copied, no element references
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+      Tests  4 failed | 174 passed | 6 skipped (184)
+ Test Files  2 failed | 1 passed (3)
+FAIL tests/search/search-bar.browser.test.ts:52 > mx-search-bar button > should give the button the elements that the host’s aria-describedby references
+FAIL tests/search/search-bar.browser.test.ts:52 > mx-search-bar button > should give the button the elements that the host’s aria-labelledby references
+FAIL tests/search/search-view.browser.test.ts:208 > mx-search-view field > should be named by the elements that the host’s aria-labelledby references
+FAIL tests/search/search-view.browser.test.ts:221 > mx-search-view field > should be described by the elements that the host’s aria-describedby references
+== firefox: item 9: no forced-colors edge on the dialog's ::after
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 177 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:524 > mx-search-view docked results in forced colors > should draw a CanvasText edge on each side beside every slotted item
+== firefox: item 14: inset-block-start: anchor(top) removed
+ 1 file changed, 1 deletion(-)
+      Tests  6 failed | 172 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+== firefox: S12 W1: no ArrowDown listener on the field
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  5 failed | 173 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:363 > mx-search-view arrow keys (S12) > should focus the first item of the results on ArrowDown in the field
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== firefox: S12 W2: nested: false
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 175 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== firefox: S12 W3: the ends wrap
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 176 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+== firefox: S12 W4: the end function doesn't focus the field
+ 1 file changed, 1 deletion(-)
+      Tests  1 failed | 177 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+== firefox: S12 W5: the field's ArrowDown takes a disabled item
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 177 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+== firefox: S12 W6: no roving focus (no item accepted)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 175 passed | 6 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== webkit: none
+      Tests  177 passed | 7 skipped (184)
+ Test Files  3 passed (3)
+== webkit: item 7: the physical left removed
+ 1 file changed, 1 deletion(-)
+      Tests  6 failed | 171 passed | 7 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+FAIL tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+== webkit: item 7: justify-self: anchor-center in its place
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  177 passed | 7 skipped (184)
+ Test Files  3 passed (3)
+== webkit: items 8 and 17: the ids copied, no element references
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+      Tests  4 failed | 173 passed | 7 skipped (184)
+ Test Files  2 failed | 1 passed (3)
+FAIL tests/search/search-bar.browser.test.ts:52 > mx-search-bar button > should give the button the elements that the host’s aria-describedby references
+FAIL tests/search/search-bar.browser.test.ts:52 > mx-search-bar button > should give the button the elements that the host’s aria-labelledby references
+FAIL tests/search/search-view.browser.test.ts:208 > mx-search-view field > should be named by the elements that the host’s aria-labelledby references
+FAIL tests/search/search-view.browser.test.ts:221 > mx-search-view field > should be described by the elements that the host’s aria-describedby references
+== webkit: item 9: no forced-colors edge on the dialog's ::after
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  177 passed | 7 skipped (184)
+ Test Files  3 passed (3)
+== webkit: item 14: inset-block-start: anchor(top) removed
+ 1 file changed, 1 deletion(-)
+      Tests  177 passed | 7 skipped (184)
+ Test Files  3 passed (3)
+== webkit: S12 W1: no ArrowDown listener on the field
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  5 failed | 172 passed | 7 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:363 > mx-search-view arrow keys (S12) > should focus the first item of the results on ArrowDown in the field
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== webkit: S12 W2: nested: false
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 174 passed | 7 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+== webkit: S12 W3: the ends wrap
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 175 passed | 7 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+== webkit: S12 W4: the end function doesn't focus the field
+ 1 file changed, 1 deletion(-)
+      Tests  1 failed | 176 passed | 7 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+== webkit: S12 W5: the field's ArrowDown takes a disabled item
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 176 passed | 7 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+== webkit: S12 W6: no roving focus (no item accepted)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 174 passed | 7 skipped (184)
+ Test Files  1 failed | 2 passed (3)
+FAIL tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+FAIL tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+FAIL tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last

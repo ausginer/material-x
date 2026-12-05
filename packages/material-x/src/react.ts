@@ -172,6 +172,16 @@ import type {
   RadioEvents,
   RadioProperties,
 } from './radio/radio.ts';
+import type {
+  SearchBarEvents,
+  SearchBarProperties,
+} from './search/search-bar.ts';
+import type SearchBar from './search/search-bar.ts';
+import type {
+  SearchViewEvents,
+  SearchViewProperties,
+} from './search/search-view.ts';
+import type SearchView from './search/search-view.ts';
 import type Option from './select/option.ts';
 import type {
   OptionCSSProperties,
@@ -352,6 +362,14 @@ type NavigationItemJSX = JSXWrapper<
   NavigationItemEvents
 >;
 
+type SearchBarJSX = JSXWrapper<SearchBar, SearchBarProperties, SearchBarEvents>;
+
+type SearchViewJSX = JSXWrapper<
+  SearchView,
+  SearchViewProperties,
+  SearchViewEvents
+>;
+
 type NavigationRailJSX = JSXWrapper<
   NavigationRail,
   NavigationRailProperties,
@@ -384,6 +402,8 @@ declare module 'react' {
       'mx-list-link-item': ListLinkItemJSX;
       'mx-sortable-list': SortableListJSX;
       'mx-radio': RadioJSX;
+      'mx-search-bar': SearchBarJSX;
+      'mx-search-view': SearchViewJSX;
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;

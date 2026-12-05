@@ -1,0 +1,4 @@
+# probes/labelledby-inert.browser.test.ts.txt, Chromium (Playwright's), on material-x/search-1 from 16bb3eae4, 2026-12-05.
+# Each line: how the dialog opened, then the dialog's name / the searchbox's name, from Chromium's tree.
+show: Site search / Site search
+showModal:  / Placeholder

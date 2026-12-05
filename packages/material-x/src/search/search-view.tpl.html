@@ -1,0 +1,16 @@
+<dialog class="host" part="impl" closedby="closerequest">
+  <div class="header">
+    <slot class="lead" name="lead"></slot>
+    <input
+      class="field"
+      part="field"
+      type="text"
+      role="searchbox"
+      autofocus
+      enterkeyhint="search"
+      autocomplete="off"
+    />
+    <slot class="trail" name="trail"></slot>
+  </div>
+  <slot class="results"></slot>
+</dialog>

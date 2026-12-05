@@ -45,3 +45,7 @@ The glyphs `edit`, `menu` and `menu_open` of the shared subset's family and axes
 ## Missing glyphs
 
 A component whose glyph is missing from the subset renders its ligature name as text, which is visible in review as stray letters instead of an icon. Add the glyph and regenerate rather than accepting such a baseline.
+
+## `search-icons.ttf`
+
+The glyphs `arrow_back`, `close`, `dark_mode`, `more_vert` and `search` of the same family and axes as the shared subset, under the same license. Retrieved on 2026-12-05 as above, with `icon_names=arrow_back,close,dark_mode,more_vert,search`. Only `tests/search/search.visual.browser.test.ts` loads it, as the family `Search Icons`, for the icons of the search bar, the search view and the top app bar around them. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.

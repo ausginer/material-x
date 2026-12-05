@@ -1,0 +1,21 @@
+chromium 158.0.8127.18
+  type=search: after one Escape open=true value="" focus=v; after two open=false value="" focus=bar
+  type=text: after one Escape open=false value="abc" focus=bar; after two open=false value="abc" focus=bar
+  closedby="any": open after a click outside=false
+  slotted lead button before an autofocus field: focus=v/field
+  anchor through part: bar x=300 y=40 w=300; dialog x=288 y=40 w=360
+  anchor through inherit: bar x=300 y=40 w=300; dialog x=288 y=40 w=360
+firefox 159.0
+  type=search: after one Escape open=true value="" focus=v; after two open=false value="" focus=bar
+  type=text: after one Escape open=false value="abc" focus=bar; after two open=false value="abc" focus=bar
+  closedby="any": open after a click outside=false
+  slotted lead button before an autofocus field: focus=v/field
+  anchor through part: bar x=300 y=40 w=300; dialog x=288 y=40 w=360
+  anchor through inherit: bar x=300 y=40 w=300; dialog x=0 y=96 w=0
+webkit 27.2
+  type=search: after one Escape open=false value="abc" focus=bar; after two open=false value="abc" focus=bar
+  type=text: after one Escape open=false value="abc" focus=bar; after two open=false value="abc" focus=bar
+  closedby="any": open after a click outside=false
+  slotted lead button before an autofocus field: focus=v/field
+  anchor through part: bar x=300 y=40 w=300; dialog x=288 y=40 w=360
+  anchor through inherit: bar x=300 y=40 w=300; dialog x=0 y=40 w=0
