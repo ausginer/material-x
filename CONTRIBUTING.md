@@ -109,11 +109,13 @@ A component takes account of its host, its own shadow tree and the elements assi
 - A native element of the page keeps its own such API, and a component that is its target does nothing for it: a page's `<button>` opens `mx-menu` with `popovertarget`, and the menu is a popover and nothing more.
 - A reference between two elements of the component's own shadow tree, such as an `aria-describedby` id, stays inside the component.
 
-The link between a parent and its children, in the next section, stands as that section states it.
-
 ## Parent and child components
 
-A parent component and the components it contains are linked through context: the parent calls `useProvider` and each child calls `useContext`. Don't link them through a module-level registry that maps a child to its parent or a parent to its children. A child resolves the context through the DOM tree when it connects, once the parent it names is defined, so the link keeps no module state and holds in whatever order the two are defined.
+A parent component tracks its own children among the elements assigned to its slots and updates them itself. A child names no parent, looks up none and asks none for anything. Don't link them through context, with `useProvider` and `useContext`, or through a module-level registry that maps a child to its parent or a parent to its children. The link holds in whatever order the two are defined and connected.
+
+- A parent reaches a child's internals only through package-internal accessors of the child's class, as `@ydinjs/core`'s `use` and `internals` reach an element: a binding that the class sets in its static block over a `#private` member. No material-x entry exports one.
+- A parent writes no attribute and no inline style on a child. A state that only the parent gives, such as a group's first and last member, is a custom state that the parent writes on the child's internals, under a name that the child never writes. A state with a source of its own in the child, such as `disabled`, takes the parent's value through the child's accessor, and the child alone writes the state.
+- A child tells its parent something by an event on its own host, or through a callback that the parent registered with the child's accessor.
 
 The rule covers only that link. A map from an element to its own parts, such as an item's inner control, isn't a parent–child link.
 
@@ -492,3 +494,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-11-30 | Part I, CSS | **Added:** a component's `:host` styles are defaults that a page rule overrides, with no `!important` against the page and no element added only to keep page rules out, and a page undoes its universal reset with the package's restore file. No document stated it before. `mx-divider` and `mx-card` declared `!important` against a page's universal reset (`repo:RD-70`, `repo:RD-53`). Record: `repo:RD-78` |
 | 2026-11-30 | Part I, Shadow tree structure | **Changed:** the third bullet names `architecture.md`'s categories of material-x components, which replace the `.host` invariant and its exceptions. It said that these rules don't change the `.host` invariant, and that a template change states which case of the invariant the component is in. Record: `repo:RD-81` |
 | 2026-12-05 | Part I, Component encapsulation | **Added:** at the owner's direction, a component takes account of its host, its own shadow tree and the elements assigned to its slots, and of nothing else in the tree around it. An exception is a decision, and no component offers or forwards an API that names another element, such as `popovertarget` or `commandfor`. No document stated it before. Record: `repo:RD-125` |
+| 2026-12-05 | Part I, Parent and child components | **Changed:** at the owner's direction, a parent tracks its own children among its slots' elements and updates them through the child's package-internal accessors, with custom states for what only it gives, and no context links them. It said that a parent and its children are linked through context, the parent calling `useProvider` and each child `useContext`, and that a child resolves the context through the DOM tree when it connects, once the parent it names is defined. The ban on a module-level registry stands. Record: `repo:RD-125` Q1, `repo:RD-126` |
