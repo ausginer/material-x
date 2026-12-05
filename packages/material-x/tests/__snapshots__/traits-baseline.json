@@ -362,7 +362,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2330,7 +2331,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
