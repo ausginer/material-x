@@ -148,6 +148,12 @@ import type {
   NavigationItemEvents,
   NavigationItemProperties,
 } from './navigation/navigation-item.ts';
+import type NavigationRail from './navigation/navigation-rail.ts';
+import type {
+  NavigationRailCSSProperties,
+  NavigationRailEvents,
+  NavigationRailProperties,
+} from './navigation/navigation-rail.ts';
 import type {
   CircularProgressIndicatorCSSProperties,
   CircularProgressIndicatorEvents,
@@ -346,6 +352,12 @@ type NavigationItemJSX = JSXWrapper<
   NavigationItemEvents
 >;
 
+type NavigationRailJSX = JSXWrapper<
+  NavigationRail,
+  NavigationRailProperties,
+  NavigationRailEvents
+>;
+
 type TopAppBarJSX = JSXWrapper<TopAppBar, TopAppBarProperties, TopAppBarEvents>;
 
 declare module 'react' {
@@ -382,6 +394,7 @@ declare module 'react' {
       'mx-menu-item': MenuItemJSX;
       'mx-navigation-bar': NavigationBarJSX;
       'mx-navigation-item': NavigationItemJSX;
+      'mx-navigation-rail': NavigationRailJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
       'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
@@ -413,6 +426,7 @@ declare module 'react' {
       MenuItemCSSProperties,
       NavigationBarCSSProperties,
       NavigationItemCSSProperties,
+      NavigationRailCSSProperties,
       LinearProgressIndicatorCSSProperties,
       CircularProgressIndicatorCSSProperties,
       ListItemCSSProperties,

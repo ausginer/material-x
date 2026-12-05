@@ -105,6 +105,89 @@ describe('resolveTokenContract', () => {
     },
   );
 
+  it("should resolve the navigation rail's state layer opacities for any item", async () => {
+    const result = await resolveTokenContract({
+      contract: 'navigation-rail',
+      state: 'item',
+      tokens: [
+        'item.hovered.state-layer.opacity',
+        'item.focused.state-layer.opacity',
+        'item.pressed.state-layer.opacity',
+      ],
+    });
+
+    expect(result.values).toEqual({
+      'item.hovered.state-layer.opacity': '0.08',
+      'item.focused.state-layer.opacity': '0.1',
+      'item.pressed.state-layer.opacity': '0.1',
+    });
+  });
+
+  it.each(['collapsed', 'expanded'])(
+    "should leave the %s navigation rail's elevation out",
+    async (rail) => {
+      await expect(
+        resolveTokenContract({
+          contract: `navigation-rail.${rail}`,
+          state: 'default',
+          tokens: ['container.elevation'],
+        }),
+      ).rejects.toThrow('Missing token "container.elevation"');
+    },
+  );
+
+  it.each([
+    ['collapsed', 'container.width', '96px'],
+    ['expanded', 'container.width.minimum', '220px'],
+    ['collapsed', 'container.width.maximum', '360px'],
+  ])(
+    "should resolve the %s navigation rail's %s",
+    async (rail, token, width) => {
+      const result = await resolveTokenContract({
+        contract: `navigation-rail.${rail}`,
+        state: 'default',
+        tokens: [token],
+      });
+
+      expect(result.values[token]).toBe(width);
+    },
+  );
+
+  it.each([
+    ['vertical', '32px', '4px'],
+    ['horizontal', '56px', '8px'],
+  ])(
+    "should resolve the navigation rail's %s item set under the item's names",
+    async (layout, height, space) => {
+      const result = await resolveTokenContract({
+        contract: `navigation-rail.item.${layout}`,
+        state: 'default',
+        tokens: [
+          'active-indicator.height',
+          'active-indicator.icon-label-space',
+        ],
+      });
+
+      expect(result.values).toEqual({
+        'active-indicator.height': height,
+        'active-indicator.icon-label-space': space,
+      });
+    },
+  );
+
+  it("should give the navigation rail's item vertical space as the item's between space", async () => {
+    const result = await resolveTokenContract({
+      contract: 'navigation-rail.item',
+      state: 'item',
+      tokens: ['container.between-space', 'item.container.height'],
+    });
+
+    expect(result.values).toEqual({
+      'container.between-space': '6px',
+      'item.container.height': '64px',
+    });
+  });
+
   it('should reject an unknown contract', async () => {
     await expect(
       resolveTokenContract({

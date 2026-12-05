@@ -1,0 +1,16 @@
+# Recheck of #525's feature proof at 11e4f90e3: ../placement-probe.browser.test.ts, copied into tests/navigation as
+# zz-placement-probe.browser.test.ts, run alone in each engine (MX_TEST_ENGINES=<engine> aube exec just test <file>), and removed.
+# It reads placementSnippet, widerSnippet and mirrorSnippet from navigation-rail.mdx at the head.
+## chromium
+      Tests  4 passed (4)
+## firefox
+      Tests  4 passed (4)
+## webkit
+      Tests  4 passed (4)
+# Discrimination, Chromium only: navigation-rail.mdx replaced by 7dfd4fb90's, with a mirrorSnippet of `x {}` appended
+# (7dfd4fb90 has none), then restored with git checkout.
+   × keeps the content beside the rail while it expands and collapses
+   × keeps the content beside the rail at widerSnippet's width
+   × mirrors the expanded menu's icon right to left only
+      Tests  3 failed | 1 passed (4)
+# The scroll row passes with 7dfd4fb90's `position: fixed` too, which also keeps the rail in view.

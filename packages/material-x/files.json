@@ -21,6 +21,7 @@
     "menu/menu-item",
     "navigation/navigation-bar",
     "navigation/navigation-item",
+    "navigation/navigation-rail",
     "progress-indicator/linear-progress-indicator",
     "progress-indicator/circular-progress-indicator",
     "list/list",

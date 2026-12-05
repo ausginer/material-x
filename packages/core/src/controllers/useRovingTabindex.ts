@@ -1,232 +1,112 @@
-import { ControlledElement } from '../element.ts';
-import { Checkable } from '../traits/checkable.ts';
-import { Disableable } from '../traits/disableable.ts';
-import { Valuable } from '../traits/valuable.ts';
-import { useAttributes } from './useAttributes.ts';
+import type { ControlledElement } from '../element.ts';
 import { useConnected } from './useConnected.ts';
 import { useEvents } from './useEvents.ts';
-import { useKeyboard, type KeyboardListener } from './useKeyboard.ts';
 import { useSlot } from './useSlot.ts';
 
-type Host = ControlledElement & Valuable;
-type Item = ControlledElement & Checkable & Valuable & Disableable;
-
-function notifyFocused(item: Item | undefined): void {
-  // Keep the host controlled-only: emit events but don't mutate state here.
-  if (!item || item.checked) {
-    return;
-  }
-
-  // Match native radio behavior by emitting the same events on selection.
-  item.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-  item.dispatchEvent(new Event('change', { bubbles: true }));
-}
-
-function isItem(node: unknown): node is Item {
-  // Accept only elements that implement the expected traits for roving groups.
-  return (
-    node instanceof ControlledElement &&
-    node instanceof Valuable &&
-    node instanceof Checkable &&
-    node instanceof Disableable
-  );
-}
-
-const EDGE_FIRST = 0;
-const EDGE_LAST = -1;
-type Edge = typeof EDGE_FIRST | typeof EDGE_LAST;
-
-const DIRECTION_LEFT = -1;
-const DIRECTION_RIGHT = 1;
-type Direction = typeof DIRECTION_LEFT | typeof DIRECTION_RIGHT;
+/**
+ * The arrow keys that move focus between the items.
+ *
+ * - `horizontal`: `ArrowLeft` and `ArrowRight`, mirrored when the host's
+ *   computed `direction` is `rtl`.
+ * - `vertical`: `ArrowUp` and `ArrowDown`, never mirrored.
+ * - `both`: the four arrows. `ArrowLeft` and `ArrowUp` move to the previous
+ *   item, `ArrowRight` and `ArrowDown` to the next. `ArrowLeft` and
+ *   `ArrowRight` are mirrored when the host's computed `direction` is `rtl`,
+ *   and `ArrowUp` and `ArrowDown` never are.
+ */
+export type RovingAxis = 'horizontal' | 'vertical' | 'both';
 
 /**
- * Internal view over the current managed roving items.
- *
- * This helper keeps slot-derived items and centralizes the filtering of the
- * items that can take focus, tab stop selection, and edge / step navigation for
- * `useRovingTabindex(...)`.
+ * The end of the items that an arrow key would move past: the first or the
+ * last item that can take focus.
  */
-class RovingItems {
-  readonly #host: Host;
-  #items: readonly Item[] = [];
-  // The item that focus moved the tab stop to last, while it is managed.
-  #chosen: Item | undefined;
+export type RovingEnd = 'first' | 'last';
 
-  constructor(host: Host) {
-    this.#host = host;
-  }
-
-  // Signal-style API: avoids `items.items` at the call site.
-  // oxlint-disable-next-line accessor-pairs
-  set value(value: readonly Item[]) {
-    this.#items = value;
-
-    const { focused } = this;
-    // An item that is focused in the task that adds it has no `focusin` as a
-    // managed item.
-    this.#chosen =
-      this.eligible.find((item) => item === focused) ??
-      value.find((item) => item === this.#chosen);
-  }
-
-  contains(item: Item): boolean {
-    return this.#items.includes(item);
-  }
-
+/**
+ * What a component tells {@link useRovingTabindex} about its items.
+ *
+ * @typeParam T - The component's items.
+ */
+export interface RovingTabindexOptions<T extends HTMLElement> {
   /**
-   * Items that can take focus: enabled, without the `hidden` attribute, and not
-   * `display: none`.
-   *
-   * An item with `hidden` is out even where a page's own `display` shows it.
-   * The attribute is read first because it is never stale: an engine can keep
-   * the former computed `display` in a subtree that isn't rendered. The computed
-   * `display` is empty while the host is out of the document, and the item
-   * counts then.
+   * Selector of the slot whose elements are the items, in the host's shadow
+   * root. Defaults to the first `slot`.
    */
-  get eligible(): readonly Item[] {
-    return this.#items.filter(
-      (item) =>
-        !item.disabled &&
-        !item.hidden &&
-        getComputedStyle(item).display !== 'none',
-    );
+  readonly slot?: string;
+  /**
+   * Accepts the slot's elements that are items. Without it, every element
+   * assigned to the slot is an item.
+   */
+  readonly isItem?: (element: Element) => element is T;
+  /**
+   * Takes the items from the slot's elements and their light-DOM descendants,
+   * in tree order, rather than from the slot's elements alone. The items of
+   * all the slot's elements are one group. Give `isItem` with it: without it,
+   * every element is an item. Shadow trees are not searched.
+   */
+  readonly nested?: boolean;
+  /**
+   * Returns the component's current item, such as its selected one, or nothing.
+   * It is called with the items, in slot order, each time the tab stop is
+   * chosen.
+   */
+  readonly getCurrent?: (items: readonly T[]) => T | null | undefined;
+  /**
+   * Returns the arrow keys that move focus. It is read at each key, so an
+   * orientation that changes needs no other call. Defaults to `both`.
+   */
+  readonly getAxis?: () => RovingAxis;
+  /**
+   * Makes selection follow focus. It is called with the item that a key moved
+   * focus to, once focus is on it. Focus that Tab, a pointer or a script moves
+   * calls nothing.
+   */
+  readonly onKeyFocus?: (item: T) => void;
+  /**
+   * Makes the ends stop: an arrow key that would move past the first or the
+   * last item that can take focus moves nothing, and its default isn't
+   * prevented. Without it, the arrow keys wrap at both ends.
+   */
+  readonly stopAtEnds?: boolean;
+  /**
+   * Called, when the ends stop, with the end that an arrow key would move past
+   * and the key's event. The function may move focus and prevent the default.
+   */
+  readonly onEnd?: (end: RovingEnd, event: KeyboardEvent) => void;
+}
+
+/**
+ * Says that the component's current item may have changed, so the tab stop is
+ * chosen again at once.
+ */
+export type RovingTabStopUpdate = () => void;
+
+function isHTMLElement(element: Element): element is HTMLElement {
+  return element instanceof HTMLElement;
+}
+
+function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
+  if (item.hasAttribute('disabled')) {
+    return false;
   }
 
-  /**
-   * Currently focused managed item, if focus is on the item element itself.
-   */
-  get focused(): Item | undefined {
-    const focused = document.activeElement;
-    return this.#items.find((item) => item === focused);
-  }
-
-  /**
-   * Managed item that currently owns the roving tab stop.
-   */
-  get tabbable(): Item | undefined {
-    return this.#items.find((item) => item.tabIndex === 0);
-  }
-
-  /**
-   * Active navigation anchor.
-   *
-   * This prefers the directly focused item and otherwise falls back to the
-   * current tabbable item.
-   */
-  get active(): Item | undefined {
-    return this.focused ?? this.tabbable;
-  }
-
-  /**
-   * Assigns the roving tab stop to the given item.
-   *
-   * When no item is provided, all managed items become untabbable.
-   *
-   * @param target - Item that should receive `tabIndex = 0`.
-   */
-  setTabStop(target?: Item): void {
-    for (const item of this.#items) {
-      item.tabIndex = item === target ? 0 : -1;
+  // The item and the elements between it and the host. A nested item's
+  // computed `display` isn't `none` when only an ancestor's is.
+  for (
+    let element: HTMLElement | null = item;
+    element && element !== host;
+    element = element.parentElement
+  ) {
+    // `hidden` is read first because it is never stale: an engine can keep the
+    // former computed `display` in a subtree that isn't rendered. The computed
+    // `display` is empty while the host is out of the document, and the item
+    // counts then.
+    if (element.hidden || getComputedStyle(element).display === 'none') {
+      return false;
     }
   }
 
-  /**
-   * Moves the tab stop to the item that focus entered.
-   *
-   * @param item - Enabled managed item that becomes the chosen one.
-   */
-  choose(item: Item): void {
-    this.#chosen = item;
-    this.setTabStop(item);
-  }
-
-  /**
-   * Selects the next tab stop candidate for the current host state.
-   *
-   * Candidates are chosen in this order:
-   * 1. eligible item matching `host.value`
-   * 2. eligible item that focus moved the tab stop to last
-   * 3. first eligible item
-   *
-   * @returns The preferred tabbable item, if any eligible item exists.
-   */
-  getTabStopCandidate(): Item | undefined {
-    const { eligible } = this;
-    if (!eligible.length) return undefined;
-
-    return (
-      eligible.find((item) => item.value === this.#host.value) ??
-      eligible.find((item) => item === this.#chosen) ??
-      eligible[0]
-    );
-  }
-
-  /**
-   * Applies focus and roving tabindex to a specific item.
-   *
-   * Disabled and missing items are ignored. When the target is already active,
-   * only the tab stop is refreshed.
-   *
-   * @param item - Item that should receive focus.
-   * @returns The focused item, or `undefined` when nothing happened.
-   */
-  focus(item: Item | undefined): Item | undefined {
-    if (!item || item.disabled) {
-      return undefined;
-    }
-
-    if (this.active === item) {
-      this.setTabStop(item);
-      return item;
-    }
-
-    this.setTabStop(item);
-    item.focus();
-    return item;
-  }
-
-  /**
-   * Focuses the first or last eligible item.
-   *
-   * @param edge - Edge to resolve, matching `Home` / `End` semantics.
-   * @returns The focused edge item, if any eligible item exists.
-   */
-  focusEdge(edge: Edge): Item | undefined {
-    const { eligible } = this;
-    if (!eligible.length) return undefined;
-
-    const target = eligible.at(edge);
-    return target ? this.focus(target) : undefined;
-  }
-
-  /**
-   * Computes the next eligible item for arrow navigation with wrap-around.
-   *
-   * This uses the current active item as the navigation anchor. When there is
-   * no active managed item, it falls back to the eligible item matching
-   * `host.value`, then to the first eligible item.
-   *
-   * @param direction - Navigation direction relative to the active item.
-   * @returns The next eligible item, without focusing it.
-   */
-  step(direction: Direction): Item | undefined {
-    const { eligible } = this;
-    if (!eligible.length) return undefined;
-
-    const { active } = this;
-    let index = active ? eligible.indexOf(active) : -1;
-
-    if (index === -1) {
-      const fromValue = eligible.find(
-        (item) => item.value === this.#host.value,
-      );
-      index = fromValue ? eligible.indexOf(fromValue) : 0;
-    }
-
-    const nextIndex = (index + direction + eligible.length) % eligible.length;
-    return eligible[nextIndex];
-  }
+  return true;
 }
 
 // Don't hijack modified key combos; let the browser handle them.
@@ -235,152 +115,361 @@ function hasKeyModifier(event: KeyboardEvent): boolean {
 }
 
 /**
- * Registers roving tabindex behavior for checkable valuable items in a slot.
- *
- * Managed items are expected to implement `Checkable`, `Disableable`, and
- * `Valuable` on top of `ControlledElement`. Elements that do not match that
- * contract are ignored.
- *
- * An item is eligible while it is enabled, has no `hidden` attribute, and its
- * computed `display` isn't `none`. An item with `hidden` is out even where a
- * page's own style shows it. The controller keeps exactly one eligible item tabbable, or none when
- * there is no eligible item, and handles `Home`,
- * `End`, and arrow-key navigation with wrap-around semantics.
- *
- * The tab stop is the eligible item that matches `host.value`; or else the
- * eligible item that focus moved it to last, while that item is in the slot; or
- * else the first eligible item. It is chosen again when the slot's content,
- * `host.value`, or an item's `hidden` or `disabled` attribute changes, when the
- * host connects, and when a slotted element is defined later.
- *
- * @remarks Focus entering a managed item, or a composed descendant inside that
- * item, updates the current tab stop immediately. Modified key combos
- * (`Shift`, `Alt`, `Ctrl`, `Meta`) are ignored. In RTL layout, the current
- * previous/next semantics are mirrored for all supported arrow keys. Hide an
- * item with its `hidden` attribute: when a style change alone hides or shows an
- * item, the keys follow it at once, and the tab stop is chosen again only at
- * the next of the changes above.
- *
- * @param host - Valuable host element that controls the roving group state.
- * @param slotSelector - Selector for the slot that provides managed item
- *   elements. Defaults to the first `slot` in the host shadow root.
+ * The items of one host, and the item that focus was in last.
  */
-export function useRovingTabindex(host: Host, slotSelector = 'slot'): void {
-  const items = new RovingItems(host);
+class RovingItems<T extends HTMLElement> {
+  readonly #host: ControlledElement;
+  #items: readonly T[] = [];
+  // The item that focus was in last, while it is an item.
+  #chosen: T | undefined;
 
-  const select = () => {
-    items.setTabStop(items.getTabStopCandidate());
+  constructor(host: ControlledElement) {
+    this.#host = host;
+  }
+
+  // Signal-style API: avoids `items.items` at the call site.
+  // oxlint-disable-next-line accessor-pairs
+  set value(value: readonly T[]) {
+    this.#items = value;
+
+    // An item that is focused in the task that adds it has no `focusin` as an
+    // item.
+    const { focused } = this;
+    this.#chosen =
+      (focused && canTakeFocus(focused, this.#host) ? focused : undefined) ??
+      value.find((item) => item === this.#chosen);
+  }
+
+  /**
+   * The items that can take focus.
+   */
+  get eligible(): readonly T[] {
+    return this.#items.filter((item) => canTakeFocus(item, this.#host));
+  }
+
+  /**
+   * The item that focus is in, if any.
+   */
+  get focused(): T | undefined {
+    // A connected host's root is a document or a shadow root. Any other root
+    // has no `activeElement`, and nothing in it has focus.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    const root = this.#host.getRootNode() as Partial<DocumentOrShadowRoot>;
+    return this.holding(root.activeElement);
+  }
+
+  /**
+   * The item that is or contains `node`, in the host's tree.
+   */
+  holding(node: EventTarget | null | undefined): T | undefined {
+    return node instanceof Node
+      ? this.#items.find((item) => item.contains(node))
+      : undefined;
+  }
+
+  /**
+   * Gives the tab stop to `target`, and takes it from every other item.
+   */
+  setTabStop(target?: T): void {
+    for (const item of this.#items) {
+      item.tabIndex = item === target ? 0 : -1;
+    }
+  }
+
+  /**
+   * Gives the tab stop to the item that focus entered, and remembers it.
+   */
+  choose(item: T): void {
+    this.#chosen = item;
+    this.setTabStop(item);
+  }
+
+  /**
+   * The tab stop: the focused item, else `current`, else the item that focus
+   * was in last, else the first, among the items that can take focus.
+   */
+  getTabStop(
+    focused: T | undefined,
+    getCurrent?: (items: readonly T[]) => T | null | undefined,
+  ): T | undefined {
+    const { eligible } = this;
+    const current = getCurrent?.(this.#items);
+
+    return (
+      eligible.find((item) => item === focused) ??
+      eligible.find((item) => item === current) ??
+      eligible.find((item) => item === this.#chosen) ??
+      eligible[0]
+    );
+  }
+
+  /**
+   * The item `step` places from `from` among the items that can take focus,
+   * wrapping at both ends unless `stops`, when a step past an end has no item.
+   * `from` counts as a place even when it can't take focus, so a step from it
+   * goes to its neighbour.
+   */
+  step(from: T, step: -1 | 1, stops: boolean): T | undefined {
+    const places = this.#items.filter(
+      (item) => item === from || canTakeFocus(item, this.#host),
+    );
+    const index = places.indexOf(from) + step;
+
+    if (stops && (index < 0 || index === places.length)) {
+      return undefined;
+    }
+
+    const target = places.at(index % places.length);
+
+    return target === from && !canTakeFocus(from, this.#host)
+      ? undefined
+      : target;
+  }
+}
+
+/**
+ * Registers roving focus over the items of a composite, such as a radio group,
+ * tabs or a toolbar.
+ *
+ * The items are the elements assigned to the slot that `options.isItem`
+ * accepts. With `options.nested`, they are the elements that it accepts among
+ * the assigned elements and their light-DOM descendants, in tree order. An item
+ * can take focus when it has no `disabled` attribute, and neither it nor an
+ * element between it and the slot has a `hidden` attribute or a computed
+ * `display` of `none`. Exactly one item that can take focus has `tabIndex` 0,
+ * or none when no item can, and every other item has -1.
+ *
+ * While focus is in an item that can take focus, that item is the tab stop.
+ * Otherwise, it is the first of these that can take focus: the current item
+ * that `options.getCurrent` returns; the item that focus was in last, while it
+ * is an item; the first item. The tab stop is chosen again when focus leaves
+ * the items, when the component calls the returned function, when the slot's
+ * content or an item's `hidden` or `disabled` attribute changes, when the host
+ * connects, and when a slotted element is defined later. With
+ * `options.nested`, it is also chosen again when an element is added to or
+ * removed from the assigned elements' subtrees, or a `hidden` or `disabled`
+ * attribute changes on any element in them, and when an element in them is
+ * defined later. The controller awaits a custom element name's definition at
+ * most once at a time, and a wait keeps no element reachable.
+ *
+ * `Home` and `End` move focus to the first and the last item that can take
+ * focus, and the arrows of `options.getAxis` to the previous and the next one,
+ * wrapping at both ends. With `options.stopAtEnds`, an arrow that would move
+ * past an end moves nothing, prevents nothing, and calls `options.onEnd`. A key
+ * acts only when it has no modifier (`Shift`, `Alt`, `Ctrl`, `Meta`), its
+ * default isn't prevented, and it comes from inside an item, which it moves
+ * from. A key that moves focus prevents its default, and then calls
+ * `options.onKeyFocus`.
+ *
+ * The controller writes no ARIA and changes no selection.
+ *
+ * @remarks Hide an item with its `hidden` attribute: when a style change alone
+ * hides or shows an item, the keys follow it at once, and the tab stop is
+ * chosen again only at the next of the changes above.
+ *
+ * @typeParam T - The component's items.
+ * @param host - Host element whose slot holds the items.
+ * @param options - The component's items, current item, axis, ends and
+ *   selection.
+ * @returns The function that says the current item may have changed.
+ */
+export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
+  host: ControlledElement,
+  {
+    slot: slotSelector = 'slot',
+    // The default guard accepts every element, which `T` then describes.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    isItem = isHTMLElement as (element: Element) => element is T,
+    getCurrent,
+    nested,
+    getAxis,
+    onKeyFocus,
+    stopAtEnds = false,
+    onEnd,
+  }: RovingTabindexOptions<T> = {},
+): RovingTabStopUpdate {
+  const items = new RovingItems<T>(host);
+
+  const chooseTabStop = (focused: T | undefined) => {
+    items.setTabStop(items.getTabStop(focused, getCurrent));
   };
 
-  const observer = new MutationObserver(select);
+  const update = () => {
+    chooseTabStop(items.focused);
+  };
 
-  const read = (nodes: readonly Node[]) => {
-    const value = nodes.filter(isItem);
+  let slot!: HTMLSlotElement;
+  let assigned: readonly Node[] = [];
+  // The names whose definition is awaited. A wait holds the name and not the
+  // element, so an element that leaves the items isn't kept reachable when its
+  // name is never defined.
+  const awaited = new Set<string>();
+
+  const observer = new MutationObserver((records) => {
+    // Only nested items observe a subtree's elements.
+    if (records.some(({ type }) => type === 'childList')) {
+      read();
+    } else {
+      update();
+    }
+  });
+
+  const getCandidates = () =>
+    nested
+      ? assigned.flatMap((node) =>
+          node instanceof Element ? [node, ...node.querySelectorAll('*')] : [],
+        )
+      : assigned;
+
+  const read = () => {
+    const candidates = getCandidates();
+    const value = candidates.filter(
+      (node): node is T => node instanceof Element && isItem(node),
+    );
     items.value = value;
-    select();
+    update();
 
     observer.disconnect();
 
-    for (const item of value) {
-      observer.observe(item, { attributeFilter: ['hidden', 'disabled'] });
+    if (nested) {
+      for (const node of assigned) {
+        if (node instanceof Element) {
+          observer.observe(node, {
+            attributeFilter: ['hidden', 'disabled'],
+            childList: true,
+            subtree: true,
+          });
+        }
+      }
+    } else {
+      for (const item of value) {
+        observer.observe(item, { attributeFilter: ['hidden', 'disabled'] });
+      }
     }
-  };
 
-  // While the host was out, no item had a computed `display`.
-  useConnected(host, select);
-
-  const createEdgeHandler =
-    (edge: Edge): KeyboardListener =>
-    (event: KeyboardEvent) => {
-      if (!hasKeyModifier(event)) {
-        const target = items.focusEdge(edge);
-        if (!target) return;
-
-        // Prevent scrolling when moving focus via Home/End.
-        event.preventDefault();
-        notifyFocused(target);
-      }
-    };
-
-  const createStepHandler =
-    (direction: Direction): KeyboardListener =>
-    (event: KeyboardEvent) => {
-      if (!hasKeyModifier(event)) {
-        const target = items.focus(items.step(direction));
-        if (!target) return;
-
-        // Move focus (wrapping) and emit selection.
-        event.preventDefault();
-        notifyFocused(target);
-      }
-    };
-
-  useSlot(host, slotSelector, (slot, nodes) => {
-    read(nodes);
-
-    for (const node of nodes) {
+    for (const node of candidates) {
       // A customized built-in element is never an item, and its local name is
       // no name that `whenDefined` accepts.
       if (
         node instanceof HTMLElement &&
         node.localName.includes('-') &&
-        !node.matches(':defined')
+        !node.matches(':defined') &&
+        !awaited.has(node.localName)
       ) {
-        void customElements.whenDefined(node.localName).then(() => {
-          const current = slot.assignedNodes();
-
-          if (current.includes(node)) {
-            // A node cloned from a template isn't upgraded by its definition
-            // until it is connected.
-            customElements.upgrade(node);
-            read(current);
-          }
+        const name = node.localName;
+        awaited.add(name);
+        void customElements.whenDefined(name).then(() => {
+          readDefined(name);
         });
       }
     }
-  });
+  };
 
-  const hasRtl = () =>
-    // Mirror arrow key behavior in RTL layout.
-    getComputedStyle(host).direction === 'rtl';
+  const readDefined = (name: string) => {
+    awaited.delete(name);
+    assigned = slot.assignedNodes();
 
-  const right = createStepHandler(DIRECTION_RIGHT);
-  const left = createStepHandler(DIRECTION_LEFT);
+    const named = getCandidates().filter(
+      (node): node is Element =>
+        node instanceof Element && node.localName === name,
+    );
 
-  const previous = (event: KeyboardEvent) =>
-    hasRtl() ? right(event) : left(event);
-  const next = (event: KeyboardEvent) =>
-    hasRtl() ? left(event) : right(event);
+    if (named.length > 0) {
+      for (const node of named) {
+        // A node cloned from a template isn't upgraded by its definition until
+        // it is connected.
+        customElements.upgrade(node);
+      }
 
-  useKeyboard(host, {
-    Home: { down: createEdgeHandler(EDGE_FIRST) },
-    End: { down: createEdgeHandler(EDGE_LAST) },
-    ArrowLeft: { down: previous },
-    ArrowUp: { down: previous },
-    ArrowRight: { down: next },
-    ArrowDown: { down: next },
-  });
+      read();
+    }
+  };
 
-  useAttributes(host, {
-    value() {
-      // Keep tab stop in sync with controlled value updates.
-      select();
-    },
+  // While the host was out, no item had a computed `display`.
+  useConnected(host, update);
+
+  useSlot(host, slotSelector, (element, nodes) => {
+    slot = element;
+    assigned = nodes;
+    read();
   });
 
   useEvents(host, {
+    keydown(event) {
+      const { key } = event;
+      const isEdge = key === 'Home' || key === 'End';
+      const isVertical = key === 'ArrowUp' || key === 'ArrowDown';
+
+      if (
+        (!isEdge &&
+          !isVertical &&
+          key !== 'ArrowLeft' &&
+          key !== 'ArrowRight') ||
+        event.defaultPrevented ||
+        hasKeyModifier(event)
+      ) {
+        return;
+      }
+
+      // The target is retargeted to the host's tree, so a key from an item's
+      // shadow tree comes from the item.
+      const from = items.holding(event.target);
+      if (!from) {
+        return;
+      }
+
+      let target: T | undefined;
+
+      if (isEdge) {
+        target = items.eligible.at(key === 'Home' ? 0 : -1);
+      } else {
+        const axis = getAxis?.() ?? 'both';
+
+        if (axis === (isVertical ? 'horizontal' : 'vertical')) {
+          return;
+        }
+
+        const isBackward = key === 'ArrowLeft' || key === 'ArrowUp';
+        // Only the horizontal arrows follow the inline direction.
+        const isMirrored =
+          !isVertical && getComputedStyle(host).direction === 'rtl';
+        const step = isBackward === isMirrored ? 1 : -1;
+
+        target = items.step(from, step, stopAtEnds);
+
+        if (!target && stopAtEnds) {
+          onEnd?.(step < 0 ? 'first' : 'last', event);
+          return;
+        }
+      }
+
+      if (!target) {
+        return;
+      }
+
+      // Prevent scrolling when moving focus.
+      event.preventDefault();
+      items.choose(target);
+      target.focus();
+      onKeyFocus?.(target);
+    },
     focusin(event) {
       // Clicking an item should update the tab stop immediately.
-      const target = event
-        .composedPath()
-        .find(
-          (node): node is Item =>
-            isItem(node) && !node.disabled && items.contains(node),
-        );
+      const item = items.holding(event.target);
 
-      if (target) {
-        items.choose(target);
+      if (item && !item.hasAttribute('disabled')) {
+        items.choose(item);
+      }
+    },
+    focusout(event) {
+      // Focus moving into another item gives it the tab stop at its `focusin`.
+      // The related target is retargeted to the host's tree, and is `null`
+      // when focus leaves the document.
+      if (!items.holding(event.relatedTarget)) {
+        chooseTabStop(undefined);
       }
     },
   });
+
+  return update;
 }
