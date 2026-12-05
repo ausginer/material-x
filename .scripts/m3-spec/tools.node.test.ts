@@ -386,18 +386,20 @@ async function cacheDirectory(): Promise<URL> {
 
 /** A `fetch` that answers every address with `body` as a PNG. */
 function answer(body: Uint8Array<ArrayBuffer> | string): typeof fetch {
-  return async () =>
-    new Response(body, {
-      status: 200,
-      headers: { 'content-type': 'image/png' },
-    });
+  return () =>
+    Promise.resolve(
+      new Response(body, {
+        status: 200,
+        headers: { 'content-type': 'image/png' },
+      }),
+    );
 }
 
 describe('fetchImage (#540)', () => {
   it('should count a body that is not a PNG as not fetched, write no file and fail the run', async () => {
     const directory = await cacheDirectory();
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const exitCode = process.exitCode;
+    const { exitCode } = process;
     onTestFinished(() => {
       errors.mockRestore();
       process.exitCode = exitCode;
@@ -413,6 +415,24 @@ describe('fetchImage (#540)', () => {
       ),
       exitCode: process.exitCode,
     }).toEqual({ fetched: false, files: [], named: true, exitCode: 1 });
+  });
+
+  it('should refuse a body that has only the first byte of the PNG signature', async () => {
+    const directory = await cacheDirectory();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { exitCode } = process;
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+      process.exitCode = exitCode;
+    });
+
+    const fetched = await fetchImage(
+      IMAGE,
+      directory,
+      answer(new Uint8Array([0x89, 0, 0, 0, 0, 0, 0, 0])),
+    );
+
+    expect([fetched, await readdir(directory)]).toEqual([false, []]);
   });
 
   it('should fetch again an image whose cached file is not a PNG', async () => {
@@ -453,7 +473,7 @@ describe('fetchImage (#540)', () => {
   it('should refuse a PNG body under a GIF name', async () => {
     const directory = await cacheDirectory();
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    const exitCode = process.exitCode;
+    const { exitCode } = process;
     onTestFinished(() => {
       vi.restoreAllMocks();
       process.exitCode = exitCode;
