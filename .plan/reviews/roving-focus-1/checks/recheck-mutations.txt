@@ -1,0 +1,61 @@
+# chromium — python3 recheck-mutate.py chromium, at 46b52fc30
+## base [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  152 passed (152)']
+## base [chromium] tests/button-group ['Tests  318 passed (318)']
+## M0-controller-at-caba955d0 [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 151 passed (152)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M4-signal-ignored [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 149 passed (152)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1500 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:309 > useRovingTabindex > slot and tab stop management > should fall back to the first enabled item when neither value nor active item is usable
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:396 > useRovingTabindex > slot and tab stop management > should move the tab stop to the first item when the host value stops matching and focus chose none
+## M4-signal-ignored [chromium] tests/button-group ['Tests  1 failed | 317 passed (318)']
+   x |browser (chromium)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+## M16-nested-late-not-awaited [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1854 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M18-ancestor-display-not-read [chromium] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1824 > useRovingTabindex > nested items > should pass the items of a container whose style hides it on an arrow key
+   x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1834 > useRovingTabindex > nested items > should take the items of a container whose style hides it out of the tab stop at the next change
+## M19-group-signal-removed [chromium] tests/button-group ['Tests  1 failed | 317 passed (318)']
+   x |browser (chromium)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+
+# firefox — python3 recheck-mutate.py firefox, at 46b52fc30
+## base [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  152 passed (152)']
+## base [firefox] tests/button-group ['Tests  318 passed (318)']
+## M0-controller-at-caba955d0 [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 151 passed (152)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M4-signal-ignored [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 149 passed (152)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1500 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:309 > useRovingTabindex > slot and tab stop management > should fall back to the first enabled item when neither value nor active item is usable
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:396 > useRovingTabindex > slot and tab stop management > should move the tab stop to the first item when the host value stops matching and focus chose none
+## M4-signal-ignored [firefox] tests/button-group ['Tests  1 failed | 317 passed (318)']
+   x |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+## M16-nested-late-not-awaited [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1854 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M18-ancestor-display-not-read [firefox] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1824 > useRovingTabindex > nested items > should pass the items of a container whose style hides it on an arrow key
+   x |browser/firefox (firefox)| tests/controllers/useRovingTabindex.browser.test.ts:1834 > useRovingTabindex > nested items > should take the items of a container whose style hides it out of the tab stop at the next change
+## M19-group-signal-removed [firefox] tests/button-group ['Tests  1 failed | 317 passed (318)']
+   x |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+
+# webkit — python3 recheck-mutate.py webkit, at 46b52fc30
+## base [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  152 passed (152)']
+## base [webkit] tests/button-group ['Tests  318 passed (318)']
+## M0-controller-at-caba955d0 [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 151 passed (152)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M4-signal-ignored [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 149 passed (152)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1500 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:309 > useRovingTabindex > slot and tab stop management > should fall back to the first enabled item when neither value nor active item is usable
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:396 > useRovingTabindex > slot and tab stop management > should move the tab stop to the first item when the host value stops matching and focus chose none
+## M4-signal-ignored [webkit] tests/button-group ['Tests  1 failed | 317 passed (318)']
+   x |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+## M16-nested-late-not-awaited [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1854 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M18-ancestor-display-not-read [webkit] tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1824 > useRovingTabindex > nested items > should pass the items of a container whose style hides it on an arrow key
+   x |browser/webkit (webkit)| tests/controllers/useRovingTabindex.browser.test.ts:1834 > useRovingTabindex > nested items > should take the items of a container whose style hides it out of the tab stop at the next change
+## M19-group-signal-removed [webkit] tests/button-group ['Tests  1 failed | 317 passed (318)']
+   x |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+
+# Other affected files, unmutated, Chromium: slotted-content, axe, core/press-target.spec, button/SwitchCore — 4 files, 211 of 211 passed
