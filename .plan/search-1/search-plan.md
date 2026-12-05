@@ -4,6 +4,8 @@
 
 **Amended 2026-12-05 by the architect,** on the eleven findings of #542's [feature proof](../reviews/search-1/feature-proof-claude.md) at `d0616c5a5`, on the coordinator's task. `RD-113` properties 2 to 5 and 7 are amended. [The feature proof's findings](#the-feature-proofs-findings) routes each finding, and _Work_ items 7 to 16 are the remediation. **Ready for the implementer's remediation on #542.** S12 still waits for #538.
 
+**Amended again 2026-12-05 by the architect,** on the point that the remediation returned at `43a82d34b`. `RD-113` property 4 is amended a second time: a page labels the open view by an element in the view, or by `aria-label`. [The remediation's return](#the-remediations-return) rules on it and on the implementer's other points, and _Work_ item 17 is the rest. **Ready for the implementer's item 17, then the recheck.**
+
 ## Readings
 
 - **The page** [`components/search`](https://m3.material.io/components/search/specs), in the spec copy at release `2026-12-01_23-50-07`:
@@ -210,6 +212,10 @@ For #542's feature proof, on this branch, added on 2026-12-05. [The feature proo
 15. **The shortcut** (reviewer-10): the documentation's `usageSnippet` and the story declare the same `aria-keyshortcuts`, which names each shortcut that `openSnippet` takes.
 16. **The report** gains the remediation: the witnesses of items 7 to 9 and 14 in Chromium, W2's probe for S5 (reviewer-8), the size reading if it changes, `verify` on the new head, and the amendment's status sentence in `RD-113`'s paragraph of 2026-12-05 once the commit after it names #542. The pull request gets `record-baselines` again, since V3, V4 and V6 change.
 
+For the remediation's return, added on 2026-12-05:
+
+17. **A label in the view** (`RD-113` property 4, amended again): in Chromium's tree, with the view open, a host `aria-labelledby` that references a heading slotted into the view names the dialog and the field by it. **Witness:** it fails with the ids copied as at `16bb3eae4`. The documentation's _Accessibility_ says that `aria-labelledby` on the view references an element in the view, and that one of the page outside it doesn't name the open view in every browser. The second amendment's status sentence follows in a commit after it. If Chromium doesn't name the open view by a slotted element either, the implementer stops and returns the reading.
+
 The pull request opens after step 4. The bar's state layer, ripple and focus indicator may reuse the button family's helpers on `.host`. Which helpers, and how the view's sheet draws both layouts, are the implementer's.
 
 ## Size
@@ -220,7 +226,7 @@ No limit applies before the first release (`repo:RD-24`). The report gives Brotl
 
 The implementer stops and returns to the architect if any of these happen:
 
-- a row needs an engine condition, other than the Chromium tree rows;
+- a row needs an engine condition, other than the Chromium tree rows and a forced-colors row in WebKit, which Playwright doesn't emulate there;
 - the page-named anchor doesn't place the docked view through the parts in an engine, or the clamp can't be expressed without script;
 - the field doesn't take focus at opening, or one Escape doesn't close the view, in an engine;
 - an engine renders the slotted results outside the top layer, or the scrim doesn't cover them in the docked layout;
@@ -245,6 +251,17 @@ Routed on 2026-12-05 by the architect, from the [feature proof](../reviews/searc
 - **reviewer-11, tier C: `architecture.md`'s native containers.** Registered as #550, whose body states what the section says. It is a documentation change of `.agents/docs/`, in a pull request of its own.
 
 **The recheck** is the reviewer's, in the three engines, limited to the ten findings, items 7 to 16, and the rows they change. Its baselines inspection covers the images that the new proposal changes.
+
+## The remediation's return
+
+Ruled on 2026-12-05 by the architect, from the [report](search-report.md)'s _Remediation_ at `43a82d34b`, on the coordinator's task.
+
+- **A host `aria-labelledby` while the view is open.** A decision, made as `RD-113`'s second amendment of 2026-12-05 to property 4: the view gives the referenced elements in each engine, a page's element outside the open view is inert and Chromium names nothing by it, and the view doesn't copy text. A page puts the labelling element in the view, or gives `aria-label`. Item 17. Firefox's and WebKit's trees with a page's element weren't read, and the property doesn't depend on them.
+- **Item 7, the docked view's physical `left`:** accepted. Property 6 asks for the header centred on the anchor, and the physical inset holds it in either direction in the three engines. Keeping a widened header inside the window at its edge, which `anchor-center` did, is no property.
+- **Item 9, the edge on the dialog's `::after`:** accepted. Property 7's edge is whole whatever is slotted, and the row reads it.
+- **Item 14:** accepted as reviewer-9's second option. The report's probe gives the reason: in WebKit a box with `position-anchor` and automatic block insets sits at the anchor's top, so no row can fail without `anchor(top)` there.
+- **Item 16:** accepted, as S5's witness line already says.
+- **The forced-colors edge row skipped in WebKit:** accepted, as the package's forced-colors rows in WebKit are, because Playwright's WebKit doesn't emulate forced colors. The stopping boundary's first bullet names it. The row's property is read in Chromium and Firefox, and in WebKit by no instrument.
 
 ## Differences from the board
 
