@@ -1,0 +1,14 @@
+# #561's witness, 2026-12-05: .plan/baselines-pathspec-1/probes/collect-pathspecs.sh, run on baselines.yml at origin/main and on this branch.
+== baselines.yml at origin/main 5ba74dbf4: git version 2.47.3
+pathspec: packages/*/tests/**/__screenshots__/**
+accept pattern: packages/[^/]+/tests/([^/]+/)*__screenshots__/([^/]+/)*[^/]+\.png
+listed, accepted: packages/p/tests/x/__screenshots__/b.test.ts/r.png
+listed, accepted: packages/p/tests/x/y/__screenshots__/c.test.ts/r.png
+
+== baselines.yml on repo/baselines-pathspec-1: git version 2.47.3
+pathspec: packages/*/tests/__screenshots__/**
+pathspec: packages/*/tests/**/__screenshots__/**
+accept pattern: packages/[^/]+/tests/([^/]+/)*__screenshots__/([^/]+/)*[^/]+\.png
+listed, accepted: packages/p/tests/__screenshots__/a.test.ts/r.png
+listed, accepted: packages/p/tests/x/__screenshots__/b.test.ts/r.png
+listed, accepted: packages/p/tests/x/y/__screenshots__/c.test.ts/r.png
