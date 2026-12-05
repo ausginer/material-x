@@ -248,7 +248,9 @@ class RovingItems<T extends HTMLElement> {
  * connects, and when a slotted element is defined later. With
  * `options.nested`, it is also chosen again when an element is added to or
  * removed from the assigned elements' subtrees, or a `hidden` or `disabled`
- * attribute changes on any element in them.
+ * attribute changes on any element in them, and when an element in them is
+ * defined later. The controller awaits a custom element name's definition at
+ * most once at a time, and a wait keeps no element reachable.
  *
  * `Home` and `End` move focus to the first and the last item that can take
  * focus, and the arrows of `options.getAxis` to the previous and the next one,
@@ -298,8 +300,10 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
 
   let slot!: HTMLSlotElement;
   let assigned: readonly Node[] = [];
-  // The elements whose definition is awaited, so that each is awaited once.
-  const awaited = new WeakSet<Element>();
+  // The names whose definition is awaited. A wait holds the name and not the
+  // element, so an element that leaves the items isn't kept reachable when its
+  // name is never defined.
+  const awaited = new Set<string>();
 
   const observer = new MutationObserver((records) => {
     // Only nested items observe a subtree's elements.
@@ -310,12 +314,15 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     }
   });
 
-  const read = () => {
-    const candidates = nested
+  const getCandidates = () =>
+    nested
       ? assigned.flatMap((node) =>
           node instanceof Element ? [node, ...node.querySelectorAll('*')] : [],
         )
       : assigned;
+
+  const read = () => {
+    const candidates = getCandidates();
     const value = candidates.filter(
       (node): node is T => node instanceof Element && isItem(node),
     );
@@ -347,24 +354,33 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
         node instanceof HTMLElement &&
         node.localName.includes('-') &&
         !node.matches(':defined') &&
-        !awaited.has(node)
+        !awaited.has(node.localName)
       ) {
-        awaited.add(node);
-        void customElements.whenDefined(node.localName).then(() => {
-          readDefined(node);
+        const name = node.localName;
+        awaited.add(name);
+        void customElements.whenDefined(name).then(() => {
+          readDefined(name);
         });
       }
     }
   };
 
-  const readDefined = (node: HTMLElement) => {
-    awaited.delete(node);
+  const readDefined = (name: string) => {
+    awaited.delete(name);
     assigned = slot.assignedNodes();
 
-    if (assigned.some((root) => root.contains(node))) {
-      // A node cloned from a template isn't upgraded by its definition until
-      // it is connected.
-      customElements.upgrade(node);
+    const named = getCandidates().filter(
+      (node): node is Element =>
+        node instanceof Element && node.localName === name,
+    );
+
+    if (named.length > 0) {
+      for (const node of named) {
+        // A node cloned from a template isn't upgraded by its definition until
+        // it is connected.
+        customElements.upgrade(node);
+      }
+
       read();
     }
   };

@@ -445,6 +445,14 @@ describe('mx-connected-button-group selection following focus', () => {
 
     expect(members.map((member) => member.tabIndex)).toEqual([0, -1, -1]);
   });
+
+  it('should move the tab stop to the button of a value that the page sets while focus is outside', async () => {
+    const { group, members } = await mountGroup('one');
+
+    group.setAttribute('value', 'three');
+
+    expect(members.map((member) => member.tabIndex)).toEqual([-1, -1, 0]);
+  });
 });
 
 describe('mx-connected-button-group with members that cannot take focus', () => {

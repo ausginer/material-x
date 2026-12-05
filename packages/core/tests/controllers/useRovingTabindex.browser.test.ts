@@ -1,5 +1,13 @@
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+  type Mock,
+} from 'vitest';
 import { userEvent as browserUserEvent } from 'vitest/browser';
 import { useAttributes } from '../../src/controllers/useAttributes.ts';
 import {
@@ -1813,6 +1821,27 @@ describe('useRovingTabindex', () => {
       expect(document.activeElement).toBe(items[0]);
     });
 
+    it('should pass the items of a container whose style hides it on an arrow key', async () => {
+      const { containers, items } = await mountNested();
+
+      containers[1]!.style.display = 'none';
+      items[1]!.focus();
+      await userEvent.setup().keyboard('{ArrowDown}');
+
+      expect(document.activeElement).toBe(items[0]);
+    });
+
+    it('should take the items of a container whose style hides it out of the tab stop at the next change', async () => {
+      const { containers, items } = await mountNested();
+
+      containers[0]!.style.display = 'none';
+      // A change that the controller observes.
+      items[3]!.disabled = true;
+      await nextFrame();
+
+      expectTabStop(items, items[2]);
+    });
+
     it('should take an item disabled in a container out of the tab stop', async () => {
       const { items } = await mountNested();
 
@@ -1840,6 +1869,25 @@ describe('useRovingTabindex', () => {
       await nextFrame();
 
       expect(late.tabIndex).toBe(0);
+    });
+
+    it('should await a name that is never defined once, whatever elements of it come and go', async () => {
+      const { containers } = await mountNested();
+      const name = nameCE();
+      const whenDefined = vi.spyOn(customElements, 'whenDefined');
+      onTestFinished(() => {
+        whenDefined.mockRestore();
+      });
+
+      for (let i = 0; i < 5; i++) {
+        containers[0]!.replaceChildren(document.createElement(name));
+        // oxlint-disable-next-line no-await-in-loop -- each content is read before the next replaces it
+        await nextFrame();
+      }
+
+      expect(
+        whenDefined.mock.calls.filter(([awaited]) => awaited === name),
+      ).toHaveLength(1);
     });
   });
 
