@@ -61,3 +61,7 @@ No code, SH-T4 or baseline changed: the diff touches only the two comments and t
   - browser engines: no browser row or source used by one changed. CI's three engines ran the shape's browser rows;
   - the Storybook page in a running Storybook: `docs` built it;
   - mutations: the repair of reviewer-1 is a build step, and its witness is the clean-tree run, which failed at `ece093b16`.
+
+## recheck-1, confirmed at `33929e905`
+
+`33929e905` changes only `RD-121`: the amendment's status sentence keeps its _"**Unimplemented:** … at `b6287c21e`"_ and is followed by _"**Implemented** by #544: the notice's Changes from the source, the comment on `normalized` and `shape.mdx`'s deltas name the difference."_, as `documentation.md` §6 asks. recheck-1 is repaired. `verify` passed on `3267c9474`, the last commit that changed more than records (run 47547313468), and on `33929e905` (run 47550061997). **The review accepts #544 at `33929e905`.**
