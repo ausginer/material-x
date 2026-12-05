@@ -1,0 +1,154 @@
+# Recheck of #547 at 3d6dfbe77, 2026-12-05, slot h, one engine at a time (MX_TEST_ENGINES).
+
+## Mutations of src/card/styles/interactive/main.styles.css, each alone, then tests/card/interactive-card.spec.browser.test.ts (probes/recheck-mutate.ts.txt)
+### chromium
+M1 host display: contents: Tests  15 failed | 99 passed (114)
+   - mx-link-card filled box (IC-2) > should be a block box, as mx-card's host is
+   - mx-link-card elevated box (IC-2) > should be a block box, as mx-card's host is
+   - mx-link-card outlined box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card filled box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card elevated box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card outlined box (IC-2) > should be a block box, as mx-card's host is
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a centred flex column
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in an inline block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+   - mx-link-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+   - mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+M2 native block-size auto: Tests  2 failed | 112 passed (114)
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+M3 slot display: contents: Tests  1 failed | 113 passed (114)
+   - the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+M4 :focus for :focus-visible: Tests  8 failed | 106 passed (114)
+   - mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   - mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+M5 native display: flow-root: Tests  1 failed | 113 passed (114)
+   - the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+M6 native inline-size auto: Tests  5 failed | 109 passed (114)
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+   - mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   - mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+### firefox
+M1 host display: contents: Tests  15 failed | 99 passed (114)
+   - mx-link-card filled box (IC-2) > should be a block box, as mx-card's host is
+   - mx-link-card elevated box (IC-2) > should be a block box, as mx-card's host is
+   - mx-link-card outlined box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card filled box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card elevated box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card outlined box (IC-2) > should be a block box, as mx-card's host is
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a centred flex column
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in an inline block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+   - mx-link-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+   - mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+M2 native block-size auto: Tests  2 failed | 112 passed (114)
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+M3 slot display: contents: Tests  1 failed | 113 passed (114)
+   - the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+M4 :focus for :focus-visible: Tests  8 failed | 106 passed (114)
+   - mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   - mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+M5 native display: flow-root: Tests  1 failed | 113 passed (114)
+   - the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+M6 native inline-size auto: Tests  5 failed | 109 passed (114)
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+   - mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   - mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+### webkit
+M1 host display: contents: Tests  15 failed | 97 passed | 2 skipped (114)
+   - mx-link-card filled box (IC-2) > should be a block box, as mx-card's host is
+   - mx-link-card elevated box (IC-2) > should be a block box, as mx-card's host is
+   - mx-link-card outlined box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card filled box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card elevated box (IC-2) > should be a block box, as mx-card's host is
+   - mx-button-card outlined box (IC-2) > should be a block box, as mx-card's host is
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a centred flex column
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in an inline block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+   - mx-link-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+   - mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+M2 native block-size auto: Tests  2 failed | 110 passed | 2 skipped (114)
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+M3 slot display: contents: Tests  1 failed | 111 passed | 2 skipped (114)
+   - the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+M4 :focus for :focus-visible: Tests  8 failed | 104 passed | 2 skipped (114)
+   - mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   - mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   - mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+M5 native display: flow-root: Tests  1 failed | 111 passed | 2 skipped (114)
+   - the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+M6 native inline-size auto: Tests  5 failed | 107 passed | 2 skipped (114)
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+   - the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+   - mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   - mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+
+## Unmutated, one engine at a time: tests/card with probes/width-probe.browser.test.ts copied in
+chromium: 217 passed, plus the probe, which reports by throwing
+firefox:  207 passed | 10 skipped, plus the probe
+webkit:   205 passed | 12 skipped, plus the probe
+PROBE {"engine":"chromium","supports":{"stretch":true,"webkitFill":true,"mozAvailable":false},"block400":{"mx-card":400,"mx-link-card":400,"mx-button-card":400,"buttonComputed":"400px"},"flexRow600":{"mx-card":70,"mx-link-card":70,"mx-button-card":70,"buttonComputed":"70.4844px"},"flexCol400center":{"mx-card":70,"mx-link-card":70,"mx-button-card":70,"buttonComputed":"70.4844px"},"grid400":{"mx-card":200,"mx-link-card":200,"mx-button-card":200,"buttonComputed":"200px"},"rowOfThree":[70,70,70],"rowMixed":[70,164,70,164]}
+PROBE {"engine":"firefox","supports":{"stretch":false,"webkitFill":true,"mozAvailable":true},"block400":{"mx-card":400,"mx-link-card":400,"mx-button-card":400,"buttonComputed":"400px"},"flexRow600":{"mx-card":71,"mx-link-card":71,"mx-button-card":71,"buttonComputed":"70.5px"},"flexCol400center":{"mx-card":71,"mx-link-card":71,"mx-button-card":71,"buttonComputed":"70.5px"},"grid400":{"mx-card":200,"mx-link-card":200,"mx-button-card":200,"buttonComputed":"200px"},"rowOfThree":[71,71,71],"rowMixed":[71,164,71,164]}
+PROBE {"engine":"webkit","supports":{"stretch":true,"webkitFill":true,"mozAvailable":false},"block400":{"mx-card":400,"mx-link-card":400,"mx-button-card":400,"buttonComputed":"400px"},"flexRow600":{"mx-card":70,"mx-link-card":70,"mx-button-card":70,"buttonComputed":"70.484375px"},"flexCol400center":{"mx-card":70,"mx-link-card":70,"mx-button-card":70,"buttonComputed":"70.484375px"},"grid400":{"mx-card":200,"mx-link-card":200,"mx-button-card":200,"buttonComputed":"200px"},"rowOfThree":[70,70,70],"rowMixed":[70,164,70,164]}
+
+## axe, Chromium, --project browser tests/axe.browser.test.ts
+unmutated: Tests 117 passed (117)
+the two 'inert content' fixtures without inert: Tests 1 failed | 116 passed (117)
+  FAIL tests/axe.browser.test.ts:723 > axe-core > mx-button-card > should have exactly its listed violations: inert content
+
+## traits-baseline, Chromium, on the branch: Tests 1 passed (1)
+
+## Sizes, brotli, just size-reading; base: the head with files.json, package.json, preflight-restore.css and src/react.ts at 4fbd20e92
+card/card 1303 1303
+card/link-card - 3397
+card/button-card - 3308
+complete 40748 41001
+
+## verify run 47548812097 on 3d6dfbe77 (pull_request): failure
+chromium: Tests 1 failed | 8544 passed | 16 skipped (8561)
+firefox:  Tests 1 failed | 6886 passed | 1 expected fail | 316 skipped (7204)
+webkit:   Tests 1 failed | 6864 passed | 7 expected fail | 332 skipped (7204)
+The one failure in each: tests/traits-baseline.browser.test.ts > should keep the runtime shape of every element.
+Snapshot diff, at two places (the entries of the two new elements):
+-       "NavigationLike": false,
++       "NavigationBarLike": false,
++       "NavigationRailLike": false,
+The pull_request run tests the merge with main, which holds fbdfb737a (#525), and #525 replaced the trait. The branch is 7 commits behind origin/main.
+Passed in each job: tests/card/card.browser, link-card.browser, button-card.browser, interactive-card.spec.browser (114), card.spec.browser (51).
+Chromium also passed axe.browser (119 rows, with main's) and the visual rows link-card (7) and card (1). axe is skipped in firefox and webkit.
