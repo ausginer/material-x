@@ -77,8 +77,8 @@ describe('useDisableableLinkable', () => {
     expect([
       native.getAttribute('href'),
       native.ariaDisabled,
-      native.tabIndex,
-    ]).toEqual([null, 'true', -1]);
+      native.getAttribute('tabindex'),
+    ]).toEqual([null, 'true', null]);
   });
 
   it('should disable native navigation and focus while disabled', () => {
@@ -97,7 +97,7 @@ describe('useDisableableLinkable', () => {
 
     expect(native).not.toHaveAttribute('href');
     expect(native.ariaDisabled).toBe('true');
-    expect(native.tabIndex).toBe(-1);
+    expect(native).not.toHaveAttribute('tabindex');
   });
 
   it('should restore the latest host href when re-enabled', () => {
@@ -155,7 +155,7 @@ describe('useDisableableLinkable', () => {
     el.setAttribute('tabindex', '3');
     el.setAttribute('disabled', '');
 
-    expect(native.tabIndex).toBe(-1);
+    expect(native).not.toHaveAttribute('tabindex');
 
     el.removeAttribute('disabled');
 

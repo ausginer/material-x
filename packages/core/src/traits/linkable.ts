@@ -46,10 +46,12 @@ export function useLinkable(
  * from each of its sources.
  *
  * @remarks
- * Call after {@link useLinkable}. While disabled: clears `href`, sets
- * `tabIndex` to `-1`, and sets the component's own `aria-disabled`. On
- * re-enable: removes that value, and restores the host's `href` and `tabindex`.
- * A host's `aria-disabled` is `useARIA`'s. Also blocks click propagation while
+ * Call after {@link useLinkable}. While disabled: clears `href`, removes
+ * `tabindex`, and sets the component's own `aria-disabled`. An anchor without
+ * `href` and `tabindex` can't take focus, from a press, <kbd>Tab</kbd> or
+ * `focus()`, as a disabled native button can't. On re-enable: removes that
+ * value, and restores the host's `href` and `tabindex`. A host's
+ * `aria-disabled` is `useARIA`'s. Also blocks click propagation while
  * disabled.
  *
  * @param host - Host element that owns the navigation attributes.
@@ -92,7 +94,7 @@ export function useDisableableLinkable(
 
     if (disabled) {
       setOwnARIA(target, 'aria-disabled', 'true');
-      target.tabIndex = -1;
+      setAttribute(target, 'tabindex', null);
       setAttribute(target, 'href', null);
     } else {
       setOwnARIA(target, 'aria-disabled', null);
