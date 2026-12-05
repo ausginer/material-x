@@ -116,10 +116,10 @@ export default class Switch extends SwitchConstructor {
     useHostCheckableBehavior(this, activator, handle, ['Enter']);
 
     // The press wave is drawn on the state layer, the handle's box.
-    useRipple(this, handle, handle);
+    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, handle);
 
     // TODO: Remove when :has-slotted and :host:has() are baseline.
-    useHasSlottedPolyfill(this);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }
 }
 

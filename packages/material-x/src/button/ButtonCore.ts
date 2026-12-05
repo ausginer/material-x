@@ -54,9 +54,14 @@ export type ButtonLikeProps = Props<typeof ButtonLike>;
 
 type ButtonLikeAttribute = 'color' | 'size' | 'shape';
 
+/**
+ * The traits of a button and of an element that gives them to its buttons,
+ * such as a button group, which has no control to forward focus to.
+ */
+export type ButtonLikeTraits = readonly [typeof ButtonLike, typeof Disableable];
+
 export type ButtonCoreTraits = readonly [
-  typeof ButtonLike,
-  typeof Disableable,
+  ...ButtonLikeTraits,
   typeof FocusForwarding,
 ];
 
@@ -111,7 +116,8 @@ export function useButtonCore(
 
 /**
  * Attaches a button's behavior to its target, the native element of its shadow
- * tree that the component finds and passes: the host's ARIA, focus and ripple.
+ * tree, and to its `.ripple` element, both of which the component finds and
+ * passes: the host's ARIA, focus and ripple.
  *
  * A button's `disabled`, `color`, `size` and `shape` each have two sources:
  * the button's own attribute and the value of its button group. Each
@@ -132,6 +138,7 @@ export function useButtonCore(
 export function useButtonBehavior(
   host: ButtonCore,
   target: HTMLElement,
+  ripple: HTMLElement,
   setDisabled: (disabled: boolean) => void = (disabled) =>
     target.toggleAttribute('disabled', disabled),
 ): void {
@@ -139,7 +146,7 @@ export function useButtonBehavior(
 
   useFocusForwarding(host, target);
 
-  useRipple(host, target, target);
+  useRipple(host, ripple, target);
 
   const innards = internals(host);
   let isGroupDisabled = false;

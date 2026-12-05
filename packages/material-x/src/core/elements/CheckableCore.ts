@@ -53,6 +53,12 @@ export type CheckableCore = InstanceType<
   Composed<typeof ControlledElement, CheckableCoreTraits>
 >;
 
+/**
+ * Gives a checkable control whose control is a native `<input>` its shadow
+ * root, which delegates focus to the input.
+ *
+ * @returns The host's shadow root.
+ */
 export function useCheckableCore(
   host: CheckableCore,
   templates: readonly HTMLTemplateElement[],
@@ -68,9 +74,14 @@ export function useCheckableCore(
   });
 }
 
+/**
+ * Attaches a checkable control's behavior to its `<input>` and its `.ripple`
+ * element, both of which the component finds in its root.
+ */
 export function useCheckableBehavior(
   host: CheckableCore,
   target: HTMLInputElement,
+  ripple: HTMLElement,
 ): void {
   const innards = internals(host);
 
@@ -95,7 +106,7 @@ export function useCheckableBehavior(
     }),
   });
 
-  useRipple(host);
+  useRipple(host, ripple);
 
   // The component is controlled, but the native input's activation changes
   // its own `checked`. Once the consumer's `change` handlers have run, the

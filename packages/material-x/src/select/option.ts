@@ -92,7 +92,7 @@ export default class Option extends OptionConstructor {
     });
 
     // TODO: Remove when :has-slotted is baseline.
-    useHasSlottedPolyfill(this);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }
 
   override get value(): string {

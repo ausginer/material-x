@@ -85,7 +85,8 @@ const UNMIRRORED_ARIA: readonly string[] = [
 /**
  * Names and describes `input` by elements. The name's sources, in order, are
  * the host's `aria-labelledby`, the label slot, the host's `aria-label`, which
- * `useARIA` mirrors, and the `<label>`s of the host.
+ * `useARIA` mirrors, and the `<label>`s of the host. `label` is the label
+ * slot's container, which names `input`, and `slot` the slot.
  *
  * @remarks Call after `useARIA`, which removes the attributes that hold the
  * references.
@@ -93,9 +94,9 @@ const UNMIRRORED_ARIA: readonly string[] = [
 function useSliderReferences(
   host: ControlledElement,
   input: HTMLInputElement,
+  label: HTMLElement,
+  slot: HTMLSlotElement,
 ): void {
-  const label = host.shadowRoot!.querySelector<HTMLElement>('.label')!;
-  const slot = label.querySelector('slot')!;
   const innards = internals(host);
 
   const resolve = () => {
@@ -333,7 +334,8 @@ export default class Slider extends SliderConstructor {
 
       return name === 'aria-valuetext' ? (value ?? this.valuetext) : value;
     });
-    useSliderReferences(this, input);
+    const label = root.querySelector<HTMLElement>('.label')!;
+    useSliderReferences(this, input, label, label.querySelector('slot')!);
 
     useEvents(
       this,

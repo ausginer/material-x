@@ -6,6 +6,7 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
 import { type ListCoreCSSProperties, useListCore } from './ListCore.ts';
 import type { ReorderEvent } from './reorder-event.ts';
+import template from './sortable-list.tpl.html' with { type: 'html' };
 import sortableStyles from './styles/sortable/main.css.ts' with { type: 'css' };
 import { useSortable } from './useSortable.ts';
 
@@ -93,8 +94,12 @@ const SortableListConstructor: Composed<
 export default class SortableList extends SortableListConstructor {
   constructor() {
     super();
-    useListCore(this, [sortableStyles]);
-    useSortable(this);
+    const root = useListCore(this, template, [sortableStyles]);
+    useSortable(
+      this,
+      root.querySelector('slot')!,
+      root.querySelector<HTMLElement>('.aria-notify')!,
+    );
   }
 }
 

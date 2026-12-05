@@ -63,7 +63,11 @@ export default class IconButton extends IconButtonConstructor {
       mainIconStyles,
     ]);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
-    useButtonBehavior(this, target);
+    useButtonBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
+    );
     useIconButtonCore(this);
     useFormActivation(this);
   }

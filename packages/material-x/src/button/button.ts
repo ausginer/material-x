@@ -77,7 +77,11 @@ export default class Button extends ButtonConstructor {
       tonalStyles,
     ]);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
-    useButtonBehavior(this, target);
+    useButtonBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
+    );
     useNameable(this, target);
     useTypeable(this, target);
     useFormActivation(this);

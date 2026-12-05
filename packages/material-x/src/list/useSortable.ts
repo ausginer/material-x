@@ -126,14 +126,17 @@ function createProposal(
 }
 
 /**
- * Makes `host`'s slotted items sortable with `@ydinjs/drag`: the controller of
- * each connection, the items' semantics through the list's context, and the
- * `reorder` event of each proposed move. `host` has rendered its shadow tree,
- * with one `slot`.
+ * Makes the items of `host`'s `slot` sortable with `@ydinjs/drag`: the
+ * controller of each connection, the items' semantics through the list's
+ * context, and the `reorder` event of each proposed move. The list announces
+ * each move in `region`, its live region.
  */
-export function useSortable(host: ControlledElement): void {
-  const notify = useAriaNotifyPolyfill(host);
-  const slot = host.shadowRoot!.querySelector<HTMLSlotElement>('slot')!;
+export function useSortable(
+  host: ControlledElement,
+  slot: HTMLSlotElement,
+  region: HTMLElement,
+): void {
+  const notify = useAriaNotifyPolyfill(host, region);
   const read = (): readonly ControlledElement[] =>
     slot
       .assignedElements()

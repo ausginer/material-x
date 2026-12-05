@@ -84,7 +84,11 @@ export default class Radio extends RadioConstructor {
     super();
     const root = useCheckableCore(this, [radioTemplate], {}, [defaultStyles]);
     const target = root.querySelector<HTMLInputElement>('#input')!;
-    useCheckableBehavior(this, target);
+    useCheckableBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
+    );
   }
 }
 

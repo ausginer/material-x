@@ -55,7 +55,8 @@ const NavigationRailConstructor: Composed<
 export default class NavigationRail extends NavigationRailConstructor {
   constructor() {
     super([railStyles], ['expanded', (value) => value !== null], template);
-    useHasSlottedPolyfill(this);
+    // `NavigationCore`'s constructor gives the shadow root and can't return it.
+    useHasSlottedPolyfill(this, this.shadowRoot!.querySelectorAll('slot'));
   }
 }
 

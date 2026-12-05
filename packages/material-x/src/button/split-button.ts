@@ -20,7 +20,7 @@ import '../icon/icon.ts';
 import './button.ts';
 import {
   ButtonLike,
-  type ButtonCoreTraits,
+  type ButtonLikeTraits,
   type ButtonCoreProps,
   type ButtonSharedCSSProperties,
 } from './ButtonCore.ts';
@@ -43,7 +43,7 @@ export type SplitButtonCSSProperties = ButtonSharedCSSProperties;
 
 const SplitButtonConstructor: Composed<
   ControlledElementConstructor,
-  [...ButtonCoreTraits, typeof SplitButtonLike]
+  [...ButtonLikeTraits, typeof SplitButtonLike]
 > = compose(ControlledElement);
 
 /**

@@ -1,1 +1,10 @@
-<a class="host" part="impl"></a>
+<a class="host" part="impl">
+  <slot class="lead" name="lead"></slot>
+  <div class="content">
+    <slot class="overline" name="overline"></slot>
+    <slot class="label"></slot>
+    <slot class="support" name="support"></slot>
+  </div>
+  <slot class="trail" name="trail"></slot>
+  <div class="ripple"></div>
+</a>

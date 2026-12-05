@@ -104,7 +104,7 @@ export default class FAB extends FABConstructor {
 
     useFocusForwarding(this, target);
 
-    useRipple(this, target, target);
+    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
 
     useDisableable(this, target);
 

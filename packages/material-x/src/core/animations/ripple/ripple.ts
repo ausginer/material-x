@@ -169,16 +169,17 @@ function shouldReactToEvent(
   return isTouch(event) || isPrimaryButton;
 }
 
+/**
+ * Draws the press ripple on `rippleElement`, the component's own `.ripple`
+ * element, for the presses on `rippleHost`, which sizes the wave and places
+ * its origin.
+ */
 export function useRipple(
   host: ControlledElement,
-  container: DocumentFragment | HTMLElement = host.shadowRoot!,
+  rippleElement: HTMLElement,
   rippleHost: HTMLElement = host,
 ): void {
   host.shadowRoot!.adoptedStyleSheets.push(css);
-
-  const rippleElement = document.createElement('div');
-  rippleElement.classList.add('ripple');
-  container.append(rippleElement);
 
   let state: State = INACTIVE;
   let scaleAnimation: Animation | undefined;

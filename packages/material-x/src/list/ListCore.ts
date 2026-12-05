@@ -1,6 +1,5 @@
 import type { ControlledElement } from '@ydinjs/core/element.js';
 import { useCore } from '../core/utils/useCore.ts';
-import template from './list.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 
 export type ListCoreCSSProperties = Readonly<{
@@ -9,12 +8,18 @@ export type ListCoreCSSProperties = Readonly<{
 }>;
 
 /**
- * Sets up the template, role and styles that `mx-list` and `mx-sortable-list`
- * share, and then `styles`.
+ * Gives a list its shadow root, with `template`, the role and the styles that
+ * `mx-list` and `mx-sortable-list` share, and then `styles`.
+ *
+ * @returns The host's shadow root.
  */
 export function useListCore(
   host: ControlledElement,
+  template: HTMLTemplateElement,
   styles: ReadonlyArray<CSSStyleSheet | string> = [],
 ): ShadowRoot {
-  return useCore(host, [template], { role: 'list' }, [defaultStyles, ...styles]);
+  return useCore(host, [template], { role: 'list' }, [
+    defaultStyles,
+    ...styles,
+  ]);
 }

@@ -56,7 +56,7 @@ export default class TopAppBar extends ControlledElement {
   constructor() {
     super();
     const root = useCore(this, [template], {}, [defaultStyles]);
-    useHasSlottedPolyfill(this);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
 
     // The popover is in the top layer, where the page's styles don't move it and
     // its containing block is the document's initial one rather than the host.

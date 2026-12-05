@@ -104,7 +104,11 @@ export default class Checkbox extends CheckboxConstructor {
     const input = root.querySelector<HTMLInputElement>('#input')!;
     const icon = root.querySelector<Icon>('.icon')!;
 
-    useCheckableBehavior(this, input);
+    useCheckableBehavior(
+      this,
+      input,
+      root.querySelector<HTMLElement>('.ripple')!,
+    );
 
     const innards = internals(this);
 

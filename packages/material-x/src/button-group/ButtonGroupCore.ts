@@ -12,7 +12,7 @@ import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import {
   ButtonLike,
-  type ButtonCoreTraits,
+  type ButtonLikeTraits,
   type ButtonCoreProps,
 } from '../button/ButtonCore.ts';
 import { useCore } from '../core/utils/useCore.ts';
@@ -32,7 +32,7 @@ export class ButtonGroupLike extends Controlled {
 export type ButtonGroupLikeProps = Props<typeof ButtonGroupLike>;
 
 export type ButtonGroupCoreTraits = readonly [
-  ...ButtonCoreTraits,
+  ...ButtonLikeTraits,
   typeof ButtonGroupLike,
   typeof Valuable,
 ];

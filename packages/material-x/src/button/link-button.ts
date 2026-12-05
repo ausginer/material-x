@@ -78,7 +78,12 @@ export default class LinkButton extends LinkButtonConstructor {
 
     const setDisabled = useDisableableLinkable(this, anchor);
 
-    useButtonBehavior(this, anchor, setDisabled);
+    useButtonBehavior(
+      this,
+      anchor,
+      root.querySelector<HTMLElement>('.ripple')!,
+      setDisabled,
+    );
   }
 }
 

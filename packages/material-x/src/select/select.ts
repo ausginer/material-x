@@ -322,14 +322,16 @@ export default class Select extends SelectConstructor {
       }
     };
 
-    useNotchedOutline(this, root.querySelector<HTMLElement>('.label')!);
+    const outline = root.querySelector<HTMLElement>('.notched-outline')!;
+
+    useNotchedOutline(
+      this,
+      root.querySelector<HTMLElement>('.label')!,
+      outline,
+    );
 
     // The field's container, which the reported message points at.
-    useValidatable(
-      this,
-      innards,
-      root.querySelector<HTMLElement>('.notched-outline')!,
-    );
+    useValidatable(this, innards, outline);
 
     // The label slot names the combobox only while the host has no name of
     // its own: the internals' references are the default for
@@ -498,7 +500,7 @@ export default class Select extends SelectConstructor {
     });
 
     // TODO: Remove when :has-slotted and :host:has() are baseline.
-    useHasSlottedPolyfill(this);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }
 }
 
