@@ -131,41 +131,44 @@
     outline-offset: -1px;
   }
 
-  /*
-   * The checked container is drawn in system colors only, so its label takes
-   * no backplate, which Chromium paints in Canvas behind forced text and which
-   * would hide it on the fill: the label is in the container's own line box.
-   * The rule draws the container's border and focus ring itself, with no
-   * shadow, and the ripple is hidden.
-   */
-  :host(:state(checked)) .host {
-    forced-color-adjust: none;
-    background-color: Highlight;
-    color: HighlightText;
-    border-color: CanvasText;
+  :host(:state(checked)) {
+    /*
+     * The checked container is drawn in system colors only, so its label
+     * takes no backplate, which Chromium paints in Canvas behind forced text
+     * and which would hide it on the fill: the label is in the container's own
+     * line box. The rule draws the container's border and focus ring itself,
+     * with no shadow, and the ripple is hidden.
+     */
+    .host {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      border-color: CanvasText;
 
-    &,
-    &::before,
-    &::after {
-      box-shadow: none;
+      &,
+      &::before,
+      &::after {
+        box-shadow: none;
+      }
+
+      &:focus-visible {
+        outline-color: CanvasText;
+      }
     }
 
-    &:focus-visible {
-      outline-color: CanvasText;
+    /*
+     * An element assigned to a checked button's slots takes the fill's
+     * content color over the package's own color for it, such as a slotted
+     * icon's. An element that the author colors, and everything inside an
+     * assigned element, keeps the author's colors (`RD-127`). Media keep the
+     * forcing.
+     */
+    ::slotted(*) {
+      color: HighlightText;
     }
-  }
 
-  /*
-   * An element assigned to a checked button's slots takes the fill's content
-   * color over the package's own color for it, such as a slotted icon's. An
-   * element that the author colors, and everything inside an assigned
-   * element, keeps the author's colors (`RD-127`). Media keep the forcing.
-   */
-  :host(:state(checked)) ::slotted(*) {
-    color: HighlightText;
-  }
-
-  :host(:state(checked)) ::slotted(:is(img, video)) {
-    forced-color-adjust: auto;
+    ::slotted(:is(img, video)) {
+      forced-color-adjust: auto;
+    }
   }
 }
