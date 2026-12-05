@@ -2,6 +2,8 @@
 
 **Status: decided as [`repo:RD-112`](../decisions/RD-112.md), [`repo:RD-118`](../decisions/RD-118.md) and [`repo:RD-119`](../decisions/RD-119.md), with no question open. Ready for an implementer.** The owner answered [535-Q1](#535-q1--when-a-review-round-runs) and [535-Q2](#535-q2--der) on 2026-12-04, before the pull request, so their documentation joins this unit. He also authorized implementing `RD-112` (535-Q3). Written by the architect on 2026-12-04, on the coordinator's task for #535, on `repo/baseline-review-1` from `origin/main` at `138bb965a`. Where the decision and this plan differ, the decision governs. Size: medium. The unit changes `.claude/` and `.agents/docs/`, so its pull request is owner-reserved.
 
+**Amended 2026-12-05 by the architect,** on the three findings of #539's [feature proof](../reviews/baseline-review-1/feature-proof-claude.md) at `d4ea28726`, on the coordinator's task. `RD-112` properties 5 and 6 are amended, and the `reviewer.md` bullet below is corrected. [The feature proof's findings](#the-feature-proofs-findings) gives each finding's routing, and _Work_ items 5 to 9 are the remediation. **Ready for the implementer's remediation on #539.**
+
 ## Inputs
 
 - **The owner, relayed by the coordinator on 2026-12-04:**
@@ -47,7 +49,7 @@ What the implementer writes in `.claude/agents/baselines.md`, within `RD-112`. I
 
 ## The other documents
 
-- **`reviewer.md`:** one paragraph. When the unit has a baselines proposal, launch `baselines` on it with only its own prompt, view each image that it holds, and report the confirmed defects as findings and its approvals as its own. When no proposal exists yet at the reviewed head, report the inspection pending. A recheck inspects the images that the remediation changed.
+- **`reviewer.md`:** one paragraph. When the unit has a baselines proposal, launch `baselines` on it with only its own prompt, view each image that it holds, and report the confirmed defects as findings and its approvals as its own. When no proposal exists yet at the reviewed head, report the inspection pending. A recheck routed for a pending inspection inspects every image that the proposal adds or changes. A recheck of a proposal that a remediation updated inspects its changed images only. Corrected on 2026-12-05 for reviewer-3, as `RD-112` property 2 already said. The bullet said _"A recheck inspects the images that the remediation changed."_
 - **`consolidator.md`:** no change for `RD-112`, since no round runs for a unit (`RD-118`, which amended `RD-112`). Until that answer, `baselines` was to join a round's lenses.
 - **`test-architecture.md` §What screenshots prove:** one sentence for `RD-112` property 1, after the sentence about the owner's review.
 - **`coordinator.md`:** route the inspection as `RD-112` property 2 says, and give the owner the inspection's result when the proposal is ready for him.
@@ -98,13 +100,38 @@ For `RD-112`, on this branch:
 3. **A witness,** in a fresh process, because a changed role definition is stale in an existing session (`agent-workflow.md` §Agent configuration): a reviewer session in a slot launches `baselines` on #526, or on its successor if #526 has been re-recorded by then. The report shows that the pass ran at its declared model and effort, as far as the session's transcript shows them, and says what the transcript can't show. It also gives the images held and the defects the reviewer confirmed. The run writes nothing on #525's branch, and the report saves its output in `checks/`.
 4. The status sentences of `RD-112`, `RD-118` and `RD-119`, and `RD-104`'s dated note, once the pull request has its number. The pull request says `Closes #535`.
 
+For #539's feature proof, on this branch, added on 2026-12-05:
+
+5. **`baselines.md`'s return,** for `RD-112` property 5 as amended: for each image, the pages that it was read against, by their path in the spec copy, and an image read against no page says so.
+6. **`reviewer.md`:** the pass's approvals are reported with their scope as amended property 6 says. The recheck sentence says what the corrected [`reviewer.md` bullet](#the-other-documents) says.
+7. **The effort, in the record:** the witness's §Models and launches and the report's witness bullet each get a dated correction that cites [the transcript extract](../reviews/baseline-review-1/checks/witness-transcript-extract.txt): the pass's 14 entries carry `effort=medium` on `claude-sonnet-5-5`. Each keeps the sentence it corrects. The pull request's description is corrected in place.
+8. **A second witness,** as item 3 says, in a fresh process, because items 5 and 6 change role definitions, on #526, or the proposal that replaces it, at its recorded commit when the witness runs. The report reads the session's transcript, not the stream, and gives:
+   - the pass's model and effort, from its entries;
+   - for each image, the pages that the return names, and the `Skill` and `Read` calls in the pass's transcript that read them;
+   - the images held, and the defects that the reviewer confirmed.
+
+   It is saved as `checks/witness-526-2.md`, and the transcript extract that it rests on beside it.
+
+9. **The amendment's status sentence,** in `RD-112`'s paragraph of 2026-12-05.
+
+## The feature proof's findings
+
+Routed on 2026-12-05 by the architect. All three are repaired on this branch, keep their local ids, and are rechecked before the unit is accepted. None outlives the branch, so none is an issue.
+
+- **reviewer-1, tier B: the pass didn't read the Material 3 pages.** A decision, made as `RD-112`'s amendment of 2026-12-05: the return names the pages, so an inspection without them shows it in the record, and the second witness tests whether the definition's pass reads them. Work items 5, 6, 8 and 9 go to the implementer. The tier stays B, because the instrument is what the repository relies on for the owner's review.
+- **reviewer-2, tier C: the record says the effort can't be shown.** To the implementer, as item 7. The transcript shows `medium`, so the first witness shows the pass at its declared model and effort, and the plan's first stopping condition wasn't met. Nothing is decided.
+- **reviewer-3, tier C: `reviewer.md`'s recheck sentence.** The sentence came from this plan's bullet, which misread `RD-112` property 2. The decision is unchanged, the bullet is corrected above, and `reviewer.md` follows it as item 6.
+
+**The recheck** is the reviewer's, limited to the three findings, items 5 to 9 and the second witness.
+
 ## Stopping boundary
 
 The implementer stops and returns to the architect if:
 
 - a launched `baselines` pass doesn't run at its declared model or effort;
 - the pass can't read a proposal's images from its branch without writing to the tree;
-- a document outside the lists above needs a change.
+- a document outside the lists above needs a change;
+- in the second witness, the pass names no page for an image whose component has a page in the copy, or names a page that its transcript shows it didn't read. That reopens `RD-112` property 3's model.
 
 ## Not in this unit
 
