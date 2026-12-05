@@ -56,3 +56,63 @@
 :host(:state(disabled)) slot {
   opacity: var(--_opacity);
 }
+
+/*
+ * Forced colors replace the container's fill and a mix, so a selected item is a
+ * Highlight fill under HighlightText, and a disabled one is drawn opaque in
+ * GrayText, or as a GrayText fill under Canvas when it is also selected.
+ */
+@media (forced-colors: active) {
+  :host(:state(selected)) {
+    --_forced-content-color: HighlightText;
+
+    .host {
+      background: Highlight;
+    }
+  }
+
+  :host(:state(disabled)) {
+    --_forced-content-color: GrayText;
+
+    slot {
+      opacity: 1;
+    }
+  }
+
+  :host(:state(selected):state(disabled)) {
+    --_forced-content-color: Canvas;
+
+    .host {
+      background: GrayText;
+    }
+  }
+
+  :host(:is(:state(selected), :state(disabled))) {
+    .host,
+    .label,
+    .overline,
+    .support,
+    :is(.lead, .trail)::slotted(*) {
+      color: var(--_forced-content-color);
+    }
+
+    .trail::slotted(*) {
+      opacity: 1;
+    }
+  }
+
+  /*
+   * The selected item's text and icons are drawn in system colors only, so they
+   * take no backplate, which Chromium paints in Canvas behind forced text and
+   * which would hide them on the fill. Media and avatars keep the forcing.
+   */
+  :host(:state(selected)) {
+    slot {
+      forced-color-adjust: none;
+    }
+
+    ::slotted(:is([data-avatar], [data-image], [data-video], img, video)) {
+      forced-color-adjust: auto;
+    }
+  }
+}

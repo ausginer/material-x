@@ -128,3 +128,44 @@
     opacity: 0;
   }
 }
+
+/*
+ * Forced colors replace the selected option's fill and the active option's
+ * state layer, so the selected option is a Highlight fill, and the active
+ * option is outlined inside its box at the focus indicator's width.
+ */
+@media (forced-colors: active) {
+  :host(:state(selected)) {
+    --_item-label-color: HighlightText;
+    --_item-support-color: HighlightText;
+    --_item-trail-text-color: HighlightText;
+    --_item-lead-color: HighlightText;
+    --_item-trail-icon-color: HighlightText;
+
+    background-color: Highlight;
+  }
+
+  :host(:state(selected)[disabled]) {
+    --_item-label-color: Canvas;
+    --_item-support-color: Canvas;
+    --_item-trail-text-color: Canvas;
+    --_item-lead-color: Canvas;
+    --_item-trail-icon-color: Canvas;
+
+    background-color: GrayText;
+  }
+
+  /*
+   * The selected option's text and icons are drawn in system colors only, so
+   * they take no backplate, which Chromium paints in Canvas behind forced text
+   * and which would hide them on the fill.
+   */
+  :host(:state(selected)) slot {
+    forced-color-adjust: none;
+  }
+
+  :host(:state(active):not([disabled])) {
+    outline: var(--_menu-item-focus-indicator-thickness) solid CanvasText;
+    outline-offset: calc(-1 * var(--_menu-item-focus-indicator-thickness));
+  }
+}

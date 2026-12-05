@@ -234,3 +234,34 @@
     inset-block-end: calc(100% - var(--_item-badge-large-offset-block));
   }
 }
+
+/*
+ * Forced colors replace the indicator's fill, so a selected item's indicator is
+ * a Highlight fill under a HighlightText icon, and under the label of a
+ * horizontal item, which the indicator holds.
+ */
+@media (forced-colors: active) {
+  :host(:state(selected)) {
+    .indicator::before {
+      background-color: Highlight;
+    }
+
+    .icon {
+      color: HighlightText;
+    }
+  }
+
+  :host(:state(selected):state(horizontal)) .label {
+    color: HighlightText;
+  }
+
+  /*
+   * The icon and the label on the fill are drawn in system colors only, so they
+   * take no backplate, which Chromium paints in Canvas behind forced text and
+   * which would hide them on the fill.
+   */
+  :host(:state(selected)) .icon,
+  :host(:state(selected):state(horizontal)) .label {
+    forced-color-adjust: none;
+  }
+}

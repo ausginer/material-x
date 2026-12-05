@@ -53,6 +53,12 @@
   :host::before {
     background-color: CanvasText;
   }
+
+  /* Forced colors replace the container's fill, so it keeps an edge. */
+  :host(:state(contained)) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
 }
 
 @keyframes rotation {

@@ -431,3 +431,32 @@ slot:has-slotted {
       var(--_supporting-text-padding-inline);
   }
 }
+
+/*
+ * Forced colors replace the container's fill and the error color, so an error
+ * field draws its edge dashed, at the width that its focus gives it, and a
+ * disabled field is drawn opaque in GrayText.
+ */
+@media (forced-colors: active) {
+  :host(:state(error):not(:disabled, :state(outlined))) .notched-outline {
+    border-block-end-style: dashed;
+  }
+
+  :host(:disabled) {
+    .notched-outline {
+      border-block-end-color: GrayText;
+    }
+
+    .input,
+    .label,
+    .prefix,
+    .suffix,
+    .lead,
+    .trail,
+    .support,
+    .counter {
+      opacity: 1;
+      color: GrayText;
+    }
+  }
+}
