@@ -1,0 +1,10 @@
+# Unmutated affected files in Chromium at caba955d0
+## core
+ Test Files  1 passed (1)
+      Tests  149 passed (149)
+## bg
+ Test Files  11 passed (11)
+      Tests  317 passed (317)
+## others
+ Test Files  4 passed (4)
+      Tests  211 passed (211)

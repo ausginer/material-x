@@ -1,0 +1,45 @@
+### chromium head
+✓ |browser (chromium)| tests/controllers/zz-probe-display.browser.test.ts:33 > probe: an arrow passes the items of a container whose style is display none 10ms
+✓ |browser (chromium)| tests/controllers/zz-probe-display.browser.test.ts:42 > probe: the tab stop leaves the items of a container hidden by a class, at the next change 30ms
+Tests  2 passed (2)
+✓ |browser (chromium)| tests/button-group/zz-probe-signal.browser.test.ts:8 > probe: the tab stop moves to the button of a value set while focus is outside 197ms
+Tests  1 passed (1)
+### chromium M18
+× |browser (chromium)| tests/controllers/zz-probe-display.browser.test.ts:33 > probe: an arrow passes the items of a container whose style is display none 85ms
+× |browser (chromium)| tests/controllers/zz-probe-display.browser.test.ts:42 > probe: the tab stop leaves the items of a container hidden by a class, at the next change 34ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed (2)
+### chromium M19
+× |browser (chromium)| tests/button-group/zz-probe-signal.browser.test.ts:8 > probe: the tab stop moves to the button of a value set while focus is outside 162ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed (1)
+### firefox head
+✓ |browser/firefox (firefox)| tests/controllers/zz-probe-display.browser.test.ts:33 > probe: an arrow passes the items of a container whose style is display none 18ms
+✓ |browser/firefox (firefox)| tests/controllers/zz-probe-display.browser.test.ts:42 > probe: the tab stop leaves the items of a container hidden by a class, at the next change 27ms
+Tests  2 passed (2)
+✓ |browser/firefox (firefox)| tests/button-group/zz-probe-signal.browser.test.ts:8 > probe: the tab stop moves to the button of a value set while focus is outside 176ms
+Tests  1 passed (1)
+### firefox M18
+× |browser/firefox (firefox)| tests/controllers/zz-probe-display.browser.test.ts:33 > probe: an arrow passes the items of a container whose style is display none 99ms
+× |browser/firefox (firefox)| tests/controllers/zz-probe-display.browser.test.ts:42 > probe: the tab stop leaves the items of a container hidden by a class, at the next change 75ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed (2)
+### firefox M19
+× |browser/firefox (firefox)| tests/button-group/zz-probe-signal.browser.test.ts:8 > probe: the tab stop moves to the button of a value set while focus is outside 237ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed (1)
+### webkit head
+✓ |browser/webkit (webkit)| tests/controllers/zz-probe-display.browser.test.ts:33 > probe: an arrow passes the items of a container whose style is display none 12ms
+✓ |browser/webkit (webkit)| tests/controllers/zz-probe-display.browser.test.ts:42 > probe: the tab stop leaves the items of a container hidden by a class, at the next change 41ms
+Tests  2 passed (2)
+✓ |browser/webkit (webkit)| tests/button-group/zz-probe-signal.browser.test.ts:8 > probe: the tab stop moves to the button of a value set while focus is outside 138ms
+Tests  1 passed (1)
+### webkit M18
+× |browser/webkit (webkit)| tests/controllers/zz-probe-display.browser.test.ts:33 > probe: an arrow passes the items of a container whose style is display none 82ms
+× |browser/webkit (webkit)| tests/controllers/zz-probe-display.browser.test.ts:42 > probe: the tab stop leaves the items of a container hidden by a class, at the next change 28ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed (2)
+### webkit M19
+× |browser/webkit (webkit)| tests/button-group/zz-probe-signal.browser.test.ts:8 > probe: the tab stop moves to the button of a value set while focus is outside 210ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Tests  1 failed (1)
