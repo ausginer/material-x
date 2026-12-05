@@ -153,3 +153,10 @@ The unit is done when Part A and Part B hold, every row passes in the three engi
 - `RD-126`, #555's unit.
 - The places of `RD-125` property 6. F2 isn't one of them: it is `RD-132`'s exception.
 - The owner's split-button classes `.lead` and `.tail` in place of type selectors stay. The review states no rule for them, so this unit applies none to other sheets.
+
+## The feature proof's findings, ruled 2026-12-05
+
+The architect's rulings on the two tier-C findings of the [feature proof](../reviews/owner-review-2026-12-05/feature-proof-claude.md), which accepts #560 at `90f975e69`, read at `7a1620046`. The branch fixes both, so each keeps its local id and neither is an issue.
+
+- **reviewer-1, a record change, made.** `mx-navigation-rail`'s `this.shadowRoot!` stays. `NavigationCore`'s constructor keeps the root and returns nothing, so the read is the root's only name in the rail's constructor and not a second one. `repo:RD-128` property 2 and `CONTRIBUTING.md`'s _Shape_ now say so, and RD-128's clarification gives the reasons and the alternatives that lost.
+- **reviewer-2, a row change, owed by the implementer with the merge of `main`.** _"should close the menu when it becomes disabled"_ and _"should close the menu when its fieldset becomes disabled"_, in `tests/select/select.browser.test.ts`, each say why only Firefox and WebKit catch a missing close from `formDisabled`, as the switch's row _"should neither be pressed nor draw a pressed handle once disabled while Space is held"_ does. Chromium blurs a control that is disabled while focused, so the select's `focusout` handler closes the menu there too. The rows keep opening the menu as a user does. A menu opened by a script, with the focus elsewhere, would make Chromium catch the missing close, but no user reaches that state. The B3 result in [`checks/mutations-core.txt`](../reviews/owner-review-2026-12-05/checks/mutations-core.txt) stands as the witness, and the reading of the merge checks the two comments.
