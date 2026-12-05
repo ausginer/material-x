@@ -133,6 +133,58 @@
   opacity: var(--_container-opacity);
 }
 
+/*
+ * Forced colors replace the box's fill, so a checked or indeterminate box is a
+ * Highlight fill under a HighlightText mark, an error box has a dashed edge,
+ * and a disabled box is drawn opaque in GrayText.
+ */
+@media (forced-colors: active) {
+  :host::after {
+    border-color: CanvasText;
+  }
+
+  :host(:state(checked))::after,
+  :host(:state(indeterminate))::after {
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+
+  /*
+   * The mark is drawn in system colors only, so it takes no backplate, which
+   * Chromium paints in Canvas behind forced text and which would cover the box.
+   */
+  .icon {
+    forced-color-adjust: none;
+  }
+
+  :host(:state(checked)) .icon,
+  :host(:state(indeterminate)) .icon {
+    color: HighlightText;
+  }
+
+  :host(:state(error):not(:disabled))::after {
+    border-color: CanvasText;
+    border-style: dashed;
+  }
+
+  :host(:disabled) {
+    opacity: 1;
+
+    &::after {
+      border-color: GrayText;
+    }
+  }
+
+  :host(:state(checked):disabled)::after,
+  :host(:state(indeterminate):disabled)::after {
+    background-color: GrayText;
+  }
+
+  :host(:disabled) .icon {
+    color: Canvas;
+  }
+}
+
 @keyframes check-reveal {
   0% {
     clip-path: inset(0 100% 0 0);

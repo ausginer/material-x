@@ -86,7 +86,9 @@ jobs:
       - name: Collect the added and changed baselines
         run: |
           mkdir -p "$RUNNER_TEMP/proposal"
-          git status --porcelain --untracked-files=all -- 'packages/*/tests/**/__screenshots__/**' \
+          git status --porcelain --untracked-files=all -- \
+            'packages/*/tests/__screenshots__/**' \
+            'packages/*/tests/**/__screenshots__/**' \
             | sed 's/^...//' > "$RUNNER_TEMP/proposal/files.txt"
           cat "$RUNNER_TEMP/proposal/files.txt"
           while IFS= read -r path; do

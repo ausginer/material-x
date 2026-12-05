@@ -11,7 +11,11 @@ import {
   type CSSPropDescription,
 } from '@ydinjs/core/controllers/useCSSProps.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
-import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import {
+  internals,
+  use,
+  type ControlledElement,
+} from '@ydinjs/core/element.js';
 import { identity } from '../../utils/fns.ts';
 import css from './styles/main.css.ts' with { type: 'css' };
 
@@ -134,8 +138,14 @@ function getTranslationCoordinates(
   return { startPoint, endPoint };
 }
 
+/**
+ * A host is disabled by its own `disabled` attribute or by the `disabled`
+ * custom state. A button group's `disabled` reaches a button only as the state.
+ */
 function isHostDisabled(host: ControlledElement): boolean {
-  return host.hasAttribute('disabled');
+  return (
+    host.hasAttribute('disabled') || internals(host).states.has('disabled')
+  );
 }
 
 function inBounds(

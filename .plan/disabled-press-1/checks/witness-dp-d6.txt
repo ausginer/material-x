@@ -1,0 +1,22 @@
+# tests/press-target.browser.test.ts -t 'should draw no hover', Chromium, 2026-12-05, over 6b2270f6c with this unit's row edits. Each mutation in the working tree, restored after its run.
+# DP-D2 hovered path: pointerStateGuard in src/button/styles/utils.ts guards 'pressed' only. DP-D3 sheet: the ripple's :host(:state(disabled)) display: none removed.
+== unmutated
+Tests  269 passed | 11 skipped (280)
+== DP-D2 hovered path reverted
+Tests  269 passed | 11 skipped (280)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-  :host([disabled]) &,
+-  :host(:state(disabled)) & {
++  :host([disabled]) & {
+== DP-D2 hovered path and DP-D3 sheet reverted
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/press-target.browser.test.ts:417 > press target > an mx-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+FAIL  |browser (chromium)| tests/press-target.browser.test.ts:417 > press target > an mx-link-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+Tests  2 failed | 267 passed | 11 skipped (280)
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+== DP-D3 sheet reverted
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/press-target.browser.test.ts:417 > press target > an mx-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+FAIL  |browser (chromium)| tests/press-target.browser.test.ts:417 > press target > an mx-link-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+Tests  2 failed | 267 passed | 11 skipped (280)
+ 1 file changed, 1 insertion(+), 2 deletions(-)

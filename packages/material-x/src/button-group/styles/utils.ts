@@ -10,6 +10,7 @@ import {
   type GroupResult,
   type GroupSelector,
 } from '@ydinjs/tproc/utils.js';
+import { notDisabled } from '../../button/styles/utils.ts';
 
 const STATE_NAMES = ['pressed', 'selected'] as const;
 
@@ -72,7 +73,11 @@ export const connectedAllowedTokensWithShapeSelector: GroupSelector =
 
 const pressedState = pseudoClass('active');
 const selectedState = pseudoClass('state', 'checked');
-const slottedPressedState = pseudoElement('slotted', pressedState);
+// A disabled member has no pressed shape. `:where()` keeps the specificity.
+const slottedPressedState = pseudoElement(
+  'slotted',
+  selector(pressedState, notDisabled),
+);
 const slottedSelectedState = pseudoElement('slotted', selectedState);
 
 type ButtonGroupRendererOptions = Readonly<{

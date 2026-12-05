@@ -1,0 +1,291 @@
+# Mutations of the fifteen sheets at e40026037, tests/forced-colors.spec.browser.test.ts, one engine at a time. Chromium's first run summarised a failing run as 'Tests N' (the failure count) and listed the failing rows; M6-filled's line lost its rows to that parser, and its rerun is recorded below it.
+
+## chromium
+M3-button-edge: Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a container (RD-123 property 3) > mx-button  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-icon-button  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-link-button > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+M3-disabled-edge: Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+M3-fab-edge: Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a container (RD-123 property 3) > mx-fab  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab tonal > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab size="large" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+M3-fab-disabled: Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+M3-card: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a container (RD-123 property 3) > mx-card  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-card variant="elevated" > should have a 1px CanvasText edge
+M3-menu: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > an open select (RD-123 property 7) > should give the open select's surface a CanvasText edge
+   - forced colors > an open select (RD-123 property 7) > should give an open mx-menu's surface a CanvasText edge
+M3-loading: Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a container (RD-123 property 3) > mx-loading-indicator contained > should have a 1px CanvasText edge
+M4-button-checked: Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button , checked with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="elevated", chec… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button , checked with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-connected-button-group's checked but… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="tonal", checked with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="tonal", ch… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="outlined", chec… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="outlined",… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="standard",… with Highlight and draw its content in HighlightText
+M4-button-adjust: Tests  127 passed (127)
+
+M4-button-disabled-checked: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-button, checked with GrayText and draw its content in Canvas
+   - forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-icon-button, checked with GrayText and draw its content in Canvas
+M4-list-selected: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-button-item with Highlight under a HighlightText label
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-link-item with Highlight under a HighlightText label
+M4-list-content: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-button-item with Highlight under a HighlightText label
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-link-item with Highlight under a HighlightText label
+M4-list-adjust: Tests  127 passed (127)
+
+M4-nav: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar 
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar layout="horizontal"
+M4-nav-adjust: Tests  127 passed (127)
+
+M4-option-selected: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option that is active and outline it
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option and outline the active one when they are two
+M4-option-content: Tests  127 passed (127)
+
+M4-option-disabled-selected: Tests  127 passed (127)
+
+M4-option-adjust: Tests  127 passed (127)
+
+M4-checkbox-checked: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a checked mx-checkbox with Highlight under a HighlightText mark
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a indeterminate mx-checkbox with Highlight under a HighlightText mark
+M4-checkbox-mark-adjust: Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should have a 1px CanvasText edge
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the indeterminate box
+M4-checkbox-disabled-checked: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled checked mx-checkbox with GrayText under a Canvas mark
+   - forced colors > a sortable list in flight (RD-123 property 9) > should give the drop zone a CanvasText edge
+M5-menu-item: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-menu-item in GrayText
+   - forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-option in GrayText
+M5-list-disabled: Tests  127 passed (127)
+
+M5-field-disabled-edge: Tests  127 passed (127)
+
+M5-outlined-disabled-edge: Tests  127 passed (127)
+
+M6-filled: Tests  93 passed (127)
+
+M6-outlined: Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+   - forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+   - forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the focused error edge unlike the error edge and the focused one
+M6-checkbox: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge rest
+   - forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge focused
+M7-active: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option that is active and outline it
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option and outline the active one when they are two
+M8-arrow: Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select  in CanvasText
+M8-arrow-disabled: Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select disabled in GrayText
+M9-lifted: Tests  127 passed (127)
+
+M9-edge: Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+   - forced colors > a sortable list in flight (RD-123 property 9) > should draw the lifted item as a Canvas surface with a CanvasText edge
+   - forced colors > a sortable list in flight (RD-123 property 9) > should give the drop zone a CanvasText edge
+M6-filled (rerun): Tests 6 failed | 121 passed (127): the six filled fields' two error rows
+
+## firefox
+M3-button-edge: Tests  26 failed | 101 passed (127)
+   - forced colors > a container (RD-123 property 3) > mx-button  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-icon-button  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-link-button > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+M3-disabled-edge: Tests  9 failed | 118 passed (127)
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+M3-fab-edge: Tests  11 failed | 116 passed (127)
+   - forced colors > a container (RD-123 property 3) > mx-fab  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab tonal > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab size="large" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+M3-fab-disabled: Tests  1 failed | 126 passed (127)
+   - forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+
+M3-menu: Tests  2 failed | 125 passed (127)
+   - forced colors > an open select (RD-123 property 7) > should give the open select's surface a CanvasText edge
+   - forced colors > an open select (RD-123 property 7) > should give an open mx-menu's surface a CanvasText edge
+M3-loading: Tests  1 failed | 126 passed (127)
+   - forced colors > a container (RD-123 property 3) > mx-loading-indicator contained > should have a 1px CanvasText edge
+M4-button-checked: Tests  9 failed | 118 passed (127)
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button , checked with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="elevated", chec… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button , checked with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-connected-button-group's checked but… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="tonal", checked with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="tonal", ch… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-button color="outlined", chec… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="outlined",… with Highlight and draw its content in HighlightText
+   - forced colors > a selected state (RD-123 property 4) > should fill mx-switch-icon-button color="standard",… with Highlight and draw its content in HighlightText
+M4-button-adjust: Tests  127 passed (127)
+
+M4-button-disabled-checked: Tests  2 failed | 125 passed (127)
+   - forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-button, checked with GrayText and draw its content in Canvas
+   - forced colors > a selected state (RD-123 property 4) > should fill the disabled mx-switch-icon-button, checked with GrayText and draw its content in Canvas
+M4-list-selected: Tests  2 failed | 125 passed (127)
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-button-item with Highlight under a HighlightText label
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-link-item with Highlight under a HighlightText label
+M4-list-content: Tests  2 failed | 125 passed (127)
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-button-item with Highlight under a HighlightText label
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-list-link-item with Highlight under a HighlightText label
+M4-list-adjust: Tests  127 passed (127)
+
+M4-nav: Tests  2 failed | 125 passed (127)
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar 
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar layout="horizontal"
+M4-nav-adjust: Tests  127 passed (127)
+
+M4-option-selected: Tests  2 failed | 125 passed (127)
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option that is active and outline it
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option and outline the active one when they are two
+M4-option-content: Tests  127 passed (127)
+
+M4-option-disabled-selected: Tests  127 passed (127)
+
+M4-option-adjust: Tests  127 passed (127)
+
+M4-checkbox-checked: Tests  2 failed | 125 passed (127)
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a checked mx-checkbox with Highlight under a HighlightText mark
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a indeterminate mx-checkbox with Highlight under a HighlightText mark
+
+M4-checkbox-disabled-checked: Tests  1 failed | 126 passed (127)
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled checked mx-checkbox with GrayText under a Canvas mark
+M5-menu-item: Tests  2 failed | 125 passed (127)
+   - forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-menu-item in GrayText
+   - forced colors > a disabled item of a menu or a select (RD-123 property 5) > should draw a disabled mx-option in GrayText
+M5-list-disabled: Tests  127 passed (127)
+
+M5-field-disabled-edge: Tests  127 passed (127)
+
+M5-outlined-disabled-edge: Tests  127 passed (127)
+
+M6-filled: Tests  6 failed | 121 passed (127)
+   - forced colors > an error field (RD-123 property 6) > mx-text-field  > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-text-field  > should draw the focused error edge unlike the error edge and the focused one
+   - forced colors > an error field (RD-123 property 6) > mx-multiline-text-field  > should draw the focused error edge unlike the error edge and the focused one
+   - forced colors > an error field (RD-123 property 6) > mx-select  > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-select  > should draw the focused error edge unlike the error edge and the focused one
+M6-outlined: Tests  6 failed | 121 passed (127)
+   - forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the error edge unlike the edge at rest, focused and disabled
+   - forced colors > an error field (RD-123 property 6) > mx-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+   - forced colors > an error field (RD-123 property 6) > mx-multiline-text-field outlined > should draw the focused error edge unlike the error edge and the focused one
+   - forced colors > an error field (RD-123 property 6) > mx-select outlined > should draw the focused error edge unlike the error edge and the focused one
+M6-checkbox: Tests  2 failed | 125 passed (127)
+   - forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge rest
+   - forced colors > an error field (RD-123 property 6) > should draw the error edge of mx-checkbox unlike its edge focused
+M7-active: Tests  2 failed | 125 passed (127)
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option that is active and outline it
+   - forced colors > an open select (RD-123 property 7) > should fill the selected option and outline the active one when they are two
+M8-arrow: Tests  1 failed | 126 passed (127)
+   - forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select  in CanvasText
+M8-arrow-disabled: Tests  1 failed | 126 passed (127)
+   - forced colors > the select's dropdown arrow (RD-123 property 8) > should draw the arrow of a select disabled in GrayText
+M9-lifted: Tests  127 passed (127)
+
+M9-edge: Tests  2 failed | 125 passed (127)
+   - forced colors > a sortable list in flight (RD-123 property 9) > should draw the lifted item as a Canvas surface with a CanvasText edge
+   - forced colors > a sortable list in flight (RD-123 property 9) > should give the drop zone a CanvasText edge
+M3-card: Tests  2 failed | 125 passed (127)
+   - forced colors > a container (RD-123 property 3) > mx-card  > should have a 1px CanvasText edge
+   - forced colors > a container (RD-123 property 3) > mx-card variant="elevated" > should have a 1px CanvasText edge
+M4-checkbox-mark-adjust: Tests  1 failed | 126 passed (127)
+   - forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+
+Firefox's first M3-card run ended after 45 rows and its first M4-checkbox-mark-adjust run printed no summary; the lines above for both are their reruns.
+
+## webkit
+Not run: the file's describe.skipIf(server.browser === 'webkit') skips all 127 rows, since WebKit has no forced-colors emulation.

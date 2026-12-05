@@ -1,0 +1,24 @@
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/checkbox/checkbox.ts';
+import { capture, contextResolved, nextFrame } from './browser.ts';
+
+afterEach(async () => { await commands.emulateForcedColors(false); });
+it('counts', async () => {
+  const out: Record<string, number> = {};
+  for (const state of ['checked', 'indeterminate', '']) {
+    const f = document.createElement('div');
+    f.style.padding = '16px';
+    f.innerHTML = `<mx-checkbox ${state} aria-label="x"></mx-checkbox>`;
+    document.body.append(f);
+    await contextResolved(); await nextFrame();
+    await commands.emulateForcedColors(true); await nextFrame();
+    for (const a of document.getAnimations()) a.finish();
+    const { data } = await capture(f);
+    let n = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) n++;
+    out[state || 'unchecked'] = n;
+    f.remove(); await commands.emulateForcedColors(false);
+  }
+  expect(JSON.stringify(out)).toBe('');
+});
