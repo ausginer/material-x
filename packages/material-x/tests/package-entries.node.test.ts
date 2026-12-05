@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { readdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseAst } from 'rolldown/parseAst';
@@ -74,5 +75,47 @@ describe('runtime entries', () => {
 
   it('should reach @ydinjs/drag from list/sortable-list', async () => {
     expect(await reachesDrag('list/sortable-list')).toBe(true);
+  });
+});
+
+const shapeNames = (await readdir(resolve(ROOT, 'shape'))).toSorted();
+
+describe('shape files', () => {
+  const names = shapeNames;
+
+  it.each(names)(
+    'should resolve @ydinjs/material-x/shape/%s to the built file',
+    (name) => {
+      expect(
+        fileURLToPath(import.meta.resolve(`@ydinjs/material-x/shape/${name}`)),
+      ).toBe(resolve(ROOT, 'shape', name));
+    },
+  );
+
+  it('should pack every shape file', async () => {
+    const stdout = await new Promise<string>((resolvePack, reject) => {
+      execFile(
+        'npm',
+        ['pack', '--dry-run', '--json', '--ignore-scripts'],
+        { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 },
+        (error, out, err) => {
+          if (error) {
+            reject(new Error(`npm pack failed:\n${err}`));
+          } else {
+            resolvePack(out);
+          }
+        },
+      );
+    });
+    const [pack] = JSON.parse(stdout) as ReadonlyArray<
+      Readonly<{ files: ReadonlyArray<Readonly<{ path: string }>> }>
+    >;
+
+    expect(
+      pack!.files
+        .map(({ path }) => path)
+        .filter((path) => path.startsWith('shape/'))
+        .toSorted(),
+    ).toEqual(names.map((name) => `shape/${name}`));
   });
 });
