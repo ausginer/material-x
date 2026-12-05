@@ -48,7 +48,10 @@ for (const group of ['mx-connected-button-group', 'mx-button-group']) {
         const widths = () =>
           members
             .map((m) =>
-              Math.round(m.shadowRoot!.querySelector('.host')!.getBoundingClientRect().width),
+              Math.round(
+                m.shadowRoot!.querySelector('.host')!.getBoundingClientRect()
+                  .width,
+              ),
             )
             .join(',');
         const restWidths = widths();
