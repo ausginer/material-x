@@ -60,7 +60,8 @@ const NavigationItemConstructor: Composed<
  * @slot - The label.
  * @slot icon - The icon, an `mx-icon`. While the item is selected, the icon
  * takes the variation of `--md-navigation-item-selected-icon-variation`.
- * @slot badge - An `mx-badge`, placed at the icon's top trailing corner. It is
+ * @slot badge - An `mx-badge`. It overlaps the icon's top trailing corner,
+ * except in an expanded `mx-navigation-rail`, where it follows the label. It is
  * read after the label.
  *
  * @csspart impl - The native anchor.

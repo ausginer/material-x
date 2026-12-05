@@ -176,3 +176,12 @@ In Chromium, in `packages/material-x`:
 | `fmt`, `lint-fix`, `fmt`, `lint` on every changed file | No error |
 
 **Baselines.** V2 and V3 change: the expanded badges follow their labels, and V3's `menu_open` is mirrored. V1 and V4 shouldn't change. #526 isn't merged, and the `record-baselines` label proposes the four again. The bar's visual rows aren't touched.
+
+## Repair of the recheck, 2026-12-05
+
+On the [recheck](../reviews/navigation-rail-1/feature-proof-recheck-claude.md) at `11e4f90e3`, at `abd1cca41`, with #526's baselines merged.
+
+- **recheck-1.** The rail's page says that a badge overlaps its icon's top trailing corner in the collapsed rail and follows the label in the expanded rail. The delta that put the expanded badge on the icon is removed. The item's `badge` slot says that the badge follows the label in an expanded `mx-navigation-rail` and overlaps the icon's corner elsewhere. This is `RD-105` property 7 as amended.
+- **recheck-2.** The amendment's status sentence in `RD-105` names #525.
+
+Nothing that the element draws changed. `fmt`, `lint-fix`, `fmt` and `lint` on the item and the page, and `aube exec just typecheck` in `packages/material-x`, pass. `oxfmt` formatted the records.
