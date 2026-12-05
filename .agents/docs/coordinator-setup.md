@@ -9,7 +9,7 @@ The owner works with one local coordinator: a Codex session, or a Claude session
 3. The role records the substantive result in the repository, follows [handoff.md](handoff.md), and returns a short status, commit, record path and next action or blocker.
 4. The owner relays the closing message to the coordinator. The coordinator checks the records and git state before preparing the next handoff.
 
-Reuse a related architect or implementer session while its context is useful. Use fresh sessions for independent reviews and a fresh consolidator for a new round. A targeted follow-up is a recheck, not a fresh independent opinion. The consolidator manages only its own review passes; it does not run the next development phase. No automated Claude router is required.
+Reuse a related architect or implementer session while its context is useful. Use fresh sessions for independent reviews and a fresh consolidator for a new sweep. A targeted follow-up is a recheck, not a fresh independent opinion. The consolidator manages only its own sweep's passes; it does not run the next development phase. No automated Claude router is required.
 
 ## Direct send
 
@@ -69,7 +69,7 @@ cl --init implementer b  # creates `Mx Implementer B` in slot b
 cl implementer b         # resumes it
 ```
 
-`cl [--init] <profile> [<slot>]` maps the profile to an agent and a session name, and starts `claude --agent <agent> --effort <level>` with `--name <name>` under `--init` and `--resume <name>` otherwise. It reads the level from the `effort:` field of the session root's `.claude/agents/<agent>.md`, because `--agent` alone applies the definition's model and not its effort. It refuses to start when that field is missing or empty, and when `CLAUDE_CODE_EFFORT_LEVEL` is set, which would override every subagent's declared level. Its profiles are reviewer, architect, challenger, implementer, consolidator, integrity, cleanup, der and coordinator.
+`cl [--init] <profile> [<slot>]` maps the profile to an agent and a session name, and starts `claude --agent <agent> --effort <level>` with `--name <name>` under `--init` and `--resume <name>` otherwise. It reads the level from the `effort:` field of the session root's `.claude/agents/<agent>.md`, because `--agent` alone applies the definition's model and not its effort. It refuses to start when that field is missing or empty, and when `CLAUDE_CODE_EFFORT_LEVEL` is set, which would override every subagent's declared level. Its profiles are reviewer, architect, challenger, implementer, consolidator, integrity, cleanup and coordinator.
 
 ### Slots
 

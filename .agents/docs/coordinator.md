@@ -24,7 +24,15 @@ Put the summary before the next task prompt so the owner can spot an unwanted di
 
 ## Route one bounded task
 
-Route architectural, contract, parity and public-surface choices to `architect`, settled implementation to `implementer`, feature proof to `reviewer`, and an acceptance round to `consolidator`. The role definitions under [.claude/agents/](../../.claude/agents/) decide their exact authority and review cadence. Prepare one compact English prompt naming the input revision, governing records and completion boundary. A prompt about a finding pins `#N rM`, with `decisions at <sha>` when its body names a decision. A prompt about an open frozen entry names its address and its issue ([findings.md](findings.md#a-frozen-entry)). The owner launches or resumes the session; do not launch or automatically resume top-level role sessions yourself. Check `verify` on the unit's head: route a failure to the implementer, and propose no acceptance or merge before it passes.
+Route architectural, contract, parity and public-surface choices to `architect`, settled implementation to `implementer`, feature proof to `reviewer`, and a sweep to `consolidator`, before each package's release and when the owner asks ([Unit acceptance and release sweeps](agent-workflow.md#unit-acceptance-and-release-sweeps)). A unit's feature proof accepts it, and no review round runs for a unit. The role definitions under [.claude/agents/](../../.claude/agents/) decide their exact authority and review cadence. Prepare one compact English prompt naming the input revision, governing records and completion boundary. A prompt about a finding pins `#N rM`, with `decisions at <sha>` when its body names a decision. A prompt about an open frozen entry names its address and its issue ([findings.md](findings.md#a-frozen-entry)). The owner launches or resumes the session; do not launch or automatically resume top-level role sessions yourself. Check `verify` on the unit's head: route a failure to the implementer, and propose no acceptance or merge before it passes.
+
+**Route the inspection of a baselines proposal** (`repo:RD-112`). The feature proof or recheck that accepts a unit inspects the proposal recorded at its head through the `baselines` pass.
+
+- When the review reports the inspection pending, because the proposal didn't exist yet, route the inspection when the proposal opens, as a recheck limited to it.
+- A proposal that no unit's review covers, such as one recorded by a dispatch, gets an inspection task to a reviewer session.
+- A proposal that a remediation updates is inspected again, its changed images only.
+
+Don't propose a proposal for the owner's merge without an inspection of its recorded commit, and give the owner the inspection's result.
 
 For an authorized prototype in an isolated worktree, require committed runnable source there, as [Architecture prototypes](agent-workflow.md#architecture-prototypes) specifies. Keep the main checkout and adopted decisions unchanged; do not require the prototype branch's source to stay unchanged, which would leave the owner with only patches or scratch copies to inspect.
 
@@ -43,7 +51,7 @@ Keep durable results in their owning repository records, using qualified address
 **Arm a pull request when every condition holds:**
 
 1. it isn't a draft;
-2. the review that the unit's routing names, a feature proof or a consolidated round, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict;
+2. the unit's feature proof, or its last recheck, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict;
 3. `verify` passed on the head;
 4. no question of the owner's is open on the unit, and the owner has had your [architect summary](#explain-architectural-decisions-before-implementation) of the unit, when the unit had an architect report;
 5. it isn't owner-reserved;
