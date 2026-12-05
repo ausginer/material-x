@@ -60,7 +60,7 @@
 
 ### LF-2 — The drawing is the button form's
 
-Read side by side on the same page, with the same attributes and CSS properties, each value of the link form equals its button form's:
+Read at the same position on the same page, one form after the other, with the same attributes and CSS properties, each value of the link form equals its button form's. _(Amended 2026-12-05 by the [rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-05). It said: "Read side by side on the same page".)_
 
 - **The box:** the anchor's border box, its background color, its four corner radii, its padding, its box shadow and its `cursor`; the computed `text-decoration-line`, which is `none`.
 - **The content:** the slotted icon's color and font size, and the extended link FAB's label's color, font, line height and letter spacing.
@@ -160,6 +160,16 @@ On `material-x/link-icon-button-1`, from `81f8bdc38`.
 5. **Stop** and return to the architect if another existing row has to change, or if `RD-124`'s three properties can't hold together in an engine.
 
 LF-4 still waits for #525.
+
+## Rulings on the feature proof, 2026-12-05
+
+On #546's [feature proof](../reviews/link-icon-button-1/feature-proof-claude.md), read at `e4b47b883` and committed at `b967220a0`, by the architect, on the coordinator's task. All three go to the implementer, on this branch. Each keeps its local id, and none is an issue. The tiers are the review's.
+
+- **`reviewer-1` (B), ruled with LF-2's amendment above.** In Firefox, an element's `getBoundingClientRect()` width that isn't a whole pixel depends on where the element is: the review's [reading](../reviews/link-icon-button-1/checks/fab-width-by-position.txt) gives two `mx-fab` elements side by side widths 1.5e-5 px apart. So LF-2 reads the two forms at the same position, one after the other, and compares each value exactly. A tolerance isn't taken: an equality that holds only within a bound needs the bound argued for each value, and reading both forms in one place needs none. **Required property:** every LF-2 row reads both forms at the same position, and passes in each engine at `RD-20`'s floor. **Witnesses:** the review's probe, run again on the repair's head, shows the two forms' widths equal in Firefox at one position, and the LF-2 rows fail under the mutations M1, M3, M4 and M5 as the review ran them.
+- **`reviewer-2` (B) goes to the implementer.** **Required property:** `link-icon-button.mdx` and `link-fab.mdx` each declare `<Meta>` once and have one H1, which names their own element, as the [Work](#work)'s item 2 says. **Witness:** CI's `docs` job passes on the repair's head.
+- **`reviewer-3` (C) goes to the implementer.** **Required property:** the report's row counts are those of the files at the report's head, each named with its file, and its latest pass gives that head and `verify`'s state there.
+
+**Next:** the implementer repairs the three on this branch and pushes. A recheck reads the repairs and `verify` on that head. LF-4 waits for #525.
 
 ## Not read
 
