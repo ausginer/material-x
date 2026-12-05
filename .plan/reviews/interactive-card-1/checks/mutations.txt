@@ -1,0 +1,365 @@
+# Mutations for #547's feature proof, 2026-12-05, at 99f3c4dd2, in slot h. Each mutation alone to src/card
+# (the script is mutate.sh below), then link-card.browser, button-card.browser and interactive-card.spec.browser
+# in one engine, engines one at a time. 'new' counts failing rows that the engine's unmutated run doesn't fail.
+
+## chromium: unmutated, Tests 152 passed (152)
+## firefox: unmutated, Tests 4 failed | 141 passed | 7 skipped (152)
+Tests 4 failed | 141 passed | 7 skipped (152)
+   x spec > mx-button-card elevated box (IC-2) > should fill its container as mx-card does
+   x spec > mx-button-card filled box (IC-2) > should fill its container as mx-card does
+   x spec > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x spec > mx-button-card outlined box (IC-2) > should fill its container as mx-card does
+## webkit: unmutated, Tests 6 failed | 137 passed | 9 skipped (152)
+Tests 6 failed | 137 passed | 9 skipped (152)
+   x spec > mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x spec > mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x spec > mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x spec > mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x spec > mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x spec > mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+
+## padding1: chromium 6 new, firefox 6 new, webkit 6 new
+   x [chromium] spec > mx-link-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [chromium] spec > mx-link-card elevated box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [chromium] spec > mx-link-card filled box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [chromium] spec > mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [chromium] spec > mx-link-card public CSS overrides > should apply --md-card-padding-block to the block inset alone
+   x [firefox] spec > mx-link-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [firefox] spec > mx-link-card elevated box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [firefox] spec > mx-link-card filled box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [firefox] spec > mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [firefox] spec > mx-link-card public CSS overrides > should apply --md-card-padding-block to the block inset alone
+   x [webkit] spec > mx-link-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [webkit] spec > mx-link-card elevated box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [webkit] spec > mx-link-card filled box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [webkit] spec > mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [webkit] spec > mx-link-card public CSS overrides > should apply --md-card-padding-block to the block inset alone
+
+## outline-border: chromium 22 new, firefox 22 new, webkit 20 new
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [chromium] spec > mx-button-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on a focus from the keyboard
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [chromium] spec > mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [chromium] spec > mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on a focus from the keyboard
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [chromium] spec > mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [firefox] spec > mx-button-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on a focus from the keyboard
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [firefox] spec > mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [firefox] spec > mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on a focus from the keyboard
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [firefox] spec > mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [webkit] spec > mx-button-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on a focus from the keyboard
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [webkit] spec > mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x [webkit] spec > mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on a focus from the keyboard
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [webkit] spec > mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+
+## outline-inset-shadow: chromium 18 new, firefox 17 new, webkit 16 new
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [chromium] spec > mx-button-card outlined box (IC-2) > should draw mx-card's shadow
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [chromium] spec > mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [chromium] spec > mx-link-card outlined box (IC-2) > should draw mx-card's shadow
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [chromium] spec > mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [firefox] spec > mx-button-card outlined box (IC-2) > should draw mx-card's shadow
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [firefox] spec > mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [firefox] spec > mx-link-card outlined box (IC-2) > should draw mx-card's shadow
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [firefox] spec > mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [webkit] spec > mx-button-card outlined box (IC-2) > should draw mx-card's shadow
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [webkit] spec > mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [webkit] spec > mx-link-card outlined box (IC-2) > should draw mx-card's shadow
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x [webkit] spec > mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+
+## outline-under: chromium 2 new, firefox 1 new, webkit 2 new
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+
+## hover-out: chromium 6 new, firefox 6 new, webkit 6 new
+   x [chromium] spec > mx-button-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [chromium] spec > mx-button-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [chromium] spec > mx-button-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [chromium] spec > mx-link-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [chromium] spec > mx-link-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [chromium] spec > mx-link-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [firefox] spec > mx-button-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [firefox] spec > mx-button-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [firefox] spec > mx-button-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [firefox] spec > mx-link-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [firefox] spec > mx-link-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [firefox] spec > mx-link-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [webkit] spec > mx-button-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [webkit] spec > mx-button-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [webkit] spec > mx-button-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [webkit] spec > mx-link-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [webkit] spec > mx-link-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x [webkit] spec > mx-link-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+
+## pressed-out: chromium 6 new, firefox 6 new, webkit 6 new
+   x [chromium] spec > mx-button-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [chromium] spec > mx-button-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [chromium] spec > mx-button-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [chromium] spec > mx-link-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [chromium] spec > mx-link-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [chromium] spec > mx-link-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [firefox] spec > mx-button-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [firefox] spec > mx-button-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [firefox] spec > mx-button-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [firefox] spec > mx-link-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [firefox] spec > mx-link-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [firefox] spec > mx-link-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [webkit] spec > mx-button-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [webkit] spec > mx-button-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [webkit] spec > mx-button-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [webkit] spec > mx-link-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [webkit] spec > mx-link-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x [webkit] spec > mx-link-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+
+## focus-out: chromium 12 new, firefox 12 new, webkit 10 new
+   x [chromium] spec > mx-button-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [chromium] spec > mx-button-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [chromium] spec > mx-button-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [chromium] spec > mx-link-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [chromium] spec > mx-link-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [chromium] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [chromium] spec > mx-link-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [firefox] spec > mx-button-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [firefox] spec > mx-button-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [firefox] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [firefox] spec > mx-button-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [firefox] spec > mx-link-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [firefox] spec > mx-link-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x [firefox] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [firefox] spec > mx-link-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [webkit] spec > mx-button-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [webkit] spec > mx-button-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [webkit] spec > mx-button-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [webkit] spec > mx-link-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [webkit] spec > mx-link-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x [webkit] spec > mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x [webkit] spec > mx-link-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+
+## focus-not-visible: chromium 8 new, firefox 8 new, webkit 2 new
+   x [chromium] spec > mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [chromium] spec > mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [chromium] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [chromium] spec > mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [chromium] spec > mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [chromium] spec > mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [chromium] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [chromium] spec > mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [firefox] spec > mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [firefox] spec > mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [firefox] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [firefox] spec > mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [firefox] spec > mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [firefox] spec > mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [firefox] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [firefox] spec > mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x [webkit] spec > mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x [webkit] spec > mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+
+## slot-radius: chromium 2 new, firefox 2 new, webkit 2 new
+   x [chromium] spec > mx-button-card content (IC-5) > should give a direct child that inherits a corner the card's corner
+   x [chromium] spec > mx-link-card content (IC-5) > should give a direct child that inherits a corner the card's corner
+   x [firefox] spec > mx-button-card content (IC-5) > should give a direct child that inherits a corner the card's corner
+   x [firefox] spec > mx-link-card content (IC-5) > should give a direct child that inherits a corner the card's corner
+   x [webkit] spec > mx-button-card content (IC-5) > should give a direct child that inherits a corner the card's corner
+   x [webkit] spec > mx-link-card content (IC-5) > should give a direct child that inherits a corner the card's corner
+
+## no-stretch: chromium 4 new, firefox 0 new, webkit 4 new
+   x [chromium] spec > mx-button-card elevated box (IC-2) > should fill its container as mx-card does
+   x [chromium] spec > mx-button-card filled box (IC-2) > should fill its container as mx-card does
+   x [chromium] spec > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [chromium] spec > mx-button-card outlined box (IC-2) > should fill its container as mx-card does
+   x [webkit] spec > mx-button-card elevated box (IC-2) > should fill its container as mx-card does
+   x [webkit] spec > mx-button-card filled box (IC-2) > should fill its container as mx-card does
+   x [webkit] spec > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x [webkit] spec > mx-button-card outlined box (IC-2) > should fill its container as mx-card does
+
+## no-contents: chromium 10 new, firefox 10 new, webkit 10 new
+   x [chromium] button-card > mx-button-card as an interactive card > shadow tree > should have no box of its own
+   x [chromium] spec > mx-button-card elevated box (IC-2) > should take no layout box of its own
+   x [chromium] spec > mx-button-card filled box (IC-2) > should take no layout box of its own
+   x [chromium] spec > mx-button-card outlined box (IC-2) > should take no layout box of its own
+   x [chromium] spec > mx-button-card public CSS overrides > should place the card in a page's grid through ::part(impl)
+   x [chromium] spec > mx-link-card elevated box (IC-2) > should take no layout box of its own
+   x [chromium] spec > mx-link-card filled box (IC-2) > should take no layout box of its own
+   x [chromium] spec > mx-link-card outlined box (IC-2) > should take no layout box of its own
+   x [chromium] spec > mx-link-card public CSS overrides > should place the card in a page's grid through ::part(impl)
+   x [chromium] link-card > mx-link-card as an interactive card > shadow tree > should have no box of its own
+   x [firefox] button-card > mx-button-card as an interactive card > shadow tree > should have no box of its own
+   x [firefox] spec > mx-button-card elevated box (IC-2) > should take no layout box of its own
+   x [firefox] spec > mx-button-card filled box (IC-2) > should take no layout box of its own
+   x [firefox] spec > mx-button-card outlined box (IC-2) > should take no layout box of its own
+   x [firefox] spec > mx-button-card public CSS overrides > should place the card in a page's grid through ::part(impl)
+   x [firefox] spec > mx-link-card elevated box (IC-2) > should take no layout box of its own
+   x [firefox] spec > mx-link-card filled box (IC-2) > should take no layout box of its own
+   x [firefox] spec > mx-link-card outlined box (IC-2) > should take no layout box of its own
+   x [firefox] spec > mx-link-card public CSS overrides > should place the card in a page's grid through ::part(impl)
+   x [firefox] link-card > mx-link-card as an interactive card > shadow tree > should have no box of its own
+   x [webkit] button-card > mx-button-card as an interactive card > shadow tree > should have no box of its own
+   x [webkit] spec > mx-button-card elevated box (IC-2) > should take no layout box of its own
+   x [webkit] spec > mx-button-card filled box (IC-2) > should take no layout box of its own
+   x [webkit] spec > mx-button-card outlined box (IC-2) > should take no layout box of its own
+   x [webkit] spec > mx-button-card public CSS overrides > should place the card in a page's grid through ::part(impl)
+   x [webkit] spec > mx-link-card elevated box (IC-2) > should take no layout box of its own
+   x [webkit] spec > mx-link-card filled box (IC-2) > should take no layout box of its own
+   x [webkit] spec > mx-link-card outlined box (IC-2) > should take no layout box of its own
+   x [webkit] spec > mx-link-card public CSS overrides > should place the card in a page's grid through ::part(impl)
+   x [webkit] link-card > mx-link-card as an interactive card > shadow tree > should have no box of its own
+
+## no-divider: chromium 2 new, firefox 2 new, webkit 2 new
+   x [chromium] spec > mx-button-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [chromium] spec > mx-link-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [firefox] spec > mx-button-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [firefox] spec > mx-link-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [webkit] spec > mx-button-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x [webkit] spec > mx-link-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+
+## no-delegates: chromium 0 new, firefox 0 new, webkit 0 new
+
+## no-forwarding: chromium 5 new, firefox 5 new, webkit 5 new
+   x [chromium] button-card > mx-button-card > should fire one click that reaches the host for  
+   x [chromium] button-card > mx-button-card > should fire one click that reaches the host for {Enter}
+   x [chromium] button-card > mx-button-card as an interactive card > focus > should focus the button on focus()
+   x [chromium] link-card > mx-link-card > activation > should navigate on Enter
+   x [chromium] link-card > mx-link-card as an interactive card > focus > should focus the a on focus()
+   x [firefox] button-card > mx-button-card > should fire one click that reaches the host for  
+   x [firefox] button-card > mx-button-card > should fire one click that reaches the host for {Enter}
+   x [firefox] button-card > mx-button-card as an interactive card > focus > should focus the button on focus()
+   x [firefox] link-card > mx-link-card > activation > should navigate on Enter
+   x [firefox] link-card > mx-link-card as an interactive card > focus > should focus the a on focus()
+   x [webkit] button-card > mx-button-card > should fire one click that reaches the host for  
+   x [webkit] button-card > mx-button-card > should fire one click that reaches the host for {Enter}
+   x [webkit] button-card > mx-button-card as an interactive card > focus > should focus the button on focus()
+   x [webkit] link-card > mx-link-card > activation > should navigate on Enter
+   x [webkit] link-card > mx-link-card as an interactive card > focus > should focus the a on focus()
+
+## mutate.sh
+    #!/bin/bash
+    # Usage: mutate.sh <name>  — applies one mutation to slot h's src/card.
+    set -euo pipefail
+    S=/workspaces/worktrees/h/packages/material-x/src/card
+    CSS="${S:?}/styles/interactive/main.styles.css"
+    TOK="${S:?}/styles/interactive/tokens.ts"
+    CORE="${S:?}/InteractiveCardCore.ts"
+    case "${1:?}" in
+      padding1) printf '\na.host { padding-inline: calc(var(--md-card-padding-inline, 16px) + 1px); }\n' >> "$CSS" ;;
+      outline-border) perl -0pi -e 's/:host\(:state\(outlined\)\) \.outline \{/:host(:state(outlined)) .host {/; s/\.host:focus-visible > \.outline \{/.host:focus-visible {/' "$CSS" ;;
+      outline-inset-shadow) perl -0pi -e 's/:host\(:state\(outlined\)\) \.outline \{\n  border: (.*?)\n    (var\(--md-card-outline-color, var\(--_outline-color\)\));/:host(:state(outlined)) .host {\n  box-shadow: inset 0 0 0 var(--_outline-width) $2;/s' "$CSS" ;;
+      outline-under) printf '\n.outline { z-index: -1; }\n' >> "$CSS" ;;
+      hover-out) sed -i "/hovered: pseudoClass('hover'),/d" "$TOK" ;;
+      pressed-out) sed -i "/pressed: pseudoClass('active'),/d" "$TOK" ;;
+      focus-out) sed -i "/'focus-layer\.\|'focus\.indicator\./d" "$TOK"; sed -i "s/{ 'focus\.outline\.color': \`\${set}\.focus\.outline\.color\` }/{}/" "$TOK" ;;
+      focus-not-visible) sed -i 's/:focus-visible/:focus/g' "$CSS" ;;
+      slot-radius) perl -0pi -e 's/(slot \{[^}]*?)\n\s*border-radius: inherit;/$1/s' "$CSS" ;;
+      no-stretch) perl -0pi -e 's/button\.host \{[^}]*\}//s' "$CSS" ;;
+      no-contents) perl -0pi -e 's/(:host \{[^}]*?)\n\s*display: contents;/$1/s' "$CSS" ;;
+      no-divider) perl -0pi -e 's/::slotted\(mx-divider[^{]*\{[^}]*\}//s' "$CSS" ;;
+      no-delegates) sed -i 's/{ delegatesFocus: true }/{ delegatesFocus: false }/' "$CORE" ;;
+      no-forwarding) sed -i '/useFocusForwarding(host, target);/d' "$CORE" ;;
+      *) echo "unknown $1" >&2; exit 2 ;;
+    esac
+    git -C /workspaces/worktrees/h diff --stat -- packages/material-x/src/card | tail -1

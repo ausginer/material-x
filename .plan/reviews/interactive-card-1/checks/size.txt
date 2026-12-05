@@ -1,0 +1,9 @@
+# Size rows, brotli, `aube exec size-limit --json` after `just build` in packages/core and packages/material-x, 2026-12-05, in slot h.
+# At the unit's base 4fbd20e92:
+card/card 1303
+complete 40775
+# At the head 99f3c4dd2:
+card/card 1303
+card/link-card 3399
+card/button-card 3314
+complete 40962
