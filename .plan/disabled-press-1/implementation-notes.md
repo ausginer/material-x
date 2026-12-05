@@ -1,6 +1,6 @@
 # A press on a disabled button or link — implementation notes
 
-**Written 2026-12-05 by the implementer, on `material-x/disabled-press-1`,** for #166 r1 and #167 r1, against [the plan](disabled-press-plan.md) at `cbb9ae9f5`. **Stopped at the plan's stopping boundary:** five existing rows fail other than #404's `tabindex` rows ([below](#the-stop)). The pull request isn't open. The implementation is committed on the branch so that the architect can read it.
+**Written 2026-12-05 by the implementer, on `material-x/disabled-press-1`,** for #166 r2 and #167 r1, against [the plan](disabled-press-plan.md). The implementation at `6b2270f6c` followed the plan at `cbb9ae9f5` for #166 r1, and stopped at two existing row sets ([below](#the-stop)). **Continued the same day** for #166 r2, against the architect's amendment at `e899f6fdf`: the five rows that the amendment names are edited (DP-D4, DP-D6), their witnesses run, and the size is read. The unit is finalized, and its pull request closes #166 and #167.
 
 ## What changed
 
@@ -19,7 +19,8 @@
 - `tests/button/button-disabled-press.browser.test.ts`: `mx-button`, `mx-link-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button`, each by its own `disabled`, in a disabled `mx-button-group` and in a disabled `mx-connected-button-group`; `mx-split-button` pressed at each part; #166's rows for `mx-link-button` from the three sources.
 - `tests/fab/fab-disabled-press.browser.test.ts`: `mx-fab`.
 - `tests/list/list-item.browser.test.ts`: #166's rows for `mx-list-link-item` in an `mx-list`.
-- #166 property 3: #404's two rows in `tests/button/button.browser.test.ts` and `tests/button-group/button-group-disabled.browser.test.ts`, and core's three rows in `tests/traits/linkable.browser.test.ts`, read no `tabindex`.
+- #166 property 3: #404's two rows in `tests/button/button.browser.test.ts` and `tests/button-group/button-group-disabled.browser.test.ts`, and core's three rows in `tests/traits/linkable.browser.test.ts`, read no `tabindex`. #413's two `mx-link-button` rows in `tests/button-group/button-group-leave.browser.test.ts`, one for each group, read no `tabindex` on the disabled anchor too (#166 r2, DP-D4).
+- DP-D6: in `tests/press-target.browser.test.ts`, the three disabled rows of `repo:RD-95` for a disabled `mx-button`, an `mx-button` in a disabled group and an `mx-link-button` in a disabled group, which read `:hover`, are now two rows each: _"should draw no hover state layer with the pointer 1px inside the target"_ and _"should draw no hover shape with the pointer 1px inside the target"_. The state layer row reads the ripple as #167 property 2's rows do: `hidden`, or the opacity of its `::before`. The shape row reads the four corner radii of the `.host` against its rest radii, once its transitions end. The `:hover` row stays for the disabled `mx-checkbox`, the checkbox in a disabled fieldset and the disabled `mx-slider`, which still don't match `:hover`. The sibling rows that take no press don't change.
 
 A radius row reads all four corners of each part's `.host` once its transitions end. With only the top-left corner, the split button's leading part didn't fail its witness, because a pressed leading part changes only its inner corners.
 
@@ -35,17 +36,39 @@ Each with the rest of the implementation in place.
 
 The hovered-radius rows fail under no mutation, because no hover rule of the family sets a shape. They guard DP-D2's hovered path.
 
+### DP-D4 and DP-D6, after the amendment
+
+| Reverted | Rows that fail | Record |
+| --- | --- | --- |
+| DP-D4: `useDisableableLinkable` sets `tabIndex = -1` again, core rebuilt | #413's two `mx-link-button` rows, one per group | [`witness-413.txt`](checks/witness-413.txt) |
+| DP-D2's hovered path: `pointerStateGuard` guards `pressed` only | none | [`witness-dp-d6.txt`](checks/witness-dp-d6.txt) |
+| DP-D2's hovered path and DP-D3's sheet: the ripple's `:host(:state(disabled))` rule removed | the state layer row of the `mx-button` and the `mx-link-button` in a disabled group | the same |
+| DP-D3's sheet alone | the same two rows | the same |
+
+**DP-D6's witness doesn't read as the plan says.** The plan expects the two group rows to fail with DP-D2's hovered path reverted. They don't, because nothing that path renders is drawn on these three elements while they are disabled. The rule that draws a hover layer here is the ripple's own `:host(:hover) .ripple::before`, and only DP-D3's sheet keeps it from being drawn in a disabled group, where the host has the state and not the attribute. With DP-D3's sheet reverted, the ripple shows and that rule draws it, whether DP-D2's hovered path is in place or not. Reading `::before`'s opacity without the ripple's `display` doesn't separate the two either: it reads 0.1 under the pointer with every change in place, because the ripple's rule applies to a hidden ripple, and 0.08 with the hovered path reverted. So the group rows guard DP-D3's sheet, and DP-D2's hovered path keeps no row of the three. The row of the `mx-button` disabled by its own `disabled` fails under no mutation here: the ripple's `:host([disabled])` rule, which `main` has, hides its ripple, and the disabled sheet's colours draw no hover. The shape rows fail under no mutation, as #167's hovered-radius rows don't either.
+
 ## The stop
 
-The full `browser` project in Chromium: 5 failed, 2590 passed, 3 skipped. `spec`: 2463 passed, 1 skipped. Core: 516 passed.
+At `6b2270f6c`, the full `browser` project in Chromium had 5 failures, all of them rows that pass on `main`. The architect ruled on both stops at `e899f6fdf`.
 
-1. **`tests/press-target.browser.test.ts`, `repo:RD-95`:** _"should not match :hover with the pointer 1px inside the target"_ for a disabled `mx-button`, an `mx-button` in a disabled group and an `mx-link-button` in a disabled group. Once a disabled element takes the pointer (#167 property 1: _no rule takes a disabled element out of hit-testing_), it matches `:hover` in its press target. `RD-95` property 2 says _"A disabled control … draws no hover on its target"_, and the #167 property 2 rows show that nothing is drawn. Only the row's `:hover` reading is incompatible. The sibling row _"should take no press 1px inside the target"_ passes. **For the architect:** whether these rows should read what is drawn (state layer and radius) in place of `:hover`, and whether `RD-95`'s witness changes.
-2. **`tests/button-group/button-group-leave.browser.test.ts`, #413:** _"should be disabled exactly when its own disabled is set, after the move, own on and own off"_ for `mx-link-button`, after leaving each disabled group. Its `expectedDisabled` reads the disabled anchor's `tabindex` as `-1`. #166 property 3 requires no `tabindex`, but names only #404's rows, and the plan says that they are the only rows that change. **For the architect:** whether property 3 also covers these rows, so that they read `null`.
+1. **`tests/press-target.browser.test.ts`, `repo:RD-95`:** _"should not match :hover with the pointer 1px inside the target"_, for a disabled `mx-button`, an `mx-button` in a disabled group and an `mx-link-button` in a disabled group. Once a disabled element takes the pointer (#167 property 1), it matches `:hover`. **Ruled (DP-D6):** `RD-95` doesn't change, and the three rows read what is drawn.
+2. **`tests/button-group/button-group-leave.browser.test.ts`, #413:** _"should be disabled exactly when its own disabled is set, after the move, own on and own off"_ for `mx-link-button`, whose `expectedDisabled` read the disabled anchor's `tabindex` as `-1`. **Ruled (#166 r2, DP-D4):** property 3 replaces #413's property 1 too, so these rows read no `tabindex`.
 
-Neither row was edited.
+The architect also accepted the button groups' `::slotted(:active)` guards under DP-D2.
+
+## Verification, Chromium
+
+After the amendment's edits, over `6b2270f6c`, with core rebuilt:
+
+- `browser` and `spec` projects of material-x: 88 files, 5061 passed, 13 skipped. That includes the 6 new rows of DP-D6. The skipped rows include the 9 that `runIf` skips in the disabled cases.
+- core: 34 files, 516 passed.
+- material-x typecheck, and format and lint of the changed test files.
+
+## Size
+
+[`checks/size.txt`](checks/size.txt): `just size-reading` with the sources at `ec82621aa` and at `6b2270f6c`, in this worktree. `complete` grows by 111 B Brotli. The button family's rows grow by 13 to 47 B, the groups' by 6 and 16, `fab/fab` by 7, and the list items' by 3 and 39. The plan names those rows. **Also changed, which the plan doesn't name:** `checkbox/checkbox` +28, `radio/radio` +27, `switch/switch` +21, `text-field/text-field` +19 and `navigation/navigation-item` +16. Each one reaches the ripple, whose script now reads the `disabled` custom state through `internals` (DP-D3): the checkbox and the radio through `CheckableCore`, the text field through `mx-icon-button`, and the switch and the navigation item directly. No row has a limit, and `core` rows don't change.
 
 ## Not done
 
-- `just size-reading` before and after.
 - The engines other than Chromium, which CI runs.
 - `mx-link-icon-button` (#546) isn't on this branch.
