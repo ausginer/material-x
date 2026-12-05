@@ -27,6 +27,8 @@
     "list/list-link-item",
     "list/sortable-list",
     "radio/radio",
+    "search/search-bar",
+    "search/search-view",
     "select/option",
     "select/select",
     "slider/slider",

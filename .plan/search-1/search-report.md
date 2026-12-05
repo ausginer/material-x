@@ -1,0 +1,59 @@
+# `mx-search-bar` and `mx-search-view` — implementation report
+
+**Implemented on `material-x/search-1`, on the coordinator's task for #530, unit W3 of `repo:RD-110`, from the [plan](search-plan.md) at `4af9ff1e7` and [`repo:RD-113`](../decisions/RD-113.md), except row S12.** Merged with `origin/main` at `9a0357551`. Written by the implementer on 2026-12-05.
+
+## Outcome
+
+- **The elements:** `packages/material-x/src/search/` — `search-bar.ts`, `search-bar.tpl.html`, `styles/bar/`; `search-view.ts`, `search-view.tpl.html`, `styles/view/`; `search.mdx` and `search.stories.tsx`. Both are entries of `files.json`, exports of `package.json`, typed in `react.ts`, and listed in `preflight-restore.css`.
+- **The rows:** `packages/material-x/tests/search/` — S1 to S3 in `search-bar.spec.browser.test.ts`, S4 in `search-bar.browser.test.ts`, S5 to S7 and S11 in `search-view.browser.test.ts`, S8 to S10 in `search-view.spec.browser.test.ts`, V1 to V6 in `search.visual.browser.test.ts`. The suites that list elements take both: `axe.browser.test.ts` (the view open, in both layouts), `traits-baseline.browser.test.ts` and its snapshot, `press-target.browser.test.ts` (the bar, which isn't extended), and the bridge's registry `search-bar` and `search-view` in `tests/support/visual-contracts.node.ts`, with rows in its test. `preflight-restore`, `package-entries` and `manifest-exports` read `files.json`.
+- **S12 is pending.** It needs roving focus from #538 (`core/roving-focus-1`, `repo:RD-111`, `repo:RD-116`), which isn't merged. The plan's Work step 4 follows it: merge `origin/main`, then S12's rows and the view's arrow keys. The docs page lists the arrow keys as not built yet.
+
+## Choices the plan left to the implementer
+
+- **The bar's state layer** is the package's ripple on `.host`, as the button family's. The store gives the pressed state before the hovered one, so the hovered rule is `:host(:hover:not(:active))` and doesn't depend on the order. The focus indicator reads the bar set's own `focus.indicator.*`, so the bar doesn't adopt the shared focus sheet.
+- **The view's sheet** draws both layouts on one header element, the bar, and one results slot. Full-screen, the header's block margins are half the header height less the bar height, so the bar is centred in a 72px header with no element for the header. Docked, the dialog is `justify-self: anchor-center` under `top: anchor(top)`, with `clamp(360px, anchor-size(width) + 2 × (24px − 12px), 720px)`. The [probe](probes/docked-centre.ts) shows it, and the `left: anchor(center)` alternative, centred and clamped in the three engines ([output](checks/docked-centre.txt)).
+- **The icon column** is 24px wide, by `md.comp.search-bar.icon.size`, which the view names by hand: the view set has no icon size. The rows compare it with that token through `resolveMaterialTokens`.
+- **The placeholder's line height** is the field's: Chromium ignores `line-height` on `::placeholder`, so the sheet doesn't set it and the view package doesn't select `header.supporting-text.line-height`. The S10 rows read the field's line height from `header.input-text.line-height`, the same 24px.
+- **Names.** A second `useARIA` passes only the host's `aria-label` and `aria-labelledby` to the dialog. `placeholder` is the field's and the dialog's own `aria-label`, under the host's.
+- **`focus()` on the view** focuses the field, through `FocusForwarding`, as a native container's `focus()` reaches its focus target.
+- **Forced colors:** the bar, the docked header and the docked results draw a 1px `CanvasText` outline, as the badge does.
+
+## Verification, in Chromium
+
+On the merged head, with core and material-x rebuilt:
+
+- `just typecheck`: clean. `just fmt`, `lint-fix`, `fmt`, `lint` on every changed file: no error. ESLint's five _File ignored_ warnings are for the CSS and HTML files.
+- `just test-behavior tests/search tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/press-target.browser.test.ts tests/preflight-restore.browser.test.ts`: 439 passed, 2 skipped.
+- `just test-spec tests/search`: 156 passed.
+- `just test --project node` over the bridge's test, `preflight-restore`, `package-entries` and `manifest-exports`: 98 passed.
+- The visual rows run only in CI. Six baselines are new and none changes. The fixtures were looked at once in a throwaway screenshot, not kept.
+- Firefox and WebKit run in CI. The accessibility tree rows read Chromium's tree, from the document's root: Chromium puts an open modal dialog under the document, beside the inert page, and not under its host.
+
+### Witnesses
+
+Each mutation of the plan's list, applied and run by [`checks/witnesses/mutate.py`](checks/witnesses/mutate.py), fails the rows named, and the source is restored. Outputs are in [`checks/witnesses/`](checks/witnesses/).
+
+| Mutation | Failing rows |
+| --- | --- |
+| the field as `type="search"` | S6 _should keep the text_, by Escape, in both layouts |
+| `autofocus` removed | S5 _should focus the field with a focusable lead_ |
+| `closedby` left `closerequest` when docked | S6 by the scrim: closes, returns focus, fires `close` |
+| the host's `close` not fired | S6 _should fire close once at the host_, all five closings |
+| the trail slot outside the button | S4 _should fire one click on a click on the trail_ |
+| the docked width not clamped | S9 _should widen the header_ at 300px and 800px, LTR and RTL |
+| the full-screen bar's margins from the bar set's 24px | S8 _should place the bar at the margins_, LTR and RTL |
+
+The trail witness first passed S4's click row: a click on content outside the button still reaches the host's listeners. The row now also requires the button on the click's path, and fails.
+
+## Size
+
+Brotli, by composition ([`checks/size.txt`](checks/size.txt)): `search/search-bar` 3431 B, `search/search-view` 2562 B, `complete` 42454 B, against 41279 B without the two entries, so search adds 1175 B to `complete`. The bar's figure includes the ripple, which `complete` already has. No limit applies before the first release (`repo:RD-24`).
+
+## Open, and for others
+
+- **S12,** after #538 merges (above).
+- **`architecture.md`'s categories** name the native containers, and a native container's element as _a `<button>` or an `<a>`_. They don't name `mx-search-bar`, `mx-search-view` or a `<dialog>`, and they don't say that the view's `focus()` reaches its field rather than the dialog. A change to project documentation is a pull request of its own, so this is proposed for the architect.
+- **The results' surface.** `mx-list-link-item` paints its own container colour, so the slotted items lie on the list's surface over the results' `container.color` and `contained.background.color`. The view gives the results no style (`RD-113` property 5). The owner sees it in V3 and V4.
+- **The field shows focus by its caret only.** No row or token asks for an indicator on it.
+- **The plan's Work** says that the pull request opens after step 4. The coordinator's task opens it without S12, and its description says that S12 follows #538.
+- **Engines:** the unit asks for a feature proof, which reads the dialog's and the field's names in Firefox's and WebKit's trees.

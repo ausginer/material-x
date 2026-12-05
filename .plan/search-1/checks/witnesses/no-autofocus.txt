@@ -1,0 +1,9 @@
+mutation: no-autofocus in src/search/search-view.tpl.html
+rows: tests/search/search-view.browser.test.ts -t "should focus the field with a focusable lead"
+exit: 1
+
+     × should focus the field with a focusable lead 239ms
+      Tests  1 failed | 41 skipped (42)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:46 > mx-search-view opening > should focus the field with a focusable lead
+AssertionError: expected <button class="host" …(3)>…(3)</button> to be <input autocomplete="off" …(6)></input> // Object.is equality

@@ -1,0 +1,15 @@
+mutation: no-closedby in src/search/search-view.ts
+rows: tests/search/search-view.browser.test.ts -t "by scrim"
+exit: 1
+
+     × should close the view 371ms
+     × should return focus to the element that had it 183ms
+     × should fire close once at the host 174ms
+      Tests  3 failed | 1 passed | 38 skipped (42)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:108 > mx-search-view closing, docked layout, by scrim > should close the view
+AssertionError: expected true to be false // Object.is equality
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+AssertionError: expected <mx-search-view …(2)></mx-search-view> to be <button id="search-opener"></button> // Object.is equality
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+AssertionError: expected "vi.fn()" to be called once, but got 0 times

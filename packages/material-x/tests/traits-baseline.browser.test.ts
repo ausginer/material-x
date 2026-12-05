@@ -64,6 +64,7 @@ const { ProgressIndicatorLike } =
 const { TextFieldLike } = await import('../src/text-field/TextFieldCore.ts');
 const { NavigationLike } =
   await import('../src/navigation/navigation-context.ts');
+const { SearchViewLike } = await import('../src/search/search-view.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
 
@@ -91,6 +92,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   ProgressIndicatorLike,
   TextFieldLike,
   NavigationLike,
+  SearchViewLike,
   FocusForwarding,
 };
 

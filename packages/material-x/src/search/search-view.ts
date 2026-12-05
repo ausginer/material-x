@@ -1,0 +1,165 @@
+import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
+import { setOwnARIA, useARIA } from '@ydinjs/core/controllers/useARIA.js';
+import {
+  transfer,
+  useAttributes,
+} from '@ydinjs/core/controllers/useAttributes.js';
+import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import {
+  ControlledElement,
+  type ControlledElementConstructor,
+} from '@ydinjs/core/element.js';
+import {
+  AnyElement,
+  attribute,
+  type Props,
+} from '@ydinjs/core/traits/attribute-traits.js';
+import {
+  compose,
+  trait,
+  type Composed,
+} from '@ydinjs/core/traits/composition.js';
+import type { EmptyObject } from 'type-fest';
+import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import {
+  type FocusForwarding,
+  useFocusForwarding,
+} from '../core/traits/focus-forwarding.ts';
+import { useCore } from '../core/utils/useCore.ts';
+import template from './search-view.tpl.html' with { type: 'html' };
+import styles from './styles/view/main.css.ts' with { type: 'css' };
+
+export type SearchViewLayout = 'docked';
+
+@trait
+export class SearchViewLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<SearchViewLayout>)
+  accessor layout!: SearchViewLayout | null;
+  @attribute(Str) accessor placeholder!: string | null;
+}
+
+export type SearchViewProperties = Props<typeof SearchViewLike> &
+  Readonly<{ value?: string }>;
+export type SearchViewEvents = Readonly<{
+  close: Event;
+  input: InputEvent;
+}>;
+export type SearchViewCSSProperties = EmptyObject;
+
+const SearchViewConstructor: Composed<
+  ControlledElementConstructor,
+  [typeof SearchViewLike, typeof FocusForwarding]
+> = compose(ControlledElement);
+
+/**
+ * @tag mx-search-view
+ *
+ * @summary Search views are focused search: a modal dialog with a search field,
+ * the page's header actions and the page's results.
+ *
+ * @description
+ * The page opens the view with `showModal()`, from a `mx-search-bar`'s `click`
+ * or any other entry point. Opening focuses the field and makes the page
+ * outside the view inert. Escape and `close()` close the view, and so does a
+ * click on the scrim of a docked view. Closing returns focus to the element
+ * that had it when the view opened, and fires `close`.
+ *
+ * The view holds no index and no ranking. The page puts its results, such as
+ * `mx-list` elements, in the default slot, and announces a change of results
+ * with a `role="status"` element among them. Enter in the field reaches the
+ * page as `keydown`.
+ *
+ * A docked view sits on an anchor that the page names: `anchor-name` on the
+ * bar's part `impl`, and the same name as `position-anchor` on the view's part
+ * `impl`. A docked view without an anchor isn't supported.
+ *
+ * @attr {"docked"} layout - Docks the view on the page's anchor, under a scrim.
+ * Omit for a full-screen view. The page chooses it by its window size class.
+ * @attr {string} placeholder - The hinted search text, which names the field
+ * and the view, unless the view has `aria-label` or `aria-labelledby`.
+ *
+ * @slot - The results.
+ * @slot lead - The header's leading content, such as a search icon or a back
+ * button.
+ * @slot trail - The header's trailing content, such as a clear button.
+ *
+ * @csspart impl - The native dialog element.
+ * @csspart field - The search field.
+ *
+ * @event close - Fired each time the view closes.
+ * @event input - Fired as the user types in the field.
+ */
+export default class SearchView extends SearchViewConstructor {
+  readonly #dialog: HTMLDialogElement;
+  readonly #field: HTMLInputElement;
+
+  constructor() {
+    super();
+    useCore(this, [template], {}, [styles], { delegatesFocus: true });
+
+    const dialog = this.shadowRoot!.querySelector<HTMLDialogElement>('.host')!;
+    const field = this.shadowRoot!.querySelector<HTMLInputElement>('.field')!;
+
+    this.#dialog = dialog;
+    this.#field = field;
+
+    // The host's `aria-label` and `aria-labelledby` name both the field and
+    // the dialog. Without them, `placeholder` does.
+    useARIA(this, field);
+    useARIA(this, dialog, (name, value) =>
+      name === 'aria-label' || name === 'aria-labelledby' ? value : null,
+    );
+    useFocusForwarding(this, field);
+    useHasSlottedPolyfill(this);
+
+    useAttributes(this, {
+      layout: transfer(dialog, 'closedby', (value) =>
+        value === 'docked' ? 'any' : 'closerequest',
+      ),
+      placeholder: (_, value) => {
+        field.placeholder = value ?? '';
+        setOwnARIA(field, 'aria-label', value);
+        setOwnARIA(dialog, 'aria-label', value);
+      },
+    });
+
+    useEvents(
+      this,
+      {
+        // A dialog's `close` isn't composed, so the host fires its own.
+        close: () => {
+          this.dispatchEvent(new Event('close'));
+        },
+      },
+      dialog,
+    );
+  }
+
+  /** The field's text. */
+  get value(): string {
+    return this.#field.value;
+  }
+
+  set value(value: string) {
+    this.#field.value = value;
+  }
+
+  /** Opens the view as a modal dialog, and focuses the field. */
+  showModal(): void {
+    this.#dialog.showModal();
+  }
+
+  /** Closes the view. */
+  close(): void {
+    this.#dialog.close();
+  }
+}
+
+customElements.define('mx-search-view', SearchView);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'mx-search-view': SearchView;
+  }
+}
