@@ -18,6 +18,7 @@
 :where(
   mx-badge,
   mx-button,
+  mx-button-card,
   mx-button-group,
   mx-card,
   mx-checkbox,
@@ -29,6 +30,7 @@
   mx-icon-button,
   mx-linear-progress-indicator,
   mx-link-button,
+  mx-link-card,
   mx-list,
   mx-list-button-item,
   mx-list-item,
@@ -57,6 +59,7 @@
 :where(
   mx-badge,
   mx-button,
+  mx-button-card,
   mx-button-group,
   mx-card,
   mx-checkbox,
@@ -68,6 +71,7 @@
   mx-icon-button,
   mx-linear-progress-indicator,
   mx-link-button,
+  mx-link-card,
   mx-list,
   mx-list-button-item,
   mx-list-item,
@@ -96,6 +100,7 @@
 :where(
   mx-badge,
   mx-button,
+  mx-button-card,
   mx-button-group,
   mx-card,
   mx-checkbox,
@@ -107,6 +112,7 @@
   mx-icon-button,
   mx-linear-progress-indicator,
   mx-link-button,
+  mx-link-card,
   mx-list,
   mx-list-button-item,
   mx-list-item,

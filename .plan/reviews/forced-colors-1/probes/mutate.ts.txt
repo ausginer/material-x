@@ -1,0 +1,61 @@
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+
+const root = '/workspaces/worktrees/g/packages/material-x/src/';
+const engine = process.argv[2] ?? 'chromium';
+const only = process.argv[3]?.split(',');
+const log = `/tmp/claude-1000/s/690199321255/scratchpad/mut/${engine}.txt`;
+type M = [id: string, file: string, from: string, to?: string];
+const M: M[] = [
+  ['M3-button-edge', 'button/styles/default/main.styles.css', 'outline: 1px solid var(--_forced-edge-color, CanvasText);'],
+  ['M3-disabled-edge', 'button/styles/default/disabled.styles.css', '--_forced-edge-color: GrayText;'],
+  ['M3-fab-edge', 'fab/styles/default/main.styles.css', 'outline: 1px solid CanvasText;'],
+  ['M3-fab-disabled', 'fab/styles/default/main.styles.css', 'outline-color: GrayText;'],
+  ['M3-card', 'card/styles/default/main.styles.css', 'outline: 1px solid CanvasText;'],
+  ['M3-menu', 'menu/styles/default/main.styles.css', 'outline: 1px solid CanvasText;'],
+  ['M3-loading', 'loading-indicator/styles/default/main.styles.css', 'outline: 1px solid CanvasText;'],
+  ['M4-button-checked', 'button/styles/default/main.styles.css', 'background-color: Highlight;\n    color: HighlightText;'],
+  ['M4-button-adjust', 'button/styles/default/main.styles.css', 'forced-color-adjust: none;'],
+  ['M4-button-disabled-checked', 'button/styles/default/disabled.styles.css', 'background-color: GrayText;\n    color: Canvas;'],
+  ['M4-list-selected', 'list/styles/item/interactive-box.styles.css', 'background: Highlight;'],
+  ['M4-list-content', 'list/styles/item/interactive-box.styles.css', '--_forced-content-color: HighlightText;'],
+  ['M4-list-adjust', 'list/styles/item/interactive-box.styles.css', 'slot {\n      forced-color-adjust: none;\n    }'],
+  ['M4-nav', 'navigation/styles/item/main.styles.css', 'background-color: Highlight;'],
+  ['M4-nav-adjust', 'navigation/styles/item/main.styles.css', 'forced-color-adjust: none;'],
+  ['M4-option-selected', 'select/styles/option/main.styles.css', 'background-color: Highlight;'],
+  ['M4-option-content', 'select/styles/option/main.styles.css', '--_item-label-color: HighlightText;'],
+  ['M4-option-disabled-selected', 'select/styles/option/main.styles.css', 'background-color: GrayText;'],
+  ['M4-option-adjust', 'select/styles/option/main.styles.css', 'forced-color-adjust: none;'],
+  ['M4-checkbox-checked', 'checkbox/styles/default/main.styles.css', 'background-color: Highlight;\n    border-color: Highlight;'],
+  ['M4-checkbox-mark-adjust', 'checkbox/styles/default/main.styles.css', 'forced-color-adjust: none;'],
+  ['M4-checkbox-disabled-checked', 'checkbox/styles/default/main.styles.css', 'background-color: GrayText;'],
+  ['M5-menu-item', 'menu/styles/item/main.styles.css', '--_item-label-color: GrayText;'],
+  ['M5-list-disabled', 'list/styles/item/interactive-box.styles.css', '--_forced-content-color: GrayText;'],
+  ['M5-field-disabled-edge', 'core/styles/field/field.styles.css', 'border-block-end-color: GrayText;'],
+  ['M5-outlined-disabled-edge', 'core/styles/field/outlined.styles.css', '--_notched-outline-border: var(--_outline-width) solid GrayText;'],
+  ['M6-filled', 'core/styles/field/field.styles.css', 'border-block-end-style: dashed;'],
+  ['M6-outlined', 'core/styles/field/outlined.styles.css', '--_notched-outline-border: var(--_outline-width) dashed CanvasText;'],
+  ['M6-checkbox', 'checkbox/styles/default/main.styles.css', 'border-style: dashed;'],
+  ['M7-active', 'select/styles/option/main.styles.css', 'outline: var(--_menu-item-focus-indicator-thickness) solid CanvasText;'],
+  ['M8-arrow', 'select/styles/default/main.styles.css', ':host::after {\n    background-color: CanvasText;\n  }'],
+  ['M8-arrow-disabled', 'select/styles/default/main.styles.css', 'background-color: GrayText;\n    opacity: 1;'],
+  ['M9-lifted', 'list/styles/sortable/main.styles.css', 'background-color: Canvas;'],
+  ['M9-edge', 'list/styles/sortable/main.styles.css', 'outline: 1px solid CanvasText;'],
+];
+for (const [id, file, from, to = ''] of M) {
+  if (only && !only.includes(id)) continue;
+  const path = root + file;
+  const orig = readFileSync(path, 'utf8');
+  const n = orig.split(from).length - 1;
+  if (n !== 1) { appendFileSync(log, `${id}: BAD MATCH ${n}\n`); continue; }
+  writeFileSync(path, orig.replace(from, to));
+  let out = '';
+  try {
+    writeFileSync(`${log}.${id}.out`, "");
+    out = execSync(`MX_TEST_ENGINES=${engine} timeout 900 aube exec just test tests/forced-colors.spec.browser.test.ts 2>&1`, { cwd: '/workspaces/worktrees/g/packages/material-x', encoding: 'utf8', maxBuffer: 1 << 26 });
+  } catch (e: any) { out = String(e.stdout); }
+  finally { writeFileSync(path, orig); writeFileSync(`${log}.${id}.out`, out); }
+  const tests = out.match(/^\s*Tests\s+\d.*$/m)?.[0]?.trim() ?? 'NO SUMMARY';
+  const failed = [...out.matchAll(/^\s*FAIL .*?> (.*)$/gm)].map((m) => m[1]);
+  appendFileSync(log, `${id}: ${tests}\n${[...new Set(failed)].map((f) => '   - ' + f).join('\n')}\n`);
+}

@@ -181,6 +181,21 @@ export function omitSelectedShape(path: string, tokenName?: string): boolean {
 const checkedState = pseudoClass('state', 'checked');
 const disabledState = pseudoClass('state', 'disabled');
 
+/**
+ * Keeps a hover or press rule off a disabled button. The `disabled` custom
+ * state covers both of its sources, its own `disabled` and its group's, and
+ * `:where()` leaves the rule's specificity as it is.
+ */
+export const notDisabled: Param = pseudoClass(
+  'where',
+  pseudoClass('not', disabledState),
+);
+
+/** The guard of a state's rule: {@link notDisabled} for hover and press. */
+export function pointerStateGuard(state: string): Param | null {
+  return state === 'hovered' || state === 'pressed' ? notDisabled : null;
+}
+
 export type ButtonScope = Readonly<{
   name: string;
   value: string;
@@ -199,6 +214,8 @@ export type ButtonScope = Readonly<{
  * **Dimension 3 — disabled** (only for `disabled` token paths):
  *   - Native form        → `:disabled`  (element's own `disabled` attr)
  *   - Custom-state form  → `:state(disabled)`  (set by group context)
+ *
+ * A hovered or pressed selector also takes {@link notDisabled}.
  *
  * Dimensions 2 and 3 are crossed via `flatMap`, so the output is:
  *   - Default/other tokens:  1 selector  (scope only)
@@ -251,7 +268,9 @@ export function createScopedDeclarationRenderer(
       declarations,
       selectors: scopeBases.flatMap((base) =>
         checkedVariants.flatMap((c) =>
-          stateVariants.map((s) => selector(':host', ...base, c, s)),
+          stateVariants.map((s) =>
+            selector(':host', ...base, c, s, pointerStateGuard(state)),
+          ),
         ),
       ),
     };

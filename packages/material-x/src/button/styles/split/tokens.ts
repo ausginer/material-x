@@ -17,6 +17,7 @@ import {
   createButtonExtensions,
   fixFullShape,
   groupButtonTokens,
+  notDisabled,
 } from '../utils.ts';
 
 const SET_BASE_NAME = 'md.comp.split-button';
@@ -56,7 +57,8 @@ const PARTS = ':is(mx-button, mx-icon-button)';
  * part with the keyboard's focus, take the hovered package: Material gives no
  * focused inner corner and draws it as the hovered one. A part's host matches
  * `:focus` and never `:focus-visible`, so the keyboard's focus is the group's
- * `focus-visible` state.
+ * `focus-visible` state. Only a pressed part of an enabled split button takes
+ * the pressed package.
  *
  * Each state's selector is one pseudo-class more specific than its size's
  * resting one, and pressed, rendered after hovered and focused, wins over them.
@@ -76,12 +78,16 @@ function createPartRenderer(size: Sizes): DeclarationBlockRenderer {
           path,
           declarations,
           selectors: [
-            `${host} ${PARTS}:hover:where(:not(:state(disabled)))`,
+            `${host} ${PARTS}:hover${notDisabled}`,
             `${host} :where(mx-connected-button-group:state(focus-visible)) > ${PARTS}:focus`,
           ],
         };
       case 'pressed':
-        return { path, declarations, selectors: [`${host} ${PARTS}:active`] };
+        return {
+          path,
+          declarations,
+          selectors: [`${host} ${PARTS}:active${notDisabled}`],
+        };
       default:
         return null;
     }

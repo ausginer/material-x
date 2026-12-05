@@ -1,0 +1,148 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './interactive-card.stories';
+
+export const LINK_TAG = 'mx-link-card';
+export const BUTTON_TAG = 'mx-button-card';
+
+export const linkSummary = getDeclarationByTag(LINK_TAG)?.summary?.trim();
+export const buttonSummary = getDeclarationByTag(BUTTON_TAG)?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/card/link-card.js';
+import '@ydinjs/material-x/card/button-card.js';`;
+export const usageSnippet = `<mx-link-card variant="outlined" href="/components/buttons">
+  <h3>Buttons</h3>
+  <p>Seven kinds of button, and their sizes.</p>
+</mx-link-card>
+
+<mx-button-card variant="outlined">
+  <h3>Light theme</h3>
+  <p>Use the light color scheme.</p>
+</mx-button-card>`;
+export const inertSnippet = `<mx-link-card variant="outlined" href="/components/buttons">
+  <div inert>
+    <mx-button>Get started</mx-button>
+  </div>
+  <p>Buttons</p>
+</mx-link-card>`;
+export const layoutSnippet = `.tiles mx-link-card {
+  grid-column: span 2;
+}`;
+
+<Meta of={Stories} />
+
+# Interactive card
+
+## Summary
+
+<SummaryOrWarning summary={linkSummary} tag={LINK_TAG} />
+
+<SummaryOrWarning summary={buttonSummary} tag={BUTTON_TAG} />
+
+`mx-link-card` and `mx-button-card` are cards that are directly actionable: the whole card is one link or one button. They have `mx-card`'s variants, slot and CSS properties, and add the hovered, focused and pressed states.
+
+## When to use
+
+- Use `mx-link-card` when the card leads to another page or to a place on the page, such as a component's tile in an overview.
+- Use `mx-button-card` when the card performs one action on the page.
+
+## When not to use
+
+- For a card that holds its own buttons or links: use `mx-card`. An action isn't placed on an actionable surface.
+- For a card with more than one action.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+<Canvas of={Stories.Playground} />
+
+## Variants
+
+As on `mx-card`: filled when `variant` is omitted, `elevated` and `outlined`.
+
+<Canvas of={Stories.Variants} />
+
+## Content
+
+### Content that is only presentation
+
+Content that only shows something, such as a live component instance in a tile, takes `inert`. Set it on the content's element: the card makes none of its content inert. Inert content is no tab stop and no part of the card's name, and a click on it activates the card.
+
+<Source code={inertSnippet} language="html" />
+
+<Canvas of={Stories.CoverageTiles} />
+
+### Full-bleed media
+
+Set `--md-card-padding-inline` and `--md-card-padding-block` to `0`, and give the media `border-radius: inherit`, or one corner's property, so that it takes the card's corners.
+
+<Canvas of={Stories.FullBleedMedia} />
+
+### A button card
+
+<Canvas of={Stories.ButtonCard} />
+
+## Layout
+
+The element is the card's box, a block, as `mx-card` is, and its native `<a>` or `<button>` fills it. A page's layout declarations, such as `grid-column`, `margin` or `inline-size`, go on the element. The card's look, its container's color and shape, its outline's color and its padding, is set through its five CSS properties.
+
+<Source code={layoutSnippet} language="css" />
+
+## Accessibility
+
+- **Role:** `mx-link-card` is a link, and `mx-button-card` a button. A link card without `href` is no link, as an `<a>` without `href` isn't.
+- **Name:** The card's name is its content's text. Keep it short: a heading and a line. An `aria-label` on the card replaces it.
+- **Keyboard:** The card is one tab stop. Enter follows the link card, and Enter or Space activates the button card.
+- **One action:** Put no button, link or other control inside the card. Material places no action on an actionable surface, and the card doesn't check for one.
+- **Presentation:** Set `inert` on content that is only presentation, as above. `aria-hidden` doesn't take it out of the tab order, and doesn't take its text out of a button card's name.
+- **Focus:** The focus indicator is drawn outside the container on a focus from the keyboard.
+
+## Anatomy
+
+- `default` slot: the card's content.
+- `impl` part: the native `<a>` or `<button>`, which is the card's box.
+
+## Theming
+
+- Uses `mx-card`'s CSS custom properties for the container's color and shape, the outline's color, and the inline and block padding. `--md-card-outline-color` applies in each state.
+- Sets no text color or font: the content inherits the page's. The link card draws no underline.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+### `mx-link-card`
+
+<ApiTables tag={LINK_TAG} />
+
+### `mx-button-card`
+
+<ApiTables tag={BUTTON_TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 cards, accessibility: [https://m3.material.io/components/cards/accessibility](https://m3.material.io/components/cards/accessibility)
+- Deltas:
+  - There is no disabled or dragged state, and no selected state.
+  - A press draws the ripple and the pressed state layer, with no squash.
+  - The block padding is 16px, equal to the inline padding, as on `mx-card`.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

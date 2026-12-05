@@ -1,0 +1,37 @@
+# node iou.ts shapes.png, at the unit's shape files, 2026-12-05. shapes.png: 1435 x 1260, sha256 8605ac92c07ac7fc71c25a7d511b51b68ec20b2becd8cd548a73e16692b9790d
+circle           IoU 0.9978  width 102px
+square           IoU 0.9910  width 102px
+slanted          IoU 0.9912  width 101px
+arch             IoU 0.9898  width 96px
+semi-circle      IoU 0.9972  width 102px
+oval             IoU 0.9851  width 94px
+pill             IoU 0.9820  width 94px
+triangle         IoU 0.9781  width 101px
+arrow            IoU 0.9857  width 101px
+fan              IoU 0.9969  width 89px
+diamond          IoU 0.9873  width 86px
+clam-shell       IoU 0.9953  width 118px
+pentagon         IoU 0.9958  width 98px
+gem              IoU 0.9889  width 96px
+sunny            IoU 0.9860  width 108px
+very-sunny       IoU 0.9875  width 101px
+cookie-4-sided   IoU 0.9963  width 89px
+cookie-6-sided   IoU 0.9922  width 94px
+cookie-7-sided   IoU 0.9910  width 102px
+cookie-9-sided   IoU 0.9888  width 108px
+cookie-12-sided  IoU 0.9967  width 102px
+clover-4-leaf    IoU 0.9919  width 94px
+clover-8-leaf    IoU 0.9919  width 102px
+burst            IoU 0.9981  width 102px
+soft-burst       IoU 0.9851  width 105px
+boom             IoU 0.9787  width 102px
+soft-boom        IoU 0.9801  width 102px
+flower           IoU 0.9965  width 102px
+puffy            IoU 0.9841  width 115px
+puffy-diamond    IoU 0.9954  width 102px
+ghostish         IoU 0.9805  width 96px
+pixel-circle     IoU 1.0000  width 102px
+pixel-triangle   IoU 0.9961  width 78px
+bun              IoU 0.9934  width 98px
+heart            IoU 0.9902  width 114px
+least 0.9781

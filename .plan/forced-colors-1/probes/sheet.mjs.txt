@@ -1,0 +1,11 @@
+// Run from packages/material-x. It made checks/menu.png, select-open.png and focus.png from the other probes' captures.
+// node sheet.mjs out.png label=file ... — lays images side by side with labels, with Chromium.
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+const require = createRequire(`${process.cwd()}/package.json`);
+const { chromium } = require('playwright');
+const [out, ...items] = process.argv.slice(2);
+const cells = items.map((i) => { const [l, f] = i.split('='); return `<figure style="margin:4px;border:1px dashed #999"><figcaption style="font:10px monospace">${l}</figcaption><img src="data:image/png;base64,${readFileSync(f).toString('base64')}"></figure>`; }).join('');
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 300 } });
+await p.setContent(`<body style="margin:0;display:flex;flex-wrap:wrap;background:#fdd">${cells}</body>`);
+await p.screenshot({ path: out, fullPage: true }); await b.close();

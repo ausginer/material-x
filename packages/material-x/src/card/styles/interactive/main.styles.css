@@ -1,0 +1,97 @@
+/*
+ * The interactive card is a native container whose host is the card's box, a
+ * block as `mx-card`'s host is (`RD-120` property 2): a page lays the card out
+ * on the element. The `<a>` or `<button>`, the `.host`, fills the host in both
+ * axes and draws what `mx-card`'s host draws, with the same custom properties
+ * and defaults.
+ */
+:host {
+  --_level: var(--_container-elevation);
+  display: flow-root;
+}
+
+/*
+ * A `<button>` taller than its content centres it in the block axis, and
+ * `align-content` doesn't change that. As a grid whose one item is the slot, it
+ * keeps the content at the top of its padding box, as the `<a>` does.
+ */
+.host {
+  all: unset;
+  /* `all: unset` resets the elevation stylesheet's penumbra and position. */
+  box-shadow: var(--_elevation-penumbra);
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  padding-inline: var(--md-card-padding-inline, 16px);
+  padding-block: var(--md-card-padding-block, 16px);
+  border-radius: var(--md-card-container-shape, var(--_container-shape));
+  background-color: var(--md-card-container-color, var(--_container-color));
+  -webkit-tap-highlight-color: transparent;
+
+  /* For the shadow. */
+  &::before,
+  &::after {
+    content: '';
+  }
+}
+
+/*
+ * The focus indicator is the CSS `outline`, outside the container, on the
+ * keyboard's focus only. The focused group's elevation is the enabled one in
+ * each set, so focus changes no level.
+ */
+.host:focus-visible {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+}
+
+/*
+ * The focus layer: the focused group's state layer, on the focus indicator's
+ * trigger. It is more specific than the ripple's hover rule, so it shows over
+ * hover; the press wave is the ripple's `::after`.
+ */
+:host .host:focus-visible > .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_focus-layer-opacity);
+}
+
+/*
+ * The outlined card's outline is an element over the content, not a border, so
+ * it takes no layout space, and not the CSS `outline`, which is the focus
+ * indicator. A border is drawn in forced colors.
+ */
+.outline {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+:host(:state(outlined)) .outline {
+  border: var(--_outline-width) solid
+    var(--md-card-outline-color, var(--_outline-color));
+}
+
+:host(:state(outlined)) .host:focus-visible > .outline {
+  border-color: var(--md-card-outline-color, var(--_focus-outline-color));
+}
+
+/*
+ * As `mx-card`'s slot: `RF-122`'s two resets, and the radius it passes on. It
+ * is the grid's one item, a box of its own, so the content's margins stay
+ * inside the card as in `mx-card`'s `flow-root` host.
+ */
+slot {
+  --_level: 0;
+  display: flow-root;
+  --_container-color: initial;
+
+  border-radius: inherit;
+}
+
+/* As on `mx-card`: a horizontal `mx-divider` reaches the card's edges. */
+::slotted(mx-divider:not(:state(vertical))) {
+  margin-inline: calc(-1 * var(--md-card-padding-inline, 16px));
+}

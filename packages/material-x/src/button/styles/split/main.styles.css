@@ -51,15 +51,16 @@ mx-icon-button {
 
 /*
  * A pressed part keeps the outer corners it has at rest, in place of the
- * button's pressed shape.
+ * button's pressed shape. A disabled part has no pressed shape, and the
+ * `:where()` leaves the specificity that the open rule below depends on.
  */
-mx-button:active,
-mx-icon-button:active {
+mx-button:active:where(:not(:state(disabled))),
+mx-icon-button:active:where(:not(:state(disabled))) {
   --_container-shape: var(--_shape-full);
 }
 
-mx-button:state(square):active,
-mx-icon-button:state(square):active {
+mx-button:state(square):active:where(:not(:state(disabled))),
+mx-icon-button:state(square):active:where(:not(:state(disabled))) {
   --_container-shape: var(--_container-shape-square);
 }
 
@@ -77,7 +78,7 @@ mx-icon {
     var(--_menu-button-press-easing);
 }
 
-mx-icon:active,
+mx-icon-button:where(:not(:state(disabled))) mx-icon:active,
 :host(:state(open)) mx-icon {
   transform: rotate(180deg);
 }

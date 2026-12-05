@@ -1,0 +1,95 @@
+// Probe for #532: each built shape file, drawn in Chromium and fitted to the
+// bounding box of the same shape in Compose's reference image, against that
+// shape's pixels. Prints each shape's intersection over union.
+// Run from the repository's root, after `just build` in packages/material-x,
+// from a scratch copy whose directory links `node_modules` to the repository's:
+//   node <scratch>/iou.ts <path to shapes.png>
+// The image is https://developer.android.com/images/reference/androidx/compose/material3/shapes.png
+// and isn't committed.
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+// The image's grid, by row, as its labels name the shapes.
+const GRID = [
+  ['circle', 'square', 'slanted', 'arch', 'semi-circle', 'oval', 'pill'],
+  ['triangle', 'arrow', 'fan', 'diamond', 'clam-shell', 'pentagon', 'gem'],
+  ['sunny', 'very-sunny', 'cookie-4-sided', 'cookie-6-sided', 'cookie-7-sided', 'cookie-9-sided', 'cookie-12-sided'],
+  ['clover-4-leaf', 'clover-8-leaf', 'burst', 'soft-burst', 'boom', 'soft-boom', 'flower'],
+  ['puffy', 'puffy-diamond', 'ghostish', 'pixel-circle', 'pixel-triangle', 'bun', 'heart'],
+];
+const CELL = 205;
+const ROW = 252;
+
+const image = await readFile(process.argv[2]!);
+const cells = await Promise.all(
+  GRID.flatMap((names, row) =>
+    names.map(async (name, column) => {
+      const css = await readFile(`packages/material-x/shape/${name}.css`, 'utf8');
+      const value = /polygon\(([^)]*)\)/u.exec(css)![1]!;
+      const points = value.split(',').map((pair) => pair.split(' ').map((c) => Number.parseFloat(c)));
+      return { name, x: column * CELL, y: row * ROW, points };
+    }),
+  ),
+);
+
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const results = await page.evaluate(
+  async ({ src, cells, size }) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const out: Array<[string, number, number]> = [];
+    for (const cell of cells) {
+      // The cell without its grid lines.
+      const inset = 3;
+      const w = size - 2 * inset;
+      const canvas = new OffscreenCanvas(w, w);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+      ctx.drawImage(img, cell.x + inset, cell.y + inset, w, w, 0, 0, w, w);
+      const pixels = ctx.getImageData(0, 0, w, w).data;
+      const ref = new Uint8Array(w * w);
+      let x0 = w, y0 = w, x1 = -1, y1 = -1;
+      for (let i = 0; i < w * w; i++) {
+        const lum = 0.299 * pixels[i * 4]! + 0.587 * pixels[i * 4 + 1]! + 0.114 * pixels[i * 4 + 2]!;
+        if (lum < 170) {
+          ref[i] = 1;
+          const x = i % w, y = Math.floor(i / w);
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+      }
+      // The polygon, its own bounding box fitted to the shape's.
+      const xs = cell.points.map((p) => p[0]!), ys = cell.points.map((p) => p[1]!);
+      const px0 = Math.min(...xs), px1 = Math.max(...xs), py0 = Math.min(...ys), py1 = Math.max(...ys);
+      const draw = new OffscreenCanvas(w, w);
+      const dctx = draw.getContext('2d', { willReadFrequently: true })!;
+      dctx.fillStyle = '#000';
+      dctx.beginPath();
+      cell.points.forEach(([x, y], k) => {
+        const sx = x0 + ((x! - px0) / (px1 - px0)) * (x1 + 1 - x0);
+        const sy = y0 + ((y! - py0) / (py1 - py0)) * (y1 + 1 - y0);
+        if (k === 0) dctx.moveTo(sx, sy); else dctx.lineTo(sx, sy);
+      });
+      dctx.closePath();
+      dctx.fill();
+      const drawn = dctx.getImageData(0, 0, w, w).data;
+      let both = 0, either = 0;
+      for (let i = 0; i < w * w; i++) {
+        const a = ref[i] === 1, b = drawn[i * 4 + 3]! >= 128;
+        if (a && b) both++;
+        if (a || b) either++;
+      }
+      out.push([cell.name, both / either, (x1 - x0 + 1)]);
+    }
+    return out;
+  },
+  { src: `data:image/png;base64,${image.toString('base64')}`, cells, size: CELL },
+);
+await browser.close();
+
+let least = 1;
+for (const [name, iou, width] of results) {
+  least = Math.min(least, iou);
+  console.log(`${name.padEnd(16)} IoU ${iou.toFixed(4)}  width ${width}px`);
+}
+console.log(`least ${least.toFixed(4)}`);

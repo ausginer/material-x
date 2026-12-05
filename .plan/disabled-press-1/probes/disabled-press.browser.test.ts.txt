@@ -1,0 +1,265 @@
+// Probe for #166 and #167: what a pointer press on a disabled button-family
+// element or link item does. Scratch: copied into packages/material-x/tests/
+// for its run, removed after it.
+//
+// Four modes. Each is run as its own invocation, with `-t '^main '`,
+// `-t '^no-pe '`, `-t '^no-pe\+mousedown '` and `-t '^no-pe\+no-tabindex '`:
+// in one page, Firefox keeps the style it computed before the sheet was
+// edited.
+// - `main`: the sources as they are.
+// - `no-pe`: the button family's disabled `.host { pointer-events: none }` is
+//   removed from the adopted sheets, which is the direction #167 needs.
+// - `no-pe+no-tabindex`: and, while an anchor has no `href`, it also has no
+//   `tabindex`, a candidate direction for #166.
+// - `no-pe+mousedown`: `no-pe`, and an anchor without `href` cancels its
+//   `mousedown`, the other candidate direction for #166.
+//
+// After the press, each case also calls the element's `focus()` and reads
+// where focus is (`focusCall`).
+import { afterEach, beforeAll, describe, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/button-group/button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/split-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/fab/fab.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/list/list.ts';
+import { nextFrame } from './browser.ts';
+
+type Case = Readonly<{
+  name: string;
+  html: string;
+  // The element whose own listener counts as "the element".
+  el: (wrapper: HTMLElement) => Element;
+  // The element at whose centre the press lands.
+  at: (wrapper: HTMLElement) => Element;
+  // The element whose look is read; `at` when absent.
+  face?: (wrapper: HTMLElement) => Element;
+}>;
+
+const host = (sel: string) => (w: HTMLElement) =>
+  w.querySelector(sel)!.shadowRoot!.querySelector('.host')!;
+const self = (sel: string) => (w: HTMLElement) => w.querySelector(sel)!;
+const inner = (sel: string, part: string) => (w: HTMLElement) =>
+  w
+    .querySelector(sel)!
+    .shadowRoot!.querySelector(part)!
+    .shadowRoot!.querySelector('.host')!;
+
+const listFace = (sel: string) => host(sel);
+
+const CASES: readonly Case[] = [
+  { name: 'native button', html: '<button disabled>Label</button>', el: self('button'), at: self('button') },
+  { name: 'mx-button enabled (control)', html: '<mx-button>Label</mx-button>', el: self('mx-button'), at: host('mx-button') },
+  { name: 'mx-button', html: '<mx-button disabled>Label</mx-button>', el: self('mx-button'), at: host('mx-button') },
+  { name: 'mx-link-button', html: '<mx-link-button disabled href="#t">Label</mx-link-button>', el: self('mx-link-button'), at: host('mx-link-button') },
+  { name: 'mx-icon-button', html: '<mx-icon-button disabled aria-label="x">x</mx-icon-button>', el: self('mx-icon-button'), at: host('mx-icon-button') },
+  { name: 'mx-switch-button', html: '<mx-switch-button disabled>Label</mx-switch-button>', el: self('mx-switch-button'), at: host('mx-switch-button') },
+  { name: 'mx-switch-icon-button', html: '<mx-switch-icon-button disabled aria-label="x">x</mx-switch-icon-button>', el: self('mx-switch-icon-button'), at: host('mx-switch-icon-button') },
+  { name: 'mx-split-button leading', html: '<mx-split-button disabled secondarylabel="More">Label</mx-split-button>', el: self('mx-split-button'), at: inner('mx-split-button', 'mx-button') },
+  { name: 'mx-split-button trailing', html: '<mx-split-button disabled secondarylabel="More">Label</mx-split-button>', el: self('mx-split-button'), at: inner('mx-split-button', 'mx-icon-button') },
+  { name: 'mx-button elevated enabled (control)', html: '<mx-button color="elevated">Label</mx-button>', el: self('mx-button'), at: host('mx-button') },
+  { name: 'mx-button elevated', html: '<mx-button color="elevated" disabled>Label</mx-button>', el: self('mx-button'), at: host('mx-button') },
+  { name: 'mx-button elevated in disabled group', html: '<mx-button-group disabled><mx-button color="elevated">Label</mx-button></mx-button-group>', el: self('mx-button'), at: host('mx-button') },
+  { name: 'mx-fab', html: '<mx-fab disabled aria-label="x">x</mx-fab>', el: self('mx-fab'), at: host('mx-fab') },
+  { name: 'mx-button in disabled group', html: '<mx-button-group disabled><mx-button>Label</mx-button></mx-button-group>', el: self('mx-button'), at: host('mx-button') },
+  { name: 'mx-link-button in disabled group', html: '<mx-button-group disabled><mx-link-button href="#t">Label</mx-link-button></mx-button-group>', el: self('mx-link-button'), at: host('mx-link-button') },
+  { name: 'mx-list-link-item', html: '<mx-list><mx-list-link-item disabled href="#t">Link</mx-list-link-item></mx-list>', el: self('mx-list-link-item'), at: self('mx-list-link-item'), face: listFace('mx-list-link-item') },
+  { name: 'mx-list-button-item (control)', html: '<mx-list><mx-list-button-item disabled>Item</mx-list-button-item></mx-list>', el: self('mx-list-button-item'), at: self('mx-list-button-item'), face: listFace('mx-list-button-item') },
+];
+
+function deep(root: Element | ShadowRoot, sel: string, out: Element[] = []): Element[] {
+  for (const e of root.querySelectorAll('*')) {
+    if (e.matches(sel)) out.push(e);
+    if (e.shadowRoot) deep(e.shadowRoot, sel, out);
+  }
+  if (root instanceof Element && root.shadowRoot) deep(root.shadowRoot, sel, out);
+  return out;
+}
+
+function look(at: Element, ripples: readonly Element[]) {
+  const s = getComputedStyle(at);
+  return {
+    pe: s.pointerEvents,
+    level: `${s.getPropertyValue('--_level').trim()}:${s.boxShadow === 'none' ? 'none' : 'shadow'}`,
+    radius: s.borderTopLeftRadius,
+    bg: s.backgroundColor,
+    layer: ripples
+      .map((r) => `${getComputedStyle(r).display === 'none' ? 'hidden' : getComputedStyle(r, '::before').opacity}`)
+      .join(','),
+  };
+}
+
+function roots(el: Element, out: ShadowRoot[] = []): ShadowRoot[] {
+  if (el.shadowRoot) {
+    out.push(el.shadowRoot);
+    for (const e of el.shadowRoot.querySelectorAll('*')) roots(e, out);
+  }
+  for (const e of el.querySelectorAll('*')) roots(e, out);
+  return out;
+}
+
+const rippleAnimations = (el: Element) =>
+  roots(el)
+    .flatMap((r) => r.getAnimations())
+    .filter((a) => (a.effect as KeyframeEffect | null)?.pseudoElement === '::after').length;
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+function dropDisabledPointerEvents(): string {
+  const dropped: string[] = [];
+  const kept: string[] = [];
+  const seenSheets = new Set<CSSStyleSheet>();
+  const walk = (rules: CSSRuleList, inDisabled: boolean) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule) {
+        const disabled = inDisabled || rule.selectorText.includes('disabled');
+        if (disabled && /(^|\s)\.host$/u.test(rule.selectorText.split(',')[0]!.trim()) && rule.style.getPropertyValue('pointer-events') === 'none') {
+          rule.style.removeProperty('pointer-events');
+          dropped.push(rule.parentRule instanceof CSSStyleRule ? `${rule.parentRule.selectorText} { ${rule.selectorText} }` : rule.selectorText);
+        } else if (rule.style.getPropertyValue('pointer-events') === 'none') {
+          kept.push(rule.selectorText);
+        }
+        walk(rule.cssRules, disabled);
+      } else if ('cssRules' in rule) {
+        walk((rule as CSSGroupingRule).cssRules, inDisabled);
+      }
+    }
+  };
+  const probe = document.createElement('div');
+  probe.innerHTML = CASES.map((c) => c.html).join('');
+  document.body.append(probe);
+  for (const root of roots(probe)) {
+    for (const sheet of root.adoptedStyleSheets) {
+      if (!seenSheets.has(sheet)) {
+        seenSheets.add(sheet);
+        walk(sheet.cssRules, false);
+      }
+    }
+  }
+  probe.remove();
+  return JSON.stringify({ dropped, kept });
+}
+
+function cancelDisabledAnchorMousedown(el: Element): void {
+  for (const root of [el, ...roots(el)]) {
+    for (const a of root.querySelectorAll('a')) {
+      a.addEventListener('mousedown', (event) => {
+        if (!a.hasAttribute('href')) event.preventDefault();
+      });
+    }
+  }
+}
+
+function dropDisabledAnchorTabIndex(el: Element): void {
+  for (const root of [el, ...roots(el)]) {
+    for (const a of root.querySelectorAll('a')) {
+      if (!a.hasAttribute('href')) a.removeAttribute('tabindex');
+    }
+  }
+}
+
+afterEach(async () => {
+  document.body.replaceChildren();
+  await commands.pointerMove(0, 0, 1);
+});
+
+async function run(mode: string, { name, html, el: getEl, at: getAt, face: getFace }: Case) {
+  {
+    history.replaceState(null, '', location.pathname + location.search);
+    const outside = document.createElement('button');
+    outside.textContent = 'outside';
+    const wrapper = document.createElement('div');
+    wrapper.style.padding = '16px';
+    wrapper.innerHTML = html;
+    document.body.append(outside, wrapper);
+    outside.focus();
+    await nextFrame();
+    await wait(400);
+
+    const el = getEl(wrapper);
+    const at = getAt(wrapper);
+    const face = (getFace ?? getAt)(wrapper);
+    if (mode === 'no-pe+no-tabindex') dropDisabledAnchorTabIndex(wrapper);
+    if (mode === 'no-pe+mousedown') cancelDisabledAnchorMousedown(wrapper);
+    const ripples = deep(el, '.ripple');
+    const box = at.getBoundingClientRect();
+    const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
+
+    const seen: string[] = [];
+    for (const type of ['pointerdown', 'click', 'focusin']) {
+      wrapper.addEventListener(type, (e) => seen.push(`${type}@${(e.target as Element).localName}`));
+    }
+    let ownClicks = 0;
+    el.addEventListener('click', () => (ownClicks += 1));
+
+    const hit = document.elementFromPoint(x, y)?.localName ?? null;
+    const rest = look(face, ripples);
+    await commands.pointerMove(x, y, 2);
+    await wait(250);
+    const hovered = look(face, ripples);
+    await commands.pointerPress(x, y);
+    await nextFrame();
+    const rippleAnims = rippleAnimations(el);
+    await wait(250);
+    const pressed = look(face, ripples);
+    await commands.pointerRelease();
+    await nextFrame();
+    await nextFrame();
+
+    const active = document.activeElement?.localName ?? null;
+    const pressSeen = [...seen];
+    outside.focus();
+    (el as HTMLElement).focus();
+    const focusCall = document.activeElement?.localName ?? null;
+
+    const reading = {
+      display: getComputedStyle(el).display,
+      hit,
+      seen: pressSeen,
+      ownClicks,
+      active,
+      focusCall,
+      hash: location.hash,
+      rippleAnims,
+      rest,
+      hovered,
+      pressed,
+    };
+    // oxlint-disable-next-line no-console
+    console.log(`PROBE ${server.browser} | ${mode} | ${name} | ${JSON.stringify(reading)}`);
+  }
+}
+
+describe('main', () => {
+  it.each(CASES)('$name', (c) => run('main', c));
+});
+
+describe('no-pe', () => {
+  beforeAll(() => {
+    // oxlint-disable-next-line no-console
+    console.log(`PROBE ${server.browser} | no-pe | dropped rules | ${dropDisabledPointerEvents()}`);
+  });
+  it.each(CASES)('$name', (c) => run('no-pe', c));
+});
+
+describe('no-pe+mousedown', () => {
+  beforeAll(() => {
+    // oxlint-disable-next-line no-console
+    console.log(`PROBE ${server.browser} | no-pe+mousedown | dropped rules | ${dropDisabledPointerEvents()}`);
+  });
+  it.each(CASES)('$name', (c) => run('no-pe+mousedown', c));
+});
+
+describe('no-pe+no-tabindex', () => {
+  beforeAll(() => {
+    // oxlint-disable-next-line no-console
+    console.log(`PROBE ${server.browser} | no-pe+no-tabindex | dropped rules | ${dropDisabledPointerEvents()}`);
+  });
+  it.each(CASES)('$name', (c) => run('no-pe+no-tabindex', c));
+});

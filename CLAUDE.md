@@ -20,7 +20,7 @@ Create an agent team only when the task has genuinely independent parallel work,
 
 ## Running a role
 
-**Each role is its own session, started by the owner.** There is no routing layer and no tracked main-thread default: one `architect` session when architectural work is needed, one `implementer` for settled implementation, a fresh `consolidator` for a review round, or a fresh `reviewer`, `integrity`, `cleanup` or `der` for a single lens. The owner coordinates them, personally or through a `coordinator` session that sends prompts to sessions the owner started.
+**Each role is its own session, started by the owner.** There is no routing layer and no tracked main-thread default: one `architect` session when architectural work is needed, one `implementer` for settled implementation, a fresh `consolidator` for a release sweep, or a fresh `reviewer`, `integrity` or `cleanup` for a single lens. The owner coordinates them, personally or through a `coordinator` session that sends prompts to sessions the owner started.
 
 **The owner starts each role session with `cl <profile> [<slot>]`** ([`.scripts/cl.sh`](.scripts/cl.sh)). `--agent` applies the definition's model and not its `effort:`, so `cl` passes the effort the definition declares.
 
