@@ -41,6 +41,9 @@ The pass made 1 `Skill` call, 6 `Read` calls and 5 `Bash` calls ([extract](witne
 
 - **Every image names a page, and the transcript shows the pass reading it.** No launcher named the page: the pass loaded `use-m3-spec` and found `search.md` itself. No read of the copy's index is in the transcript.
 - **What the reads cover is narrower than one sentence of the return.** The return says it read _"Measurements, Color and Focused search"_. The calls read _Color_'s heading only, in the heading list, and the body of lines 296 to 364. The return also says that it read the page's text and tables and opened no figure, and the calls agree. Each verdict above cites _Measurements_ or _Focused search_, which it read.
+
+  _Corrected 2026-12-05 by the implementer, for reviewer-4 of the recheck at `863decf9f` (the plan's *Work* item 10):_ V4's hold quotes, as the text of _Measurements_, _"Figure `specs-17` draws the full-screen bar with 12dp margins"_. That sentence is line 11 of the search plan at `72e68fd7f`, the plan's own reading of the figure, and the pass's `grep` of the plan printed it (the extract's call 33, whose pattern `docked` matches it; call 34's pattern is cut off in the extract). `search.md` has no such sentence, and the pass opened no figure. The defect that the reviewer confirmed rests on S8, which the reviewer read against the image, and the page's own text gives the focused bar 12dp margins (_Focused search_'s table). So the misattribution reached no finding and no verdict.
+
 - The `Read` calls are the six images, from `/tmp/scr543/`, copied there with `git show`. The plan and the test were read with `git show` at the recorded commit.
 
 ## Images held, and the defects confirmed
