@@ -21,7 +21,7 @@
 Chromium, `packages/material-x`'s whole suite: 97 files, 5296 rows pass, one expected failure (below), 4 skipped. Typecheck and lint are clean.
 
 - **LF-1,** `tests/link-form.ts`'s `describeLinkForm`, run by `tests/button/link-icon-button.browser.test.ts` and `tests/fab/link-fab.browser.test.ts`. It reads `href` and `target` set and removed, `focus()`, one tab stop, Enter's one `click` and its navigation, Space's none, a click on the container and on the icon, no tab stop without `href`, no form association, no submit, and in Chromium's tree a `link` named by `aria-label` and none without `href`. The link FAB's file adds the open extended FAB named by its label. The link icon button's file adds `download` and LF-3's anchor treatment. Both read that `width`, and `extended`, `color`, `size` and `tonal`, reach the custom states that the button form's do.
-- **LF-2,** `tests/button/link-icon-button.spec.browser.test.ts` and `tests/fab/link-fab.spec.browser.test.ts`, on `tests/link-form-parity.ts`. Each row renders both forms side by side and compares the anchor's and the button's box, border, radii, padding, shadow, drawn cursor, `text-decoration-line`, state layer, press target, icon and label, read after real input. The link icon button: 93 rows, each color with each width, each size and shape at rest and pressed, each color hovered, focused and pressed, each size outlined, and each color disabled. The link FAB: each color with and without `tonal` at rest, hovered and focused, each size with `extended` absent, `closed` and `open`, and each `extended` hovered and focused.
+- **LF-2,** `tests/button/link-icon-button.spec.browser.test.ts` and `tests/fab/link-fab.spec.browser.test.ts`, on `tests/link-form-parity.ts`. Each row renders the button form and then the link form, each alone at the same position, and compares the anchor's and the button's box, border, radii, padding, shadow, drawn cursor, `text-decoration-line`, state layer, press target, icon and label, read after real input. The link icon button: 60 rows in `link-icon-button.spec.browser.test.ts`, each color with each width, each size and shape at rest and pressed, each color hovered, focused and pressed, each size outlined, and each color disabled. The link FAB: 33 rows in `link-fab.spec.browser.test.ts`, each color with and without `tonal` at rest, hovered and focused, each size with `extended` absent, `closed` and `open`, and each `extended` hovered and focused.
   - The **drawn cursor** resolves `auto` as the engines draw it: the hand over a link with `href`, and the arrow otherwise.
   - The FAB's level is a transition on the host. In the open extended FAB, `.host` transitions every property, so the reader finishes the host's animations before the shadow root's.
 - **Shared lists:** `axe.browser.test.ts` (both elements enabled, the open extended link FAB), `press-target.fixtures.ts`, `focus-forwarding.browser.test.ts`, `aria-own-value.browser.test.ts`'s `aria-disabled` rows, `button-group-disabled.browser.test.ts`, where `mx-link-button`'s link rows now run for both link elements under unchanged names, and `traits-baseline.json`, whose update adds the two elements and changes no other.
@@ -31,14 +31,14 @@ Chromium, `packages/material-x`'s whole suite: 97 files, 5296 rows pass, one exp
 
 ## Witnesses
 
-Each mutation applied alone, then both parity files run in Chromium.
+Each mutation applied alone, then both parity files run in Chromium. The counts are those of the parity files as they are now, 60 rows in `link-icon-button.spec.browser.test.ts` and 33 in `link-fab.spec.browser.test.ts`, run again on 2026-12-05 for the [feature proof's repairs](#the-feature-proofs-repairs-2026-12-05) ([transcript](checks/lf2-same-position.txt)).
 
 | Mutation | Rows that fail |
 | --- | --- |
-| The icon sheet left out of the link icon button | 55 of the link icon button's |
-| The link FAB's `cursor` rule left out | 23 of the link FAB's |
-| `text-decoration: underline` on both anchors | all 88 rows then present |
-| The press target left out of the link icon button's template | 55 of the link icon button's |
+| The icon sheet left out of the link icon button | all 60 of `link-icon-button.spec.browser.test.ts` |
+| The link FAB's `cursor` rule left out | 23 of the 33 of `link-fab.spec.browser.test.ts` |
+| `text-decoration: underline` on both anchors | all 93 of the two files |
+| The press target left out of the link icon button's template | all 60 of `link-icon-button.spec.browser.test.ts` |
 | The size sheet left out of the link icon button | **none** |
 
 **The size sheet's witness can't fail.** Every custom property that `button/styles/size` sets, the icon sheet, which comes after it, sets again, except the label's six, and an icon button has no label. So the size sheet draws nothing in either icon button, and the rows that read outlined at each size pass without it. The instrument isn't blind: no drawing depends on that sheet.
@@ -54,7 +54,7 @@ Both are the architect's: a repair is in `useDisableableLinkable`, or a decision
 
 ## LF-4 and the rail
 
-#525 isn't merged, so the rail's `::slotted(mx-fab)` and LF-4's row aren't on this branch. The plan's Work places them after #525 merges and this branch takes `main`.
+#525 merged, and this branch took `main` at `fbdfb737a` (`c51dd2645`), and the [feature proof's repairs](#the-feature-proofs-repairs-2026-12-05) give LF-4's rows and witness.
 
 ## Size
 
@@ -128,3 +128,37 @@ The three elements that use the trait pay for the `AbortController`, the role's 
 
 - **LF-4 and the rail's selector** wait for #525.
 - **`accessibility.md`**'s line on `mx-link-button`'s disabled treatment doesn't name the role. It stays true, and the documentation unit that the plan's _Owed after the merge_ names can add it.
+
+## The feature proof's repairs, 2026-12-05
+
+**Written by the implementer, on `material-x/link-icon-button-1` from `e2ce1dbfb`,** on the coordinator's task, as the plan's [rulings on the feature proof](link-forms-plan.md#rulings-on-the-feature-proof-2026-12-05) and LF-4 say. `origin/main` at `fbdfb737a` is merged as `c51dd2645`, for #525's rail. The code and rows of this pass are at `55c1db3e7`, and this record's commit follows it. `verify` hadn't run on either when this was written. Earlier, run 47537563012 on `e4b47b883` failed, which is what the feature proof read.
+
+### What changed
+
+- **`reviewer-1`:** `tests/link-form-parity.ts`'s `readBothForms` renders the button form and then the link form, each alone in the same fixture, so each LF-2 row reads the two at one position and compares each value exactly.
+- **`reviewer-2`:** `link-icon-button.mdx` and `link-fab.mdx` each declare `<Meta>` once, and their only H1 names their element. The stray `# Link Button` heading is gone.
+- **`reviewer-3`:** _Rows_ and _Witnesses_ above give each parity file's own count, as the files are now.
+- **LF-4:** the rail's sheet sets `--md-fab-level` on `::slotted([slot='fab'])`, any element in its `fab` slot, in place of `::slotted(mx-fab)`. `@slot fab` and the rail's page name `mx-link-fab` beside `mx-fab`. The rail's fixture takes a `fabTag`, and `navigation-rail.spec.browser.test.ts` has a `mx-navigation-rail link FAB` section: the link FAB's `.host` box equals `mx-fab`'s, each read alone, collapsed and expanded; it rests at level 0; a page's `--md-fab-level` on it wins.
+
+### Witnesses
+
+| Repair | Reading | Transcript |
+| --- | --- | --- |
+| `reviewer-1` | The review's `fab-width-by-position` probe, again in Firefox: at one position both forms are 133.39999389648438 px wide. The two LF-2 files pass in Firefox, 93 rows. The review's M1, M3, M4 and M5 fail 60, 23, 93 and 106 rows in Firefox and in Chromium. Under M3, Firefox fails the same 23 as Chromium, without the review's 4 more | [`checks/lf2-same-position.txt`](checks/lf2-same-position.txt) |
+| `reviewer-2` | CI's `docs` job on the pushed head | not yet run |
+| LF-4 | With #525's `::slotted(mx-fab)`, _"should rest mx-link-fab at level 0"_ fails, reading `['', false]`. With the new selector, the rail's FAB rows pass, 22 | [`checks/lf4-witness.txt`](checks/lf4-witness.txt) |
+
+The placement rows pass with either selector: the level doesn't move the box. They read LF-4's first property, and no mutation of this pass reaches them.
+
+### Verification
+
+Chromium unless named, the narrowest files, under the container's load:
+
+- `link-fab.spec.browser.test.ts` and `link-icon-button.spec.browser.test.ts`: 93 rows in Firefox and in Chromium.
+- `tests/navigation/navigation-rail*`: the browser and spec files, 3 files and 159 rows. The rail's visual rows weren't run. The selector changes nothing that `mx-fab` draws.
+- material-x's typecheck, and format and lint on each changed file: clean.
+
+### Still open
+
+- `verify` and CI's `docs` job on the pushed head.
+- `RD-123` property 11, forced colors (#557), isn't this unit's.
