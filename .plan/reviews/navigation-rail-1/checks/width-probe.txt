@@ -1,0 +1,22 @@
+# Feature proof of #525 at 7dfd4fb90: width-probe.browser.test.ts, copied into tests/navigation, in each engine.
+chromium start, as the rows, from expanded false: transition true
+chromium start, as the rows, from expanded true: transition true
+chromium start, one more frame, from expanded false: transition true
+chromium start, one more frame, from expanded true: transition true
+chromium start, style read, from expanded false: transition true
+chromium start, style read, from expanded true: transition true
+chromium over-max: expanded 360, then 480 439 398 356 314 272 232 195
+firefox start, as the rows, from expanded false: transition false
+firefox start, as the rows, from expanded true: transition false
+firefox start, one more frame, from expanded false: transition true
+firefox start, one more frame, from expanded true: transition true
+firefox start, style read, from expanded false: transition true
+firefox start, style read, from expanded true: transition true
+firefox over-max: expanded 360, then 480 479 438 398 355 312 272 231
+webkit start, as the rows, from expanded false: transition true
+webkit start, as the rows, from expanded true: transition true
+webkit start, one more frame, from expanded false: transition true
+webkit start, one more frame, from expanded true: transition true
+webkit start, style read, from expanded false: transition true
+webkit start, style read, from expanded true: transition true
+webkit over-max: expanded 360, then 460 418 378 338 298 258 220 186

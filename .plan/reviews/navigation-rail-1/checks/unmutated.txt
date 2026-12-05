@@ -1,0 +1,6 @@
+# Feature proof of #525 at 7dfd4fb90: the affected files, unmutated, in Chromium (MX_TEST_ENGINES unset), from packages/material-x:
+# aube exec just test tests/navigation/ tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/preflight-restore.browser.test.ts tests/support/visual-contracts.node.test.ts tests/package-entries.node.test.ts tests/manifest-exports.node.test.ts tests/preflight-restore.node.test.ts --project browser --project spec --project node
+# The visual file runs in CI only.
+ Test Files  14 passed (14)
+      Tests  466 passed (466)
+# 14 files: tests/navigation/ (7 files; the visual file excluded by project), axe, traits-baseline and preflight-restore browser files, and the 4 node files.

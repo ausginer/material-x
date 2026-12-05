@@ -1,0 +1,11 @@
+Tests  10 failed | 145 passed (155)
+tests/navigation/navigation-rail.browser.test.ts:202 > mx-navigation-rail expanded target > should follow the link with a click past the indicator, ltr
+tests/navigation/navigation-rail.browser.test.ts:202 > mx-navigation-rail expanded target > should follow the link with a click past the indicator, rtl
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 220 px, ltr > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 220 px, rtl > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 360 px, ltr > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:468 > mx-navigation-rail expanded items > 360 px, rtl > should make each item horizontal, as wide as the rail and the indicator’s height, with no space between
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, ltr > should draw the hovered state layer in the indicator’s box with the pointer past the indicator
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, ltr > should draw the pressed state layer in the indicator’s box with the pointer past the indicator
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, rtl > should draw the hovered state layer in the indicator’s box with the pointer past the indicator
+tests/navigation/navigation-rail.spec.browser.test.ts:759 > mx-navigation-rail state layers > expanded, rtl > should draw the pressed state layer in the indicator’s box with the pointer past the indicator

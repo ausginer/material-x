@@ -62,8 +62,10 @@ const { LoadingIndicatorLike } =
 const { ProgressIndicatorLike } =
   await import('../src/progress-indicator/progress-indicator-like.ts');
 const { TextFieldLike } = await import('../src/text-field/TextFieldCore.ts');
-const { NavigationLike } =
-  await import('../src/navigation/navigation-context.ts');
+const { NavigationBarLike } =
+  await import('../src/navigation/navigation-bar-like.ts');
+const { NavigationRailLike } =
+  await import('../src/navigation/navigation-rail-like.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
 
@@ -90,7 +92,8 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   LoadingIndicatorLike,
   ProgressIndicatorLike,
   TextFieldLike,
-  NavigationLike,
+  NavigationBarLike,
+  NavigationRailLike,
   FocusForwarding,
 };
 

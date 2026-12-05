@@ -1,41 +1,35 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useProvider } from '@ydinjs/core/controllers/useContext.js';
-import {
-  ControlledElement,
-  type ControlledElementConstructor,
-} from '@ydinjs/core/element.js';
+import { ControlledElement } from '@ydinjs/core/element.js';
 import { EventEmitter } from '@ydinjs/core/emitter.js';
-import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import type {
-  ChangedAttribute,
-  ContextData,
-} from '../core/utils/useContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import {
   NAVIGATION_CTX,
-  type NavigationLike,
-  type NavigationLikeProps,
+  type NavigationLayoutSubscription,
 } from './navigation-context.ts';
 import navigationCoreTemplate from './navigation-core.tpl.html' with { type: 'html' };
 
-export type NavigationCoreTraits = readonly [typeof NavigationLike];
-
-export type NavigationCoreProperties = NavigationLikeProps;
-
-const NavigationConstructor: Composed<
-  ControlledElementConstructor,
-  NavigationCoreTraits
-> = compose(ControlledElement);
+/**
+ * How a container computes its items' layout: the name of the attribute it
+ * reads, and a function that returns `true` for horizontal items from the
+ * attribute's value.
+ */
+export type NavigationLayoutSource = readonly [
+  attribute: string,
+  isHorizontal: (value: string | null) => boolean,
+];
 
 /**
  * A navigation container: a `navigation` landmark whose default slot takes
- * `mx-navigation-item` elements, and which gives its items its `layout` through
- * `NAVIGATION_CTX`. An element whose shadow tree has more than the slot gives
- * its own template, which comes before the shared one.
+ * `mx-navigation-item` elements, and which gives its items their layout
+ * through `NAVIGATION_CTX`. The container's own traits observe the attribute
+ * that the layout source names. An element whose shadow tree has more than
+ * the slot gives its own template, which comes before the shared one.
  */
-export class NavigationCore extends NavigationConstructor {
+export class NavigationCore extends ControlledElement {
   constructor(
     styles: ReadonlyArray<CSSStyleSheet | string>,
+    [attribute, isHorizontal]: NavigationLayoutSource,
     template?: HTMLTemplateElement,
   ) {
     super();
@@ -47,16 +41,25 @@ export class NavigationCore extends NavigationConstructor {
       styles,
     );
 
-    const emitter = new EventEmitter<ChangedAttribute>();
+    const emitter = new EventEmitter<[isHorizontal: boolean]>();
+    // An attribute present at upgrade reaches `attrChanged` before the
+    // container connects, so an item that connects reads the current layout.
+    let horizontal = false;
 
-    useProvider<ContextData<NavigationCore>>(this, NAVIGATION_CTX, {
-      emitter,
-      provider: this,
-    });
+    useProvider<NavigationLayoutSubscription>(
+      this,
+      NAVIGATION_CTX,
+      (callback) => {
+        callback(horizontal);
+        return emitter.on(callback);
+      },
+    );
 
     useAttributes(this, {
-      layout: (oldValue, newValue) =>
-        emitter.emit('layout', oldValue, newValue),
+      [attribute]: (_, value) => {
+        horizontal = isHorizontal(value);
+        emitter.emit(horizontal);
+      },
     });
   }
 }
