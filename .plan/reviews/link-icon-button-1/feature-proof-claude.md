@@ -204,3 +204,29 @@ No `verify` run exists for `75fd4f123`, or for `557655fa6`, when this is written
 **Covered:** the diff from `ee529b57a` to `75fd4f123`, the report's changed passages and anchor, CI's runs 47549065089 and 47562419827, and `traits-baseline.json`'s entries at `3e08e0397` and `ee529b57a`.
 
 **Not covered:** the readings of the recheck at `ee529b57a`, which weren't repeated, because no source changed. Safari.
+
+## Merge of `main` at `9544ac54f`
+
+**Files read at `9544ac54f`**, the head of `material-x/link-icon-button-1` and of #546, pulled into slot f with a clean tree. `9544ac54f` merges `origin/main` at `5ba74dbf4` into `5d39090a5`, which follows the acceptance at `75fd4f123` with a record-only commit. Subject: whether the merge changes what was accepted. Written by the reviewer on 2026-12-05.
+
+**Result: the merge adds only the branch's change to `main`, and the two conflicts are resolved with both sides kept. `verify` passed on `9544ac54f`, so my acceptance carries to it: **I accept #546 at `9544ac54f`.****
+
+### Readings
+
+1. **The merge adds only the branch's change.** Against the merge base `fbdfb737a`, the branch at `5d39090a5` changes 60 files, 4457 insertions and 119 deletions. Against `main` at `5ba74dbf4`, `9544ac54f` changes the same 60 files by the same counts. For each of those files, the sorted added and removed lines of the two diffs are identical.
+2. **Six files changed on both sides.** `git show --remerge-diff` shows conflicts in two of them:
+   - `preflight-restore.css`: three blocks. Each resolution keeps `main`'s `mx-link-card` and the branch's `mx-link-fab` and `mx-link-icon-button`, in alphabetical order, with no other line.
+   - `tests/__snapshots__/traits-baseline.json`: compared entry by entry with `main`, the merge removes no entry and changes none of `main`'s. It adds `mx-link-fab` and `mx-link-icon-button`, each identical to its entry at `5d39090a5`, and the entries stay in tag order.
+
+   `files.json`, `package.json`, `src/react.ts` and `tests/axe.browser.test.ts` merged without a conflict. Against `main`, each adds only the two link forms' lines.
+
+3. **Chromium, unmutated** ([`checks/merge.txt`](checks/merge.txt)): `traits-baseline`, `preflight-restore` (its browser and node files), `axe`, the link forms' browser and spec files, `link-card`'s browser file, the rail's browser and spec files, and `package-entries` and `manifest-exports`: 13 files, 572 passed. material-x's typecheck is clean.
+4. **`verify` run [47567129474](https://github.com/ausginer/material-x/actions/runs/47567129474) on `9544ac54f`:** **success**, with `chromium`, `firefox`, `webkit`, `docs`, `static` and `measurements` passing. Firefox and WebKit, unmutated, are read from it.
+
+No mutation was repeated. The merge changes nothing in the link forms' source, their tests or the rail's sheet, so the recheck's mutations at `ee529b57a` still apply.
+
+### Scope
+
+**Covered:** the merge's diff against `main` and against the branch, its conflict resolutions, the files that both sides changed, and the tests that read them.
+
+**Not covered:** `main`'s own change, which #547 and #539 merged after review. `link-card`'s visual rows, which CI ran. Safari.
