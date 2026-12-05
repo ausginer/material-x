@@ -367,6 +367,35 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
       ]).toEqual(fill('GrayText', 'Canvas'));
     });
 
+    function readOptionFill(option: HTMLElement): readonly string[] {
+      return [
+        getComputedStyle(option).backgroundColor,
+        getComputedStyle(option.shadowRoot!.querySelector('.label')!).color,
+      ];
+    }
+
+    it('should fill a selected mx-option with Highlight under a HighlightText label', async () => {
+      const select = await mount(
+        '<mx-select value="b"><mx-option value="a">Apple</mx-option><mx-option value="b">Banana</mx-option></mx-select>',
+      );
+      const option = select.lastElementChild as HTMLElement;
+      await force(option);
+
+      expect(readOptionFill(option)).toEqual(
+        fill('Highlight', 'HighlightText'),
+      );
+    });
+
+    it('should fill a disabled selected mx-option with GrayText under a Canvas label', async () => {
+      const select = await mount(
+        '<mx-select value="b"><mx-option value="a">Apple</mx-option><mx-option value="b" disabled>Banana</mx-option></mx-select>',
+      );
+      const option = select.lastElementChild as HTMLElement;
+      await force(option);
+
+      expect(readOptionFill(option)).toEqual(fill('GrayText', 'Canvas'));
+    });
+
     it.each(['', 'layout="horizontal"'])(
       "should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar %s",
       async (layout) => {
@@ -404,8 +433,10 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
       },
     );
 
-    // Chromium paints a backplate in Canvas behind forced text, the mark's
-    // ligature included, and the computed colors don't show it.
+    // The mark is an `mx-icon`, a block whose ligature is forced text. Without
+    // its `forced-color-adjust: none`, Chromium paints a Canvas backplate over
+    // the whole box, and Firefox draws it over two thirds of the box (72 and
+    // 108 of about 310 pixels). The computed colors show neither.
     it.each(['checked', 'indeterminate'])(
       'should paint the %s box',
       async (state) => {
@@ -422,10 +453,53 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
           }
         }
 
-        // A quarter of the 18px box, which the white page doesn't paint.
-        expect(painted).toBeGreaterThan(81);
+        // Half of the 18px box, which the white page doesn't paint.
+        expect(painted).toBeGreaterThan(162);
       },
     );
+
+    // Chromium paints a Canvas backplate behind the text of a block whose
+    // `forced-color-adjust` is `auto`, and HighlightText vanishes on it.
+    // Firefox paints none. The computed colors don't show it.
+    it('should draw a block assigned to a selected list item on the fill, with no backplate', async () => {
+      const list = await mount(
+        '<mx-list><mx-list-button-item selected><div>Item</div></mx-list-button-item></mx-list>',
+      );
+      const label = list.querySelector('div')!;
+      await force(host(list.firstElementChild!));
+      const { data, width, height } = await capture(label);
+      const box = label.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const text = range.getBoundingClientRect();
+      const scaleX = width / box.width;
+      const scaleY = height / box.height;
+      let white = 0;
+      let area = 0;
+
+      // The pixels of the text's own box: its glyphs alone are HighlightText,
+      // where a backplate covers it all.
+      for (
+        let y = Math.ceil((text.top - box.top) * scaleY);
+        y < Math.floor((text.bottom - box.top) * scaleY);
+        y += 1
+      ) {
+        for (
+          let x = Math.ceil((text.left - box.left) * scaleX);
+          x < Math.floor((text.right - box.left) * scaleX);
+          x += 1
+        ) {
+          const i = (y * width + x) * 4;
+          area += 1;
+
+          if (data[i]! > 240 && data[i + 1]! > 240 && data[i + 2]! > 240) {
+            white += 1;
+          }
+        }
+      }
+
+      expect([white > 0, white / area < 0.5]).toEqual([true, true]);
+    });
 
     it('should fill a disabled checked mx-checkbox with GrayText under a Canvas mark', async () => {
       const checkbox = await mount(
@@ -448,6 +522,129 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
       expect(getComputedStyle(checkbox, '::after').borderTopColor).toBe(
         resolveComputed('color', 'CanvasText'),
       );
+    });
+  });
+
+  describe('an element assigned to a selected part (RD-127)', () => {
+    const AUTHOR = 'style="color: rgb(200, 0, 0)"';
+
+    type Assigned = Readonly<{
+      name: string;
+      html: string;
+      /** The assigned element, from the fixture's first element. */
+      get(element: HTMLElement): HTMLElement;
+    }>;
+
+    const first = (element: HTMLElement) =>
+      element.querySelector<HTMLElement>('[data-assigned]')!;
+
+    /** Each part of property 1, holding an element that the author colors. */
+    function assigned(state: string): readonly Assigned[] {
+      const span = `<span data-assigned ${AUTHOR}>Go</span>`;
+      const icon = `<mx-icon data-assigned slot="icon" aria-hidden="true" ${AUTHOR}>check</mx-icon>`;
+
+      return [
+        {
+          name: 'mx-switch-button',
+          html: `<mx-switch-button ${state.replace('selected', 'checked')}>${span}</mx-switch-button>`,
+          get: first,
+        },
+        {
+          name: 'mx-switch-icon-button',
+          html: `<mx-switch-icon-button ${state.replace('selected', 'checked')} aria-label="Check">${icon.replace(' slot="icon"', '')}</mx-switch-icon-button>`,
+          get: first,
+        },
+        {
+          name: "mx-connected-button-group's button",
+          html: `<mx-connected-button-group aria-label="View"><mx-switch-button value="a" ${state.replace('selected', 'checked')}>${span}</mx-switch-button><mx-switch-button value="b">B</mx-switch-button></mx-connected-button-group>`,
+          get: first,
+        },
+        {
+          name: 'mx-list-button-item',
+          html: `<mx-list><mx-list-button-item ${state}>${span}</mx-list-button-item></mx-list>`,
+          get: first,
+        },
+        {
+          name: 'mx-list-link-item',
+          html: `<mx-list><mx-list-link-item href="#x" ${state}>${span}</mx-list-link-item></mx-list>`,
+          get: first,
+        },
+        {
+          name: 'mx-option',
+          html: `<mx-select${state.includes('selected') ? ' value="b"' : ''}><mx-option value="a">A</mx-option><mx-option value="b"${state.includes('disabled') ? ' disabled' : ''}>${span}</mx-option></mx-select>`,
+          get: first,
+        },
+      ];
+    }
+
+    const NAVIGATION: readonly Assigned[] = [
+      {
+        name: "mx-navigation-item's icon",
+        html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon data-assigned slot="icon" ${AUTHOR}>check</mx-icon>Home</mx-navigation-item></mx-navigation-bar>`,
+        get: first,
+      },
+      {
+        name: "horizontal mx-navigation-item's label",
+        html: `<mx-navigation-bar layout="horizontal" aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon><span data-assigned ${AUTHOR}>Home</span></mx-navigation-item></mx-navigation-bar>`,
+        get: first,
+      },
+    ];
+
+    async function readAssigned({ html, get }: Assigned): Promise<string> {
+      const element = get(await mount(html));
+      await force(element);
+
+      return getComputedStyle(element).color;
+    }
+
+    it.each([...assigned('selected'), ...NAVIGATION])(
+      'should draw an element that the author colors, assigned to a selected $name, in HighlightText',
+      async (testCase) => {
+        expect(await readAssigned(testCase)).toBe(
+          resolveComputed('color', 'HighlightText'),
+        );
+      },
+    );
+
+    it.each(assigned('selected disabled'))(
+      'should draw an element that the author colors, assigned to a disabled selected $name, in Canvas',
+      async (testCase) => {
+        expect(await readAssigned(testCase)).toBe(
+          resolveComputed('color', 'Canvas'),
+        );
+      },
+    );
+
+    // A row that passes at `9a0357551` too: the engines force the author's
+    // color where the part keeps `auto`.
+    it.each(assigned(''))(
+      'should force the color of an element assigned to an unselected $name',
+      async (testCase) => {
+        expect(await readAssigned(testCase)).not.toBe('rgb(200, 0, 0)');
+      },
+    );
+
+    it('should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText', async () => {
+      const list = await mount(
+        `<mx-list><mx-list-button-item selected><span slot="lead" data-avatar style="background: rgb(200, 0, 0); color: rgb(0, 200, 0)">A</span>Item</mx-list-button-item></mx-list>`,
+      );
+      const avatar = list.querySelector<HTMLElement>('[data-avatar]')!;
+      await force(avatar);
+
+      expect([
+        getComputedStyle(avatar).backgroundColor,
+        getComputedStyle(avatar).color,
+      ]).toEqual(fill('Canvas', 'CanvasText'));
+    });
+
+    it('should keep the forcing on an image assigned to a selected list item', async () => {
+      const list = await mount(
+        '<mx-list><mx-list-button-item selected><img slot="lead" data-image alt="" width="40" height="40">Item</mx-list-button-item></mx-list>',
+      );
+      const image = list.querySelector('img')!;
+      await force(image);
+
+      expect(getComputedStyle(image).forcedColorAdjust).toBe('auto');
     });
   });
 
