@@ -167,3 +167,14 @@ Chromium unless named, the narrowest files, under the container's load:
 ### Still open
 
 - `RD-123` property 11, forced colors (#557), isn't this unit's.
+
+## `main` merged at `bc4511953`, 2026-12-05
+
+**Written by the implementer,** on the coordinator's task: #546 conflicted after #557 (`repo:RD-123`, `repo:RD-127`) landed, and #559 (#166, #167) before it.
+
+- **`core/src/traits/linkable.ts`, the one conflict.** Both sides' intents compose, as the [disabled-press plan](../disabled-press-1/disabled-press-plan.md)'s DP-D4 says _With `repo:RD-124`_. While disabled, the anchor has no `href` and no `tabindex` (#166 property 3), and has `role="link"` and `aria-disabled="true"`, with a `click` listener only while disabled (`RD-124`). The remark says both. `RD-124` property 1 still lists `tabindex="-1"`. DP-D4 says the architect corrects that list to name #166's property 3, a citation that mints nothing.
+- **`mx-link-icon-button`'s row** _"should remove the anchor from the tab order"_ read `tabIndex` −1. It reads no `tabindex` now, as `mx-link-button`'s row does on `main`.
+- **#166 and #167, which name `mx-link-icon-button` once it is on `main`.** `tests/button/button-disabled-press.browser.test.ts` adds it to its elements: #167's press rows, alone and in each disabled group, and #166's focus rows.
+- **`RD-123` property 11.** The forced-colors spec file adds `mx-link-icon-button`, filled and tonal, enabled and disabled, to property 3's containers, and standard to the elements with no container. It adds `mx-link-fab` in each FAB form, enabled, because `mx-link-fab` has no `disabled` (`repo:RD-122` property 10). Neither element has a selected state (property 4), and property 10 adds no rule. No source or shared sheet changes. Witness in Chromium ([transcript](checks/rd-123-property-11.txt)): with the button sheet's forced-colors edge removed, the 6 link button and link icon button rows fail; with the FAB sheet's, the 10 link FAB rows fail.
+- **`traits-baseline.json`** doesn't change: regenerated, it is the same.
+- **Checks, Chromium:** core's `tests/traits/linkable.browser.test.ts`, 13 rows pass. In material-x, `tests/forced-colors`, `tests/button`, `tests/button-group`, `tests/fab`, `tests/list`, `axe.browser`, `traits-baseline.browser`, `slotted-content.browser` and `press-target.browser`: 40 files, 2783 rows pass and 11 are skipped. Then, after the press rows were added, the disabled-press, forced-colors spec and link icon button files: 438 rows pass. The visual rows weren't run: no fixture changes.
