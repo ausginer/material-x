@@ -1,29 +1,29 @@
 /* Material Symbols */
 
 @font-face {
-  font-family: 'Material Symbols Rounded';
+  font-family: "Material Symbols Rounded";
   font-style: normal;
   font-weight: 400;
   font-display: block;
   src: url(https://fonts.gstatic.com/s/materialsymbolsrounded/v326/syl0-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190FjpZIvDmUSVOK7BDB_Qb9vUSzq3wzLK-P0J-V_Zs-QtQth3-jOcbTCVpeRL2w5rwZu2rIelXxc.woff2)
-    format('woff2');
+    format("woff2");
 }
 
 @font-face {
-  font-family: 'Material Symbols Outlined';
+  font-family: "Material Symbols Outlined";
   font-style: normal;
   font-weight: 400;
   font-display: block;
   src: url(https://fonts.gstatic.com/s/materialsymbolsoutlined/v324/kJF1BvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzByHX9rA6RzaxHMPdY43zj-jCxv3fzvRNU22ZXGJpEpjC_1v-p_4MrImHCIJIZrDCvHOej.woff2)
-    format('woff2');
+    format("woff2");
 }
 
 :root {
-  --md-ref-typeface-brand: 'Roboto', Arial, Helvetica, sans-serif;
-  --md-ref-typeface-plain: 'Roboto', Arial, Helvetica, sans-serif;
+  --md-ref-typeface-brand: "Roboto", Arial, Helvetica, sans-serif;
+  --md-ref-typeface-plain: "Roboto", Arial, Helvetica, sans-serif;
   --md-ref-typeface-mono:
-    'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+    "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
 
   color-scheme: light dark;
 }
@@ -65,7 +65,7 @@ body {
   background-color: white !important;
 }
 
-[data-theme='dark'] .sbdocs-preview {
+[data-theme="dark"] .sbdocs-preview {
   background-color: black !important;
 }
 
@@ -130,7 +130,7 @@ body {
     margin-top: 0.35rem;
   }
 
-  a[href]:not([aria-hidden='true']) {
+  a[href]:not([aria-hidden="true"]) {
     color: var(--md-sys-color-primary);
     text-decoration-color: color-mix(
       in oklab,

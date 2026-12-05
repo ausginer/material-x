@@ -1,8 +1,9 @@
 <mx-connected-button-group class="host" part="group impl">
-  <mx-button part="leading" exportparts="impl:leading-impl">
+  <mx-button class="lead" part="leading" exportparts="impl:leading-impl">
     <slot name="icon" slot="icon"></slot><slot></slot>
   </mx-button>
   <mx-icon-button
+    class="tail"
     part="trailing"
     aria-expanded="false"
     exportparts="impl:trailing-impl"
@@ -14,6 +15,6 @@
       axe audit doesn't report a split button without secondarylabel. It stays
       harmless once axe-core implements the step.
     -->
-    <mx-icon aria-hidden="true">keyboard_arrow_down</mx-icon>
+    <mx-icon class="icon" aria-hidden="true">keyboard_arrow_down</mx-icon>
   </mx-icon-button>
 </mx-connected-button-group>
