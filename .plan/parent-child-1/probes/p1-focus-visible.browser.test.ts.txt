@@ -1,0 +1,155 @@
+/*
+ * P-1 of the parent-child plan: whether a member's own `:state(focus-visible)`
+ * is matched by `::slotted(:state(focus-visible))` in a group's sheet and by a
+ * selector in a split button's shadow tree, and follows its control's
+ * `:focus-visible` after a pointer press followed by a key. Stand-in elements,
+ * no material-x code. Copy to packages/material-x/tests/ as
+ * p1-focus-visible.browser.test.ts and run one engine at a time.
+ */
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+
+const GREEN = 'rgb(0, 128, 0)';
+const RED = 'rgb(255, 0, 0)';
+const BLUE = 'rgb(0, 0, 255)';
+
+const frame = () =>
+  new Promise<void>((resolve) => {
+    requestAnimationFrame(() => resolve());
+  });
+
+class Member extends HTMLElement {
+  readonly control: HTMLButtonElement;
+  readonly internals = this.attachInternals();
+  /** What the state read in each keydown, synchronously. */
+  readonly keydownReads: boolean[] = [];
+
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open', delegatesFocus: true });
+    root.innerHTML = '<button>M</button>';
+    this.control = root.querySelector('button')!;
+    const update = () => {
+      if (this.control.matches(':focus-visible')) {
+        this.internals.states.add('focus-visible');
+      } else {
+        this.internals.states.delete('focus-visible');
+      }
+    };
+    root.addEventListener('focusin', update);
+    root.addEventListener('focusout', update);
+    root.addEventListener(
+      'keydown',
+      () => {
+        this.keydownReads.push(this.control.matches(':focus-visible'));
+        update();
+      },
+      { capture: true },
+    );
+  }
+}
+
+class Group extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML =
+      `<style>::slotted(:state(focus-visible)) { outline: 3px solid ${GREEN}; }</style><slot></slot>`;
+  }
+}
+
+class Split extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = `
+      <style>
+        p1-member:state(focus-visible) { color: ${RED}; }
+        .host:has(> p1-member:state(focus-visible)) { background-color: ${BLUE}; }
+      </style>
+      <p1-group class="host"><p1-member></p1-member><p1-member></p1-member></p1-group>`;
+  }
+}
+
+customElements.define('p1-member', Member);
+customElements.define('p1-group', Group);
+customElements.define('p1-split', Split);
+
+type Reading = Record<string, unknown>;
+
+function readGroupMember(member: Member): Reading {
+  return {
+    controlFocusVisible: member.control.matches(':focus-visible'),
+    state: member.matches(':state(focus-visible)'),
+    slottedRule: getComputedStyle(member).outlineColor === GREEN,
+  };
+}
+
+function readSplitMember(split: Split, member: Member): Reading {
+  const host = split.shadowRoot!.querySelector('.host')!;
+  return {
+    controlFocusVisible: member.control.matches(':focus-visible'),
+    state: member.matches(':state(focus-visible)'),
+    slottedRule: getComputedStyle(member).outlineColor === GREEN,
+    splitDirectRule: getComputedStyle(member).color === RED,
+    splitHasRule: getComputedStyle(host).backgroundColor === BLUE,
+  };
+}
+
+async function sequence(
+  before: HTMLButtonElement,
+  member: Member,
+  read: () => Reading,
+): Promise<Reading> {
+  const out: Reading = {};
+  before.focus();
+  await userEvent.tab();
+  await frame();
+  out['1 Tab'] = read();
+  await userEvent.click(before);
+  await frame();
+  out['2 focus elsewhere'] = read();
+  await userEvent.click(member.control);
+  await frame();
+  out['3 pointer press'] = read();
+  member.keydownReads.length = 0;
+  await userEvent.keyboard('{Shift}');
+  await frame();
+  out['4 then Shift'] = { ...read(), keydownSync: [...member.keydownReads] };
+  member.keydownReads.length = 0;
+  await userEvent.keyboard('{ArrowDown}');
+  await frame();
+  out['5 then ArrowDown'] = {
+    ...read(),
+    keydownSync: [...member.keydownReads],
+  };
+  return out;
+}
+
+it('P-1', async () => {
+  const lines: string[] = [navigator.userAgent];
+
+  const before = document.createElement('button');
+  before.textContent = 'before';
+  const group = document.createElement('p1-group');
+  const member = document.createElement('p1-member') as Member;
+  group.append(member);
+  document.body.append(before, group);
+  await frame();
+  lines.push(
+    'group ' +
+      JSON.stringify(await sequence(before, member, () => readGroupMember(member))),
+  );
+  group.remove();
+
+  const split = document.createElement('p1-split') as Split;
+  document.body.append(split);
+  await frame();
+  const first = split.shadowRoot!.querySelector('p1-member') as Member;
+  lines.push(
+    'split ' +
+      JSON.stringify(
+        await sequence(before, first, () => readSplitMember(split, first)),
+      ),
+  );
+
+  throw new Error(`PROBE\n${lines.join('\n')}`);
+});
