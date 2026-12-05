@@ -69,6 +69,6 @@ A new/migrated component is done when the applicable items hold.
 
 **tproc contract** — _these are gated here but authored per the **test-visual-contract** skill:_ every tokenized value resolved through tproc; `effective(state)` unless testing deduplication; mappings carry token names + observations, not copied values; every variant and boundary selects the expected contract; missing packages/states/tokens fail explicitly; derived adapters named, centralized, tested; non-token literals carry provenance; assertions observe final geometry/computed style, not the private custom property alone.
 
-**Visual regression** — curated matrix of structurally meaningful variants; deterministic fonts/viewport/theme/animations; correct fixture/target captured; baselines reviewed not blindly accepted; interactive shots use real Vitest Browser input.
+**Visual regression** — curated matrix of structurally meaningful variants; deterministic fonts/viewport/theme/animations; correct fixture/target captured; baselines reviewed, not blindly accepted: the unit's review inspects each image of the proposal through the `baselines` pass, and the owner reviews the proposal and merges it; interactive shots use real Vitest Browser input.
 
 **Test quality** — each `it` is one behavior with `should` where natural; shared core behavior not duplicated per variant; no arbitrary sleeps or broad tolerances; no Storybook iframe, remote asset, current time, or randomness; failure messages identify component case, token contract, state, and observation.

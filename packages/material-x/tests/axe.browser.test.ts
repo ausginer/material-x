@@ -189,6 +189,36 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
   'mx-card': [
     { state: 'static', html: '<mx-card>Card</mx-card>', hasNoRule: true },
   ],
+  'mx-link-card': [
+    { state: 'filled', html: '<mx-link-card href="#x">Card</mx-link-card>' },
+    {
+      state: 'elevated',
+      html: '<mx-link-card href="#x" variant="elevated">Card</mx-link-card>',
+    },
+    {
+      state: 'outlined',
+      html: '<mx-link-card href="#x" variant="outlined">Card</mx-link-card>',
+    },
+    {
+      state: 'inert content',
+      html: '<mx-link-card href="#x"><div>Card</div><div inert><mx-button>Live</mx-button></div></mx-link-card>',
+    },
+  ],
+  'mx-button-card': [
+    { state: 'filled', html: '<mx-button-card>Card</mx-button-card>' },
+    {
+      state: 'elevated',
+      html: '<mx-button-card variant="elevated">Card</mx-button-card>',
+    },
+    {
+      state: 'outlined',
+      html: '<mx-button-card variant="outlined">Card</mx-button-card>',
+    },
+    {
+      state: 'inert content',
+      html: '<mx-button-card><div>Card</div><div inert><mx-button>Live</mx-button></div></mx-button-card>',
+    },
+  ],
   'mx-checkbox': [
     {
       state: 'unchecked',

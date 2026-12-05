@@ -13,8 +13,8 @@ The owner coordinates material-x through a local coordinator — a Codex session
 | `reviewer` | Feature proof against plans, contracts, tests and parity requirements |
 | `integrity` | Package coherence, neighbouring flows, public surface and integration drift |
 | `cleanup` | Machinery not justified by current responsibilities or coding rules |
-| `der` | Machinery or constraints whose historical justification may have expired |
-| `consolidator` | Independent review passes, evidence validation, synthesis and routing |
+| `consolidator` | A release sweep's independent passes, evidence validation, synthesis and routing |
+| `baselines` | Inspection of a unit's proposed baselines, launched by its review |
 | `Explore` | Bounded read-only discovery when a targeted search is insufficient |
 
 Reviewers find and document; they do not fix or decide. Only the architect creates, amends, supersedes or renumbers architectural decisions. Other roles may report one as expired, contradicted or unimplemented. The coordinator does not absorb any of these roles' authority.
@@ -126,7 +126,7 @@ Use SHAs and ranges to pin prompts and reviewed trees. A prompt about a finding 
 
 ### Writes and temporary work
 
-Respect role write boundaries. In a shared checkout, serialize source and contract changes and keep a round's reviewed tree fixed. If another writer changes it, state which review claims need rechecking.
+Respect role write boundaries. In a shared checkout, serialize source and contract changes and keep a review's reviewed tree fixed. If another writer changes it, state which review claims need rechecking.
 
 [handoff.md](handoff.md) owns staging, saved evidence and scratch cleanup.
 
@@ -142,17 +142,22 @@ An implementation prompt names the unit's branch, which holds its plan, the sett
 
 ## Architecture challenges
 
-Use a challenge sparingly, mainly for initial architecture, a new feature or a material contract change with a specific unresolved risk. It is a fresh, separate `architect` session given a bounded critical examination of named records, rather than another mandatory acceptance round.
+Use a challenge sparingly, mainly for initial architecture, a new feature or a material contract change with a specific unresolved risk. It is a fresh, separate `architect` session given a bounded critical examination of named records, rather than another acceptance review.
 
 Explicitly limit the task to counterexamples, contradictory obligations, unjustified bounds and missing discriminating evidence. Isolated probes are allowed; production code, feature tests, existing contracts and decision registers stay unchanged. The report uses the artifact path and schema from [review-findings.md](review-findings.md), with local concern labels. The authoring architect adjudicates it; the challenger does not settle its own concerns.
 
 There is no challenger role definition. `cl --init challenger` creates an architect session named `Mx Architect Challenger`. For a later challenge, `cl challenger` resumes it and `/clear` gives it a fresh context ([coordinator-setup.md](coordinator-setup.md#start-a-role-session)). State these narrower task boundaries explicitly in its prompt. A related recheck may reuse it; another independent opinion needs a fresh context.
 
-## Review round
+## Unit acceptance and release sweeps
 
-A Review Swarm is rooted at `consolidator`. Its [role definition](../../.claude/agents/consolidator.md) owns cadence, dispatch, pass isolation, evidence validation and routing. A direct feature-review session does not require a full swarm. Important checkpoints may use an independent model instead of the Claude reviewer when explicitly selected.
+**A unit is accepted by its feature proof,** with its rechecks and the inspection of its baselines proposal that the `reviewer` launches. No review round runs for a unit (`repo:RD-118`). Important checkpoints may use an independent model instead of the Claude reviewer when explicitly selected.
 
-When preparing a round, keep shared context to the revision, scope and canonical inputs. Feature-proof targets go only to the reviewer; a hypothesis goes only to the lens it concerns. The other lenses must form independent questions. Follow [review-findings.md](review-findings.md) for report paths and schema and [handoff.md](handoff.md) for publication.
+**A sweep runs `integrity` and `cleanup`** over a package, or over the repository, at a named commit. It is rooted at `consolidator`, whose [role definition](../../.claude/agents/consolidator.md) owns dispatch, pass isolation, evidence validation and routing. A sweep accepts no unit. It runs at two points only:
+
+- before each package's release, at the commit of `main` from which the release pull request is prepared. Its findings reach the owner with the release pull request, and he decides which of them block the release;
+- whenever the owner asks for one.
+
+When preparing a sweep, keep shared context to the revision, scope and canonical inputs. A hypothesis goes only to the lens it concerns. The other lens must form independent questions. Follow [review-findings.md](review-findings.md) for report paths and schema and [handoff.md](handoff.md) for publication.
 
 ## Agent configuration
 

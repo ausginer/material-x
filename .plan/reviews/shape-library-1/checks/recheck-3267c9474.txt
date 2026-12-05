@@ -1,0 +1,20 @@
+# The recheck of #544 at 3267c9474, 2026-12-05, worktree b, clean.
+
+## reviewer-1's witness, in packages/material-x
+$ aube exec just clean-build && ls shape          -> ls: cannot access 'shape': No such file or directory
+$ aube exec vitest run -c vitest.config.ts --project node tests/shape/shape.node.test.ts tests/package-entries.node.test.ts
+ Test Files  2 passed (2)
+      Tests  387 passed (387)
+$ aube exec just clean-build && ls shape          -> ls: cannot access 'shape': No such file or directory
+$ aube exec vitest run -c vitest.config.ts --project node
+ Test Files  8 passed (8)
+      Tests  461 passed (461)
+$ ls shape | wc -l                                -> 35
+
+## verify run 47547313468 on 3267c9474 (pull_request): success
+scope, static, system-deps (3), webkit, firefox, measurements, chromium, docs: success; records, deploy: skipped
+chromium: Test Files 262 passed (262); Tests 8548 passed | 16 skipped (8564)
+  node/material-x tests/shape/shape.node.test.ts (317 tests) passed
+  node/material-x tests/package-entries.node.test.ts (70 tests) passed
+  browser/material-x (chromium) tests/shape/shape.browser.test.ts (12 tests) passed
+  visual/material-x (chromium) tests/shape/shape.visual.browser.test.ts (2 tests) passed

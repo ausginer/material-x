@@ -1,0 +1,40 @@
+# Each built shape file, raw bytes and Brotli at quality 11, at the unit's head, 2026-12-05.
+
+| File | Raw | Brotli |
+| --- | --: | --: |
+| `arch.css` | 1589 | 518 |
+| `arrow.css` | 1577 | 564 |
+| `boom.css` | 1588 | 591 |
+| `bun.css` | 1562 | 509 |
+| `burst.css` | 1580 | 564 |
+| `circle.css` | 1569 | 538 |
+| `clam-shell.css` | 1600 | 501 |
+| `clover-4-leaf.css` | 1564 | 550 |
+| `clover-8-leaf.css` | 1575 | 545 |
+| `cookie-12-sided.css` | 1583 | 550 |
+| `cookie-4-sided.css` | 1565 | 556 |
+| `cookie-6-sided.css` | 1583 | 542 |
+| `cookie-7-sided.css` | 1586 | 546 |
+| `cookie-9-sided.css` | 1581 | 533 |
+| `diamond.css` | 1588 | 535 |
+| `fan.css` | 1567 | 509 |
+| `flower.css` | 1591 | 565 |
+| `gem.css` | 1560 | 519 |
+| `ghostish.css` | 1575 | 544 |
+| `heart.css` | 1570 | 503 |
+| `oval.css` | 1561 | 497 |
+| `pentagon.css` | 1580 | 515 |
+| `pill.css` | 1563 | 528 |
+| `pixel-circle.css` | 1593 | 399 |
+| `pixel-triangle.css` | 1615 | 409 |
+| `puffy-diamond.css` | 1599 | 552 |
+| `puffy.css` | 1586 | 507 |
+| `semi-circle.css` | 1600 | 494 |
+| `slanted.css` | 1549 | 465 |
+| `soft-boom.css` | 1594 | 591 |
+| `soft-burst.css` | 1587 | 529 |
+| `square.css` | 1577 | 488 |
+| `sunny.css` | 1583 | 526 |
+| `triangle.css` | 1585 | 505 |
+| `very-sunny.css` | 1598 | 549 |
+sum raw 55323 brotli 18336; min 399 max 591; one sheet of all 35: raw 55323 brotli 12246

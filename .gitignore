@@ -11,6 +11,7 @@
 /packages/*/.vitest
 /packages/*/node_modules
 /packages/*/custom-elements.json
+/packages/material-x/shape
 /packages/*/.codeanalyzer
 
 # `just size --files` writes each measured bundle here for reading. Output of a

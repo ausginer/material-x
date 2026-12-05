@@ -33,7 +33,6 @@ case "$profile" in
   consolidator) agent=consolidator; name='Mx Review Swarm' ;;
   integrity)    agent=integrity;    name='Mx Integrity' ;;
   cleanup)      agent=cleanup;      name='Mx Cleanup' ;;
-  der)          agent=der;          name='Mx Der' ;;
   coordinator)  agent=coordinator;  name='Mx Coordinator' ;;
   *) usage ;;
 esac

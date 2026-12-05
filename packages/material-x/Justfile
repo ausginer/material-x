@@ -12,6 +12,7 @@ build:
     just build-prepare
     just build-lib
     just build-cem
+    just build-shapes
 
 # Collect CSS custom properties
 build-prepare:
@@ -24,6 +25,10 @@ build-lib:
 # Build the Custom Elements Manifest
 build-cem:
     custom-elements-manifest analyze --config cem.config.ts
+
+# Write the shape library's files, `shape/<name>.css`
+build-shapes:
+    node src/shape/generate.ts
 
 # Delete build artefacts
 clean-build:

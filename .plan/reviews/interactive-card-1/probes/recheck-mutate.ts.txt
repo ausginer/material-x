@@ -1,0 +1,30 @@
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const pkg = '/workspaces/worktrees/h/packages/material-x/';
+const file = pkg + 'src/card/styles/interactive/main.styles.css';
+const engine = process.argv[2]!;
+const only = process.argv[3]?.split(',');
+const log = `/tmp/claude-1000/s/690199321255/scratchpad/ic/${engine}.txt`;
+const M: [string, (s: string) => string][] = [
+  ['M1 host display: contents', (s) => s.replace(':host {\n  --_level: var(--_container-elevation);\n  display: flow-root;', ':host {\n  --_level: var(--_container-elevation);\n  display: contents;')],
+  ['M2 native block-size auto', (s) => s.replace('  block-size: 100%;\n', '')],
+  ['M3 slot display: contents', (s) => s.replace('  --_level: 0;\n  display: flow-root;', '  --_level: 0;\n  display: contents;')],
+  ['M4 :focus for :focus-visible', (s) => s.replaceAll('.host:focus-visible', '.host:focus')],
+  ['M5 native display: flow-root', (s) => s.replace('  display: grid;\n', '  display: flow-root;\n')],
+  ['M6 native inline-size auto', (s) => s.replace('  inline-size: 100%;\n', '')],
+];
+const orig = readFileSync(file, 'utf8');
+for (const [id, f] of M) {
+  if (only && !only.some((o) => id.startsWith(o))) continue;
+  const mutated = f(orig);
+  if (mutated === orig) { appendFileSync(log, `${id}: NO CHANGE\n`); continue; }
+  writeFileSync(file, mutated);
+  let out = '';
+  try {
+    out = execSync(`MX_TEST_ENGINES=${engine} timeout 900 aube exec vitest run -c vitest.config.ts tests/card/interactive-card.spec.browser.test.ts 2>&1`, { cwd: pkg, encoding: 'utf8', maxBuffer: 1 << 26 });
+  } catch (e: any) { out = String(e.stdout); } finally { writeFileSync(file, orig); }
+  out = out.replace(/\x1b\[[0-9;]*m/g, '');
+  const tests = out.match(/^\s*Tests\s+\d.*$/m)?.[0]?.trim() ?? 'NO SUMMARY';
+  const failed = [...new Set([...out.matchAll(/^\s*FAIL .*?test\.ts:\d+ > (.*)$/gm)].map((m) => m[1]))];
+  appendFileSync(log, `${id}: ${tests}\n${failed.map((x) => '   - ' + x).join('\n')}\n`);
+}

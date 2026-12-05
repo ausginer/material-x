@@ -1,0 +1,56 @@
+# .scripts/m3-spec/tools.node.test.ts, project repo, in worktree c at c16f48d59, on 2026-12-05. Each mutation is applied to .scripts/m3-spec/images.ts, the file is run, and the file is restored with git checkout.
+
+$ aube exec vitest run --project repo .scripts/m3-spec/tools.node.test.ts   # unmutated
+      Tests  34 passed (34)
+
+## M1 (property 1): a body taken on its content type, as on main
+-  if (!response.ok || !isImageOf(name, body)) {
++  if (!response.ok || !type.startsWith("image/")) {
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:397 > fetchImage (#540) > should count a body that is not a PNG as not fetched, write no file and fail the run
+ FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:453 > fetchImage (#540) > should refuse a PNG body under a GIF name
+      Tests  2 failed | 32 passed (34)
+
+## M2 (property 2): any cached file kept, as on main
+-  if (cached && isImageOf(name, cached)) {
++  if (cached) {
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:418 > fetchImage (#540) > should fetch again an image whose cached file is not a PNG
+      Tests  1 failed | 33 passed (34)
+
+## M3: no exit status
+-    process.exitCode = 1;
++    // no exit
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:397 > fetchImage (#540) > should count a body that is not a PNG as not fetched, write no file and fail the run
+      Tests  1 failed | 33 passed (34)
+
+## M4: the address left out of the error output
+-      `${url}: ${response.status}, ${type}, ${body.length} bytes, not an image of the format that ${name} states`,
++      `${response.status}, ${type}, ${body.length} bytes, not an image of the format that ${name} states`,
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:397 > fetchImage (#540) > should count a body that is not a PNG as not fetched, write no file and fail the run
+      Tests  1 failed | 33 passed (34)
+
+## M5: the file written before the check
++  await writeFile(file, body);
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:397 > fetchImage (#540) > should count a body that is not a PNG as not fetched, write no file and fail the run
+      Tests  1 failed | 33 passed (34)
+
+## M6: any format's signature accepted, whatever the name states
+-  const signatures = SIGNATURES[name.slice(name.lastIndexOf('.') + 1)] ?? [];
++  const signatures = Object.values(SIGNATURES).flat();
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:453 > fetchImage (#540) > should refuse a PNG body under a GIF name
+      Tests  1 failed | 33 passed (34)
+
+## M7: a body that shares one byte with the signature at its place accepted
+-    signature.every((byte, index) => bytes[index] === byte),
++    signature.some((byte, index) => bytes[index] === byte),
+      Tests  34 passed (34)
+
+## M8: the entry point no longer calls fetchImage
+-    images.map(async (image) => await fetchImage(image, directory)),
++    images.map(async () => true),
+      Tests  34 passed (34)
