@@ -148,13 +148,14 @@ export async function readBothForms(
   const fixture = document.createElement('div');
   fixture.style.cssText = 'display: flex; padding: 32px';
   document.body.append(fixture);
-  const drawings: Array<Readonly<Record<string, unknown>>> = [];
-
-  for (const form of forms) {
+  // One form at a time, so each is read alone in the fixture.
+  const readAlone = async (form: HTMLElement) => {
     fixture.replaceChildren(form);
     await nextFrame();
-    drawings.push(await readIn(form, state));
-  }
+    return await readIn(form, state);
+  };
+  const button = await readAlone(forms[0]!);
+  const link = await readAlone(forms[1]!);
 
-  return [drawings[0], drawings[1]];
+  return [button, link];
 }
