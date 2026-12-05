@@ -83,3 +83,38 @@ at 16262e56a against those images (MX_TEST_VISUAL=1, --project visual):
 
 Each is the drawing of 78e7529b7 that Part A restores. CI's visual job reads
 the runner's baselines.
+
+# The merge of main at bc4511953, slot b, 2026-12-05, Chromium
+
+Merge f04e4822f of origin/main (#559, #564, #557) into 02015f1fc. One conflict:
+src/button/styles/split/main.styles.css, where main guards the pressed shape
+and the chevron's press with :where(:not(:state(disabled))) and #560 names the
+parts .lead, .tail and .arrow. Resolved as both: the guards on the class
+selectors, and `.tail:where(:not(:state(disabled))) .arrow:active`.
+
+No TypeScript that main brought reads a shadow root, creates a lasting element
+or adds a module to a component directory.
+
+node probes/host-groups.mjs $(find src -name '*.css') at f04e4822f: no sheet.
+node probes/media-groups.mjs $(find src -name '*.css') at f04e4822f:
+  src/navigation/styles/item/main.styles.css @media (forced-colors: active)
+    :host(:state(selected):state(horizontal))×2
+  src/button/styles/default/disabled.styles.css @media (forced-colors: active)
+    :host(:disabled)×2 :host(:state(disabled))×2
+    :host(:state(checked):disabled)×2 :host(:state(checked):state(disabled))×2
+  src/button/styles/default/main.styles.css @media (forced-colors: active)
+    :host(:state(checked))×3
+At a6f009572, after nesting: both probes list nothing.
+
+Visual rows recorded at f04e4822f with -u, then run at a6f009572 against them
+(MX_TEST_VISUAL=1, --project visual tests/forced-colors tests/button
+tests/navigation tests/button-group): 44 passed (44).
+
+At a6f009572:
+  aube exec just test-behavior tests/select tests/button tests/navigation
+    tests/button-group tests/traits-baseline.browser.test.ts
+    Tests 659 passed | 1 skipped (660)
+  aube exec vitest run -c vitest.config.ts --project spec tests/forced-colors
+    tests/button tests/navigation tests/select
+    Tests 1060 passed (1060)
+  typecheck (core, material-x), lint, fmt-check over the changed files: pass.

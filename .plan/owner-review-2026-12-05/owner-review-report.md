@@ -118,3 +118,13 @@ Core's rows: `element` 277 to 280, `emitter` 198 unchanged. Core's size rows don
 
 - **#559, #546 and #557 hadn't merged** when this report was written. The unit applies its properties to the link icon button's and the link FAB's cores and to the new forced-colours rules when they land, and runs the census and `checks/`'s probes again.
 - **`useIconButtonCore`** is named as a core and gives no shadow root: it maps `width` to a state. `CONTRIBUTING.md`'s rule for shared cores doesn't fit it. The plan names no change, so it stays as it is.
+
+## The merge of `main`, 2026-12-05
+
+`f04e4822f` merges `main` at `bc4511953`, with #559, #564 and #557, into `02015f1fc`. The split button's sheet conflicted: `main` keeps a disabled part's press from changing its shape and turning the chevron, and #560 names the parts. The resolution keeps both. `a6f009572` applies the unit's properties to what the merge brought in:
+
+- **`RD-128` property 3.** #557's forced-colors blocks repeated a host selector in three sheets: `mx-button`'s checked rules and its disabled rules, and the navigation item's selected rules. Each block now nests them. No rule moves past another of the same specificity that sets the same property, and the 44 visual rows of the forced colors, the buttons, the button groups and navigation are pixel-identical against baselines recorded at the merge. [`probes/media-groups.mjs.txt`](probes/media-groups.mjs.txt) checks the blocks inside `@media`, and lists nothing after the change.
+- **`RD-128` properties 1 and 2, `RD-129`, `RD-131`.** The merge brings no element logic, shadow-root read, lasting element or new module.
+- **reviewer-2's ruling.** The rows _"should close the menu when it becomes disabled"_ and _"should close the menu when its fieldset becomes disabled"_ each say that Chromium blurs a select disabled while focused, so its `focusout` handler closes the menu there too, and that only Firefox and WebKit test the close from `useFormDisabled`. They need no new witness.
+
+The rows are in [`checks/implementation.txt`](checks/implementation.txt). #546 hasn't merged, so the link icon button's and the link FAB's cores come with the next merge of `main`.
