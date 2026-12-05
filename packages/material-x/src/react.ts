@@ -52,12 +52,24 @@ import type {
   ConnectedButtonGroupProperties,
 } from './button-group/connected-button-group.ts';
 import type ConnectedButtonGroup from './button-group/connected-button-group.ts';
+import type ButtonCard from './card/button-card.ts';
+import type {
+  ButtonCardCSSProperties,
+  ButtonCardEvents,
+  ButtonCardProperties,
+} from './card/button-card.ts';
 import type {
   CardCSSProperties,
   CardEvents,
   CardProperties,
 } from './card/card.ts';
 import type Card from './card/card.ts';
+import type LinkCard from './card/link-card.ts';
+import type {
+  LinkCardCSSProperties,
+  LinkCardEvents,
+  LinkCardProperties,
+} from './card/link-card.ts';
 import type Checkbox from './checkbox/checkbox.ts';
 import type {
   CheckboxCSSProperties,
@@ -278,6 +290,12 @@ type CircularProgressIndicatorJSX = JSXWrapper<
 >;
 
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
+type LinkCardJSX = JSXWrapper<LinkCard, LinkCardProperties, LinkCardEvents>;
+type ButtonCardJSX = JSXWrapper<
+  ButtonCard,
+  ButtonCardProperties,
+  ButtonCardEvents
+>;
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
@@ -355,6 +373,8 @@ declare module 'react' {
       'mx-button-group': ButtonGroupJSX;
       'mx-connected-button-group': ConnectedButtonGroupJSX;
       'mx-card': CardJSX;
+      'mx-link-card': LinkCardJSX;
+      'mx-button-card': ButtonCardJSX;
       'mx-checkbox': CheckboxJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;
@@ -394,6 +414,8 @@ declare module 'react' {
       ButtonGroupCSSProperties,
       ConnectedButtonGroupCSSProperties,
       CardCSSProperties,
+      LinkCardCSSProperties,
+      ButtonCardCSSProperties,
       CheckboxCSSProperties,
       DividerCSSProperties,
       FABCSSProperties,

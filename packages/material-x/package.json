@@ -79,6 +79,14 @@
       "types": "./card/card.d.ts",
       "default": "./card/card.js"
     },
+    "./card/link-card.js": {
+      "types": "./card/link-card.d.ts",
+      "default": "./card/link-card.js"
+    },
+    "./card/button-card.js": {
+      "types": "./card/button-card.d.ts",
+      "default": "./card/button-card.js"
+    },
     "./checkbox/checkbox.js": {
       "types": "./checkbox/checkbox.d.ts",
       "default": "./checkbox/checkbox.js"

@@ -1,0 +1,87 @@
+# Witnesses for #533's contract rows, 2026-12-05, on the unit's tree: each mutation alone to src/card, then tests/card/interactive-card.spec.browser.test.ts in Chromium.
+
+## padding+1px-on-link-card ['Tests  6 failed | 106 passed (112)']
+   x mx-link-card content (IC-5) > should reach the card's edges with a horizontal mx-divider
+   x mx-link-card elevated box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x mx-link-card filled box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x mx-link-card public CSS overrides > should apply --md-card-padding-block to the block inset alone
+## outline-as-border ['Tests  18 failed | 94 passed (112)']
+   x mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x mx-button-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x mx-button-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x mx-link-card outline (IC-2, IC-4) > should take no layout space: the inset is the same in the three variants
+   x mx-link-card outlined box (IC-2) > should inset the content as mx-card does, in each axis, from the container's edge
+   x mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+## outline-as-inset-shadow ['Tests  18 failed | 94 passed (112)']
+   x mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x mx-button-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x mx-button-card outlined box (IC-2) > should draw mx-card's shadow
+   x mx-button-card outlined card outline colour (IC-3) > should be the hover group's
+   x mx-button-card outlined card outline colour (IC-3) > should be the pressed group's
+   x mx-button-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x mx-button-card public CSS overrides > should apply --md-card-outline-color to the outline
+   x mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x mx-link-card outline (IC-2, IC-4) > should draw mx-card's outline colour and width on the outlined card
+   x mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x mx-link-card outlined box (IC-2) > should draw mx-card's shadow
+   x mx-link-card outlined card outline colour (IC-3) > should be the hover group's
+   x mx-link-card outlined card outline colour (IC-3) > should be the pressed group's
+   x mx-link-card outlined card outline colour (IC-3) > should take --md-card-outline-color on hover
+   x mx-link-card public CSS overrides > should apply --md-card-outline-color to the outline
+## outline-under-content ['Tests  2 failed | 110 passed (112)']
+   x mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+   x mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge
+## hovered-group-left-out ['Tests  6 failed | 106 passed (112)']
+   x mx-button-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x mx-button-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x mx-button-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x mx-link-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x mx-link-card filled states (IC-3) > should draw the hovered group's state layer and elevation on hover
+   x mx-link-card outlined states (IC-3) > should draw the hovered group's state layer and elevation on hover
+## pressed-group-left-out ['Tests  6 failed | 106 passed (112)']
+   x mx-button-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x mx-button-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x mx-button-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x mx-link-card elevated states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x mx-link-card filled states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+   x mx-link-card outlined states (IC-3) > should draw the pressed group's ripple and elevation while pressed
+## focused-group-left-out ['Tests  12 failed | 100 passed (112)']
+   x mx-button-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x mx-button-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x mx-button-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x mx-button-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x mx-button-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x mx-button-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x mx-link-card elevated states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x mx-link-card filled states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+   x mx-link-card outline (IC-2, IC-4) > forced colors > should draw the outline and the focus indicator
+   x mx-link-card outline (IC-2, IC-4) > should not be the CSS outline, so both draw while the card is focused from the keyboard
+   x mx-link-card outlined card outline colour (IC-3) > should be the focused group's on a focus from the keyboard
+   x mx-link-card outlined states (IC-3) > should draw the focused group's indicator and state layer on a focus from the keyboard
+## focus-instead-of-focus-visible ['Tests  6 failed | 106 passed (112)']
+   x mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+   x mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+## slot-radius-not-inherited ['Tests  2 failed | 110 passed (112)']
+   x mx-button-card content (IC-5) > should give a direct child that inherits a corner the card's corner
+   x mx-link-card content (IC-5) > should give a direct child that inherits a corner the card's corner

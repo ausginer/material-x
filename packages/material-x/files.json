@@ -10,6 +10,8 @@
     "button-group/button-group",
     "button-group/connected-button-group",
     "card/card",
+    "card/link-card",
+    "card/button-card",
     "checkbox/checkbox",
     "divider/divider",
     "fab/fab",
