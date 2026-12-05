@@ -230,3 +230,66 @@ No mutation was repeated. The merge changes nothing in the link forms' source, t
 **Covered:** the merge's diff against `main` and against the branch, its conflict resolutions, the files that both sides changed, and the tests that read them.
 
 **Not covered:** `main`'s own change, which #547 and #539 merged after review. `link-card`'s visual rows, which CI ran. Safari.
+
+## Merge of `main` at `bc4511953`
+
+**Files read at `58cf27fed`**, the head of `material-x/link-icon-button-1` and of #546, pulled into slot g with a clean tree. Written by the reviewer on 2026-12-05, on the coordinator's task. Subject: whether my acceptance at `9544ac54f` carries over three commits:
+
+- `7783a348b`, which merges `main` at `bc4511953` (#557) into `1177ef644`, with a conflict in `core/src/traits/linkable.ts`;
+- `39874f570`, which adds rows for `repo:RD-123` property 11 and gives `mx-link-icon-button` #166's and #167's press and focus rows;
+- `58cf27fed`, the architect's correction of `RD-124` property 1.
+
+Evidence: [`checks/merge-bc4511953.txt`](checks/merge-bc4511953.txt), with [`probes/merge-bc4511953-mutations.sh`](probes/merge-bc4511953-mutations.sh).
+
+**Result: the merge, its resolution, the new rows and the correction hold in the three engines, and `verify` passes on `58cf27fed`. My acceptance doesn't carry yet, because of one finding:**
+
+- reviewer-4 (B): #240 r5's witness 10 asks this unit for witness 9's forced-colors visual row for `mx-link-icon-button` and `mx-link-fab`. Neither element has one.
+
+### Readings
+
+1. **The merge adds only the branch's change, apart from the conflict** (§1). Against the merge base `5ba74dbf4`, the branch at `1177ef644` changes 61 files. Against `main` at `bc4511953`, `7783a348b` changes the same 61 files. For 59 of them, the sorted added and removed lines of the two diffs are identical. The other two are the resolution:
+   - **`core/src/traits/linkable.ts`.** The code is the branch's `useDisableableLinkable`, with one line from `main`: `target.tabIndex = -1` becomes `setAttribute(target, 'tabindex', null)`. So while disabled, the anchor has no `href`, no `tabindex`, `role="link"` and the component's own `aria-disabled`, and a `click` listener that exists only while disabled. Re-enabled, it gets back the host's `tabindex` and `href`. `main`'s always-on `useEvents` listener and its import are gone, which `RD-124` asks for. The remark combines both sides' text. This is what the disabled-press plan's DP-D4 says under _With `repo:RD-124`_.
+   - **`link-icon-button.browser.test.ts`.** The row that read `tabIndex` −1 reads no `tabindex`, as `mx-link-button`'s row does on `main`.
+
+   Both sides also changed core's `linkable.browser.test.ts`, `button-group-disabled.browser.test.ts` and `button.browser.test.ts`. Each merged without a conflict, and each keeps both sides' lines. No row in the tree still expects a disabled anchor's `tabindex` of −1.
+
+2. **`58cf27fed`** corrects `RD-124` property 1's list of treatments to _"no `tabindex`"_, citing #166 property 3. It keeps the earlier text in a dated _Corrected_ paragraph. The decision's requirement, the `link` role, doesn't change. `RD-122` property 5 and `link-icon-button.mdx` say that a disabled link icon button _"leaves the tab order"_. That still holds, because an anchor with no `href` and no `tabindex` can't take focus.
+3. **`39874f570`'s rows.**
+   - `RD-123` property 3: `mx-link-icon-button`, filled and tonal, joins the containers enabled and disabled, and standard joins the elements with no container. `mx-link-fab` joins in each of the ten FAB forms, enabled only, because it has no `disabled` (`RD-122` property 10).
+   - Property 4 doesn't apply, because neither element has a selected state. That covers witness 10's rows 2 and 3.
+   - `button-disabled-press.browser` adds `mx-link-icon-button` to #167's press rows and #166's focus rows, alone and in each disabled group.
+4. **The affected files, unmutated, in Chromium** (§3): 13 files, 1039 passed and 11 skipped, and core's `linkable.browser`, 13 passed. The 13 files are the link forms' browser and spec files, `button-disabled-press`, `fab-disabled-press`, `button.browser`, `list-item.browser`, `button-group-disabled`, `button-group-leave`, `press-target`, `traits-baseline` and the forced-colors spec file. **In Firefox and WebKit, read from `verify`** (§2): every one of these files passes, except where it is skipped by design: `axe` outside Chromium, and the forced-colors spec file in WebKit.
+
+### Mutations
+
+The merge changes the trait, and the new rows add elements to existing mechanisms, so I repeated the mechanisms they read (§3). Core is rebuilt for each core mutation. **Each mutation fails the same rows in each engine that ran it.** E1 and E2 didn't run in WebKit, which doesn't emulate forced colors.
+
+| Mutation | Engines | Rows that fail, in each engine | The link forms' rows among them |
+| --- | --- | --: | --: |
+| T, #166 property 3: `tabIndex = -1` again | C, F, W | 48, and core 3 | 21 |
+| R, `RD-124` property 1: no `role="link"` | C, F, W | 1, and core 1 | 1 |
+| K, `RD-124` property 1: no `click` listener | C, F, W | 18, and core 1 | 8 |
+| D1, #167: `pointer-events: none` restored | C, F, W | 44 | 6, the new press rows |
+| E1, the button sheet's forced-colors edge | C, F | 30 | 4, the link icon button's, besides the link button's |
+| E2, the FAB sheet's forced-colors edge | C, F | 21 | 10, the link FAB's |
+
+The implementer's two witnesses (6 and 10 link rows, in Chromium) are within E1 and E2. In a first run of the script, R failed one more row in WebKit. I didn't record which, because the rerun overwrote the transcript, and the rerun failed the same single row as the other engines. I don't count it as a finding.
+
+### reviewer-4 (B): no forced-colors visual row for `mx-link-icon-button` or `mx-link-fab`
+
+- **Current behavior.** In `forced-colors.visual.browser.test.ts`, the buttons fixture draws `mx-link-button` but not `mx-link-icon-button`, and the FABs fixture draws `mx-fab` but not `mx-link-fab`. No other visual file draws either element under forced colors (§4). The implementer's report says: _"The visual rows weren't run: no fixture changes."_
+- **Contract.** #240 r5's witness 10: _"Property 11: rows 2, 3 and 9 for `mx-link-icon-button`, `mx-link-fab` and the navigation rail, in the unit that merges later."_ Witness 9 is _"a visual row in forced colors for each family: the buttons in every color, at rest, disabled … the FAB …"_. #546 merges after #557. `RD-123` property 11: _"Whichever of this unit and those units merges later brings them under this decision, with their rows."_
+- **Why it is a problem.** The spec rows read the edge's computed outline. The images are what the owner reviews as the forced-colors drawing that mustn't change, for example the link FAB's icon and label on its edge. #557 gave the rail its image under the same witness.
+- **Evidence.** §4: the witness text, and `git grep` finding neither element in any visual row.
+- **Required property.** A forced-colors visual row draws `mx-link-icon-button` in each of its colors, at rest and disabled, and `mx-link-fab` in its forms, and the unit's baselines proposal holds the images.
+- **Route.** The implementer. New images need a `record-baselines` run and its proposal, which the review then inspects.
+
+### `verify`
+
+Run [47582543214](https://github.com/ausginer/material-x/actions/runs/47582543214) on `58cf27fed` (`pull_request`): **success**. `chromium`, `firefox`, `webkit`, `docs`, `static` and `measurements` pass (§2). Run 47582395002 on `39874f570` was cancelled by the push of `58cf27fed`. `58cf27fed` changes only a record, so the run on it is the run on the head.
+
+### Scope
+
+**Covered:** the merge's diff against `main` and against the branch, its conflict resolution, the files that both sides changed, `39874f570`'s rows, `58cf27fed`'s correction, the affected files and six mutations in the three engines, and `verify`.
+
+**Not covered:** `main`'s own change, which #557 and #559 were reviewed for. The visual rows, which are CI's. Safari.
