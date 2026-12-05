@@ -1,0 +1,2 @@
+pairs 595, self-intersecting in between: 8
+Burst-Heart@0.25 SoftBurst-Heart@0.5 Boom-PixelTriangle@0.75 Boom-Heart@0.5 SoftBoom-PixelTriangle@0.75 SoftBoom-Heart@0.5 Flower-Heart@0.5 Bun-Heart@0.5

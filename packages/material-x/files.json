@@ -38,6 +38,6 @@
   ],
   "typeOnly": ["react"],
   "clean": {
-    "extras": ["core", "custom-elements.json"]
+    "extras": ["core", "custom-elements.json", "shape"]
   }
 }

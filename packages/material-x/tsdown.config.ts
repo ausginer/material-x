@@ -13,7 +13,10 @@ const config: UserConfig = defineConfig({
   },
   entry: packageFilesToTsdownEntries(files),
   platform: 'neutral',
-  exports: packageFilesToCustomExports(files, ['preflight-restore.css']),
+  exports: packageFilesToCustomExports(files, [
+    'preflight-restore.css',
+    'shape/*.css',
+  ]),
   dts: true,
   sourcemap: true,
   format: 'esm',

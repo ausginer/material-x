@@ -1,0 +1,187 @@
+// Scratch probe for #532: are Material's 35 shapes star-shaped around the
+// centre of their box, how far does an N-radius polygon() stray from the
+// rounded outline, and what does each value weigh?
+import { brotliCompressSync, gzipSync } from 'node:zlib';
+import {
+  customPolygon,
+  ellipse,
+  normalized,
+  rotate,
+  roundedOutline,
+  star,
+  type Point,
+  type Vertex,
+} from './geometry.ts';
+
+const v = (x: number, y: number, r = 0): Vertex => ({ x, y, r });
+
+function regular(n: number, rounding: readonly number[]): Vertex[] {
+  return Array.from({ length: n }, (_, i) => {
+    const a = ((2 * Math.PI) / n) * i;
+    return { x: Math.cos(a), y: Math.sin(a), r: rounding[i % rounding.length]! };
+  });
+}
+
+function rectangle(w: number, h: number, r: readonly number[]): Vertex[] {
+  const [right, bottom, left, top] = [w / 2, h / 2, -w / 2, -h / 2];
+  return [
+    v(right, bottom, r[0]),
+    v(left, bottom, r[1 % r.length]),
+    v(left, top, r[2 % r.length]),
+    v(right, top, r[3 % r.length]),
+  ];
+}
+
+const out = (vs: Vertex[]) => roundedOutline(vs, 48);
+const rot = (ps: Point[], d: number) => ps.map((p) => rotate(p, d));
+
+const SHAPES: Record<string, () => Point[]> = {
+  Circle: () => ellipse(1, 1, 2880),
+  Square: () => out(rectangle(1, 1, [0.3])),
+  Slanted: () => out(customPolygon([v(0.926, 0.97, 0.189), v(-0.021, 0.967, 0.187)], 2)),
+  Arch: () => rot(out(regular(4, [1, 1, 0.2, 0.2])), -135),
+  Fan: () =>
+    out(customPolygon([v(1.004, 1, 0.148), v(0, 1, 0.151), v(0, -0.003, 0.148), v(0.978, 0.02, 0.803)], 1)),
+  Arrow: () =>
+    out(customPolygon([v(0.5, 0.892, 0.313), v(-0.216, 1.05, 0.207), v(0.499, -0.16, 0.215), v(1.225, 1.06, 0.211)], 1)),
+  SemiCircle: () => out(rectangle(1.6, 1, [0.2, 0.2, 1, 1])),
+  Oval: () => rot(ellipse(1, 0.64, 2880), -45),
+  Pill: () => out(customPolygon([v(0.961, 0.039, 0.426), v(1.001, 0.428), v(1, 0.609, 1)], 2, true)),
+  Triangle: () => rot(out(regular(3, [0.2])), -90),
+  Diamond: () => out(customPolygon([v(0.5, 1.096, 0.151), v(0.04, 0.5, 0.159)], 2)),
+  ClamShell: () => out(customPolygon([v(0.171, 0.841, 0.159), v(-0.02, 0.5, 0.14), v(0.17, 0.159, 0.159)], 2)),
+  Pentagon: () => out(customPolygon([v(0.5, -0.009, 0.172), v(1.03, 0.365, 0.164), v(0.828, 0.97, 0.169)], 1, true)),
+  Gem: () =>
+    out(customPolygon([v(0.499, 1.023, 0.241), v(-0.005, 0.792, 0.208), v(0.073, 0.258, 0.228), v(0.433, 0, 0.491)], 1, true)),
+  Sunny: () => out(star(8, 0.8, 0.15)),
+  VerySunny: () => out(customPolygon([v(0.5, 1.08, 0.085), v(0.358, 0.843, 0.085)], 8)),
+  Cookie4Sided: () => out(customPolygon([v(1.237, 1.236, 0.258), v(0.5, 0.918, 0.233)], 4)),
+  Cookie6Sided: () => out(customPolygon([v(0.723, 0.884, 0.394), v(0.5, 1.099, 0.398)], 6)),
+  Cookie7Sided: () => rot(out(star(7, 0.75, 0.5)), -90),
+  Cookie9Sided: () => rot(out(star(9, 0.8, 0.5)), -90),
+  Cookie12Sided: () => rot(out(star(12, 0.8, 0.5)), -90),
+  Ghostish: () =>
+    out(customPolygon([v(0.5, 0, 1), v(1, 0, 1), v(1, 1.14, 0.254), v(0.575, 0.906, 0.253)], 1, true)),
+  Clover4Leaf: () => out(customPolygon([v(0.5, 0.074), v(0.725, -0.099, 0.476)], 4, true)),
+  Clover8Leaf: () => out(customPolygon([v(0.5, 0.036), v(0.758, -0.101, 0.209)], 8)),
+  Burst: () => out(customPolygon([v(0.5, -0.006, 0.006), v(0.592, 0.158, 0.006)], 12)),
+  SoftBurst: () => out(customPolygon([v(0.193, 0.277, 0.053), v(0.176, 0.055, 0.053)], 10)),
+  Boom: () => out(customPolygon([v(0.457, 0.296, 0.007), v(0.5, -0.051, 0.007)], 15)),
+  SoftBoom: () =>
+    out(customPolygon([v(0.733, 0.454), v(0.839, 0.437, 0.532), v(0.949, 0.449, 0.439), v(0.998, 0.478, 0.174)], 16, true)),
+  Flower: () => out(customPolygon([v(0.37, 0.187), v(0.416, 0.049, 0.381), v(0.479, 0.001, 0.095)], 8, true)),
+  Puffy: () =>
+    out(
+      customPolygon(
+        [
+          v(0.5, 0.053),
+          v(0.545, -0.04, 0.405),
+          v(0.67, -0.035, 0.426),
+          v(0.717, 0.066, 0.574),
+          v(0.722, 0.128),
+          v(0.777, 0.002, 0.36),
+          v(0.914, 0.149, 0.66),
+          v(0.926, 0.289, 0.66),
+          v(0.881, 0.346),
+          v(0.94, 0.344, 0.126),
+          v(1.003, 0.437, 0.255),
+        ],
+        2,
+        true,
+      ),
+    ).map((p) => ({ x: p.x, y: p.y * 0.742 })),
+  PuffyDiamond: () => out(customPolygon([v(0.87, 0.13, 0.146), v(0.818, 0.357), v(1, 0.332, 0.853)], 4, true)),
+  PixelCircle: () =>
+    out(
+      customPolygon(
+        [v(0.5, 0), v(0.704, 0), v(0.704, 0.065), v(0.843, 0.065), v(0.843, 0.148), v(0.926, 0.148), v(0.926, 0.296), v(1, 0.296)],
+        2,
+        true,
+      ),
+    ),
+  PixelTriangle: () =>
+    out(
+      customPolygon(
+        [
+          v(0.11, 0.5), v(0.113, 0), v(0.287, 0), v(0.287, 0.087), v(0.421, 0.087), v(0.421, 0.17), v(0.56, 0.17),
+          v(0.56, 0.265), v(0.674, 0.265), v(0.675, 0.344), v(0.789, 0.344), v(0.789, 0.439), v(0.888, 0.439),
+        ],
+        1,
+        true,
+      ),
+    ),
+  Bun: () => out(customPolygon([v(0.796, 0.5), v(0.853, 0.518, 1), v(0.992, 0.631, 1), v(0.968, 1, 1)], 2, true)),
+  Heart: () =>
+    out(customPolygon([v(0.5, 0.268, 0.016), v(0.792, -0.066, 0.958), v(1.064, 0.276, 1), v(0.501, 0.946, 0.129)], 1, true)),
+};
+
+const C = { x: 0.5, y: 0.5 };
+
+/** Every crossing distance of the ray at angle `a` from C with the outline. */
+function hits(points: readonly Point[], a: number): number[] {
+  const dx = Math.cos(a);
+  const dy = Math.sin(a);
+  const ts: number[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i]!;
+    const q = points[(i + 1) % points.length]!;
+    const ex = q.x - p.x;
+    const ey = q.y - p.y;
+    const den = dx * ey - dy * ex;
+    if (Math.abs(den) < 1e-12) continue;
+    const t = ((p.x - C.x) * ey - (p.y - C.y) * ex) / den;
+    const s = ((p.x - C.x) * dy - (p.y - C.y) * dx) / den;
+    if (t > 0 && s >= 0 && s < 1) ts.push(t);
+  }
+  return ts;
+}
+
+const FINE = 7200;
+const NS = [120, 180, 240, 360];
+const rows: string[] = [];
+const all: Record<number, string[]> = Object.fromEntries(NS.map((n) => [n, []]));
+
+for (const [name, make] of Object.entries(SHAPES)) {
+  const pts = normalized(make());
+  let multi = 0;
+  const fine = Array.from({ length: FINE }, (_, k) => {
+    const h = hits(pts, (2 * Math.PI * k) / FINE);
+    if (h.length !== 1) multi++;
+    return Math.max(...h);
+  });
+  const cells = [name.padEnd(14), String(multi).padStart(5)];
+  for (const n of NS) {
+    const step = FINE / n;
+    const r = Array.from({ length: n }, (_, k) => fine[k * step]!);
+    // Radial distance from the fine outline to the chord polygon.
+    let worst = 0;
+    for (let k = 0; k < FINE; k++) {
+      const j = Math.floor(k / step);
+      const a0 = (2 * Math.PI * j) / n;
+      const a1 = (2 * Math.PI * (j + 1)) / n;
+      const p0 = { x: C.x + Math.cos(a0) * r[j]!, y: C.y + Math.sin(a0) * r[j]! };
+      const p1 = { x: C.x + Math.cos(a1) * r[(j + 1) % n]!, y: C.y + Math.sin(a1) * r[(j + 1) % n]! };
+      const chord = hits([p0, p1], (2 * Math.PI * k) / FINE);
+      const rc = chord.length ? chord[0]! : r[j]!;
+      worst = Math.max(worst, Math.abs(fine[k]! - rc));
+    }
+    const value = `polygon(${r
+      .map((radius, k) => {
+        const a = (2 * Math.PI * k) / n;
+        return `${(50 + Math.cos(a) * radius * 100).toFixed(1)}% ${(50 + Math.sin(a) * radius * 100).toFixed(1)}%`;
+      })
+      .join(',')})`;
+    all[n]!.push(`--mx-shape-${name}:${value};`);
+    cells.push(`${(worst * 100).toFixed(2)}%`.padStart(7), String(brotliCompressSync(value).length).padStart(5));
+  }
+  rows.push(cells.join(' '));
+}
+
+console.log(`shape          multi  ${NS.map((n) => `err@${n}`.padStart(7) + ' br'.padStart(6)).join(' ')}`);
+console.log(rows.join('\n'));
+for (const n of NS) {
+  const css = `:root{${all[n]!.join('')}}`;
+  console.log(
+    `all 35 @${n}: raw ${css.length} B, gzip ${gzipSync(css, { level: 9 }).length} B, brotli ${brotliCompressSync(css).length} B`,
+  );
+}
