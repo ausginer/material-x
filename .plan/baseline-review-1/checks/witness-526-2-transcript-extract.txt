@@ -1,0 +1,46 @@
+# Extract from the second witness run's session transcript (#539, witness-526-2)
+# Session 2dc6d648-32d4-4461-902c-bb067337703d (agent-setting: reviewer), sub-agent agent-add18ed9e9af3461f,
+# in the Claude config directory's projects/-workspaces-worktrees-b/. Extracted with jq on 2026-12-05.
+
+## Sub-agent meta
+{"agentType":"baselines","isBuiltIn":false,"description":"Inspect baselines proposal #543","toolUseId":"toolu_01Du3DWRCwHRb6o9NY7qCPSU","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"claude-sonnet-5-5","modelNotNamed":true,"pickedEffortModel":"claude-opus-5-5","finished":true}
+
+## The pass: assistant entries by model, effort and perTurnEffort
+     16 claude-sonnet-5-5 effort=medium perTurnEffort=medium
+distinct requests: 6
+
+## The reviewer: assistant entries by model and effort
+     16 claude-opus-5-5 effort=high
+distinct requests: 9
+
+## The pass: tool calls by name
+      5 Bash
+      6 Read
+      1 Skill
+      1 SubagentHandback
+
+## The pass: each Skill, Read and Bash call, input cut at 200 characters
+Bash {"command":"git fetch -q origin 2>&1|tail -2; C=72e68fd7fb3289aff948fdc2369ffa2d6cef51e2; git diff --stat --name-status origin/material-x/search-1 $C | head -50; ls .agents/docs/review-findings.m
+Bash {"command":"C=72e68fd7fb3289aff948fdc2369ffa2d6cef51e2; mkdir -p /tmp/scr543; D=packages/material-x/tests/search/__screenshots__/search.visual.browser.test.ts; for f in $(git diff --name-only ori
+Skill {"skill":"use-m3-spec"}
+Bash {"command":"C=72e68fd7fb3289aff948fdc2369ffa2d6cef51e2; git show $C:packages/material-x/tests/search/search.visual.browser.test.ts | sed -n 150,300p; grep -n -i 'visual\\|V[0-9]' .plan/search-1/s
+Read {"file_path":"/tmp/scr543/search-bar-chromium-linux.png"}
+Read {"file_path":"/tmp/scr543/search-bar-rtl-chromium-linux.png"}
+Read {"file_path":"/tmp/scr543/search-bar-forced-colors-chromium-linux.png"}
+Read {"file_path":"/tmp/scr543/search-view-docked-chromium-linux.png"}
+Read {"file_path":"/tmp/scr543/search-view-docked-forced-colors-chromium-linux.png"}
+Read {"file_path":"/tmp/scr543/search-view-full-screen-chromium-linux.png"}
+Bash {"command":"ls .plan/search-1; grep -n -i 'visual\\|baseline\\|docked' .plan/search-1/search-plan.md | head -50; sed -n 296,364p m3-spec/pages/components/search.md"}
+Bash {"command":"C=72e68fd7fb3289aff948fdc2369ffa2d6cef51e2; git show $C:.plan/search-1/search-plan.md > /tmp/scr543/plan.md 2>&1; head -c 300 /tmp/scr543/plan.md; grep -n -i 'visual\\|screenshot\\|fu
+SubagentHandback {"message":"Proposal #543 (base `material-x/search-1`), recorded commit 72e68fd7fb3289aff948fdc2369ffa2d6cef51e2.\n\nAll six images are new, so none has a base version to compare with
+
+## The reviewer: each tool call, input cut at 200 characters
+reviewer: Bash {"command":"git cat-file -t 72e68fd7fb3289aff948fdc2369ffa2d6cef51e2 2>&1 || git fetch origin 72e68fd7fb3289aff948fdc2369ffa2d6cef51e2 2>&1 | tail -2; git cat-file -t 72e68fd7fb3289aff9
+reviewer: Agent {"description":"Inspect baselines proposal #543","subagent_type":"baselines","prompt":"Proposal #543, base `material-x/search-1`, recorded commit `72e68fd7fb3289aff948fdc2369ffa2d6cef5
+reviewer: Bash {"command":"D=$(mktemp -d) && P=packages/material-x/tests/search/__screenshots__/search.visual.browser.test.ts && git diff --stat origin/material-x/search-1 72e68fd7fb3289aff948fdc2369f
+reviewer: Read {"file_path":"/tmp/tmp.3JCCq80Bcp/search-view-full-screen-chromium-linux.png"}
+reviewer: Read {"file_path":"/tmp/tmp.3JCCq80Bcp/search-view-docked-forced-colors-chromium-linux.png"}
+reviewer: Bash {"command":"cd /tmp/tmp.3JCCq80Bcp && for f in *.png; do printf '%s ' \"$f\"; od -An -tu1 -j16 -N8 \"$f\" | awk '{print ($1*16777216+$2*65536+$3*256+$4) \"x\" ($5*16777216+$6*65536+$7*2
+reviewer: Bash {"command":"f=$(git ls-tree -r --name-only 72e68fd7fb3289aff948fdc2369ffa2d6cef51e2 | grep 'search-1/search-plan.md'); echo \"$f\"; git show 72e68fd7fb3289aff948fdc2369ffa2d6cef51e2:\"$
+reviewer: Bash {"command":"git show 72e68fd7fb3289aff948fdc2369ffa2d6cef51e2:.plan/search-1/search-plan.md | grep -nE '^\\| *V[1-6]' | cut -c1-700","description":"Read the visual rows of the plan at t
+reviewer: Bash {"command":"git show 72e68fd7fb3289aff948fdc2369ffa2d6cef51e2:.plan/search-1/search-plan.md | grep -nE '\\bV[46]\\b' | cut -c1-700","description":"Find rows V4 and V6 in the plan"}

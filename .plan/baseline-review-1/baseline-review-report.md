@@ -36,3 +36,17 @@ The probe's two readings that the plan sends here, which are #525's and not this
 
 - `mx-fab`'s container is invisible in forced colors: `mx-fab` and `mx-button` have no `forced-colors` rule. The witness's pass saw it too, as the known gap of #240.
 - The probe's passes split on `+999` in RTL, which is how the bidi algorithm orders a trailing `+` in a right-to-left paragraph. That is the badge's question.
+
+## Remediation of the feature proof, 2026-12-05
+
+On the [feature proof](../reviews/baseline-review-1/feature-proof-claude.md) at `d4ea28726` and the plan's _Work_ items 5 to 9, from `39e9b1bea`. No stopping condition was met.
+
+- **Item 5, `baselines.md`:** for each image, the return names the Material 3 pages that the image was read against, by their paths in the spec copy. An image read against no page says so, and its verdict rests on the other subjects alone.
+- **Item 6, `reviewer.md`:** an image that the pass read against no page is reported as approved without the pages. A recheck routed for a pending inspection inspects every image that the proposal adds or changes, and a recheck of a proposal that a remediation updated inspects its changed images only.
+- **Item 7:** the first witness's §Models and launches and this report's witness bullet each carry a dated correction: the transcript shows the pass's `medium` effort. The pull request's description is corrected in place.
+- **Item 8, the second witness** ([`checks/witness-526-2.md`](checks/witness-526-2.md), [extract](checks/witness-526-2-transcript-extract.txt)), at `c4f4b854e`. #526 was merged, so the witness inspected the search unit's proposal #543 at `72e68fd7f`, as the coordinator directed.
+  - The pass ran on `claude-sonnet-5-5` with `effort=medium` on its 16 entries, and the reviewer on `claude-opus-5-5` with `effort=high`.
+  - With no page in its launch prompt, the pass loaded `use-m3-spec`, read `m3-spec/pages/components/search.md`'s _Measurements_, and named that page for each of the six images. Its return also names _Color_, of which it read only the heading.
+  - It held V4 (`search-view-full-screen`) and V6 (`search-view-docked-forced-colors`), and the reviewer viewed both and confirmed both defects. They are #542's.
+- **Item 9:** `RD-112`'s paragraph of 2026-12-05 says that #539 implements it.
+- **Checks:** `oxfmt` on every changed Markdown file, the new links checked by hand against the files, and `git diff --check`.
