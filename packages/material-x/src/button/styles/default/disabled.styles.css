@@ -23,3 +23,32 @@
     );
   }
 }
+
+@media (forced-colors: active) {
+  :host(:disabled),
+  :host(:state(disabled)) {
+    --_forced-edge-color: GrayText;
+  }
+
+  :host(:disabled) .host,
+  :host(:state(disabled)) .host {
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  :host(:disabled) .icon::slotted(*),
+  :host(:state(disabled)) .icon::slotted(*) {
+    color: GrayText;
+  }
+
+  :host(:state(checked):disabled) .host,
+  :host(:state(checked):state(disabled)) .host {
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  :host(:state(checked):disabled) ::slotted(*),
+  :host(:state(checked):state(disabled)) ::slotted(*) {
+    color: Canvas;
+  }
+}

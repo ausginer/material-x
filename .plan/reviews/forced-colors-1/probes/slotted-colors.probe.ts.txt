@@ -1,0 +1,56 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/button/switch-button.ts';
+import '../src/icon/icon.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/checkbox/checkbox.ts';
+import { contextResolved, nextFrame } from './browser.ts';
+
+const RED = 'rgb(200, 0, 0)';
+const out: Record<string, unknown> = {};
+
+async function mount(html: string): Promise<HTMLElement> {
+  const fixture = document.createElement('div');
+  fixture.innerHTML = html;
+  document.body.append(fixture);
+  await contextResolved();
+  await nextFrame();
+  return fixture;
+}
+
+function read(el: Element) {
+  const s = getComputedStyle(el);
+  return `${s.color} fca=${s.forcedColorAdjust}`;
+}
+
+describe('probe', () => {
+  afterEach(async () => { await commands.emulateForcedColors(false); });
+  it('reads', async () => {
+    const f = await mount(`
+      <mx-list>
+        <mx-list-button-item selected><span class="a" style="color:${RED}">Sel</span><span slot="support" class="b" style="color:${RED}">sup</span></mx-list-button-item>
+        <mx-list-button-item><span class="c" style="color:${RED}">Unsel</span></mx-list-button-item>
+      </mx-list>
+      <mx-switch-button checked><span class="d" style="color:${RED}">Go</span></mx-switch-button>
+      <mx-switch-button><span class="e" style="color:${RED}">Go</span></mx-switch-button>
+      <mx-navigation-bar layout="horizontal" aria-label="m"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon><span class="g" style="color:${RED}">Home</span></mx-navigation-item></mx-navigation-bar>
+      <mx-select value="b"><mx-option value="a">A</mx-option><mx-option value="b"><span class="h" style="color:${RED}">B</span></mx-option></mx-select>
+      <mx-checkbox class="cb" aria-label="x"></mx-checkbox>
+    `);
+    await commands.emulateForcedColors(true);
+    await nextFrame();
+    await new Promise((r) => setTimeout(r, 400));
+    for (const k of ['a', 'b', 'c', 'd', 'e', 'g', 'h']) out[k] = read(f.querySelector('.' + k)!);
+    const cb = f.querySelector('.cb')!;
+    const icon = cb.shadowRoot!.querySelector('.icon')!;
+    const s = getComputedStyle(icon);
+    out.cbIcon = `${s.color} fca=${s.forcedColorAdjust} opacity=${s.opacity} vis=${s.visibility} clip=${s.clipPath} display=${s.display}`;
+    expect(JSON.stringify(out, null, 1)).toBe('');
+    expect(1).toBe(1);
+  });
+});

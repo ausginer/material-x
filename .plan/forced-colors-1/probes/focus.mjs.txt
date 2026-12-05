@@ -1,0 +1,25 @@
+// Run from packages/material-x, with core and tproc built: OUT=<directory> node focus.mjs
+import { createRequire } from 'node:module';
+const require = createRequire(`${process.cwd()}/package.json`);
+const { createServer } = await import(require.resolve('vite').replace(/index\.cjs$/, 'dist/node/index.js'));
+const playwright = require('playwright');
+const server = await createServer({ root: process.cwd(), configFile: `${process.cwd()}/vite.config.ts`, logLevel: 'error', server: { port: 5995 } });
+await server.listen();
+const HTML = '<!doctype html><body style="padding:20px;display:flex;gap:30px"><mx-button id=a>Go</mx-button><mx-fab id=f aria-label=Add>+</mx-fab><mx-list style="inline-size:120px"><mx-list-button-item id=l>Item</mx-list-button-item></mx-list><mx-navigation-bar aria-label=Main><mx-navigation-item id=n href="#a">Home</mx-navigation-item></mx-navigation-bar><script type=module src="/src/button/button.ts"></script><script type=module src="/src/fab/fab.ts"></script><script type=module src="/src/list/list.ts"></script><script type=module src="/src/list/list-button-item.ts"></script><script type=module src="/src/navigation/navigation-bar.ts"></script><script type=module src="/src/navigation/navigation-item.ts"></script>';
+for (const engine of ['chromium', 'firefox']) {
+  const b = await playwright[engine].launch();
+  const p = await b.newPage({ forcedColors: 'active', viewport: { width: 700, height: 140 } });
+  await p.route('**/x.html', (r) => r.fulfill({ contentType: 'text/html', body: HTML }));
+  await p.goto('http://localhost:5995/x.html');
+  await p.waitForFunction(() => ['mx-button', 'mx-fab', 'mx-list-button-item', 'mx-navigation-item'].every((t) => customElements.get(t)), null, { timeout: 120000 });
+  await p.waitForTimeout(500);
+  await p.screenshot({ path: `${process.env.OUT}/focus-${engine}-rest.png` });
+  for (const id of ['a', 'f', 'l', 'n']) {
+    await p.keyboard.press('Tab');
+    await p.waitForTimeout(200);
+    console.log(engine, id, await p.evaluate(() => { let e = document.activeElement; return e?.id || e?.localName; }));
+    await p.screenshot({ path: `${process.env.OUT}/focus-${engine}-${id}.png` });
+  }
+  await b.close();
+}
+await server.close(); process.exit(0);

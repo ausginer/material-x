@@ -1,0 +1,157 @@
+// Run from packages/material-x, with core and tproc built, on the unit's base: OUT=<directory> node survey.mjs
+// The forced-colors survey of RF-133 (#240), through Vite's dev transform.
+// Each cell is one element in one state. For each engine (Chromium, Firefox) and
+// mode (no emulation; forced colors light; forced colors dark), it saves a
+// screenshot of the page and prints each cell's pixel hash. Then, in each mode,
+// it hovers, presses and keyboard-focuses each cell marked `i`, and prints
+// whether the cell's pixels differ from its rest. Everything fits the viewport:
+// Chromium paints a capture beyond the viewport without forced colors. A group's states whose
+// forced-colors pixels are equal are printed as IDENTICAL.
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const require = createRequire(`${process.cwd()}/package.json`);
+const { createServer } = await import(require.resolve('vite').replace(/index\.cjs$/, 'dist/node/index.js'));
+const playwright = require('playwright');
+const MODULES = ['badge/badge', 'button/button', 'button/link-button', 'button/icon-button', 'button/split-button', 'button/switch-button', 'button/switch-icon-button', 'button-group/button-group', 'button-group/connected-button-group', 'card/card', 'checkbox/checkbox', 'divider/divider', 'fab/fab', 'icon/icon', 'list/list', 'list/list-item', 'list/list-button-item', 'list/list-link-item', 'list/sortable-list', 'loading-indicator/loading-indicator', 'menu/menu', 'menu/menu-item', 'navigation/navigation-bar', 'navigation/navigation-item', 'progress-indicator/linear-progress-indicator', 'progress-indicator/circular-progress-indicator', 'radio/radio', 'select/select', 'select/option', 'slider/slider', 'switch/switch', 'text-field/text-field', 'text-field/multiline-text-field', 'top-app-bar/top-app-bar'];
+const I = '<mx-icon>favorite</mx-icon>';
+const TF = (a, tag = 'mx-text-field') => `<${tag} ${a} value=Text><span slot=label>Name</span><span slot=support>Support</span></${tag}>`;
+// [group, state, html, interactive]
+const CELLS = [
+  ...['', 'color=elevated', 'color=tonal', 'color=outlined', 'color=text'].flatMap((c) => [
+    ['button ' + (c.slice(6) || 'filled'), 'rest', `<mx-button ${c}>Go</mx-button>`, 1],
+    ['button ' + (c.slice(6) || 'filled'), 'disabled', `<mx-button ${c} disabled>Go</mx-button>`],
+  ]),
+  ['button filled', 'square', '<mx-button shape=square>Go</mx-button>'],
+  ['link-button filled', 'rest', '<mx-link-button href="#x">Go</mx-link-button>', 1],
+  ['link-button outlined', 'rest', '<mx-link-button color=outlined href="#x">Go</mx-link-button>'],
+  ...['', 'color=tonal', 'color=outlined', 'color=standard'].flatMap((c) => [
+    ['icon-button ' + (c.slice(6) || 'filled'), 'rest', `<mx-icon-button ${c} aria-label=Like>${I}</mx-icon-button>`, 1],
+    ['icon-button ' + (c.slice(6) || 'filled'), 'disabled', `<mx-icon-button ${c} disabled aria-label=Like>${I}</mx-icon-button>`],
+  ]),
+  ...['', 'color=tonal', 'color=outlined', 'color=elevated', 'color=text'].flatMap((c) => [
+    ['switch-button ' + (c.slice(6) || 'filled'), 'off', `<mx-switch-button ${c}>On</mx-switch-button>`, 1],
+    ['switch-button ' + (c.slice(6) || 'filled'), 'on', `<mx-switch-button ${c} checked>On</mx-switch-button>`, 1],
+  ]),
+  ...['', 'color=tonal', 'color=outlined', 'color=standard'].flatMap((c) => [
+    ['switch-icon-button ' + (c.slice(6) || 'filled'), 'off', `<mx-switch-icon-button ${c} aria-label=Like>${I}</mx-switch-icon-button>`, 1],
+    ['switch-icon-button ' + (c.slice(6) || 'filled'), 'on', `<mx-switch-icon-button ${c} checked aria-label=Like>${I}</mx-switch-icon-button>`, 1],
+  ]),
+  ['split-button', 'rest', '<mx-split-button secondarylabel=More>Go</mx-split-button>', 1],
+  ['split-button', 'open', '<mx-split-button open secondarylabel=More>Go</mx-split-button>'],
+  ['split-button outlined', 'rest', '<mx-split-button color=outlined secondarylabel=More>Go</mx-split-button>'],
+  ['split-button', 'disabled', '<mx-split-button disabled secondarylabel=More>Go</mx-split-button>'],
+  ['button-group', 'rest', '<mx-button-group><mx-button>A</mx-button><mx-button color=tonal>B</mx-button></mx-button-group>'],
+  ['connected group', 'a', '<mx-connected-button-group aria-label=View value=a><mx-switch-button value=a>A</mx-switch-button><mx-switch-button value=b>B</mx-switch-button></mx-connected-button-group>'],
+  ['connected group', 'b', '<mx-connected-button-group aria-label=View value=b><mx-switch-button value=a>A</mx-switch-button><mx-switch-button value=b>B</mx-switch-button></mx-connected-button-group>'],
+  ...['', 'color=secondary', 'tonal'].flatMap((c) => [['fab ' + (c || 'primary'), 'rest', `<mx-fab ${c} aria-label=Add>${I}</mx-fab>`, 1]]),
+  ['fab primary', 'extended', `<mx-fab extended=open>${I}Compose</mx-fab>`, 1],
+  ['fab primary', 'large', `<mx-fab size=large aria-label=Add>${I}</mx-fab>`],
+  ['checkbox', 'off', '<mx-checkbox aria-label=C></mx-checkbox>', 1],
+  ['checkbox', 'on', '<mx-checkbox checked aria-label=C></mx-checkbox>', 1],
+  ['checkbox', 'indeterminate', '<mx-checkbox indeterminate aria-label=C></mx-checkbox>'],
+  ['checkbox', 'error off', '<mx-checkbox error aria-label=C></mx-checkbox>'],
+  ['checkbox', 'error on', '<mx-checkbox error checked aria-label=C></mx-checkbox>'],
+  ['checkbox', 'disabled off', '<mx-checkbox disabled aria-label=C></mx-checkbox>'],
+  ['checkbox', 'disabled on', '<mx-checkbox checked disabled aria-label=C></mx-checkbox>'],
+  ['radio', 'off', '<mx-radio aria-label=R name=r1 value=1></mx-radio>', 1],
+  ['radio', 'on', '<mx-radio checked aria-label=R name=r2 value=1></mx-radio>', 1],
+  ['radio', 'disabled off', '<mx-radio disabled aria-label=R name=r3 value=1></mx-radio>'],
+  ['radio', 'disabled on', '<mx-radio checked disabled aria-label=R name=r4 value=1></mx-radio>'],
+  ['switch', 'off', '<mx-switch aria-label=S></mx-switch>', 1],
+  ['switch', 'on', '<mx-switch checked aria-label=S></mx-switch>', 1],
+  ['switch', 'disabled off', '<mx-switch disabled aria-label=S></mx-switch>'],
+  ['switch', 'disabled on', '<mx-switch checked disabled aria-label=S></mx-switch>'],
+  ['text-field filled', 'rest', TF(''), 1],
+  ['text-field filled', 'error', TF('error')],
+  ['text-field filled', 'disabled', TF('disabled')],
+  ['text-field outlined', 'rest', TF('outlined'), 1],
+  ['text-field outlined', 'error', TF('outlined error')],
+  ['text-field outlined', 'disabled', TF('outlined disabled')],
+  ['multiline filled', 'rest', TF('', 'mx-multiline-text-field'), 1],
+  ['multiline filled', 'error', TF('error', 'mx-multiline-text-field')],
+  ['multiline outlined', 'rest', TF('outlined', 'mx-multiline-text-field')],
+  ['multiline outlined', 'error', TF('outlined error', 'mx-multiline-text-field')],
+  ['select filled', 'rest', '<mx-select value=Banana><span slot=label>Fruit</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>', 1],
+  ['select filled', 'error', '<mx-select value=Banana error><span slot=label>Fruit</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>'],
+  ['select outlined', 'rest', '<mx-select outlined value=Banana><span slot=label>Fruit</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>'],
+  ['select outlined', 'error', '<mx-select outlined error value=Banana><span slot=label>Fruit</span><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>'],
+  ['card', 'filled', '<mx-card>Card</mx-card>'],
+  ['card', 'elevated', '<mx-card variant=elevated>Card</mx-card>'],
+  ['card', 'outlined', '<mx-card variant=outlined>Card</mx-card>'],
+  ['list item', 'rest', '<mx-list><mx-list-item>Item</mx-list-item></mx-list>'],
+  ['list button item', 'rest', '<mx-list><mx-list-button-item>Item</mx-list-button-item></mx-list>', 1],
+  ['list button item', 'selected', '<mx-list><mx-list-button-item selected>Item</mx-list-button-item></mx-list>', 1],
+  ['list button item', 'disabled', '<mx-list><mx-list-button-item disabled>Item</mx-list-button-item></mx-list>'],
+  ['list link item', 'rest', '<mx-list><mx-list-link-item href="#x">Item</mx-list-link-item></mx-list>', 1],
+  ['list link item', 'selected', '<mx-list><mx-list-link-item href="#x" selected>Item</mx-list-link-item></mx-list>'],
+  ['sortable list', 'rest', '<mx-sortable-list><mx-list-item>One</mx-list-item><mx-list-item>Two</mx-list-item></mx-sortable-list>'],
+  ['navigation item', 'rest', `<mx-navigation-bar aria-label=Main><mx-navigation-item href="#a">${I.replace('<mx-icon>', '<mx-icon slot=icon>')}Home</mx-navigation-item><mx-navigation-item href="#b" selected>${I.replace('<mx-icon>', '<mx-icon slot=icon>')}Liked</mx-navigation-item></mx-navigation-bar>`, 1],
+  ['badge', 'small', '<mx-badge></mx-badge>'],
+  ['badge', 'large', '<mx-badge>3</mx-badge>'],
+  ['divider', 'rest', '<mx-divider style="inline-size:100px"></mx-divider>'],
+  ['linear progress', 'rest', '<mx-linear-progress-indicator value=0.5 style="inline-size:120px"></mx-linear-progress-indicator>'],
+  ['circular progress', 'rest', '<mx-circular-progress-indicator value=0.5></mx-circular-progress-indicator>'],
+  ['loading indicator', 'rest', '<mx-loading-indicator></mx-loading-indicator>'],
+  ['loading indicator', 'contained', '<mx-loading-indicator contained></mx-loading-indicator>'],
+  ['slider', 'rest', '<mx-slider value=40 aria-label=V style="inline-size:120px"></mx-slider>', 1],
+  ['top app bar', 'rest', '<mx-top-app-bar style="inline-size:260px"><span slot=headline>Title</span></mx-top-app-bar>'],
+];
+const HTML = `<!doctype html><html lang=en><title>Survey</title><style>@font-face{font-family:'Material Symbols Outlined';src:url(/tests/support/fonts/material-symbols-subset.ttf)}body{margin:0;font:14px sans-serif}main{display:grid;grid-template-columns:repeat(6,200px)}.c{block-size:96px;display:grid;place-items:center;position:relative}.c>b{position:absolute;inset:0 auto auto 0;font:9px monospace;font-weight:400}.c>div{max-inline-size:190px}</style><body><main>${CELLS.map(([g, s, h, i], n) => `<div class=c data-n=${n} data-i=${i ?? ''}><b>${n} ${g} ${s}</b><div>${h}</div></div>`).join('')}</main>${MODULES.map((m) => `<script type=module src="/src/${m}.ts"></script>`).join('')}`;
+const server = await createServer({ root: process.cwd(), configFile: `${process.cwd()}/vite.config.ts`, logLevel: 'error', server: { port: 5997 } });
+await server.listen();
+const MODES = [['none', {}], ['forced-light', { forcedColors: 'active', colorScheme: 'light' }], ['forced-dark', { forcedColors: 'active', colorScheme: 'dark' }]];
+const hashOf = async (p, n) => { const b = await p.locator(`[data-n="${n}"] > div`).screenshot({ animations: 'disabled' }); let h = 0; for (const v of b) h = (Math.imul(h, 31) + v) | 0; return [(h >>> 0).toString(16), b]; };
+const out = [];
+const log = (s) => { out.push(s); console.log(s); };
+for (const engine of ['chromium', 'firefox']) {
+  const b = await playwright[engine].launch();
+  for (const [mode, opts] of MODES) {
+    const p = await b.newPage({ viewport: { width: 1220, height: 1700 }, ...opts });
+    p.on('pageerror', (e) => log(`PAGE ERROR ${e.message}`));
+    await p.route('**/survey.html', (r) => r.fulfill({ contentType: 'text/html', body: HTML }));
+    await p.goto('http://localhost:5997/survey.html');
+    for (const tag of new Set([...HTML.matchAll(/<(mx-[a-z-]+)/g)].map((m) => m[1]))) await p.waitForFunction((t) => customElements.get(t), tag, { timeout: 120000 });
+    await p.evaluate(() => document.fonts.load('24px "Material Symbols Outlined"'));
+    await p.waitForTimeout(1000);
+    await p.mouse.move(1, 1);
+    await p.screenshot({ path: `${process.env.OUT}/${engine}-${mode}.png`, animations: 'disabled' });
+    log(`\n## ${engine} ${b.version()}, ${mode}, matches forced: ${await p.evaluate(() => matchMedia('(forced-colors: active)').matches)}`);
+    const rest = [];
+    for (let n = 0; n < CELLS.length; n++) rest[n] = (await hashOf(p, n))[0];
+    const groups = new Map();
+    CELLS.forEach(([g, s], n) => { const k = `${g}|${rest[n]}`; groups.set(k, [...(groups.get(k) ?? []), s]); });
+    for (const [k, states] of groups) if (states.length > 1) log(`IDENTICAL ${k.split('|')[0]}: ${states.join(' = ')}`);
+    for (let n = 0; n < CELLS.length; n++) {
+      if (!CELLS[n][3]) continue;
+      const cell = p.locator(`[data-n="${n}"] > div`); const target = p.locator(`[data-n="${n}"] > div > *`).first();
+      const box = await cell.boundingBox();
+      if (!box || !box.width) { log(`${n} ${CELLS[n][0]} ${CELLS[n][1]}: no box`); continue; }
+      const cx = box.x + Math.min(box.width / 2, 40), cy = box.y + box.height / 2;
+      await p.mouse.move(cx, cy); await p.waitForTimeout(250);
+      const hover = (await hashOf(p, n))[0];
+      await p.mouse.down(); await p.waitForTimeout(250);
+      const press = (await hashOf(p, n))[0];
+      await p.mouse.move(1, 1); await p.mouse.up();
+      await p.evaluate(() => document.activeElement?.blur()); await p.waitForTimeout(250);
+      const after = (await hashOf(p, n))[0];
+      await p.keyboard.press('Shift');
+      await target.evaluate((e) => e.focus({ focusVisible: true })); await p.waitForTimeout(250);
+      const [focus, png] = await hashOf(p, n);
+      if (mode !== 'none') writeFileSync(`${process.env.OUT}/${engine}-${mode}-focus-${n}.png`, png);
+      await p.evaluate(() => document.activeElement?.blur());
+      if (mode !== 'none') { await p.mouse.move(cx, cy); await p.waitForTimeout(250); writeFileSync(`${process.env.OUT}/${engine}-${mode}-hover-${n}.png`, (await hashOf(p, n))[1]); await p.mouse.move(1, 1); await p.waitForTimeout(250); }
+      const r = rest[n];
+      log(`${n} ${CELLS[n][0]} ${CELLS[n][1]}: hover ${hover === r ? 'SAME' : 'differs'}, press ${press === r ? 'SAME' : press === hover ? 'as hover' : 'differs'}, focus ${focus === r ? 'SAME' : 'differs'}${after === r ? '' : ', rest changed after the press'}`);
+    }
+    // The menu is in the top layer: shown with its items, the second hovered.
+    await p.evaluate(() => { const m = document.createElement('mx-menu'); m.setAttribute('aria-label', 'Edit'); m.style.cssText = 'inset:16px auto auto 16px;inline-size:220px'; m.innerHTML = '<mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-menu-item disabled>Delete</mx-menu-item>'; document.body.append(m); m.showPopover(); for (const a of m.getAnimations({ subtree: true })) a.finish(); document.activeElement?.blur(); });
+    await p.waitForTimeout(300);
+    log(`menu open: ${await p.evaluate(() => document.querySelector('mx-menu').matches(':popover-open'))}`);
+    await p.mouse.move(60, 76); await p.waitForTimeout(250);
+    await p.screenshot({ path: `${process.env.OUT}/${engine}-${mode}-menu.png`, clip: { x: 0, y: 0, width: 260, height: 200 }, animations: 'disabled' });
+    await p.close();
+  }
+  await b.close();
+}
+writeFileSync(`${process.env.OUT}/survey.txt`, out.join('\n') + '\n');
+await server.close(); process.exit(0);

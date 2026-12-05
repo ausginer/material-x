@@ -1,0 +1,44 @@
+# The backplate on a Highlight fill, read 2026-12-05 by the architect at bba18b5a1 on material-x/forced-colors-1,
+# for the ruling on reviewer-1 of the feature proof. Playwright's Chromium 158 and Firefox 159, headless, Linux.
+# Probe: ../probes/backplate.probe.ts.txt, run from packages/material-x as tests/zz-backplate.probe.browser.test.ts
+# with MX_TEST_ENGINES=<engine> aube exec just test <file>, then removed from tests/.
+#
+# Test 1: a 160x40 div filled with Highlight, with one line of text, forced colors on. Pixel counts by nearest system color
+# (sum of channel differences < 24). Chromium's Highlight is translucent, so its fill counts as "other" there.
+# Canvas and HighlightText are both white in both palettes, so a white pixel counts as Canvas.
+#
+# System colors          chromium                                     firefox
+#   Canvas               rgb(255, 255, 255)                           rgb(255, 255, 255)
+#   CanvasText           rgb(0, 0, 0)                                 rgb(0, 0, 0)
+#   Highlight            rgba(5, 0, 73, 0.8)                          rgb(51, 153, 255)
+#   HighlightText        rgb(255, 255, 255)                           rgb(255, 255, 255)
+#
+# case                                  chromium                                   firefox
+#                                       other  Canvas CanvasText  red              Highlight other Canvas CanvasText red
+# auto, color HighlightText             5728   1632   0                            6865      402   93     0
+# auto, color CanvasText                6206   1053   101                          6836      444   0      80
+# auto, span colored red by the author  6206   1053   101                          6836      444   0      80
+# none, color HighlightText             7236   124    0                            6865      402   93     0
+# none; inline span auto, inherits      7236   124    0                            6865      402   93     0
+# none; inline span auto, red           7213   0      147  (computes CanvasText)   6865      402   93     0   (computes HighlightText)
+# none; block div auto, inherits        5728   1632   0                            6865      402   93     0
+# none; inline-block span auto, inherits 5728  1632   0                            6865      402   93     0
+# none; block div red, inherits none    7360   0      0    197                     6818      542   0      0   118
+# none; inline span auto, CanvasText    7213   0      147                          6836      444   0      80
+#
+# Reading:
+# - Chromium paints a Canvas backplate behind the text of each block container whose forced-color-adjust is auto
+#   (1632 Canvas pixels: a white plate, and HighlightText on it is invisible). An inline element with auto inside a
+#   block with none gets no plate. A block or inline-block with auto inside one does.
+# - Firefox paints no plate in any case: HighlightText stays on the Highlight fill, and CanvasText sits on Highlight
+#   with no contrast that a contrast theme guarantees.
+# - An author color under auto: Chromium forces it to CanvasText, Firefox to the inherited color.
+# - Under an inherited none, the author's red stays in both engines.
+#
+# Test 2: a shadow part with forced-color-adjust: none on a Highlight fill, color HighlightText, holding a slot.
+# The shadow style ::slotted(*) { color: HighlightText !important }. The assigned span is colored red inline with
+# !important, and a <b> inside it is colored red inline.
+#   chromium: {"assigned":"rgb(255, 255, 255) fca=none","descendant":"rgb(200, 0, 0) fca=none"}
+#   firefox:  {"assigned":"rgb(255, 255, 255) fca=none","descendant":"rgb(200, 0, 0) fca=none"}
+# Reading: a component's style can draw the element assigned to its slot in a system color over any author color,
+# in both engines. It can't reach that element's descendants, which keep the author's colors.

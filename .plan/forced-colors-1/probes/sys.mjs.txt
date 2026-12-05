@@ -1,0 +1,9 @@
+// Run from packages/material-x: node sys.mjs. Each system color as the engine resolves it, with forced colors emulated (WebKit has no emulation).
+import { createRequire } from 'node:module';
+const require = createRequire(`${process.cwd()}/package.json`);
+const pw = require('playwright');
+for (const e of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[e].launch(); const p = await b.newPage(e === 'webkit' ? {} : { forcedColors: 'active' });
+  console.log(e, JSON.stringify(await p.evaluate(() => Object.fromEntries(['Canvas', 'CanvasText', 'Highlight', 'HighlightText', 'GrayText', 'ButtonBorder', 'ButtonFace', 'ButtonText', 'SelectedItem', 'SelectedItemText', 'Mark', 'AccentColor'].map((c) => [c, CSS.supports('color', c) ? (() => { const i = document.createElement('i'); i.style.color = c; document.body.append(i); return getComputedStyle(i).color; })() : 'unsupported'])))));
+  await b.close();
+}

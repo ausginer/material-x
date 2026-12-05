@@ -1,0 +1,41 @@
+# .plan/forced-colors-1/probes/rd-127-q1-witnesses.sh, 2026-12-05, over 26089de4a with RD-127 Q1 (b)'s changes. Chromium, then Firefox; WebKit has no forced-colors emulation.
+== chromium: none
+      Tests  38 passed | 133 skipped (171)
+== chromium: m_button
+<     color: HighlightText;
+      Tests  2 failed | 36 passed | 133 skipped (171)
+should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+== chromium: m_button_disabled
+<     color: Canvas;
+      Tests  2 failed | 36 passed | 133 skipped (171)
+should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+== chromium: m_avatar_background
+<       background: Canvas;
+      Tests  1 failed | 37 passed | 133 skipped (171)
+should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+== chromium: m_avatar_color
+<       color: CanvasText;
+      Tests  1 failed | 37 passed | 133 skipped (171)
+should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+== firefox: none
+      Tests  38 passed | 133 skipped (171)
+== firefox: m_button
+<     color: HighlightText;
+      Tests  2 failed | 36 passed | 133 skipped (171)
+should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+== firefox: m_button_disabled
+<     color: Canvas;
+      Tests  2 failed | 36 passed | 133 skipped (171)
+should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+== firefox: m_avatar_background
+<       background: Canvas;
+      Tests  1 failed | 37 passed | 133 skipped (171)
+should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+== firefox: m_avatar_color
+<       color: CanvasText;
+      Tests  1 failed | 37 passed | 133 skipped (171)
+should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
