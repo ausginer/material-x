@@ -65,7 +65,7 @@ The material-x rows are `just size-reading`'s, which is size-limit's. Core has n
 
 ## Engines
 
-Chromium only, as the rule says. The unit asks for a feature proof, since focus, Tab order and `focusout`'s related target differ between engines. No row has an engine condition. `verify`'s state on the head is in the pull request.
+Chromium only, as the rule says. The unit asks for a feature proof, since focus, Tab order and `focusout`'s related target differ between engines. No row has an engine condition. `verify`'s state on the head is in the pull request. **Corrected 2026-12-05,** for the feature proof's reviewer-4: `verify` passed on `caba955d0` ([run 47532117871](https://github.com/ausginer/material-x/actions/runs/47532117871)), the head that the feature proof read, which holds this section's implementation.
 
 ## Proposed finding
 
@@ -132,4 +132,50 @@ The controller's minified size is 3710 bytes, from 3180. The group pays for `nes
 
 ### Engines
 
-Chromium only. The feature proof repeats R11's to R13's mutations in the three engines, as the plan says. `verify`'s state on the head is in the pull request.
+Chromium only. The feature proof repeats R11's to R13's mutations in the three engines, as the plan says. `verify`'s state on the head is in the pull request. **Corrected 2026-12-05,** for reviewer-4: `verify` passed on `caba955d0` ([run 47532117871](https://github.com/ausginer/material-x/actions/runs/47532117871)), which holds this section's implementation.
+
+## The feature proof's remediation
+
+**Written 2026-12-05 by the implementer, on `core/roving-focus-1` from `308e83861`,** on the coordinator's task. It does [_The implementer's list_](roving-focus-plan.md#the-implementers-list) of the plan's rulings on the [feature proof](../reviews/roving-focus-1/feature-proof-claude.md) of `caba955d0`. The implementation is `8c51f22d9`. No stopping condition arose: no row of late definitions, clones or upgrades changed, and the items that a guard accepts are read as before, defined or not.
+
+### R16: the waits for late definitions
+
+The controller keeps the names whose definition it awaits, not the elements. `read()` awaits a name that isn't `:defined` only when no wait for that name is pending. When the name is defined, the reaction takes the slot's elements again, as `read()` does, with or without `nested`. It upgrades those of that name, for a node cloned from a template, and reads the items again if there was one. The reaction closes over the name and the controller's state, so a wait keeps the host reachable until the name is defined, and no element. The JSDoc states the bound.
+
+### Rows
+
+- **R16**, under _"nested items"_: _"should await a name that is never defined once, whatever elements of it come and go"_. It replaces a container's content five times, each time with a new element of a name that is never defined, and counts `customElements.whenDefined`'s calls for that name with a spy that the row restores: one.
+- **reviewer-1**, under _"nested items"_: _"should pass the items of a container whose style hides it on an arrow key"_ and _"should take the items of a container whose style hides it out of the tab stop at the next change"_. The container's `style.display` is `none`, with no `hidden`. The next change in the second row is an item's `disabled`.
+- **reviewer-2**, in `button-group.browser.test.ts`'s _"selection following focus"_: _"should move the tab stop to the button of a value that the page sets while focus is outside"_. The group's `value` changes from `one` to `three`, and the tab stop is on the third button at once.
+
+In Chromium: core's `useRovingTabindex.browser.test.ts`, 152 of 152. Material-x's `tests/button-group`, `slotted-content`, `axe`, `core/press-target.spec` and `button/SwitchCore`, 529 of 529, with core rebuilt.
+
+### Witnesses
+
+In Chromium, each mutation applied alone ([transcript](checks/remediation-witnesses.txt)).
+
+| Mutation | Rows that fail |
+| --- | --- |
+| The controller at `caba955d0` | R16's row, with 5 calls for the name |
+| M16: no nested element awaited | the nested late-definition row, and R16's row, with no call |
+| M18: an element between the item and the host not read for `display` | reviewer-1's two rows |
+| M19: the group gives no signal on `value` | reviewer-2's row |
+| M4: the returned function does nothing | core: the 3 rows of the feature proof; the group: reviewer-2's row |
+
+M16 fails R16's row because the row asks for exactly one wait, which the ruling's witness names.
+
+### Size
+
+Brotli bytes, before with `caba955d0`'s controller in the same tree, and after at `8c51f22d9`, read as above.
+
+| Composition | Before | After | Delta | Why |
+| --- | --: | --: | --: | --- |
+| `@ydinjs/core/controllers/useRovingTabindex.js` | 1559 | 1584 | +25 | the names' set, and the reaction taking the slot's elements again |
+| material-x `button-group/connected-button-group` | 4507 | 4485 | −22 | the same source |
+| material-x `complete` | 40920 | 40978 | +58 | the same source |
+
+The controller's minified size is 3798 bytes, from 3710. The before figures equal the extension's after figures. Only the controller differs between the two readings, and the group's and `complete`'s deltas have opposite signs: compression deltas don't decompose, so no part of them is attributed beyond the controller's change.
+
+### Engines
+
+Chromium only. The recheck reads R16 and M16, M18 and M19 in the three engines. `verify` on `8c51f22d9`: queued when this was written ([run 47535597660](https://github.com/ausginer/material-x/actions/runs/47535597660)).
