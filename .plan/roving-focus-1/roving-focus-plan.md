@@ -154,3 +154,34 @@ The rows are core's browser rows with fixture hosts, except R15's, and name no e
 - nested items need a shadow tree searched;
 - the subtrees can't be followed without polling;
 - an existing row other than the two that R14 replaces has to change.
+
+## Feature proof's rulings, 2026-12-05
+
+On the [proof](../reviews/roving-focus-1/feature-proof-claude.md) of `caba955d0`, by Mx Reviewer B, ruled by the architect on the coordinator's task, at `d8603776f`. `verify` passed on `caba955d0` (run 47532117871), and no visual row changes. **`RD-111`, `RD-116` and `RD-117` stand, and no decision changes.** reviewer-1 to reviewer-4 are repaired on this branch and none outlives it, so none is registered.
+
+- **reviewer-1 (B), accepted.** R12 gains a row: a nested item under a container whose computed `display` is `none`, with no `hidden` attribute, is passed by the arrows and leaves the tab stop at the next observed change. It is the proof's first probe as a row. **Witness:** M18 fails it in Chromium.
+- **reviewer-2 (B), accepted.** R10 gains a group row: with focus outside `mx-connected-button-group`, a `value` that the page sets moves the tab stop to the button of the new value at once, before focus returns. It is the proof's second probe as a row. **Witness:** M19 and the group's M4 fail it in Chromium.
+- **reviewer-3 (A), accepted, and repaired here before the merge.** The proof's reading holds: a reaction to `customElements.whenDefined()` per element keeps each element whose name is never defined reachable, with its subtree, for as long as the page lives, and search replaces its results at each keystroke. Awaiting a nested element's definition stays, because a guard may accept an element only once it is defined, and `RD-111` property 2's _"Late definitions are handled as before"_ covers nested items under `RD-116`. Its bound is R16:
+
+  | # | Property | Witness |
+  | --- | --- | --- |
+  | R16 | **Waits for late definitions hold no element.** With or without nested items, the controller waits at most once per custom element name at a time, and a wait keeps no element reachable. An element that leaves the items, or the subtrees with nested items, isn't kept reachable by the controller, whether or not its name is ever defined. A wait may keep the host reachable until its name is defined. | A core row with nested items replaces a container's content five times, each time with a new element of a name that is never defined. `customElements.whenDefined` is wrapped for the row and counts its calls per name: one for that name. It fails at `caba955d0`, with five. |
+
+  The rows of late definitions, clones and upgrades, from _"should manage items defined after the host is connected"_ to _"should not reject for a customized built-in element that is not defined"_, _"should not give the tab stop to a hidden item of a later definition"_ and _"should manage a nested item defined after the host is connected"_, pass unchanged. M16 still fails the nested one. The JSDoc states the bound if it states the waits.
+
+- **reviewer-4 (C), accepted.** The report's two _Engines_ sections name the head that the implementer's verification read and `verify`'s state there, pending or its result. The repair's head is new, so the report names it.
+- **reviewer-5 (C), the shape stands.** One function with options stays the controller's API, and the connected group pays for `nested` and the stopping ends.
+  - **The figure:** the extension's +239 B Brotli for the controller is the nested walk and its observation, the ancestor walk, the stopping ends and the end function. The ancestor walk serves every component, because `canTakeFocus` walks from any item to the host. No reading separates the options' own share. After the whole unit, the controller is 1559 B against `main`'s 1651, and the group 4507 B against 4173.
+  - **Why it stands:** items nested in containers are one of the two item sources of composites, as the grouped listbox and the grouped menu are (`RD-116`'s reason), and the stopping ends are a few branches. Making `nested` pay for itself takes a second public entry, such as an item reader that the component passes in, and the reader would carry the choice of what to observe, which is the controller's. That is a second contract over the controller's internals, for bytes that no reading has isolated. No limit applies before the first release (`repo:RD-24`).
+  - **When it reopens:** a size pass that measures the options' share in a composition that doesn't use them, and proposes a split with that figure, as `CONTRIBUTING.md` §13 makes a design finding.
+
+### The implementer's list
+
+On `core/roving-focus-1`, from `d8603776f`.
+
+1. `useRovingTabindex.ts`: the waits as R16 says. How is the implementer's.
+2. The rows: R16's, reviewer-1's and reviewer-2's, each failing at `caba955d0` or under its mutation in Chromium, with the witness recorded in the report.
+3. The report: a section for this pass, with the witnesses, the size reading taken again, and the head and `verify`'s state there (reviewer-4).
+4. **Stop** and return to the architect if R16 can't hold without changing a late-definition, clone or upgrade row, or if a guard that accepts undefined elements loses an item.
+
+**A recheck is owed,** because the source changes. It reads R16 against its witness and M16 in the three engines, and checks that reviewer-1's and reviewer-2's rows fail under M18 and M19.
