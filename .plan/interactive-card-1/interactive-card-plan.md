@@ -2,6 +2,8 @@
 
 **Status: decided as [`repo:RD-120`](../decisions/RD-120.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-04, on the coordinator's task for #533, on `material-x/interactive-card-1` from `origin/main` at `801b1a758`. It is unit W6 of `RD-110` ([landing design plan](../landing-design-1/landing-design-plan.md#the-components-the-site-needs)). Where `RD-120` and this plan differ, the decision governs. Size: _medium_. The plan and its implementation share this branch.
 
+**Amended 2026-12-05 by the architect,** on the four findings of #547's [feature proof](../reviews/interactive-card-1/feature-proof-claude.md) at `99f3c4dd2`, on the coordinator's task, read at `a51bc0b34`. [The feature proof's findings](#the-feature-proofs-findings) routes them. reviewer-1 waits for the owner's answer to `RD-120`'s [533-Q1](../decisions/RD-120.md#533-q1--is-each-interactive-cards-host-its-box-as-mx-cards-is). _Work_ items 5 to 7 are the other three, **ready for the implementer now.**
+
 ## Inputs
 
 - **Records:** `RD-110` and the landing design plan's _The components the site needs_, W6's row and what W6 owes the site; `RD-53` and the [card plan](../card-1/card-plan.md), with `RD-53`'s notes; `RD-78`; `RD-81`; `RF-122`.
@@ -151,9 +153,36 @@ The rows name no engine, except where Chromium's accessibility tree alone shows 
 - **`mx-card`'s rows** run unedited (IC-6).
 - **Visual,** a `.visual.browser` file: the three variants of the link card, enabled, hovered and focused from the keyboard, with a label and an inert live instance. The pull request opens with `record-baselines`, and the owner records the baseline (`RD-13`).
 
+### For #547's feature proof
+
+Added on 2026-12-05:
+
+5. **The axe rows** (reviewer-2): `tests/axe.browser.test.ts` has its rows for `mx-link-card` and `mx-button-card`, each in a fixture of its own as the file's header says, in each variant and with inert content, and the file passes.
+6. **The pointer-focus rows** (reviewer-3): each engine's expectation is what that engine does, read in that engine. The rows pass unmutated in each engine and fail under the `:focus` mutation in each engine that focuses a pressed card. If the three engines agree, the rows name no engine.
+7. **The size rows** (reviewer-4): the report gives `card/link-card`, `card/button-card`, `card/card` and `complete` as measured at the base and at the head, on one tree, and the command.
+
+Then `verify` on the new head. Item 8, after the owner answers 533-Q1, is the architect's to write.
+
 ### Stopping boundary
 
 The implementer stops and returns to the architect if a property above can't hold in an engine at the floor, if `mx-card`'s output or rows must change, or if the shared elevation or ripple must change for another element.
+
+## The feature proof's findings
+
+Routed on 2026-12-05 by the architect, from the [feature proof](../reviews/interactive-card-1/feature-proof-claude.md) at `99f3c4dd2`. All four are repaired on this branch and keep their local ids. None outlives the branch, so none is an issue. The tiers are the review's.
+
+- **reviewer-1, tier A: the button card's width isn't `mx-card`'s.** For the owner, as `RD-120`'s 533-Q1, recommended (a). The plan's stopping boundary applies before an implementation: the architect's [probe](checks/button-width.txt) finds no declaration on a `<button>` that is the card's box that sizes it as `mx-card` in a block, a flex row, a centred column and a grid, in the three engines, and the block host that does fits no category of `RD-81`. The answer decides property 2 and IC-2, and the repair is written then as item 8. The four Firefox rows keep failing until it.
+- **reviewer-2, tier B: no axe rows.** To the implementer, as item 5. Nothing is decided.
+- **reviewer-3, tier B: WebKit focuses a pressed card.** To the implementer, as item 6. `RD-120` property 4 draws the indicator only on `:focus-visible`, which holds in WebKit. Nothing is decided.
+- **reviewer-4, tier C: the size rows.** To the implementer, as item 7. IC-6 holds in the reviewer's reading.
+
+**The observations:**
+
+- **`delegatesFocus`** stays, as property 2 says for every native container (`RD-81`). The native element covers the whole box, so no row tells it apart, and none is owed.
+- **The cursor** is `auto`. Material's _Cursor_ asks only for a hover state, which the card draws. Nothing is decided.
+- **`repo:RD-125`:** the reviewer finds the unit within it.
+
+**The recheck** is the reviewer's, in the three engines, limited to the four findings and items 5 to 8, after item 8.
 
 ## Not read
 
