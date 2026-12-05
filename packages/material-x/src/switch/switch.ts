@@ -12,6 +12,7 @@ import type { EmptyObject } from 'type-fest';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type HostCheckableCoreTraits,
+  useHostCheckableBehavior,
   useHostCheckableCore,
 } from '../core/elements/HostCheckableCore.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
@@ -107,11 +108,12 @@ export default class Switch extends SwitchConstructor {
     const root = useHostCheckableCore(
       this,
       [switchTemplate],
-      { role: 'switch', keys: ['Enter'], anchor: '.handle' },
+      { role: 'switch' },
       [pressTargetStyles, defaultStyles],
     );
-
+    const activator = root.querySelector<HTMLButtonElement>('#activator')!;
     const handle = root.querySelector<HTMLElement>('.handle')!;
+    useHostCheckableBehavior(this, activator, handle, ['Enter']);
 
     // The press wave is drawn on the state layer, the handle's box.
     useRipple(this, handle, handle);

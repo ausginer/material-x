@@ -217,7 +217,7 @@ export default class Slider extends SliderConstructor {
   constructor() {
     super();
 
-    useCore(
+    const root = useCore(
       this,
       [sliderTemplate],
       { role: 'none' },
@@ -227,7 +227,6 @@ export default class Slider extends SliderConstructor {
       { delegatesFocus: true },
     );
 
-    const root = this.shadowRoot!;
     const input = root.querySelector<HTMLInputElement>('.input')!;
     const innards = internals(this);
 

@@ -181,18 +181,16 @@ export class TextFieldCore extends TextFieldCoreConstructor {
   constructor(template: HTMLTemplateElement) {
     super();
 
-    useCore(
+    const root = useCore(
       this,
       [template, textFieldCoreTemplate],
       {},
       [defaultStyles, outlinedStyles],
-      {
-        delegatesFocus: true,
-      },
+      { delegatesFocus: true },
     );
 
-    const field = this.shadowRoot!.querySelector<InputElement>('.input')!;
-    const label = this.shadowRoot!.querySelector<HTMLLabelElement>('.label')!;
+    const field = root.querySelector<InputElement>('.input')!;
+    const label = root.querySelector<HTMLLabelElement>('.label')!;
 
     const innards = internals(this);
 

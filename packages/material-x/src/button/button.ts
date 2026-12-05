@@ -15,9 +15,10 @@ import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import buttonTemplate from './button.tpl.html' with { type: 'html' };
 import {
   type ButtonCoreTraits,
-  useButtonCore,
+  useButtonBehavior,
   type ButtonCoreProps,
   type ButtonSharedCSSProperties,
+  useButtonCore,
 } from './ButtonCore.ts';
 import elevatedStyles from './styles/elevated/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
@@ -75,14 +76,14 @@ export default class Button extends ButtonConstructor {
 
   constructor() {
     super();
-
-    const [, target] = useButtonCore(
-      this,
-      buttonTemplate,
-      [elevatedStyles, outlinedStyles, textStyles, tonalStyles],
-      { delegatesFocus: true },
-    );
-
+    const root = useButtonCore(this, buttonTemplate, [
+      elevatedStyles,
+      outlinedStyles,
+      textStyles,
+      tonalStyles,
+    ]);
+    const target = root.querySelector<HTMLButtonElement>('.host')!;
+    useButtonBehavior(this, target);
     useNameable(this, target);
     useTypeable(this, target);
     useFormActivation(this);

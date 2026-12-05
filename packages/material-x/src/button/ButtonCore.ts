@@ -54,7 +54,11 @@ export type ButtonLikeProps = Props<typeof ButtonLike>;
 
 type ButtonLikeAttribute = 'color' | 'size' | 'shape';
 
-export type ButtonCoreTraits = readonly [typeof ButtonLike, typeof Disableable];
+export type ButtonCoreTraits = readonly [
+  typeof ButtonLike,
+  typeof Disableable,
+  typeof FocusForwarding,
+];
 
 export type ButtonCore = InstanceType<
   Composed<typeof ControlledElement, ButtonCoreTraits>
@@ -78,8 +82,29 @@ export type ButtonCoreResult<T extends HTMLElement> = readonly [
   target: T,
 ];
 
-/** Turns the disabled treatment of a button's target on and off. */
-export type DisabledTreatment = (disabled: boolean) => void;
+export function useButtonCore(
+  host: ButtonCore,
+  template: HTMLTemplateElement,
+  styles: ReadonlyArray<CSSStyleSheet | string>,
+  init?: Partial<ShadowRootInit>,
+): ShadowRoot {
+  return useCore(
+    host,
+    [template],
+    {},
+    [
+      shapeStyles,
+      defaultStyles,
+      elevationStyles,
+      focusStyles,
+      pressTargetStyles,
+      sizeStyles,
+      ...styles,
+      disabledStyles,
+    ],
+    { delegatesFocus: true, ...init },
+  );
+}
 
 /**
  * Sets up a button's shadow root and its `.host` target. The template puts an
@@ -102,37 +127,12 @@ export type DisabledTreatment = (disabled: boolean) => void;
  * `createDisabledTreatment` gives the treatment, and by default toggles the
  * target's `disabled` attribute, which disables a `<button>`.
  */
-export function useButtonCore<T extends HTMLElement = HTMLButtonElement>(
-  host: ButtonCore & FocusForwarding,
-  template: HTMLTemplateElement,
-  styles: ReadonlyArray<CSSStyleSheet | string>,
-  init?: Partial<ShadowRootInit>,
-  createDisabledTreatment: (target: T) => DisabledTreatment = (target) =>
-    (disabled) => {
-      target.toggleAttribute('disabled', disabled);
-    },
-): ButtonCoreResult<T> {
-  const shadowInit = { delegatesFocus: true, ...init };
-
-  const root = useCore(
-    host,
-    [template],
-    {},
-    [
-      shapeStyles,
-      defaultStyles,
-      elevationStyles,
-      focusStyles,
-      pressTargetStyles,
-      sizeStyles,
-      ...styles,
-      disabledStyles,
-    ],
-    shadowInit,
-  );
-
-  const target = root.querySelector<T>('.host')!;
-
+export function useButtonBehavior(
+  host: ButtonCore,
+  target: HTMLElement,
+  setDisabled: (disabled: boolean) => void = (disabled) =>
+    target.toggleAttribute('disabled', disabled),
+): void {
   useARIA(host, target);
 
   useFocusForwarding(host, target);
@@ -140,13 +140,12 @@ export function useButtonCore<T extends HTMLElement = HTMLButtonElement>(
   useRipple(host, target, target);
 
   const innards = internals(host);
-  const setDisabledTreatment = createDisabledTreatment(target);
   let isGroupDisabled = false;
 
   const updateDisabled = () => {
     const disabled = host.disabled || isGroupDisabled;
     toggleState(innards, 'disabled', disabled);
-    setDisabledTreatment(disabled);
+    setDisabled(disabled);
   };
 
   // The group's current value of each attribute, `null` when no group gives
@@ -204,6 +203,4 @@ export function useButtonCore<T extends HTMLElement = HTMLButtonElement>(
       }
     },
   );
-
-  return [root, target];
 }

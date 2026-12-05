@@ -6,8 +6,9 @@ import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
 import {
   type CheckableCoreTraits,
-  useCheckableCore,
+  useCheckableBehavior,
   type CheckableCoreProps,
+  useCheckableCore,
 } from '../core/elements/CheckableCore.ts';
 import '../icon/icon.ts';
 import radioTemplate from './radio.tpl.html' with { type: 'html' };
@@ -81,9 +82,9 @@ export default class Radio extends RadioConstructor {
 
   constructor() {
     super();
-    useCheckableCore(this, [radioTemplate], {}, [defaultStyles], {
-      delegatesFocus: true,
-    });
+    const root = useCheckableCore(this, [radioTemplate], {}, [defaultStyles]);
+    const target = root.querySelector<HTMLInputElement>('#input')!;
+    useCheckableBehavior(this, target);
   }
 }
 

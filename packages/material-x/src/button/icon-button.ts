@@ -4,7 +4,7 @@ import {
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { useButtonCore } from './ButtonCore.ts';
+import { useButtonCore, useButtonBehavior } from './ButtonCore.ts';
 import iconButtonTemplate from './icon-button.tpl.html' with { type: 'html' };
 import {
   type IconButtonCoreTraits,
@@ -55,14 +55,15 @@ export default class IconButton extends IconButtonConstructor {
 
   constructor() {
     super();
-    useButtonCore(this, iconButtonTemplate, [
+    const root = useButtonCore(this, iconButtonTemplate, [
       mainElevatedStyles,
       mainOutlinedStyles,
       mainTextStyles,
       mainTonalStyles,
       mainIconStyles,
     ]);
-
+    const target = root.querySelector<HTMLButtonElement>('.host')!;
+    useButtonBehavior(this, target);
     useIconButtonCore(this);
     useFormActivation(this);
   }

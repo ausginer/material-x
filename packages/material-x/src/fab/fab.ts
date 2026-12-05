@@ -83,7 +83,7 @@ const FABConstructor: Composed<
 export default class FAB extends FABConstructor {
   constructor() {
     super();
-    useCore(
+    const root = useCore(
       this,
       [template],
       {},
@@ -99,7 +99,7 @@ export default class FAB extends FABConstructor {
       { delegatesFocus: true },
     );
 
-    const target = this.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
+    const target = root.querySelector<HTMLButtonElement>('.host')!;
     useARIA(this, target);
 
     useFocusForwarding(this, target);

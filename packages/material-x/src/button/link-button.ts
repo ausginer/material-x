@@ -13,9 +13,10 @@ import type { EmptyObject, Simplify } from 'type-fest';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import {
   type ButtonCoreTraits,
-  useButtonCore,
+  useButtonBehavior,
   type ButtonCoreProps,
   type ButtonSharedCSSProperties,
+  useButtonCore,
 } from './ButtonCore.ts';
 import linkButtonTemplate from './link-button.tpl.html' with { type: 'html' };
 import mainElevatedStyles from './styles/elevated/main.css.ts' with { type: 'css' };
@@ -67,16 +68,18 @@ const LinkButtonConstructor: Composed<
 export default class LinkButton extends LinkButtonConstructor {
   constructor() {
     super();
-    useButtonCore<HTMLAnchorElement>(
-      this,
-      linkButtonTemplate,
-      [mainElevatedStyles, mainOutlinedStyles, mainTextStyles, mainTonalStyles],
-      { delegatesFocus: true },
-      (anchor) => {
-        useLinkable(this, anchor);
-        return useDisableableLinkable(this, anchor);
-      },
-    );
+    const root = useButtonCore(this, linkButtonTemplate, [
+      mainElevatedStyles,
+      mainOutlinedStyles,
+      mainTextStyles,
+      mainTonalStyles,
+    ]);
+    const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
+    useLinkable(this, anchor);
+
+    const setDisabled = useDisableableLinkable(this, anchor);
+
+    useButtonBehavior(this, anchor, setDisabled);
   }
 }
 

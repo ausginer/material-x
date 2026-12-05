@@ -132,12 +132,12 @@ export default class Menu extends MenuConstructor {
   constructor() {
     super();
 
-    useCore(this, [menuTemplate], { role: 'menu' }, [
+    const root = useCore(this, [menuTemplate], { role: 'menu' }, [
       elevationStyles,
       defaultStyles,
     ]);
 
-    this.#slot = this.shadowRoot!.querySelector('slot')!;
+    this.#slot = root.querySelector('slot')!;
 
     const innards = internals(this);
 

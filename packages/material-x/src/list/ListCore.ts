@@ -15,6 +15,6 @@ export type ListCoreCSSProperties = Readonly<{
 export function useListCore(
   host: ControlledElement,
   styles: ReadonlyArray<CSSStyleSheet | string> = [],
-): void {
-  useCore(host, [template], { role: 'list' }, [defaultStyles, ...styles]);
+): ShadowRoot {
+  return useCore(host, [template], { role: 'list' }, [defaultStyles, ...styles]);
 }

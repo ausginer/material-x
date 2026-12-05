@@ -11,8 +11,9 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import {
   type CheckableCoreTraits,
-  useCheckableCore,
+  useCheckableBehavior,
   type CheckableCoreProps,
+  useCheckableCore,
 } from '../core/elements/CheckableCore.ts';
 // oxlint-disable-next-line import/no-duplicates
 import '../icon/icon.ts';
@@ -97,16 +98,15 @@ export default class Checkbox extends CheckboxConstructor {
   constructor() {
     super();
 
-    const input = useCheckableCore(
-      this,
-      [checkboxTemplate],
-      {},
-      [defaultStyles],
-      { delegatesFocus: true },
-    );
+    const root = useCheckableCore(this, [checkboxTemplate], {}, [
+      defaultStyles,
+    ]);
+    const input = root.querySelector<HTMLInputElement>('#input')!;
+    const icon = root.querySelector<Icon>('.icon')!;
+
+    useCheckableBehavior(this, input);
 
     const innards = internals(this);
-    const icon = this.shadowRoot!.querySelector<Icon>('.icon')!;
 
     useAttributes(this, {
       checked: via(Bool, (_, value) => {

@@ -1,5 +1,5 @@
 // oxlint-disable import/no-mutable-exports
-import { Bool } from '@ydinjs/core/attribute.js';
+import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useContext } from '@ydinjs/core/controllers/useContext.js';
 import {
@@ -100,11 +100,7 @@ export default class Option extends OptionConstructor {
   }
 
   override set value(value: string | null) {
-    if (value == null) {
-      this.removeAttribute('value');
-    } else {
-      this.setAttribute('value', value);
-    }
+    setAttribute(this, 'value', value);
   }
 }
 

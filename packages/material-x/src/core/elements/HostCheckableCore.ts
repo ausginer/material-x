@@ -41,6 +41,19 @@ export type HostCheckableCoreInit = Readonly<{
   anchor: string;
 }>;
 
+export function useHostCheckableCore(
+  host: HostCheckableCore,
+  templates: readonly HTMLTemplateElement[],
+  aria: Partial<ARIAMixin>,
+  styles: ReadonlyArray<CSSStyleSheet | string>,
+  init?: Partial<ShadowRootInit>,
+): ShadowRoot {
+  return useCore(host, templates, { ariaChecked: 'false', ...aria }, styles, {
+    delegatesFocus: true,
+    ...init,
+  });
+}
+
 /**
  * Sets up a controlled, form-associated checkable control whose host is the
  * control: its internals carry the role, the checked state, the disabled
@@ -73,29 +86,22 @@ export type HostCheckableCoreInit = Readonly<{
  * @returns The host's shadow root.
  */
 // oxlint-disable-next-line max-params
-export function useHostCheckableCore(
+export function useHostCheckableBehavior(
   host: HostCheckableCore,
-  templates: readonly HTMLTemplateElement[],
-  { role, keys, anchor }: HostCheckableCoreInit,
-  styles: ReadonlyArray<CSSStyleSheet | string>,
-): ShadowRoot {
-  const root = useCore(host, templates, { role, ariaChecked: 'false' }, styles);
+  /**
+   * The activator is a native button around every part that a press can hit,
+   * so the DOM makes it the activation target of the press's own `click`, as
+   * `mx-checkbox`'s `<input>` is. It is out of the `Tab` order and the
+   * accessibility tree: the host is the switch.
+   */
+  activator: HTMLButtonElement,
+  /** The element of the shadow tree that reported messages point at. */
+  anchor: HTMLElement,
+  /** The keys besides `Space` that activate the host, at their `keydown`. */
+  keys: readonly string[],
+): void {
   const innards = internals(host);
-  // The activator is a native button around every part that a press can hit,
-  // so the DOM makes it the activation target of the press's own `click`, as
-  // `mx-checkbox`'s `<input>` is. It is out of the `Tab` order and the
-  // accessibility tree: the host is the switch.
-  const activator = document.createElement('button');
-  activator.className = 'activator';
-  activator.type = 'button';
-  activator.tabIndex = -1;
-  activator.ariaHidden = 'true';
-  activator.commandForElement = activator;
-  activator.command = '--activate';
-  activator.append(...root.childNodes);
-  root.append(activator);
-
-  useValidatable(host, innards, root.querySelector<HTMLElement>(anchor)!);
+  useValidatable(host, innards, anchor);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {
@@ -219,6 +225,4 @@ export function useHostCheckableCore(
     },
     activator,
   );
-
-  return root;
 }

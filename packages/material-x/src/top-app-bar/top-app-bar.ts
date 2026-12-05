@@ -53,13 +53,12 @@ const SCROLL_OBSERVER_OPTIONS: IntersectionObserverInit = {
 export default class TopAppBar extends ControlledElement {
   constructor() {
     super();
-    useCore(this, [template], {}, [defaultStyles]);
+    const root = useCore(this, [template], {}, [defaultStyles]);
     useHasSlottedPolyfill(this);
 
     // The popover is in the top layer, where the page's styles don't move it and
     // its containing block is the document's initial one rather than the host.
-    const scrollStart =
-      this.shadowRoot!.querySelector<HTMLElement>('.scroll-start')!;
+    const scrollStart = root.querySelector<HTMLElement>('.scroll-start')!;
     const observer = new IntersectionObserver((entries) => {
       toggleState(
         internals(this),

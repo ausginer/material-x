@@ -23,7 +23,11 @@ import {
 } from '../button-group/button-group-context.ts';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import { useContext } from '../core/utils/useContext.ts';
-import { useButtonCore, type ButtonCoreTraits } from './ButtonCore.ts';
+import {
+  useButtonCore,
+  useButtonBehavior,
+  type ButtonCoreTraits,
+} from './ButtonCore.ts';
 
 export type SwitchProps = CheckableProps & ValuableProps & ValidatableProps;
 export type SwitchEvents = Readonly<{
@@ -57,13 +61,16 @@ export function useSwitchCore(
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
 ): void {
-  const [, target] = useButtonCore(host, template, styles, init);
-  const innards = internals(host);
+  const root = useButtonCore(host, template, styles, init);
+  const target = root.querySelector<HTMLButtonElement>('.host')!;
 
+  useButtonBehavior(host, target);
   useValidatable(host, target);
 
   // An unchecked switch says so before `checked` first changes.
   setOwnARIA(target, 'aria-checked', 'false');
+
+  const innards = internals(host);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {

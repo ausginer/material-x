@@ -1,4 +1,5 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
@@ -74,7 +75,8 @@ export default class Badge extends BadgeConstructor {
     const updateVariant = () => {
       toggleState(innards, 'large', this.textContent.trim() !== '');
     };
-    new MutationObserver(updateVariant).observe(this, TEXT_OBSERVER_OPTIONS);
+    useMutationObserver(this, updateVariant, TEXT_OBSERVER_OPTIONS);
+
     // An element that upgrades after its markup already has its text.
     updateVariant();
 

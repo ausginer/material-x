@@ -11,11 +11,9 @@ import template from './aria-notify.tpl.html' with { type: 'html' };
 export function useAriaNotifyPolyfill(
   host: ControlledElement,
 ): (message: string) => void {
-  const root = host.shadowRoot!;
-  root.adoptedStyleSheets.push(css);
-  root.append(template.content.cloneNode(true));
-
-  const region = root.querySelector<HTMLElement>('.aria-notify')!;
+  host.shadowRoot!.adoptedStyleSheets.push(css);
+  host.shadowRoot!.append(template.content.cloneNode(true));
+  const region = host.shadowRoot!.querySelector<HTMLElement>('.aria-notify')!;
 
   return (message) => {
     region.textContent = message;
