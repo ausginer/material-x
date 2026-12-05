@@ -22,6 +22,7 @@ Reply with:
 - The pass: 10 assistant messages, all on `claude-sonnet-5-5`.
 - The launch: `{"description": "Inspect baselines proposal #526", "subagent_type": "baselines", "prompt": "Proposal #526, base `material-x/navigation-rail-1`, recorded commit `02b153d7e61fd762228a70eca5975cc5d97cbeca`.", "run_in_background": false}`. It has no `name` and no `model`.
 - **Effort isn't in the stream.** No event carries a sub-agent's effort, so the run shows the pass's model, `sonnet` as its definition declares, and not its `medium` effort.
+  - **Corrected 2026-12-05:** the session's transcript shows the effort. The pass's 14 assistant entries carry `effort=medium` on `claude-sonnet-5-5`, and the reviewer's 15 carry `effort=high` ([transcript extract](../../reviews/baseline-review-1/checks/witness-transcript-extract.txt)). So the pass ran at its declared model and its declared effort. The stream's 10 messages and the transcript's 14 entries count different things.
 - Cost, list price: 0.62 USD in all, of which the pass's model 0.15 USD.
 
 ## Tool calls
