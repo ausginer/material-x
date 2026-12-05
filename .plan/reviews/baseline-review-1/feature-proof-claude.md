@@ -87,3 +87,29 @@
 
 - The pass read the page from slot b's tree, not from the recorded commit. They don't differ here. `RD-112` names the spec copy, not a commit.
 - With all six images new, the second witness doesn't exercise the comparison with a base version. The witness says so.
+
+## Recheck of item 10, the second witness's account of V4
+
+**Files read at `337115b79d86799eaa0e83bb73aa770919123c31`**, the head of `repo/baseline-review-1`, in slot c with a clean tree. The diff is `f67ec6107..337115b79`: `checks/witness-526-2.md` and `baseline-review-report.md`. Written by the reviewer on 2026-12-05.
+
+**Result: reviewer-4 is resolved. The correction adds one tier C finding, reviewer-5: it cites the page's 12dp focused margins to a section that doesn't hold them. I don't accept at `337115b79` while it is open.**
+
+### Scope
+
+- **Read:** the correction in `witness-526-2.md`, the report's item 8 and item 10 bullets, the plan's _Work_ item 10 and _The recheck's finding_, and #539's description as it is now.
+- **Checked against the sources:** line 11 of `.plan/search-1/search-plan.md` at `72e68fd7f`, the extract's lines 33 and 34, and `m3-spec/pages/components/search.md` lines 296 to 364, the lines that the pass read.
+- **Engines and mutations:** none apply. The change is Markdown only, `[noci]`.
+- **Checks:** `oxfmt --check` on this file, `git diff --check`, and the correction's link resolved by hand against the witness's heading.
+
+### reviewer-4: resolved
+
+- The witness keeps _"Each verdict above cites Measurements or Focused search, which it read"_, with a dated correction after it, as item 10 says.
+- The correction's account matches the sources. Line 11 of the search plan at `72e68fd7f` holds _"Figure `specs-17` draws the full-screen bar with 12dp margins"_. The extract's line 33 is the pass's `grep -n -i 'visual\|baseline\|docked'` of that plan, which matches line 11, and line 34's pattern is cut off. `search.md` has no such sentence. The pass opened no figure.
+- The report's item 8 bullet names the misattribution beside _Color_, with a dated correction and a link to the witness's section, which resolves. The new item 10 bullet says the same.
+- #539's description names neither overstatement, so it is unchanged, as item 10 allows.
+
+### reviewer-5: tier C: the correction cites the 12dp focused margins to _Focused search_'s table, which doesn't hold them
+
+- **Current behaviour.** The correction says that _"the page's own text gives the focused bar 12dp margins (Focused search's table)"_. In `search.md`, the 12dp values are under _Measurements_ › _Search bar_: the sentence _"The margins change from 24dp to 12dp"_ (line 308), the alt text of figure `specs-16`, and that section's table, _"Leading padding: Unfocused: 24dp, focused: 12dp"_ and _"Trailing padding"_ the same (lines 323 and 324). _Focused search_ (lines 329 to 364, with _Contained style_ and _Divided style_) has no 12dp value.
+- **Why it is a problem.** The correction records which text of the page a confirmed defect stands on, and names a section that doesn't hold it. That is reviewer-4's class of error, in the text that repairs it. The conclusion stands: the page gives the focused bar 12dp, and the pass read those lines.
+- **Required property.** The correction names the section of `search.md` that holds the 12dp focused values.
