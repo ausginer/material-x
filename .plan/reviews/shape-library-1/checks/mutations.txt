@@ -1,0 +1,138 @@
+## base [node] ['Test Files  2 passed (2)', 'Tests  387 passed (387)'] failing rows: 0
+## N1-heart-dropped [node] ['Test Files  1 failed | 1 passed (2)', 'Tests  69 passed (69)'] failing rows: 0
+## N2-119-points [node] ['Test Files  1 failed | 1 passed (2)', 'Tests  35 failed | 352 passed (387)'] failing rows: 35
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give circle 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give square 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give slanted 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give arch 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give fan 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give arrow 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give semi-circle 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give oval 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pill 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give triangle 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give diamond 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give clam-shell 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pentagon 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give gem 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give sunny 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give very-sunny 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-4-sided 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-6-sided 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-7-sided 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-9-sided 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-12-sided 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give ghostish 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give clover-4-leaf 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give clover-8-leaf 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give burst 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give soft-burst 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give boom 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give soft-boom 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give flower 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give puffy 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give puffy-diamond 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pixel-circle 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pixel-triangle 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give bun 120 points
+   x tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give heart 120 points
+## N3-corners-not-anchored [node] ['Test Files  1 failed | 1 passed (2)', 'Tests  6 failed | 381 passed (387)'] failing rows: 6
+   x tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep clover-8-leaf within 0.75% of the box of its rounded outline
+   x tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep soft-boom within 0.75% of the box of its rounded outline
+   x tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep flower within 0.75% of the box of its rounded outline
+   x tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep puffy within 0.75% of the box of its rounded outline
+   x tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-circle within 0.75% of the box of its rounded outline
+   x tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-triangle within 0.75% of the box of its rounded outline
+## N4-extremes-not-anchored [node] ['Test Files  1 failed | 1 passed (2)', 'Tests  2 failed | 385 passed (387)'] failing rows: 2
+   x tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of soft-boom
+   x tests/shape/shape.node.test.ts:244 > the shape library > normalization (SH-T4) > should centre soft-boom on both axes
+## N5-points-reversed [node] ['Test Files  1 failed | 1 passed (2)', 'Tests  35 failed | 352 passed (387)'] failing rows: 35
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run circle clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run square clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run slanted clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run arch clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run fan clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run arrow clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run semi-circle clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run oval clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pill clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run triangle clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run diamond clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clam-shell clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pentagon clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run gem clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run sunny clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run very-sunny clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-4-sided clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-6-sided clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-7-sided clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-9-sided clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-12-sided clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run ghostish clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clover-4-leaf clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clover-8-leaf clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run burst clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run soft-burst clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run boom clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run soft-boom clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run flower clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run puffy clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run puffy-diamond clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pixel-circle clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pixel-triangle clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run bun clockwise on the screen
+   x tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run heart clockwise on the screen
+## N6-start-rotated-for-half [node] ['Test Files  1 failed | 1 passed (2)', 'Tests  17 failed | 370 passed (387)'] failing rows: 17
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start slanted where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start fan where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start arrow where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start semi-circle where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start diamond where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start gem where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start sunny where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-12-sided where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clover-4-leaf where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clover-8-leaf where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start burst where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start soft-boom where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start puffy where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start puffy-diamond where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start bun where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start heart where the centre line leaves it on the right
+   x tests/shape/shape.node.test.ts:285 > the shape library > the in-betweens (SH-T6) > should cross itself at ¼, ½ or ¾ for at most 8 pairs
+## base [chromium] ['Test Files  1 passed (1)', 'Tests  12 passed (12)'] failing rows: 0
+## B1-specific-selector [chromium] ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)'] failing rows: 1
+   x tests/shape/shape.browser.test.ts:118 > the shape library in a page > reach (SH-B1) > should yield to a page rule on :root that comes before it
+## B2-flipped-vertically [chromium] ['Test Files  1 failed (1)', 'Tests  6 failed | 6 passed (12)'] failing rows: 6
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 48px by 48px inside its outline, and what is belo
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 300px by 200px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 48px by 48px inside its outline, and what is belo
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 300px by 200px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 48px by 48px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 300px by 200px inside its outline, and what is 
+## B3-pixel-circle-119 [chromium] ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)'] failing rows: 1
+   x tests/shape/shape.browser.test.ts:185 > the shape library in a page > interpolation (SH-B3) > should interpolate a transition between two shapes point by point
+## base [firefox] ['Test Files  1 passed (1)', 'Tests  12 passed (12)'] failing rows: 0
+## B1-specific-selector [firefox] ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)'] failing rows: 1
+   x tests/shape/shape.browser.test.ts:118 > the shape library in a page > reach (SH-B1) > should yield to a page rule on :root that comes before it
+## B2-flipped-vertically [firefox] ['Test Files  1 failed (1)', 'Tests  6 failed | 6 passed (12)'] failing rows: 6
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 48px by 48px inside its outline, and what is belo
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 300px by 200px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 48px by 48px inside its outline, and what is belo
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 300px by 200px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 48px by 48px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 300px by 200px inside its outline, and what is 
+## B3-pixel-circle-119 [firefox] ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)'] failing rows: 1
+   x tests/shape/shape.browser.test.ts:185 > the shape library in a page > interpolation (SH-B3) > should interpolate a transition between two shapes point by point
+## base [webkit] ['Test Files  1 passed (1)', 'Tests  12 passed (12)'] failing rows: 0
+## B1-specific-selector [webkit] ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)'] failing rows: 1
+   x tests/shape/shape.browser.test.ts:118 > the shape library in a page > reach (SH-B1) > should yield to a page rule on :root that comes before it
+## B2-flipped-vertically [webkit] ['Test Files  1 failed (1)', 'Tests  6 failed | 6 passed (12)'] failing rows: 6
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 48px by 48px inside its outline, and what is belo
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 300px by 200px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 48px by 48px inside its outline, and what is belo
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 300px by 200px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 48px by 48px inside its outline, and what is be
+   x tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 300px by 200px inside its outline, and what is 
+## B3-pixel-circle-119 [webkit] ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)'] failing rows: 1
+   x tests/shape/shape.browser.test.ts:185 > the shape library in a page > interpolation (SH-B3) > should interpolate a transition between two shapes point by point

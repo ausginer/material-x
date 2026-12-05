@@ -1,0 +1,7 @@
+# The node files in a clean tree, at ece093b16: just clean-build, then just test on the two files
+ FAIL  |node| tests/package-entries.node.test.ts [ tests/package-entries.node.test.ts ]
+Error: ENOENT: no such file or directory, scandir '/workspaces/worktrees/f/packages/material-x/shape'
+ FAIL  |node| tests/shape/shape.node.test.ts [ tests/shape/shape.node.test.ts ]
+Error: ENOENT: no such file or directory, open '/workspaces/worktrees/f/packages/material-x/shape/circle.css'
+ Test Files  2 failed (2)
+      Tests  no tests

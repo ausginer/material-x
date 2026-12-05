@@ -1,0 +1,307 @@
+# Witnesses for #532's rows, 2026-12-05, on the unit's tree: each mutation alone, the shape files written again for a node row, browser rows in Chromium. Lists cut at 40 rows; T4 and T5 run again in full below.
+
+## T1-heart-dropped tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  no tests']
+   ! Error: ENOENT: no such file or directory, open '/workspaces/worktrees/c/packages/material-x/shape/heart.css'
+   ! Serialized Error: { errno: -2, code: 'ENOENT', syscall: 'open', path: '/workspaces/worktrees/c/packages/material-x/shape/heart.css' }
+## T2-119-points tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  35 failed | 282 passed (317)']
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give arch 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give arrow 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give boom 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give bun 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give burst 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give circle 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give clam-shell 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give clover-4-leaf 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give clover-8-leaf 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-12-sided 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-4-sided 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-6-sided 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-7-sided 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give cookie-9-sided 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give diamond 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give fan 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give flower 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give gem 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give ghostish 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give heart 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give oval 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pentagon 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pill 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pixel-circle 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give pixel-triangle 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give puffy 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give puffy-diamond 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give semi-circle 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give slanted 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give soft-boom 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give soft-burst 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give square 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give sunny 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give triangle 120 points
+   x |node| tests/shape/shape.node.test.ts:197 > the shape library > the form (SH-T2) > should give very-sunny 120 points
+   ... 35 rows in all
+## T3-radial-sampler tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  6 failed | 311 passed (317)']
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep boom within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep flower within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-circle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-triangle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep puffy within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep soft-boom within 0.75% of the box of its rounded outline
+## T4-fit-scale tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  70 failed | 247 passed (317)']
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep arch within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep arrow within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep boom within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep bun within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep burst within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep circle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep clam-shell within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep clover-4-leaf within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep clover-8-leaf within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-12-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-4-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-6-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-7-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-9-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep diamond within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep fan within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep flower within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep gem within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep ghostish within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep heart within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep oval within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pentagon within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pill within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-circle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-triangle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep puffy within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep puffy-diamond within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep semi-circle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep slanted within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep soft-boom within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep soft-burst within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep square within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep sunny within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep triangle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep very-sunny within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of arch
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of arrow
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of boom
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of bun
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of burst
+   ... 70 rows in all
+## T5-reversed tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  67 failed | 250 passed (317)']
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start arch where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start arrow where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start boom where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start burst where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clam-shell where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clover-4-leaf where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clover-8-leaf where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-12-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-4-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-6-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-7-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-9-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start diamond where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start fan where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start flower where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start gem where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start ghostish where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start heart where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start oval where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pentagon where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pill where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pixel-circle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pixel-triangle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start puffy where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start puffy-diamond where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start semi-circle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start slanted where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start soft-boom where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start soft-burst where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start square where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start sunny where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start triangle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run arch clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run arrow clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run boom clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run bun clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run burst clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run circle clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clam-shell clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clover-4-leaf clockwise on the screen
+   ... 67 rows in all
+## T6-nine-oclock-for-half tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  18 failed | 299 passed (317)']
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start arch where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start arrow where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start bun where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clam-shell where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clover-8-leaf where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-6-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-9-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start gem where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start ghostish where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start oval where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pixel-circle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start puffy where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start soft-boom where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start soft-burst where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start square where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start triangle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start very-sunny where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:285 > the shape library > the in-betweens (SH-T6) > should cross itself at ¼, ½ or ¾ for at most 8 pairs
+   ... 18 rows in all
+## B1-html-root tests/shape/shape.browser.test.ts ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)']
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:118 > the shape library in a page > reach (SH-B1) > should yield to a page rule on :root that comes before it
+## B2-flipped tests/shape/shape.browser.test.ts ['Test Files  1 failed (1)', 'Tests  6 failed | 6 passed (12)']
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 300px by 200px inside its outline, and what is below it outside
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit arrow at 48px by 48px inside its outline, and what is below it outside
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 300px by 200px inside its outline, and what is below it outside
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit heart at 48px by 48px inside its outline, and what is below it outside
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 300px by 200px inside its outline, and what is below it outside
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:145 > the shape library in a page > clipping at any size (SH-B2) > should hit slanted at 48px by 48px inside its outline, and what is below it outside
+## B3-119-for-pixel-circle tests/shape/shape.browser.test.ts ['Test Files  1 failed (1)', 'Tests  1 failed | 11 passed (12)']
+   x |browser (chromium)| tests/shape/shape.browser.test.ts:185 > the shape library in a page > interpolation (SH-B3) > should interpolate a transition between two shapes point by point
+
+# T4 and T5 in full
+## T4-fit-scale tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  70 failed | 247 passed (317)']
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep arch within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep arrow within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep boom within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep bun within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep burst within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep circle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep clam-shell within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep clover-4-leaf within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep clover-8-leaf within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-12-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-4-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-6-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-7-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep cookie-9-sided within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep diamond within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep fan within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep flower within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep gem within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep ghostish within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep heart within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep oval within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pentagon within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pill within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-circle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep pixel-triangle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep puffy within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep puffy-diamond within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep semi-circle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep slanted within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep soft-boom within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep soft-burst within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep square within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep sunny within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep triangle within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:219 > the shape library > fidelity (SH-T3) > should keep very-sunny within 0.75% of the box of its rounded outline
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of arch
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of arrow
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of boom
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of bun
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of burst
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of circle
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of clam-shell
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of clover-4-leaf
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of clover-8-leaf
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of cookie-12-sided
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of cookie-4-sided
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of cookie-6-sided
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of cookie-7-sided
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of cookie-9-sided
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of diamond
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of fan
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of flower
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of gem
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of ghostish
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of heart
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of oval
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of pentagon
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of pill
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of pixel-circle
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of pixel-triangle
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of puffy
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of puffy-diamond
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of semi-circle
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of slanted
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of soft-boom
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of soft-burst
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of square
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of sunny
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of triangle
+   x |node| tests/shape/shape.node.test.ts:228 > the shape library > normalization (SH-T4) > should span the box on the longer axis of very-sunny
+   ... 70 rows in all
+## T5-reversed tests/shape/shape.node.test.ts ['Test Files  1 failed (1)', 'Tests  67 failed | 250 passed (317)']
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start arch where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start arrow where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start boom where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start burst where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clam-shell where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clover-4-leaf where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start clover-8-leaf where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-12-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-4-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-6-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-7-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start cookie-9-sided where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start diamond where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start fan where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start flower where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start gem where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start ghostish where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start heart where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start oval where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pentagon where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pill where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pixel-circle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start pixel-triangle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start puffy where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start puffy-diamond where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start semi-circle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start slanted where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start soft-boom where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start soft-burst where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start square where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start sunny where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:257 > the shape library > start and direction (SH-T5) > should start triangle where the centre line leaves it on the right
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run arch clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run arrow clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run boom clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run bun clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run burst clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run circle clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clam-shell clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clover-4-leaf clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run clover-8-leaf clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-12-sided clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-4-sided clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-6-sided clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-7-sided clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run cookie-9-sided clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run diamond clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run fan clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run flower clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run gem clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run ghostish clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run heart clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run oval clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pentagon clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pill clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pixel-circle clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run pixel-triangle clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run puffy clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run puffy-diamond clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run semi-circle clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run slanted clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run soft-boom clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run soft-burst clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run square clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run sunny clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run triangle clockwise on the screen
+   x |node| tests/shape/shape.node.test.ts:279 > the shape library > start and direction (SH-T5) > should run very-sunny clockwise on the screen
+   ... 67 rows in all
