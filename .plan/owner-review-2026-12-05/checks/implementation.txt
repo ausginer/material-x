@@ -1,0 +1,85 @@
+# Checks of #560's implementation, slot b, 2026-12-05, Chromium
+
+Commands run from the package's directory. Head of the implementation: 16262e56a.
+Base of the comparisons: 91a265071, which is 7462ab606 merged with origin/main at
+5ba74dbf4, the same main that the branch merged at d21c4b549. It isn't on any branch.
+
+## Witnesses
+
+Each mutation was applied to the working tree, the rows run, and the file restored.
+
+Part A item 1, switch.tpl.html `commandfor="#activator"` again:
+  aube exec just test-behavior tests/switch
+  16 failed | 62 passed (78): the activation and click rows.
+Part A item 2, `{ delegatesFocus: true }` passed to useHostCheckableCore from switch.ts:
+  aube exec just test-behavior tests/switch
+  6 failed | 72 passed (78): "should be reached by Tab", "should take focus on a
+  press where a native checkbox does, with no ring", and the four focused and
+  pressed track rows. 16 + 6 = the plan's 22.
+Part A item 3, badge.ts's `useConnected(this, updateVariant)` back to the
+constructor's `updateVariant()`:
+  aube exec just test-behavior tests/badge
+  2 failed | 21 passed (23): "should be large with text" and the new
+  "should be large with text written while it was disconnected".
+Part A item 5, useIntersectionObserver observing in its constructor and never
+disconnecting:
+  aube exec just test tests/controllers/useIntersectionObserver.browser.test.ts
+  2 failed | 4 passed (6): "should observe nothing while the host is
+  disconnected" and "should report nothing after the host disconnects".
+Part A item 6, the turn rule's selectors renamed to `.nothing`:
+  aube exec just test-behavior tests/button/split-button.browser.test.ts
+  1 failed | 60 passed (61): "should turn the chevron 180° while open".
+RD-130 property 3, ControlledElement.formDisabledCallback calling
+`controller.formDisabled?.()` without the argument:
+  aube exec just test tests/controllers/useFormDisabled.browser.test.ts
+  2 failed | 1 passed (3): the attribute row and the fieldset row.
+
+## Suites at 16262e56a
+
+packages/core:        aube exec just test
+  Test Files 37 passed (37), Tests 582 passed (582), Type Errors no errors
+packages/material-x:  aube exec just test   (browser, spec and node projects)
+  Test Files 101 passed (101), Tests 5752 passed | 4 skipped (5756)
+packages/material-x:  aube exec just typecheck   pass
+packages/core:        aube exec just typecheck   pass
+fmt-check in both packages: all matched files use the correct format.
+lint over every changed .ts file: no diagnostic.
+
+## Trait baseline
+
+tests/traits-baseline.browser.test.ts failed after Part A item 8: with the later
+FocusForwarding entries gone, mx-button-group, mx-connected-button-group and
+mx-split-button composed FocusForwarding through ButtonCoreTraits. A probe called
+focus() on each: "TypeError: Cannot read properties of undefined (reading
+'focus')" for mx-button-group and mx-split-button. With ButtonLikeTraits in
+their lists, the row passes against the committed snapshot, unchanged.
+
+## Sheets, RD-128 property 3
+
+node probes/host-groups.mjs $(find src -name '*.css') at 16262e56a: no sheet
+listed. A scan of each @media block's top-level rules for a repeated host
+selector: none.
+
+probes/css-probe.browser.test.ts.txt read every computed property of every
+element of the shadow trees, and of its ::before and ::after, in 25 fixtures of
+the navigation bar and rail, the progress indicators, the radio, the checkbox
+and the split button, at 9d3247b0f and then with the nested sheets: 0 values of
+582 elements differ. Two runs at 9d3247b0f differ in 0 values. It reads no
+:hover, :active or :focus-visible state and no media query.
+
+## Visual rows, local baselines
+
+The runner's baselines don't match this container: at 16262e56a, 60 of 73
+visual rows fail against them, divider and loading indicator included, which
+the unit doesn't touch. So the rows were recorded at 91a265071 with -u and run
+at 16262e56a against those images (MX_TEST_VISUAL=1, --project visual):
+
+  11 failed | 62 passed (73)
+  - mx-split-button, sizes closed and open: the open chevrons only (item 6).
+  - mx-switch, keyboard-focused unselected and selected: the host's focus ring
+    (item 2).
+  - mx-navigation-bar, 4 rows, and mx-navigation-rail, 4 rows: the "3" badge
+    only, small at 91a265071 and large at the head (item 3).
+
+Each is the drawing of 78e7529b7 that Part A restores. CI's visual job reads
+the runner's baselines.
