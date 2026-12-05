@@ -1,0 +1,98 @@
+// Feature proof of #557's repairs: under forced colors, what a disabled field
+// draws its text in. For each element of the shadow tree, and each slotted or
+// light-DOM element, that has its own text, logs its computed `color` and
+// `opacity`, and the product of the opacities up its composed ancestors; and
+// each element without text whose `opacity` isn't 1.
+// Copy to packages/material-x/tests/forced-colors/disabled-field-content.browser.test.ts
+// and run one engine at a time:
+//   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts \
+//     tests/forced-colors/disabled-field-content.browser.test.ts --silent=false
+// Reading: ../checks/disabled-field-content.txt.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/select/option.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/button/button.ts';
+import { contextResolved, nextFrame, resolveComputed } from '../browser.ts';
+
+function parentOf(node: Element): Element | null {
+  if (node.assignedSlot) return node.assignedSlot;
+  if (node.parentElement) return node.parentElement;
+  const root = node.getRootNode();
+  return root instanceof ShadowRoot ? root.host : null;
+}
+
+function effectiveOpacity(node: Element): number {
+  let value = 1;
+  for (let n: Element | null = node; n; n = parentOf(n)) {
+    value *= Number(getComputedStyle(n).opacity);
+  }
+  return value;
+}
+
+function ownText(node: Element): string {
+  return [...node.childNodes]
+    .filter((c) => c.nodeType === Node.TEXT_NODE)
+    .map((c) => c.textContent!.trim())
+    .join('')
+    .slice(0, 20);
+}
+
+function walk(root: Element | ShadowRoot, out: Element[]): void {
+  for (const element of root.querySelectorAll('*')) {
+    out.push(element);
+    if (element.shadowRoot) walk(element.shadowRoot, out);
+  }
+}
+
+const FIELD = (tag: string, attributes: string) =>
+  `<${tag} ${attributes} style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span>${tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : ''}</${tag}>`;
+
+// The visual row's own markup, disabled and at rest, and two disabled elements
+// of other families for comparison.
+const CASES = [
+  FIELD('mx-text-field', 'disabled'),
+  FIELD('mx-text-field', 'outlined disabled'),
+  FIELD('mx-multiline-text-field', 'disabled'),
+  FIELD('mx-select', 'disabled'),
+  FIELD('mx-text-field', ''),
+  '<mx-list><mx-list-button-item disabled>Item</mx-list-button-item></mx-list>',
+  '<mx-button disabled>Button</mx-button>',
+];
+
+for (const html of CASES) {
+  it(html.slice(0, 60), async () => {
+    const fixture = document.createElement('div');
+    fixture.innerHTML = html;
+    document.body.append(fixture);
+    await contextResolved();
+    await nextFrame();
+    await commands.emulateForcedColors(true);
+    await nextFrame();
+    for (const a of document.getAnimations()) a.finish();
+    const all: Element[] = [fixture];
+    walk(fixture, all);
+    const lines = [`GrayText=${resolveComputed('color', 'GrayText')}`];
+    for (const element of all) {
+      const text =
+        element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement
+          ? `[${element.localName} value]`
+          : ownText(element);
+      const style = getComputedStyle(element);
+      if (!text && style.opacity !== '1') {
+        lines.push(`${element.localName}${element.id ? '#' + element.id : ''}${element.className ? '.' + String(element.className).split(' ')[0] : ''} opacity=${style.opacity}`);
+      }
+      if (!text) continue;
+      lines.push(
+        `${element.localName}${element.className ? '.' + String(element.className).split(' ')[0] : ''} "${text}" color=${style.color} -webkit-text-fill-color=${style.getPropertyValue('-webkit-text-fill-color')} opacity=${style.opacity} effective=${effectiveOpacity(element).toFixed(2)}`,
+      );
+    }
+    console.log(`READ ${html}\n  ${lines.join('\n  ')}`);
+    await commands.emulateForcedColors(false);
+    fixture.remove();
+  });
+}
