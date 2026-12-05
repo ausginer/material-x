@@ -62,7 +62,14 @@ export default class TopAppBar extends ControlledElement {
     // its containing block is the document's initial one rather than the host.
     const scrollStart = root.querySelector<HTMLElement>('.scroll-start')!;
 
-    const observer = useIntersectionObserver(
+    useConnected(this, () => {
+      if (scrollStart.isConnected) {
+        // A disconnect hides the popover.
+        scrollStart.showPopover();
+      }
+    });
+
+    useIntersectionObserver(
       this,
       (entries) => {
         toggleState(
@@ -72,18 +79,8 @@ export default class TopAppBar extends ControlledElement {
         );
       },
       SCROLL_OBSERVER_OPTIONS,
+      scrollStart,
     );
-
-    useConnected(this, () => {
-      // Another element's connect callback can have removed the host already,
-      // and a disconnected popover can't be shown.
-      if (!scrollStart.isConnected) {
-        observer.disconnect();
-      }
-
-      // A disconnect hides the popover.
-      scrollStart.showPopover();
-    });
   }
 }
 
