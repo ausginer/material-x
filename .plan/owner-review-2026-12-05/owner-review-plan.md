@@ -8,7 +8,7 @@ The unit of #560, on `material-x/owner-review-2026-12-05`. It finishes the owner
 - The owner's commits `280b59fc6`, `3fc8a5f2c`, `3d734a2ea` and `4bedbc4a1` on `78e7529b7`. The last one repairs `mx-top-app-bar`, which `3d734a2ea` broke.
 - The coordinator's prompts of 2026-12-05, and Mx Architect Explainer's F2, which the coordinator relayed.
 - Read at `4bedbc4a1`. Its tree differs from `3d734a2ea` only in `top-app-bar.ts`.
-- Decisions: `repo:RD-128` to `repo:RD-132`, minted for this unit, and the owner's answers of 2026-12-05. They build on `repo:RD-79`, `repo:RD-93`, `repo:RD-125` and `repo:RD-126`.
+- Decisions: `repo:RD-128` to `repo:RD-132`, minted for this unit, and the owner's answers of 2026-12-05. They build on `repo:RD-79`, `repo:RD-93`, `repo:RD-125` and `repo:RD-126`. `repo:RD-133`, the move that `RD-129` Q2's answer gives a unit of its own, is outside this unit.
 
 ## Readings
 
@@ -48,7 +48,7 @@ Each item states the property that the finished state has, and the row that show
 | TS 2, `setAttribute` | Settled, done by the owner | Part A item 11 for the sweep |
 | TS 3, form controllers in core | Decided by the architect | `RD-130` |
 | TS 4, aliases | Settled | `RD-128` property 2 |
-| TS 5, no reparenting | Settled on Q1 (c); the name held | `RD-129`; its Q2 is paused |
+| TS 5, no reparenting | Settled on Q1 (c) and Q2 (d) | `RD-129`; the switch's core's name is `RD-133`'s, after this unit |
 | TS 6, `menu-item-core.ts` | Settled on Q1 (a) | `RD-131` |
 | CSS, nesting | Settled | `RD-128` property 3 |
 | F2, the top app bar's scroll observation | Settled, an exception, no code | `RD-132` |
@@ -67,7 +67,7 @@ A helper that receives only the host reads no `host.shadowRoot!` for an element 
 
 **TS 3 (`RD-130`).** Core gets `useFormDisabled` and `useFormReset`, and `formDisabledCallback` passes `disabled` on. The four users in material-x move to them.
 
-**TS 5 (`RD-129`).** The owner's commit already moved `mx-switch`'s activator into its template and split the three cores. Part A items 1, 2 and 7 finish that. On Q1 (c), property 3 moves the lasting elements of four helpers into templates: the ripple's `.ripple` element, the notched outline, the live region and the list items' shared parts. Property 5 makes every helper take the elements that it acts on as arguments. Both decisions list their places. The switch's core keeps its names and its structure while Q2 is paused.
+**TS 5 (`RD-129`).** The owner's commit already moved `mx-switch`'s activator into its template and split the three cores. Part A items 1, 2 and 7 finish that. On Q1 (c), property 3 moves the lasting elements of four helpers into templates: the ripple's `.ripple` element, the notched outline, the live region and the list items' shared parts. Property 5 makes every helper take the elements that it acts on as arguments. Both decisions list their places. On Q2 (d), the switch's core keeps its names and its structure, except for Part A. `RD-133` renames it when `mx-checkbox` and `mx-radio` move onto it, in a unit after this one.
 
 **TS 6 (`RD-131`).** The places are `menu-item-core.ts`, `reorder-event.ts` and `sortable-item.ts`, all in material-x's component directories. The rule is in `CONTRIBUTING.md`.
 
@@ -77,7 +77,7 @@ Relayed by the coordinator. The architect recorded each in its decision.
 
 - **Q0:** the unit goes to the implementer.
 - **Q1, `RD-129` Q1: (c).** In the owner's words: he had already started this migration in his pull request, so let's finish it. The options named three helpers, and `useRipple` is a fourth: it adds a lasting `.ripple` element. `RD-129` property 3 now names it.
-- **Q2, `RD-129` Q2: paused.** The owner wasn't asking for a new name. He asks why `CheckableCore` can't become part of the switch, since both cores do the same job. He is discussing it with Mx Architect Explainer, and the result comes through the coordinator. Until then the switch's core keeps its names and its structure.
+- **Q2, `RD-129` Q2: (d),** after a pause. The owner wasn't asking for a new name. He asked why `CheckableCore` can't become part of the switch, since both cores do the same job, and discussed it with Mx Architect Explainer, who put (d) to him. This unit renames nothing, and the switch's core keeps its names and its structure. `mx-checkbox` and `mx-radio` move onto it in a unit of their own, and the one core then takes the name `CheckableCore`: `repo:RD-133`.
 - **Q3, `RD-131` Q1: (a).** The rule covers only the component directories, and only in material-x.
 - **Q4: (a).** This unit goes before #555's implementation, after #559, #546, #547 and #557 merge. #555's plan is amended to match, on its branch.
 - **Q5, F2: (a).** An exception to `RD-125`, which `RD-132` records. It needs no code. In the owner's words: every rule has exceptions, and that's normal.
@@ -95,7 +95,7 @@ What the options and recommendations were is in the plan at `2e3e65f1c`.
    - `useNotchedOutline`, `useAriaNotifyPolyfill` and `useListItemCore` take their elements. The templates of `mx-select`, the text fields, `mx-sortable-list`, `mx-list-button-item` and `mx-list-link-item` hold them.
    - The helpers that find elements take them instead, from property 5's list and from the implementer's own search.
 
-   Nothing of the switch's core changes beyond Part A while `RD-129` Q2 is paused.
+   Nothing of the switch's core changes beyond Part A, on `RD-129` Q2 (d).
 
 6. `RD-131`: the three modules of property 3. The rule is already in `CONTRIBUTING.md`.
 7. `RD-128` property 3: the sheets.
@@ -130,7 +130,8 @@ These units touch the same files. At `4bedbc4a1`:
 
 1. #559, #546, #547 and #557 merge first, in their own order. Each is ready or near it.
 2. Then this unit merges `main` and applies its properties to what they added: the link icon button's and the link FAB's cores, the cards, and the new forced-colours rules.
-3. **#560 goes before #555's implementation,** on the owner's answer to Q4. #555 then writes its accessors in the shapes that `RD-128`, `RD-129` and `RD-130` set. Its plan's readings of the links stay true, because this unit changes no link. #555's plan's _Order against other work_ is amended on its branch to match.
+3. **#560 goes before `RD-133`'s unit,** which moves `mx-checkbox` and `mx-radio` onto the switch's core as #560 leaves it.
+4. **#560 goes before #555's implementation,** on the owner's answer to Q4. #555 then writes its accessors in the shapes that `RD-128`, `RD-129` and `RD-130` set. Its plan's readings of the links stay true, because this unit changes no link. #555's plan's _Order against other work_ is amended on its branch to match.
 
 ## Stopping boundary
 
@@ -138,12 +139,12 @@ The implementer stops and returns to the architect when:
 
 - an existing row changes its outcome in an engine and this plan doesn't name the change;
 - a place that a property reaches can't meet it without a change in behavior or drawing;
-- the work would need `RD-129` Q2's answer: a change to the switch's core other than Part A's. The other steps go on;
+- the work would need a change to the switch's core other than Part A's, which is `RD-133`'s unit. The other steps go on;
 - the sizes grow by more than 1% in an entry, with no reason that the report can give.
 
-The unit is done when Part A and Part B hold, except what waits for `RD-129` Q2, every row passes in the three engines on `verify`, and the report is written. If Q2's answer comes during the unit, the architect amends this plan for it.
+The unit is done when Part A and Part B hold, every row passes in the three engines on `verify`, and the report is written.
 
-**The owner's review points are this unit's work items, not findings,** on his word of 2026-12-05, relayed by the coordinator. They are repaired in place on this branch. A finding is registered only for work that leaves the unit. None does at present: F2 is `RD-132`'s exception.
+**The owner's review points are this unit's work items, not findings,** on his word of 2026-12-05, relayed by the coordinator. They are repaired in place on this branch. A finding is registered only for work that leaves the unit. None does at present: F2 is `RD-132`'s exception. The move of `mx-checkbox` and `mx-radio` leaves the unit, and it is a decision, `RD-133`, and not a finding.
 
 **The feature proof** reads the owner's four commits, `280b59fc6`, `3fc8a5f2c`, `3d734a2ea` and `4bedbc4a1`, together with the implementer's repairs, against `78e7529b7`. Where one of the owner's changes is meant to change behavior, a row may change with it, and the report names each changed row and the change that it follows. Part A restores the behavior of `78e7529b7` everywhere else.
 
