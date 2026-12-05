@@ -1,0 +1,36 @@
+# S12's witnesses, 2026-12-05, in slot d: each mutation alone to packages/material-x/src/search/search-view.ts, then
+#   aube exec vitest run -c vitest.config.ts --project browser tests/search/search-view.browser.test.ts -t 'S12|through the trail'
+# from packages/material-x, in Chromium.
+## W1: no ArrowDown listener on the field
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:363 > mx-search-view arrow keys (S12) > should focus the first item of the results on ArrowDown in the field
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+      Tests  5 failed | 1 passed | 44 skipped (50)
+## W2: the items are the slotted elements, not nested
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+      Tests  3 failed | 3 passed | 44 skipped (50)
+## W3: the ends wrap
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+      Tests  2 failed | 4 passed | 44 skipped (50)
+## W4: the end function doesn't focus the field
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+      Tests  1 failed | 5 passed | 44 skipped (50)
+## W5: the field's ArrowDown takes a disabled item
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:395 > mx-search-view arrow keys (S12) > should skip a disabled first item on ArrowDown in the field
+      Tests  1 failed | 5 passed | 44 skipped (50)
+## W6: no roving focus (one tab stop per item)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:371 > mx-search-view arrow keys (S12) > should move ArrowDown through the items of both lists, as one group, and stop at the last
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:381 > mx-search-view arrow keys (S12) > should move ArrowUp back through both lists, and return to the field from the first item
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:405 > mx-search-view arrow keys (S12) > should keep one tab stop in the results, the item that focus was in last
+      Tests  3 failed | 3 passed | 44 skipped (50)

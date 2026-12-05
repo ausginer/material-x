@@ -313,19 +313,102 @@ describe('mx-search-view results', () => {
     await open(view);
     const stops: Element[] = [];
 
-    for (let index = 0; index < 3; index += 1) {
+    for (let index = 0; index < 2; index += 1) {
       // Each Tab moves from where the one before left focus.
       // oxlint-disable-next-line no-await-in-loop
       await userEvent.keyboard(TAB);
       stops.push(focusedHost());
     }
 
+    // The results' items are one tab stop (S12).
     const items = view.list!.querySelectorAll('mx-list-link-item');
     expect(stops).toEqual([
       view.view.querySelector('mx-icon-button'),
       items[0],
-      items[1],
     ]);
+  });
+});
+
+/** An open view whose results are two lists of three link items. */
+async function openWithTwoLists(): Promise<
+  Readonly<{ view: View; items: readonly HTMLElement[] }>
+> {
+  const view = await createView();
+  const first = createResults(3);
+  const second = createResults(3);
+  view.view.append(first, second);
+  await open(view);
+
+  return {
+    view,
+    items: [...view.view.querySelectorAll<HTMLElement>('mx-list-link-item')],
+  };
+}
+
+/** Presses `key` `times` times, and records the focused host after each. */
+async function pressEach(key: string, times: number): Promise<Element[]> {
+  const stops: Element[] = [];
+
+  for (let index = 0; index < times; index += 1) {
+    // Each key moves from where the one before left focus.
+    // oxlint-disable-next-line no-await-in-loop
+    await userEvent.keyboard(`{${key}}`);
+    stops.push(focusedHost());
+  }
+
+  return stops;
+}
+
+describe('mx-search-view arrow keys (S12)', () => {
+  it('should focus the first item of the results on ArrowDown in the field', async () => {
+    const { items } = await openWithTwoLists();
+
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(focusedHost()).toBe(items[0]);
+  });
+
+  it('should move ArrowDown through the items of both lists, as one group, and stop at the last', async () => {
+    const { items } = await openWithTwoLists();
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(await pressEach('ArrowDown', 6)).toEqual([
+      ...items.slice(1),
+      items[5],
+    ]);
+  });
+
+  it('should move ArrowUp back through both lists, and return to the field from the first item', async () => {
+    const { view, items } = await openWithTwoLists();
+    await userEvent.keyboard('{ArrowDown}');
+    await pressEach('ArrowDown', 5);
+
+    const stops = await pressEach('ArrowUp', 5);
+    await userEvent.keyboard('{ArrowUp}');
+
+    expect([stops, deepActiveElement()]).toEqual([
+      items.slice(0, 5).reverse(),
+      view.field,
+    ]);
+  });
+
+  it('should skip a disabled first item on ArrowDown in the field', async () => {
+    const { items } = await openWithTwoLists();
+    items[0]!.setAttribute('disabled', '');
+    await nextFrame();
+
+    await userEvent.keyboard('{ArrowDown}');
+
+    expect(focusedHost()).toBe(items[1]);
+  });
+
+  it('should keep one tab stop in the results, the item that focus was in last', async () => {
+    const { view, items } = await openWithTwoLists();
+    await userEvent.keyboard('{ArrowDown}');
+    await pressEach('ArrowDown', 3);
+    view.field.focus();
+
+    expect(items.map((item) => item.tabIndex)).toEqual([-1, -1, -1, 0, -1, -1]);
   });
 });
 

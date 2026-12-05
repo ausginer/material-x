@@ -5,6 +5,7 @@ import {
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -48,6 +49,18 @@ export type SearchViewEvents = Readonly<{
 }>;
 export type SearchViewCSSProperties = EmptyObject;
 
+/** The results' interactive list items, in any slotted `mx-list`. */
+function isResultItem(element: Element): element is HTMLElement {
+  return (
+    element.localName === 'mx-list-button-item' ||
+    element.localName === 'mx-list-link-item'
+  );
+}
+
+function canTakeFocus(item: HTMLElement): boolean {
+  return !item.hasAttribute('disabled') && item.checkVisibility();
+}
+
 const SearchViewConstructor: Composed<
   ControlledElementConstructor,
   [typeof SearchViewLike, typeof FocusForwarding]
@@ -70,6 +83,12 @@ const SearchViewConstructor: Composed<
  * `mx-list` elements, in the default slot, and announces a change of results
  * with a `role="status"` element among them. Enter in the field reaches the
  * page as `keydown`.
+ *
+ * The interactive items of the slotted lists, `mx-list-button-item` and
+ * `mx-list-link-item`, are one group with one tab stop. ArrowDown in the field
+ * focuses the first one that can take focus. ArrowDown and ArrowUp move between
+ * them across the lists, ArrowUp on the first returns to the field, and
+ * ArrowDown on the last moves nothing.
  *
  * A docked view sits on an anchor that the page names: `anchor-name` on the
  * bar's part `impl`, and the same name as `position-anchor` on the view's part
@@ -127,6 +146,60 @@ export default class SearchView extends SearchViewConstructor {
         setOwnARIA(dialog, 'aria-label', value);
       },
     });
+
+    // The results' items are one group across the slotted lists (`RD-113`
+    // property 9, `RD-116`). ArrowUp on the first returns to the field, and
+    // ArrowDown on the last moves nothing.
+    useRovingTabindex(this, {
+      slot: '.results',
+      isItem: isResultItem,
+      nested: true,
+      getAxis: () => 'vertical',
+      stopAtEnds: true,
+      onEnd: (end, event) => {
+        if (end === 'first') {
+          event.preventDefault();
+          field.focus();
+        }
+      },
+    });
+
+    const results =
+      this.shadowRoot!.querySelector<HTMLSlotElement>('.results')!;
+
+    // ArrowDown in the field doesn't come from an item, so the view moves
+    // focus to the first item itself, which makes it the tab stop.
+    useEvents(
+      this,
+      {
+        keydown: (event) => {
+          if (
+            event.key !== 'ArrowDown' ||
+            event.defaultPrevented ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey
+          ) {
+            return;
+          }
+
+          const first = results
+            .assignedElements()
+            .flatMap((element) => [element, ...element.querySelectorAll('*')])
+            .find(
+              (element): element is HTMLElement =>
+                isResultItem(element) && canTakeFocus(element),
+            );
+
+          if (first) {
+            event.preventDefault();
+            first.focus();
+          }
+        },
+      },
+      field,
+    );
 
     useEvents(
       this,

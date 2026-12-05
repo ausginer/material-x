@@ -116,3 +116,39 @@ Transcript: [`checks/witnesses/remediation.txt`](checks/witnesses/remediation.tx
 ### Size
 
 Brotli, `size-limit`, on the same tree before and after: `search/search-bar` 3431 → 3590 B, `search/search-view` 2562 → 2755 B, `complete` 42454 → 42459 B. The bar and the view each take `useConnected`, `useMutationObserver` and the references module, which `complete` already has.
+
+## S12: the arrow keys
+
+**On the coordinator's task, 2026-12-05,** at `219ae6a5f`, after #538 merged. It implements `RD-113` property 9 with `useRovingTabindex` as `RD-116` extends it, and `RD-125` property 2 names `RD-116` as the exception for search's results. This section supersedes _"S12 is pending"_ above, and the docs page's _"The arrow keys don't move between the results yet"_ is gone.
+
+- **Merge.** `origin/main` at `6be37e8a5` and after, into `9e1a6cdf4`. It brought #538 and the navigation rail (#525). Four files conflicted where both added an entry: `react.ts`'s JSX types, `visual-contracts.node.ts`'s registry, its node test's rows, and `traits-baseline.browser.test.ts`'s trait list, where `main` replaced `NavigationLike` with `NavigationBarLike` and `NavigationRailLike`. Each keeps both sides. `traits-baseline.json` was regenerated, and against `main`'s it only adds `SearchViewLike`. The node test passes, 34 rows.
+- **The view** calls `useRovingTabindex` on the `.results` slot with:
+  - `nested: true`, and a guard that accepts `mx-list-button-item` and `mx-list-link-item` by name, so the view imports no list module;
+  - the `vertical` axis;
+  - `stopAtEnds`, with an end function that focuses the field and prevents the key's default at the first item. ArrowDown on the last item moves nothing, which the plan leaves to this unit.
+- **ArrowDown in the field** is the view's own listener, because the key doesn't come from an item (the roving-focus plan's _What search takes from it_). It focuses the first item that has no `disabled` attribute and whose `checkVisibility()` is true. That is Baseline 2024, and it reads the flat tree, so a `hidden` item or an item under a `display: none` ancestor is skipped, as the controller skips it. Focus entering the item makes it the tab stop (`RD-111` property 3). The listener ignores a modified key and a key whose default is prevented, as the controller does.
+- **S11's Tab row changes.** The results' items are one tab stop, so the row reads two Tabs, to the trail and then to the first item, where it read three, the third to the second item. `RD-113` property 9 says that Tab moves between the field, the header's actions and the results.
+- **Docs.** The view's JSDoc and `search.mdx`'s _Keyboard_ line describe the group, its one tab stop and the keys.
+- **Rows,** _"mx-search-view arrow keys (S12)"_ in `search-view.browser.test.ts`, with real key presses on two lists of three link items:
+  - ArrowDown in the field focuses the first item;
+  - ArrowDown moves through the six items across both lists, and stops at the last;
+  - ArrowUp moves back through both lists, and from the first returns to the field;
+  - ArrowDown in the field skips a disabled first item;
+  - the results keep one tab stop, the item that focus was in last.
+- **Witnesses,** in Chromium ([transcript](checks/witnesses/s12.txt)):
+
+  | Mutation | Failing rows |
+  | --- | --- |
+  | W1: no ArrowDown listener on the field | the five S12 rows |
+  | W2: `nested: false`, so the items are the slotted lists | the two movement rows and the tab-stop row |
+  | W3: the ends wrap | the two movement rows |
+  | W4: the end function doesn't focus the field | the ArrowUp row |
+  | W5: the field's ArrowDown takes a disabled item | the disabled-item row |
+  | W6: no roving focus | the two movement rows and the tab-stop row |
+
+- **Verification.** Following the coordinator's note on load, I ran the narrowest rows, one engine at a time:
+  - S12's rows and S11's Tab row: 6 rows pass in each of Chromium, Firefox and WebKit.
+  - Chromium: `tests/search`'s browser and spec files, `traits-baseline` and `axe`, 338 rows pass.
+  - `just typecheck` is clean. Lint has no error; ESLint warns that it has no configuration for the `.mdx` file.
+  - The whole suite wasn't run. CI runs it.
+- **Size,** brotli, `aube exec just size-reading`, on one tree, with `search-view.ts` at `9e1a6cdf4` and then at the head: `search/search-view` 2755 → 3937 B, `search/search-bar` 3590 → 3590 B, `complete` 43402 → 43507 B. The view now takes the roving-focus controller, which `complete` already holds through the connected button group.

@@ -166,7 +166,7 @@ The `lead` and `trail` slots take the header's actions: a search icon, or a back
 
 - **The bar** is a button with `aria-haspopup="dialog"`, named by its hinted text, or by its own `aria-label` or `aria-labelledby`. Give each keyboard shortcut that the page's handler takes as `aria-keyshortcuts` on the bar, and hide its hint in `trail` with `aria-hidden`.
 - **The view** is a modal dialog. Its field has the role `searchbox`. `placeholder` names the field and the dialog, and `aria-label` or `aria-labelledby` on the view stands over it. `aria-labelledby` on the view references an element in the view, such as a heading in a slot: the open view makes the page outside it inert, and some browsers, Chrome among them, don't name the view by an element there. To name it by text that isn't in the view, use `aria-label`. `aria-describedby` on the view describes the field.
-- **Keyboard:** Enter and Space activate the bar. In the view, Tab moves between the field, the header's actions and the results, and Escape closes it.
+- **Keyboard:** Enter and Space activate the bar. In the view, Tab moves between the field, the header's actions and the results, and Escape closes it. The interactive items of the results' lists are one tab stop: ArrowDown in the field focuses the first, ArrowDown and ArrowUp move between them across the lists, and ArrowUp on the first returns to the field.
 - **Results:** announce their number through a `role="status"` element.
 
 ## Anatomy
@@ -198,7 +198,6 @@ Uses Material 3 Expressive search bar and search view tokens, in the contained s
   - The bar and the view draw no shadow.
   - The divided style isn't built.
   - Not built yet: interactive actions on the bar, such as an avatar, the motion of the bar into the view, and the search app bar.
-  - The arrow keys don't move between the results yet.
 
 ## Changelog / stability
 
