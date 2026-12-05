@@ -1,6 +1,6 @@
 # A press on a disabled button or link — implementation notes
 
-**Written 2026-12-05 by the implementer, on `material-x/disabled-press-1`,** for #166 r2 and #167 r1, against [the plan](disabled-press-plan.md). The implementation at `6b2270f6c` followed the plan at `cbb9ae9f5` for #166 r1, and stopped at two existing row sets ([below](#the-stop)). **Continued the same day** for #166 r2, against the architect's amendment at `e899f6fdf`: the five rows that the amendment names are edited (DP-D4, DP-D6), their witnesses run, and the size is read. The unit is finalized, and its pull request closes #166 and #167. **Continued again the same day** for #166 r2 and #167 r2, on the architect's ruling at `0ade97060` on the [feature proof](../reviews/disabled-press-1/feature-proof-claude.md): [the connected group's rows](#the-connected-groups-rows) are added, and [§Size](#size) names both changes that the text field's growth carries.
+**Written 2026-12-05 by the implementer, on `material-x/disabled-press-1`,** for #166 r2 and #167 r1, against [the plan](disabled-press-plan.md). The implementation at `6b2270f6c` followed the plan at `cbb9ae9f5` for #166 r1, and stopped at two existing row sets ([below](#the-stop)). **Continued the same day** for #166 r2, against the architect's amendment at `e899f6fdf`: the five rows that the amendment names are edited (DP-D4, DP-D6), their witnesses run, and the size is read. The unit is finalized, and its pull request closes #166 and #167. **Continued again the same day** for #166 r2 and #167 r2, on the architect's ruling at `0ade97060` on the [feature proof](../reviews/disabled-press-1/feature-proof-claude.md): [the connected group's rows](#the-connected-groups-rows) are added, and [§Size](#size) names both changes that the text field's growth carries. **And again** for #167 r3, on the architect's ruling at `ff129b1dd` on the [recheck](../reviews/disabled-press-1/recheck-claude.md): each connected-group row is also read with a consumer's inner corner.
 
 ## What changed
 
@@ -16,7 +16,7 @@
 ## Rows
 
 - `tests/support/disabled-press.ts`: `describeDisabledPress` (#167 properties 1 and 2) and `describeDisabledLinkFocus` (#166 properties 1 and 2), with a listener on a wrapper `<div>` after a focused `<button>`.
-- `tests/button/button-disabled-press.browser.test.ts`: `mx-button`, `mx-link-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button`, each by its own `disabled`, in a disabled `mx-button-group` and in a disabled `mx-connected-button-group`; `mx-split-button` pressed at each part; an `mx-button` pressed as the first and as the middle of three in a disabled `mx-connected-button-group` (#167 r2); #166's rows for `mx-link-button` from the three sources.
+- `tests/button/button-disabled-press.browser.test.ts`: `mx-button`, `mx-link-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button`, each by its own `disabled`, in a disabled `mx-button-group` and in a disabled `mx-connected-button-group`; `mx-split-button` pressed at each part; an `mx-button` pressed as the first and as the middle of three in a disabled `mx-connected-button-group`, on a group with no `--md-button-group-inner-corner-size` and on one where a consumer sets it to 12px (#167 r3); #166's rows for `mx-link-button` from the three sources.
 - `tests/fab/fab-disabled-press.browser.test.ts`: `mx-fab`.
 - `tests/list/list-item.browser.test.ts`: #166's rows for `mx-list-link-item` in an `mx-list`.
 - #166 property 3: #404's two rows in `tests/button/button.browser.test.ts` and `tests/button-group/button-group-disabled.browser.test.ts`, and core's three rows in `tests/traits/linkable.browser.test.ts`, read no `tabindex`. #413's two `mx-link-button` rows in `tests/button-group/button-group-leave.browser.test.ts`, one for each group, read no `tabindex` on the disabled anchor too (#166 r2, DP-D4).
@@ -49,12 +49,16 @@ The hovered-radius rows fail under no mutation, because no hover rule of the fam
 
 ### The connected group's rows
 
-#167 r2 property 2's witness: two cases of `describeDisabledPress`, an `mx-button` that is the first and one that is the middle of three in a disabled `mx-connected-button-group`. Each case presses that member, and its radius row reads the four corners of all three members. A member alone in the group has no inner corner, so the rows of a single member pass with the group's guard removed.
+#167 r3 property 2's witness: four cases of `describeDisabledPress`, an `mx-button` that is the first and one that is the middle of three in a disabled `mx-connected-button-group`, each on a group with no `--md-button-group-inner-corner-size` and on one where a consumer sets it to 12px. Each case presses that member, and its radius row reads the four corners of all three members. A member alone in the group has no inner corner, so the rows of a single member pass with the group's guard removed.
+
+The guard is two rules, one for each path by which an inner corner reaches the pressed member. The pressed path of the group's token renderer keeps the pressed token off the group's own inner corner, and the connected sheet's `::slotted(:active)` rule keeps a member's `--_inner-corner` from switching away from a consumer's value.
 
 | Reverted | Rows that fail, in Chromium, Firefox and WebKit | Record |
 | --- | --- | --- |
-| none | none: 14 passed in each engine | [`witness-connected-group.txt`](checks/witness-connected-group.txt) |
-| the connected group's `::slotted(:active)` guard: its sheet's rule and the pressed path of the group's token renderer | the radius row while pressed of both cases, and no other | the same |
+| none | none: 28 passed in each engine | [`witness-connected-group.txt`](checks/witness-connected-group.txt) |
+| both rules | the radius row while pressed of the four cases, and no other | the same |
+| the renderer's pressed path alone | the radius row while pressed of the first and the middle member on the group's own inner corner | the same |
+| the sheet's `::slotted(:active)` rule alone | the radius row while pressed of the first and the middle member on a consumer's 12px | the same |
 
 The probe is [`probes/witness-connected-group.sh`](probes/witness-connected-group.sh). Firefox and WebKit ran here because the witness names each engine.
 
@@ -75,7 +79,7 @@ After the amendment's edits, over `6b2270f6c`, with core rebuilt:
 - core: 34 files, 516 passed.
 - material-x typecheck, and format and lint of the changed test files.
 
-After the connected group's rows, over `0ade97060`: `button-disabled-press`, `fab-disabled-press` and `list-item`, 3 files, 175 passed; material-x typecheck; format and lint of the two changed test files.
+After the connected group's rows, over `0ade97060`: `button-disabled-press`, `fab-disabled-press` and `list-item`, 3 files, 175 passed; material-x typecheck; format and lint of the two changed test files. After the consumer's variant, over `ff129b1dd`: the same 3 files, 189 passed; material-x typecheck; format and lint of the changed test file.
 
 ## Size
 

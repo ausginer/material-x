@@ -6,6 +6,7 @@ import '../../src/button/link-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
+import { nextFrame } from '../browser.ts';
 import {
   createDisabledFixture,
   describeDisabledLinkFocus,
@@ -84,15 +85,23 @@ function createSplitButtonCase(
 const CONNECTED_GROUP_OF_THREE_HTML =
   '<mx-button>A</mx-button><mx-button>B</mx-button><mx-button>C</mx-button>';
 
+const CONSUMER_INNER_CORNER = '12px';
+
 // A member that is alone in a connected group has no inner corner, so only a
-// member beside another shows the pressed inner corners.
+// member beside another shows the pressed inner corners. The group's own inner
+// corner and a consumer's `--md-button-group-inner-corner-size` reach the
+// pressed member by different rules, so each is read.
 function createConnectedMemberCase(
   position: 'first' | 'middle',
+  innerCorner: string | null,
 ): DisabledPressCase {
+  const corner =
+    innerCorner == null ? "the group's" : `a consumer's ${innerCorner}`;
+
   return {
-    name: `mx-button, the ${position} of three in a disabled mx-connected-button-group`,
-    create: async () =>
-      await createDisabledFixture(
+    name: `${position} mx-button of three, ${corner} inner corner, in a disabled mx-connected-button-group`,
+    create: async () => {
+      const fixture = await createDisabledFixture(
         CONNECTED_GROUP_OF_THREE_HTML,
         position === 'first'
           ? 'mx-button:first-child'
@@ -106,7 +115,18 @@ function createConnectedMemberCase(
           ],
           element,
         ],
-      ),
+      );
+
+      if (innerCorner != null) {
+        fixture.element.parentElement!.style.setProperty(
+          '--md-button-group-inner-corner-size',
+          innerCorner,
+        );
+        await nextFrame();
+      }
+
+      return fixture;
+    },
   };
 }
 
@@ -118,8 +138,10 @@ describeDisabledPress([
   ...BUTTON_CASES,
   createSplitButtonCase('mx-button'),
   createSplitButtonCase('mx-icon-button'),
-  createConnectedMemberCase('first'),
-  createConnectedMemberCase('middle'),
+  createConnectedMemberCase('first', null),
+  createConnectedMemberCase('middle', null),
+  createConnectedMemberCase('first', CONSUMER_INNER_CORNER),
+  createConnectedMemberCase('middle', CONSUMER_INNER_CORNER),
 ]);
 
 describeDisabledLinkFocus(

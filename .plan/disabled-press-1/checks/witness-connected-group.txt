@@ -1,31 +1,79 @@
-# .plan/disabled-press-1/probes/witness-connected-group.sh, 2026-12-05, over 0ade97060 with the two rows added. Firefox and WebKit run here because #167 r2 property 2's witness reads each engine.
+# .plan/disabled-press-1/probes/witness-connected-group.sh, 2026-12-05, over ff129b1dd with the consumer's variant added (#167 r3). Firefox and WebKit run here because #167 r3 property 2's witness reads each engine.
 == chromium: unmutated
-      Tests  14 passed | 131 skipped (145)
+      Tests  28 passed | 131 skipped (159)
  Test Files  1 passed (1)
-== chromium: unguarded
+== chromium: both
  2 files changed, 2 insertions(+), 2 deletions(-)
-      Tests  2 failed | 12 passed | 131 skipped (145)
+      Tests  4 failed | 24 passed | 131 skipped (159)
      × should keep the radius of each .host while pressed
- FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
- FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+== chromium: renderer
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 26 passed | 131 skipped (159)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+== chromium: sheet
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 26 passed | 131 skipped (159)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should keep the radius of each .host while pressed
  Test Files  1 failed (1)
 == firefox: unmutated
-      Tests  14 passed | 131 skipped (145)
+      Tests  28 passed | 131 skipped (159)
  Test Files  1 passed (1)
-== firefox: unguarded
+== firefox: both
  2 files changed, 2 insertions(+), 2 deletions(-)
-      Tests  2 failed | 12 passed | 131 skipped (145)
+      Tests  4 failed | 24 passed | 131 skipped (159)
      × should keep the radius of each .host while pressed
- FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
- FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+== firefox: renderer
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 26 passed | 131 skipped (159)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+== firefox: sheet
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 26 passed | 131 skipped (159)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should keep the radius of each .host while pressed
  Test Files  1 failed (1)
 == webkit: unmutated
-      Tests  14 passed | 131 skipped (145)
+      Tests  28 passed | 131 skipped (159)
  Test Files  1 passed (1)
-== webkit: unguarded
+== webkit: both
  2 files changed, 2 insertions(+), 2 deletions(-)
-      Tests  2 failed | 12 passed | 131 skipped (145)
+      Tests  4 failed | 24 passed | 131 skipped (159)
      × should keep the radius of each .host while pressed
- FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the first of three in a disa… pressed > should keep the radius of each .host while pressed
- FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button, the middle of three in a dis… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+== webkit: renderer
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 26 passed | 131 skipped (159)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed (1)
+== webkit: sheet
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 26 passed | 131 skipped (159)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should keep the radius of each .host while pressed
  Test Files  1 failed (1)
