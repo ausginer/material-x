@@ -27,10 +27,7 @@ export type PageImage = Readonly<{ url: string; name: string }>;
  */
 const SIGNATURES: Readonly<Record<string, readonly Uint8Array[]>> = {
   png: [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
-  gif: [
-    new TextEncoder().encode('GIF87a'),
-    new TextEncoder().encode('GIF89a'),
-  ],
+  gif: [new TextEncoder().encode('GIF87a'), new TextEncoder().encode('GIF89a')],
 };
 
 /**
