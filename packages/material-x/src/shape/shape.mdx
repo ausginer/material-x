@@ -61,7 +61,7 @@ The shape fills the element's box. A box that isn't square stretches the shape, 
 
 ## Morphing
 
-Every shape is a `polygon()` of 120 points, so a transition or an animation between any two shapes interpolates them point by point. A few pairs, such as `boom` and `pixel-triangle`, cross themselves for part of the morph.
+Every shape is a `polygon()` of 120 points, so a transition or an animation between any two shapes interpolates them point by point. One pair, `boom` and `pixel-triangle`, crosses itself for part of the morph.
 
 <Source code={morphSnippet} language="css" />
 
@@ -87,6 +87,7 @@ The file's rule is `:where(:root)`, which has no specificity, so a page's rule t
   - Corners are rounded by circular arcs, with no smoothing.
   - A shape is a polygon of 120 points, within 0.75% of the box's side of its rounded outline. Every corner is a point.
   - A morph interpolates the points one by one, rather than matching the shapes' features as Compose's `Morph` does.
+  - A shape's outline reaches its box's sides along its longer side. Compose's `normalized()` leaves a shape short of them where its extreme lies on a rounded arc: Circle by about 0.8% of the side on each side.
 
 ## Changelog / stability
 

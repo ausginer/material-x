@@ -24,7 +24,11 @@
  * Changes from the source: corners are rounded by circular arcs, with no
  * smoothing, and scaled down where two cuts don't fit on one edge. A shape is
  * an outline of points, not cubics, and there is no `Morph`: each consumer
- * samples the outlines as it needs.
+ * samples the outlines as it needs. A shape is normalized by the extreme points
+ * of its outline, so its outline reaches the unit square's sides along its
+ * longer side. `RoundedPolygon.normalized()` scales by bounds that include the
+ * cubics' control points, which leaves a shape whose extreme lies on a rounded
+ * arc, such as Circle, short of the sides.
  */
 
 export type Point = Readonly<{ x: number; y: number }>;
@@ -249,7 +253,11 @@ function ellipse(rx: number, ry: number, steps: number): Point[] {
   });
 }
 
-/** `RoundedPolygon.normalized`: in the unit square, centred, scaled uniformly. */
+/**
+ * Scales `points` uniformly so that their longer side spans the unit square,
+ * and centres them in it. The bounds are the points' own extremes, so the
+ * outline touches the square's sides along that side.
+ */
 export function normalized(points: readonly Point[]): Point[] {
   const xs = points.map((p) => p.x);
   const ys = points.map((p) => p.y);

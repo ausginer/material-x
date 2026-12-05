@@ -45,7 +45,7 @@ As the plan's anchored probe, with `LAMBDA` 0.06 and `MU` 0.3, at 120 points, fr
 
 **Visual,** `tests/shape/shape.visual.browser.test.ts`: the 35 shapes at 48 px in one fixture, `shape-gallery.png`, and Cookie9Sided at 300 × 200 px, `shape-stretched.png`. They have no baselines yet: the pull request opens for `record-baselines`, and the owner reads them against Compose's image.
 
-In Chromium: the node project, 8 files and 461 rows; `tests/shape`, `tests/loading-indicator` and `preflight-restore.browser.test.ts` in the browser project, 66 rows; `tests/loading-indicator` in the spec project, 28 rows. The loading indicator's rows are unedited.
+In Chromium: the node project, 8 files and 461 rows, counted again in a clean tree after the feature proof's repairs ([run](checks/clean-tree-node.txt)); `tests/shape`, `tests/loading-indicator` and `preflight-restore.browser.test.ts` in the browser project, 66 rows; `tests/loading-indicator` in the spec project, 28 rows. The loading indicator's rows are unedited.
 
 ## Witnesses
 
@@ -81,6 +81,14 @@ No limit applies before the first release (`repo:RD-24`). No JavaScript entry ch
 ## Engines
 
 Chromium only, as the rule says. CI runs the browser rows in Firefox and WebKit, where SH-B2's hit testing and SH-B3's interpolation of `clip-path` are each engine's own.
+
+## Repairs after the feature proof
+
+On the architect's [rulings](shape-library-plan.md#rulings-on-the-feature-proof-2026-12-05) of 2026-12-05, from `45bd0c814`:
+
+- **`reviewer-1`:** the node project's global setup, `tests/support/build-package.node.ts`, runs `src/shape/generate.ts` after the manifest, so its one build writes the shape files from the tree under test before any file loads. Before this, only `just build` wrote them, and the node project never ran that step. **Witness**, [`checks/clean-tree-node.txt`](checks/clean-tree-node.txt): after `just clean-build`, with no `shape/` directory, `tests/shape/shape.node.test.ts` and `tests/package-entries.node.test.ts` load and run 387 rows. The whole node project, after another `just clean-build`, runs 8 files and 461 rows. At `ece093b16`, the review's run failed to load both files.
+- **`reviewer-2`:** `src/shape/definitions.ts`'s notice names the normalization among its _Changes from the source_, and the comment on `normalized` says what it does without calling it `RoundedPolygon.normalized`. `src/shape/shape.mdx`'s _Material 3 reference and deltas_ adds the delta: the outline reaches the box's sides, and Compose's `normalized()` leaves Circle about 0.8% of the side short of each side. The code, SH-T4 and the baselines don't change.
+- **`reviewer-3`:** `src/shape/shape.mdx`'s _Morphing_ names one pair that crosses itself, `boom` and `pixel-triangle`, as SH-T6 and [The sampler](#the-sampler) read it.
 
 ## Not done
 

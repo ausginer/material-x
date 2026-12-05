@@ -4,9 +4,9 @@
  *
  * It runs what `just build` runs: it collects the sheets' private properties,
  * which mangling reads, from the tree under test, runs `tsdown`, which writes the
- * package root, and then generates `custom-elements.json` from the same tree, so
- * a test reads the manifest of the tree under test and never one that an
- * earlier build left.
+ * package root, generates `custom-elements.json` from the same tree, and then
+ * writes the shape library's files, so a test reads the manifest and the shapes
+ * of the tree under test and never those that an earlier build left.
  * Vitest runs every project's global setup before any file starts, so no test
  * reads the tree during the build. A project evaluates this module in its own
  * module runner, so the first one to run it starts the build and keeps it on the
@@ -79,7 +79,7 @@ async function build(): Promise<string | null> {
     return libraryFailure;
   }
 
-  return await run([
+  const manifestFailure = await run([
     'aube',
     'exec',
     '--',
@@ -88,6 +88,12 @@ async function build(): Promise<string | null> {
     '--config',
     'cem.config.ts',
   ]);
+
+  if (manifestFailure) {
+    return manifestFailure;
+  }
+
+  return await run(['node', 'src/shape/generate.ts']);
 }
 
 export async function setup(project: TestProject): Promise<void> {
