@@ -44,3 +44,46 @@
 
 - The witness's pass copied the images with `mktemp -d` into `/tmp`, while `baselines.md` says _"into your scratch directory"_, and it ran `git fetch -q origin` in slot b. Neither changed the tree, which is what the definition and the stopping boundary require.
 - The probe's forced-colors reading of `mx-fab` and the split on `+999` in RTL are #525's. The report sends them to the coordinator, as the plan's _Not in this unit_ says.
+
+## Recheck of reviewer-1 to reviewer-3 and the second witness
+
+**Rechecked by the reviewer (Claude) on 2026-12-05,** on the coordinator's task, in slot b at `6f18e99a9` (`repo/baseline-review-1`, #539). The tree was clean. The rulings are the plan's [_The feature proof's findings_](../../baseline-review-1/baseline-review-plan.md#the-feature-proofs-findings) and _Work_ items 5 to 9, and `RD-112`'s amendment of 2026-12-05, from `39e9b1bea`. The remediation is `c4f4b854e` and `6f18e99a9`.
+
+**Result: all three findings are resolved. The second witness meets item 8 and no stopping condition, with one tier C finding in its record, reviewer-4.** `verify` passed on `6f18e99a9`, with `chromium`, `firefox` and `webkit` passing.
+
+### Scope
+
+- **Read:** the diff `d4ea28726..6f18e99a9` of `baselines.md`, `reviewer.md`, `RD-112`, the plan, the report and `witness-526.md`, and the new `witness-526-2.md` and its extract. #539's description, as it is now.
+- **The second witness, against its transcript, not only its extract.** Session `2dc6d648-32d4-4461-902c-bb067337703d`, sub-agent `agent-add18ed9e9af3461f`, in the Claude config directory's `projects/-workspaces-worktrees-b/`. I recounted with `jq`: the pass has 16 assistant entries and 6 requests, all `claude-sonnet-5-5` with `effort=medium` and `perTurnEffort=medium`. The reviewer has 16 entries and 9 requests, all `claude-opus-5-5` with `effort=high`. The pass made 5 `Bash`, 6 `Read`, 1 `Skill` and 1 `SubagentHandback` calls. The launch input, the pass's prompt and its meta are as the witness quotes them. Each matches the extract.
+- **The pass's tool results,** which the extract doesn't carry. Its `Bash` calls printed the copy's headings of `search.md` and its lines 296 to 364, which are _Measurements_ with _Search bar_, _Focused search_, _Contained style_ and _Divided style_. They also printed the search plan's lines that match its `grep`, its line 11 included. The pass read `search.md` from slot b's tree, not from the recorded commit. The file is the same at `c4f4b854e` and at `72e68fd7f`.
+- **Not repeated:** the slot's clean tree after the run, which can't be read after the fact, and the stream's cost, which isn't kept. #543 has no comment and no review now.
+- **Not covered:** I didn't launch `baselines` myself, and I didn't judge #543's images, which are #542's.
+- **Engines and mutations:** none apply. The remediation changes Markdown only.
+- **Checks:** `oxfmt --check` on this file, `git diff --check`, and this section's links checked by hand against the files.
+
+### reviewer-1: resolved
+
+- `baselines.md`'s return says property 5 as amended: for each image, the pages it was read against by their paths in the spec copy, and an image read against no page says so. `reviewer.md` reports an approval without the pages as one, as property 6 says.
+- **The second witness shows the pass finding the page itself.** The launch names no page. The pass called `Skill` `use-m3-spec`, found `m3-spec/pages/components/search.md` through `git ls-tree`, read its headings and _Measurements_, and named that page for each of the six images. Each verdict's measurements are in the lines it read: the 56dp height and start-aligned label in _Search bar_'s table, and the docked 360dp to 720dp width in _Contained style_'s.
+- **The new stopping condition isn't met.** Every image names a page, and the pass read that page. The return's _Color_, of which it read only the heading, is a section of a page that it read. The implementer names it.
+- The pass opened no figure, and its return says so. The reviewer reported that scope for every approval, as property 6 asks. Whether a figure decides any of the four approvals is #542's question.
+
+### reviewer-2: resolved
+
+`witness-526.md` §Models and launches and the report's witness bullet each keep the sentence they correct and carry a dated correction that cites the extract: the pass's 14 entries carry `effort=medium` on `claude-sonnet-5-5`. Both links resolve. #539's description no longer says the effort can't be shown, and says the transcript shows Sonnet at `medium`.
+
+### reviewer-3: resolved
+
+`reviewer.md` and the plan's bullet now say that a recheck routed for a pending inspection inspects every image that the proposal adds or changes, and that a recheck of a proposal that a remediation updated inspects its changed images only. That is `RD-112` property 2's first and third bullets. `coordinator.md` is unchanged and already agreed.
+
+### reviewer-4: tier C: the second witness says every verdict cites what the pass read, but V4's hold attributes a sentence of the plan to the page
+
+- **Current behaviour.** The pass's V4 hold says _"The Measurements section says: 'Figure `specs-17` draws the full-screen bar with 12dp margins'"_. `witness-526-2.md` says _"Each verdict above cites Measurements or Focused search, which it read"_, and the coordinator's prompt and the report name only one overstatement, _Color_.
+- **Evidence.** `search.md` has no such sentence. It is line 11 of the search plan at `72e68fd7f`, the plan's own reading of figure `specs-17`, and the pass's `grep` of the plan printed it. The lines of the page that the pass read give the figure's caption and its cache name, not its margins. The pass opened no figure.
+- **Why it is a problem.** Amended property 5 names the pages so that the record shows what each verdict rests on. Here the return presents the plan's reading of a figure as the page's text. reviewer-1 found the same reliance in the first witness. The witness records it as a reading of the page. The V4 defect itself stands on S8, which the pass quotes correctly and the reviewer confirmed, and the page itself gives 12dp margins for the focused bar.
+- **Required property.** The witness's account of which verdicts rest on the page's text matches the pass's calls. The new stopping condition is stated at the level of a page, and it isn't met here. Whether a return that attributes the plan's citation to the page bears on property 3's model is for the architect.
+
+### Observations, not findings
+
+- The pass read the page from slot b's tree, not from the recorded commit. They don't differ here. `RD-112` names the spec copy, not a commit.
+- With all six images new, the second witness doesn't exercise the comparison with a base version. The witness says so.
