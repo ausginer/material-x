@@ -8,7 +8,7 @@ The unit of #560, on `material-x/owner-review-2026-12-05`. It finishes the owner
 - The owner's commits `280b59fc6`, `3fc8a5f2c`, `3d734a2ea` and `4bedbc4a1` on `78e7529b7`. The last one repairs `mx-top-app-bar`, which `3d734a2ea` broke.
 - The coordinator's prompts of 2026-12-05, and Mx Architect Explainer's F2, which the coordinator relayed.
 - Read at `4bedbc4a1`. Its tree differs from `3d734a2ea` only in `top-app-bar.ts`.
-- Decisions: `repo:RD-128`, `repo:RD-129`, `repo:RD-130` and `repo:RD-131`, minted for this unit. They build on `repo:RD-79`, `repo:RD-93`, `repo:RD-125` and `repo:RD-126`.
+- Decisions: `repo:RD-128` to `repo:RD-132`, minted for this unit, and the owner's answers of 2026-12-05. They build on `repo:RD-79`, `repo:RD-93`, `repo:RD-125` and `repo:RD-126`.
 
 ## Readings
 
@@ -48,10 +48,10 @@ Each item states the property that the finished state has, and the row that show
 | TS 2, `setAttribute` | Settled, done by the owner | Part A item 11 for the sweep |
 | TS 3, form controllers in core | Decided by the architect | `RD-130` |
 | TS 4, aliases | Settled | `RD-128` property 2 |
-| TS 5, no reparenting | Rule and split settled; reach and name open | `RD-129`, with Q1 and Q2 |
-| TS 6, `menu-item-core.ts` | Rule settled; reach open | `RD-131`, with Q1 |
+| TS 5, no reparenting | Settled on Q1 (c); the name held | `RD-129`; its Q2 is paused |
+| TS 6, `menu-item-core.ts` | Settled on Q1 (a) | `RD-131` |
 | CSS, nesting | Settled | `RD-128` property 3 |
-| F2, the top app bar's scroll observation | Question | Q5 below |
+| F2, the top app bar's scroll observation | Settled, an exception, no code | `RD-132` |
 
 **TS 1 (`RD-128` property 1).** `mx-select` and `mx-menu` have no member outside the constructor that needs a private one. Their fields, accessors and methods become local variables and closures in the constructor. `mx-select`'s `#sync` is the context provider's callback until `RD-126` replaces the provider, and it is a closure like the others.
 
@@ -61,32 +61,28 @@ Each item states the property that the finished state has, and the row that show
 - `this.shadowRoot!` after `useCore` in `connected-button-group.ts`, `option.ts`, `menu-item.ts` and `circular-progress-indicator.ts`;
 - any alias that the work of Part B adds or that the merges of `main` bring.
 
-A helper that receives only the host, such as `useNotchedOutline`, keeps reading `host.shadowRoot!`, unless `RD-129` Q1 (c) makes it take the element.
+A helper that receives only the host reads no `host.shadowRoot!` for an element any longer, by `RD-129` property 5. It still reads it to adopt its own sheet.
 
 **CSS (`RD-128` property 3).** At `4bedbc4a1`, six sheets repeat a host selector over two or more top-level rules: the navigation item, the navigation rail, the linear and circular progress indicators, the radio and the checkbox. The census is [`probes/host-groups.mjs.txt`](probes/host-groups.mjs.txt), run as `node host-groups.mjs $(find src -name '*.css')` from `packages/material-x`. It reads top-level rules only, so the implementer also reads the rules inside each `@media` block, and runs it again after each merge of `main`.
 
 **TS 3 (`RD-130`).** Core gets `useFormDisabled` and `useFormReset`, and `formDisabledCallback` passes `disabled` on. The four users in material-x move to them.
 
-**TS 5 (`RD-129`).** The owner's commit already moved `mx-switch`'s activator into its template and split the three cores. Part A items 1, 2 and 7 finish that. Q1 decides whether the outline, the live region and the list items' shared parts move into templates, and Q2 decides the switch core's name.
+**TS 5 (`RD-129`).** The owner's commit already moved `mx-switch`'s activator into its template and split the three cores. Part A items 1, 2 and 7 finish that. On Q1 (c), property 3 moves the lasting elements of four helpers into templates: the ripple's `.ripple` element, the notched outline, the live region and the list items' shared parts. Property 5 makes every helper take the elements that it acts on as arguments. Both decisions list their places. The switch's core keeps its names and its structure while Q2 is paused.
 
-**TS 6 (`RD-131`).** The places are `menu-item-core.ts`, `reorder-event.ts` and `sortable-item.ts`. Q1 decides whether the rule reaches `src/core/`.
+**TS 6 (`RD-131`).** The places are `menu-item-core.ts`, `reorder-event.ts` and `sortable-item.ts`, all in material-x's component directories. The rule is in `CONTRIBUTING.md`.
 
-## Questions for the owner
+## The owner's answers, 2026-12-05
 
-Each question is in its decision with its options and costs. Here is each one, with the architect's recommendation.
+Relayed by the coordinator. The architect recorded each in its decision.
 
-- **Q1, `RD-129` Q1: which helpers may no longer add lasting elements to a shadow tree?** Recommended: **(a)**, all three that do today. The outline, the live region and the list items' shared parts move into templates, for about twenty-five lines of repeated markup.
-- **Q2, `RD-129` Q2: what is the switch's core called?** Recommended: **(a)** `CheckableHost.ts`, with `useCheckableHostCore` and `useCheckableHostBehavior`.
-- **Q3, `RD-131` Q1: do module names in `src/core/` follow the rule too?** Recommended: **(a)** no. Nothing there reads as an element.
-- **Q4: the order against #555.** Below.
-- **Q5, F2: does `mx-top-app-bar` keep observing the document's scroll?** Its IntersectionObserver has `root: document`, and its target is a one-pixel `popover="manual"` element of its own shadow tree, which the top layer places against the initial containing block. Under `RD-125` property 1 the component takes no account of the document, and property 6 doesn't list this place.
-  - **(a) An exception by `RD-125`'s rule. Recommended.** A new decision names the need: Material's on-scroll container colour and the public `@cssstate scrolled`, which means that the page is scrolled away from its start. It also names the bound: one pixel of the component's own shadow tree, observed against the document's scroll, and nothing else of the page. `RD-125`'s list gets the place with that decision beside it. No code changes.
-  - **(b) Rework the component** so that the page gives the scroll state, through an attribute that the page sets. **Cost:** the public `scrolled` state stops being automatic, every page writes a scroll listener, and the top app bar's 84 rows change.
-  - **(c) Drop the scrolled state.** **Cost:** Material's on-scroll colour is lost.
+- **Q0:** the unit goes to the implementer.
+- **Q1, `RD-129` Q1: (c).** In the owner's words: he had already started this migration in his pull request, so let's finish it. The options named three helpers, and `useRipple` is a fourth: it adds a lasting `.ripple` element. `RD-129` property 3 now names it.
+- **Q2, `RD-129` Q2: paused.** The owner wasn't asking for a new name. He asks why `CheckableCore` can't become part of the switch, since both cores do the same job. He is discussing it with Mx Architect Explainer, and the result comes through the coordinator. Until then the switch's core keeps its names and its structure.
+- **Q3, `RD-131` Q1: (a).** The rule covers only the component directories, and only in material-x.
+- **Q4: (a).** This unit goes before #555's implementation, after #559, #546, #547 and #557 merge. #555's plan is amended to match, on its branch.
+- **Q5, F2: (a).** An exception to `RD-125`, which `RD-132` records. It needs no code. In the owner's words: every rule has exceptions, and that's normal.
 
-  **Recommendation: (a).** The state is the component's documented contract, and the bound keeps the exception to one element of the component's own tree. The architect records it as a decision on the owner's answer. It needs no code, so it goes with this unit. Under (b) or (c) the work leaves the unit, and the architect registers it as a finding.
-
-None of the questions blocks Part A or the settled parts of Part B. Each answer changes only the item that it names.
+What the options and recommendations were is in the plan at `2e3e65f1c`.
 
 ## The work
 
@@ -94,15 +90,21 @@ None of the questions blocks Part A or the settled parts of Part B. Each answer 
 2. `RD-130`: the two controllers in core, their tests, README rows and entries. Then the four users in material-x. Core is rebuilt before material-x's typecheck.
 3. `RD-128` property 1: `mx-menu`, then `mx-select`.
 4. `RD-128` property 2: the places above.
-5. `RD-129`: the answer to Q2. Then the answer to Q1. Under (a), `useNotchedOutline`, `useAriaNotifyPolyfill` and `useListItemCore` take their element as an argument, and the templates of `mx-select`, the text fields, `mx-sortable-list`, `mx-list-button-item` and `mx-list-link-item` hold it.
-6. `RD-131`: the three modules, and Q3's answer. The rule goes into `CONTRIBUTING.md` Part I, _Naming and self-documentation_, with its change-record row.
+5. `RD-129` properties 3 and 5, in this order:
+   - `useRipple` takes its `.ripple` element. The template of each component that has a ripple holds it, in the container where `useRipple` appends it at `4bedbc4a1`.
+   - `useNotchedOutline`, `useAriaNotifyPolyfill` and `useListItemCore` take their elements. The templates of `mx-select`, the text fields, `mx-sortable-list`, `mx-list-button-item` and `mx-list-link-item` hold them.
+   - The helpers that find elements take them instead, from property 5's list and from the implementer's own search.
+
+   Nothing of the switch's core changes beyond Part A while `RD-129` Q2 is paused.
+
+6. `RD-131`: the three modules of property 3. The rule is already in `CONTRIBUTING.md`.
 7. `RD-128` property 3: the sheets.
-8. The status sentences of `RD-128` to `RD-131`, after the pull request is ready, as `documentation.md` §6 says.
+8. The status sentences of `RD-128` to `RD-131`, after the pull request is ready, as `documentation.md` §6 says. `RD-132` holds without code, and its sentence stays as it is.
 9. The report, `owner-review-report.md`, with the rows, the sizes and each place that a property reached.
 
 ## Rows
 
-- **Existing rows pass unchanged.** That covers every behavior, spec and visual row of material-x and core, with no visual baseline recorded again. Parts A and B change no drawing except item 6, which brings back the drawing of `78e7529b7`.
+- **Existing rows pass unchanged.** That covers every behavior, spec and visual row of material-x and core, with no visual baseline recorded again. Parts A and B change no drawing except item 6, which brings back the drawing of `78e7529b7`. Moving an element into a template must not change a drawing. The ripple's element keeps its place in the tree, so its visual rows stay as they are.
 - **New rows:** Part A items 3, 5 and 6. For `RD-130`, core's rows:
   - `useFormDisabled`'s callback gets `true` and then `false` as the element's own `disabled` attribute is set and removed;
   - it gets the same as a `<fieldset>` around the element is disabled and enabled;
@@ -113,7 +115,7 @@ None of the questions blocks Part A or the settled parts of Part B. Each answer 
 
 ## Size
 
-Report the Brotli size of each material-x entry that changes, and of core's new entries, before and after, with each package's size bench. `RD-128` property 1 should shrink `mx-select` and `mx-menu`, because a minifier renames local variables and keeps `#private` names. Q1 (a) moves markup from helpers into templates. The report explains any entry that grows by more than 1%.
+Report the Brotli size of each material-x entry that changes, and of core's new entries, before and after, with each package's size bench. `RD-128` property 1 should shrink `mx-select` and `mx-menu`, because a minifier renames local variables and keeps `#private` names. `RD-129` properties 3 and 5 move markup from helpers into templates and lookups from helpers into constructors. The report explains any entry that grows by more than 1%.
 
 ## Order against other work
 
@@ -124,11 +126,11 @@ These units touch the same files. At `4bedbc4a1`:
 - **#547** (`interactive-card-1`) adds the interactive cards. **#557** (`forced-colors-1`) adds `@media (forced-colors: active)` rules to fifteen sheets, among them the navigation item's.
 - **#555**'s plan (`RD-126`) rewrites the button family's group link in `useButtonBehavior`, the select and the option, the sortable list and the navigation. It starts after #559 merges, and it has no implementation yet.
 
-**Recommended order:**
+**The order:**
 
 1. #559, #546, #547 and #557 merge first, in their own order. Each is ready or near it.
 2. Then this unit merges `main` and applies its properties to what they added: the link icon button's and the link FAB's cores, the cards, and the new forced-colours rules.
-3. **Q4: #560 before #555's implementation. Recommended.** #555 then writes its accessors in the shapes that `RD-128`, `RD-129` and `RD-130` set, and its plan's readings of the links stay true, because this unit changes no link. The cost is that #555 waits for this unit. **The other order** lets #555 start as soon as #559 merges. This unit then applies `RD-128` property 1 to `mx-select` after `RD-126` rewrites the select's link, and resolves `useButtonBehavior` against #555's version. If the owner takes the recommended order, #555's plan's _Order against other work_ gets an amendment on its own branch.
+3. **#560 goes before #555's implementation,** on the owner's answer to Q4. #555 then writes its accessors in the shapes that `RD-128`, `RD-129` and `RD-130` set. Its plan's readings of the links stay true, because this unit changes no link. #555's plan's _Order against other work_ is amended on its branch to match.
 
 ## Stopping boundary
 
@@ -136,17 +138,17 @@ The implementer stops and returns to the architect when:
 
 - an existing row changes its outcome in an engine and this plan doesn't name the change;
 - a place that a property reaches can't meet it without a change in behavior or drawing;
-- the answer to Q1, Q2, Q3 or Q4 hasn't come when the work reaches the step that needs it. The steps before it go on;
+- the work would need `RD-129` Q2's answer: a change to the switch's core other than Part A's. The other steps go on;
 - the sizes grow by more than 1% in an entry, with no reason that the report can give.
 
-The unit is done when Part A and Part B hold, every row passes in the three engines on `verify`, and the report is written. Q5 doesn't hold up the unit.
+The unit is done when Part A and Part B hold, except what waits for `RD-129` Q2, every row passes in the three engines on `verify`, and the report is written. If Q2's answer comes during the unit, the architect amends this plan for it.
 
-**The owner's review points are this unit's work items, not findings,** on his word of 2026-12-05, relayed by the coordinator. They are repaired in place on this branch. A finding is registered only for work that leaves the unit, such as F2 under Q5 (b) or (c).
+**The owner's review points are this unit's work items, not findings,** on his word of 2026-12-05, relayed by the coordinator. They are repaired in place on this branch. A finding is registered only for work that leaves the unit. None does at present: F2 is `RD-132`'s exception.
 
 **The feature proof** reads the owner's four commits, `280b59fc6`, `3fc8a5f2c`, `3d734a2ea` and `4bedbc4a1`, together with the implementer's repairs, against `78e7529b7`. Where one of the owner's changes is meant to change behavior, a row may change with it, and the report names each changed row and the change that it follows. Part A restores the behavior of `78e7529b7` everywhere else.
 
 ## Out of scope
 
 - `RD-126`, #555's unit.
-- Places of `RD-125` property 6 other than F2.
+- The places of `RD-125` property 6. F2 isn't one of them: it is `RD-132`'s exception.
 - The owner's split-button classes `.lead` and `.tail` in place of type selectors stay. The review states no rule for them, so this unit applies none to other sheets.
