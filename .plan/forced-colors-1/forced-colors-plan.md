@@ -135,3 +135,15 @@ The implementer stops and returns to the architect if:
 **Stopping boundary:** an assigned element that the package colors and that its forced-colors rule can't draw in the content color without `!important`.
 
 **Next:** the implementer, then the feature proof of the repairs.
+
+## Ruling on the repairs' feature proof: images in the other parts (2026-12-05)
+
+**By the architect, on the coordinator's task,** on `reviewer-3` (B) of the [feature proof of the repairs](../reviews/forced-colors-1/feature-proof-repairs-claude.md), at `3a9a61497`, read at `79c8abcc3`, with its [transcript](../reviews/forced-colors-1/checks/repairs-3a9a61497.txt) §2, mutations Mb, Mn and Mo.
+
+- **The rows are owed.** [`repo:RD-127`](../decisions/RD-127.md) property 2 keeps an assigned image's or video's forcing on every part that property 1 names, and #240's witness 11 is that property's witness. The witness tied its image to the selected list item by an antecedent that its sentence didn't mean to narrow, so it is met as worded and still doesn't witness the property. Without a row, the declaration in the button's, the navigation item's and the option's sheet can go and nothing fails, while an image there loses the user's forced colors.
+- **#240 is amended to revision 5:** witness 11 names the image rows for each kind of element in property 1's list, says that they pass at `9a0357551` too, where nothing set `none`, and asks each to fail without its own element's declaration in each engine that emulates forced colors. The list item's present row is one of them.
+- **No change to `RD-127`.**
+
+**Work, on this branch:** the rows that #240's witness 11 asks for at revision 5, beside the list item's row, and the report's witness table with them.
+
+**Next:** the implementer, with the repairs of `reviewer-1`, `reviewer-2` and `reviewer-4`.
