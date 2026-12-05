@@ -40,7 +40,7 @@
 
 ### 5. `EventEmitter`
 
-Its users are the two providers of reading 1 that broadcast attributes. `RD-126` Q1 has the rest.
+Its users are the two providers of reading 1 that broadcast attributes. `RD-126` Q1 has the rest, and its answer deletes it.
 
 ## The design
 
@@ -97,7 +97,7 @@ The existing rows of the button family, the groups, the select, the lists and th
 4. The select and the option.
 5. The sortable list and the list items.
 6. The navigation bar and the navigation item.
-7. The removals of `RD-126` property 11, and `EventEmitter` by the owner's answer to Q1, with core's manifest, `files.json` and tests.
+7. The removals of `RD-126` property 11, in material-x and in core: `useContext` and `EventEmitter` with their exports, `files.json` entries, README row and tests. Core is rebuilt before material-x's typecheck.
 8. The report, `parent-child-report.md`, with the rows, the probe and the sizes.
 
 ## Size
@@ -111,7 +111,6 @@ The implementer stops and returns to the architect when:
 - an existing row changes its outcome in an engine and the plan doesn't name the change;
 - P-1 fails in an engine and the registration's fallback can't keep the split button's drawing;
 - a link needs a value or a direction that reading 1 doesn't list;
-- the owner hasn't answered `RD-126` Q1 when step 7 starts. Steps 1 to 6 don't wait for it.
 
 ## Order against other work
 
@@ -121,4 +120,13 @@ The unit starts from `main` after #166's and #167's unit (`material-x/disabled-p
 
 - `RD-125` property 6's first three places, #553 and #554.
 - `RD-116`'s nested items in `useRovingTabindex`, an exception by `RD-125` property 2.
-- `useContext` in `@ydinjs/core`, which stays.
+
+## The owner's answers, 2026-12-05
+
+Relayed by the coordinator, and recorded in [`RD-126`](../decisions/RD-126.md)'s amendment of the same day.
+
+- **The unit goes to an implementer** as #555, after #166's and #167's unit (`material-x/disabled-press-1`) merges, as _Order against other work_ says.
+- **Q1 (a) and Q2 (a):** core deletes `EventEmitter` and `useContext` in this unit, in step 7. Nothing else in the plan changes, and PC-T9 stands.
+- **`main` has moved** since `07befdfaf`: #551 merged `RD-125`, and #556, its Q1 answer and clarifications, is queued. The implementer merges `main` before starting, and the readings stay those of `07befdfaf` except where `main` changed a file they read.
+
+**Owed after the merge, by the architect:** `CONTRIBUTING.md` Part I, _Parent and child components_, as #556 writes it, names `useProvider` and `useContext`, which this unit deletes. A documentation unit of its own rewords the sentence without them.
