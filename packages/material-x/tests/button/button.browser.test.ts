@@ -5,6 +5,7 @@ import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
 import { contextResolved, nextFrame } from '../browser.ts';
+import { readLinks } from '../link-form.ts';
 
 type ButtonTag = 'mx-button' | 'mx-icon-button';
 
@@ -331,3 +332,31 @@ describe('mx-link-button', () => {
     expect(click).not.toHaveBeenCalled();
   });
 });
+
+// Only Chromium exposes its accessibility tree to the test.
+describe.runIf(server.browser === 'chromium')(
+  'mx-link-button accessibility tree',
+  () => {
+    function create(href: string | null, disabled: boolean): void {
+      const element = createElement('mx-link-button');
+      element.id = 'link';
+      element.textContent = 'Destination';
+      element.href = href;
+      element.disabled = disabled;
+    }
+
+    it('should not be a link without href', async () => {
+      create(null, false);
+
+      expect(await readLinks('link')).toEqual([]);
+    });
+
+    it('should be a link named by its text when disabled', async () => {
+      create('/destination', true);
+
+      expect(await readLinks('link')).toEqual([
+        { role: 'link', name: 'Destination' },
+      ]);
+    });
+  },
+);

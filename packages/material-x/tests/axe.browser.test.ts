@@ -103,6 +103,16 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-link-button href="#x" disabled>Go</mx-link-button>',
     },
   ],
+  'mx-link-icon-button': [
+    {
+      state: 'enabled',
+      html: `<mx-link-icon-button href="#x" aria-label="Edit">${ICON}</mx-link-icon-button>`,
+    },
+    {
+      state: 'disabled',
+      html: `<mx-link-icon-button href="#x" aria-label="Edit" disabled>${ICON}</mx-link-icon-button>`,
+    },
+  ],
   'mx-icon-button': [
     {
       state: 'enabled',
@@ -344,6 +354,16 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'disabled',
       html: `<mx-fab disabled aria-label="Add">${ICON_SLOT}</mx-fab>`,
+    },
+  ],
+  'mx-link-fab': [
+    {
+      state: 'icon only',
+      html: `<mx-link-fab href="#x" aria-label="Add">${ICON_SLOT}</mx-link-fab>`,
+    },
+    {
+      state: 'extended and open',
+      html: `<mx-link-fab href="#x" extended="open">${ICON_SLOT}Add</mx-link-fab>`,
     },
   ],
   'mx-icon': [
