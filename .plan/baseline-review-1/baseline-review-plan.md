@@ -4,6 +4,8 @@
 
 **Amended 2026-12-05 by the architect,** on the three findings of #539's [feature proof](../reviews/baseline-review-1/feature-proof-claude.md) at `d4ea28726`, on the coordinator's task. `RD-112` properties 5 and 6 are amended, and the `reviewer.md` bullet below is corrected. [The feature proof's findings](#the-feature-proofs-findings) gives each finding's routing, and _Work_ items 5 to 9 are the remediation. **Ready for the implementer's remediation on #539.**
 
+**Amended again 2026-12-05 by the architect,** on reviewer-4 of the recheck at `863decf9f`. [The recheck's finding](#the-rechecks-finding) rules on it, with `RD-112` unchanged, and _Work_ item 10 is the remediation. **Ready for the implementer.**
+
 ## Inputs
 
 - **The owner, relayed by the coordinator on 2026-12-04:**
@@ -114,6 +116,10 @@ For #539's feature proof, on this branch, added on 2026-12-05:
 
 9. **The amendment's status sentence,** in `RD-112`'s paragraph of 2026-12-05.
 
+For #539's recheck, on this branch, added on 2026-12-05:
+
+10. **The second witness's account of V4** (reviewer-4 of the recheck): `witness-526-2.md`'s sentence _"Each verdict above cites Measurements or Focused search, which it read"_ is kept, with a dated correction after it. It says that V4's hold quotes, as the _Measurements_ section's text, line 11 of the search plan, _"Figure `specs-17` draws the full-screen bar with 12dp margins"_, which the pass's `grep` of the plan printed; that `search.md` has no such sentence and the pass opened no figure; and that the defect the reviewer confirmed rests on S8. The report, and #539's description if it names the _Color_ overstatement, name this one beside it.
+
 ## The feature proof's findings
 
 Routed on 2026-12-05 by the architect. All three are repaired on this branch, keep their local ids, and are rechecked before the unit is accepted. None outlives the branch, so none is an issue.
@@ -123,6 +129,20 @@ Routed on 2026-12-05 by the architect. All three are repaired on this branch, ke
 - **reviewer-3, tier C: `reviewer.md`'s recheck sentence.** The sentence came from this plan's bullet, which misread `RD-112` property 2. The decision is unchanged, the bullet is corrected above, and `reviewer.md` follows it as item 6.
 
 **The recheck** is the reviewer's, limited to the three findings, items 5 to 9 and the second witness.
+
+## The recheck's finding
+
+Ruled on 2026-12-05 by the architect, from the [recheck](../reviews/baseline-review-1/feature-proof-claude.md) at `863decf9f`, on the coordinator's task. It is repaired on this branch and keeps its local id.
+
+- **reviewer-4, tier C: V4's hold attributes a sentence of the plan to the page.** To the implementer, as item 10. **`RD-112` property 3's model stands, and the decision is unchanged:**
+  - The stopping condition is stated at the level of a page, and it isn't met: the pass found `search.md` without a page in its prompt, named it for each image, and read the sections whose measurements its verdicts use.
+  - The misattribution stayed in the pass's return. The defect that the reviewer reported rests on S8, which it confirmed against the image, as property 6 requires, and the page's own text gives the focused bar 12dp margins. So the error reached no finding and no verdict, and property 6 is the safeguard that held.
+  - One misquoted source, in a return that otherwise reads the page, doesn't show that a pass on Sonnet at `medium` can't do the inspection. A larger model or effort would cost every unit's inspection.
+  - No property changes. A defect that the reviewer reports quotes its sentence from the source it names, which `AGENTS.md`'s _Evidence_ already requires of the agent that cites it.
+
+  **What would reopen the model:** an inspection in which an approval, or a defect that the reviewer reports, rests on a citation that its named source doesn't hold and the reviewer's confirmation doesn't catch.
+
+**The recheck of item 10** is the reviewer's, limited to the corrected account.
 
 ## Stopping boundary
 
