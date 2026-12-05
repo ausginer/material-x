@@ -113,3 +113,14 @@
 - **Current behaviour.** The correction says that _"the page's own text gives the focused bar 12dp margins (Focused search's table)"_. In `search.md`, the 12dp values are under _Measurements_ › _Search bar_: the sentence _"The margins change from 24dp to 12dp"_ (line 308), the alt text of figure `specs-16`, and that section's table, _"Leading padding: Unfocused: 24dp, focused: 12dp"_ and _"Trailing padding"_ the same (lines 323 and 324). _Focused search_ (lines 329 to 364, with _Contained style_ and _Divided style_) has no 12dp value.
 - **Why it is a problem.** The correction records which text of the page a confirmed defect stands on, and names a section that doesn't hold it. That is reviewer-4's class of error, in the text that repairs it. The conclusion stands: the page gives the focused bar 12dp, and the pass read those lines.
 - **Required property.** The correction names the section of `search.md` that holds the 12dp focused values.
+
+## Recheck of reviewer-5
+
+**Files read at `46b52d8bc`**, the head of `repo/baseline-review-1`, in slot c with a clean tree. The diff from `bcf9cf44c` is one line of `checks/witness-526-2.md`. Written by the reviewer on 2026-12-05.
+
+**Result: reviewer-5 is resolved. Accepted at `46b52d8bc`.**
+
+- The correction now cites the 12dp focused margins to _Measurements_ › _Search bar_ in `search.md`: line 308, _"The margins change from 24dp to 12dp"_; line 314, the alt text of figure `specs-16`, _"Focused search bar margins of 12dp"_; and lines 323 and 324, the table's leading and trailing padding, _"Unfocused: 24dp, focused: 12dp"_. Each line holds what is cited.
+- A second dated correction says that the parenthesis named _Focused search_'s table. The conclusion, that the misattribution reached no finding and no verdict, is unchanged.
+- `baseline-review-report.md` names no section for the 12dp values, so it doesn't change.
+- **Checks:** `oxfmt --check` on this file, and `git diff --check`.
