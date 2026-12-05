@@ -1,0 +1,78 @@
+// Probe for the architect's ruling on W7's two stops. Copied to
+// packages/material-x/tests/probe-disabled-anchor.browser.test.ts to run, and
+// removed after. Plain anchors in the light DOM, with no material-x element:
+// what a click listener and `role="link"` do to an anchor without `href`.
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+
+type Case = Readonly<{
+  name: string;
+  attributes: Readonly<Record<string, string>>;
+  listener: boolean;
+}>;
+
+const CASES: readonly Case[] = [
+  { name: 'no href', attributes: { 'aria-label': 'Download' }, listener: false },
+  { name: 'no href, click listener', attributes: { 'aria-label': 'Download' }, listener: true },
+  {
+    name: 'no href, role=link, aria-disabled, tabindex=-1',
+    attributes: { 'aria-label': 'Download', role: 'link', 'aria-disabled': 'true', tabindex: '-1' },
+    listener: false,
+  },
+  {
+    name: 'no href, role=link, aria-disabled, tabindex=-1, click listener',
+    attributes: { 'aria-label': 'Download', role: 'link', 'aria-disabled': 'true', tabindex: '-1' },
+    listener: true,
+  },
+  { name: 'href', attributes: { 'aria-label': 'Download', href: '#x' }, listener: false },
+];
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe.each(CASES)('$name', ({ name, attributes, listener }) => {
+  it('reads', async () => {
+    const fixture = document.createElement('div');
+    fixture.id = 'probe';
+    const anchor = document.createElement('a');
+    for (const [key, value] of Object.entries(attributes)) {
+      anchor.setAttribute(key, value);
+    }
+    // The icon's ligature, hidden as `mx-icon` hides its glyph's text.
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = 'download';
+    anchor.append(icon);
+    if (listener) {
+      anchor.addEventListener('click', () => {});
+    }
+    fixture.append(anchor);
+    document.body.append(fixture);
+    await nextFrame();
+
+    const { default: axe } = await import('axe-core');
+    const { violations, incomplete } = await axe.run(fixture, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    const axeIds = [
+      ...violations.map(({ id }) => id),
+      ...incomplete.map(({ id }) => `${id} (incomplete)`),
+    ].toSorted();
+
+    let tree = 'not read';
+    if (server.browser === 'chromium') {
+      const root = await commands.readAccessibilityTree('#probe');
+      const walk = (node: { role: string; name: string; children: readonly unknown[] }): string[] => [
+        ...(['link', 'generic', 'StaticText'].includes(node.role) ? [`${node.role} "${node.name}"`] : []),
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        ...(node.children as typeof node[]).flatMap(walk),
+      ];
+      tree = walk(root as never).join(', ');
+    }
+
+    console.log(`[probe] ${server.browser} | ${name} | tree: ${tree} | axe: ${axeIds.join(' ') || 'none'}`);
+    expect(true).toBe(true);
+  });
+});

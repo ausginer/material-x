@@ -125,6 +125,42 @@ The rows name no engine, except where Chromium's accessibility tree alone shows 
 
 The implementer stops and returns to the architect if a property above can't hold in an engine at the floor; if a button form's output or rows must change; if core's `Linkable` or `useDisableableLinkable` must change; or if #525 merges with a rail whose `fab` slot can't take the link FAB by one selector.
 
+## Rulings on the implementation's two stops, 2026-12-05
+
+On the [report](link-forms-report.md) at `81f8bdc38`, by the architect, on the coordinator's task. Both stops are at `useDisableableLinkable`, and **[`repo:RD-124`](../decisions/RD-124.md) decides them.** `RD-122` stands. The stopping boundary's _"if core's `Linkable` or `useDisableableLinkable` must change"_ gives way to `RD-124` for that trait. `Linkable` doesn't change.
+
+**The reading** ([transcript](checks/disabled-anchor.txt), [probe](probes/disabled-anchor.browser.test.ts.txt)), on plain anchors in the light DOM, in Chromium, Firefox and WebKit, each with `aria-label` and a hidden ligature as `mx-icon` hides one:
+
+| Anchor | Chromium's tree | axe |
+| --- | --- | --- |
+| `href` | `link` | none |
+| No `href` | `generic` | `aria-prohibited-attr` |
+| No `href`, a `click` listener | `link` | `aria-prohibited-attr` |
+| No `href`, `role="link"`, `aria-disabled`, `tabindex="-1"`, with or without a listener | `link` | none |
+
+axe's results are the same in the three engines. So the implementer's cause of stop 1 holds: in Chromium, the listener alone makes the anchor a link. Stop 2 is axe's, in each engine, and `role="link"` ends it.
+
+- **Stop 1, LF-1, ruled a defect of the trait.** `RD-124` property 2: an enabled link element without `href` has no link role. LF-1's row runs as `it`, not `it.fails`, for both elements.
+- **Stop 2, LF-3 and axe, ruled by `RD-124` property 1.** While disabled, the anchor has `role="link"`. LF-3 reads it with the rest of the anchor's treatment, and that it goes on re-enable. The axe rows gain the disabled link icon button with `aria-label`, and expect no violation.
+
+### The implementer's list
+
+On `material-x/link-icon-button-1`, from `81f8bdc38`.
+
+1. `packages/core/src/traits/linkable.ts`: `useDisableableLinkable` as `RD-124` says, and its JSDoc. Core is rebuilt before material-x's typecheck.
+2. **Rows:**
+   - core's `tests/traits/linkable.browser.test.ts`: the anchor's `role` is `link` while disabled and absent after re-enable. **Witness:** fails at `81f8bdc38`;
+   - LF-1's _"should not be a link without href"_ as `it`, for both link forms. **Witness:** fails at `81f8bdc38` for the link icon button;
+   - the same row, in Chromium's tree, for `mx-link-button` and `mx-list-link-item` without `href`. **Witness:** fails at `81f8bdc38`;
+   - in Chromium's tree, a disabled `mx-link-icon-button` is a `link` named by its `aria-label`, and a disabled `mx-link-button` a `link` named by its text;
+   - `axe.browser.test.ts`: the disabled link icon button with `aria-label`, with no violation. **Witness:** fails at `81f8bdc38` with `aria-prohibited-attr`;
+   - `list-roles.browser.test.ts`'s _"should have no element with a role attribute in its shadow tree"_: for the disabled link item, the only such element is its anchor, with `link`. It is the one existing row that changes, as `RD-124`'s costs say.
+3. Every other row of `mx-link-button`, `mx-list-link-item`, #404's and `repo:RF-71`'s passes unedited.
+4. The report: a section for this pass, with the witnesses and `RD-124`'s status sentence once the pull request has its number.
+5. **Stop** and return to the architect if another existing row has to change, or if `RD-124`'s three properties can't hold together in an engine.
+
+LF-4 still waits for #525.
+
 ## Not read
 
 Firefox's and WebKit's accessibility trees; Safari; screen readers; a real download; touch; forced colors on the link forms, which `RF-133`'s survey reads. No element or stand-in was built: the plan rests on the code of `mx-link-button`, `mx-icon-button` and `mx-fab`, whose behavior the link forms reuse.
