@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { convertPage } from './convert.ts';
 import { renderIndex, type CopyManifest, type ManifestPage } from './copy.ts';
 import { stalePages } from './fresh.ts';
-import { pageImages } from './images.ts';
+import { fetchImage, pageImages } from './images.ts';
 import { rewriteLink, tabAnchors, tabSlug } from './links.ts';
 import {
   changedParts,
@@ -358,6 +362,110 @@ describe('pageImages', () => {
         name: 'specs-5.png',
       },
     ]);
+  });
+});
+
+const PNG = new Uint8Array([
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d,
+]);
+
+const IMAGE = {
+  url: 'https://firebasestorage.googleapis.com/a.png?alt=media',
+  name: 'specs-5.png',
+};
+
+/** A cache directory of the row's own, removed when the row ends. */
+async function cacheDirectory(): Promise<URL> {
+  const path = await mkdtemp(join(tmpdir(), 'm3-spec-images-'));
+  onTestFinished(async () => {
+    await rm(path, { recursive: true, force: true });
+  });
+
+  return pathToFileURL(`${path}/`);
+}
+
+/** A `fetch` that answers every address with `body` as a PNG. */
+function answer(body: Uint8Array<ArrayBuffer> | string): typeof fetch {
+  return async () =>
+    new Response(body, {
+      status: 200,
+      headers: { 'content-type': 'image/png' },
+    });
+}
+
+describe('fetchImage (#540)', () => {
+  it('should count a body that is not a PNG as not fetched, write no file and fail the run', async () => {
+    const directory = await cacheDirectory();
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const exitCode = process.exitCode;
+    onTestFinished(() => {
+      errors.mockRestore();
+      process.exitCode = exitCode;
+    });
+
+    const fetched = await fetchImage(IMAGE, directory, answer('{}'));
+
+    expect({
+      fetched,
+      files: await readdir(directory),
+      named: errors.mock.calls.some(([line]) =>
+        String(line).includes(IMAGE.url),
+      ),
+      exitCode: process.exitCode,
+    }).toEqual({ fetched: false, files: [], named: true, exitCode: 1 });
+  });
+
+  it('should fetch again an image whose cached file is not a PNG', async () => {
+    const directory = await cacheDirectory();
+    const file = new URL(IMAGE.name, directory);
+    await writeFile(file, '{}');
+
+    const fetched = await fetchImage(IMAGE, directory, answer(PNG));
+
+    expect([fetched, new Uint8Array(await readFile(file))]).toEqual([
+      true,
+      PNG,
+    ]);
+  });
+
+  it('should keep a cached PNG without fetching it', async () => {
+    const directory = await cacheDirectory();
+    await writeFile(new URL(IMAGE.name, directory), PNG);
+    const fetchImpl = vi.fn(answer(PNG));
+
+    const fetched = await fetchImage(IMAGE, directory, fetchImpl);
+
+    expect([fetched, fetchImpl.mock.calls.length]).toEqual([false, 0]);
+  });
+
+  it('should take a GIF body under a GIF name', async () => {
+    const directory = await cacheDirectory();
+
+    const fetched = await fetchImage(
+      { url: IMAGE.url, name: 'specs-6.gif' },
+      directory,
+      answer('GIF89a\x01\x00'),
+    );
+
+    expect(fetched).toBe(true);
+  });
+
+  it('should refuse a PNG body under a GIF name', async () => {
+    const directory = await cacheDirectory();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const exitCode = process.exitCode;
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+      process.exitCode = exitCode;
+    });
+
+    const fetched = await fetchImage(
+      { url: IMAGE.url, name: 'specs-6.gif' },
+      directory,
+      answer(PNG),
+    );
+
+    expect(fetched).toBe(false);
   });
 });
 
