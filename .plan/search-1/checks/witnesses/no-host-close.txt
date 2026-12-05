@@ -2,16 +2,16 @@ mutation: no-host-close in src/search/search-view.ts
 rows: tests/search/search-view.browser.test.ts -t "should fire close once at the host"
 exit: 1
 
-     × should fire close once at the host 367ms
-     × should fire close once at the host 162ms
-     × should fire close once at the host 164ms
-     × should fire close once at the host 153ms
-     × should fire close once at the host 201ms
+     × should fire close once at the host 346ms
+     × should fire close once at the host 147ms
+     × should fire close once at the host 166ms
+     × should fire close once at the host 149ms
+     × should fire close once at the host 207ms
       Tests  5 failed | 37 skipped (42)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:126 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
- FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:126 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
- FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
- FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by close() > should fire close once at the host
- FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by close() > should fire close once at the host
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
 AssertionError: expected "vi.fn()" to be called once, but got 0 times

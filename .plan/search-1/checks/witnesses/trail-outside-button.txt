@@ -2,8 +2,8 @@ mutation: trail-outside-button in src/search/search-bar.tpl.html
 rows: tests/search/search-bar.browser.test.ts -t "on a click on the trail"
 exit: 1
 
-     × should fire one click on a click on the trail 241ms
+     × should fire one click on a click on the trail 352ms
       Tests  1 failed | 12 skipped (13)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  |browser (chromium)| tests/search/search-bar.browser.test.ts:79 > mx-search-bar activation > should fire one click on a click on the trail
+ FAIL  |browser (chromium)| tests/search/search-bar.browser.test.ts:76 > mx-search-bar activation > should fire one click on a click on the trail
 AssertionError: expected [ false ] to deeply equal [ true ]

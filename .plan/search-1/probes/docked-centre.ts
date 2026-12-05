@@ -22,7 +22,9 @@ customElements.define('x-bar', class extends HTMLElement { constructor() { super
 customElements.define('x-view', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<style>:host{display:contents}dialog{margin:0;padding:0;border:0;max-width:none;height:56px;${css}}</style><dialog part="impl"></dialog>'; } });
 </script>`);
   return page.evaluate(() => {
-    const dialog = document.getElementById('v')!.shadowRoot!.querySelector('dialog')!;
+    const dialog = document
+      .getElementById('v')!
+      .shadowRoot!.querySelector('dialog')!;
     dialog.showModal();
     const d = dialog.getBoundingClientRect();
     return `x=${d.x} y=${d.y} w=${d.width} centre=${d.x + d.width / 2}`;
@@ -34,8 +36,12 @@ for (const type of [chromium, firefox, webkit]) {
   console.log(`${type.name()} ${browser.version()}`);
   for (const [name, css] of Object.entries(VARIANTS)) {
     for (const width of [300, 500, 800]) {
-      const page = await browser.newPage({ viewport: { width: 1600, height: 800 } });
-      console.log(`  ${name} anchor 300+${width} (centre ${300 + width / 2}): ${await place(page, css, width)}`);
+      const page = await browser.newPage({
+        viewport: { width: 1600, height: 800 },
+      });
+      console.log(
+        `  ${name} anchor 300+${width} (centre ${300 + width / 2}): ${await place(page, css, width)}`,
+      );
       await page.close();
     }
   }
