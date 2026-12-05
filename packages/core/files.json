@@ -10,6 +10,7 @@
     "controllers/useEvents",
     "controllers/useFormActivation",
     "controllers/useKeyboard",
+    "controllers/useIntersectionObserver",
     "controllers/useMutationObserver",
     "controllers/useResizeObserver",
     "controllers/useRovingTabindex",

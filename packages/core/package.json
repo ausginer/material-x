@@ -44,6 +44,10 @@
       "types": "./controllers/useKeyboard.d.ts",
       "default": "./controllers/useKeyboard.js"
     },
+    "./controllers/useIntersectionObserver.js": {
+      "types": "./controllers/useIntersectionObserver.d.ts",
+      "default": "./controllers/useIntersectionObserver.js"
+    },
     "./controllers/useMutationObserver.js": {
       "types": "./controllers/useMutationObserver.d.ts",
       "default": "./controllers/useMutationObserver.js"
