@@ -755,15 +755,33 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
       ]).toEqual(fill('Canvas', 'CanvasText'));
     });
 
-    it('should keep the forcing on an image assigned to a selected list item', async () => {
-      const list = await mount(
-        '<mx-list><mx-list-button-item selected><img slot="lead" data-image alt="" width="40" height="40">Item</mx-list-button-item></mx-list>',
-      );
-      const image = list.querySelector('img')!;
-      await force(image);
+    it.each([
+      {
+        name: 'a checked mx-switch-button',
+        html: '<mx-switch-button checked><img alt="" width="18" height="18">Go</mx-switch-button>',
+      },
+      {
+        name: 'a selected list item',
+        html: '<mx-list><mx-list-button-item selected><img slot="lead" data-image alt="" width="40" height="40">Item</mx-list-button-item></mx-list>',
+      },
+      {
+        name: "a selected mx-navigation-item's icon",
+        html: '<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected><img slot="icon" alt="" width="24" height="24">Home</mx-navigation-item></mx-navigation-bar>',
+      },
+      {
+        name: 'a selected mx-option',
+        html: '<mx-select value="a"><mx-option value="a"><img slot="lead" alt="" width="24" height="24">Apple</mx-option></mx-select>',
+      },
+    ])(
+      'should keep the forcing on an image assigned to $name',
+      async ({ html }) => {
+        const element = await mount(html);
+        const image = element.querySelector('img')!;
+        await force(image);
 
-      expect(getComputedStyle(image).forcedColorAdjust).toBe('auto');
-    });
+        expect(getComputedStyle(image).forcedColorAdjust).toBe('auto');
+      },
+    );
   });
 
   describe('a disabled item of a menu or a select (RD-123 property 5)', () => {
@@ -790,6 +808,55 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
         resolveComputed('color', 'GrayText'),
       );
     });
+  });
+
+  describe('a disabled field (RD-123 properties 2 and 5)', () => {
+    /** The shadow parts that draw a field's content. */
+    const CONTENT = [
+      'input',
+      'label',
+      'prefix',
+      'suffix',
+      'lead',
+      'trail',
+      'support',
+      'counter',
+    ];
+
+    it.each([
+      ['mx-text-field', ''],
+      ['mx-text-field', 'outlined'],
+      ['mx-multiline-text-field', ''],
+      ['mx-multiline-text-field', 'outlined'],
+      ['mx-select', ''],
+      ['mx-select', 'outlined'],
+    ])(
+      'should draw the content of a disabled %s %s in opaque GrayText',
+      async (tag, variant) => {
+        const slots =
+          tag === 'mx-select'
+            ? '<mx-option>Apple</mx-option>'
+            : '<span slot="prefix">$</span><span slot="suffix">kg</span><span slot="counter">0/9</span>';
+        const field = await mount(
+          `<${tag} ${variant} disabled><mx-icon slot="lead" aria-hidden="true">check</mx-icon><span slot="label">Name</span><mx-icon slot="trail" aria-hidden="true">check</mx-icon><span slot="support">Support</span>${slots}</${tag}>`,
+        );
+        const parts = CONTENT.flatMap((name) => {
+          const part = field.shadowRoot!.querySelector<HTMLElement>(`.${name}`);
+
+          return part ? [{ name, part }] : [];
+        });
+        await force(parts[0]!.part);
+        const grayText = resolveComputed('color', 'GrayText');
+
+        expect(
+          parts.map(({ name, part }) => {
+            const style = getComputedStyle(part);
+
+            return [name, style.opacity, style.color];
+          }),
+        ).toEqual(parts.map(({ name }) => [name, '1', grayText]));
+      },
+    );
   });
 
   describe('an error field (RD-123 property 6)', () => {

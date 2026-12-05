@@ -20,7 +20,7 @@ Every rule is inside `@media (forced-colors: active)` (property 1), in the eleme
 |  | `select/styles/option/main.styles.css` | A selected option is `Highlight` under `HighlightText`; disabled, `GrayText` under `Canvas` |
 |  | `checkbox/styles/default/main.styles.css` | A checked or indeterminate box is `Highlight` under a `HighlightText` mark. Unchecked keeps its `CanvasText` border. Disabled, opacity 1, a `GrayText` border, and `GrayText` under a `Canvas` mark when checked |
 | 5, disabled | `menu/styles/item/main.styles.css` | A disabled menu item's, and so a disabled option's, parts are `GrayText` |
-|  | `core/styles/field/field.styles.css` | A disabled field's indicator and text are `GrayText` at opacity 1 |
+|  | `core/styles/field/disabled.styles.css` | A disabled field's indicator and content are `GrayText` at opacity 1. The block is in the disabled sheet, which is adopted after the field sheet: in the field sheet, its `opacity: 1` lost to the disabled sheet's opacities, which have the same specificity. _Corrected 2026-12-05, for the repairs' feature proof's reviewer-1_ |
 |  | `core/styles/field/outlined.styles.css` | A disabled outlined field's outline is `GrayText` |
 | 6, error | `core/styles/field/field.styles.css`, `outlined.styles.css` | An error field's edge is **dashed**, at the width that focus already gives it: 1px at rest and 3px focused, so rest, focused, disabled, error and error with focus are five forms. No width changes, so no box moves |
 |  | `checkbox/styles/default/main.styles.css` | An error box's border is `CanvasText` and dashed, checked or not |
@@ -211,7 +211,7 @@ The rows whose sheets don't change move by 36 bytes or less either way, and that
 
 ### Images
 
-`tests/forced-colors/forced-colors.visual.browser.test.ts` writes 24 images, all new under the new directory, and the move adds none. `navigation-bar-forced-colors-chromium-linux.png`, an existing image, changes as `RD-123` property 4 asks. The images that `RD-127` touches draw the same colors as before for content that the author doesn't color, so none changes because of it. The rows weren't run locally.
+`tests/forced-colors/forced-colors.visual.browser.test.ts` writes 24 images, all new under the new directory, and the move adds none. `navigation-bar-forced-colors-chromium-linux.png`, an existing image, changes as `RD-123` property 4 asks. _Corrected 2026-12-05, for the repairs' feature proof's reviewer-4:_ `navigation-rail-forced-colors-chromium-linux.png` changes too. Its selected item gains the `Highlight` indicator under a `HighlightText` icon, as property 4 asks, and its FAB a 1px `CanvasText` edge, as property 3 asks. The images that `RD-127` touches draw the same colors as before for content that the author doesn't color, so none changes because of it. The rows weren't run locally.
 
 ### Checks
 
@@ -284,3 +284,67 @@ The sheets only lose text. The two rows that grow are brotli over shared chunks,
 - Chromium: the browser and spec files of `tests/list`, `tests/select`, `tests/navigation` and `tests/button`, 40 files, 2364 rows pass and 1 is skipped.
 - `just typecheck` clean. The handoff's format and lint on each changed file: no error. ESLint has no configuration for the CSS files.
 - The visual rows weren't run locally. The content in their fixtures isn't colored by the author, and only redundant declarations were removed, so I expect no image to change. A new `record-baselines` run reads that.
+
+## The repairs' feature proof
+
+**Written 2026-12-05 by the implementer, on `material-x/forced-colors-1`,** from `58d1a647b`, on the coordinator's task for reviewer-1, reviewer-2 and reviewer-4 of the [feature proof of the repairs](../reviews/forced-colors-1/feature-proof-repairs-claude.md), with #240 at revision 5 and the plan's [ruling on reviewer-3](forced-colors-plan.md) at `58d1a647b`. Where this section and an earlier one differ, this section is the current state.
+
+### What changed
+
+1. **reviewer-1: a disabled field's content is opaque `GrayText`.** The forced-colors block for `:host(:disabled)` moves from `core/styles/field/field.styles.css` to the end of `core/styles/field/disabled.styles.css`, unchanged. The text field and the select adopt the disabled sheet after the field sheet, and its `opacity: var(--_…-opacity)` rules have the same specificity as the block's `opacity: 1`, so the block now follows them. `mx-text-field`, `mx-multiline-text-field` and `mx-select` adopt both sheets, and nothing else adopts either.
+2. **reviewer-2: the images draw their elements' own glyphs and slots.** The visual file's fixtures no longer set `--md-icon-font: Switch Icons`. Their icons draw in the shared subset, which holds `check`, `check_small` and `check_indeterminate_small`, so the indeterminate checkbox draws its dash. The split buttons set `--md-icon-font` to the family of `keyboard-arrow-down.ttf`, which the file loads, as the split button's own row does. Each FAB's `mx-icon` is in `slot="icon"`, and only the extended forms have a label, as the FAB's stories do. So the closed extended FAB draws its icon.
+3. **reviewer-3, as the plan rules: three image rows.** The list item's image row becomes a table of four: an `img` assigned to a checked `mx-switch-button`, a selected list button item, a selected `mx-navigation-item`'s icon slot and a selected `mx-option`. Each reads `forced-color-adjust: auto` under forced colors. These rows pass at `9a0357551` too, as #240 r5's witness 11 says.
+4. **reviewer-4:** [_Images_](#images) names the rail's image.
+
+### Rows
+
+- `RD-123` properties 2 and 5: a disabled `mx-text-field`, `mx-multiline-text-field` and `mx-select`, filled and outlined, with a lead and a trail icon, a label and supporting text, and a prefix, a suffix and a counter where the field has them. Each shadow part that draws content, `.input`, `.label`, `.prefix`, `.suffix`, `.lead`, `.trail`, `.support` and `.counter`, has `opacity: 1` and `GrayText`. Six rows.
+- #240 r5's witness 11: the four image rows above.
+
+### Witnesses
+
+Each rule removed alone, Chromium and then Firefox ([transcript](checks/repairs-2-witnesses.txt), [probe](probes/repairs-2-witnesses.sh)). The engines agree.
+
+| Rule removed | Rows that fail, in each engine |
+| --- | --- |
+| none | none: 180 rows pass |
+| the disabled sheet's forced-colors `opacity: 1` | the 6 disabled-field rows |
+| its `color: GrayText` | the 6 disabled-field rows |
+| the list item's image `auto` (M8) | the list item's image row |
+| the checked button's image `auto` (Mb) | the switch button's image row |
+| the navigation item's image `auto` (Mn) | the navigation item's image row |
+| the option's image `auto` (Mo) | the option's image row |
+
+With the two field sheets as at `58d1a647b`, the 6 disabled-field rows fail in Chromium, so the rows fail at the defect, not only at the mutation.
+
+### Images
+
+These change from #558's proposal, which this unit replaces:
+
+- `forced-colors-checkboxes`: the indeterminate boxes draw a dash;
+- `forced-colors-group-and-split`: each split button's trailing part draws its chevron;
+- `forced-colors-fabs`: each FAB draws its icon alone, the open extended FAB its icon and label, and the closed extended FAB its icon;
+- `forced-colors-fields` and `forced-colors-fields-outlined`: the disabled column's label and supporting text are opaque `GrayText`;
+- the other images that draw an `mx-icon`, which now draws in the shared subset: the buttons, the switch buttons, the list items and the navigation items. The glyph is `check` in either font, and its outline can differ.
+
+I recorded the visual file locally in Chromium and viewed the first five images, then removed the local recordings. A new `record-baselines` run proposes the images.
+
+### Sizes
+
+`aube exec just size-reading`, brotli, on one tree: the two field sheets as at `58d1a647b`, then as at this head. Each row that changes:
+
+| Row                               | Before | After | Change |
+| --------------------------------- | -----: | ----: | -----: |
+| `select/select`                   |   9207 |  9182 |    −25 |
+| `text-field/multiline-text-field` |   4976 |  4986 |    +10 |
+| `text-field/text-field`           |   9458 |  9494 |    +36 |
+| `complete`                        |  42722 | 42717 |     −5 |
+
+The block moves and its text doesn't change, so the changes are brotli's, by position.
+
+### Checks
+
+- Chromium, then Firefox: `forced-colors.spec.browser.test.ts`, 180 rows pass in each.
+- Chromium: the browser and spec files of `tests/forced-colors`, `tests/text-field` and `tests/select`, 8 files, 999 rows pass and 1 is skipped.
+- `just typecheck` in `packages/material-x` clean. The handoff's format and lint on each changed file: no error. ESLint has no configuration for the CSS files.
+- The visual file in Chromium, recorded locally and not compared with CI's rendering.

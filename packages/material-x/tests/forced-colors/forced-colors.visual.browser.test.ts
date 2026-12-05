@@ -31,13 +31,14 @@ import {
   settleAnimations,
   whenFontsReady,
 } from '../browser.ts';
-import switchIconsFontUrl from '../support/fonts/switch-icons.ttf?url';
+import arrowFontUrl from '../support/fonts/keyboard-arrow-down.ttf?url';
 
 /**
  * `repo:RD-123`'s images: each family under forced colors, the emulation's
- * light palette. The family of `switch-icons.ttf` holds `check`.
+ * light palette. Icons draw in the shared subset, which holds `check` and the
+ * checkbox's marks. The split button's arrow draws in `keyboard-arrow-down.ttf`.
  */
-const ICON_FAMILY = 'Switch Icons';
+const ARROW_FAMILY = 'Keyboard Arrow Down';
 
 const ICON = '<mx-icon aria-hidden="true">check</mx-icon>';
 
@@ -45,7 +46,7 @@ function createFixture(name: string, html: string, style = ''): HTMLElement {
   const fixture = document.createElement('div');
   fixture.className = 'mx-test-fixture';
   fixture.dataset['testid'] = name;
-  fixture.style.cssText = `display: flex; flex-wrap: wrap; gap: 16px; align-items: start; padding: 12px; inline-size: 720px; --md-icon-font: ${ICON_FAMILY}; ${style}`;
+  fixture.style.cssText = `display: flex; flex-wrap: wrap; gap: 16px; align-items: start; padding: 12px; inline-size: 720px; ${style}`;
   fixture.innerHTML = html;
   document.body.append(fixture);
   return fixture;
@@ -94,8 +95,8 @@ const SWITCH_COLORS = [
 ];
 
 beforeAll(async () => {
-  const icons = new FontFace(ICON_FAMILY, `url(${switchIconsFontUrl})`);
-  document.fonts.add(await icons.load());
+  const arrow = new FontFace(ARROW_FAMILY, `url(${arrowFontUrl})`);
+  document.fonts.add(await arrow.load());
 });
 
 afterEach(async () => {
@@ -148,16 +149,17 @@ describe('forced colors visual regression', () => {
     const fixture = createFixture(
       'forced-colors-group-and-split',
       '<mx-connected-button-group value="b"><mx-switch-button value="a">Day</mx-switch-button><mx-switch-button value="b">Week</mx-switch-button><mx-switch-button value="c">Month</mx-switch-button></mx-connected-button-group>' +
-        '<mx-split-button secondarylabel="More">Save</mx-split-button>' +
-        '<mx-split-button open secondarylabel="More">Save</mx-split-button>',
+        `<mx-split-button secondarylabel="More" style="--md-icon-font: ${ARROW_FAMILY}">Save</mx-split-button>` +
+        `<mx-split-button open secondarylabel="More" style="--md-icon-font: ${ARROW_FAMILY}">Save</mx-split-button>`,
     );
 
     await capture(fixture);
   });
 
   it('should match the FABs in every color, size and extended form', async () => {
+    // A FAB draws its icon alone, and an extended FAB its label too.
     const fab = (attributes: string) =>
-      `<mx-fab ${attributes} aria-label="Add">${ICON}<span>Create</span></mx-fab>`;
+      `<mx-fab ${attributes} aria-label="Add"><mx-icon slot="icon" aria-hidden="true">check</mx-icon>${attributes.startsWith('extended') ? 'Create' : ''}</mx-fab>`;
     const fixture = createFixture(
       'forced-colors-fabs',
       repeat(
