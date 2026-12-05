@@ -6,6 +6,8 @@
 
 **Amended 2026-12-05 by the architect,** on the implementer's two stops at `6b2270f6c` ([notes](implementation-notes.md#the-stop)), on the coordinator's task. #166 is at revision 2: property 3 also replaces #413's property 1 where it gives the disabled anchor `tabindex="-1"`, so #413's link-button rows read no `tabindex` (DP-D4). `repo:RD-95`'s three disabled hover rows read what is drawn in place of `:hover` (DP-D6), and `RD-95` doesn't change. DP-D2 names the button groups' `:active` rules, which the implementer guarded. The stopping boundary's first bullet lists the rows that change. An implementation prompt pins `#166 r2` and `#167 r1`. **Ready for the implementer to continue from `6b2270f6c`.**
 
+**Corrected 2026-12-05 by the architect,** on the implementer's note on DP-D6's witness at `16054bba2` ([notes](implementation-notes.md#dp-d4-and-dp-d6-after-the-amendment)), on the coordinator's task. DP-D6's witness names DP-D3's sheet, which is what its group rows guard, and DP-D2's hovered path, which stays, has no row at this tree. No source and no row changes.
+
 ## The answer in short
 
 - **Both findings still reproduce on `main`.** #167 does for `mx-button`, `mx-link-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button` disabled by their own `disabled`, and for `mx-button` and `mx-link-button` in a disabled `mx-button-group`. It doesn't for `mx-fab` or `mx-split-button`. #166 does for `mx-list-link-item`. `mx-link-button` is reached only once #167's rule goes.
@@ -69,7 +71,8 @@ Added on 2026-12-05. `repo:RD-95` property 2 says that _"A disabled control take
 
 - **The decision doesn't change.** Its property says _draws_, and DP-D2 keeps it true.
 - **The three rows read the drawing:** with the pointer 1px inside the target and outside the box, the state layer's hovered rule doesn't apply and the `.host`'s border radius is its rest radius, as #167 property 2's rows read them. Each title says that it draws no hover. The sibling rows that take no press stay as they are.
-- **Witness:** with DP-D2's hovered path reverted, the rows for the two elements in the disabled group fail. The row for an `mx-button` disabled by its own `disabled` doesn't, because the disabled sheet's colours already draw no hover there, and the record says so.
+- **Witness:** with DP-D3's sheet reverted, with or without DP-D2's hovered path, the rows for the two elements in the disabled group fail ([reading](checks/witness-dp-d6.txt)). The row for an `mx-button` disabled by its own `disabled` fails under no mutation of this unit, because `main`'s ripple rule for the `disabled` attribute already hides its layer and the disabled sheet's colours draw no hover there. _(Corrected 2026-12-05: the bullet said that the group rows fail with DP-D2's hovered path reverted.)_
+- **DP-D2's hovered path has no discriminating row at this tree,** and stays. On these elements, the hover layer that a row sees is the ripple's own `:host(:hover) .ripple::before`, which DP-D3's sheet hides while disabled. The implementer's reading finds nothing else that the hovered path renders drawn on them while they are disabled, because the disabled block, rendered after it, sets the colours and the elevation again. The guard keeps #167 property 2 true by its own rule for a hover value that the disabled block doesn't set again, such as a hover shape, and #167's hovered-radius rows name it. The ripple's `:hover` rule isn't guarded: it would hide what DP-D3's sheet already hides, and give the hovered path no row either.
 
 ### DP-D5 — `mx-fab` and `mx-split-button`
 
