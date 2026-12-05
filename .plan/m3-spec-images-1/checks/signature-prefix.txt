@@ -1,0 +1,33 @@
+# reviewer-2's witness, 2026-12-05: isImageOf in images.ts compares only the first N bytes of a signature (index >= N skipped), then vitest --project repo .scripts/m3-spec. Each mutation restored after its run.
+== unmutated
+Tests  99 passed (99)
+== only the first 1 bytes compared
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 1 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 2 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 3 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 4 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 5 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 6 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 7 bytes of the PNG signature and not the next
+Tests  7 failed | 92 passed (99)
+== only the first 2 bytes compared
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 2 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 3 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 4 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 5 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 6 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 7 bytes of the PNG signature and not the next
+Tests  6 failed | 93 passed (99)
+== only the first 4 bytes compared
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 4 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 5 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 6 bytes of the PNG signature and not the next
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 7 bytes of the PNG signature and not the next
+Tests  4 failed | 95 passed (99)
+== only the first 7 bytes compared
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |repo| .scripts/m3-spec/tools.node.test.ts:422 > fetchImage (#540) > should refuse a body that has the first 7 bytes of the PNG signature and not the next
+Tests  1 failed | 98 passed (99)

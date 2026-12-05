@@ -417,23 +417,28 @@ describe('fetchImage (#540)', () => {
     }).toEqual({ fetched: false, files: [], named: true, exitCode: 1 });
   });
 
-  it('should refuse a body that has only the first byte of the PNG signature', async () => {
-    const directory = await cacheDirectory();
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    const { exitCode } = process;
-    onTestFinished(() => {
-      vi.restoreAllMocks();
-      process.exitCode = exitCode;
-    });
+  // A PNG body with one byte of its signature changed to 0, which no byte of
+  // the signature is: each row fails for a check that stops before that byte.
+  it.each([1, 2, 3, 4, 5, 6, 7])(
+    'should refuse a body that has the first %i bytes of the PNG signature and not the next',
+    async (length) => {
+      const directory = await cacheDirectory();
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      const { exitCode } = process;
+      onTestFinished(() => {
+        vi.restoreAllMocks();
+        process.exitCode = exitCode;
+      });
 
-    const fetched = await fetchImage(
-      IMAGE,
-      directory,
-      answer(new Uint8Array([0x89, 0, 0, 0, 0, 0, 0, 0])),
-    );
+      const fetched = await fetchImage(
+        IMAGE,
+        directory,
+        answer(PNG.with(length, 0)),
+      );
 
-    expect([fetched, await readdir(directory)]).toEqual([false, []]);
-  });
+      expect([fetched, await readdir(directory)]).toEqual([false, []]);
+    },
+  );
 
   it('should fetch again an image whose cached file is not a PNG', async () => {
     const directory = await cacheDirectory();
