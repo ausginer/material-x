@@ -10,10 +10,17 @@ import { useSlot } from './useSlot.ts';
  *   computed `direction` is `rtl`.
  * - `vertical`: `ArrowUp` and `ArrowDown`, never mirrored.
  * - `both`: the four arrows. `ArrowLeft` and `ArrowUp` move to the previous
- *   item, `ArrowRight` and `ArrowDown` to the next, and all four are mirrored
- *   when the host's computed `direction` is `rtl`.
+ *   item, `ArrowRight` and `ArrowDown` to the next. `ArrowLeft` and
+ *   `ArrowRight` are mirrored when the host's computed `direction` is `rtl`,
+ *   and `ArrowUp` and `ArrowDown` never are.
  */
 export type RovingAxis = 'horizontal' | 'vertical' | 'both';
+
+/**
+ * The end of the items that an arrow key would move past: the first or the
+ * last item that can take focus.
+ */
+export type RovingEnd = 'first' | 'last';
 
 /**
  * What a component tells {@link useRovingTabindex} about its items.
@@ -32,6 +39,13 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
    */
   readonly isItem?: (element: Element) => element is T;
   /**
+   * Takes the items from the slot's elements and their light-DOM descendants,
+   * in tree order, rather than from the slot's elements alone. The items of
+   * all the slot's elements are one group. Give `isItem` with it: without it,
+   * every element is an item. Shadow trees are not searched.
+   */
+  readonly nested?: boolean;
+  /**
    * Returns the component's current item, such as its selected one, or nothing.
    * It is called with the items, in slot order, each time the tab stop is
    * chosen.
@@ -48,6 +62,17 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
    * calls nothing.
    */
   readonly onKeyFocus?: (item: T) => void;
+  /**
+   * Makes the ends stop: an arrow key that would move past the first or the
+   * last item that can take focus moves nothing, and its default isn't
+   * prevented. Without it, the arrow keys wrap at both ends.
+   */
+  readonly stopAtEnds?: boolean;
+  /**
+   * Called, when the ends stop, with the end that an arrow key would move past
+   * and the key's event. The function may move focus and prevent the default.
+   */
+  readonly onEnd?: (end: RovingEnd, event: KeyboardEvent) => void;
 }
 
 /**
@@ -60,16 +85,28 @@ function isHTMLElement(element: Element): element is HTMLElement {
   return element instanceof HTMLElement;
 }
 
-function canTakeFocus(item: HTMLElement): boolean {
-  // `hidden` is read first because it is never stale: an engine can keep the
-  // former computed `display` in a subtree that isn't rendered. The computed
-  // `display` is empty while the host is out of the document, and the item
-  // counts then.
-  return (
-    !item.hasAttribute('disabled') &&
-    !item.hidden &&
-    getComputedStyle(item).display !== 'none'
-  );
+function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
+  if (item.hasAttribute('disabled')) {
+    return false;
+  }
+
+  // The item and the elements between it and the host. A nested item's
+  // computed `display` isn't `none` when only an ancestor's is.
+  for (
+    let element: HTMLElement | null = item;
+    element && element !== host;
+    element = element.parentElement
+  ) {
+    // `hidden` is read first because it is never stale: an engine can keep the
+    // former computed `display` in a subtree that isn't rendered. The computed
+    // `display` is empty while the host is out of the document, and the item
+    // counts then.
+    if (element.hidden || getComputedStyle(element).display === 'none') {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 // Don't hijack modified key combos; let the browser handle them.
@@ -99,7 +136,7 @@ class RovingItems<T extends HTMLElement> {
     // item.
     const { focused } = this;
     this.#chosen =
-      (focused && canTakeFocus(focused) ? focused : undefined) ??
+      (focused && canTakeFocus(focused, this.#host) ? focused : undefined) ??
       value.find((item) => item === this.#chosen);
   }
 
@@ -107,7 +144,7 @@ class RovingItems<T extends HTMLElement> {
    * The items that can take focus.
    */
   get eligible(): readonly T[] {
-    return this.#items.filter(canTakeFocus);
+    return this.#items.filter((item) => canTakeFocus(item, this.#host));
   }
 
   /**
@@ -168,16 +205,25 @@ class RovingItems<T extends HTMLElement> {
 
   /**
    * The item `step` places from `from` among the items that can take focus,
-   * wrapping at both ends. `from` counts as a place even when it can't take
-   * focus, so a step from it goes to its neighbour.
+   * wrapping at both ends unless `stops`, when a step past an end has no item.
+   * `from` counts as a place even when it can't take focus, so a step from it
+   * goes to its neighbour.
    */
-  step(from: T, step: number): T | undefined {
+  step(from: T, step: -1 | 1, stops: boolean): T | undefined {
     const places = this.#items.filter(
-      (item) => item === from || canTakeFocus(item),
+      (item) => item === from || canTakeFocus(item, this.#host),
     );
-    const target = places.at((places.indexOf(from) + step) % places.length);
+    const index = places.indexOf(from) + step;
 
-    return target === from && !canTakeFocus(from) ? undefined : target;
+    if (stops && (index < 0 || index === places.length)) {
+      return undefined;
+    }
+
+    const target = places.at(index % places.length);
+
+    return target === from && !canTakeFocus(from, this.#host)
+      ? undefined
+      : target;
   }
 }
 
@@ -186,10 +232,12 @@ class RovingItems<T extends HTMLElement> {
  * tabs or a toolbar.
  *
  * The items are the elements assigned to the slot that `options.isItem`
- * accepts. An item can take focus when it has no `disabled` attribute and no
- * `hidden` attribute, and its computed `display` isn't `none`. Exactly one item
- * that can take focus has `tabIndex` 0, or none when no item can, and every
- * other item has -1.
+ * accepts. With `options.nested`, they are the elements that it accepts among
+ * the assigned elements and their light-DOM descendants, in tree order. An item
+ * can take focus when it has no `disabled` attribute, and neither it nor an
+ * element between it and the slot has a `hidden` attribute or a computed
+ * `display` of `none`. Exactly one item that can take focus has `tabIndex` 0,
+ * or none when no item can, and every other item has -1.
  *
  * While focus is in an item that can take focus, that item is the tab stop.
  * Otherwise, it is the first of these that can take focus: the current item
@@ -197,14 +245,19 @@ class RovingItems<T extends HTMLElement> {
  * is an item; the first item. The tab stop is chosen again when focus leaves
  * the items, when the component calls the returned function, when the slot's
  * content or an item's `hidden` or `disabled` attribute changes, when the host
- * connects, and when a slotted element is defined later.
+ * connects, and when a slotted element is defined later. With
+ * `options.nested`, it is also chosen again when an element is added to or
+ * removed from the assigned elements' subtrees, or a `hidden` or `disabled`
+ * attribute changes on any element in them.
  *
  * `Home` and `End` move focus to the first and the last item that can take
  * focus, and the arrows of `options.getAxis` to the previous and the next one,
- * wrapping at both ends. A key acts only when it has no modifier (`Shift`,
- * `Alt`, `Ctrl`, `Meta`), its default isn't prevented, and it comes from
- * inside an item, which it moves from. A key that moves focus prevents its
- * default, and then calls `options.onKeyFocus`.
+ * wrapping at both ends. With `options.stopAtEnds`, an arrow that would move
+ * past an end moves nothing, prevents nothing, and calls `options.onEnd`. A key
+ * acts only when it has no modifier (`Shift`, `Alt`, `Ctrl`, `Meta`), its
+ * default isn't prevented, and it comes from inside an item, which it moves
+ * from. A key that moves focus prevents its default, and then calls
+ * `options.onKeyFocus`.
  *
  * The controller writes no ARIA and changes no selection.
  *
@@ -214,7 +267,8 @@ class RovingItems<T extends HTMLElement> {
  *
  * @typeParam T - The component's items.
  * @param host - Host element whose slot holds the items.
- * @param options - The component's items, current item, axis and selection.
+ * @param options - The component's items, current item, axis, ends and
+ *   selection.
  * @returns The function that says the current item may have changed.
  */
 export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
@@ -225,8 +279,11 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     isItem = isHTMLElement as (element: Element) => element is T,
     getCurrent,
+    nested,
     getAxis,
     onKeyFocus,
+    stopAtEnds = false,
+    onEnd,
   }: RovingTabindexOptions<T> = {},
 ): RovingTabStopUpdate {
   const items = new RovingItems<T>(host);
@@ -239,10 +296,27 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     chooseTabStop(items.focused);
   };
 
-  const observer = new MutationObserver(update);
+  let slot!: HTMLSlotElement;
+  let assigned: readonly Node[] = [];
+  // The elements whose definition is awaited, so that each is awaited once.
+  const awaited = new WeakSet<Element>();
 
-  const read = (nodes: readonly Node[]) => {
-    const value = nodes.filter(
+  const observer = new MutationObserver((records) => {
+    // Only nested items observe a subtree's elements.
+    if (records.some(({ type }) => type === 'childList')) {
+      read();
+    } else {
+      update();
+    }
+  });
+
+  const read = () => {
+    const candidates = nested
+      ? assigned.flatMap((node) =>
+          node instanceof Element ? [node, ...node.querySelectorAll('*')] : [],
+        )
+      : assigned;
+    const value = candidates.filter(
       (node): node is T => node instanceof Element && isItem(node),
     );
     items.value = value;
@@ -250,37 +324,58 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
 
     observer.disconnect();
 
-    for (const item of value) {
-      observer.observe(item, { attributeFilter: ['hidden', 'disabled'] });
+    if (nested) {
+      for (const node of assigned) {
+        if (node instanceof Element) {
+          observer.observe(node, {
+            attributeFilter: ['hidden', 'disabled'],
+            childList: true,
+            subtree: true,
+          });
+        }
+      }
+    } else {
+      for (const item of value) {
+        observer.observe(item, { attributeFilter: ['hidden', 'disabled'] });
+      }
+    }
+
+    for (const node of candidates) {
+      // A customized built-in element is never an item, and its local name is
+      // no name that `whenDefined` accepts.
+      if (
+        node instanceof HTMLElement &&
+        node.localName.includes('-') &&
+        !node.matches(':defined') &&
+        !awaited.has(node)
+      ) {
+        awaited.add(node);
+        void customElements.whenDefined(node.localName).then(() => {
+          readDefined(node);
+        });
+      }
+    }
+  };
+
+  const readDefined = (node: HTMLElement) => {
+    awaited.delete(node);
+    assigned = slot.assignedNodes();
+
+    if (assigned.some((root) => root.contains(node))) {
+      // A node cloned from a template isn't upgraded by its definition until
+      // it is connected.
+      customElements.upgrade(node);
+      read();
     }
   };
 
   // While the host was out, no item had a computed `display`.
   useConnected(host, update);
 
-  useSlot(host, slotSelector, (slot, nodes) => {
-    read(nodes);
-
-    for (const node of nodes) {
-      // A customized built-in element is never an item, and its local name is
-      // no name that `whenDefined` accepts.
-      if (
-        node instanceof HTMLElement &&
-        node.localName.includes('-') &&
-        !node.matches(':defined')
-      ) {
-        void customElements.whenDefined(node.localName).then(() => {
-          const current = slot.assignedNodes();
-
-          if (current.includes(node)) {
-            // A node cloned from a template isn't upgraded by its definition
-            // until it is connected.
-            customElements.upgrade(node);
-            read(current);
-          }
-        });
-      }
-    }
+  useSlot(host, slotSelector, (element, nodes) => {
+    slot = element;
+    assigned = nodes;
+    read();
   });
 
   useEvents(host, {
@@ -318,11 +413,18 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
           return;
         }
 
-        const step = key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1;
+        const isBackward = key === 'ArrowLeft' || key === 'ArrowUp';
+        // Only the horizontal arrows follow the inline direction.
         const isMirrored =
-          axis !== 'vertical' && getComputedStyle(host).direction === 'rtl';
+          !isVertical && getComputedStyle(host).direction === 'rtl';
+        const step = isBackward === isMirrored ? 1 : -1;
 
-        target = items.step(from, isMirrored ? -step : step);
+        target = items.step(from, step, stopAtEnds);
+
+        if (!target && stopAtEnds) {
+          onEnd?.(step < 0 ? 'first' : 'last', event);
+          return;
+        }
       }
 
       if (!target) {

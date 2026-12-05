@@ -70,3 +70,66 @@ Chromium only, as the rule says. The unit asks for a feature proof, since focus,
 ## Proposed finding
 
 **`ArrowUp` and `ArrowDown` are mirrored in RTL on the `both` axis,** with the horizontal arrows, as before this unit. Native radio buttons, as far as is known here, mirror only the horizontal arrows. The plan kept today's behaviour and asks for the question to be proposed as a finding, for the architect to register.
+
+## The extension for search, and the repair of #536
+
+**Written 2026-12-05 by the implementer, on `core/roving-focus-1` from `9e0922b03`,** on the coordinator's task. It implements [`repo:RD-116`](../decisions/RD-116.md) and [`repo:RD-117`](../decisions/RD-117.md) as the plan's [extension](roving-focus-plan.md#the-extension-for-search-and-the-repair-of-536-2026-12-04) says. None of its stopping conditions arose: no shadow tree is searched, the subtrees are followed by one `MutationObserver`, and no existing row other than the two that R14 replaces changed.
+
+### The API's additions
+
+| Option | What it is |
+| --- | --- |
+| `nested` | the items are the elements that `isItem` accepts among the assigned elements and their light-DOM descendants, in tree order, as one group |
+| `stopAtEnds` | an arrow that would move past the first or the last item that can take focus moves nothing and doesn't prevent its default |
+| `onEnd(end, event)` | called, when the ends stop, with `'first'` or `'last'` and the key's event. It may move focus and prevent the default |
+
+`RovingEnd` is the type of `end`. The `both` axis mirrors only `ArrowLeft` and `ArrowRight` in `rtl`. Search's view gives `isItem`, `nested: true`, `getAxis: () => 'vertical'`, `stopAtEnds: true` and an `onEnd` that focuses the field at `'first'`.
+
+**Hiding.** An item can't take focus while it, or an element between it and the host, has `hidden` or a computed `display` of `none`. The walk stops at the host, so for an item that is an assigned element it reads the item alone, as before. Only the item's own `disabled` counts.
+
+**Changes in the subtrees.** With `nested`, the observer watches each assigned element's subtree for added and removed nodes and for `hidden` and `disabled`. A change of nodes reads the items again, and an attribute change chooses the tab stop again. Without `nested`, it watches the items' two attributes, as before.
+
+**Late definitions.** A nested custom element that isn't defined is awaited like an assigned one, so an item whose class is defined later is managed once it is. Each element is awaited once: a result list that changes at each keystroke doesn't add a wait per change. The row _"should manage a nested item defined after the host is connected"_ covers it. The plan doesn't name it: it follows from `RD-111` property 2's _"Late definitions are handled as before"_, which `RD-116` keeps.
+
+### Rows
+
+Core, in `useRovingTabindex.browser.test.ts`:
+
+- **R11 and R12** under _"nested items"_: two `div` containers that the guard rejects, each with two buttons, on the `vertical` axis. R11's rows read that the containers get no `tabindex`, that the four buttons have one tab stop, that `ArrowDown` crosses from the first container to the second, and that without `nested` only the slotted button is an item. R12's rows add an item first in a container, remove one, hide a container, show it again, pass a hidden container's items on an arrow, and disable an item in a container. The late-definition row is there too.
+- **R13** under _"ends that stop"_: on the `vertical` and `horizontal` axes, each end, with no function and with one, a function that moves focus outside, one that prevents the default, and `Home` and `End`. The wrapping rows that were there already are the rows without stopping ends.
+- **R14:** _"should mirror ArrowUp to next-item navigation in RTL"_ and _"should mirror ArrowDown to previous-item navigation in RTL"_ are now _"should not mirror ArrowUp in RTL"_ and _"should not mirror ArrowDown in RTL"_.
+
+**R15,** in `packages/material-x/tests/button-group/button-group-rtl.browser.test.ts`: _"mx-connected-button-group vertical arrow keys, dir="rtl" on the group"_, one row each for `ArrowUp` and `ArrowDown`.
+
+In Chromium: core's 529 rows and material-x's `tests/button-group` 317 rows pass, with core rebuilt.
+
+### Witnesses
+
+Each mutation applied alone to the head, then the core file run in Chromium. For the last, core was rebuilt and the group's `tests/button-group` run too. Script: a scratch file, not kept.
+
+| Mutation | Rows that fail |
+| --- | --- |
+| Nested items read from the assigned elements alone | R11's two rows on the items, R12's six rows, and the late-definition row: 9 |
+| The subtrees unobserved (with `nested`, the items' attributes observed, as without it) | R12's added, removed and hidden-container rows: 3 |
+| No element between the item and the host read for `hidden` or `display` | R12's hidden-container row and its arrow row: 2 |
+| Wrapping kept with stopping ends | R13's four rows that move nothing, its four end-function rows, and the row where the function moves focus: 9 |
+| The end function not called | R13's four end-function rows, the row where it moves focus, and the row where it prevents the default: 6 |
+| `ArrowUp` and `ArrowDown` mirrored again on `both` | R14's two rows; in the group, R15's two rows |
+
+With the subtrees unobserved, R12's row that shows the container again passes, since the tab stop never left the first item, and the disabled row passes, since the item's own attributes are still observed. Two of R11's rows pass under every mutation: the one on the containers, since no form gives a container `tabindex`, and the one without `nested`, which is `50fa24f75`'s behaviour. Its two rows on the items fail on `50fa24f75` as the first mutation shows, since `50fa24f75` takes the items from the assigned elements alone. The wrapping mutation is `50fa24f75`'s behaviour for R13, and the last is its behaviour for R14 and R15.
+
+### Size
+
+Brotli bytes, before at `8de7cbec0`, whose `packages/` is `50fa24f75`'s, from the table above, and after on the head, read the same way.
+
+| Composition | Before | After | Delta | Why |
+| --- | --: | --: | --: | --- |
+| `@ydinjs/core/controllers/useRovingTabindex.js` | 1320 | 1559 | +239 | the nested walk and its observation, the ancestor walk, the stopping ends and the end function |
+| material-x `button-group/connected-button-group` | 4251 | 4507 | +256 | the controller's growth; the group gives none of the new options |
+| material-x `complete` | 40726 | 40920 | +194 | the same |
+
+The controller's minified size is 3710 bytes, from 3180. The group pays for `nested` and the stopping ends without using them: the options are read inside one function, so a bundler can't drop them. No limit applies before the first release (`repo:RD-24`).
+
+### Engines
+
+Chromium only. The feature proof repeats R11's to R13's mutations in the three engines, as the plan says. `verify`'s state on the head is in the pull request.

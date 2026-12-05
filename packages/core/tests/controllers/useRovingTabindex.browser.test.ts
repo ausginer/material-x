@@ -1357,7 +1357,7 @@ describe('useRovingTabindex', () => {
       expectTabStop([first, second, third], first);
     });
 
-    it('should mirror ArrowUp to next-item navigation in RTL', async () => {
+    it('should not mirror ArrowUp in RTL', async () => {
       const host = createHost({ dir: 'rtl' });
       const first = createItem({ value: 'first' });
       const second = createItem({ value: 'second' });
@@ -1368,11 +1368,11 @@ describe('useRovingTabindex', () => {
       second.focus();
       await userEvent.setup().keyboard('{ArrowUp}');
 
-      expect(document.activeElement).toBe(third);
-      expectTabStop([first, second, third], third);
+      expect(document.activeElement).toBe(first);
+      expectTabStop([first, second, third], first);
     });
 
-    it('should mirror ArrowDown to previous-item navigation in RTL', async () => {
+    it('should not mirror ArrowDown in RTL', async () => {
       const host = createHost({ dir: 'rtl' });
       const first = createItem({ value: 'first' });
       const second = createItem({ value: 'second' });
@@ -1383,8 +1383,8 @@ describe('useRovingTabindex', () => {
       second.focus();
       await userEvent.setup().keyboard('{ArrowDown}');
 
-      expect(document.activeElement).toBe(first);
-      expectTabStop([first, second, third], first);
+      expect(document.activeElement).toBe(third);
+      expectTabStop([first, second, third], third);
     });
   });
 
@@ -1693,6 +1693,247 @@ describe('useRovingTabindex', () => {
       await userEvent.setup().keyboard('{ArrowRight}');
 
       expect([document.activeElement, prevented]).toEqual([rejected, [false]]);
+    });
+  });
+
+  describe('nested items', () => {
+    function isButton(element: Element): element is HTMLButtonElement {
+      return element instanceof HTMLButtonElement;
+    }
+
+    /** Two containers that the guard rejects, each with two buttons. */
+    function createContainers() {
+      const containers = [
+        document.createElement('div'),
+        document.createElement('div'),
+      ];
+      const items = containers.flatMap((container) => {
+        const buttons = createButtons(2);
+        container.append(...buttons);
+        return buttons;
+      });
+
+      return { containers, items };
+    }
+
+    async function mountNested() {
+      const host = createHost({
+        roving: { getAxis: () => 'vertical', isItem: isButton, nested: true },
+      });
+      const { containers, items } = createContainers();
+
+      await mountHost(host, ...containers);
+
+      return { containers, items };
+    }
+
+    it('should leave the containers alone', async () => {
+      const { containers } = await mountNested();
+
+      expect(
+        containers.map((container) => container.hasAttribute('tabindex')),
+      ).toEqual([false, false]);
+    });
+
+    it("should give the containers' items one tab stop", async () => {
+      const { items } = await mountNested();
+
+      expectTabStop(items, items[0]);
+    });
+
+    it("should move from one container's last item to the next container's first", async () => {
+      const { items } = await mountNested();
+
+      items[1]!.focus();
+      await userEvent.setup().keyboard('{ArrowDown}');
+
+      expect(document.activeElement).toBe(items[2]);
+    });
+
+    it('should take only the slotted elements as items without the request', async () => {
+      const host = createHost({ roving: { isItem: isButton } });
+      const { containers, items } = createContainers();
+      const [slotted] = createButtons(1);
+
+      await mountHost(host, ...containers, slotted!);
+
+      expect([
+        slotted!.tabIndex,
+        ...items.map((item) => item.hasAttribute('tabindex')),
+      ]).toEqual([0, false, false, false, false]);
+    });
+
+    it('should give the tab stop to an item added first in a container', async () => {
+      const { containers, items } = await mountNested();
+      const [added] = createButtons(1);
+
+      containers[0]!.prepend(added!);
+      await nextFrame();
+
+      expectTabStop([added!, ...items], added);
+    });
+
+    it('should take a removed item out of the group', async () => {
+      const { items } = await mountNested();
+
+      items[0]!.remove();
+      await nextFrame();
+
+      expectTabStop(items.slice(1), items[1]);
+    });
+
+    it('should take the items of a hidden container out of the tab stop', async () => {
+      const { containers, items } = await mountNested();
+
+      containers[0]!.hidden = true;
+      await nextFrame();
+
+      expectTabStop(items, items[2]);
+    });
+
+    it('should give the items of a container back when it is shown', async () => {
+      const { containers, items } = await mountNested();
+
+      containers[0]!.hidden = true;
+      await nextFrame();
+      containers[0]!.hidden = false;
+      await nextFrame();
+
+      expectTabStop(items, items[0]);
+    });
+
+    it('should pass the items of a hidden container on an arrow key', async () => {
+      const { containers, items } = await mountNested();
+
+      containers[1]!.hidden = true;
+      await nextFrame();
+      items[1]!.focus();
+      await userEvent.setup().keyboard('{ArrowDown}');
+
+      expect(document.activeElement).toBe(items[0]);
+    });
+
+    it('should take an item disabled in a container out of the tab stop', async () => {
+      const { items } = await mountNested();
+
+      items[0]!.disabled = true;
+      await nextFrame();
+
+      expectTabStop(items, items[1]);
+    });
+
+    it('should manage a nested item defined after the host is connected', async () => {
+      class LateItem extends HTMLElement {}
+      const name = nameCE();
+      const host = createHost({
+        roving: {
+          isItem: (element): element is LateItem => element instanceof LateItem,
+          nested: true,
+        },
+      });
+      const container = document.createElement('div');
+      const late = document.createElement(name);
+
+      container.append(late);
+      await mountHost(host, container);
+      defineCE(name, LateItem);
+      await nextFrame();
+
+      expect(late.tabIndex).toBe(0);
+    });
+  });
+
+  describe('ends that stop', () => {
+    function mountStopping(
+      axis: 'horizontal' | 'vertical',
+      onEnd?: RovingTabindexOptions<HTMLElement>['onEnd'],
+    ) {
+      const host = createHost({
+        dir: 'ltr',
+        roving: { getAxis: () => axis, onEnd, stopAtEnds: true },
+      });
+      const items = createButtons(3);
+
+      return { host, items };
+    }
+
+    const ends = [
+      { axis: 'vertical', end: 'first', from: 0, key: '{ArrowUp}' },
+      { axis: 'vertical', end: 'last', from: 2, key: '{ArrowDown}' },
+      { axis: 'horizontal', end: 'first', from: 0, key: '{ArrowLeft}' },
+      { axis: 'horizontal', end: 'last', from: 2, key: '{ArrowRight}' },
+    ] as const;
+
+    it.each(ends)(
+      'should move nothing on $key at the $end end along a $axis axis',
+      async ({ axis, from, key }) => {
+        const { host, items } = mountStopping(axis);
+
+        await mountHost(host, ...items);
+        items[from]!.focus();
+        const isPrevented = await press(host, key);
+
+        expect([document.activeElement, isPrevented]).toEqual([
+          items[from],
+          false,
+        ]);
+      },
+    );
+
+    it.each(ends)(
+      'should call the end function once with the $end end on $key along a $axis axis',
+      async ({ axis, end, from, key }) => {
+        const onEnd: Mock<(end: string, event: KeyboardEvent) => void> =
+          vi.fn();
+        const { host, items } = mountStopping(axis, onEnd);
+
+        await mountHost(host, ...items);
+        items[from]!.focus();
+        await userEvent.setup().keyboard(key);
+
+        expect(
+          onEnd.mock.calls.map(([called, event]) => [called, event.key]),
+        ).toEqual([[end, key.slice(1, -1)]]);
+      },
+    );
+
+    it('should move focus only as the end function moves it', async () => {
+      const outside = document.createElement('input');
+      const { host, items } = mountStopping('vertical', () => {
+        outside.focus();
+      });
+
+      document.body.append(outside);
+      await mountHost(host, ...items);
+      items[0]!.focus();
+      await userEvent.setup().keyboard('{ArrowUp}');
+
+      expect(document.activeElement).toBe(outside);
+    });
+
+    it('should leave the default to the end function', async () => {
+      const { host, items } = mountStopping('vertical', (_, event) => {
+        event.preventDefault();
+      });
+
+      await mountHost(host, ...items);
+      items[2]!.focus();
+      const isPrevented = await press(host, '{ArrowDown}');
+
+      expect(isPrevented).toBe(true);
+    });
+
+    it.each([
+      { from: 2, key: '{Home}', to: 0 },
+      { from: 0, key: '{End}', to: 2 },
+    ])('should move to item $to on $key', async ({ from, key, to }) => {
+      const { host, items } = mountStopping('vertical');
+
+      await mountHost(host, ...items);
+      items[from]!.focus();
+      await userEvent.setup().keyboard(key);
+
+      expect(document.activeElement).toBe(items[to]);
     });
   });
 });
