@@ -1,6 +1,6 @@
 # The icon button and the FAB as links — implementer's report
 
-**Written 2026-12-05 by the implementer, on `material-x/link-icon-button-1` from `2ca3afa27`,** on the coordinator's task for #534. It implements [`repo:RD-122`](../decisions/RD-122.md) as the [plan](link-forms-plan.md) says, except for what [Stopped](#stopped) names. **The unit isn't finalized:** two properties stop at the plan's boundary on `useDisableableLinkable`, and LF-4 waits for #525.
+**Written 2026-12-05 by the implementer, on `material-x/link-icon-button-1` from `2ca3afa27`,** on the coordinator's task for #534. It implements [`repo:RD-122`](../decisions/RD-122.md) as the [plan](link-forms-plan.md) says, except for what [Stopped](#stopped) names. Two properties stopped at the plan's boundary on `useDisableableLinkable`; `repo:RD-124` ruled them, and [the rulings' pass](#the-rulings-pass-2026-12-05) implements it. LF-4 waits for #525.
 
 ## What is built
 
@@ -73,3 +73,58 @@ No limit applies before the first release (`repo:RD-24`).
 ## Engines
 
 Chromium only. The rows name no engine except the accessibility tree's, which only Chromium exposes. `verify` hasn't run: the branch isn't pushed, since the unit isn't finalized.
+
+## The rulings' pass, 2026-12-05
+
+**Written by the implementer, on `material-x/link-icon-button-1` from `2af760570`,** on the coordinator's task. It implements [`repo:RD-124`](../decisions/RD-124.md) as the [plan's list](link-forms-plan.md#the-implementers-list) says, and ends both [stops](#stopped).
+
+### What changed
+
+- **`useDisableableLinkable`** in `packages/core/src/traits/linkable.ts` listens for `click` on the anchor only while disabled, through an `AbortController` that re-enabling aborts, so an enabled anchor without `href` has no listener and no link role in Chromium (`RD-124` property 2). While disabled, the anchor has `role="link"` beside #404's treatment, and re-enabling removes it (property 1). Its JSDoc says both.
+- **LF-1's _"should not be a link without href"_** runs as `it` for both link forms. `describeLinkForm`'s `isLinkWithoutHref` option is gone.
+- **`link-icon-button.mdx`**'s _Disabled_ says that the element stays a link named by `aria-label`, announced as unavailable.
+
+### Rows
+
+| Row | File | Witness at `81f8bdc38`'s trait |
+| --- | --- | --- |
+| The anchor's `role` is `link` while disabled | core's `tests/traits/linkable.browser.test.ts` | fails |
+| The anchor has no `role` after re-enable | the same | passes: the old trait sets none |
+| A click goes through once re-enabled | the same | passes |
+| _"should not be a link without href"_, `mx-link-icon-button` | `tests/link-form.ts` | fails |
+| The same, `mx-link-fab` | the same | passes: it has no disabled treatment |
+| The same, `mx-link-button`, in Chromium's tree | `tests/button/button.browser.test.ts` | fails |
+| The same, `mx-list-link-item`: its control is `generic` | `tests/list/list-roles.browser.test.ts` | fails |
+| A disabled `mx-link-icon-button` is a `link` named by its `aria-label` | `tests/button/link-icon-button.browser.test.ts` | passes: the listener made it one |
+| A disabled `mx-link-button` is a `link` named by its text | `tests/button/button.browser.test.ts` | passes, for the same reason |
+| The disabled link icon button's anchor has `role="link"`, and none re-enabled | `tests/button/link-icon-button.browser.test.ts` | the first fails |
+| axe: the disabled link icon button with `aria-label`, no violation | `tests/axe.browser.test.ts` | fails |
+| _"should have no element with a role attribute in its shadow tree"_: for the disabled link item, _"should have the link role on its anchor alone in its shadow tree"_, which reads `[['a', 'link']]` | `tests/list/list-roles.browser.test.ts` | fails |
+
+The witness put back `linkable.ts` at `81f8bdc38`, rebuilt core, and ran core's file and the five material-x files in Chromium: six material-x rows and one core row failed, those the table names. The rows that pass at the old trait read what the listener already gave Chromium, or what the old trait never set, and they hold the new trait to it.
+
+**The existing row that changed** is the list-roles one, for the disabled link item, as `RD-124`'s costs say. Its other four cases keep their name and assertion. No other existing row of `mx-link-button`, `mx-list-link-item`, #404 or `repo:RF-71` changed.
+
+### Verification
+
+Chromium. Core: 34 files, 519 rows pass. `packages/material-x`: 97 files, 5304 rows pass, 4 skipped, and no expected failure is left. Core's and material-x's typechecks and the changed files' lint are clean, with core rebuilt.
+
+### Size
+
+Brotli bytes, `just size-reading`, before with `linkable.ts` at `81f8bdc38` and after on this pass's tree.
+
+| Composition               |     Before |      After | Delta |
+| ------------------------- | ---------: | ---------: | ----: |
+| `button/link-button`      |       5473 |       5502 |   +29 |
+| `button/link-icon-button` |       5855 |       5907 |   +52 |
+| `list/list-link-item`     |       5679 |       5711 |   +32 |
+| `button/icon-button`      |       5759 |       5759 |     0 |
+| `fab/fab`, `fab/link-fab` | 4590, 4628 | 4590, 4628 |     0 |
+| `complete`                |      41620 |      41584 |   −36 |
+
+The three elements that use the trait pay for the `AbortController`, the role's two writes and the separate listener function. `button/icon-button` and the FABs are the control rows: they don't reach the trait and don't move. `complete` falls although the three rows grow: compressed deltas don't decompose. The trait no longer imports `useEvents`, which is one candidate; it wasn't ablated. No limit applies (`repo:RD-24`).
+
+### Still open
+
+- **LF-4 and the rail's selector** wait for #525.
+- **`accessibility.md`**'s line on `mx-link-button`'s disabled treatment doesn't name the role. It stays true, and the documentation unit that the plan's _Owed after the merge_ names can add it.

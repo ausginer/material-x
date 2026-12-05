@@ -34,11 +34,7 @@ export async function readLinks(
  * The link behavior that `mx-link-icon-button` and `mx-link-fab` share with
  * every `<a href>`. `content` is the element's slotted markup.
  */
-export function describeLinkForm(
-  tag: string,
-  content: string,
-  { isLinkWithoutHref = false }: Readonly<{ isLinkWithoutHref?: boolean }> = {},
-): void {
+export function describeLinkForm(tag: string, content: string): void {
   /** The element between two text fields, which every engine's Tab reaches. */
   async function mount(
     attributes: Readonly<Record<string, string>> = { href: HREF },
@@ -219,16 +215,11 @@ export function describeLinkForm(
         ]);
       });
 
-      // `useDisableableLinkable`'s `click` listener on the anchor makes
-      // Chromium expose an anchor without `href` as a link.
-      (isLinkWithoutHref ? it.fails : it)(
-        'should not be a link without href',
-        async () => {
-          await mount({ 'aria-label': 'Destination' });
+      it('should not be a link without href', async () => {
+        await mount({ 'aria-label': 'Destination' });
 
-          expect(await readLinks('link')).toEqual([]);
-        },
-      );
+        expect(await readLinks('link')).toEqual([]);
+      });
     },
   );
 }

@@ -1,12 +1,13 @@
 import { describe, expect, it, vi, type Mock } from 'vitest';
+import { server } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-icon-button.ts';
 import '../../src/icon/icon.ts';
-import { describeLinkForm, getAnchor, HREF } from '../link-form.ts';
+import { describeLinkForm, getAnchor, HREF, readLinks } from '../link-form.ts';
 
 const ICON = '<mx-icon aria-hidden="true">download</mx-icon>';
 
-describeLinkForm('mx-link-icon-button', ICON, { isLinkWithoutHref: true });
+describeLinkForm('mx-link-icon-button', ICON);
 
 function create(
   attributes: Readonly<Record<string, string>> = { href: HREF },
@@ -62,6 +63,20 @@ describe('mx-link-icon-button disabled', () => {
     expect(getAnchor(element).getAttribute('aria-disabled')).toBe('true');
   });
 
+  it('should give the anchor the link role', () => {
+    const element = create({ href: HREF, disabled: '' });
+
+    expect(getAnchor(element).getAttribute('role')).toBe('link');
+  });
+
+  it('should remove the link role from the anchor when re-enabled', () => {
+    const element = create({ href: HREF, disabled: '' });
+
+    element.disabled = false;
+
+    expect(getAnchor(element).hasAttribute('role')).toBe(false);
+  });
+
   it('should remove the anchor from the tab order', () => {
     const element = create({ href: HREF, disabled: '' });
 
@@ -89,6 +104,25 @@ describe('mx-link-icon-button disabled', () => {
     ]).toEqual([HREF, '0']);
   });
 });
+
+// Only Chromium exposes its accessibility tree to the test.
+describe.runIf(server.browser === 'chromium')(
+  'mx-link-icon-button disabled, accessibility tree',
+  () => {
+    it("should be a link named by the host's aria-label", async () => {
+      const element = create({
+        href: HREF,
+        disabled: '',
+        'aria-label': 'Download',
+      });
+      element.id = 'link';
+
+      expect(await readLinks('link')).toEqual([
+        { role: 'link', name: 'Download' },
+      ]);
+    });
+  },
+);
 
 describe('mx-link-icon-button custom states', () => {
   it.each([

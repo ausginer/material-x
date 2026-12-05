@@ -108,6 +108,10 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'enabled',
       html: `<mx-link-icon-button href="#x" aria-label="Edit">${ICON}</mx-link-icon-button>`,
     },
+    {
+      state: 'disabled',
+      html: `<mx-link-icon-button href="#x" aria-label="Edit" disabled>${ICON}</mx-link-icon-button>`,
+    },
   ],
   'mx-icon-button': [
     {
