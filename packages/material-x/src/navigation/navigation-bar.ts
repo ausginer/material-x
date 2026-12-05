@@ -1,13 +1,20 @@
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import type { NavigationBarLike } from './navigation-bar-like.ts';
 import { NavigationCore } from './NavigationCore.ts';
 import barStyles from './styles/bar/main.css.ts' with { type: 'css' };
 
-export type { NavigationLayout } from './navigation-context.ts';
-export type { NavigationCoreProperties as NavigationBarProperties } from './NavigationCore.ts';
+export type { NavigationLayout } from './navigation-bar-like.ts';
+export type { NavigationBarLikeProps as NavigationBarProperties } from './navigation-bar-like.ts';
 export type NavigationBarEvents = EmptyObject;
 export type NavigationBarCSSProperties = Readonly<{
   '--md-navigation-bar-container-color'?: string;
 }>;
+
+const NavigationBarConstructor: Composed<
+  typeof NavigationCore,
+  [typeof NavigationBarLike]
+> = compose(NavigationCore);
 
 /**
  * @tag mx-navigation-bar
@@ -20,7 +27,8 @@ export type NavigationBarCSSProperties = Readonly<{
  * as its containing block and doesn't position itself, so the page places it
  * at the window's bottom. The page also selects the item of the current
  * destination, and sets `layout` by its own window size class: vertical items
- * in a compact window, horizontal ones in a medium window.
+ * in a compact window, horizontal ones in a medium window. From a medium
+ * window, a page may show an `mx-navigation-rail` instead, never both.
  *
  * @attr {"horizontal"} layout - Lays the items out horizontally, with the icon
  * beside the label. Omit for vertical items, with the label below the icon.
@@ -29,9 +37,9 @@ export type NavigationBarCSSProperties = Readonly<{
  *
  * @cssprop --md-navigation-bar-container-color - Overrides the container color.
  */
-export default class NavigationBar extends NavigationCore {
+export default class NavigationBar extends NavigationBarConstructor {
   constructor() {
-    super([barStyles]);
+    super([barStyles], ['layout', (value) => value === 'horizontal']);
   }
 }
 

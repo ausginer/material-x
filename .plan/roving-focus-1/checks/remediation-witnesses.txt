@@ -1,0 +1,23 @@
+# Witnesses for #538's remediation of 2026-12-05, in Chromium, on the tree that 8c51f22d9 commits, before the lint exemption in R16's row.
+# Each mutation applied alone to the controller or the group, core rebuilt when a material-x file ran, the named file run, and the source written back.
+# R16-controller-at-caba955d0 replaces the controller with caba955d0's.
+
+## R16-controller-at-caba955d0 [chromium] core tests/controllers/useRovingTabindex.browser.test.ts ['Tests  1 failed | 151 passed (152)']
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M4-signal-ignored [chromium] core tests/controllers/useRovingTabindex.browser.test.ts ['Tests  3 failed | 149 passed (152)']
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1500 > useRovingTabindex > the component's signal > should move the tab stop to the new current item at once
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:309 > useRovingTabindex > slot and tab stop management > should fall back to the first enabled item when neither value nor active item is usable
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:396 > useRovingTabindex > slot and tab stop management > should move the tab stop to the first item when the host value stops matching and focus chose none
+## M4-signal-ignored [chromium] material-x tests/button-group/button-group.browser.test.ts ['Tests  1 failed | 34 passed (35)']
+    x |browser (chromium)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+## M16-nested-late-not-awaited [chromium] core tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1854 > useRovingTabindex > nested items > should manage a nested item defined after the host is connected
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1874 > useRovingTabindex > nested items > should await a name that is never defined once, whatever elements of it come and go
+## M18-ancestor-display-not-read [chromium] core tests/controllers/useRovingTabindex.browser.test.ts ['Tests  2 failed | 150 passed (152)']
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1824 > useRovingTabindex > nested items > should pass the items of a container whose style hides it on an arrow key
+    x |browser (chromium)| tests/controllers/useRovingTabindex.browser.test.ts:1834 > useRovingTabindex > nested items > should take the items of a container whose style hides it out of the tab stop at the next change
+## M19-group-signal-removed [chromium] material-x tests/button-group/button-group.browser.test.ts ['Tests  1 failed | 34 passed (35)']
+    x |browser (chromium)| tests/button-group/button-group.browser.test.ts:449 > mx-connected-button-group selection following focus > should move the tab stop to the button of a value that the page sets while focus is outside
+
+# R16's row at caba955d0:
+AssertionError: expected [ Array(5) ] to have a length of 1 but got 5

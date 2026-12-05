@@ -642,6 +642,16 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item></mx-navigation-bar>`,
     },
   ],
+  'mx-navigation-rail': [
+    {
+      state: 'named, collapsed, with a menu button and a FAB',
+      html: `<mx-navigation-rail aria-label="Main"><mx-icon-button slot="menu" color="standard" aria-label="Menu" aria-expanded="false">${ICON}</mx-icon-button><mx-fab slot="fab" aria-label="Compose">${ICON}</mx-fab><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-rail>`,
+    },
+    {
+      state: 'named, expanded',
+      html: `<mx-navigation-rail aria-label="Main" expanded><mx-icon-button slot="menu" color="standard" aria-label="Menu" aria-expanded="true">${ICON}</mx-icon-button><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-rail>`,
+    },
+  ],
   'mx-top-app-bar': [
     {
       state: 'with controls',

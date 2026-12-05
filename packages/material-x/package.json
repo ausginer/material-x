@@ -115,6 +115,10 @@
       "types": "./navigation/navigation-item.d.ts",
       "default": "./navigation/navigation-item.js"
     },
+    "./navigation/navigation-rail.js": {
+      "types": "./navigation/navigation-rail.d.ts",
+      "default": "./navigation/navigation-rail.js"
+    },
     "./progress-indicator/linear-progress-indicator.js": {
       "types": "./progress-indicator/linear-progress-indicator.d.ts",
       "default": "./progress-indicator/linear-progress-indicator.js"

@@ -120,7 +120,7 @@ All controllers are registered with `use(host, controller)` in the constructor.
 | `@ydinjs/core/controllers/useCSSProps.js` | Read and parse the host's computed CSS variables; `parseMs` reads a CSS time in milliseconds |
 | `@ydinjs/core/controllers/useConnected.js` | Connected / disconnected callbacks |
 | `@ydinjs/core/controllers/useSlot.js` | React to slot content changes |
-| `@ydinjs/core/controllers/useRovingTabindex.js` | Keyboard focus management for groups |
+| `@ydinjs/core/controllers/useRovingTabindex.js` | Roving focus over a composite's items, with or without selection following focus |
 | `@ydinjs/core/controllers/useKeyboard.js` | Keyboard event handling |
 | `@ydinjs/core/controllers/useMutationObserver.js` | DOM mutation tracking |
 | `@ydinjs/core/controllers/useResizeObserver.js` | Element resize tracking |
