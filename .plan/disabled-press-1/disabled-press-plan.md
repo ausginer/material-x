@@ -1,17 +1,19 @@
 # A press on a disabled button or link — plan
 
-**Planned 2026-12-02 by the architect, on `material-x/disabled-press-1`,** for #166 (`repo:RF-101`) and #167 (`repo:RF-102`), requested by the coordinator. Read at `origin/main` `6579daf5c`, after #412 and #422. The plan's readings take both findings to revision 1, whose bodies and first amendments are drafted in [`issue-drafts/`](issue-drafts/) and not yet posted. Until they are posted, after the owner's checkpoint, each issue is at revision 0, its entry on `main`. The plan names the drafts' properties and restates none, and an implementation prompt pins `#166 r1` and `#167 r1` once they are posted. The labels `DP-…` are local to this plan.
+**Planned 2026-12-02 by the architect, on `material-x/disabled-press-1`,** for #166 (`repo:RF-101`) and #167 (`repo:RF-102`), requested by the coordinator. Read at `origin/main` `6579daf5c`, after #412 and #422. The plan's readings take both findings to revision 1, whose bodies and first amendments are in [`issue-drafts/`](issue-drafts/) as posted. The plan names their properties and restates none, and an implementation prompt pins `#166 r1` and `#167 r1`. The labels `DP-…` are local to this plan.
+
+**Revised 2026-12-05 by the architect,** on the owner's answers of that day, relayed by the coordinator ([below](#the-owners-answers-2026-12-05)): 166-Q1 (a), and the architect posts both revisions. `origin/main` at `863c09c7b` is merged as `ec82621aa`, and the probe read again there agrees with every reading below. DP-D4 is (a), #166's body gains `focus()`'s property, and `mx-link-icon-button` of #546 joins both findings' elements. Before that revision, the plan recommended (b) for DP-D4.
 
 ## The answer in short
 
 - **Both findings still reproduce on `main`.** #167 does for `mx-button`, `mx-link-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button` disabled by their own `disabled`, and for `mx-button` and `mx-link-button` in a disabled `mx-button-group`. It doesn't for `mx-fab` or `mx-split-button`. #166 does for `mx-list-link-item`. `mx-link-button` is reached only once #167's rule goes.
 - **One unit, on this branch and one pull request.** #167's repair is what lets a press reach a disabled link button, and #166's repair is what keeps that press from focusing it. Apart, one pull request's link-button rows can't fail, or the other's merge makes a press focus a disabled link button.
 - **#167's repair is three changes, not one.** Deleting the rule ends the click-through in the three engines, and exposes the pressed shape of every disabled button and the state layer and ripple of a button disabled by its group. The `:active` and `:hover` rules and the ripple read the `disabled` custom state, which #404's one writer sets from both sources.
-- **One question waits for the owner:** #166's Q1, whether `focus()` still focuses a disabled link element. The recommendation is that it does, and the rest of the plan is ready for an implementer.
+- **No question is open.** The owner answered #166's Q1 (a): a disabled link isn't focusable by a press, by `focus()` or by <kbd>Tab</kbd>, so its anchor has no `tabindex` while it is disabled. The plan is ready for an implementer.
 
 ## Inputs
 
-#166 and #167 at revision 1, as drafted; #404 r1, whose property 1 gives a disabled link button's anchor `tabindex="-1"`; `repo:RF-71`'s ruling of 2026-11-22, the list items' measure for the same property; [`repo:RD-61`](../decisions/RD-61.md) property 3, which keeps `tabindex="-1"` on a disabled handle and accepts that `focus()` reaches it; the comment on #167 that relays the architect's ruling on #412: the ripple's check has to cover a group's `disabled`. Sources at `6579daf5c`: `core/src/traits/linkable.ts`, `material-x/src/button/` and its sheets, `src/core/animations/ripple/`, `src/fab/fab.ts`, `src/list/`.
+#166 and #167 at revision 1; #404 r1, whose property 1 gives a disabled link button's anchor `tabindex="-1"`; `repo:RF-71`'s ruling of 2026-11-22, the list items' measure for the same property; [`repo:RD-61`](../decisions/RD-61.md) property 3, which keeps `tabindex="-1"` on a disabled handle and accepts that `focus()` reaches it; the comment on #167 that relays the architect's ruling on #412: the ripple's check has to cover a group's `disabled`. [`repo:RD-124`](https://github.com/ausginer/material-x/blob/material-x/link-icon-button-1/.plan/decisions/RD-124.md), on `material-x/link-icon-button-1` (#546), not yet on `main`, which gives a disabled link element's anchor `role="link"` and its `click` listener only while it is disabled. Sources at `6579daf5c`, and again at `863c09c7b`: `core/src/traits/linkable.ts`, `material-x/src/button/` and its sheets, `src/core/animations/ripple/`, `src/fab/fab.ts`, `src/list/`.
 
 ## Readings
 
@@ -30,6 +32,7 @@ The [probe](probes/disabled-press.browser.test.ts.txt) puts each element in a wr
    - The pressed shape is `--_container-shape` in `:host(:active)` blocks: `default/main.css.ts` gives 8px, and `size/main.css.ts` gives the medium, large and extra large values under `:host(:state(<size>):active)`. A disabled host matches `:active` when a press reaches it. The disabled sheet sets no shape.
    - `split/main.styles.css` gives `mx-icon-button:active` the full shape and rotates `mx-icon:active` by 180°.
    - The ripple hides its layer on `:host([disabled])` and its script checks `host.hasAttribute('disabled')`. A group's `disabled` reaches a button only as the `disabled` custom state (`useButtonCore`'s `updateDisabled`). `mx-fab` has the attribute and not the state. A list item has both.
+8. **Read again at `863c09c7b`,** merged as `ec82621aa`, with core and material-x rebuilt, in the four modes and the three engines ([reading](checks/disabled-press-863c09c7b.txt), [summary](checks/disabled-press-summary-863c09c7b.txt)). Every case reads as at `6579daf5c`, except values read partway through a transition: the FAB's hovered level and a pressed radius. Main's changes since then, among them the press target of #462, the split button of #477 and a typing comment in the ripple, change none of these readings.
 
 ## Design
 
@@ -45,12 +48,15 @@ While an element is disabled, from either source, the rules that the button fami
 
 The ripple's sheet hides its layer, and its script starts nothing, when the host has the `disabled` attribute or the `disabled` custom state (#167 property 2). The attribute stays for `mx-fab`, which has no state. A list item has both, so its rows don't change.
 
-### DP-D4 — A press doesn't focus a disabled link
+### DP-D4 — A disabled link takes no focus
 
-`useDisableableLinkable` keeps a disabled anchor from taking focus from a press (#166 property 1), and the anchor stays out of the tab order (#166 property 2). By #166's Q1:
+By the owner's answer to #166's Q1, (a): while an element is disabled, `useDisableableLinkable` gives its anchor no `tabindex` attribute (#166 property 3). An anchor without `href` and without `tabindex` isn't focusable, so neither a press (#166 property 1), `focus()` (property 2) nor <kbd>Tab</kbd> focuses it. When the element is enabled again, the trait gives the anchor the host's `tabindex` and `href` again, as it does now. It cancels no `mousedown`.
 
-- **(b), recommended:** while disabled, the trait cancels the default of the anchor's `mousedown`, and the anchor keeps `tabindex="-1"`, as #404 property 1 states. The `disabled` JSDoc of `mx-list-link-item`, _"Disables navigation and focus"_, then says that it disables navigation, and focus by <kbd>Tab</kbd> or a press. `mx-link-button`'s, _"Disables interaction and removes navigation"_, holds.
-- **(a):** while disabled, the anchor has no `tabindex`. The rows of #404 property 1 that read `tabindex="-1"` read no `tabindex`, and #166's body gains Q1's property for `focus()`. The JSDoc holds as it is.
+- **#404's rows** that read the disabled anchor's `tabindex="-1"` read no `tabindex`. They are the only existing rows that change. #404 is closed, and #166's property 3 replaces that part of its property 1.
+- **The JSDoc** of `mx-list-link-item`'s `disabled`, _"Disables navigation and focus"_, holds as it is, and so does `mx-link-button`'s, _"Disables interaction and removes navigation"_. `useDisableableLinkable`'s remark, _"sets `tabIndex` to `-1`"_, says that it removes `tabindex`.
+- **An element disabled while it has focus loses it,** to `body`, as a native button does. No row asserts it, because #166 states no property for it.
+- **`repo:RD-61` property 3 doesn't change.** It keeps `tabindex="-1"` on a disabled drag handle, which isn't a link element, and isn't an adopter of the trait.
+- **With `repo:RD-124`** (#546): while disabled, the anchor also has `role="link"`, and the trait's `click` listener is the disabled state's. An `<a>` with `role="link"` and no `href` or `tabindex` isn't focusable, so the two compose. `RD-124` property 1 lists #404's treatment with `tabindex="-1"`. When this branch has `RD-124`, the architect corrects that list to name #166's property 3, a citation that mints nothing. If #546 merges first, this unit's rows cover `mx-link-icon-button` as they cover `mx-link-button`.
 
 The rest of the trait doesn't change: its click handler, `aria-disabled`, and the restored `href` and `tabindex`.
 
@@ -63,8 +69,10 @@ Neither source changes apart from DP-D2's split rules. Both get #167's rows, bec
 The rows name no engine, and CI runs each in Chromium, Firefox and WebKit. A row presses with a real pointer at the centre of the element's `.host`, a split button's part's for a split button, and listens on a wrapper `<div>` in the bubbling phase. The witnesses are the bodies'. The implementer runs each and records it.
 
 - **#167 property 1 and 2, `browser`:** for each element of #167 and each of its sources: `mx-button`, `mx-link-button`, `mx-icon-button`, `mx-switch-button` and `mx-switch-icon-button`, alone and in a disabled `mx-button-group` and `mx-connected-button-group`; `mx-split-button`; `mx-fab`. The press rows go in `tests/button/` and `tests/fab/` as the `test-component` skill places them. A table of elements and sources keeps them to one row each per property.
-- **#166 property 1, `browser`:** `mx-link-button`, alone and in a disabled `mx-button-group`, with the press rows of #167; `mx-list-link-item` in `tests/list/list-item.browser.test.ts`, beside `repo:RF-71`'s disabled pointer rows.
-- **What stays:** #404's anchor rows, `repo:RF-71`'s disabled list rows, and `repo:RD-61`'s handle rows pass unedited under (b).
+- **#166 properties 1 and 2, `browser`:** `mx-link-button`, alone and in a disabled `mx-button-group`, with the press rows of #167; `mx-list-link-item` in `tests/list/list-item.browser.test.ts`, beside `repo:RF-71`'s disabled pointer rows. Property 2's rows call `focus()` with focus on a `<button>` outside the element.
+- **#166 property 3:** #404's rows that read `tabindex="-1"` read no `tabindex`, and core's `tests/traits/linkable.browser.test.ts` reads the same of the trait.
+- **`mx-link-icon-button`,** when #546 is on this branch: the rows of `mx-link-button` for both findings.
+- **What stays:** `repo:RF-71`'s disabled list rows and `repo:RD-61`'s handle rows pass unedited, and so do #404's rows other than those that read `tabindex`.
 
 ## Size
 
@@ -74,11 +82,18 @@ The rows name no engine, and CI runs each in Chromium, Firefox and WebKit. A row
 
 The implementer stops and returns to the architect if:
 
-- a row that passes on `main` fails other than #404's `tabindex` rows under (a);
+- a row that passes on `main` fails other than #404's `tabindex` rows;
 - #167's properties hold in an engine only with a rule that takes a disabled element out of hit-testing;
 - DP-D3 shows or hides a ripple on `mx-fab` or a list item that `main` doesn't;
 - a press on a disabled link button or link item focuses it, or navigates, in an engine, with DP-D4 in place.
 
 ## Not read
 
-Touch and pen, whose `mousedown` comes after the press; Safari; forced colours; a keyboard activation of a disabled element; `mx-icon-button` and the switch buttons in a disabled group, which reach the same writer as `mx-button`; `mx-connected-button-group`; the drawn pixels.
+Touch and pen; Safari; forced colours; a keyboard activation of a disabled element; `mx-icon-button` and the switch buttons in a disabled group, which reach the same writer as `mx-button`; `mx-connected-button-group`; the drawn pixels.
+
+## The owner's answers, 2026-12-05
+
+Relayed by the coordinator, and recorded here and in #166's body.
+
+- **166-Q1 (a):** _a disabled link is not focusable by `focus()` from code either, as native elements: the tab index is removed while the element is disabled._ The architect had recommended (b), and named (a)'s costs: #404's property 1 and its rows change, and an element disabled while focused loses focus to `body`. DP-D4 is (a).
+- **166-Q2 (b):** the architect posts the revision 1 bodies of #166 and #167, their `tier:A` labels, their first amendments and their locks, as [`findings.md`](../../.agents/docs/findings.md) says for an open frozen entry.
