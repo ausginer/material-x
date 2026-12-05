@@ -131,7 +131,7 @@ The three elements that use the trait pay for the `AbortController`, the role's 
 
 ## The feature proof's repairs, 2026-12-05
 
-**Written by the implementer, on `material-x/link-icon-button-1` from `e2ce1dbfb`,** on the coordinator's task, as the plan's [rulings on the feature proof](link-forms-plan.md#rulings-on-the-feature-proof-2026-12-05) and LF-4 say. `origin/main` at `fbdfb737a` is merged as `c51dd2645`, for #525's rail. The code and rows of this pass are at `55c1db3e7`, and this record's commit follows it. `verify` hadn't run on either when this was written. Earlier, run 47537563012 on `e4b47b883` failed, which is what the feature proof read.
+**Written by the implementer, on `material-x/link-icon-button-1` from `e2ce1dbfb`,** on the coordinator's task, as the plan's [rulings on the feature proof](link-forms-plan.md#rulings-on-the-feature-proof-2026-12-05) and LF-4 say. `origin/main` at `fbdfb737a` is merged as `c51dd2645`, for #525's rail. The code and rows of this pass are at `55c1db3e7`, and the traits baseline's regeneration at `ee529b57a`, the head, [below](#the-traits-baseline-and-verify). `verify` passed on `ee529b57a`. Earlier, run 47537563012 on `e4b47b883` failed, which is what the feature proof read.
 
 ### What changed
 
@@ -145,7 +145,7 @@ The three elements that use the trait pay for the `AbortController`, the role's 
 | Repair | Reading | Transcript |
 | --- | --- | --- |
 | `reviewer-1` | The review's `fab-width-by-position` probe, again in Firefox: at one position both forms are 133.39999389648438 px wide. The two LF-2 files pass in Firefox, 93 rows. The review's M1, M3, M4 and M5 fail 60, 23, 93 and 106 rows in Firefox and in Chromium. Under M3, Firefox fails the same 23 as Chromium, without the review's 4 more | [`checks/lf2-same-position.txt`](checks/lf2-same-position.txt) |
-| `reviewer-2` | CI's `docs` job on the pushed head | not yet run |
+| `reviewer-2` | CI's `docs` job on `ee529b57a`, in `verify` run 47562419827: success | the run |
 | LF-4 | With #525's `::slotted(mx-fab)`, _"should rest mx-link-fab at level 0"_ fails, reading `['', false]`. With the new selector, the rail's FAB rows pass, 22 | [`checks/lf4-witness.txt`](checks/lf4-witness.txt) |
 
 The placement rows pass with either selector: the level doesn't move the box. They read LF-4's first property, and no mutation of this pass reaches them.
@@ -158,7 +158,12 @@ Chromium unless named, the narrowest files, under the container's load:
 - `tests/navigation/navigation-rail*`: the browser and spec files, 3 files and 159 rows. The rail's visual rows weren't run. The selector changes nothing that `mx-fab` draws.
 - material-x's typecheck, and format and lint on each changed file: clean.
 
+### The traits baseline, and `verify`
+
+- **`verify` run 47549065089 on `3e08e0397` failed** one row in Chromium, Firefox and WebKit: `tests/traits-baseline.browser.test.ts`, _"should keep the runtime shape of every element"_. The snapshot entries of `mx-link-fab` and `mx-link-icon-button` named `NavigationLike`, which #525 split into `NavigationBarLike` and `NavigationRailLike`. The run's `DragFault` lines are uncaught errors that the drag rows expect, not the failure.
+- **`ee529b57a` regenerates `tests/__snapshots__/traits-baseline.json`** in Chromium. Only those two entries change: `NavigationLike` becomes `NavigationBarLike` and `NavigationRailLike`. The file passes in Chromium.
+- **The head is `ee529b57a`.** The commits after it change records only. **`verify` run 47562419827 on `ee529b57a` passed,** its `chromium`, `firefox`, `webkit` and `docs` jobs included.
+
 ### Still open
 
-- `verify` and CI's `docs` job on the pushed head.
 - `RD-123` property 11, forced colors (#557), isn't this unit's.
