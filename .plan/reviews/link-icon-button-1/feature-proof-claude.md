@@ -175,3 +175,32 @@ The rail's sheet sets the level on `::slotted([slot='fab'])`. With #525's `::slo
 **Covered:** the repairs' diff, the parity reader, the two pages' headings, the report's counts and passes, the rail's selector and rows, `traits-baseline.json`'s change, and CI's run on the head.
 
 **Not covered:** Safari, and the rail's visual rows, which CI ran.
+
+## Recheck at `75fd4f123`
+
+**Files read at `75fd4f123`**, the head of `material-x/link-icon-button-1` and of #546, pulled into slot f with a clean tree. Subject: reviewer-3's open part, the report's head and `verify`'s state there. Written by the reviewer on 2026-12-05.
+
+**Result: reviewer-3 is resolved. With reviewer-1, reviewer-2 and LF-4 resolved at `ee529b57a`, no finding is open, and I accept #546 at `75fd4f123`.**
+
+### What changed since `ee529b57a`
+
+`git diff --stat ee529b57a 75fd4f123` lists four files, all under `.plan/`: this review's recheck, its probe and transcript, and the report. No source, test or snapshot changes, so the recheck's readings at `ee529b57a`, in the three engines, hold for this head. No engine was run again.
+
+### reviewer-3: resolved
+
+- _The feature proof's repairs_ gives `55c1db3e7` for the code and rows, `ee529b57a` for the traits baseline's regeneration, and `ee529b57a` as the head, and says that `verify` passed there. Its anchor, `#the-traits-baseline-and-verify`, matches the new subsection's heading.
+- _The traits baseline, and `verify`_ gives run 47549065089 on `3e08e0397`, which failed. `gh run view` reads that run as failing `chromium`, `firefox` and `webkit`, each on one row, _should keep the runtime shape of every element_ in `tests/traits-baseline.browser.test.ts`. Its `docs` job passed.
+- The subsection says that `ee529b57a` changes only the `mx-link-fab` and `mx-link-icon-button` entries. Compared entry by entry with `3e08e0397`, only those two entries differ, each in `instanceOf`, where `NavigationLike` becomes `NavigationBarLike` and `NavigationRailLike`. No entry still names `NavigationLike`.
+- The subsection says that run 47562419827 on `ee529b57a` passed. `gh run view` reads success on `ee529b57a`, with `chromium`, `firefox`, `webkit` and `docs` passing.
+- The witnesses' `reviewer-2` row reads success for `docs` in that run, and _Still open_ no longer lists `verify` or `docs`. It lists only `RD-123` property 11 (#557), which isn't this unit's.
+- The subsection says that the commits after `ee529b57a` change records only. They do: `557655fa6` and `75fd4f123`.
+
+### `verify` on the head
+
+No `verify` run exists for `75fd4f123`, or for `557655fa6`, when this is written: `gh api` lists no workflow run and no check run for either commit. Both carry `[noci]`, and every change since `ee529b57a`, the last fully verified commit, is a record, so a run on this head is the reduced one, with `records` only. This review's commit follows `75fd4f123` and changes only this record.
+
+### Scope
+
+**Covered:** the diff from `ee529b57a` to `75fd4f123`, the report's changed passages and anchor, CI's runs 47549065089 and 47562419827, and `traits-baseline.json`'s entries at `3e08e0397` and `ee529b57a`.
+
+**Not covered:** the readings of the recheck at `ee529b57a`, which weren't repeated, because no source changed. Safari.
