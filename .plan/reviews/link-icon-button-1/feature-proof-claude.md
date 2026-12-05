@@ -209,7 +209,7 @@ No `verify` run exists for `75fd4f123`, or for `557655fa6`, when this is written
 
 **Files read at `9544ac54f`**, the head of `material-x/link-icon-button-1` and of #546, pulled into slot f with a clean tree. `9544ac54f` merges `origin/main` at `5ba74dbf4` into `5d39090a5`, which follows the acceptance at `75fd4f123` with a record-only commit. Subject: whether the merge changes what was accepted. Written by the reviewer on 2026-12-05.
 
-**Result: the merge adds only the branch's change to `main`, and the two conflicts are resolved with both sides kept. `verify` passed on `9544ac54f`, so my acceptance carries to it: **I accept #546 at `9544ac54f`.****
+**Result: the merge adds only the branch's change to `main`, and the two conflicts are resolved with both sides kept. `verify` passed on `9544ac54f`, so my acceptance carries to it. I accept #546 at `9544ac54f`.**
 
 ### Readings
 
