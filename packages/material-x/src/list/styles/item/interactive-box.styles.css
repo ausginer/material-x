@@ -104,24 +104,19 @@
   /*
    * The selected item's slots take no backplate, which Chromium paints in
    * Canvas behind forced text and which would hide it on the fill.
-   * The elements assigned there are the author's, so the component draws them
-   * in the fill's content color over any color the author gives them, which
-   * only an important declaration in the shadow tree does (`RD-127`). Their
-   * descendants keep the author's colors. An avatar is a Canvas surface, and
-   * media keep the forcing.
+   * An element assigned there that the author doesn't color inherits the
+   * fill's content color, or takes it from the package's rules for its slot.
+   * An element that the author colors, and everything inside an assigned
+   * element, keeps the author's colors (`RD-127`). An avatar is a Canvas surface, and media keep the forcing.
    */
   :host(:state(selected)) {
     slot {
       forced-color-adjust: none;
     }
 
-    ::slotted(*) {
-      color: var(--_forced-content-color) !important;
-    }
-
     ::slotted([data-avatar]) {
-      background: Canvas !important;
-      color: CanvasText !important;
+      background: Canvas;
+      color: CanvasText;
     }
 
     ::slotted(:is([data-image], [data-video], img, video)) {

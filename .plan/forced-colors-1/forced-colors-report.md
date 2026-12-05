@@ -218,3 +218,69 @@ The rows whose sheets don't change move by 36 bytes or less either way, and that
 - Chromium and Firefox, one at a time: the row file, 156 rows each.
 - `just typecheck` clean after the merge, with `@ydinjs/core` rebuilt and `aube install` run.
 - The handoff's format and lint on each changed file: no error, and ESLint has no configuration for the CSS files. Chromium: the browser and spec files of the list, select, navigation, button, button group, menu and checkbox, 2505 rows pass and 1 is skipped. The whole suite wasn't run, for the load: CI runs it.
+
+## RD-127 Q1 answered
+
+**Written 2026-12-05 by the implementer, on `material-x/forced-colors-1`,** from `26089de4a`, on the coordinator's task. It does the four items of the plan's [section on the answer](forced-colors-plan.md#rd-127-q1-answered-2026-12-05), with #240 at revision 4 and decisions at `26089de4a`. Where this section and [_The feature proof's remediation_](#the-feature-proofs-remediation) differ, this section is the current state.
+
+### What changed
+
+1. **No `!important`.** Of the seven declarations, three stay without it, because a row fails without each, and four go, because no row does:
+   - **kept:** the checked button's `:host(:state(checked)) ::slotted(*) { color: HighlightText }`, which draws a slotted `mx-icon` over the button's own `.icon::slotted(*)` color; the disabled checked button's `Canvas`, over its disabled icon rule's `GrayText`; and the avatar's `background: Canvas` and `color: CanvasText`, over the list item's own avatar colors. Each rule is in the same shadow tree as the rule it outranks, and outranks it by specificity or order, so none needs `!important`;
+   - **removed:** the selected list item's `::slotted(*)` color, which its `:is(.lead, .trail)::slotted(*)` rule and the label's inheritance already give; the selected navigation item's, which its `.icon` and `.label` give by inheritance; and the selected option's two, which its `--_item-*-color` properties give. Their blocks keep `forced-color-adjust: none` on the part and `auto` on media.
+
+   The comments say that an element the author doesn't color takes the content color, and that what the author colors stays the author's.
+
+2. **Witness 11's rows** read an element that the author doesn't color, assigned to each part of `RD-127` property 1: the label and the icon of a checked switch button, the switch icon button's icon, the connected group's button's label, the selected list button item's label, lead icon and trail icon, the link item's label and lead icon, the option's label and lead icon, and the navigation item's icon in a bar and in a rail and its horizontal label. Each is read selected, and the button, list and option parts disabled and selected too. The avatar row reads an avatar that the author doesn't color. The rows for an author-colored element in the unselected or unchecked element stay, over the same parts.
+
+   **Two changes make the rows able to fail.** In both engines' emulated palette, `HighlightText` and `Canvas` are white, and so is the package's default `on-primary`, which colors a checked button's icon. So a row read in the default theme passes without the declaration. Each row now mounts its fixture in a theme that sets every `--md-sys-color-*` role that these sheets use to green, so the package's own color differs from the system colors. And each row finishes the transitions in the assigned element's slot tree as well as its own: without that, Firefox read a label that inherits from a checked button's `.host` partway through the `.host`'s color transition.
+
+3. **`accessibility-forced-colors.md`** says that an assigned element the page doesn't color is drawn in the content color, the package's own color for it included, and that what the page colors, an assigned element or anything inside one, stays the page's, which the page draws in system colors under `@media (forced-colors: active)`.
+4. **This section, and `RD-127`'s status sentence.**
+
+**The stopping boundary wasn't reached.** Each package-colored assigned element that the rows read is drawn in the content color without `!important`.
+
+### Witnesses
+
+Each declaration removed alone, Chromium and then Firefox ([transcript](checks/rd-127-q1-witnesses.txt), [probe](probes/rd-127-q1-witnesses.sh)). The engines agree.
+
+| Declaration removed | Rows that fail, in each engine |
+| --- | --- |
+| none | none: 38 rows pass |
+| the checked button's `HighlightText` | 2: the switch button's and the switch icon button's icon, selected |
+| the disabled checked button's `Canvas` | 2: the same icons, disabled and selected |
+| the avatar's `background: Canvas` | the avatar row |
+| the avatar's `color: CanvasText` | the avatar row |
+
+The four removed declarations have no row by the item's rule. With them still in place and each removed alone, in the green theme, no row failed in either engine. I read that before removing them, and the transcript doesn't hold it: it is of the final tree, whose unmutated run reads those parts' rows without them.
+
+### Sizes
+
+`aube exec just size-reading`, brotli, on one tree: the five sheets as at `26089de4a`, then as at this head. Each row that changes:
+
+| Row                                   | Before | After | Change |
+| ------------------------------------- | -----: | ----: | -----: |
+| `button/button`                       |   5715 |  5706 |     −9 |
+| `button/icon-button`                  |   5987 |  5972 |    −15 |
+| `button/link-button`                  |   5689 |  5677 |    −12 |
+| `button/switch-button`                |   6273 |  6268 |     −5 |
+| `button/switch-icon-button`           |   6682 |  6699 |    +17 |
+| `button/split-button`                 |   9086 |  9075 |    −11 |
+| `button-group/button-group`           |   3800 |  3787 |    −13 |
+| `button-group/connected-button-group` |   5147 |  5139 |     −8 |
+| `navigation/navigation-item`          |   4374 |  4366 |     −8 |
+| `list/list-button-item`               |   5589 |  5619 |    +30 |
+| `list/list-link-item`                 |   5824 |  5818 |     −6 |
+| `select/option`                       |   2351 |  2333 |    −18 |
+| `select/select`                       |   9219 |  9207 |    −12 |
+| `text-field/text-field`               |   9509 |  9458 |    −51 |
+| `complete`                            |  42779 | 42722 |    −57 |
+
+The sheets only lose text. The two rows that grow are brotli over shared chunks, not a declaration added.
+
+### Checks
+
+- Chromium, then Firefox: `forced-colors.spec.browser.test.ts`, 171 rows pass in each.
+- Chromium: the browser and spec files of `tests/list`, `tests/select`, `tests/navigation` and `tests/button`, 40 files, 2364 rows pass and 1 is skipped.
+- `just typecheck` clean. The handoff's format and lint on each changed file: no error. ESLint has no configuration for the CSS files.
+- The visual rows weren't run locally. The content in their fixtures isn't colored by the author, and only redundant declarations were removed, so I expect no image to change. A new `record-baselines` run reads that.

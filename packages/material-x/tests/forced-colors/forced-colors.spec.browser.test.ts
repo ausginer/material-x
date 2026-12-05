@@ -566,6 +566,43 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
   describe('an element assigned to a selected part (RD-127)', () => {
     const AUTHOR = 'style="color: rgb(200, 0, 0)"';
 
+    /**
+     * A theme whose every color role is green. In the emulated palettes,
+     * `HighlightText` and `Canvas` are both white, as the package's `on-primary`
+     * is by default, so the theme keeps a row from passing because the
+     * package's own color for an assigned element equals the system color.
+     */
+    const THEME = [
+      '--md-sys-color-error',
+      '--md-sys-color-inverse-on-surface',
+      '--md-sys-color-inverse-surface',
+      '--md-sys-color-on-error-container',
+      '--md-sys-color-on-primary',
+      '--md-sys-color-on-primary-container',
+      '--md-sys-color-on-secondary',
+      '--md-sys-color-on-secondary-container',
+      '--md-sys-color-on-surface',
+      '--md-sys-color-on-surface-variant',
+      '--md-sys-color-on-tertiary',
+      '--md-sys-color-on-tertiary-container',
+      '--md-sys-color-outline',
+      '--md-sys-color-outline-variant',
+      '--md-sys-color-primary',
+      '--md-sys-color-primary-container',
+      '--md-sys-color-secondary',
+      '--md-sys-color-secondary-container',
+      '--md-sys-color-surface',
+      '--md-sys-color-surface-container',
+      '--md-sys-color-surface-container-highest',
+      '--md-sys-color-surface-container-low',
+      '--md-sys-color-tertiary',
+      '--md-sys-color-tertiary-container',
+    ]
+      .map((role) => `${role}: rgb(0, 128, 0)`)
+      .join('; ');
+
+    const themed = (html: string) => `<div style="${THEME}">${html}</div>`;
+
     type Assigned = Readonly<{
       name: string;
       html: string;
@@ -576,72 +613,108 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
     const first = (element: HTMLElement) =>
       element.querySelector<HTMLElement>('[data-assigned]')!;
 
-    /** Each part of property 1, holding an element that the author colors. */
-    function assigned(state: string): readonly Assigned[] {
-      const span = `<span data-assigned ${AUTHOR}>Go</span>`;
-      const icon = `<mx-icon data-assigned slot="icon" aria-hidden="true" ${AUTHOR}>check</mx-icon>`;
+    /**
+     * Each part of property 1, holding an element assigned to one of its slots.
+     * `author` is the attribute that colors the element, or `''` for an element
+     * that only inherits, or that the package colors, such as an `mx-icon`.
+     */
+    function assigned(state: string, author: string): readonly Assigned[] {
+      const checked = state.replace('selected', 'checked');
+      const disabled = state.includes('disabled') ? ' disabled' : '';
+      const span = `<span data-assigned ${author}>Go</span>`;
+      const icon = (slot: string) =>
+        `<mx-icon data-assigned ${slot} aria-hidden="true" ${author}>check</mx-icon>`;
 
       return [
         {
-          name: 'mx-switch-button',
-          html: `<mx-switch-button ${state.replace('selected', 'checked')}>${span}</mx-switch-button>`,
+          name: "mx-switch-button's label",
+          html: `<mx-switch-button ${checked}>${span}</mx-switch-button>`,
           get: first,
         },
         {
-          name: 'mx-switch-icon-button',
-          html: `<mx-switch-icon-button ${state.replace('selected', 'checked')} aria-label="Check">${icon.replace(' slot="icon"', '')}</mx-switch-icon-button>`,
+          name: "mx-switch-button's icon",
+          html: `<mx-switch-button ${checked}>${icon('slot="icon"')}Go</mx-switch-button>`,
           get: first,
         },
         {
-          name: "mx-connected-button-group's button",
-          html: `<mx-connected-button-group aria-label="View"><mx-switch-button value="a" ${state.replace('selected', 'checked')}>${span}</mx-switch-button><mx-switch-button value="b">B</mx-switch-button></mx-connected-button-group>`,
+          name: "mx-switch-icon-button's icon",
+          html: `<mx-switch-icon-button ${checked} aria-label="Check">${icon('')}</mx-switch-icon-button>`,
           get: first,
         },
         {
-          name: 'mx-list-button-item',
+          name: "mx-connected-button-group's button's label",
+          html: `<mx-connected-button-group aria-label="View"><mx-switch-button value="a" ${checked}>${span}</mx-switch-button><mx-switch-button value="b">B</mx-switch-button></mx-connected-button-group>`,
+          get: first,
+        },
+        {
+          name: "mx-list-button-item's label",
           html: `<mx-list><mx-list-button-item ${state}>${span}</mx-list-button-item></mx-list>`,
           get: first,
         },
         {
-          name: 'mx-list-link-item',
+          name: "mx-list-button-item's lead icon",
+          html: `<mx-list><mx-list-button-item ${state}>${icon('slot="lead"')}Go</mx-list-button-item></mx-list>`,
+          get: first,
+        },
+        {
+          name: "mx-list-button-item's trail icon",
+          html: `<mx-list><mx-list-button-item ${state}>Go${icon('slot="trail"')}</mx-list-button-item></mx-list>`,
+          get: first,
+        },
+        {
+          name: "mx-list-link-item's label",
           html: `<mx-list><mx-list-link-item href="#x" ${state}>${span}</mx-list-link-item></mx-list>`,
           get: first,
         },
         {
-          name: 'mx-option',
-          html: `<mx-select${state.includes('selected') ? ' value="b"' : ''}><mx-option value="a">A</mx-option><mx-option value="b"${state.includes('disabled') ? ' disabled' : ''}>${span}</mx-option></mx-select>`,
+          name: "mx-list-link-item's lead icon",
+          html: `<mx-list><mx-list-link-item href="#x" ${state}>${icon('slot="lead"')}Go</mx-list-link-item></mx-list>`,
+          get: first,
+        },
+        ...[
+          ['label', span],
+          ['lead icon', `${icon('slot="lead"')}Go`],
+        ].map(([part, content]) => ({
+          name: `mx-option's ${part}`,
+          html: `<mx-select${state.includes('selected') ? ' value="b"' : ''}><mx-option value="a">A</mx-option><mx-option value="b"${disabled}>${content}</mx-option></mx-select>`,
+          get: first,
+        })),
+      ];
+    }
+
+    function navigation(author: string): readonly Assigned[] {
+      const icon = `<mx-icon data-assigned slot="icon" aria-hidden="true" ${author}>check</mx-icon>`;
+
+      return [
+        {
+          name: "mx-navigation-item's icon in a rail",
+          html: `<mx-navigation-rail aria-label="Main"><mx-navigation-item href="#a" selected>${icon}Home</mx-navigation-item></mx-navigation-rail>`,
+          get: first,
+        },
+        {
+          name: "mx-navigation-item's icon",
+          html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${icon}Home</mx-navigation-item></mx-navigation-bar>`,
+          get: first,
+        },
+        {
+          name: "horizontal mx-navigation-item's label",
+          html: `<mx-navigation-bar layout="horizontal" aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon><span data-assigned ${author}>Home</span></mx-navigation-item></mx-navigation-bar>`,
           get: first,
         },
       ];
     }
 
-    const NAVIGATION: readonly Assigned[] = [
-      {
-        name: "mx-navigation-item's icon in a rail",
-        html: `<mx-navigation-rail aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon data-assigned slot="icon" ${AUTHOR}>check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>`,
-        get: first,
-      },
-      {
-        name: "mx-navigation-item's icon",
-        html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon data-assigned slot="icon" ${AUTHOR}>check</mx-icon>Home</mx-navigation-item></mx-navigation-bar>`,
-        get: first,
-      },
-      {
-        name: "horizontal mx-navigation-item's label",
-        html: `<mx-navigation-bar layout="horizontal" aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon><span data-assigned ${AUTHOR}>Home</span></mx-navigation-item></mx-navigation-bar>`,
-        get: first,
-      },
-    ];
-
     async function readAssigned({ html, get }: Assigned): Promise<string> {
-      const element = get(await mount(html));
+      const element = get(await mount(themed(html)));
       await force(element);
+      // The element inherits from its slot, whose part may transition color.
+      await force(element.assignedSlot!);
 
       return getComputedStyle(element).color;
     }
 
-    it.each([...assigned('selected'), ...NAVIGATION])(
-      'should draw an element that the author colors, assigned to a selected $name, in HighlightText',
+    it.each([...assigned('selected', ''), ...navigation('')])(
+      'should draw an element assigned to a selected $name, which the author does not color, in HighlightText',
       async (testCase) => {
         expect(await readAssigned(testCase)).toBe(
           resolveComputed('color', 'HighlightText'),
@@ -649,8 +722,8 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
       },
     );
 
-    it.each(assigned('selected disabled'))(
-      'should draw an element that the author colors, assigned to a disabled selected $name, in Canvas',
+    it.each(assigned('selected disabled', ''))(
+      'should draw an element assigned to a disabled selected $name, which the author does not color, in Canvas',
       async (testCase) => {
         expect(await readAssigned(testCase)).toBe(
           resolveComputed('color', 'Canvas'),
@@ -660,8 +733,8 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
 
     // A row that passes at `9a0357551` too: the engines force the author's
     // color where the part keeps `auto`.
-    it.each(assigned(''))(
-      'should force the color of an element assigned to an unselected $name',
+    it.each(assigned('', AUTHOR))(
+      'should force the color of an element that the author colors, assigned to an unselected $name',
       async (testCase) => {
         expect(await readAssigned(testCase)).not.toBe('rgb(200, 0, 0)');
       },
@@ -669,7 +742,9 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
 
     it('should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText', async () => {
       const list = await mount(
-        `<mx-list><mx-list-button-item selected><span slot="lead" data-avatar style="background: rgb(200, 0, 0); color: rgb(0, 200, 0)">A</span>Item</mx-list-button-item></mx-list>`,
+        themed(
+          '<mx-list><mx-list-button-item selected><span slot="lead" data-avatar>A</span>Item</mx-list-button-item></mx-list>',
+        ),
       );
       const avatar = list.querySelector<HTMLElement>('[data-avatar]')!;
       await force(avatar);

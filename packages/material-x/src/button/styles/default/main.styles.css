@@ -156,14 +156,13 @@
   }
 
   /*
-   * The elements assigned to a checked button's slots are the author's, so the
-   * component draws them in the fill's content color over any color the author
-   * gives them, which only an important declaration in the shadow tree does
-   * (`RD-127`). Their descendants keep the author's colors, and media keep the
-   * forcing.
+   * An element assigned to a checked button's slots takes the fill's content
+   * color over the package's own color for it, such as a slotted icon's. An
+   * element that the author colors, and everything inside an assigned
+   * element, keeps the author's colors (`RD-127`). Media keep the forcing.
    */
   :host(:state(checked)) ::slotted(*) {
-    color: HighlightText !important;
+    color: HighlightText;
   }
 
   :host(:state(checked)) ::slotted(:is(img, video)) {

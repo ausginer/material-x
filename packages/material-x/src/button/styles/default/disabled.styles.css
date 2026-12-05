@@ -50,6 +50,6 @@
 
   :host(:state(checked):disabled) ::slotted(*),
   :host(:state(checked):state(disabled)) ::slotted(*) {
-    color: Canvas !important;
+    color: Canvas;
   }
 }
