@@ -4,6 +4,8 @@
 
 **Amended 2026-12-05 by the architect,** on the four findings of #547's [feature proof](../reviews/interactive-card-1/feature-proof-claude.md) at `99f3c4dd2`, on the coordinator's task, read at `a51bc0b34`. [The feature proof's findings](#the-feature-proofs-findings) routes them. reviewer-1 waits for the owner's answer to `RD-120`'s [533-Q1](../decisions/RD-120.md#533-q1--is-each-interactive-cards-host-its-box-as-mx-cards-is). _Work_ items 5 to 7 are the other three, **ready for the implementer now.**
 
+**Amended again 2026-12-05 by the architect,** at `3ae5a39f0`, on the owner's answer (a) to 533-Q1, relayed by the coordinator: both cards' hosts are their box. `RD-120` property 2 and `RD-81` property 2 are amended. [The button card's box](#the-button-cards-box) holds the readings, IC-2 and the tests' grid row changed, and [item 8](#item-8-the-box-host) is **ready for the implementer.** IC-2 said before: _"The native element is the card's box, and the host has none (`display: contents`)."_ and _"`::part(impl)` takes a page's layout and box declarations: a `grid-column` there places the card in a grid."_ The tests' last contract was _"`::part(impl)`'s `grid-column`"_.
+
 ## Inputs
 
 - **Records:** `RD-110` and the landing design plan's _The components the site needs_, W6's row and what W6 owes the site; `RD-53` and the [card plan](../card-1/card-plan.md), with `RD-53`'s notes; `RD-78`; `RD-81`; `RF-122`.
@@ -55,6 +57,14 @@ The layer and the ring are the card sets' values above. The squash is not in the
 
 So `inert` on the instance meets each part of W6's requirement, and `aria-hidden` meets none of them reliably.
 
+### The button card's box
+
+Added 2026-12-05, for 533-Q1. Two probes on stand-ins, in Playwright's Chromium, Firefox and WebKit, as the package's browser projects run them. `mx-card`'s stand-in is a `display: flow-root` block with 16px of padding.
+
+- **Inline size** ([probe](probes/button-width.browser.test.ts), [readings](checks/button-width.txt)). A `<button>` whose inline size is `auto` is as wide as its content in a block container. `stretch` and its prefixed forms fill a flex row's free space and a centred column, where the block doesn't. No declaration on the `<button>` matches the block in a block, a flex row, a centred column, a grid and an inline block in the three engines. A block host whose `<button>` fills it matches in each.
+- **Block size and the content's position** ([probe](probes/block-size.browser.test.ts), [readings](checks/block-size.txt)), on Mx Architect Explainer's proposal. Under a block host, an `<a>` or a `<button>` with `block-size: 100%`, or the item of a grid host, is as tall as `mx-card`'s stand-in in a grid row with a taller neighbour, a stretched flex row, a flex row and a grid row of fixed height, and in a block. The engines agree on every number.
+- **A `<button>` taller than its content centres it in the block axis:** the text is 45px below the top in a 108px row and 141px in a 300px one, where `mx-card`'s and the `<a>`'s is 16px. `align-content: start` doesn't change it in any engine, nor does a slot that is `display: contents`. A `<button>` that is a grid container holding one `display: flow-root` box, a wrapper or the real slot, keeps the text at 16px in each container and engine.
+
 ## The elements
 
 |  | `mx-link-card` | `mx-button-card` |
@@ -85,10 +95,11 @@ So `inert` on the instance meets each part of W6's requirement, and `aria-hidden
 
 ### IC-2 — The box
 
-- The native element is the card's box, and the host has none (`display: contents`).
+- The host is the card's box, a block that lays out as `mx-card`'s host does. In a block, a flex row, a centred flex column, a grid, an inline block, a stretched flex row and a grid row with a taller neighbour, the host has `mx-card`'s inline and block size, with the same content. The native element fills the host in both axes. _(Amended 2026-12-05.)_
 - Enabled, the container color, the four corners, the content's inset (16px in each axis, in each variant) and the outlined card's outline color and width are those of `mx-card` with the same `variant` and the same CSS properties.
 - The elevated card's shadow is the shared elevation's on `.host`, at its token's level and in its shadow color. The filled and outlined cards draw none while enabled.
-- `::part(impl)` takes a page's layout and box declarations: a `grid-column` there places the card in a grid.
+- The content starts at the native element's block-start padding edge, also when the card is stretched taller than its content. _(Amended 2026-12-05.)_
+- A page's `grid-column` on the element places the card in a grid, as on `mx-card`. _(Amended 2026-12-05.)_
 
 ### IC-3 — The states
 
@@ -149,7 +160,7 @@ The rows name no engine, except where Chromium's accessibility tree alone shows 
   - IC-4's five lines. **Witness:** the inset fails with a border, the full-bleed row fails with the outline under the slot's content, and the forced-colors row fails with an inset shadow;
   - IC-5's radius and divider rows, and the `RF-122` pair. **Witness:** the radius row fails without the slot's `border-radius: inherit`;
   - each of the five CSS properties overrides what it names;
-  - `::part(impl)`'s `grid-column`.
+  - the element's `grid-column` _(amended 2026-12-05; [item 8](#item-8-the-box-host) has IC-2's other rows)_.
 - **`mx-card`'s rows** run unedited (IC-6).
 - **Visual,** a `.visual.browser` file: the three variants of the link card, enabled, hovered and focused from the keyboard, with a label and an inert live instance. The pull request opens with `record-baselines`, and the owner records the baseline (`RD-13`).
 
@@ -161,7 +172,21 @@ Added on 2026-12-05:
 6. **The pointer-focus rows** (reviewer-3): each engine's expectation is what that engine does, read in that engine. The rows pass unmutated in each engine and fail under the `:focus` mutation in each engine that focuses a pressed card. If the three engines agree, the rows name no engine.
 7. **The size rows** (reviewer-4): the report gives `card/link-card`, `card/button-card`, `card/card` and `complete` as measured at the base and at the head, on one tree, and the command.
 
-Then `verify` on the new head. Item 8, after the owner answers 533-Q1, is the architect's to write.
+Then `verify` on the new head.
+
+#### Item 8: the box host
+
+Added on 2026-12-05, on the owner's answer (a) to 533-Q1, for reviewer-1. `RD-120` property 2 and IC-2, both amended, state what it owes. Items 5 to 8 are independent, and item 7's sizes are read at the head that includes item 8.
+
+8. **The box host,** in both elements:
+   - **Source.** Each host is a block that lays out as `mx-card`'s host does, and its native element fills it in both axes and draws everything that property 2 lists. The button card's content starts at the top of its padding box at any height. A `<button>` centres its content, and `align-content` doesn't change that ([readings](#the-button-cards-box)). In the readings, a `<button>` that is a grid container holding the slot as one `display: flow-root` box keeps the content at the top in the three engines. The arrangement is the implementer's, as long as IC-5's rows hold: the corner that a child inherits, the divider that reaches the edges and the slot's two resets. What the stylesheet does only to size the `<button>` as `mx-card` under a `display: contents` host, the `stretch` rule and its comment, has no purpose after this and goes. `mx-card`'s files don't change.
+   - **Docs.** Both elements' JSDoc, `interactive-card.mdx` and the stories put a page's layout on the element, as on `mx-card`, and say that the card's look is set through its five CSS properties.
+   - **Rows,** in the `.spec.browser` file, each reading `mx-card`, the link card and the button card with the same content side by side:
+     - in each of IC-2's seven containers, each card's host and native element have `mx-card`'s inline and block size. **Witness:** fails with a `display: contents` host, and fails with the native element's block size left `auto`;
+     - in a grid row stretched taller than the content, the content's first line is `--md-card-padding-block` below the native element's top, in each card. **Witness:** fails in the button card with the slot left `display: contents`;
+     - the element's `grid-column` places each card, replacing the `::part(impl)` row. **Witness:** fails with a `display: contents` host.
+   - **The four rows that reviewer-1 found failing in Firefox pass,** and the rows name no engine. If a visual row draws differently, the pull request needs new baselines (`RD-13`), and the report says which.
+   - **Stopping boundary:** if a box host breaks another property of `RD-120` in an engine, or no arrangement keeps the button card's content at the top with IC-5's rows passing, the implementer returns to the architect.
 
 ### Stopping boundary
 
@@ -171,7 +196,7 @@ The implementer stops and returns to the architect if a property above can't hol
 
 Routed on 2026-12-05 by the architect, from the [feature proof](../reviews/interactive-card-1/feature-proof-claude.md) at `99f3c4dd2`. All four are repaired on this branch and keep their local ids. None outlives the branch, so none is an issue. The tiers are the review's.
 
-- **reviewer-1, tier A: the button card's width isn't `mx-card`'s.** For the owner, as `RD-120`'s 533-Q1, recommended (a). The plan's stopping boundary applies before an implementation: the architect's [probe](checks/button-width.txt) finds no declaration on a `<button>` that is the card's box that sizes it as `mx-card` in a block, a flex row, a centred column and a grid, in the three engines, and the block host that does fits no category of `RD-81`. The answer decides property 2 and IC-2, and the repair is written then as item 8. The four Firefox rows keep failing until it.
+- **reviewer-1, tier A: the button card's width isn't `mx-card`'s.** **Answered (a) by the owner on 2026-12-05,** and repaired by [item 8](#item-8-the-box-host), ready for the implementer. Routed before the answer: for the owner, as `RD-120`'s 533-Q1, recommended (a). The plan's stopping boundary applies before an implementation: the architect's [probe](checks/button-width.txt) finds no declaration on a `<button>` that is the card's box that sizes it as `mx-card` in a block, a flex row, a centred column and a grid, in the three engines, and the block host that does fits no category of `RD-81`. The answer decides property 2 and IC-2, and the repair is written then as item 8. The four Firefox rows keep failing until it.
 - **reviewer-2, tier B: no axe rows.** To the implementer, as item 5. Nothing is decided.
 - **reviewer-3, tier B: WebKit focuses a pressed card.** To the implementer, as item 6. `RD-120` property 4 draws the indicator only on `:focus-visible`, which holds in WebKit. Nothing is decided.
 - **reviewer-4, tier C: the size rows.** To the implementer, as item 7. IC-6 holds in the reviewer's reading.
@@ -190,4 +215,4 @@ Firefox's and WebKit's accessibility trees, so the name with `inert` is read onl
 
 ## Owed after the merge
 
-The documentation unit that `RD-53`'s plan already owes for `mx-card` adds these two elements: `architecture.md`'s list of native containers, a Card section in `accessibility.md`, and the package README's component list. It is project documentation, so it is a unit of its own.
+The documentation unit that `RD-53`'s plan already owes for `mx-card` adds these two elements: `architecture.md`'s list of native containers, with `RD-81`'s second reason for a box host (amended 2026-12-05; the owner reserves that unit), a Card section in `accessibility.md`, and the package README's component list. It is project documentation, so it is a unit of its own.
