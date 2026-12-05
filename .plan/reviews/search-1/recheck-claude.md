@@ -86,3 +86,20 @@ The row names the open dialog and its searchbox by an `<h2>` slotted into the vi
 **Not covered:** Safari, touch and pen; the report's probes, which weren't re-run, though their conclusions were checked by the mutations above; the size readings, which weren't re-measured.
 
 **Left behind:** none.
+
+## The merge of `main` at `3fb52d651`, and the baseline at `6e433b7cc`
+
+**Files read at `6e433b7cc`**, the head of #542, from a detached checkout in slot f with a clean tree. `3fb52d651` merges `main` at `bc4511953` into `792165c7d`, the head that was armed, and `6e433b7cc` repairs `traits-baseline.json`. Subject: whether this recheck's acceptance carries. Written by the reviewer on 2026-12-05.
+
+**Result: the merge adds only the branch's change to `main`, and the baseline repair adds only `main`'s missing keys. `verify` passed on `6e433b7cc`, so the acceptance at `7df1199a9` carries. I accept #542 at `6e433b7cc`.**
+
+- **Why the queue failed.** Merge-group run 47566096954 failed one row in each engine, _"should keep the runtime shape of every element"_ in `traits-baseline`, and nothing else. `main`'s `mx-button-card` and `mx-link-card` (#547) had no `SearchViewLike` key.
+- **The merge.** It has no conflict: `git show --remerge-diff` shows nothing. Against the merge base `fbdfb737a`, the branch at `792165c7d` changes 76 files, adding 6828 lines and removing none. Against `main` at `bc4511953`, `3fb52d651` changes the same 76 files by the same counts, and for each file the sorted added and removed lines of the two diffs are identical. Eight files changed on both sides, and git merged each without a conflict.
+- **The baseline.** `6e433b7cc` adds `"SearchViewLike": false` to the two cards' entries, and changes nothing else. At the head, every entry has the same 25 keys in the same order, and the entries are in tag order. `main`'s 37 entries are `main`'s, in `main`'s order, except for that key, and only `mx-search-view` has it `true`. The two search entries are identical to the branch's at `792165c7d`, and against `main` the file removes no line.
+- **`RD-123` (#557).** Property 11 names the elements of its kind that weren't on `main`, and the search elements aren't among them. Both search sheets already have a `@media (forced-colors: active)` block that draws a 1px `CanvasText` outline on the bar's `.host` and the view's `.header`. The docked view's `::backdrop` scrim, a `color-mix()` with no forced-colours rule, is the implementer's observation. No property of `RD-123` names a scrim, and this reading doesn't decide it.
+- **Chromium,** with core rebuilt at the head ([`checks/merge-6e433b7cc.txt`](checks/merge-6e433b7cc.txt)): `traits-baseline`, the four search browser and spec files, `axe`, `press-target`, `preflight-restore` (browser and node), `package-entries` and `manifest-exports`. 11 files, 735 passed and 11 skipped. material-x's typecheck is clean.
+- **`verify` run [47581903483](https://github.com/ausginer/material-x/actions/runs/47581903483) on `6e433b7cc`:** **success**, with `chromium`, `firefox`, `webkit`, `docs`, `static` and `measurements` passing. Firefox and WebKit, unmutated, are read from it.
+
+No mutation was repeated. Neither commit changes the search elements' source or rows.
+
+**Not covered:** `main`'s own change, which its pull requests merged after review. Safari.
