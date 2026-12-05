@@ -54,22 +54,13 @@ const groupTokens: Grouper = (tokenName) => {
 };
 
 /*
- * Values that no token of the set gives, named by hand:
- * - the selected label's weight (`components/navigation-bar`, "Accessibility",
- *   "Visual indicators": "Use a filled icon with a bold label for selected
- *   destinations");
- * - the point of a badge's bottom leading corner, measured from the icon's top
- *   trailing corner: inward along the inline axis and down along the block
- *   axis, for a small badge and a large one (`components/badges`,
- *   "Measurements").
+ * The selected label's weight, which no token of the set gives
+ * (`components/navigation-bar`, "Accessibility", "Visual indicators": "Use a
+ * filled icon with a bold label for selected destinations").
  */
 const ITEM_TOKENS = {
   'item.active.label-text.weight':
     'md.sys.typescale.emphasized.label-medium.weight',
-  'item.badge.offset.inline': '6px',
-  'item.badge.offset.block': '6px',
-  'item.badge.large.offset.inline': '12px',
-  'item.badge.large.offset.block': '14px',
 };
 
 /*

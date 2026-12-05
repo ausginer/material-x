@@ -1,0 +1,45 @@
+# verify run 47534616097 on 2e5dcaf3a: conclusion failure
+## jobs
+completed failure
+scope success 145719283136
+system-deps (webkit) success 145719365614
+static success 145719365615
+system-deps (firefox) success 145719365659
+system-deps (chromium) success 145719365689
+records skipped 145719367664
+webkit success 145719445367
+firefox success 145719445413
+measurements success 145719445430
+docs success 145719445441
+chromium failure 145719445447
+deploy skipped 145720033932
+verify failure 145724355064
+
+## chromium: navigation and split-button visual files, totals, the failure
+✓  browser/material-x (chromium)  tests/navigation/navigation-rail.browser.test.ts (25 tests) 3469ms
+✓  browser/material-x (chromium)  tests/navigation/navigation-item.browser.test.ts (20 tests) 1571ms
+✓  browser/material-x (chromium)  tests/navigation/navigation-bar.browser.test.ts (7 tests) 519ms
+✓  browser/material-x (chromium)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 136ms
+✓  browser/material-x (chromium)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 93ms
+✓  spec/material-x (chromium)  tests/navigation/navigation-rail.spec.browser.test.ts (129 tests) 11571ms
+✓  spec/material-x (chromium)  tests/navigation/navigation-bar.spec.browser.test.ts (79 tests) 6883ms
+✓  visual/material-x (chromium)  tests/navigation/navigation-rail.visual.browser.test.ts (4 tests) 677ms
+✓  visual/material-x (chromium)  tests/navigation/navigation-bar.visual.browser.test.ts (4 tests) 723ms
+❯  visual/material-x (chromium)  tests/button/split-button.visual.browser.test.ts (1 test | 1 failed) 556ms
+ FAIL   visual/material-x (chromium)  tests/button/split-button.visual.browser.test.ts > mx-split-button visual regression > should match the sizes, closed and open
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+4 pixels (ratio 0.01) differ.
+
+Reference screenshot:
+  /home/runner/work/material-x/material-x/packages/material-x/tests/button/__screenshots__/split-button.visual.browser.test.ts/split-button-sizes-chromium-linux.png
+
+Actual screenshot:
+  /home/runner/work/material-x/material-x/.vitest/attachments/tests/button/split-button.visual.browser.test.ts/split-button-sizes-actual-chromium-linux.png
+
+ Test Files  1 failed | 262 passed (263)
+      Tests  1 failed | 8297 passed | 16 skipped (8314)
+## split-button.visual in earlier chromium jobs on this branch, same split-button code
+47444165536: ✓  visual/material-x (chromium)  tests/button/split-button.visual.browser.test.ts (1 test) 276ms
+47432223718: ✓  visual/material-x (chromium)  tests/button/split-button.visual.browser.test.ts (1 test) 194ms

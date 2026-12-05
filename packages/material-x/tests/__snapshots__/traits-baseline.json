@@ -45,7 +45,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -218,7 +219,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -526,7 +528,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -649,7 +652,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -839,7 +843,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1060,7 +1065,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": true,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1226,7 +1232,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1366,7 +1373,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1527,7 +1535,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -1631,7 +1640,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1791,7 +1801,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -1967,7 +1978,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": true,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2150,7 +2162,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2411,7 +2424,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2503,7 +2517,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2582,7 +2597,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2708,7 +2724,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2821,7 +2838,8 @@
       "LoadingIndicatorLike": true,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2909,7 +2927,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2997,7 +3016,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3221,7 +3241,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": true,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3425,7 +3446,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": true,
+      "NavigationBarLike": true,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3436,6 +3458,9 @@
       {
         "key": "name",
         "value": "NavigationBar"
+      },
+      {
+        "key": "observedAttributes"
       },
       {
         "key": "prototype"
@@ -3449,6 +3474,16 @@
             "key": "constructor",
             "kind": "function",
             "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:NavigationBarLike",
+            "kind": "value",
+            "enumerable": false
           }
         ]
       },
@@ -3458,16 +3493,6 @@
           {
             "key": "constructor",
             "kind": "function",
-            "enumerable": false
-          },
-          {
-            "key": "layout",
-            "kind": "get+set",
-            "enumerable": false
-          },
-          {
-            "key": "symbol:NavigationLike",
-            "kind": "value",
             "enumerable": false
           }
         ]
@@ -3554,7 +3579,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3605,6 +3631,105 @@
           {
             "key": "target",
             "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-navigation-rail",
+    "className": "NavigationRail",
+    "observedAttributes": [
+      "expanded"
+    ],
+    "reflection": [
+      {
+        "name": "expanded",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": true,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "NavigationRail"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "NavigationRail",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "expanded",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:NavigationRailLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      },
+      {
+        "constructor": "NavigationCore",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
             "enumerable": false
           }
         ]
@@ -3674,7 +3799,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3857,7 +3983,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4136,7 +4263,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4493,7 +4621,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4671,7 +4800,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4831,7 +4961,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5043,7 +5174,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5339,7 +5471,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -5672,7 +5805,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -6015,7 +6149,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": true,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6200,7 +6335,8 @@
       "LoadingIndicatorLike": false,
       "ProgressIndicatorLike": false,
       "TextFieldLike": false,
-      "NavigationLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
       "FocusForwarding": false
     },
     "statics": [

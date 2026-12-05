@@ -1,0 +1,2 @@
+Tests  1 failed | 154 passed (155)
+tests/navigation/navigation-rail.browser.test.ts:287 > mx-navigation-rail width transition > should stay within the maximum width on each frame of a collapse from a wider page width

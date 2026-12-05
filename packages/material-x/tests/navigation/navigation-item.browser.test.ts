@@ -1,12 +1,13 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { nextFrame, resolveComputed } from '../browser.ts';
+import { contextResolved, nextFrame, resolveComputed } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
   addBadge,
   anchorOf,
   createBar,
+  createRail,
   fillScale,
   fillTransition,
   iconOf,
@@ -108,6 +109,24 @@ describe('mx-navigation-item link', () => {
     await expect
       .element(page.getByRole('link', { name: 'Search 3 unread' }))
       .toHaveAttribute('href', '#search');
+  });
+});
+
+describe('mx-navigation-item layout', () => {
+  it('should take the vertical layout when moved from a horizontal bar to a collapsed rail', async () => {
+    const { items } = await createBar({ layout: 'horizontal' });
+    const { rail } = await createRail({ labels: [] });
+    const item = items[0]!;
+    const before = item.matches(':state(horizontal)');
+
+    rail.append(item);
+    await contextResolved();
+
+    expect([
+      before,
+      item.matches(':state(vertical)'),
+      item.matches(':state(horizontal)'),
+    ]).toEqual([true, true, false]);
   });
 });
 

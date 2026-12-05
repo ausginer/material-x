@@ -1,0 +1,126 @@
+ω = k·π/180 (plan: R2, R3): 35 rows fail
+  × should start an underdamped spring at rest
+  × should start a critically damped spring at rest
+  × should peak at its overshoot at π/ω_d
+  × should settle the fast spatial spring at its reading on its target
+  × should settle the default spatial spring at its reading on its target
+  × should settle the slow spatial spring at its reading on its target
+  × should settle the fast effects spring at its reading on its target
+  × should settle the default effects spring at its reading on its target
+  × should settle the slow effects spring at its reading on its target
+  × should keep its position and velocity at a retarget
+  × should start a retarget where its seeked animation is
+  × should start with the velocity it is given
+  × should read its parameters from the element at each target
+  × should move a standard property by its CSS name
+  × should hold a set value at rest
+  × should settle an overdamped spring without passing its target
+  × should settle the fast spatial spring at its reading
+  × should settle the default spatial spring at its reading
+  × should settle the slow spatial spring at its reading
+  × should settle the fast effects spring at its reading
+  × should settle the default effects spring at its reading
+  × should settle the slow effects spring at its reading
+  × should settle the fast spatial spring at its reading
+  × should settle the default spatial spring at its reading
+  × should settle the slow spatial spring at its reading
+  × should settle at a threshold it is given
+  × should draw the fast spatial spring within the tolerance
+  × should draw the default spatial spring within the tolerance
+  × should draw the slow spatial spring within the tolerance
+  × should draw the fast effects spring within the tolerance
+  × should draw the default effects spring within the tolerance
+  × should draw the slow effects spring within the tolerance
+  × should draw the fast spatial spring within the tolerance
+  × should draw the default spatial spring within the tolerance
+  × should draw the slow spatial spring within the tolerance
+no (ζω/ω_d)·sin term (plan: R1, R2): 23 rows fail
+  × should start an underdamped spring at rest
+  × should peak at its overshoot at π/ω_d
+  × should settle the fast spatial spring at its reading on its target
+  × should settle the default spatial spring at its reading on its target
+  × should settle the slow spatial spring at its reading on its target
+  × should keep its position and velocity at a retarget
+  × should start a retarget where its seeked animation is
+  × should start with the velocity it is given
+  × should read its parameters from the element at each target
+  × should move a standard property by its CSS name
+  × should hold a set value at rest
+  × should settle the fast spatial spring at its reading
+  × should settle the default spatial spring at its reading
+  × should settle the slow spatial spring at its reading
+  × should settle the fast spatial spring at its reading
+  × should settle the default spatial spring at its reading
+  × should settle the slow spatial spring at its reading
+  × should draw the fast spatial spring within the tolerance
+  × should draw the default spatial spring within the tolerance
+  × should draw the slow spatial spring within the tolerance
+  × should draw the fast spatial spring within the tolerance
+  × should draw the default spatial spring within the tolerance
+  × should draw the slow spatial spring within the tolerance
+e^(−ωt) for ζ = 1 (plan: R1, E2): 11 rows fail
+  × should start a critically damped spring at rest
+  × should settle the fast effects spring at its reading on its target
+  × should settle the default effects spring at its reading on its target
+  × should settle the slow effects spring at its reading on its target
+  × should settle the fast effects spring at its reading
+  × should settle the default effects spring at its reading
+  × should settle the slow effects spring at its reading
+  × should settle at a threshold it is given
+  × should draw the fast effects spring within the tolerance
+  × should draw the default effects spring within the tolerance
+  × should draw the slow effects spring within the tolerance
+a fixed duration of 150 ms (plan: R3, E1): 19 rows fail
+  × should settle the fast spatial spring at its reading on its target
+  × should settle the default spatial spring at its reading on its target
+  × should settle the slow spatial spring at its reading on its target
+  × should settle the fast effects spring at its reading on its target
+  × should settle the default effects spring at its reading on its target
+  × should settle the slow effects spring at its reading on its target
+  × should read its parameters from the element at each target
+  × should move a standard property by its CSS name
+  × should settle an overdamped spring without passing its target
+  × should settle the fast spatial spring at its reading
+  × should settle the default spatial spring at its reading
+  × should settle the slow spatial spring at its reading
+  × should settle the fast effects spring at its reading
+  × should settle the default effects spring at its reading
+  × should settle the slow effects spring at its reading
+  × should settle the fast spatial spring at its reading
+  × should settle the default spatial spring at its reading
+  × should settle the slow spatial spring at its reading
+  × should settle at a threshold it is given
+the settle time at the first crossing (plan: R3, E1): 10 rows fail
+  × should peak at its overshoot at π/ω_d
+  × should settle the fast spatial spring at its reading on its target
+  × should settle the default spatial spring at its reading on its target
+  × should settle the slow spatial spring at its reading on its target
+  × should keep its position and velocity at a retarget
+  × should read its parameters from the element at each target
+  × should move a standard property by its CSS name
+  × should settle the fast spatial spring at its reading
+  × should settle the default spatial spring at its reading
+  × should settle the slow spatial spring at its reading
+a release by reversed playback (plan: R4): 1 rows fail
+  × should keep its position and velocity at a retarget
+a retarget that starts at rest (plan: R4): 1 rows fail
+  × should keep its position and velocity at a retarget
+the elapsed time from performance.now() (plan: R5): 2 rows fail
+  × should keep its position and velocity at a retarget
+  × should start a retarget where its seeked animation is
+parameters read in the constructor (plan: R7): 1 rows fail
+  × should read its parameters from the element at each target
+reduced motion ignored (plan: R8): 1 rows fail
+  × should move to its target at once under reduced motion
+the old animation not cancelled (plan: R9): 5 rows fail
+  × should keep its position and velocity at a retarget
+  × should start a retarget where its seeked animation is
+  × should read its parameters from the element at each target
+  × should keep one animation and write no attribute
+  × should hold a set value at rest
+the CSS name given unchanged to the keyframes (plan: R13): 1 rows fail
+  × should move a standard property by its CSS name
+another media query than prefers-reduced-motion (plan: R8): 1 rows fail
+  × should move to its target at once under reduced motion
+one hand-written row kept in the table (plan: T1): 1 rows fail
+  × should derive the expressive fast spatial spring from its tokens

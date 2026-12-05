@@ -1,0 +1,429 @@
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import {
+  Spring,
+  type SpringParameters,
+  springTransition,
+} from '../../src/utils/spring.ts';
+
+/*
+ * The oracle is the closed-form solution of the damped harmonic oscillator of
+ * mass 1, written here apart from the implementation. The settle times are the
+ * readings in `.plan/spring-motion-1/checks/spring-readings.txt`.
+ */
+
+type State = readonly [displacement: number, velocity: number];
+
+/** Displacement from the target and velocity at `t` seconds, from (x0, v0). */
+function oracle(
+  { stiffness, damping }: SpringParameters,
+  x0: number,
+  v0: number,
+  t: number,
+): State {
+  const w = Math.sqrt(stiffness);
+
+  if (damping < 1) {
+    const wd = w * Math.sqrt(1 - damping * damping);
+    const b = (v0 + damping * w * x0) / wd;
+    const e = Math.exp(-damping * w * t);
+    const c = Math.cos(wd * t);
+    const s = Math.sin(wd * t);
+
+    return [
+      e * (x0 * c + b * s),
+      e * ((b * wd - damping * w * x0) * c - (x0 * wd + damping * w * b) * s),
+    ];
+  }
+
+  if (damping === 1) {
+    const e = Math.exp(-w * t);
+    const b = v0 + w * x0;
+
+    return [e * (x0 + b * t), e * (b - w * (x0 + b * t))];
+  }
+
+  const r = w * Math.sqrt(damping * damping - 1);
+  const r1 = -damping * w + r;
+  const r2 = -damping * w - r;
+  const c2 = (v0 - r1 * x0) / (r2 - r1);
+  const c1 = x0 - c2;
+
+  return [
+    c1 * Math.exp(r1 * t) + c2 * Math.exp(r2 * t),
+    c1 * r1 * Math.exp(r1 * t) + c2 * r2 * Math.exp(r2 * t),
+  ];
+}
+
+const FAST_SPATIAL: SpringParameters = { stiffness: 800, damping: 0.6 };
+const DEFAULT_SPATIAL: SpringParameters = { stiffness: 380, damping: 0.8 };
+const FAST_EFFECTS: SpringParameters = { stiffness: 3800, damping: 1 };
+const OVERDAMPED: SpringParameters = { stiffness: 400, damping: 1.5 };
+
+/** The expressive scheme's springs and their settle times at 0.2%. */
+const EXPRESSIVE: ReadonlyArray<readonly [string, SpringParameters, number]> = [
+  ['fast spatial', FAST_SPATIAL, 348],
+  ['default spatial', DEFAULT_SPATIAL, 412],
+  ['slow spatial', { stiffness: 200, damping: 0.8 }, 568],
+  ['fast effects', FAST_EFFECTS, 138],
+  ['default effects', { stiffness: 1600, damping: 1 }, 212],
+  ['slow effects', { stiffness: 800, damping: 1 }, 300],
+];
+
+/**
+ * The standard scheme's spatial springs. Its effects springs are the expressive
+ * ones. The readings' scan gives fast spatial 155 ms: it stepped by 0.1 ms with
+ * an accumulating error and missed the bound's last crossing, at 155.03 ms.
+ */
+const STANDARD: ReadonlyArray<readonly [string, SpringParameters, number]> = [
+  ['fast spatial', { stiffness: 1400, damping: 0.9 }, 156],
+  ['default spatial', { stiffness: 700, damping: 0.9 }, 220],
+  ['slow spatial', { stiffness: 300, damping: 0.9 }, 335],
+];
+
+/** The largest gap between the drawn lines and the spring, of its amplitude. */
+const TOLERANCE = 0.001;
+
+/** What a serialized computed value can lose. */
+const PRECISION = 1e-5;
+
+const PROPERTY = '--spring-test-value';
+
+beforeAll(() => {
+  CSS.registerProperty({
+    name: PROPERTY,
+    syntax: '<number>',
+    inherits: false,
+    initialValue: '0',
+  });
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+/** An element whose `--k` and `--z` are the spring's parameters. */
+function createElement(spring?: SpringParameters): HTMLElement {
+  const element = document.createElement('div');
+
+  if (spring) {
+    element.style.setProperty('--k', String(spring.stiffness));
+    element.style.setProperty('--z', String(spring.damping));
+  }
+
+  document.body.append(element);
+
+  return element;
+}
+
+function createSpring(element: Element): Spring {
+  return new Spring(element, PROPERTY, '--k', '--z');
+}
+
+function animationOf(element: Element): Animation {
+  const animations = element.getAnimations();
+
+  expect(animations).toHaveLength(1);
+
+  return animations[0]!;
+}
+
+/** The value of `property` with the running animation paused at `ms`. */
+function valueAt(element: Element, ms: number, property = PROPERTY): number {
+  const animation = animationOf(element);
+
+  animation.pause();
+  animation.currentTime = ms;
+
+  return parseFloat(getComputedStyle(element).getPropertyValue(property));
+}
+
+function endOf(element: Element): number {
+  return animationOf(element).effect!.getComputedTiming().endTime as number;
+}
+
+describe('Spring', () => {
+  it.each([
+    ['an underdamped', FAST_SPATIAL],
+    ['a critically damped', FAST_EFFECTS],
+  ] as const)('should start %s spring at rest', (_, parameters) => {
+    const element = createElement(parameters);
+    createSpring(element).to(1);
+
+    for (const ms of [2, 4, 8]) {
+      const [x] = oracle(parameters, -1, 0, ms / 1000);
+
+      expect(Math.abs(valueAt(element, ms) - (1 + x))).toBeLessThanOrEqual(
+        TOLERANCE + PRECISION,
+      );
+    }
+  });
+
+  it('should peak at its overshoot at π/ω_d', () => {
+    const element = createElement(FAST_SPATIAL);
+    createSpring(element).to(1);
+
+    const peak = valueAt(element, 139);
+
+    expect(Math.abs(peak - 1.0948)).toBeLessThanOrEqual(TOLERANCE + PRECISION);
+    // 15 ms either side, the spring is about 0.008 lower.
+    expect(valueAt(element, 124)).toBeLessThan(peak);
+    expect(valueAt(element, 154)).toBeLessThan(peak);
+  });
+
+  it('should not overshoot with an effects spring', () => {
+    const element = createElement(FAST_EFFECTS);
+    createSpring(element).to(1);
+
+    for (let ms = 0; ms <= endOf(element); ms += 2) {
+      expect(valueAt(element, ms)).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it.each(EXPRESSIVE)(
+    'should settle the %s spring at its reading on its target',
+    (_, spring, reading) => {
+      const element = createElement(spring);
+      createSpring(element).to(1);
+
+      expect(endOf(element)).toBe(reading);
+      expect(valueAt(element, reading)).toBe(1);
+    },
+  );
+
+  it('should keep its position and velocity at a retarget', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.to(1);
+    valueAt(element, 100);
+    spring.to(0);
+
+    const [x, v] = oracle(FAST_SPATIAL, -1, 0, 0.1);
+    const amplitude = Math.hypot(1 + x, v / Math.sqrt(800));
+
+    expect(1 + x).toBeCloseTo(1.0111, 4);
+    expect(v).toBeCloseTo(4.988, 3);
+
+    for (const ms of [0, 5, 10, 20]) {
+      const [y] = oracle(FAST_SPATIAL, 1 + x, v, ms / 1000);
+
+      expect(Math.abs(valueAt(element, ms) - y)).toBeLessThanOrEqual(
+        TOLERANCE * amplitude + PRECISION,
+      );
+    }
+  });
+
+  it('should start a retarget where its seeked animation is', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.to(1);
+    valueAt(element, 50);
+    spring.to(0);
+
+    const [x] = oracle(FAST_SPATIAL, -1, 0, 0.05);
+
+    expect(valueAt(element, 0)).toBeCloseTo(1 + x, 4);
+  });
+
+  it('should start with the velocity it is given', () => {
+    const element = createElement(FAST_SPATIAL);
+    createSpring(element).to(1, 10);
+
+    const amplitude = Math.hypot(1, 10 / Math.sqrt(800));
+
+    for (const ms of [5, 10, 20]) {
+      const [x] = oracle(FAST_SPATIAL, -1, 10, ms / 1000);
+
+      expect(Math.abs(valueAt(element, ms) - (1 + x))).toBeLessThanOrEqual(
+        TOLERANCE * amplitude + PRECISION,
+      );
+    }
+  });
+
+  it('should read its parameters from the element at each target', () => {
+    const element = createElement();
+    const spring = createSpring(element);
+
+    element.style.setProperty('--k', '800');
+    element.style.setProperty('--z', '0.6');
+    spring.to(1);
+
+    expect(endOf(element)).toBe(348);
+
+    spring.set(0);
+    element.style.setProperty('--k', '380');
+    element.style.setProperty('--z', '0.8');
+    spring.to(1);
+
+    expect(endOf(element)).toBe(412);
+  });
+
+  it('should move to its target at once under reduced motion', () => {
+    const element = createElement(FAST_SPATIAL);
+
+    // Only the reduced-motion query matches, compared as the engine
+    // serializes it. The stub runs in every engine, where emulating the media
+    // feature doesn't.
+    const matchMedia = window.matchMedia.bind(window);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').media;
+
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => {
+      const list = matchMedia(query);
+
+      return list.media === reduce
+        ? Object.create(list, { matches: { value: true } })
+        : list;
+    });
+    createSpring(element).to(1);
+
+    expect(
+      parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY)),
+    ).toBe(1);
+  });
+
+  it('should move a standard property by its CSS name', () => {
+    const element = createElement(FAST_SPATIAL);
+    new Spring(element, 'flex-grow', '--k', '--z').to(1);
+
+    for (const ms of [50, 139, 250]) {
+      const [x] = oracle(FAST_SPATIAL, -1, 0, ms / 1000);
+
+      expect(
+        Math.abs(valueAt(element, ms, 'flex-grow') - (1 + x)),
+      ).toBeLessThanOrEqual(TOLERANCE + PRECISION);
+    }
+
+    expect(valueAt(element, 348, 'flex-grow')).toBe(1);
+  });
+
+  it('should keep one animation and write no attribute', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+    const records: MutationRecord[] = [];
+    const observer = new MutationObserver((list) => {
+      records.push(...list);
+    });
+
+    observer.observe(element, { attributes: true });
+    spring.to(1);
+    spring.to(0);
+    spring.set(0.5);
+    spring.to(1, 3);
+    await Promise.resolve();
+    observer.disconnect();
+
+    expect(element.getAnimations()).toHaveLength(1);
+    expect(records).toHaveLength(0);
+  });
+
+  it('should hold a set value at rest', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.set(0.5);
+
+    expect(valueAt(element, 0)).toBe(0.5);
+
+    spring.to(1);
+
+    for (const ms of [0, 5, 10]) {
+      const [x] = oracle(FAST_SPATIAL, -0.5, 0, ms / 1000);
+
+      expect(Math.abs(valueAt(element, ms) - (1 + x))).toBeLessThanOrEqual(
+        TOLERANCE * 0.5 + PRECISION,
+      );
+    }
+  });
+
+  it('should interpolate a registered number', () => {
+    const element = createElement(FAST_EFFECTS);
+    createSpring(element).to(1);
+
+    const value = valueAt(element, endOf(element) / 2);
+
+    expect(value).toBeGreaterThan(0);
+    expect(value).toBeLessThan(1);
+  });
+
+  it('should settle an overdamped spring without passing its target', () => {
+    const element = createElement(OVERDAMPED);
+    createSpring(element).to(1);
+
+    expect(endOf(element)).toBe(835);
+
+    for (let ms = 0; ms <= 835; ms += 5) {
+      expect(valueAt(element, ms)).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+/** The stops of a `linear()` easing, as [offset, value] pairs. */
+function stopsOf(easing: string): ReadonlyArray<readonly [number, number]> {
+  const list = /^linear\((.*)\)$/u.exec(easing)![1]!.split(',');
+
+  return list.map((stop, i) => {
+    const [value, percent] = stop.split(' ');
+
+    return [
+      percent ? parseFloat(percent) / 100 : i === 0 ? 0 : 1,
+      parseFloat(value!),
+    ] as const;
+  });
+}
+
+describe('springTransition', () => {
+  it.each([...EXPRESSIVE, ...STANDARD])(
+    'should settle the %s spring at its reading',
+    (_, spring, reading) => {
+      expect(springTransition(spring).duration).toBe(reading);
+    },
+  );
+
+  it('should settle at a threshold it is given', () => {
+    expect(
+      springTransition({ stiffness: 50, damping: 1 }, 1 / 1000).duration,
+    ).toBe(1306);
+  });
+
+  it.each([...EXPRESSIVE, ...STANDARD])(
+    'should draw the %s spring within the tolerance',
+    (_, spring) => {
+      const { easing, duration } = springTransition(spring);
+      const stops = stopsOf(easing);
+      const progress = (offset: number) =>
+        1 + oracle(spring, -1, 0, (offset * duration) / 1000)[0];
+      // A stop's value has four decimals, and its offset five, over a slope
+      // of no more than 10 per unit offset.
+      const rounding = 5e-5 + 5e-5;
+      // The last stop is the target, a step from where the spring is then.
+      const step = Math.abs(1 - progress(1));
+
+      expect(stops[0]).toEqual([0, 0]);
+      expect(stops.at(-1)).toEqual([1, 1]);
+
+      for (const [i, [offset, value]] of stops.entries()) {
+        if (i > 0 && i < stops.length - 1) {
+          expect(Math.abs(value - progress(offset))).toBeLessThanOrEqual(
+            rounding,
+          );
+        }
+
+        const next = stops[i + 1];
+
+        if (next) {
+          const last = i === stops.length - 2;
+
+          for (const share of [0.25, 0.5, 0.75]) {
+            const line = value + (next[1] - value) * share;
+            const at = offset + (next[0] - offset) * share;
+
+            expect(Math.abs(line - progress(at))).toBeLessThanOrEqual(
+              TOLERANCE + rounding + (last ? share * step : 0),
+            );
+          }
+        }
+      }
+    },
+  );
+});

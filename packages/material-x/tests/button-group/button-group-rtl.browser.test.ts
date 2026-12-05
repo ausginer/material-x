@@ -61,3 +61,17 @@ describe.each([
     );
   },
 );
+
+describe('mx-connected-button-group vertical arrow keys, dir="rtl" on the group', () => {
+  it.each([
+    { key: 'ArrowUp', to: 0 },
+    { key: 'ArrowDown', to: 2 },
+  ])('should move focus to button $to on $key', async ({ key, to }) => {
+    const switches = await createGroup('rtl', 'group');
+    switches[1]!.focus();
+
+    await userEvent.keyboard(`{${key}}`);
+
+    expect(document.activeElement).toBe(switches[to]);
+  });
+});

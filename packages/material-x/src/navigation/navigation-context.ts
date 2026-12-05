@@ -1,33 +1,33 @@
-import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import {
   createContext,
   type Context,
 } from '@ydinjs/core/controllers/useContext.js';
-import type { ControlledElement } from '@ydinjs/core/element.js';
-import {
-  AnyElement,
-  attribute,
-  type Props,
-} from '@ydinjs/core/traits/attribute-traits.js';
-import { trait } from '@ydinjs/core/traits/composition.js';
-import type { ContextData } from '../core/utils/useContext.ts';
+import type { Unsubscribe } from '@ydinjs/core/emitter.js';
 
-/** The layout of a container's items. Omitted, the items are vertical. */
-export type NavigationLayout = 'horizontal';
+/**
+ * Receives the layout of a container's items: `true` for horizontal items,
+ * `false` for vertical ones.
+ */
+export type NavigationLayoutCallback = (isHorizontal: boolean) => void;
 
-@trait
-export class NavigationLike extends AnyElement {
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  @attribute(Str as ConverterOf<NavigationLayout>)
-  accessor layout!: NavigationLayout | null;
-}
+/**
+ * Calls `callback` with the container's current layout at once, and again on
+ * each change, until the returned function is called.
+ */
+export type NavigationLayoutSubscription = (
+  callback: NavigationLayoutCallback,
+) => Unsubscribe;
 
-export type NavigationLikeProps = Props<typeof NavigationLike>;
-
-/** A navigation container gives its items its `layout` through this context. */
-export const NAVIGATION_CTX: Context<
-  ContextData<ControlledElement & NavigationLike>
-> = createContext();
+/**
+ * A navigation container gives its items their layout through this context.
+ * The container computes the layout from its own attributes, so an item reads
+ * no attribute of the container.
+ */
+export const NAVIGATION_CTX: Context<NavigationLayoutSubscription> =
+  createContext();
 
 /** The elements that provide `NAVIGATION_CTX` to their items. */
-export const NAVIGATION_ELEMENTS: readonly string[] = ['mx-navigation-bar'];
+export const NAVIGATION_ELEMENTS: readonly string[] = [
+  'mx-navigation-bar',
+  'mx-navigation-rail',
+];
