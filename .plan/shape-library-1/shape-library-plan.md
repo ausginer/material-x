@@ -24,7 +24,7 @@
 
 - **35 shapes,** each a `RoundedPolygon`: Circle, Square, Slanted, Arch, Fan, Arrow, SemiCircle, Oval, Pill, Triangle, Diamond, ClamShell, Pentagon, Gem, Sunny, VerySunny, Cookie4Sided, Cookie6Sided, Cookie7Sided, Cookie9Sided, Cookie12Sided, Ghostish, Clover4Leaf, Clover8Leaf, Burst, SoftBurst, Boom, SoftBoom, Flower, Puffy, PuffyDiamond, PixelCircle, PixelTriangle, Bun and Heart. `styles/shape` also counts 35 (_Shape library_).
 - **Their builders:** `customPolygon` with and without mirroring, which `geometry.ts` already ports, `RoundedPolygon.star`, which it ports too, `RoundedPolygon(numVertices)`, `RoundedPolygon.rectangle` and `RoundedPolygon.circle`, and `Matrix` rotations and scales. The loading indicator's port has neither the regular polygon nor the rectangle, nor Puffy's vertical scale of 0.742. `CornerRounding`'s smoothing is dropped, as `RD-83` property 3 drops it.
-- **Each public shape is `.normalized()`:** the longer side spans the unit square, and the shape is centred.
+- **Each public shape is `.normalized()`:** the longer side spans the unit square, and the shape is centred. _(Corrected 2026-12-05 by the [rulings on the feature proof](#rulings-on-the-feature-proof-2026-12-05): `normalized()` scales by bounds that include the cubics' control points, so a shape whose extreme is in the middle of a rounded arc stops short of the unit square's side there.)_
 - **`toShape()` scales the path by the layout's width and height** and centres it, so a shape stretches in a box that isn't square. Its path starts at 3 o'clock, `startAngle = 0`.
 - **Morphing in Compose is `Morph`,** which matches the features of two shapes and splits their cubics to one count, for each pair.
 
@@ -156,3 +156,15 @@ The implementer stops and returns to the architect if:
 ## Proposed findings
 
 - **`m3-spec-images` reports files it didn't get as fetched.** `just m3-spec-images styles/shape` printed _"16 images … 16 fetched"_ at `801b1a758`, and 10 of the 16 files held `{}`. A redline that a spec row cites could be missing with no error. The coordinator decides whether to register it.
+
+## Rulings on the feature proof (2026-12-05)
+
+By the architect, on #544's [feature proof](../reviews/shape-library-1/feature-proof-claude.md), read at `ece093b16` and merged at `b6287c21e` with the owner's merge of baselines #545, relayed by the coordinator. Each finding is repaired on this branch, so each keeps its local id and none is an issue. The tiers are the review's.
+
+- **`reviewer-1` (B) goes to the implementer.** **Required property:** the node project builds the shape files from the tree under test before any of its rows reads them, so `tests/shape/shape.node.test.ts` and `tests/package-entries.node.test.ts` load and run their rows after `just clean-build` and in CI's `chromium` job. **Witness:** the review's [clean-tree run](../reviews/shape-library-1/checks/clean-tree-node.txt), which fails to load both files at `ece093b16`, run again on the repair's head, with every row of the two files run. The report's count of the node project's rows is restated from a run in a clean tree.
+- **`reviewer-2` (C) is ruled by the amendment of [`RD-121`](../decisions/RD-121.md) property 1:** a shape is normalized by its own outline's extreme points, its longer side spans the unit square, and that differs from Compose's `normalized()`. The code, SH-T4 and the baselines don't change. The implementer writes the difference where the module names its changes:
+  - `src/shape/definitions.ts`: the notice's _Changes from the source_ names it, and the comment on `normalized` states what the function does without calling it `RoundedPolygon.normalized`;
+  - `src/shape/shape.mdx`, _Material 3 reference and deltas_: a delta says that a shape's outline reaches its box's sides, where Compose's `normalized()` leaves a shape short of them at a rounded extreme, by about 0.8% of the side on each side for Circle.
+- **`reviewer-3` (C) goes to the implementer.** **Required property:** `src/shape/shape.mdx`, _Morphing_, names the pair that crosses itself for part of the morph, `boom` and `pixel-triangle`, and says of no others that they cross. SH-T6's annotation and the report's _The sampler_ table give the pairs.
+
+**Next:** the implementer repairs the three on this branch and pushes. The reviewer then reads the repairs and `verify` on that head.
