@@ -21,6 +21,7 @@ import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
 import '../../src/navigation/navigation-bar.ts';
 import '../../src/navigation/navigation-item.ts';
+import '../../src/navigation/navigation-rail.ts';
 import '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import '../../src/text-field/multiline-text-field.ts';
@@ -414,6 +415,43 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
       },
     );
 
+    // `RD-123` property 11: the rail's items are navigation items, vertical in
+    // a collapsed rail and horizontal in an expanded one.
+    it.each([
+      ['', 'vertical'],
+      ['expanded', 'horizontal'],
+    ])(
+      "should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail %s",
+      async (expanded, layout) => {
+        const rail = await mount(
+          `<mx-navigation-rail ${expanded} aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>`,
+        );
+        const item = rail.querySelector('mx-navigation-item')!;
+        const indicator =
+          item.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
+        await force(indicator);
+
+        expect([
+          item.matches(':state(horizontal)') ? 'horizontal' : 'vertical',
+          getComputedStyle(indicator, '::before').backgroundColor,
+          getComputedStyle(item.querySelector('mx-icon')!).color,
+        ]).toEqual([layout, ...fill('Highlight', 'HighlightText')]);
+      },
+    );
+
+    it('should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail', async () => {
+      const rail = await mount(
+        '<mx-navigation-rail expanded aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>',
+      );
+      const item = rail.querySelector('mx-navigation-item')!;
+      const label = item.shadowRoot!.querySelector<HTMLElement>('.label')!;
+      await force(label);
+
+      expect(getComputedStyle(label).color).toBe(
+        resolveComputed('color', 'HighlightText'),
+      );
+    });
+
     function readBox(checkbox: Element): readonly string[] {
       return [
         getComputedStyle(checkbox, '::after').backgroundColor,
@@ -578,6 +616,11 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
     }
 
     const NAVIGATION: readonly Assigned[] = [
+      {
+        name: "mx-navigation-item's icon in a rail",
+        html: `<mx-navigation-rail aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon data-assigned slot="icon" ${AUTHOR}>check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>`,
+        get: first,
+      },
       {
         name: "mx-navigation-item's icon",
         html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon data-assigned slot="icon" ${AUTHOR}>check</mx-icon>Home</mx-navigation-item></mx-navigation-bar>`,

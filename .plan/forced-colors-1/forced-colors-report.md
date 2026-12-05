@@ -61,13 +61,13 @@ So the parts that the rules draw entirely in system colors take `forced-color-ad
 
 The fifteen sheets put back at `9a0357551`, the row file run in Chromium and Firefox ([transcript](checks/rows-at-base.txt)): **174 of 254 fail.** The 80 that pass are, in each engine, the 30 containers' and the 6 fields' box rows, which hold with or without the repair, the 3 no-edge rows, which `RF-133` row 2 says pass at the base, and the unchecked checkbox's edge, which the engines already forced to `CanvasText`. Every row that reads a property of `RD-123` fails at the base in each engine it runs in.
 
-The backplate's pixel rows fail with the mark's `forced-color-adjust: none` removed: both in Chromium, and the checked box in Firefox.
+The backplate's pixel rows fail with the mark's `forced-color-adjust: none` removed: both in Chromium, and the checked box in Firefox. _Corrected 2026-12-05:_ the rows now fail in both engines; see [the remediation](#the-feature-proofs-remediation).
 
 At the head, the file passes in Chromium and Firefox, 254 rows.
 
 ## Visual rows
 
-`tests/forced-colors.visual.browser.test.ts`, 20 images, each under forced colors (`RF-133` row 9): the buttons and icon buttons in every color, at rest and disabled; the switch buttons unchecked and checked in every color, at rest and disabled; the connected group and the split button closed and open; the FABs in every color, size and extended form, and disabled; the checkbox in each state; the fields filled and outlined at rest, with error and disabled; the text field and the select filled and outlined, focused and with error and focused; the open select; the open menu; the cards; the list items; the navigation items; the loading indicator; a sortable list in flight. The rows were written and type-checked, and not run: visual rows run in CI, and the recording workflow proposes their baselines. No existing visual row changes (`RF-133` row 1), since no rule applies without the preference.
+`tests/forced-colors.visual.browser.test.ts`, 20 images, each under forced colors (`RF-133` row 9): the buttons and icon buttons in every color, at rest and disabled; the switch buttons unchecked and checked in every color, at rest and disabled; the connected group and the split button closed and open; the FABs in every color, size and extended form, and disabled; the checkbox in each state; the fields filled and outlined at rest, with error and disabled; the text field and the select filled and outlined, focused and with error and focused; the open select; the open menu; the cards; the list items; the navigation items; the loading indicator; a sortable list in flight. The rows were written and type-checked, and not run: visual rows run in CI, and the recording workflow proposes their baselines. No existing visual row changes (`RF-133` row 1), since no rule applies without the preference. _Corrected 2026-12-05, for the feature proof's reviewer-5:_ the file writes 24 images, not 20, and an existing image changes: `navigation-bar-forced-colors-chromium-linux.png`, as `RD-123` property 4 asks, since it is drawn under forced colors.
 
 ## The survey at the head
 
@@ -122,3 +122,99 @@ Rows whose sheets don't change move by under 20 bytes either way (`badge`, `radi
 ## Documentation
 
 [`accessibility-forced-colors.md`](accessibility-forced-colors.md): the section for `accessibility.md`, for its documentation unit (`RD-123` property 12).
+
+## The feature proof's remediation
+
+**Written 2026-12-05 by the implementer, on `material-x/forced-colors-1`,** from `7d2ef0d55` and then the head of this commit, on the coordinator's task. It does the six items of the plan's [rulings on the feature proof](forced-colors-plan.md#rulings-on-the-feature-proof-2026-12-05), with #240 at revision 2 and decisions at `cc97c9fca`. Where this section and the ones above differ, this section is the current state.
+
+### What changed
+
+1. **The rows moved** to `packages/material-x/tests/forced-colors/`: `forced-colors.spec.browser.test.ts` and `forced-colors.visual.browser.test.ts`, with their imports. `baselines.yml`'s pathspec collects that directory's `__screenshots__`. Nothing in `.github/` changes.
+2. **`RD-127` properties 1 and 2,** in four sheets, inside the existing forced-colors blocks. On each selected or checked part, an element assigned to its slots is drawn in the fill's content color, and `img` and `video` keep `forced-color-adjust: auto`. Only an important declaration in the shadow tree outranks the author's color on an assigned element, as the architect's probe shows, so the rules are `!important`:
+   - `button/styles/default/main.styles.css`: `:host(:state(checked)) ::slotted(*) { color: HighlightText !important }`;
+   - `button/styles/default/disabled.styles.css`: `:host(:state(checked):disabled) ::slotted(*), :host(:state(checked):state(disabled)) ::slotted(*) { color: Canvas !important }`, which replaces the rule that colored the icon slot alone;
+   - `list/styles/item/interactive-box.styles.css`: `:host(:state(selected)) ::slotted(*) { color: var(--_forced-content-color) !important }`, which is `HighlightText`, or `Canvas` when the item is disabled too; `:host(:state(selected)) ::slotted([data-avatar]) { background: Canvas !important; color: CanvasText !important }`;
+   - `navigation/styles/item/main.styles.css`: `:host(:state(selected)) .icon::slotted(*), :host(:state(selected):state(horizontal)) .label::slotted(*) { color: HighlightText !important }`;
+   - `select/styles/option/main.styles.css`: `:host(:state(selected)) ::slotted(*) { color: HighlightText !important }` and `:host(:state(selected)[disabled]) ::slotted(*) { color: Canvas !important }`.
+
+   `RD-78` forbids a component's `!important` against a page rule, which it defines as a rule that reaches the component's element or its `::before` or `::after`. An assigned element is the author's own element, so I read these as outside `RD-78`. The architect rules on it.
+
+3. **reviewer-3's rows:** a selected `mx-option`'s label is `HighlightText` on `Highlight`, and a disabled selected one is `Canvas` on `GrayText`.
+4. **The pixel rows.** The checked and indeterminate boxes now ask for more than half of the 18px box to be painted, where they asked for a quarter. Without the mark's `none`, Chromium paints none of it and Firefox 72 and 108 pixels, so both fail in both engines. A new row reads a `<div>` assigned to a selected list item: within the text's own box, the white pixels are its glyphs and fewer than half, where Chromium's backplate covers the whole box.
+5. **This section, and `RD-127`'s status sentence.**
+6. **`accessibility-forced-colors.md`** gains `RD-127` property 3's text.
+
+**Property 11, the rail.** #525 merged into `main` during this remediation, and `main` was merged in at `ae461146e`. The rail's items are `mx-navigation-item`s, so its sheet already reaches them. Three rows read them: a selected item's `Highlight` indicator under a `HighlightText` icon, in a collapsed rail with vertical items and in an expanded rail with horizontal items; the expanded rail's label in `HighlightText`; and `RD-127`'s assigned icon. No visual row adds the rail. #546's link forms aren't on `main` yet.
+
+### Rows
+
+`tests/forced-colors/forced-colors.spec.browser.test.ts`, 156 rows, passing in Chromium and in Firefox, one engine at a time. The 29 new rows:
+
+- `RD-127`, #240's witness 11: an element that the author colors, assigned to the checked switch button, switch icon button and connected group's button, the selected list button and link items, the selected option, the selected navigation item's icon in a bar and in a rail, and the horizontal item's label, is `HighlightText`; to the same elements disabled, `Canvas`; to the unselected or unchecked elements, not the author's color. These last rows pass at `9a0357551` too. An avatar is `Canvas` under `CanvasText`, and an image keeps `auto`;
+- the option rows, the list item's pixel row and the rail rows above.
+
+### Witnesses
+
+Each mutation alone, one engine at a time ([transcript](checks/remediation-witnesses.txt)):
+
+| Mutation | Chromium | Firefox |
+| --- | --- | --- |
+| M1 the list item's assigned color | 4 rows | 4 |
+| M2 the option's assigned color | 1 | 1 |
+| M3 the disabled selected option's assigned `Canvas` | **0** | **0** |
+| M4 the navigation item's assigned color | 2, and the rail's after the merge | 2, and the rail's |
+| M5 the checked button's assigned color | 3 | 3 |
+| M6 the disabled checked button's assigned `Canvas` | **0** | **0** |
+| M7 the avatar's surface | 1 | 1 |
+| M8 the image's `auto` | 1 | 1 |
+| M9 the selected option's `HighlightText` label | 1 | 1 |
+| M10 the disabled selected option's `GrayText` fill | 1 | 1 |
+| M11 the checkbox mark's `none` | 2 | 2 |
+| M12 the list item slot's `none` | 1 | 0, as `RD-127` says: Firefox paints no backplate |
+| M13 the navigation item's `Highlight` indicator | the 2 rail rows | 2 |
+| M14 the horizontal label's `HighlightText` | the expanded rail's label row | 1 |
+
+**M3 and M6 survive, and no row can catch them.** In both engines' emulated palette, `Canvas` and `HighlightText` are both `rgb(255, 255, 255)` (the architect's [reading](checks/backplate.txt)). Without the disabled rule, the assigned element takes the selected rule's `HighlightText`, which computes to the same color. A computed color or a pixel can't tell them apart there. The rows assert the disabled color, and they would separate the two in a palette where the colors differ. The same holds for every _"`GrayText` under `Canvas`"_ row since `RD-123`.
+
+### Sizes
+
+`aube exec just size-reading`, brotli, on one tree after the merge of `78e7529b7`. The fifteen sheets are first as at `78e7529b7`, then at the head. Each row that changes:
+
+| Row                                   | Before | After | Change |
+| ------------------------------------- | -----: | ----: | -----: |
+| `button/button`                       |   5514 |  5715 |   +201 |
+| `button/icon-button`                  |   5771 |  5987 |   +216 |
+| `button/link-button`                  |   5483 |  5689 |   +206 |
+| `button/switch-button`                |   6070 |  6273 |   +203 |
+| `button/switch-icon-button`           |   6481 |  6682 |   +201 |
+| `button/split-button`                 |   8870 |  9086 |   +216 |
+| `button-group/button-group`           |   3576 |  3800 |   +224 |
+| `button-group/connected-button-group` |   4918 |  5147 |   +229 |
+| `card/card`                           |   1307 |  1346 |    +39 |
+| `checkbox/checkbox`                   |   4703 |  4815 |   +112 |
+| `fab/fab`                             |   4567 |  4625 |    +58 |
+| `loading-indicator/loading-indicator` |   4150 |  4186 |    +36 |
+| `menu/menu`                           |   4520 |  4578 |    +58 |
+| `menu/menu-item`                      |   2093 |  2122 |    +29 |
+| `navigation/navigation-item`          |   4295 |  4374 |    +79 |
+| `list/list-item`                      |   3065 |  3091 |    +26 |
+| `list/list-button-item`               |   5457 |  5589 |   +132 |
+| `list/list-link-item`                 |   5661 |  5824 |   +163 |
+| `list/sortable-list`                  |  10426 | 10472 |    +46 |
+| `select/option`                       |   2190 |  2351 |   +161 |
+| `select/select`                       |   8983 |  9219 |   +236 |
+| `text-field/multiline-text-field`     |   4880 |  4976 |    +96 |
+| `text-field/text-field`               |   9240 |  9509 |   +269 |
+| `complete`                            |  42164 | 42779 |   +615 |
+
+The rows whose sheets don't change move by 36 bytes or less either way, and that is brotli over shared chunks: `badge`, `divider`, `navigation-bar`, `navigation-rail`, the progress indicators, `list`, `radio`, `switch`. The figures in _Sizes_ above were read before two merges, and these replace them.
+
+### Images
+
+`tests/forced-colors/forced-colors.visual.browser.test.ts` writes 24 images, all new under the new directory, and the move adds none. `navigation-bar-forced-colors-chromium-linux.png`, an existing image, changes as `RD-123` property 4 asks. The images that `RD-127` touches draw the same colors as before for content that the author doesn't color, so none changes because of it. The rows weren't run locally.
+
+### Checks
+
+- Chromium and Firefox, one at a time: the row file, 156 rows each.
+- `just typecheck` clean after the merge, with `@ydinjs/core` rebuilt and `aube install` run.
+- The handoff's format and lint on each changed file: no error, and ESLint has no configuration for the CSS files. Chromium: the browser and spec files of the list, select, navigation, button, button group, menu and checkbox, 2505 rows pass and 1 is skipped. The whole suite wasn't run, for the load: CI runs it.
