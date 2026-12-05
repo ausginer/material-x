@@ -11,7 +11,6 @@ import {
 } from '@ydinjs/core/traits/nameable.js';
 import { type Typeable, useTypeable } from '@ydinjs/core/traits/typeable.js';
 import type { EmptyObject } from 'type-fest';
-import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import buttonTemplate from './button.tpl.html' with { type: 'html' };
 import {
   type ButtonCoreTraits,
@@ -31,12 +30,7 @@ export type ButtonCSSProperties = ButtonSharedCSSProperties;
 
 const ButtonConstructor: Composed<
   ControlledElementConstructor,
-  [
-    ...ButtonCoreTraits,
-    typeof Nameable,
-    typeof Typeable,
-    typeof FocusForwarding,
-  ]
+  [...ButtonCoreTraits, typeof Nameable, typeof Typeable]
 > = compose(ControlledElement);
 /**
  * @tag mx-button

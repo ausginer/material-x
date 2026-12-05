@@ -77,11 +77,14 @@ export type ButtonSharedCSSProperties = Readonly<{
   '--md-button-press-easing'?: string;
 }>;
 
-export type ButtonCoreResult<T extends HTMLElement> = readonly [
-  root: ShadowRoot,
-  target: T,
-];
-
+/**
+ * Gives a button its shadow root, with the template, the button family's
+ * sheets around the button's own and a root that delegates focus. The template
+ * puts an empty `.press-target` element inside the button's target, which
+ * takes presses in the 48px area around a button drawn smaller.
+ *
+ * @returns The host's shadow root.
+ */
 export function useButtonCore(
   host: ButtonCore,
   template: HTMLTemplateElement,
@@ -107,9 +110,8 @@ export function useButtonCore(
 }
 
 /**
- * Sets up a button's shadow root and its `.host` target. The template puts an
- * empty `.press-target` element inside `.host`, which takes presses in the
- * 48px area around a button drawn smaller.
+ * Attaches a button's behavior to its target, the native element of its shadow
+ * tree that the component finds and passes: the host's ARIA, focus and ripple.
  *
  * A button's `disabled`, `color`, `size` and `shape` each have two sources:
  * the button's own attribute and the value of its button group. Each
@@ -124,8 +126,8 @@ export function useButtonCore(
  * custom state that either source's `color`, `size` or `shape` names is
  * present, and no other state of that attribute is.
  *
- * `createDisabledTreatment` gives the treatment, and by default toggles the
- * target's `disabled` attribute, which disables a `<button>`.
+ * `setDisabled` is the treatment, and by default toggles the target's
+ * `disabled` attribute, which disables a `<button>`.
  */
 export function useButtonBehavior(
   host: ButtonCore,

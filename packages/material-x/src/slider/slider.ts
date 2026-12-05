@@ -7,6 +7,8 @@ import {
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
+import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
@@ -308,20 +310,20 @@ export default class Slider extends SliderConstructor {
       this.dispatchEvent(new Event('change', { bubbles: true }));
     };
 
-    use(this, {
-      disconnected: endPress,
-      // The callback is also the `disabled` attribute's.
-      formDisabled: () => {
-        input.disabled = this.matches(':disabled');
+    use(this, { disconnected: endPress });
 
-        if (input.disabled) {
-          endPress();
-        }
-      },
-      formReset: () => {
-        this.#requested = undefined;
-        this.#write();
-      },
+    // The callback is also the `disabled` attribute's.
+    useFormDisabled(this, (disabled) => {
+      input.disabled = disabled;
+
+      if (disabled) {
+        endPress();
+      }
+    });
+
+    useFormReset(this, () => {
+      this.#requested = undefined;
+      this.#write();
     });
 
     useARIA(this, input, (name, value) => {

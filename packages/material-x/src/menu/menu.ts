@@ -124,11 +124,6 @@ function isCharacter(key: string): boolean {
  * @event toggle - The popover's: fired after the menu opens or closes.
  */
 export default class Menu extends MenuConstructor {
-  readonly #slot: HTMLSlotElement;
-  readonly #typeahead = new Typeahead<MenuItem>(label);
-  /** Ends the window's listener for presses, while the menu is open. */
-  #presses?: AbortController;
-
   constructor() {
     super();
 
@@ -137,9 +132,37 @@ export default class Menu extends MenuConstructor {
       defaultStyles,
     ]);
 
-    this.#slot = root.querySelector('slot')!;
-
+    const slot = root.querySelector('slot')!;
+    const typeahead = new Typeahead<MenuItem>(label);
     const innards = internals(this);
+    // Ends the window's listener for presses, while the menu is open.
+    let presses: AbortController | undefined;
+
+    // The menu's own items: the `mx-menu-item` elements of its flat content.
+    const getItems = () =>
+      slot
+        .assignedElements({ flatten: true })
+        .filter((element): element is MenuItem => element instanceof MenuItem);
+
+    const onClick = (event: MouseEvent) => {
+      const items = getItems();
+
+      if (
+        !event.composedPath().some((node) => items.includes(node as MenuItem))
+      ) {
+        return;
+      }
+
+      // The menu closes once the `click`'s dispatch has ended, unless a
+      // listener cancelled it, whatever stopped its propagation. A microtask
+      // would run after this listener, during a dispatch by the user agent, so
+      // the decision is a task later.
+      setTimeout(() => {
+        if (!event.defaultPrevented && this.matches(':popover-open')) {
+          this.hidePopover();
+        }
+      });
+    };
 
     // The consumer's `popover` stands.
     const claims = new AttributeClaimer(this);
@@ -153,7 +176,7 @@ export default class Menu extends MenuConstructor {
     });
 
     use(this, {
-      disconnected: () => this.#presses?.abort(),
+      disconnected: () => presses?.abort(),
     });
 
     useEvents(this, {
@@ -161,14 +184,14 @@ export default class Menu extends MenuConstructor {
       // the page can stop it. `beforetoggle` comes before any press on an
       // open menu.
       beforetoggle: (event) => {
-        this.#presses?.abort();
+        presses?.abort();
 
         if (event.newState === 'open') {
-          const presses = new AbortController();
-          this.#presses = presses;
-          window.addEventListener('click', (click) => this.#onClick(click), {
+          const current = new AbortController();
+          presses = current;
+          window.addEventListener('click', onClick, {
             capture: true,
-            signal: presses.signal,
+            signal: current.signal,
           });
 
           // A listener of the page can still cancel the opening, and the menu
@@ -177,17 +200,57 @@ export default class Menu extends MenuConstructor {
           // dispatches `beforetoggle`.
           setTimeout(() => {
             if (!this.matches(':popover-open')) {
-              presses.abort();
+              current.abort();
             }
           });
         }
       },
       toggle: (event) => {
         if (event.newState === 'open') {
-          this.#items[0]?.focus();
+          getItems()[0]?.focus();
         }
       },
-      keydown: (event) => this.#onKeydown(event),
+      keydown: (event) => {
+        const { key, altKey, ctrlKey, metaKey } = event;
+
+        if (altKey || ctrlKey || metaKey) {
+          return;
+        }
+
+        const items = getItems();
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        const index = items.indexOf(event.target as MenuItem);
+
+        if (index < 0) {
+          return;
+        }
+
+        const item = items[index]!;
+        let next: MenuItem | undefined;
+
+        if (key === 'ArrowDown') {
+          next = items[(index + 1) % items.length];
+        } else if (key === 'ArrowUp') {
+          next = items.at(index - 1);
+        } else if (key === 'Home') {
+          [next] = items;
+        } else if (key === 'End') {
+          next = items.at(-1);
+        } else if (
+          key === 'Enter' ||
+          (key === ' ' && !typeahead.isTyping(event.timeStamp))
+        ) {
+          item.click();
+        } else if (isCharacter(key)) {
+          next = typeahead.find(key, event.timeStamp, items, item);
+        } else {
+          // `Escape` is the popover's close request, and `Tab` moves focus on.
+          return;
+        }
+
+        event.preventDefault();
+        next?.focus();
+      },
       // Focus that moves within the menu's flat tree, to content slotted
       // through a composing element's slot too, stays in the menu.
       focusout: ({ relatedTarget }) => {
@@ -200,76 +263,6 @@ export default class Menu extends MenuConstructor {
           this.hidePopover();
         }
       },
-    });
-  }
-
-  /** The menu's own items: the `mx-menu-item` elements of its flat content. */
-  get #items(): readonly MenuItem[] {
-    return this.#slot
-      .assignedElements({ flatten: true })
-      .filter((element): element is MenuItem => element instanceof MenuItem);
-  }
-
-  #onKeydown(event: KeyboardEvent): void {
-    const { key, altKey, ctrlKey, metaKey } = event;
-
-    if (altKey || ctrlKey || metaKey) {
-      return;
-    }
-
-    const items = this.#items;
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    const index = items.indexOf(event.target as MenuItem);
-
-    if (index < 0) {
-      return;
-    }
-
-    const item = items[index]!;
-    const typeahead = this.#typeahead;
-    let next: MenuItem | undefined;
-
-    if (key === 'ArrowDown') {
-      next = items[(index + 1) % items.length];
-    } else if (key === 'ArrowUp') {
-      next = items.at(index - 1);
-    } else if (key === 'Home') {
-      [next] = items;
-    } else if (key === 'End') {
-      next = items.at(-1);
-    } else if (
-      key === 'Enter' ||
-      (key === ' ' && !typeahead.isTyping(event.timeStamp))
-    ) {
-      item.click();
-    } else if (isCharacter(key)) {
-      next = typeahead.find(key, event.timeStamp, items, item);
-    } else {
-      // `Escape` is the popover's close request, and `Tab` moves focus on.
-      return;
-    }
-
-    event.preventDefault();
-    next?.focus();
-  }
-
-  #onClick(event: MouseEvent): void {
-    const items = this.#items;
-
-    if (
-      !event.composedPath().some((node) => items.includes(node as MenuItem))
-    ) {
-      return;
-    }
-
-    // The menu closes once the `click`'s dispatch has ended, unless a listener
-    // cancelled it, whatever stopped its propagation. A microtask would run
-    // after this listener, during a dispatch by the user agent, so the
-    // decision is a task later.
-    setTimeout(() => {
-      if (!event.defaultPrevented && this.matches(':popover-open')) {
-        this.hidePopover();
-      }
     });
   }
 }

@@ -40,13 +40,21 @@
       "types": "./controllers/useFormActivation.d.ts",
       "default": "./controllers/useFormActivation.js"
     },
-    "./controllers/useKeyboard.js": {
-      "types": "./controllers/useKeyboard.d.ts",
-      "default": "./controllers/useKeyboard.js"
+    "./controllers/useFormDisabled.js": {
+      "types": "./controllers/useFormDisabled.d.ts",
+      "default": "./controllers/useFormDisabled.js"
+    },
+    "./controllers/useFormReset.js": {
+      "types": "./controllers/useFormReset.d.ts",
+      "default": "./controllers/useFormReset.js"
     },
     "./controllers/useIntersectionObserver.js": {
       "types": "./controllers/useIntersectionObserver.d.ts",
       "default": "./controllers/useIntersectionObserver.js"
+    },
+    "./controllers/useKeyboard.js": {
+      "types": "./controllers/useKeyboard.d.ts",
+      "default": "./controllers/useKeyboard.js"
     },
     "./controllers/useMutationObserver.js": {
       "types": "./controllers/useMutationObserver.d.ts",

@@ -12,11 +12,11 @@ import {
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
-  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import {
@@ -218,12 +218,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       }),
     });
 
-    use(this, {
-      formReset: () => {
-        field.value = this.getAttribute('value') ?? '';
-        this.#isDirty = false;
-        this.#sync();
-      },
+    useFormReset(this, () => {
+      field.value = this.getAttribute('value') ?? '';
+      this.#isDirty = false;
+      this.#sync();
     });
 
     useTextFieldARIA(this, field);

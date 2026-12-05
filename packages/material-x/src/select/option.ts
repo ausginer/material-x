@@ -70,12 +70,12 @@ export default class Option extends OptionConstructor {
   constructor() {
     super();
 
-    useCore(this, [optionTemplate], { role: 'option' }, [
+    const root = useCore(this, [optionTemplate], { role: 'option' }, [
       itemStyles,
       defaultStyles,
     ]);
 
-    this.#slot = this.shadowRoot!.querySelector<HTMLSlotElement>('.label')!;
+    this.#slot = root.querySelector<HTMLSlotElement>('.label')!;
 
     const innards = internals(this);
     innards.ariaSelected = 'false';

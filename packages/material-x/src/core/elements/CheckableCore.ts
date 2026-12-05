@@ -68,7 +68,6 @@ export function useCheckableCore(
   });
 }
 
-// oxlint-disable-next-line max-params
 export function useCheckableBehavior(
   host: CheckableCore,
   target: HTMLInputElement,

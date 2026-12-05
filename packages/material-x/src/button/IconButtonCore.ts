@@ -10,7 +10,6 @@ import { trait } from '@ydinjs/core/traits/composition.js';
 import type { Typeable } from '@ydinjs/core/traits/typeable.js';
 import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type {
   ButtonCoreTraits,
   ButtonColor,
@@ -50,7 +49,6 @@ export type IconButtonCoreTraits = readonly [
   ...ButtonCoreTraits,
   typeof IconButtonLike,
   typeof Typeable,
-  typeof FocusForwarding,
 ];
 
 export type IconButtonProperties = Omit<ButtonCoreProps, 'color'> &

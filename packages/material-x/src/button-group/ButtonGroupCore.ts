@@ -54,8 +54,8 @@ export function useButtonGroupCore(
   template: HTMLTemplateElement,
   aria: Partial<ARIAMixin>,
   styles: ReadonlyArray<CSSStyleSheet | string>,
-): void {
-  useCore(host, [template], aria, styles);
+): ShadowRoot {
+  const root = useCore(host, [template], aria, styles);
 
   // The group forwards `size` to its child buttons through the context provider,
   // but the group's own per-size tokens (`between-space`, connected
@@ -77,4 +77,6 @@ export function useButtonGroupCore(
       ...converters(Valuable),
     }),
   );
+
+  return root;
 }

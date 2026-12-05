@@ -10,7 +10,6 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import {
   type ButtonCoreTraits,
   useButtonBehavior,
@@ -30,7 +29,7 @@ export type LinkButtonCSSProperties = ButtonSharedCSSProperties;
 
 const LinkButtonConstructor: Composed<
   ControlledElementConstructor,
-  [...ButtonCoreTraits, typeof Linkable, typeof FocusForwarding]
+  [...ButtonCoreTraits, typeof Linkable]
 > = compose(ControlledElement);
 
 /**

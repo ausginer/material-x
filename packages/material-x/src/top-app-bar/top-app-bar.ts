@@ -63,6 +63,8 @@ export default class TopAppBar extends ControlledElement {
     const scrollStart = root.querySelector<HTMLElement>('.scroll-start')!;
 
     useConnected(this, () => {
+      // Another element's connect callback can have removed the host already,
+      // and a disconnected popover can't be shown.
       if (scrollStart.isConnected) {
         // A disconnect hides the popover.
         scrollStart.showPopover();

@@ -21,7 +21,6 @@ import {
   BUTTON_GROUP_CTX,
   BUTTON_GROUP_ELEMENTS,
 } from '../button-group/button-group-context.ts';
-import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import { useContext } from '../core/utils/useContext.ts';
 import {
   useButtonCore,
@@ -40,7 +39,6 @@ export type SwitchCoreTraits = readonly [
   ...ButtonCoreTraits,
   typeof Checkable,
   typeof Valuable,
-  typeof FocusForwarding,
   typeof Validatable,
 ];
 

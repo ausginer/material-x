@@ -76,3 +76,8 @@
   transition: transform var(--_menu-button-press-duration)
     var(--_menu-button-press-easing);
 }
+
+.arrow:active,
+:host(:state(open)) .arrow {
+  transform: rotate(180deg);
+}

@@ -69,9 +69,11 @@ export default class MenuItem extends MenuItemConstructor {
   constructor() {
     super();
 
-    useCore(this, [menuItemTemplate], { role: 'menuitem' }, [itemStyles]);
+    const root = useCore(this, [menuItemTemplate], { role: 'menuitem' }, [
+      itemStyles,
+    ]);
 
-    this.#slot = this.shadowRoot!.querySelector<HTMLSlotElement>('.label')!;
+    this.#slot = root.querySelector<HTMLSlotElement>('.label')!;
 
     const innards = internals(this);
 
