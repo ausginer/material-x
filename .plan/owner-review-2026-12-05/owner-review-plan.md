@@ -160,3 +160,76 @@ The architect's rulings on the two tier-C findings of the [feature proof](../rev
 
 - **reviewer-1, a record change, made.** `mx-navigation-rail`'s `this.shadowRoot!` stays. `NavigationCore`'s constructor keeps the root and returns nothing, so the read is the root's only name in the rail's constructor and not a second one. `repo:RD-128` property 2 and `CONTRIBUTING.md`'s _Shape_ now say so, and RD-128's clarification gives the reasons and the alternatives that lost.
 - **reviewer-2, a row change, owed by the implementer with the merge of `main`.** _"should close the menu when it becomes disabled"_ and _"should close the menu when its fieldset becomes disabled"_, in `tests/select/select.browser.test.ts`, each say why only Firefox and WebKit catch a missing close from `formDisabled`, as the switch's row _"should neither be pressed nor draw a pressed handle once disabled while Space is held"_ does. Chromium blurs a control that is disabled while focused, so the select's `focusout` handler closes the menu there too. The rows keep opening the menu as a user does. A menu opened by a script, with the focus elsewhere, would make Chromium catch the missing close, but no user reaches that state. The B3 result in [`checks/mutations-core.txt`](../reviews/owner-review-2026-12-05/checks/mutations-core.txt) stands as the witness, and the reading of the merge checks the two comments.
+
+## Part C: a hook's own markup at a marker
+
+Planned 2026-12-05 by the architect, on `RD-129` as amended a third time, properties 3, 5 and 6, in the commit that adds this part. The owner answered O1 (a): this lands in #560 before it merges. With (b) it would have been a unit of its own after #560's merge, with the same content. Every step of this part is #560's only because of that answer. The probes and their outputs are [`checks/markers.txt`](checks/markers.txt), and the probes are in [`probes/`](probes/), named `markers-*`.
+
+**What Part B left, at `e9cdabdde`.** `9d3247b0f` put the hooks' own markup in seventeen templates:
+
+- `<div class="ripple">` in `button.tpl.html`, `icon-button.tpl.html`, `link-button.tpl.html`, `switch-button.tpl.html`, `switch-icon-button.tpl.html`, `button-card.tpl.html`, `link-card.tpl.html`, `checkbox.tpl.html`, `fab.tpl.html`, `list-button-item.tpl.html`, `list-link-item.tpl.html`, `navigation-item.tpl.html` (in `.indicator`), `radio.tpl.html` and `switch.tpl.html` (in `.handle`);
+- the notched outline in `select.tpl.html`, `text-field.tpl.html` and `multiline-text-field.tpl.html`;
+- the live region in `sortable-list.tpl.html`.
+
+Each component finds the element with `querySelector` and passes it to the hook directly or through its core's behavior function.
+
+### The work
+
+1. **Core: `replaceMarkers` in `src/utils/DOM.ts`,** with the contract of `RD-129` property 6, its JSDoc stating the preconditions, and a mention in `README.md`'s row for `@ydinjs/core/utils/DOM.js`. The module and its export already exist, so `files.json` and `exports` don't change. Rebuild core before material-x's typecheck.
+2. **`vite-custom-element-assets`:** `keep_ssi_comments: true` in `MINIFY_CONFIG`.
+3. **The three hooks hold their markup again.**
+   - `ripple.tpl.html` holds `<div class="ripple"></div>`.
+   - `notched-outline.tpl.html` and `aria-notify.tpl.html` hold what they held before `9d3247b0f`.
+
+   `useRipple(host, rippleHost = host)`, `useNotchedOutline(host, label)` and `useAriaNotifyPolyfill(host)` each insert their markup with `replaceMarkers(host.shadowRoot!, { name: template })` and act on the element returned. The marker names are the keys: `ripple`, `notchedOutline` and `ariaNotify`. A hook reads `host.shadowRoot!` where it uses it, with no local name for it (`RD-128` property 2). The behavior functions that pass a ripple element on stop taking it: `useButtonBehavior`, `useCheckableBehavior`, `useInteractiveCardBehavior` and `useInteractiveListItemBehavior`.
+
+4. **The seventeen templates mark the place.** Each inlined element above becomes its marker, at the same place in the tree, so no drawing changes. The `querySelector` calls for `.ripple`, `.notched-outline` and `.aria-notify` go from the constructors.
+5. **Lint:** the rule of `RD-129` property 6, in the configuration that lints `packages/material-x/src`, with a message that cites `repo:RD-129`. Use an existing restriction rule, ESLint's or Oxlint's, not a new plugin. If no existing rule can express the scope, stop and return with what it would match.
+6. **The amendment's status:** after step 5, the implementer adds _"**Implemented** by #560"_ to the third amendment's status sentence, as `documentation.md` §6 says.
+7. **The report:** a Part C section in `owner-review-report.md`, with each place changed, the rows, the witnesses and the sizes.
+
+### Rows and witnesses
+
+- **Existing rows pass unchanged** in the three engines, visual rows included, with no baseline recorded again. The markup returns to the same places in the tree.
+- **New rows, core** (`tests/utils/DOM.browser.test.ts`):
+  - one call replaces every marker: three markers, each of its own name, in different parents;
+  - a template's own markers are replaced before it is inserted, two levels deep, and the returned nested element is in the tree;
+  - a comment without `#`, and a marker whose name `templates` doesn't hold, stay as they are;
+  - a marker whose name is only an inherited key, such as `#toString`, stays;
+  - the returned object maps each name to the element inserted at its marker.
+- **Witnesses, core,** each failing the row it names:
+  - the owner's draft's walker loop, which goes on from a replaced node, fails the first row;
+  - inserting a clone before filling it fails the nesting row;
+  - dropping the `#` test fails the comment row;
+  - an `in` lookup in place of an own key fails the inherited-key row.
+- **Witnesses, material-x:**
+  - with `keep_ssi_comments` removed, the ripple's, the outline's and the live region's rows fail;
+  - with one component's marker removed for each hook (`mx-button`'s ripple, `mx-select`'s outline, `mx-sortable-list`'s live region), that component's rows fail. This is F5's failure without a check. A hook whose removed marker fails no row is a gap: stop and return.
+- No row or witness covers a cycle. It is outside the contract, and the probe shows the stack overflow in the three engines.
+- **Engines.** The implementer runs Chromium, and CI runs the other two, as `test-architecture.md` says.
+
+### Size
+
+Report the Brotli size of each changed material-x entry and of `@ydinjs/core/utils/DOM.js`, before and after, with each package's size bench. A hook's entry gains a template import and a call, and the templates lose their inlined markup. Explain any entry that grows by more than 1%.
+
+### Order
+
+- **Part C can start now.** It doesn't wait for #546 and #557 to land.
+- **The merge of `main` applies the properties in force** to what the merge brings. If Part C is in by then, #546's link icon button and FAB core mark their ripple's place and pass no ripple element. If the merge comes first, Part C covers them with the others.
+- **The select rows' comments** (`reviewer-2`) are independent of Part C.
+- **The feature proof reads Part C again** against `RD-129` properties 3, 5 and 6, and the probes cited here, together with the merge.
+
+### Stopping boundary
+
+The implementer stops and returns to the architect when:
+
+- an existing row changes its outcome in an engine;
+- a hook's markup can't be put where its marker is with the same drawing;
+- the lint scope can't avoid non-DOM calls without types;
+- an entry grows by more than 1% with no reason that the report can give.
+
+**Out of scope:**
+
+- the list items' shared markup, which stays inlined (`RD-129` property 3);
+- `useShadowDOM`, which keeps cloning the component's templates;
+- the owner's untracked draft in `/workspaces/material-x`, which this plan replaces and which nobody edits.
