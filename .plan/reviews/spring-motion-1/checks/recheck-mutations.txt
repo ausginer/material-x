@@ -1,0 +1,30 @@
+## chromium
+none (unmutated): 0 rows fail (39 passed (39))
+R13: the CSS name given unchanged to the keyframes: 1 rows fail (1 failed | 38 passed (39))
+  × should move a standard property by its CSS name
+R8: another media query than prefers-reduced-motion: 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+R8: reduced motion ignored: 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+R8 (reviewer): the boolean form (prefers-reduced-motion): 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+## firefox
+none (unmutated): 0 rows fail (39 passed (39))
+R13: the CSS name given unchanged to the keyframes: 1 rows fail (1 failed | 38 passed (39))
+  × should move a standard property by its CSS name
+R8: another media query than prefers-reduced-motion: 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+R8: reduced motion ignored: 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+R8 (reviewer): the boolean form (prefers-reduced-motion): 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+## webkit
+none (unmutated): 0 rows fail (39 passed (39))
+R13: the CSS name given unchanged to the keyframes: 1 rows fail (1 failed | 38 passed (39))
+  × should move a standard property by its CSS name
+R8: another media query than prefers-reduced-motion: 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+R8: reduced motion ignored: 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion
+R8 (reviewer): the boolean form (prefers-reduced-motion): 1 rows fail (1 failed | 38 passed (39))
+  × should move to its target at once under reduced motion

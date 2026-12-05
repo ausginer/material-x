@@ -1,0 +1,17 @@
+spring | k | ζ | ω (1/s) | settle 0.2% (ms) | settle 1% (ms) | table (ms) | overshoot | analytic | v(0) | stops τ=1e-3
+expressive fast.spatial | 800 | 0.6 | 28.28 | 348 | 222 | 350 | 9.48% | 9.48% | 0 | 41
+expressive default.spatial | 380 | 0.8 | 19.49 | 412 | 326 | 500 | 1.52% | 1.52% | 0 | 37
+expressive slow.spatial | 200 | 0.8 | 14.14 | 568 | 450 | 650 | 1.52% | 1.52% | 0 | 37
+expressive fast.effects | 3800 | 1 | 61.64 | 138 | 108 | 150 | 0.00% | 0.00% | 0 | 34
+expressive default.effects | 1600 | 1 | 40.00 | 212 | 166 | 200 | 0.00% | 0.00% | 0 | 34
+expressive slow.effects | 800 | 1 | 28.28 | 300 | 235 | 300 | 0.00% | 0.00% | 0 | 34
+standard fast.spatial | 1400 | 0.9 | 37.42 | 155 | 137 | 350 | 0.15% | 0.15% | 0 | 30
+standard default.spatial | 700 | 0.9 | 26.46 | 220 | 194 | 500 | 0.15% | 0.15% | 0 | 30
+standard slow.spatial | 300 | 0.9 | 17.32 | 335 | 296 | 750 | 0.15% | 0.15% | 0 | 30
+standard fast.effects | 3800 | 1 | 61.64 | 138 | 108 | 150 | 0.00% | 0.00% | 0 | 34
+standard default.effects | 1600 | 1 | 40.00 | 212 | 166 | 200 | 0.00% | 0.00% | 0 | 34
+standard slow.effects | 800 | 1 | 28.28 | 300 | 235 | 300 | 0.00% | 0.00% | 0 | 34
+retarget at 100 ms: position 1.0111, velocity 4.988/s; reversed playback would leave at velocity -4.988/s
+new segment at 0: position 1.0111, velocity 4.988/s
+progress k 50 ζ 1, threshold 1/1000: settle 1306 ms
+overdamped k 400 ζ 1.5: settle 0.2% 835 ms, overshoot 0.00%

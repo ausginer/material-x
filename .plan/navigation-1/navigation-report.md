@@ -150,6 +150,8 @@ The tier uses `findings.md`'s scale for what a consumer lacks until the unit lan
 - **N5 before tabs and toolbars,** which both depend on it. It is independent of N1 to N4 and can run beside them in another slot.
 - **App bars last,** because the small one exists and the rest are extensions of it. N8 depends on nothing here, so the owner may move it earlier.
 
+**Dated 2026-12-04 by the architect, on `repo/landing-design-1`:** **the site moves N5 and N6 before N4.** [`RD-110`](../decisions/RD-110.md) makes roving focus and tabs two of the units that the landing site waits for, and the site doesn't need the modal rail. If search comes before N4, search builds the first modal surface.
+
 **No base unit comes before the members.** The item is built with the bar, which is the first to need it and has both of its layouts. A unit that builds the item with no container would have nothing to render it in and no row to read it by. The badge and roving focus are units of their own because they have public surface and witnesses of their own.
 
 ## Sheets

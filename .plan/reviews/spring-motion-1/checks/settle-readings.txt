@@ -1,0 +1,11 @@
+fast.spatial expressive: last |x|>0.002 at 347.864 ms -> 348 ms; springTransition 348 ms; final step 0.00199; last segment from 87.500%, largest gap 0.00199; stops 41
+default.spatial expressive: last |x|>0.002 at 411.546 ms -> 412 ms; springTransition 412 ms; final step 0.00198; last segment from 87.500%, largest gap 0.00198; stops 37
+slow.spatial expressive: last |x|>0.002 at 567.277 ms -> 568 ms; springTransition 568 ms; final step 0.00197; last segment from 87.500%, largest gap 0.00197; stops 37
+fast.effects: last |x|>0.002 at 137.269 ms -> 138 ms; springTransition 138 ms; final step 0.00192; last segment from 87.500%, largest gap 0.00192; stops 34
+default.effects: last |x|>0.002 at 211.546 ms -> 212 ms; springTransition 212 ms; final step 0.00197; last segment from 87.500%, largest gap 0.00197; stops 34
+slow.effects: last |x|>0.002 at 299.172 ms -> 300 ms; springTransition 300 ms; final step 0.00196; last segment from 87.500%, largest gap 0.00196; stops 34
+fast.spatial standard: last |x|>0.002 at 155.033 ms -> 156 ms; springTransition 156 ms; final step 0.00175; last segment from 93.750%, largest gap 0.00175; stops 30
+default.spatial standard: last |x|>0.002 at 219.250 ms -> 220 ms; springTransition 220 ms; final step 0.00186; last segment from 93.750%, largest gap 0.00186; stops 30
+slow.spatial standard: last |x|>0.002 at 334.910 ms -> 335 ms; springTransition 335 ms; final step 0.00199; last segment from 93.750%, largest gap 0.00199; stops 30
+overdamped k400 z1.5: last |x|>0.002 at 834.146 ms -> 835 ms; springTransition 835 ms; final step 0.00199; last segment from 87.500%, largest gap 0.00199; stops 36
+progress k50 z1 @1/1000: last |x|>0.001 at 1305.801 ms -> 1306 ms; springTransition 1306 ms; final step 0.00100; last segment from 87.500%, largest gap 0.00100; stops 36
