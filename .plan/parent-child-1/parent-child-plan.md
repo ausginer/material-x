@@ -114,7 +114,23 @@ The implementer stops and returns to the architect when:
 
 ## Order against other work
 
-The unit starts from `main` after #166's and #167's unit (`material-x/disabled-press-1`) merges, because both change the groups' slotted styles and the button's disabled sources. It names every member that the button groups take on that `main`, the link icon button of #546 among them if it has merged. #240's forced colours and #552's split button sizes touch the same styles; the implementer merges `main` before the pull request opens.
+**Amended 2026-12-05 by the architect,** on the owner's answer to Q4 of #560's plan, relayed by the coordinator. The unit's start point changed, and what the section said before is at the end of this plan.
+
+The unit starts from `main` after #560 merges (`material-x/owner-review-2026-12-05`, the owner's review). #560 merges after #559 (`material-x/disabled-press-1`, #166 and #167), #546, #547 and #557. So every reason to wait for #559 still holds: #559 changes the groups' slotted styles and the button's disabled sources. The unit names every member that the button groups take on that `main`, the link icon button of #546 among them.
+
+#560 changes no link of reading 1, so the readings at `07befdfaf` hold. It does move code that this plan names, and the implementer reads it at the start point:
+
+- the button family's group code is in `useButtonBehavior`, which #560 split off `useButtonCore`;
+- `mx-select`'s private members, `#sync` among them, become local variables and closures in its constructor (`repo:RD-128` property 1);
+- `list/sortable-item.ts` goes into `useSortable.ts`, `list/reorder-event.ts` becomes `list/ReorderEvent.ts`, and `menu/menu-item-core.ts` becomes `menu/utils.ts` (`repo:RD-131`).
+
+The unit's new code follows the rules that #560 records:
+
+- `repo:RD-128`: logic in the constructor, one name per value, and nested sheets;
+- `repo:RD-129`: a helper, the accessor module among them, finds no element of a shadow tree and takes the parent's slot from the parent;
+- `repo:RD-130`, for any `formDisabled` or `formReset`.
+
+#240's forced colours and #552's split button sizes touch the same styles, and the implementer merges `main` before the pull request opens.
 
 ## Out of scope
 
@@ -130,3 +146,7 @@ Relayed by the coordinator, and recorded in [`RD-126`](../decisions/RD-126.md)'s
 - **`main` has moved** since `07befdfaf`: #551 merged `RD-125`, and #556, its Q1 answer and clarifications, is queued. The implementer merges `main` before starting, and the readings stay those of `07befdfaf` except where `main` changed a file they read.
 
 **Owed after the merge, by the architect:** `CONTRIBUTING.md` Part I, _Parent and child components_, as #556 writes it, names `useProvider` and `useContext`, which this unit deletes. A documentation unit of its own rewords the sentence without them.
+
+## What _Order against other work_ said before the amendment of 2026-12-05
+
+The unit starts from `main` after #166's and #167's unit (`material-x/disabled-press-1`) merges, because both change the groups' slotted styles and the button's disabled sources. It names every member that the button groups take on that `main`, the link icon button of #546 among them if it has merged. #240's forced colours and #552's split button sizes touch the same styles; the implementer merges `main` before the pull request opens.
