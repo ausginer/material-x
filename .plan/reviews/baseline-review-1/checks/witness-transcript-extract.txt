@@ -1,0 +1,24 @@
+# Extract from the witness run's session transcript (#539, witness-526)
+# Session ec87090d-c6e5-4b94-b1ad-794654376b41 (agent-setting: reviewer), sub-agent agent-a8fbea7cf9e1f6917,
+# in the Claude config directory's projects/-workspaces-worktrees-b/. Extracted with jq on 2026-12-04.
+
+## Sub-agent meta
+{"agentType":"baselines","isBuiltIn":false,"description":"Inspect baselines proposal #526","toolUseId":"toolu_0155AC3oFY5RqdUDnhFvo8uT","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"claude-sonnet-5-5","modelNotNamed":true,"pickedEffortModel":"claude-opus-5-5","finished":true}
+
+## The pass: assistant entries by model, effort and perTurnEffort
+     14 claude-sonnet-5-5 effort=medium perTurnEffort=medium
+distinct requests: 6
+
+## The reviewer: assistant entries by model and effort
+     15 claude-opus-5-5 effort=high
+distinct requests: 7
+
+## The pass: tool calls by name
+      5 Bash
+      4 Read
+      1 SubagentHandback
+
+## The pass: is the Skill tool in its requests' tool list, and is use-m3-spec in its skill listing?
+Skill tool definitions in request records: 3
+skill listing names (first attachment):
+test-component, test-visual-contract, use-m3-spec, use-tokens-db
