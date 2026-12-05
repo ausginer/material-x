@@ -122,3 +122,56 @@ No baselines proposal exists for this branch, and none is expected: the unit has
 ## Next
 
 The implementer repairs reviewer-1 to reviewer-3 on this branch. A recheck reads them, and the gate waits for a passing `verify` on that head. LF-4 waits for #525.
+
+## Recheck at `ee529b57a`
+
+**Files read at `ee529b57a`**, the head of `material-x/link-icon-button-1`, pulled into slot f with a clean tree. Subject: reviewer-1 to reviewer-3, as the plan's _Rulings on the feature proof, 2026-12-05_ state their required properties, and LF-4 with its witness from the plan's _Tests_. Written by the reviewer on 2026-12-05.
+
+**Result: reviewer-1, reviewer-2 and LF-4 are resolved. reviewer-3 is resolved for the counts and open for the head: the report's latest pass doesn't give `ee529b57a` or `verify`'s state there. I don't accept until it does.**
+
+### `verify`
+
+Run [47562419827](https://github.com/ausginer/material-x/actions/runs/47562419827) on `ee529b57a`: **success**, with `chromium`, `firefox`, `webkit`, `docs`, `static` and `measurements` passing. The run before it, 47549065089 on `3e08e0397`, failed in the three engines. `ee529b57a` regenerates `traits-baseline.json`. Only `mx-link-fab`'s and `mx-link-icon-button`'s entries change, where `main` split `NavigationLike` into `NavigationBarLike` and `NavigationRailLike`.
+
+### Readings
+
+All in [`checks/recheck.txt`](checks/recheck.txt), from [`probes/recheck.sh`](probes/recheck.sh), one engine at a time.
+
+1. **Chromium, unmutated, the affected files:** 22 material-x files, 1177 passed and 2 skipped; core's `linkable`, 13 passed.
+2. **The feature proof's mutations, and LF-4's witness, in the three engines.** Unmutated, the parity, press-target and rail spec files give 593 passed and 2 skipped in each engine.
+
+   | Mutation | Chromium | Firefox | WebKit |
+   | --- | --: | --: | --: |
+   | M1: the icon sheet left out of the link icon button | 60 of 60 | 60 | 60 |
+   | M3: the link FAB's `cursor` rule left out | 23 of 33 | 23 | 23 |
+   | M4: `text-decoration: underline` on both anchors | 93 of 93 | 93 | 93 |
+   | M5: the press target left out | 106 | 106 | 106 |
+   | LF-4: the rail's `::slotted(mx-fab)` of #525 | 1: _should rest mx-link-fab at level 0_ | 1 | 1 |
+
+   Under M3, Firefox now fails the same 23 rows as Chromium. The four extra rows that reviewer-1 found there are gone.
+
+3. **The feature proof's position probe, again in the three engines.** In Firefox, both forms are 133.39999389648438 px wide at left 56 and 133.40000915527344 px at left 253.4, whichever form is placed there. Chromium and WebKit give 133.390625 at both positions.
+
+### reviewer-1: resolved
+
+`readBothForms` renders the button form and then the link form, each alone in one fixture with the same attributes, and each row compares them exactly. In Firefox both forms measure the same at one position (reading 3). The two parity files pass in the three engines, and M1, M3, M4 and M5 fail them in each (reading 2).
+
+### reviewer-2: resolved
+
+`link-icon-button.mdx` and `link-fab.mdx` each declare `<Meta>` once and have one H1, _Link Icon Button_ and _Link FAB_. CI's `docs` job passes on `ee529b57a`.
+
+### reviewer-3: resolved for the counts, open for the head
+
+- **Resolved:** _Rows_ and _Witnesses_ give each parity file's own count, 60 rows in `link-icon-button.spec.browser.test.ts` and 33 in `link-fab.spec.browser.test.ts`, which match the files and reading 2.
+- **Open:** the required property also says that the report's latest pass gives the report's head and `verify`'s state there. _The feature proof's repairs_ gives `55c1db3e7` and says that `verify` hadn't run, and its _Still open_ lists `verify` and the `docs` job. The head is `ee529b57a`, whose regenerated `traits-baseline.json` the report doesn't name, and `verify` 47562419827 passed there. The run on `3e08e0397` that the regeneration repaired isn't recorded either.
+- **Required property:** unchanged: the report's latest pass gives its head and `verify`'s state there.
+
+### LF-4: resolved
+
+The rail's sheet sets the level on `::slotted([slot='fab'])`. With #525's `::slotted(mx-fab)`, _should rest mx-link-fab at level 0_ fails in each engine (reading 2), and the rail's other link FAB rows pass. The placement rows pass with either selector, because the level doesn't move the box, as the report says.
+
+### Scope
+
+**Covered:** the repairs' diff, the parity reader, the two pages' headings, the report's counts and passes, the rail's selector and rows, `traits-baseline.json`'s change, and CI's run on the head.
+
+**Not covered:** Safari, and the rail's visual rows, which CI ran.
