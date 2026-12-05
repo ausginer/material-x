@@ -180,8 +180,8 @@ export function describeInteractiveCard(testCase: InteractiveCardCase): void {
         });
       });
 
-      it('should have no box of its own', () => {
-        expect(getComputedStyle(create()).display).toBe('contents');
+      it("should be the card's box, a block", () => {
+        expect(getComputedStyle(create()).display).toBe('flow-root');
       });
     });
 

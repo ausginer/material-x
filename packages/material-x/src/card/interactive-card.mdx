@@ -34,7 +34,7 @@ export const inertSnippet = `<mx-link-card variant="outlined" href="/components/
   </div>
   <p>Buttons</p>
 </mx-link-card>`;
-export const layoutSnippet = `.tiles mx-link-card::part(impl) {
+export const layoutSnippet = `.tiles mx-link-card {
   grid-column: span 2;
 }`;
 
@@ -100,7 +100,7 @@ Set `--md-card-padding-inline` and `--md-card-padding-block` to `0`, and give th
 
 ## Layout
 
-The element has no box of its own: its native `<a>` or `<button>` is the card's box. A page's layout and box declarations, such as `grid-column`, `margin`, `inline-size` or `padding`, go on `::part(impl)`. The card's padding is set with its two CSS properties.
+The element is the card's box, a block, as `mx-card` is, and its native `<a>` or `<button>` fills it. A page's layout declarations, such as `grid-column`, `margin` or `inline-size`, go on the element. The card's look, its container's color and shape, its outline's color and its padding, is set through its five CSS properties.
 
 <Source code={layoutSnippet} language="css" />
 

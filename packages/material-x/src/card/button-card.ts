@@ -36,8 +36,9 @@ const ButtonCardConstructor: Composed<
  * it is then no tab stop and no part of the card's name, and a click on it
  * activates the card.
  *
- * The element has no box of its own. A page sets layout and box declarations,
- * such as `grid-column`, `margin` or `inline-size`, on `::part(impl)`.
+ * The element is the card's box, a block, as `mx-card` is: a page sets layout
+ * declarations, such as `grid-column`, `margin` or `inline-size`, on the
+ * element, and the card's look through its five CSS properties.
  *
  * Full-bleed content rounds its own corners: a direct child of the card takes
  * the card's corner with `border-radius: inherit`, or with one corner's

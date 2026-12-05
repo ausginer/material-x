@@ -1,20 +1,29 @@
 /*
- * The interactive card is a native container: its `<a>` or `<button>`, the
- * `.host`, is the card's box and draws what `mx-card`'s host draws, with the
- * same custom properties and defaults.
+ * The interactive card is a native container whose host is the card's box, a
+ * block as `mx-card`'s host is (`RD-120` property 2): a page lays the card out
+ * on the element. The `<a>` or `<button>`, the `.host`, fills the host in both
+ * axes and draws what `mx-card`'s host draws, with the same custom properties
+ * and defaults.
  */
 :host {
   --_level: var(--_container-elevation);
-  display: contents;
+  display: flow-root;
 }
 
+/*
+ * A `<button>` taller than its content centres it in the block axis, and
+ * `align-content` doesn't change that. As a grid whose one item is the slot, it
+ * keeps the content at the top of its padding box, as the `<a>` does.
+ */
 .host {
   all: unset;
   /* `all: unset` resets the elevation stylesheet's penumbra and position. */
   box-shadow: var(--_elevation-penumbra);
   position: relative;
-  display: flow-root;
+  display: grid;
   box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
   padding-inline: var(--md-card-padding-inline, 16px);
   padding-block: var(--md-card-padding-block, 16px);
   border-radius: var(--md-card-container-shape, var(--_container-shape));
@@ -26,17 +35,6 @@
   &::after {
     content: '';
   }
-}
-
-/*
- * A button's `auto` inline size is its content's, where a block's fills its
- * container (HTML's rendering of a button), so the button card stretches as
- * `mx-card` does.
- */
-button.host {
-  inline-size: -webkit-fill-available;
-  inline-size: -moz-available;
-  inline-size: stretch;
 }
 
 /*
@@ -80,9 +78,14 @@ button.host {
   border-color: var(--md-card-outline-color, var(--_focus-outline-color));
 }
 
-/* As `mx-card`'s slot: `RF-122`'s two resets, and the radius it passes on. */
+/*
+ * As `mx-card`'s slot: `RF-122`'s two resets, and the radius it passes on. It
+ * is the grid's one item, a box of its own, so the content's margins stay
+ * inside the card as in `mx-card`'s `flow-root` host.
+ */
 slot {
   --_level: 0;
+  display: flow-root;
   --_container-color: initial;
 
   border-radius: inherit;

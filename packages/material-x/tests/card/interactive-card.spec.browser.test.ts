@@ -259,18 +259,128 @@ describe.each(CASES)('$tag $name box (IC-2)', (testCase) => {
     );
   });
 
-  it('should take no layout box of its own', () => {
-    expect(getComputedStyle(createCard(testCase)).display).toBe('contents');
+  it("should be a block box, as mx-card's host is", () => {
+    expect(getComputedStyle(createCard(testCase)).display).toBe(
+      getComputedStyle(createStaticCard(testCase)).display,
+    );
   });
+});
 
-  it('should fill its container as mx-card does', () => {
+type Container = Readonly<{
+  name: string;
+  style: string;
+  /** A neighbour before the card, if the container has one. */
+  neighbour?: string;
+}>;
+
+/** IC-2's seven containers. */
+const CONTAINERS: readonly Container[] = [
+  { name: 'a block', style: 'inline-size: 400px;' },
+  {
+    name: 'a flex row',
+    style: 'display: flex; inline-size: 600px;',
+    neighbour: 'inline-size: 100px;',
+  },
+  {
+    name: 'a centred flex column',
+    style:
+      'display: flex; flex-direction: column; align-items: center; inline-size: 400px;',
+  },
+  { name: 'a grid', style: 'display: grid; inline-size: 400px;' },
+  { name: 'an inline block', style: 'display: inline-block;' },
+  {
+    name: 'a stretched flex row',
+    style: 'display: flex; inline-size: 600px; block-size: 300px;',
+  },
+  {
+    name: 'a grid row with a taller neighbour',
+    style: 'display: grid; grid-template-columns: 200px 200px;',
+    neighbour: 'block-size: 108px;',
+  },
+];
+
+const CARD_TAGS = ['mx-card', 'mx-link-card', 'mx-button-card'] as const;
+
+/** Each card in a container of its own, with the same content, side by side. */
+function placeEachCard(
+  { style, neighbour }: Container,
+  lines: readonly string[] = ['Short'],
+): ReadonlyArray<Card | InteractiveCard> {
+  return CARD_TAGS.map((tag) => {
     const container = document.createElement('div');
-    container.style.inlineSize = '400px';
-    document.body.append(container);
-    const card = createCard(testCase);
-    container.append(card);
+    container.style.cssText = style;
 
-    expect(getNative(card).getBoundingClientRect().width).toBe(400);
+    if (neighbour !== undefined) {
+      const element = document.createElement('div');
+      element.style.cssText = neighbour;
+      container.append(element);
+    }
+
+    const card = document.createElement(tag);
+
+    if (tag === 'mx-link-card') {
+      card.setAttribute('href', '#interactive-card');
+    }
+
+    for (const line of lines) {
+      const label = document.createElement('div');
+      label.textContent = line;
+      card.append(label);
+    }
+
+    container.append(card);
+    document.body.append(container);
+    return card;
+  });
+}
+
+function sizeOf(element: Element): readonly number[] {
+  const { width, height } = element.getBoundingClientRect();
+  return [width, height];
+}
+
+describe('the card size (IC-2)', () => {
+  it.each(CONTAINERS)(
+    "should give each card's host and native element mx-card's size in $name",
+    (container) => {
+      const [reference, ...cards] = placeEachCard(container);
+      const expected = sizeOf(reference!);
+
+      expect(
+        cards.map((card) => ({
+          tag: card.localName,
+          host: sizeOf(card),
+          native: sizeOf(getNative(card as InteractiveCard)),
+        })),
+      ).toEqual(
+        cards.map((card) => ({
+          tag: card.localName,
+          host: expected,
+          native: expected,
+        })),
+      );
+    },
+  );
+
+  it("should lay out the content from the native element's block-start padding edge in a stretched card", () => {
+    const cards = placeEachCard(CONTAINERS.at(-1)!, ['First', 'Second']);
+
+    // Each line's offset from the top of the box that draws the card.
+    const offsets = cards.map((card) => {
+      const box =
+        card.localName === 'mx-card'
+          ? card
+          : getNative(card as InteractiveCard);
+      const { top } = box.getBoundingClientRect();
+
+      return [...card.children].map(
+        (line) => line.getBoundingClientRect().top - top,
+      );
+    });
+    const [reference] = offsets;
+
+    // mx-card's first line is at its padding, and each card's lines are mx-card's.
+    expect(offsets).toEqual([[PADDING, reference![1]], reference, reference]);
   });
 });
 
@@ -447,8 +557,7 @@ describe.each(CASES)('$tag $name states (IC-3)', (testCase) => {
       focused: card.shadowRoot!.activeElement === getNative(card),
       outline: getComputedStyle(getNative(card)).outlineStyle,
     }).toEqual({
-      // WebKit doesn't focus a link or a button that a pointer presses.
-      focused: server.browser !== 'webkit',
+      focused: true,
       outline: 'none',
     });
   });
@@ -596,8 +705,8 @@ describe.each(ELEMENTS)('$tag public CSS overrides', (element) => {
     });
   });
 
-  it("should place the card in a page's grid through ::part(impl)", () => {
-    addPageRule(`${element.tag}::part(impl) { grid-column: 2; }`);
+  it("should be placed in a page's grid by the element's grid-column, as mx-card is", () => {
+    addPageRule(`${element.tag} { grid-column: 2; }`);
     const grid = document.createElement('div');
     grid.style.cssText = 'display: grid; grid-template-columns: 100px 200px;';
     document.body.append(grid);

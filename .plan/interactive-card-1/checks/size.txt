@@ -1,0 +1,8 @@
+# Size rows, brotli, aube exec just size-reading <file> from the repository root, 2026-12-05, in slot h, on one tree:
+# the base is the head with files.json, package.json, preflight-restore.css and src/react.ts of packages/material-x at 4fbd20e92,
+# so no entry defines the two elements; the head includes item 8.
+# row base head
+card/card 1303 1303
+card/link-card - 3397
+card/button-card - 3308
+complete 40748 41001

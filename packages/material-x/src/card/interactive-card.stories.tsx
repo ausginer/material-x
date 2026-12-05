@@ -52,7 +52,7 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     );
     const shared = { variant: variant === 'filled' ? undefined : variant };
 
-    // The card has no box of its own, so its width is its container's.
+    // The card is a block, as mx-card is, so its width is its container's.
     return (
       <div style={TILE_STYLES}>
         {element === 'mx-link-card' ? (
@@ -124,6 +124,7 @@ export const CoverageTiles = (): JSX.Element => (
 );
 
 const MEDIA_STYLES: CSSProperties = {
+  inlineSize: '280px',
   '--md-card-padding-inline': '0',
   '--md-card-padding-block': '0',
 };
@@ -137,28 +138,14 @@ const IMAGE_STYLES: CSSProperties = {
 
 const BODY_STYLES: CSSProperties = { padding: '16px' };
 
-const MEDIA_PART_STYLES = `
-  .media-card::part(impl) {
-    inline-size: 280px;
-  }
-`;
-
 export const FullBleedMedia = (): JSX.Element => (
-  <>
-    <style>{MEDIA_PART_STYLES}</style>
-    <mx-link-card
-      className="media-card"
-      variant="elevated"
-      href="#article"
-      style={MEDIA_STYLES}
-    >
-      <div style={IMAGE_STYLES} />
-      <div style={BODY_STYLES}>
-        <h3 style={HEADING_STYLES}>Heading</h3>
-        <p style={TEXT_STYLES}>Supporting text about the article.</p>
-      </div>
-    </mx-link-card>
-  </>
+  <mx-link-card variant="elevated" href="#article" style={MEDIA_STYLES}>
+    <div style={IMAGE_STYLES} />
+    <div style={BODY_STYLES}>
+      <h3 style={HEADING_STYLES}>Heading</h3>
+      <p style={TEXT_STYLES}>Supporting text about the article.</p>
+    </div>
+  </mx-link-card>
 );
 
 export const ButtonCard = (): JSX.Element => (

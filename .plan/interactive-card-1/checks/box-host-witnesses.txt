@@ -1,0 +1,96 @@
+# Item 8's and item 6's witnesses, 2026-12-05, in slot h: each mutation alone to src/card/styles/interactive/main.styles.css, then
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --project 'spec*' tests/card/interactive-card.spec.browser.test.ts
+# from packages/material-x. In M3's first run the WebKit project reported nothing, so M3 ran again in WebKit alone.
+## M1: the host display: contents
+⎯⎯⎯⎯⎯⎯ Failed Tests 45 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card filled box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card elevated box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card outlined box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card filled box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card elevated box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card outlined box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a flex row
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a centred flex column
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in an inline block
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:700 > mx-link-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:700 > mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card filled box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card elevated box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card outlined box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card filled box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card elevated box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card outlined box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a flex row
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a centred flex column
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in an inline block
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:700 > mx-link-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:700 > mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card filled box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card elevated box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-link-card outlined box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card filled box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card elevated box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:262 > mx-button-card outlined box (IC-2) > should be a block box, as mx-card's host is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a block
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a flex row
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a centred flex column
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in an inline block
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:700 > mx-link-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:700 > mx-button-card public CSS overrides > should be placed in a page's grid by the element's grid-column, as mx-card is
+      Tests  45 failed | 295 passed | 2 skipped (342)
+## M2: the native element's block size auto
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a stretched flex row
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:341 > the card size (IC-2) > should give each card's host and native element mx-card's size in a grid row with a taller neighbour
+      Tests  6 failed | 334 passed | 2 skipped (342)
+## M4: :focus in place of :focus-visible
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:542 > mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+      Tests  18 failed | 322 passed | 2 skipped (342)
+## M3: the slot display: contents
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:365 > the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:365 > the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+      Tests  2 failed | 226 passed (228)
+## M5: the native element display: flow-root, as before item 8
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/card/interactive-card.spec.browser.test.ts:365 > the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+ FAIL  |spec/firefox (firefox)| tests/card/interactive-card.spec.browser.test.ts:365 > the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:365 > the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+      Tests  3 failed | 337 passed | 2 skipped (342)
+## M3 again, in WebKit alone, whose project didn't report above
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/webkit (webkit)| tests/card/interactive-card.spec.browser.test.ts:365 > the card size (IC-2) > should lay out the content from the native element's block-start padding edge in a stretched card
+      Tests  1 failed | 111 passed | 2 skipped (114)
