@@ -120,3 +120,18 @@ The implementer stops and returns to the architect if:
 - **The seven `!important` declarations** aren't settled by `repo:RD-78` as written: its definition of a page rule doesn't reach an assigned element, and its reason does. The owner ruled `RD-78`, so [`repo:RD-127`](../decisions/RD-127.md) Q1 asks him, and recommends (b): no `!important`, and an assigned element that the author colors is the author's. #240's _Questions_ links it. Under (b), the implementer drops `!important` from the seven declarations and reads witness 11 with an assigned element that the author doesn't color. Under (a), the declarations stay, and `RD-78`'s exception is written into `CONTRIBUTING.md` §CSS in a documentation unit of its own.
 - **M3 and M6 surviving is accepted, and no row is owed.** In both engines' emulated palettes, `Canvas` and `HighlightText` compute to the same color, so a computed color or a pixel can't separate a disabled selected element's content from a selected one's. The rows assert `Canvas`, and they fail at `9a0357551`, where that content was a forced mix. They would separate the two in a palette where the colors differ. The same holds for every _"`GrayText` under `Canvas`"_ row of `RD-123` property 4.
 - **Next:** the feature proof of the repairs waits for Q1's answer, because (b) changes the seven declarations and witness 11's rows.
+
+## RD-127 Q1 answered (2026-12-05)
+
+**By the architect, on the coordinator's task.** The owner answered [`repo:RD-127`](../decisions/RD-127.md) Q1 (b): no `!important`. `RD-127` properties 2 and 3 are amended in place, and #240 is at revision 4 for witness 11.
+
+**Work, on this branch, in order:**
+
+1. **The seven declarations lose `!important`,** in the four sheets that the report's section _The feature proof's remediation_ lists. A declaration that no row needs, because the assigned element already inherits the content color from its slot, is removed rather than kept without a witness. One that outranks the package's own color on an assigned element, such as a slotted `mx-icon`'s or the avatar's, stays.
+2. **Witness 11's rows** read an assigned element that the author doesn't color, among them one that the package's own sheet colors where the part has one. Each row fails without the declaration that it reads, in each engine that emulates forced colors. The rows for an author-colored element in the unselected or unchecked element stay.
+3. **The documentation patch,** [`accessibility-forced-colors.md`](accessibility-forced-colors.md), says that an assigned element that the author colors, and anything inside it, keeps the author's color on a selected fill, and that the author draws such content in system colors under `@media (forced-colors: active)`.
+4. **The report,** at the new head: what items 1 to 3 changed, the witnesses, and the sizes. `RD-127`'s status sentence gets _"**Implemented** by #557"_ after the amendment's _Unimplemented_.
+
+**Stopping boundary:** an assigned element that the package colors and that its forced-colors rule can't draw in the content color without `!important`.
+
+**Next:** the implementer, then the feature proof of the repairs.
