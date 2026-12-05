@@ -24,7 +24,7 @@ curl -sH 'User-Agent: Mozilla/5.0 Chrome/120' \
 
 ## `keyboard-arrow-down.ttf`
 
-The one glyph `keyboard_arrow_down` of the same family and axes, under the same license, retrieved on 2026-11-25 as above with `icon_names=keyboard_arrow_down`. Only `tests/axe.browser.test.ts` loads it, for the split button's icon: without the glyph the icon renders its name as text, and axe reports that the button's accessible name doesn't contain that text. The shared subset doesn't hold the glyph, because regenerating the subset can change the outlines that other tests and baselines render.
+The one glyph `keyboard_arrow_down` of the same family and axes, under the same license, retrieved on 2026-11-25 as above with `icon_names=keyboard_arrow_down`. Three files load it for the split button's icon: `tests/axe.browser.test.ts` and `tests/forced-colors/forced-colors.visual.browser.test.ts` as the family `Keyboard Arrow Down`, and `tests/button/split-button.visual.browser.test.ts` as `Split Arrow`. Without the glyph the icon renders its name as text, and in `axe.browser` axe reports that the button's accessible name doesn't contain that text. The shared subset doesn't hold the glyph, because regenerating the subset can change the outlines that other tests and baselines render.
 
 ## `menu-icons.ttf`
 

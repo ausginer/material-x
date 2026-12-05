@@ -348,3 +348,31 @@ The block moves and its text doesn't change, so the changes are brotli's, by pos
 - Chromium: the browser and spec files of `tests/forced-colors`, `tests/text-field` and `tests/select`, 8 files, 999 rows pass and 1 is skipped.
 - `just typecheck` in `packages/material-x` clean. The handoff's format and lint on each changed file: no error. ESLint has no configuration for the CSS files.
 - The visual file in Chromium, recorded locally and not compared with CI's rendering.
+
+## The second repairs' feature proof
+
+**Written 2026-12-05 by the implementer, on `material-x/forced-colors-1`,** from `c96958b17`, on the coordinator's task for the two findings of the [feature proof of the second repairs](../reviews/forced-colors-1/feature-proof-repairs-2-claude.md), with #240 at revision 5. Where this section and an earlier one differ, this section is the current state.
+
+### What changed
+
+1. **reviewer-1: a row reads a disabled field's edge.** The rows read the earlier reviewer-1's _Required property_, a disabled field's content **and edges** in `GrayText`, which `RD-123` property 5 states. #240's witness 4 names only the disabled menu item and option, and these rows add to it as the content rows did. Six rows, a disabled `mx-text-field`, `mx-multiline-text-field` and `mx-select`, filled and outlined, read the edge's `border-bottom-color` under forced colors: the filled field's `.notched-outline`, and each of the outlined field's three outline pieces. Each is `GrayText`. No source changes.
+2. **reviewer-2:** `tests/support/fonts/README.md` names the three files that load `keyboard-arrow-down.ttf`, and the family each loads it as.
+
+### Witnesses
+
+The [probe](probes/repairs-2-witnesses.sh) gains F3 and F5 of the reviewer's transcript. Chromium and then Firefox, each rule removed alone ([transcript](checks/repairs-2-witnesses.txt)). The engines agree. The earlier rows' results don't change.
+
+| Rule removed | Rows that fail, in each engine |
+| --- | --- |
+| none | none: 186 rows pass |
+| the disabled sheet's `border-block-end-color: GrayText` (F3) | the 3 filled disabled-field edge rows |
+| the outlined sheet's `GrayText` in `--_notched-outline-border` (F5) | the 3 outlined disabled-field edge rows |
+
+### Images
+
+None changes. The repairs change a spec file and a README, and no source or visual fixture.
+
+### Checks
+
+- Chromium, then Firefox: `forced-colors.spec.browser.test.ts`, 186 rows pass in each.
+- `just typecheck` in `packages/material-x` clean. The handoff's format and lint on the changed test file: no error. The Markdown files are formatted, and no linter is configured for them.

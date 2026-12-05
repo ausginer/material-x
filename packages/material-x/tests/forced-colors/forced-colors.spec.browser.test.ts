@@ -857,6 +857,34 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
         ).toEqual(parts.map(({ name }) => [name, '1', grayText]));
       },
     );
+
+    it.each([
+      ['mx-text-field', ''],
+      ['mx-text-field', 'outlined'],
+      ['mx-multiline-text-field', ''],
+      ['mx-multiline-text-field', 'outlined'],
+      ['mx-select', ''],
+      ['mx-select', 'outlined'],
+    ])(
+      'should draw the edge of a disabled %s %s in GrayText',
+      async (tag, variant) => {
+        const field = await mount(
+          `<${tag} ${variant} disabled><span slot="label">Name</span>${tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : ''}</${tag}>`,
+        );
+        const container =
+          field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
+        // The filled field's indicator is the container's bottom border. The
+        // outline is drawn by the container's three children, the notch's
+        // sides and the notch, each with a bottom border.
+        const edges = variant ? [...container.children] : [container];
+        await force(container);
+        const grayText = resolveComputed('color', 'GrayText');
+
+        expect(
+          edges.map((edge) => getComputedStyle(edge).borderBottomColor),
+        ).toEqual(edges.map(() => grayText));
+      },
+    );
   });
 
   describe('an error field (RD-123 property 6)', () => {

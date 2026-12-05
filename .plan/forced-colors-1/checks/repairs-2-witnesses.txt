@@ -1,8 +1,8 @@
 == chromium: none
-      Tests  180 passed (180)
+      Tests  186 passed (186)
 == chromium: m_field_opacity
 <       opacity: 1;
-      Tests  6 failed | 174 passed (180)
+      Tests  6 failed | 180 passed (186)
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select  in opaque GrayText
@@ -11,34 +11,46 @@ a disabled field (RD-123 properties 2 and 5) > should draw the content of a disa
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field outlined in opaque GrayText
 == chromium: m_field_color
 <       color: GrayText;
-      Tests  6 failed | 174 passed (180)
+      Tests  6 failed | 180 passed (186)
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select outlined in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field outlined in opaque GrayText
+== chromium: m_field_edge
+<       border-block-end-color: GrayText;
+      Tests  3 failed | 183 passed (186)
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field  in GrayText
+== chromium: m_outlined_edge
+<     --_notched-outline-border: var(--_outline-width) solid GrayText;
+      Tests  3 failed | 183 passed (186)
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field outlined in GrayText
 == chromium: m_list_image
 <       forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected list item
 == chromium: m_button_image
 <     forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a checked mx-switch-button
 == chromium: m_navigation_image
 <       forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected mx-navigation-item's icon
 == chromium: m_option_image
 <       forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected mx-option
 == firefox: none
-      Tests  180 passed (180)
+      Tests  186 passed (186)
 == firefox: m_field_opacity
 <       opacity: 1;
-      Tests  6 failed | 174 passed (180)
+      Tests  6 failed | 180 passed (186)
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select  in opaque GrayText
@@ -47,26 +59,38 @@ a disabled field (RD-123 properties 2 and 5) > should draw the content of a disa
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field outlined in opaque GrayText
 == firefox: m_field_color
 <       color: GrayText;
-      Tests  6 failed | 174 passed (180)
+      Tests  6 failed | 180 passed (186)
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select outlined in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field  in opaque GrayText
 a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field outlined in opaque GrayText
+== firefox: m_field_edge
+<       border-block-end-color: GrayText;
+      Tests  3 failed | 183 passed (186)
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field  in GrayText
+== firefox: m_outlined_edge
+<     --_notched-outline-border: var(--_outline-width) solid GrayText;
+      Tests  3 failed | 183 passed (186)
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field outlined in GrayText
 == firefox: m_list_image
 <       forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected list item
 == firefox: m_button_image
 <     forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a checked mx-switch-button
 == firefox: m_navigation_image
 <       forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected mx-navigation-item's icon
 == firefox: m_option_image
 <       forced-color-adjust: auto;
-      Tests  1 failed | 179 passed (180)
+      Tests  1 failed | 185 passed (186)
 an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected mx-option
