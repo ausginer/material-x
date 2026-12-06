@@ -7,10 +7,12 @@ import type { EmptyObject } from 'type-fest';
 import template from './list-button-item.tpl.html' with { type: 'html' };
 import {
   type ListInteractiveItemCoreTraits,
+  useInteractiveListItemBehavior,
   useInteractiveListItemCore,
   type ListInteractiveItemCoreCSSProperties,
   type ListInteractiveItemCoreProperties,
 } from './ListInteractiveItemCore.ts';
+import { useListItemBehavior } from './ListItemCore.ts';
 
 export type ListButtonItemProperties = ListInteractiveItemCoreProperties;
 export type ListButtonItemEvents = EmptyObject;
@@ -46,7 +48,21 @@ const ListButtonItemConstructor: Composed<
 export default class ListButtonItem extends ListButtonItemConstructor {
   constructor() {
     super();
-    useInteractiveListItemCore(this, template, 'true');
+    const root = useInteractiveListItemCore(this, template);
+    const target = root.querySelector<HTMLButtonElement>('.host')!;
+    useListItemBehavior(
+      this,
+      target,
+      root.querySelector<HTMLSlotElement>('.lead')!,
+      root.querySelector<HTMLSlotElement>('.trail')!,
+      root.querySelectorAll('slot'),
+    );
+    useInteractiveListItemBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
+      'true',
+    );
   }
 }
 

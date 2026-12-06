@@ -7,7 +7,6 @@ import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import { useCore } from '../core/utils/useCore.ts';
-import nestedTemplate from './list-item-shared.tpl.html' with { type: 'html' };
 import {
   SORTABLE_LIST_CTX,
   SORTABLE_LIST_ELEMENTS,
@@ -34,33 +33,39 @@ export type ListItemCoreCSSProperties = Readonly<{
 }>;
 
 /**
- * Sets up a list item. With a `template`, the shared content goes into the
- * template's `.host`, which the function returns. Without one, the shared
- * content is the shadow root's, and the host is the item's box.
+ * Gives a list item its shadow root, with `template`, the `listitem` role and
+ * the list item's styles, and then `styles`.
+ *
+ * @returns The host's shadow root.
  */
 export function useListItemCore(
   host: ListItemCore,
+  template: HTMLTemplateElement,
   styles: ReadonlyArray<CSSStyleSheet | string>,
-  template?: HTMLTemplateElement,
   init?: Partial<ShadowRootInit>,
-): HTMLButtonElement | HTMLAnchorElement | undefined {
-  useCore(
+): ShadowRoot {
+  return useCore(
     host,
-    [template ?? nestedTemplate],
+    [template],
     { role: 'listitem' },
     [elevationStyles, defaultStyles, ...styles],
     init,
   );
+}
 
-  let target: HTMLButtonElement | HTMLAnchorElement | undefined;
-  if (template) {
-    target = host.shadowRoot!.querySelector<
-      HTMLButtonElement | HTMLAnchorElement
-    >('.host')!;
-    target.append(nestedTemplate.content.cloneNode(true));
-  }
-
-  useHasSlottedPolyfill(host);
+/**
+ * Attaches a list item's behavior to the elements of its shadow tree that the
+ * component finds and passes: `box`, the item's box, which is the host for a
+ * static item, its `lead` and `trail` slots, and every slot of its tree.
+ */
+export function useListItemBehavior(
+  host: ListItemCore,
+  box: HTMLElement,
+  lead: HTMLSlotElement,
+  trail: HTMLSlotElement,
+  slots: Iterable<HTMLSlotElement>,
+): void {
+  useHasSlottedPolyfill(host, slots);
 
   // While a sortable list is the item's parent, the context's value applies
   // the item's sortable semantics to its own elements, and returns the update
@@ -68,7 +73,7 @@ export function useListItemCore(
   let update: (() => void) | undefined;
 
   useContext(host, SORTABLE_LIST_CTX, SORTABLE_LIST_ELEMENTS, (sort) => {
-    const item = sort?.(host, target ?? host);
+    const item = sort?.(host, box);
 
     if (!item) {
       return undefined;
@@ -82,7 +87,7 @@ export function useListItemCore(
     };
   });
 
-  useSlot(host, '.lead', (_, nodes) => {
+  useSlot(host, lead, (_, nodes) => {
     toggleState(
       internals(host),
       'lead-large',
@@ -91,7 +96,5 @@ export function useListItemCore(
     update?.();
   });
 
-  useSlot(host, '.trail', () => update?.());
-
-  return target;
+  useSlot(host, trail, () => update?.());
 }

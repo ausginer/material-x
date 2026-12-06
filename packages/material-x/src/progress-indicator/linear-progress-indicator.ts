@@ -9,7 +9,10 @@ import type {
   ProgressIndicatorLike,
   ProgressIndicatorLikeProps,
 } from './progress-indicator-like.ts';
-import { useProgressIndicatorCore } from './ProgressIndicatorCore.ts';
+import {
+  useProgressIndicatorBehavior,
+  useProgressIndicatorCore,
+} from './ProgressIndicatorCore.ts';
 import './linear-progress-indicator.runtime.ts';
 import linearStyles from './styles/linear/main.css.ts' with { type: 'css' };
 
@@ -67,7 +70,11 @@ const LinearProgressIndicatorConstructor: Composed<
 export default class LinearProgressIndicator extends LinearProgressIndicatorConstructor {
   constructor() {
     super();
-    useProgressIndicatorCore(this, template, [linearStyles]);
+    const root = useProgressIndicatorCore(this, template, [linearStyles]);
+    useProgressIndicatorBehavior(
+      this,
+      root.querySelector<HTMLElement>('.indicator')!,
+    );
   }
 }
 

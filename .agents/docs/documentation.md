@@ -200,7 +200,7 @@ A convention with no instrument is a convention that decays, and the classes abo
 | `CONTRIBUTING.md` | Convention and Policy — source shape and the size and ownership policy. Referenced, not resident: read whole by the roles that apply the whole rulebook and retrieved by section otherwise. Part II's sections are permanently numbered |
 | `.agents/docs/documentation.md` | Convention — this document |
 | `.agents/docs/review-findings.md`, `handoff.md` | Convention and Operation — routed chunks; each carries a retrieval header naming its trigger |
-| `.agents/docs/agent-workflow.md` | Operation — how the roles are arranged and a round is run. Coordinator and human documentation; no role reads it at runtime |
+| `.agents/docs/agent-workflow.md` | Operation — how the roles are arranged, how a unit is accepted and how a sweep is run. Coordinator and human documentation; no role reads it at runtime |
 | `.agents/docs/coordinator.md`, `coordinator-setup.md` | Operation — local Codex or Claude coordination, owner-relayed or directly sent handoffs and Claude role startup |
 | `.agents/docs/work-queue.md` | Operation — the rules for the work queue on GitHub |
 | `.agents/docs/findings.md` | Operation — how an issue that is a finding is written, read, amended and closed |

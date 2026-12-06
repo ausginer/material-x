@@ -117,3 +117,58 @@
   background-color: var(--_focus-layer-color);
   opacity: var(--_focus-layer-opacity, 0);
 }
+
+/*
+ * Forced colors replace the container's fill, so a container that Material
+ * draws by a fill or an elevation keeps an edge, and a checked container is a
+ * Highlight fill under HighlightText. A text, outlined or standard button draws no container. The
+ * focus indicator replaces the edge while it shows.
+ */
+@media (forced-colors: active) {
+  :host(:not(:state(text), :state(outlined), :state(standard)))
+    .host:not(:focus-visible) {
+    outline: 1px solid var(--_forced-edge-color, CanvasText);
+    outline-offset: -1px;
+  }
+
+  :host(:state(checked)) {
+    /*
+     * The checked container is drawn in system colors only, so its label
+     * takes no backplate, which Chromium paints in Canvas behind forced text
+     * and which would hide it on the fill: the label is in the container's own
+     * line box. The rule draws the container's border and focus ring itself,
+     * with no shadow, and the ripple is hidden.
+     */
+    .host {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      border-color: CanvasText;
+
+      &,
+      &::before,
+      &::after {
+        box-shadow: none;
+      }
+
+      &:focus-visible {
+        outline-color: CanvasText;
+      }
+    }
+
+    /*
+     * An element assigned to a checked button's slots takes the fill's
+     * content color over the package's own color for it, such as a slotted
+     * icon's. An element that the author colors, and everything inside an
+     * assigned element, keeps the author's colors (`RD-127`). Media keep the
+     * forcing.
+     */
+    ::slotted(*) {
+      color: HighlightText;
+    }
+
+    ::slotted(:is(img, video)) {
+      forced-color-adjust: auto;
+    }
+  }
+}

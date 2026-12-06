@@ -5,7 +5,8 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 const DEFAULT_SLOT_STATE_NAME = 'default';
 
 /**
- * Marks which of `host`'s slots have content: each slot gets the class
+ * Marks which of `slots`, the slots of `host`'s shadow tree that the component
+ * passes, have content: each slot gets the class
  * `has-slotted`, and the host the state `has-<slot name>`, or `has-default` for
  * the default slot. The build's `hasSlottedFallbackVisitor`
  * (`@ydinjs/vite-custom-element-assets`) rewrites `:has-slotted` to the class,
@@ -19,12 +20,13 @@ const DEFAULT_SLOT_STATE_NAME = 'default';
  * the build's rewrite go together, once every supported engine matches
  * `:has-slotted` and `:host:has()`.
  */
-export function useHasSlottedPolyfill(host: ControlledElement): void {
+export function useHasSlottedPolyfill(
+  host: ControlledElement,
+  slots: Iterable<HTMLSlotElement>,
+): void {
   const innards = internals(host);
 
-  for (const slot of host.shadowRoot!.querySelectorAll<HTMLSlotElement>(
-    'slot',
-  )) {
+  for (const slot of slots) {
     useSlot(host, slot, (slot, nodes) => {
       const hasNodes = nodes.length > 0;
 

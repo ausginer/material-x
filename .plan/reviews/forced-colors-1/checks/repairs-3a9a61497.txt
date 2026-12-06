@@ -1,0 +1,462 @@
+# Feature proof of #557's repairs at 3a9a61497 (material-x/forced-colors-1), slot g, 2026-12-05.
+
+## 1. Chromium, the affected files unmutated
+$ aube exec just test tests/forced-colors tests/button tests/button-group tests/list tests/navigation tests/select tests/axe.browser.test.ts
+ Test Files  42 passed (42)
+      Tests  2646 passed | 1 skipped (2647)
+
+## 2. probes/repairs-mutations.sh: the spec row file under each mutation, Chromium then Firefox
+== chromium: none
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== chromium: D1 checked button: assigned HighlightText
+   -    color: HighlightText;
+       × should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+ Test Files  1 failed (1)
+== chromium: D2 disabled checked button: assigned Canvas
+   -    color: Canvas;
+       × should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+       × should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+      Tests  3 failed | 168 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:311 > forced colors > a selected state (RD-123 property 4) > should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:726 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:726 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+ Test Files  1 failed (1)
+== chromium: D3 list item: avatar background Canvas
+   -      background: Canvas;
+       × should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:743 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+ Test Files  1 failed (1)
+== chromium: D4 list item: avatar color CanvasText
+   -      color: CanvasText;
+       × should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:743 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+ Test Files  1 failed (1)
+== chromium: M8 list item: image auto
+   -      forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected list item
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:758 > forced colors > an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected list item
+ Test Files  1 failed (1)
+== chromium: Mb checked button: image auto
+   -    forced-color-adjust: auto;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== chromium: Mn navigation item: image auto
+   -      forced-color-adjust: auto;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== chromium: Mo option: image auto
+   -      forced-color-adjust: auto;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== chromium: M12 list item: slot none
+   -      forced-color-adjust: none;
+       × should draw a block assigned to a selected list item on the fill, with no backplate
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:502 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should draw a block assigned to a selected list item on the fill, with no backplate
+ Test Files  1 failed (1)
+== chromium: Mh checked button: .host none
+   -    forced-color-adjust: none;
+       × should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+      Tests  4 failed | 167 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:726 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:726 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+ Test Files  1 failed (1)
+== chromium: Mi navigation item: icon and label none
+   -    forced-color-adjust: none;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== chromium: Ms option: slot none
+   -      forced-color-adjust: none;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== chromium: P1 list item: slot none on every item
+   -  :host(:state(selected)) {
+   +  :host {
+       × should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's label
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's lead icon
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's trail icon
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's label
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's lead icon
+      Tests  6 failed | 165 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's label
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's lead icon
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's trail icon
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's label
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's lead icon
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:743 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+ Test Files  1 failed (1)
+== chromium: P1o option: slot none on every option
+   -  :host(:state(selected)) {
+   +  :host {
+       × should force the color of an element that the author colors, assigned to an unselected mx-option's label
+       × should force the color of an element that the author colors, assigned to an unselected mx-option's lead icon
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-option's label
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-option's lead icon
+ Test Files  1 failed (1)
+== chromium: M9 option: label HighlightText
+   -    --_item-label-color: HighlightText;
+       × should draw an element assigned to a selected mx-option's label, which the author does not color, in HighlightText
+       × should fill a selected mx-option with Highlight under a HighlightText label
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:378 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-option with Highlight under a HighlightText label
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-option's label, which the author does not color, in HighlightText
+ Test Files  1 failed (1)
+== chromium: M10 option: disabled selected GrayText fill
+   -    background-color: GrayText;
+       × should fill a disabled selected mx-option with GrayText under a Canvas label
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:390 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled selected mx-option with GrayText under a Canvas label
+ Test Files  1 failed (1)
+== chromium: M11 checkbox: mark none
+   -    forced-color-adjust: none;
+       × should paint the checked box
+       × should paint the indeterminate box
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:479 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:479 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the indeterminate box
+ Test Files  1 failed (1)
+== firefox: none
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: D1 checked button: assigned HighlightText
+   -    color: HighlightText;
+       × should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+       × should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+ Test Files  1 failed (1)
+== firefox: D2 disabled checked button: assigned Canvas
+   -    color: Canvas;
+       × should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+       × should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+       × should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+      Tests  3 failed | 168 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:311 > forced colors > a selected state (RD-123 property 4) > should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:726 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:726 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+ Test Files  1 failed (1)
+== firefox: D3 list item: avatar background Canvas
+   -      background: Canvas;
+       × should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:743 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+ Test Files  1 failed (1)
+== firefox: D4 list item: avatar color CanvasText
+   -      color: CanvasText;
+       × should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:743 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+ Test Files  1 failed (1)
+== firefox: M8 list item: image auto
+   -      forced-color-adjust: auto;
+       × should keep the forcing on an image assigned to a selected list item
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:758 > forced colors > an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected list item
+ Test Files  1 failed (1)
+== firefox: Mb checked button: image auto
+   -    forced-color-adjust: auto;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: Mn navigation item: image auto
+   -      forced-color-adjust: auto;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: Mo option: image auto
+   -      forced-color-adjust: auto;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: M12 list item: slot none
+   -      forced-color-adjust: none;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: Mh checked button: .host none
+   -    forced-color-adjust: none;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: Mi navigation item: icon and label none
+   -    forced-color-adjust: none;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: Ms option: slot none
+   -      forced-color-adjust: none;
+      Tests  171 passed (171)
+ Test Files  1 passed (1)
+== firefox: P1 list item: slot none on every item
+   -  :host(:state(selected)) {
+   +  :host {
+       × should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's label
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's lead icon
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's trail icon
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's label
+       × should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's lead icon
+      Tests  6 failed | 165 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's label
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's lead icon
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's trail icon
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's label
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's lead icon
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:743 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+ Test Files  1 failed (1)
+== firefox: P1o option: slot none on every option
+   -  :host(:state(selected)) {
+   +  :host {
+       × should force the color of an element that the author colors, assigned to an unselected mx-option's label
+       × should force the color of an element that the author colors, assigned to an unselected mx-option's lead icon
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-option's label
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:737 > forced colors > an element assigned to a selected part (RD-127) > should force the color of an element that the author colors, assigned to an unselected mx-option's lead icon
+ Test Files  1 failed (1)
+== firefox: M9 option: label HighlightText
+   -    --_item-label-color: HighlightText;
+       × should draw an element assigned to a selected mx-option's label, which the author does not color, in HighlightText
+       × should fill a selected mx-option with Highlight under a HighlightText label
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:378 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-option with Highlight under a HighlightText label
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:717 > forced colors > an element assigned to a selected part (RD-127) > should draw an element assigned to a selected mx-option's label, which the author does not color, in HighlightText
+ Test Files  1 failed (1)
+== firefox: M10 option: disabled selected GrayText fill
+   -    background-color: GrayText;
+       × should fill a disabled selected mx-option with GrayText under a Canvas label
+      Tests  1 failed | 170 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:390 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled selected mx-option with GrayText under a Canvas label
+ Test Files  1 failed (1)
+== firefox: M11 checkbox: mark none
+   -    forced-color-adjust: none;
+       × should paint the checked box
+       × should paint the indeterminate box
+      Tests  2 failed | 169 passed (171)
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:479 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:479 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the indeterminate box
+ Test Files  1 failed (1)
+
+## 3. The visual rows under the mutations that no spec row catches, Chromium
+# #558's images differ from this machine's rendering in every row (472 to 7776 pixels), so the rows were
+# recorded here first with the tree unmutated (MX_TEST_VISUAL=1 ... -u: 24 passed; rerun: 24 passed),
+# then run under each mutation, and the local images removed.
+== chromium visual: Mh checked button .host none
+   -    forced-color-adjust: none;
+     × should match the switch buttons unchecked and checked, in every color 
+     × should match the switch buttons unchecked and checked, in every color disabled
+     × should match the connected button group and the open split button
+3750 pixels (ratio 0.05) differ.
+3314 pixels (ratio 0.04) differ.
+526 pixels (ratio 0.02) differ.
+      Tests  3 failed | 21 passed (24)
+== chromium visual: Mi navigation icon+label none
+   -    forced-color-adjust: none;
+     × should match the navigation items, vertical and horizontal
+1618 pixels (ratio 0.02) differ.
+      Tests  1 failed | 23 passed (24)
+== chromium visual: Ms option slot none
+   -      forced-color-adjust: none;
+     × should match the open select with a selected, an active and a disabled option
+709 pixels (ratio 0.01) differ.
+      Tests  1 failed | 23 passed (24)
+== chromium visual: M12 list item slot none
+   -      forced-color-adjust: none;
+     × should match the list items selected, disabled and both
+15134 pixels (ratio 0.04) differ.
+      Tests  1 failed | 23 passed (24)
+== chromium visual: Mfield (control) disabled field opacity 1 wins
+   -:host(:disabled) {
+   +@media not (forced-colors: active) { :host(:disabled) {
+   -}
+   +} }
+     × should match the  fields at rest, with error and disabled
+     × should match the outlined fields at rest, with error and disabled
+1977 pixels (ratio 0.01) differ.
+1977 pixels (ratio 0.01) differ.
+      Tests  2 failed | 22 passed (24)
+
+## 4. probes/disabled-field-content.probe.ts.txt, Chromium then Firefox
+== chromium
+READ <mx-text-field disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-text-field>
+  input.input "[input value]" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=0.38 effective=0.38
+  slot.lead opacity=0.38
+  label#label.label opacity=0.38
+  slot.trail opacity=0.38
+  div#support.support opacity=0.38
+  div#counter.counter opacity=0.38
+  span "Label" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(26, 28, 22) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=0.38
+READ <mx-text-field outlined disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-text-field>
+  input.input "[input value]" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=0.38 effective=0.38
+  slot.lead opacity=0.38
+  label#label.label opacity=0.38
+  slot.trail opacity=0.38
+  div#support.support opacity=0.38
+  div#counter.counter opacity=0.38
+  span "Label" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(26, 28, 22) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=0.38
+READ <mx-multiline-text-field disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-multiline-text-field>
+  textarea.input "[textarea value]" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=0.38 effective=0.38
+  slot.lead opacity=0.38
+  label#label.label opacity=0.38
+  slot.trail opacity=0.38
+  div#support.support opacity=0.38
+  div#counter.counter opacity=0.38
+  span "Label" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(26, 28, 22) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=0.38
+READ <mx-select disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span><mx-option>Apple</mx-option></mx-select>
+  slot.lead opacity=0.38
+  span.label opacity=0.38
+  span.input opacity=0.38
+  div.support opacity=0.38
+  mx-menu.menu opacity=0
+  span "Label" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(26, 28, 22) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(96, 0, 0) -webkit-text-fill-color=rgb(96, 0, 0) opacity=1 effective=0.38
+  mx-option "Apple" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(26, 28, 22) opacity=1 effective=0.00
+READ <mx-text-field  style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-text-field>
+  input.input "[input value]" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(26, 28, 22) opacity=1 effective=1.00
+  span "Label" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(68, 72, 61) opacity=1 effective=1.00
+  span "Supporting text" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(68, 72, 61) opacity=1 effective=1.00
+READ <mx-list><mx-list-button-item disabled>Item</mx-list-button-item></mx-list>
+  mx-list-button-item "Item" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=1.00
+READ <mx-button disabled>Button</mx-button>
+  mx-button "Button" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=1.00
+      Tests  7 passed (7)
+== firefox
+READ <mx-text-field disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-text-field>
+  input.input "[input value]" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=0.38 effective=0.38
+  slot.lead opacity=0.38
+  label#label.label opacity=0.38
+  slot.trail opacity=0.38
+  div#support.support opacity=0.38
+  div#counter.counter opacity=0.38
+  span "Label" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+READ <mx-text-field outlined disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-text-field>
+  input.input "[input value]" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=0.38 effective=0.38
+  slot.lead opacity=0.38
+  label#label.label opacity=0.38
+  slot.trail opacity=0.38
+  div#support.support opacity=0.38
+  div#counter.counter opacity=0.38
+  span "Label" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+READ <mx-multiline-text-field disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-multiline-text-field>
+  textarea.input "[textarea value]" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=0.38 effective=0.38
+  slot.lead opacity=0.38
+  label#label.label opacity=0.38
+  slot.trail opacity=0.38
+  div#support.support opacity=0.38
+  div#counter.counter opacity=0.38
+  span "Label" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+READ <mx-select disabled style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span><mx-option>Apple</mx-option></mx-select>
+  slot.lead opacity=0.38
+  span.label opacity=0.38
+  span.input opacity=0.38
+  div.support opacity=0.38
+  mx-menu.menu opacity=0
+  span "Label" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+  span "Supporting text" color=rgb(109, 109, 109) -webkit-text-fill-color=rgb(109, 109, 109) opacity=1 effective=0.38
+  mx-option "Apple" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=0.00
+READ <mx-text-field  style="inline-size: 200px"><span slot="label">Label</span><span slot="support">Supporting text</span></mx-text-field>
+  input.input "[input value]" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=1.00
+  span "Label" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=1.00
+  span "Supporting text" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=1.00
+READ <mx-list><mx-list-button-item disabled>Item</mx-list-button-item></mx-list>
+  mx-list-button-item "Item" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=1.00
+READ <mx-button disabled>Button</mx-button>
+  mx-button "Button" color=rgb(0, 0, 0) -webkit-text-fill-color=rgb(0, 0, 0) opacity=1 effective=1.00
+      Tests  7 passed (7)
+
+## 5. #558's images, read at 4ebacb3fd (pixel histograms: x0,y0-x1,y1 then the commonest r,g,b:count)
+-- forced-colors-fields-chromium-linux.png: disabled underline, disabled label, disabled support, rest underline, error underline, disabled select arrow
+444,60-644,70 255,255,255:2011 96,0,0:200
+455,30-510,50 255,255,255:847 232,187,166:23 194,157,157:20 253,255,255:19 207,212,239:14 253,242,218:13
+455,73-550,86 255,255,255:734 253,255,255:32 255,255,242:20 209,215,239:18 255,255,251:16 255,251,236:16
+12,60-212,70 255,255,255:2011 0,0,0:200
+228,60-428,70 255,255,255:2053 0,0,0:82 36,36,36:2 220,220,220:2 76,76,76:2 180,180,180:2
+610,215-630,230 255,255,255:306 96,0,0:20 175,127,127:10
+-- the strongest pixel of the disabled label (455,30-510,50) is 194,157,157; GrayText is 96,0,0
+
+-- forced-colors-checkboxes-chromium-linux.png (744x64): the row's order is ['', error, disabled] x ['', checked, indeterminate].
+   Boxes 3, 6 and 9 (indeterminate) draw the same check as boxes 2, 5 and 8 (checked). The fixture's --md-icon-font is
+   'Switch Icons' (switch-icons.ttf: check, close), so the mark's check_indeterminate_small ligature has no glyph.
+   tests/checkbox/__screenshots__/checkbox.visual.browser.test.ts/checkbox-states-chromium-linux.png draws the dash.
+-- forced-colors-group-and-split-chromium-linux.png: each split button's trailing part draws a letter, not an arrow.
+-- forced-colors-fabs-chromium-linux.png: the fixture puts <mx-icon> in the default slot, documented as
+   '@slot - Label content for extended FAB', not slot="icon"; the extended="closed" FAB, the 9th, draws an empty box.
+
+## 6. verify 47566662280 on 3a9a61497 (pull_request): failure
+scope	success	145819853568
+static	success	145819960244
+system-deps (chromium)	success	145819960263
+system-deps (firefox)	success	145819960285
+system-deps (webkit)	success	145819960308
+records	skipped	145819961810
+firefox	success	145820035108
+webkit	success	145820035109
+docs	success	145820035112
+chromium	failure	145820035160
+measurements	success	145820035214
+deploy	skipped	145820648929
+verify	failure	145825077742
+-- chromium
+      Tests  27 failed | 9092 passed | 16 skipped (9135)
+ FAIL   visual/material-x (chromium)  tests/button/split-button.visual.browser.test.ts > mx-split-button visual regression > should match the sizes, closed and open
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field  
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field  error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field outlined 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field outlined error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field  
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field  error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field outlined 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field outlined error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match a sortable list in flight
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the  fields at rest, with error and disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the FABs in every color, size and extended form
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the buttons and the icon buttons in every color 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the buttons and the icon buttons in every color disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the cards
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the checkbox in each state
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the connected button group and the open split button
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the list items selected, disabled and both
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the loading indicator, uncontained and contained
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the navigation items, vertical and horizontal
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the open menu with a disabled item
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the open select with a selected, an active and a disable
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the outlined fields at rest, with error and disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the switch buttons unchecked and checked, in every color
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the switch buttons unchecked and checked, in every color
+ FAIL   visual/material-x (chromium)  tests/navigation/navigation-bar.visual.browser.test.ts > mx-navigation-bar visual regression > should match a vertical bar in forced colors
+ FAIL   visual/material-x (chromium)  tests/navigation/navigation-rail.visual.browser.test.ts > mx-navigation-rail visual regression > should match a collapsed rail in forced colors
+ Test Files  4 failed | 268 passed (272)
+✓  browser/material-x (chromium)  tests/axe.browser.test.ts (119 tests)
+✓  spec/material-x (chromium)  tests/forced-colors/forced-colors.spec.browser.test.ts (171 tests)
+-- firefox
+      Tests  7070 passed | 1 expected fail | 316 skipped (7387)
+ Test Files  190 passed | 1 skipped (191)
+↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (119 tests | 119 skipped)
+✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (171 tests)
+-- webkit
+      Tests  6877 passed | 7 expected fail | 503 skipped (7387)
+ Test Files  189 passed | 2 skipped (191)
+↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (119 tests | 119 skipped)
+↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (171 tests | 171 skipped)
+-- the split button's failure:
+ FAIL   visual/material-x (chromium)  tests/button/split-button.visual.browser.test.ts > mx-split-button visual regression > should match the sizes, closed and open
+Error: expect(element).toMatchScreenshot()
+
+Screenshot does not match the stored reference.
+4 pixels (ratio 0.01) differ.

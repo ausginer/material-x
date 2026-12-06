@@ -2,18 +2,22 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import Button from '../../../src/button/button.ts';
 import '../../../src/button/icon-button.ts';
 import '../../../src/button/link-button.ts';
+import '../../../src/button/link-icon-button.ts';
 import '../../../src/button/switch-button.ts';
 import '../../../src/button/switch-icon-button.ts';
 import '../../../src/fab/fab.ts';
+import '../../../src/fab/link-fab.ts';
 
 /** Every host that adopts the trait (`repo:RF-33`). */
 const FORWARDING_TAGS = [
   'mx-button',
   'mx-icon-button',
   'mx-link-button',
+  'mx-link-icon-button',
   'mx-switch-button',
   'mx-switch-icon-button',
   'mx-fab',
+  'mx-link-fab',
 ] as const;
 
 let subclassFocusCalls = 0;

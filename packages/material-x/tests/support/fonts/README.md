@@ -24,7 +24,7 @@ curl -sH 'User-Agent: Mozilla/5.0 Chrome/120' \
 
 ## `keyboard-arrow-down.ttf`
 
-The one glyph `keyboard_arrow_down` of the same family and axes, under the same license, retrieved on 2026-11-25 as above with `icon_names=keyboard_arrow_down`. Only `tests/axe.browser.test.ts` loads it, for the split button's icon: without the glyph the icon renders its name as text, and axe reports that the button's accessible name doesn't contain that text. The shared subset doesn't hold the glyph, because regenerating the subset can change the outlines that other tests and baselines render.
+The one glyph `keyboard_arrow_down` of the same family and axes, under the same license, retrieved on 2026-11-25 as above with `icon_names=keyboard_arrow_down`. Three files load it for the split button's icon: `tests/axe.browser.test.ts` and `tests/forced-colors/forced-colors.visual.browser.test.ts` as the family `Keyboard Arrow Down`, and `tests/button/split-button.visual.browser.test.ts` as `Split Arrow`. Without the glyph the icon renders its name as text, and in `axe.browser` axe reports that the button's accessible name doesn't contain that text. The shared subset doesn't hold the glyph, because regenerating the subset can change the outlines that other tests and baselines render.
 
 ## `menu-icons.ttf`
 
@@ -36,8 +36,16 @@ The glyphs `check` and `close` of the same family and axes, under the same licen
 
 ## `navigation-icons.woff2`
 
-The glyphs `favorite`, `home`, `inbox` and `settings` of the same family, with a variable `FILL` axis from 0 to 1 and the other axes at their defaults, under the same license. Retrieved on 2026-12-04 from `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=favorite,home,inbox,settings&display=block`, with a Chrome user agent, which serves WOFF2. Only `tests/navigation/navigation-bar.visual.browser.test.ts` loads it, as the family `Navigation Icons`, so that a selected item's icon renders filled. The shared subset is the static instance with no fill axis, for the reason given for `keyboard-arrow-down.ttf`.
+The glyphs `favorite`, `home`, `inbox` and `settings` of the same family, with a variable `FILL` axis from 0 to 1 and the other axes at their defaults, under the same license. Retrieved on 2026-12-04 from `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&icon_names=favorite,home,inbox,settings&display=block`, with a Chrome user agent, which serves WOFF2. `tests/navigation/navigation-bar.visual.browser.test.ts` and `navigation-rail.visual.browser.test.ts` load it, as the family `Navigation Icons`, so that a selected item's icon renders filled. The shared subset is the static instance with no fill axis, for the reason given for `keyboard-arrow-down.ttf`.
+
+## `rail-icons.ttf`
+
+The glyphs `edit`, `menu` and `menu_open` of the shared subset's family and axes, under the same license. Retrieved on 2026-12-04 as above, with `icon_names=edit,menu,menu_open`. Only `tests/navigation/navigation-rail.visual.browser.test.ts` loads it, as the family `Rail Icons`, for the icons of the rail's menu button and FAB. `navigation-icons.woff2` doesn't hold these glyphs, and regenerating it can change the outlines that the bar's baselines render.
 
 ## Missing glyphs
 
 A component whose glyph is missing from the subset renders its ligature name as text, which is visible in review as stray letters instead of an icon. Add the glyph and regenerate rather than accepting such a baseline.
+
+## `search-icons.ttf`
+
+The glyphs `arrow_back`, `close`, `dark_mode`, `more_vert` and `search` of the same family and axes as the shared subset, under the same license. Retrieved on 2026-12-05 as above, with `icon_names=arrow_back,close,dark_mode,more_vert,search`. Only `tests/search/search.visual.browser.test.ts` loads it, as the family `Search Icons`, for the icons of the search bar, the search view and the top app bar around them. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.

@@ -75,6 +75,13 @@ const ICON = '<mx-icon aria-hidden="true">check</mx-icon>';
 const ICON_SLOT = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const NAV_ICON = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const LABEL_SLOT = '<span slot="label">Name</span>';
+/** A search view's back button, and its results with their status. */
+const SEARCH_VIEW_CONTENT = `<mx-icon-button slot="lead" aria-label="Back">${ICON}</mx-icon-button><p role="status">2 results</p><mx-list><mx-list-link-item href="#a">A</mx-list-link-item><mx-list-link-item href="#b">B</mx-list-link-item></mx-list>`;
+
+function openSearchView(fixture: HTMLElement): void {
+  fixture.querySelector('mx-search-view')!.showModal();
+}
+
 /** A named menu of two items and a disabled one, with a separator. */
 const MENU =
   '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
@@ -101,6 +108,16 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'disabled',
       html: '<mx-link-button href="#x" disabled>Go</mx-link-button>',
+    },
+  ],
+  'mx-link-icon-button': [
+    {
+      state: 'enabled',
+      html: `<mx-link-icon-button href="#x" aria-label="Edit">${ICON}</mx-link-icon-button>`,
+    },
+    {
+      state: 'disabled',
+      html: `<mx-link-icon-button href="#x" aria-label="Edit" disabled>${ICON}</mx-link-icon-button>`,
     },
   ],
   'mx-icon-button': [
@@ -178,6 +195,36 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
   ],
   'mx-card': [
     { state: 'static', html: '<mx-card>Card</mx-card>', hasNoRule: true },
+  ],
+  'mx-link-card': [
+    { state: 'filled', html: '<mx-link-card href="#x">Card</mx-link-card>' },
+    {
+      state: 'elevated',
+      html: '<mx-link-card href="#x" variant="elevated">Card</mx-link-card>',
+    },
+    {
+      state: 'outlined',
+      html: '<mx-link-card href="#x" variant="outlined">Card</mx-link-card>',
+    },
+    {
+      state: 'inert content',
+      html: '<mx-link-card href="#x"><div>Card</div><div inert><mx-button>Live</mx-button></div></mx-link-card>',
+    },
+  ],
+  'mx-button-card': [
+    { state: 'filled', html: '<mx-button-card>Card</mx-button-card>' },
+    {
+      state: 'elevated',
+      html: '<mx-button-card variant="elevated">Card</mx-button-card>',
+    },
+    {
+      state: 'outlined',
+      html: '<mx-button-card variant="outlined">Card</mx-button-card>',
+    },
+    {
+      state: 'inert content',
+      html: '<mx-button-card><div>Card</div><div inert><mx-button>Live</mx-button></div></mx-button-card>',
+    },
   ],
   'mx-checkbox': [
     {
@@ -346,6 +393,16 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: `<mx-fab disabled aria-label="Add">${ICON_SLOT}</mx-fab>`,
     },
   ],
+  'mx-link-fab': [
+    {
+      state: 'icon only',
+      html: `<mx-link-fab href="#x" aria-label="Add">${ICON_SLOT}</mx-link-fab>`,
+    },
+    {
+      state: 'extended and open',
+      html: `<mx-link-fab href="#x" extended="open">${ICON_SLOT}Add</mx-link-fab>`,
+    },
+  ],
   'mx-icon': [
     { state: 'exposed', html: '<mx-icon>check</mx-icon>', hasNoRule: true },
     { state: 'hidden', html: ICON },
@@ -457,6 +514,24 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       change(fixture) {
         fixture.querySelector('mx-menu')!.showPopover();
       },
+    },
+  ],
+  'mx-search-bar': [
+    {
+      state: 'with an icon, a text and a hidden keyboard hint',
+      html: `<mx-search-bar aria-keyshortcuts="Meta+K">${ICON_SLOT}Search<kbd slot="trail" aria-hidden="true">⌘K</kbd></mx-search-bar>`,
+    },
+  ],
+  'mx-search-view': [
+    {
+      state: 'open, full-screen, with a back button and results',
+      html: `<mx-search-view placeholder="Search">${SEARCH_VIEW_CONTENT}</mx-search-view>`,
+      change: openSearchView,
+    },
+    {
+      state: 'open, docked, with a back button and results',
+      html: `<mx-search-view layout="docked" placeholder="Search">${SEARCH_VIEW_CONTENT}</mx-search-view>`,
+      change: openSearchView,
     },
   ],
   'mx-select': [
@@ -615,6 +690,16 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'selected',
       html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item></mx-navigation-bar>`,
+    },
+  ],
+  'mx-navigation-rail': [
+    {
+      state: 'named, collapsed, with a menu button and a FAB',
+      html: `<mx-navigation-rail aria-label="Main"><mx-icon-button slot="menu" color="standard" aria-label="Menu" aria-expanded="false">${ICON}</mx-icon-button><mx-fab slot="fab" aria-label="Compose">${ICON}</mx-fab><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-rail>`,
+    },
+    {
+      state: 'named, expanded',
+      html: `<mx-navigation-rail aria-label="Main" expanded><mx-icon-button slot="menu" color="standard" aria-label="Menu" aria-expanded="true">${ICON}</mx-icon-button><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-rail>`,
     },
   ],
   'mx-top-app-bar': [

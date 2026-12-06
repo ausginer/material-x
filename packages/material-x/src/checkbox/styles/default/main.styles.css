@@ -62,25 +62,27 @@
   opacity: var(--_icon-opacity);
 }
 
-/*
- * The focus layer: the focused state's state layer, on the focus indicator's
- * trigger: a keyboard-focused input, read from a later sibling, because Firefox
- * doesn't match `:host:has()`. It is more specific than the ripple's hover rule, so it shows over
- * hover.
- */
-:host .input:focus-visible ~ .ripple::before {
-  background-color: var(--_focus-layer-color);
-  opacity: var(--_focus-layer-opacity);
-}
+:host {
+  /*
+   * The focus layer: the focused state's state layer, on the focus indicator's
+   * trigger: a keyboard-focused input, read from a later sibling, because Firefox
+   * doesn't match `:host:has()`. It is more specific than the ripple's hover rule, so it shows over
+   * hover.
+   */
+  .input:focus-visible ~ .ripple::before {
+    background-color: var(--_focus-layer-color);
+    opacity: var(--_focus-layer-opacity);
+  }
 
-/*
- * The press wave: the pressed state's state layer, the same for a pointer and
- * a keyboard activation, hovered or not. It is more specific than the ripple's
- * rule. The ripple's fade animates the opacity from this value.
- */
-:host .ripple::after {
-  background-color: var(--_press-layer-color);
-  opacity: var(--_press-layer-opacity);
+  /*
+   * The press wave: the pressed state's state layer, the same for a pointer and
+   * a keyboard activation, hovered or not. It is more specific than the ripple's
+   * rule. The ripple's fade animates the opacity from this value.
+   */
+  .ripple::after {
+    background-color: var(--_press-layer-color);
+    opacity: var(--_press-layer-opacity);
+  }
 }
 
 /* The focus indicator's box: the host's, so the outline is drawn as around the host. */
@@ -129,6 +131,58 @@
   cursor: default;
   pointer-events: none;
   opacity: var(--_container-opacity);
+}
+
+/*
+ * Forced colors replace the box's fill, so a checked or indeterminate box is a
+ * Highlight fill under a HighlightText mark, an error box has a dashed edge,
+ * and a disabled box is drawn opaque in GrayText.
+ */
+@media (forced-colors: active) {
+  :host::after {
+    border-color: CanvasText;
+  }
+
+  :host(:state(checked))::after,
+  :host(:state(indeterminate))::after {
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+
+  /*
+   * The mark is drawn in system colors only, so it takes no backplate, which
+   * Chromium paints in Canvas behind forced text and which would cover the box.
+   */
+  .icon {
+    forced-color-adjust: none;
+  }
+
+  :host(:state(checked)) .icon,
+  :host(:state(indeterminate)) .icon {
+    color: HighlightText;
+  }
+
+  :host(:state(error):not(:disabled))::after {
+    border-color: CanvasText;
+    border-style: dashed;
+  }
+
+  :host(:disabled) {
+    opacity: 1;
+
+    &::after {
+      border-color: GrayText;
+    }
+  }
+
+  :host(:state(checked):disabled)::after,
+  :host(:state(indeterminate):disabled)::after {
+    background-color: GrayText;
+  }
+
+  :host(:disabled) .icon {
+    color: Canvas;
+  }
 }
 
 @keyframes check-reveal {

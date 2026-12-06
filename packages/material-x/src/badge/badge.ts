@@ -1,4 +1,6 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
   internals,
@@ -74,9 +76,10 @@ export default class Badge extends BadgeConstructor {
     const updateVariant = () => {
       toggleState(innards, 'large', this.textContent.trim() !== '');
     };
-    new MutationObserver(updateVariant).observe(this, TEXT_OBSERVER_OPTIONS);
-    // An element that upgrades after its markup already has its text.
-    updateVariant();
+    useMutationObserver(this, updateVariant, TEXT_OBSERVER_OPTIONS);
+    // The observer runs only while the badge is connected, and an element that
+    // upgrades after its markup already has its text.
+    useConnected(this, updateVariant);
 
     useAttributes(this, {
       label: (_, newValue) => {

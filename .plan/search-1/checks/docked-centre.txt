@@ -1,0 +1,21 @@
+chromium 158.0.8127.18
+  A anchor 300+300 (centre 450): x=270 y=40 w=360 centre=450
+  A anchor 300+500 (centre 550): x=288 y=40 w=524 centre=550
+  A anchor 300+800 (centre 700): x=340 y=40 w=720 centre=700
+  B anchor 300+300 (centre 450): x=270 y=40 w=360 centre=450
+  B anchor 300+500 (centre 550): x=288 y=40 w=524 centre=550
+  B anchor 300+800 (centre 700): x=340 y=40 w=720 centre=700
+firefox 159.0
+  A anchor 300+300 (centre 450): x=270 y=40 w=360 centre=450
+  A anchor 300+500 (centre 550): x=288 y=40 w=524 centre=550
+  A anchor 300+800 (centre 700): x=340 y=40 w=720 centre=700
+  B anchor 300+300 (centre 450): x=270 y=40 w=360 centre=450
+  B anchor 300+500 (centre 550): x=288 y=40 w=524 centre=550
+  B anchor 300+800 (centre 700): x=340 y=40 w=720 centre=700
+webkit 27.2
+  A anchor 300+300 (centre 450): x=270 y=40 w=360 centre=450
+  A anchor 300+500 (centre 550): x=288 y=40 w=524 centre=550
+  A anchor 300+800 (centre 700): x=340 y=40 w=720 centre=700
+  B anchor 300+300 (centre 450): x=270 y=40 w=360 centre=450
+  B anchor 300+500 (centre 550): x=288 y=40 w=524 centre=550
+  B anchor 300+800 (centre 700): x=340 y=40 w=720 centre=700

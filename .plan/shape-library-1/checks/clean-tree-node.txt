@@ -1,0 +1,8 @@
+# reviewer-1's witness, 2026-12-05: just clean-build in packages/material-x, then the node project. First the two files the review's clean-tree run failed to load, then the whole node project after another just clean-build. Head: 45bd0c814 with the repair in the working tree.
+$ aube exec just clean-build && ls shape  -> No such file or directory
+$ vitest run --project node tests/shape/shape.node.test.ts tests/package-entries.node.test.ts
+ Test Files  2 passed (2)
+      Tests  387 passed (387)
+$ aube exec just clean-build && vitest run --project node
+ Test Files  8 passed (8)
+      Tests  461 passed (461)

@@ -26,7 +26,7 @@
   --_menu-icon-offset: 0px;
 }
 
-mx-button {
+.lead {
   --_leading-space: var(--_leading-button-leading-space);
   --_trailing-space: var(--_leading-button-trailing-space);
 }
@@ -36,7 +36,7 @@ mx-button {
  * doesn't change, the chevron mirrors with the direction, and the padding
  * transition centres it as the split button opens.
  */
-mx-icon-button {
+.tail {
   --_leading-space: calc(
     var(--_trailing-button-leading-space) - var(--_menu-icon-offset)
   );
@@ -51,33 +51,40 @@ mx-icon-button {
 
 /*
  * A pressed part keeps the outer corners it has at rest, in place of the
- * button's pressed shape.
+ * button's pressed shape. A disabled part has no pressed shape, and the
+ * `:where()` leaves the specificity that the open rule below depends on.
  */
-mx-button:active,
-mx-icon-button:active {
+.lead:active:where(:not(:state(disabled))),
+.tail:active:where(:not(:state(disabled))) {
   --_container-shape: var(--_shape-full);
 }
 
-mx-button:state(square):active,
-mx-icon-button:state(square):active {
+.lead:state(square):active:where(:not(:state(disabled))),
+.tail:state(square):active:where(:not(:state(disabled))) {
   --_container-shape: var(--_container-shape-square);
 }
 
 /*
- * An open split button's trailing part is a pill, in any state. The rule has
- * the pressed square rule's specificity and comes after it.
+ * An open split button's trailing part is a pill, in any state, and its
+ * chevron is turned. The pill's rule has the pressed square rule's
+ * specificity and comes after it.
  */
-:host(:state(open)) mx-icon-button {
-  --_container-shape: var(--_shape-full);
-  --_inner-corner: var(--_shape-full);
+:host(:state(open)) {
+  .tail {
+    --_container-shape: var(--_shape-full);
+    --_inner-corner: var(--_shape-full);
+  }
+
+  .arrow {
+    transform: rotate(180deg);
+  }
 }
 
-mx-icon {
+.arrow {
   transition: transform var(--_menu-button-press-duration)
     var(--_menu-button-press-easing);
 }
 
-mx-icon:active,
-:host(:state(open)) mx-icon {
+.tail:where(:not(:state(disabled))) .arrow:active {
   transform: rotate(180deg);
 }

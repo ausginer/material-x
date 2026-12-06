@@ -1,0 +1,299 @@
+# node .plan/disabled-press-1/probes/summarize.ts .plan/disabled-press-1/checks/disabled-press-863c09c7b.txt
+# Against disabled-press-summary.txt (6579daf5c): every case reads the same, except the values read partway through a transition (the FAB's hovered level, a pressed radius) and the order of the dropped-rules lines.
+PROBE chromium no-pe {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE chromium no-pe+mousedown {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE chromium no-pe+no-tabindex {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE firefox no-pe {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE firefox no-pe+mousedown {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE firefox no-pe+no-tabindex {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE webkit no-pe {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE webkit no-pe+mousedown {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+PROBE webkit no-pe+no-tabindex {"dropped":[":host(:disabled), :host(:state(disabled)) { & .host }"],"kept":[".icon::slotted(*)","&::before, &::after",".ripple"]}
+
+main | mx-button elevated enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09709px level=1:shadow/3:shadow/1:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05561px level=1:shadow/3:shadow/1:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.020772px level=1:shadow/3:shadow/1:shadow bgchg=false
+
+main | mx-button elevated in disabled group
+  all three: hit=mx-button-group wrapper=[pointerdown@mx-button-group,click@mx-button-group] own=0 active=body focus()=button hash=- rip=0 layer=0/0/0 radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-button elevated
+  all three: hit=div wrapper=[pointerdown@div,click@div] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-button enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09699px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05202px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-button in disabled group
+  all three: hit=mx-button-group wrapper=[pointerdown@mx-button-group,click@mx-button-group] own=0 active=body focus()=button hash=- rip=0 layer=0/0/0 radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-button
+  all three: hit=div wrapper=[pointerdown@div,click@div] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-fab
+  chromium: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99107:shadow/8:shadow bgchg=false
+  firefox: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99124:shadow/8:shadow bgchg=false
+  webkit: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.996538:shadow/8:shadow bgchg=false
+
+main | mx-icon-button
+  all three: hit=div wrapper=[pointerdown@div,click@div] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-link-button in disabled group
+  all three: hit=mx-button-group wrapper=[pointerdown@mx-button-group,click@mx-button-group] own=0 active=body focus()=mx-link-button hash=- rip=0 layer=0/0/0 radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-link-button
+  all three: hit=div wrapper=[pointerdown@div,click@div] own=0 active=body focus()=mx-link-button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-list-button-item (control)
+  all three: hit=mx-list-button-item wrapper=[pointerdown@mx-list-button-item] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-list-link-item
+  all three: hit=mx-list-link-item wrapper=[pointerdown@mx-list-link-item,focusin@mx-list-link-item] own=0 active=mx-list-link-item focus()=mx-list-link-item hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-split-button leading
+  all three: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=0 layer=0,0/0,0/0,0 radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-split-button trailing
+  all three: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=0 layer=0,0/0,0/0,0 radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-switch-button
+  all three: hit=div wrapper=[pointerdown@div,click@div] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | mx-switch-icon-button
+  all three: hit=div wrapper=[pointerdown@div,click@div] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+main | native button
+  all three: hit=button wrapper=[pointerdown@button] own=0 active=body focus()=button hash=- rip=0 layer=// radius=0px/0px/0px level=0:none/0:none/0:none bgchg=false
+
+no-pe | mx-button elevated enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09704px level=1:shadow/3:shadow/1:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09442px level=1:shadow/3:shadow/1:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.049904px level=1:shadow/3:shadow/1:shadow bgchg=false
+
+no-pe | mx-button elevated in disabled group
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09701px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05249px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-button elevated
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05529px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-button enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09701px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05253px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-button in disabled group
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09704px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/7.97592px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-button
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/7.97506px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-fab
+  chromium: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99112:shadow/8:shadow bgchg=false
+  firefox: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99125:shadow/8:shadow bgchg=false
+  webkit: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.995931:shadow/8:shadow bgchg=false
+
+no-pe | mx-icon-button
+  chromium: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/7.97518px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.028055px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-link-button in disabled group
+  chromium: hit=mx-link-button wrapper=[pointerdown@mx-link-button,focusin@mx-link-button] own=0 active=mx-link-button focus()=mx-link-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09707px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-link-button wrapper=[pointerdown@mx-link-button,focusin@mx-link-button] own=0 active=mx-link-button focus()=mx-link-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05516px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-link-button wrapper=[pointerdown@mx-link-button,focusin@mx-link-button] own=0 active=mx-link-button focus()=mx-link-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-link-button
+  chromium: hit=mx-link-button wrapper=[pointerdown@mx-link-button,focusin@mx-link-button] own=0 active=mx-link-button focus()=mx-link-button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-link-button wrapper=[pointerdown@mx-link-button,focusin@mx-link-button] own=0 active=mx-link-button focus()=mx-link-button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05371px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-link-button wrapper=[pointerdown@mx-link-button,focusin@mx-link-button] own=0 active=mx-link-button focus()=mx-link-button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-list-button-item (control)
+  all three: hit=mx-list-button-item wrapper=[pointerdown@mx-list-button-item] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-list-link-item
+  all three: hit=mx-list-link-item wrapper=[pointerdown@mx-list-link-item,focusin@mx-list-link-item] own=0 active=mx-list-link-item focus()=mx-list-link-item hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-split-button leading
+  all three: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0.08,0/0.08,0 radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-split-button trailing
+  chromium: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.9353px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.9649px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.983725px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-switch-button
+  chromium: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05289px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | mx-switch-icon-button
+  chromium: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05164px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe | native button
+  all three: hit=button wrapper=[pointerdown@button] own=0 active=body focus()=button hash=- rip=0 layer=// radius=0px/0px/0px level=0:none/0:none/0:none bgchg=false
+
+no-pe+mousedown | mx-button elevated enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.097px level=1:shadow/3:shadow/1:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05374px level=1:shadow/3:shadow/1:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=1:shadow/3:shadow/1:shadow bgchg=false
+
+no-pe+mousedown | mx-button elevated in disabled group
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09703px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.0557px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-button elevated
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05573px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-button enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09701px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05502px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-button in disabled group
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05271px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-button
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05363px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-fab
+  chromium: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99115:shadow/8:shadow bgchg=false
+  firefox: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99243:shadow/8:shadow bgchg=false
+  webkit: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.996538:shadow/8:shadow bgchg=false
+
+no-pe+mousedown | mx-icon-button
+  chromium: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09572px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-link-button in disabled group
+  chromium: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=button focus()=mx-link-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09703px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=button focus()=mx-link-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.096px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=button focus()=mx-link-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-link-button
+  chromium: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=button focus()=mx-link-button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=button focus()=mx-link-button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05441px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=button focus()=mx-link-button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-list-button-item (control)
+  all three: hit=mx-list-button-item wrapper=[pointerdown@mx-list-button-item] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-list-link-item
+  all three: hit=mx-list-link-item wrapper=[pointerdown@mx-list-link-item] own=0 active=button focus()=mx-list-link-item hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-split-button leading
+  all three: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0.08,0/0.08,0 radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-split-button trailing
+  chromium: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.9353px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.9637px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.986152px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-switch-button
+  chromium: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05368px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | mx-switch-icon-button
+  chromium: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/7.97809px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+mousedown | native button
+  all three: hit=button wrapper=[pointerdown@button] own=0 active=body focus()=button hash=- rip=0 layer=// radius=0px/0px/0px level=0:none/0:none/0:none bgchg=false
+
+no-pe+no-tabindex | mx-button elevated enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.097px level=1:shadow/3:shadow/1:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.0525px level=1:shadow/3:shadow/1:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.049904px level=1:shadow/3:shadow/1:shadow bgchg=false
+
+no-pe+no-tabindex | mx-button elevated in disabled group
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09704px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09551px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-button elevated
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05531px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-button enabled (control)
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09704px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.05275px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button,focusin@mx-button,click@mx-button] own=1 active=mx-button focus()=mx-button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-button in disabled group
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09707px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/7.97632px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-button
+  chromium: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05349px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-button wrapper=[pointerdown@mx-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-fab
+  chromium: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99109:shadow/8:shadow bgchg=false
+  firefox: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.99123:shadow/8:shadow bgchg=false
+  webkit: hit=mx-fab wrapper=[pointerdown@mx-fab] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=16px/16px/16px level=6:shadow/7.993503:shadow/8:shadow bgchg=false
+
+no-pe+no-tabindex | mx-icon-button
+  chromium: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/7.97603px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-icon-button wrapper=[pointerdown@mx-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-link-button in disabled group
+  chromium: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09704px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.09536px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=body focus()=button hash=- rip=2 layer=0/0.08/0.08 radius=20px/20px/8.06811px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-link-button
+  chromium: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.097px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.05245px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-link-button wrapper=[pointerdown@mx-link-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.082676px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-list-button-item (control)
+  all three: hit=mx-list-button-item wrapper=[pointerdown@mx-list-button-item] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-list-link-item
+  all three: hit=mx-list-link-item wrapper=[pointerdown@mx-list-link-item] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=4px/4px/4px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-split-button leading
+  all three: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0.08,0/0.08,0 radius=20px/20px/20px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-split-button trailing
+  chromium: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.9353px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.9629px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-split-button wrapper=[pointerdown@mx-split-button] own=0 active=body focus()=button hash=- rip=4 layer=0,0/0,0.08/0,0.08 radius=4px/4px/11.983725px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-switch-button
+  chromium: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/7.97582px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-switch-button wrapper=[pointerdown@mx-switch-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.024414px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | mx-switch-icon-button
+  chromium: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.09706px level=0:shadow/0:shadow/0:shadow bgchg=false
+  firefox: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/7.97521px level=0:shadow/0:shadow/0:shadow bgchg=false
+  webkit: hit=mx-switch-icon-button wrapper=[pointerdown@mx-switch-icon-button] own=0 active=body focus()=button hash=- rip=0 layer=hidden/hidden/hidden radius=20px/20px/8.020772px level=0:shadow/0:shadow/0:shadow bgchg=false
+
+no-pe+no-tabindex | native button
+  all three: hit=button wrapper=[pointerdown@button] own=0 active=body focus()=button hash=- rip=0 layer=// radius=0px/0px/0px level=0:none/0:none/0:none bgchg=false

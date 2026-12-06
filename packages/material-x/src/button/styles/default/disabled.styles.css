@@ -12,7 +12,6 @@
       transparent calc(100% - var(--_label-text-opacity) * 100%)
     );
     cursor: default;
-    pointer-events: none;
     outline: none;
   }
 
@@ -22,5 +21,33 @@
       var(--_icon-color),
       transparent calc(100% - var(--_icon-opacity) * 100%)
     );
+  }
+}
+
+@media (forced-colors: active) {
+  :host(:disabled),
+  :host(:state(disabled)) {
+    --_forced-edge-color: GrayText;
+
+    .host {
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    .icon::slotted(*) {
+      color: GrayText;
+    }
+  }
+
+  :host(:state(checked):disabled),
+  :host(:state(checked):state(disabled)) {
+    .host {
+      background-color: GrayText;
+      color: Canvas;
+    }
+
+    ::slotted(*) {
+      color: Canvas;
+    }
   }
 }

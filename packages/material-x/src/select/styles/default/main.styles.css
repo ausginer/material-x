@@ -129,3 +129,15 @@
     transition-duration: 0s;
   }
 }
+
+/* Forced colors replace a background, so the arrow takes a system color. */
+@media (forced-colors: active) {
+  :host::after {
+    background-color: CanvasText;
+  }
+
+  :host(:disabled)::after {
+    background-color: GrayText;
+    opacity: 1;
+  }
+}

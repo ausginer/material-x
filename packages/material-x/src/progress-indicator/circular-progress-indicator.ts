@@ -13,7 +13,10 @@ import type {
   ProgressIndicatorLike,
   ProgressIndicatorLikeProps,
 } from './progress-indicator-like.ts';
-import { useProgressIndicatorCore } from './ProgressIndicatorCore.ts';
+import {
+  useProgressIndicatorBehavior,
+  useProgressIndicatorCore,
+} from './ProgressIndicatorCore.ts';
 import circularStyles from './styles/circular/main.css.ts' with { type: 'css' };
 
 export type CircularProgressIndicatorProperties =
@@ -73,10 +76,14 @@ const CircularProgressIndicatorConstructor: Composed<
 export default class CircularProgressIndicator extends CircularProgressIndicatorConstructor {
   constructor() {
     super();
-    useProgressIndicatorCore(this, template, [circularStyles]);
+    const root = useProgressIndicatorCore(this, template, [circularStyles]);
+    useProgressIndicatorBehavior(
+      this,
+      root.querySelector<HTMLElement>('.indicator')!,
+    );
 
     const { states } = internals(this);
-    const arc = this.shadowRoot!.querySelector('.arc')!;
+    const arc = root.querySelector('.arc')!;
     const [grow, shrink] = arc.querySelectorAll('animate');
     const duration = grow!.getAttribute('dur')!;
     let wave: boolean | undefined;

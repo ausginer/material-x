@@ -1,0 +1,501 @@
+== chromium: none
+      Tests  525 passed | 11 skipped (536)
+ Test Files  7 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  10 passed (10)
+ Test Files  1 passed (1)
+== chromium: dp-d1 pointer-events: none restored
+ 1 file changed, 1 insertion(+)
+      Tests  30 failed | 377 passed | 11 skipped (418)
+     × should dispatch no click to the wrapper
+     × should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should target the element with the press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should target the element with the press
+ Test Files  1 failed | 2 passed (3)
+== chromium: dp-d2 hovered path unguarded
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  407 passed | 11 skipped (418)
+ Test Files  3 passed (3)
+== chromium: dp-d2 pressed path unguarded (button sheets, icon width)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  17 failed | 390 passed | 11 skipped (418)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed | 2 passed (3)
+== chromium: dp-d2 the groups' ::slotted(:active) unguarded
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+      Tests  407 passed | 11 skipped (418)
+ Test Files  3 passed (3)
+== chromium: dp-d2 the split button's :active unguarded
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+      Tests  2 failed | 405 passed | 11 skipped (418)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed | 2 passed (3)
+== chromium: dp-d3 ripple sheet: no :host(:state(disabled))
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+       × should draw no hover state layer with the pointer 1px inside the target
+      Tests  26 failed | 381 passed | 11 skipped (418)
+     × should show no state layer while hovered
+     × should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should show no state layer while hovered
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should show no state layer while pressed
+ FAIL  |browser (chromium)| tests/press-target.browser.test.ts:417 > press target > an mx-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+ FAIL  |browser (chromium)| tests/press-target.browser.test.ts:417 > press target > an mx-link-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+ Test Files  2 failed | 1 passed (3)
+== chromium: dp-d3 ripple script: the attribute alone
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  12 failed | 395 passed | 11 skipped (418)
+     × should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should start no ripple when pressed
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should start no ripple when pressed
+ Test Files  1 failed | 2 passed (3)
+== chromium: dp-d4 tabIndex = -1 again
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+       × should remove its anchor from navigation and the tab order
+      Tests  27 failed | 222 passed (249)
+     × should fire no focus event at it from a press
+     × should fire no focus event at it on focus()
+     × should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+     × should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+     × should leave focus where it was on focus()
+     × should leave the disabled anchor with no tabindex
+     × should not be focused by a press
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ FAIL  |browser (chromium)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it from a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should leave focus where it was on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should not be focused by a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it from a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should leave focus where it was on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should not be focused by a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it from a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should leave focus where it was on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should not be focused by a press
+ FAIL  |browser (chromium)| tests/button/button.browser.test.ts:313 > mx-link-button > should leave the disabled anchor with no tabindex
+ FAIL  |browser (chromium)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it from a press
+ FAIL  |browser (chromium)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it on focus()
+ FAIL  |browser (chromium)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should leave focus where it was on focus()
+ FAIL  |browser (chromium)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should not be focused by a press
+ Test Files  5 failed (5)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  3 failed | 7 passed (10)
+     × should disable native navigation and focus while disabled
+     × should disable the anchor when its function is called, with no disabled attribute
+     × should restore host-provided tabindex when re-enabled
+ FAIL  |browser (chromium)| tests/traits/linkable.browser.test.ts:144 > useDisableableLinkable > should restore host-provided tabindex when re-enabled
+ FAIL  |browser (chromium)| tests/traits/linkable.browser.test.ts:62 > useDisableableLinkable > should disable the anchor when its function is called, with no disabled attribute
+ FAIL  |browser (chromium)| tests/traits/linkable.browser.test.ts:84 > useDisableableLinkable > should disable native navigation and focus while disabled
+ Test Files  1 failed (1)
+== firefox: none
+      Tests  524 passed | 1 expected fail | 11 skipped (536)
+ Test Files  7 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  10 passed (10)
+ Test Files  1 passed (1)
+== firefox: dp-d1 pointer-events: none restored
+ 1 file changed, 1 insertion(+)
+      Tests  30 failed | 377 passed | 11 skipped (418)
+     × should dispatch no click to the wrapper
+     × should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should target the element with the press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should target the element with the press
+ Test Files  1 failed | 2 passed (3)
+== firefox: dp-d2 hovered path unguarded
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  407 passed | 11 skipped (418)
+ Test Files  3 passed (3)
+== firefox: dp-d2 pressed path unguarded (button sheets, icon width)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  17 failed | 390 passed | 11 skipped (418)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed | 2 passed (3)
+== firefox: dp-d2 the groups' ::slotted(:active) unguarded
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+      Tests  407 passed | 11 skipped (418)
+ Test Files  3 passed (3)
+== firefox: dp-d2 the split button's :active unguarded
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+      Tests  2 failed | 405 passed | 11 skipped (418)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed | 2 passed (3)
+== firefox: dp-d3 ripple sheet: no :host(:state(disabled))
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+       × should draw no hover state layer with the pointer 1px inside the target
+      Tests  26 failed | 381 passed | 11 skipped (418)
+     × should show no state layer while hovered
+     × should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should show no state layer while hovered
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should show no state layer while pressed
+ FAIL  |browser/firefox (firefox)| tests/press-target.browser.test.ts:417 > press target > an mx-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+ FAIL  |browser/firefox (firefox)| tests/press-target.browser.test.ts:417 > press target > an mx-link-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+ Test Files  2 failed | 1 passed (3)
+== firefox: dp-d3 ripple script: the attribute alone
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  12 failed | 395 passed | 11 skipped (418)
+     × should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should start no ripple when pressed
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should start no ripple when pressed
+ Test Files  1 failed | 2 passed (3)
+== firefox: dp-d4 tabIndex = -1 again
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+       × should remove its anchor from navigation and the tab order
+      Tests  27 failed | 221 passed | 1 expected fail (249)
+     × should fire no focus event at it from a press
+     × should fire no focus event at it on focus()
+     × should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+     × should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+     × should leave focus where it was on focus()
+     × should leave the disabled anchor with no tabindex
+     × should not be focused by a press
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser/firefox (firefox)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it from a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should leave focus where it was on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should not be focused by a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it from a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should leave focus where it was on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should not be focused by a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it from a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should leave focus where it was on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should not be focused by a press
+ FAIL  |browser/firefox (firefox)| tests/button/button.browser.test.ts:313 > mx-link-button > should leave the disabled anchor with no tabindex
+ FAIL  |browser/firefox (firefox)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it from a press
+ FAIL  |browser/firefox (firefox)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it on focus()
+ FAIL  |browser/firefox (firefox)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should leave focus where it was on focus()
+ FAIL  |browser/firefox (firefox)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should not be focused by a press
+ Test Files  5 failed (5)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  3 failed | 7 passed (10)
+     × should disable native navigation and focus while disabled
+     × should disable the anchor when its function is called, with no disabled attribute
+     × should restore host-provided tabindex when re-enabled
+ FAIL  |browser/firefox (firefox)| tests/traits/linkable.browser.test.ts:144 > useDisableableLinkable > should restore host-provided tabindex when re-enabled
+ FAIL  |browser/firefox (firefox)| tests/traits/linkable.browser.test.ts:62 > useDisableableLinkable > should disable the anchor when its function is called, with no disabled attribute
+ FAIL  |browser/firefox (firefox)| tests/traits/linkable.browser.test.ts:84 > useDisableableLinkable > should disable native navigation and focus while disabled
+ Test Files  1 failed (1)
+== webkit: none
+      Tests  525 passed | 11 skipped (536)
+ Test Files  7 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  10 passed (10)
+ Test Files  1 passed (1)
+== webkit: dp-d1 pointer-events: none restored
+ 1 file changed, 1 insertion(+)
+      Tests  30 failed | 377 passed | 11 skipped (418)
+     × should dispatch no click to the wrapper
+     × should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should target the element with the press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should target the element with the press
+ Test Files  1 failed | 2 passed (3)
+== webkit: dp-d2 hovered path unguarded
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  407 passed | 11 skipped (418)
+ Test Files  3 passed (3)
+== webkit: dp-d2 pressed path unguarded (button sheets, icon width)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  17 failed | 390 passed | 11 skipped (418)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed | 2 passed (3)
+== webkit: dp-d2 the groups' ::slotted(:active) unguarded
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+      Tests  407 passed | 11 skipped (418)
+ Test Files  3 passed (3)
+== webkit: dp-d2 the split button's :active unguarded
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+      Tests  2 failed | 405 passed | 11 skipped (418)
+     × should keep the radius of each .host while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should keep the radius of each .host while pressed
+ Test Files  1 failed | 2 passed (3)
+== webkit: dp-d3 ripple sheet: no :host(:state(disabled))
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+       × should draw no hover state layer with the pointer 1px inside the target
+      Tests  26 failed | 381 passed | 11 skipped (418)
+     × should show no state layer while hovered
+     × should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should show no state layer while hovered
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should show no state layer while pressed
+ FAIL  |browser/webkit (webkit)| tests/press-target.browser.test.ts:417 > press target > an mx-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+ FAIL  |browser/webkit (webkit)| tests/press-target.browser.test.ts:417 > press target > an mx-link-button in a disabled group > should draw no hover state layer with the pointer 1px inside the target
+ Test Files  2 failed | 1 passed (3)
+== webkit: dp-d3 ripple script: the attribute alone
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  12 failed | 395 passed | 11 skipped (418)
+     × should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should start no ripple when pressed
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should start no ripple when pressed
+ Test Files  1 failed | 2 passed (3)
+== webkit: dp-d4 tabIndex = -1 again
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+       × should remove its anchor from navigation and the tab order
+      Tests  27 failed | 222 passed (249)
+     × should fire no focus event at it from a press
+     × should fire no focus event at it on focus()
+     × should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+     × should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+     × should leave focus where it was on focus()
+     × should leave the disabled anchor with no tabindex
+     × should not be focused by a press
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:163 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-disabled.browser.test.ts:186 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser/webkit (webkit)| tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it from a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should leave focus where it was on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should not be focused by a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it from a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should leave focus where it was on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should not be focused by a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it from a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should leave focus where it was on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should not be focused by a press
+ FAIL  |browser/webkit (webkit)| tests/button/button.browser.test.ts:313 > mx-link-button > should leave the disabled anchor with no tabindex
+ FAIL  |browser/webkit (webkit)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it from a press
+ FAIL  |browser/webkit (webkit)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it on focus()
+ FAIL  |browser/webkit (webkit)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should leave focus where it was on focus()
+ FAIL  |browser/webkit (webkit)| tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should not be focused by a press
+ Test Files  5 failed (5)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  3 failed | 7 passed (10)
+     × should disable native navigation and focus while disabled
+     × should disable the anchor when its function is called, with no disabled attribute
+     × should restore host-provided tabindex when re-enabled
+ FAIL  |browser/webkit (webkit)| tests/traits/linkable.browser.test.ts:144 > useDisableableLinkable > should restore host-provided tabindex when re-enabled
+ FAIL  |browser/webkit (webkit)| tests/traits/linkable.browser.test.ts:62 > useDisableableLinkable > should disable the anchor when its function is called, with no disabled attribute
+ FAIL  |browser/webkit (webkit)| tests/traits/linkable.browser.test.ts:84 > useDisableableLinkable > should disable native navigation and focus while disabled
+ Test Files  1 failed (1)

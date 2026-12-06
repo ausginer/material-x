@@ -131,3 +131,13 @@
       );
   }
 }
+
+@media (forced-colors: active) {
+  :host(:state(outlined):state(error):not(:disabled)) .notched-outline {
+    --_notched-outline-border: var(--_outline-width) dashed CanvasText;
+  }
+
+  :host(:state(outlined):disabled) .notched-outline {
+    --_notched-outline-border: var(--_outline-width) solid GrayText;
+  }
+}

@@ -41,18 +41,35 @@ export type ListInteractiveItemCore = InstanceType<
   Composed<typeof ControlledElement, ListInteractiveItemCoreTraits>
 >;
 
+/**
+ * Gives an interactive list item its shadow root, which delegates focus.
+ *
+ * @returns The host's shadow root.
+ */
 export function useInteractiveListItemCore(
   host: ListInteractiveItemCore,
   template: HTMLTemplateElement,
-  current: 'page' | 'true',
-): HTMLButtonElement | HTMLAnchorElement {
-  const target = useListItemCore(host, [interactiveBoxStyles], template, {
+): ShadowRoot {
+  return useListItemCore(host, template, [interactiveBoxStyles], {
     delegatesFocus: true,
-  })!;
+  });
+}
 
+/**
+ * Attaches an interactive list item's behavior to its target, the native
+ * element of its shadow tree, and to its `.ripple` element, both of which the
+ * component finds and passes. `useListItemBehavior` comes first, with the
+ * target as the item's box.
+ */
+export function useInteractiveListItemBehavior(
+  host: ListInteractiveItemCore,
+  target: HTMLButtonElement | HTMLAnchorElement,
+  ripple: HTMLElement,
+  current: 'page' | 'true',
+): void {
   useDisableable(host, target);
   useARIA(host, target);
-  useRipple(host, target, target);
+  useRipple(host, ripple, target);
   useAttributes(host, {
     selected: via(Bool, (_, newValue) => {
       toggleState(internals(host), 'selected', newValue);
@@ -62,6 +79,4 @@ export function useInteractiveListItemCore(
       toggleState(internals(host), 'disabled', newValue);
     }),
   });
-
-  return target;
 }

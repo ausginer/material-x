@@ -25,7 +25,7 @@
   }
 
   ::slotted(:state(checked)),
-  ::slotted(:active) {
+  ::slotted(:active:where(:not(:state(disabled)))) {
     --_inner-corner: var(--_inner-corner-corner-size);
   }
 

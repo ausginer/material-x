@@ -1,0 +1,106 @@
+/*
+ * The rail is a column: the header, which is the menu's row and then the FAB,
+ * and then the items. It has two definite widths, so that the change between
+ * them is a transition of its inline size. Its content scrolls on the block
+ * axis, and is clipped on the inline axis while the width changes.
+ *
+ * The menu's centre and every icon's centre are half the collapsed width from
+ * the inline start, collapsed or expanded. The FAB and an expanded item's
+ * indicator start at the inset of a collapsed item's indicator.
+ */
+:host {
+  --_inset: calc(
+    (var(--_container-width) - var(--_item-vertical-active-indicator-width)) / 2
+  );
+
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--_container-width);
+  /*
+   * On every rail and not only the expanded one, so that a collapse from a
+   * page's wider inline size starts at the maximum.
+   */
+  max-inline-size: var(--_container-width-maximum);
+  padding-block-start: var(--_top-space);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: var(--_container-shape-top-left)
+    var(--_container-shape-top-right) var(--_container-shape-bottom-right)
+    var(--_container-shape-bottom-left);
+  background-color: var(
+    --md-navigation-rail-container-color,
+    var(--_container-color)
+  );
+  transition: inline-size var(--_width-duration) var(--_width-easing);
+}
+
+:host([expanded]) {
+  inline-size: var(--_container-width-minimum);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
+
+/* The menu is centred in its row, in a column as wide as the collapsed rail. */
+.menu:has-slotted {
+  display: grid;
+  grid-template-columns: var(--_container-width);
+  grid-template-rows: var(--_menu-row-height);
+  place-items: center;
+}
+
+.fab:has-slotted {
+  display: grid;
+  justify-items: start;
+  padding-inline-start: var(--_inset);
+}
+
+.menu:has-slotted,
+.fab:has-slotted {
+  margin-block-end: var(--_header-space-minimum);
+}
+
+.menu:has-slotted:has(+ .fab:has-slotted) {
+  margin-block-end: var(--_menu-fab-space);
+}
+
+/* A page's own level on the FAB wins over the rail's. */
+::slotted([slot='fab']) {
+  --md-fab-level: var(--_fab-level);
+}
+
+slot:not([name]) {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--_item-vertical-space);
+}
+
+:host([expanded]) {
+  /* Expanded items touch each other. */
+  slot:not([name]) {
+    row-gap: 0;
+  }
+
+  /*
+   * An expanded item spans the rail, which is its target, and its indicator
+   * hugs the icon and the label at the item's inline start. The item's padding
+   * on each side is the indicator's inset.
+   */
+  ::slotted(mx-navigation-item) {
+    --_padding-inline: var(--_inset);
+    --_indicator-end-track: minmax(0, 1fr);
+    --_indicator-align: stretch;
+    /*
+     * The badge follows the label, inside the indicator, rather than overlapping
+     * the icon.
+     */
+    --_badge-area: badge;
+    --_badge-slot-position: relative;
+    --_badge-align: center;
+    --_badge-position: static;
+    --_badge-space: var(--_active-indicator-icon-label-space);
+  }
+}

@@ -19,3 +19,20 @@
   -webkit-user-select: none;
   user-select: none;
 }
+
+/*
+ * Forced colors replace a fill and an elevation, so the lifted item is a Canvas
+ * surface with an edge, which hides the items under it, and the drop zone is
+ * an edge.
+ */
+@media (forced-colors: active) {
+  ::slotted(:state(drag)),
+  ::slotted([data-drag-placeholder]) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  ::slotted(:state(drag)) {
+    background-color: Canvas;
+  }
+}

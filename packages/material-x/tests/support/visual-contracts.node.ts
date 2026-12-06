@@ -80,6 +80,9 @@ async function loadRegistry(): Promise<ContractRegistry> {
     switchDefault,
     split,
     navigationBar,
+    searchBar,
+    searchView,
+    navigationRail,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -118,6 +121,9 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/switch/styles/default/tokens.ts'),
     import('../../src/button/styles/split/tokens.ts'),
     import('../../src/navigation/styles/bar/tokens.ts'),
+    import('../../src/search/styles/bar/tokens.ts'),
+    import('../../src/search/styles/view/tokens.ts'),
+    import('../../src/navigation/styles/rail/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -186,6 +192,14 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'navigation-bar': navigationBar.navigationBarTokens,
     'navigation-bar.item.vertical': navigationBar.verticalItemTokens,
     'navigation-bar.item.horizontal': navigationBar.horizontalItemTokens,
+    'search-bar': searchBar.searchBarTokens,
+    'search-view': searchView.searchViewTokens,
+    'navigation-rail': navigationRail.navigationRailTokens,
+    'navigation-rail.collapsed': navigationRail.collapsedRailTokens,
+    'navigation-rail.expanded': navigationRail.expandedRailTokens,
+    'navigation-rail.item': navigationRail.railItemTokens,
+    'navigation-rail.item.vertical': navigationRail.verticalItemTokens,
+    'navigation-rail.item.horizontal': navigationRail.horizontalItemTokens,
     divider: divider.defaultTokens,
     badge: badge.badgeTokens,
     'loading-indicator': loadingIndicator.defaultTokens,

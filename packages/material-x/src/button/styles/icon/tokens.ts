@@ -22,6 +22,7 @@ import {
 } from '../default/tokens.ts';
 import {
   BUTTON_STATE_MAP,
+  pointerStateGuard,
   buttonAllowedTokensSelector,
   mainTokenSelector,
   switchTokenSelector,
@@ -177,7 +178,13 @@ function createWidthRenderer(
   return (path, declarations) => {
     const stateParam = path === 'default' ? null : BUTTON_STATE_MAP[path];
     const selectors = [
-      selector(':host', sizeAttribute, widthAttribute, stateParam),
+      selector(
+        ':host',
+        sizeAttribute,
+        widthAttribute,
+        stateParam,
+        pointerStateGuard(path),
+      ),
     ];
 
     if (path === 'default') {

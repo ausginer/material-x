@@ -10,12 +10,12 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import {
   type ButtonCoreTraits,
-  useButtonCore,
+  useButtonBehavior,
   type ButtonCoreProps,
   type ButtonSharedCSSProperties,
+  useButtonCore,
 } from './ButtonCore.ts';
 import linkButtonTemplate from './link-button.tpl.html' with { type: 'html' };
 import mainElevatedStyles from './styles/elevated/main.css.ts' with { type: 'css' };
@@ -29,7 +29,7 @@ export type LinkButtonCSSProperties = ButtonSharedCSSProperties;
 
 const LinkButtonConstructor: Composed<
   ControlledElementConstructor,
-  [...ButtonCoreTraits, typeof Linkable, typeof FocusForwarding]
+  [...ButtonCoreTraits, typeof Linkable]
 > = compose(ControlledElement);
 
 /**
@@ -67,15 +67,22 @@ const LinkButtonConstructor: Composed<
 export default class LinkButton extends LinkButtonConstructor {
   constructor() {
     super();
-    useButtonCore<HTMLAnchorElement>(
+    const root = useButtonCore(this, linkButtonTemplate, [
+      mainElevatedStyles,
+      mainOutlinedStyles,
+      mainTextStyles,
+      mainTonalStyles,
+    ]);
+    const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
+    useLinkable(this, anchor);
+
+    const setDisabled = useDisableableLinkable(this, anchor);
+
+    useButtonBehavior(
       this,
-      linkButtonTemplate,
-      [mainElevatedStyles, mainOutlinedStyles, mainTextStyles, mainTonalStyles],
-      { delegatesFocus: true },
-      (anchor) => {
-        useLinkable(this, anchor);
-        return useDisableableLinkable(this, anchor);
-      },
+      anchor,
+      root.querySelector<HTMLElement>('.ripple')!,
+      setDisabled,
     );
   }
 }

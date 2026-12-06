@@ -27,3 +27,28 @@
     opacity: var(--_supporting-text-opacity);
   }
 }
+
+/*
+ * Forced colors draw a disabled field's edge and content in GrayText, opaque.
+ * The rules above give the same parts their opacity with the same specificity,
+ * so these follow them.
+ */
+@media (forced-colors: active) {
+  :host(:disabled) {
+    .notched-outline {
+      border-block-end-color: GrayText;
+    }
+
+    .input,
+    .label,
+    .prefix,
+    .suffix,
+    .lead,
+    .trail,
+    .support,
+    .counter {
+      opacity: 1;
+      color: GrayText;
+    }
+  }
+}

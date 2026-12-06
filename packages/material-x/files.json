@@ -4,21 +4,26 @@
     "button/button",
     "button/icon-button",
     "button/link-button",
+    "button/link-icon-button",
     "button/switch-button",
     "button/switch-icon-button",
     "button/split-button",
     "button-group/button-group",
     "button-group/connected-button-group",
     "card/card",
+    "card/link-card",
+    "card/button-card",
     "checkbox/checkbox",
     "divider/divider",
     "fab/fab",
+    "fab/link-fab",
     "icon/icon",
     "loading-indicator/loading-indicator",
     "menu/menu",
     "menu/menu-item",
     "navigation/navigation-bar",
     "navigation/navigation-item",
+    "navigation/navigation-rail",
     "progress-indicator/linear-progress-indicator",
     "progress-indicator/circular-progress-indicator",
     "list/list",
@@ -27,6 +32,8 @@
     "list/list-link-item",
     "list/sortable-list",
     "radio/radio",
+    "search/search-bar",
+    "search/search-view",
     "select/option",
     "select/select",
     "slider/slider",
@@ -37,6 +44,6 @@
   ],
   "typeOnly": ["react"],
   "clean": {
-    "extras": ["core", "custom-elements.json"]
+    "extras": ["core", "custom-elements.json", "shape"]
   }
 }

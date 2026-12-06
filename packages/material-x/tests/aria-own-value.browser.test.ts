@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
 import '../src/button/switch-button.ts';
 import '../src/button/switch-icon-button.ts';
 import '../src/list/list-button-item.ts';
@@ -64,6 +65,22 @@ const PAIRS: readonly Pair[] = [
   },
   {
     tag: 'mx-link-button',
+    aria: 'aria-disabled',
+    source: 'disabled',
+    given: 'true',
+    on: 'true',
+    off: null,
+  },
+  {
+    tag: 'mx-link-icon-button',
+    aria: 'aria-disabled',
+    source: 'disabled',
+    given: 'false',
+    on: 'true',
+    off: null,
+  },
+  {
+    tag: 'mx-link-icon-button',
     aria: 'aria-disabled',
     source: 'disabled',
     given: 'true',

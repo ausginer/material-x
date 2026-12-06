@@ -1,0 +1,17 @@
+Tests  16 failed | 139 passed (155)
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed ltr > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed rtl > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > collapsed rtl > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded ltr > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded ltr > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded rtl > should place the header with menu false and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:258 > mx-navigation-rail header > expanded rtl > should place the header with menu true and FAB true, and the first item after it
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 220 px, ltr > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 220 px, rtl > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 360 px, ltr > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:497 > mx-navigation-rail expanded items > 360 px, rtl > should hug the icon and the label with the indicator, from the inset
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 220 px, ltr > should place each icon’s centre where the collapsed rail places it
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 220 px, rtl > should place each icon’s centre where the collapsed rail places it
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 360 px, ltr > should place each icon’s centre where the collapsed rail places it
+tests/navigation/navigation-rail.spec.browser.test.ts:533 > mx-navigation-rail expanded items > 360 px, rtl > should place each icon’s centre where the collapsed rail places it

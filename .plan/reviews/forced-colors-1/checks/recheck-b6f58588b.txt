@@ -1,0 +1,167 @@
+# Recheck of #557 at b6f58588b, slot g, 2026-12-05. Chromium 158 and Firefox 159, one engine at a time.
+
+## §1 verify 47575233238 on b6f58588b (pull_request)
+
+head b6f58588b30a2c298c0148d8f346cee834e1f392, failure
+  measurements 145847184962: success
+  docs 145847185023: success
+  firefox 145847185024: success
+  webkit 145847185033: success
+  chromium 145847185039: failure
+
+### job 145847185039
+/bin/bash: line 22: ci2/../ci2/145847185039.log: No such file or directory
+ Test Files  3 failed | 271 passed (274)
+      Tests  26 failed | 9281 passed | 25 skipped (9332)
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field  
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field  error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field outlined 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-select > should match the focused field outlined error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field  
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field  error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field outlined 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > mx-text-field > should match the focused field outlined error
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match a sortable list in flight
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the  fields at rest, with error and disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the FABs in every color, size and extended form
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the buttons and the icon buttons in every color 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the buttons and the icon buttons in every color disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the cards
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the checkbox in each state
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the connected button group and the open split button
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the list items selected, disabled and both
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the loading indicator, uncontained and contained
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the navigation items, vertical and horizontal
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the open menu with a disabled item
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the open select with a selected, an active and a disabled option
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the outlined fields at rest, with error and disabled
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the switch buttons unchecked and checked, in every color 
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the switch buttons unchecked and checked, in every color disabled
+ FAIL   visual/material-x (chromium)  tests/navigation/navigation-bar.visual.browser.test.ts > mx-navigation-bar visual regression > should match a vertical bar in forced colors
+ FAIL   visual/material-x (chromium)  tests/navigation/navigation-rail.visual.browser.test.ts > mx-navigation-rail visual regression > should match a collapsed rail in forced colors
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (119 tests)
+ ✓  browser/material-x (chromium)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x (chromium)  tests/select/select-a11y.browser.test.ts (30 tests)
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x (chromium)  tests/select/select.browser.test.ts (111 tests | 1 skipped)
+ ✓  browser/material-x (chromium)  tests/text-field/text-field.browser.test.ts (62 tests)
+ ✓  spec/material-x (chromium)  tests/forced-colors/forced-colors.spec.browser.test.ts (186 tests)
+ ✓  spec/material-x (chromium)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x (chromium)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+ ✓  visual/material-x (chromium)  tests/select/select.visual.browser.test.ts (4 tests)
+
+### job 145847185024
+/bin/bash: line 22: ci2/../ci2/145847185024.log: No such file or directory
+ Test Files  192 passed | 1 skipped (193)
+      Tests  7258 passed | 1 expected fail | 325 skipped (7584)
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (119 tests | 119 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select.browser.test.ts (111 tests | 1 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/text-field/text-field.browser.test.ts (62 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (186 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+
+### job 145847185033
+/bin/bash: line 22: ci2/../ci2/145847185033.log: No such file or directory
+ Test Files  191 passed | 2 skipped (193)
+      Tests  7050 passed | 7 expected fail | 527 skipped (7584)
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (119 tests | 119 skipped)
+ ↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (186 tests | 186 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select.browser.test.ts (111 tests | 3 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/text-field/text-field.browser.test.ts (62 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+
+## §2 The spec file, unmutated and under F3 and F5 (probes/repairs-2-mutations.sh, ONLY=none, F3, F5)
+
+== chromium: none
+      Tests  186 passed (186)
+== chromium: F3 disabled field: edge GrayText
+  removes: border-block-end-color: GrayText;
+       × should draw the edge of a disabled mx-multiline-text-field  in GrayText
+       × should draw the edge of a disabled mx-select  in GrayText
+       × should draw the edge of a disabled mx-text-field  in GrayText
+      Tests  3 failed | 183 passed (186)
+== chromium: F5 disabled outlined field: edge GrayText
+  applies: 141s/solid GrayText/solid/
+       × should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+       × should draw the edge of a disabled mx-select outlined in GrayText
+       × should draw the edge of a disabled mx-text-field outlined in GrayText
+      Tests  3 failed | 183 passed (186)
+== firefox: none
+      Tests  186 passed (186)
+== firefox: F3 disabled field: edge GrayText
+  removes: border-block-end-color: GrayText;
+       × should draw the edge of a disabled mx-multiline-text-field  in GrayText
+       × should draw the edge of a disabled mx-select  in GrayText
+       × should draw the edge of a disabled mx-text-field  in GrayText
+      Tests  3 failed | 183 passed (186)
+== firefox: F5 disabled outlined field: edge GrayText
+  applies: 141s/solid GrayText/solid/
+       × should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+       × should draw the edge of a disabled mx-select outlined in GrayText
+       × should draw the edge of a disabled mx-text-field outlined in GrayText
+      Tests  3 failed | 183 passed (186)
+
+## §3 The unit's sixteen sheets as at 9a0357551 (ONLY=S0); the disabled-field rows that fail
+
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+       × should draw the edge of a disabled mx-multiline-text-field  in GrayText
+       × should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+       × should draw the edge of a disabled mx-select  in GrayText
+       × should draw the edge of a disabled mx-select outlined in GrayText
+       × should draw the edge of a disabled mx-text-field  in GrayText
+       × should draw the edge of a disabled mx-text-field outlined in GrayText
+      Tests  130 failed | 56 passed (186)
+ 16 files changed, 25 insertions(+), 469 deletions(-)
+== chromium: S0 the unit's sixteen sheets as at 9a0357551
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select  in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select outlined in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field  in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field outlined in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field outlined in GrayText
+       × should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+       × should draw the content of a disabled mx-select  in opaque GrayText
+       × should draw the content of a disabled mx-select outlined in opaque GrayText
+       × should draw the content of a disabled mx-text-field  in opaque GrayText
+       × should draw the content of a disabled mx-text-field outlined in opaque GrayText
+       × should draw the edge of a disabled mx-multiline-text-field  in GrayText
+       × should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+       × should draw the edge of a disabled mx-select  in GrayText
+       × should draw the edge of a disabled mx-select outlined in GrayText
+       × should draw the edge of a disabled mx-text-field  in GrayText
+       × should draw the edge of a disabled mx-text-field outlined in GrayText
+      Tests  130 failed | 56 passed (186)
+ 16 files changed, 25 insertions(+), 469 deletions(-)
+== firefox: S0 the unit's sixteen sheets as at 9a0357551
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select  in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-select outlined in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field  in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the content of a disabled mx-text-field outlined in opaque GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-select outlined in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field  in GrayText
+a disabled field (RD-123 properties 2 and 5) > should draw the edge of a disabled mx-text-field outlined in GrayText

@@ -1,0 +1,129 @@
+# The remediation's witnesses, 2026-12-05, in slot g on material-x/forced-colors-1: each mutation alone to a sheet, then
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'spec*' tests/forced-colors/forced-colors.spec.browser.test.ts
+# from packages/material-x, one engine at a time (M13 and M14 with -t rail, M4 again with -t 'in a rail'). M1 to M12 ran before main's merge of 78e7529b7, M13 and M14 after it.
+## chromium: M1 the list item's assigned color
+      Tests  4 failed | 148 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-list-button-item, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-list-link-item, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:592 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a disabled selected mx-list-button-item, in Canvas
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:592 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a disabled selected mx-list-link-item, in Canvas
+## chromium: M2 the option's assigned color
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-option, in HighlightText
+## chromium: M3 the disabled option's assigned color
+      Tests  152 passed (152)
+## chromium: M4 the navigation item's assigned color
+      Tests  2 failed | 150 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-navigation-item's icon, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected horizontal mx-navigation-item's label, in HighlightText
+## chromium: M5 the checked button's assigned color
+      Tests  3 failed | 149 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-switch-button, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-switch-icon-button, in HighlightText
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:583 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-connected-button-group's button, in HighlightText
+## chromium: M6 the disabled checked button's assigned color
+      Tests  152 passed (152)
+## chromium: M7 the avatar's surface
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:609 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+## chromium: M8 the image's auto
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:622 > forced colors > an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected list item
+## chromium: M9 the selected option's HighlightText label
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:377 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-option with Highlight under a HighlightText label
+## chromium: M10 the disabled selected option's GrayText fill
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:389 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled selected mx-option with GrayText under a Canvas label
+## chromium: M11 the checkbox mark's none
+      Tests  2 failed | 150 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:441 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:441 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the indeterminate box
+## chromium: M12 the list item slot's none
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:464 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should draw a block assigned to a selected list item on the fill, with no backplate
+## firefox: M1 the list item's assigned color
+      Tests  4 failed | 148 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-list-button-item, in HighlightText
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-list-link-item, in HighlightText
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:610 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a disabled selected mx-list-button-item, in Canvas
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:610 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a disabled selected mx-list-link-item, in Canvas
+## firefox: M2 the option's assigned color
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-option, in HighlightText
+## firefox: M3 the disabled option's assigned color
+      Tests  152 passed (152)
+## firefox: M4 the navigation item's assigned color
+      Tests  2 failed | 150 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-navigation-item's icon, in HighlightText
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected horizontal mx-navigation-item's label, in HighlightText
+## firefox: M5 the checked button's assigned color
+      Tests  3 failed | 149 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-switch-button, in HighlightText
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-switch-icon-button, in HighlightText
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:601 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-connected-button-group's button, in HighlightText
+## firefox: M6 the disabled checked button's assigned color
+      Tests  152 passed (152)
+## firefox: M7 the avatar's surface
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:627 > forced colors > an element assigned to a selected part (RD-127) > should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+## firefox: M8 the image's auto
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:640 > forced colors > an element assigned to a selected part (RD-127) > should keep the forcing on an image assigned to a selected list item
+## firefox: M9 the selected option's HighlightText label
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:377 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-option with Highlight under a HighlightText label
+## firefox: M10 the disabled selected option's GrayText fill
+      Tests  1 failed | 151 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:389 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a disabled selected mx-option with GrayText under a Canvas label
+## firefox: M11 the checkbox mark's none
+      Tests  2 failed | 150 passed (152)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:441 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the checked box
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:441 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should paint the indeterminate box
+## firefox: M12 the list item slot's none
+      Tests  152 passed (152)
+## chromium: M4 again, for the rail's assigned icon
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:633 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-navigation-item's icon in a rail, in HighlightText
+      Tests  1 failed | 2 passed | 152 skipped (155)
+## firefox: M4 again, for the rail's assigned icon
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:633 > forced colors > an element assigned to a selected part (RD-127) > should draw an element that the author colors, assigned to a selected mx-navigation-item's icon in a rail, in HighlightText
+      Tests  1 failed | 2 passed | 152 skipped (155)
+## chromium: M13 the navigation item's Highlight indicator (the rail's rows, RD-123 property 11)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:424 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail 
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:424 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail expanded
+      Tests  2 failed | 2 passed | 152 skipped (156)
+## chromium: M14 the horizontal label's HighlightText (the expanded rail's label row)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/forced-colors/forced-colors.spec.browser.test.ts:442 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail
+      Tests  1 failed | 3 passed | 152 skipped (156)
+## firefox: M13 the navigation item's Highlight indicator (the rail's rows, RD-123 property 11)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:424 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail 
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:424 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail expanded
+      Tests  2 failed | 2 passed | 152 skipped (156)
+## firefox: M14 the horizontal label's HighlightText (the expanded rail's label row)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/forced-colors/forced-colors.spec.browser.test.ts:442 > forced colors > a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) > should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail
+      Tests  1 failed | 3 passed | 152 skipped (156)

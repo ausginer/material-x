@@ -27,6 +27,12 @@ import type {
   LinkButtonEvents,
   LinkButtonProps,
 } from './button/link-button.ts';
+import type LinkIconButton from './button/link-icon-button.ts';
+import type {
+  LinkIconButtonCSSProperties,
+  LinkIconButtonEvents,
+  LinkIconButtonProperties,
+} from './button/link-icon-button.ts';
 import type SplitButton from './button/split-button.ts';
 import type {
   SplitButtonCSSProperties,
@@ -52,12 +58,24 @@ import type {
   ConnectedButtonGroupProperties,
 } from './button-group/connected-button-group.ts';
 import type ConnectedButtonGroup from './button-group/connected-button-group.ts';
+import type ButtonCard from './card/button-card.ts';
+import type {
+  ButtonCardCSSProperties,
+  ButtonCardEvents,
+  ButtonCardProperties,
+} from './card/button-card.ts';
 import type {
   CardCSSProperties,
   CardEvents,
   CardProperties,
 } from './card/card.ts';
 import type Card from './card/card.ts';
+import type LinkCard from './card/link-card.ts';
+import type {
+  LinkCardCSSProperties,
+  LinkCardEvents,
+  LinkCardProperties,
+} from './card/link-card.ts';
 import type Checkbox from './checkbox/checkbox.ts';
 import type {
   CheckboxCSSProperties,
@@ -72,6 +90,12 @@ import type {
 } from './divider/divider.ts';
 import type FAB from './fab/fab.ts';
 import type { FABCSSProperties, FABEvents, FABProperties } from './fab/fab.ts';
+import type LinkFAB from './fab/link-fab.ts';
+import type {
+  LinkFABCSSProperties,
+  LinkFABEvents,
+  LinkFABProperties,
+} from './fab/link-fab.ts';
 import type Icon from './icon/icon.ts';
 import type {
   IconCSSProperties,
@@ -136,6 +160,12 @@ import type {
   NavigationItemEvents,
   NavigationItemProperties,
 } from './navigation/navigation-item.ts';
+import type NavigationRail from './navigation/navigation-rail.ts';
+import type {
+  NavigationRailCSSProperties,
+  NavigationRailEvents,
+  NavigationRailProperties,
+} from './navigation/navigation-rail.ts';
 import type {
   CircularProgressIndicatorCSSProperties,
   CircularProgressIndicatorEvents,
@@ -154,6 +184,16 @@ import type {
   RadioEvents,
   RadioProperties,
 } from './radio/radio.ts';
+import type {
+  SearchBarEvents,
+  SearchBarProperties,
+} from './search/search-bar.ts';
+import type SearchBar from './search/search-bar.ts';
+import type {
+  SearchViewEvents,
+  SearchViewProperties,
+} from './search/search-view.ts';
+import type SearchView from './search/search-view.ts';
 import type Option from './select/option.ts';
 import type {
   OptionCSSProperties,
@@ -215,6 +255,11 @@ type IconButtonJSX = JSXWrapper<
 >;
 
 type LinkButtonJSX = JSXWrapper<LinkButton, LinkButtonProps, LinkButtonEvents>;
+type LinkIconButtonJSX = JSXWrapper<
+  LinkIconButton,
+  LinkIconButtonProperties,
+  LinkIconButtonEvents
+>;
 
 type SplitButtonJSX = JSXWrapper<
   SplitButton,
@@ -247,6 +292,7 @@ type ConnectedButtonGroupJSX = JSXWrapper<
 >;
 
 type FABJSX = JSXWrapper<FAB, FABProperties, FABEvents>;
+type LinkFABJSX = JSXWrapper<LinkFAB, LinkFABProperties, LinkFABEvents>;
 
 type IconJSX = JSXWrapper<Icon, IconProperties, IconEvents>;
 
@@ -272,6 +318,12 @@ type CircularProgressIndicatorJSX = JSXWrapper<
 >;
 
 type CardJSX = JSXWrapper<Card, CardProperties, CardEvents>;
+type LinkCardJSX = JSXWrapper<LinkCard, LinkCardProperties, LinkCardEvents>;
+type ButtonCardJSX = JSXWrapper<
+  ButtonCard,
+  ButtonCardProperties,
+  ButtonCardEvents
+>;
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
@@ -328,6 +380,20 @@ type NavigationItemJSX = JSXWrapper<
   NavigationItemEvents
 >;
 
+type SearchBarJSX = JSXWrapper<SearchBar, SearchBarProperties, SearchBarEvents>;
+
+type SearchViewJSX = JSXWrapper<
+  SearchView,
+  SearchViewProperties,
+  SearchViewEvents
+>;
+
+type NavigationRailJSX = JSXWrapper<
+  NavigationRail,
+  NavigationRailProperties,
+  NavigationRailEvents
+>;
+
 type TopAppBarJSX = JSXWrapper<TopAppBar, TopAppBarProperties, TopAppBarEvents>;
 
 declare module 'react' {
@@ -337,21 +403,27 @@ declare module 'react' {
       'mx-button': ButtonJSX;
       'mx-icon-button': IconButtonJSX;
       'mx-link-button': LinkButtonJSX;
+      'mx-link-icon-button': LinkIconButtonJSX;
       'mx-split-button': SplitButtonJSX;
       'mx-switch-button': SwitchButtonJSX;
       'mx-switch-icon-button': SwitchIconButtonJSX;
       'mx-button-group': ButtonGroupJSX;
       'mx-connected-button-group': ConnectedButtonGroupJSX;
       'mx-card': CardJSX;
+      'mx-link-card': LinkCardJSX;
+      'mx-button-card': ButtonCardJSX;
       'mx-checkbox': CheckboxJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;
+      'mx-link-fab': LinkFABJSX;
       'mx-list': ListJSX;
       'mx-list-item': ListItemJSX;
       'mx-list-button-item': ListButtonItemJSX;
       'mx-list-link-item': ListLinkItemJSX;
       'mx-sortable-list': SortableListJSX;
       'mx-radio': RadioJSX;
+      'mx-search-bar': SearchBarJSX;
+      'mx-search-view': SearchViewJSX;
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
@@ -362,6 +434,7 @@ declare module 'react' {
       'mx-menu-item': MenuItemJSX;
       'mx-navigation-bar': NavigationBarJSX;
       'mx-navigation-item': NavigationItemJSX;
+      'mx-navigation-rail': NavigationRailJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
       'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
@@ -375,15 +448,19 @@ declare module 'react' {
       ButtonCSSProperties,
       IconButtonCSSProperties,
       LinkButtonCSSProperties,
+      LinkIconButtonCSSProperties,
       SplitButtonCSSProperties,
       SwitchButtonCSSProperties,
       SwitchIconButtonCSSProperties,
       ButtonGroupCSSProperties,
       ConnectedButtonGroupCSSProperties,
       CardCSSProperties,
+      LinkCardCSSProperties,
+      ButtonCardCSSProperties,
       CheckboxCSSProperties,
       DividerCSSProperties,
       FABCSSProperties,
+      LinkFABCSSProperties,
       IconCSSProperties,
       ListCSSProperties,
       LoadingIndicatorCSSProperties,
@@ -391,6 +468,7 @@ declare module 'react' {
       MenuItemCSSProperties,
       NavigationBarCSSProperties,
       NavigationItemCSSProperties,
+      NavigationRailCSSProperties,
       LinearProgressIndicatorCSSProperties,
       CircularProgressIndicatorCSSProperties,
       ListItemCSSProperties,

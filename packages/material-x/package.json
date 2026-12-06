@@ -30,7 +30,9 @@
     "progress-indicator",
     "radio",
     "react.d.ts",
+    "search",
     "select",
+    "shape",
     "slider",
     "switch",
     "text-field",
@@ -53,6 +55,10 @@
     "./button/link-button.js": {
       "types": "./button/link-button.d.ts",
       "default": "./button/link-button.js"
+    },
+    "./button/link-icon-button.js": {
+      "types": "./button/link-icon-button.d.ts",
+      "default": "./button/link-icon-button.js"
     },
     "./button/switch-button.js": {
       "types": "./button/switch-button.d.ts",
@@ -78,6 +84,14 @@
       "types": "./card/card.d.ts",
       "default": "./card/card.js"
     },
+    "./card/link-card.js": {
+      "types": "./card/link-card.d.ts",
+      "default": "./card/link-card.js"
+    },
+    "./card/button-card.js": {
+      "types": "./card/button-card.d.ts",
+      "default": "./card/button-card.js"
+    },
     "./checkbox/checkbox.js": {
       "types": "./checkbox/checkbox.d.ts",
       "default": "./checkbox/checkbox.js"
@@ -89,6 +103,10 @@
     "./fab/fab.js": {
       "types": "./fab/fab.d.ts",
       "default": "./fab/fab.js"
+    },
+    "./fab/link-fab.js": {
+      "types": "./fab/link-fab.d.ts",
+      "default": "./fab/link-fab.js"
     },
     "./icon/icon.js": {
       "types": "./icon/icon.d.ts",
@@ -113,6 +131,10 @@
     "./navigation/navigation-item.js": {
       "types": "./navigation/navigation-item.d.ts",
       "default": "./navigation/navigation-item.js"
+    },
+    "./navigation/navigation-rail.js": {
+      "types": "./navigation/navigation-rail.d.ts",
+      "default": "./navigation/navigation-rail.js"
     },
     "./progress-indicator/linear-progress-indicator.js": {
       "types": "./progress-indicator/linear-progress-indicator.d.ts",
@@ -146,6 +168,14 @@
       "types": "./radio/radio.d.ts",
       "default": "./radio/radio.js"
     },
+    "./search/search-bar.js": {
+      "types": "./search/search-bar.d.ts",
+      "default": "./search/search-bar.js"
+    },
+    "./search/search-view.js": {
+      "types": "./search/search-view.d.ts",
+      "default": "./search/search-view.js"
+    },
     "./select/option.js": {
       "types": "./select/option.d.ts",
       "default": "./select/option.js"
@@ -178,6 +208,7 @@
       "types": "./react.d.ts"
     },
     "./preflight-restore.css": "./preflight-restore.css",
+    "./shape/*.css": "./shape/*.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

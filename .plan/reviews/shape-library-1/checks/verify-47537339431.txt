@@ -1,0 +1,54 @@
+# verify run 47537339431 on ece093b16
+completed failure
+scope success 145727652785
+static success 145727776706
+system-deps (webkit) success 145727776732
+system-deps (chromium) success 145727776770
+system-deps (firefox) success 145727776804
+records skipped 145727778297
+firefox success 145727828143
+docs success 145727828170
+chromium failure 145727828174
+webkit success 145727828187
+measurements success 145727828209
+deploy skipped 145728494517
+verify failure 145732509176
+
+## chromium
+FAIL   node/material-x  tests/package-entries.node.test.ts [ packages/material-x/tests/package-entries.node.test.ts ]
+FAIL   node/material-x  tests/shape/shape.node.test.ts [ packages/material-x/tests/shape/shape.node.test.ts ]
+FAIL   visual/material-x (chromium)  tests/shape/shape.visual.browser.test.ts > the shape library visual regression > should match the 35 shapes at 48px
+FAIL   visual/material-x (chromium)  tests/shape/shape.visual.browser.test.ts > the shape library visual regression > should stretch a shape to a box that is not square
+✓  browser/material-x (chromium)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests) 291ms
+✓  browser/material-x (chromium)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 2737ms
+✓  browser/material-x (chromium)  tests/preflight-restore.browser.test.ts (3 tests) 181ms
+✓  browser/material-x (chromium)  tests/shape/shape.browser.test.ts (12 tests) 768ms
+✓  node/material-x  tests/manifest-exports.node.test.ts (34 tests) 38ms
+✓  node/material-x  tests/preflight-restore.node.test.ts (1 test) 8ms
+✓  spec/material-x (chromium)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests) 2836ms
+✓  visual/material-x (chromium)  tests/loading-indicator/loading-indicator.visual.browser.test.ts (1 test) 164ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Test Files  3 failed | 259 passed (262)
+Tests  2 failed | 8097 passed | 16 skipped (8115)
+## firefox
+✓  browser/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests | 2 skipped) 123ms
+✓  browser/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 2804ms
+✓  browser/material-x/firefox (firefox)  tests/preflight-restore.browser.test.ts (3 tests) 169ms
+✓  browser/material-x/firefox (firefox)  tests/shape/shape.browser.test.ts (12 tests) 750ms
+✓  spec/material-x/firefox (firefox)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests) 2532ms
+Test Files  183 passed | 1 skipped (184)
+Tests  6517 passed | 1 expected fail | 298 skipped (6816)
+## webkit
+✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests | 2 skipped) 131ms
+✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 2593ms
+✓  browser/material-x/webkit (webkit)  tests/preflight-restore.browser.test.ts (3 tests) 204ms
+✓  browser/material-x/webkit (webkit)  tests/shape/shape.browser.test.ts (12 tests) 752ms
+✓  spec/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests | 2 skipped) 2230ms
+Test Files  183 passed | 1 skipped (184)
+Tests  6497 passed | 7 expected fail | 312 skipped (6816)
+## chromium: the node files' errors
+ FAIL   node/material-x  tests/package-entries.node.test.ts [ packages/material-x/tests/package-entries.node.test.ts ]
+Error: ENOENT: no such file or directory, scandir '/home/runner/work/material-x/material-x/packages/material-x/shape'
+--
+ FAIL   node/material-x  tests/shape/shape.node.test.ts [ packages/material-x/tests/shape/shape.node.test.ts ]
+Error: ENOENT: no such file or directory, open '/home/runner/work/material-x/material-x/packages/material-x/shape/circle.css'

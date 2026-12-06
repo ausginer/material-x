@@ -1,0 +1,20 @@
+# The disabled-anchor probe, at 81f8bdc38 (material-x/link-icon-button-1), on 2026-12-05
+# Copied to packages/material-x/tests/probe-disabled-anchor.browser.test.ts, then:
+#   MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/probe-disabled-anchor.browser.test.ts
+# Each line: engine | the anchor | Chromium's accessibility tree below the fixture | axe's violations and incomplete results
+Tests  15 passed (15)
+[probe] chromium | href | tree: generic "", link "Download" | axe: none
+[probe] chromium | no href | tree: generic "", generic "Download" | axe: aria-prohibited-attr
+[probe] chromium | no href, click listener | tree: generic "", link "Download" | axe: aria-prohibited-attr
+[probe] chromium | no href, role=link, aria-disabled, tabindex=-1 | tree: generic "", link "Download" | axe: none
+[probe] chromium | no href, role=link, aria-disabled, tabindex=-1, click listener | tree: generic "", link "Download" | axe: none
+[probe] firefox | href | tree: not read | axe: none
+[probe] firefox | no href | tree: not read | axe: aria-prohibited-attr
+[probe] firefox | no href, click listener | tree: not read | axe: aria-prohibited-attr
+[probe] firefox | no href, role=link, aria-disabled, tabindex=-1 | tree: not read | axe: none
+[probe] firefox | no href, role=link, aria-disabled, tabindex=-1, click listener | tree: not read | axe: none
+[probe] webkit | href | tree: not read | axe: none
+[probe] webkit | no href | tree: not read | axe: aria-prohibited-attr
+[probe] webkit | no href, click listener | tree: not read | axe: aria-prohibited-attr
+[probe] webkit | no href, role=link, aria-disabled, tabindex=-1 | tree: not read | axe: none
+[probe] webkit | no href, role=link, aria-disabled, tabindex=-1, click listener | tree: not read | axe: none

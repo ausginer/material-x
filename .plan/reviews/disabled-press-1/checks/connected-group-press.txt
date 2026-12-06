@@ -1,0 +1,60 @@
+== chromium as-is
+mx-connected-button-group disabled=true press=0: radii same; widths same
+mx-connected-button-group disabled=true press=1: radii same; widths same
+mx-connected-button-group disabled=false press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-button-group disabled=true press=0: radii same; widths same
+mx-button-group disabled=true press=1: radii same; widths same
+mx-button-group disabled=false press=0: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[8px 8px 8px 8px | 20px 20px 20px 20px | 20px 20px 20px 20px]; widths same
+mx-button-group disabled=false press=1: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[20px 20px 20px 20px | 8px 8px 8px 8px | 20px 20px 20px 20px]; widths same
+      Tests  8 passed (8)
+== chromium guard-removed
+mx-connected-button-group disabled=true press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=true press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-button-group disabled=true press=0: radii same; widths same
+mx-button-group disabled=true press=1: radii same; widths same
+mx-button-group disabled=false press=0: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[8px 8px 8px 8px | 20px 20px 20px 20px | 20px 20px 20px 20px]; widths same
+mx-button-group disabled=false press=1: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[20px 20px 20px 20px | 8px 8px 8px 8px | 20px 20px 20px 20px]; widths same
+      Tests  8 passed (8)
+== firefox as-is
+mx-connected-button-group disabled=true press=0: radii same; widths same
+mx-connected-button-group disabled=true press=1: radii same; widths same
+mx-connected-button-group disabled=false press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-button-group disabled=true press=0: radii same; widths same
+mx-button-group disabled=true press=1: radii same; widths same
+mx-button-group disabled=false press=0: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[8px 8px 8px 8px | 20px 20px 20px 20px | 20px 20px 20px 20px]; widths same
+mx-button-group disabled=false press=1: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[20px 20px 20px 20px | 8px 8px 8px 8px | 20px 20px 20px 20px]; widths same
+      Tests  8 passed (8)
+== firefox guard-removed
+mx-connected-button-group disabled=true press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=true press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-button-group disabled=true press=0: radii same; widths same
+mx-button-group disabled=true press=1: radii same; widths same
+mx-button-group disabled=false press=0: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[8px 8px 8px 8px | 20px 20px 20px 20px | 20px 20px 20px 20px]; widths same
+mx-button-group disabled=false press=1: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[20px 20px 20px 20px | 8px 8px 8px 8px | 20px 20px 20px 20px]; widths same
+      Tests  8 passed (8)
+== webkit as-is
+mx-connected-button-group disabled=true press=0: radii same; widths same
+mx-connected-button-group disabled=true press=1: radii same; widths same
+mx-connected-button-group disabled=false press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-button-group disabled=true press=0: radii same; widths same
+mx-button-group disabled=true press=1: radii same; widths same
+mx-button-group disabled=false press=0: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[8px 8px 8px 8px | 20px 20px 20px 20px | 20px 20px 20px 20px]; widths same
+mx-button-group disabled=false press=1: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[20px 20px 20px 20px | 8px 8px 8px 8px | 20px 20px 20px 20px]; widths same
+      Tests  8 passed (8)
+== webkit guard-removed
+mx-connected-button-group disabled=true press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 4px 4px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=true press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=0: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[8px 4px 4px 8px | 8px 8px 8px 8px | 8px 20px 20px 8px]; widths same
+mx-connected-button-group disabled=false press=1: radii CHANGED rest[20px 8px 8px 20px | 8px 8px 8px 8px | 8px 20px 20px 8px] pressed[20px 8px 8px 20px | 4px 4px 4px 4px | 8px 20px 20px 8px]; widths same
+mx-button-group disabled=true press=0: radii same; widths same
+mx-button-group disabled=true press=1: radii same; widths same
+mx-button-group disabled=false press=0: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[8px 8px 8px 8px | 20px 20px 20px 20px | 20px 20px 20px 20px]; widths same
+mx-button-group disabled=false press=1: radii CHANGED rest[20px 20px 20px 20px | 20px 20px 20px 20px | 20px 20px 20px 20px] pressed[20px 20px 20px 20px | 8px 8px 8px 8px | 20px 20px 20px 20px]; widths same
+      Tests  8 passed (8)

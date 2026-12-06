@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands } from 'vitest/browser';
 import type Slider from '../src/slider/slider.ts';
-import { nextFrame } from './browser.ts';
+import { nextFrame, settleAnimations } from './browser.ts';
 import {
   boxOf,
   CASES,
@@ -148,6 +148,28 @@ function hoverLayerOpacity(element: HTMLElement): string {
   return getComputedStyle(ripple, '::before').opacity;
 }
 
+/** The ripple: `hidden`, or the opacity of its hover state layer. */
+function drawnLayer(element: HTMLElement): string {
+  const ripple = element.shadowRoot!.querySelector('.ripple')!;
+
+  return getComputedStyle(ripple).display === 'none'
+    ? 'hidden'
+    : hoverLayerOpacity(element);
+}
+
+/** The `.host`'s four corner radii, once its transitions end. */
+async function readRadius(element: HTMLElement): Promise<string> {
+  await settleAnimations(element);
+  const style = getComputedStyle(boxOf(element, 'button'));
+
+  return [
+    style.borderTopLeftRadius,
+    style.borderTopRightRadius,
+    style.borderBottomRightRadius,
+    style.borderBottomLeftRadius,
+  ].join(' ');
+}
+
 describe('press target', () => {
   describe.each(CASES)('$name', (test) => {
     it('should be under 48px in the axes the table extends, and only those', () => {
@@ -270,6 +292,7 @@ describe('press target', () => {
       { size: 'medium', 'aria-label': 'G' },
       '',
     ],
+    ['mx-search-bar', 'block', {}, 'Search'],
   ] as const)(
     "%s, its %s axis, which isn't extended",
     (name, axis, attributes, text) => {
@@ -378,12 +401,42 @@ describe('press target', () => {
       ).toStrictEqual([]);
     });
 
-    it('should not match :hover with the pointer 1px inside the target', async () => {
-      const element = await renderDisabled();
+    // A disabled button takes the pointer and matches `:hover`, as a disabled
+    // native `<button>` does, so its rows read what it draws.
+    it.runIf(kind === 'checkable' || kind === 'slider')(
+      'should not match :hover with the pointer 1px inside the target',
+      async () => {
+        const element = await renderDisabled();
 
-      await commands.pointerMove(...pointInTarget(element), 1);
+        await commands.pointerMove(...pointInTarget(element), 1);
 
-      expect(element.matches(':hover')).toBe(false);
-    });
+        expect(element.matches(':hover')).toBe(false);
+      },
+    );
+
+    it.runIf(kind === 'button' || kind === 'link')(
+      'should draw no hover state layer with the pointer 1px inside the target',
+      async () => {
+        const element = await renderDisabled();
+
+        await commands.pointerMove(...pointInTarget(element), 1);
+        await nextFrame();
+
+        expect(drawnLayer(element)).toMatch(/^(hidden|0)$/u);
+      },
+    );
+
+    it.runIf(kind === 'button' || kind === 'link')(
+      'should draw no hover shape with the pointer 1px inside the target',
+      async () => {
+        const element = await renderDisabled();
+        const rest = await readRadius(element);
+
+        await commands.pointerMove(...pointInTarget(element), 1);
+        await nextFrame();
+
+        expect(await readRadius(element)).toBe(rest);
+      },
+    );
   });
 });

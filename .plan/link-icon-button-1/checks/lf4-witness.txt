@@ -1,0 +1,8 @@
+# LF-4's witness, 2026-12-05, Chromium: tests/navigation/navigation-rail.spec.browser.test.ts -t 'FAB', with the rail's selector of #525 (before the change) and with ::slotted([slot='fab']) (after).
+== the rail's ::slotted(mx-fab) of #525
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |spec (chromium)| tests/navigation/navigation-rail.spec.browser.test.ts:1020 > mx-navigation-rail link FAB > should rest mx-link-fab at level 0
+AssertionError: expected [ '', false ] to deeply equal [ '0', true ]
+Tests  1 failed | 21 passed | 111 skipped (133)
+== the rail's ::slotted([slot='fab'])
+Tests  22 passed | 111 skipped (133)

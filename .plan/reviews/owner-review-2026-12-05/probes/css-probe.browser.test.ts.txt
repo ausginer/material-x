@@ -1,0 +1,84 @@
+import { expect, it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/navigation/navigation-rail.ts';
+import '../src/progress-indicator/circular-progress-indicator.ts';
+import '../src/progress-indicator/linear-progress-indicator.ts';
+import '../src/radio/radio.ts';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+
+const FIXTURES: readonly string[] = [
+  '<mx-navigation-bar><mx-navigation-item selected href="#">A<mx-icon slot="icon">home</mx-icon></mx-navigation-item><mx-navigation-item href="#">B</mx-navigation-item></mx-navigation-bar>',
+  '<mx-navigation-bar layout="horizontal"><mx-navigation-item selected href="#">A</mx-navigation-item><mx-navigation-item href="#">B</mx-navigation-item></mx-navigation-bar>',
+  '<mx-navigation-rail><mx-navigation-item selected href="#">A</mx-navigation-item><mx-navigation-item href="#">B</mx-navigation-item></mx-navigation-rail>',
+  '<mx-navigation-rail expanded><mx-navigation-item selected href="#">A</mx-navigation-item><mx-navigation-item href="#">B</mx-navigation-item></mx-navigation-rail>',
+  '<mx-navigation-rail expanded dir="rtl"><mx-navigation-item selected href="#">A</mx-navigation-item></mx-navigation-rail>',
+  '<mx-linear-progress-indicator value="0.5"></mx-linear-progress-indicator>',
+  '<mx-linear-progress-indicator></mx-linear-progress-indicator>',
+  '<mx-linear-progress-indicator wavy value="0.5"></mx-linear-progress-indicator>',
+  '<mx-linear-progress-indicator wavy value="0.05"></mx-linear-progress-indicator>',
+  '<mx-linear-progress-indicator wavy></mx-linear-progress-indicator>',
+  '<mx-circular-progress-indicator value="0.5"></mx-circular-progress-indicator>',
+  '<mx-circular-progress-indicator></mx-circular-progress-indicator>',
+  '<mx-circular-progress-indicator wavy></mx-circular-progress-indicator>',
+  '<mx-circular-progress-indicator wavy value="0.5"></mx-circular-progress-indicator>',
+  '<mx-radio></mx-radio>',
+  '<mx-radio checked></mx-radio>',
+  '<mx-radio checked disabled></mx-radio>',
+  '<mx-radio error></mx-radio>',
+  '<mx-checkbox></mx-checkbox>',
+  '<mx-checkbox checked></mx-checkbox>',
+  '<mx-checkbox indeterminate></mx-checkbox>',
+  '<mx-checkbox checked disabled></mx-checkbox>',
+  '<mx-checkbox error checked></mx-checkbox>',
+  '<mx-split-button>Save</mx-split-button>',
+  '<mx-split-button open>Save</mx-split-button>',
+  '<mx-button-card variant="outlined">A</mx-button-card>',
+  '<mx-link-card variant="outlined" href="#x">A</mx-link-card>',
+  '<mx-button-card>A</mx-button-card>',
+];
+
+function readTree(host: Element, out: Record<string, unknown>, path: string): void {
+  const root = host.shadowRoot;
+  if (!root) {
+    return;
+  }
+  for (const animation of root.getAnimations()) {
+    animation.pause();
+    animation.currentTime = 0;
+  }
+  const elements = [...root.querySelectorAll('*')];
+  elements.forEach((element, index) => {
+    const key = `${path}/${index}:${element.localName}.${element.className}`;
+    for (const pseudo of [null, '::before', '::after']) {
+      const style = getComputedStyle(element, pseudo);
+      const values: Record<string, string> = {};
+      for (let i = 0; i < style.length; i += 1) {
+        const name = style.item(i);
+        values[name] = style.getPropertyValue(name);
+      }
+      out[`${key}${pseudo ?? ''}`] = values;
+    }
+    readTree(element, out, key);
+  });
+}
+
+it('should dump computed styles', async () => {
+  await page.viewport(1000, 800);
+  const out: Record<string, unknown> = {};
+  for (const [index, fixture] of FIXTURES.entries()) {
+    document.body.innerHTML = fixture;
+    // oxlint-disable-next-line no-await-in-loop
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    for (const element of document.body.querySelectorAll('*')) {
+      readTree(element, out, `${index}:${element.localName}`);
+    }
+  }
+  await expect(JSON.stringify(out, null, 1)).toMatchFileSnapshot(
+    './zz-css-out/styles-' + navigator.userAgent.replace(/\W+/g, '').slice(-40) + '.json',
+  );
+});
