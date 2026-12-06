@@ -75,6 +75,13 @@ const ICON = '<mx-icon aria-hidden="true">check</mx-icon>';
 const ICON_SLOT = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const NAV_ICON = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const LABEL_SLOT = '<span slot="label">Name</span>';
+/** A search view's back button, and its results with their status. */
+const SEARCH_VIEW_CONTENT = `<mx-icon-button slot="lead" aria-label="Back">${ICON}</mx-icon-button><p role="status">2 results</p><mx-list><mx-list-link-item href="#a">A</mx-list-link-item><mx-list-link-item href="#b">B</mx-list-link-item></mx-list>`;
+
+function openSearchView(fixture: HTMLElement): void {
+  fixture.querySelector('mx-search-view')!.showModal();
+}
+
 /** A named menu of two items and a disabled one, with a separator. */
 const MENU =
   '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
@@ -507,6 +514,24 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       change(fixture) {
         fixture.querySelector('mx-menu')!.showPopover();
       },
+    },
+  ],
+  'mx-search-bar': [
+    {
+      state: 'with an icon, a text and a hidden keyboard hint',
+      html: `<mx-search-bar aria-keyshortcuts="Meta+K">${ICON_SLOT}Search<kbd slot="trail" aria-hidden="true">⌘K</kbd></mx-search-bar>`,
+    },
+  ],
+  'mx-search-view': [
+    {
+      state: 'open, full-screen, with a back button and results',
+      html: `<mx-search-view placeholder="Search">${SEARCH_VIEW_CONTENT}</mx-search-view>`,
+      change: openSearchView,
+    },
+    {
+      state: 'open, docked, with a back button and results',
+      html: `<mx-search-view layout="docked" placeholder="Search">${SEARCH_VIEW_CONTENT}</mx-search-view>`,
+      change: openSearchView,
     },
   ],
   'mx-select': [

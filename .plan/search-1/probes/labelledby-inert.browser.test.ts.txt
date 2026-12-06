@@ -1,0 +1,23 @@
+// Probe for item 8 of the search plan (reviewer-2 of #542's feature proof): whether Chromium's accessibility tree
+// names a dialog and a field by an `aria-labelledby` that references an element of the page outside the dialog,
+// with the dialog open by `show()` and by `showModal()`. Plain elements of the document, no custom element and no
+// shadow tree. Run from `packages/material-x/tests/search/` as `zz-probe.browser.test.ts`, in Chromium, with
+// `aube exec just test-behavior tests/search/zz-probe.browser.test.ts`. The row fails on purpose and prints the
+// readings in its diff.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { findRole } from './search.a11y.ts';
+
+it('probe', async () => {
+  document.body.innerHTML = `<h2 id="h">Site search</h2><dialog id="d" aria-labelledby="h"><input role="searchbox" aria-labelledby="h" aria-label="Placeholder"></dialog><button>x</button>`;
+  const d = document.getElementById('d') as HTMLDialogElement;
+  const out: string[] = [];
+  d.show();
+  let tree = await commands.readAccessibilityTree('html');
+  out.push(`show: ${findRole(tree, 'dialog')?.name} / ${findRole(tree, 'searchbox')?.name}`);
+  d.close();
+  d.showModal();
+  tree = await commands.readAccessibilityTree('html');
+  out.push(`showModal: ${findRole(tree, 'dialog')?.name} / ${findRole(tree, 'searchbox')?.name}`);
+  expect(out).toEqual([]);
+});
