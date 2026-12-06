@@ -138,3 +138,17 @@ exit=1
  Test Files  1 failed (1)
       Tests  1 failed | 1 passed | 62 skipped (64)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+Added for the feature proof's reviewer-3, on the repaired tree, in Node:
+
+## m11 the duplicate check counts each place where the composition reaches a name, as at 2cada6ca1 (reviewer-3)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-custom-element-assets
+     × should fill each marker of a sub-part that two parts share 13ms
+     × should fill the markers of a part that the class and one of its parts both list 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 10 passed (12)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-traits-plugin
+     × should state a sub-part that two parts share under each, and its sub-parts once 4ms
+     × should take a part that the class and one of its parts both list as one part 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 27 passed (29)

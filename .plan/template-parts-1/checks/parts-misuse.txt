@@ -1,0 +1,24 @@
+$ node parts-misuse.ts   # the feature proof's probe, .plan/reviews/template-parts-1/probes/parts-misuse.ts.txt, copied to packages/vite-custom-element-assets and removed after; the temporary directory's path is cut from the ids
+A export-star barrel, descriptor read as a value: FAILED PLUGIN_ERROR /a/index.ts
+  trait-flattener (part-reference): ./ripple.ts declares a part's descriptor, which is imported from the module that declares it and never re-exported
+
+A2 named re-export barrel, descriptor read as a value: FAILED PLUGIN_ERROR /a2/index.ts
+  trait-flattener (part-reference): $ripple is a part's descriptor, which is imported from the module that declares it and never re-exported
+
+B two parts share a sub-part: BUILT
+// host.tpl.html?parts=a@.%2Fa.tpl.html,a/c@.%2Fc.tpl.html,b@.%2Fb.tpl.html,b/c@.%2Fc.tpl.html&raw
+const tpl = document.createElement("template");
+tpl.innerHTML = "<div><a><i></i></a><b><i></i></b></div>";
+// host.ts
+var Host = class {
+	static t = tpl;
+};
+export { Host };
+
+
+C namespace of a part module passed whole: FAILED PLUGIN_ERROR /c/use.ts
+  trait-flattener (part-reference): r holds a part's descriptor, so it is read only by a static member that isn't one
+
+D one part in two decorators of one class: FAILED PLUGIN_ERROR /d/host.ts
+  trait-flattener (part-duplicate): $ripple is listed twice
+

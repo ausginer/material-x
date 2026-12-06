@@ -147,6 +147,40 @@ describe('a composed template', () => {
     );
   });
 
+  it('should fill each marker of a sub-part that two parts share', async () => {
+    const dir = await tree({
+      'a.ts': part('a', ['c']),
+      'a.tpl.html': '<i><!--#c--></i>\n',
+      'b.ts': part('b', ['c']),
+      'b.tpl.html': '<b><!--#c--></b>\n',
+      'c.ts': part('c', ['d']),
+      'c.tpl.html': '<u><!--#d--></u>\n',
+      'd.ts': part('d'),
+      'd.tpl.html': '<s></s>\n',
+      'host.tpl.html': '<div><!--#a--><!--#b--></div>\n',
+      'host.ts': host(['a', 'b']),
+    });
+
+    expect(template(await build(dir), 'host.tpl.html?')).toBe(
+      '<div><i><u><s></s></u></i><b><u><s></s></u></b></div>',
+    );
+  });
+
+  it('should fill the markers of a part that the class and one of its parts both list', async () => {
+    const dir = await tree({
+      'a.ts': part('a', ['c']),
+      'a.tpl.html': '<i><!--#c--></i>\n',
+      'c.ts': part('c'),
+      'c.tpl.html': '<u></u>\n',
+      'host.tpl.html': '<div><!--#a--><!--#c--></div>\n',
+      'host.ts': host(['a', 'c']),
+    });
+
+    expect(template(await build(dir), 'host.tpl.html?')).toBe(
+      '<div><i><u></u></i><u></u></div>',
+    );
+  });
+
   it('should drop the marker of an unlisted part and every other comment', async () => {
     const dir = await tree({
       'a.ts': part('a'),

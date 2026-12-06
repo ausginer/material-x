@@ -347,7 +347,7 @@ export async function mayReadDescriptors(
  * The arguments of each `withParts(…)` call and the elements of each
  * `definePart` list: the only places a descriptor is read.
  */
-function descriptorPlaces(program: Program): ReadonlySet<Node> {
+function descriptorPlaces(program: Program): Set<Node> {
   const withLocals = withPartsLocals(program);
   const defineLocals = definePartLocals(program);
   const places = new Set<Node>();
@@ -394,7 +394,8 @@ async function checkDescriptorReads(
   for (const node of program.body) {
     if (
       !(node.type === 'ImportDeclaration' && node.importKind !== 'type') &&
-      !(node.type === 'ExportNamedDeclaration' && node.source)
+      !(node.type === 'ExportNamedDeclaration' && node.source) &&
+      !(node.type === 'ExportAllDeclaration' && node.exportKind !== 'type')
     ) {
       continue;
     }
@@ -410,6 +411,13 @@ async function checkDescriptorReads(
       : new Set<string>();
     if (descriptors.size === 0) {
       continue;
+    }
+    if (node.type === 'ExportAllDeclaration') {
+      fail(
+        CODE.PART_REFERENCE,
+        `${specifier} declares a part's descriptor, which is imported from the module that declares it and never re-exported`,
+        node.start,
+      );
     }
     if (node.type === 'ExportNamedDeclaration') {
       for (const spec of node.specifiers) {
@@ -445,27 +453,41 @@ async function checkDescriptorReads(
     return;
   }
   const places = descriptorPlaces(program);
-  forEachValueReference(program, (reference) => {
-    if (locals.has(reference.name) && !places.has(reference as Node)) {
-      fail(
-        CODE.PART_REFERENCE,
-        `${reference.name} is a part's descriptor, which only a @withParts list or a definePart list reads`,
-        reference.start,
-      );
-    }
-  });
+  // A namespace is read only by a static member that isn't a descriptor.
   walk(program, (node) => {
     if (
       node.type === 'MemberExpression' &&
       !node.computed &&
       node.object.type === 'Identifier' &&
       node.property.type === 'Identifier' &&
-      namespaces.get(node.object.name)?.has(node.property.name)
+      namespaces.has(node.object.name)
     ) {
+      if (namespaces.get(node.object.name)!.has(node.property.name)) {
+        fail(
+          CODE.PART_REFERENCE,
+          `${node.object.name}.${node.property.name} is a part's descriptor, which only a @withParts list or a definePart list reads, imported by name`,
+          node.start,
+        );
+      }
+      places.add(node.object);
+    }
+  });
+  forEachValueReference(program, (reference) => {
+    if (places.has(reference as Node)) {
+      return;
+    }
+    if (locals.has(reference.name)) {
       fail(
         CODE.PART_REFERENCE,
-        `${node.object.name}.${node.property.name} is a part's descriptor, which only a @withParts list or a definePart list reads, imported by name`,
-        node.start,
+        `${reference.name} is a part's descriptor, which only a @withParts list or a definePart list reads`,
+        reference.start,
+      );
+    }
+    if (namespaces.has(reference.name)) {
+      fail(
+        CODE.PART_REFERENCE,
+        `${reference.name} holds a part's descriptor, so it is read only by a static member that isn't one`,
+        reference.start,
       );
     }
   });
@@ -588,16 +610,23 @@ async function resolvePart(
   context.dependencies.add(template);
   const parts: PartNode[] = [];
   for (const sub of declaration.parts) {
-    parts.push(
-      // oxlint-disable-next-line no-await-in-loop
-      await resolvePart(
-        context,
-        sub.from,
-        { id: file, pos: sub.node.start },
-        CODE.PART_DEFINITION,
-        [...chain, identity],
-      ),
+    // oxlint-disable-next-line no-await-in-loop
+    const part = await resolvePart(
+      context,
+      sub.from,
+      { id: file, pos: sub.node.start },
+      CODE.PART_DEFINITION,
+      [...chain, identity],
     );
+    if (parts.some(({ identity: listed }) => listed === part.identity)) {
+      fail(
+        CODE.PART_DUPLICATE,
+        `${part.name} is listed twice in the sub-parts of ${declaration.name}`,
+        sub.node.start,
+        file,
+      );
+    }
+    parts.push(part);
   }
 
   return { identity, name: declaration.name, template, at, parts };
@@ -609,13 +638,16 @@ function marker(name: string): string {
 }
 
 /**
- * Checks that no two parts of a module's composition share a name, and that
- * each sub-part's marker is in its parent's markup.
+ * Checks that no two descriptors of a module's composition share a name, and
+ * that each sub-part's marker is in its parent's markup. A descriptor that
+ * several parts list, or that the class and one of its parts list, is one
+ * part, and its name names it alone.
  */
 async function checkComposition(parts: readonly PartNode[]): Promise<void> {
-  const names = new Set<string>();
+  const names = new Map<string, string>();
   const visit = async (part: PartNode): Promise<void> => {
-    if (names.has(part.name)) {
+    const named = names.get(part.name);
+    if (named !== undefined && named !== part.identity) {
       fail(
         CODE.PART_DUPLICATE,
         `two parts of the composition are named ${part.name}`,
@@ -623,7 +655,7 @@ async function checkComposition(parts: readonly PartNode[]): Promise<void> {
         part.at.id,
       );
     }
-    names.add(part.name);
+    names.set(part.name, part.identity);
     if (part.parts.length === 0) {
       return;
     }

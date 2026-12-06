@@ -105,6 +105,56 @@ describe('a class with parts', () => {
     );
   });
 
+  it('should state a sub-part that two parts share under each, and its sub-parts once', async () => {
+    const dir = await tree({
+      'a.ts': partModule('a', '$a', "import { $c } from './c.ts';\n"),
+      'a.tpl.html': '<i><!--#c--></i>\n',
+      'b.ts': partModule('b', '$b', "import { $c } from './c.ts';\n"),
+      'b.tpl.html': '<b><!--#c--></b>\n',
+      'c.ts': partModule('c', '$c', "import { $d } from './d.ts';\n"),
+      'c.tpl.html': '<u><!--#d--></u>\n',
+      'd.ts': partModule('d', '$d'),
+      'd.tpl.html': '<s></s>\n',
+      'host.tpl.html': '<div><!--#a--><!--#b--></div>\n',
+      'host.ts': classModule(
+        '$a, $b',
+        "import { $a } from './a.ts';\nimport { $b } from './b.ts';\n",
+      ),
+    });
+
+    expect(await transformed(dir, 'host.ts')).toContain(
+      "'./host.tpl.html?parts=a@.%2Fa.tpl.html,a/c@.%2Fc.tpl.html,c/d@.%2Fd.tpl.html,b@.%2Fb.tpl.html,b/c@.%2Fc.tpl.html'",
+    );
+  });
+
+  it('should take a part that the class and one of its parts both list as one part', async () => {
+    const dir = await tree({
+      'a.ts': partModule('a', '$a', "import { $c } from './c.ts';\n"),
+      'a.tpl.html': '<i><!--#c--></i>\n',
+      'c.ts': partModule('c', '$c'),
+      'c.tpl.html': '<u></u>\n',
+      'host.tpl.html': '<div><!--#a--><!--#c--></div>\n',
+      'host.ts': classModule(
+        '$a, $c',
+        "import { $a } from './a.ts';\nimport { $c } from './c.ts';\n",
+      ),
+    });
+
+    expect(await transformed(dir, 'host.ts')).toContain(
+      "'./host.tpl.html?parts=a@.%2Fa.tpl.html,a/c@.%2Fc.tpl.html,c@.%2Fc.tpl.html'",
+    );
+  });
+
+  it("should allow a namespace of a part's module read by a member that isn't a descriptor", async () => {
+    const dir = await tree({
+      'ripple.ts': `${partModule('ripple', '$ripple')}\nexport function useRipple(): void {}\n`,
+      'ripple.tpl.html': '<div class="ripple"></div>\n',
+      'use.ts': "import * as r from './ripple.ts';\n\nr.useRipple();\n",
+    });
+
+    expect(await transformed(dir, 'use.ts')).toContain('r.useRipple();');
+  });
+
   it('should remove the declaration, its doc and the imports only it reads', async () => {
     const dir = await tree({
       'ripple.ts': `import { definePart } from '@ydinjs/core/parts.js';\nimport template from './ripple.tpl.html';\n\n/** The ripple. */\nexport const $ripple = definePart('ripple', template);\n\nexport function useRipple(): void {}\n`,
@@ -208,6 +258,30 @@ describe('build errors of parts', () => {
       CODE.PART_DUPLICATE,
       join(dir, 'host.ts'),
       '$again)',
+    );
+  });
+
+  it('should fail when a definePart lists a sub-part twice', async () => {
+    const dir = await tree({
+      'a.ts': partModule(
+        'a',
+        '$a',
+        "import { $c, $c as $again } from './c.ts';\n",
+      ).replace('[$c]', '[$c, $again]'),
+      'a.tpl.html': '<i><!--#c--></i>\n',
+      'c.ts': partModule('c', '$c'),
+      'c.tpl.html': '<u></u>\n',
+      'host.tpl.html': '<div><!--#a--></div>\n',
+      'host.ts': classModule('$a', "import { $a } from './a.ts';\n"),
+    });
+    const error = await failure(dir, 'host.ts');
+
+    expect(error.id).toBe(join(dir, 'a.ts'));
+    await expectFailure(
+      error,
+      CODE.PART_DUPLICATE,
+      join(dir, 'a.ts'),
+      '$again]',
     );
   });
 
@@ -376,6 +450,37 @@ describe('build errors of parts', () => {
       CODE.PART_REFERENCE,
       join(dir, 'use.ts'),
       '$ripple);',
+    );
+  });
+
+  it.each([
+    ['export * from', "export * from './ripple.ts';\n", 'export * from'],
+    ['export * as', "export * as ripple from './ripple.ts';\n", 'export * as'],
+  ])(
+    "should fail at a part's module re-exported with %s",
+    async (_, index, at) => {
+      const dir = await tree({ ...RIPPLE, 'index.ts': index });
+
+      await expectFailure(
+        await failure(dir, 'index.ts'),
+        CODE.PART_REFERENCE,
+        join(dir, 'index.ts'),
+        at,
+      );
+    },
+  );
+
+  it("should fail at a namespace of a part's module read whole", async () => {
+    const dir = await tree({
+      ...RIPPLE,
+      'use.ts': "import * as r from './ripple.ts';\n\nconsole.log(r);\n",
+    });
+
+    await expectFailure(
+      await failure(dir, 'use.ts'),
+      CODE.PART_REFERENCE,
+      join(dir, 'use.ts'),
+      'r);',
     );
   });
 
