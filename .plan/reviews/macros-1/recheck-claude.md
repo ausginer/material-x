@@ -10,7 +10,7 @@
 
 **Lens:** a recheck of what `f7e91da2e..91009f48c` changes. The affected files are the package's four Node test files. No engine applies: every test of the package runs in Node, and CI's `chromium` job runs the `node/macros` project. The runs are in [`checks/`](checks/), and the probes are in [`probes/`](probes/).
 
-**Verdict: the feature proof's findings are resolved, and so is the text for its two differences. One residual Tier A defect of low priority remains in the fix of `reviewer-4`, with two Tier C findings.** Whether the residual is fixed on this branch or registered as an issue is not this lens's decision ([routing](#routing)). `verify` on `91009f48c` was still running when I wrote this report. The closing message gives its result, and nothing is accepted until it passes.
+**Verdict: the feature proof's findings are resolved, and so is the text for its two differences. One residual Tier A defect of low priority remains in the fix of `reviewer-4`, with two Tier C findings.** Whether the residual is fixed on this branch or registered as an issue is not this lens's decision ([routing](#routing)). `verify` run 47704796357 passed on `91009f48c`, and its `chromium` job ran the four files of `node/macros`, 101 tests.
 
 ## Scope
 
