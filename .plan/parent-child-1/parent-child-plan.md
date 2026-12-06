@@ -147,6 +147,14 @@ Relayed by the coordinator, and recorded in [`RD-126`](../decisions/RD-126.md)'s
 
 **Owed after the merge, by the architect:** `CONTRIBUTING.md` Part I, _Parent and child components_, as #556 writes it, names `useProvider` and `useContext`, which this unit deletes. A documentation unit of its own rewords the sentence without them.
 
+## The report's findings, ruled 2026-12-06
+
+By the architect, on the coordinator's task, at `b42a192d5`. The [report](parent-child-report.md) lists three under _Findings for the architect_.
+
+- **`mx-menu-item`'s exported `label`** is a defect, and not this unit's. `CONTRIBUTING.md` Part I, _Parent and child components_, forbids an entry to export a parent's accessor, and the menu and its items are such a link. It isn't one of `RD-126` property 1's links, it was there before this unit, and this unit's rows don't reach it. Finding #573 holds it. It is small, and it can go with #553, which changes the same parent.
+- **The connected group's `tabindex` on its members** is a defect, and not this unit's. `useRovingTabindex` writes it, a member that leaves keeps it, and `CONTRIBUTING.md` forbids a parent's write on a child. Its repair is a change of core's public controller or an exception, which is the owner's choice, and `mx-search-view` shares the controller. Finding #574 holds it, with the question. `RD-126` property 6 is amended to leave it out, so this unit meets the property as written.
+- **`CONTRIBUTING.md`'s stale names** are owed, as the note above says, by a documentation unit of its own after this unit merges, and not by this unit, because a pull request that changes the file is the owner's to merge. The unit adds a second stale name. Part I, _Class encapsulation_, gives `mx-option`'s `label` as its example of a package-internal accessor in a static block, and this unit removes it. The documentation unit replaces the example with one that still exists, such as `TextFieldCore`'s `input`.
+
 ## What _Order against other work_ said before the amendment of 2026-12-05
 
 The unit starts from `main` after #166's and #167's unit (`material-x/disabled-press-1`) merges, because both change the groups' slotted styles and the button's disabled sources. It names every member that the button groups take on that `main`, the link icon button of #546 among them if it has merged. #240's forced colours and #552's split button sizes touch the same styles; the implementer merges `main` before the pull request opens.
