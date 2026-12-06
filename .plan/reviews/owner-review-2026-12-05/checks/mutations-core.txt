@@ -1,0 +1,82 @@
+== chromium B3:  1 file changed, 1 insertion(+), 1 deletion(-); built: 2
+      2        × should fire nothing on a press
+      Tests  14 failed | 881 passed | 1 skipped (896)
+     × should be disabled by a fieldset
+     × should be disabled by its attribute
+     × should be disabled through its internals while its own or a fieldset’s disabled is set
+     × should be disabled when it is parsed in a disabled fieldset
+     × should begin anew after a release that was missed
+     × should drop a held press when it is disabled
+     × should end when the slider is disabled
+     × should paint the active.track
+     × should paint the handle
+     × should paint the inactive.track
+     × should paint the stop-indicator
+     × should stay disabled by a fieldset when its attribute is removed
+== chromium B2:  1 file changed, 1 insertion(+), 1 deletion(-); built: 0
+      Tests  14 failed | 1333 passed | 1 skipped (1348)
+      2      × should follow the value attribute again after a form reset
+     × should follow the value attribute again after a reset
+      2      × should reset to an empty, unpopulated value when it has no value attribute
+     × should restore the midpoint on a reset
+     × should restore the value attribute on a reset
+      2      × should restore the value attribute on form reset after a script set the value
+      2      × should restore the value attribute on form reset after the user edited the value
+      2      × should restore the value attribute on form reset while disabled
+     × should show the value attribute's line breaks after a form reset
+== firefox B3:  1 file changed, 1 insertion(+), 1 deletion(-); built: 2
+      2        × should fire nothing on a press
+      Tests  16 failed | 783 passed | 97 skipped (896)
+     × should be disabled by a fieldset
+     × should be disabled by its attribute
+     × should be disabled through its internals while its own or a fieldset’s disabled is set
+     × should be disabled when it is parsed in a disabled fieldset
+     × should begin anew after a release that was missed
+     × should close the menu when it becomes disabled
+     × should close the menu when its fieldset becomes disabled
+     × should end when the slider is disabled
+     × should neither be pressed nor draw a pressed handle once disabled while Space is held
+     × should paint the active.track
+     × should paint the handle
+     × should paint the inactive.track
+     × should paint the stop-indicator
+     × should stay disabled by a fieldset when its attribute is removed
+== firefox B2:  1 file changed, 1 insertion(+), 1 deletion(-); built: 0
+      Tests  14 failed | 1237 passed | 97 skipped (1348)
+      2      × should follow the value attribute again after a form reset
+     × should follow the value attribute again after a reset
+      2      × should reset to an empty, unpopulated value when it has no value attribute
+     × should restore the midpoint on a reset
+     × should restore the value attribute on a reset
+      2      × should restore the value attribute on form reset after a script set the value
+      2      × should restore the value attribute on form reset after the user edited the value
+      2      × should restore the value attribute on form reset while disabled
+     × should show the value attribute's line breaks after a form reset
+== webkit B3:  1 file changed, 1 insertion(+), 1 deletion(-); built: 2
+      2        × should fire nothing on a press
+      Tests  16 failed | 777 passed | 3 expected fail | 100 skipped (896)
+     × should be disabled by a fieldset
+     × should be disabled by its attribute
+     × should be disabled through its internals while its own or a fieldset’s disabled is set
+     × should be disabled when it is parsed in a disabled fieldset
+     × should begin anew after a release that was missed
+     × should close the menu when it becomes disabled
+     × should close the menu when its fieldset becomes disabled
+     × should end when the slider is disabled
+     × should neither be pressed nor draw a pressed handle once disabled while Space is held
+     × should paint the active.track
+     × should paint the handle
+     × should paint the inactive.track
+     × should paint the stop-indicator
+     × should stay disabled by a fieldset when its attribute is removed
+== webkit B2:  1 file changed, 1 insertion(+), 1 deletion(-); built: 0
+      Tests  14 failed | 1231 passed | 3 expected fail | 100 skipped (1348)
+      2      × should follow the value attribute again after a form reset
+     × should follow the value attribute again after a reset
+      2      × should reset to an empty, unpopulated value when it has no value attribute
+     × should restore the midpoint on a reset
+     × should restore the value attribute on a reset
+      2      × should restore the value attribute on form reset after a script set the value
+      2      × should restore the value attribute on form reset after the user edited the value
+      2      × should restore the value attribute on form reset while disabled
+     × should show the value attribute's line breaks after a form reset

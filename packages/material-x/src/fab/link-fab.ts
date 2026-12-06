@@ -11,7 +11,7 @@ import {
 import type { EmptyObject } from 'type-fest';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type { FABLike, FABLikeProps } from './fab-like.ts';
-import { useFABCore } from './FABCore.ts';
+import { useFABBehavior, useFABCore } from './FABCore.ts';
 import template from './link-fab.tpl.html' with { type: 'html' };
 import linkStyles from './styles/link/main.css.ts' with { type: 'css' };
 
@@ -59,10 +59,10 @@ const LinkFABConstructor: Composed<
 export default class LinkFAB extends LinkFABConstructor {
   constructor() {
     super();
-    useLinkable(
-      this,
-      useFABCore(this, template, [linkStyles]).querySelector('a')!,
-    );
+    const root = useFABCore(this, template, [linkStyles]);
+    const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
+    useFABBehavior(this, anchor, root.querySelector<HTMLElement>('.ripple')!);
+    useLinkable(this, anchor);
   }
 }
 

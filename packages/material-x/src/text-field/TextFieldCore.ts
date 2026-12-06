@@ -12,11 +12,11 @@ import {
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
-  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import {
@@ -125,6 +125,9 @@ const ARIA_PARAMS = {
   'aria-describedby': ['support', 'counter'],
 } as const;
 
+/** The id of a slot's container, which names or describes the input. */
+type TextFieldARIASlot = (typeof ARIA_PARAMS)[keyof typeof ARIA_PARAMS][number];
+
 function getFallback(
   slots: ReadonlyArray<Readonly<{ id: string; slot: HTMLSlotElement }>>,
 ): string | null {
@@ -135,14 +138,20 @@ function getFallback(
   return ids.length > 0 ? ids.join(' ') : null;
 }
 
-function useTextFieldARIA(host: ControlledElement, input: InputElement): void {
+/**
+ * Names and describes `input` by the elements of the `label`, `support` and
+ * `counter` slots, by the ids of the slots' containers, while the host has no
+ * `aria-labelledby` or `aria-describedby` of its own.
+ */
+function useTextFieldARIA(
+  host: ControlledElement,
+  input: InputElement,
+  slots: Readonly<Record<TextFieldARIASlot, HTMLSlotElement>>,
+): void {
   const ariaParams = Object.fromEntries(
     Object.entries(ARIA_PARAMS).map(([attr, ids]) => [
       attr,
-      ids.map((id) => ({
-        id,
-        slot: host.shadowRoot!.querySelector<HTMLSlotElement>(`#${id} slot`)!,
-      })),
+      ids.map((id) => ({ id, slot: slots[id] })),
     ]),
   );
 
@@ -181,18 +190,16 @@ export class TextFieldCore extends TextFieldCoreConstructor {
   constructor(template: HTMLTemplateElement) {
     super();
 
-    useCore(
+    const root = useCore(
       this,
       [template, textFieldCoreTemplate],
       {},
       [defaultStyles, outlinedStyles],
-      {
-        delegatesFocus: true,
-      },
+      { delegatesFocus: true },
     );
 
-    const field = this.shadowRoot!.querySelector<InputElement>('.input')!;
-    const label = this.shadowRoot!.querySelector<HTMLLabelElement>('.label')!;
+    const field = root.querySelector<InputElement>('.input')!;
+    const label = root.querySelector<HTMLLabelElement>('.label')!;
 
     const innards = internals(this);
 
@@ -220,16 +227,22 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       }),
     });
 
-    use(this, {
-      formReset: () => {
-        field.value = this.getAttribute('value') ?? '';
-        this.#isDirty = false;
-        this.#sync();
-      },
+    useFormReset(this, () => {
+      field.value = this.getAttribute('value') ?? '';
+      this.#isDirty = false;
+      this.#sync();
     });
 
-    useTextFieldARIA(this, field);
-    useNotchedOutline(this, label);
+    useTextFieldARIA(this, field, {
+      label: label.querySelector('slot')!,
+      support: root.querySelector<HTMLSlotElement>('#support slot')!,
+      counter: root.querySelector<HTMLSlotElement>('#counter slot')!,
+    });
+    useNotchedOutline(
+      this,
+      label,
+      root.querySelector<HTMLElement>('.notched-outline')!,
+    );
 
     useEvents(
       this,
@@ -247,7 +260,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     );
 
     // TODO: Remove when :has-slotted and :host:has() are baseline.
-    useHasSlottedPolyfill(this);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }
 
   get isPopulated(): boolean {

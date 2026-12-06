@@ -1,0 +1,131 @@
+# Checks at 3d734a2ea, the owner's three commits, read 2026-12-05 by the architect in slot b
+
+## Static (from each package's directory)
+
+  install=0
+  core-build=0
+  core-tc=0
+  core-lint=0
+  core-fmt=0
+  mx-tc=0
+  mx-lint=0
+  mx-fmt=1
+  sb-fmt=1
+
+core typecheck, lint and fmt-check over useIntersectionObserver.ts: pass.
+material-x typecheck: pass. lint over the 26 edited files: pass (eslint ignores the .html and .css files).
+material-x fmt-check over the 26 edited files:
+  src/list/ListCore.ts (0ms)
+  Format issues found in above 1 files. Run without `--check` to fix.
+repository-level oxfmt --check .storybook/preview-frame.css:
+  .storybook/preview-frame.css (0ms)
+  Format issues found in above 1 files. Run without `--check` to fix.
+
+## Behavior rows, Chromium
+
+aube exec just test-behavior tests/top-app-bar tests/switch tests/button tests/badge tests/checkbox tests/radio tests/select tests/slider tests/text-field tests/menu tests/icon tests/fab tests/list
+
+Test Files  3 failed | 29 passed (32)
+Tests  42 failed | 1293 passed | 1 skipped (1336)
+
+Failing rows by file (the FAIL lines):
+
+tests/badge/badge.browser.test.ts: 1
+  mx-badge > variant > should be large with text
+
+tests/switch/switch.browser.test.ts: 22
+  mx-switch activation > should fire click, input and change on Enter
+  mx-switch activation > should fire click, input and change on Space
+  mx-switch activation > should fire click, input and change on a click on its <label for>
+  mx-switch activation > should fire click, input and change on a press
+  mx-switch activation > should fire input and change when a listener stops the click
+  mx-switch activation > should fire input and change after the window's click listeners and before click() returns
+  mx-switch activation > should fire input and change after the window's click listeners and before dispatchEvent() returns
+  mx-switch activation > should fire composed input and uncomposed change, both bubbling
+  mx-switch click > should give each listener the press’s own click once, with Shift held, on the target
+  mx-switch click > should give each listener the press’s own click once, with Shift held, on the track
+  mx-switch click > should fire input and change when a window capture listener stops a press on the target
+  mx-switch click > should fire input and change when a window capture listener stops a press on the track
+  mx-switch click > should give a window capture listener one click on Enter, and fire input and change when it stops it
+  mx-switch click > should give a window capture listener one click on Space, and fire input and change when it stops it
+  mx-switch click > should take focus on a press where a native checkbox does, with no ring
+  mx-switch focus > should be reached by Tab
+  mx-switch interaction states, selected > should draw the focused track over the hovered one
+  mx-switch interaction states, unselected > should draw the focused track over the hovered one
+  mx-switch interaction states, selected > should draw the pressed track over the hovered and focused one
+  mx-switch interaction states, unselected > should draw the pressed track over the hovered and focused one
+  mx-switch press target > should take a press 7px above its top edge
+  mx-switch press target > should take a press 7px below its bottom edge
+
+tests/top-app-bar/top-app-bar.browser.test.ts: 19
+  mx-top-app-bar scrolled state > should be on after 1px
+  mx-top-app-bar scrolled state > should be on after a jump to the end
+  mx-top-app-bar scrolled state > should be on when the bar connects to a scrolled page
+  mx-top-app-bar scrolled state > should match a scrolled position when the bar reconnects there
+  mx-top-app-bar scrolled state > should report no error when another element removes the bar as it connects
+  mx-top-app-bar scrolled state > should match a scrolled position when a bar removed as it connected is inserted there
+  mx-top-app-bar scrolled state > should match the start when a bar removed as it connected is inserted there
+  mx-top-app-bar scrolled state > should follow the scroll position when another element moves the bar as it connects
+  mx-top-app-bar scrolled state > should be on at a scrolled position after a click on the page
+  mx-top-app-bar scrolled state > should follow the scroll position with body { position: absolute; inset: 0 0 auto; }
+  mx-top-app-bar scrolled state > should follow the scroll position with html { height: 0; }
+  mx-top-app-bar scrolled state > should follow the scroll position with html { height: 100%; }
+  mx-top-app-bar scrolled state > should follow the scroll position with html { margin-top: 46px; }
+  mx-top-app-bar scrolled state > should follow the scroll position with html { position: relative; top: 20px; }
+  mx-top-app-bar scrolled state > should follow the block axis of a wide page scrolled sideways past one viewport
+  mx-top-app-bar scrolled state > should be off when a scrolled page becomes too short to scroll
+  mx-top-app-bar scrolled state > should be on when a bar hidden at the start is shown at a scrolled position
+  mx-top-app-bar scrolled state > should be off while the bar is hidden on a scrolled page, and on when it is shown there
+  mx-top-app-bar scrolled state > should change once over many scroll steps away from the start
+
+Every failing row by name (the × lines; vitest prints FAIL lines for the first rows only):
+
+  × should be large with text
+  × should be off when a scrolled page becomes too short to scroll
+  × should be off while the bar is hidden on a scrolled page, and on when it is shown there
+  × should be on after 1px
+  × should be on after a jump to the end
+  × should be on at a scrolled position after a click on the page
+  × should be on when a bar hidden at the start is shown at a scrolled position
+  × should be on when the bar connects to a scrolled page
+  × should be reached by Tab
+  × should change once over many scroll steps away from the start
+  × should draw the focused track over the hovered one
+  × should draw the pressed track over the hovered and focused one
+  × should fire click, input and change on Enter
+  × should fire click, input and change on Space
+  × should fire click, input and change on a click on its <label for>
+  × should fire click, input and change on a press
+  × should fire composed input and uncomposed change, both bubbling
+  × should fire input and change after the window's click listeners and before click() returns
+  × should fire input and change after the window's click listeners and before dispatchEvent() returns
+  × should fire input and change when a listener stops the click
+  × should fire input and change when a window capture listener stops a press on the target
+  × should fire input and change when a window capture listener stops a press on the track
+  × should follow the block axis of a wide page scrolled sideways past one viewport
+  × should follow the scroll position when another element moves the bar as it connects
+  × should follow the scroll position with body { position: absolute; inset: 0 0 auto; }
+  × should follow the scroll position with html { height: 0; }
+  × should follow the scroll position with html { height: 100%; }
+  × should follow the scroll position with html { margin-top: 46px; }
+  × should follow the scroll position with html { position: relative; top: 20px; }
+  × should give a window capture listener one click on Enter, and fire input and change when it stops it
+  × should give a window capture listener one click on Space, and fire input and change when it stops it
+  × should give each listener the press’s own click once, with Shift held, on the target
+  × should give each listener the press’s own click once, with Shift held, on the track
+  × should match a scrolled position when a bar removed as it connected is inserted there
+  × should match a scrolled position when the bar reconnects there
+  × should match the start when a bar removed as it connected is inserted there
+  × should report no error when another element removes the bar as it connects
+  × should take a press 7px above its top edge
+  × should take a press 7px below its bottom edge
+  × should take focus on a press where a native checkbox does, with no ring
+
+## At 4bedbc4a1, the owner's fix of the top app bar
+
+aube exec vitest run -c vitest.config.ts --project browser --project spec tests/top-app-bar   (from packages/material-x, Chromium)
+
+Test Files  2 passed (2)
+Tests  84 passed (84)
+
+top-app-bar.browser.test.ts and top-app-bar.spec.browser.test.ts pass: the 19 top-app-bar rows above that failed at 3d734a2ea pass at 4bedbc4a1. The badge and switch rows weren't rerun, because 4bedbc4a1 changes only top-app-bar.ts.

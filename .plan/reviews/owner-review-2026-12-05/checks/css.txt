@@ -1,0 +1,30 @@
+== chromium, nested (head)
+      Tests  1 passed (1)
+  Snapshots  1 written
+   sheets swapped:  8 files changed, 192 insertions(+), 219 deletions(-)
+== chromium, before nesting, compared with the head
+      Tests  1 failed (1)
+  Snapshots  1 failed
+Error: Snapshot `should dump computed styles 1` mismatched
+styles-likeGeckoHeadlessChrome158000Safari53736.json
+   keys: 618
+== firefox, nested (head)
+      Tests  1 passed (1)
+  Snapshots  1 written
+   sheets swapped:  8 files changed, 192 insertions(+), 219 deletions(-)
+== firefox, before nesting, compared with the head
+      Tests  1 passed (1)
+styles-inuxx86_64rv1590Gecko20100101Firefox1590.json
+   keys: 618
+== webkit, nested (head)
+      Tests  1 passed (1)
+  Snapshots  1 written
+   sheets swapped:  8 files changed, 192 insertions(+), 219 deletions(-)
+== webkit, before nesting, compared with the head
+      Tests  1 passed (1)
+styles-5115KHTMLlikeGeckoVersion272Safari605115.json
+   keys: 618
+
+== chromium again, three runs written with -u and compared by jdiff.mjs: head, head, before nesting
+head vs head: differences 0
+head vs before nesting: differences 0

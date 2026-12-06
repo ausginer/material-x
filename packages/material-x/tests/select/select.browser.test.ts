@@ -1018,6 +1018,9 @@ describe('mx-select disabled', () => {
     expect(isOpen(select)).toBe(false);
   });
 
+  // Chromium blurs a select that is disabled while focused, so its focusout
+  // handler closes the menu there too. Only Firefox and WebKit keep it focused
+  // and test the close that comes from `useFormDisabled`.
   it('should close the menu when it becomes disabled', async () => {
     const select = createSelect();
 
@@ -1027,6 +1030,9 @@ describe('mx-select disabled', () => {
     expect(isOpen(select)).toBe(false);
   });
 
+  // Chromium blurs a select that is disabled while focused, so its focusout
+  // handler closes the menu there too. Only Firefox and WebKit keep it focused
+  // and test the close that comes from `useFormDisabled`.
   it('should close the menu when its fieldset becomes disabled', async () => {
     const fieldset = document.createElement('fieldset');
     document.body.append(fieldset);

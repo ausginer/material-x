@@ -14,10 +14,12 @@ import type { EmptyObject, Simplify } from 'type-fest';
 import template from './list-link-item.tpl.html' with { type: 'html' };
 import {
   type ListInteractiveItemCoreTraits,
+  useInteractiveListItemBehavior,
   useInteractiveListItemCore,
   type ListInteractiveItemCoreCSSProperties,
   type ListInteractiveItemCoreProperties,
 } from './ListInteractiveItemCore.ts';
+import { useListItemBehavior } from './ListItemCore.ts';
 
 export type ListLinkItemProperties = Simplify<
   ListInteractiveItemCoreProperties & LinkableProps
@@ -56,11 +58,21 @@ const ListLinkItemConstructor: Composed<
 export default class ListLinkItem extends ListLinkItemConstructor {
   constructor() {
     super();
-    const target = useInteractiveListItemCore(
+    const root = useInteractiveListItemCore(this, template);
+    const target = root.querySelector<HTMLAnchorElement>('.host')!;
+    useListItemBehavior(
       this,
-      template,
+      target,
+      root.querySelector<HTMLSlotElement>('.lead')!,
+      root.querySelector<HTMLSlotElement>('.trail')!,
+      root.querySelectorAll('slot'),
+    );
+    useInteractiveListItemBehavior(
+      this,
+      target,
+      root.querySelector<HTMLElement>('.ripple')!,
       'page',
-    ) as HTMLAnchorElement;
+    );
     useLinkable(this, target);
     const setDisabledTreatment = useDisableableLinkable(this, target);
     useAttributes(this, {

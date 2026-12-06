@@ -1,0 +1,456 @@
+# #560's merges of main: mutations, slot b at bc39b4bc0, one engine at a time, 2026-12-06
+# probes/mutate-merges.sh <engine> <mutation...>. Each mutation's diff, then its failing rows and totals.
+
+######## mut-chromium
+== M1, chromium
+   -    ]);
+   +    ], { delegatesFocus: false });
+      Tests  700 passed | 11 skipped (711)
+ Test Files  6 passed (6)
+== M2, chromium
+   -      setDisabled,
+      Tests  27 failed | 673 passed | 11 skipped (711)
+     × should be the component's after the host's is set and lost
+     × should be the component's when the host's is set and lost before the first connect
+     × should be the component's when the loss, the source and the connect are in one task
+     × should dispatch no click to the wrapper
+     × should fire no focus event at it from a press
+     × should fire no focus event at it on focus()
+     × should give the anchor back the host's href and tabindex when re-enabled
+     × should give the anchor the link role
+     × should leave focus where it was on focus()
+     × should mark the anchor aria-disabled
+     × should not be focused by a press
+     × should remove the anchor href
+     × should stay the host's while the source changes, and then be the component's
+     × should stop a click on the anchor
+ FAIL  |browser (chromium)| tests/aria-own-value.browser.test.ts:128 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's after the host's is set and lost
+ FAIL  |browser (chromium)| tests/aria-own-value.browser.test.ts:128 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's after the host's is set and lost
+ FAIL  |browser (chromium)| tests/aria-own-value.browser.test.ts:142 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's when the loss, the source and the connect are in one task
+ FAIL  |browser (chromium)| tests/aria-own-value.browser.test.ts:142 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's when the loss, the source and the connect are in one task
+ FAIL  |browser (chromium)| tests/aria-own-value.browser.test.ts:156 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's when the host's is set and lost before the first connect
+ FAIL  |browser (chromium)| tests/aria-own-value.browser.test.ts:156 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's when the host's is set and lost before the first connect
+ FAIL  |browser (chromium)| tests/aria-own-value.browser.test.ts:167 > mx-link-icon-button aria-disabled, with "false" on the host > should stay the host's while the source changes, and then be the component's
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it from a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should leave focus where it was on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should not be focused by a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it from a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should leave focus where it was on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should not be focused by a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it from a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should leave focus where it was on focus()
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should not be focused by a press
+ FAIL  |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+ FAIL  |browser (chromium)| tests/button/link-icon-button.browser.test.ts:54 > mx-link-icon-button disabled > should remove the anchor href
+ FAIL  |browser (chromium)| tests/button/link-icon-button.browser.test.ts:60 > mx-link-icon-button disabled > should mark the anchor aria-disabled
+ FAIL  |browser (chromium)| tests/button/link-icon-button.browser.test.ts:66 > mx-link-icon-button disabled > should give the anchor the link role
+ FAIL  |browser (chromium)| tests/button/link-icon-button.browser.test.ts:86 > mx-link-icon-button disabled > should stop a click on the anchor
+ FAIL  |browser (chromium)| tests/button/link-icon-button.browser.test.ts:96 > mx-link-icon-button disabled > should give the anchor back the host's href and tabindex when re-enabled
+ Test Files  3 failed | 3 passed (6)
+== M3, chromium
+   -    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+   +    useHasSlottedPolyfill(this, []);
+      Tests  12 failed | 211 passed (223)
+     × should end the text the trailing icon space before the trail
+     × should fire one click on a click on the icon
+     × should fire one click on a click on the trail
+     × should place the icon at the leading space
+     × should place the text after the icon
+     × should place the trail at the trailing space
+     × should size the icon
+ FAIL  |browser (chromium)| tests/search/search-bar.browser.test.ts:92 > mx-search-bar activation > should fire one click on a click on the icon
+ FAIL  |browser (chromium)| tests/search/search-bar.browser.test.ts:92 > mx-search-bar activation > should fire one click on a click on the trail
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:109 > mx-search-bar content, ltr > should size the icon
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:109 > mx-search-bar content, rtl > should size the icon
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:120 > mx-search-bar content, ltr > should place the icon at the leading space
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:120 > mx-search-bar content, rtl > should place the icon at the leading space
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:140 > mx-search-bar content, ltr > should place the text after the icon
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:140 > mx-search-bar content, rtl > should place the text after the icon
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, ltr > should place the trail at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, rtl > should place the trail at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, ltr > should end the text the trailing icon space before the trail
+ FAIL  |spec (chromium)| tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, rtl > should end the text the trailing icon space before the trail
+ Test Files  2 failed | 2 passed (4)
+== M4, chromium
+   -    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+   +    useHasSlottedPolyfill(this, []);
+      Tests  33 failed | 190 passed (223)
+     × should centre the lead on its column at the leading space
+     × should centre the trail on its column at the trailing space
+     × should end the field before the trail
+     × should move Tab from the field through the trail to the results
+     × should start the field after the lead
+ FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:311 > mx-search-view results > should move Tab from the field through the trail to the results
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an button, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an button, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an icon, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an icon, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an button, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an button, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an icon, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an icon, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an button, ltr > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an button, rtl > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an icon, ltr > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an icon, rtl > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an button, ltr > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an button, rtl > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an icon, ltr > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an icon, rtl > should start the field after the lead
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an button, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an button, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an icon, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an icon, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an button, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an button, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an icon, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an icon, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an button, ltr > should end the field before the trail
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an button, rtl > should end the field before the trail
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an icon, ltr > should end the field before the trail
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an icon, rtl > should end the field before the trail
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an button, ltr > should end the field before the trail
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an button, rtl > should end the field before the trail
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an icon, ltr > should end the field before the trail
+ FAIL  |spec (chromium)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an icon, rtl > should end the field before the trail
+ Test Files  2 failed | 2 passed (4)
+== M5a, chromium
+   -    useFABBehavior(this, anchor, root.querySelector<HTMLElement>('.ripple')!);
+   +    useFABBehavior(this, anchor, document.createElement('div'));
+      Tests  424 passed | 11 skipped (435)
+ Test Files  6 passed (6)
+== M5b, chromium
+   -      root.querySelector<HTMLElement>('.ripple')!,
+   +      document.createElement('div'),
+      Tests  700 passed | 11 skipped (711)
+ Test Files  6 passed (6)
+== M5c, chromium
+   -    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
+   +    useRipple(this, document.createElement('div'), target);
+      Tests  223 passed (223)
+ Test Files  4 passed (4)
+
+######## mut-chromium-controls
+== M5d, chromium
+   -    useFABBehavior(this, target, root.querySelector<HTMLElement>('.ripple')!);
+   +    useFABBehavior(this, target, document.createElement('div'));
+      Tests  1 failed | 453 passed | 11 skipped (465)
+     × should show the press of mx-fab that connected in a hidden iframe
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:86 > useRipple > should show the press of mx-fab that connected in a hidden iframe
+ Test Files  1 failed | 6 passed (7)
+== M5e, chromium
+   -      root.querySelector<HTMLElement>('.ripple')!,
+   +      document.createElement('div'),
+       × should start from the painted opacity in a keyboard press
+       × should start from the painted opacity in a keyboard press and a mouse press
+       × should start from the painted opacity in a mouse press
+       × should start from the painted opacity in a mouse press and a keyboard press
+      Tests  14 failed | 1404 passed | 11 skipped (1429)
+     × should give a touch after a put-back its whole delay
+     × should give the second touch its whole delay after a pointercancel
+     × should give the second touch its whole delay after a tap
+     × should leave no animation on an element that is removed during its fade and put back
+     × should report no error for a removal during the fade
+     × should report no unhandled rejection
+     × should show the press of mx-button that connected in a hidden iframe
+     × should show the ripple of the new press
+     × should start no fade after a removal
+     × should start the ripple of a touch after a removal and a put-back
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:221 > useRipple when the host disconnects > should report no error for a removal during the fade
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:232 > useRipple when the host disconnects > should start no fade after a removal
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:254 > useRipple when the host disconnects > should start the ripple of a touch after a removal and a put-back
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:273 > useRipple when the host disconnects > should give a touch after a put-back its whole delay
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:289 > useRipple when the host disconnects > should leave no animation on an element that is removed during its fade and put back
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:334 > useRipple when a touch follows another within its delay > should give the second touch its whole delay after a pointercancel
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:334 > useRipple when a touch follows another within its delay > should give the second touch its whole delay after a tap
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:360 > useRipple when a press starts during the fade > should report no unhandled rejection
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:371 > useRipple when a press starts during the fade > should show the ripple of the new press
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:447 > useRipple fade > mx-button > should start from the painted opacity in a keyboard press
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:447 > useRipple fade > mx-button > should start from the painted opacity in a keyboard press and a mouse press
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:447 > useRipple fade > mx-button > should start from the painted opacity in a mouse press
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:447 > useRipple fade > mx-button > should start from the painted opacity in a mouse press and a keyboard press
+ FAIL  |browser (chromium)| tests/core/animations/ripple.browser.test.ts:86 > useRipple > should show the press of mx-button that connected in a hidden iframe
+ Test Files  1 failed | 24 passed (25)
+== M5f, chromium
+   -      root.querySelector<HTMLElement>('.ripple')!,
+   +      document.createElement('div'),
+      Tests  1477 passed | 11 skipped (1488)
+ Test Files  26 passed (26)
+
+######## mut-firefox
+== M1, firefox
+   -    ]);
+   +    ], { delegatesFocus: false });
+      Tests  697 passed | 14 skipped (711)
+ Test Files  6 passed (6)
+== M2, firefox
+   -      setDisabled,
+      Tests  27 failed | 670 passed | 14 skipped (711)
+     × should be the component's after the host's is set and lost
+     × should be the component's when the host's is set and lost before the first connect
+     × should be the component's when the loss, the source and the connect are in one task
+     × should dispatch no click to the wrapper
+     × should fire no focus event at it from a press
+     × should fire no focus event at it on focus()
+     × should give the anchor back the host's href and tabindex when re-enabled
+     × should give the anchor the link role
+     × should leave focus where it was on focus()
+     × should mark the anchor aria-disabled
+     × should not be focused by a press
+     × should remove the anchor href
+     × should stay the host's while the source changes, and then be the component's
+     × should stop a click on the anchor
+ FAIL  |browser/firefox (firefox)| tests/aria-own-value.browser.test.ts:128 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's after the host's is set and lost
+ FAIL  |browser/firefox (firefox)| tests/aria-own-value.browser.test.ts:128 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's after the host's is set and lost
+ FAIL  |browser/firefox (firefox)| tests/aria-own-value.browser.test.ts:142 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's when the loss, the source and the connect are in one task
+ FAIL  |browser/firefox (firefox)| tests/aria-own-value.browser.test.ts:142 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's when the loss, the source and the connect are in one task
+ FAIL  |browser/firefox (firefox)| tests/aria-own-value.browser.test.ts:156 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's when the host's is set and lost before the first connect
+ FAIL  |browser/firefox (firefox)| tests/aria-own-value.browser.test.ts:156 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's when the host's is set and lost before the first connect
+ FAIL  |browser/firefox (firefox)| tests/aria-own-value.browser.test.ts:167 > mx-link-icon-button aria-disabled, with "false" on the host > should stay the host's while the source changes, and then be the component's
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it from a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should leave focus where it was on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should not be focused by a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it from a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should leave focus where it was on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should not be focused by a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it from a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should leave focus where it was on focus()
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should not be focused by a press
+ FAIL  |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/firefox (firefox)| tests/button/link-icon-button.browser.test.ts:54 > mx-link-icon-button disabled > should remove the anchor href
+ FAIL  |browser/firefox (firefox)| tests/button/link-icon-button.browser.test.ts:60 > mx-link-icon-button disabled > should mark the anchor aria-disabled
+ FAIL  |browser/firefox (firefox)| tests/button/link-icon-button.browser.test.ts:66 > mx-link-icon-button disabled > should give the anchor the link role
+ FAIL  |browser/firefox (firefox)| tests/button/link-icon-button.browser.test.ts:86 > mx-link-icon-button disabled > should stop a click on the anchor
+ FAIL  |browser/firefox (firefox)| tests/button/link-icon-button.browser.test.ts:96 > mx-link-icon-button disabled > should give the anchor back the host's href and tabindex when re-enabled
+ Test Files  3 failed | 3 passed (6)
+== M3, firefox
+   -    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+   +    useHasSlottedPolyfill(this, []);
+      Tests  12 failed | 205 passed | 6 skipped (223)
+     × should end the text the trailing icon space before the trail
+     × should fire one click on a click on the icon
+     × should fire one click on a click on the trail
+     × should place the icon at the leading space
+     × should place the text after the icon
+     × should place the trail at the trailing space
+     × should size the icon
+ FAIL  |browser/firefox (firefox)| tests/search/search-bar.browser.test.ts:92 > mx-search-bar activation > should fire one click on a click on the icon
+ FAIL  |browser/firefox (firefox)| tests/search/search-bar.browser.test.ts:92 > mx-search-bar activation > should fire one click on a click on the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:109 > mx-search-bar content, ltr > should size the icon
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:109 > mx-search-bar content, rtl > should size the icon
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:120 > mx-search-bar content, ltr > should place the icon at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:120 > mx-search-bar content, rtl > should place the icon at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:140 > mx-search-bar content, ltr > should place the text after the icon
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:140 > mx-search-bar content, rtl > should place the text after the icon
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, ltr > should place the trail at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, rtl > should place the trail at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, ltr > should end the text the trailing icon space before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, rtl > should end the text the trailing icon space before the trail
+ Test Files  2 failed | 2 passed (4)
+== M4, firefox
+   -    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+   +    useHasSlottedPolyfill(this, []);
+      Tests  33 failed | 184 passed | 6 skipped (223)
+     × should centre the lead on its column at the leading space
+     × should centre the trail on its column at the trailing space
+     × should end the field before the trail
+     × should move Tab from the field through the trail to the results
+     × should start the field after the lead
+ FAIL  |browser/firefox (firefox)| tests/search/search-view.browser.test.ts:311 > mx-search-view results > should move Tab from the field through the trail to the results
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an button, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an button, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an icon, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an icon, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an button, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an button, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an icon, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an icon, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an button, ltr > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an button, rtl > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an icon, ltr > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an icon, rtl > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an button, ltr > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an button, rtl > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an icon, ltr > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an icon, rtl > should start the field after the lead
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an button, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an button, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an icon, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an icon, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an button, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an button, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an icon, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an icon, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an button, ltr > should end the field before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an button, rtl > should end the field before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an icon, ltr > should end the field before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an icon, rtl > should end the field before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an button, ltr > should end the field before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an button, rtl > should end the field before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an icon, ltr > should end the field before the trail
+ FAIL  |spec/firefox (firefox)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an icon, rtl > should end the field before the trail
+ Test Files  2 failed | 2 passed (4)
+== M5a, firefox
+   -    useFABBehavior(this, anchor, root.querySelector<HTMLElement>('.ripple')!);
+   +    useFABBehavior(this, anchor, document.createElement('div'));
+      Tests  421 passed | 14 skipped (435)
+ Test Files  6 passed (6)
+== M5b, firefox
+   -      root.querySelector<HTMLElement>('.ripple')!,
+   +      document.createElement('div'),
+      Tests  697 passed | 14 skipped (711)
+ Test Files  6 passed (6)
+== M5c, firefox
+   -    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
+   +    useRipple(this, document.createElement('div'), target);
+      Tests  217 passed | 6 skipped (223)
+ Test Files  4 passed (4)
+
+######## mut-webkit
+== M1, webkit
+   -    ]);
+   +    ], { delegatesFocus: false });
+      Tests  697 passed | 14 skipped (711)
+ Test Files  6 passed (6)
+== M2, webkit
+   -      setDisabled,
+      Tests  27 failed | 670 passed | 14 skipped (711)
+     × should be the component's after the host's is set and lost
+     × should be the component's when the host's is set and lost before the first connect
+     × should be the component's when the loss, the source and the connect are in one task
+     × should dispatch no click to the wrapper
+     × should fire no focus event at it from a press
+     × should fire no focus event at it on focus()
+     × should give the anchor back the host's href and tabindex when re-enabled
+     × should give the anchor the link role
+     × should leave focus where it was on focus()
+     × should mark the anchor aria-disabled
+     × should not be focused by a press
+     × should remove the anchor href
+     × should stay the host's while the source changes, and then be the component's
+     × should stop a click on the anchor
+ FAIL  |browser/webkit (webkit)| tests/aria-own-value.browser.test.ts:128 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's after the host's is set and lost
+ FAIL  |browser/webkit (webkit)| tests/aria-own-value.browser.test.ts:128 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's after the host's is set and lost
+ FAIL  |browser/webkit (webkit)| tests/aria-own-value.browser.test.ts:142 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's when the loss, the source and the connect are in one task
+ FAIL  |browser/webkit (webkit)| tests/aria-own-value.browser.test.ts:142 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's when the loss, the source and the connect are in one task
+ FAIL  |browser/webkit (webkit)| tests/aria-own-value.browser.test.ts:156 > mx-link-icon-button aria-disabled, with "false" on the host > should be the component's when the host's is set and lost before the first connect
+ FAIL  |browser/webkit (webkit)| tests/aria-own-value.browser.test.ts:156 > mx-link-icon-button aria-disabled, with "true" on the host > should be the component's when the host's is set and lost before the first connect
+ FAIL  |browser/webkit (webkit)| tests/aria-own-value.browser.test.ts:167 > mx-link-icon-button aria-disabled, with "false" on the host > should stay the host's while the source changes, and then be the component's
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it from a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should leave focus where it was on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should not be focused by a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it from a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should leave focus where it was on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should not be focused by a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it from a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should leave focus where it was on focus()
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should not be focused by a press
+ FAIL  |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+ FAIL  |browser/webkit (webkit)| tests/button/link-icon-button.browser.test.ts:54 > mx-link-icon-button disabled > should remove the anchor href
+ FAIL  |browser/webkit (webkit)| tests/button/link-icon-button.browser.test.ts:60 > mx-link-icon-button disabled > should mark the anchor aria-disabled
+ FAIL  |browser/webkit (webkit)| tests/button/link-icon-button.browser.test.ts:66 > mx-link-icon-button disabled > should give the anchor the link role
+ FAIL  |browser/webkit (webkit)| tests/button/link-icon-button.browser.test.ts:86 > mx-link-icon-button disabled > should stop a click on the anchor
+ FAIL  |browser/webkit (webkit)| tests/button/link-icon-button.browser.test.ts:96 > mx-link-icon-button disabled > should give the anchor back the host's href and tabindex when re-enabled
+ Test Files  3 failed | 3 passed (6)
+== M3, webkit
+   -    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+   +    useHasSlottedPolyfill(this, []);
+      Tests  12 failed | 204 passed | 7 skipped (223)
+     × should end the text the trailing icon space before the trail
+     × should fire one click on a click on the icon
+     × should fire one click on a click on the trail
+     × should place the icon at the leading space
+     × should place the text after the icon
+     × should place the trail at the trailing space
+     × should size the icon
+ FAIL  |browser/webkit (webkit)| tests/search/search-bar.browser.test.ts:92 > mx-search-bar activation > should fire one click on a click on the icon
+ FAIL  |browser/webkit (webkit)| tests/search/search-bar.browser.test.ts:92 > mx-search-bar activation > should fire one click on a click on the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:109 > mx-search-bar content, ltr > should size the icon
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:109 > mx-search-bar content, rtl > should size the icon
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:120 > mx-search-bar content, ltr > should place the icon at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:120 > mx-search-bar content, rtl > should place the icon at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:140 > mx-search-bar content, ltr > should place the text after the icon
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:140 > mx-search-bar content, rtl > should place the text after the icon
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, ltr > should place the trail at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, rtl > should place the trail at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, ltr > should end the text the trailing icon space before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, rtl > should end the text the trailing icon space before the trail
+ Test Files  2 failed | 2 passed (4)
+== M4, webkit
+   -    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+   +    useHasSlottedPolyfill(this, []);
+      Tests  33 failed | 183 passed | 7 skipped (223)
+     × should centre the lead on its column at the leading space
+     × should centre the trail on its column at the trailing space
+     × should end the field before the trail
+     × should move Tab from the field through the trail to the results
+     × should start the field after the lead
+ FAIL  |browser/webkit (webkit)| tests/search/search-view.browser.test.ts:311 > mx-search-view results > should move Tab from the field through the trail to the results
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an button, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an button, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an icon, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an icon, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an button, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an button, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an icon, ltr > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, undefined layout, with an icon, rtl > should centre the lead on its column at the leading space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an button, ltr > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an button, rtl > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an icon, ltr > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, docked layout, with an icon, rtl > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an button, ltr > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an button, rtl > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an icon, ltr > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:386 > mx-search-view header content, undefined layout, with an icon, rtl > should start the field after the lead
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an button, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an button, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an icon, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an icon, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an button, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an button, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an icon, ltr > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, undefined layout, with an icon, rtl > should centre the trail on its column at the trailing space
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an button, ltr > should end the field before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an button, rtl > should end the field before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an icon, ltr > should end the field before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, docked layout, with an icon, rtl > should end the field before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an button, ltr > should end the field before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an button, rtl > should end the field before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an icon, ltr > should end the field before the trail
+ FAIL  |spec/webkit (webkit)| tests/search/search-view.spec.browser.test.ts:422 > mx-search-view header content, undefined layout, with an icon, rtl > should end the field before the trail
+ Test Files  2 failed | 2 passed (4)
+== M5a, webkit
+   -    useFABBehavior(this, anchor, root.querySelector<HTMLElement>('.ripple')!);
+   +    useFABBehavior(this, anchor, document.createElement('div'));
+      Tests  421 passed | 14 skipped (435)
+ Test Files  6 passed (6)
+== M5b, webkit
+   -      root.querySelector<HTMLElement>('.ripple')!,
+   +      document.createElement('div'),
+      Tests  697 passed | 14 skipped (711)
+ Test Files  6 passed (6)
+== M5c, webkit
+   -    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
+   +    useRipple(this, document.createElement('div'), target);
+      Tests  216 passed | 7 skipped (223)
+ Test Files  4 passed (4)
+
+######## failing rows, project label removed: chromium = firefox = webkit
+chromium: 72 rows, sha1 90087327ec11
+firefox: 72 rows, sha1 90087327ec11
+webkit: 72 rows, sha1 90087327ec11

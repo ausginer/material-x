@@ -1,0 +1,9 @@
+import { readFileSync } from 'node:fs';
+const [a, b] = process.argv.slice(2).map((f) => JSON.parse(readFileSync(f, 'utf8')));
+let n = 0;
+for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+  for (const p of new Set([...Object.keys(a[k] ?? {}), ...Object.keys(b[k] ?? {})])) {
+    if (a[k]?.[p] !== b[k]?.[p]) { n++; if (n <= 30) console.log(k, p, JSON.stringify(a[k]?.[p]), '→', JSON.stringify(b[k]?.[p])); }
+  }
+}
+console.log('differences', n);

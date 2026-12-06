@@ -195,6 +195,34 @@ describe('mx-split-button open', () => {
   });
 });
 
+describe('mx-split-button chevron', () => {
+  function readChevronTransform(splitButton: HTMLElement): string {
+    return getComputedStyle(
+      getMember(splitButton, 'trailing').querySelector('mx-icon')!,
+    ).transform;
+  }
+
+  it('should turn the chevron 180° while open', async () => {
+    const splitButton = createSplitButton({ open: '' });
+    await nextFrame();
+    await settleAnimations(splitButton);
+
+    expect(readChevronTransform(splitButton)).toBe(
+      'matrix(-1, 0, 0, -1, 0, 0)',
+    );
+  });
+
+  it('should turn the chevron back when it closes', async () => {
+    const splitButton = createSplitButton({ open: '' });
+    await nextFrame();
+    splitButton.open = false;
+    await nextFrame();
+    await settleAnimations(splitButton);
+
+    expect(readChevronTransform(splitButton)).toBe('none');
+  });
+});
+
 // Only Chromium exposes its accessibility tree to the test.
 describe.runIf(server.browser === 'chromium')(
   'mx-split-button accessibility tree',

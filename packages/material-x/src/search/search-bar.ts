@@ -13,9 +13,9 @@ import {
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { useARIAReferences, withoutReferences } from './aria-references.ts';
 import template from './search-bar.tpl.html' with { type: 'html' };
 import styles from './styles/bar/main.css.ts' with { type: 'css' };
+import { useARIAReferences, withoutReferences } from './utils.ts';
 
 export type SearchBarProperties = EmptyObject;
 export type SearchBarEvents = EmptyObject;
@@ -54,16 +54,18 @@ const SearchBarConstructor: Composed<
 export default class SearchBar extends SearchBarConstructor {
   constructor() {
     super();
-    useCore(this, [template], {}, [styles], { delegatesFocus: true });
+    const root = useCore(this, [template], {}, [styles], {
+      delegatesFocus: true,
+    });
 
-    const target = this.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
+    const target = root.querySelector<HTMLButtonElement>('.host')!;
 
     useARIA(this, target, withoutReferences);
     const resolveReferences = useARIAReferences(this, [target], [target]);
     useEvents(this, { focus: resolveReferences }, target);
     useFocusForwarding(this, target);
-    useRipple(this, target, target);
-    useHasSlottedPolyfill(this);
+    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }
 }
 

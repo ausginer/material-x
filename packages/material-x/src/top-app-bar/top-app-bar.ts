@@ -1,4 +1,6 @@
-import { ControlledElement, internals, use } from '@ydinjs/core/element.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import { useIntersectionObserver } from '@ydinjs/core/controllers/useIntersectionObserver.js';
+import { ControlledElement, internals } from '@ydinjs/core/element.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
@@ -53,35 +55,34 @@ const SCROLL_OBSERVER_OPTIONS: IntersectionObserverInit = {
 export default class TopAppBar extends ControlledElement {
   constructor() {
     super();
-    useCore(this, [template], {}, [defaultStyles]);
-    useHasSlottedPolyfill(this);
+    const root = useCore(this, [template], {}, [defaultStyles]);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
 
     // The popover is in the top layer, where the page's styles don't move it and
     // its containing block is the document's initial one rather than the host.
-    const scrollStart =
-      this.shadowRoot!.querySelector<HTMLElement>('.scroll-start')!;
-    const observer = new IntersectionObserver((entries) => {
-      toggleState(
-        internals(this),
-        'scrolled',
-        entries.at(-1)!.boundingClientRect.top < 0,
-      );
-    }, SCROLL_OBSERVER_OPTIONS);
+    const scrollStart = root.querySelector<HTMLElement>('.scroll-start')!;
 
-    use(this, {
-      connected() {
-        // Another element's connect callback can have removed the host already,
-        // and a disconnected popover can't be shown.
-        if (scrollStart.isConnected) {
-          // A disconnect hides the popover.
-          scrollStart.showPopover();
-          observer.observe(scrollStart);
-        }
-      },
-      disconnected() {
-        observer.disconnect();
-      },
+    useConnected(this, () => {
+      // Another element's connect callback can have removed the host already,
+      // and a disconnected popover can't be shown.
+      if (scrollStart.isConnected) {
+        // A disconnect hides the popover.
+        scrollStart.showPopover();
+      }
     });
+
+    useIntersectionObserver(
+      this,
+      (entries) => {
+        toggleState(
+          internals(this),
+          'scrolled',
+          entries.at(-1)!.boundingClientRect.top < 0,
+        );
+      },
+      SCROLL_OBSERVER_OPTIONS,
+      scrollStart,
+    );
   }
 }
 

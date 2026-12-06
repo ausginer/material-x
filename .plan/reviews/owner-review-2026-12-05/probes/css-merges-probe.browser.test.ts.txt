@@ -1,0 +1,106 @@
+// Reviewer's probe, #560's merges: computed styles of the sheets that the
+// merges nest, written per engine. Not a row: copied into tests/ for one run.
+import { expect, it } from 'vitest';
+import { commands, page } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/icon/icon.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/navigation/navigation-rail.ts';
+import { createView } from './search/search.fixtures.ts';
+
+const ICON = '<mx-icon slot="icon">home</mx-icon>';
+const FIXTURES: readonly string[] = [
+  '<mx-button disabled>A</mx-button>',
+  `<mx-button color="outlined" disabled><mx-icon slot="icon">add</mx-icon>A</mx-button>`,
+  '<mx-switch-button checked>A</mx-switch-button>',
+  `<mx-switch-button checked color="tonal"><mx-icon slot="icon">add</mx-icon>A</mx-switch-button>`,
+  '<mx-switch-button checked disabled>A</mx-switch-button>',
+  '<mx-switch-icon-button checked><mx-icon>add</mx-icon></mx-switch-icon-button>',
+  '<mx-switch-icon-button checked disabled><mx-icon>add</mx-icon></mx-switch-icon-button>',
+  '<mx-icon-button disabled><mx-icon>add</mx-icon></mx-icon-button>',
+  '<mx-link-icon-button href="#" disabled><mx-icon>add</mx-icon></mx-link-icon-button>',
+  '<mx-link-button href="#" disabled>A</mx-link-button>',
+  `<mx-navigation-bar><mx-navigation-item selected href="#">A${ICON}</mx-navigation-item><mx-navigation-item href="#">B${ICON}</mx-navigation-item></mx-navigation-bar>`,
+  `<mx-navigation-bar layout="horizontal"><mx-navigation-item selected href="#">A${ICON}</mx-navigation-item><mx-navigation-item href="#">B${ICON}</mx-navigation-item></mx-navigation-bar>`,
+  `<mx-navigation-rail expanded><mx-navigation-item selected href="#">A${ICON}</mx-navigation-item><mx-navigation-item href="#">B</mx-navigation-item></mx-navigation-rail>`,
+  `<mx-navigation-rail><mx-navigation-item selected href="#">A${ICON}</mx-navigation-item></mx-navigation-rail>`,
+];
+
+function settle(root: Document | ShadowRoot): void {
+  for (const animation of root.getAnimations()) {
+    if (animation.effect?.getComputedTiming().iterations === Infinity) {
+      animation.pause();
+      animation.currentTime = 0;
+    } else {
+      animation.finish();
+    }
+  }
+}
+
+function read(scope: ParentNode, out: Record<string, unknown>, path: string): void {
+  [...scope.querySelectorAll('*')].forEach((element, index) => {
+    const key = `${path}/${index}:${element.localName}.${element.className}`;
+    for (const pseudo of [null, '::before', '::after', '::backdrop']) {
+      if (pseudo === '::backdrop' && element.localName !== 'dialog') continue;
+      const style = getComputedStyle(element, pseudo);
+      const values: Record<string, string> = {};
+      for (let i = 0; i < style.length; i += 1) {
+        const name = style.item(i);
+        values[name] = style.getPropertyValue(name);
+      }
+      out[`${key}${pseudo ?? ''}`] = values;
+    }
+    if (element.shadowRoot) {
+      settle(element.shadowRoot);
+      read(element.shadowRoot, out, `${key}#`);
+    }
+  });
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const ua = navigator.userAgent;
+const engine = ua.includes('Firefox') ? 'firefox' : ua.includes('Chrome') ? 'chromium' : 'webkit';
+
+it('should dump computed styles', async () => {
+  await page.viewport(1000, 800);
+  const out: Record<string, unknown> = {};
+  const modes = engine === 'webkit' ? [false] : [false, true];
+  for (const forced of modes) {
+    // oxlint-disable-next-line no-await-in-loop
+    await commands.emulateForcedColors(forced);
+    for (const [index, fixture] of FIXTURES.entries()) {
+      document.body.innerHTML = fixture;
+      // oxlint-disable-next-line no-await-in-loop
+      await wait(150);
+      settle(document);
+      read(document.body, out, `${forced ? 'forced' : 'none'}/${index}`);
+    }
+    const views = [
+      { lead: 'icon', trail: 'button', results: 3 },
+      { layout: 'docked', lead: 'button', trail: 'icon', results: 3 },
+      { layout: 'docked', lead: 'icon', results: 2, dir: 'rtl' },
+      { trail: 'icon', dir: 'rtl' },
+    ] as const;
+    for (const [index, options] of views.entries()) {
+      document.body.innerHTML = '';
+      // oxlint-disable-next-line no-await-in-loop
+      const { view } = await createView(options);
+      view.showModal();
+      // oxlint-disable-next-line no-await-in-loop
+      await wait(300);
+      settle(document);
+      read(document.body, out, `${forced ? 'forced' : 'none'}/view${index}`);
+      view.close();
+    }
+  }
+  await commands.emulateForcedColors(false);
+  document.body.innerHTML = '';
+  console.log('PROBE keys', engine, Object.keys(out).length);
+  await expect(JSON.stringify(out, null, 1)).toMatchFileSnapshot(`./zz-css-out/${engine}.json`);
+});
