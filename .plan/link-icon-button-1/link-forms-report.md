@@ -189,3 +189,11 @@ Chromium unless named, the narrowest files, under the container's load:
 - **What the images draw,** recorded locally in Chromium and viewed, then removed. The link icon buttons draw the icon button's edges, with the icon in `LinkText`, and the outlined one's own border in `LinkText` too. Disabled, edge and icon are `GrayText`. The link FABs draw the FAB's 1px `CanvasText` edge, with the icon and the label in `LinkText`. `LinkText` is the engine's forced color on a link where the package colors nothing, which `RD-123` property 2 states, and `mx-link-button` in `forced-colors-buttons` draws its label in it too.
 - **Baselines.** A `record-baselines` run proposes the three images. The file's existing images differ from this machine's rendering, as the forced-colors feature proof recorded, and weren't overwritten.
 - **Checks.** `just typecheck` clean, and format and lint on the changed file: no error.
+
+## `main` merged at `e035ef8b7`, 2026-12-06
+
+**Written by the implementer,** on the coordinator's task: `verify` run 47663288886 on `b18421af4` failed one row in Chromium, Firefox and WebKit, `tests/traits-baseline.browser.test.ts`, _"should keep the runtime shape of every element"_. The run tests the pull request's merge with `main`, which had taken #542 (`mx-search-bar` and `mx-search-view`). Its log shows the mismatch as `SearchViewLike` keys absent from the branch's snapshot.
+
+- **`42927d45e` merges `origin/main` at `e035ef8b7`,** with no conflict. `aube install` follows, for material-x's manifest.
+- **`61e195217` regenerates `tests/__snapshots__/traits-baseline.json`** in Chromium. The merge already holds both sides' entries, and the regeneration adds `"SearchViewLike": false` to the two link forms' entries. Against `main`, the file adds `mx-link-fab` and `mx-link-icon-button` and removes nothing. Against `b18421af4`, it adds `mx-search-bar`, `mx-search-view` and every entry's `SearchViewLike` key, and removes nothing.
+- **Checks.** The traits row passes in Chromium, Firefox and WebKit, each engine its own run.
