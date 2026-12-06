@@ -6,12 +6,13 @@ import { pixels } from '../../browser.ts';
 import {
   CHECKABLE_SPEC_CASES,
   type CheckableSpecCase,
-} from './CheckableCore.spec.fixtures.ts';
+} from './checkbox-radio.spec.fixtures.ts';
 
 /**
- * Visual contract shared by every `CheckableCore` element: the touch target is
- * the tokenized state-layer box, it is fully rounded, and the glyph is rendered
- * at its icon size: the radio's token, and the checkbox's size given by hand.
+ * The drawing that `mx-checkbox` and `mx-radio` share, not the core's: the
+ * touch target is the tokenized state-layer box, it is fully rounded, and the
+ * glyph is rendered at its icon size: the radio's token, and the checkbox's
+ * size given by hand.
  * Component-specific tokens (the checkbox outline and container box, the radio
  * glyph geometry) live in each variant's spec.
  */

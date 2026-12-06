@@ -4,12 +4,14 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreTraits,
   useCheckableBehavior,
   type CheckableCoreProps,
   useCheckableCore,
 } from '../core/elements/CheckableCore.ts';
+import focusIndicatorStyles from '../core/elements/styles/main.css.ts' with { type: 'css' };
 import '../icon/icon.ts';
 import radioTemplate from './radio.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -37,20 +39,23 @@ const RadioConstructor: Composed<
  * application is responsible for updating `checked` in response to
  * `change`/`input` events.
  *
+ * **The element is the radio button.** It takes focus and is announced as a
+ * radio button. Name it with a `<label for>`, a wrapping `<label>`,
+ * `aria-label` or `aria-labelledby` on the element. `Space` activates it, and
+ * no other key does.
+ *
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display. Nothing
  * else changes either, a form reset included. Set `error` and `required`
  * rather than `aria-invalid` and `aria-required` on the host.
  *
  * **Form participation.** The element is form-associated and submits its
- * `value` when `checked`. It can be associated with an external `<label>`
- * via the standard `for`/`id` mechanism.
+ * `value` when `checked`.
  *
- * **Single selection is not enforced.** Each radio renders its own
- * `<input type="radio">` inside its own shadow root, so native radio grouping
- * does not apply: same-named radios can all be `checked` at once. Enforcing one
- * selection per group, arrow-key roving, and `role="radiogroup"` semantics are
- * the host application's responsibility.
+ * **Single selection is not enforced.** Each radio is its own control, so
+ * native radio grouping does not apply: same-named radios can all be `checked`
+ * at once. Enforcing one selection per group, arrow-key roving, and
+ * `role="radiogroup"` semantics are the host application's responsibility.
  *
  * @attr {boolean} checked - Whether this radio button is selected.
  * @attr {boolean} disabled - Disables interaction and form participation.
@@ -68,7 +73,9 @@ const RadioConstructor: Composed<
  * @cssprop --md-radio-check-duration - Overrides selection animation duration.
  * @cssprop --md-radio-check-easing - Overrides selection animation easing.
  *
- * @csspart impl - Internal host element (the visible radio control).
+ * @state checked - The radio button is selected.
+ * @state error - `error` is set.
+ * @state pressed - `Space` is held down on the radio button.
  *
  * @event change - Fired after `input` when the user activates an unchecked
  * radio.
@@ -82,13 +89,18 @@ export default class Radio extends RadioConstructor {
 
   constructor() {
     super();
-    const root = useCheckableCore(this, [radioTemplate], {}, [defaultStyles]);
-    const target = root.querySelector<HTMLInputElement>('#input')!;
+    const root = useCheckableCore(this, [radioTemplate], { role: 'radio' }, [
+      focusIndicatorStyles,
+      defaultStyles,
+    ]);
     useCheckableBehavior(
       this,
-      target,
-      root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLButtonElement>('#activator')!,
+      root.querySelector<HTMLElement>('.off')!,
+      [],
+      false,
     );
+    useRipple(this, root.querySelector<HTMLElement>('.ripple')!);
   }
 }
 

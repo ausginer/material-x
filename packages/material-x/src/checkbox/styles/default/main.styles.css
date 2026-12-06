@@ -22,7 +22,8 @@
   position: relative; /* For ripple */
 
   &::after {
-    content: '';
+    /* No alternative text, so the box adds no node inside the checkbox. */
+    content: '' / '';
     pointer-events: none;
     /* The outline is drawn inside the container, so the token is the full
      * border-box size (M3: 18dp container with a 2dp outline within it). */
@@ -41,11 +42,12 @@
 }
 
 /*
- * The input draws nothing and is the press target, which the shared sheet
- * sizes and places on the host's box.
+ * The core's activator fills the host's box and contains the parts, so it lays
+ * them out on the host's grid.
  */
-.input {
-  all: unset;
+.activator {
+  display: grid;
+  grid-template: 1fr / 1fr;
 }
 
 :host::after,
@@ -64,17 +66,6 @@
 
 :host {
   /*
-   * The focus layer: the focused state's state layer, on the focus indicator's
-   * trigger: a keyboard-focused input, read from a later sibling, because Firefox
-   * doesn't match `:host:has()`. It is more specific than the ripple's hover rule, so it shows over
-   * hover.
-   */
-  .input:focus-visible ~ .ripple::before {
-    background-color: var(--_focus-layer-color);
-    opacity: var(--_focus-layer-opacity);
-  }
-
-  /*
    * The press wave: the pressed state's state layer, the same for a pointer and
    * a keyboard activation, hovered or not. It is more specific than the ripple's
    * rule. The ripple's fade animates the opacity from this value.
@@ -85,6 +76,16 @@
   }
 }
 
+/*
+ * The focus layer: the focused state's state layer, on the focus indicator's
+ * trigger, a keyboard-focused host. It is more specific than the ripple's hover
+ * rule, so it shows over hover.
+ */
+:host(:focus-visible) .activator .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_focus-layer-opacity);
+}
+
 /* The focus indicator's box: the host's, so the outline is drawn as around the host. */
 .indicator {
   grid-area: 1 / 1;
@@ -93,7 +94,7 @@
   pointer-events: none;
 }
 
-.input:focus-visible ~ .indicator {
+:host(:focus-visible) .indicator {
   outline: var(--_indicator-thickness) solid var(--_indicator-color);
   outline-offset: var(--_indicator-outline-offset);
 }

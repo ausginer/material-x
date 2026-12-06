@@ -1,15 +1,21 @@
-import { describe, expect, it } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
 import '../../../src/checkbox/checkbox.ts';
 import '../../../src/radio/radio.ts';
+import '../../../src/switch/switch.ts';
+import { nextFrame } from '../../browser.ts';
 
 /**
- * Shared behavior contract for `CheckableCore`-derived elements. `mx-checkbox`
- * and `mx-radio` both wire the same core (checked/value/name/disabled sync,
- * native activation sequence, custom state, form participation); their own
- * suites cover only their deltas.
+ * The shared behavior contract of `CheckableCore`: `mx-checkbox`, `mx-radio`
+ * and `mx-switch` are each the control, with the same focus, `Space`, events
+ * and form participation (`repo:RD-133`). Their own suites cover only their
+ * deltas: the switch's `Enter`, the radio's inert checked activation, and the
+ * checkbox's mixed state.
  */
-const CHECKABLE_TAGS = ['mx-checkbox', 'mx-radio'] as const;
+const CHECKABLE_TAGS = ['mx-checkbox', 'mx-radio', 'mx-switch'] as const;
+
+/** The elements that no key but `Space` activates. */
+const SPACE_ONLY_TAGS = ['mx-checkbox', 'mx-radio'] as const;
 
 type CheckableTag = (typeof CHECKABLE_TAGS)[number];
 
@@ -19,63 +25,75 @@ type CheckableHost = HTMLElement & {
   value: string | null;
 };
 
-function createCheckable(tag: CheckableTag): CheckableHost {
+function createCheckable(
+  tag: CheckableTag,
+  parent: Element = document.body,
+): CheckableHost {
   const element = document.createElement(tag) as CheckableHost;
-  document.body.append(element);
+  element.setAttribute('aria-label', 'Choice');
+  element.style.margin = '24px';
+  parent.append(element);
   return element;
 }
 
-function getControl(element: HTMLElement): HTMLInputElement {
-  const control = element.shadowRoot!.querySelector<HTMLInputElement>('#input');
-
-  if (!control) {
-    throw new Error('Missing internal control');
-  }
-
-  return control;
-}
-
-type EventRecording = Readonly<{
-  events: readonly Event[];
-  /**
-   * `composedPath()[0]` per event: the node the event actually originated from,
-   * observed from a host listener. Retargeting rewrites `target` to the host,
-   * so the composed path is the only way to assert the internal origin.
-   */
-  origins: readonly EventTarget[];
-}>;
-
-function recordEvents(target: HTMLElement): EventRecording {
-  const events: Event[] = [];
-  const origins: EventTarget[] = [];
+/** The names of the events of an activation that reach `element`. */
+function recordEvents(element: HTMLElement): string[] {
+  const events: string[] = [];
 
   for (const type of ['click', 'input', 'change']) {
-    target.addEventListener(type, (event) => {
-      events.push(event);
-      origins.push(event.composedPath()[0]!);
+    element.addEventListener(type, () => {
+      events.push(type);
     });
   }
 
-  return { events, origins };
+  return events;
 }
 
-describe.each(CHECKABLE_TAGS)('%s state synchronization', (tag) => {
-  it('should synchronize the checked property to the control', () => {
-    const element = createCheckable(tag);
-
-    element.checked = true;
-
-    expect(getControl(element).checked).toBe(true);
+/** Adds a window capture `click` listener for the test. */
+function atWindowCapture(listener: (event: MouseEvent) => void): void {
+  addEventListener('click', listener, { capture: true });
+  onTestFinished(() => {
+    removeEventListener('click', listener, { capture: true });
   });
+}
 
-  it('should synchronize the checked attribute to the control', () => {
-    const element = createCheckable(tag);
+async function pressCentre(element: Element): Promise<void> {
+  const { left, top, width, height } = element.getBoundingClientRect();
+  await commands.pointerPress(
+    Math.round(left + width / 2),
+    Math.round(top + height / 2),
+  );
+  await commands.pointerRelease();
+}
 
-    element.toggleAttribute('checked', true);
+function addLabel(element: HTMLElement): HTMLLabelElement {
+  const label = document.createElement('label');
+  label.htmlFor = 'control';
+  label.textContent = 'Choice';
+  element.id = 'control';
+  element.before(label);
+  return label;
+}
 
-    expect(getControl(element).checked).toBe(true);
-  });
+/** Waits until a frame leaves the page's scroll where it was, then resets it. */
+async function settleScroll(): Promise<void> {
+  const before = scrollY;
+  await nextFrame();
+  await nextFrame();
 
+  if (scrollY !== before) {
+    await settleScroll();
+    return;
+  }
+
+  scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe.each(CHECKABLE_TAGS)('%s state', (tag) => {
   it('should expose checked as a host custom state', () => {
     const element = createCheckable(tag);
 
@@ -93,30 +111,6 @@ describe.each(CHECKABLE_TAGS)('%s state synchronization', (tag) => {
     expect(element.matches(':state(checked)')).toBe(false);
   });
 
-  it('should reflect the value attribute to the control', () => {
-    const element = createCheckable(tag);
-
-    element.setAttribute('value', 'accepted');
-
-    expect(getControl(element).value).toBe('accepted');
-  });
-
-  it('should reflect the name attribute to the control', () => {
-    const element = createCheckable(tag);
-
-    element.setAttribute('name', 'agreement');
-
-    expect(getControl(element).name).toBe('agreement');
-  });
-
-  it('should reflect the disabled property to the control', () => {
-    const element = createCheckable(tag);
-
-    element.disabled = true;
-
-    expect(getControl(element).disabled).toBe(true);
-  });
-
   it('should match the disabled pseudo-class when disabled', () => {
     const element = createCheckable(tag);
 
@@ -126,127 +120,277 @@ describe.each(CHECKABLE_TAGS)('%s state synchronization', (tag) => {
   });
 });
 
+describe.each(CHECKABLE_TAGS)('%s focus', (tag) => {
+  it('should be reached by Tab', async () => {
+    const before = document.createElement('button');
+    document.body.append(before);
+    const element = createCheckable(tag);
+
+    before.focus();
+    await userEvent.tab();
+
+    expect(document.activeElement).toBe(element);
+  });
+
+  it('should take focus by focus(), with no focused element in its shadow root', () => {
+    const element = createCheckable(tag);
+
+    element.focus();
+
+    expect([
+      document.activeElement === element,
+      element.shadowRoot!.activeElement,
+    ]).toStrictEqual([true, null]);
+  });
+
+  it('should not delegate focus', () => {
+    expect(createCheckable(tag).shadowRoot!.delegatesFocus).toBe(false);
+  });
+
+  it('should take focus on a press with no ring', async () => {
+    const element = createCheckable(tag);
+
+    await pressCentre(element);
+
+    expect([
+      document.activeElement === element,
+      element.shadowRoot!.activeElement,
+      element.matches(':focus-visible'),
+    ]).toStrictEqual([true, null, false]);
+  });
+
+  it("should keep the consumer's tabindex", () => {
+    const element = document.createElement(tag);
+    element.setAttribute('tabindex', '-1');
+    document.body.append(element);
+
+    expect(element.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it.each([
+    [
+      'its own disabled',
+      (element: CheckableHost) => {
+        element.disabled = true;
+      },
+    ],
+    [
+      'a disabled fieldset',
+      (element: CheckableHost) => {
+        const fieldset = document.createElement('fieldset');
+        element.replaceWith(fieldset);
+        fieldset.append(element);
+        fieldset.disabled = true;
+      },
+    ],
+  ])('should not be reached by Tab with %s', async (_, disable) => {
+    const before = document.createElement('button');
+    document.body.append(before);
+    const element = createCheckable(tag);
+    disable(element);
+
+    before.focus();
+    await userEvent.tab();
+
+    expect(document.activeElement).not.toBe(element);
+  });
+});
+
+describe.each(CHECKABLE_TAGS)('%s Space', (tag) => {
+  it('should match :state(pressed) while Space is held down', async () => {
+    const element = createCheckable(tag);
+
+    element.focus();
+    await userEvent.keyboard('{Space>}');
+    const held = element.matches(':state(pressed)');
+    await userEvent.keyboard('{/Space}');
+
+    expect([held, element.matches(':state(pressed)')]).toStrictEqual([
+      true,
+      false,
+    ]);
+  });
+
+  it('should fire click, input and change at its keyup', async () => {
+    const element = createCheckable(tag);
+    const events = recordEvents(element);
+
+    element.focus();
+    await userEvent.keyboard('{Space>}');
+    const atKeydown = [...events];
+    await userEvent.keyboard('{/Space}');
+
+    expect([atKeydown, events]).toStrictEqual([
+      [],
+      ['click', 'input', 'change'],
+    ]);
+  });
+
+  it('should fire nothing when Space went down elsewhere', async () => {
+    const before = document.createElement('button');
+    document.body.append(before);
+    const element = createCheckable(tag);
+    const events = recordEvents(element);
+
+    before.focus();
+    await userEvent.keyboard('{Space>}');
+    element.focus();
+    await userEvent.keyboard('{/Space}');
+
+    expect(events).toStrictEqual([]);
+  });
+
+  it('should fire nothing at the keyup after a blur while Space is held', async () => {
+    const after = document.createElement('button');
+    const element = createCheckable(tag);
+    document.body.append(after);
+    const events = recordEvents(element);
+
+    element.focus();
+    await userEvent.keyboard('{Space>}');
+    after.focus();
+    element.focus();
+    await userEvent.keyboard('{/Space}');
+
+    expect(events).toStrictEqual([]);
+  });
+});
+
+describe.each(SPACE_ONLY_TAGS)('%s other keys', (tag) => {
+  it.each([
+    'Enter',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'Home',
+    'End',
+  ])('should fire nothing on %s', async (key) => {
+    // The key scrolls the page, as it does on a native control, and the smooth
+    // scroll would move the next row's element under its press.
+    onTestFinished(settleScroll);
+    const element = createCheckable(tag);
+    // A same-named sibling, which a native radio would move to.
+    const sibling = createCheckable(tag);
+    element.setAttribute('name', 'group');
+    sibling.setAttribute('name', 'group');
+    const events: string[] = [];
+
+    for (const control of [element, sibling]) {
+      for (const type of ['click', 'input', 'change']) {
+        control.addEventListener(type, () => {
+          events.push(type);
+        });
+      }
+    }
+
+    element.focus();
+    await userEvent.keyboard(`{${key}}`);
+
+    expect(events).toStrictEqual([]);
+  });
+
+  it('should not submit its form on Enter', async () => {
+    const form = document.createElement('form');
+    document.body.append(form);
+    const element = createCheckable(tag, form);
+    form.append(document.createElement('button'));
+    let submitted = false;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submitted = true;
+    });
+
+    element.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(submitted).toBe(false);
+  });
+});
+
 describe.each(CHECKABLE_TAGS)('%s activation', (tag) => {
-  it('should expose the native activation sequence on control click', () => {
+  it.each([
+    [
+      'a press',
+      async (element: CheckableHost) => {
+        await pressCentre(element);
+      },
+    ],
+    [
+      'Space',
+      async (element: CheckableHost) => {
+        element.focus();
+        await userEvent.keyboard(' ');
+      },
+    ],
+    [
+      'a click on its <label for>',
+      async (element: CheckableHost) => {
+        await userEvent.click(addLabel(element));
+      },
+    ],
+  ])('should fire click, input and change on %s', async (_, activate) => {
     const element = createCheckable(tag);
-    const { events } = recordEvents(element);
+    const events = recordEvents(element);
 
-    getControl(element).click();
+    await activate(element);
 
-    expect(events.map(({ type }) => type)).toEqual([
-      'click',
-      'input',
-      'change',
-    ]);
+    expect(events).toStrictEqual(['click', 'input', 'change']);
   });
 
-  it('should expose one activation sequence for real pointer interaction', async () => {
+  it('should fire click, input and change before click() returns', () => {
     const element = createCheckable(tag);
-    const { events } = recordEvents(element);
-
-    await userEvent.click(getControl(element));
-
-    expect(events.map(({ type }) => type)).toEqual([
-      'click',
-      'input',
-      'change',
-    ]);
-  });
-
-  it('should expose one activation sequence on host click', () => {
-    const element = createCheckable(tag);
-    const { events } = recordEvents(element);
+    const events = recordEvents(element);
 
     element.click();
 
-    expect(events.map(({ type }) => type)).toEqual([
-      'click',
-      'input',
-      'change',
-    ]);
+    expect(events).toStrictEqual(['click', 'input', 'change']);
   });
 
-  it('should retarget a host click to the internal control', () => {
+  it('should fire neither input nor change when a listener cancels the click', () => {
     const element = createCheckable(tag);
-    const { origins } = recordEvents(element);
+    const events = recordEvents(element);
+    element.addEventListener('click', (event) => {
+      event.preventDefault();
+    });
 
     element.click();
 
-    expect(origins[0]).toBe(getControl(element));
+    expect(events).toStrictEqual(['click']);
   });
 
-  it('should activate the internal control through an external label', () => {
+  it('should give a window capture listener a click aimed at the host and then its replacement', () => {
     const element = createCheckable(tag);
-    element.id = `${tag}-control`;
-    const label = document.createElement('label');
-    label.htmlFor = element.id;
-    document.body.prepend(label);
-    const { events, origins } = recordEvents(element);
+    const origins: string[] = [];
+    atWindowCapture((event) => {
+      origins.push(
+        event.composedPath()[0] === element ? 'host' : 'shadow tree',
+      );
+    });
 
-    label.click();
+    element.click();
 
-    expect(events.map(({ type }) => type)).toEqual([
-      'click',
-      'input',
-      'change',
-    ]);
-    expect(origins[0]).toBe(getControl(element));
+    expect(origins).toStrictEqual(['host', 'shadow tree']);
   });
 
-  it('should preserve the native event interfaces', () => {
-    const element = createCheckable(tag);
-    const { events } = recordEvents(element);
-
-    getControl(element).click();
-
-    expect(events[0]).toBeInstanceOf(PointerEvent);
-    expect(events[1]?.constructor).toBe(Event);
-    expect(events[2]?.constructor).toBe(Event);
-  });
-
-  it('should preserve the native event flags', () => {
-    const element = createCheckable(tag);
-    const { events } = recordEvents(element);
-
-    getControl(element).click();
-
-    expect(
-      events.map(({ bubbles, cancelable, composed }) => ({
-        bubbles,
-        cancelable,
-        composed,
-      })),
-    ).toEqual([
-      { bubbles: true, cancelable: true, composed: true },
-      { bubbles: true, cancelable: false, composed: true },
-      { bubbles: true, cancelable: false, composed: false },
-    ]);
-  });
-
-  it('should leave the host and the control unchecked after a click without a handler', () => {
+  it('should leave checked unset after a click without a handler', () => {
     const element = createCheckable(tag);
 
     element.click();
 
-    expect([element.checked, getControl(element).checked]).toEqual([
-      false,
-      false,
-    ]);
+    expect(element.checked).toBe(false);
   });
 
-  it('should leave the host and the control unchecked after a Space press without a handler', async () => {
+  it('should leave checked unset after a Space press without a handler', async () => {
     const element = createCheckable(tag);
 
     element.focus();
     await userEvent.keyboard(' ');
 
-    expect([element.checked, getControl(element).checked]).toEqual([
-      false,
-      false,
-    ]);
+    expect(element.checked).toBe(false);
   });
 
-  it('should leave the host and the control checked when a change handler sets checked', () => {
+  it('should keep checked when a change handler sets it', () => {
     const element = createCheckable(tag);
     element.addEventListener('change', () => {
       element.checked = true;
@@ -254,43 +398,88 @@ describe.each(CHECKABLE_TAGS)('%s activation', (tag) => {
 
     element.click();
 
-    expect([element.checked, getControl(element).checked]).toEqual([
-      true,
-      true,
-    ]);
+    expect(element.checked).toBe(true);
   });
 
-  it('should activate with a real Space key press', async () => {
+  it('should preserve the native event interfaces', () => {
     const element = createCheckable(tag);
-    const { events } = recordEvents(element);
+    const events: Event[] = [];
 
-    getControl(element).focus();
-    await userEvent.keyboard(' ');
-
-    expect(events.map(({ type }) => type)).toEqual([
-      'click',
-      'input',
-      'change',
-    ]);
-  });
-
-  it('should suppress activation when disabled', () => {
-    const element = createCheckable(tag);
-    element.disabled = true;
-    const { events } = recordEvents(element);
+    for (const type of ['click', 'input', 'change']) {
+      element.addEventListener(type, (event) => {
+        events.push(event);
+      });
+    }
 
     element.click();
 
-    expect(getControl(element).checked).toBe(false);
-    expect(events).toHaveLength(0);
+    expect([
+      events[0] instanceof PointerEvent,
+      events[1]?.constructor,
+      events[2]?.constructor,
+    ]).toStrictEqual([true, Event, Event]);
   });
 
-  it('should delegate focus to the native control', () => {
+  it('should preserve the native event flags', () => {
     const element = createCheckable(tag);
+    const events: Event[] = [];
 
-    element.focus();
+    for (const type of ['click', 'input', 'change']) {
+      element.addEventListener(type, (event) => {
+        events.push(event);
+      });
+    }
 
-    expect(element.shadowRoot?.activeElement).toBe(getControl(element));
+    element.click();
+
+    expect(
+      events.map(({ bubbles, cancelable, composed }) => ({
+        bubbles,
+        cancelable,
+        composed,
+      })),
+    ).toStrictEqual([
+      { bubbles: true, cancelable: true, composed: true },
+      { bubbles: true, cancelable: false, composed: true },
+      { bubbles: true, cancelable: false, composed: false },
+    ]);
+  });
+
+  it('should fire nothing on a click when disabled', () => {
+    const element = createCheckable(tag);
+    element.disabled = true;
+    const events = recordEvents(element);
+
+    element.click();
+
+    expect(events).toStrictEqual([]);
+  });
+});
+
+describe.each(['mx-checkbox', 'mx-switch'] as const)(
+  '%s checked activation',
+  (tag) => {
+    it('should fire click, input and change while checked', () => {
+      const element = createCheckable(tag);
+      element.checked = true;
+      const events = recordEvents(element);
+
+      element.click();
+
+      expect(events).toStrictEqual(['click', 'input', 'change']);
+    });
+  },
+);
+
+describe('mx-radio checked activation', () => {
+  it('should fire click and neither input nor change while checked', () => {
+    const element = createCheckable('mx-radio');
+    element.checked = true;
+    const events = recordEvents(element);
+
+    element.click();
+
+    expect(events).toStrictEqual(['click']);
   });
 });
 
