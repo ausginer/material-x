@@ -1,6 +1,5 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   internals,
@@ -9,12 +8,14 @@ import {
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreTraits,
   useCheckableBehavior,
   type CheckableCoreProps,
   useCheckableCore,
 } from '../core/elements/CheckableCore.ts';
+import focusIndicatorStyles from '../core/elements/styles/main.css.ts' with { type: 'css' };
 // oxlint-disable-next-line import/no-duplicates
 import '../icon/icon.ts';
 import type Icon from '../icon/icon.ts';
@@ -53,7 +54,12 @@ const CheckboxConstructor: Composed<
  * **`indeterminate` takes visual priority over `checked`.** When `indeterminate`
  * is set, the indeterminate icon is shown regardless of the `checked` value.
  * To reflect a definite checked/unchecked state, the controller must first
- * clear `indeterminate`.
+ * clear `indeterminate`. While it is set, the checkbox is announced as mixed.
+ *
+ * **The element is the checkbox.** It takes focus and is announced as a
+ * checkbox. Name it with a `<label for>`, a wrapping `<label>`, `aria-label` or
+ * `aria-labelledby` on the element. `Space` activates it, and no other key
+ * does.
  *
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display. Nothing
@@ -61,8 +67,7 @@ const CheckboxConstructor: Composed<
  * rather than `aria-invalid` and `aria-required` on the host.
  *
  * **Form participation.** The element is form-associated and submits its
- * `value` (defaults to `"on"`) when `checked`. It can be associated with an
- * external `<label>` via the standard `for`/`id` mechanism.
+ * `value` (defaults to `"on"`) when `checked`.
  *
  * @attr {boolean} checked - Whether the checkbox is checked.
  * @attr {boolean} indeterminate - Whether the checkbox is in an indeterminate
@@ -71,7 +76,7 @@ const CheckboxConstructor: Composed<
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.
  * @attr {boolean} error - Shows the error display: Material's error
- *   appearance, `:state(error)`, and the input announced as invalid. A
+ *   appearance, `:state(error)`, and the checkbox announced as invalid. A
  *   disabled checkbox draws its disabled appearance, and keeps the state and
  *   the announcement. Set by the consumer only.
  * @attr {boolean} required - Announces the control as required. It doesn't
@@ -84,7 +89,10 @@ const CheckboxConstructor: Composed<
  * @cssprop --md-checkbox-check-easing - Overrides check/indeterminate animation
  *   easing.
  *
- * @csspart impl - Internal host element (the visible checkbox box).
+ * @state checked - The checkbox is checked.
+ * @state indeterminate - `indeterminate` is set.
+ * @state error - `error` is set.
+ * @state pressed - `Space` is held down on the checkbox.
  *
  * @event change - Fired after `input` when the user activates the checkbox.
  * Activation doesn't change `checked` or `indeterminate`.
@@ -98,25 +106,39 @@ export default class Checkbox extends CheckboxConstructor {
   constructor() {
     super();
 
-    const root = useCheckableCore(this, [checkboxTemplate], {}, [
-      defaultStyles,
-    ]);
-    const input = root.querySelector<HTMLInputElement>('#input')!;
+    const root = useCheckableCore(
+      this,
+      [checkboxTemplate],
+      { role: 'checkbox' },
+      [focusIndicatorStyles, defaultStyles],
+    );
     const icon = root.querySelector<Icon>('.icon')!;
 
     useCheckableBehavior(
       this,
-      input,
-      root.querySelector<HTMLElement>('.ripple')!,
+      root.querySelector<HTMLButtonElement>('#activator')!,
+      root.querySelector<HTMLElement>('.indicator')!,
+      [],
+      true,
     );
+    useRipple(this, root.querySelector<HTMLElement>('.ripple')!);
 
     const innards = internals(this);
+
+    // While `indeterminate` is set the checkbox is announced as mixed,
+    // whatever `checked` is. This handler runs after the core's, which sets
+    // `ariaChecked` from `checked`.
+    const updateAriaChecked = () => {
+      innards.ariaChecked = this.indeterminate ? 'mixed' : String(this.checked);
+    };
 
     useAttributes(this, {
       checked: via(Bool, (_, value) => {
         if (!this.indeterminate) {
           icon.textContent = value ? CHECKED_ICON : '';
         }
+
+        updateAriaChecked();
       }),
       indeterminate: via(Bool, (_, value) => {
         icon.textContent = value
@@ -125,22 +147,10 @@ export default class Checkbox extends CheckboxConstructor {
             ? CHECKED_ICON
             : '';
 
-        input.indeterminate = value;
         toggleState(innards, 'indeterminate', value);
+        updateAriaChecked();
       }),
     });
-
-    // Activation clears the native input's `indeterminate`. Like `checked` in
-    // the core, it shows the host's state again after the `change` handlers.
-    useEvents(
-      this,
-      {
-        change: () => {
-          input.indeterminate = this.indeterminate;
-        },
-      },
-      input,
-    );
   }
 }
 

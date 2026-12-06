@@ -1,7 +1,7 @@
 /**
- * Bindings for the `CheckableCore` visual contract: which tproc contract backs
- * each checkable, and where to observe the shared tokens on the rendered
- * element. These carry semantics only — the resolved Material values come from
+ * Bindings for the visual contract that `mx-checkbox` and `mx-radio` share:
+ * which tproc contract backs each checkable, and where to observe the shared
+ * tokens on the rendered element. These carry semantics only — the resolved Material values come from
  * the bridge (`commands.resolveTokenContract`) at runtime.
  */
 export type CheckableSpecCase = Readonly<{

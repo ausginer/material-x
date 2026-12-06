@@ -3,9 +3,11 @@ import type Radio from '../../src/radio/radio.ts';
 import '../../src/radio/radio.ts';
 
 /**
- * `mx-radio` deltas only. The checked/value/name/disabled sync, activation
- * sequence, focus delegation and form participation shared with `mx-checkbox`
- * are covered once in `tests/core/elements/CheckableCore.browser.test.ts`.
+ * `mx-radio` deltas only. The states, focus, keys, activation, its inert
+ * checked activation and form participation shared with `mx-checkbox` and
+ * `mx-switch` are covered once in
+ * `tests/core/elements/CheckableCore.browser.test.ts`, and its accessibility in
+ * `tests/core/elements/CheckableCore-a11y.browser.test.ts`.
  */
 function createRadio(name?: string): Radio {
   const element = document.createElement('mx-radio');
@@ -18,27 +20,11 @@ function createRadio(name?: string): Radio {
   return element;
 }
 
-function getControl(element: Radio): HTMLInputElement {
-  const control = element.shadowRoot!.querySelector<HTMLInputElement>('#input');
-
-  if (!control) {
-    throw new Error('Missing internal control');
-  }
-
-  return control;
-}
-
-describe('mx-radio control', () => {
-  it('should use a native radio control', () => {
-    expect(getControl(createRadio()).type).toBe('radio');
-  });
-});
-
 describe('mx-radio grouping', () => {
   /**
    * `mx-radio` is a controlled component: single-selection is the host
-   * application's job. Native radio grouping cannot apply here because each
-   * control lives in its own shadow root, so two same-named radios staying
+   * application's job. Each radio is its own control, so native radio
+   * grouping doesn't apply, and two same-named radios staying
    * checked together is the documented contract, not a defect. See
    * `src/radio/spec-consistency.md`.
    */
@@ -60,7 +46,7 @@ describe('mx-radio grouping', () => {
 
     second.click();
 
-    expect(getControl(first).checked).toBe(true);
+    expect(first.checked).toBe(true);
   });
 
   it('should submit every checked same-named radio in the form data', () => {

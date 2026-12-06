@@ -1,39 +1,30 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
-import {
-  type Checkable,
-  useCheckable,
-  type CheckableProps,
+import type {
+  Checkable,
+  CheckableProps,
 } from '@ydinjs/core/traits/checkable.js';
 import type { Composed } from '@ydinjs/core/traits/composition.js';
-import {
-  type Disableable,
-  useDisableable,
-  type DisableableProps,
+import type {
+  Disableable,
+  DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
-import {
-  type Nameable,
-  useNameable,
-  type NameableProps,
-} from '@ydinjs/core/traits/nameable.js';
+import type { Nameable, NameableProps } from '@ydinjs/core/traits/nameable.js';
 import {
   type Validatable,
-  useValidatable,
   type ValidatableProps,
+  useValidatable,
 } from '@ydinjs/core/traits/validatable.js';
-import {
-  useValuable,
-  type Valuable,
-  type ValuableProps,
-} from '@ydinjs/core/traits/valuable.js';
+import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
+import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import { useRipple } from '../animations/ripple/ripple.ts';
 import pressTargetStyles from '../styles/press-target/press-target.css.ts' with { type: 'css' };
 import { useCore } from '../utils/useCore.ts';
-import css from './styles/main.css.ts' with { type: 'css' };
+import activatorStyles from './styles/activator.css.ts' with { type: 'css' };
 
 export type CheckableCoreProps = CheckableProps &
   ValuableProps &
@@ -54,8 +45,10 @@ export type CheckableCore = InstanceType<
 >;
 
 /**
- * Gives a checkable control whose control is a native `<input>` its shadow
- * root, which delegates focus to the input.
+ * Gives a checkable control whose host is the control its shadow root, with
+ * `aria-checked="false"` on its internals before `checked` first changes. The
+ * root doesn't delegate focus: the host is the focus stop. The press target's
+ * and the activator's sheets come before the component's `styles`.
  *
  * @returns The host's shadow root.
  */
@@ -66,34 +59,70 @@ export function useCheckableCore(
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
 ): ShadowRoot {
-  // The press target's sheet comes after the control's, whose `all: unset` on
-  // the input would otherwise reset the target's position and insets.
-  return useCore(host, templates, aria, [...styles, css, pressTargetStyles], {
-    delegatesFocus: true,
-    ...init,
-  });
+  return useCore(
+    host,
+    templates,
+    { ariaChecked: 'false', ...aria },
+    [pressTargetStyles, activatorStyles, ...styles],
+    init,
+  );
 }
 
 /**
- * Attaches a checkable control's behavior to its `<input>` and its `.ripple`
- * element, both of which the component finds in its root.
+ * Attaches the behavior of a controlled, form-associated checkable control
+ * whose host is the control: its internals carry the role, the checked state,
+ * the disabled state, `error` as invalid and `required`, so a `<label>` and
+ * the host's `aria-*` name one node.
+ *
+ * - The host takes focus by `tabindex="0"`, unless the consumer has set a
+ *   `tabindex`.
+ * - `Space` activates it at its `keyup` if it went down on the host, and
+ *   matches `:state(pressed)` while it is down. Each key of `keys` activates
+ *   it at its `keydown`.
+ * - Activation is one `click` at the host. Once the `click`'s dispatch has
+ *   ended, after every listener, in the same task, and so before `click()`
+ *   returns, the host fires `input` and then `change`, unless a listener
+ *   cancelled it, or the host is checked and `firesWhenChecked` is false. A
+ *   listener that stops its propagation doesn't stop them. Activation changes
+ *   no state.
+ * - Which `click` a listener sees: a press's own, with its coordinates,
+ *   `detail`, modifier keys and `isTrusted`, once, wherever the listener is.
+ *   The keys dispatch one `click`, which every listener sees once. A `click`
+ *   aimed at the host itself, a `<label>`'s or a page's `click()` or
+ *   `dispatchEvent()`, is replaced at the host unless a listener has cancelled
+ *   it, so a capture listener above the host sees it and then its replacement.
+ * - `activator` is a hidden button of the component's template around the
+ *   rest of its shadow tree, which the core's sheet draws over the host's box.
+ *   It is the activation target of every `click` inside the shadow tree.
+ * - `:state(checked)`, the checked state and the form value follow `checked`
+ *   alone, and `:state(error)` follows `error`.
  */
 export function useCheckableBehavior(
   host: CheckableCore,
-  target: HTMLInputElement,
-  ripple: HTMLElement,
+  /**
+   * The activator is a native button around every part that a press can hit,
+   * so the DOM makes it the activation target of the press's own `click`, as
+   * a native checkbox is its own. It is out of the `Tab` order and the
+   * accessibility tree: the host is the control.
+   */
+  activator: HTMLButtonElement,
+  /** The element of the shadow tree that reported messages point at. */
+  anchor: HTMLElement,
+  /** The keys besides `Space` that activate the host, at their `keydown`. */
+  keys: readonly string[],
+  /**
+   * Whether activating the host while it is checked fires `input` and
+   * `change`. A radio's doesn't, as a native radio's doesn't.
+   */
+  firesWhenChecked: boolean,
 ): void {
   const innards = internals(host);
-
-  useCheckable(host, target);
-  useValuable(host, target);
-  useDisableable(host, target);
-  useNameable(host, target);
-  useValidatable(host, target);
+  useValidatable(host, innards, anchor);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {
       toggleState(innards, 'checked', value);
+      innards.ariaChecked = String(value);
       innards.setFormValue(value ? (host.value ?? 'on') : null);
     }),
     value(_, newValue) {
@@ -106,24 +135,109 @@ export function useCheckableBehavior(
     }),
   });
 
-  useRipple(host, ripple);
+  let isSpaceDown = false;
 
-  // The component is controlled, but the native input's activation changes
-  // its own `checked`. Once the consumer's `change` handlers have run, the
-  // input shows the host's state again: the new state if a handler set it, and
-  // the old one otherwise.
+  const releaseSpace = () => {
+    isSpaceDown = false;
+    toggleState(innards, 'pressed', false);
+  };
+
+  // Its own `disabled` and a disabled fieldset's both call back here. A control
+  // disabled while `Space` is held isn't pressed: Firefox and WebKit keep it
+  // focused, so no `blur` releases it.
+  useFormDisabled(host, (disabled) => {
+    innards.ariaDisabled = disabled ? 'true' : null;
+
+    // A disabled button takes no press.
+    activator.disabled = disabled;
+
+    if (disabled) {
+      releaseSpace();
+    }
+  });
+
+  // The consumer's `tabindex` stands.
+  const claims = new AttributeClaimer(host);
+
+  useConnected(host, () => {
+    claims.set({ tabindex: '0' });
+  });
+
+  useEvents(host, {
+    keydown(event) {
+      if (event.key === ' ') {
+        // The page doesn't scroll.
+        event.preventDefault();
+        isSpaceDown = true;
+        toggleState(innards, 'pressed', true);
+      } else if (keys.includes(event.key)) {
+        // The activator's own key activation doesn't run beside it.
+        event.preventDefault();
+        activator.click();
+      }
+    },
+    keyup(event) {
+      if (event.key === ' ') {
+        event.preventDefault();
+
+        if (isSpaceDown) {
+          releaseSpace();
+          activator.click();
+        }
+      }
+    },
+    blur: releaseSpace,
+    // A `click` aimed at the host has no activation target: nothing is an
+    // ancestor of the host in its shadow tree. It is replaced by the
+    // activator's, unless a listener has cancelled it.
+    click: [
+      (event) => {
+        if (event.composedPath()[0] !== host || event.defaultPrevented) {
+          return;
+        }
+
+        // `preventDefault` keeps a form-associated host from submitting its
+        // form beside the activator's click.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        activator.click();
+      },
+      { capture: true },
+    ],
+  });
+
+  // A press that focuses the activator, as a press focuses a button, focuses
+  // the host instead. A pointer moved the focus, so the host draws no ring.
+  // The move waits for `focusin`: an engine fires no `focusin` for an element
+  // that lost focus during its `focus`. Outside the shadow tree, the host is
+  // then the target of the press's `focus` and `focusin`, and the move from
+  // the activator to the host fires nothing there.
   useEvents(
     host,
     {
-      change() {
-        // A native `change` isn't composed, so the one inside the shadow tree
-        // never crosses the host's boundary, and the host fires its own.
-        host.dispatchEvent(new Event('change', { bubbles: true }));
-        target.checked = host.checked;
+      focusin() {
+        host.focus();
       },
     },
-    target,
+    activator,
   );
 
-  useClickActivation(host, target);
+  // The activator's command runs as a native button's activation behaviour:
+  // once its `click` has finished dispatching, whatever stopped its
+  // propagation, and only if no listener cancelled it. So `input` and `change`
+  // fire where a native checkbox fires them.
+  useEvents(
+    host,
+    {
+      command() {
+        if (firesWhenChecked || !host.checked) {
+          host.dispatchEvent(
+            new Event('input', { bubbles: true, composed: true }),
+          );
+          host.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      },
+    },
+    activator,
+  );
 }

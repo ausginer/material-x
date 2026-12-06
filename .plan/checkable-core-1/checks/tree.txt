@@ -1,0 +1,98 @@
+# node .plan/checkable-core-1/probes/host-model.ts <packages/material-x> <engine>
+# run 2026-12-06 by the architect in slot e on material-x/checkable-core-1 at 78e43f05b (origin/main), built with aube exec just build in packages/core and packages/material-x; Playwright's Chromium 158.0.8127.18, Firefox 159.0 and WebKit 27.2
+# Chromium: CDP Accessibility.getPartialAXTree. WebKit: inspector DOM.getAccessibilityPropertiesForNode. Firefox: Marionette GetAccessibilityPropertiesForElement, which reports no invalid and no disabled state.
+# cb-*/ra-*: mx-checkbox and mx-radio as built. hc-*/hr-*: mx-switch with its internals' role set to checkbox or radio (the host model). Suffixes: al = host aria-label, lb = host aria-labelledby, for = <label for>, wrap = wrapping <label>.
+
+# engine chromium
+  roles checkbox,checkbox,checkbox,checkbox,radio,radio,radio,radio,checkbox,checkbox,radio
+  cb-al input          {"role":"checkbox","name":"","ignored":false,"invalid":"false","checked":"false"}
+  cb-al host           {"role":"generic","name":"cb aria-label","ignored":false,"invalid":"false"}
+  cb-lb input          {"role":"checkbox","name":"","ignored":false,"invalid":"false","checked":"false"}
+  cb-lb host           {"role":"generic","name":"cb aria-labelledby","ignored":false,"invalid":"false"}
+  cb-for input         {"role":"checkbox","name":"","ignored":false,"invalid":"false","checked":"false"}
+  cb-for host          {"role":"generic","name":"cb label for","ignored":false,"invalid":"false"}
+  cb-wrap input        {"role":"checkbox","name":"","ignored":false,"invalid":"false","checked":"false"}
+  cb-wrap host         {"role":"generic","name":"cb wrapping label","ignored":false,"invalid":"false"}
+  ra-al input          {"role":"radio","name":"","ignored":false,"invalid":"false","checked":"false"}
+  ra-al host           {"role":"generic","name":"ra aria-label","ignored":false,"invalid":"false"}
+  ra-lb input          {"role":"radio","name":"","ignored":false,"invalid":"false","checked":"false"}
+  ra-lb host           {"role":"generic","name":"ra aria-labelledby","ignored":false,"invalid":"false"}
+  ra-for input         {"role":"radio","name":"","ignored":false,"invalid":"false","checked":"false"}
+  ra-for host          {"role":"generic","name":"ra label for","ignored":false,"invalid":"false"}
+  ra-wrap input        {"role":"radio","name":"","ignored":false,"invalid":"false","checked":"false"}
+  ra-wrap host         {"role":"generic","name":"ra wrapping label","ignored":false,"invalid":"false"}
+  hc-al host           {"role":"checkbox","name":"hc aria-label","ignored":false,"invalid":"false","checked":"false"}
+  hc-lb host           {"role":"checkbox","name":"hc aria-labelledby","ignored":false,"invalid":"false","checked":"false"}
+  hc-for host          {"role":"checkbox","name":"hc label for","ignored":false,"invalid":"false","checked":"false"}
+  hc-wrap host         {"role":"checkbox","name":"hc wrapping label","ignored":false,"invalid":"false","checked":"false"}
+  hr-al host           {"role":"radio","name":"hr aria-label","ignored":false,"invalid":"false","checked":"false"}
+  hr-lb host           {"role":"radio","name":"hr aria-labelledby","ignored":false,"invalid":"false","checked":"false"}
+  hr-for host          {"role":"radio","name":"hr label for","ignored":false,"invalid":"false","checked":"false"}
+  hr-wrap host         {"role":"radio","name":"hr wrapping label","ignored":false,"invalid":"false","checked":"false"}
+  hc-wrap activator    {"role":"none","name":"","ignored":true}
+  hc-mixed host        {"role":"checkbox","name":"hc mixed","ignored":false,"invalid":"false","checked":"mixed"}
+  hc-states host       {"role":"checkbox","name":"hc states","ignored":false,"disabled":true,"invalid":"true","checked":"true"}
+  hr-states host       {"role":"radio","name":"hr states","ignored":false,"invalid":"true","checked":"true"}
+  native mixed         {"role":"checkbox","name":"native mixed","ignored":false,"invalid":"false","checked":"mixed"}
+# engine webkit
+  roles checkbox,checkbox,checkbox,checkbox,radio,radio,radio,radio,checkbox,checkbox,radio
+  cb-al input          {"exists":true,"role":"checkbox","name":"","required":false,"checked":"false"}
+  cb-al host           {"exists":true,"role":"group","name":"cb aria-label"}
+  cb-lb input          {"exists":true,"role":"checkbox","name":"","required":false,"checked":"false"}
+  cb-lb host           {"exists":true,"role":"group","name":"cb aria-labelledby"}
+  cb-for input         {"exists":true,"role":"checkbox","name":"","required":false,"checked":"false"}
+  cb-for host          {"exists":true,"role":"group","name":"cb label for","ignored":true}
+  cb-wrap input        {"exists":true,"role":"checkbox","name":"","required":false,"checked":"false"}
+  cb-wrap host         {"exists":true,"role":"group","name":"cb wrapping label","ignored":true}
+  ra-al input          {"exists":true,"role":"radio","name":"","required":false,"checked":"false"}
+  ra-al host           {"exists":true,"role":"group","name":"ra aria-label"}
+  ra-lb input          {"exists":true,"role":"radio","name":"","required":false,"checked":"false"}
+  ra-lb host           {"exists":true,"role":"group","name":"ra aria-labelledby"}
+  ra-for input         {"exists":true,"role":"radio","name":"","required":false,"checked":"false"}
+  ra-for host          {"exists":true,"role":"group","name":"ra label for","ignored":true}
+  ra-wrap input        {"exists":true,"role":"radio","name":"","required":false,"checked":"false"}
+  ra-wrap host         {"exists":true,"role":"group","name":"ra wrapping label","ignored":true}
+  hc-al host           {"exists":true,"role":"checkbox","name":"hc aria-label","required":false,"checked":"false"}
+  hc-lb host           {"exists":true,"role":"checkbox","name":"hc aria-labelledby","required":false,"checked":"false"}
+  hc-for host          {"exists":true,"role":"checkbox","name":"hc label for","required":false,"checked":"false"}
+  hc-wrap host         {"exists":true,"role":"checkbox","name":"hc wrapping label","required":false,"checked":"false"}
+  hr-al host           {"exists":true,"role":"radio","name":"hr aria-label","required":false,"checked":"false"}
+  hr-lb host           {"exists":true,"role":"radio","name":"hr aria-labelledby","required":false,"checked":"false"}
+  hr-for host          {"exists":true,"role":"radio","name":"hr label for","required":false,"checked":"false"}
+  hr-wrap host         {"exists":true,"role":"radio","name":"hr wrapping label","required":false,"checked":"false"}
+  hc-wrap activator    {"exists":true,"role":"button","name":"","ignored":true}
+  hc-mixed host        {"exists":true,"role":"checkbox","name":"hc mixed","required":false,"checked":"mixed"}
+  hc-states host       {"exists":true,"role":"checkbox","name":"hc states","invalid":"true","required":true,"checked":"true","disabled":true}
+  hr-states host       {"exists":true,"role":"radio","name":"hr states","invalid":"true","required":true,"checked":"true"}
+  native mixed         {"exists":true,"role":"checkbox","name":"native mixed","required":false,"checked":"mixed"}
+# engine firefox
+  roles checkbox,checkbox,checkbox,checkbox,radio,radio,radio,radio,checkbox,checkbox,radio
+  cb-al input          {"role":"checkbox","name":"","required":"false","checked":"false"}
+  cb-al host           {"role":"generic","name":"cb aria-label","required":"false"}
+  cb-lb input          {"role":"checkbox","name":"","required":"false","checked":"false"}
+  cb-lb host           {"role":"generic","name":"cb aria-labelledby","required":"false"}
+  cb-for input         {"role":"checkbox","name":"","required":"false","checked":"false"}
+  cb-for host          {"role":"generic","name":"cb label for","required":"false"}
+  cb-wrap input        {"role":"checkbox","name":"","required":"false","checked":"false"}
+  cb-wrap host         {"role":"generic","name":"cb wrapping label","required":"false"}
+  ra-al input          {"role":"radio","name":"","required":"false","checked":"false"}
+  ra-al host           {"role":"generic","name":"ra aria-label","required":"false"}
+  ra-lb input          {"role":"radio","name":"","required":"false","checked":"false"}
+  ra-lb host           {"role":"generic","name":"ra aria-labelledby","required":"false"}
+  ra-for input         {"role":"radio","name":"","required":"false","checked":"false"}
+  ra-for host          {"role":"generic","name":"ra label for","required":"false"}
+  ra-wrap input        {"role":"radio","name":"","required":"false","checked":"false"}
+  ra-wrap host         {"role":"generic","name":"ra wrapping label","required":"false"}
+  hc-al host           {"role":"checkbox","name":"hc aria-label","required":"false","checked":"false"}
+  hc-lb host           {"role":"checkbox","name":"hc aria-labelledby","required":"false","checked":"false"}
+  hc-for host          {"role":"checkbox","name":"hc label for","required":"false","checked":"false"}
+  hc-wrap host         {"role":"checkbox","name":"hc wrapping label","required":"false","checked":"false"}
+  hr-al host           {"role":"radio","name":"hr aria-label","required":"false","checked":"false"}
+  hr-lb host           {"role":"radio","name":"hr aria-labelledby","required":"false","checked":"false"}
+  hr-for host          {"role":"radio","name":"hr label for","required":"false","checked":"false"}
+  hr-wrap host         {"role":"radio","name":"hr wrapping label","required":"false","checked":"false"}
+  hc-wrap activator    {"accessible":null}
+  hc-mixed host        {"role":"checkbox","name":"hc mixed","required":"false","checked":"mixed"}
+  hc-states host       {"role":"checkbox","name":"hc states","required":"true","checked":"true"}
+  hr-states host       {"role":"radio","name":"hr states","required":"true","checked":"true"}
+  native mixed         {"role":"checkbox","name":"native mixed","required":"false","checked":"mixed"}

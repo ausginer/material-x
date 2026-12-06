@@ -43,7 +43,7 @@ function isRipple(animation: Animation): boolean {
 
 /**
  * Presses the element at the centre of its box, or of its shadow tree's
- * control where the host has no box, and returns the targets of the ripple's
+ * `.host` where the host has no box, and returns the targets of the ripple's
  * animations that the press starts in its shadow tree.
  */
 async function pressAndReadTargets(
@@ -61,7 +61,7 @@ async function pressAndReadTargets(
   const box =
     hostBox.width > 0
       ? hostBox
-      : root.querySelector('.host, input')!.getBoundingClientRect();
+      : root.querySelector('.host')!.getBoundingClientRect();
   await commands.pointerPress(
     box.left + box.width / 2,
     box.top + box.height / 2,

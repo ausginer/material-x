@@ -60,7 +60,7 @@ Unselected, checked, and indeterminate.
 
 ### With label
 
-Associate a label using a wrapping `<label>` element or via `for`/`id`.
+The element is the checkbox. Name it with a wrapping `<label>`, a `<label for>`, or `aria-label` or `aria-labelledby` on the element.
 
 <Canvas of={CheckboxStories.WithLabel} />
 
@@ -81,7 +81,7 @@ Use the live example below to inspect interaction states:
 The element has no native validators: its validity and its error display are both yours to set.
 
 - **Validity:** `setCustomValidity(message)` makes the element invalid with a non-empty message, and valid with `''`. An invalid element blocks form submission and fires `invalid` at the host, which doesn't bubble. `validity`, `validationMessage`, `willValidate`, `checkValidity()` and `reportValidity()` behave as a native control's.
-- **Error display:** the `error` attribute. While it is set, the checkbox draws Material's error appearance, matches `:state(error)` and its input is announced as invalid. A disabled checkbox draws its disabled appearance, and keeps the state and the announcement. No method, event, submission or reset sets or clears it.
+- **Error display:** the `error` attribute. While it is set, the checkbox draws Material's error appearance, matches `:state(error)` and is announced as invalid. A disabled checkbox draws its disabled appearance, and keeps the state and the announcement. No method, event, submission or reset sets or clears it.
 - **`required`:** announces the control as required and does nothing else. It doesn't block submission and doesn't make `:required` match: validate in your own code, and select `[required]` in styles.
 - **Form reset** leaves custom validity and `error` as they are. Clear them in the form's `reset` listener.
 - Set `error` and `required` rather than `aria-invalid` and `aria-required` on the host.
@@ -101,9 +101,9 @@ field.addEventListener('change', () => {
 
 ## Accessibility
 
-- **Keyboard:** Focusable with `Tab`; `Space` activates it.
+- **Keyboard:** Focusable with `Tab`; `Space` activates it, and no other key does.
 - **Focus indicator:** Drawn around the state-layer area, 40 × 40 px.
-- **Name:** Provide an accessible name via a wrapping `<label>` or `aria-label`.
+- **Name:** the element is the checkbox, named by a wrapping `<label>`, a `<label for>`, or `aria-label` or `aria-labelledby` on the element.
 - **`indeterminate`:** Purely visual — it does not affect the submitted form value. Screen readers announce the element as "mixed". Clear `indeterminate` before toggling `checked` to reflect a definite state.
 - **Press target:** the checkbox takes presses 4 px past each edge of its 40 × 40 px box, a target of 48 px in each axis, without changing its layout. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by up to 4 px: a container whose end padding is at least that much doesn't scroll for it.
 - **Disabled:** `disabled` blocks interaction and form participation.
@@ -116,7 +116,7 @@ field.addEventListener('change', () => {
 
 ## Anatomy
 
-- `impl` CSS part: internal native `<input type="checkbox">` element.
+- The element is the checkbox, and has no CSS part.
 
 ## Theming
 

@@ -44,9 +44,10 @@ document.body.dataset.ready = '';
     Readonly<{ errors: readonly string[] }>;
   const { shadowRoot } = frame.contentDocument!.querySelector(tag)!;
   const outer = frame.getBoundingClientRect();
-  const inner = shadowRoot!
-    .querySelector('.host, input')!
-    .getBoundingClientRect();
+  // The pressed box: the inner `.host`, or the host where it is the control.
+  const inner = (
+    shadowRoot!.querySelector('.host') ?? shadowRoot!.host
+  ).getBoundingClientRect();
   await commands.pointerPress(
     outer.left + frame.clientLeft + inner.left + inner.width / 2,
     outer.top + frame.clientTop + inner.top + inner.height / 2,
@@ -138,8 +139,9 @@ async function create(tag = 'mx-button'): Promise<HTMLElement> {
   return element;
 }
 
+/** The pressed box: the inner `.host`, or the host where it is the control. */
 function controlOf(element: HTMLElement): HTMLElement {
-  return element.shadowRoot!.querySelector<HTMLElement>('.host, input')!;
+  return element.shadowRoot!.querySelector<HTMLElement>('.host') ?? element;
 }
 
 /** Playwright's mouse makes no touch, so the press is dispatched. */
