@@ -1,0 +1,43 @@
+$ node review-probe-2.ts   # packages/vite-custom-element-assets, at cdd29d9c5
+E a and b share c, which lists d: BUILT
+  host.tpl.html?parts=a@.%2Fa.tpl.html,a/c@.%2Fc.tpl.html,c/d@.%2Fd.tpl.html,b@.%2Fb.tpl.html,b/c@.%2Fc.tpl.html&raw
+  <div><a><i><u></u></i></a><b><i><u></u></i></b></div>
+
+F the class lists a, then c, which a lists: BUILT
+  host.tpl.html?parts=a@.%2Fa.tpl.html,a/c@.%2Fc.tpl.html,c/d@.%2Fd.tpl.html,c@.%2Fc.tpl.html&raw
+  <div><a><i><u></u></i></a><i><u></u></i></div>
+
+G two descriptors named c, under a and under b: FAILED PLUGIN_ERROR /g/host.ts
+  trait-flattener (part-duplicate): two parts of the composition are named c [loc: undefined]}
+
+H a lists c twice: FAILED PLUGIN_ERROR /h/host.ts
+  trait-flattener (part-duplicate): c is listed twice in the sub-parts of a [loc: undefined]}
+
+I namespace read by a non-descriptor member: BUILT
+  (no variant)
+  // ripple.ts
+function useRipple() {
+	return 1;
+}
+// use.ts
+console.log(useRipple());
+
+
+J export * as ns of a part module: FAILED PLUGIN_ERROR /j/index.ts
+  trait-flattener (part-reference): ./ripple.ts declares a part's descriptor, which is imported from the module that declares it and never re-exported [loc: undefined]}
+
+K namespace read by a computed member: FAILED PLUGIN_ERROR /k/use.ts
+  trait-flattener (part-reference): r holds a part's descriptor, so it is read only by a static member that isn't one [loc: undefined]}
+
+
+$ node review-probe-3.ts   # packages/vite-custom-element-assets, at cdd29d9c5; the temporary directory is cut from the ids
+[ 'id', 'pos', 'hook', 'code', 'plugin' ] {"id":"/host.ts","pos":164,"hook":"transform","code":"PLUGIN_ERROR","plugin":"trait-flattener"}
+== rolldown
+  id: /host.ts
+  loc: undefined
+  trait-flattener (part-duplicate): c is listed twice in the sub-parts of a
+[ 'id', 'pos', 'hook', 'code', 'plugin' ] {"id":"/host.ts","pos":164,"hook":"transform","code":"PLUGIN_ERROR","plugin":"trait-flattener"}
+== vite build
+  id: /host.ts
+  loc: undefined
+  trait-flattener (part-duplicate): c is listed twice in the sub-parts of a

@@ -1,0 +1,77 @@
+Recheck of #580 at cdd29d9c5, slot g, 2026-12-06.
+
+## Unmutated
+$ aube exec -- just test --project node/vite-traits-plugin --project node/vite-custom-element-assets   # root
+ Test Files  14 passed (14)
+      Tests  321 passed (321)
+$ aube exec -- just test --project "browser/material-x*" --project "spec/material-x*" --project node/material-x --project "browser/core*" --project declaration/core   # root, Chromium, nothing else running
+ Test Files  155 passed (155)
+      Tests  7386 passed | 13 skipped (7399)
+   Duration  356.38s (tests 96%, import 2%, worker 1%)
+$ node variant-equality.ts   # row 3, after just build-lib
+21 of 21 byte for byte
+
+## The feature proof's probe, probes/parts-misuse.ts.txt
+A export-star barrel, descriptor read as a value: FAILED PLUGIN_ERROR /a/index.ts
+  trait-flattener (part-reference): ./ripple.ts declares a part's descriptor, which is imported from the module that declares it and never re-exported
+
+A2 named re-export barrel, descriptor read as a value: FAILED PLUGIN_ERROR /a2/index.ts
+  trait-flattener (part-reference): $ripple is a part's descriptor, which is imported from the module that declares it and never re-exported
+
+B two parts share a sub-part: BUILT
+// host.tpl.html?parts=a@.%2Fa.tpl.html,a/c@.%2Fc.tpl.html,b@.%2Fb.tpl.html,b/c@.%2Fc.tpl.html&raw
+const tpl = document.createElement("template");
+tpl.innerHTML = "<div><a><i></i></a><b><i></i></b></div>";
+// host.ts
+var Host = class {
+	static t = tpl;
+};
+export { Host };
+
+
+C namespace of a part module passed whole: FAILED PLUGIN_ERROR /c/use.ts
+  trait-flattener (part-reference): r holds a part's descriptor, so it is read only by a static member that isn't one
+
+D one part in two decorators of one class: FAILED PLUGIN_ERROR /d/host.ts
+  trait-flattener (part-duplicate): $ripple is listed twice
+
+
+## Mutations, in Node, each restored after (src/parts/parts.ts of vite-traits-plugin)
+## m11 the duplicate check counts each place where a name is reached
+-    if (named !== undefined && named !== part.identity) {
++    if (named !== undefined) {
+$ vitest tests/parts.node.test.ts   # vite-traits-plugin
+     × should state a sub-part that two parts share under each, and its sub-parts once
+     × should take a part that the class and one of its parts both list as one part
+      Tests  2 failed | 27 passed (29)
+$ vitest tests/parts.node.test.ts   # vite-custom-element-assets, traits plugin rebuilt
+     × should fill each marker of a sub-part that two parts share
+     × should fill the markers of a part that the class and one of its parts both list
+      Tests  2 failed | 10 passed (12)
+
+## R2a an export-star of a part's module isn't refused
+-    if (node.type === 'ExportAllDeclaration') {
+-      fail(
+-        CODE.PART_REFERENCE,
+-        `${specifier} declares a part's descriptor, which is imported from the module that declares it and never re-exported`,
+-        node.start,
+-      );
+-    }
+     × should fail at a part's module re-exported with export * from
+     × should fail at a part's module re-exported with export * as
+      Tests  2 failed | 27 passed (29)
+
+## R2b a namespace read whole isn't refused
+-    if (namespaces.has(reference.name)) {
+-      fail(
+-        CODE.PART_REFERENCE,
+-        `${reference.name} holds a part's descriptor, so it is read only by a static member that isn't one`,
+-        reference.start,
+-      );
+-    }
+     × should fail at a namespace of a part's module read whole
+      Tests  1 failed | 28 passed (29)
+
+## CI webkit failure, menu.browser.test.ts, run alone in WebKit 3 times
+$ MX_TEST_ENGINES=webkit aube exec just test tests/menu/menu.browser.test.ts -t "divider at its thickness"   # packages/material-x
+      Tests  1 passed | 791 skipped (792)   (3 of 3)
