@@ -57,7 +57,8 @@ Each row is a property and its witness. "Expected text" means an exact compariso
    - nesting: a part `a` with a sub-part `b`, whose marker is in `a`'s markup, gives `b` inside `a` inside the template; `b`'s marker in the class's template, outside `a`, is left unfilled;
    - a marker of a part that the class doesn't list, and every other comment, are gone from the compiled template;
    - a part listed in two of the module's templates fills both, and a template with no marker of the module's parts is imported as it is;
-   - the variant's specifier and its compiled text are the same from two copies of the fixture at two paths.
+   - the variant's specifier and its compiled text are the same from two copies of the fixture at two paths;
+   - a shared sub-part (`RD-136` property 8, amended 2026-12-06): parts `a` and `b`, which both list one descriptor `c` as a sub-part, give `c`'s markup inside `a`'s and inside `b`'s. A class that lists `c` and `a` gives `c`'s markup at the template's marker and inside `a`'s. Each builds with no error. _(Added 2026-12-06.)_
 3. **The output equals the inlined markup** (property 7, the owner's _"nothing extra runs"_): for each of the 21 templates, the compiled variant is byte for byte the compiled template at `78e43f05b`, where #560 put the markup inline. A template that #555 or #562 changes meanwhile is compared with the same template, with the markup put back at its marker by hand. The check is recorded in the report with its command.
 4. **Nothing of a part ships** (property 7):
    - an application build of `mx-button` and of `mx-text-field` has no `definePart`, `withParts`, `$ripple`, `$notchedOutline` or `@withParts`, and no module for `ripple.tpl.html` or `notched-outline.tpl.html`;
@@ -91,11 +92,23 @@ Each row is a property and its witness. "Expected text" means an exact compariso
   - `CONTRIBUTING.md` Part I, _Shadow tree structure_: a component's template holds every element that its shadow tree keeps, with the parts that the build composes into it, and a hook's own markup is its part (`RD-136` properties 1 and 7), with the lint as the rule's instrument;
   - `trait-flattener-plugin.md`: a section on `@withParts`, what the plugin reads and removes, and the variant's specifier, or a document of its own beside it, which the architect chooses then.
 
+## The feature proof's findings, ruled 2026-12-06
+
+By the architect, on the coordinator's task, at `834b774d2`. The [feature proof](../reviews/template-parts-1/feature-proof-claude.md) put two questions to the architect and two findings to the implementer.
+
+- **`reviewer-1`, core's documentation requires a private plugin:** a defect, and not this unit's. `RD-136` property 5 puts parts in core for other users, so core's consumers must be able to install both build steps before core publishes `./parts.js`. Property 12 limits where a part comes from, and not where the build comes from, so `RD-136` doesn't change. The README and the JSDoc state that requirement correctly, and they stay as they are. Core isn't published, and nothing in this unit publishes it. Finding #581 holds the defect, with the owner's question about the order of core's release and the assets plugin's, as #508 holds it for the traits plugin.
+- **`reviewer-3`, a shared sub-part:** `RD-136` property 8 is amended. One descriptor that several parts list, or that a class and one of its parts list, is one part, and a name in a composition names one descriptor. This unit repairs it: the duplicate check counts descriptors and not the places that the composition reaches, the specifier states a shared sub-part under each parent that lists it, or in another form that keeps property 7, and row 2 has its new item. Row 5's _"two parts named alike, one through a sub-part"_ stays, because those are two descriptors. The README's and the JSDoc's list of misuses say _"two parts with one name"_, which still holds, and they need no change.
+- **`reviewer-2`:** property 8 covers both forms as written. A re-export through `export *` is _"a re-export"_, and a namespace object read whole is _"a descriptor read as a value anywhere else"_. The implementer repairs it with no ruling.
+- **`reviewer-4`:** the report's, and no ruling.
+
+**Mutation owed for `reviewer-3`,** run in Node: the duplicate check counts each place where the composition reaches a name, as at `2cada6ca1`. It fails row 2's shared sub-part item.
+
 ## Not in this unit
 
 - a part from another package (`RD-136` property 12);
 - a check that pairs a decorator with its hook (`RD-136` property 4);
 - `@withParts` as a macro of `@ydinjs/macros` (`RD-137` property 5).
+- the order of core's release and the assets plugin's (#581).
 
 ## Evidence
 
