@@ -106,7 +106,15 @@ const ITEM_SET_TOKENS = {
 
 /** Each item layout's set, under the names that the item's sheet reads. */
 const groupItemLayoutTokens: Grouper = (tokenName) => {
-  if (tokenName.startsWith('full-width.')) {
+  // The vertical set's `leading-space` and `trailing-space` are the icon's
+  // spaces inside the active indicator, which the indicator, centred on the
+  // icon, already draws. The item has no inline padding, so its label is as
+  // wide as the item.
+  if (
+    tokenName.startsWith('full-width.') ||
+    tokenName === 'leading-space' ||
+    tokenName === 'trailing-space'
+  ) {
     return null;
   }
 

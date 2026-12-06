@@ -185,3 +185,22 @@ On the [recheck](../reviews/navigation-rail-1/feature-proof-recheck-claude.md) a
 - **recheck-2.** The amendment's status sentence in `RD-105` names #525.
 
 Nothing that the element draws changed. `fmt`, `lint-fix`, `fmt` and `lint` on the item and the page, and `aube exec just typecheck` in `packages/material-x`, pass. `oxfmt` formatted the records.
+
+## RD-142, the collapsed item's label, 2026-12-06
+
+**Implemented by the implementer, on `material-x/rail-label-wrap-1`,** from `d7c9010ae`, on the coordinator's task for #576: [`repo:RD-142`](../decisions/RD-142.md), with the plan's [R4 and R8 as they read from 2026-12-06](navigation-rail-plan.md#rd-142-2026-12-06). The witnesses are in [`checks/rd142-witnesses.txt`](checks/rd142-witnesses.txt).
+
+- **Property 1.** The collapsed rail no longer gives its items the vertical set's `leading-space` and `trailing-space`: `styles/rail/tokens.ts` drops them from the vertical item set, and the item's vertical layout has no inline padding. The label's box is as wide as the item, 96px. _Components_ is on one line.
+- **Property 2.** The label has `hyphens: auto` beside `overflow-wrap: anywhere`, in every container and layout, since the bar and the rail share the item's sheet. A label of several words breaks between words. A word wider than the label is hyphenated where the engine hyphenates the content's language, and otherwise breaks between two letters inside the item.
+- **Property 3.** #569 merged first, so this unit changes the site's box for an undefined collapsed item in `packages/site/src/styles/chrome.styles.css`: no inline padding, and `hyphens: auto`. The bar's own rule no longer resets the padding that the shared rule no longer sets. The site's G5 passes.
+- **The documentation:** the rail's and the bar's pages say that a long label wraps between words, and that a word wider than the item is hyphenated where the browser hyphenates the page's language.
+- **R4's rows:** _should give the label the item's whole width_ replaces _should keep the label inside the leading and trailing spaces_, for three and seven items, in both directions. _Should keep a one-word label narrower than the item on one line_ draws _Components_.
+- **R8's rows:** _should break a label of several words between words_, _should hyphenate the label_, which reads the label's computed `hyphens`, and _should break the word inside the item, uncut, where the engine hyphenates it and where it does not_. The last one compares the label's line breaks with a reference element of the label's width and type that only hyphenation can break, when that reference breaks.
+
+**Which engines hyphenate.** None of the three Playwright engines on Linux hyphenates English, by the probe in the witnesses' file, so the third R8 row's hyphenated branch isn't exercised in `verify`. The computed `hyphens` row fails without hyphenation in every engine. `safari.yml` runs the Safari projects on macOS outside the gate. Whether Safari hyphenates there wasn't read.
+
+**Witnesses,** in Chromium: the item's sheet and the rail's tokens as at `d7c9010ae` fail R4's width rows, the _Components_ row, the several-words row and the `hyphens` row. `hyphens` removed fails the `hyphens` row. `overflow-wrap: normal` fails the long-word row. `white-space: nowrap` fails the wrapping rows. The site's sheet as at `d7c9010ae` fails G5 at 700px on `/components/` and at 1280px on Home.
+
+**Baselines.** No visual row draws a collapsed label wider than 64px: in Chromium, the rail's and the bar's visual rows capture byte-identical images with and without the change. They fail locally at `d7c9010ae` too, against CI's baselines. The pull request has no `record-baselines` label.
+
+**Verification,** in Chromium: `tests/navigation` (279 tests; the 8 visual rows as above), the site's 100 rows, and `just typecheck` in `packages/material-x`. `fmt`, `lint-fix`, `fmt` and `lint` pass on the changed TypeScript and CSS files in material-x. Lint doesn't apply to the site's CSS file, which oxlint doesn't take. Firefox and WebKit are CI's.

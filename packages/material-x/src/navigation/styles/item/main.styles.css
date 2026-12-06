@@ -53,8 +53,8 @@
 }
 
 /*
- * Vertical: the icon centred in the indicator, and the label below it, inside
- * the item's inline padding. The tracks have fixed sizes, so that in a bar
+ * Vertical: the icon centred in the indicator, and the label below it, as wide
+ * as the item. The tracks have fixed sizes, so that in a bar
  * made taller by another item's label, the item keeps its content at the top.
  */
 :host(:not(:state(layout-horizontal))) {
@@ -73,7 +73,6 @@
     align-content: start;
     min-block-size: var(--_item-container-height, auto);
     padding-block: var(--_container-between-space);
-    padding-inline: var(--_leading-space, 0) var(--_trailing-space, 0);
   }
 
   .indicator {
@@ -218,7 +217,11 @@
   color: var(--_icon-color);
 }
 
-/* The label wraps, and is never cut or truncated. */
+/*
+ * The label wraps between words, and is never cut or truncated. A word wider
+ * than the label is hyphenated where the engine hyphenates the content's
+ * language, and otherwise breaks between any two letters.
+ */
 .label {
   position: relative;
   display: block;
@@ -231,6 +234,7 @@
   letter-spacing: var(--_label-text-font-font-tracking);
   text-align: center;
   overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /*
