@@ -46,8 +46,8 @@ const NavigationRailConstructor: Composed<
  * @slot - The `mx-navigation-item` elements.
  * @slot menu - The menu button, an `mx-icon-button`, which the page gives an
  * accessible name and a handler.
- * @slot fab - An `mx-fab`. It rests at elevation level 0 unless the page sets
- * its `--md-fab-level`.
+ * @slot fab - An `mx-fab` or an `mx-link-fab`. It rests at elevation level 0
+ * unless the page sets its `--md-fab-level`.
  *
  * @cssprop --md-navigation-rail-container-color - Overrides the container
  * color.
@@ -55,7 +55,8 @@ const NavigationRailConstructor: Composed<
 export default class NavigationRail extends NavigationRailConstructor {
   constructor() {
     super([railStyles], ['expanded', (value) => value !== null], template);
-    useHasSlottedPolyfill(this);
+    // `NavigationCore`'s constructor gives the shadow root and can't return it.
+    useHasSlottedPolyfill(this, this.shadowRoot!.querySelectorAll('slot'));
   }
 }
 

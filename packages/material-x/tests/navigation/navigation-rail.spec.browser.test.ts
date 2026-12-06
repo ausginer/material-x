@@ -997,3 +997,44 @@ describe('mx-navigation-rail FAB', () => {
     );
   });
 });
+
+describe('mx-navigation-rail link FAB', () => {
+  it.each([false, true])(
+    'should place mx-link-fab where mx-fab is, expanded %s',
+    async (expanded) => {
+      // One rail at a time, so each FAB is read at the same place.
+      const readBox = async (fabTag: 'mx-fab' | 'mx-link-fab') => {
+        const { rail, fab } = await createRail({ expanded, fab: true, fabTag });
+        const { left, top, width, height } = buttonBox(
+          fab!,
+        ).getBoundingClientRect();
+        rail.remove();
+        return { left, top, width, height };
+      };
+      const button = await readBox('mx-fab');
+      const link = await readBox('mx-link-fab');
+
+      expect(link).toEqual(button);
+    },
+  );
+
+  it('should rest mx-link-fab at level 0', async () => {
+    const level = await resolveMaterialToken('md.sys.elevation.level0');
+    const { fab } = await createRail({ fab: true, fabTag: 'mx-link-fab' });
+
+    expect([
+      getComputedStyle(fab!).getPropertyValue('--md-fab-level').trim(),
+      drawsNoShadow(getComputedStyle(buttonBox(fab!)).boxShadow),
+    ]).toEqual([String(level), true]);
+  });
+
+  it('should let a page’s --md-fab-level on mx-link-fab win', async () => {
+    const { fab } = await createRail({ fab: true, fabTag: 'mx-link-fab' });
+    fab!.style.setProperty('--md-fab-level', '3');
+    await nextFrame();
+
+    expect(drawsNoShadow(getComputedStyle(buttonBox(fab!)).boxShadow)).toBe(
+      false,
+    );
+  });
+});

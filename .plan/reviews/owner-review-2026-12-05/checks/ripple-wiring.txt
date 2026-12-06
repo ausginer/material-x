@@ -1,0 +1,134 @@
+# recheck-1's row, tests/core/animations/ripple-wiring.browser.test.ts, slot b at 8215ba5b3, 2026-12-06
+# probes/ripple-wiring.sh <engine>: the row unmutated, then witness A and witness B, each written into all its files at once.
+# A row presses only its own element, so each failing row is its element's witness.
+# 'reasons' counts the printed diffs. Vitest prints identical failures once: witness A's 17 rows share one diff,
+# 'expected { started: false, otherTargets: [] } to deeply equal { started: true, otherTargets: [] }' (Chromium, read in full).
+
+== chromium, unmutated
+      Tests  17 passed (17)
+   reasons: 0 with other targets, 0 with none started, 0 errors
+== chromium, witness A: document.createElement('div')
+   files changed:  17 files changed, 17 insertions(+), 17 deletions(-)
+      Tests  17 failed (17)
+     × mx-button
+     × mx-button-card
+     × mx-checkbox
+     × mx-fab
+     × mx-icon-button
+     × mx-link-button
+     × mx-link-card
+     × mx-link-fab
+     × mx-link-icon-button
+     × mx-list-button-item
+     × mx-list-link-item
+     × mx-navigation-item
+     × mx-radio
+     × mx-search-bar
+     × mx-switch
+     × mx-switch-button
+     × mx-switch-icon-button
+   reasons: 0 with other targets, 1 with none started, 0 errors
+== chromium, witness B: root.querySelector<HTMLElement>('.host')!, all but checkbox, radio, switch
+   files changed:  14 files changed, 14 insertions(+), 14 deletions(-)
+      Tests  14 failed | 3 passed (17)
+     × mx-button
+     × mx-button-card
+     × mx-fab
+     × mx-icon-button
+     × mx-link-button
+     × mx-link-card
+     × mx-link-fab
+     × mx-link-icon-button
+     × mx-list-button-item
+     × mx-list-link-item
+     × mx-navigation-item
+     × mx-search-bar
+     × mx-switch-button
+     × mx-switch-icon-button
+   reasons: 14 with other targets, 0 with none started, 0 errors
+
+== firefox, unmutated
+      Tests  17 passed (17)
+   reasons: 0 with other targets, 0 with none started, 0 errors
+== firefox, witness A: document.createElement('div')
+   files changed:  17 files changed, 17 insertions(+), 17 deletions(-)
+      Tests  17 failed (17)
+     × mx-button
+     × mx-button-card
+     × mx-checkbox
+     × mx-fab
+     × mx-icon-button
+     × mx-link-button
+     × mx-link-card
+     × mx-link-fab
+     × mx-link-icon-button
+     × mx-list-button-item
+     × mx-list-link-item
+     × mx-navigation-item
+     × mx-radio
+     × mx-search-bar
+     × mx-switch
+     × mx-switch-button
+     × mx-switch-icon-button
+   reasons: 0 with other targets, 2 with none started, 0 errors
+== firefox, witness B: root.querySelector<HTMLElement>('.host')!, all but checkbox, radio, switch
+   files changed:  14 files changed, 14 insertions(+), 14 deletions(-)
+      Tests  14 failed | 3 passed (17)
+     × mx-button
+     × mx-button-card
+     × mx-fab
+     × mx-icon-button
+     × mx-link-button
+     × mx-link-card
+     × mx-link-fab
+     × mx-link-icon-button
+     × mx-list-button-item
+     × mx-list-link-item
+     × mx-navigation-item
+     × mx-search-bar
+     × mx-switch-button
+     × mx-switch-icon-button
+   reasons: 14 with other targets, 0 with none started, 0 errors
+
+== webkit, unmutated
+      Tests  17 passed (17)
+   reasons: 0 with other targets, 0 with none started, 0 errors
+== webkit, witness A: document.createElement('div')
+   files changed:  17 files changed, 17 insertions(+), 17 deletions(-)
+      Tests  17 failed (17)
+     × mx-button
+     × mx-button-card
+     × mx-checkbox
+     × mx-fab
+     × mx-icon-button
+     × mx-link-button
+     × mx-link-card
+     × mx-link-fab
+     × mx-link-icon-button
+     × mx-list-button-item
+     × mx-list-link-item
+     × mx-navigation-item
+     × mx-radio
+     × mx-search-bar
+     × mx-switch
+     × mx-switch-button
+     × mx-switch-icon-button
+   reasons: 0 with other targets, 2 with none started, 0 errors
+== webkit, witness B: root.querySelector<HTMLElement>('.host')!, all but checkbox, radio, switch
+   files changed:  14 files changed, 14 insertions(+), 14 deletions(-)
+      Tests  14 failed | 3 passed (17)
+     × mx-button
+     × mx-button-card
+     × mx-fab
+     × mx-icon-button
+     × mx-link-button
+     × mx-link-card
+     × mx-link-fab
+     × mx-link-icon-button
+     × mx-list-button-item
+     × mx-list-link-item
+     × mx-navigation-item
+     × mx-search-bar
+     × mx-switch-button
+     × mx-switch-icon-button
+   reasons: 14 with other targets, 0 with none started, 0 errors

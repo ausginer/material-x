@@ -2,11 +2,8 @@ import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
-import {
-  internals,
-  use,
-  type ControlledElement,
-} from '@ydinjs/core/element.js';
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
+import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import type { Checkable } from '@ydinjs/core/traits/checkable.js';
 import type { Composed } from '@ydinjs/core/traits/composition.js';
 import type { Disableable } from '@ydinjs/core/traits/disableable.js';
@@ -32,18 +29,32 @@ export type HostCheckableCore = InstanceType<
   Composed<typeof ControlledElement, HostCheckableCoreTraits>
 >;
 
-export type HostCheckableCoreInit = Readonly<{
-  /** The role that the host's internals carry. */
-  role: string;
-  /** The keys besides `Space` that activate the host, at their `keydown`. */
-  keys: readonly string[];
-  /** The element of the shadow tree that reported messages point at. */
-  anchor: string;
-}>;
+/**
+ * Gives a checkable control whose host is the control its shadow root, with
+ * `aria-checked="false"` on its internals before `checked` first changes. The
+ * root doesn't delegate focus: the host is the focus stop.
+ *
+ * @returns The host's shadow root.
+ */
+export function useHostCheckableCore(
+  host: HostCheckableCore,
+  templates: readonly HTMLTemplateElement[],
+  aria: Partial<ARIAMixin>,
+  styles: ReadonlyArray<CSSStyleSheet | string>,
+  init?: Partial<ShadowRootInit>,
+): ShadowRoot {
+  return useCore(
+    host,
+    templates,
+    { ariaChecked: 'false', ...aria },
+    styles,
+    init,
+  );
+}
 
 /**
- * Sets up a controlled, form-associated checkable control whose host is the
- * control: its internals carry the role, the checked state, the disabled
+ * Attaches the behavior of a controlled, form-associated checkable control
+ * whose host is the control: its internals carry the role, the checked state, the disabled
  * state, `error` as invalid and `required`, so a `<label>` and the host's
  * `aria-*` name one node.
  *
@@ -64,38 +75,28 @@ export type HostCheckableCoreInit = Readonly<{
  *   `dispatchEvent()`, is replaced at the host unless a listener has cancelled
  *   it, so a capture listener above the host sees it and then its replacement,
  *   as on `mx-checkbox`.
- * - The shadow tree's content is wrapped in `.activator`, a hidden button that
- *   the component's sheet draws over the host's box. It is the activation
- *   target of every `click` inside the shadow tree.
+ * - `activator` is a hidden button of the component's template around the
+ *   rest of its shadow tree, which the component's sheet draws over the host's
+ *   box. It is the activation target of every `click` inside the shadow tree.
  * - `:state(checked)`, the checked state and the form value follow `checked`
  *   alone, and `:state(error)` follows `error`.
- *
- * @returns The host's shadow root.
  */
-// oxlint-disable-next-line max-params
-export function useHostCheckableCore(
+export function useHostCheckableBehavior(
   host: HostCheckableCore,
-  templates: readonly HTMLTemplateElement[],
-  { role, keys, anchor }: HostCheckableCoreInit,
-  styles: ReadonlyArray<CSSStyleSheet | string>,
-): ShadowRoot {
-  const root = useCore(host, templates, { role, ariaChecked: 'false' }, styles);
+  /**
+   * The activator is a native button around every part that a press can hit,
+   * so the DOM makes it the activation target of the press's own `click`, as
+   * `mx-checkbox`'s `<input>` is. It is out of the `Tab` order and the
+   * accessibility tree: the host is the switch.
+   */
+  activator: HTMLButtonElement,
+  /** The element of the shadow tree that reported messages point at. */
+  anchor: HTMLElement,
+  /** The keys besides `Space` that activate the host, at their `keydown`. */
+  keys: readonly string[],
+): void {
   const innards = internals(host);
-  // The activator is a native button around every part that a press can hit,
-  // so the DOM makes it the activation target of the press's own `click`, as
-  // `mx-checkbox`'s `<input>` is. It is out of the `Tab` order and the
-  // accessibility tree: the host is the switch.
-  const activator = document.createElement('button');
-  activator.className = 'activator';
-  activator.type = 'button';
-  activator.tabIndex = -1;
-  activator.ariaHidden = 'true';
-  activator.commandForElement = activator;
-  activator.command = '--activate';
-  activator.append(...root.childNodes);
-  root.append(activator);
-
-  useValidatable(host, innards, root.querySelector<HTMLElement>(anchor)!);
+  useValidatable(host, innards, anchor);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {
@@ -123,18 +124,15 @@ export function useHostCheckableCore(
   // Its own `disabled` and a disabled fieldset's both call back here. A switch
   // disabled while `Space` is held isn't pressed: Firefox and WebKit keep it
   // focused, so no `blur` releases it.
-  use(host, {
-    formDisabled() {
-      const isDisabled = host.matches(':disabled');
-      innards.ariaDisabled = isDisabled ? 'true' : null;
+  useFormDisabled(host, (disabled) => {
+    innards.ariaDisabled = disabled ? 'true' : null;
 
-      // A disabled button takes no press.
-      activator.disabled = isDisabled;
+    // A disabled button takes no press.
+    activator.disabled = disabled;
 
-      if (isDisabled) {
-        releaseSpace();
-      }
-    },
+    if (disabled) {
+      releaseSpace();
+    }
   });
 
   // The consumer's `tabindex` stands.
@@ -219,6 +217,4 @@ export function useHostCheckableCore(
     },
     activator,
   );
-
-  return root;
 }

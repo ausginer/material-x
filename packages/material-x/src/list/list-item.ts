@@ -4,8 +4,10 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import hostBoxStyles from '../core/styles/elevation/host-box.css.ts' with { type: 'css' };
+import template from './list-item.tpl.html' with { type: 'html' };
 import {
   type ListItemCoreTraits,
+  useListItemBehavior,
   useListItemCore,
   type ListItemCoreCSSProperties,
   type ListItemCoreEvents,
@@ -41,7 +43,17 @@ const ListItemConstructor: Composed<
 export default class ListItem extends ListItemConstructor {
   constructor() {
     super();
-    useListItemCore(this, [hostBoxStyles, staticBoxStyles]);
+    const root = useListItemCore(this, template, [
+      hostBoxStyles,
+      staticBoxStyles,
+    ]);
+    useListItemBehavior(
+      this,
+      this,
+      root.querySelector<HTMLSlotElement>('.lead')!,
+      root.querySelector<HTMLSlotElement>('.trail')!,
+      root.querySelectorAll('slot'),
+    );
   }
 }
 

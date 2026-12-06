@@ -30,6 +30,7 @@
     "progress-indicator",
     "radio",
     "react.d.ts",
+    "search",
     "select",
     "shape",
     "slider",
@@ -54,6 +55,10 @@
     "./button/link-button.js": {
       "types": "./button/link-button.d.ts",
       "default": "./button/link-button.js"
+    },
+    "./button/link-icon-button.js": {
+      "types": "./button/link-icon-button.d.ts",
+      "default": "./button/link-icon-button.js"
     },
     "./button/switch-button.js": {
       "types": "./button/switch-button.d.ts",
@@ -98,6 +103,10 @@
     "./fab/fab.js": {
       "types": "./fab/fab.d.ts",
       "default": "./fab/fab.js"
+    },
+    "./fab/link-fab.js": {
+      "types": "./fab/link-fab.d.ts",
+      "default": "./fab/link-fab.js"
     },
     "./icon/icon.js": {
       "types": "./icon/icon.d.ts",
@@ -158,6 +167,14 @@
     "./radio/radio.js": {
       "types": "./radio/radio.d.ts",
       "default": "./radio/radio.js"
+    },
+    "./search/search-bar.js": {
+      "types": "./search/search-bar.d.ts",
+      "default": "./search/search-bar.js"
+    },
+    "./search/search-view.js": {
+      "types": "./search/search-view.d.ts",
+      "default": "./search/search-view.js"
     },
     "./select/option.js": {
       "types": "./select/option.d.ts",

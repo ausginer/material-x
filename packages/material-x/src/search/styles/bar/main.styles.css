@@ -1,0 +1,81 @@
+/*
+ * The bar is its button. It is as wide as its containing block, up to the
+ * maximum width of `components/search`, "Measurements", "Search bar": a page
+ * sets another width on the part `impl`.
+ */
+:host {
+  --_shape-full: calc(var(--_container-height) / 2);
+  display: contents;
+}
+
+.host {
+  all: unset;
+  display: flex;
+  align-items: center;
+  position: relative; /* For the ripple */
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 720px;
+  block-size: var(--_container-height);
+  padding-inline: var(--_contained-no-actions-leading-space)
+    var(--_contained-no-actions-trailing-space);
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  color: var(--_supporting-text-color);
+  font-family: var(--_supporting-text-font);
+  font-size: var(--_supporting-text-size);
+  font-weight: var(--_supporting-text-weight);
+  line-height: var(--_supporting-text-line-height);
+  letter-spacing: var(--_supporting-text-tracking);
+  cursor: default;
+  user-select: none;
+}
+
+.host:focus-visible {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+}
+
+/* The hinted text takes the rest of the bar, on one line. */
+.label {
+  display: block;
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon,
+.trail {
+  display: none;
+  flex: none;
+  align-items: center;
+}
+
+.icon.has-slotted,
+.trail.has-slotted {
+  display: flex;
+}
+
+.icon {
+  margin-inline-end: var(--_leading-icon-leading-icon-label-space);
+  color: var(--_leading-icon-color);
+  font-size: var(--_icon-size);
+}
+
+.trail {
+  margin-inline-start: var(--_trailing-icon-label-trailing-icon-space);
+  color: var(--_trailing-icon-color);
+}
+
+.trail::slotted(mx-icon) {
+  font-size: var(--_icon-size);
+}
+
+@media (forced-colors: active) {
+  .host {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

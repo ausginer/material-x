@@ -1,0 +1,46 @@
+// Independent census: in each sheet, at the top level and at depth 1 inside an
+// at-rule, rules whose every selector is `<host> <descendant>` with one shared
+// <host>; reports a host that two or more such rules share in one block.
+import { readFileSync } from 'node:fs';
+function blocks(src) {
+  src = src.replace(/\/\*[\s\S]*?\*\//g, '');
+  const out = []; // {prelude, body, depth, parent}
+  function walk(text, depth, parent) {
+    let i = 0, start = 0;
+    while (i < text.length) {
+      const c = text[i];
+      if (c === '{') {
+        const prelude = text.slice(start, i).trim();
+        let d = 1, j = i + 1;
+        while (d && j < text.length) { if (text[j] === '{') d++; else if (text[j] === '}') d--; j++; }
+        const body = text.slice(i + 1, j - 1);
+        out.push({ prelude, depth, parent });
+        if (prelude.startsWith('@') && !prelude.startsWith('@property') && !prelude.startsWith('@keyframes')) walk(body, depth + 1, prelude);
+        i = j; start = j; continue;
+      }
+      if (c === ';') start = i + 1;
+      i++;
+    }
+  }
+  walk(src, 0, '(top)');
+  return out;
+}
+function hostOf(sel) {
+  sel = sel.trim();
+  const m = sel.match(/^(:host(?:\((?:[^()]|\([^()]*\))*\))?)(.*)$/s);
+  if (!m) return null;
+  const rest = m[2];
+  if (!/^\s+\S/.test(rest)) return null; // styles the host itself
+  return m[1];
+}
+for (const f of process.argv.slice(2)) {
+  const groups = new Map();
+  for (const b of blocks(readFileSync(f, 'utf8'))) {
+    if (b.prelude.startsWith('@')) continue;
+    const hosts = new Set(b.prelude.split(',').map(hostOf));
+    if (hosts.size !== 1 || hosts.has(null)) continue;
+    const key = b.parent + ' ¦ ' + [...hosts][0];
+    groups.set(key, (groups.get(key) ?? 0) + 1);
+  }
+  for (const [k, n] of groups) if (n > 1) console.log(`${f}: ${k} × ${n}`);
+}

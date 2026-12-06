@@ -1,0 +1,20 @@
+# head: e21b71821
+## unmutated: the affected files (chromium)
+ Test Files  7 passed (7)
+      Tests  617 passed | 11 skipped (628)
+
+## M1: snapshot line 2550 removed (chromium)
+ FAIL  |browser (chromium)| tests/traits-baseline.browser.test.ts:295 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+## M1: snapshot line 2550 removed (firefox)
+ FAIL  |browser/firefox (firefox)| tests/traits-baseline.browser.test.ts:295 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+## M1: snapshot line 2550 removed (webkit)
+ FAIL  |browser/webkit (webkit)| tests/traits-baseline.browser.test.ts:295 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+

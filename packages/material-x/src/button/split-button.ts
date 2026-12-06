@@ -20,7 +20,7 @@ import '../icon/icon.ts';
 import './button.ts';
 import {
   ButtonLike,
-  type ButtonCoreTraits,
+  type ButtonLikeTraits,
   type ButtonCoreProps,
   type ButtonSharedCSSProperties,
 } from './ButtonCore.ts';
@@ -43,7 +43,7 @@ export type SplitButtonCSSProperties = ButtonSharedCSSProperties;
 
 const SplitButtonConstructor: Composed<
   ControlledElementConstructor,
-  [...ButtonCoreTraits, typeof SplitButtonLike]
+  [...ButtonLikeTraits, typeof SplitButtonLike]
 > = compose(ControlledElement);
 
 /**
@@ -121,7 +121,8 @@ export default class SplitButton extends SplitButtonConstructor {
       size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     });
 
-    const group = this.shadowRoot!.querySelector('mx-connected-button-group')!;
+    const group = root.querySelector('mx-connected-button-group')!;
+
     useAttributes(
       this,
       Object.fromEntries(

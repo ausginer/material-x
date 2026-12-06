@@ -202,34 +202,32 @@ path {
   );
 }
 
-:host(:state(indeterminate)) .stop {
-  display: none;
-}
+:host(:state(wavy)) {
+  /* The wavy stop indicator shrinks towards the end as the progress meets it. */
+  .stop {
+    transform-origin: right;
+    scale: clamp(
+      0,
+      tan(
+        atan2(
+          (1 - var(--_progress-indicator-progress)) * 100cqw,
+          var(--_stop-indicator-size)
+        )
+      ),
+      1
+    );
+  }
 
-/* The wavy stop indicator shrinks towards the end as the progress meets it. */
-:host(:state(wavy)) .stop {
-  transform-origin: right;
-  scale: clamp(
-    0,
-    tan(
-      atan2(
-        (1 - var(--_progress-indicator-progress)) * 100cqw,
-        var(--_stop-indicator-size)
-      )
-    ),
-    1
-  );
-}
-
-:host(:state(wavy)) .indicator {
-  --_center: calc(var(--_with-wave-height) / 2);
-  --_progress-indicator-amplitude: 1;
-  transition:
-    --_progress-indicator-progress var(--_wavy-progress-duration)
-      var(--_wavy-progress-easing),
-    --_progress-indicator-amplitude var(--_wave-amplitude-duration)
-      var(--_wave-amplitude-increase-easing);
-  animation: phase var(--_wave-travel-duration) linear infinite;
+  .indicator {
+    --_center: calc(var(--_with-wave-height) / 2);
+    --_progress-indicator-amplitude: 1;
+    transition:
+      --_progress-indicator-progress var(--_wavy-progress-duration)
+        var(--_wavy-progress-easing),
+      --_progress-indicator-amplitude var(--_wave-amplitude-duration)
+        var(--_wave-amplitude-increase-easing);
+    animation: phase var(--_wave-travel-duration) linear infinite;
+  }
 }
 
 /* The wave flattens, and stops travelling where it is. */
@@ -240,12 +238,18 @@ path {
   animation-play-state: paused;
 }
 
-:host(:state(indeterminate)) .indicator {
-  animation:
-    head1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
-    tail1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
-    head2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
-    tail2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite;
+:host(:state(indeterminate)) {
+  .stop {
+    display: none;
+  }
+
+  .indicator {
+    animation:
+      head1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+      tail1 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+      head2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite,
+      tail2 var(--_indeterminate-duration) var(--_indeterminate-easing) infinite;
+  }
 }
 
 :host(:state(indeterminate):state(wavy)) .indicator {
@@ -267,12 +271,12 @@ path {
  * amplitude takes no time, and the wave doesn't travel.
  */
 @media (prefers-reduced-motion: reduce) {
-  .indicator,
-  :host(:state(wavy)) .indicator {
+  .indicator {
     transition: none;
   }
 
   :host(:state(wavy)) .indicator {
+    transition: none;
     animation: none;
   }
 

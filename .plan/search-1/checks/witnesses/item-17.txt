@@ -1,0 +1,15 @@
+# Item 17's witness, 2026-12-05, Chromium: tests/search/search-view.browser.test.ts -t 'accessibility tree', unmutated, then with the host's aria-labelledby copied as ids as at 16bb3eae4 (the field's useARIA with no transformer, the dialog's transformer copying aria-labelledby, useARIAReferences given no targets). Restored after the run.
+== unmutated
+Tests  3 passed | 42 skipped (45)
+-    useARIA(this, field, withoutReferences);
++    useARIA(this, field);
+-      name === 'aria-label' ? value : null,
++      name === 'aria-label' || name === 'aria-labelledby' ? value : null,
+-    this.#resolveReferences = useARIAReferences(this, [field, dialog], [field]);
++    this.#resolveReferences = useARIAReferences(this, [], []);
+== ids copied as at 16bb3eae4
+× should name the dialog and the searchbox by a heading in the view that the host’s aria-labelledby references 194ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/search/search-view.browser.test.ts:355 > mx-search-view accessibility tree > should name the dialog and the searchbox by a heading in the view that the host’s aria-labelledby references
+AssertionError: expected [ 'Search', 'Search' ] to deeply equal [ 'Site search', 'Site search' ]
+Tests  1 failed | 2 passed | 42 skipped (45)

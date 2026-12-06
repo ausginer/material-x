@@ -1,0 +1,109 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './link-icon-button.stories';
+import './link-icon-button.ts';
+
+export const TAG = 'mx-link-icon-button';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet =
+  "import '@ydinjs/material-x/button/link-icon-button.js';";
+export const usageSnippet =
+  '<mx-link-icon-button href="/spec/buttons.md" download aria-label="Download the page"><mx-icon>download</mx-icon></mx-link-icon-button>';
+
+<Meta of={Stories} />
+
+# Link Icon Button
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for a compact icon-only control that leads to another page, opens a resource or downloads a file.
+- Use `download` with `href` to download the destination instead of opening it.
+
+## When not to use
+
+- An action that happens in place. Use `mx-icon-button`.
+- A destination that needs a visible label. Use `mx-link-button`.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Variants
+
+### Color variants
+
+<Canvas of={Stories.Color} />
+
+### Sizes
+
+<Canvas of={Stories.Sizes} />
+
+### Download
+
+<Canvas of={Stories.Download} />
+
+## States
+
+It draws the states of `mx-icon-button`: hover, keyboard focus, press and disabled.
+
+<LinkTo kind="Button/Link Icon" story="Playground">
+  Playground
+</LinkTo>
+
+## Accessibility
+
+- **Semantics:** a native anchor. With `href`, it is a link and a tab stop. Without `href`, it is neither.
+- **Name:** Always set `aria-label`, and name the destination or the file rather than the icon, such as "Download the page as Markdown". The icon's content isn't part of the name.
+- **Keyboard:** `Enter` follows the link and `Space` doesn't, as on every link. A middle click, the context menu and dragging the address work as on any link.
+- **Download:** `download` downloads the destination under the server's file name, or under the value's name when it has one.
+- **Press target:** at `xsmall` and `small` it takes presses in the 48 px target that `mx-icon-button` has.
+- **Disabled:** `disabled` removes the destination, takes the link out of the tab order and stops its `click`, as on `mx-link-button`. It stays a link, named by `aria-label`, that assistive technology announces as unavailable.
+
+## Anatomy
+
+- `default` slot: the icon.
+- `impl` CSS part: the internal anchor.
+
+## Theming
+
+- Uses the CSS custom properties of `mx-icon-button`.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/icon-buttons/overview](https://m3.material.io/components/icon-buttons/overview)
+- Deltas:
+  - Material 3 has no link form of the icon button. This element is `mx-icon-button` drawn from an anchor, with `href`, `target` and `download`.
+  - It isn't form-associated and has no `type`.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

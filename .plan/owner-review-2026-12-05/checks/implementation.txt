@@ -1,0 +1,191 @@
+# Checks of #560's implementation, slot b, 2026-12-05, Chromium
+
+Commands run from the package's directory. Head of the implementation: 16262e56a.
+Base of the comparisons: 91a265071, which is 7462ab606 merged with origin/main at
+5ba74dbf4, the same main that the branch merged at d21c4b549. It isn't on any branch.
+
+## Witnesses
+
+Each mutation was applied to the working tree, the rows run, and the file restored.
+
+Part A item 1, switch.tpl.html `commandfor="#activator"` again:
+  aube exec just test-behavior tests/switch
+  16 failed | 62 passed (78): the activation and click rows.
+Part A item 2, `{ delegatesFocus: true }` passed to useHostCheckableCore from switch.ts:
+  aube exec just test-behavior tests/switch
+  6 failed | 72 passed (78): "should be reached by Tab", "should take focus on a
+  press where a native checkbox does, with no ring", and the four focused and
+  pressed track rows. 16 + 6 = the plan's 22.
+Part A item 3, badge.ts's `useConnected(this, updateVariant)` back to the
+constructor's `updateVariant()`:
+  aube exec just test-behavior tests/badge
+  2 failed | 21 passed (23): "should be large with text" and the new
+  "should be large with text written while it was disconnected".
+Part A item 5, useIntersectionObserver observing in its constructor and never
+disconnecting:
+  aube exec just test tests/controllers/useIntersectionObserver.browser.test.ts
+  2 failed | 4 passed (6): "should observe nothing while the host is
+  disconnected" and "should report nothing after the host disconnects".
+Part A item 6, the turn rule's selectors renamed to `.nothing`:
+  aube exec just test-behavior tests/button/split-button.browser.test.ts
+  1 failed | 60 passed (61): "should turn the chevron 180° while open".
+RD-130 property 3, ControlledElement.formDisabledCallback calling
+`controller.formDisabled?.()` without the argument:
+  aube exec just test tests/controllers/useFormDisabled.browser.test.ts
+  2 failed | 1 passed (3): the attribute row and the fieldset row.
+
+## Suites at 16262e56a
+
+packages/core:        aube exec just test
+  Test Files 37 passed (37), Tests 582 passed (582), Type Errors no errors
+packages/material-x:  aube exec just test   (browser, spec and node projects)
+  Test Files 101 passed (101), Tests 5752 passed | 4 skipped (5756)
+packages/material-x:  aube exec just typecheck   pass
+packages/core:        aube exec just typecheck   pass
+fmt-check in both packages: all matched files use the correct format.
+lint over every changed .ts file: no diagnostic.
+
+## Trait baseline
+
+tests/traits-baseline.browser.test.ts failed after Part A item 8: with the later
+FocusForwarding entries gone, mx-button-group, mx-connected-button-group and
+mx-split-button composed FocusForwarding through ButtonCoreTraits. A probe called
+focus() on each: "TypeError: Cannot read properties of undefined (reading
+'focus')" for mx-button-group and mx-split-button. With ButtonLikeTraits in
+their lists, the row passes against the committed snapshot, unchanged.
+
+## Sheets, RD-128 property 3
+
+node probes/host-groups.mjs $(find src -name '*.css') at 16262e56a: no sheet
+listed. A scan of each @media block's top-level rules for a repeated host
+selector: none.
+
+probes/css-probe.browser.test.ts.txt read every computed property of every
+element of the shadow trees, and of its ::before and ::after, in 25 fixtures of
+the navigation bar and rail, the progress indicators, the radio, the checkbox
+and the split button, at 9d3247b0f and then with the nested sheets: 0 values of
+582 elements differ. Two runs at 9d3247b0f differ in 0 values. It reads no
+:hover, :active or :focus-visible state and no media query.
+
+## Visual rows, local baselines
+
+The runner's baselines don't match this container: at 16262e56a, 60 of 73
+visual rows fail against them, divider and loading indicator included, which
+the unit doesn't touch. So the rows were recorded at 91a265071 with -u and run
+at 16262e56a against those images (MX_TEST_VISUAL=1, --project visual):
+
+  11 failed | 62 passed (73)
+  - mx-split-button, sizes closed and open: the open chevrons only (item 6).
+  - mx-switch, keyboard-focused unselected and selected: the host's focus ring
+    (item 2).
+  - mx-navigation-bar, 4 rows, and mx-navigation-rail, 4 rows: the "3" badge
+    only, small at 91a265071 and large at the head (item 3).
+
+Each is the drawing of 78e7529b7 that Part A restores. CI's visual job reads
+the runner's baselines.
+
+# The merge of main at bc4511953, slot b, 2026-12-05, Chromium
+
+Merge f04e4822f of origin/main (#559, #564, #557) into 02015f1fc. One conflict:
+src/button/styles/split/main.styles.css, where main guards the pressed shape
+and the chevron's press with :where(:not(:state(disabled))) and #560 names the
+parts .lead, .tail and .arrow. Resolved as both: the guards on the class
+selectors, and `.tail:where(:not(:state(disabled))) .arrow:active`.
+
+No TypeScript that main brought reads a shadow root, creates a lasting element
+or adds a module to a component directory.
+
+node probes/host-groups.mjs $(find src -name '*.css') at f04e4822f: no sheet.
+node probes/media-groups.mjs $(find src -name '*.css') at f04e4822f:
+  src/navigation/styles/item/main.styles.css @media (forced-colors: active)
+    :host(:state(selected):state(horizontal))×2
+  src/button/styles/default/disabled.styles.css @media (forced-colors: active)
+    :host(:disabled)×2 :host(:state(disabled))×2
+    :host(:state(checked):disabled)×2 :host(:state(checked):state(disabled))×2
+  src/button/styles/default/main.styles.css @media (forced-colors: active)
+    :host(:state(checked))×3
+At a6f009572, after nesting: both probes list nothing.
+
+Visual rows recorded at f04e4822f with -u, then run at a6f009572 against them
+(MX_TEST_VISUAL=1, --project visual tests/forced-colors tests/button
+tests/navigation tests/button-group): 44 passed (44).
+
+At a6f009572:
+  aube exec just test-behavior tests/select tests/button tests/navigation
+    tests/button-group tests/traits-baseline.browser.test.ts
+    Tests 659 passed | 1 skipped (660)
+  aube exec vitest run -c vitest.config.ts --project spec tests/forced-colors
+    tests/button tests/navigation tests/select
+    Tests 1060 passed (1060)
+  typecheck (core, material-x), lint, fmt-check over the changed files: pass.
+
+== The merge of main at 21067c2ec (#542, #546), c1ea4bdff, 2026-12-06 ==
+
+Conflict: packages/material-x/src/fab/fab.ts. main moved the body into
+FABCore.ts; #560 passed the template's .ripple to useRipple. Resolved as
+useFABCore + useFABBehavior(host, target, ripple).
+
+node probes/host-groups.mjs $(find src -name '*.css') at the merge, before
+nesting:
+  5 src/search/styles/view/main.styles.css :host(:not([layout='docked']))×2
+    :host([layout='docked'])×3
+node probes/media-groups.mjs $(find src -name '*.css'): nothing.
+At c1ea4bdff: both probes list nothing.
+
+Visual rows recorded with main's search view sheet (-u), then run with the
+nested sheet, Chromium, local (MX_TEST_VISUAL=1,
+tests/search/search.visual.browser.test.ts tests/forced-colors):
+  Tests 246 passed (246). Baselines restored from the index afterwards.
+
+At c1ea4bdff, Chromium:
+  aube exec just test   (material-x, every project)
+    Test Files 112 passed (112)
+    Tests 6704 passed | 13 skipped (6717)
+  typecheck (core, material-x): pass.
+  fmt, lint-fix, fmt, lint over the changed files: no error; 4 warnings,
+  "File ignored because no matching configuration was supplied", for the
+  .tpl.html and .styles.css files.
+
+Size, Brotli bytes, size-limit. Before: main at 21067c2ec in a scratch
+worktree, linked to this slot's node_modules, so both builds use the same
+@ydinjs/core. After: c1ea4bdff.
+  fab/fab                    4205  4199   -6
+  fab/link-fab               4243  4233  -10
+  button/link-icon-button    5691  5614  -77
+  search/search-bar          3311  3284  -27
+  search/search-view         3935  3936   +1
+  complete                  44042 43861 -181
+The other rows' differences are #560's earlier changes, which the Size
+section reads.
+
+== The ripple's wiring (recheck-1), 2026-12-06, on 0b3aa0388 ==
+
+Chromium, from packages/material-x:
+  aube exec just test-behavior tests/core/animations/ripple-wiring.browser.test.ts
+    Tests 17 passed (17)
+
+Witness A, probes/ripple-wiring-witness.sh "document.createElement('div')":
+  mx-button              src/button/button.ts                 Tests  1 failed | 16 skipped (17)
+  mx-icon-button         src/button/icon-button.ts            Tests  1 failed | 16 skipped (17)
+  mx-link-button         src/button/link-button.ts            Tests  1 failed | 16 skipped (17)
+  mx-link-icon-button    src/button/link-icon-button.ts       Tests  1 failed | 16 skipped (17)
+  mx-switch-button       src/button/switch-button.ts          Tests  1 failed | 16 skipped (17)
+  mx-switch-icon-button  src/button/switch-icon-button.ts     Tests  1 failed | 16 skipped (17)
+  mx-button-card         src/card/button-card.ts              Tests  1 failed | 16 skipped (17)
+  mx-link-card           src/card/link-card.ts                Tests  1 failed | 16 skipped (17)
+  mx-checkbox            src/checkbox/checkbox.ts             Tests  1 failed | 16 skipped (17)
+  mx-fab                 src/fab/fab.ts                       Tests  1 failed | 16 skipped (17)
+  mx-link-fab            src/fab/link-fab.ts                  Tests  1 failed | 16 skipped (17)
+  mx-list-button-item    src/list/list-button-item.ts         Tests  1 failed | 16 skipped (17)
+  mx-list-link-item      src/list/list-link-item.ts           Tests  1 failed | 16 skipped (17)
+  mx-navigation-item     src/navigation/navigation-item.ts    Tests  1 failed | 16 skipped (17)
+  mx-radio               src/radio/radio.ts                   Tests  1 failed | 16 skipped (17)
+  mx-search-bar          src/search/search-bar.ts             Tests  1 failed | 16 skipped (17)
+  mx-switch              src/switch/switch.ts                 Tests  1 failed | 16 skipped (17)
+
+Witness B, the same script with root.querySelector<HTMLElement>('.host')!,
+for the 14 elements with a .host (not mx-checkbox, mx-radio, mx-switch):
+  14 of 14: Tests 1 failed | 16 skipped (17). For mx-button and mx-search-bar
+  the failure read was the row's assertion, with the animations on .host.
+
+typecheck (material-x), fmt, lint-fix, fmt, lint over the new test: pass.

@@ -1,0 +1,56 @@
+# #546's forced-colors visual rows at 45e620563 and baselines proposal #566 (head 34523d46d)
+# Written by the reviewer, 2026-12-06.
+
+## 1. verify run 47585096904 on 45e620563 (pull_request): jobs
+scope success
+system-deps (firefox) success
+system-deps (chromium) success
+static success
+system-deps (webkit) success
+records skipped
+firefox success
+chromium failure
+measurements success
+docs success
+webkit success
+deploy skipped
+verify failure
+
+## 2. chromium job: the failed rows and the totals
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the link icon buttons in every color 
+No existing reference screenshot found.
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the link icon buttons in every color disabled
+No existing reference screenshot found.
+ FAIL   visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts > forced colors visual regression > should match the link FABs in every color, size and extended form
+No existing reference screenshot found.
+ Test Files  1 failed | 277 passed (278)
+      Tests  3 failed | 9654 passed | 25 skipped (9682)
+
+## 3. firefox and webkit jobs: totals (the visual project runs in chromium only)
+firefox job 145878287475:
+ Test Files  196 passed | 1 skipped (197)
+      Tests  7588 passed | 1 expected fail | 338 skipped (7927)
+webkit job 145878287626:
+ Test Files  195 passed | 2 skipped (197)
+      Tests  7353 passed | 7 expected fail | 567 skipped (7927)
+
+## 4. the proposal's images at 34523d46d: path and blob; width and height in px below
+packages/material-x/tests/forced-colors/__screenshots__/forced-colors.visual.browser.test.ts/forced-colors-link-icon-buttons-chromium-linux.png 23eae17104819528a8d0974e75032589b0123966
+packages/material-x/tests/forced-colors/__screenshots__/forced-colors.visual.browser.test.ts/forced-colors-link-icon-buttons-disabled-chromium-linux.png 6542749d8a8f481f441a08876419ec3539df37a8
+packages/material-x/tests/forced-colors/__screenshots__/forced-colors.visual.browser.test.ts/forced-colors-link-fabs-chromium-linux.png 6c32a061ff2602bb17501627d034875359eb4172
+# link-icon-buttons.png 744 64
+# link-icon-buttons-disabled.png 744 64
+# link-fabs.png 744 192
+
+## 5. edge pixels on row y=32 (x,y r,g,b), read with pngjs
+# link-icon-buttons: filled edge at x=12, outlined edge at x=124
+12,32 12,12,12
+13,32 243,243,243
+124,32 11,11,163
+125,32 243,243,250
+# link-icon-buttons-disabled: filled edge at x=12, outlined edge at x=124
+12,32 103,12,12
+124,32 103,11,11
+# base image forced-colors-buttons: mx-link-button (filled) edge at x=465
+465,32 12,12,12

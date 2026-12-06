@@ -1,0 +1,44 @@
+# Feature proof of #542 at 46120208f: node engine-trees.ts packages/material-x head <engine> [label | labelledby | closed],
+# after 'aube exec just build' in packages/material-x. Default: the view open with placeholder 'Search the site'.
+# variant head, engine chromium, dialog modal: true
+DIFF #bar button role "none" name "" (expected /^(button|pushbutton)$/u, "Search")
+ok   #view dialog role "dialog" name "Search the site" (expected /^dialog$/u, "Search the site")
+ok   #view input role "searchbox" name "Search the site" (expected /^(searchbox|entry|textfield|search)$/u, "Search the site")
+# variant head, label, engine chromium, dialog modal: true
+DIFF #bar button role "none" name "" (expected /^(button|pushbutton)$/u, "Search")
+ok   #view dialog role "dialog" name "Site search" (expected /^dialog$/u, "Site search")
+ok   #view input role "searchbox" name "Site search" (expected /^(searchbox|entry|textfield|search)$/u, "Site search")
+# variant head, labelledby, engine chromium, dialog modal: true
+DIFF #bar button role "none" name "" (expected /^(button|pushbutton)$/u, "Search")
+DIFF #view dialog role "dialog" name "Search the site" (expected /^dialog$/u, "Site search")
+DIFF #view input role "searchbox" name "Search the site" (expected /^(searchbox|entry|textfield|search)$/u, "Site search")
+# variant head, engine firefox, dialog modal: true
+DIFF #bar button role "(none)" name "" (expected /^(button|pushbutton)$/u, "Search")
+ok   #view dialog role "dialog" name "Search the site" (expected /^dialog$/u, "Search the site")
+ok   #view input role "searchbox" name "Search the site" (expected /^(searchbox|entry|textfield|search)$/u, "Search the site")
+# variant head, label, engine firefox, dialog modal: true
+DIFF #bar button role "(none)" name "" (expected /^(button|pushbutton)$/u, "Search")
+ok   #view dialog role "dialog" name "Site search" (expected /^dialog$/u, "Site search")
+ok   #view input role "searchbox" name "Site search" (expected /^(searchbox|entry|textfield|search)$/u, "Site search")
+# variant head, labelledby, engine firefox, dialog modal: true
+DIFF #bar button role "(none)" name "" (expected /^(button|pushbutton)$/u, "Search")
+DIFF #view dialog role "dialog" name "Search the site" (expected /^dialog$/u, "Site search")
+DIFF #view input role "searchbox" name "Search the site" (expected /^(searchbox|entry|textfield|search)$/u, "Site search")
+# variant head, engine webkit, dialog modal: true
+ok   #bar button role "button" name "Search" (expected /^(button|pushbutton)$/u, "Search")
+ok   #view dialog role "dialog" name "Search the site" (expected /^dialog$/u, "Search the site")
+ok   #view input role "searchbox" name "Search the site" (expected /^(searchbox|entry|textfield|search)$/u, "Search the site")
+# variant head, label, engine webkit, dialog modal: true
+ok   #bar button role "button" name "Search" (expected /^(button|pushbutton)$/u, "Search")
+ok   #view dialog role "dialog" name "Site search" (expected /^dialog$/u, "Site search")
+ok   #view input role "searchbox" name "Site search" (expected /^(searchbox|entry|textfield|search)$/u, "Site search")
+# variant head, labelledby, engine webkit, dialog modal: true
+ok   #bar button role "button" name "Search" (expected /^(button|pushbutton)$/u, "Search")
+DIFF #view dialog role "dialog" name "Search the site" (expected /^dialog$/u, "Site search")
+DIFF #view input role "searchbox" name "Search the site" (expected /^(searchbox|entry|textfield|search)$/u, "Site search")
+# variant head, closed, engine chromium, dialog modal: false
+ok   #bar button role "button" name "Search" (expected /^(button|pushbutton)$/u, "Search")
+# variant head, closed, engine firefox, dialog modal: false
+ok   #bar button role "button" name "Search" (expected /^(button|pushbutton)$/u, "Search")
+# variant head, closed, engine webkit, dialog modal: false
+ok   #bar button role "button" name "Search" (expected /^(button|pushbutton)$/u, "Search")

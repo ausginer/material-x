@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+for (const f of process.argv.slice(2)) {
+  let src = fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  // top-level selectors
+  let depth = 0, buf = '', sels = [];
+  for (const ch of src) {
+    if (ch === '{') { if (depth === 0) sels.push(buf.trim()); depth++; buf=''; }
+    else if (ch === '}') { depth--; buf=''; }
+    else if (depth === 0) { if (ch === ';') buf=''; else buf += ch; }
+  }
+  const count = new Map();
+  for (const s of sels) {
+    if (s.startsWith('@')) continue;
+    for (const part of s.split(',')) {
+      const m = part.trim().match(/^(:host(?:\((?:[^()]|\([^()]*\))*\))?)\s+\S/);
+      if (m) count.set(m[1], (count.get(m[1]) ?? 0) + 1);
+    }
+  }
+  const dup = [...count].filter(([, n]) => n > 1);
+  if (dup.length) console.log(dup.reduce((a,[,n])=>a+n,0), f, dup.map(([h,n])=>`${h}×${n}`).join(' '));
+}

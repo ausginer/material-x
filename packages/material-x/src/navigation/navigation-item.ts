@@ -83,7 +83,7 @@ export default class NavigationItem extends NavigationItemConstructor {
 
     useARIA(this, anchor);
     useLinkable(this, anchor);
-    useRipple(this, indicator, indicator);
+    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, indicator);
 
     useAttributes(this, {
       selected: via(Bool, (_, newValue) => {

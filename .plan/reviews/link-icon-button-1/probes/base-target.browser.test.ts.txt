@@ -1,0 +1,44 @@
+// Reviewer's probe: which browsing context does a link element's anchor
+// navigate after the host's `target` is removed, under `<base target>`?
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/fab/link-fab.ts';
+import '../../src/button/link-button.ts';
+import { nextFrame } from '../browser.ts';
+
+async function followIn(make: () => HTMLElement): Promise<string> {
+  const frame = document.createElement('iframe');
+  frame.name = 'probe-frame';
+  frame.src = 'about:blank';
+  const base = document.createElement('base');
+  base.target = 'probe-frame';
+  base.href = location.href;
+  document.head.append(base);
+  document.body.append(frame);
+  const element = make();
+  document.body.append(element);
+  await nextFrame();
+  element.removeAttribute('target');
+  await nextFrame();
+  const before = location.hash;
+  element.focus();
+  await userEvent.keyboard('{Enter}');
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  const top = location.hash !== before ? 'top' : '';
+  let inFrame = '';
+  try { inFrame = frame.contentWindow!.location.hash ? 'frame' : ''; } catch { inFrame = 'frame?'; }
+  const anchor = (element.shadowRoot?.querySelector('a') ?? element) as HTMLAnchorElement;
+  const result = `${element.localName}: target attr=${JSON.stringify(anchor.getAttribute('target'))} navigated=${top || inFrame || 'none'}`;
+  history.replaceState(null, '', location.pathname + location.search);
+  base.remove(); frame.remove(); element.remove();
+  return result;
+}
+
+it('probe', async () => {
+  const lines = [
+    await followIn(() => { const a = document.createElement('a'); a.href = '#probe-a'; a.target = '_self'; a.textContent = 'a'; return a; }),
+    await followIn(() => { const e = document.createElement('mx-link-fab'); e.setAttribute('href', '#probe-fab'); e.setAttribute('target', '_self'); e.setAttribute('aria-label', 'x'); return e; }),
+    await followIn(() => { const e = document.createElement('mx-link-button'); e.setAttribute('href', '#probe-btn'); e.setAttribute('target', '_self'); e.textContent = 'x'; return e; }),
+  ];
+  expect.fail('PROBE\n' + lines.join('\n'));
+});

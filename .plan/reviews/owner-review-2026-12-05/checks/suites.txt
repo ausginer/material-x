@@ -1,0 +1,8 @@
+# Chromium suites at 90f975e69, 2026-12-05T21:07:07Z
+## packages/core: just test
+ Test Files  37 passed (37)
+      Tests  582 passed (582)
+Type Errors  no errors
+## packages/material-x: just test (browser, spec, node)
+ Test Files  101 passed (101)
+      Tests  5752 passed | 4 skipped (5756)

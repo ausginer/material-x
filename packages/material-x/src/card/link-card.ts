@@ -14,6 +14,7 @@ import {
   type InteractiveCardCoreEvents,
   type InteractiveCardCoreProperties,
   type InteractiveCardCoreTraits,
+  useInteractiveCardBehavior,
   useInteractiveCardCore,
 } from './InteractiveCardCore.ts';
 import template from './link-card.tpl.html' with { type: 'html' };
@@ -80,10 +81,14 @@ const LinkCardConstructor: Composed<
 export default class LinkCard extends LinkCardConstructor {
   constructor() {
     super();
-    useLinkable(
+    const root = useInteractiveCardCore(this, template);
+    const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
+    useInteractiveCardBehavior(
       this,
-      useInteractiveCardCore(this, template) as HTMLAnchorElement,
+      anchor,
+      root.querySelector<HTMLElement>('.ripple')!,
     );
+    useLinkable(this, anchor);
   }
 }
 

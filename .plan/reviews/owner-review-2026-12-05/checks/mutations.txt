@@ -1,0 +1,370 @@
+# The material-x lines of B3 and B2 below are void: material-x imports core's built
+# files, and this run didn't rebuild core. checks/mutations-core.txt repeats them.
+
+== chromium none: 
+  material-x:
+      Tests  1773 passed | 1 skipped (1774)
+  core:
+      Tests  11 passed (11)
+== chromium A1:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  16 failed | 134 passed (150)
+     × should fire click, input and change on Enter
+     × should fire click, input and change on Space
+     × should fire click, input and change on a click on its <label for>
+     × should fire click, input and change on a press
+     × should fire composed input and uncomposed change, both bubbling
+     × should fire input and change after the window's click listeners and before click() returns
+     × should fire input and change after the window's click listeners and before dispatchEvent() returns
+     × should fire input and change when a listener stops the click
+     × should fire input and change when a window capture listener stops a press on the target
+     × should fire input and change when a window capture listener stops a press on the track
+     × should give a window capture listener one click on Enter, and fire input and change when it stops it
+     × should give a window capture listener one click on Space, and fire input and change when it stops it
+     × should give each listener the press’s own click once, with Shift held, on the target
+     × should give each listener the press’s own click once, with Shift held, on the track
+     × should take a press 7px above its top edge
+     × should take a press 7px below its bottom edge
+      2 AssertionError: expected [ 'click' ] to strictly equal [ 'click', 'input', 'change' ]
+AssertionError: expected [ 'click', 'window click' ] to strictly equal [ 'click', 'window click', …(2) ]
+AssertionError: expected [ 1, [] ] to strictly equal [ 1, [ 'input', 'change' ] ]
+AssertionError: expected [ [ { …(5) }, …(2) ], [ 'click' ] ] to strictly equal [ [ { …(5) }, …(2) ], …(1) ]
+AssertionError: expected [] to strictly equal [ 'input true true', …(1) ]
+      2 AssertionError: expected [] to strictly equal [ 'input', 'change' ]
+== chromium A2:  1 file changed, 1 insertion(+)
+  material-x:
+      Tests  12 failed | 138 passed (150)
+     × should be reached by Tab
+      2      × should draw the focused track over the hovered one
+      2      × should draw the pressed track over the hovered and focused one
+     × should draw the selected focused state layer
+     × should draw the unselected focused state layer
+     × should fill the selected handle in its focused colour
+     × should fill the unselected handle in its focused colour
+     × should outline the focused track by the indicator’s thickness, colour and offset
+     × should outline the focused track in Highlight in forced colours
+     × should take focus on a press where a native checkbox does, with no ring
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgba(5, 0, 73, 0.8)' // Object.is equality
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgb(0, 0, 255)' // Object.is equality
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgb(0, 128, 0)' // Object.is equality
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-switch …(2)></mx-switch> // Object.is equality
+AssertionError: expected [ 'none', '3px', …(2) ] to strictly equal [ 'solid', '3px', …(2) ]
+AssertionError: expected [ 117, 121, 108, 1 ] to strictly equal [ 68, 72, 61, 1 ]
+AssertionError: expected [ 255, 255, 255, 1 ] to strictly equal [ 205, 237, 163, 1 ]
+AssertionError: expected [ 26, 28, 22, +0 ] to strictly equal [ 26, 28, 22, 0.1 ]
+AssertionError: expected [ 76, 102, 43, +0 ] to strictly equal [ 76, 102, 43, 0.1 ]
+AssertionError: expected [ true, …(2) ] to strictly equal [ true, null, false ]
+== chromium A3:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+       × should be a square of the tokenized size with one digit
+       × should be as wide as 999+ and its padding
+       × should be large with text
+       × should be large with text written while it was disconnected
+       × should draw its text in the tokenized color
+       × should draw the text in --md-badge-label-text-color
+       × should have a full radius
+       × should keep 999+ on one line in a narrow container that breaks words anywhere
+       × should keep the tokenized height with 999+
+       × should not clip 999+
+       × should pad 999+ by 4px on each side
+       × should set its text in the tokenized fontFamily
+       × should set its text in the tokenized fontSize
+       × should set its text in the tokenized fontWeight
+       × should set its text in the tokenized letterSpacing
+       × should set its text in the tokenized lineHeight
+      Tests  16 failed | 30 passed (46)
+AssertionError: expected '20px' to be '11px' // Object.is equality
+AssertionError: expected '2px' to be '0.5px' // Object.is equality
+AssertionError: expected '30px' to be '16px' // Object.is equality
+AssertionError: expected '400' to be '500' // Object.is equality
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(0, 0, 255)' // Object.is equality
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(255, 255, 255)' // Object.is equality
+AssertionError: expected 'serif' to be 'Roboto' // Object.is equality
+AssertionError: expected 21 to be less than or equal to 6
+AssertionError: expected 4 to be 1 // Object.is equality
+AssertionError: expected 6 to be 16 // Object.is equality
+AssertionError: expected [ '0px', '0px' ] to strictly equal [ '4px', '4px' ]
+AssertionError: expected [ '3px', '3px', '3px', '3px' ] to strictly equal [ '8px', '8px', '8px', '8px' ]
+      2 AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { width: 6, height: 6 } to strictly equal { width: 16, height: 16 }
+AssertionError: width: 6 against 44.0625: expected 38.0625 to be less than or equal to 0.016666666666666666
+== chromium A5:  1 file changed, 1 insertion(+), 8 deletions(-)
+  core:
+      Tests  2 failed | 4 passed (6)
+     × should observe nothing while the host is disconnected
+     × should report nothing after the host disconnects
+      2 AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+== chromium A6a:  1 file changed, 4 deletions(-)
+  material-x:
+      Tests  1 failed | 60 passed (61)
+     × should turn the chevron 180° while open
+AssertionError: expected 'none' to be 'matrix(-1, 0, 0, -1, 0, 0)' // Object.is equality
+== chromium A6b:  1 file changed, 1 insertion(+)
+  material-x:
+      Tests  1 failed | 60 passed (61)
+     × should turn the chevron back when it closes
+AssertionError: expected 'matrix(-1, 0, 0, -1, 0, 0)' to be 'none' // Object.is equality
+== chromium A8:  2 files changed, 4 insertions(+), 4 deletions(-)
+  material-x:
+      Tests  1 failed | 379 passed (380)
+   × should keep the runtime shape of every element
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+== chromium B3:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  895 passed | 1 skipped (896)
+  core:
+      Tests  2 failed | 1 passed (3)
+     × should pass the state of the element's own disabled attribute
+     × should pass the state that a fieldset around the element gives
+      2 AssertionError: expected [ [ false ], [ false ] ] to deeply equal [ [ true ], [ false ] ]
+== chromium B2:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  1347 passed | 1 skipped (1348)
+  core:
+      Tests  1 failed | 1 passed (2)
+     × should run once when the element's form is reset
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+== firefox none: 
+  material-x:
+      Tests  1673 passed | 101 skipped (1774)
+  core:
+      Tests  11 passed (11)
+== firefox A1:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  16 failed | 123 passed | 11 skipped (150)
+     × should fire click, input and change on Enter
+     × should fire click, input and change on Space
+     × should fire click, input and change on a click on its <label for>
+     × should fire click, input and change on a press
+     × should fire composed input and uncomposed change, both bubbling
+     × should fire input and change after the window's click listeners and before click() returns
+     × should fire input and change after the window's click listeners and before dispatchEvent() returns
+     × should fire input and change when a listener stops the click
+     × should fire input and change when a window capture listener stops a press on the target
+     × should fire input and change when a window capture listener stops a press on the track
+     × should give a window capture listener one click on Enter, and fire input and change when it stops it
+     × should give a window capture listener one click on Space, and fire input and change when it stops it
+     × should give each listener the press’s own click once, with Shift held, on the target
+     × should give each listener the press’s own click once, with Shift held, on the track
+     × should take a press 7px above its top edge
+     × should take a press 7px below its bottom edge
+      2 AssertionError: expected [ 'click' ] to strictly equal [ 'click', 'input', 'change' ]
+AssertionError: expected [ 'click', 'window click' ] to strictly equal [ 'click', 'window click', …(2) ]
+AssertionError: expected [ 1, [] ] to strictly equal [ 1, [ 'input', 'change' ] ]
+AssertionError: expected [ [ { …(5) }, …(2) ], [ 'click' ] ] to strictly equal [ [ { …(5) }, …(2) ], …(1) ]
+AssertionError: expected [] to strictly equal [ 'input true true', …(1) ]
+      2 AssertionError: expected [] to strictly equal [ 'input', 'change' ]
+== firefox A2:  1 file changed, 1 insertion(+)
+  material-x:
+      Tests  12 failed | 127 passed | 11 skipped (150)
+     × should be reached by Tab
+      2      × should draw the focused track over the hovered one
+      2      × should draw the pressed track over the hovered and focused one
+     × should draw the selected focused state layer
+     × should draw the unselected focused state layer
+     × should fill the selected handle in its focused colour
+     × should fill the unselected handle in its focused colour
+     × should outline the focused track by the indicator’s thickness, colour and offset
+     × should outline the focused track in Highlight in forced colours
+     × should take focus on a press where a native checkbox does, with no ring
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(51, 153, 255)' // Object.is equality
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgb(0, 0, 255)' // Object.is equality
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgb(0, 128, 0)' // Object.is equality
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-switch …(2)></mx-switch> // Object.is equality
+AssertionError: expected [ 'none', '3px', …(2) ] to strictly equal [ 'solid', '3px', …(2) ]
+AssertionError: expected [ 117, 121, 108, 1 ] to strictly equal [ 68, 72, 61, 1 ]
+AssertionError: expected [ 255, 255, 255, 1 ] to strictly equal [ 205, 237, 163, 1 ]
+AssertionError: expected [ 26, 28, 22, +0 ] to strictly equal [ 26, 28, 22, 0.1 ]
+AssertionError: expected [ 76, 102, 43, +0 ] to strictly equal [ 76, 102, 43, 0.1 ]
+AssertionError: expected [ true, …(2) ] to strictly equal [ true, null, false ]
+== firefox A3:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+       × should be a square of the tokenized size with one digit
+       × should be as wide as 999+ and its padding
+       × should be large with text
+       × should be large with text written while it was disconnected
+       × should draw its text in the tokenized color
+       × should draw the text in --md-badge-label-text-color
+       × should have a full radius
+       × should keep 999+ on one line in a narrow container that breaks words anywhere
+       × should keep the tokenized height with 999+
+       × should not clip 999+
+       × should pad 999+ by 4px on each side
+       × should set its text in the tokenized fontFamily
+       × should set its text in the tokenized fontSize
+       × should set its text in the tokenized fontWeight
+       × should set its text in the tokenized letterSpacing
+       × should set its text in the tokenized lineHeight
+      Tests  16 failed | 30 passed (46)
+AssertionError: expected '20px' to be '11px' // Object.is equality
+AssertionError: expected '2px' to be '0.5px' // Object.is equality
+AssertionError: expected '30px' to be '16px' // Object.is equality
+AssertionError: expected '400' to be '500' // Object.is equality
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(0, 0, 255)' // Object.is equality
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(255, 255, 255)' // Object.is equality
+AssertionError: expected 'serif' to be 'Roboto' // Object.is equality
+AssertionError: expected 21 to be less than or equal to 6
+AssertionError: expected 4 to be 1 // Object.is equality
+AssertionError: expected 6 to be 16 // Object.is equality
+AssertionError: expected [ '0px', '0px' ] to strictly equal [ '4px', '4px' ]
+AssertionError: expected [ '3px', '3px', '3px', '3px' ] to strictly equal [ '8px', '8px', '8px', '8px' ]
+      2 AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { width: 6, height: 6 } to strictly equal { width: 16, height: 16 }
+AssertionError: width: 6 against 44.083343505859375: expected 38.083343505859375 to be less than or equal to 0.016666666666666666
+== firefox A5:  1 file changed, 1 insertion(+), 8 deletions(-)
+  core:
+      Tests  2 failed | 4 passed (6)
+     × should observe nothing while the host is disconnected
+     × should report nothing after the host disconnects
+      2 AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+== firefox A6a:  1 file changed, 4 deletions(-)
+  material-x:
+      Tests  1 failed | 56 passed | 4 skipped (61)
+     × should turn the chevron 180° while open
+AssertionError: expected 'none' to be 'matrix(-1, 0, 0, -1, 0, 0)' // Object.is equality
+== firefox A6b:  1 file changed, 1 insertion(+)
+  material-x:
+      Tests  1 failed | 56 passed | 4 skipped (61)
+     × should turn the chevron back when it closes
+AssertionError: expected 'matrix(-1, 0, 0, -1, 0, 0)' to be 'none' // Object.is equality
+== firefox A8:  2 files changed, 4 insertions(+), 4 deletions(-)
+  material-x:
+      Tests  1 failed | 375 passed | 4 skipped (380)
+   × should keep the runtime shape of every element
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+== firefox B3:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  799 passed | 97 skipped (896)
+  core:
+      Tests  2 failed | 1 passed (3)
+     × should pass the state of the element's own disabled attribute
+     × should pass the state that a fieldset around the element gives
+      2 AssertionError: expected [ [ false ], [ false ] ] to deeply equal [ [ true ], [ false ] ]
+== firefox B2:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  1251 passed | 97 skipped (1348)
+  core:
+      Tests  1 failed | 1 passed (2)
+     × should run once when the element's form is reset
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+== webkit none: 
+  material-x:
+      Tests  1665 passed | 3 expected fail | 106 skipped (1774)
+  core:
+      Tests  11 passed (11)
+== webkit A1:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  16 failed | 122 passed | 12 skipped (150)
+     × should fire click, input and change on Enter
+     × should fire click, input and change on Space
+     × should fire click, input and change on a click on its <label for>
+     × should fire click, input and change on a press
+     × should fire composed input and uncomposed change, both bubbling
+     × should fire input and change after the window's click listeners and before click() returns
+     × should fire input and change after the window's click listeners and before dispatchEvent() returns
+     × should fire input and change when a listener stops the click
+     × should fire input and change when a window capture listener stops a press on the target
+     × should fire input and change when a window capture listener stops a press on the track
+     × should give a window capture listener one click on Enter, and fire input and change when it stops it
+     × should give a window capture listener one click on Space, and fire input and change when it stops it
+     × should give each listener the press’s own click once, with Shift held, on the target
+     × should give each listener the press’s own click once, with Shift held, on the track
+     × should take a press 7px above its top edge
+     × should take a press 7px below its bottom edge
+      3 AssertionError: expected [ 'click' ] to strictly equal [ 'click', 'input', 'change' ]
+AssertionError: expected [ 'click', 'window click' ] to strictly equal [ 'click', 'window click', …(2) ]
+AssertionError: expected [ 1, [] ] to strictly equal [ 1, [ 'input', 'change' ] ]
+AssertionError: expected [ [ { …(5) }, …(2) ], [ 'click' ] ] to strictly equal [ [ { …(5) }, …(2) ], …(1) ]
+AssertionError: expected [] to strictly equal [ 'input true true', …(1) ]
+      2 AssertionError: expected [] to strictly equal [ 'input', 'change' ]
+== webkit A2:  1 file changed, 1 insertion(+)
+  material-x:
+      Tests  11 failed | 127 passed | 12 skipped (150)
+     × should be reached by Tab
+      2      × should draw the focused track over the hovered one
+      2      × should draw the pressed track over the hovered and focused one
+     × should draw the selected focused state layer
+     × should draw the unselected focused state layer
+     × should fill the selected handle in its focused colour
+     × should fill the unselected handle in its focused colour
+     × should outline the focused track by the indicator’s thickness, colour and offset
+     × should take focus on a press where a native checkbox does, with no ring
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgb(0, 0, 255)' // Object.is equality
+AssertionError: expected 'rgb(255, 0, 0)' to be 'rgb(0, 128, 0)' // Object.is equality
+AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-switch …(2)></mx-switch> // Object.is equality
+AssertionError: expected [ 'none', '3px', …(2) ] to strictly equal [ 'solid', '3px', …(2) ]
+AssertionError: expected [ 117, 121, 108, 1 ] to strictly equal [ 68, 72, 61, 1 ]
+AssertionError: expected [ 255, 255, 255, 1 ] to strictly equal [ 205, 237, 163, 1 ]
+AssertionError: expected [ 26, 28, 22, +0 ] to strictly equal [ 26, 28, 22, 0.1 ]
+AssertionError: expected [ 76, 102, 43, +0 ] to strictly equal [ 76, 102, 43, 0.1 ]
+AssertionError: expected [ true, …(2) ] to strictly equal [ true, null, false ]
+== webkit A3:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+       × should be a square of the tokenized size with one digit
+       × should be as wide as 999+ and its padding
+       × should be large with text
+       × should be large with text written while it was disconnected
+       × should draw its text in the tokenized color
+       × should draw the text in --md-badge-label-text-color
+       × should have a full radius
+       × should keep 999+ on one line in a narrow container that breaks words anywhere
+       × should keep the tokenized height with 999+
+       × should not clip 999+
+       × should pad 999+ by 4px on each side
+       × should set its text in the tokenized fontFamily
+       × should set its text in the tokenized fontSize
+       × should set its text in the tokenized fontWeight
+       × should set its text in the tokenized letterSpacing
+       × should set its text in the tokenized lineHeight
+      Tests  16 failed | 28 passed | 2 skipped (46)
+AssertionError: expected '20px' to be '11px' // Object.is equality
+AssertionError: expected '2px' to be '0.5px' // Object.is equality
+AssertionError: expected '30px' to be '16px' // Object.is equality
+AssertionError: expected '400' to be '500' // Object.is equality
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(0, 0, 255)' // Object.is equality
+AssertionError: expected 'rgb(0, 0, 0)' to be 'rgb(255, 255, 255)' // Object.is equality
+AssertionError: expected 'serif' to be 'Roboto' // Object.is equality
+AssertionError: expected 21 to be less than or equal to 6
+AssertionError: expected 4 to be 1 // Object.is equality
+AssertionError: expected 6 to be 16 // Object.is equality
+AssertionError: expected [ '0px', '0px' ] to strictly equal [ '4px', '4px' ]
+AssertionError: expected [ '3px', '3px', '3px', '3px' ] to strictly equal [ '8px', '8px', '8px', '8px' ]
+      2 AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { width: 6, height: 6 } to strictly equal { width: 16, height: 16 }
+AssertionError: width: 6 against 44.0546875: expected 38.0546875 to be less than or equal to 0.016666666666666666
+== webkit A5:  1 file changed, 1 insertion(+), 8 deletions(-)
+  core:
+      Tests  2 failed | 4 passed (6)
+     × should observe nothing while the host is disconnected
+     × should report nothing after the host disconnects
+      2 AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+== webkit A6a:  1 file changed, 4 deletions(-)
+  material-x:
+      Tests  1 failed | 56 passed | 4 skipped (61)
+     × should turn the chevron 180° while open
+AssertionError: expected 'none' to be 'matrix(-1, 0, 0, -1, 0, 0)' // Object.is equality
+== webkit A6b:  1 file changed, 1 insertion(+)
+  material-x:
+      Tests  1 failed | 56 passed | 4 skipped (61)
+     × should turn the chevron back when it closes
+AssertionError: expected 'matrix(-1, 0, 0, -1, 0, 0)' to be 'none' // Object.is equality
+== webkit A8:  2 files changed, 4 insertions(+), 4 deletions(-)
+  material-x:
+      Tests  1 failed | 375 passed | 4 skipped (380)
+   × should keep the runtime shape of every element
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+== webkit B3:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  793 passed | 3 expected fail | 100 skipped (896)
+  core:
+      Tests  2 failed | 1 passed (3)
+     × should pass the state of the element's own disabled attribute
+     × should pass the state that a fieldset around the element gives
+      2 AssertionError: expected [ [ false ], [ false ] ] to deeply equal [ [ true ], [ false ] ]
+== webkit B2:  1 file changed, 1 insertion(+), 1 deletion(-)
+  material-x:
+      Tests  1245 passed | 3 expected fail | 100 skipped (1348)
+  core:
+      Tests  1 failed | 1 passed (2)
+     × should run once when the element's form is reset
+AssertionError: expected "vi.fn()" to be called once, but got 0 times

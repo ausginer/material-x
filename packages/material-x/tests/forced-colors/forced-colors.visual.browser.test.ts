@@ -4,12 +4,14 @@ import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
 import '../../src/card/card.ts';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
 import '../../src/icon/icon.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
@@ -151,6 +153,46 @@ describe('forced colors visual regression', () => {
       '<mx-connected-button-group value="b"><mx-switch-button value="a">Day</mx-switch-button><mx-switch-button value="b">Week</mx-switch-button><mx-switch-button value="c">Month</mx-switch-button></mx-connected-button-group>' +
         `<mx-split-button secondarylabel="More" style="--md-icon-font: ${ARROW_FAMILY}">Save</mx-split-button>` +
         `<mx-split-button open secondarylabel="More" style="--md-icon-font: ${ARROW_FAMILY}">Save</mx-split-button>`,
+    );
+
+    await capture(fixture);
+  });
+
+  it.each(['', 'disabled'])(
+    'should match the link icon buttons in every color %s',
+    async (disabled) => {
+      const fixture = createFixture(
+        `forced-colors-link-icon-buttons${disabled ? '-disabled' : ''}`,
+        repeat(
+          ICON_BUTTON_COLORS,
+          (color) =>
+            `<mx-link-icon-button ${color} ${disabled} href="#x" aria-label="Check">${ICON}</mx-link-icon-button>`,
+        ),
+      );
+
+      await capture(fixture);
+    },
+  );
+
+  it('should match the link FABs in every color, size and extended form', async () => {
+    // A link FAB has no disabled state.
+    const fab = (attributes: string) =>
+      `<mx-link-fab ${attributes} href="#x" aria-label="Add"><mx-icon slot="icon" aria-hidden="true">check</mx-icon>${attributes.startsWith('extended') ? 'Create' : ''}</mx-link-fab>`;
+    const fixture = createFixture(
+      'forced-colors-link-fabs',
+      repeat(
+        ['', 'color="primary"', 'color="secondary"'],
+        (color) => fab(color) + fab(`${color} tonal`),
+      ) +
+        repeat(
+          [
+            'size="medium"',
+            'size="large"',
+            'extended="closed"',
+            'extended="open"',
+          ],
+          fab,
+        ),
     );
 
     await capture(fixture);

@@ -21,9 +21,8 @@ import {
   BUTTON_GROUP_CTX,
   BUTTON_GROUP_ELEMENTS,
 } from '../button-group/button-group-context.ts';
-import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import { useContext } from '../core/utils/useContext.ts';
-import { useButtonCore, type ButtonCoreTraits } from './ButtonCore.ts';
+import { useButtonBehavior, type ButtonCoreTraits } from './ButtonCore.ts';
 
 export type SwitchProps = CheckableProps & ValuableProps & ValidatableProps;
 export type SwitchEvents = Readonly<{
@@ -36,7 +35,6 @@ export type SwitchCoreTraits = readonly [
   ...ButtonCoreTraits,
   typeof Checkable,
   typeof Valuable,
-  typeof FocusForwarding,
   typeof Validatable,
 ];
 
@@ -45,25 +43,25 @@ export type SwitchCore = InstanceType<
 >;
 
 /**
- * Sets up a switch whose `.host` is a `<button role="switch">`. The switch is
- * controlled: activation dispatches `input` and `change` and changes no state.
+ * Attaches a switch button's behavior to its target, a `<button role="switch">`,
+ * and to its `.ripple` element, both of which the component finds in the root
+ * that `useButtonCore` gives it. The switch is controlled: activation dispatches `input` and `change` and changes no state.
  * The `checked` custom state, the form value and the button's own
  * `aria-checked` follow the host's `checked` only. A host's `aria-checked`
  * comes before the own one.
  */
-export function useSwitchCore(
+export function useSwitchBehavior(
   host: SwitchCore,
-  template: HTMLTemplateElement,
-  styles: ReadonlyArray<CSSStyleSheet | string>,
-  init?: Partial<ShadowRootInit>,
+  target: HTMLButtonElement,
+  ripple: HTMLElement,
 ): void {
-  const [, target] = useButtonCore(host, template, styles, init);
-  const innards = internals(host);
-
+  useButtonBehavior(host, target, ripple);
   useValidatable(host, target);
 
   // An unchecked switch says so before `checked` first changes.
   setOwnARIA(target, 'aria-checked', 'false');
+
+  const innards = internals(host);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {

@@ -117,12 +117,15 @@ All controllers are registered with `use(host, controller)` in the constructor.
 | `@ydinjs/core/controllers/useEvents.js` | Declarative event listener registration |
 | `@ydinjs/core/controllers/useClickActivation.js` | Replace a click on the host with a click on its internal native control |
 | `@ydinjs/core/controllers/useFormActivation.js` | Submit or reset the host's form, as a native submit or reset button does |
+| `@ydinjs/core/controllers/useFormDisabled.js` | A form-associated host's disabled state, from its own `disabled` or a `<fieldset>` |
+| `@ydinjs/core/controllers/useFormReset.js` | A form-associated host's form reset |
 | `@ydinjs/core/controllers/useCSSProps.js` | Read and parse the host's computed CSS variables; `parseMs` reads a CSS time in milliseconds |
 | `@ydinjs/core/controllers/useConnected.js` | Connected / disconnected callbacks |
 | `@ydinjs/core/controllers/useSlot.js` | React to slot content changes |
 | `@ydinjs/core/controllers/useRovingTabindex.js` | Roving focus over a composite's items, with or without selection following focus |
 | `@ydinjs/core/controllers/useKeyboard.js` | Keyboard event handling |
 | `@ydinjs/core/controllers/useMutationObserver.js` | DOM mutation tracking |
+| `@ydinjs/core/controllers/useIntersectionObserver.js` | Element intersection tracking |
 | `@ydinjs/core/controllers/useResizeObserver.js` | Element resize tracking |
 
 ### Utils
