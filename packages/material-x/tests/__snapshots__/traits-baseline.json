@@ -2547,6 +2547,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2795,6 +2796,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
