@@ -105,7 +105,12 @@ try {
     } catch (error) {
       const message = String((error as Error).message);
       console.log(
-        `failed: ${message.split('\n').find((line) => /ERROR|declared/u.test(line))?.trim() ?? message}`,
+        `failed: ${
+          message
+            .split('\n')
+            .find((line) => /ERROR|declared/u.test(line))
+            ?.trim() ?? message
+        }`,
       );
     }
   }

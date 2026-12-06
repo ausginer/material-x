@@ -198,7 +198,11 @@ try {
         const message = String((error as Error).message);
         const line = message
           .split('\n')
-          .find((text) => /\[[a-z-]+\]|rror:/u.test(text) && !text.startsWith('Build failed'));
+          .find(
+            (text) =>
+              /\[[a-z-]+\]|rror:/u.test(text) &&
+              !text.startsWith('Build failed'),
+          );
         console.log(`${entry}: failed: ${line?.trim() ?? message}`);
       }
     }
