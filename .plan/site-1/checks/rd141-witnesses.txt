@@ -1,0 +1,43 @@
+# RD-141, the rail collapsed on every page: witnesses
+# On repo/site-rail-collapsed-1, from e6274724c. Each mutation applied to packages/site/src, the chrome file run in Chromium with -t on the row named, and the sources restored. G3-expanded is appended to src/chrome/chrome.ts, and the G5 rules to src/styles/chrome.styles.css.
+# Engine selected with MX_TEST_ENGINES=chromium; vitest run -c vitest.config.ts tests/rows/chrome.node.test.ts -t <row>. G3-fab-closed ran with -t 'G[35]'.
+
+## Unmutated
+chromium, every site row: Tests  103 passed (103)
+
+## G3 and G5
+== chromium G3-expanded (exit 1): if (location.pathname.endsWith('/components/') && matchMedia('(width >= 840px)').matches) { document.querySelector('mx-navigation-rail')!.toggleAttribute('expanded', true); document.querySelector('mx-link-fab')!.setAttribute('extended', 'open'); }
+   × should show only the collapsed rail on /components/ at 840px, scripts on 471ms
+   × should show only the collapsed rail on /components/ at 1280px, scripts on 438ms
+   Tests  2 failed | 18 passed | 56 skipped (76)
+== chromium G5-rail-width (exit 1): mx-navigation-rail:not(:defined) { inline-size: auto !important; }
+   × should keep each chrome part's box on /components/ at 700px 587ms
+   × should keep each chrome part's box on /components/ at 1280px 583ms
+   Tests  2 failed | 1 passed | 73 skipped (76)
+   shifted "part": "main #0"
+   shifted "part": "mx-navigation-rail #0"
+   shifted "part": "mx-navigation-rail > * #1"
+   shifted "part": "mx-navigation-rail > * #2"
+   shifted "part": "mx-navigation-rail > * #3"
+   shifted "part": "mx-navigation-rail > * #4"
+== chromium G5-fab (exit 1): mx-navigation-rail:not(:defined) > mx-link-fab { inline-size: auto; block-size: auto; margin: 0; }
+   × should keep each chrome part's box on /components/ at 700px 713ms
+   × should keep each chrome part's box on /components/ at 1280px 527ms
+   Tests  2 failed | 1 passed | 73 skipped (76)
+   shifted "part": "mx-navigation-rail > * #0"
+   shifted "part": "mx-navigation-rail > * #1"
+   shifted "part": "mx-navigation-rail > * #2"
+   shifted "part": "mx-navigation-rail > * #3"
+   shifted "part": "mx-navigation-rail > * #4"
+== chromium G3-fab-closed (exit 1): extended="closed" removed from the rail's mx-link-fab in Page.astro
+   × should show only the collapsed rail on / at 600px, scripts on 531ms
+   × should show only the collapsed rail on /components/ at 600px, scripts on 513ms
+   × should show only the collapsed rail on / at 839px, scripts on 491ms
+   × should show only the collapsed rail on /components/ at 839px, scripts on 458ms
+   × should show only the collapsed rail on / at 840px, scripts on 453ms
+   × should show only the collapsed rail on /components/ at 840px, scripts on 468ms
+   × should show only the collapsed rail on / at 1280px, scripts on 585ms
+   × should show only the collapsed rail on /components/ at 1280px, scripts on 500ms
+   × should keep each chrome part's box on /components/ at 700px 716ms
+   × should keep each chrome part's box on /components/ at 1280px 1868ms
+   Tests  10 failed | 13 passed | 53 skipped (76)
