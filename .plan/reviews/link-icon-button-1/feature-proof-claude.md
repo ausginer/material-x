@@ -293,3 +293,41 @@ Run [47582543214](https://github.com/ausginer/material-x/actions/runs/4758254321
 **Covered:** the merge's diff against `main` and against the branch, its conflict resolution, the files that both sides changed, `39874f570`'s rows, `58cf27fed`'s correction, the affected files and six mutations in the three engines, and `verify`.
 
 **Not covered:** `main`'s own change, which #557 and #559 were reviewed for. The visual rows, which are CI's. Safari.
+
+## The forced-colors images at `45e620563`, and the baselines proposal #566
+
+**Files read at `45e620563`**, the head of `material-x/link-icon-button-1` and of #546, in slot g with a clean tree. Written by the reviewer on 2026-12-06, on the coordinator's task. Subject: `45e620563`, which adds the three forced-colors visual rows that reviewer-4 asks for, and the proposal #566 that records their images. `7783a348b`, `39874f570` and `58cf27fed`, which the task also names, are the commits that the section above reviews. Evidence: [`checks/forced-colors-images-45e620563.txt`](checks/forced-colors-images-45e620563.txt).
+
+**Result: the rows meet reviewer-4's required property, and I approve the three images. reviewer-4 is resolved when #566 merges and `verify` passes on the head that results.**
+
+### Readings
+
+1. **The rows.** `forced-colors.visual.browser.test.ts` adds three rows, each with its own image, and changes no existing row:
+   - `forced-colors-link-icon-buttons` and `-disabled` draw `mx-link-icon-button` in `ICON_BUTTON_COLORS`, the list that the existing row uses for `mx-icon-button`: filled, tonal, outlined and standard. `link-icon-button.ts` documents `elevated` too, as `icon-button.ts` does, and the existing row leaves it out too.
+   - `forced-colors-link-fabs` draws `mx-link-fab` as the existing row draws `mx-fab`: each color, tonal or not, `size="medium"`, `size="large"`, and extended closed and open. It leaves out `disabled`, which `mx-link-fab` doesn't have (`repo:RD-122` property 10).
+
+   reviewer-4 required: _"A forced-colors visual row draws `mx-link-icon-button` in each of its colors, at rest and disabled, and `mx-link-fab` in its forms, and the unit's baselines proposal holds the images."_ The rows draw that, and #566 holds the three images.
+
+2. **The images** (§4). #566, head `34523d46d`, base `material-x/link-icon-button-1`, recorded commit `45e620563` (_record on GitHub's runner at 45e620563_, run 47585116683), adds three images and changes none. So no image was compared with a base version. The `baselines` pass read them, and I opened each and confirmed its account. I read each image against its row, the [implementer's report](../../link-icon-button-1/link-forms-report.md#the-forced-colors-images-2026-12-05), `repo:RD-123` properties 2, 3 and 5, and the sibling image of the element that isn't a link, which #557 recorded. The Material 3 pages `m3-spec/pages/components/icon-buttons.md`, `floating-action-button.md` and `extended-fab.md` say nothing about forced colors. So no image was read against a page: the verdicts rest on the row, the decision and the siblings.
+
+   | Image | What it shows | Verdict |
+   | --- | --- | --- |
+   | `forced-colors-link-icon-buttons`, 744×64 | Filled, tonal, outlined and standard, each with its check icon in `LinkText`. Filled and tonal draw a 1px `CanvasText` circle, outlined its own outline in `LinkText`, and standard no edge. The geometry is the same as `mx-icon-button`'s in `forced-colors-buttons`, where icons and the outline are black | approve |
+   | `forced-colors-link-icon-buttons-disabled`, 744×64 | The same four, with each edge and icon in the emulation's `GrayText`, the color of the disabled siblings in `forced-colors-buttons-disabled` | approve |
+   | `forced-colors-link-fabs`, 744×192 | Ten FABs, each with a 1px `CanvasText` edge along its rounded square, and the icon in `LinkText`. The sizes step up as in `forced-colors-fabs`. Extended closed draws the icon alone, and extended open, wrapped to the second line, the icon and the label _Create_ in `LinkText`, not clipped. Layout and corners are the same as in `forced-colors-fabs`, less its disabled FAB | approve |
+
+   The outlined link icon button's outline is `LinkText`, where `mx-icon-button`'s is `CanvasText`. `RD-123` property 3 says _"An outlined variant keeps its outline"_, and property 2: _"Where the package doesn't color a part, the engine's forced color stands, such as `LinkText` on a link."_ The filled and tonal edges, which the package draws, are `CanvasText`, as is `mx-link-button`'s in `forced-colors-buttons` (§5). The pixel values in §5 are a reading of the images, not a contract: colors are the spec rows' subject.
+
+3. **`verify`** (§1–3). Run [47585096904](https://github.com/ausginer/material-x/actions/runs/47585096904) on `45e620563` (`pull_request`): **failure.** The `chromium` job fails these three rows and nothing else, each with _"No existing reference screenshot found"_: 3 failed, 9654 passed. The images are what #566 adds. `firefox` and `webkit` pass, and they don't run the visual project. `static`, `docs` and `measurements` pass.
+
+4. **Local runs.** The commit changes one visual file and a record, and changes no source. Visual rows don't run locally, so I ran nothing in any engine. No mutation is owed: the rows add no mechanism. E1 and E2 in the section above remove the forced-colors edges that these images draw. They were run against the spec rows, in Chromium and Firefox, and the implementer's record has no mutation for `45e620563`. Whether removing an edge fails these rows is CI's question, because visual rows run only there.
+
+### reviewer-4: resolved, when #566 merges
+
+The rows and images meet its required property. The gate still reads a passing `verify` on the head after #566 merges, which the current run can't give.
+
+### Scope
+
+**Covered:** `45e620563`'s diff, the three images of #566 at `34523d46d`, and `verify` on `45e620563`.
+
+**Not covered:** the images in Firefox and WebKit, which have no baselines (`repo:RD-13`). Safari. The existing images of the file, which #557 recorded and its review read.
