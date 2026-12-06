@@ -1,0 +1,14 @@
+// Compares two dumps. A custom property's value is an unparsed token stream,
+// which keeps the sheet's whitespace, so its whitespace is collapsed first.
+import { readFileSync } from 'node:fs';
+const [a, b] = process.argv.slice(2).map((f) => JSON.parse(readFileSync(f, 'utf8')));
+const norm = (p, v) => (v !== undefined && p.startsWith('--') ? v.replace(/\s+/g, ' ').replace(/\(\s/g, '(').replace(/\s\)/g, ')') : v);
+let raw = 0, n = 0, keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+const props = new Map();
+for (const k of keys) {
+  for (const p of new Set([...Object.keys(a[k] ?? {}), ...Object.keys(b[k] ?? {})])) {
+    if (a[k]?.[p] !== b[k]?.[p]) { raw++; props.set(p, (props.get(p) ?? 0) + 1); }
+    if (norm(p, a[k]?.[p]) !== norm(p, b[k]?.[p])) { n++; if (n <= 20) console.log(k, p, JSON.stringify(a[k]?.[p]), '→', JSON.stringify(b[k]?.[p])); }
+  }
+}
+console.log(`elements ${keys.size}, raw differences ${raw} in ${[...props.keys()].join(' ') || 'none'}, after whitespace ${n}`);

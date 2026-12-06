@@ -42,10 +42,12 @@ export interface ElementController {
   formAssociated?(): void | Promise<void>;
 
   /**
-   * Invoked when the host's disabled state changes due to its owning form or
-   * fieldset.
+   * Invoked when the host's disabled state changes, by its own `disabled`
+   * attribute or a `<fieldset>` around it.
+   *
+   * @param disabled - Whether the host is now disabled.
    */
-  formDisabled?(): void | Promise<void>;
+  formDisabled?(disabled: boolean): void | Promise<void>;
 
   /**
    * Invoked when the host's owning form is reset.
@@ -124,10 +126,12 @@ export interface CustomElement {
   formAssociatedCallback(): void;
 
   /**
-   * Invoked when the host's disabled state changes due to its owning form or
-   * fieldset.
+   * Invoked when the host's disabled state changes, by its own `disabled`
+   * attribute or a `<fieldset>` around it.
+   *
+   * @param disabled - Whether the host is now disabled.
    */
-  formDisabledCallback(): void;
+  formDisabledCallback(disabled: boolean): void;
 
   /**
    * Invoked when the host's owning form is reset.
@@ -208,9 +212,9 @@ export class ControlledElement extends HTMLElement implements CustomElement {
     );
   }
 
-  formDisabledCallback(): void {
+  formDisabledCallback(disabled: boolean): void {
     forEachMaybePromise(this.#controllers, (controller) =>
-      controller.formDisabled?.(),
+      controller.formDisabled?.(disabled),
     );
   }
 

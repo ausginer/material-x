@@ -108,64 +108,71 @@
 
 /* Full-screen */
 
-:host(:not([layout='docked'])) .host {
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  border-radius: var(--_full-screen-container-shape-top-left)
-    var(--_full-screen-container-shape-top-right)
-    var(--_full-screen-container-shape-bottom-right)
-    var(--_full-screen-container-shape-bottom-left);
-  background-color: var(--_contained-background-color);
-}
+:host(:not([layout='docked'])) {
+  .host {
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: var(--_full-screen-container-shape-top-left)
+      var(--_full-screen-container-shape-top-right)
+      var(--_full-screen-container-shape-bottom-right)
+      var(--_full-screen-container-shape-bottom-left);
+    background-color: var(--_contained-background-color);
+  }
 
-:host(:not([layout='docked'])) .header {
-  margin-block: calc(
-    (
-        var(--_full-screen-header-container-height) -
-          var(--_contained-full-screen-bar-container-height)
-      ) /
-      2
-  );
-  margin-inline: var(--_contained-leading-margin)
-    var(--_contained-trailing-margin);
+  .header {
+    margin-block: calc(
+      (
+          var(--_full-screen-header-container-height) -
+            var(--_contained-full-screen-bar-container-height)
+        ) /
+        2
+    );
+    margin-inline: var(--_contained-leading-margin)
+      var(--_contained-trailing-margin);
+  }
 }
 
 /* Docked */
 
-:host([layout='docked']) .host {
-  --_docked-inline-size: clamp(
-    var(--_docked-container-min-width),
-    anchor-size(width) + 2 *
-      (var(--_bar-contained-leading-margin) - var(--_contained-leading-margin)),
-    var(--_docked-container-max-width)
-  );
+:host([layout='docked']) {
+  .host {
+    --_docked-inline-size: clamp(
+      var(--_docked-container-min-width),
+      anchor-size(width) + 2 *
+        (
+          var(--_bar-contained-leading-margin) -
+            var(--_contained-leading-margin)
+        ),
+      var(--_docked-container-max-width)
+    );
 
-  inset: auto;
-  inset-block-start: anchor(top);
-  /*
-   * A physical inset from the anchor's centre places the view in either
-   * direction. Firefox places a right-to-left `justify-self: anchor-center`
-   * box off the window.
-   */
-  left: calc(anchor(center) - var(--_docked-inline-size) / 2);
-  inline-size: var(--_docked-inline-size);
-  min-block-size: var(--_docked-container-min-height);
-  max-block-size: calc(100dvh * 2 / 3);
-}
+    inset: auto;
+    inset-block-start: anchor(top);
+    /*
+     * A physical inset from the anchor's centre places the view in either
+     * direction. Firefox places a right-to-left `justify-self: anchor-center`
+     * box off the window.
+     */
+    left: calc(anchor(center) - var(--_docked-inline-size) / 2);
+    inline-size: var(--_docked-inline-size);
+    min-block-size: var(--_docked-container-min-height);
+    max-block-size: calc(100dvh * 2 / 3);
+  }
 
-:host([layout='docked']) .host::backdrop {
-  background-color: color-mix(
-    in srgb,
-    var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
-    transparent
-  );
-}
+  .host::backdrop {
+    background-color: color-mix(
+      in srgb,
+      var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
+      transparent
+    );
+  }
 
-:host([layout='docked']) .results {
-  margin-block-start: var(--_contained-docked-bar-results-gap);
-  border-radius: var(--_contained-docked-results-shape);
-  background-color: var(--_container-color);
+  .results {
+    margin-block-start: var(--_contained-docked-bar-results-gap);
+    border-radius: var(--_contained-docked-results-shape);
+    background-color: var(--_container-color);
+  }
 }
 
 @media (forced-colors: active) {

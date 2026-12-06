@@ -1,5 +1,5 @@
 // oxlint-disable import/no-mutable-exports
-import { Bool } from '@ydinjs/core/attribute.js';
+import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useContext } from '@ydinjs/core/controllers/useContext.js';
 import {
@@ -15,8 +15,8 @@ import type {
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { readLabel } from '../menu/menu-item-core.ts';
 import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
+import { readLabel } from '../menu/utils.ts';
 import optionTemplate from './option.tpl.html' with { type: 'html' };
 import { SELECT_CTX, SELECT_ELEMENTS } from './select-context.ts';
 import defaultStyles from './styles/option/main.css.ts' with { type: 'css' };
@@ -70,12 +70,12 @@ export default class Option extends OptionConstructor {
   constructor() {
     super();
 
-    useCore(this, [optionTemplate], { role: 'option' }, [
+    const root = useCore(this, [optionTemplate], { role: 'option' }, [
       itemStyles,
       defaultStyles,
     ]);
 
-    this.#slot = this.shadowRoot!.querySelector<HTMLSlotElement>('.label')!;
+    this.#slot = root.querySelector<HTMLSlotElement>('.label')!;
 
     const innards = internals(this);
     innards.ariaSelected = 'false';
@@ -92,7 +92,7 @@ export default class Option extends OptionConstructor {
     });
 
     // TODO: Remove when :has-slotted is baseline.
-    useHasSlottedPolyfill(this);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }
 
   override get value(): string {
@@ -100,11 +100,7 @@ export default class Option extends OptionConstructor {
   }
 
   override set value(value: string | null) {
-    if (value == null) {
-      this.removeAttribute('value');
-    } else {
-      this.setAttribute('value', value);
-    }
+    setAttribute(this, 'value', value);
   }
 }
 

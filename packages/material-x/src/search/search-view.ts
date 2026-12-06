@@ -27,9 +27,9 @@ import {
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { useARIAReferences, withoutReferences } from './aria-references.ts';
 import template from './search-view.tpl.html' with { type: 'html' };
 import styles from './styles/view/main.css.ts' with { type: 'css' };
+import { useARIAReferences, withoutReferences } from './utils.ts';
 
 export type SearchViewLayout = 'docked';
 
@@ -118,10 +118,12 @@ export default class SearchView extends SearchViewConstructor {
 
   constructor() {
     super();
-    useCore(this, [template], {}, [styles], { delegatesFocus: true });
+    const root = useCore(this, [template], {}, [styles], {
+      delegatesFocus: true,
+    });
 
-    const dialog = this.shadowRoot!.querySelector<HTMLDialogElement>('.host')!;
-    const field = this.shadowRoot!.querySelector<HTMLInputElement>('.field')!;
+    const dialog = root.querySelector<HTMLDialogElement>('.host')!;
+    const field = root.querySelector<HTMLInputElement>('.field')!;
 
     this.#dialog = dialog;
     this.#field = field;
@@ -134,7 +136,7 @@ export default class SearchView extends SearchViewConstructor {
     );
     this.#resolveReferences = useARIAReferences(this, [field, dialog], [field]);
     useFocusForwarding(this, field);
-    useHasSlottedPolyfill(this);
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
 
     useAttributes(this, {
       layout: transfer(dialog, 'closedby', (value) =>
@@ -164,8 +166,7 @@ export default class SearchView extends SearchViewConstructor {
       },
     });
 
-    const results =
-      this.shadowRoot!.querySelector<HTMLSlotElement>('.results')!;
+    const results = root.querySelector<HTMLSlotElement>('.results')!;
 
     // ArrowDown in the field doesn't come from an item, so the view moves
     // focus to the first item itself, which makes it the tab stop.

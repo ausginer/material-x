@@ -1,0 +1,697 @@
+# #546's merge of main at bc4511953 (7783a348b) and the commits after it, read at 58cf27fed in slot g, 2026-12-05.
+
+## §1 The merge against the branch and against main
+
+merge base of 1177ef644 and bc4511953: 5ba74dbf4da9d39c0e794346e670f5d48991dec5
+branch, 5ba74dbf4..1177ef644:  61 files changed, 4486 insertions(+), 119 deletions(-)
+merge against main, bc4511953..7783a348b:  61 files changed, 4487 insertions(+), 120 deletions(-)
+files that differ between the two lists: 0
+files whose sorted added and removed lines differ between the two diffs:
+  packages/core/src/traits/linkable.ts
+  packages/material-x/tests/button/link-icon-button.browser.test.ts
+files that both sides changed since the base:
+  packages/core/src/traits/linkable.ts
+  packages/core/tests/traits/linkable.browser.test.ts
+  packages/material-x/tests/button-group/button-group-disabled.browser.test.ts
+  packages/material-x/tests/button/button.browser.test.ts
+
+### useDisableableLinkable, 7783a348b against 1177ef644 (code lines)
+-      target.tabIndex = -1;
++      setAttribute(target, 'tabindex', null);
+
+### git show --remerge-diff 7783a348b
+diff --git a/packages/core/src/traits/linkable.ts b/packages/core/src/traits/linkable.ts
+remerge CONFLICT (content): Merge conflict in packages/core/src/traits/linkable.ts
+index 8fe4d98a8..6f13bc45e 100644
+--- a/packages/core/src/traits/linkable.ts
++++ b/packages/core/src/traits/linkable.ts
+@@ -45,24 +45,16 @@ export function useLinkable(
+  * from each of its sources.
+  *
+  * @remarks
+-<<<<<<< 1177ef644 ([noci] repo: #546's merge reading states its acceptance in one bold sentence)
+- * Call after {@link useLinkable}. While disabled: clears `href`, sets
+- * `tabIndex` to `-1`, sets `role="link"` and the component's own
+- * `aria-disabled`, and stops each `click` on the anchor, preventing its default.
+- * The role keeps the anchor a link without `href`, so a host's `aria-label`
+- * names it and `aria-disabled` applies. On re-enable: removes the role and that
+- * `aria-disabled`, stops listening, and restores the host's `href` and
+- * `tabindex`. A host's `aria-disabled` is `useARIA`'s. An enabled anchor
+- * without `href` has no link role, as a plain `<a>` has none.
+-=======
+  * Call after {@link useLinkable}. While disabled: clears `href`, removes
+- * `tabindex`, and sets the component's own `aria-disabled`. An anchor without
++ * `tabindex`, sets `role="link"` and the component's own `aria-disabled`, and
++ * stops each `click` on the anchor, preventing its default. An anchor without
+  * `href` and `tabindex` can't take focus, from a press, <kbd>Tab</kbd> or
+- * `focus()`, as a disabled native button can't. On re-enable: removes that
+- * value, and restores the host's `href` and `tabindex`. A host's
+- * `aria-disabled` is `useARIA`'s. Also blocks click propagation while
+- * disabled.
+->>>>>>> bc4511953 (material-x: forced colors for containers, selected, disabled and error states (RD-123) (#557))
++ * `focus()`, as a disabled native button can't. The role keeps the anchor a
++ * link without `href`, so a host's `aria-label` names it and `aria-disabled`
++ * applies. On re-enable: removes the role and that `aria-disabled`, stops
++ * listening, and restores the host's `href` and `tabindex`. A host's
++ * `aria-disabled` is `useARIA`'s. An enabled anchor without `href` has no link
++ * role, as a plain `<a>` has none.
+  *
+  * @param host - Host element that owns the navigation attributes.
+  * @param target - Shadow-DOM anchor that performs native navigation.
+diff --git a/packages/material-x/tests/button/link-icon-button.browser.test.ts b/packages/material-x/tests/button/link-icon-button.browser.test.ts
+index f52e51870..9ff8aa8e2 100644
+--- a/packages/material-x/tests/button/link-icon-button.browser.test.ts
++++ b/packages/material-x/tests/button/link-icon-button.browser.test.ts
+@@ -77,10 +77,10 @@ describe('mx-link-icon-button disabled', () => {
+     expect(getAnchor(element).hasAttribute('role')).toBe(false);
+   });
+ 
+-  it('should remove the anchor from the tab order', () => {
++  it('should leave the disabled anchor with no tabindex', () => {
+     const element = create({ href: HREF, disabled: '' });
+ 
+-    expect(getAnchor(element).tabIndex).toBe(-1);
++    expect(getAnchor(element)).not.toHaveAttribute('tabindex');
+   });
+ 
+   it('should stop a click on the anchor', () => {
+
+## §2 verify 47582543214 on 58cf27fed (pull_request)
+
+head 58cf27fed7a89eb45b04b5c1cdf354760342232b, success
+  static 145870323144: success
+  chromium 145870414644: success
+  measurements 145870414653: success
+  firefox 145870414662: success
+  webkit 145870414685: success
+  docs 145870414700: success
+(47582395002 on 39874f570 was cancelled by the push of 58cf27fed.)
+
+### job 145870414644
+      Tests  9654 passed | 25 skipped (9679)
+ Test Files  278 passed (278)
+ ✓  browser/core (chromium)  tests/traits/linkable.browser.test.ts (13 tests)
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (123 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-disabled.browser.test.ts (68 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-leave.browser.test.ts (18 tests)
+ ✓  browser/material-x (chromium)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x (chromium)  tests/button/button.browser.test.ts (29 tests)
+ ✓  browser/material-x (chromium)  tests/button/link-icon-button.browser.test.ts (33 tests)
+ ✓  browser/material-x (chromium)  tests/fab/fab-disabled-press.browser.test.ts (7 tests)
+ ✓  browser/material-x (chromium)  tests/fab/link-fab.browser.test.ts (25 tests)
+ ✓  browser/material-x (chromium)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x (chromium)  tests/press-target.browser.test.ts (348 tests | 11 skipped)
+ ✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test)
+ ✓  spec/material-x (chromium)  tests/button/link-icon-button.spec.browser.test.ts (60 tests)
+ ✓  spec/material-x (chromium)  tests/fab/link-fab.spec.browser.test.ts (33 tests)
+ ✓  spec/material-x (chromium)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests)
+
+### job 145870414662
+      Tests  7588 passed | 1 expected fail | 338 skipped (7927)
+ Test Files  196 passed | 1 skipped (197)
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (123 tests | 123 skipped)
+ ✓  browser/core/firefox (firefox)  tests/traits/linkable.browser.test.ts (13 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-disabled.browser.test.ts (68 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-leave.browser.test.ts (18 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/button.browser.test.ts (29 tests | 2 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/button/link-icon-button.browser.test.ts (33 tests | 3 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/fab/fab-disabled-press.browser.test.ts (7 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/fab/link-fab.browser.test.ts (25 tests | 3 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/press-target.browser.test.ts (348 tests | 11 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test)
+ ✓  spec/material-x/firefox (firefox)  tests/button/link-icon-button.spec.browser.test.ts (60 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/fab/link-fab.spec.browser.test.ts (33 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests)
+
+### job 145870414685
+      Tests  7353 passed | 7 expected fail | 567 skipped (7927)
+ Test Files  195 passed | 2 skipped (197)
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (123 tests | 123 skipped)
+ ↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests | 213 skipped)
+ ✓  browser/core/webkit (webkit)  tests/traits/linkable.browser.test.ts (13 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-disabled.browser.test.ts (68 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-leave.browser.test.ts (18 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/button.browser.test.ts (29 tests | 2 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/button/link-icon-button.browser.test.ts (33 tests | 3 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/fab/fab-disabled-press.browser.test.ts (7 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/fab/link-fab.browser.test.ts (25 tests | 3 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/press-target.browser.test.ts (348 tests | 11 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test)
+ ✓  spec/material-x/webkit (webkit)  tests/button/link-icon-button.spec.browser.test.ts (60 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/fab/link-fab.spec.browser.test.ts (33 tests)
+
+## §3 The affected files and the mutations (probes/merge-bc4511953-mutations.sh), one engine at a time
+
+== chromium: none
+      Tests  1039 passed | 11 skipped (1050)
+ Test Files  13 passed (13)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  13 passed (13)
+ Test Files  1 passed (1)
+== chromium: T #166 p3: tabIndex = -1 again
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  48 failed | 375 passed (423)
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  × tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should not be focused by a press
+  × tests/button/button.browser.test.ts:314 > mx-link-button > should leave the disabled anchor with no tabindex
+  × tests/button/link-icon-button.browser.test.ts:80 > mx-link-icon-button disabled > should leave the disabled anchor with no tabindex
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it from a press
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it on focus()
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should leave focus where it was on focus()
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should not be focused by a press
+ Test Files  6 failed | 1 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  3 failed | 10 passed (13)
+  × tests/traits/linkable.browser.test.ts:202 > useDisableableLinkable > should restore host-provided tabindex when re-enabled
+  × tests/traits/linkable.browser.test.ts:62 > useDisableableLinkable > should disable the anchor when its function is called, with no disabled attribute
+  × tests/traits/linkable.browser.test.ts:84 > useDisableableLinkable > should disable native navigation and focus while disabled
+ Test Files  1 failed (1)
+== chromium: R RD-124 p1: no role=link
+ 1 file changed, 1 deletion(-)
+      Tests  1 failed | 422 passed (423)
+  × tests/button/link-icon-button.browser.test.ts:66 > mx-link-icon-button disabled > should give the anchor the link role
+ Test Files  1 failed | 6 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  1 failed | 12 passed (13)
+  × tests/traits/linkable.browser.test.ts:103 > useDisableableLinkable > should give the anchor the link role while disabled
+ Test Files  1 failed (1)
+== chromium: K RD-124 p1: no click listener
+ 1 file changed, 1 deletion(-)
+      Tests  18 failed | 405 passed (423)
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-connected-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+  × tests/button/button.browser.test.ts:323 > mx-link-button > should suppress click propagation when disabled
+  × tests/button/link-icon-button.browser.test.ts:86 > mx-link-icon-button disabled > should stop a click on the anchor
+  × tests/list/list-item.browser.test.ts:241 > mx-list-link-item disabled pointer input > should dispatch no click from a pointer press
+  × tests/list/list-item.browser.test.ts:255 > mx-list-link-item disabled pointer input > should dispatch no click to an ancestor of the list
+ Test Files  5 failed | 2 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  1 failed | 12 passed (13)
+  × tests/traits/linkable.browser.test.ts:272 > useDisableableLinkable > should prevent disabled click activation
+ Test Files  1 failed (1)
+== chromium: D1 #167: pointer-events: none restored
+ 1 file changed, 1 insertion(+)
+      Tests  44 failed | 148 passed (192)
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should target the element with the press
+ Test Files  1 failed (1)
+== chromium: E1 RD-123 p3: the button sheet's forced edge
+ 1 file changed, 1 deletion(-)
+      Tests  30 failed | 183 passed (213)
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-button  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-icon-button  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-button > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-icon-button  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-icon-button color="tonal" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-icon-button  a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-icon-button color="tonal" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+ Test Files  1 failed (1)
+== chromium: E2 RD-123 p3: the FAB sheet's forced edge
+ 1 file changed, 1 deletion(-)
+      Tests  21 failed | 192 passed (213)
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab size="large" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="primary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="primary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="secondary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="secondary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab extended="closed" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab extended="open" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab size="large" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab size="medium" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+ Test Files  1 failed (1)
+== firefox: T #166 p3: tabIndex = -1 again
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  48 failed | 369 passed | 1 expected fail | 5 skipped (423)
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  × tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should not be focused by a press
+  × tests/button/button.browser.test.ts:314 > mx-link-button > should leave the disabled anchor with no tabindex
+  × tests/button/link-icon-button.browser.test.ts:80 > mx-link-icon-button disabled > should leave the disabled anchor with no tabindex
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it from a press
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it on focus()
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should leave focus where it was on focus()
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should not be focused by a press
+ Test Files  6 failed | 1 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  3 failed | 10 passed (13)
+  × tests/traits/linkable.browser.test.ts:202 > useDisableableLinkable > should restore host-provided tabindex when re-enabled
+  × tests/traits/linkable.browser.test.ts:62 > useDisableableLinkable > should disable the anchor when its function is called, with no disabled attribute
+  × tests/traits/linkable.browser.test.ts:84 > useDisableableLinkable > should disable native navigation and focus while disabled
+ Test Files  1 failed (1)
+== firefox: R RD-124 p1: no role=link
+ 1 file changed, 1 deletion(-)
+      Tests  1 failed | 416 passed | 1 expected fail | 5 skipped (423)
+  × tests/button/link-icon-button.browser.test.ts:66 > mx-link-icon-button disabled > should give the anchor the link role
+ Test Files  1 failed | 6 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  1 failed | 12 passed (13)
+  × tests/traits/linkable.browser.test.ts:103 > useDisableableLinkable > should give the anchor the link role while disabled
+ Test Files  1 failed (1)
+== firefox: K RD-124 p1: no click listener
+ 1 file changed, 1 deletion(-)
+      Tests  18 failed | 399 passed | 1 expected fail | 5 skipped (423)
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-connected-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+  × tests/button/button.browser.test.ts:323 > mx-link-button > should suppress click propagation when disabled
+  × tests/button/link-icon-button.browser.test.ts:86 > mx-link-icon-button disabled > should stop a click on the anchor
+  × tests/list/list-item.browser.test.ts:241 > mx-list-link-item disabled pointer input > should dispatch no click from a pointer press
+  × tests/list/list-item.browser.test.ts:255 > mx-list-link-item disabled pointer input > should dispatch no click to an ancestor of the list
+ Test Files  5 failed | 2 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  1 failed | 12 passed (13)
+  × tests/traits/linkable.browser.test.ts:272 > useDisableableLinkable > should prevent disabled click activation
+ Test Files  1 failed (1)
+== firefox: D1 #167: pointer-events: none restored
+ 1 file changed, 1 insertion(+)
+      Tests  44 failed | 148 passed (192)
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should target the element with the press
+ Test Files  1 failed (1)
+== firefox: E1 RD-123 p3: the button sheet's forced edge
+ 1 file changed, 1 deletion(-)
+      Tests  30 failed | 183 passed (213)
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-button  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-button color="elevated" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-button color="tonal" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-icon-button  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-icon-button color="tonal" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-button > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-icon-button  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-icon-button color="tonal" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-button > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button , its mx-icon-button > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button color="elevated", its m… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-b… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-split-button color="tonal", its mx-i… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-button , unchecked > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-button color="elevated", unch… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-button color="tonal", uncheck… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button , unchecked > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-switch-icon-button color="tonal", un… > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button  a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="elevated" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-button color="tonal" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button  a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-icon-button  a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-link-icon-button color="tonal" a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+ Test Files  1 failed (1)
+== firefox: E2 RD-123 p3: the FAB sheet's forced edge
+ 1 file changed, 1 deletion(-)
+      Tests  21 failed | 192 passed (213)
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="primary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab color="secondary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab extended="closed" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab extended="open" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab size="large" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab size="medium" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-fab tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab  > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="primary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="primary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="secondary" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab color="secondary" tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab extended="closed" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab extended="open" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab size="large" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab size="medium" > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:281 > forced colors > a container (RD-123 property 3) > mx-link-fab tonal > should have a 1px CanvasText edge
+  × tests/forced-colors/forced-colors.spec.browser.test.ts:297 > forced colors > a container (RD-123 property 3) > should give the disabled mx-fab a 1px GrayText edge
+ Test Files  1 failed (1)
+== webkit: T #166 p3: tabIndex = -1 again
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  48 failed | 370 passed | 5 skipped (423)
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-connected-button-group > connected in a disabled group > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:177 > mx-link-icon-button in a disabled mx-connected-button-group > disabled by its group after it connected > should remove its anchor from navigation and the tab order
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: group on, own on, group off, own off
+  × tests/button-group/button-group-disabled.browser.test.ts:201 > mx-link-icon-button in mx-connected-button-group > should give its anchor the link treatment of its disabled state after each step: own on, group on, own off, group off
+  × tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  × tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… focus > should not be focused by a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it from a press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should fire no focus event at it on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should leave focus where it was on focus()
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… focus > should not be focused by a press
+  × tests/button/button.browser.test.ts:314 > mx-link-button > should leave the disabled anchor with no tabindex
+  × tests/button/link-icon-button.browser.test.ts:80 > mx-link-icon-button disabled > should leave the disabled anchor with no tabindex
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it from a press
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should fire no focus event at it on focus()
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should leave focus where it was on focus()
+  × tests/list/list-item.browser.test.ts > disabled mx-list-link-item in an mx-list focus > should not be focused by a press
+ Test Files  6 failed | 1 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  3 failed | 10 passed (13)
+  × tests/traits/linkable.browser.test.ts:202 > useDisableableLinkable > should restore host-provided tabindex when re-enabled
+  × tests/traits/linkable.browser.test.ts:62 > useDisableableLinkable > should disable the anchor when its function is called, with no disabled attribute
+  × tests/traits/linkable.browser.test.ts:84 > useDisableableLinkable > should disable native navigation and focus while disabled
+ Test Files  1 failed (1)
+== webkit: R RD-124 p1: no role=link
+ 1 file changed, 1 deletion(-)
+      Tests  1 failed | 417 passed | 5 skipped (423)
+  × tests/button/link-icon-button.browser.test.ts:66 > mx-link-icon-button disabled > should give the anchor the link role
+ Test Files  1 failed | 6 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  1 failed | 12 passed (13)
+  × tests/traits/linkable.browser.test.ts:103 > useDisableableLinkable > should give the anchor the link role while disabled
+ Test Files  1 failed (1)
+== webkit: K RD-124 p1: no click listener
+ 1 file changed, 1 deletion(-)
+      Tests  18 failed | 400 passed | 5 skipped (423)
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-button in a disabled mx-connected-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-connected-button-group > connected in a disabled group > should prevent the default of a click on its anchor and stop it
+  × tests/button-group/button-group-disabled.browser.test.ts:183 > mx-link-icon-button in a disabled mx-connected-button-group > disabled by its group after it connected > should prevent the default of a click on its anchor and stop it
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+  × tests/button/button.browser.test.ts:323 > mx-link-button > should suppress click propagation when disabled
+  × tests/button/link-icon-button.browser.test.ts:86 > mx-link-icon-button disabled > should stop a click on the anchor
+  × tests/list/list-item.browser.test.ts:241 > mx-list-link-item disabled pointer input > should dispatch no click from a pointer press
+  × tests/list/list-item.browser.test.ts:255 > mx-list-link-item disabled pointer input > should dispatch no click to an ancestor of the list
+ Test Files  5 failed | 2 passed (7)
+-- core tests/traits/linkable.browser.test.ts
+      Tests  1 failed | 12 passed (13)
+  × tests/traits/linkable.browser.test.ts:272 > useDisableableLinkable > should prevent disabled click activation
+ Test Files  1 failed (1)
+== webkit: D1 #167: pointer-events: none restored
+ 1 file changed, 1 insertion(+)
+      Tests  44 failed | 148 passed (192)
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button by its own disabled pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button by its own disabl… pressed > should target the element with the press
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should dispatch no click to the wrapper
+  × tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should target the element with the press
+ Test Files  1 failed (1)
+
+## §4 #240 r5 witness 10 and the visual rows
+
+9. Properties 2 to 9: a visual row in forced colors for each family: the buttons in every color, at rest, disabled, and checked and not for the toggles, with the connected group and the open split button; the FAB; the checkbox in each state; the text fields and the select, filled and outlined, at rest, focused, with `error`, with `error` and focused, and disabled; the open select and the open menu; the cards; the list items; the navigation items; the loading indicator; a sortable list in flight. The owner reviews their images after the inspection of `repo:RD-112`.
+10. Property 11: rows 2, 3 and 9 for `mx-link-icon-button`, `mx-link-fab` and the navigation rail, in the unit that merges later.
+
+git grep -n -E 'mx-link-(icon-button|fab)' 58cf27fed -- packages/material-x/tests/forced-colors/forced-colors.visual.browser.test.ts 'packages/material-x/tests/**/*.visual.browser.test.ts':
+  (no match)
+git grep -l -i 'forced' 58cf27fed -- 'packages/material-x/tests/button/link-icon-button*' 'packages/material-x/tests/fab/link-fab*':
+  (no match)

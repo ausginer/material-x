@@ -1,0 +1,54 @@
+== chromium none: 
+      Tests  593 passed | 2 skipped (595)
+== chromium M1:  1 file changed, 1 deletion(-)
+      Tests  60 failed (60)
+== chromium M3:  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  23 failed | 10 passed (33)
+== chromium M4:  2 files changed, 2 insertions(+), 1 deletion(-)
+      Tests  93 failed (93)
+== chromium M5:  1 file changed, 1 deletion(-)
+      Tests  106 failed | 321 passed | 2 skipped (429)
+== chromium LF4:  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 132 passed (133)
+   FAIL tests/navigation/navigation-rail.spec.browser.test.ts:1021 > mx-navigation-rail link FAB > should rest mx-link-fab at level 0
+== firefox none: 
+      Tests  593 passed | 2 skipped (595)
+== firefox M1:  1 file changed, 1 deletion(-)
+      Tests  60 failed (60)
+== firefox M3:  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  23 failed | 10 passed (33)
+== firefox M4:  2 files changed, 2 insertions(+), 1 deletion(-)
+      Tests  93 failed (93)
+== firefox M5:  1 file changed, 1 deletion(-)
+      Tests  106 failed | 321 passed | 2 skipped (429)
+== firefox LF4:  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 132 passed (133)
+   FAIL tests/navigation/navigation-rail.spec.browser.test.ts:1021 > mx-navigation-rail link FAB > should rest mx-link-fab at level 0
+== webkit none: 
+      Tests  593 passed | 2 skipped (595)
+== webkit M1:  1 file changed, 1 deletion(-)
+      Tests  60 failed (60)
+== webkit M3:  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  23 failed | 10 passed (33)
+== webkit M4:  2 files changed, 2 insertions(+), 1 deletion(-)
+      Tests  93 failed (93)
+== webkit M5:  1 file changed, 1 deletion(-)
+      Tests  106 failed | 321 passed | 2 skipped (429)
+== webkit LF4:  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 132 passed (133)
+   FAIL tests/navigation/navigation-rail.spec.browser.test.ts:1021 > mx-navigation-rail link FAB > should rest mx-link-fab at level 0
+== probe chromium
+BUTTON,LINK [{"tag":"mx-fab","left":56,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-link-fab","left":253.390625,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133}]
+LINK,BUTTON [{"tag":"mx-link-fab","left":56,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-fab","left":253.390625,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133}]
+BUTTON,BUTTON [{"tag":"mx-fab","left":56,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-fab","left":253.390625,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133}]
+LINK,LINK [{"tag":"mx-link-fab","left":56,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-link-fab","left":253.390625,"width":133.390625,"cssWidth":"101.391px","transform":"none","display":"grid","offsetWidth":133}]
+== probe firefox
+BUTTON,LINK [{"tag":"mx-fab","left":56,"width":133.39999389648438,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-link-fab","left":253.39999389648438,"width":133.40000915527344,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133}]
+LINK,BUTTON [{"tag":"mx-link-fab","left":56,"width":133.39999389648438,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-fab","left":253.39999389648438,"width":133.40000915527344,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133}]
+BUTTON,BUTTON [{"tag":"mx-fab","left":56,"width":133.39999389648438,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-fab","left":253.39999389648438,"width":133.40000915527344,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133}]
+LINK,LINK [{"tag":"mx-link-fab","left":56,"width":133.39999389648438,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-link-fab","left":253.39999389648438,"width":133.40000915527344,"cssWidth":"101.4px","transform":"none","display":"grid","offsetWidth":133}]
+== probe webkit
+BUTTON,LINK [{"tag":"mx-fab","left":56,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-link-fab","left":253.390625,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133}]
+LINK,BUTTON [{"tag":"mx-link-fab","left":56,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-fab","left":253.390625,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133}]
+BUTTON,BUTTON [{"tag":"mx-fab","left":56,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-fab","left":253.390625,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133}]
+LINK,LINK [{"tag":"mx-link-fab","left":56,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133},{"tag":"mx-link-fab","left":253.390625,"width":133.390625,"cssWidth":"101.390625px","transform":"none","display":"grid","offsetWidth":133}]

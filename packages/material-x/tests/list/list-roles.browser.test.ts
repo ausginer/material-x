@@ -81,10 +81,20 @@ describe('mx-list item roles', () => {
   describe.each(ITEM_CASES)(
     '$tag, disabled: $disabled',
     ({ tag, disabled }) => {
-      it('should have no element with a role attribute in its shadow tree', () => {
+      // A disabled link item's anchor has no `href`, and its `link` role
+      // keeps it a link.
+      const roles =
+        tag === 'mx-list-link-item' && disabled ? [['a', 'link']] : [];
+
+      it(`should have ${roles.length ? 'the link role on its anchor alone' : 'no element with a role attribute'} in its shadow tree`, () => {
         const [item] = createList([{ tag, disabled }]).children;
 
-        expect(item!.shadowRoot!.querySelectorAll('[role]')).toHaveLength(0);
+        expect(
+          [...item!.shadowRoot!.querySelectorAll('[role]')].map((element) => [
+            element.localName,
+            element.getAttribute('role'),
+          ]),
+        ).toEqual(roles);
       });
 
       it('should leave the host without a role attribute', () => {
@@ -429,6 +439,24 @@ describe('mx-list item roles', () => {
 
         expect(tree.role).toBe('list');
         expect(listItemsBelow(tree)).toHaveLength(ITEM_CASES.length);
+      });
+
+      it('should not expose an mx-list-link-item without href as a link', async () => {
+        const list = document.createElement('mx-list');
+        list.id = 'list';
+        const item = document.createElement('mx-list-link-item');
+        item.textContent = 'Item 0';
+        list.append(item);
+        document.body.append(list);
+        await nextFrame();
+
+        const controls = listItemsBelow(
+          await commands.readAccessibilityTree('#list'),
+        ).map(({ children }) =>
+          children.map(({ role, name }) => ({ role, name })),
+        );
+
+        expect(controls).toEqual([[{ role: 'generic', name: '' }]]);
       });
 
       it("should keep each item's content and control inside its listitem", async () => {

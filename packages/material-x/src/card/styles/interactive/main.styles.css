@@ -69,13 +69,15 @@
   pointer-events: none;
 }
 
-:host(:state(outlined)) .outline {
-  border: var(--_outline-width) solid
-    var(--md-card-outline-color, var(--_outline-color));
-}
+:host(:state(outlined)) {
+  .outline {
+    border: var(--_outline-width) solid
+      var(--md-card-outline-color, var(--_outline-color));
+  }
 
-:host(:state(outlined)) .host:focus-visible > .outline {
-  border-color: var(--md-card-outline-color, var(--_focus-outline-color));
+  .host:focus-visible > .outline {
+    border-color: var(--md-card-outline-color, var(--_focus-outline-color));
+  }
 }
 
 /*

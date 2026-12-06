@@ -3,10 +3,11 @@ import {
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import type {
-  ButtonColor,
-  ButtonCoreProps,
-  ButtonSharedCSSProperties,
+import {
+  type ButtonColor,
+  type ButtonCoreProps,
+  type ButtonSharedCSSProperties,
+  useButtonCore,
 } from './ButtonCore.ts';
 import switchDefaultStyles from './styles/default/switch.css.ts' with { type: 'css' };
 import mainElevatedStyles from './styles/elevated/main.css.ts' with { type: 'css' };
@@ -19,7 +20,7 @@ import switchTonalStyles from './styles/tonal/switch.css.ts' with { type: 'css' 
 import switchButtonTemplate from './switch-button.tpl.html' with { type: 'html' };
 import {
   type SwitchCoreTraits,
-  useSwitchCore,
+  useSwitchBehavior,
   type SwitchEvents,
   type SwitchProps,
 } from './SwitchCore.ts';
@@ -93,7 +94,7 @@ export default class SwitchButton extends SwitchButtonConstructor {
 
   constructor() {
     super();
-    useSwitchCore(this, switchButtonTemplate, [
+    const root = useButtonCore(this, switchButtonTemplate, [
       mainElevatedStyles,
       mainOutlinedStyles,
       mainTonalStyles,
@@ -103,6 +104,11 @@ export default class SwitchButton extends SwitchButtonConstructor {
       switchSizeStyles,
       switchTonalStyles,
     ]);
+    useSwitchBehavior(
+      this,
+      root.querySelector<HTMLButtonElement>('.host')!,
+      root.querySelector<HTMLElement>('.ripple')!,
+    );
   }
 }
 

@@ -9,6 +9,7 @@ import {
   type InteractiveCardCoreEvents,
   type InteractiveCardCoreProperties,
   type InteractiveCardCoreTraits,
+  useInteractiveCardBehavior,
   useInteractiveCardCore,
 } from './InteractiveCardCore.ts';
 
@@ -68,7 +69,12 @@ const ButtonCardConstructor: Composed<
 export default class ButtonCard extends ButtonCardConstructor {
   constructor() {
     super();
-    useInteractiveCardCore(this, template);
+    const root = useInteractiveCardCore(this, template);
+    useInteractiveCardBehavior(
+      this,
+      root.querySelector<HTMLButtonElement>('.host')!,
+      root.querySelector<HTMLElement>('.ripple')!,
+    );
   }
 }
 

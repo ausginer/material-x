@@ -13,6 +13,19 @@ const WAVE_START = 0.1;
 const WAVE_END = 0.95;
 
 /**
+ * Gives a progress indicator its shadow root, with the `progressbar` role.
+ *
+ * @returns The host's shadow root.
+ */
+export function useProgressIndicatorCore(
+  host: ControlledElement,
+  template: HTMLTemplateElement,
+  styles: ReadonlyArray<CSSStyleSheet | string>,
+): ShadowRoot {
+  return useCore(host, [template], { role: 'progressbar' }, styles);
+}
+
+/**
  * Connects a progress indicator's `value`, `max` and `wavy` to its role's
  * values, its states, and the progress that its drawing reads.
  *
@@ -20,15 +33,11 @@ const WAVE_END = 0.95;
  * `--_progress-indicator-progress`. The states are `indeterminate`, `wavy`,
  * and `flat-wave` for a determinate progress whose wave is flat.
  */
-export function useProgressIndicatorCore(
+export function useProgressIndicatorBehavior(
   host: ControlledElement,
-  template: HTMLTemplateElement,
-  styles: ReadonlyArray<CSSStyleSheet | string>,
+  drawing: HTMLElement,
 ): void {
-  useCore(host, [template], { role: 'progressbar' }, styles);
-
   const innards = internals(host);
-  const drawing = host.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
 
   const update = () => {
     const value = Num.from(host.getAttribute('value'));
