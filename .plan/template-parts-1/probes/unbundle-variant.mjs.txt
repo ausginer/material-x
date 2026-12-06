@@ -1,0 +1,22 @@
+// tsdown.config.mjs for the probe; src/a.ts imports ./a.tpl.html twice, plain and with ?parts=…, and src/b.ts imports the variant.
+import { readFileSync } from 'node:fs';
+const p = {
+  name: 'probe-tpl',
+  resolveId: { filter: { id: /\.tpl\.html/ }, order: 'pre', async handler(source, importer) {
+    const [path, query] = source.split('?');
+    const r = await this.resolve(path, importer, { skipSelf: true });
+    return query ? `${r.id}?${query}` : r.id;
+  } },
+  load: { filter: { id: /\.tpl\.html/ }, handler(id) {
+    const [file, query] = id.split('?');
+    return `export default ${JSON.stringify(readFileSync(file, 'utf8') + (query ?? ''))};`;
+  } },
+};
+export default { entry: ['src/a.ts', 'src/b.ts'], unbundle: true, format: 'esm', outDir: 'out', platform: 'neutral', dts: false, plugins: [p], logLevel: 'warn' };
+// src/a.ts
+import tpl from './a.tpl.html?parts=ripple:../r.tpl.html';
+import plain from './a.tpl.html';
+export const t = [tpl, plain];
+// src/b.ts
+import tpl from './a.tpl.html?parts=ripple:../r.tpl.html';
+export const u = tpl;

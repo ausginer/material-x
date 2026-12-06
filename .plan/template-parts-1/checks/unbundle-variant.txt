@@ -1,0 +1,20 @@
+$ tsdown -c tsdown.config.mjs   # tsdown 0.23.7, rolldown 1.3.2, Node 26.13.1, at f6d6c3520
+== out/a.mjs
+import r_tpl_default from "./a.tpl.html.mjs";
+import a_tpl_default from "./a2.tpl.html.mjs";
+// src/a.ts
+const t = [r_tpl_default, a_tpl_default];
+export { t };
+== out/a.tpl.html.mjs
+// src/a.tpl.html?parts=ripple:../r.tpl.html
+var r_tpl_default = "<div class=\"a\"><!--#ripple--></div>\nparts=ripple:../r.tpl.html";
+export { r_tpl_default as default };
+== out/a2.tpl.html.mjs
+// src/a.tpl.html
+var a_tpl_default = "<div class=\"a\"><!--#ripple--></div>\n";
+export { a_tpl_default as default };
+== out/b.mjs
+import r_tpl_default from "./a.tpl.html.mjs";
+// src/b.ts
+const u = r_tpl_default;
+export { u };
