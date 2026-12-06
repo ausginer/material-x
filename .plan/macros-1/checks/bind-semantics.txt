@@ -1,0 +1,9 @@
+# node v26.13.1, at origin/main e035ef8b7
+$ node .plan/macros-1/probes/bind-semantics.js
+public bound: true
+private bound: true same per read: true
+own vs prototype: true function
+#method in o: true false
+field placed first sees bound private: true
+field before the bind field sees the unbound prototype method: true
+subclass override bound by the base field: true

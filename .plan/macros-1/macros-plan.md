@@ -1,0 +1,161 @@
+# Plan: `@ydinjs/macros`, iteration 1: decorator macros and `@bind` (`RD-137`)
+
+**Decided 2026-12-06 by the owner,** who worked it out with Mx Architect Explainer, and relayed by the coordinator for #567. [`RD-137`](../decisions/RD-137.md) records the ruling, the answers to the open questions and the reasons. This plan states what iteration 1 delivers, in two stages: a prototype that the owner tries, and then the production unit.
+
+**Recipient:** the implementer. **Branch:** `repo/macros-1`, from `origin/main` at `e035ef8b7`. The plan and its implementation share this branch and one pull request. **Governing records:**
+
+- [`RD-137`](../decisions/RD-137.md), which this plan implements: properties 1 to 4 and 7 to 12;
+- [`RD-33`](../decisions/RD-33.md) properties 4, 6 and 11, which apply to `@bind`'s expansion unchanged (`RD-137` property 7);
+- [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md), for the flattener's order of transforms and its `load` stage;
+- `CONTRIBUTING.md` Part I, _Dependencies of a published package_, for the manifest.
+
+**Open questions:** `RD-137` Q1 changes row 4's last witness, and Q2 decides a later unit. Neither stops anything else in this plan.
+
+## Stage A: the prototype
+
+`@ydinjs/macros` is a new architecture with a public surface for macro authors, so it goes through the [prototype checkpoint](../../.agents/docs/agent-workflow.md#architecture-prototypes) before its rows are owed in full. The owner judges what a macro's author writes and reads.
+
+**Build, as committed source at its normal paths on this branch:**
+
+- `packages/macros`: the expansion core, `expand()`, `@bind` with its declaration and its sibling macro, and the plugin at `@ydinjs/macros/vite`, as [The package](#the-package) says;
+- an example that the owner runs with one command, which shows:
+  1. `@bind` on a public and a private method in a page served by Vite's dev server, and the same page built;
+  2. a macro of the example's own project, `*.macro.ts` beside its declaration, used in that page;
+  3. `expand()` printing a source and its expansion, for a macro's author;
+  4. a library built with tsdown, whose JavaScript and declarations show what property 7 and row 13 require.
+
+**Probe the assumptions most likely to change the design, and report each one, observed or not:**
+
+- **P-a. Declarations come from source.** In a tsdown build with declarations, does the declarations plugin read the module before the macros transform it? A generated field in a `.d.ts`, or an `isolatedDeclarations` error on one, changes how the plugin hooks in (row 13).
+- **P-b. The macros run before the flattener** whatever the order of the two in the plugin array, with the flattener's `load` stage in front of both (row 12).
+- **P-c. A dev server picks up an edited macro module.** Node caches an imported module, so state what reloads it and what it costs.
+- **P-d. A module with no decorator costs nothing more** than a text check: no parse.
+
+**Not owed at this stage:** the rows' full witnesses, the mutation checks, the documentation and the declaration checks. Report the missing capabilities, the known defects and the limits. Keep observations apart from estimates.
+
+**Stop after Stage A.** Report the prototype's commit, its paths, the launch command and each probe's result. The architect revises the API and the rows on the owner's evaluation. The owner chooses whether to continue, change direction or stop.
+
+## Stage B: the production unit
+
+It starts on the owner's word after Stage A, from this plan as the architect revises it. It owes [the rows](#rows), [the documentation](#documentation) and the [finishing checks](../../.agents/docs/handoff.md).
+
+## The package
+
+`packages/macros`, named `@ydinjs/macros`, `private` until the owner releases it, and laid out as `packages/vite-traits-plugin` is: `Justfile`, `project.json`, `tsdown.config.ts`, `vitest.config.ts`, `files.json` and the workspace's other per-package files. Its tests are Node tests.
+
+**Entry points.** These names are provisional until Stage A:
+
+- `@ydinjs/macros`: the types for a macro's author and `expand()`;
+- `@ydinjs/macros/vite`: the plugin, `macros(options)`, one object that Vite 8 and tsdown both take;
+- `@ydinjs/macros/bind.js`: `bind`'s declaration, which imports nothing, and its sibling `bind.macro.js` in the published files.
+
+**The manifest** follows `CONTRIBUTING.md` Part I, _Dependencies of a published package_. `oxc-parser` is a dependency, at the version that the flattener pins. Vite and rolldown are peers, with the flattener's ranges. A published declaration that names a host's type makes that host a peer.
+
+**The plugin's options:** `allow`, the names of the packages that macros may come from, empty by default (`RD-137` property 3). Q1 decides whether `@ydinjs/macros` counts as listed.
+
+## The macro API
+
+A provisional shape for the prototype. `RD-137` property 10 states what holds whatever shape is chosen.
+
+- **A macro is an export of the sibling module,** an object whose `decorator(context)` expands one use as a decorator. Iteration 2 adds `call(context)` beside it, so a macro module of iteration 1 stays valid. A use as a decorator of a macro that has no `decorator` fails the build.
+- **The context reads:** the decorator's node, and its arguments when it is a call; the decorated member's node, or the class's for a class decorator; the class's node; the module's source text; and, for each of the class's decorators, the import that its identifier names, by specifier and imported name.
+- **The context edits:** replace a span of the class's source; insert text at the start of the class body, after any text that an earlier call inserted there; rename a member's key, at its declaration only. An edit outside the class, or one that overlaps another, fails the build.
+- **The context also:** `uniqueName(name)`, a name for a member or a private member that no member of the class and no binding of the module has; `addImport(specifier, name)`, which returns the local name, and gives an equal import once per module; `error(node, code, message)`.
+- **Types.** `@ydinjs/macros` exports the macro's and the context's types, and oxc's ESTree types through them, so a macro module imports nothing at runtime from the package.
+
+**Diagnostic codes,** provisional: `macro-missing` (the sibling lacks the name, or the macro lacks `decorator`), `macro-not-allowed` (property 3, with the package's name), `macro-edit` (an edit outside the class or an overlap), `macro-parse` (a macro's output doesn't parse, with the macro's name), and `bind-target` (row 7). A macro's own codes are its author's.
+
+## Rows
+
+Each row is a property and its witness. "Expected text" means an exact comparison with the whole output of `expand()` or of the transform. "Runs" means the expanded module is evaluated in Node and observed.
+
+1. **A module with no macro is unchanged.**
+   - The transform returns nothing for a module with no decorator, and doesn't parse it (P-d). The witness counts the parser's calls.
+   - The transform returns nothing for a module whose decorators are bound to imports with no sibling, and for a local function used as a decorator.
+2. **A decorator's macro is the same-named export of the sibling of the resolved file** (`RD-137` property 2).
+   - An aliased import, `import { bind as b }`, expands.
+   - A sibling `.macro.ts` in the own project expands; for a `.js` file, the `.macro.js` sibling.
+   - A sibling without the name is `macro-missing`, at the decorator.
+3. **The output holds no macro** (`RD-137` property 1).
+   - The decorator and its import specifier are gone, and the import declaration is gone when it is empty.
+   - The import stays when the module reads the binding as a value elsewhere.
+   - A type that reads the binding, `typeof bind`, still typechecks in the source and is stripped from the output.
+4. **Where a macro may come from** (`RD-137` property 3), over a fixture tree with real directories and symlinks:
+   - A relative import in the own project expands.
+   - A workspace package that `node_modules` links to a directory outside `node_modules` expands.
+   - A package whose real path is under `node_modules`, through a symlink into a store too, is `macro-not-allowed` with its name, and expands once `allow` names it.
+   - A Vite alias to an allowed file expands. An alias to a file under `node_modules` that isn't allowed fails the same way.
+   - A virtual module provides no macro.
+   - `@ydinjs/macros`'s own `@bind` from under `node_modules`: as Q1's answer says.
+5. **`@bind` on a public method** (`RD-137` property 4):
+   - expected text: `method = this.method.bind(this);` first in the class body;
+   - runs:
+     - `const { method } = instance; method()` gets `instance` as `this`;
+     - the instance owns `method`, and `Class.prototype.method` is the unbound method;
+     - a field declared after the binding field reads the bound function;
+     - a subclass's override is the method that is bound.
+6. **`@bind` on a private method:**
+   - expected text: the method renamed by `uniqueName`, and `#method = this.#<name>.bind(this);` first in the class body;
+   - runs:
+     - two reads of `this.#method` on one instance give one function, and two instances give two;
+     - the function, called with no receiver, gets the instance as `this`;
+     - `#method in instance` is true, and `#method in {}` is false;
+     - `this.#method(…)` inside the class calls the body with its arguments and returns its result.
+7. **`@bind` refuses** a static method, a getter, a setter, an `accessor`, a field, a computed key, a method with no body, a class and `@bind(…)` with `bind-target`. Each is reported at the decorator's position in the original source.
+8. **Order** (`RD-137` property 10):
+   - two test macros on one member run in the order in which JavaScript applies decorators, and a member's macros run before the class's;
+   - the second macro reads the first one's output;
+   - a macro that writes text that doesn't parse is `macro-parse` with its name;
+   - a diagnostic of the second macro is at its position in the original source.
+9. **Edits:**
+   - an edit outside the class, and two that overlap, are `macro-edit`;
+   - the source map maps a token after the expansion, inside and outside the class, back to its original line and column;
+   - a module that two macros expand keeps a correct map.
+10. **`uniqueName`** gives a name that no member of the class, no private name of the class and no binding of the module has. Two runs over one source give one output, and so do two copies of the fixture at two paths.
+11. **`addImport`** gives one import declaration when two expansions add the same import, and the local name that it returns is free in the module.
+12. **The macros run before the flattener** (`RD-137` property 7), in a build with both plugins, in either order in the plugin array:
+    - `@bind` on a component that composes traits, none with a constructor, expands and runs;
+    - `@bind` in a trait is `trait-field` for a public method and `trait-member` for a private one;
+    - `@bind` in a component whose list has a trait with a constructor is `component-field`.
+
+    Each failure is a build error, not a result.
+
+13. **A library build** with tsdown and the plugin (`RD-137` properties 7 and 9):
+    - the JavaScript has no decorator and imports nothing from `@ydinjs/macros`, and it runs;
+    - its declarations equal those of the same source without `@bind`: `method(): …;` and `#private;`, and no generated field.
+14. **Vite:**
+    - an application build of a module with `@bind` has the expansion;
+    - the dev server serves the expansion;
+    - after a macro module of the own project changes, the dev server serves the new expansion of the module that uses it (P-c).
+15. **A wrap per instance** (`RD-137` property 12): a test macro wraps a private method per instance and adds its helper's import through `addImport`. Two instances keep two states, and the method's own `this` is the instance.
+16. **`expand()`** runs without Vite, with macros given as modules, and returns the code, the map and the diagnostics. The package's own tests use it.
+17. **The package:**
+    - its published declarations typecheck as a consumer's, with `skipLibCheck` off;
+    - `bind.js` imports nothing;
+    - the published files include `bind.macro.js`;
+    - the manifest follows _Dependencies of a published package_.
+
+**Mutations owed in Stage B:** the binding field placed after the class's other fields (rows 5 and 6 fail); no `bind` call in the field (rows 5 and 6); the allowlist ignored (row 4); a store path treated as the own project (row 4); the decorator left in the output (rows 3 and 13); the macros transform placed after the flattener's (row 12); declarations read from the expansion (row 13). The report names each one and the row that fails.
+
+## Documentation
+
+- **The package's `README.md`:**
+  - how to write a macro, its declaration and its sibling;
+  - the rule that a macro keeps the declared type (`RD-137` property 9);
+  - where macros may come from and the `allow` option;
+  - `@bind`, with what it refuses;
+  - testing a macro with `expand()`.
+- **JSDoc** on every export, as `CONTRIBUTING.md` _Comments and JSDoc_ says.
+- **No agent document and no `CONTRIBUTING.md` change in this unit.** The repository's own code doesn't use macros until Q2's unit, and that unit owes them.
+
+## Not in iteration 1
+
+- call-expression macros, a macro that reads another module, and the families' move (`RD-137` property 5);
+- any change to the trait flattener (`RD-137` property 7);
+- wiring the plugin into the repository's shared Vite, Vitest or tsdown configuration, and any use of `@bind` in `@ydinjs/core` or `@ydinjs/material-x` (Q2);
+- a shipped wrap macro (`RD-137` property 12);
+- rewriting `this.#method(…)` calls to call the body directly (`RD-137` property 4).
+
+## Evidence
+
+The architect's probes at `e035ef8b7`: [`probes/bind-semantics.js`](probes/bind-semantics.js), [`probes/bind-stub.ts`](probes/bind-stub.ts) with [`probes/tsconfig.json`](probes/tsconfig.json), and [`probes/oxc-decorators.ts`](probes/oxc-decorators.ts). Their outputs are [`checks/bind-semantics.txt`](checks/bind-semantics.txt) and [`checks/stub-and-parser.txt`](checks/stub-and-parser.txt). `RD-137` reads them as A1 to A3.
