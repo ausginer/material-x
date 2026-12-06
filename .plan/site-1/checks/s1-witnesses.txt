@@ -1,0 +1,73 @@
+# S1's witnesses: each mutation removes one row's mechanism, and the row's file runs in Chromium
+
+Run by the implementer on 2026-12-06 in slot h, on `repo/site-1` from `444d98990` with S1's working tree. Each run applies one mutation to a copy of the sources, runs `aube exec -- vitest run -c vitest.config.ts <file> [-t <row>]` in `packages/site` (its global setup rebuilds material-x and the site), and restores the sources. The unmutated run of the same files: `Test Files  5 passed (5)`, `Tests  97 passed (97)`.
+
+## Mutations
+
+- G2-router: `import { ClientRouter } from 'astro:transitions'` and `<ClientRouter />` in the layout's head. An island needs a framework integration, which the site doesn't install, so Astro's router stands for the plan's island.
+- G3-media: `@media (width < 600px)` becomes `@media (width < 1px)`.
+- G5-boxes: the undefined rail's `inline-size: 96px` and its 220px rule removed.
+- G6-inline: the layout's inline head script removed.
+- G7-removal: `stored = next === system.value ? undefined : next` becomes `stored = next`.
+- G2-pagefind: the results module, which imports Pagefind, is imported when `search-entry.ts` loads instead of on the first opening.
+- G9-body: `data-pagefind-body` moved from `<main>` to `<body>`.
+- G12-plain-innerHTML (the plan's): the excerpt drawn with `innerHTML = plain_excerpt`.
+- G12-decoded-innerHTML: the excerpt drawn with `innerHTML = decodeEntities(excerpt)`.
+- G13-astro-option: `"astro": true` removed from `.oxfmtrc.json`.
+- G13-astro-glob: `**/*.astro` removed from the overrides of `.oxlintrc.json` and `.oxlintrc.migrated.json`.
+- G13-astro-check: `astro check` removed from the site's `typecheck` recipe.
+
+## Results (summary line, then each failing test)
+
+== G2-router:       Tests  1 failed | 1 passed (2)
+tests/rows/output.node.test.ts:30 > G2: no client runtime > should have no island and no script but the inline scheme script and one site entry
+== G3-media:       Tests  4 failed | 12 passed | 57 skipped (73)
+tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts off
+tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts on
+tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts off
+tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts on
+== G5-boxes:       Tests  2 failed | 2 passed | 69 skipped (73)
+tests/rows/chrome.node.test.ts:294 > G5: no shift on upgrade > should keep main's box on / at 1280px
+tests/rows/chrome.node.test.ts:294 > G5: no shift on upgrade > should keep main's box on /components/ at 1280px
+== G6-inline:       Tests  1 failed | 1 passed | 4 skipped (6)
+tests/rows/scheme.node.test.ts:108 > G6: scheme before paint > should draw the first frame light with the system dark and a light choice
+== G7-removal:       Tests  1 failed | 3 passed | 2 skipped (6)
+tests/rows/scheme.node.test.ts:150 > G7: the switch > should remove the choice when pressed back to the system's scheme
+== G2-pagefind:       Tests  1 failed | 10 skipped (11)
+tests/rows/search.node.test.ts:79 > G2: Pagefind's files > should not be requested before search first opens
+== G9-body:       Tests  1 failed | 2 passed | 8 skipped (11)
+tests/rows/search.node.test.ts:171 > G9: results from content only > should find nothing for "Storybook", which is only in the chrome
+== G12-plain-innerHTML:       Tests  1 passed | 10 skipped (11)
+
+== G12-decoded-innerHTML:       Tests  1 failed | 10 skipped (11)
+tests/rows/search.node.test.ts:269 > G12: excerpt as text > should show markup in the content as text, with no element for it
+== G13-astro-option:       Tests  1 failed | 4 passed (5)
+tests/gates.node.test.ts:58 > G13: the gates reach the site > should pass a formatted .astro file through fmt-check
+== G13-astro-glob:       Tests  1 failed | 4 passed (5)
+tests/gates.node.test.ts:83 > G13: the gates reach the site > should fail lint on an error in an .astro script
+== G13-astro-check:       Tests  1 failed | 4 passed (5)
+tests/gates.node.test.ts:94 > G13: the gates reach the site > should fail typecheck on a type error in an .astro frontmatter
+
+G12-plain-innerHTML passes, as the plan didn't expect: Pagefind escapes the page's text in `plain_excerpt` as it does in `excerpt` (`&lt;mx-button&gt;`), so `innerHTML` with it draws text and no element. G12-decoded-innerHTML is the mutation that reads the index's text as markup, and it fails the row.
+
+## Pagefind's output for S1's pages (bytes, then gzip -9)
+
+pagefind/pagefind.js 47228 13201
+pagefind/pagefind-worker.js 42928 12273
+pagefind/wasm.en.pagefind 59758 59803
+pagefind/pagefind-entry.json 171 177
+pagefind/pagefind.en_6b1e80aded.pf_meta 132 186
+pagefind/index/en_d2fe8a1.pf_index 643 686
+pagefind/filter/en_4603325.pf_filter 84 125
+pagefind/fragment/*.pf_fragment (5 files) 180 to 219 226 to 265
+pagefind/ in all, with the prebuilt interfaces that no page references: 640942
+
+A search for `mx-button` from /roadmap/ requested, in order: pagefind/pagefind.js, pagefind/pagefind-worker.js, pagefind/pagefind-entry.json, the .pf_meta, wasm.en.pagefind, the one .pf_index, and the one fragment of its one result. Before the view first opened, it requested nothing under pagefind/.
+
+## The site's own files (bytes, then gzip -9)
+
+_astro/Page.<hash>.css 4274 1254
+_astro/Page.astro_astro_type_script_index_0_lang.<hash>.js 80976 19289 (the chrome's elements, signals and the scheme and search entries)
+_astro/search-results.<hash>.js 13299 4267 (the list and list link item, loaded on the first opening)
+theme.css 4510
+index.html 4394

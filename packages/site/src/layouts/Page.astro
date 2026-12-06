@@ -1,0 +1,167 @@
+---
+import { starCount } from '../github.ts';
+import {
+  COLLAPSED_RAIL_SECTIONS,
+  DESTINATIONS,
+  GET_STARTED,
+  REPOSITORY_URL,
+  type Section,
+  url,
+} from '../site.ts';
+import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
+import '../styles/chrome.styles.css';
+
+type Props = {
+  title: string;
+  /**
+   * The page's section, which selects its navigation item and tags its
+   * search results. Pagefind indexes only a page that has one.
+   */
+  section?: Section;
+};
+
+const { title, section } = Astro.props;
+const isRailExpandable = !(section && COLLAPSED_RAIL_SECTIONS.has(section));
+const schemeScript = `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`;
+const githubLabel =
+  starCount === null ? 'GitHub' : `GitHub ${starCount.toLocaleString('en')}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>{section === 'home' ? title : `${title} · Material X`}</title>
+    <script is:inline set:html={schemeScript} />
+    <link rel="stylesheet" href={url('theme.css')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,1000&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,dark_mode,flag,home,menu_book,rocket_launch,search,star,widgets&display=block"
+    />
+  </head>
+  <body>
+    <mx-top-app-bar role="banner">
+      <a class="logo" href={url('')}>
+        <span class="logo-name">ydin</span>js
+      </a>
+      <mx-search-bar slot="trail" class="search" aria-keyshortcuts="Control+K">
+        <mx-icon slot="icon">search</mx-icon>
+        Search
+        <kbd slot="trail" aria-hidden="true">
+          Ctrl K
+        </kbd>
+      </mx-search-bar>
+      <mx-icon-button
+        slot="trail"
+        class="search"
+        color="standard"
+        aria-label="Search"
+        aria-keyshortcuts="Control+K"
+      >
+        <mx-icon>search</mx-icon>
+      </mx-icon-button>
+      <mx-link-button
+        slot="trail"
+        class="wide"
+        color="text"
+        href={url('storybook/')}
+      >
+        Storybook
+      </mx-link-button>
+      <mx-link-button slot="trail" class="wide" color="text" href={url('api/')}>
+        API
+      </mx-link-button>
+      <mx-switch-icon-button
+        slot="trail"
+        class="scheme"
+        color="standard"
+        aria-label="Dark theme"
+      >
+        <mx-icon>dark_mode</mx-icon>
+      </mx-switch-icon-button>
+      <mx-link-button
+        slot="trail"
+        class="wide"
+        color="outlined"
+        href={REPOSITORY_URL}
+      >
+        <mx-icon slot="icon">star</mx-icon>
+        {githubLabel}
+      </mx-link-button>
+    </mx-top-app-bar>
+    <div class="frame">
+      <mx-navigation-rail
+        aria-label="Main"
+        data-expandable={isRailExpandable ? '' : undefined}
+      >
+        <mx-link-fab
+          slot="fab"
+          href={url(GET_STARTED.path)}
+          aria-label={GET_STARTED.label}
+        >
+          <mx-icon slot="icon">{GET_STARTED.icon}</mx-icon>
+          {GET_STARTED.label}
+        </mx-link-fab>
+        {DESTINATIONS.map((destination) => (
+          <mx-navigation-item
+            href={url(destination.path)}
+            selected={destination.section === section ? '' : undefined}
+          >
+            <mx-icon slot="icon">{destination.icon}</mx-icon>
+            {destination.label}
+          </mx-navigation-item>
+        ))}
+      </mx-navigation-rail>
+      <div class="content">
+        <main
+          data-pagefind-body={section ? '' : undefined}
+          data-pagefind-filter={section ? `section:${section}` : undefined}
+        >
+          <h1 data-pagefind-meta="title">{title}</h1>
+          <slot />
+        </main>
+        <footer>
+          <p class="notices">
+            Apache-2.0. Material Design is a design system by Google; ydinjs
+            isn't affiliated with, sponsored by or endorsed by Google. Material
+            3 content in /spec/ is by Google LLC, under CC BY 4.0, modified.
+          </p>
+          <nav aria-label="Project" class="links">
+            <a href={REPOSITORY_URL}>GitHub</a>
+            <a href={`${REPOSITORY_URL}/issues`}>Issues</a>
+            <a href={`${REPOSITORY_URL}/releases`}>Changelog</a>
+            <a href={url('storybook/')}>Storybook</a>
+            <a href={url('api/')}>API</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+    <mx-navigation-bar aria-label="Main">
+      {DESTINATIONS.map((destination) => (
+        <mx-navigation-item
+          href={url(destination.path)}
+          selected={destination.section === section ? '' : undefined}
+        >
+          <mx-icon slot="icon">{destination.icon}</mx-icon>
+          {destination.label}
+        </mx-navigation-item>
+      ))}
+    </mx-navigation-bar>
+    <mx-search-view placeholder="Search the site">
+      <mx-icon slot="lead">search</mx-icon>
+      <p role="status"></p>
+      <mx-list></mx-list>
+    </mx-search-view>
+    <script>
+      import '../chrome/chrome.ts';
+    </script>
+  </body>
+</html>

@@ -96,10 +96,19 @@ async function build(): Promise<string | null> {
   return await run(['node', 'src/shape/generate.ts']);
 }
 
-export async function setup(project: TestProject): Promise<void> {
+/**
+ * The run's one build of this package, which the first caller starts. It
+ * resolves with the build's failure, or `null`. The site's global setup waits
+ * for it too, because the site imports this package's build.
+ */
+export function buildOnce(): Promise<string | null> {
   const shared = globalThis as typeof globalThis &
     Partial<Record<typeof BUILD, Promise<string | null>>>;
 
   shared[BUILD] ??= build();
-  project.provide('buildFailure', await shared[BUILD]);
+  return shared[BUILD];
+}
+
+export async function setup(project: TestProject): Promise<void> {
+  project.provide('buildFailure', await buildOnce());
 }

@@ -1,0 +1,425 @@
+# The site toolchain probe: Astro 7.4.13 on the repository's Vite, Pagefind 1.6.0, and the formatters on .astro
+
+Run by the architect on 2026-12-06 in the slot-h container (Debian 13, Node v26.13.1, aube 2.10.0), in a scratch directory outside the workspace, with the repository's install settings copied from its .npmrc. Repository at origin/main e035ef8b7.
+
+## Registry reading (registry.npmjs.org, 2026-12-06)
+astro 7.4.12 published 2026-11-13 vite ^8.3.6 rolldown ~1.2.16 optional sharp ^0.35.4 engines.node >=22.23.4
+astro 7.4.13 published 2026-11-18 vite ^8.3.8 rolldown ~1.3.2 optional sharp ^0.35.4 engines.node >=22.23.4
+astro 7.4.14 published 2026-12-01 vite ^8.4.0 rolldown ~1.3.4 optional sharp ^0.35.4 engines.node >=22.23.4
+vite 8.4.0-beta.1 published 2026-11-16
+vite 8.4.0 published 2026-11-26
+vite 8.4.1 published 2026-12-02
+rolldown 1.3.2 published 2026-11-11
+rolldown 1.3.4 published 2026-11-26
+pagefind 1.6.0 published 2026-11-01 latest 1.6.0 peer {}
+@astrojs/check 0.9.12 published 2026-10-21 latest 0.9.12 peer {"typescript":"^5.0.0 || ^6.0.0"}
+prettier-plugin-astro 1.1.2 published 2026-10-23 latest 1.1.2 peer {"prettier":"^3.5.3"}
+oxfmt 0.81.0 published 2026-11-30 latest 0.81.0 peer {"svelte":"^5.0.0","vite-plus":"*","@astrojs/compiler-rs":"^0.5.0"}
+Repository: vite catalog 8.4.0-beta.1, rolldown catalog 1.3.2, both forced by root overrides; minimumReleaseAge=10080 (7 days); prettier 3.8.1 already in package-lock.json (transitive); typescript 6.0.2 in node_modules.
+
+## Probe package.json and .npmrc
+{
+  "name": "astro-probe",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "astro": "7.4.13",
+    "pagefind": "1.6.0",
+    "@preact/signals-core": "1.14.5",
+    "vite": "8.4.0-beta.1",
+    "rolldown": "1.3.2",
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.2"
+  },
+  "overrides": {
+    "vite": "8.4.0-beta.1",
+    "rolldown": "1.3.2"
+  },
+  "packageManager": "aube@2.10.0",
+  "aube": {
+    "allowBuilds": {}
+  }
+}
+strictDepBuilds=true
+useDefaultTrustedDependencies=false
+minimumReleaseAge=10080
+minimumReleaseAgeStrict=true
+aubeNoAutoInstall=true
+node-linker=hoisted
+defaultLockfile=package-lock.json
+savePrefix=
+
+## aube install (summary lines)
+devDependencies: @preact/signals-core@1.14.5 astro@7.4.13 pagefind@1.6.0 rolldown@1.3.2 vite@8.4.0-beta.1 (+ @astrojs/check@0.9.12 typescript@6.0.2 in a second install)
+strictDepBuilds=true with an empty aube.allowBuilds: both installs succeed, so no package in the tree runs an install script.
+Copies in node_modules:
+  node_modules/rolldown/package.json 1.3.2
+  node_modules/vite/package.json 8.4.0-beta.1
+  sharp (optional, prebuilt @img binaries) and @pagefind/linux-x64 installed
+
+## Sources
+--- astro.config.ts
+import { defineConfig } from 'astro/config';
+export default defineConfig({
+  site: 'https://ausginer.github.io',
+  base: '/material-x',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+});
+
+--- src/layouts/Page.astro
+---
+interface Props { title: string; section: string }
+const { title, section } = Astro.props;
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>{title}</title></head>
+  <body>
+    <header><nav>Chrome navigation words zebracrossing</nav></header>
+    <main data-pagefind-body data-pagefind-filter={`section:${section}`}>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <slot />
+    </main>
+    <footer>Footer notice words</footer>
+    <script>
+      import { signal, effect } from '@preact/signals-core';
+      const n = signal(0);
+      effect(() => { document.title = String(n.value); });
+      class XDemo extends HTMLElement { connectedCallback() { this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>'; } }
+      customElements.define('x-demo', XDemo);
+    </script>
+  </body>
+</html>
+
+--- src/pages/index.astro
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Home" section="home"><x-demo>Buttons let people act</x-demo><p>Material X web components</p></Page>
+
+--- src/pages/spec/[slug].astro
+---
+import Page from '../../layouts/Page.astro';
+export function getStaticPaths() {
+  return [{ params: { slug: 'buttons' }, props: { body: 'Buttons communicate actions; container height 40dp' } },
+          { params: { slug: 'cards' }, props: { body: 'Cards contain content about a single subject' } }];
+}
+const { slug } = Astro.params; const { body } = Astro.props;
+---
+<Page title={`Spec ${slug}`} section="spec"><p>{body}</p></Page>
+
+--- src/pages/llms.txt.ts
+export function GET() { return new Response('# Material X\n- /spec/buttons/\n'); }
+
+--- src/pages/mx.astro
+---
+---
+<html lang="en"><head><meta charset="utf-8" /><title>mx</title></head>
+<body>
+  <mx-navigation-bar aria-label="Main"><mx-navigation-item href="/material-x/" selected>Home</mx-navigation-item></mx-navigation-bar>
+  <script>
+    import '/workspaces/worktrees/h/packages/material-x/navigation/navigation-bar.js';
+    import '/workspaces/worktrees/h/packages/material-x/navigation/navigation-item.js';
+  </script>
+</body></html>
+
+--- tsconfig.json
+{"extends":"astro/tsconfigs/strict","include":[".astro/types.d.ts","src"]}
+## astro build
+[types] Generated 19ms
+[build] output: "static"
+[build] mode: "static"
+[build] directory: /tmp/claude-1000/s/302541844340/scratchpad/astro-probe/dist/
+[build] Collecting build info...
+[build] ✓ Completed in 29ms.
+[build] Building static entrypoints...
+[vite] ✓ built in 106ms
+[vite] ✓ built in 17ms
+[build] Rearranging server assets...
+generating static routes 
+  ├─ /llms.txt (+8ms) 
+  ├─ /mx/index.html (+4ms) 
+  ├─ /spec/buttons/index.html (+3ms) 
+  ├─ /spec/cards/index.html (+1ms) 
+  ├─ /index.html (+2ms) 
+✓ Completed in 28ms.
+[build] ✓ Completed in 178ms.
+[build] 4 page(s) built in 209ms
+[build] Complete!
+--- dist
+dist/_astro/Page.astro_astro_type_script_index_0_lang.-jh8x0_D.js
+dist/_astro/mx.astro_astro_type_script_index_0_lang.g6rdgOLo.js
+dist/index.html
+dist/llms.txt
+dist/mx/index.html
+dist/spec/buttons/index.html
+dist/spec/cards/index.html
+--- dist/spec/buttons/index.html
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Spec buttons</title></head><body><header><nav>Chrome navigation words zebracrossing</nav></header><main data-pagefind-body data-pagefind-filter="section:spec"><h1 data-pagefind-meta="title">Spec buttons</h1><p>Buttons communicate actions; container height 40dp</p></main><footer>Footer notice words</footer><script type="module" src="/material-x/_astro/Page.astro_astro_type_script_index_0_lang.-jh8x0_D.js"></script></body></html>
+--- grep -c astro in the emitted scripts (0 = no Astro client runtime)
+Page.astro_astro_type_script_index_0_lang.-jh8x0_D.js: 0 matches, 4698 bytes, 1785 gzip -9
+mx.astro_astro_type_script_index_0_lang.g6rdgOLo.js: 0 matches, 13353 bytes, 5000 gzip -9
+
+## pagefind --site dist
+Running Pagefind v1.6.0 (Extended)
+Running from: "/tmp/claude-1000/s/302541844340/scratchpad/astro-probe"
+Source:       "dist"
+Output:       "dist/pagefind"
+[Walking source directory]
+Found 4 files matching **/*.{html}
+[Parsing files]
+Found a data-pagefind-body element on the site.
+↳ Ignoring pages without this tag.
+[Reading languages]
+Discovered 1 language: en
+[Building search indexes]
+Total: 
+  Indexed 1 language
+  Indexed 3 pages
+  Indexed 23 words
+  Indexed 1 filter
+  Indexed 0 sorts
+Finished in 0.008 seconds
+--- dist/pagefind sizes (bytes, gzip -9)
+pagefind.js 47228 13201
+pagefind-worker.js 42928 12273
+wasm.en.pagefind 59758 59803
+pagefind-entry.json 171 177
+--- pagefind --help (flags)
+  -s, --site <SITE>
+      --output-subdir <OUTPUT_SUBDIR>
+      --output-path <OUTPUT_PATH>
+      --root-selector <ROOT_SELECTOR>
+      --exclude-selectors <EXCLUDE_SELECTORS>
+      --glob <GLOB>
+      --force-language <FORCE_LANGUAGE>
+      --include-characters <INCLUDE_CHARACTERS>
+      --serve
+  -v, --verbose
+  -q, --quiet
+      --silent
+  -l, --logfile <LOGFILE>
+  -k, --keep-index-url
+      --write-playground
+      --max-fragments <MAX_FRAGMENTS>
+  -h, --help
+
+## Pagefind's browser API in Playwright's Chromium 1254, the built site served at /material-x/ by a Node static server
+--- scripts/pf-api.mjs
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { join, extname } from 'node:path';
+const { chromium } = await import('/workspaces/worktrees/h/node_modules/playwright/index.mjs');
+const root = process.argv[2];
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.txt': 'text/plain' };
+const fetched = [];
+const server = createServer(async (req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/material-x/, '');
+  let f = join(root, p);
+  try { if ((await stat(f)).isDirectory()) f = join(f, 'index.html'); const b = await readFile(f); fetched.push(p + ' ' + b.length);
+    res.writeHead(200, { 'content-type': types[extname(f)] ?? 'application/octet-stream' }); res.end(b); }
+  catch { res.writeHead(404); res.end(); }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;
+const browser = await chromium.launch();
+const page = await browser.newPage();
+page.on('console', m => console.log('console', m.type(), m.text()));
+await page.goto(`http://127.0.0.1:${port}/material-x/`);
+fetched.length = 0;
+const out = await page.evaluate(async () => {
+  const pf = await import('/material-x/pagefind/pagefind.js');
+  await pf.options({ baseUrl: '/material-x/' });
+  const r = {};
+  for (const q of ['buttons', 'zebracrossing', 'footer', 'card']) {
+    const s = await pf.search(q);
+    r[q] = { count: s.results.length, filters: s.filters, data: await Promise.all(s.results.map(x => x.data())) };
+  }
+  r.filtered = (await pf.search('buttons', { filters: { section: 'home' } })).results.length;
+  r.filters = await pf.filters();
+  r.preload = typeof pf.preload; r.debounced = typeof pf.debouncedSearch;
+  return r;
+});
+console.log(JSON.stringify(out, null, 1));
+console.log('fetched', fetched);
+await browser.close(); server.close();
+--- output (results' data() trimmed to url, meta, filters, excerpt, sub_results' count)
+buttons 2 results
+   {"url":"/material-x/spec/buttons/","meta":{"title":"Spec buttons"},"filters":{"section":["spec"]},"excerpt":"Spec <mark>buttons.</mark> <mark>Buttons</mark> communicate actions; container height 40dp.","plain_excerpt":"Spec buttons. Buttons communicate actions; container height 40dp.","anchors":0,"sub_results":1,"keys":["url","content","word_count","filters","meta","anchors","weighted_locations","locations","raw_content","raw_url","excerpt","plain_excerpt","sub_results"]}
+   {"url":"/material-x/","meta":{"title":"Home"},"filters":{"section":["home"]},"excerpt":"Home. <mark>Buttons</mark> let people act Material X web components.","plain_excerpt":"Home. Buttons let people act Material X web components.","anchors":0,"sub_results":1,"keys":["url","content","word_count","filters","meta","anchors","weighted_locations","locations","raw_content","raw_url","excerpt","plain_excerpt","sub_results"]}
+zebracrossing 0 results
+footer 0 results
+card 1 results
+   {"url":"/material-x/spec/cards/","meta":{"title":"Spec cards"},"filters":{"section":["spec"]},"excerpt":"Spec <mark>cards.</mark> <mark>Cards</mark> contain content about a single subject.","plain_excerpt":"Spec cards. Cards contain content about a single subject.","anchors":0,"sub_results":1,"keys":["url","content","word_count","filters","meta","anchors","weighted_locations","locations","raw_content","raw_url","excerpt","plain_excerpt","sub_results"]}
+search("buttons", {filters:{section:"home"}}): 1 result
+filters(): {"section":{"home":1,"spec":2}}
+preload: function debouncedSearch: function
+fetched [
+  '/pagefind/pagefind.js 47228',
+  '/pagefind/pagefind-worker.js 42928',
+  '/pagefind/pagefind-entry.json 171',
+  '/pagefind/pagefind.en_ab973abaee.pf_meta 111',
+  '/pagefind/wasm.en.pagefind 59758',
+  '/pagefind/index/en_9d415f2.pf_index 254',
+  '/pagefind/fragment/en_903d8f7.pf_fragment 155',
+  '/pagefind/fragment/en_6189bc9.pf_fragment 167',
+  '/pagefind/fragment/en_ad796af.pf_fragment 158',
+  '/pagefind/filter/en_ddc7d75.pf_filter 62'
+]
+
+Notes: 'zebracrossing' is only in <header>, 'footer' only in <footer>; both are outside data-pagefind-body and return nothing.
+
+## A built material-x element bundled into an Astro page (mx.astro above), rendered in Chromium
+--- scripts/mx-render.mjs
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { join, extname } from 'node:path';
+const { chromium } = await import('/workspaces/worktrees/h/node_modules/playwright/index.mjs');
+const root = process.argv[2];
+const server = createServer(async (req, res) => {
+  let f = join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/material-x/, ''));
+  try { if ((await stat(f)).isDirectory()) f = join(f, 'index.html'); const b = await readFile(f);
+    res.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript' }[extname(f)] ?? 'application/octet-stream' }); res.end(b); }
+  catch { res.writeHead(404); res.end(); }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const browser = await chromium.launch(); const page = await browser.newPage();
+page.on('console', m => console.log('console', m.type(), m.text())); page.on('pageerror', e => console.log('pageerror', e.message));
+await page.goto(`http://127.0.0.1:${server.address().port}/material-x/mx/`);
+await page.waitForFunction(() => customElements.get('mx-navigation-item'));
+console.log(await page.evaluate(() => { const i = document.querySelector('mx-navigation-item'); return { defined: !!customElements.get('mx-navigation-bar'), shadow: !!i.shadowRoot, current: i.shadowRoot?.querySelector('a')?.getAttribute('aria-current'), role: document.querySelector('mx-navigation-bar').getAttribute('role') ?? 'internals' }; }));
+await browser.close(); server.close();
+--- output (material-x build in packages/material-x of slot h, built 2026-12-05)
+{ defined: true, shadow: true, current: 'page', role: 'internals' }
+
+## astro check with @astrojs/check 0.9.12 and typescript 6.0.2, with a deliberate error in Page.astro's frontmatter (const wrong: number = title;)
+15:18:19 [types] Generated 20ms
+15:18:20 [check] Getting diagnostics for Astro files in /tmp/claude-1000/s/302541844340/scratchpad/astro-probe...
+src/layouts/Page.astro:4:7 - error ts(2322): Type 'string' is not assignable to type 'number'.
+4 const wrong: number = title;
+        ~~~~~
+src/layouts/Page.astro:4:7 - warning ts(6133): 'wrong' is declared but its value is never read.
+4 const wrong: number = title;
+        ~~~~~
+Result (6 files): 
+- 1 error
+- 0 warnings
+- 1 hint
+
+## Formatters and linters on .astro
+--- t.astro
+---
+const unusedFront = 1;
+debugger;
+---
+<p>x</p>
+<script>
+  var zz = 1;
+  debugger;
+</script>
+--- repository oxfmt 0.78.0: oxfmt -c .oxfmtrc.json --check t.astro
+Checking formatting...
+Expected at least one target file. All matched files may have been excluded by ignore rules.
+--- oxfmt 0.81.0 (latest, in a scratch install): oxfmt --check t.astro
+Checking formatting...
+Expected at least one target file. All matched files may have been excluded by ignore rules.
+--- repository oxlint 1.93.0: oxlint -D no-debugger -D no-var t.astro
+t.astro:3:1: error eslint(no-debugger): `debugger` statement is not allowed help: Remove the debugger statement
+t.astro:7:3: error eslint(no-var): Unexpected var, use let or const instead. help: Replace var with let or const
+t.astro:8:3: error eslint(no-debugger): `debugger` statement is not allowed help: Remove the debugger statement
+--- prettier 3.6.2 with prettier-plugin-astro 1.1.2 (scratch install): prettier --check t.astro, then its output
+Checking formatting...
+[warn] t.astro
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+---
+const unusedFront = 1;
+debugger;
+---
+
+<p>x</p>
+<script>
+  var zz = 1;
+  debugger;
+</script>
+
+## oxfmt's own astro option, which supersedes the prettier reading above
+oxfmt 0.78.0's configuration_schema.json, property astro (verbatim):
+Options for `prettier-plugin-astro`.
+
+Pass `true` or an object to enable `.astro` file formatting, `false` to disable (handy in overrides).
+Setting `true` resets to defaults, dropping options inherited from a parent scope.
+
+NOTE: `prettier-plugin-astro` requires the `@astrojs/compiler-rs` package at runtime.
+Oxfmt does NOT bundle it, so install it in your project, otherwise formatting fails.
+
+- Languages: Astro
+- Default: Disabled
+
+--- with the repository's own node_modules/.bin/oxfmt, run on the probe's files (the repository's tree has no @astrojs/compiler-rs):
+Checking formatting...
+  x Error: Cannot find package '@astrojs/compiler-rs' imported from node_modules/oxfmt/dist/dist-DtNO55aU.js
+  | [src/layouts/Probe.astro]
+Error occurred when checking code style in the above files.
+--- with oxfmt 0.78.0 installed in the probe, beside astro 7.4.13 and its @astrojs/compiler-rs 0.5.3, hoisted; .oxfmtrc.json is the repository's options without ignorePatterns, plus "astro": true
+Checking formatting...
+src/layouts/Probe.astro (67ms)
+Format issues found in above 1 files. Run without `--check` to fix.
+Finished in 68ms on 1 files using 12 threads.
+Finished in 60ms on 1 files using 12 threads.
+--- diff before/after oxfmt src/layouts/Probe.astro (a copy of Page.astro as first written)
+2c2,5
+< interface Props { title: string; section: string }
+---
+> interface Props {
+>   title: string;
+>   section: string;
+> }
+4a8
+> 
+6c10,13
+<   <head><meta charset="utf-8" /><title>{title}</title></head>
+---
+>   <head>
+>     <meta charset="utf-8" />
+>     <title>{title}</title>
+>   </head>
+8c15,17
+<     <header><nav>Chrome navigation words zebracrossing</nav></header>
+---
+>     <header>
+>       <nav>Chrome navigation words zebracrossing</nav>
+>     </header>
+17,18c26,33
+<       effect(() => { document.title = String(n.value); });
+<       class XDemo extends HTMLElement { connectedCallback() { this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>'; } }
+---
+>       effect(() => {
+>         document.title = String(n.value);
+>       });
+>       class XDemo extends HTMLElement {
+>         connectedCallback() {
+>           this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>';
+>         }
+>       }
+--- a second --check on the written file
+Checking formatting...
+All matched files use the correct format.
+Finished in 66ms on 1 files using 12 threads.
+--- astro build after oxfmt wrote Page.astro, index.astro and spec/[slug].astro
+[build] 4 page(s) built in 189ms
+[build] Complete!
+
+## The repository's oxlint configuration and .astro
+--- oxlint t.astro with the repository's .oxlintrc.json (cwd = repository root): no diagnostics, exit 0
+--- the same statements in t3.ts:
+t3.ts:1:7: error eslint(no-unused-vars): Variable 'unusedFront' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+t3.ts:3:5: error eslint(no-unused-vars): Variable 'zz' is declared but never used. Unused variables should start with a '_'. help: Consider removing this declaration.
+t3.ts:3:5: error eslint(no-implicit-globals): Unexpected 'var' declaration in the global scope. help: Wrap it in an IIFE for a local variable, or assign it as a global property for a global variable.
+t3.ts:2:1: error eslint(no-debugger): `debugger` statement is not allowed help: Remove the debugger statement
+t3.ts:3:1: error eslint(no-var): Unexpected var, use let or const instead. help: Replace var with let or const
+--- the rule overrides' file globs in .oxlintrc.migrated.json (lines 112-117 and 410-415):
+      "files": [
+        "**/*.{js,jsx,mjs,cjs,mjsx,cjsx}",
+        "**/*.{ts,tsx,mts,cts,mtsx,ctsx}"
+      ],
+So the repository's rules reach .astro only when a configuration adds **/*.astro to those globs; with rules enabled on the command line, oxlint reads .astro frontmatter and <script> (above).

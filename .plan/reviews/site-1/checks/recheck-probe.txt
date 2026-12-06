@@ -1,0 +1,73 @@
+# Recheck of #569 at 0e6172d7c: recheck-probe.ts, run as node recheck-probe.ts <engine> against the unmutated build, one engine at a time.
+
+# chromium: boxes, scripts off vs on, every page and width
+# 882 displayed parts checked, 0 shifted over 1px
+
+# chromium: code font on /components/
+family "Roboto Mono", monospace; Roboto Mono 400 loaded: true, faces 1
+
+# chromium: navigator.platform and the declared shortcut, unmodified context
+1280 {
+  platform: 'Linux x86_64',
+  bar: 'Control+K',
+  button: 'Control+K',
+  kbd: 'Ctrl K'
+}
+599 {
+  platform: 'Linux x86_64',
+  bar: 'Control+K',
+  button: 'Control+K',
+  kbd: 'Ctrl K'
+}
+
+# chromium: scripts off, what waitForFonts' first poll reads right after goto (20 loads of /components/ at 1280px)
+12× first status loading, faces loaded then 0, after the wait 6
+8× first status loaded, faces loaded then 6, after the wait 6
+
+# firefox: boxes, scripts off vs on, every page and width
+# 882 displayed parts checked, 0 shifted over 1px
+
+# firefox: code font on /components/
+family Roboto Mono, monospace; Roboto Mono 400 loaded: true, faces 1
+
+# firefox: navigator.platform and the declared shortcut, unmodified context
+1280 {
+  platform: 'Linux x86_64',
+  bar: 'Control+K',
+  button: 'Control+K',
+  kbd: 'Ctrl K'
+}
+599 {
+  platform: 'Linux x86_64',
+  bar: 'Control+K',
+  button: 'Control+K',
+  kbd: 'Ctrl K'
+}
+
+# firefox: scripts off, what waitForFonts' first poll reads right after goto (20 loads of /components/ at 1280px)
+8× first status loading, faces loaded then 6, after the wait 6
+12× first status loaded, faces loaded then 6, after the wait 6
+
+# webkit: boxes, scripts off vs on, every page and width
+# 882 displayed parts checked, 0 shifted over 1px
+
+# webkit: code font on /components/
+family Roboto Mono, monospace; Roboto Mono 400 loaded: true, faces 1
+
+# webkit: navigator.platform and the declared shortcut, unmodified context
+1280 {
+  platform: 'Linux x86_64',
+  bar: 'Control+K',
+  button: 'Control+K',
+  kbd: 'Ctrl K'
+}
+599 {
+  platform: 'Linux x86_64',
+  bar: 'Control+K',
+  button: 'Control+K',
+  kbd: 'Ctrl K'
+}
+
+# webkit: scripts off, what waitForFonts' first poll reads right after goto (20 loads of /components/ at 1280px)
+19× first status loading, faces loaded then 0, after the wait 6
+1× first status loading, faces loaded then 1, after the wait 6

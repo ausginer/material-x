@@ -1,0 +1,85 @@
+# S1's remediation of the feature proof's findings 1 to 7: witnesses and engine runs
+# On repo/site-1: the search and scheme files' runs and the G6 and G8 witnesses at 006980240's sources; the chrome file's runs, the G5 witnesses and Chromium's full run at the remediation's final sources. Each mutation applied to packages/site/src, the row's file run with -t on its row in the engine named, and the sources restored.
+# Engine selected with MX_TEST_ENGINES=<engine>; vitest run -c vitest.config.ts <file> -t <row>.
+
+## Unmutated
+chromium, every site row: Tests  100 passed (100)
+firefox, chrome.node.test.ts (finding 2): Tests  73 passed (73)
+webkit, chrome.node.test.ts (new G5): Tests  73 passed (73)
+webkit, search.node.test.ts (findings 1, 5, 6): Tests  13 passed (13)
+firefox, scheme.node.test.ts (finding 4): Tests  7 passed (7)
+webkit, scheme.node.test.ts (finding 4): Tests  7 passed (7)
+
+## G6-deferred: the head's inline script as type="module" (finding 4)
+== chromium: Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 476ms
+== firefox: Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 539ms
+== webkit: Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 457ms
+
+## G8-useragent: the platform read as /Mac|iPhone|iPad/u.test(navigator.userAgent) (findings 1 and 5)
+== chromium: Tests  2 failed | 3 passed | 8 skipped (13)
+   × should declare Meta+K on the bar and the compact button on MacIntel 474ms
+   × should open the view on ⌘K and not on Ctrl+K on Apple platforms 552ms
+== webkit: Tests  3 failed | 2 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 1608ms
+   × should declare Control+K on the bar and the compact button on Linux x86_64 426ms
+   × should open the view with focus in its field on Ctrl+K 575ms
+
+## G8-compact: no Meta+K on the compact search button (finding 6)
+== chromium: Tests  1 failed | 4 passed | 8 skipped (13)
+   × should declare Meta+K on the bar and the compact button on MacIntel 444ms
+
+## G5: each reserved box removed alone, a rule appended to chrome.styles.css (finding 3)
+== chromium G5-rail-item (exit 1): mx-navigation-rail:not(:defined) > mx-navigation-item:nth-of-type(1) { align-self: center; min-block-size: 0; padding: 0; }
+   Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 645ms
+   × should keep each chrome part's box on /components/ at 1280px 639ms
+   × should keep each chrome part's box on /components/ at 700px 716ms
+   shifted "part": "mx-navigation-rail > * #1"
+   shifted "part": "mx-navigation-rail > * #2"
+   shifted "part": "mx-navigation-rail > * #3"
+   shifted "part": "mx-navigation-rail > * #4"
+== chromium G5-bar-item (exit 1): mx-navigation-bar:not(:defined) > mx-navigation-item:nth-of-type(1) { flex: none; min-block-size: 0; padding: 0; }
+   Tests  1 failed | 3 passed | 69 skipped (73)
+   × should keep each chrome part's box on /components/ at 599px 644ms
+   shifted "part": "mx-navigation-bar > * #0"
+   shifted "part": "mx-navigation-bar > * #1"
+   shifted "part": "mx-navigation-bar > * #2"
+   shifted "part": "mx-navigation-bar > * #3"
+== chromium G5-fab (exit 1): mx-navigation-rail:not(:defined) > mx-link-fab { inline-size: auto; block-size: auto; margin: 0; }
+   Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 860ms
+   × should keep each chrome part's box on /components/ at 1280px 548ms
+   × should keep each chrome part's box on /components/ at 700px 741ms
+   shifted "part": "mx-navigation-rail > * #0"
+   shifted "part": "mx-navigation-rail > * #1"
+   shifted "part": "mx-navigation-rail > * #2"
+   shifted "part": "mx-navigation-rail > * #3"
+   shifted "part": "mx-navigation-rail > * #4"
+== chromium G5-logo (exit 1): .logo { display: inline; }
+   Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 636ms
+   × should keep each chrome part's box on /components/ at 1280px 611ms
+   × should keep each chrome part's box on /components/ at 599px 583ms
+   × should keep each chrome part's box on /components/ at 700px 548ms
+   shifted "part": "mx-top-app-bar > .logo #0"
+== chromium G5-trail-control (exit 1): mx-top-app-bar:not(:defined) > mx-switch-icon-button { inline-size: auto; block-size: auto; }
+   Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 579ms
+   × should keep each chrome part's box on /components/ at 1280px 559ms
+   × should keep each chrome part's box on /components/ at 599px 672ms
+   × should keep each chrome part's box on /components/ at 700px 731ms
+   shifted "part": "mx-top-app-bar > [slot=\"trail\"] #4"
+== chromium G5-rail-width (exit 1): mx-navigation-rail:not(:defined), mx-navigation-rail[data-expandable]:not(:defined) { inline-size: auto !important; }
+   Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 575ms
+   × should keep each chrome part's box on /components/ at 1280px 647ms
+   × should keep each chrome part's box on /components/ at 700px 529ms
+   shifted "part": "main #0"
+   shifted "part": "mx-navigation-rail #0"
+   shifted "part": "mx-navigation-rail > * #1"
+   shifted "part": "mx-navigation-rail > * #2"
+   shifted "part": "mx-navigation-rail > * #3"
+   shifted "part": "mx-navigation-rail > * #4"

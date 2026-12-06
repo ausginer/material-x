@@ -113,7 +113,8 @@
     {
       "files": [
         "**/*.{js,jsx,mjs,cjs,mjsx,cjsx}",
-        "**/*.{ts,tsx,mts,cts,mtsx,ctsx}"
+        "**/*.{ts,tsx,mts,cts,mtsx,ctsx}",
+        "**/*.astro"
       ],
       "rules": {
         "array-callback-return": "error",
@@ -411,7 +412,8 @@
     {
       "files": [
         "**/*.{js,jsx,mjs,cjs,mjsx,cjsx}",
-        "**/*.{ts,tsx,mts,cts,mtsx,ctsx}"
+        "**/*.{ts,tsx,mts,cts,mtsx,ctsx}",
+        "**/*.astro"
       ],
       "rules": {
         "class-methods-use-this": [
@@ -565,7 +567,7 @@
       }
     },
     {
-      "files": ["**/*.{ts,tsx,mts,cts,mtsx,ctsx}"],
+      "files": ["**/*.{ts,tsx,mts,cts,mtsx,ctsx}", "**/*.astro"],
       "rules": {
         "constructor-super": "off",
         "getter-return": "off",
@@ -600,7 +602,7 @@
       }
     },
     {
-      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "files": ["**/*.{ts,tsx,mts,cts}", "**/*.astro"],
       "rules": {
         "import/consistent-type-specifier-style": "off",
         "import/default": "error",
@@ -668,7 +670,7 @@
       "jsPlugins": ["eslint-plugin-chai-friendly"]
     },
     {
-      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "files": ["**/*.{ts,tsx,mts,cts}", "**/*.astro"],
       "rules": {
         "no-use-before-define": "off",
         "no-shadow": "off",

@@ -1,0 +1,23 @@
+# Reproductions of CI failures in their engine, that file only, unmutated, slot f at fa3f780e0 (2026-12-06).
+
+## WebKit: MX_TEST_ENGINES=webkit aube exec -- vitest run -c vitest.config.ts tests/rows/search.node.test.ts
+AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to be 'No results' // Object.is equality
+AssertionError: expected 'Meta+K' to be 'Control+K' // Object.is equality
+AssertionError: expected 'body' to be 'mx-search-bar' // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+Tests  8 failed | 3 passed (11)
+× should close on Escape and return focus to the bar 1508ms
+× should declare the shortcut on the bar 430ms
+× should find a page by a word of its content, as a link under the base with its title, section and excerpt 1592ms
+× should find nothing for "Storybook", which is only in the chrome 1758ms
+× should find nothing for "sponsored", which is only in the chrome 1456ms
+× should load the first result on Enter in the field 1535ms
+× should open the view with focus in its field on Ctrl+K 521ms
+× should show markup in the content as text, with no element for it 1410ms
+
+## Firefox: firefox-scripts-off-probe.ts, a page with javaScriptEnabled: false
+evaluate 1+1: 2
+evaluate fonts.ready: TIMEOUT after 10s
+locator textContent: "Components"
+locator isVisible: true

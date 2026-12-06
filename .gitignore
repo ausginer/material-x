@@ -11,6 +11,11 @@
 /packages/*/.vitest
 /packages/*/node_modules
 /packages/*/custom-elements.json
+# The site's build, and the types that Astro generates.
+/packages/site/dist
+/packages/site/.astro
+# The scratch files of the site's gates row, which removes them after itself.
+/packages/site/tests/gate-*
 /packages/material-x/shape
 /packages/*/.codeanalyzer
 
