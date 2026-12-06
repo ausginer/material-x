@@ -1,0 +1,10 @@
+== probe 3: a part module that nothing lowers
+  the second $c in the source: a.ts:4:43
+  that line: "export const $a = definePart('a', t, [$c, $c]);"
+  rolldown names a.ts:4:43, which is "$c]);" on "export const $a = definePart('a', t, [$c, $c]);"
+  vite build names a.ts:4:43, which is "$c]);" on "export const $a = definePart('a', t, [$c, $c]);"
+== a part module that lowers an @attribute accessor before the misuse
+  the second $c in the source: a.ts:14:43
+  that line: "export const $a = definePart('a', t, [$c, $c]);"
+  rolldown names a.ts:19:43, which is "" on "(no such line)"
+  vite build names a.ts:19:43, which is "" on "(no such line)"
