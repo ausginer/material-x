@@ -110,6 +110,7 @@ What the options and recommendations were is in the plan at `2e3e65f1c`.
   - it gets the same as a `<fieldset>` around the element is disabled and enabled;
   - `useFormReset`'s callback runs once at `form.reset()`;
   - neither runs for a form that the element isn't in.
+- **The ripple's wiring,** added 2026-12-06 on `recheck-1` (below). For each element whose template holds `<div class="ripple">`, a press on the element starts the ripple's animations on that template's `.ripple` element, and on no other element. Existing rows don't show this: they show where the element is, and only for five elements that a press starts an animation somewhere in the shadow root.
 - **Witnesses** for each new row: the row fails when the property is removed. Examples: the badge's update at connection, the split button's turn rule, `formDisabledCallback` passing `disabled`.
 - **Engines.** The implementer runs Chromium, and CI runs the other two, as `test-architecture.md` says.
 
@@ -160,3 +161,16 @@ The architect's rulings on the two tier-C findings of the [feature proof](../rev
 
 - **reviewer-1, a record change, made.** `mx-navigation-rail`'s `this.shadowRoot!` stays. `NavigationCore`'s constructor keeps the root and returns nothing, so the read is the root's only name in the rail's constructor and not a second one. `repo:RD-128` property 2 and `CONTRIBUTING.md`'s _Shape_ now say so, and RD-128's clarification gives the reasons and the alternatives that lost.
 - **reviewer-2, a row change, owed by the implementer with the merge of `main`.** _"should close the menu when it becomes disabled"_ and _"should close the menu when its fieldset becomes disabled"_, in `tests/select/select.browser.test.ts`, each say why only Firefox and WebKit catch a missing close from `formDisabled`, as the switch's row _"should neither be pressed nor draw a pressed handle once disabled while Space is held"_ does. Chromium blurs a control that is disabled while focused, so the select's `focusout` handler closes the menu there too. The rows keep opening the menu as a user does. A menu opened by a script, with the focus elsewhere, would make Chromium catch the missing close, but no user reaches that state. The B3 result in [`checks/mutations-core.txt`](../reviews/owner-review-2026-12-05/checks/mutations-core.txt) stands as the witness, and the reading of the merge checks the two comments.
+
+## The recheck's finding, ruled 2026-12-06
+
+The architect's ruling on `recheck-1`, tier B, of the [recheck](../reviews/owner-review-2026-12-05/recheck-claude.md) of the merges of `main`, read at `bc39b4bc0` and recorded at `5b2296e13`. The coordinator relayed the question. `recheck-2` is the owner's, at the merge, and isn't ruled here.
+
+**`recheck-1`: this unit owes the row,** _Rows_' "the ripple's wiring". It keeps its local id and isn't an issue, because the work stays in the unit.
+
+- **Why this unit.** Before #560, `useRipple` created its element, so no component could give it the wrong one. `RD-129` properties 3 and 5 move that guarantee into each of the 17 constructors that find `.ripple` and pass it on. This plan said that the existing rows show it, and M5a to M5c and M5f show that they don't for `mx-link-fab`, `mx-link-icon-button`, `mx-search-bar` and `mx-link-button`. The gap is this plan's, so it is repaired on this branch, as the owner's word of 2026-12-05 asks of the unit's own work.
+- **Why not reading.** The wiring holds at `bc39b4bc0` by reading (the recheck's reading 6). But the next units change these constructors again: `RD-133` moves `mx-checkbox` and `mx-radio` onto the switch's core, and `RD-136` composes the `.ripple` element into the templates at build. `RD-136`'s Q5 keeps the component finding the element and passing it, so the row still holds after `RD-136` and guards both units, where a reading would have to be made again in each.
+- **Scope.** Every element whose template holds `.ripple`, 17 at `bc39b4bc0`, and not only the four that the recheck mutated. The five rows of `ripple.browser.test.ts`'s _"should show the press of %s that connected in a hidden iframe"_ observe an animation anywhere in the shadow root, so an element that passes another element of its own tree passes them. The new row observes the target.
+- **Witnesses.** For each element, its row fails when its constructor passes a new element outside the tree instead of `.ripple`, as M5a to M5f do. For at least one element, the row also fails when the constructor passes another element of its own tree, such as `.host`. The implementer runs them in Chromium, and the recheck reads them in the three engines.
+- **What doesn't change.** No source file, no decision and no drawing. `RD-129` stands as it is.
+- **Next.** The implementer adds the row and its witnesses on this branch, and the reviewer rechecks the delta. Nothing else that the recheck read prevents acceptance.
