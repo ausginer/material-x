@@ -19,6 +19,8 @@ export default {
 import { bind } from '@ydinjs/macros/bind.js';
 
 class Menu {
+  #visible = false;
+
   @bind
   open(): void {
     this.#visible = true;
@@ -32,12 +34,13 @@ class Menu {
 }
 ```
 
-The build gives:
+The build gives, with the binding fields first in the members' source order:
 
 ```js
 class Menu {
-  #onKey = this.#onKey_1.bind(this);
   open = this.open.bind(this);
+  #onKey = this.#onKey_1.bind(this);
+  #visible = false;
   open() {
     this.#visible = true;
   }
@@ -58,7 +61,7 @@ class Menu {
 
 `@bind` binds a method to each instance: every read of `this.method` or `this.#method` gets one function, bound to that instance. A detached read, such as `const { open } = menu`, keeps the instance as `this`.
 
-- **On a public method,** it adds the field `method = this.method.bind(this);` first in the class body, and leaves the method on the prototype, so `Class.prototype.method` is the unbound method and a subclass's override is the method that is bound.
+- **On a public method,** it adds the field `method = this.method.bind(this);` first in the class body, or `'m' = this['m'].bind(this);` for a key that is a string or a numeric literal, with the key as written, and leaves the method on the prototype, so `Class.prototype.method` is the unbound method and a subclass's override is the method that is bound.
 - **On a private method,** it renames the method, as `#method_1`, and adds the field `#method = this.#method_1.bind(this);` first in the class body. `#method in instance` stays true.
 
 Each binding field comes first in the class body, so a field declared after it reads the bound function.
@@ -191,5 +194,6 @@ A decorator whose specifier isn't given is not a macro. A given specifier with n
 
 - **On the dev server,** an edit to a module that a macro module imports isn't picked up until the server restarts. An edit to the macro module itself is. Each edit of a macro module leaves one more module instance in Node's cache for the life of the process.
 - **A macro module of the own project** has erasable syntax only, as above.
+- **A decorator is a macro only where its name is the module's import.** A decorator whose name a parameter, a variable, a function, a class or a catch parameter of an enclosing scope binds reads that binding, and stays as written.
 - **An import of an expanded macro stays** when a shadowed name of the same spelling reads a value somewhere in the module. The import is then harmless, and the bundler drops it when nothing else reads it.
 - **The sibling lookup isn't cached:** each module's decorators are looked up again at each transform.

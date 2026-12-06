@@ -67,6 +67,51 @@ other();
 `);
   });
 
+  it.each([
+    [
+      'one member',
+      `import { bind, traced } from 'bind';
+class A {
+  @traced @bind m() {}
+}
+`,
+      `class A {
+  m = traced(this.m.bind(this));
+  m() {}
+}
+`,
+    ],
+    [
+      'two members',
+      `import { bind, traced } from 'bind';
+class A {
+  @bind m() {}
+  @traced n() {}
+}
+`,
+      `class A {
+  m = this.m.bind(this);
+  n = traced(this.n);
+  m() {}
+  n() {}
+}
+`,
+    ],
+  ])(
+    'should remove a declaration whose two macros expand, on %s',
+    async (_, source, output) => {
+      const traced: Macro = {
+        decorator(context) {
+          context.wrapInstanceValue((method) => `traced(${method})`);
+        },
+      };
+
+      await expect(expanded(source, { bind: { bind, traced } })).resolves.toBe(
+        output,
+      );
+    },
+  );
+
   it('should keep the import when the module reads the binding as a value', async () => {
     await expect(
       expanded(`import { bind } from 'bind';
@@ -152,6 +197,43 @@ export class Sub extends Counter {
       counter.read === counter.increment,
       new Sub().increment.call(null),
     ]).toEqual([true, true, false, true, 'sub']);
+  });
+});
+
+describe('@bind on a method whose key is a literal', () => {
+  const source = `import { bind } from 'bind';
+export class A {
+  @bind 'm'() { return this; }
+  @bind 0() { return this; }
+}
+`;
+
+  it('should give a field under the key as written, which reads the method by it', async () => {
+    await expect(expanded(source)).resolves.toBe(`export class A {
+  'm' = this['m'].bind(this);
+  0 = this[0].bind(this);
+  'm'() { return this; }
+  0() { return this; }
+}
+`);
+  });
+
+  it('should bind each method to the instance, and leave the prototype', async () => {
+    const { A } = await run<{
+      A: (new () => Record<string | number, () => unknown>) & {
+        prototype: Record<string | number, unknown>;
+      };
+    }>(await expanded(source));
+    const instance = new A();
+    const { m } = instance;
+    const zero = instance[0]!;
+
+    expect([
+      m!() === instance,
+      zero() === instance,
+      Object.hasOwn(instance, 'm') && Object.hasOwn(instance, 0),
+      A.prototype['m'] === instance['m'],
+    ]).toEqual([true, true, true, false]);
   });
 });
 
@@ -244,14 +326,24 @@ describe('@bind refuses', () => {
     });
   });
 
-  it('a method with no body, which the parser refuses first, at the decorator', async () => {
-    const source = `import { bind } from 'bind';\nclass A {\n  @bind m(): void;\n  m() {}\n}\n`;
+  it.each([
+    ['an overload', 'class A {\n  @bind m(): void;\n  m() {}\n}'],
+    [
+      'an abstract method',
+      'abstract class A {\n  @bind abstract m(): void;\n}',
+    ],
+    ['a method of a declare class', 'declare class A {\n  @bind m(): void;\n}'],
+  ])(
+    'a method with no body, %s, which the parser refuses first, at the decorator',
+    async (_, cls) => {
+      const source = `import { bind } from 'bind';\n${cls}\n`;
 
-    await expect(expand(source, BIND)).resolves.toMatchObject({
-      code: undefined,
-      diagnostics: [{ code: 'macro-parse', pos: at(source, '@bind') }],
-    });
-  });
+      await expect(expand(source, BIND)).resolves.toMatchObject({
+        code: undefined,
+        diagnostics: [{ code: 'macro-parse', pos: at(source, '@bind') }],
+      });
+    },
+  );
 
   it('a class with bind-target, at the decorator', async () => {
     const source = `import { bind } from 'bind';\n@bind class A {}\n`;
@@ -271,6 +363,40 @@ function recorder(name: string, log: string[]): Macro {
     },
   };
 }
+
+describe('a decorator whose name an inner binding shadows', () => {
+  it.each([
+    [
+      'a parameter',
+      'function f(bind) {\n  return class {\n    @bind m() {}\n  };\n}',
+    ],
+    [
+      'a const in a block',
+      '{\n  const bind = (v) => v;\n  class C {\n    @bind m() {}\n  }\n}',
+    ],
+    [
+      'a var of the function',
+      'function f() {\n  if (true) { var bind = (v) => v; }\n  return class {\n    @bind m() {}\n  };\n}',
+    ],
+    [
+      'a catch parameter',
+      'try {} catch (bind) {\n  class C {\n    @bind m() {}\n  }\n}',
+    ],
+    ['the class own name', 'const C = class bind {\n  @bind m() {}\n};'],
+  ])(
+    'should stay as written when %s binds it, and the import stays',
+    async (_, inner) => {
+      const source = `import { bind } from 'bind';\n${inner}\nclass B {\n  @bind n() {}\n}\n`;
+      const code = await expanded(source);
+
+      expect([
+        code.includes('@bind m() {}'),
+        code.includes('n = this.n.bind(this);'),
+        code.startsWith("import { bind } from 'bind';"),
+      ]).toEqual([true, true, true]);
+    },
+  );
+});
 
 describe('order', () => {
   it('should run a member’s macros nearest first, member by member, and the class’s last', async () => {

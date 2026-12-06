@@ -60,7 +60,9 @@ export type DecoratorContext = Readonly<{
   /**
    * Wraps the decorated method's value per instance: each instance gets a
    * field under the method's name, whose value is `wrap` applied to a read of
-   * the method. A member's wraps compose in the order in which JavaScript
+   * the method: `this.method`, `this['m']` or `this[0]` for a key that is a
+   * string or a numeric literal, as written, and the new name for a private
+   * method. A member's wraps compose in the order in which JavaScript
    * applies its decorators, the nearest first, and a macro's second call
    * wraps its first. A private method takes a new name, and a public one
    * stays on the prototype. The target is a public or private instance method

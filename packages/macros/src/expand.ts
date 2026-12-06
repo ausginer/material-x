@@ -215,18 +215,200 @@ function importOf(
   return undefined;
 }
 
-function classesOf(program: Program): Class[] {
-  const classes: Class[] = [];
+/** A class, and the nodes from the program down to it, the class excluded. */
+type Located = Readonly<{ cls: Class; ancestors: readonly Node[] }>;
 
-  walk(program, (node) => {
-    if (node.type === 'ClassDeclaration' || node.type === 'ClassExpression') {
-      classes.push(node);
+function classesOf(program: Program): Located[] {
+  const classes: Located[] = [];
+  const visit = (current: unknown, ancestors: Node[]): void => {
+    if (Array.isArray(current)) {
+      for (const item of current) {
+        visit(item, ancestors);
+      }
+
+      return;
+    }
+
+    if (!current || typeof current !== 'object') {
+      return;
+    }
+
+    const node = current as Node;
+    const isNode = typeof (node as { type?: unknown }).type === 'string';
+
+    if (
+      isNode &&
+      (node.type === 'ClassDeclaration' || node.type === 'ClassExpression')
+    ) {
+      classes.push({ cls: node, ancestors: [...ancestors] });
+    }
+
+    if (isNode) {
+      ancestors.push(node);
+    }
+
+    for (const key of Object.keys(node)) {
+      if (key !== 'type' && key !== 'start' && key !== 'end') {
+        visit((node as unknown as Record<string, unknown>)[key], ancestors);
+      }
+    }
+
+    if (isNode) {
+      ancestors.pop();
+    }
+  };
+
+  visit(program, []);
+
+  return classes;
+}
+
+/** The names that a binding pattern declares. */
+function patternNames(pattern: unknown, names: Set<string>): void {
+  if (!pattern || typeof pattern !== 'object') {
+    return;
+  }
+
+  const node = pattern as Record<string, unknown>;
+
+  switch (node['type']) {
+    case 'Identifier':
+      names.add(node['name'] as string);
+      break;
+    case 'ObjectPattern':
+      for (const property of node['properties'] as unknown[]) {
+        const entry = property as Record<string, unknown>;
+        patternNames(
+          entry['type'] === 'RestElement' ? entry['argument'] : entry['value'],
+          names,
+        );
+      }
+      break;
+    case 'ArrayPattern':
+      for (const element of node['elements'] as unknown[]) {
+        patternNames(element, names);
+      }
+      break;
+    case 'AssignmentPattern':
+      patternNames(node['left'], names);
+      break;
+    case 'RestElement':
+      patternNames(node['argument'], names);
+      break;
+    case 'TSParameterProperty':
+      patternNames(node['parameter'], names);
+      break;
+    default:
+  }
+}
+
+/** The names that a statement list declares in its own scope. */
+function declaredIn(statements: readonly unknown[], names: Set<string>): void {
+  for (const statement of statements) {
+    const node = statement as Record<string, unknown>;
+    const declaration =
+      node['type'] === 'ExportNamedDeclaration' ||
+      node['type'] === 'ExportDefaultDeclaration'
+        ? (node['declaration'] as Record<string, unknown> | null)
+        : node;
+
+    if (!declaration) {
+      continue;
+    }
+
+    if (declaration['type'] === 'VariableDeclaration') {
+      for (const declarator of declaration['declarations'] as unknown[]) {
+        patternNames((declarator as Record<string, unknown>)['id'], names);
+      }
+    } else if (
+      (declaration['type'] === 'FunctionDeclaration' ||
+        declaration['type'] === 'ClassDeclaration') &&
+      declaration['id']
+    ) {
+      patternNames(declaration['id'], names);
+    }
+  }
+}
+
+/** The `var` names of a function body, outside its nested functions. */
+function varsOf(body: unknown, names: Set<string>): void {
+  walk(body, (node) => {
+    if (
+      node.type === 'FunctionDeclaration' ||
+      node.type === 'FunctionExpression' ||
+      node.type === 'ArrowFunctionExpression'
+    ) {
+      return false;
+    }
+
+    if (node.type === 'VariableDeclaration' && node.kind === 'var') {
+      for (const declarator of node.declarations) {
+        patternNames(declarator.id, names);
+      }
     }
 
     return undefined;
   });
+}
 
-  return classes;
+/**
+ * Whether a scope between the program and a class binds `name`, so that a
+ * decorator of the class's members reads that binding and not the module's
+ * import. The program's own declarations can't share an import's name.
+ */
+function isShadowed(
+  { cls, ancestors }: Located,
+  name: string,
+  onMember: boolean,
+): boolean {
+  const names = new Set<string>();
+
+  for (const node of ancestors) {
+    if (node.type === 'BlockStatement' || node.type === 'StaticBlock') {
+      declaredIn(node.body, names);
+    } else if (node.type === 'SwitchStatement') {
+      for (const switchCase of node.cases) {
+        declaredIn(switchCase.consequent, names);
+      }
+    } else if (
+      node.type === 'FunctionDeclaration' ||
+      node.type === 'FunctionExpression' ||
+      node.type === 'ArrowFunctionExpression'
+    ) {
+      for (const parameter of node.params) {
+        patternNames(parameter, names);
+      }
+      if (node.type === 'FunctionExpression' && node.id) {
+        names.add(node.id.name);
+      }
+      varsOf(node.body, names);
+    } else if (node.type === 'CatchClause') {
+      patternNames(node.param, names);
+    } else if (
+      node.type === 'ForStatement' &&
+      node.init?.type === 'VariableDeclaration'
+    ) {
+      declaredIn([node.init], names);
+    } else if (
+      (node.type === 'ForInStatement' || node.type === 'ForOfStatement') &&
+      node.left.type === 'VariableDeclaration'
+    ) {
+      declaredIn([node.left], names);
+    } else if (
+      (node.type === 'ClassDeclaration' || node.type === 'ClassExpression') &&
+      node.id
+    ) {
+      names.add(node.id.name);
+    }
+  }
+
+  // A member's decorator is evaluated in the class's scope, which binds the
+  // class's own name.
+  if (onMember && cls.id) {
+    names.add(cls.id.name);
+  }
+
+  return names.has(name);
 }
 
 /**
@@ -442,26 +624,52 @@ function memberIndent(code: string, cls: Class): string {
   return /^[\t ]*$/u.test(indent) ? indent : '  ';
 }
 
-/** Whether a member is a method that a wrap may take. */
+/**
+ * Whether a member is a method that a wrap may take. Its key is a name, a
+ * private name, or a string or numeric literal, and isn't computed.
+ */
 function isWrappable(target: Target): target is MethodDefinition {
+  if (
+    target.type !== 'MethodDefinition' ||
+    target.kind !== 'method' ||
+    target.static ||
+    target.computed ||
+    target.value.body === null
+  ) {
+    return false;
+  }
+
+  const { key } = target;
+
   return (
-    target.type === 'MethodDefinition' &&
-    target.kind === 'method' &&
-    !target.static &&
-    !target.computed &&
-    target.value.body !== null &&
-    (target.key.type === 'Identifier' ||
-      target.key.type === 'PrivateIdentifier')
+    key.type === 'Identifier' ||
+    key.type === 'PrivateIdentifier' ||
+    (key.type === 'Literal' &&
+      (typeof key.value === 'string' || typeof key.value === 'number'))
   );
 }
 
-/** A member's name as the source writes its key: `name` or `#name`. */
-function keyName(member: MethodDefinition): string {
+/**
+ * A member's key as the source writes it, `name`, `#name`, `'name'` or `0`,
+ * and the instance's read of it: `this.name`, `this.#name` or `this['name']`.
+ */
+function keyOf(
+  source: string,
+  member: MethodDefinition,
+): Readonly<{ key: string; read: string }> {
   const { key } = member;
 
-  return key.type === 'PrivateIdentifier'
-    ? `#${key.name}`
-    : (key as { name: string }).name;
+  if (key.type === 'PrivateIdentifier') {
+    return { key: `#${key.name}`, read: `this.#${key.name}` };
+  }
+
+  if (key.type === 'Identifier') {
+    return { key: key.name, read: `this.${key.name}` };
+  }
+
+  const written = source.slice(key.start, key.end);
+
+  return { key: written, read: `this[${written}]` };
 }
 
 type Assembly = Readonly<{
@@ -527,9 +735,9 @@ function assemble(
     let text = '';
 
     for (const member of members) {
-      const name = keyName(member);
+      const { key: name, read: own } = keyOf(source, member);
       const renamed = assembly.privateNames.get(member);
-      const read = renamed ? `this.${renamed}` : `this.${name}`;
+      const read = renamed ? `this.${renamed}` : own;
       const value = wraps
         .get(member)!
         .reduce((expression, wrap) => wrap(expression), read);
@@ -547,13 +755,23 @@ function assemble(
     magic.overwrite(member.key.start, member.key.end, name);
   }
 
+  // Each declaration's removed specifiers together, so that a declaration
+  // whose every specifier goes is removed whole.
+  const unused = new Map<ImportDeclaration, Set<Node>>();
+
   for (const [local, found] of assembly.imports) {
     if (
       expanded.has(local) &&
       !readsAsValue(assembly.program, local, removed)
     ) {
-      removeImports(magic, source, found.declaration, new Set([found.node]));
+      const nodes = unused.get(found.declaration) ?? new Set<Node>();
+      nodes.add(found.node);
+      unused.set(found.declaration, nodes);
     }
+  }
+
+  for (const [declaration, nodes] of unused) {
+    removeImports(magic, source, declaration, nodes);
   }
 
   if (assembly.added.size > 0) {
@@ -611,11 +829,13 @@ export async function expandModule(
   const macros = new Map<string, Promise<Macro | undefined>>();
 
   try {
-    for (const cls of classesOf(program)) {
+    for (const located of classesOf(program)) {
+      const { cls } = located;
+
       for (const { decorator, target } of applicationOrder(cls)) {
         const found = importOf(imports, decorator);
 
-        if (!found) {
+        if (!found || isShadowed(located, found.local, target !== cls)) {
           continue;
         }
 
@@ -710,7 +930,7 @@ export async function expandModule(
       wrapInstanceValue: (wrap) => {
         if (!isWrappable(target)) {
           misuse(
-            'a wrap needs an instance method with a body and a key that is not computed',
+            'a wrap needs an instance method with a body, and a key that is a name, a private name, or a string or numeric literal, not computed',
           );
         }
 
@@ -724,7 +944,7 @@ export async function expandModule(
           member.key.type === 'PrivateIdentifier' &&
           !privateNames.has(member)
         ) {
-          privateNames.set(member, uniqueName(keyName(member)));
+          privateNames.set(member, uniqueName(`#${member.key.name}`));
         }
 
         wrapped.add(member);
