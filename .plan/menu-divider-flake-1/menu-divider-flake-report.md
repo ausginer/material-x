@@ -6,7 +6,7 @@
 
 In WebKit, `Animation.finish()` on the menu's entry animations, `menu-grow` and `menu-fade`, starts CSS transitions on the host's `scale` and `opacity` at the next style change. They run from the value that the animation had, about `1 0.8`, to `none`, because the host declares `transition: scale …, opacity …`. This happens only when a rendering update has run between `showPopover()` and `finish()`. The probe forces that order with a frame, a busy wait or a timeout before `finish()`, and reads 0.7999954 and then 0.8446197, which run 47703990429 also read. Chromium starts no transition.
 
-`finishEntry` read `menu.getAnimations()` once, before the transitions existed, so they ran through the row's two reads. A slow page in CI gives the rendering update its time. Local whole-file runs don't: 37 of them passed before the fix.
+`finishEntry` read `menu.getAnimations()` once, before the transitions existed, so they ran through the row's two reads. A slow page in CI gives the rendering update its time. Local runs don't: 17 whole-file runs and one run of the whole WebKit project passed before the fix.
 
 The menu's source isn't the cause. A page doesn't finish the entry. When the entry ends by itself, its value at the end is the transition's end value, so no transition runs.
 
