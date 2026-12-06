@@ -1,0 +1,140 @@
+Each mutation applied to the source alone, the package rebuilt with tsdown where the row reads its build, the row's tests run, and the source restored and rebuilt. Runner: a Python script that replaces one anchor in the file and runs the command; it isn't kept. Branch repo/template-parts-1 on e0f35b722 with the unit's working tree, 2026-12-06. The m10 row 9 run is after row 9's import match was loosened to accept a merged named import. The application-build probe prints readings and exits 0: its FOUND lines are the failure. m01 to m09 ran before two lint corrections in parts.ts (an unused constant removed, an array destructured), which change no behavior.
+
+## m01 variant composed into the template file, shared by all importers (row 6)
+$ timeout 300 aube exec vitest run -c vitest.config.ts --project browser tests/core/parts.browser.test.ts   # material-x
+exit=1
+     × should hold the part in the shadow root of the class that lists it 181ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## m01 (row 2)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-custom-element-assets
+exit=1
+     × should hold the part's markup at its marker 30ms
+     × should fill a sub-part's marker in its parent's markup only 8ms
+     × should drop the marker of an unlisted part and every other comment 7ms
+     × should fill a part in each of the module's templates that marks it 10ms
+     × should hold the part's markup 31ms
+     × should serve the composed template 26ms
+     × should serve a part's changed markup without a restart 5002ms
+     × should serve a part's new sub-part without a restart 5000ms
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+## m02 variant identity from an absolute path (row 2)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-custom-element-assets
+exit=1
+     × should hold the part's markup at its marker 18ms
+     × should fill a sub-part's marker in its parent's markup only 5ms
+     × should drop the marker of an unlisted part and every other comment 5ms
+     × should fill a part in each of the module's templates that marks it 6ms
+     × should import a template with no marker of the parts as it is 5ms
+     × should give the same specifier and text from two copies at two paths 7ms
+     × should hold the part's markup 24ms
+     × should serve the composed template 25ms
+     × should serve a part's changed markup without a restart 5001ms
+     × should serve a part's new sub-part without a restart 5001ms
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+
+## m03 markers left by a minifier that keeps comments (row 2)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-custom-element-assets
+exit=1
+     × should fill a sub-part's marker in its parent's markup only 14ms
+     × should drop the marker of an unlisted part and every other comment 9ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## m04 sub-parts filled anywhere in the composition (row 2)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-custom-element-assets
+exit=1
+     × should fill a sub-part's marker in its parent's markup only 10ms
+     × should serve a part's new sub-part without a restart 5001ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+## m05 descriptors kept in the output (row 4, plugin)
+$ timeout 300 aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-traits-plugin
+exit=1
+     × should remove the declaration, its doc and the imports only it reads 5ms
+     × should fail at definePart not exported 7ms
+     × should fail at definePart not at module scope 2ms
+     × should fail at definePart with a name that is not a literal 2ms
+     × should fail at definePart with a name that has a capital letter 1ms
+     × should fail at definePart with a template that is a string 1ms
+     × should fail at definePart with sub-parts given as a variable 2ms
+ Test Files  1 failed (1)
+      Tests  7 failed | 15 passed (22)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+## m05 (row 4, application build)
+$ cp ../../.plan/template-parts-1/probes/application-build.ts.txt application-build.ts && node application-build.ts; rm -f application-build.ts   # material-x
+exit=0
+FOUND  definePart
+FOUND  withParts
+FOUND  module ripple.tpl.html: /workspaces/worktrees/d/packages/material-x/src/core/animations/ripple/ripple.tpl.html?raw
+FOUND  module notched-outline.tpl.html: /workspaces/worktrees/d/packages/material-x/src/core/animations/notched-outline/notched-outline.tpl.html?raw
+
+## m06 a part's template left imported by its hook's module (row 4, plugin)
+$ timeout 300 aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-traits-plugin
+exit=1
+     × should remove the declaration, its doc and the imports only it reads 6ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## m06 (row 4, application build)
+$ cp ../../.plan/template-parts-1/probes/application-build.ts.txt application-build.ts && node application-build.ts; rm -f application-build.ts   # material-x
+exit=0
+FOUND  module ripple.tpl.html: /workspaces/worktrees/d/packages/material-x/src/core/animations/ripple/ripple.tpl.html?raw
+FOUND  module notched-outline.tpl.html: /workspaces/worktrees/d/packages/material-x/src/core/animations/notched-outline/notched-outline.tpl.html?raw
+
+## m07 marker check skipped (row 5)
+$ timeout 300 aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-traits-plugin
+exit=1
+     × should fail when a listed part has no marker in the templates 13ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## m08 cycle check skipped (row 5)
+$ timeout 300 aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-traits-plugin
+exit=1
+     × should fail at a cycle of two parts 5003ms
+     × should fail at a part that lists itself 7863ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+## m09 watch of a part's template dropped (row 8)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts -t "dev server"   # vite-custom-element-assets
+exit=1
+     × should serve a part's changed markup without a restart 5002ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 7 skipped (10)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+## m10 text-field's @withParts removed with its descriptor import (row 9)
+$ aube exec vitest run -c vitest.config.ts --project node tests/core/parts.node.test.ts   # material-x
+exit=1
+     × should list the parts that text-field/text-field.tpl.html marks on the class of the module that imports it 92ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 61 passed (62)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## m10 (row 7)
+$ timeout 600 aube exec vitest run -c vitest.config.ts --project browser tests/text-field/text-field.browser.test.ts -t "notched outline part"   # material-x
+exit=1
+     × should hold the notched outline's three sections where the template's marker stands 281ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 62 skipped (64)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

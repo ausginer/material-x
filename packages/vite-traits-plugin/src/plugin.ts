@@ -51,6 +51,12 @@ import {
 } from './diagnostics.ts';
 import type { StaticKind, TraitIR } from './ir.ts';
 import {
+  type DescriptorIndex,
+  mayReadDescriptors,
+  mayUseParts,
+  transformParts,
+} from './parts/parts.ts';
+import {
   invalidateModule,
   parseModule,
   removeImports,
@@ -250,12 +256,14 @@ export type FlattenResult = Readonly<{
 
 /**
  * Step 2 for one module, whose layer (b) is already lowered: its trait
- * classes' transform, the links of its `converters(Trait)` calls, then the
- * flattening of its compositions. Throws a
+ * classes' transform, the links of its `converters(Trait)` calls, its parts,
+ * then the flattening of its compositions. Throws a
  * {@link FlattenerError} for a build error.
  *
  * @param loader - Reads other modules, with layer (b) lowered.
  * @param createMagic - Gives the magic string of `code` that the edits go to.
+ * @param descriptors - The descriptors of the modules that the parts step
+ *   read, shared across one build's modules.
  */
 export async function flattenModule(
   code: string,
@@ -263,6 +271,7 @@ export async function flattenModule(
   kind: BuildKind,
   loader: ModuleLoader,
   createMagic: () => RolldownMagicString = () => new RolldownMagicString(code),
+  descriptors: DescriptorIndex = new Map(),
 ): Promise<FlattenResult> {
   const program = parseModule(id, code);
   const ctx = moduleCtx(id, code, program);
@@ -287,6 +296,16 @@ export async function flattenModule(
     dependencies: new Set(),
   };
   await linkConverters(r, ctx, removals, edit);
+  await transformParts(
+    code,
+    id,
+    program,
+    loader,
+    descriptors,
+    removals,
+    edit,
+    r.dependencies,
+  );
   const sites = findSites(ctx);
   if (sites.length === 0) {
     if (magic) {
@@ -320,7 +339,8 @@ export function lowerForAnalysis(id: string, code: string): string {
  *
  * 1. `trait-attributes` lowers layer (b) in a trait's own module.
  * 2. `trait-flattener` transforms each trait module, so that a component can
- *    link its brand and statics, and then flattens each composition.
+ *    link its brand and statics, composes each class's parts, and then
+ *    flattens each composition.
  *
  * The flattener reads every other module through a loader that applies step
  * 1, so a trait from the same package is read already lowered. An error fails
@@ -353,14 +373,21 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     error: unknown,
   ): never => {
     if (error instanceof FlattenerError) {
+      // An error in another module, such as a part's declaration that the
+      // module reads, is at an offset of that module's source.
+      const at = error.id ?? id;
+
       return context.error({
         message: diagnosticText(error.code, error.message),
-        id,
-        pos: position(id, code, error.pos),
+        id: at,
+        pos: at === id ? position(id, code, error.pos) : error.pos,
       });
     }
     throw error;
   };
+
+  // The descriptors of each module that the parts step read.
+  const descriptors: DescriptorIndex = new Map();
 
   const attributes: Plugin & RolldownPlugin = {
     name: 'trait-attributes',
@@ -432,15 +459,21 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     watchChange(id) {
       invalidateModule(id);
       moved.delete(id);
+      descriptors.delete(id);
     },
     async transform(code, id, meta) {
       const cleanId = id.split('?', 1)[0]!;
+      if (!isCandidate(cleanId)) {
+        return null;
+      }
+      const loader = hostLoader(this);
       if (
-        !isCandidate(cleanId) ||
-        (!TRAIT_WORD.test(code) &&
-          !code.includes('compose(') &&
-          !code.includes('Symbol.hasInstance') &&
-          !mayReadConverters(code))
+        !TRAIT_WORD.test(code) &&
+        !code.includes('compose(') &&
+        !code.includes('Symbol.hasInstance') &&
+        !mayReadConverters(code) &&
+        !mayUseParts(code) &&
+        !(await mayReadDescriptors(code, cleanId, loader, descriptors))
       ) {
         return null;
       }
@@ -449,8 +482,9 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           code,
           cleanId,
           kind,
-          hostLoader(this),
+          loader,
           editable(code, meta, kind),
+          descriptors,
         );
         for (const dependency of result.dependencies) {
           this.addWatchFile(dependency);

@@ -718,3 +718,17 @@ describe('mx-multiline-text-field', () => {
     ]);
   });
 });
+
+describe.each(FIELD_TAGS)('%s notched outline part', (tag) => {
+  it("should hold the notched outline's three sections where the template's marker stands", () => {
+    const field = createField(tag);
+    document.body.append(field);
+    const outline = field.shadowRoot!.firstElementChild!;
+
+    expect([
+      outline.className,
+      [...outline.children].map((section) => section.localName),
+      outline.querySelectorAll('*').length,
+    ]).toEqual(['notched-outline', ['div', 'div', 'div'], 3]);
+  });
+});

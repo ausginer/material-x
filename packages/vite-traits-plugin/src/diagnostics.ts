@@ -77,6 +77,40 @@ export const CODE = {
    * resolves to a layer (b) trait.
    */
   ATTRIBUTE_CONVERTERS: 'attribute-converters',
+  /**
+   * A listed part's marker is in none of the class module's `.tpl.html`
+   * files, or a sub-part's marker isn't in its parent's markup.
+   */
+  PART_MARKER: 'part-marker',
+  /**
+   * Two parts of one module's composition, with their sub-parts, have one
+   * name, or a class lists one part twice.
+   */
+  PART_DUPLICATE: 'part-duplicate',
+  /** A part is its own sub-part, directly or through others. */
+  PART_CYCLE: 'part-cycle',
+  /**
+   * `definePart` is used other than as the value of a module-scope
+   * `export const $name = definePart('name', template, [$sub, …])`, or its
+   * name, its template or its sub-parts have another form.
+   */
+  PART_DEFINITION: 'part-definition',
+  /**
+   * `withParts` is used other than as `@withParts($a, …)` above a module-scope
+   * class, or an argument isn't a descriptor imported from the module that
+   * declares it.
+   */
+  PARTS_DECORATOR: 'parts-decorator',
+  /**
+   * A descriptor doesn't resolve to a `definePart` declaration in the source
+   * of the importer's package.
+   */
+  PART_UNRESOLVED: 'part-unresolved',
+  /**
+   * A descriptor is read as a value other than in a `@withParts` list or a
+   * `definePart` list, which the build removes.
+   */
+  PART_REFERENCE: 'part-reference',
   /** Two traits supply one key that doesn't merge; the last trait wins. */
   TRAIT_MEMBER_CONFLICT: 'trait-member-conflict',
 } as const;
@@ -88,18 +122,29 @@ export class FlattenerError extends Error {
   readonly code: Code;
   /** Offset in the module's source, when known. */
   readonly pos: number | undefined;
+  /**
+   * The module the offset is in, when it isn't the module being transformed,
+   * as for a part's declaration that a class's module reads.
+   */
+  readonly id: string | undefined;
 
-  constructor(code: Code, message: string, pos?: number) {
+  constructor(code: Code, message: string, pos?: number, id?: string) {
     super(message);
     this.name = 'FlattenerError';
     this.code = code;
     this.pos = pos;
+    this.id = id;
   }
 }
 
 /** Throws a {@link FlattenerError}. */
-export function fail(code: Code, message: string, pos?: number): never {
-  throw new FlattenerError(code, message, pos);
+export function fail(
+  code: Code,
+  message: string,
+  pos?: number,
+  id?: string,
+): never {
+  throw new FlattenerError(code, message, pos, id);
 }
 
 /** A build warning, with the offset in the module it reports. */

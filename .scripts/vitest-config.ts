@@ -189,6 +189,7 @@ type WorkspaceTestConfigOptions = Readonly<{
   dragRoot: URL;
   tprocRoot: URL;
   viteTraitsPluginRoot: URL;
+  viteCustomElementAssetsRoot: URL;
   mutatorRoot: URL;
 }>;
 
@@ -733,6 +734,19 @@ function createViteTraitsPluginTestProjects(
   ];
 }
 
+function createViteCustomElementAssetsTestProjects(
+  root: URL,
+  scope?: string,
+): [UserConfig] {
+  return [
+    createNodeTestProject({
+      name: scopedName('node', scope),
+      root,
+      include: ['tests/**/*.node.test.ts'],
+    }),
+  ];
+}
+
 function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
   return [
     createNodeTestProject({
@@ -860,6 +874,16 @@ export function createViteTraitsPluginTestConfig(root: URL): UserConfig {
   };
 }
 
+export function createViteCustomElementAssetsTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(
+        createViteCustomElementAssetsTestProjects(root),
+      ),
+    },
+  };
+}
+
 export function createWorkspaceTestConfig(
   env: ConfigEnv,
   options: WorkspaceTestConfigOptions,
@@ -894,6 +918,10 @@ export function createWorkspaceTestConfig(
         ...createViteTraitsPluginTestProjects(
           options.viteTraitsPluginRoot,
           'vite-traits-plugin',
+        ),
+        ...createViteCustomElementAssetsTestProjects(
+          options.viteCustomElementAssetsRoot,
+          'vite-custom-element-assets',
         ),
         ...createMutatorTestProjects(options.mutatorRoot, 'mutator'),
         repoNode,

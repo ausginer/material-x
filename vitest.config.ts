@@ -22,6 +22,10 @@ const config: UserConfigFnObject = defineConfig((env) =>
       './packages/vite-traits-plugin/',
       import.meta.url,
     ),
+    viteCustomElementAssetsRoot: new URL(
+      './packages/vite-custom-element-assets/',
+      import.meta.url,
+    ),
     mutatorRoot: new URL('./packages/mutator/', import.meta.url),
   }),
 );

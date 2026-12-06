@@ -1,0 +1,36 @@
+// Row 3: each of the 21 templates' composed variant, as material-x's library
+// build emits it through both plugins, against the same template at 78e43f05b,
+// where #560 put the parts' markup inline, compiled by the same compiler.
+// Copied to packages/vite-custom-element-assets/variant-equality.ts and run
+// there after `just build-lib` in packages/material-x:
+//   node variant-equality.ts
+import { execFile } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+import { compileHTML } from './src/html.ts';
+
+const BASE = '78e43f05b';
+const TEMPLATES = [
+  'button/button', 'button/icon-button', 'button/link-button',
+  'button/link-icon-button', 'button/switch-button',
+  'button/switch-icon-button', 'card/button-card', 'card/link-card',
+  'checkbox/checkbox', 'fab/fab', 'fab/link-fab', 'list/list-button-item',
+  'list/list-link-item', 'list/sortable-list', 'navigation/navigation-item',
+  'radio/radio', 'search/search-bar', 'select/select', 'switch/switch',
+  'text-field/multiline-text-field', 'text-field/text-field',
+];
+const MARKUP = /tpl\.innerHTML = (".*");/u;
+const run = promisify(execFile);
+let differ = 0;
+for (const name of TEMPLATES) {
+  const path = `packages/material-x/src/${name}.tpl.html`;
+  const { stdout } = await run('git', ['show', `${BASE}:${path}`], { cwd: '../..' });
+  const inline = JSON.parse(MARKUP.exec((await compileHTML(stdout, path)).code)![1]!);
+  const built = await readFile(`../material-x/${name}.tpl.html.js`, 'utf8');
+  const variant = JSON.parse(MARKUP.exec(built)![1]!);
+  const same = variant === inline;
+  differ += same ? 0 : 1;
+  console.log(`${same ? 'same  ' : 'DIFFER'} ${name}${same ? '' : `\n  inline:  ${inline}\n  variant: ${variant}`}`);
+}
+console.log(`${TEMPLATES.length - differ} of ${TEMPLATES.length} byte for byte`);
+process.exitCode = differ === 0 ? 0 : 1;

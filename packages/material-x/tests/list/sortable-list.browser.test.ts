@@ -3374,3 +3374,16 @@ describe.runIf(server.browser === 'chromium')('mx-sortable-list touch', () => {
     },
   );
 });
+
+describe('mx-sortable-list live region part', () => {
+  it("should hold the polite live region where the template's marker stands", async () => {
+    const [list] = await createList(['A', 'B']);
+    const region = list.shadowRoot!.querySelector('slot')!.nextElementSibling!;
+
+    expect([
+      region.className,
+      region.getAttribute('aria-live'),
+      region.nextElementSibling,
+    ]).toEqual(['aria-notify', 'polite', null]);
+  });
+});

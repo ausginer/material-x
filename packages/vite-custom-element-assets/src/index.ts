@@ -1,4 +1,5 @@
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parsePartsParameter } from '@ydinjs/vite-traits-plugin/parts.js';
 import {
   RolldownMagicString,
   VERSION,
@@ -12,7 +13,7 @@ import {
   evaluate,
   releaseGeneration,
 } from './css/generation.ts';
-import { compileHTML } from './html.ts';
+import { compileHTML, composeParts } from './html.ts';
 import { loadPropList } from './utils.ts';
 
 export type ConstructCSSTokensOptions = Readonly<{
@@ -84,6 +85,12 @@ export function constructCSSStyles(
   } satisfies Plugin;
 }
 
+/**
+ * Compiles each `.tpl.html` import to a module whose default export is an
+ * `HTMLTemplateElement`. An import whose specifier has a `parts` parameter,
+ * which `@ydinjs/vite-traits-plugin` writes, gets the template composed with
+ * the parts that the parameter states, and the host watches every file read.
+ */
 export function constructHTMLTemplate(): Plugin & RolldownPlugin {
   return {
     name: 'vite-construct-html-template',
@@ -100,9 +107,23 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
           return source;
         }
 
-        return await this.resolve(`${source}?raw`, importer, {
-          skipSelf: true,
-        });
+        const query = source.indexOf('?');
+        const resolved = await this.resolve(
+          `${query < 0 ? source : source.slice(0, query)}?raw`,
+          importer,
+          {
+            skipSelf: true,
+          },
+        );
+
+        // A variant's query goes before `raw`: an id that ends in `.html`,
+        // as a part's path does, is an HTML entry to Vite's build.
+        return query < 0 || !resolved
+          ? resolved
+          : {
+              ...resolved,
+              id: `${resolved.id.split('?', 1)[0]!}?${source.slice(query + 1)}&raw`,
+            };
       },
     },
     load: {
@@ -113,10 +134,17 @@ export function constructHTMLTemplate(): Plugin & RolldownPlugin {
       },
       async handler(id) {
         const cleanId = normalizePath(id);
-        const source = await this.fs.readFile(cleanId, { encoding: 'utf8' });
-        const { code, map } = await compileHTML(source, cleanId);
+        const read = async (file: string): Promise<string> => {
+          this.addWatchFile(file);
 
-        this.addWatchFile(cleanId);
+          return await this.fs.readFile(file, { encoding: 'utf8' });
+        };
+        const source = await read(cleanId);
+        const parts = parsePartsParameter(id);
+        const { code, map } = await compileHTML(
+          parts ? await composeParts(source, cleanId, parts, read) : source,
+          cleanId,
+        );
 
         return {
           code,

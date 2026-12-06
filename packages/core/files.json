@@ -20,6 +20,7 @@
     "controllers/useSlot",
     "element",
     "emitter",
+    "parts",
     "traits/attribute-traits",
     "traits/checkable",
     "traits/composition",
