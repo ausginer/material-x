@@ -1,0 +1,217 @@
+# Mutations, each row file run once per mutation and engine, one engine at a time, in slot f at fa3f780e0 (2026-12-06).
+# Summary line per run, then each failing test. Produced by run-mutations.sh with mutate.mjs.
+
+== chromium G3-media (exit 1): Tests  4 failed | 12 passed | 57 skipped (73)
+   FAIL  |rows| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts off
+   FAIL  |rows| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts on
+   FAIL  |rows| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts off
+   FAIL  |rows| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts on
+   × should show only the bar on / at 599px, scripts off 419ms
+   × should show only the bar on / at 599px, scripts on 650ms
+   × should show only the bar on /components/ at 599px, scripts off 432ms
+   × should show only the bar on /components/ at 599px, scripts on 445ms
+== chromium G5-boxes (exit 1): Tests  2 failed | 2 passed | 69 skipped (73)
+   FAIL  |rows| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on / at 1280px
+   FAIL  |rows| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on /components/ at 1280px
+   × should keep main's box on / at 1280px 556ms
+   × should keep main's box on /components/ at 1280px 509ms
+== chromium G4-selected (exit 1): Tests  8 failed | 3 passed | 62 skipped (73)
+   FAIL  |rows| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/ in the HTML of /
+   FAIL  |rows| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/components/ in the HTML of /components/
+   FAIL  |rows| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/roadmap/ in the HTML of /roadmap/
+   FAIL  |rows| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/spec/ in the HTML of /spec/
+   FAIL  |rows| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/ selected on / once defined
+   FAIL  |rows| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/components/ selected on /components/ once defined
+   FAIL  |rows| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/roadmap/ selected on /roadmap/ once defined
+   FAIL  |rows| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/spec/ selected on /spec/ once defined
+   × should draw /material-x/ selected on / once defined 414ms
+   × should draw /material-x/components/ selected on /components/ once defined 401ms
+   × should draw /material-x/roadmap/ selected on /roadmap/ once defined 428ms
+   × should draw /material-x/spec/ selected on /spec/ once defined 436ms
+   × should select /material-x/ in the HTML of / 597ms
+   × should select /material-x/components/ in the HTML of /components/ 436ms
+   × should select /material-x/roadmap/ in the HTML of /roadmap/ 499ms
+   × should select /material-x/spec/ in the HTML of /spec/ 402ms
+== chromium G6-inline (exit 1): Tests  1 failed | 1 passed | 4 skipped (6)
+   FAIL  |rows| tests/rows/scheme.node.test.ts:111 > G6: scheme before paint > should draw the first frame light with the system dark and a light choice
+   × should draw the first frame light with the system dark and a light choice 553ms
+== chromium G6-deferred (exit 0): Tests  2 passed | 4 skipped (6)
+== chromium G7-removal (exit 1): Tests  1 failed | 3 passed | 2 skipped (6)
+   FAIL  |rows| tests/rows/scheme.node.test.ts:153 > G7: the switch > should remove the choice when pressed back to the system's scheme
+   × should remove the choice when pressed back to the system's scheme 600ms
+== chromium G2-pagefind (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows| tests/rows/search.node.test.ts:81 > G2: Pagefind's files > should not be requested before search first opens
+   × should not be requested before search first opens 589ms
+== chromium G8-focus (exit 1): Tests  1 failed | 2 passed | 8 skipped (11)
+   FAIL  |rows| tests/rows/search.node.test.ts:137 > G8: open by shortcut > should close on Escape and return focus to the bar
+   × should close on Escape and return focus to the bar 1456ms
+== chromium G8-shortcut (exit 1): Tests  2 failed | 1 passed | 8 skipped (11)
+   FAIL  |rows| tests/rows/search.node.test.ts:106 > G8: open by shortcut > should open the view with focus in its field on Ctrl+K
+   FAIL  |rows| tests/rows/search.node.test.ts:137 > G8: open by shortcut > should close on Escape and return focus to the bar
+   × should close on Escape and return focus to the bar 1481ms
+   × should open the view with focus in its field on Ctrl+K 532ms
+== chromium G9-body (exit 1): Tests  1 failed | 2 passed | 8 skipped (11)
+   FAIL  |rows| tests/rows/search.node.test.ts:173 > G9: results from content only > should find nothing for "Storybook", which is only in the chrome
+   × should find nothing for "Storybook", which is only in the chrome 1453ms
+== chromium G10-enter (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows| tests/rows/search.node.test.ts:188 > G10: Enter follows the first result > should load the first result on Enter in the field
+   × should load the first result on Enter in the field 30003ms
+== chromium G11-anchor (exit 1): Tests  1 failed | 1 passed | 9 skipped (11)
+   FAIL  |rows| tests/rows/search.node.test.ts:217 > G11: docked and full-screen > should dock the view on the bar at 1280px
+   × should dock the view on the bar at 1280px 593ms
+== chromium G12-decoded (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows| tests/rows/search.node.test.ts:271 > G12: excerpt as text > should show markup in the content as text, with no element for it
+   × should show markup in the content as text, with no element for it 899ms
+== firefox G3-media (exit 1): Tests  10 failed | 6 passed | 57 skipped (73)
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the 220px rail on /components/ at 840px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the 96px rail on / at 600px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the 96px rail on / at 839px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the 96px rail on / at 840px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the 96px rail on /components/ at 600px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the 96px rail on /components/ at 839px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts on
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts off
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts on
+   × should show only the 220px rail on /components/ at 840px, scripts off 30008ms
+   × should show only the 96px rail on / at 600px, scripts off 30008ms
+   × should show only the 96px rail on / at 839px, scripts off 30009ms
+   × should show only the 96px rail on / at 840px, scripts off 30008ms
+   × should show only the 96px rail on /components/ at 600px, scripts off 30007ms
+   × should show only the 96px rail on /components/ at 839px, scripts off 30008ms
+   × should show only the bar on / at 599px, scripts off 30008ms
+   × should show only the bar on / at 599px, scripts on 1567ms
+   × should show only the bar on /components/ at 599px, scripts off 30008ms
+   × should show only the bar on /components/ at 599px, scripts on 633ms
+== firefox G5-boxes (exit 1): Tests  4 failed | 69 skipped (73)
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on / at 1280px
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on / at 599px
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on /components/ at 1280px
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on /components/ at 599px
+   × should keep main's box on / at 1280px 30001ms
+   × should keep main's box on / at 599px 30007ms
+   × should keep main's box on /components/ at 1280px 30001ms
+   × should keep main's box on /components/ at 599px 30002ms
+== firefox G4-selected (exit 1): Tests  10 failed | 1 passed | 62 skipped (73)
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/ in the HTML of /
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/components/ in the HTML of /components/
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/roadmap/ in the HTML of /roadmap/
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/spec/ in the HTML of /spec/
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select no item in the HTML of /get-started/
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/ selected on / once defined
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/components/ selected on /components/ once defined
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/roadmap/ selected on /roadmap/ once defined
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/spec/ selected on /spec/ once defined
+   FAIL  |rows/firefox| tests/rows/chrome.node.test.ts:282 > G4: selected destination > should select no item on 404.html
+   × should draw /material-x/ selected on / once defined 554ms
+   × should draw /material-x/components/ selected on /components/ once defined 605ms
+   × should draw /material-x/roadmap/ selected on /roadmap/ once defined 679ms
+   × should draw /material-x/spec/ selected on /spec/ once defined 596ms
+   × should select /material-x/ in the HTML of / 30006ms
+   × should select /material-x/components/ in the HTML of /components/ 30003ms
+   × should select /material-x/roadmap/ in the HTML of /roadmap/ 30002ms
+   × should select /material-x/spec/ in the HTML of /spec/ 30003ms
+   × should select no item in the HTML of /get-started/ 30003ms
+   × should select no item on 404.html 30003ms
+== firefox G6-inline (exit 1): Tests  1 failed | 1 passed | 4 skipped (6)
+   FAIL  |rows/firefox| tests/rows/scheme.node.test.ts:111 > G6: scheme before paint > should draw the first frame light with the system dark and a light choice
+   × should draw the first frame light with the system dark and a light choice 569ms
+== firefox G6-deferred (exit 0): Tests  2 passed | 4 skipped (6)
+== firefox G7-removal (exit 1): Tests  1 failed | 3 passed | 2 skipped (6)
+   FAIL  |rows/firefox| tests/rows/scheme.node.test.ts:153 > G7: the switch > should remove the choice when pressed back to the system's scheme
+   × should remove the choice when pressed back to the system's scheme 846ms
+== firefox G2-pagefind (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:81 > G2: Pagefind's files > should not be requested before search first opens
+   × should not be requested before search first opens 1551ms
+== firefox G8-focus (exit 1): Tests  1 failed | 2 passed | 8 skipped (11)
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:137 > G8: open by shortcut > should close on Escape and return focus to the bar
+   × should close on Escape and return focus to the bar 1588ms
+== firefox G8-shortcut (exit 1): Tests  2 failed | 1 passed | 8 skipped (11)
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:106 > G8: open by shortcut > should open the view with focus in its field on Ctrl+K
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:137 > G8: open by shortcut > should close on Escape and return focus to the bar
+   × should close on Escape and return focus to the bar 1966ms
+   × should open the view with focus in its field on Ctrl+K 1918ms
+== firefox G9-body (exit 1): Tests  1 failed | 2 passed | 8 skipped (11)
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:173 > G9: results from content only > should find nothing for "Storybook", which is only in the chrome
+   × should find nothing for "Storybook", which is only in the chrome 1717ms
+== firefox G10-enter (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:188 > G10: Enter follows the first result > should load the first result on Enter in the field
+   × should load the first result on Enter in the field 30003ms
+== firefox G11-anchor (exit 1): Tests  1 failed | 1 passed | 9 skipped (11)
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:217 > G11: docked and full-screen > should dock the view on the bar at 1280px
+   × should dock the view on the bar at 1280px 1805ms
+== firefox G12-decoded (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows/firefox| tests/rows/search.node.test.ts:271 > G12: excerpt as text > should show markup in the content as text, with no element for it
+   × should show markup in the content as text, with no element for it 1912ms
+== webkit G3-media (exit 1): Tests  4 failed | 12 passed | 57 skipped (73)
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts off
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on / at 599px, scripts on
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts off
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:181 > G3: navigation by window class > should show only the bar on /components/ at 599px, scripts on
+   × should show only the bar on / at 599px, scripts off 465ms
+   × should show only the bar on / at 599px, scripts on 736ms
+   × should show only the bar on /components/ at 599px, scripts off 398ms
+   × should show only the bar on /components/ at 599px, scripts on 792ms
+== webkit G5-boxes (exit 1): Tests  2 failed | 2 passed | 69 skipped (73)
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on / at 1280px
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:298 > G5: no shift on upgrade > should keep main's box on /components/ at 1280px
+   × should keep main's box on / at 1280px 514ms
+   × should keep main's box on /components/ at 1280px 574ms
+== webkit G4-selected (exit 1): Tests  8 failed | 3 passed | 62 skipped (73)
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/ in the HTML of /
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/components/ in the HTML of /components/
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/roadmap/ in the HTML of /roadmap/
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:220 > G4: selected destination > should select /material-x/spec/ in the HTML of /spec/
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/ selected on / once defined
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/components/ selected on /components/ once defined
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/roadmap/ selected on /roadmap/ once defined
+   FAIL  |rows/webkit| tests/rows/chrome.node.test.ts:242 > G4: selected destination > should draw /material-x/spec/ selected on /spec/ once defined
+   × should draw /material-x/ selected on / once defined 548ms
+   × should draw /material-x/components/ selected on /components/ once defined 536ms
+   × should draw /material-x/roadmap/ selected on /roadmap/ once defined 464ms
+   × should draw /material-x/spec/ selected on /spec/ once defined 459ms
+   × should select /material-x/ in the HTML of / 479ms
+   × should select /material-x/components/ in the HTML of /components/ 448ms
+   × should select /material-x/roadmap/ in the HTML of /roadmap/ 434ms
+   × should select /material-x/spec/ in the HTML of /spec/ 425ms
+== webkit G6-inline (exit 1): Tests  1 failed | 1 passed | 4 skipped (6)
+   FAIL  |rows/webkit| tests/rows/scheme.node.test.ts:111 > G6: scheme before paint > should draw the first frame light with the system dark and a light choice
+   × should draw the first frame light with the system dark and a light choice 411ms
+== webkit G6-deferred (exit 0): Tests  2 passed | 4 skipped (6)
+== webkit G7-removal (exit 1): Tests  1 failed | 3 passed | 2 skipped (6)
+   FAIL  |rows/webkit| tests/rows/scheme.node.test.ts:153 > G7: the switch > should remove the choice when pressed back to the system's scheme
+   × should remove the choice when pressed back to the system's scheme 515ms
+== webkit G2-pagefind (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:81 > G2: Pagefind's files > should not be requested before search first opens
+   × should not be requested before search first opens 510ms
+== webkit G8-focus (exit 1): Tests  3 failed | 8 skipped (11)
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:106 > G8: open by shortcut > should open the view with focus in its field on Ctrl+K
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:125 > G8: open by shortcut > should declare the shortcut on the bar
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:137 > G8: open by shortcut > should close on Escape and return focus to the bar
+   × should close on Escape and return focus to the bar 2688ms
+   × should declare the shortcut on the bar 696ms
+   × should open the view with focus in its field on Ctrl+K 1133ms
+== webkit G8-shortcut (exit 1): Tests  3 failed | 8 skipped (11)
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:106 > G8: open by shortcut > should open the view with focus in its field on Ctrl+K
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:125 > G8: open by shortcut > should declare the shortcut on the bar
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:137 > G8: open by shortcut > should close on Escape and return focus to the bar
+   × should close on Escape and return focus to the bar 1687ms
+   × should declare the shortcut on the bar 502ms
+   × should open the view with focus in its field on Ctrl+K 727ms
+== webkit G9-body (exit 1): Tests  3 failed | 8 skipped (11)
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:152 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:173 > G9: results from content only > should find nothing for "Storybook", which is only in the chrome
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:173 > G9: results from content only > should find nothing for "sponsored", which is only in the chrome
+   × should find a page by a word of its content, as a link under the base with its title, section and excerpt 1550ms
+   × should find nothing for "Storybook", which is only in the chrome 1413ms
+   × should find nothing for "sponsored", which is only in the chrome 1420ms
+== webkit G10-enter (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:188 > G10: Enter follows the first result > should load the first result on Enter in the field
+   × should load the first result on Enter in the field 2048ms
+== webkit G11-anchor (exit 1): Tests  1 failed | 1 passed | 9 skipped (11)
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:217 > G11: docked and full-screen > should dock the view on the bar at 1280px
+   × should dock the view on the bar at 1280px 632ms
+== webkit G12-decoded (exit 1): Tests  1 failed | 10 skipped (11)
+   FAIL  |rows/webkit| tests/rows/search.node.test.ts:271 > G12: excerpt as text > should show markup in the content as text, with no element for it
+   × should show markup in the content as text, with no element for it 1497ms
+== done chromium firefox webkit

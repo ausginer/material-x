@@ -205,3 +205,21 @@ The implementer stops and returns to the architect if any of these happen:
 The feature proof's recheck repeats the reduced-motion and `overflow-y: hidden` mutations in Firefox, and reads V2 and V3 as proposed again.
 
 **The stopping boundary adds one case:** the expanded badge can't follow the label without a second template, or without a change to a bar row.
+
+## RD-142, 2026-12-06
+
+**Ruled by the architect, on `repo/site-1`,** on a defect that the owner saw in the site's collapsed rail: [`repo:RD-142`](../decisions/RD-142.md) supersedes the reading of the vertical set's `leading-space` and `.trailing-space` as a collapsed item's inline padding, which R4 and its witness made. They are the icon's spaces inside the indicator. A material-x unit implements it on its own branch, from these rows. The rows below replace R4 and R8. The other rows don't change.
+
+| # | Property (`RD-105`, `RD-142`) | Witness |
+| --- | --- | --- |
+| R4 | **Collapsed items.** Each item is vertical, as wide as the collapsed rail and at least `item.container.height` tall. `item.container.vertical-space` is above its 56×32 indicator, which is centred on the icon. The label is `item.vertical.icon-label-space` below the indicator, in `label-medium`, and its box is as wide as the item. Items are `collapsed.item.vertical-space` apart. | A spec row with three and seven items, and a row whose label is one word wider than 64px and narrower than the item, such as _Components_, which is on one line. It fails with the bar's values, or with the vertical set's leading and trailing spaces as the item's inline padding. |
+| R8 | **Labels wrap.** A collapsed label longer than the item's width wraps, isn't clipped and has no ellipsis, and the item grows taller than `item.container.height`. An expanded label longer than a 220px rail allows wraps inside the indicator, and the item grows. A label of several words breaks between words. A word wider than the label's box, in a page whose language the engine hyphenates, breaks with a hyphen at the end of the line; where the engine doesn't hyphenate it, the word still breaks inside the item. | A spec row per rail, and a row with a word wider than the collapsed item. It fails with `nowrap` or `text-overflow: ellipsis`, and, in an engine that hyphenates the page's language, without hyphenation. The unit's report says which engines hyphenate. |
+
+**What R4 and R8 said before.** R4: _"The label is `item.vertical.icon-label-space` below the indicator, in `label-medium`, inside the vertical set's leading and trailing spaces."_ Its witness ended _"or with no inline padding"_. R8: _"A collapsed label longer than the item's content box wraps, isn't clipped and has no ellipsis, and the item grows taller than `item.container.height`. An expanded label longer than a 220px rail allows wraps inside the indicator, and the item grows."_ Its witness: _"A spec row per rail. It fails with `nowrap` or `text-overflow: ellipsis`."_
+
+**The unit also owes:**
+
+- `RD-142` property 3: if #569 has merged first, the site's box for an undefined collapsed item, in `packages/site`, follows the item's, so that the site plan's G5 holds;
+- the rail's and the bar's documentation pages, where each says that a long label wraps: a long word is hyphenated where the browser hyphenates the page's language;
+- `RD-142`'s status sentence once the pull request has its number;
+- the `record-baselines` label, if a visual row draws a collapsed label wider than 64px.

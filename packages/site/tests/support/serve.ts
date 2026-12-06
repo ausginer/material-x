@@ -1,0 +1,83 @@
+import { readFile, stat } from 'node:fs/promises';
+import { createServer, type Server } from 'node:http';
+import { extname, join, normalize } from 'node:path';
+
+const BASE = '/material-x/';
+
+const TYPES: Readonly<Record<string, string>> = {
+  '.css': 'text/css',
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.json': 'application/json',
+  '.txt': 'text/plain',
+};
+
+export type SiteServer = Readonly<{
+  /** The site's address, ending in the base path. */
+  url: string;
+  /** Each path under the base that the server has served, in order. */
+  requests: readonly string[];
+  close(): Promise<void>;
+}>;
+
+async function resolveFile(root: string, path: string): Promise<string> {
+  const file = join(root, normalize(path));
+
+  return (await stat(file)).isDirectory() ? join(file, 'index.html') : file;
+}
+
+/**
+ * Serves the built site at its base path, as GitHub Pages does: a directory
+ * serves its `index.html`, and a missing file serves `404.html` with 404.
+ */
+export async function serveSite(root: string): Promise<SiteServer> {
+  const requests: string[] = [];
+  const server: Server = createServer((request, response) => {
+    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+
+    if (!pathname.startsWith(BASE)) {
+      response.writeHead(404).end();
+      return;
+    }
+
+    const path = decodeURIComponent(pathname.slice(BASE.length));
+    requests.push(path);
+
+    void resolveFile(root, path)
+      .then(async (file) => {
+        const body = await readFile(file);
+        response
+          .writeHead(200, {
+            'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+          })
+          .end(body);
+      })
+      .catch(async () => {
+        response
+          .writeHead(404, { 'content-type': 'text/html' })
+          .end(await readFile(join(root, '404.html')));
+      });
+  });
+
+  await new Promise<void>((resolve) => {
+    server.listen(0, '127.0.0.1', resolve);
+  });
+
+  const address = server.address();
+  const port = typeof address === 'object' && address ? address.port : 0;
+
+  return {
+    url: `http://127.0.0.1:${port}${BASE}`,
+    requests,
+    close: () =>
+      new Promise((resolve, reject) => {
+        server.close((error) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve();
+          }
+        });
+      }),
+  };
+}

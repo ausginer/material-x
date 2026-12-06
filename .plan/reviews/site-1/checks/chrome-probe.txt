@@ -1,0 +1,160 @@
+# chrome-probe.ts in slot f at fa3f780e0, against the unmutated build (2026-12-06).
+# Part 1: every chrome element's box, scripts off then scripts on. A host with display: contents is measured by its shadow root's first element. '≠' marks a difference.
+
+######## chromium
+
+# boxes /components/ at 1280px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 1280x64 | 0,0 1280x64
+≠ mx-top-app-bar > .logo | 16,18 70x28 | 16,19 67x25
+≠ mx-top-app-bar > mx-search-bar | none | (contents) 801,4 177x56
+  mx-top-app-bar > mx-icon-button.search | none | none
+≠ mx-top-app-bar > mx-link-button:nth-of-type(1) | none | (contents) 979,12 97x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(2) | none | (contents) 1076,12 54x40
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 1130,12 40x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(3) | none | (contents) 1170,12 106x40
+  mx-navigation-rail | 0,64 220x736 | 0,64 220x736
+≠ mx-navigation-rail > mx-link-fab | 73,64 75x48 | (contents) 20,108 146x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 90,124 40x48 | (contents) 0,204 220x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 68,184 85x48 | (contents) 0,260 220x56
+  mx-navigation-bar | none | none
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  main | 220,64 1060x224 | 220,64 1060x224
+
+# boxes / at 1280px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 1280x64 | 0,0 1280x64
+≠ mx-top-app-bar > .logo | 16,18 70x28 | 16,19 67x25
+≠ mx-top-app-bar > mx-search-bar | none | (contents) 801,4 177x56
+  mx-top-app-bar > mx-icon-button.search | none | none
+≠ mx-top-app-bar > mx-link-button:nth-of-type(1) | none | (contents) 979,12 97x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(2) | none | (contents) 1076,12 54x40
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 1130,12 40x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(3) | none | (contents) 1170,12 106x40
+  mx-navigation-rail | 0,64 96x736 | 0,64 96x736
+≠ mx-navigation-rail > mx-link-fab | 11,64 75x48 | (contents) 20,108 56x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 28,124 40x48 | (contents) 0,204 96x64
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 6,184 85x48 | (contents) 0,272 96x80
+  mx-navigation-bar | none | none
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  main | 96,64 1184x200 | 96,64 1184x200
+
+# boxes /components/ at 700px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 700x64 | 0,0 700x64
+≠ mx-top-app-bar > .logo | 16,18 70x28 | 16,19 67x25
+≠ mx-top-app-bar > mx-search-bar | none | (contents) 479,4 177x56
+  mx-top-app-bar > mx-icon-button.search | none | none
+  mx-top-app-bar > mx-link-button:nth-of-type(1) | none | none
+  mx-top-app-bar > mx-link-button:nth-of-type(2) | none | none
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 656,12 40x40
+  mx-top-app-bar > mx-link-button:nth-of-type(3) | none | none
+  mx-navigation-rail | 0,64 96x736 | 0,64 96x736
+≠ mx-navigation-rail > mx-link-fab | 11,64 75x48 | (contents) 20,108 56x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 28,124 40x48 | (contents) 0,204 96x64
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 6,184 85x48 | (contents) 0,272 96x80
+  mx-navigation-bar | none | none
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  main | 96,64 604x248 | 96,64 604x248
+
+# boxes /components/ at 599px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 599x64 | 0,0 599x64
+≠ mx-top-app-bar > .logo | 16,18 70x28 | 16,19 67x25
+  mx-top-app-bar > mx-search-bar | none | none
+≠ mx-top-app-bar > mx-icon-button.search | none | (contents) 515,12 40x40
+  mx-top-app-bar > mx-link-button:nth-of-type(1) | none | none
+  mx-top-app-bar > mx-link-button:nth-of-type(2) | none | none
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 555,12 40x40
+  mx-top-app-bar > mx-link-button:nth-of-type(3) | none | none
+  mx-navigation-rail | none | none
+≠ mx-navigation-rail > mx-link-fab | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  mx-navigation-bar | 0,736 599x64 | 0,736 599x64
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 47,744 40x48 | (contents) 0,736 150x64
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 181,744 85x48 | (contents) 150,736 150x64
+  main | 0,64 599x248 | 0,64 599x248
+######## webkit
+
+# boxes /components/ at 1280px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 1280x64 | 0,0 1280x64
+≠ mx-top-app-bar > .logo | 16,18 69x28 | 16,20 66x25
+≠ mx-top-app-bar > mx-search-bar | none | (contents) 815,4 164x56
+  mx-top-app-bar > mx-icon-button.search | none | none
+≠ mx-top-app-bar > mx-link-button:nth-of-type(1) | none | (contents) 979,12 97x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(2) | none | (contents) 1076,12 54x40
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 1130,12 40x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(3) | none | (contents) 1170,12 106x40
+  mx-navigation-rail | 0,64 220x736 | 0,64 220x736
+≠ mx-navigation-rail > mx-link-fab | 73,64 75x48 | (contents) 20,108 146x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 90,124 40x48 | (contents) 0,204 220x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 68,184 85x48 | (contents) 0,260 220x56
+  mx-navigation-bar | none | none
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  main | 220,64 1060x225 | 220,64 1060x225
+
+# boxes / at 1280px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 1280x64 | 0,0 1280x64
+≠ mx-top-app-bar > .logo | 16,18 69x28 | 16,20 66x25
+≠ mx-top-app-bar > mx-search-bar | none | (contents) 815,4 164x56
+  mx-top-app-bar > mx-icon-button.search | none | none
+≠ mx-top-app-bar > mx-link-button:nth-of-type(1) | none | (contents) 979,12 97x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(2) | none | (contents) 1076,12 54x40
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 1130,12 40x40
+≠ mx-top-app-bar > mx-link-button:nth-of-type(3) | none | (contents) 1170,12 106x40
+  mx-navigation-rail | 0,64 96x736 | 0,64 96x736
+≠ mx-navigation-rail > mx-link-fab | 11,64 75x48 | (contents) 20,108 56x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 28,124 40x48 | (contents) 0,204 96x64
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 6,184 85x48 | (contents) 0,272 96x80
+  mx-navigation-bar | none | none
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  main | 96,64 1184x200 | 96,64 1184x200
+
+# boxes /components/ at 700px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 700x64 | 0,0 700x64
+≠ mx-top-app-bar > .logo | 16,18 69x28 | 16,20 66x25
+≠ mx-top-app-bar > mx-search-bar | none | (contents) 492,4 164x56
+  mx-top-app-bar > mx-icon-button.search | none | none
+  mx-top-app-bar > mx-link-button:nth-of-type(1) | none | none
+  mx-top-app-bar > mx-link-button:nth-of-type(2) | none | none
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 656,12 40x40
+  mx-top-app-bar > mx-link-button:nth-of-type(3) | none | none
+  mx-navigation-rail | 0,64 96x736 | 0,64 96x736
+≠ mx-navigation-rail > mx-link-fab | 11,64 75x48 | (contents) 20,108 56x56
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 28,124 40x48 | (contents) 0,204 96x64
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 6,184 85x48 | (contents) 0,272 96x80
+  mx-navigation-bar | none | none
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  main | 96,64 604x249 | 96,64 604x249
+
+# boxes /components/ at 599px: selector | scripts off | scripts on
+  mx-top-app-bar | 0,0 599x64 | 0,0 599x64
+≠ mx-top-app-bar > .logo | 16,18 69x28 | 16,20 66x25
+  mx-top-app-bar > mx-search-bar | none | none
+≠ mx-top-app-bar > mx-icon-button.search | none | (contents) 515,12 40x40
+  mx-top-app-bar > mx-link-button:nth-of-type(1) | none | none
+  mx-top-app-bar > mx-link-button:nth-of-type(2) | none | none
+≠ mx-top-app-bar > mx-switch-icon-button | none | (contents) 555,12 40x40
+  mx-top-app-bar > mx-link-button:nth-of-type(3) | none | none
+  mx-navigation-rail | none | none
+≠ mx-navigation-rail > mx-link-fab | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(1) | 0,0 0x0 | (contents) 0,0 0x0
+≠ mx-navigation-rail > mx-navigation-item:nth-of-type(2) | 0,0 0x0 | (contents) 0,0 0x0
+  mx-navigation-bar | 0,736 599x64 | 0,736 599x64
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(1) | 47,744 40x48 | (contents) 0,736 150x64
+≠ mx-navigation-bar > mx-navigation-item:nth-of-type(2) | 181,744 85x48 | (contents) 150,736 150x64
+  main | 0,64 599x249 | 0,64 599x249
+
+# Part 2: the Apple path, Ctrl+K twice, the code font and each engine's default user agent (first run, Chromium and WebKit; Firefox's run timed out at its scripts-off pages).
+######## chromium
+# Apple UA at 1280px {"declared":{"bar":"Meta+K","kbd":"⌘K","iconButton":"Control+K"},"openAfterControl":false,"openAfterMeta":true,"openAfterSecondMeta":true,"errors":[]}
+# Apple UA at 599px {"declared":{"bar":"Meta+K","kbd":"⌘K","iconButton":"Control+K"},"openAfterControl":false,"openAfterMeta":true,"openAfterSecondMeta":true,"errors":[]}
+# Ctrl+K twice, and the code font {"open":true,"errors":[],"code":"monospace","userAgent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"}
+######## firefox
+######## webkit
+# Apple UA at 1280px {"declared":{"bar":"Meta+K","kbd":"⌘K","iconButton":"Control+K"},"openAfterControl":false,"openAfterMeta":true,"openAfterSecondMeta":true,"errors":[]}
+# Apple UA at 599px {"declared":{"bar":"Meta+K","kbd":"⌘K","iconButton":"Control+K"},"openAfterControl":false,"openAfterMeta":true,"openAfterSecondMeta":true,"errors":[]}
+# Ctrl+K twice, and the code font {"open":false,"errors":[],"code":"monospace","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"}

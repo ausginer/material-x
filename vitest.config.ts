@@ -24,6 +24,7 @@ const config: UserConfigFnObject = defineConfig((env) =>
     ),
     mutatorRoot: new URL('./packages/mutator/', import.meta.url),
     macrosRoot: new URL('./packages/macros/', import.meta.url),
+    siteRoot: new URL('./packages/site/', import.meta.url),
   }),
 );
 
