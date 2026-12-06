@@ -1,0 +1,19 @@
+# #560's merges of main: computed styles, head's sheets against the sheets before nesting, slot b at bc39b4bc0, 2026-12-06
+# probes/css-merges.sh <engine>; probe probes/css-merges-probe.browser.test.ts.txt; comparison probes/jdiff2.mjs.txt
+# Before nesting: button/styles/default/{main,disabled}.styles.css and navigation/styles/item/main.styles.css at f04e4822f, search/styles/view/main.styles.css at 21067c2ec.
+# Fixtures without forced colors in each engine, and with forced colors in Chromium and Firefox (WebKit has no emulation).
+
+== chromium
+elements 1694, raw differences 436 in --_docked-inline-size, after whitespace 0
+
+== firefox
+elements 1694, raw differences 436 in --_docked-inline-size, after whitespace 0
+
+== webkit
+elements 847, raw differences 218 in --_docked-inline-size, after whitespace 0
+
+Sanity, Chromium and Firefox: the forced dump differs from the unforced one, e.g. a checked mx-switch-button's .host:
+  chromium none background-color rgb(76, 102, 43) forced-color-adjust auto
+  chromium forced background-color rgba(5, 0, 73, 0.8) forced-color-adjust none
+  firefox none background-color rgb(76, 102, 43) forced-color-adjust auto
+  firefox forced background-color rgb(51, 153, 255) forced-color-adjust none
