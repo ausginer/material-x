@@ -48,6 +48,15 @@ describe('mx-badge', () => {
       expect(isLarge(container.querySelector('mx-badge')!)).toBe(true);
     });
 
+    it('should be large with text written while it was disconnected', () => {
+      const badge = createBadge();
+      badge.remove();
+      badge.textContent = '3';
+      document.body.append(badge);
+
+      expect(isLarge(badge)).toBe(true);
+    });
+
     it('should turn large when its text is set', async () => {
       const badge = createBadge();
       await settled();

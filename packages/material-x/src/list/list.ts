@@ -4,6 +4,7 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import template from './list.tpl.html' with { type: 'html' };
 import { type ListCoreCSSProperties, useListCore } from './ListCore.ts';
 
 export type ListProperties = EmptyObject;
@@ -26,7 +27,7 @@ const ListConstructor: Composed<ControlledElementConstructor, readonly []> =
 export default class List extends ListConstructor {
   constructor() {
     super();
-    useListCore(this);
+    useListCore(this, template);
   }
 }
 

@@ -53,26 +53,43 @@ export type CheckableCore = InstanceType<
   Composed<typeof ControlledElement, CheckableCoreTraits>
 >;
 
-// oxlint-disable-next-line max-params
+/**
+ * Gives a checkable control whose control is a native `<input>` its shadow
+ * root, which delegates focus to the input.
+ *
+ * @returns The host's shadow root.
+ */
 export function useCheckableCore(
   host: CheckableCore,
   templates: readonly HTMLTemplateElement[],
   aria: Partial<ARIAMixin>,
   styles: ReadonlyArray<CSSStyleSheet | string>,
   init?: Partial<ShadowRootInit>,
-): HTMLInputElement {
+): ShadowRoot {
   // The press target's sheet comes after the control's, whose `all: unset` on
   // the input would otherwise reset the target's position and insets.
-  useCore(host, templates, aria, [...styles, css, pressTargetStyles], init);
+  return useCore(host, templates, aria, [...styles, css, pressTargetStyles], {
+    delegatesFocus: true,
+    ...init,
+  });
+}
 
-  const input = host.shadowRoot!.querySelector<HTMLInputElement>('#input')!;
+/**
+ * Attaches a checkable control's behavior to its `<input>` and its `.ripple`
+ * element, both of which the component finds in its root.
+ */
+export function useCheckableBehavior(
+  host: CheckableCore,
+  target: HTMLInputElement,
+  ripple: HTMLElement,
+): void {
   const innards = internals(host);
 
-  useCheckable(host, input);
-  useValuable(host, input);
-  useDisableable(host, input);
-  useNameable(host, input);
-  useValidatable(host, input);
+  useCheckable(host, target);
+  useValuable(host, target);
+  useDisableable(host, target);
+  useNameable(host, target);
+  useValidatable(host, target);
 
   useAttributes(host, {
     checked: via(Bool, (_, value) => {
@@ -89,7 +106,7 @@ export function useCheckableCore(
     }),
   });
 
-  useRipple(host);
+  useRipple(host, ripple);
 
   // The component is controlled, but the native input's activation changes
   // its own `checked`. Once the consumer's `change` handlers have run, the
@@ -102,13 +119,11 @@ export function useCheckableCore(
         // A native `change` isn't composed, so the one inside the shadow tree
         // never crosses the host's boundary, and the host fires its own.
         host.dispatchEvent(new Event('change', { bubbles: true }));
-        input.checked = host.checked;
+        target.checked = host.checked;
       },
     },
-    input,
+    target,
   );
 
-  useClickActivation(host, input);
-
-  return input;
+  useClickActivation(host, target);
 }

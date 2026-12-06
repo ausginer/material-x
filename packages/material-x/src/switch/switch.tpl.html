@@ -1,5 +1,16 @@
-<span class="press-target"></span>
-<span class="handle"
-  ><slot class="selected-icon" name="selected-icon"></slot
-  ><slot class="unselected-icon" name="unselected-icon"></slot
-></span>
+<button
+  id="activator"
+  class="activator"
+  type="button"
+  tabindex="-1"
+  aria-hidden="true"
+  commandfor="activator"
+  command="--activate"
+>
+  <span class="press-target"></span>
+  <span class="handle"
+    ><slot class="selected-icon" name="selected-icon"></slot
+    ><slot class="unselected-icon" name="unselected-icon"></slot>
+    <div class="ripple"></div
+  ></span>
+</button>

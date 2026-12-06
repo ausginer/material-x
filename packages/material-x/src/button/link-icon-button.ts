@@ -10,9 +10,9 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject, Simplify } from 'type-fest';
-import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import {
   type ButtonCoreTraits,
+  useButtonBehavior,
   useButtonCore,
   type ButtonSharedCSSProperties,
 } from './ButtonCore.ts';
@@ -46,7 +46,6 @@ const LinkIconButtonConstructor: Composed<
     typeof IconButtonLike,
     typeof Linkable,
     typeof Downloadable,
-    typeof FocusForwarding,
   ]
 > = compose(ControlledElement);
 
@@ -88,22 +87,24 @@ const LinkIconButtonConstructor: Composed<
 export default class LinkIconButton extends LinkIconButtonConstructor {
   constructor() {
     super();
-    useButtonCore<HTMLAnchorElement>(
+    const root = useButtonCore(this, linkIconButtonTemplate, [
+      mainElevatedStyles,
+      mainOutlinedStyles,
+      mainTextStyles,
+      mainTonalStyles,
+      mainIconStyles,
+    ]);
+    const anchor = root.querySelector<HTMLAnchorElement>('.host')!;
+    useLinkable(this, anchor);
+    useDownloadable(this, anchor);
+
+    const setDisabled = useDisableableLinkable(this, anchor);
+
+    useButtonBehavior(
       this,
-      linkIconButtonTemplate,
-      [
-        mainElevatedStyles,
-        mainOutlinedStyles,
-        mainTextStyles,
-        mainTonalStyles,
-        mainIconStyles,
-      ],
-      { delegatesFocus: true },
-      (anchor) => {
-        useLinkable(this, anchor);
-        useDownloadable(this, anchor);
-        return useDisableableLinkable(this, anchor);
-      },
+      anchor,
+      root.querySelector<HTMLElement>('.ripple')!,
+      setDisabled,
     );
 
     useIconButtonCore(this);

@@ -97,17 +97,19 @@ path {
   opacity: clamp(0, var(--_length) * 100000, 1);
 }
 
-:host(:state(indeterminate)) .indicator {
-  --_arc: var(--_progress-indicator-arc-head);
-  animation:
-    rotation var(--_indeterminate-duration) linear infinite,
-    arc-head var(--_indeterminate-duration) var(--_indeterminate-easing)
-      infinite;
-}
+:host(:state(indeterminate)) {
+  .indicator {
+    --_arc: var(--_progress-indicator-arc-head);
+    animation:
+      rotation var(--_indeterminate-duration) linear infinite,
+      arc-head var(--_indeterminate-duration) var(--_indeterminate-easing)
+        infinite;
+  }
 
-:host(:state(indeterminate)) g {
-  animation: spins var(--_indeterminate-duration) var(--_indeterminate-easing)
-    infinite;
+  g {
+    animation: spins var(--_indeterminate-duration) var(--_indeterminate-easing)
+      infinite;
+  }
 }
 
 :host(:state(indeterminate):not(:state(wavy))) .track {

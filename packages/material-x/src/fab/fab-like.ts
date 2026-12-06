@@ -13,13 +13,19 @@ export type FABExtended = 'open' | 'closed';
 @trait
 export class FABLike extends AnyElement {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  @attribute(Str as ConverterOf<FABSize>) accessor size!: FABSize | null;
+  @attribute(Str as ConverterOf<FABSize>)
+  accessor size!: FABSize | null;
+
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  @attribute(Str as ConverterOf<FABColor>) accessor color!: FABColor | null;
+  @attribute(Str as ConverterOf<FABColor>)
+  accessor color!: FABColor | null;
+
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   @attribute(Str as ConverterOf<FABExtended>)
   accessor extended!: FABExtended | null;
-  @attribute(Bool) accessor tonal!: boolean;
+
+  @attribute(Bool)
+  accessor tonal!: boolean;
 }
 
 export type FABLikeProps = Props<typeof FABLike>;

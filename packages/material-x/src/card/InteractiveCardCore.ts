@@ -30,34 +30,37 @@ export type InteractiveCardCore = InstanceType<
 >;
 
 /**
- * Sets up an interactive card: its shadow root, which delegates focus, the
- * template's `.host`, which is the card's box, its `aria-*` attributes, its
- * ripple and its `variant`. Returns the `.host`.
+ * Gives an interactive card its shadow root, which delegates focus.
+ *
+ * @returns The host's shadow root.
  */
 export function useInteractiveCardCore(
   host: InteractiveCardCore,
   template: HTMLTemplateElement,
-): HTMLAnchorElement | HTMLButtonElement {
-  const root = useCore(
-    host,
-    [template],
-    {},
-    [elevationStyles, interactiveStyles],
-    { delegatesFocus: true },
-  );
-  const target = root.querySelector<HTMLAnchorElement | HTMLButtonElement>(
-    '.host',
-  )!;
+): ShadowRoot {
+  return useCore(host, [template], {}, [elevationStyles, interactiveStyles], {
+    delegatesFocus: true,
+  });
+}
 
+/**
+ * Attaches an interactive card's behavior to its target, the template's
+ * `.host`, which is the card's box, and to its `.ripple` element, both of which
+ * the component finds and passes: the host's `aria-*` attributes, its focus,
+ * its ripple and its `variant`.
+ */
+export function useInteractiveCardBehavior(
+  host: InteractiveCardCore,
+  target: HTMLAnchorElement | HTMLButtonElement,
+  ripple: HTMLElement,
+): void {
   useARIA(host, target);
   useFocusForwarding(host, target);
-  useRipple(host, target, target);
+  useRipple(host, ripple, target);
 
   const innards = internals(host);
 
   useAttributes(host, {
     variant: (oldValue, newValue) => switchState(innards, oldValue, newValue),
   });
-
-  return target;
 }

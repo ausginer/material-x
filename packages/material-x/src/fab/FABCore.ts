@@ -31,19 +31,17 @@ export type FABCSSProperties = Readonly<{
 }>;
 
 /**
- * Sets up a FAB's shadow root and its `.host` target, which the template makes
- * the root element: the sheets, ARIA, focus forwarding, the ripple, and the
- * custom states of `extended`, `color`, `size` and `tonal`. `styles` come
- * after the FAB's own sheets.
+ * Gives a FAB its shadow root, with the template, the FAB's sheets and a root
+ * that delegates focus. `styles` come after the FAB's own sheets.
  *
- * @returns The shadow root.
+ * @returns The host's shadow root.
  */
 export function useFABCore(
-  host: ControlledElement & FABLike & FocusForwarding,
+  host: ControlledElement,
   template: HTMLTemplateElement,
   styles: ReadonlyArray<CSSStyleSheet | string> = [],
 ): ShadowRoot {
-  const root = useCore(
+  return useCore(
     host,
     [template],
     {},
@@ -59,13 +57,24 @@ export function useFABCore(
     ],
     { delegatesFocus: true },
   );
+}
 
-  const target = root.querySelector<HTMLElement>('.host')!;
+/**
+ * Attaches a FAB's behavior to its target, the native element of its shadow
+ * tree, and to its `.ripple` element, both of which the component finds and
+ * passes: the host's ARIA, focus forwarding, the ripple, and the custom states
+ * of `extended`, `color`, `size` and `tonal`.
+ */
+export function useFABBehavior(
+  host: ControlledElement & FABLike & FocusForwarding,
+  target: HTMLElement,
+  ripple: HTMLElement,
+): void {
   useARIA(host, target);
 
   useFocusForwarding(host, target);
 
-  useRipple(host, target, target);
+  useRipple(host, ripple, target);
 
   const innards = internals(host);
 
@@ -78,6 +87,4 @@ export function useFABCore(
     size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     tonal: (_, newValue) => toggleState(innards, 'tonal', Bool.from(newValue)),
   });
-
-  return root;
 }

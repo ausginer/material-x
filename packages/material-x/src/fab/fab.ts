@@ -12,7 +12,7 @@ import type { EmptyObject } from 'type-fest';
 import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type { FABLike, FABLikeProps } from './fab-like.ts';
 import template from './fab.tpl.html' with { type: 'html' };
-import { useFABCore } from './FABCore.ts';
+import { useFABBehavior, useFABCore } from './FABCore.ts';
 
 export type { FABColor, FABExtended, FABSize } from './fab-like.ts';
 
@@ -57,7 +57,10 @@ const FABConstructor: Composed<
 export default class FAB extends FABConstructor {
   constructor() {
     super();
-    useDisableable(this, useFABCore(this, template).querySelector('button')!);
+    const root = useFABCore(this, template);
+    const target = root.querySelector<HTMLButtonElement>('.host')!;
+    useFABBehavior(this, target, root.querySelector<HTMLElement>('.ripple')!);
+    useDisableable(this, target);
   }
 }
 

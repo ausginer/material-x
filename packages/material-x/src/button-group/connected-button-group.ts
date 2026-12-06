@@ -72,9 +72,12 @@ const ConnectedButtonGroupConstructor: Composed<
 export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructor {
   constructor() {
     super();
-    useButtonGroupCore(this, buttonGroupTemplate, { role: 'group' }, [
-      connectedStyles,
-    ]);
+    const root = useButtonGroupCore(
+      this,
+      buttonGroupTemplate,
+      { role: 'group' },
+      [connectedStyles],
+    );
 
     const updateTabStop = useRovingTabindex(this, {
       isItem: isMember,
@@ -116,7 +119,7 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       keydown: updateFocusVisible,
     });
 
-    const slot = this.shadowRoot!.querySelector('slot')!;
+    const slot = root.querySelector('slot')!;
     // The ends read no style, so a member that a page's style alone hides or
     // shows doesn't move them. A mark is written only where it changes.
     const markEnds = () => {
