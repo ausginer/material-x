@@ -4,6 +4,7 @@ import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
 import { contextResolved } from '../browser.ts';
@@ -20,7 +21,14 @@ const NATIVE_BUTTON_ELEMENTS = [
   'mx-switch-icon-button',
 ] as const;
 
-const ELEMENTS = [...NATIVE_BUTTON_ELEMENTS, 'mx-link-button'] as const;
+const LINK_ELEMENTS = ['mx-link-button', 'mx-link-icon-button'] as const;
+
+const ELEMENTS = [...NATIVE_BUTTON_ELEMENTS, ...LINK_ELEMENTS] as const;
+
+/** Each link element in each group. */
+const LINKS_IN_GROUPS = LINK_ELEMENTS.flatMap((elementName) =>
+  GROUPS.map((groupName) => [elementName, groupName] as const),
+);
 
 const HREF = '#button-group-disabled';
 
@@ -77,7 +85,7 @@ async function createFixture(
   const element = document.createElement(elementName);
   group.toggleAttribute('disabled', groupDisabled);
 
-  if (elementName === 'mx-link-button') {
+  if ((LINK_ELEMENTS as readonly string[]).includes(elementName)) {
     element.setAttribute('href', HREF);
   }
 
@@ -142,50 +150,57 @@ function clickAnchor({ group, target }: Fixture): readonly [boolean, boolean] {
 }
 
 const DISABLED_GROUP_CASES: ReadonlyArray<
-  readonly [name: string, connect: (groupName: string) => Promise<Fixture>]
+  readonly [
+    name: string,
+    connect: (groupName: string, elementName: string) => Promise<Fixture>,
+  ]
 > = [
   [
     'connected in a disabled group',
-    async (groupName) => await createFixture(groupName, 'mx-link-button', true),
+    async (groupName, elementName) =>
+      await createFixture(groupName, elementName, true),
   ],
   [
     'disabled by its group after it connected',
-    async (groupName) => {
-      const fixture = await createFixture(groupName, 'mx-link-button');
+    async (groupName, elementName) => {
+      const fixture = await createFixture(groupName, elementName);
       fixture.group.toggleAttribute('disabled', true);
       return fixture;
     },
   ],
 ];
 
-describe.each(GROUPS)('mx-link-button in a disabled %s', (groupName) => {
-  describe.each(DISABLED_GROUP_CASES)('%s', (_, connect) => {
-    it('should remove its anchor from navigation and the tab order', async () => {
-      const fixture = await connect(groupName);
+describe.each(LINKS_IN_GROUPS)(
+  '%s in a disabled %s',
+  (elementName, groupName) => {
+    describe.each(DISABLED_GROUP_CASES)('%s', (_, connect) => {
+      it('should remove its anchor from navigation and the tab order', async () => {
+        const fixture = await connect(groupName, elementName);
 
-      expect(readAnchor(fixture.target)).toEqual(expectedAnchor(true));
+        expect(readAnchor(fixture.target)).toEqual(expectedAnchor(true));
+      });
+
+      it('should prevent the default of a click on its anchor and stop it', async () => {
+        const fixture = await connect(groupName, elementName);
+
+        expect(clickAnchor(fixture)).toEqual([true, false]);
+      });
     });
 
-    it('should prevent the default of a click on its anchor and stop it', async () => {
-      const fixture = await connect(groupName);
+    it('should keep a changed href off its anchor', async () => {
+      const fixture = await createFixture(groupName, elementName, true);
+      fixture.element.setAttribute('href', '#changed');
 
-      expect(clickAnchor(fixture)).toEqual([true, false]);
+      expect(fixture.target.getAttribute('href')).toBeNull();
     });
-  });
+  },
+);
 
-  it('should keep a changed href off its anchor', async () => {
-    const fixture = await createFixture(groupName, 'mx-link-button', true);
-    fixture.element.setAttribute('href', '#changed');
-
-    expect(fixture.target.getAttribute('href')).toBeNull();
-  });
-});
-
-describe.each(GROUPS)('mx-link-button in %s', (groupName) => {
+describe.each(LINKS_IN_GROUPS)('%s in %s', (elementName, groupName) => {
   it.each(SEQUENCES)(
     'should give its anchor the link treatment of its disabled state after each step: %s',
     async (_, steps) => {
-      const fixture = await createFixture(groupName, 'mx-link-button');
+      const fixture = await createFixture(groupName, elementName);
       const anchors = readAfterEachStep(fixture, steps, ({ target }) =>
         readAnchor(target),
       );

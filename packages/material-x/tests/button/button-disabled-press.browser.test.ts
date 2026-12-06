@@ -3,6 +3,7 @@ import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
@@ -17,8 +18,8 @@ import {
 } from '../support/disabled-press.ts';
 
 // #167: a press on a disabled button reaches only the button, dispatches no
-// click and changes nothing that it shows. #166: a disabled link button takes
-// no focus from a press or from `focus()`.
+// click and changes nothing that it shows. #166: a disabled link button or
+// link icon button takes no focus from a press or from `focus()`.
 
 const ELEMENTS = [
   ['mx-button', '<mx-button>Label</mx-button>'],
@@ -27,6 +28,10 @@ const ELEMENTS = [
     `<mx-link-button href="${DISABLED_PRESS_HREF}">Label</mx-link-button>`,
   ],
   ['mx-icon-button', '<mx-icon-button aria-label="Add">+</mx-icon-button>'],
+  [
+    'mx-link-icon-button',
+    `<mx-link-icon-button href="${DISABLED_PRESS_HREF}" aria-label="Add">+</mx-link-icon-button>`,
+  ],
   ['mx-switch-button', '<mx-switch-button>Label</mx-switch-button>'],
   [
     'mx-switch-icon-button',
@@ -145,5 +150,5 @@ describeDisabledPress([
 ]);
 
 describeDisabledLinkFocus(
-  BUTTON_CASES.filter(({ name }) => name.startsWith('mx-link-button ')),
+  BUTTON_CASES.filter(({ name }) => name.startsWith('mx-link-')),
 );

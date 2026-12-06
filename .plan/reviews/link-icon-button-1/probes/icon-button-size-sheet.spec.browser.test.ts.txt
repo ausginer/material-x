@@ -1,0 +1,26 @@
+// Reviewer's probe: what mx-icon-button draws, at each size, shape, width and
+// colour, read the same way as LF-2's rows. Run with and without the size sheet.
+import { expect, it } from 'vitest';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-icon-button.ts';
+import '../../src/icon/icon.ts';
+import { readBothForms } from '../link-form-parity.ts';
+
+it('probe', async () => {
+  const out: Record<string, unknown> = {};
+  for (const size of ['xsmall', '', 'medium', 'large', 'xlarge'])
+    for (const color of ['', 'outlined', 'elevated', 'tonal', 'standard'])
+      for (const width of ['', 'wide', 'narrow'])
+        for (const shape of ['', 'square']) {
+          const attributes: Record<string, string> = {};
+          if (size) attributes.size = size;
+          if (color) attributes.color = color;
+          if (width) attributes.width = width;
+          if (shape) attributes.shape = shape;
+          const [button] = await readBothForms(['mx-icon-button', 'mx-link-icon-button'], attributes,
+            '<mx-icon aria-hidden="true">download</mx-icon>', 'rest');
+          out[JSON.stringify(attributes)] = button;
+          document.body.replaceChildren();
+        }
+  expect.fail('PROBE ' + JSON.stringify(out));
+});

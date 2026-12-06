@@ -56,6 +56,10 @@
       "types": "./button/link-button.d.ts",
       "default": "./button/link-button.js"
     },
+    "./button/link-icon-button.js": {
+      "types": "./button/link-icon-button.d.ts",
+      "default": "./button/link-icon-button.js"
+    },
     "./button/switch-button.js": {
       "types": "./button/switch-button.d.ts",
       "default": "./button/switch-button.js"
@@ -99,6 +103,10 @@
     "./fab/fab.js": {
       "types": "./fab/fab.d.ts",
       "default": "./fab/fab.js"
+    },
+    "./fab/link-fab.js": {
+      "types": "./fab/link-fab.d.ts",
+      "default": "./fab/link-fab.js"
     },
     "./icon/icon.js": {
       "types": "./icon/icon.d.ts",

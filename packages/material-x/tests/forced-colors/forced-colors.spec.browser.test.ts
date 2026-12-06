@@ -4,12 +4,14 @@ import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
 import '../../src/card/card.ts';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
 import '../../src/icon/icon.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
@@ -142,6 +144,10 @@ const CONTAINERS: readonly Case[] = [
     name: `mx-icon-button ${color}`,
     html: `<mx-icon-button ${color} aria-label="Check">${ICON}</mx-icon-button>`,
   })),
+  ...['', 'color="tonal"'].map((color) => ({
+    name: `mx-link-icon-button ${color}`,
+    html: `<mx-link-icon-button ${color} href="#x" aria-label="Check">${ICON}</mx-link-icon-button>`,
+  })),
   ...['', 'color="tonal"', 'color="elevated"'].map((color) => ({
     name: `mx-switch-button ${color}, unchecked`,
     html: `<mx-switch-button ${color}>Go</mx-switch-button>`,
@@ -153,6 +159,10 @@ const CONTAINERS: readonly Case[] = [
   ...FAB_FORMS.map((form) => ({
     name: `mx-fab ${form}`,
     html: `<mx-fab ${form} aria-label="Add">${ICON}<span>Add</span></mx-fab>`,
+  })),
+  ...FAB_FORMS.map((form) => ({
+    name: `mx-link-fab ${form}`,
+    html: `<mx-link-fab ${form} href="#x" aria-label="Add"><mx-icon slot="icon" aria-hidden="true">check</mx-icon>Add</mx-link-fab>`,
   })),
   ...['', 'variant="elevated"'].map((variant) => ({
     name: `mx-card ${variant}`,
@@ -185,6 +195,10 @@ const DISABLED_CONTAINERS: readonly Case[] = [
     name: `mx-icon-button ${color}`,
     html: `<mx-icon-button ${color} disabled aria-label="Check">${ICON}</mx-icon-button>`,
   })),
+  ...['', 'color="tonal"'].map((color) => ({
+    name: `mx-link-icon-button ${color}`,
+    html: `<mx-link-icon-button ${color} href="#x" disabled aria-label="Check">${ICON}</mx-link-icon-button>`,
+  })),
   {
     name: 'mx-switch-button, unchecked',
     html: '<mx-switch-button disabled>Go</mx-switch-button>',
@@ -201,6 +215,10 @@ const NO_CONTAINER: readonly Case[] = [
   {
     name: 'mx-icon-button standard',
     html: `<mx-icon-button color="standard" aria-label="Check">${ICON}</mx-icon-button>`,
+  },
+  {
+    name: 'mx-link-icon-button standard',
+    html: `<mx-link-icon-button color="standard" href="#x" aria-label="Check">${ICON}</mx-link-icon-button>`,
   },
   {
     name: 'mx-switch-icon-button standard, unchecked',

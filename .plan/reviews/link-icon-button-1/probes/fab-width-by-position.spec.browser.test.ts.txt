@@ -1,0 +1,38 @@
+import { it } from 'vitest';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+const CONTENT = '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Compose';
+
+async function widths(tags: string[]) {
+  const fixture = document.createElement('div');
+  fixture.style.cssText = 'display: flex; gap: 64px; padding: 32px';
+  const els = tags.map((tag) => {
+    const e = document.createElement(tag);
+    e.innerHTML = CONTENT;
+    e.setAttribute('extended', 'open');
+    if (tag === 'mx-link-fab') e.setAttribute('href', '#x');
+    return e;
+  });
+  fixture.append(...els);
+  document.body.append(fixture);
+  await nextFrame();
+  for (const e of els) { for (const a of e.getAnimations()) a.finish(); await settleAnimations(e); }
+  const out = els.map((e) => {
+    const t = e.shadowRoot!.querySelector<HTMLElement>('.host')!;
+    const r = t.getBoundingClientRect();
+    const cs = getComputedStyle(t);
+    return { tag: e.localName, left: r.left, width: r.width, cssWidth: cs.width, transform: cs.transform, display: cs.display, offsetWidth: t.offsetWidth };
+  });
+  fixture.remove();
+  return out;
+}
+
+it('probe', async () => { const lines: string[] = [];
+  lines.push('BUTTON,LINK' + ' ' + JSON.stringify(await widths(['mx-fab', 'mx-link-fab'])));
+  lines.push('LINK,BUTTON' + ' ' + JSON.stringify(await widths(['mx-link-fab', 'mx-fab'])));
+  lines.push('BUTTON,BUTTON' + ' ' + JSON.stringify(await widths(['mx-fab', 'mx-fab'])));
+  lines.push('LINK,LINK' + ' ' + JSON.stringify(await widths(['mx-link-fab', 'mx-link-fab'])));
+throw new Error('PROBE\n' + lines.join('\n')); });

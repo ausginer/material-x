@@ -1,0 +1,12 @@
+== chromium
+a: target attr=null navigated=frame
+mx-link-fab: target attr="" navigated=frame
+mx-link-button: target attr="" navigated=frame
+== firefox
+a: target attr=null navigated=frame
+mx-link-fab: target attr="" navigated=frame
+mx-link-button: target attr="" navigated=frame
+== webkit
+a: target attr=null navigated=frame
+mx-link-fab: target attr="" navigated=frame
+mx-link-button: target attr="" navigated=frame
