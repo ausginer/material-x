@@ -74,7 +74,7 @@ The probe's `.npmrc` keeps the repository's `strictDepBuilds=true`, `useDefaultT
 - **S3 and S4** need tabs (W4) for the section bar and the code tabs, and W5 and W6 for the tiles.
 - **S5, Roadmap,** needs nothing beyond S1. It decides how the queue reaches the build, which `RD-139` property 8 doesn't allow from the network unless S5's plan decides it.
 - **S6, the picker,** needs W5 for the swatches. Its palette icon goes in S1's top bar, and its recolour bar goes on Home once S4 has merged.
-- **S7** comes last, and amends `RD-14`.
+- **S7** comes last, amends `RD-14`, and adds `sitemap.xml` (`RD-139` property 10, amended 2026-12-06).
 
 ## Unit S1: the generator
 
@@ -100,16 +100,18 @@ The probe's `.npmrc` keeps the repository's `strictDepBuilds=true`, `useDefaultT
 
 The content of any page, the breadcrumbs, the page tree, `/spec/`, the picker and its palette icon, the hosting change, and any material-x change. If a material-x element can't do what the chrome needs, the implementer stops and reports it, and doesn't work around it in the site.
 
+**Links with scripts disabled, settled 2026-12-06.** The implementer stopped here: the navigation's items, the rail's FAB and the top bar's link buttons have their `<a>` in a shadow root that only their script attaches, so with scripts disabled they aren't links. The owner ruled, and `RD-139` property 4's amendment records it. The HTML holds each item's label text and `href`, the items become links when they upgrade, and the footer's links stay `<a>` elements. S1 changes no material-x element, and G1, G3 and G4 below say which clauses hold before the upgrade. S1 continues.
+
 ### Rows
 
 A row runs against the built site served at `/material-x/` (`RD-139` property 11).
 
 | Row | Property |
 | --- | --- |
-| G1 | **Text before script.** With scripts disabled, each page has its title, the navigation's labels and links, and the footer's notices |
+| G1 | **Text before script.** With scripts disabled, each page has its title; each item of the rail and the bar, the rail's FAB and each of the top bar's link buttons has its label text and its `href` in the HTML; and the footer has its notices, whose links are `<a>` elements with their `href`s. _(Amended 2026-12-06.)_ |
 | G2 | **No client runtime.** The built pages carry no `astro-island`, no Astro router script and no script but the site's own entries. Pagefind's files aren't requested before search first opens |
-| G3 | **Navigation by window class.** At 599px only the bar is displayed and in the accessibility tree. At 600px and 839px only the collapsed rail is. At 840px, the rail is collapsed on Home and expanded on Components. The same holds with scripts disabled |
-| G4 | **Selected destination.** On each stub page, the item of its section is selected in the rail and the bar, and its link has `aria-current="page"`. On `404.html` no item is selected |
+| G3 | **Navigation by window class.** At 599px only the bar is displayed and in the accessibility tree. At 600px and 839px only the collapsed rail is. At 840px, the rail is collapsed on Home and expanded on Components. Which navigation is displayed and in the accessibility tree is the same with scripts disabled, where its items are text and not links (G1) |
+| G4 | **Selected destination.** On each stub page, the item of its section has `selected` in the HTML, in the rail and the bar. Once the chrome's elements are defined, that item is drawn selected and its link has `aria-current="page"`, which the element sets on its shadow `<a>`. On `404.html` no item is selected |
 | G5 | **No shift on upgrade.** `<main>`'s box is the same with scripts disabled as it is once the chrome's elements are defined, at 599px and 1280px |
 | G6 | **Scheme before paint.** With the system dark and no stored choice the page is dark, and with a stored light choice it is light, at the first frame that has the body's background |
 | G7 | **The switch.** Pressing it stores the other scheme, and pressing it back to the system's scheme removes the stored choice. With `localStorage` throwing, it changes the scheme for the visit |
