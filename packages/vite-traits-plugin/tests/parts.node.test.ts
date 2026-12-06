@@ -1,9 +1,11 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rolldown } from 'rolldown';
+import { build, type Plugin } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type Code, CODE, FlattenerError } from '../src/diagnostics.ts';
-import { flattenModule } from '../src/plugin.ts';
+import { flattenModule, viteTraitsPlugin } from '../src/plugin.ts';
 import { FIXTURES, loader } from './helpers.ts';
 
 /**
@@ -315,6 +317,93 @@ describe('build errors of parts', () => {
 
     expect(error.id).toBe(join(dir, 'a.ts'));
     await expectFailure(error, CODE.PART_CYCLE, join(dir, 'a.ts'), '$self]');
+  });
+
+  describe("in a build, a misuse in a part's module", () => {
+    // `a.ts` lists `$c` twice, and the class's module, which the build
+    // transforms, lists `$a`.
+    const files = {
+      'a.ts': partModule(
+        'a',
+        '$a',
+        "import { $c, $c as $again } from './c.ts';\n",
+      ).replace('[$c]', '[$c, $again]'),
+      'a.tpl.html': '<i><!--#c--></i>\n',
+      'c.ts': partModule('c', '$c'),
+      'c.tpl.html': '<u></u>\n',
+      'host.tpl.html': '<div><!--#a--></div>\n',
+      'host.ts': classModule('$a', "import { $a } from './a.ts';\n"),
+    };
+
+    /** A `.tpl.html` file as a module that exports its markup. */
+    const templates: Plugin = {
+      name: 'templates',
+      load: async (id) =>
+        id.endsWith('.tpl.html')
+          ? `export default ${JSON.stringify(await readFile(id, 'utf8'))};`
+          : null,
+    };
+
+    /** What `run` rejects with. */
+    const rejection = (run: () => Promise<unknown>): Promise<unknown> =>
+      run().then(
+        () => null,
+        (caught: unknown) => caught,
+      );
+
+    /** `$again]`'s place in `a.ts`, as `file:line:column`, each from 1. */
+    const place = async (dir: string): Promise<string> => {
+      const file = join(dir, 'a.ts');
+      const text = await readFile(file, 'utf8');
+      const lines = text.slice(0, text.indexOf('$again]')).split('\n');
+
+      return `${file}:${lines.length}:${lines.at(-1)!.length + 1}`;
+    };
+
+    it("should name its place and have no position in the class's module, in rolldown", async () => {
+      const dir = await tree(files);
+      const error = await rejection(async () => {
+        const bundle = await rolldown({
+          input: join(dir, 'host.ts'),
+          plugins: [viteTraitsPlugin(), templates],
+          external: [/^@ydinjs\//u],
+          logLevel: 'silent',
+        });
+        await bundle.generate({});
+      });
+      const [first] = (error as { errors: Array<Record<string, unknown>> })
+        .errors;
+
+      expect(first).toMatchObject({
+        message: `trait-flattener (part-duplicate): c is listed twice in the sub-parts of a, at ${await place(dir)}`,
+        id: join(dir, 'host.ts'),
+      });
+      expect(first).not.toHaveProperty('loc');
+      expect(first).not.toHaveProperty('pos');
+    });
+
+    it("should name its place in the message of Vite's build", async () => {
+      const dir = await tree(files);
+      const error = await rejection(() =>
+        build({
+          configFile: false,
+          root: dir,
+          logLevel: 'silent',
+          plugins: [viteTraitsPlugin(), templates],
+          build: {
+            write: false,
+            rolldownOptions: {
+              input: join(dir, 'host.ts'),
+              external: [/^@ydinjs\//u],
+            },
+          },
+        }),
+      );
+
+      expect((error as Error).message).toContain(
+        `(part-duplicate): c is listed twice in the sub-parts of a, at ${await place(dir)}`,
+      );
+    });
   });
 
   const definitions: ReadonlyArray<readonly [string, string, string]> = [

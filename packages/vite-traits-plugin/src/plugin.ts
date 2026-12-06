@@ -186,6 +186,18 @@ function hostLoader(context: PluginContext): ModuleLoader {
   };
 }
 
+/**
+ * Offset `pos` of the text that the flattener read from module `file`, as
+ * `file:line:column`, each from 1, as an editor opens it.
+ */
+async function place(file: string, pos: number): Promise<string> {
+  const lines = lowered(file, await readFile(file, 'utf8'))
+    .slice(0, pos)
+    .split('\n');
+
+  return `${file}:${lines.length}:${lines.at(-1)!.length + 1}`;
+}
+
 /** Analyzes one composition into what lowering reads. */
 async function analyzeSite(
   r: Resolver,
@@ -373,14 +385,10 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
     error: unknown,
   ): never => {
     if (error instanceof FlattenerError) {
-      // An error in another module, such as a part's declaration that the
-      // module reads, is at an offset of that module's source.
-      const at = error.id ?? id;
-
       return context.error({
         message: diagnosticText(error.code, error.message),
-        id: at,
-        pos: at === id ? position(id, code, error.pos) : error.pos,
+        id,
+        pos: position(id, code, error.pos),
       });
     }
     throw error;
@@ -501,6 +509,24 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           ? emit(result.magic, cleanId, meta, kind, this.meta.rolldownVersion)
           : null;
       } catch (error) {
+        // A misuse in another module, such as a part's declaration that this
+        // module reads, is at an offset of that module's text. Rolldown gives
+        // a transform's error the id of the module being transformed, and
+        // prints a `loc` as a line of that module, so the message names the
+        // place, and the error has no position.
+        if (
+          error instanceof FlattenerError &&
+          error.id !== undefined &&
+          error.id !== cleanId
+        ) {
+          return this.error(
+            diagnosticText(
+              error.code,
+              `${error.message}, at ${await place(error.id, error.pos!)}`,
+            ),
+          );
+        }
+
         return report(this, cleanId, code, error);
       }
     },

@@ -152,3 +152,19 @@ $ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # vite-tra
      × should take a part that the class and one of its parts both list as one part 3ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
       Tests  2 failed | 27 passed (29)
+
+Added for the recheck's recheck-1, on the repaired tree, in Node:
+
+## m12 the misuse in another module reported through the class's module's error path, as at cdd29d9c5 (recheck-1)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts -t "in a build"   # vite-traits-plugin
+       × should name its place and have no position in the class's module, in rolldown 15ms
+       × should name its place in the message of Vite's build 30ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 29 skipped (31)
+
+## m13 the place read from the class's module's text, with the part module's offset (recheck-1)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts -t "in a build"   # vite-traits-plugin
+       × should name its place and have no position in the class's module, in rolldown 15ms
+       × should name its place in the message of Vite's build 25ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 29 skipped (31)
