@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Runs each mutation's row file in each engine named, one run at a time, and
+# restores material-x's sources after each. Usage: run-mutations.sh <engines...>
+set -uo pipefail
+S="${S:?set S to a scratch directory}"
+E=/workspaces/worktrees/e
+MX="${E:?}/packages/material-x"
+OUT="${S:?}/mutations.log"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+CORE=tests/core/elements/CheckableCore.browser.test.ts
+A11Y=tests/core/elements/CheckableCore-a11y.browser.test.ts
+CBF=tests/checkbox/checkbox.browser.test.ts
+
+# mutation | file | -t pattern | engines (empty: all named)
+ROWS=(
+  "role-checkbox|$A11Y|^mx-checkbox|"
+  "role-radio|$A11Y|^mx-radio|"
+  "activator-visible|$A11Y|^mx-checkbox|"
+  "mixed-branch|$CBF|mixed|"
+  "handler-order|$CBF|mixed|"
+  "delegates-focus|$CORE|focus|"
+  "enter-checkbox|$CORE|^mx-checkbox other keys|"
+  "enter-radio|$CORE|^mx-radio other keys|"
+  "radio-fires|$CORE|^mx-radio checked activation|"
+  "part-impl|$A11Y|part impl|"
+  "arrow-radio|$CORE|^mx-radio other keys|"
+  "no-focus-move|$CORE|focus|"
+  "space-guard|$CORE|Space|"
+  "after-content|$A11Y|^mx-checkbox accessibility tree|chromium"
+)
+
+for engine in "$@"; do
+  for row in "${ROWS[@]}"; do
+    IFS='|' read -r name file pattern only <<< "$row"
+    [ -n "$only" ] && [ "$only" != "$engine" ] && continue
+    git -C "$E" checkout -- packages/material-x/src
+    node "$HERE/mutate.mjs" "$name" || { echo "== $engine $name: NOT APPLIED" >> "$OUT"; continue; }
+    log="$S/m-$engine-$name.log"
+    (cd "$MX" && MX_TEST_ENGINES="$engine" aube exec -- vitest run -c vitest.config.ts "$file" -t "$pattern" > "$log" 2>&1)
+    code=$?
+    {
+      echo "== $engine $name (exit $code), $file -t \"$pattern\": $(grep -E '^ +Tests ' "$log" | sed 's/^ *//')"
+      sed -E 's/\x1b\[[0-9;]*m//g' "$log" | grep -E '^ +× ' | sed 's/^ */   /' | sort -u
+    } >> "$OUT"
+  done
+done
+git -C "$E" checkout -- packages/material-x/src
+echo "== done $*" >> "$OUT"
