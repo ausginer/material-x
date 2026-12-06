@@ -1,7 +1,6 @@
-// oxlint-disable import/no-mutable-exports
 import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useContext } from '@ydinjs/core/controllers/useContext.js';
+import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
@@ -18,8 +17,8 @@ import { useCore } from '../core/utils/useCore.ts';
 import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
 import { readLabel } from '../menu/utils.ts';
 import optionTemplate from './option.tpl.html' with { type: 'html' };
-import { SELECT_CTX, SELECT_ELEMENTS } from './select-context.ts';
 import defaultStyles from './styles/option/main.css.ts' with { type: 'css' };
+import { optionReceivers } from './utils.ts';
 
 export type OptionProperties = DisableableProps & ValuableProps;
 export type OptionEvents = Readonly<{
@@ -32,9 +31,6 @@ const OptionConstructor: Composed<
   ControlledElementConstructor,
   [typeof Valuable, typeof Disableable]
 > = compose(ControlledElement);
-
-/** The option's label: the text of its default slot, as a native option's. */
-export let label: (option: Option) => string;
 
 /**
  * @tag mx-option
@@ -61,10 +57,6 @@ export let label: (option: Option) => string;
  *   and isn't composed.
  */
 export default class Option extends OptionConstructor {
-  static {
-    label = (option: Option): string => readLabel(option.#slot);
-  }
-
   readonly #slot: HTMLSlotElement;
 
   constructor() {
@@ -76,6 +68,7 @@ export default class Option extends OptionConstructor {
     ]);
 
     this.#slot = root.querySelector<HTMLSlotElement>('.label')!;
+    let notify: (() => void) | null = null;
 
     const innards = internals(this);
     innards.ariaSelected = 'false';
@@ -83,12 +76,36 @@ export default class Option extends OptionConstructor {
     useAttributes(this, {
       disabled: via(Bool, (_, value) => {
         innards.ariaDisabled = value ? 'true' : null;
+        notify?.();
       }),
+      value: () => notify?.(),
     });
 
-    useContext(this, SELECT_CTX, SELECT_ELEMENTS, (update) => {
-      update?.();
-      return update;
+    // The label is the text of everything in the slot, as a native
+    // `<option>`'s is, so the option observes each assigned text node, and the
+    // text and children of each assigned element at any depth (`repo:RD-126`
+    // property 9, an exception to `repo:RD-125` property 2).
+    const text = new MutationObserver(() => notify?.());
+
+    useSlot(this, this.#slot, (_, nodes) => {
+      text.disconnect();
+
+      for (const node of nodes) {
+        text.observe(node, {
+          characterData: true,
+          childList: true,
+          subtree: true,
+        });
+      }
+
+      notify?.();
+    });
+
+    optionReceivers.set(this, {
+      label: () => readLabel(this.#slot),
+      watch(callback) {
+        notify = callback;
+      },
     });
 
     // TODO: Remove when :has-slotted is baseline.
@@ -96,7 +113,7 @@ export default class Option extends OptionConstructor {
   }
 
   override get value(): string {
-    return this.getAttribute('value') ?? label(this);
+    return this.getAttribute('value') ?? readLabel(this.#slot);
   }
 
   override set value(value: string | null) {

@@ -1,7 +1,7 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { contextResolved, nextFrame, resolveComputed } from '../browser.ts';
+import { slotChanged, nextFrame, resolveComputed } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
   addBadge,
@@ -117,15 +117,15 @@ describe('mx-navigation-item layout', () => {
     const { items } = await createBar({ layout: 'horizontal' });
     const { rail } = await createRail({ labels: [] });
     const item = items[0]!;
-    const before = item.matches(':state(horizontal)');
+    const before = item.matches(':state(layout-horizontal)');
 
     rail.append(item);
-    await contextResolved();
+    await slotChanged();
 
     expect([
       before,
-      item.matches(':state(vertical)'),
-      item.matches(':state(horizontal)'),
+      item.matches(':not(:state(layout-horizontal))'),
+      item.matches(':state(layout-horizontal)'),
     ]).toEqual([true, true, false]);
   });
 });

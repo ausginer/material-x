@@ -6,7 +6,7 @@ import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
-import { contextResolved } from '../browser.ts';
+import { slotChanged } from '../browser.ts';
 
 // A button taken out of a group keeps none of what the group gave it: outside a
 // group, its disabled state, colour, size and shape come from its own
@@ -94,7 +94,7 @@ async function connectInGroup(
 
   element.textContent = 'Button';
   group.append(element);
-  await contextResolved();
+  await slotChanged();
 
   return [group, element];
 }
@@ -117,7 +117,7 @@ async function connectAndLeave(
   );
 
   document.body.append(element);
-  await contextResolved();
+  await slotChanged();
 
   return element;
 }
@@ -227,7 +227,7 @@ describe.each(GROUPS)(
         { color: 'outlined' },
       );
       second.append(element);
-      await contextResolved();
+      await slotChanged();
 
       expect(readLookStates(element)).toEqual(['outlined']);
     });

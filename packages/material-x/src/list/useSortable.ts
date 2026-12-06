@@ -1,11 +1,13 @@
-import { useProvider } from '@ydinjs/core/controllers/useContext.js';
 import {
   parseMs,
   useCSSProps,
   type CSSPropDescription,
 } from '@ydinjs/core/controllers/useCSSProps.js';
-import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
-import { ControlledElement, internals, use } from '@ydinjs/core/element.js';
+import {
+  type ControlledElement,
+  internals,
+  use,
+} from '@ydinjs/core/element.js';
 import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { landing } from '@ydinjs/drag/sortable/landing.js';
@@ -20,11 +22,9 @@ import {
 } from '@ydinjs/drag/sortable.js';
 import { useAriaNotifyPolyfill } from '../core/polyfills/aria-notify/aria-notify.ts';
 import { identity } from '../core/utils/fns.ts';
+import { useChildren } from '../core/utils/useChildren.ts';
 import { ReorderEvent } from './ReorderEvent.ts';
-import {
-  SORTABLE_LIST_CTX,
-  type SortableItem,
-} from './sortable-list-context.ts';
+import { listItems, type SortableItem } from './utils.ts';
 
 const DESCRIPTION = 'Use the arrow keys to move';
 
@@ -48,7 +48,7 @@ function isDisabled(item: HTMLElement): boolean {
 }
 
 /**
- * The sortable semantics of one item of `list`, on the item's own elements:
+ * The sortable semantics of one item, on the item's own elements:
  * its handle's, or else its control's description, and a static item's tab
  * stop. A static item's control is its host, whose box takes focus and is its
  * `listitem`. An interactive item writes nothing on its host.
@@ -66,17 +66,7 @@ function isDisabled(item: HTMLElement): boolean {
  * item's from its write until anyone else writes or removes that attribute,
  * and the item removes only the values that are still its own.
  */
-function sortItem(
-  list: HTMLElement,
-  host: HTMLElement,
-  control: HTMLElement,
-): SortableItem | undefined {
-  // A provider that isn't the parent is an outer sortable list around a
-  // nested `mx-list`, whose items stay plain.
-  if (host.parentElement !== list) {
-    return undefined;
-  }
-
+function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
   const controlClaims = new AttributeClaimer(control);
   let handle: HTMLElement | null = null;
   let handleClaims: AttributeClaimer | null = null;
@@ -272,8 +262,8 @@ function createProposal(
 
 /**
  * Makes the items of `host`'s `slot` sortable with `@ydinjs/drag`: the
- * controller of each connection, the items' semantics through the list's
- * context, and the `reorder` event of each proposed move. The list announces
+ * controller of each connection, the semantics of each item that it finds in
+ * the slot, and the `reorder` event of each proposed move. The list announces
  * each move in `region`, its live region.
  */
 export function useSortable(
@@ -282,12 +272,13 @@ export function useSortable(
   region: HTMLElement,
 ): void {
   const notify = useAriaNotifyPolyfill(host, region);
+  // The items now, which a move's end and its proposal read before the slot
+  // change that shows it.
   const read = (): readonly ControlledElement[] =>
     slot
       .assignedElements()
-      .filter(
-        (element): element is ControlledElement =>
-          element instanceof ControlledElement,
+      .filter((element): element is ControlledElement =>
+        listItems.has(element),
       );
 
   let items: readonly ControlledElement[] = [];
@@ -352,34 +343,21 @@ export function useSortable(
     },
   };
 
-  const refresh = (): void => {
-    const current = read();
+  useChildren(host, slot, listItems, {
+    // Each item applies the semantics to its own elements, with `sortItem`.
+    join: (_, item) => item.sort(sortItem),
+    leave: (_, item) => item.sort(null),
+    update(current) {
+      if (
+        current.length !== items.length ||
+        current.some((item, index) => item !== items[index])
+      ) {
+        items = current;
+        controller?.invalidate();
+      }
 
-    if (
-      current.length !== items.length ||
-      current.some((item, index) => item !== items[index])
-    ) {
-      items = current;
-      controller?.invalidate();
-    }
-  };
-
-  // Each item that resolves this list as its parent applies its sortable
-  // semantics to its own elements, with the writer the value carries. The
-  // list keeps no registry and queries no item. An item that upgrades after
-  // the list's last slot change isn't in the collection yet, because an
-  // upgrade fires no `slotchange`, so its lookup reads the slot again.
-  useProvider(host, SORTABLE_LIST_CTX, (item, control) => {
-    if (!items.includes(item as ControlledElement)) {
-      refresh();
-    }
-
-    return sortItem(host, item, control);
-  });
-
-  useSlot(host, slot, () => {
-    refresh();
-    proposal?.commit();
+      proposal?.commit();
+    },
   });
 
   // A controller per connection. Destroying it ends a drag without a

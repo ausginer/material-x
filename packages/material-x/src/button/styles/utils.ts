@@ -213,7 +213,7 @@ export type ButtonScope = Readonly<{
  *
  * **Dimension 3 — disabled** (only for `disabled` token paths):
  *   - Native form        → `:disabled`  (element's own `disabled` attr)
- *   - Custom-state form  → `:state(disabled)`  (set by group context)
+ *   - Custom-state form  → `:state(disabled)`  (written by the button from its group's value)
  *
  * A hovered or pressed selector also takes {@link notDisabled}.
  *
@@ -256,7 +256,7 @@ export function createScopedDeclarationRenderer(
 
     // Dimension 3: disabled selector variants.
     // Disabled tokens need both :disabled (native attr) and :state(disabled)
-    // (custom state set by group context); all other states use a single param.
+    // (custom state that the button writes from its group's value); all other states use a single param.
     const stateVariants =
       state === 'disabled'
         ? [BUTTON_STATE_MAP['disabled'], disabledState]

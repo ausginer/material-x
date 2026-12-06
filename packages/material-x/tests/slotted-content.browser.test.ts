@@ -133,8 +133,8 @@ describe('mx-connected-button-group buttons', () => {
       );
 
     return {
-      first: valuesOf('[data-first]'),
-      last: valuesOf('[data-last]'),
+      first: valuesOf(':state(group-first)'),
+      last: valuesOf(':state(group-last)'),
     };
   }
 

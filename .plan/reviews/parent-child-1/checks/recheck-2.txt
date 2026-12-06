@@ -1,0 +1,89 @@
+Recheck 2 of #572 at ce54e928b, slot g, 2026-12-06. One engine at a time, nothing else running.
+
+## Unmutated, Chromium
+$ aube exec -- just test --project "browser/material-x*" --project "spec/material-x*" --project node/material-x   # root
+ Test Files  119 passed (119)
+      Tests  6758 passed | 13 skipped (6771)
+   Duration  352.21s (tests 97%, import 2%, worker 1%)
+
+## Mutations of src/core/utils/useChildren.ts, PC-T11 (tests/parent-child-sequences.browser.test.ts)
+$ MX_TEST_ENGINES=<engine> aube exec just test tests/parent-child-sequences.browser.test.ts   # packages/material-x; the file restored after each
+## H-no-release
+-        part.release?.();
++        // part.release?.();
+== chromium
+     × should have the values of the parent it is assigned to in the button groups and their members
+     × should have the values of the parent it is assigned to in the navigation bar and its items
+     × should have the values of the parent it is assigned to in the sortable list and its items
+     × should have the values of the parent it is assigned to in the select and its options
+      Tests  4 failed (4)
+== firefox
+     × should have the values of the parent it is assigned to in the button groups and their members
+     × should have the values of the parent it is assigned to in the navigation bar and its items
+     × should have the values of the parent it is assigned to in the sortable list and its items
+     × should have the values of the parent it is assigned to in the select and its options
+      Tests  4 failed (4)
+== webkit
+     × should have the values of the parent it is assigned to in the button groups and their members
+     × should have the values of the parent it is assigned to in the navigation bar and its items
+     × should have the values of the parent it is assigned to in the sortable list and its items
+     × should have the values of the parent it is assigned to in the select and its options
+      Tests  4 failed (4)
+## H-stale-list
+-    children = children.filter((element) => element !== child);
++    // children = children.filter((element) => element !== child);
+== chromium
+     × should have the values of the parent it is assigned to in the button groups and their members
+     × should have the values of the parent it is assigned to in the navigation bar and its items
+     × should have the values of the parent it is assigned to in the sortable list and its items
+     × should have the values of the parent it is assigned to in the select and its options
+      Tests  4 failed (4)
+== firefox
+     × should have the values of the parent it is assigned to in the button groups and their members
+     × should have the values of the parent it is assigned to in the navigation bar and its items
+     × should have the values of the parent it is assigned to in the sortable list and its items
+     × should have the values of the parent it is assigned to in the select and its options
+      Tests  4 failed (4)
+== webkit
+     × should have the values of the parent it is assigned to in the button groups and their members
+     × should have the values of the parent it is assigned to in the navigation bar and its items
+     × should have the values of the parent it is assigned to in the sortable list and its items
+     × should have the values of the parent it is assigned to in the select and its options
+      Tests  4 failed (4)
+## H-no-update
+-    update?.(children);
++    // update?.(children);
+== chromium
+     × should have the values of the parent it is assigned to in the button groups and their members
+      Tests  1 failed | 3 passed (4)
+== firefox
+     × should have the values of the parent it is assigned to in the button groups and their members
+      Tests  1 failed | 3 passed (4)
+== webkit
+     × should have the values of the parent it is assigned to in the button groups and their members
+      Tests  1 failed | 3 passed (4)
+## H-leave-keeps-release
+-        part.release = undefined;
++        // part.release = undefined;
+== chromium
+      Tests  4 passed (4)
+## H-leave-keeps-release
+-        part.release = undefined;
++        // part.release = undefined;
+== firefox
+      Tests  4 passed (4)
+== webkit
+      Tests  4 passed (4)
+
+## Witness: PC-T11 with useChildren.ts as at d7c8a0a6b, Chromium
+$ git show d7c8a0a6b:packages/material-x/src/core/utils/useChildren.ts > src/core/utils/useChildren.ts; MX_TEST_ENGINES=chromium aube exec just test tests/parent-child-sequences.browser.test.ts
+     × should have the values of the parent it is assigned to in the button groups and their members
+     × should have the values of the parent it is assigned to in the navigation bar and its items
+     × should have the values of the parent it is assigned to in the sortable list and its items
+     × should have the values of the parent it is assigned to in the select and its options
+      Tests  4 failed (4)
+
+## Probe: every sequence of up to four operations (probes/four-operations.browser.test.ts.txt, copied into tests/ to run)
+== chromium: 4 passed (4): button groups 19504ms, navigation 8562ms, sortable 24865ms, select 9981ms
+== firefox: 4 passed (4): button groups 17161ms, navigation 18933ms, sortable 4138ms, select 15844ms
+== webkit: button groups, navigation, sortable passed (17957ms, 13548ms, 4655ms); the select, run alone with -t select, passed in 301385ms

@@ -33,11 +33,14 @@ async function staticImports(file: string): Promise<readonly string[]> {
 }
 
 /**
- * Whether the built entry reaches `@ydinjs/drag` through its static imports.
- * It follows relative imports and the `@ydinjs` packages' published files, and
- * no other package, since only `@ydinjs` packages can lead to drag.
+ * Whether the built entry reaches, through its static imports, a module whose
+ * specifier `matches`. It follows relative imports and the `@ydinjs` packages'
+ * published files, and no other package.
  */
-async function reachesDrag(entry: string): Promise<boolean> {
+async function reaches(
+  entry: string,
+  matches: (specifier: string) => boolean,
+): Promise<boolean> {
   const seen = new Set<string>();
   const pending = [resolve(ROOT, `${entry}.js`)];
 
@@ -50,7 +53,7 @@ async function reachesDrag(entry: string): Promise<boolean> {
 
     // oxlint-disable-next-line no-await-in-loop -- one module at a time
     for (const specifier of await staticImports(file)) {
-      if (specifier === DRAG || specifier.startsWith(`${DRAG}/`)) {
+      if (matches(specifier)) {
         return true;
       }
 
@@ -65,6 +68,12 @@ async function reachesDrag(entry: string): Promise<boolean> {
   return false;
 }
 
+const reachesDrag = (entry: string) =>
+  reaches(
+    entry,
+    (specifier) => specifier === DRAG || specifier.startsWith(`${DRAG}/`),
+  );
+
 describe('runtime entries', () => {
   it.each(files.runtime.filter((entry) => entry !== 'list/sortable-list'))(
     'should not reach @ydinjs/drag from %s',
@@ -75,6 +84,18 @@ describe('runtime entries', () => {
 
   it('should reach @ydinjs/drag from list/sortable-list', async () => {
     expect(await reachesDrag('list/sortable-list')).toBe(true);
+  });
+
+  // A plain list's items carry no sortable code (`repo:RD-126` property 8).
+  it.each([
+    'list/list',
+    'list/list-item',
+    'list/list-button-item',
+    'list/list-link-item',
+  ])('should reach no sortable module from %s', async (entry) => {
+    expect(
+      await reaches(entry, (specifier) => /sortable/iu.test(specifier)),
+    ).toBe(false);
   });
 });
 
