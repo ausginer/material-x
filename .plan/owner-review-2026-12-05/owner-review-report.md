@@ -141,3 +141,14 @@ The rows are in [`checks/implementation.txt`](checks/implementation.txt). #546 h
 - **`RD-131`.** `search/aria-references.ts` holds `useARIAReferences` and its transformer `withoutReferences`, so it becomes `search/utils.ts`. `button/downloadable.ts` is the `Downloadable` trait's module and keeps its name.
 
 The traits baseline passes unchanged: the runtime shape doesn't change. The rows and sizes are in [`checks/implementation.txt`](checks/implementation.txt). Brotli bytes against `main` at `21067c2ec`, built with the same core: `fab/fab` 4205 to 4199, `fab/link-fab` 4243 to 4233, `button/link-icon-button` 5691 to 5614, `search/search-bar` 3311 to 3284, `search/search-view` 3935 to 3936.
+
+## The ripple's wiring, 2026-12-06
+
+On `recheck-1`, as the plan's _Rows_ and its ruling of 2026-12-06 ask. [`tests/core/animations/ripple-wiring.browser.test.ts`](../../packages/material-x/tests/core/animations/ripple-wiring.browser.test.ts) has a row for each of the 17 elements whose template holds `.ripple`. The row presses the element and reads the ripple's animations in its shadow root: the script animations of an `::after` whose keyframes move only `scale` and `translate`. The press starts at least one, and each one's target is the template's `.ripple`.
+
+**Witnesses,** with [`probes/ripple-wiring-witness.sh`](probes/ripple-wiring-witness.sh), which replaces the constructor's `root.querySelector<HTMLElement>('.ripple')!` and runs that element's row:
+
+- a detached `document.createElement('div')`: the row fails for each of the 17 elements;
+- the element's own `.host`: the row fails for each of the 14 elements that have one, which are all of them except `mx-checkbox`, `mx-radio` and `mx-switch`. The failure is the assertion, with the animations on `.host`.
+
+The rows and witnesses are in [`checks/implementation.txt`](checks/implementation.txt). No source file changes.

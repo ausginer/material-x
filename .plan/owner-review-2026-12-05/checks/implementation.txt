@@ -157,3 +157,35 @@ worktree, linked to this slot's node_modules, so both builds use the same
   complete                  44042 43861 -181
 The other rows' differences are #560's earlier changes, which the Size
 section reads.
+
+== The ripple's wiring (recheck-1), 2026-12-06, on 0b3aa0388 ==
+
+Chromium, from packages/material-x:
+  aube exec just test-behavior tests/core/animations/ripple-wiring.browser.test.ts
+    Tests 17 passed (17)
+
+Witness A, probes/ripple-wiring-witness.sh "document.createElement('div')":
+  mx-button              src/button/button.ts                 Tests  1 failed | 16 skipped (17)
+  mx-icon-button         src/button/icon-button.ts            Tests  1 failed | 16 skipped (17)
+  mx-link-button         src/button/link-button.ts            Tests  1 failed | 16 skipped (17)
+  mx-link-icon-button    src/button/link-icon-button.ts       Tests  1 failed | 16 skipped (17)
+  mx-switch-button       src/button/switch-button.ts          Tests  1 failed | 16 skipped (17)
+  mx-switch-icon-button  src/button/switch-icon-button.ts     Tests  1 failed | 16 skipped (17)
+  mx-button-card         src/card/button-card.ts              Tests  1 failed | 16 skipped (17)
+  mx-link-card           src/card/link-card.ts                Tests  1 failed | 16 skipped (17)
+  mx-checkbox            src/checkbox/checkbox.ts             Tests  1 failed | 16 skipped (17)
+  mx-fab                 src/fab/fab.ts                       Tests  1 failed | 16 skipped (17)
+  mx-link-fab            src/fab/link-fab.ts                  Tests  1 failed | 16 skipped (17)
+  mx-list-button-item    src/list/list-button-item.ts         Tests  1 failed | 16 skipped (17)
+  mx-list-link-item      src/list/list-link-item.ts           Tests  1 failed | 16 skipped (17)
+  mx-navigation-item     src/navigation/navigation-item.ts    Tests  1 failed | 16 skipped (17)
+  mx-radio               src/radio/radio.ts                   Tests  1 failed | 16 skipped (17)
+  mx-search-bar          src/search/search-bar.ts             Tests  1 failed | 16 skipped (17)
+  mx-switch              src/switch/switch.ts                 Tests  1 failed | 16 skipped (17)
+
+Witness B, the same script with root.querySelector<HTMLElement>('.host')!,
+for the 14 elements with a .host (not mx-checkbox, mx-radio, mx-switch):
+  14 of 14: Tests 1 failed | 16 skipped (17). For mx-button and mx-search-bar
+  the failure read was the row's assertion, with the animations on .host.
+
+typecheck (material-x), fmt, lint-fix, fmt, lint over the new test: pass.
