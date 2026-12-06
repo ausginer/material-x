@@ -53,10 +53,21 @@ function createMenu({
   return { button, menu, items };
 }
 
-/** Finishes the menu's entry, which scales the host. */
+/**
+ * Finishes the menu's entry, which scales the host. In WebKit, finishing the
+ * entry's animations after a frame has drawn them starts the host's `scale` and
+ * `opacity` transitions from the animated values at the next style change,
+ * which `getAnimations()` makes, so the loop finishes those as well (#585).
+ */
 function finishEntry(menu: Menu): void {
-  for (const animation of menu.getAnimations()) {
-    animation.finish();
+  for (
+    let animations = menu.getAnimations();
+    animations.length > 0;
+    animations = menu.getAnimations()
+  ) {
+    for (const animation of animations) {
+      animation.finish();
+    }
   }
 }
 
