@@ -1,0 +1,24 @@
+# The collapsed rail's labels, read 2026-12-06 by the architect for RD-142
+
+Input: the site built from `repo/site-1` at `0e6172d7c` (slot f's `packages/site/dist`), served at `/material-x/`,
+read on Home with `rail-label-probe.ts` beside this file (run from `packages/site` so that it resolves Playwright).
+
+`labelBox`: with scripts on (`js`), the border box of the item's shadow `.label`; with scripts off (`nojs`),
+the undefined item's own border box, which the site's styles give. "Components" takes two lines (32px) in the
+64px label box once defined, and makes the undefined item 80px tall instead of 64px.
+
+The WebKit run at 1280px found no rail item, in both states. It wasn't investigated: the ruling reads 700px.
+Firefox's browser closed during the first run, and wasn't rerun.
+After the run, two lines that built an unused range were removed from the probe. The output doesn't read them.
+
+The natural width of "Components" in a 12px, weight 500, 0.5px-tracked span, on a scratch page that loads no web font and so draws
+the system's fallback for Roboto: 73.05px in Chromium, 73.04px in WebKit. It is wider than 64px and narrower than 96px. On the site, in its Roboto, it takes two lines at 64px, as the rows below show.
+
+chromium 700 nojs {"defined":false,"out":["homeHome: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/700","widgetsComponents: labelBox 96.0×80.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","menu_bookSpec: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","flagRoadmap: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/500"]}
+chromium 700 js {"defined":true,"out":["homeHome: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/700","widgetsComponents: labelBox 64.0×32.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","menu_bookSpec: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","flagRoadmap: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/500"]}
+chromium 1280 nojs {"defined":false,"out":["homeHome: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/700","widgetsComponents: labelBox 96.0×80.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","menu_bookSpec: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","flagRoadmap: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/500"]}
+chromium 1280 js {"defined":true,"out":["homeHome: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/700","widgetsComponents: labelBox 64.0×32.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","menu_bookSpec: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","flagRoadmap: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/500"]}
+webkit 700 nojs {"defined":false,"out":["homeHome: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/700","widgetsComponents: labelBox 96.0×80.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","menu_bookSpec: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","flagRoadmap: labelBox 96.0×64.0 font Roboto, Arial, Helvetica, sans-serif/12px/500"]}
+webkit 700 js {"defined":true,"out":["homeHome: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/700","widgetsComponents: labelBox 64.0×32.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","menu_bookSpec: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/500","flagRoadmap: labelBox 64.0×16.0 font Roboto, Arial, Helvetica, sans-serif/12px/500"]}
+webkit 1280 nojs {"defined":false,"out":[]}
+webkit 1280 js {"defined":false,"out":[]}
