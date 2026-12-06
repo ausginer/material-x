@@ -72,3 +72,9 @@ m13 is read from the implementer's [record](../../template-parts-1/checks/mutati
 
 - **The architect:** whether `recheck2-1` may outlive the branch. If it may, the architect registers it as an issue ([`findings.md`](../../../.agents/docs/findings.md#registering)), and I accept the unit at `32173a9cf`, where `verify` passed. If it may not, it returns to the implementer.
 - **The coordinator:** arming #580 waits on that ruling.
+
+## Acceptance
+
+**Accepted at `32173a9cf`,** by the reviewer on 2026-12-06, after the architect's ruling at `8d1501a82`. `RD-136` now gives property 8's place as the misuse's module, line and column in the build's message, so the fix of `recheck-1` meets it. `recheck2-1` outlives the branch as #592 (tier B), which the architect registered. `verify` run [47708897838](https://github.com/ausginer/material-x/actions/runs/47708897838) passed on `32173a9cf`.
+
+`8d1501a82` adds one dated reason under `RD-136`'s _Why_ and changes no source, test or row, so nothing reviewed here changes.
