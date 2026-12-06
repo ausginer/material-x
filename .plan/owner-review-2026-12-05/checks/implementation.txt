@@ -118,3 +118,42 @@ At a6f009572:
     tests/button tests/navigation tests/select
     Tests 1060 passed (1060)
   typecheck (core, material-x), lint, fmt-check over the changed files: pass.
+
+== The merge of main at 21067c2ec (#542, #546), c1ea4bdff, 2026-12-06 ==
+
+Conflict: packages/material-x/src/fab/fab.ts. main moved the body into
+FABCore.ts; #560 passed the template's .ripple to useRipple. Resolved as
+useFABCore + useFABBehavior(host, target, ripple).
+
+node probes/host-groups.mjs $(find src -name '*.css') at the merge, before
+nesting:
+  5 src/search/styles/view/main.styles.css :host(:not([layout='docked']))×2
+    :host([layout='docked'])×3
+node probes/media-groups.mjs $(find src -name '*.css'): nothing.
+At c1ea4bdff: both probes list nothing.
+
+Visual rows recorded with main's search view sheet (-u), then run with the
+nested sheet, Chromium, local (MX_TEST_VISUAL=1,
+tests/search/search.visual.browser.test.ts tests/forced-colors):
+  Tests 246 passed (246). Baselines restored from the index afterwards.
+
+At c1ea4bdff, Chromium:
+  aube exec just test   (material-x, every project)
+    Test Files 112 passed (112)
+    Tests 6704 passed | 13 skipped (6717)
+  typecheck (core, material-x): pass.
+  fmt, lint-fix, fmt, lint over the changed files: no error; 4 warnings,
+  "File ignored because no matching configuration was supplied", for the
+  .tpl.html and .styles.css files.
+
+Size, Brotli bytes, size-limit. Before: main at 21067c2ec in a scratch
+worktree, linked to this slot's node_modules, so both builds use the same
+@ydinjs/core. After: c1ea4bdff.
+  fab/fab                    4205  4199   -6
+  fab/link-fab               4243  4233  -10
+  button/link-icon-button    5691  5614  -77
+  search/search-bar          3311  3284  -27
+  search/search-view         3935  3936   +1
+  complete                  44042 43861 -181
+The other rows' differences are #560's earlier changes, which the Size
+section reads.

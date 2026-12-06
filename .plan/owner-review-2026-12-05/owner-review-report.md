@@ -128,3 +128,16 @@ Core's rows: `element` 277 to 280, `emitter` 198 unchanged. Core's size rows don
 - **reviewer-2's ruling.** The rows _"should close the menu when it becomes disabled"_ and _"should close the menu when its fieldset becomes disabled"_ each say that Chromium blurs a select disabled while focused, so its `focusout` handler closes the menu there too, and that only Firefox and WebKit test the close from `useFormDisabled`. They need no new witness.
 
 The rows are in [`checks/implementation.txt`](checks/implementation.txt). #546 hasn't merged, so the link icon button's and the link FAB's cores come with the next merge of `main`.
+
+## The merge of `main`, 2026-12-06
+
+`c1ea4bdff` merges `main` at `21067c2ec`, with #542 (`mx-search-bar`, `mx-search-view`) and #546 (`mx-link-icon-button`, `mx-link-fab`), into `235f41559`. `fab.ts` conflicted: `main` moves its body into `FABCore.ts`, and #560 gives it the ripple's element. The merge applies the unit's properties to what it brings in:
+
+- **`RD-129` property 2.** `FABCore.ts` has `useFABCore`, which gives the shadow root, and `useFABBehavior(host, target, ripple)`, which takes the elements that `mx-fab` and `mx-link-fab` find. `mx-link-icon-button` calls `useButtonCore` and `useButtonBehavior` as `mx-link-button` does, with its `useDisableableLinkable` treatment, and lists `FocusForwarding` once, through `ButtonCoreTraits` (Part A item 8).
+- **`RD-129` properties 3 and 5.** The ripple's `.ripple` element is in the templates of `mx-link-fab`, `mx-link-icon-button` and `mx-search-bar`, as the last child of the native element, where `useRipple` appended it on `main`. The search bar and the search view pass their slots to `useHasSlottedPolyfill`. The view's `useRovingTabindex` takes its slot's selector, and core's controllers are outside property 5.
+- **`RD-128` property 2.** The search bar and the search view use the root that `useCore` returns, and read no `shadowRoot`.
+- **`RD-128` property 1.** `mx-search-view`'s three private fields stay: its `value` accessor, `showModal()` and `close()` read them.
+- **`RD-128` property 3.** [`probes/host-groups.mjs.txt`](probes/host-groups.mjs.txt) lists the search view's sheet: two rules under `:host(:not([layout='docked']))` and three under `:host([layout='docked'])`. Each group is now one rule, in place, and the two rules that set the host's own properties keep their selectors. Both probes list nothing after the change. The search and forced-colors visual rows, recorded with `main`'s sheet and run with the nested one in Chromium, are pixel-identical. #546's forced-colors rules are in the icon button's and the FAB's sheets, which `RD-123` property 11 gives them, so they bring no new sheet.
+- **`RD-131`.** `search/aria-references.ts` holds `useARIAReferences` and its transformer `withoutReferences`, so it becomes `search/utils.ts`. `button/downloadable.ts` is the `Downloadable` trait's module and keeps its name.
+
+The traits baseline passes unchanged: the runtime shape doesn't change. The rows and sizes are in [`checks/implementation.txt`](checks/implementation.txt). Brotli bytes against `main` at `21067c2ec`, built with the same core: `fab/fab` 4205 to 4199, `fab/link-fab` 4243 to 4233, `button/link-icon-button` 5691 to 5614, `search/search-bar` 3311 to 3284, `search/search-view` 3935 to 3936.
