@@ -1,0 +1,68 @@
+# #572's recheck at d7c8a0a6b, by the reviewer, 2026-12-06
+
+Slot c, `material-x/parent-child-1` at `d7c8a0a6b`. Each engine runs alone.
+
+## The fixes' mutations
+
+`.plan/reviews/parent-child-1/probes/mutate.sh <engine> R1-any-leave R2-text-nodes`. R1-any-leave removes `useChildren`'s check of the child's last joiner. R2-text-nodes has the option observe only the text nodes assigned directly, as at `735ef3a78`.
+
+== chromium R1-any-leave: Tests  4 failed | 19 passed (23)
+tests/parent-child.browser.test.ts:177 > a child moved into a parent that connects in the same task > should take the button group's values
+tests/parent-child.browser.test.ts:191 > a child moved into a parent that connects in the same task > should take the navigation bar's layout
+tests/parent-child.browser.test.ts:201 > a child moved into a parent that connects in the same task > should take the sortable list's semantics
+tests/parent-child.browser.test.ts:211 > a child moved into a parent that connects in the same task > should have the select follow its label
+== chromium R2-text-nodes: Tests  2 failed | 21 passed (23)
+tests/parent-child.browser.test.ts:412 > an option’s label inside an element > should change the field of the select when a child of it is replaced
+tests/parent-child.browser.test.ts:412 > an option’s label inside an element > should change the field of the select when the text inside it changes
+== firefox R1-any-leave: Tests  4 failed | 19 passed (23)
+tests/parent-child.browser.test.ts:177 > a child moved into a parent that connects in the same task > should take the button group's values
+tests/parent-child.browser.test.ts:191 > a child moved into a parent that connects in the same task > should take the navigation bar's layout
+tests/parent-child.browser.test.ts:201 > a child moved into a parent that connects in the same task > should take the sortable list's semantics
+tests/parent-child.browser.test.ts:211 > a child moved into a parent that connects in the same task > should have the select follow its label
+== firefox R2-text-nodes: Tests  2 failed | 21 passed (23)
+tests/parent-child.browser.test.ts:412 > an option’s label inside an element > should change the field of the select when a child of it is replaced
+tests/parent-child.browser.test.ts:412 > an option’s label inside an element > should change the field of the select when the text inside it changes
+== webkit R1-any-leave: Tests  4 failed | 19 passed (23)
+tests/parent-child.browser.test.ts:177 > a child moved into a parent that connects in the same task > should take the button group's values
+tests/parent-child.browser.test.ts:191 > a child moved into a parent that connects in the same task > should take the navigation bar's layout
+tests/parent-child.browser.test.ts:201 > a child moved into a parent that connects in the same task > should take the sortable list's semantics
+tests/parent-child.browser.test.ts:211 > a child moved into a parent that connects in the same task > should have the select follow its label
+== webkit R2-text-nodes: Tests  2 failed | 21 passed (23)
+tests/parent-child.browser.test.ts:412 > an option’s label inside an element > should change the field of the select when a child of it is replaced
+tests/parent-child.browser.test.ts:412 > an option’s label inside an element > should change the field of the select when the text inside it changes
+
+## Probe R, `probes/move-back.browser.test.ts.txt`, at the head
+
+It moves a child from its connected parent into a parent that isn't in the document, appends that parent, and moves the child back, in one task.
+
+== chromium
+     × button group: keeps the first group’s values 295ms
+     × navigation bar: keeps the first bar’s layout 109ms
+     × sortable list: keeps the first list’s semantics 99ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed (3)
+== firefox
+     × button group: keeps the first group’s values 492ms
+     × navigation bar: keeps the first bar’s layout 190ms
+     × sortable list: keeps the first list’s semantics 125ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed (3)
+== webkit
+     × button group: keeps the first group’s values 284ms
+     × navigation bar: keeps the first bar’s layout 101ms
+     × sortable list: keeps the first list’s semantics 113ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed (3)
+
+## Probe R at `be61282f7`, Chromium
+
+Slot c checked out detached at `be61282f7`, core rebuilt there, and the probe run with `:state(horizontal)` for `:state(layout-horizontal)`. Then the branch was checked out again, core rebuilt, and the stale built `useContext` and `emitter` files removed.
+
+      Tests  3 passed (3)
+
+## Unmutated, Chromium, at the head
+
+`--project browser` with parent-child.browser, slotted-content.browser and tests/select, menu, button-group, button, navigation and list:
+
+ Test Files  34 passed (34)
+      Tests  1160 passed | 1 skipped (1161)

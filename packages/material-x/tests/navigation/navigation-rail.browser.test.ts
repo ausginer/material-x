@@ -3,7 +3,7 @@ import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type NavigationRail from '../../src/navigation/navigation-rail.ts';
-import { contextResolved, nextFrame, resolveComputed } from '../browser.ts';
+import { slotChanged, nextFrame, resolveComputed } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
   anchorOf,
@@ -19,7 +19,10 @@ afterEach(async () => {
 });
 
 function layoutStates(item: HTMLElement): readonly boolean[] {
-  return [item.matches(':state(vertical)'), item.matches(':state(horizontal)')];
+  return [
+    item.matches(':not(:state(layout-horizontal))'),
+    item.matches(':state(layout-horizontal)'),
+  ];
 }
 
 const VERTICAL = [true, false];
@@ -56,7 +59,7 @@ describe('mx-navigation-rail layout', () => {
     const item = createItem('Later');
 
     rail.append(item);
-    await contextResolved();
+    await slotChanged();
 
     expect(layoutStates(item)).toEqual(HORIZONTAL);
   });
@@ -66,7 +69,7 @@ describe('mx-navigation-rail layout', () => {
     host.innerHTML =
       '<mx-navigation-rail aria-label="Main" expanded><mx-navigation-item href="#a">A</mx-navigation-item></mx-navigation-rail>';
     document.body.append(host);
-    await contextResolved();
+    await slotChanged();
 
     expect(layoutStates(host.querySelector('mx-navigation-item')!)).toEqual(
       HORIZONTAL,

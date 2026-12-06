@@ -45,8 +45,8 @@ describe('mx-connected-button-group defined before its members', () => {
     await import('../../src/button/button.ts');
     await nextFrame();
     const ends = [...document.querySelectorAll('mx-button')].map((member) => [
-      member.hasAttribute('data-first'),
-      member.hasAttribute('data-last'),
+      member.matches(':state(group-first)'),
+      member.matches(':state(group-last)'),
     ]);
 
     expect([undefinedBefore, ends]).toEqual([
@@ -56,6 +56,32 @@ describe('mx-connected-button-group defined before its members', () => {
         [false, false],
         [false, true],
       ],
+    ]);
+  });
+});
+
+// After the rows above have defined `mx-switch-button`, a member of a name
+// defined only after the group's last slot change: its subclass.
+describe('mx-connected-button-group with members defined after it', () => {
+  it('should give its values to the members once they are defined', async () => {
+    document.body.innerHTML = `<mx-connected-button-group size="large" disabled value="b">
+  <late-switch value="a">A</late-switch>
+  <late-switch value="b">B</late-switch>
+</mx-connected-button-group>`;
+    await nextFrame();
+    const SwitchButton = customElements.get('mx-switch-button')!;
+    customElements.define('late-switch', class extends SwitchButton {});
+    await nextFrame();
+
+    expect(
+      [...document.querySelectorAll('late-switch')].map((member) => [
+        member.matches(':state(large)'),
+        member.matches(':state(disabled)'),
+        member.hasAttribute('checked'),
+      ]),
+    ).toEqual([
+      [true, true, false],
+      [true, true, true],
     ]);
   });
 });

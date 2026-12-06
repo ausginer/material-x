@@ -1,7 +1,6 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { setOwnARIA, useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useContext } from '@ydinjs/core/controllers/useContext.js';
 import {
   ControlledElement,
   internals,
@@ -22,9 +21,9 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject, Simplify } from 'type-fest';
 import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { NAVIGATION_CTX, NAVIGATION_ELEMENTS } from './navigation-context.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
+import { navigationItems } from './utils.ts';
 
 export type NavigationItemProperties = Simplify<
   LinkableProps & SelectableProps
@@ -94,21 +93,8 @@ export default class NavigationItem extends NavigationItemConstructor {
       }),
     });
 
-    const setLayout = (isHorizontal: boolean): void => {
-      toggleState(innards, 'horizontal', isHorizontal);
-      toggleState(innards, 'vertical', !isHorizontal);
-    };
-
-    // A connection that no container answers drops the layout that an earlier
-    // container gave, and the item is vertical.
-    useContext(this, NAVIGATION_CTX, NAVIGATION_ELEMENTS, (subscribe) => {
-      if (subscribe) {
-        return subscribe(setLayout);
-      }
-
-      setLayout(false);
-      return undefined;
-    });
+    // A container finds the item by it, and lays it out.
+    navigationItems.set(this, {});
   }
 }
 

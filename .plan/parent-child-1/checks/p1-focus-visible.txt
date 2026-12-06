@@ -1,0 +1,35 @@
+# P-1 of parent-child-plan.md, read 2026-12-05 by the implementer at a9e88e8ae (material-x/parent-child-1), core built.
+# Probe: ../probes/p1-focus-visible.browser.test.ts.txt, copied to packages/material-x/tests/ and run alone, one engine at a time
+# (MX_TEST_ENGINES=<engine>, vitest run), then removed. Stand-in elements, no material-x code:
+#   p1-member: a delegatesFocus shadow root with a <button>; its own custom state focus-visible follows the button's
+#              :focus-visible on focusin, focusout and keydown (capture). keydownSync is the button's :focus-visible read
+#              synchronously inside that keydown.
+#   p1-group:  a <slot> with ::slotted(:state(focus-visible)) { outline-color: green }  -> slottedRule
+#   p1-split:  in its shadow tree, a p1-group of two p1-members, with
+#              p1-member:state(focus-visible) { color: red }                             -> splitDirectRule
+#              .host:has(> p1-member:state(focus-visible)) { background-color: blue }    -> splitHasRule
+# Steps: 1 Tab from a button before it; 2 a click on that button; 3 a pointer click on the member's control;
+#        4 then Shift; 5 then ArrowDown. Each read after a frame. The row throws its reading on purpose.
+== chromium
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+group {"1 Tab":{"controlFocusVisible":true,"state":true,"slottedRule":true},"2 focus elsewhere":{"controlFocusVisible":false,"state":false,"slottedRule":false},"3 pointer press":{"controlFocusVisible":false,"state":false,"slottedRule":false},"4 then Shift":{"controlFocusVisible":true,"state":true,"slottedRule":true,"keydownSync":[true]},"5 then ArrowDown":{"controlFocusVisible":true,"state":true,"slottedRule":true,"keydownSync":[true]}}
+split {"1 Tab":{"controlFocusVisible":true,"state":true,"slottedRule":true,"splitDirectRule":true,"splitHasRule":true},"2 focus elsewhere":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false},"3 pointer press":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false},"4 then Shift":{"controlFocusVisible":true,"state":true,"slottedRule":true,"splitDirectRule":true,"splitHasRule":true,"keydownSync":[true]},"5 then ArrowDown":{"controlFocusVisible":true,"state":true,"slottedRule":true,"splitDirectRule":true,"splitHasRule":true,"keydownSync":[true]}}
+== firefox
+Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+group {"1 Tab":{"controlFocusVisible":true,"state":true,"slottedRule":true},"2 focus elsewhere":{"controlFocusVisible":false,"state":false,"slottedRule":false},"3 pointer press":{"controlFocusVisible":false,"state":false,"slottedRule":false},"4 then Shift":{"controlFocusVisible":false,"state":false,"slottedRule":false,"keydownSync":[false]},"5 then ArrowDown":{"controlFocusVisible":false,"state":false,"slottedRule":false,"keydownSync":[false]}}
+split {"1 Tab":{"controlFocusVisible":true,"state":true,"slottedRule":true,"splitDirectRule":true,"splitHasRule":true},"2 focus elsewhere":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false},"3 pointer press":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false},"4 then Shift":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false,"keydownSync":[false]},"5 then ArrowDown":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false,"keydownSync":[false]}}
+== webkit
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+group {"1 Tab":{"controlFocusVisible":true,"state":true,"slottedRule":true},"2 focus elsewhere":{"controlFocusVisible":false,"state":false,"slottedRule":false},"3 pointer press":{"controlFocusVisible":false,"state":false,"slottedRule":false},"4 then Shift":{"controlFocusVisible":false,"state":false,"slottedRule":false,"keydownSync":[false]},"5 then ArrowDown":{"controlFocusVisible":true,"state":true,"slottedRule":true,"keydownSync":[true]}}
+split {"1 Tab":{"controlFocusVisible":true,"state":true,"slottedRule":true,"splitDirectRule":true,"splitHasRule":true},"2 focus elsewhere":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false},"3 pointer press":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false},"4 then Shift":{"controlFocusVisible":false,"state":false,"slottedRule":false,"splitDirectRule":false,"splitHasRule":false,"keydownSync":[false]},"5 then ArrowDown":{"controlFocusVisible":true,"state":true,"slottedRule":true,"splitDirectRule":true,"splitHasRule":true,"keydownSync":[true]}}
+
+# Reading
+# - In every step of every engine, state == controlFocusVisible, and slottedRule, splitDirectRule and splitHasRule
+#   equal state. So a member's own :state(focus-visible) is matched by ::slotted() in a group's sheet and by a
+#   selector in a split button's shadow tree, and it follows the control's :focus-visible, in Chromium 158,
+#   Firefox 159 and WebKit 27.2 (Safari 27.2), the current stable engines, RD-20's floor before 1.0.0.
+# - After a pointer press, whether a key makes the control itself :focus-visible is the engine's heuristic:
+#   Chromium, after Shift and after ArrowDown; WebKit, after ArrowDown and not after Shift; Firefox, after neither.
+#   The state follows the control in each case, and keydownSync shows the control's value is already the new one
+#   inside the keydown, so no later read is needed.
+# - P-1 holds: RD-126 property 10's form is the member's own custom state; the registration's fallback isn't needed.

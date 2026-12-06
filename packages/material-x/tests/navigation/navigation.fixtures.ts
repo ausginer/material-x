@@ -6,7 +6,7 @@ import '../../src/icon/icon.ts';
 import '../../src/navigation/navigation-bar.ts';
 import '../../src/navigation/navigation-item.ts';
 import '../../src/navigation/navigation-rail.ts';
-import { contextResolved, nextFrame } from '../browser.ts';
+import { slotChanged, nextFrame } from '../browser.ts';
 
 export type BarOptions = Readonly<{
   /** The bar's `layout`. Omitted, the items are vertical. */
@@ -86,7 +86,7 @@ export async function createBar({
 
   bar.append(...items);
   document.body.append(bar);
-  await contextResolved();
+  await slotChanged();
   await nextFrame();
 
   return { bar, items };
@@ -184,7 +184,7 @@ export async function createRail({
 
   rail.append(...items);
   document.body.append(rail);
-  await contextResolved();
+  await slotChanged();
   await nextFrame();
   // A page's rail has had its style computed when its user activates the menu.
   // An engine can start no transition on an element whose style it hasn't

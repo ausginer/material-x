@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { commands } from 'vitest/browser';
-import { contextResolved, nextFrame, settleAnimations } from '../browser.ts';
+import { slotChanged, nextFrame, settleAnimations } from '../browser.ts';
 
 /**
  * A disabled element inside a wrapper `<div>`, after a `<button>` that has the
@@ -56,7 +56,7 @@ export async function createDisabledFixture(
     element.toggleAttribute('disabled', true);
   }
 
-  await contextResolved();
+  await slotChanged();
   await nextFrame();
   outside.focus();
   const [parts, pressed] = selectParts(element);

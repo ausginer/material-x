@@ -56,7 +56,7 @@ const PARTS = ':is(mx-button, mx-icon-button)';
  * whatever their specificity. A hovered part of an enabled split button, and a
  * part with the keyboard's focus, take the hovered package: Material gives no
  * focused inner corner and draws it as the hovered one. A part's host matches
- * `:focus` and never `:focus-visible`, so the keyboard's focus is the group's
+ * `:focus` and never `:focus-visible`, so the keyboard's focus is the part's
  * `focus-visible` state. Only a pressed part of an enabled split button takes
  * the pressed package.
  *
@@ -79,7 +79,7 @@ function createPartRenderer(size: Sizes): DeclarationBlockRenderer {
           declarations,
           selectors: [
             `${host} ${PARTS}:hover${notDisabled}`,
-            `${host} :where(mx-connected-button-group:state(focus-visible)) > ${PARTS}:focus`,
+            `${host} ${PARTS}:state(focus-visible)`,
           ],
         };
       case 'pressed':

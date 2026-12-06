@@ -158,7 +158,6 @@ All controllers are registered with `use(host, controller)` in the constructor.
 | `@ydinjs/core/controllers/useShadowDOM.js` | Attach shadow root, adopt stylesheets |
 | `@ydinjs/core/controllers/useAttributes.js` | Mirror host attributes to an internal element |
 | `@ydinjs/core/controllers/useARIA.js` | Sync `aria-*` host attributes to a target element; `setOwnARIA` sets the component's own value under the host's |
-| `@ydinjs/core/controllers/useContext.js` | Lightweight provider / consumer context |
 | `@ydinjs/core/controllers/useEvents.js` | Declarative event listener registration |
 | `@ydinjs/core/controllers/useClickActivation.js` | Replace a click on the host with a click on its internal native control |
 | `@ydinjs/core/controllers/useFormActivation.js` | Submit or reset the host's form, as a native submit or reset button does |

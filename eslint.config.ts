@@ -1,10 +1,16 @@
-import { defineConfig, type Config } from 'eslint/config';
+import { defineConfig, globalIgnores, type Config } from 'eslint/config';
 import oxlint from 'eslint-plugin-oxlint';
 import base from './eslint.base.config.ts';
 
 const config: readonly Config[] = defineConfig(
   ...base,
   ...oxlint.buildFromOxlintConfigFile('./.oxlintrc.json'),
+  // oxlint lints an `.astro` file's scripts. ESLint has no parser for the
+  // file, and the configurations above take oxlint's globs, which name it
+  // (`repo:RD-138` property 5). The ignore is here and not in
+  // `eslint.base.config.ts`, which `just oxlint-migrate` turns into oxlint's
+  // own ignores.
+  globalIgnores(['**/*.astro']),
   {
     // disable rules duplicated in Oxlint but not handled by
     // `buildFromOxlintConfigFile`.

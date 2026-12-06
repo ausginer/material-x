@@ -1,23 +1,19 @@
 import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
+import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
   AnyElement,
   attribute,
-  converters,
   type Props,
 } from '@ydinjs/core/traits/attribute-traits.js';
 import { trait, type Composed } from '@ydinjs/core/traits/composition.js';
-import {
+import type {
   Disableable,
-  type DisableableProps,
+  DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
-import {
-  BUTTON_GROUP_CTX,
-  BUTTON_GROUP_ELEMENTS,
-} from '../button-group/button-group-context.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
@@ -27,7 +23,6 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
-import { useContext } from '../core/utils/useContext.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import disabledStyles from './styles/default/disabled.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -53,6 +48,48 @@ export class ButtonLike extends AnyElement {
 export type ButtonLikeProps = Props<typeof ButtonLike>;
 
 type ButtonLikeAttribute = 'color' | 'size' | 'shape';
+
+/** The attributes whose values a button group gives its members. */
+export type GroupAttribute = ButtonLikeAttribute | 'disabled' | 'value';
+
+/** What a button group reaches of its member. */
+export type GroupMember = Readonly<{
+  /**
+   * Takes the group's value of `attr`: its attribute's value, `null` when the
+   * group has none.
+   */
+  receive: (attr: GroupAttribute, value: string | null) => void;
+  /** Drops the values of the group that the member left. */
+  leave: () => void;
+}> & {
+  /**
+   * The release of the group that holds the member, as `useChildren`'s `Held`
+   * keeps it. It isn't imported, because this module's declaration is
+   * published and would then import `useChildren`'s module.
+   */
+  release?: (() => void) | undefined;
+};
+
+/**
+ * The receiver of each member of the button family, which a button group
+ * finds its members by. It maps an element to its own receiver.
+ *
+ * @internal
+ */
+export const groupMembers: WeakMap<Element, GroupMember> = new WeakMap<
+  Element,
+  GroupMember
+>();
+
+/**
+ * Takes a group's `value`, for a member that has one, with the group's
+ * previous `value`. The first value after a member joins a group comes from
+ * `null`.
+ */
+export type GroupValueCallback = (
+  oldValue: string | null,
+  newValue: string | null,
+) => void;
 
 /**
  * The traits of a button and of an element that gives them to its buttons,
@@ -120,12 +157,9 @@ export function useButtonCore(
  * passes: the host's ARIA, focus and ripple.
  *
  * A button's `disabled`, `color`, `size` and `shape` each have two sources:
- * the button's own attribute and the value of its button group. Each
- * connection resolves the group: the values of a group that answers replace
- * the earlier group's when they reach the button, and a connection that no
- * group answers drops them. So a disconnected button, and a button moved into
- * another group before that group's values arrive, keep the earlier group's
- * values.
+ * the button's own attribute and the value of its button group. The group
+ * gives its values through the button's receiver in `groupMembers`, and drops
+ * them when the button leaves it. `onGroupValue` takes the group's `value`.
  *
  * The button is disabled when either source is set. One function writes the
  * `disabled` custom state and the target's treatment from both sources. The
@@ -134,6 +168,9 @@ export function useButtonCore(
  *
  * `setDisabled` is the treatment, and by default toggles the target's
  * `disabled` attribute, which disables a `<button>`.
+ *
+ * The `focus-visible` custom state follows the target's `:focus-visible`,
+ * which the host never matches, so that a group's styles can read it.
  */
 export function useButtonBehavior(
   host: ButtonCore,
@@ -141,6 +178,7 @@ export function useButtonBehavior(
   ripple: HTMLElement,
   setDisabled: (disabled: boolean) => void = (disabled) =>
     target.toggleAttribute('disabled', disabled),
+  onGroupValue?: GroupValueCallback,
 ): void {
   useARIA(host, target);
 
@@ -159,11 +197,10 @@ export function useButtonBehavior(
 
   // The group's current value of each attribute, `null` when no group gives
   // one.
-  const groupValues: Record<ButtonLikeAttribute, string | null> = {
-    color: null,
-    size: null,
-    shape: null,
-  };
+  const groupValues: Record<
+    Exclude<GroupAttribute, 'disabled'>,
+    string | null
+  > = { color: null, size: null, shape: null, value: null };
 
   // Writes the custom state of an attribute when one of its two sources
   // changes. Both sources can name the same state, so a source's change
@@ -193,23 +230,44 @@ export function useButtonBehavior(
     disabled: updateDisabled,
   });
 
-  useContext(
-    host,
-    BUTTON_GROUP_CTX,
-    BUTTON_GROUP_ELEMENTS,
-    { ...converters(ButtonLike), ...converters(Disableable) },
-    (attr, _, newValue) => {
-      if (attr === 'disabled') {
-        isGroupDisabled = newValue as boolean;
-        updateDisabled();
+  const receive = (attr: GroupAttribute, value: string | null) => {
+    if (attr === 'disabled') {
+      isGroupDisabled = value !== null;
+      updateDisabled();
+    } else {
+      const groupValue = groupValues[attr];
+      groupValues[attr] = value;
+
+      if (attr === 'value') {
+        onGroupValue?.(groupValue, value);
       } else {
-        // A connection's first delivery has `null` as its old value, whatever
-        // the previous group gave, so the kept value is the one to replace,
-        // and the delivery's old value isn't read.
-        const groupValue = groupValues[attr];
-        groupValues[attr] = newValue as string | null;
-        updateState(groupValue, groupValues[attr], host[attr]);
+        updateState(groupValue, value, host[attr]);
       }
+    }
+  };
+
+  groupMembers.set(host, {
+    receive,
+    leave() {
+      receive('color', null);
+      receive('size', null);
+      receive('shape', null);
+      receive('disabled', null);
+      groupValues.value = null;
     },
-  );
+  });
+
+  // After a pointer press, a key can make the focused control match
+  // `:focus-visible` without a `focusin`. In a `keydown`, the control already
+  // matches as the key makes it, and a listener of the host's ancestors runs
+  // after this one.
+  const updateFocusVisible = () => {
+    toggleState(innards, 'focus-visible', target.matches(':focus-visible'));
+  };
+
+  useEvents(host, {
+    focusin: updateFocusVisible,
+    focusout: updateFocusVisible,
+    keydown: updateFocusVisible,
+  });
 }

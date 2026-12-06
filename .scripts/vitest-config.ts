@@ -191,6 +191,7 @@ type WorkspaceTestConfigOptions = Readonly<{
   viteTraitsPluginRoot: URL;
   viteCustomElementAssetsRoot: URL;
   mutatorRoot: URL;
+  siteRoot: URL;
 }>;
 
 type Engine = 'chromium' | 'firefox' | 'webkit' | 'safari';
@@ -757,6 +758,45 @@ function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
   ];
 }
 
+/**
+ * The site's rows, which drive Playwright from Node against the built site
+ * served at its base path, because a row loads whole pages, some of them with
+ * scripts disabled (`repo:RD-139` property 11). One project per engine that
+ * `MX_TEST_ENGINES` lists, as a browser project is, named as one is; Safari has
+ * none, because Playwright doesn't drive it. The global setup builds the site,
+ * and the toolchain's gates run once, in the Chromium project.
+ */
+function createSiteTestProjects(root: URL, scope?: string): UserConfig[] {
+  const name = scopedName('rows', scope);
+
+  return engines
+    .filter((engine) => engine !== 'safari')
+    .map((engine) =>
+      mergeConfig(createTestBaseConfig(root), {
+        test: {
+          name: engine === 'chromium' ? name : `${name}/${engine}`,
+          include: [
+            'tests/rows/**/*.node.test.ts',
+            ...(engine === 'chromium' ? ['tests/gates.node.test.ts'] : []),
+          ],
+          env: { SITE_ENGINE: engine },
+          testTimeout: 30_000,
+          hookTimeout: 60_000,
+          globalSetup: ['tests/support/build-site.node.ts'],
+          setupFiles: ['tests/support/require-build.ts'],
+        },
+      }),
+    );
+}
+
+export function createSiteTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(createSiteTestProjects(root)),
+    },
+  };
+}
+
 export function createMutatorTestConfig(root: URL): UserConfig {
   return {
     test: {
@@ -924,6 +964,7 @@ export function createWorkspaceTestConfig(
           'vite-custom-element-assets',
         ),
         ...createMutatorTestProjects(options.mutatorRoot, 'mutator'),
+        ...createSiteTestProjects(options.siteRoot, 'site'),
         repoNode,
       ]),
     },

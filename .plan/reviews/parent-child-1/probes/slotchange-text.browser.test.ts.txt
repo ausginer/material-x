@@ -1,0 +1,22 @@
+import { expect, it } from 'vitest';
+import { nextFrame } from './browser.ts';
+
+// Reviewer's probe for #572: does a change of a slotted text node's data fire
+// `slotchange`?
+it('counts slotchange events for a text node data change', async () => {
+  const host = document.createElement('div');
+  host.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>';
+  host.append('Apple');
+  document.body.append(host);
+  await nextFrame();
+  let count = 0;
+  host.shadowRoot!.querySelector('slot')!.addEventListener('slotchange', () => {
+    count += 1;
+  });
+
+  (host.firstChild as Text).data = 'Apricot';
+  await nextFrame();
+  host.remove();
+
+  expect(count).toBe(0);
+});

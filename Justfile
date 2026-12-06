@@ -136,18 +136,19 @@ release-check NAME:
 # Type checking
 # ---------------------------------------------------------------------------
 
-# Type-check the nine packages, then the root program: the repository's own
+# Type-check the ten packages, then the root program: the repository's own
 # scripts, its Storybook configuration and its root configuration files. The
 # root check runs after the package checks, never beside one (`repo:RD-92`).
 #
 # The root program reads the built declarations of six packages and
 # material-x's custom elements manifest. The package checks build the six,
 # through `typecheck`'s `^build`: box-quad, core, drag and tproc, and the two
-# Vite plugins, which the packages list as implicit dependencies. The next line
+# Vite plugins, which the packages list as implicit dependencies. The site's
+# check builds material-x, whose declarations it reads. The next line
 # writes the manifest, which `.storybook/docs/` imports. A missing input fails
 # the check with TS2307.
 typecheck:
-    nx run-many -t typecheck --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x --skipNxCache
+    nx run-many -t typecheck --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
     tsrs -p tsconfig.json --noEmit
 
@@ -166,12 +167,12 @@ typecheck-declarations:
 # One authority over the whole tree: `oxfmt` writes every file type it
 # supports, Markdown included, so no file is offered to a second formatter.
 fmt:
-    nx run-many -t fmt --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x --skipNxCache
+    nx run-many -t fmt --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
     oxfmt . '!packages/**'
 
 # Check formatting everywhere without writing — the same single authority
 fmt-check:
-    nx run-many -t fmt:check --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x --skipNxCache
+    nx run-many -t fmt:check --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
     oxfmt --check . '!packages/**'
 
 # ---------------------------------------------------------------------------
@@ -182,14 +183,14 @@ fmt-check:
 # package's lint builds what its imports resolve to first, and the Storybook
 # sources read material-x's custom elements manifest.
 lint:
-    nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x --skipNxCache
+    nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
     oxlint --ignore-pattern 'packages/**' .
     eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' .
 
 # Lint and auto-fix everywhere
 lint-fix:
-    nx run-many -t lint:fix --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x --skipNxCache
+    nx run-many -t lint:fix --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
     oxlint --fix --ignore-pattern 'packages/**' .
     eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' --fix .

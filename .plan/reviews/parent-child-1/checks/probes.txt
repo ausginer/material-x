@@ -1,0 +1,44 @@
+# #572's regression probes, by the reviewer, 2026-12-06
+
+Probe file: `probes/regressions.browser.test.ts.txt`, copied to `packages/material-x/tests/zz-review-probe.browser.test.ts` for each run and removed after it. _Probe Q_ moves a child from a connected parent into a parent that isn't in the document and then appends that parent, in one task. _Control Q_ is the same with a frame between the move and the append. _Probe L_ changes the text inside a `<span>` that is an option's label.
+
+## At the head (`b42a192d5` sources), MX_TEST_ENGINES=<engine>
+
+== chromium
+     × button group: takes the second group’s values 434ms
+     × navigation bar: takes the second bar’s layout 117ms
+     × sortable list: takes the second list’s semantics 108ms
+     × select: follows the label of an option it took 131ms
+     × changes the select’s field 91ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 4 passed (9)
+== firefox
+     × button group: takes the second group’s values 385ms
+     × navigation bar: takes the second bar’s layout 348ms
+     × sortable list: takes the second list’s semantics 152ms
+     × select: follows the label of an option it took 178ms
+     × changes the select’s field 112ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 4 passed (9)
+== webkit
+     × button group: takes the second group’s values 377ms
+     × navigation bar: takes the second bar’s layout 101ms
+     × sortable list: takes the second list’s semantics 113ms
+     × select: follows the label of an option it took 127ms
+     × changes the select’s field 86ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 4 passed (9)
+
+Each engine: the 4 rows of control Q pass.
+
+## At `be61282f7`, the unit's start (main at `78e43f05b` merged), Chromium
+
+Slot c checked out detached at `be61282f7`, core rebuilt there with `aube exec just build`, and the probe run with `:state(horizontal)`, the state the item wrote then, in place of `:state(layout-horizontal)`. Then the branch was checked out again, core rebuilt, and the stale built `useContext` and `emitter` files removed.
+
+      Tests  9 passed (9)
+
+## slotchange on a text node's data, `probes/slotchange-text.browser.test.ts.txt`
+
+- chromium: 1 passed (no slotchange)
+- firefox: 1 passed (no slotchange)
+- webkit: failed, expected 1 to be +0: WebKit fires slotchange when a slotted text node's data changes

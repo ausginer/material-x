@@ -125,11 +125,10 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
 }
 
 /**
- * Lets a context consumer that connected under an already defined custom
- * element parent resolve its provider. The lookup waits for the parent's
- * definition, so it runs a microtask after the connect.
+ * Lets a parent read its slot after a change of its children. The slot's
+ * `slotchange` runs in a microtask queued by the change.
  */
-export async function contextResolved(): Promise<void> {
+export async function slotChanged(): Promise<void> {
   await Promise.resolve();
 }
 

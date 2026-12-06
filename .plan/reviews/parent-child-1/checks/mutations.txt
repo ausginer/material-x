@@ -1,0 +1,286 @@
+# #572's mutations in the three engines, by the reviewer, 2026-12-06
+
+Tree: `b42a192d5` sources (`984409842` changes only records), slot c. Run: `.plan/reviews/parent-child-1/probes/mutate.sh <engine>`, with the mutations of `probes/mutations.py`, one engine at a time. Each line is the mutation's summary, then each failing row.
+
+## chromium
+
+== chromium T1-no-wait: Tests  6 failed | 17 passed (23)
+tests/button-group/button-group-late-switch.browser.test.ts:36 > mx-connected-button-group defined before its members > should mark the ends where a page hides the members until they are defined
+tests/button-group/button-group-late-switch.browser.test.ts:66 > mx-connected-button-group with members defined after it > should give its values to the members once they are defined
+tests/list/sortable-list-item-order.browser.test.ts:9 > mx-sortable-list with items defined after its last slot change > should give the items its semantics
+tests/navigation/navigation-item-order.browser.test.ts:10 > navigation containers with items defined after their last slot change > should lay the items out
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+tests/select/select-option-order.browser.test.ts:11 > mx-select with an option defined after its last slot change > should show the option that its value selects
+== chromium T2-no-leave: Tests  15 failed | 20 passed (35)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:182 > mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+tests/button-group/button-group-leave.browser.test.ts:182 > mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+tests/parent-child.browser.test.ts:111 > a child that leaves its parent > should lose a sortable list's semantics when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:129 > a child that leaves its parent > should lose a navigation bar's layout when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:38 > a child that leaves its parent > should lose a button group's values when its slot attribute unassigns it
+== chromium T3-any-element: Tests  5 failed | 12 passed (17)
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-connected-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-select and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-sortable-list and get nothing, with no error
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+== chromium T4-data-first: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-connected-button-group’s elements through a press, a hidden change and a slot change
+== chromium T4-inline-style: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-button-group’s elements through a press, a hidden change and a slot change
+== chromium T5-subtree: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:256 > the connected group’s ends > should not move for a hidden element inside a member
+== chromium T6-focus-any: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:275 > a member’s keyboard focus > should follow its control’s :focus-visible
+== chromium T7-no-text: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:299 > an option’s label > should change the field of the select when its text changes
+== chromium M-ends: Tests  9 failed | 58 passed (67)
+tests/button-group/button-group-late-switch.browser.test.ts:36 > mx-connected-button-group defined before its members > should mark the ends where a page hides the members until they are defined
+tests/button-group/button-group.browser.test.ts:235 > mx-connected-button-group with whitespace between its buttons > should mark the first and last buttons
+tests/button-group/button-group.browser.test.ts:267 > mx-connected-button-group slot bookkeeping > should mark the first and last children
+tests/button-group/button-group.browser.test.ts:284 > mx-connected-button-group slot bookkeeping > should re-mark the edges when the children change
+tests/button-group/button-group.browser.test.ts:488 > mx-connected-button-group with members that cannot take focus > should be entered at the second member when the first is hidden while an ancestor is hidden
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with an added button > should have the end shapes on the end buttons when the content changes while it is out of the document
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with an added button > should have the end shapes on the end buttons when the content is there in a task before its first con…
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with the rest after the first button is remo… > should have the end shapes on the end buttons when the content changes while it is out of the document
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with the rest after the first button is remo… > should have the end shapes on the end buttons when the content is there in a task before its first con…
+== chromium M-pressed: Tests  2 failed | 33 passed (35)
+tests/button-group/button-group.browser.test.ts:142 > mx-button-group press interaction > should shrink the neighbours of the pressed button
+tests/button-group/button-group.browser.test.ts:200 > mx-button-group with whitespace between its buttons > should shrink the neighbours of the pressed button
+== chromium M-layout: Tests  10 failed | 42 passed (52)
+tests/navigation/navigation-bar.browser.test.ts:22 > mx-navigation-bar layout > should give its items the horizontal state with layout="horizontal"
+tests/navigation/navigation-bar.browser.test.ts:28 > mx-navigation-bar layout > should follow a change of layout
+tests/navigation/navigation-bar.browser.test.ts:41 > mx-navigation-bar layout > should give a moved item the layout of its new bar
+tests/navigation/navigation-bar.browser.test.ts:55 > mx-navigation-bar layout > should give an item added later the layout
+tests/navigation/navigation-item.browser.test.ts:116 > mx-navigation-item layout > should take the vertical layout when moved from a horizontal bar to a collapsed rail
+tests/navigation/navigation-rail.browser.test.ts:259 > mx-navigation-rail width transition > should be between the two widths at a tenth of the transition, with horizontal items
+tests/navigation/navigation-rail.browser.test.ts:38 > mx-navigation-rail layout > should give its items the horizontal state while expanded
+tests/navigation/navigation-rail.browser.test.ts:44 > mx-navigation-rail layout > should follow a change of expanded at once
+tests/navigation/navigation-rail.browser.test.ts:57 > mx-navigation-rail layout > should give an item appended to an expanded rail the horizontal state
+tests/navigation/navigation-rail.browser.test.ts:67 > mx-navigation-rail layout > should give its items their layout from the parsed expanded attribute
+== chromium M-split-focus: Tests  10 failed | 117 passed (127)
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners with keyboard focus
+== chromium M-group-focus: Tests  17 failed | 33 passed (50)
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-icon-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-icon-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-link-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-link-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-icon-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-icon-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:185 > focus indicator in a connected group > of mx-split-button > should not be covered on the right of the leading button
+tests/button-group/button-group-focus.spec.browser.test.ts:400 > connected group stacking context > should exist after Tab
+tests/button-group/button-group-focus.spec.browser.test.ts:408 > connected group stacking context > should exist with keyboard focus on the last button of mx-connected-button-group
+tests/button-group/button-group-focus.spec.browser.test.ts:408 > connected group stacking context > should exist with keyboard focus on the last button of mx-split-button
+tests/button-group/button-group-focus.spec.browser.test.ts:417 > connected group stacking context > should not exist after Tab and then a click on another button
+tests/button-group/button-group-focus.spec.browser.test.ts:436 > connected group stacking context > should follow the focused control after a click and a letter
+tests/button-group/button-group-focus.spec.browser.test.ts:444 > connected group stacking context > should exist after a click on a switch button and an arrow
+
+## firefox
+
+== firefox T1-no-wait: Tests  6 failed | 17 passed (23)
+tests/button-group/button-group-late-switch.browser.test.ts:36 > mx-connected-button-group defined before its members > should mark the ends where a page hides the members until they are defined
+tests/button-group/button-group-late-switch.browser.test.ts:66 > mx-connected-button-group with members defined after it > should give its values to the members once they are defined
+tests/list/sortable-list-item-order.browser.test.ts:9 > mx-sortable-list with items defined after its last slot change > should give the items its semantics
+tests/navigation/navigation-item-order.browser.test.ts:10 > navigation containers with items defined after their last slot change > should lay the items out
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+tests/select/select-option-order.browser.test.ts:11 > mx-select with an option defined after its last slot change > should show the option that its value selects
+== firefox T2-no-leave: Tests  15 failed | 20 passed (35)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:182 > mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+tests/button-group/button-group-leave.browser.test.ts:182 > mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+tests/parent-child.browser.test.ts:111 > a child that leaves its parent > should lose a sortable list's semantics when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:129 > a child that leaves its parent > should lose a navigation bar's layout when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:38 > a child that leaves its parent > should lose a button group's values when its slot attribute unassigns it
+== firefox T3-any-element: Tests  5 failed | 12 passed (17)
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-connected-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-select and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-sortable-list and get nothing, with no error
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+== firefox T4-data-first: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-connected-button-group’s elements through a press, a hidden change and a slot change
+== firefox T4-inline-style: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-button-group’s elements through a press, a hidden change and a slot change
+== firefox T5-subtree: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:256 > the connected group’s ends > should not move for a hidden element inside a member
+== firefox T6-focus-any: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:275 > a member’s keyboard focus > should follow its control’s :focus-visible
+== firefox T7-no-text: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:299 > an option’s label > should change the field of the select when its text changes
+== firefox M-ends: Tests  9 failed | 58 passed (67)
+tests/button-group/button-group-late-switch.browser.test.ts:36 > mx-connected-button-group defined before its members > should mark the ends where a page hides the members until they are defined
+tests/button-group/button-group.browser.test.ts:235 > mx-connected-button-group with whitespace between its buttons > should mark the first and last buttons
+tests/button-group/button-group.browser.test.ts:267 > mx-connected-button-group slot bookkeeping > should mark the first and last children
+tests/button-group/button-group.browser.test.ts:284 > mx-connected-button-group slot bookkeeping > should re-mark the edges when the children change
+tests/button-group/button-group.browser.test.ts:488 > mx-connected-button-group with members that cannot take focus > should be entered at the second member when the first is hidden while an ancestor is hidden
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with an added button > should have the end shapes on the end buttons when the content changes while it is out of the document
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with an added button > should have the end shapes on the end buttons when the content is there in a task before its first con…
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with the rest after the first button is remo… > should have the end shapes on the end buttons when the content changes while it is out of the document
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with the rest after the first button is remo… > should have the end shapes on the end buttons when the content is there in a task before its first con…
+== firefox M-pressed: Tests  2 failed | 33 passed (35)
+tests/button-group/button-group.browser.test.ts:142 > mx-button-group press interaction > should shrink the neighbours of the pressed button
+tests/button-group/button-group.browser.test.ts:200 > mx-button-group with whitespace between its buttons > should shrink the neighbours of the pressed button
+== firefox M-layout: Tests  10 failed | 40 passed | 2 skipped (52)
+tests/navigation/navigation-bar.browser.test.ts:22 > mx-navigation-bar layout > should give its items the horizontal state with layout="horizontal"
+tests/navigation/navigation-bar.browser.test.ts:28 > mx-navigation-bar layout > should follow a change of layout
+tests/navigation/navigation-bar.browser.test.ts:41 > mx-navigation-bar layout > should give a moved item the layout of its new bar
+tests/navigation/navigation-bar.browser.test.ts:55 > mx-navigation-bar layout > should give an item added later the layout
+tests/navigation/navigation-item.browser.test.ts:116 > mx-navigation-item layout > should take the vertical layout when moved from a horizontal bar to a collapsed rail
+tests/navigation/navigation-rail.browser.test.ts:259 > mx-navigation-rail width transition > should be between the two widths at a tenth of the transition, with horizontal items
+tests/navigation/navigation-rail.browser.test.ts:38 > mx-navigation-rail layout > should give its items the horizontal state while expanded
+tests/navigation/navigation-rail.browser.test.ts:44 > mx-navigation-rail layout > should follow a change of expanded at once
+tests/navigation/navigation-rail.browser.test.ts:57 > mx-navigation-rail layout > should give an item appended to an expanded rail the horizontal state
+tests/navigation/navigation-rail.browser.test.ts:67 > mx-navigation-rail layout > should give its items their layout from the parsed expanded attribute
+== firefox M-split-focus: Tests  10 failed | 117 passed (127)
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners with keyboard focus
+== firefox M-group-focus: Tests  16 failed | 34 passed (50)
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-icon-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-icon-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-link-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-link-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-icon-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-icon-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:185 > focus indicator in a connected group > of mx-split-button > should not be covered on the right of the leading button
+tests/button-group/button-group-focus.spec.browser.test.ts:400 > connected group stacking context > should exist after Tab
+tests/button-group/button-group-focus.spec.browser.test.ts:408 > connected group stacking context > should exist with keyboard focus on the last button of mx-connected-button-group
+tests/button-group/button-group-focus.spec.browser.test.ts:408 > connected group stacking context > should exist with keyboard focus on the last button of mx-split-button
+tests/button-group/button-group-focus.spec.browser.test.ts:417 > connected group stacking context > should not exist after Tab and then a click on another button
+tests/button-group/button-group-focus.spec.browser.test.ts:444 > connected group stacking context > should exist after a click on a switch button and an arrow
+
+## webkit
+
+== webkit T1-no-wait: Tests  6 failed | 17 passed (23)
+tests/button-group/button-group-late-switch.browser.test.ts:36 > mx-connected-button-group defined before its members > should mark the ends where a page hides the members until they are defined
+tests/button-group/button-group-late-switch.browser.test.ts:66 > mx-connected-button-group with members defined after it > should give its values to the members once they are defined
+tests/list/sortable-list-item-order.browser.test.ts:9 > mx-sortable-list with items defined after its last slot change > should give the items its semantics
+tests/navigation/navigation-item-order.browser.test.ts:10 > navigation containers with items defined after their last slot change > should lay the items out
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+tests/select/select-option-order.browser.test.ts:11 > mx-select with an option defined after its last slot change > should show the option that its value selects
+== webkit T2-no-leave: Tests  15 failed | 20 passed (35)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-link-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-switch-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:160 > a button moved out of a disabled mx-connected-button-group > mx-switch-icon-button > should be disabled exactly when its own disabled is set, after the move, own on and own off (#413)
+tests/button-group/button-group-leave.browser.test.ts:182 > mx-button moved out of mx-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+tests/button-group/button-group-leave.browser.test.ts:182 > mx-button moved out of mx-connected-button-group with a colour, size and shape > should have no colour, size or shape state without its own (#413)
+tests/parent-child.browser.test.ts:111 > a child that leaves its parent > should lose a sortable list's semantics when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:129 > a child that leaves its parent > should lose a navigation bar's layout when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:38 > a child that leaves its parent > should lose a button group's values when its slot attribute unassigns it
+== webkit T3-any-element: Tests  5 failed | 12 passed (17)
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-connected-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-select and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-sortable-list and get nothing, with no error
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+== webkit T4-data-first: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-connected-button-group’s elements through a press, a hidden change and a slot change
+== webkit T4-inline-style: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-button-group’s elements through a press, a hidden change and a slot change
+== webkit T5-subtree: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:256 > the connected group’s ends > should not move for a hidden element inside a member
+== webkit T6-focus-any: Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:275 > a member’s keyboard focus > should follow its control’s :focus-visible
+== webkit T7-no-text: Tests  17 passed (17)
+== webkit M-ends: Tests  9 failed | 58 passed (67)
+tests/button-group/button-group-late-switch.browser.test.ts:36 > mx-connected-button-group defined before its members > should mark the ends where a page hides the members until they are defined
+tests/button-group/button-group.browser.test.ts:235 > mx-connected-button-group with whitespace between its buttons > should mark the first and last buttons
+tests/button-group/button-group.browser.test.ts:267 > mx-connected-button-group slot bookkeeping > should mark the first and last children
+tests/button-group/button-group.browser.test.ts:284 > mx-connected-button-group slot bookkeeping > should re-mark the edges when the children change
+tests/button-group/button-group.browser.test.ts:488 > mx-connected-button-group with members that cannot take focus > should be entered at the second member when the first is hidden while an ancestor is hidden
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with an added button > should have the end shapes on the end buttons when the content changes while it is out of the document
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with an added button > should have the end shapes on the end buttons when the content is there in a task before its first con…
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with the rest after the first button is remo… > should have the end shapes on the end buttons when the content changes while it is out of the document
+tests/slotted-content.browser.test.ts:172 > mx-connected-button-group buttons > with the rest after the first button is remo… > should have the end shapes on the end buttons when the content is there in a task before its first con…
+== webkit M-pressed: Tests  2 failed | 33 passed (35)
+tests/button-group/button-group.browser.test.ts:142 > mx-button-group press interaction > should shrink the neighbours of the pressed button
+tests/button-group/button-group.browser.test.ts:200 > mx-button-group with whitespace between its buttons > should shrink the neighbours of the pressed button
+== webkit M-layout: Tests  10 failed | 40 passed | 2 skipped (52)
+tests/navigation/navigation-bar.browser.test.ts:22 > mx-navigation-bar layout > should give its items the horizontal state with layout="horizontal"
+tests/navigation/navigation-bar.browser.test.ts:28 > mx-navigation-bar layout > should follow a change of layout
+tests/navigation/navigation-bar.browser.test.ts:41 > mx-navigation-bar layout > should give a moved item the layout of its new bar
+tests/navigation/navigation-bar.browser.test.ts:55 > mx-navigation-bar layout > should give an item added later the layout
+tests/navigation/navigation-item.browser.test.ts:116 > mx-navigation-item layout > should take the vertical layout when moved from a horizontal bar to a collapsed rail
+tests/navigation/navigation-rail.browser.test.ts:259 > mx-navigation-rail width transition > should be between the two widths at a tenth of the transition, with horizontal items
+tests/navigation/navigation-rail.browser.test.ts:38 > mx-navigation-rail layout > should give its items the horizontal state while expanded
+tests/navigation/navigation-rail.browser.test.ts:44 > mx-navigation-rail layout > should follow a change of expanded at once
+tests/navigation/navigation-rail.browser.test.ts:57 > mx-navigation-rail layout > should give an item appended to an expanded rail the horizontal state
+tests/navigation/navigation-rail.browser.test.ts:67 > mx-navigation-rail layout > should give its items their layout from the parsed expanded attribute
+== webkit M-split-focus: Tests  10 failed | 117 passed (127)
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners with keyboard focus
+tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners with keyboard focus
+== webkit M-group-focus: Tests  17 failed | 33 passed (50)
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-icon-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-icon-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-link-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-link-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-icon-button > should not be covered on the right of the first button
+tests/button-group/button-group-focus.spec.browser.test.ts:173 > focus indicator in a connected group > of mx-switch-icon-button > should not be covered on the right of the middle button
+tests/button-group/button-group-focus.spec.browser.test.ts:185 > focus indicator in a connected group > of mx-split-button > should not be covered on the right of the leading button
+tests/button-group/button-group-focus.spec.browser.test.ts:400 > connected group stacking context > should exist after Tab
+tests/button-group/button-group-focus.spec.browser.test.ts:408 > connected group stacking context > should exist with keyboard focus on the last button of mx-connected-button-group
+tests/button-group/button-group-focus.spec.browser.test.ts:408 > connected group stacking context > should exist with keyboard focus on the last button of mx-split-button
+tests/button-group/button-group-focus.spec.browser.test.ts:417 > connected group stacking context > should not exist after Tab and then a click on another button
+tests/button-group/button-group-focus.spec.browser.test.ts:436 > connected group stacking context > should follow the focused control after a click and a letter
+tests/button-group/button-group-focus.spec.browser.test.ts:444 > connected group stacking context > should exist after a click on a switch button and an arrow

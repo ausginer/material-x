@@ -1,0 +1,177 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import '../src/button-group/button-group.ts';
+import '../src/button/button.ts';
+import '../src/list/list-item.ts';
+import '../src/list/sortable-list.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import { nextFrame } from './browser.ts';
+
+// Reviewer's probes for #572, not a row of the unit.
+
+const DESCRIPTION = 'Use the arrow keys to move';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+function mount(html: string): HTMLElement {
+  const host = document.createElement('div');
+  host.innerHTML = html;
+  document.body.append(host);
+  return host;
+}
+
+/**
+ * Moves the first parent's child into `second`, a parent that isn't in the
+ * document, and then puts `second` in the document, in one task.
+ */
+async function moveIntoDetached(
+  first: string,
+  second: string,
+  child: string,
+  settle = false,
+): Promise<[HTMLElement, HTMLElement]> {
+  const host = mount(first);
+  await nextFrame();
+  const element = host.querySelector<HTMLElement>(child)!;
+  const template = document.createElement('template');
+  template.innerHTML = second;
+  const parent = template.content.firstElementChild! as HTMLElement;
+  document.adoptNode(parent);
+
+  parent.append(element);
+  if (settle) {
+    // Control: the first parent's slot change runs before the second connects.
+    await nextFrame();
+  }
+  document.body.append(parent);
+  await nextFrame();
+  await nextFrame();
+  return [parent, element];
+}
+
+describe('probe Q: a child moved into a parent before it connects', () => {
+  it('button group: takes the second group’s values', async () => {
+    const [, button] = await moveIntoDetached(
+      '<mx-button-group size="large"><mx-button>A</mx-button></mx-button-group>',
+      '<mx-button-group size="xsmall" disabled></mx-button-group>',
+      'mx-button',
+    );
+
+    expect({
+      large: button.matches(':state(large)'),
+      xsmall: button.matches(':state(xsmall)'),
+      disabled: button.matches(':state(disabled)'),
+    }).toEqual({ large: false, xsmall: true, disabled: true });
+  });
+
+  it('navigation bar: takes the second bar’s layout', async () => {
+    const [, item] = await moveIntoDetached(
+      '<mx-navigation-bar><mx-navigation-item href="#a">A</mx-navigation-item></mx-navigation-bar>',
+      '<mx-navigation-bar layout="horizontal"></mx-navigation-bar>',
+      'mx-navigation-item',
+    );
+
+    expect(item.matches(':state(layout-horizontal)')).toBe(true);
+  });
+
+  it('sortable list: takes the second list’s semantics', async () => {
+    const [, item] = await moveIntoDetached(
+      '<mx-sortable-list><mx-list-item>A</mx-list-item></mx-sortable-list>',
+      '<mx-sortable-list></mx-sortable-list>',
+      'mx-list-item',
+    );
+
+    expect(item.getAttribute('aria-description')).toBe(DESCRIPTION);
+  });
+
+  it('select: follows the label of an option it took', async () => {
+    const [select, option] = await moveIntoDetached(
+      '<mx-select><mx-option value="a">Apple</mx-option></mx-select>',
+      '<mx-select value="a"></mx-select>',
+      'mx-option',
+    );
+    const field = select.shadowRoot!.querySelector('.input')!;
+    const before = field.textContent;
+
+    (option.firstChild as Text).data = 'Apricot';
+    await nextFrame();
+
+    expect([before, field.textContent]).toEqual(['Apple', 'Apricot']);
+  });
+});
+
+describe('control Q: the same, with the first slot change settled first', () => {
+  it('button group: takes the second group’s values', async () => {
+    const [, button] = await moveIntoDetached(
+      '<mx-button-group size="large"><mx-button>A</mx-button></mx-button-group>',
+      '<mx-button-group size="xsmall" disabled></mx-button-group>',
+      'mx-button',
+      true,
+    );
+
+    expect({
+      large: button.matches(':state(large)'),
+      xsmall: button.matches(':state(xsmall)'),
+      disabled: button.matches(':state(disabled)'),
+    }).toEqual({ large: false, xsmall: true, disabled: true });
+  });
+
+  it('navigation bar: takes the second bar’s layout', async () => {
+    const [, item] = await moveIntoDetached(
+      '<mx-navigation-bar><mx-navigation-item href="#a">A</mx-navigation-item></mx-navigation-bar>',
+      '<mx-navigation-bar layout="horizontal"></mx-navigation-bar>',
+      'mx-navigation-item',
+      true,
+    );
+
+    expect(item.matches(':state(layout-horizontal)')).toBe(true);
+  });
+
+  it('sortable list: takes the second list’s semantics', async () => {
+    const [, item] = await moveIntoDetached(
+      '<mx-sortable-list><mx-list-item>A</mx-list-item></mx-sortable-list>',
+      '<mx-sortable-list></mx-sortable-list>',
+      'mx-list-item',
+      true,
+    );
+
+    expect(item.getAttribute('aria-description')).toBe(DESCRIPTION);
+  });
+
+  it('select: follows the label of an option it took', async () => {
+    const [select, option] = await moveIntoDetached(
+      '<mx-select><mx-option value="a">Apple</mx-option></mx-select>',
+      '<mx-select value="a"></mx-select>',
+      'mx-option',
+      true,
+    );
+    const field = select.shadowRoot!.querySelector('.input')!;
+    const before = field.textContent;
+
+    (option.firstChild as Text).data = 'Apricot';
+    await nextFrame();
+
+    expect([before, field.textContent]).toEqual(['Apple', 'Apricot']);
+  });
+});
+
+describe('probe L: an option label’s text inside an element', () => {
+  it('changes the select’s field', async () => {
+    const host = mount(
+      '<mx-select value="a"><mx-option value="a"><span>Apple</span></mx-option></mx-select>',
+    );
+    await nextFrame();
+    const select = host.querySelector('mx-select')!;
+    const field = select.shadowRoot!.querySelector('.input')!;
+    const before = field.textContent;
+
+    host.querySelector('span')!.firstChild!.textContent = 'Apricot';
+    await nextFrame();
+
+    expect([before, field.textContent]).toEqual(['Apple', 'Apricot']);
+  });
+});

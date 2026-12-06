@@ -1,0 +1,243 @@
+# Recheck of #569 at 0e6172d7c: each mutation applied to packages/site/src, the row's file run with -t on its row, one engine at a time, the sources restored (recheck-run-mutations.sh, recheck-mutate.mjs).
+# Engine selected with MX_TEST_ENGINES=<engine>; vitest run -c vitest.config.ts <file> -t <row>.
+
+== chromium G3-media (exit 1): Tests  4 failed | 12 passed | 57 skipped (73)
+   × should show only the bar on / at 599px, scripts off 635ms
+   × should show only the bar on / at 599px, scripts on 973ms
+   × should show only the bar on /components/ at 599px, scripts off 505ms
+   × should show only the bar on /components/ at 599px, scripts on 886ms
+== chromium G4-selected (exit 1): Tests  8 failed | 3 passed | 62 skipped (73)
+   × should draw /material-x/ selected on / once defined 566ms
+   × should draw /material-x/components/ selected on /components/ once defined 608ms
+   × should draw /material-x/roadmap/ selected on /roadmap/ once defined 567ms
+   × should draw /material-x/spec/ selected on /spec/ once defined 556ms
+   × should select /material-x/ in the HTML of / 576ms
+   × should select /material-x/components/ in the HTML of /components/ 601ms
+   × should select /material-x/roadmap/ in the HTML of /roadmap/ 581ms
+   × should select /material-x/spec/ in the HTML of /spec/ 565ms
+== chromium G5-boxes (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 885ms
+   × should keep each chrome part's box on /components/ at 1280px 876ms
+   × should keep each chrome part's box on /components/ at 700px 927ms
+== chromium G5-rail-width (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 894ms
+   × should keep each chrome part's box on /components/ at 1280px 1180ms
+   × should keep each chrome part's box on /components/ at 700px 1562ms
+== chromium G5-rail-item (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 661ms
+   × should keep each chrome part's box on /components/ at 1280px 795ms
+   × should keep each chrome part's box on /components/ at 700px 1218ms
+== chromium G5-bar-item (exit 1): Tests  1 failed | 3 passed | 69 skipped (73)
+   × should keep each chrome part's box on /components/ at 599px 1372ms
+== chromium G5-fab (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 685ms
+   × should keep each chrome part's box on /components/ at 1280px 661ms
+   × should keep each chrome part's box on /components/ at 700px 704ms
+== chromium G5-logo (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 804ms
+   × should keep each chrome part's box on /components/ at 1280px 702ms
+   × should keep each chrome part's box on /components/ at 599px 1224ms
+   × should keep each chrome part's box on /components/ at 700px 1360ms
+== chromium G5-trail-control (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 737ms
+   × should keep each chrome part's box on /components/ at 1280px 767ms
+   × should keep each chrome part's box on /components/ at 599px 658ms
+   × should keep each chrome part's box on /components/ at 700px 638ms
+== chromium G5-trail-none (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1774ms
+   × should keep each chrome part's box on /components/ at 1280px 1405ms
+   × should keep each chrome part's box on /components/ at 599px 776ms
+   × should keep each chrome part's box on /components/ at 700px 886ms
+== chromium G5-fab-expanded (exit 1): Tests  1 failed | 3 passed | 69 skipped (73)
+   × should keep each chrome part's box on /components/ at 1280px 589ms
+== chromium G6-inline (exit 1): Tests  2 failed | 1 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 487ms
+   × should draw the first frame light with the system dark and a light choice 521ms
+== chromium G6-deferred (exit 1): Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 522ms
+== chromium G6-body-end (exit 1): Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 496ms
+== chromium G7-removal (exit 1): Tests  1 failed | 3 passed | 3 skipped (7)
+   × should remove the choice when pressed back to the system's scheme 706ms
+== chromium G2-pagefind (exit 1): Tests  1 failed | 12 skipped (13)
+   × should not be requested before search first opens 569ms
+== chromium G8-focus (exit 1): Tests  1 failed | 4 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 1652ms
+== chromium G8-shortcut (exit 1): Tests  3 failed | 2 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 1563ms
+   × should open the view on ⌘K and not on Ctrl+K on Apple platforms 625ms
+   × should open the view with focus in its field on Ctrl+K 623ms
+== chromium G8-useragent (exit 1): Tests  2 failed | 3 passed | 8 skipped (13)
+   × should declare Meta+K on the bar and the compact button on MacIntel 523ms
+   × should open the view on ⌘K and not on Ctrl+K on Apple platforms 694ms
+== chromium G8-compact (exit 1): Tests  1 failed | 4 passed | 8 skipped (13)
+   × should declare Meta+K on the bar and the compact button on MacIntel 857ms
+== chromium G9-body (exit 1): Tests  1 failed | 2 passed | 10 skipped (13)
+   × should find nothing for "Storybook", which is only in the chrome 1649ms
+== chromium G10-enter (exit 1): Tests  1 failed | 12 skipped (13)
+   × should load the first result on Enter in the field 30004ms
+== chromium G11-anchor (exit 1): Tests  1 failed | 1 passed | 11 skipped (13)
+   × should dock the view on the bar at 1280px 911ms
+== chromium G12-decoded (exit 1): Tests  1 failed | 12 skipped (13)
+   × should show markup in the content as text, with no element for it 1022ms
+== firefox G3-media (exit 1): Tests  4 failed | 12 passed | 57 skipped (73)
+   × should show only the bar on / at 599px, scripts off 791ms
+   × should show only the bar on / at 599px, scripts on 2513ms
+   × should show only the bar on /components/ at 599px, scripts off 1673ms
+   × should show only the bar on /components/ at 599px, scripts on 906ms
+== firefox G4-selected (exit 1): Tests  8 failed | 3 passed | 62 skipped (73)
+   × should draw /material-x/ selected on / once defined 660ms
+   × should draw /material-x/components/ selected on /components/ once defined 772ms
+   × should draw /material-x/roadmap/ selected on /roadmap/ once defined 939ms
+   × should draw /material-x/spec/ selected on /spec/ once defined 1020ms
+   × should select /material-x/ in the HTML of / 2038ms
+   × should select /material-x/components/ in the HTML of /components/ 699ms
+   × should select /material-x/roadmap/ in the HTML of /roadmap/ 788ms
+   × should select /material-x/spec/ in the HTML of /spec/ 697ms
+== firefox G5-boxes (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1040ms
+   × should keep each chrome part's box on /components/ at 1280px 1140ms
+   × should keep each chrome part's box on /components/ at 700px 957ms
+== firefox G5-rail-width (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1104ms
+   × should keep each chrome part's box on /components/ at 1280px 1465ms
+   × should keep each chrome part's box on /components/ at 700px 946ms
+== firefox G5-rail-item (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1147ms
+   × should keep each chrome part's box on /components/ at 1280px 1305ms
+   × should keep each chrome part's box on /components/ at 700px 1177ms
+== firefox G5-bar-item (exit 1): Tests  1 failed | 3 passed | 69 skipped (73)
+   × should keep each chrome part's box on /components/ at 599px 2393ms
+== firefox G5-fab (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1090ms
+   × should keep each chrome part's box on /components/ at 1280px 849ms
+   × should keep each chrome part's box on /components/ at 700px 878ms
+== firefox G5-logo (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1117ms
+   × should keep each chrome part's box on /components/ at 1280px 1222ms
+   × should keep each chrome part's box on /components/ at 599px 2412ms
+   × should keep each chrome part's box on /components/ at 700px 1050ms
+== firefox G5-trail-control (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1178ms
+   × should keep each chrome part's box on /components/ at 1280px 2134ms
+   × should keep each chrome part's box on /components/ at 599px 3310ms
+   × should keep each chrome part's box on /components/ at 700px 1276ms
+== firefox G5-trail-none (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 1645ms
+   × should keep each chrome part's box on /components/ at 1280px 2083ms
+   × should keep each chrome part's box on /components/ at 599px 2390ms
+   × should keep each chrome part's box on /components/ at 700px 1617ms
+== firefox G5-fab-expanded (exit 1): Tests  1 failed | 3 passed | 69 skipped (73)
+   × should keep each chrome part's box on /components/ at 1280px 965ms
+== firefox G6-inline (exit 1): Tests  2 failed | 1 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 1000ms
+   × should draw the first frame light with the system dark and a light choice 1119ms
+== firefox G6-deferred (exit 1): Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 589ms
+== firefox G6-body-end (exit 1): Tests  2 failed | 1 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 1259ms
+   × should draw the first frame light with the system dark and a light choice 734ms
+== firefox G7-removal (exit 1): Tests  1 failed | 3 passed | 3 skipped (7)
+   × should remove the choice when pressed back to the system's scheme 848ms
+== firefox G2-pagefind (exit 1): Tests  1 failed | 12 skipped (13)
+   × should not be requested before search first opens 2366ms
+== firefox G8-focus (exit 1): Tests  1 failed | 4 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 1674ms
+== firefox G8-shortcut (exit 1): Tests  3 failed | 2 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 1644ms
+   × should open the view on ⌘K and not on Ctrl+K on Apple platforms 1484ms
+   × should open the view with focus in its field on Ctrl+K 2631ms
+== firefox G8-useragent (exit 1): Tests  2 failed | 3 passed | 8 skipped (13)
+   × should declare Meta+K on the bar and the compact button on MacIntel 656ms
+   × should open the view on ⌘K and not on Ctrl+K on Apple platforms 903ms
+== firefox G8-compact (exit 1): Tests  1 failed | 4 passed | 8 skipped (13)
+   × should declare Meta+K on the bar and the compact button on MacIntel 1115ms
+== firefox G9-body (exit 1): Tests  1 failed | 2 passed | 10 skipped (13)
+   × should find nothing for "Storybook", which is only in the chrome 1797ms
+== firefox G10-enter (exit 1): Tests  1 failed | 12 skipped (13)
+   × should load the first result on Enter in the field 30004ms
+== firefox G11-anchor (exit 1): Tests  1 failed | 1 passed | 11 skipped (13)
+   × should dock the view on the bar at 1280px 2508ms
+== firefox G12-decoded (exit 1): Tests  1 failed | 12 skipped (13)
+   × should show markup in the content as text, with no element for it 2824ms
+== webkit G3-media (exit 1): Tests  4 failed | 12 passed | 57 skipped (73)
+   × should show only the bar on / at 599px, scripts off 683ms
+   × should show only the bar on / at 599px, scripts on 762ms
+   × should show only the bar on /components/ at 599px, scripts off 691ms
+   × should show only the bar on /components/ at 599px, scripts on 746ms
+== webkit G4-selected (exit 1): Tests  8 failed | 3 passed | 62 skipped (73)
+   × should draw /material-x/ selected on / once defined 514ms
+   × should draw /material-x/components/ selected on /components/ once defined 492ms
+   × should draw /material-x/roadmap/ selected on /roadmap/ once defined 451ms
+   × should draw /material-x/spec/ selected on /spec/ once defined 559ms
+   × should select /material-x/ in the HTML of / 651ms
+   × should select /material-x/components/ in the HTML of /components/ 514ms
+   × should select /material-x/roadmap/ in the HTML of /roadmap/ 981ms
+   × should select /material-x/spec/ in the HTML of /spec/ 490ms
+== webkit G5-boxes (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 656ms
+   × should keep each chrome part's box on /components/ at 1280px 810ms
+   × should keep each chrome part's box on /components/ at 700px 552ms
+== webkit G5-rail-width (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 557ms
+   × should keep each chrome part's box on /components/ at 1280px 552ms
+   × should keep each chrome part's box on /components/ at 700px 583ms
+== webkit G5-rail-item (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 540ms
+   × should keep each chrome part's box on /components/ at 1280px 523ms
+   × should keep each chrome part's box on /components/ at 700px 873ms
+== webkit G5-bar-item (exit 1): Tests  1 failed | 3 passed | 69 skipped (73)
+   × should keep each chrome part's box on /components/ at 599px 687ms
+== webkit G5-fab (exit 1): Tests  3 failed | 1 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 553ms
+   × should keep each chrome part's box on /components/ at 1280px 671ms
+   × should keep each chrome part's box on /components/ at 700px 545ms
+== webkit G5-logo (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 648ms
+   × should keep each chrome part's box on /components/ at 1280px 518ms
+   × should keep each chrome part's box on /components/ at 599px 489ms
+   × should keep each chrome part's box on /components/ at 700px 616ms
+== webkit G5-trail-control (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 699ms
+   × should keep each chrome part's box on /components/ at 1280px 1326ms
+   × should keep each chrome part's box on /components/ at 599px 925ms
+   × should keep each chrome part's box on /components/ at 700px 895ms
+== webkit G5-trail-none (exit 1): Tests  4 failed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 546ms
+   × should keep each chrome part's box on /components/ at 1280px 518ms
+   × should keep each chrome part's box on /components/ at 599px 624ms
+   × should keep each chrome part's box on /components/ at 700px 529ms
+== webkit G5-fab-expanded (exit 1): Tests  1 failed | 3 passed | 69 skipped (73)
+   × should keep each chrome part's box on /components/ at 1280px 597ms
+== webkit G6-inline (exit 1): Tests  2 failed | 1 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 537ms
+   × should draw the first frame light with the system dark and a light choice 545ms
+== webkit G6-deferred (exit 1): Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 506ms
+== webkit G6-body-end (exit 1): Tests  1 failed | 2 passed | 4 skipped (7)
+   × should apply a stored choice before the body is parsed 511ms
+== webkit G7-removal (exit 1): Tests  1 failed | 3 passed | 3 skipped (7)
+   × should remove the choice when pressed back to the system's scheme 1440ms
+== webkit G2-pagefind (exit 1): Tests  1 failed | 12 skipped (13)
+   × should not be requested before search first opens 747ms
+== webkit G8-focus (exit 1): Tests  1 failed | 4 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 2046ms
+== webkit G8-shortcut (exit 1): Tests  3 failed | 2 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 1606ms
+   × should open the view on ⌘K and not on Ctrl+K on Apple platforms 575ms
+   × should open the view with focus in its field on Ctrl+K 642ms
+== webkit G8-useragent (exit 1): Tests  3 failed | 2 passed | 8 skipped (13)
+   × should close on Escape and return focus to the bar 1899ms
+   × should declare Control+K on the bar and the compact button on Linux x86_64 568ms
+   × should open the view with focus in its field on Ctrl+K 1167ms
+== webkit G8-compact (exit 1): Tests  1 failed | 4 passed | 8 skipped (13)
+   × should declare Meta+K on the bar and the compact button on MacIntel 712ms
+== webkit G9-body (exit 1): Tests  1 failed | 2 passed | 10 skipped (13)
+   × should find nothing for "Storybook", which is only in the chrome 1763ms
+== webkit G10-enter (exit 1): Tests  1 failed | 12 skipped (13)
+   × should load the first result on Enter in the field 30010ms
+== webkit G11-anchor (exit 1): Tests  1 failed | 1 passed | 11 skipped (13)
+   × should dock the view on the bar at 1280px 738ms
+== webkit G12-decoded (exit 1): Tests  1 failed | 12 skipped (13)
+   × should show markup in the content as text, with no element for it 860ms
+== done chromium firefox webkit

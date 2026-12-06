@@ -1,0 +1,80 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import '../src/button-group/button-group.ts';
+import '../src/button/button.ts';
+import '../src/list/list-item.ts';
+import '../src/list/sortable-list.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import { nextFrame } from './browser.ts';
+
+// Reviewer's probe for #572's recheck, not a row of the unit.
+
+const DESCRIPTION = 'Use the arrow keys to move';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+/**
+ * Moves the child of `first`, a connected parent, into `second`, a parent
+ * that isn't in the document, puts `second` in the document, and moves the
+ * child back into `first`, all in one task.
+ */
+async function moveThereAndBack(
+  first: string,
+  second: string,
+  child: string,
+): Promise<HTMLElement> {
+  const host = document.createElement('div');
+  host.innerHTML = first;
+  document.body.append(host);
+  await nextFrame();
+  const parent = host.firstElementChild!;
+  const element = host.querySelector<HTMLElement>(child)!;
+  const template = document.createElement('template');
+  template.innerHTML = second;
+  const other = document.importNode(template.content.firstElementChild!, true);
+
+  other.append(element);
+  document.body.append(other);
+  parent.append(element);
+  await nextFrame();
+  await nextFrame();
+  return element;
+}
+
+describe('probe R: a child moved into a connecting parent and back, in one task', () => {
+  it('button group: keeps the first group’s values', async () => {
+    const button = await moveThereAndBack(
+      '<mx-button-group size="large" disabled><mx-button>A</mx-button></mx-button-group>',
+      '<mx-button-group size="xsmall"></mx-button-group>',
+      'mx-button',
+    );
+
+    expect({
+      large: button.matches(':state(large)'),
+      xsmall: button.matches(':state(xsmall)'),
+      disabled: button.matches(':state(disabled)'),
+    }).toEqual({ large: true, xsmall: false, disabled: true });
+  });
+
+  it('navigation bar: keeps the first bar’s layout', async () => {
+    const item = await moveThereAndBack(
+      '<mx-navigation-bar layout="horizontal"><mx-navigation-item href="#a">A</mx-navigation-item></mx-navigation-bar>',
+      '<mx-navigation-bar></mx-navigation-bar>',
+      'mx-navigation-item',
+    );
+
+    expect(item.matches(':state(layout-horizontal)')).toBe(true);
+  });
+
+  it('sortable list: keeps the first list’s semantics', async () => {
+    const item = await moveThereAndBack(
+      '<mx-sortable-list><mx-list-item>A</mx-list-item></mx-sortable-list>',
+      '<mx-sortable-list></mx-sortable-list>',
+      'mx-list-item',
+    );
+
+    expect(item.getAttribute('aria-description')).toBe(DESCRIPTION);
+  });
+});

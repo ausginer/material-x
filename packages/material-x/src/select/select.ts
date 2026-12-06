@@ -1,10 +1,10 @@
 import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useProvider } from '@ydinjs/core/controllers/useContext.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
+import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
@@ -32,15 +32,16 @@ import {
   $notchedOutline,
 } from '../core/animations/notched-outline/notched-outline.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import '../menu/menu.ts';
 import type { MenuLike, MenuLikeProps } from '../menu/menu-like.ts';
-import Option, { label } from './option.ts';
-import { SELECT_CTX } from './select-context.ts';
+import Option from './option.ts';
 import type { SelectLike, SelectLikeProps } from './select-like.ts';
 import selectTemplate from './select.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import outlinedStyles from './styles/outlined/main.css.ts' with { type: 'css' };
+import { optionReceivers, type OptionReceiver } from './utils.ts';
 
 export type {
   OptionCSSProperties,
@@ -86,20 +87,13 @@ const SelectConstructor: Composed<
   ]
 > = compose(ControlledElement);
 
-/** The host's attributes and the light DOM's changes that the select reads. */
+/** The host's attributes that its name and description read. */
 const OBSERVED: MutationObserverInit = {
-  subtree: true,
-  childList: true,
-  characterData: true,
-  attributeFilter: [
-    'value',
-    'disabled',
-    'slot',
-    'aria-label',
-    'aria-labelledby',
-    'aria-describedby',
-  ],
+  attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
 };
+
+/** The option's label, which the field shows and typeahead matches. */
+const label = (option: Option): string => optionReceivers.get(option)!.label();
 
 /** The options that a page key moves by. */
 const PAGE = 10;
@@ -268,9 +262,7 @@ export default class Select extends SelectConstructor {
     // Reads the options and the value, and shows the selected option: its
     // label in the field, its states, and the form value.
     const update = () => {
-      const assigned = slot
-        .assignedElements()
-        .filter((element): element is Option => element instanceof Option);
+      const assigned = getOptions();
       const value = this.getAttribute('value');
       const next =
         value == null
@@ -303,6 +295,18 @@ export default class Select extends SelectConstructor {
       toggleState(innards, 'populated', !!next);
       innards.setFormValue(next ? next.value : null);
     };
+
+    // An option calls `update` when its label, `value` or `disabled` changes.
+    const getOptions = useChildren<OptionReceiver, Option>(
+      this,
+      slot,
+      optionReceivers,
+      {
+        join: (_, option) => option.watch(update),
+        leave: (_, option) => option.watch(null),
+        update,
+      },
+    );
 
     // Opens the menu with `option` active, or the selected or first enabled.
     const open = (option?: Option) => {
@@ -368,7 +372,8 @@ export default class Select extends SelectConstructor {
       sync();
     });
     useMutationObserver(this, sync, OBSERVED);
-    useProvider(this, SELECT_CTX, update);
+    useSlot(this, labelSlot, sync);
+    useSlot(this, supportSlot, sync);
 
     useAttributes(this, {
       value: update,
