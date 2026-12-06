@@ -14,13 +14,14 @@ export type ChildrenCallbacks<
 }>;
 
 /**
- * The parent that last joined each child, for each link's `receivers`. A parent
- * that reads late, after its child joined another, leaves it to that one.
+ * The part of a child's accessor that keeps the release of the parent that
+ * holds the child. Only `useChildren` reads or writes it: a join runs the
+ * release that it keeps, then keeps the joining parent's, and the release
+ * clears it. It is the only record of the parent that holds a child.
+ *
+ * @internal
  */
-const parents = new WeakMap<
-  WeakMap<Element, unknown>,
-  WeakMap<Element, ControlledElement>
->();
+export type Held = { release?: (() => void) | undefined };
 
 /**
  * Finds a parent's children among the elements assigned to `slot`: those that
@@ -32,25 +33,34 @@ const parents = new WeakMap<
  * assigned element that isn't defined yet is defined, because an upgrade fires
  * no `slotchange`. Each read compares the children with the last read's, so an
  * element that leaves by removal, by a move or by a change of its `slot`
- * attribute is released, without a disconnection of its own. An element that
- * another parent has joined since is that parent's, and isn't released.
+ * attribute is released, without a disconnection of its own. A parent holds
+ * a child from its join to its release, and one parent holds it at a time: a
+ * join first runs the release of the parent that holds the child, which takes
+ * the child out of that parent's children, takes back its values and runs its
+ * `update`. So a parent's children are always the elements it holds.
  *
  * @internal
  * @returns The children of the last read.
  */
-export function useChildren<T, C extends ControlledElement = ControlledElement>(
+export function useChildren<
+  T extends Held,
+  C extends ControlledElement = ControlledElement,
+>(
   host: ControlledElement,
   slot: HTMLSlotElement,
   receivers: WeakMap<Element, T>,
   { join, leave, update }: ChildrenCallbacks<T, C>,
 ): () => readonly C[] {
   let children: readonly C[] = [];
-  let parentOf = parents.get(receivers);
 
-  if (!parentOf) {
-    parentOf = new WeakMap();
-    parents.set(receivers, parentOf);
-  }
+  // The release that another parent's join runs.
+  const release = (child: C): void => {
+    const part = receivers.get(child)!;
+    part.release = undefined;
+    children = children.filter((element) => element !== child);
+    leave?.(child, part);
+    update?.(children);
+  };
 
   // The names waited for in this connection.
   const waiting = new Set<string>();
@@ -63,16 +73,21 @@ export function useChildren<T, C extends ControlledElement = ControlledElement>(
     );
 
     for (const child of children) {
-      if (!next.includes(child) && parentOf.get(child) === host) {
-        parentOf.delete(child);
-        leave?.(child, receivers.get(child)!);
+      if (!next.includes(child)) {
+        const part = receivers.get(child)!;
+        part.release = undefined;
+        leave?.(child, part);
       }
     }
 
     for (const child of next) {
       if (!children.includes(child)) {
-        parentOf.set(child, host);
-        join?.(child, receivers.get(child)!);
+        const part = receivers.get(child)!;
+        part.release?.();
+        part.release = () => {
+          release(child);
+        };
+        join?.(child, part);
       }
     }
 

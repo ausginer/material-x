@@ -1,0 +1,61 @@
+PC-T11 (tests/parent-child-sequences.browser.test.ts) in Chromium, 2026-12-06.
+
+## At d7c8a0a6b's sources (useChildren with the module map), on 3cdc4fce8 with only the row added
+$ aube exec vitest run -c vitest.config.ts --project browser tests/parent-child-sequences.browser.test.ts   # packages/material-x
+     × should have the values of the parent it is assigned to in the button groups and their members 1739ms
+     × should have the values of the parent it is assigned to in the navigation bar and its items 1057ms
+     × should have the values of the parent it is assigned to in the sortable list and its items 752ms
+     × should have the values of the parent it is assigned to in the select and its options 967ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
++   "after the task, into A → into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, into B → into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, into B → slot on → B into the document: X: group-last, not group-first,group-last",
++   "after the task, into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, into B → B into the document → into A: X: [], not [\"xsmall\"]; X: none, not group-last",
++   "after the task, into B → B into the document → into B: X: group-last, not group-first,group-last",
++   "after the task, into B → B into the document → slot on: X: group-last, not group-first,group-last",
++   "after the task, into B → B into the document → A's value: X: [\"xlarge\"], not [\"medium\"]; X: group-last, not group-first,group-last",
++   "after the task, into B → A's value → B into the document: X: group-last, not group-first,group-last",
++   "after the task, into C → into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, into N → into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, remove → into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, slot on → into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, A's value → into B → B into the document: X: group-last, not group-first,group-last",
++   "after the task, into B → B into the document → into A: X: false, not true",
++   "after the task, into B → B into the document → A's value: X: false, not true",
++   "after the task, into B → B into the document → into A: X: null, not \"Use the arrow keys to move\"",
++   "the label, into B → B into the document → into A: [\"X\",\"\",\"\"], not [\"Z\",\"\",\"\"]",
+      Tests  4 failed (4)
+
+## Mutations of the repaired useChildren
+
+## H-no-release: a join keeps the new parent's release without running the one that the part holds
+     × should have the values of the parent it is assigned to in the button groups and their members 2131ms
+     × should have the values of the parent it is assigned to in the navigation bar and its items 933ms
+     × should have the values of the parent it is assigned to in the sortable list and its items 671ms
+     × should have the values of the parent it is assigned to in the select and its options 1012ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed (4)
+## H-stale-list: the release that another parent's join runs leaves the element in its parent's children
+     × should have the values of the parent it is assigned to in the button groups and their members 2264ms
+     × should have the values of the parent it is assigned to in the navigation bar and its items 1126ms
+     × should have the values of the parent it is assigned to in the sortable list and its items 842ms
+     × should have the values of the parent it is assigned to in the select and its options 1126ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed (4)
+## H-no-update: that release doesn't run update
+     × should have the values of the parent it is assigned to in the button groups and their members 2510ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+## Brotli bytes of each entry that changed, without and with the hold's repair (`just size-reading`, packages/material-x/src stashed for the first)
+
+material-x button/split-button: 9017 -> 9011 -0.1%
+material-x button-group/button-group: 3841 -> 3850 0.2%
+material-x button-group/connected-button-group: 5253 -> 5227 -0.5%
+material-x navigation/navigation-bar: 1537 -> 1543 0.4%
+material-x navigation/navigation-item: 4109 -> 4110 0.0%
+material-x navigation/navigation-rail: 2244 -> 2227 -0.8%
+material-x list/sortable-list: 10411 -> 10413 0.0%
+material-x select/select: 9110 -> 9113 0.0%
+material-x complete: 44446 -> 44492 0.1%

@@ -1,12 +1,14 @@
+import type { Held } from '../core/utils/useChildren.ts';
 /**
  * The navigation items, which a navigation container finds its items by. An
- * item has no receiver: the container gives it its layout as a custom state.
+ * item's part holds only the container's release: the container gives it its
+ * layout as a custom state.
  *
  * @internal
  */
-export const navigationItems: WeakMap<Element, true> = new WeakMap<
+export const navigationItems: WeakMap<Element, Held> = new WeakMap<
   Element,
-  true
+  Held
 >();
 
 /** The custom state of an item that a container lays out horizontally. */

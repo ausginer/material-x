@@ -94,3 +94,26 @@ The fixes for [the feature proof](../reviews/parent-child-1/feature-proof-claude
 - **`review-4`.** The `oxlint-disable-next-line` directive before `GROUP_ATTRIBUTES`'s closing line is gone.
 
 In Chromium, material-x's full suite passes with the `review-1` fix: 118 files, 6752 rows. Firefox and WebKit run on CI.
+
+## The hold's repair
+
+By the implementer on 2026-12-06, on the coordinator's task, at `3cdc4fce8`. It answers the [recheck](../reviews/parent-child-1/recheck-claude.md)'s `recheck-1` and `recheck-2` with [_The hold_](parent-child-plan.md#the-hold-ruled-2026-12-06)'s design, and `RD-126` properties 3 and 4 as they were amended on the same day.
+
+- **`useChildren` keeps no map.** The `parents` map from each child to the parent that last joined it is gone. Each link's part, which the link's map from an element to its own part already reaches, has a `release` field. A join first runs the `release` in the child's part, which is the release of the parent that holds the child, and then puts in its own. The release takes the element out of that parent's children, runs `leave` and runs `update` with the children that remain, and it clears the field. A read that finds an element gone clears the field and runs `leave`, and the read's own `update` follows. So a parent's children are always the elements that it holds, and only that parent writes to them.
+- **`useChildren.ts` exports the field's type, `Held`,** and the parts of the list item, the option and the navigation item take it. The navigation item's part was `true`, and is now an empty object that holds only the field. `ButtonCore.ts`'s `GroupMember` declares the field itself: its declaration is published, and an import of `Held` left `import "../core/utils/useChildren.js"` in `button/ButtonCore.d.ts`, which PC-T10 refuses.
+- **PC-T11** is `tests/parent-child-sequences.browser.test.ts`, with one test for each link. Each runs every sequence of one to three operations, 793 for the links that have a value and 561 for the sortable list, in one document and one task. The row reads which parent X is assigned to from the sequence. It compares X with a child of that parent that never moves, or with the element in N, then again after a change of each parent's value. It checks the connected groups' ends and, for the select, a change of X's label. B's member is `hidden`, so X moved into B is both of B's ends, which the architect's sequence 3 needs.
+- **The rows of _"a child moved into a parent that connects in the same task"_ stay.**
+
+**Witnesses, at `d7c8a0a6b`'s sources** ([`checks/pc-hold.txt`](checks/pc-hold.txt)), in Chromium: PC-T11 fails in each link.
+
+- Sequence 1, _into B → B into the document → into A_, fails in all four links.
+- Sequence 2, _into B → B into the document → A's value_, fails in the groups and the navigation bar.
+- Sequence 3 fails in the groups in 13 sequences: X in a connecting B has only `group-last`, because A's late `markEnds` takes `group-first` from it.
+
+The sortable list and the select have no other failing sequence.
+
+**Mutations,** in Chromium, in the same file. H-no-release and H-stale-list fail PC-T11 in all four links. H-no-update fails it in the button groups alone: the connected group is the only link whose `update` derives states from its children.
+
+**Verification, in Chromium.** material-x's `browser`, `spec` and `node` projects passed, 6757 tests in 118 of 119 files and 13 skipped. The one failure was PC-T10, at the `Held` import in `button/ButtonCore.d.ts`. After the fix, the `node` project passes, 495 tests, and so do `just typecheck` and the lint of every changed file. The fix changes a type alone. Firefox and WebKit run in CI.
+
+**Sizes,** without and with the repair, in [`checks/pc-hold.txt`](checks/pc-hold.txt): every changed entry moves by under 1%. `mx-connected-button-group` is −0.5%, `mx-navigation-rail` −0.8% and `complete` +0.1%.

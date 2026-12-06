@@ -61,7 +61,14 @@ export type GroupMember = Readonly<{
   receive: (attr: GroupAttribute, value: string | null) => void;
   /** Drops the values of the group that the member left. */
   leave: () => void;
-}>;
+}> & {
+  /**
+   * The release of the group that holds the member, as `useChildren`'s `Held`
+   * keeps it. It isn't imported, because this module's declaration is
+   * published and would then import `useChildren`'s module.
+   */
+  release?: (() => void) | undefined;
+};
 
 /**
  * The receiver of each member of the button family, which a button group

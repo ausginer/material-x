@@ -92,7 +92,7 @@ export default class NavigationItem extends NavigationItemConstructor {
     });
 
     // A container finds the item by it, and lays it out.
-    navigationItems.set(this, true);
+    navigationItems.set(this, {});
   }
 }
 

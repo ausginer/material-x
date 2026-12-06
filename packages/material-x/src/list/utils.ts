@@ -1,3 +1,4 @@
+import type { Held } from '../core/utils/useChildren.ts';
 /** What a sortable list runs for one of its items. */
 export type SortableItem = Readonly<{
   /** Writes the item's sortable semantics again, after a slot change. */
@@ -16,13 +17,14 @@ export type SortableItemWriter = (
 ) => SortableItem;
 
 /** What a list reaches of its item. */
-export type ListItemReceiver = Readonly<{
-  /**
-   * Has the item apply a sortable list's semantics with `writer`, or remove
-   * them, with `null`.
-   */
-  sort: (writer: SortableItemWriter | null) => void;
-}>;
+export type ListItemReceiver = Held &
+  Readonly<{
+    /**
+     * Has the item apply a sortable list's semantics with `writer`, or remove
+     * them, with `null`.
+     */
+    sort: (writer: SortableItemWriter | null) => void;
+  }>;
 
 /**
  * The receiver of each list item, which a list finds its items by. It maps an
