@@ -383,6 +383,34 @@ describe('a decorator whose name an inner binding shadows', () => {
       'try {} catch (bind) {\n  class C {\n    @bind m() {}\n  }\n}',
     ],
     ['the class own name', 'const C = class bind {\n  @bind m() {}\n};'],
+    [
+      'an enclosing class name',
+      'const C = class bind {\n  make() {\n    return class {\n      @bind m() {}\n    };\n  }\n};',
+    ],
+    [
+      'a function expression own name',
+      'const f = function bind() {\n  return class {\n    @bind m() {}\n  };\n};',
+    ],
+    [
+      'a const of a switch case',
+      'switch (0) {\n  case 0:\n    const bind = (v) => v;\n    class C {\n      @bind m() {}\n    }\n}',
+    ],
+    [
+      'a let of a for',
+      'for (let bind = 0; bind < 1; bind += 1) {\n  class C {\n    @bind m() {}\n  }\n}',
+    ],
+    [
+      'a const of a for-of',
+      'for (const bind of []) {\n  class C {\n    @bind m() {}\n  }\n}',
+    ],
+    [
+      'a var of a static block',
+      'class S {\n  static {\n    if (true) { var bind = (v) => v; }\n    class C {\n      @bind m() {}\n    }\n  }\n}',
+    ],
+    [
+      'a const of a namespace',
+      'namespace N {\n  const bind = (v) => v;\n  export class C {\n    @bind m() {}\n  }\n}',
+    ],
   ])(
     'should stay as written when %s binds it, and the import stays',
     async (_, inner) => {
@@ -396,6 +424,42 @@ describe('a decorator whose name an inner binding shadows', () => {
       ]).toEqual([true, true, true]);
     },
   );
+});
+
+describe('a binding of the same name in another scope', () => {
+  it.each([
+    [
+      'a var in another class static block',
+      'function f() {\n  class X {\n    static {\n      var bind = 1;\n    }\n  }\n  return class A {\n    @bind m() {}\n  };\n}',
+    ],
+    [
+      'a const in a sibling namespace',
+      'namespace M {\n  const bind = 1;\n}\nnamespace N {\n  export class A {\n    @bind m() {}\n  }\n}',
+    ],
+  ])('should expand the decorator when %s binds the name', async (_, inner) => {
+    const code = await expanded(`import { bind } from 'bind';\n${inner}\n`);
+
+    expect([
+      code.includes('@bind'),
+      code.includes('m = this.m.bind(this);'),
+    ]).toEqual([false, true]);
+  });
+
+  it('should keep the import that a namespace reads as a value', async () => {
+    const code = await expanded(`import { bind } from 'bind';
+namespace N {
+  export const f = bind;
+}
+class A {
+  @bind m() {}
+}
+`);
+
+    expect([
+      code.includes('m = this.m.bind(this);'),
+      code.startsWith("import { bind } from 'bind';"),
+    ]).toEqual([true, true]);
+  });
 });
 
 describe('order', () => {

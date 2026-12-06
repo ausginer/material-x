@@ -121,3 +121,18 @@ By the implementer on 2026-12-06, on the coordinator's task, at `de79ef871`. The
 **Witnesses.** The 9 new tests of rows 3 and 5 and of shadowing fail against `de79ef871`'s `src/expand.ts`. Row 7's two new cases pass there, because the parser refused them already.
 
 **Checks.** The package's suite passes, 101 tests in 4 files. `just lint` on the changed files and `just typecheck` pass. The tests run in Node, which no engine changes.
+
+## The recheck's fixes
+
+By the implementer on 2026-12-06, on the coordinator's task, at `b2cdd3d37`. They answer [the recheck](../reviews/macros-1/recheck-claude.md)'s `recheck-1` to `recheck-3`. The mutations are in [`checks/recheck-repair-mutations.txt`](checks/recheck-repair-mutations.txt).
+
+- **`recheck-1`, two scopes misread.**
+  - A static block is a `var` scope of its own. The function's `var`s no longer include those of a static block inside it, and a static block's own `var`s, nested ones included, now shadow the classes inside it.
+  - The check now reads a TypeScript namespace's body, as it reads a block's. A decorator that a namespace's `const` binds stays as written.
+  - **One more defect, found by the namespace row.** `readsAsValue` skipped a namespace's body, as it skips type-only TypeScript nodes. So a namespace that read the import as a value, `namespace N { export const f = bind; }`, lost the import when the module's last use of the macro expanded. `TSModuleBlock` is now among the TypeScript nodes that hold values, and a row covers it.
+- **`recheck-2`, rows for each scope.** New rows cover each scope that this report and the README name: an enclosing class's name, a function expression's own name, a `switch` case's `const`, a `for`'s `let`, a `for…of`'s `const`, a static block's `var` and a namespace's `const`. Two more rows check that a `var` in another class's static block and a `const` in a sibling namespace don't shadow the import. Each of the check's nine branches, removed alone, fails its row.
+- **`recheck-3`.** The root `Justfile`'s `typecheck` comment says eleven packages, as its list has.
+
+The import stays as before when a binding of the same name exists anywhere in the module, as the README's limit says. The `var` in another class's static block leaves the import, which nothing reads, beside the expanded field.
+
+**Checks.** The package's suite passes, 111 tests in 4 files. `just lint` on the changed files and `just typecheck` pass. The tests run in Node, which no engine changes.

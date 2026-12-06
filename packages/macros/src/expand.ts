@@ -330,13 +330,17 @@ function declaredIn(statements: readonly unknown[], names: Set<string>): void {
   }
 }
 
-/** The `var` names of a function body, outside its nested functions. */
+/**
+ * The `var` names of a function body or a static block, outside the nested
+ * functions and static blocks, each of which is a `var` scope of its own.
+ */
 function varsOf(body: unknown, names: Set<string>): void {
   walk(body, (node) => {
     if (
       node.type === 'FunctionDeclaration' ||
       node.type === 'FunctionExpression' ||
-      node.type === 'ArrowFunctionExpression'
+      node.type === 'ArrowFunctionExpression' ||
+      node.type === 'StaticBlock'
     ) {
       return false;
     }
@@ -364,8 +368,11 @@ function isShadowed(
   const names = new Set<string>();
 
   for (const node of ancestors) {
-    if (node.type === 'BlockStatement' || node.type === 'StaticBlock') {
+    if (node.type === 'BlockStatement' || node.type === 'TSModuleBlock') {
       declaredIn(node.body, names);
+    } else if (node.type === 'StaticBlock') {
+      declaredIn(node.body, names);
+      varsOf(node.body, names);
     } else if (node.type === 'SwitchStatement') {
       for (const switchCase of node.cases) {
         declaredIn(switchCase.consequent, names);
@@ -474,6 +481,7 @@ const TS_VALUE = new Set([
   'TSExportAssignment',
   'TSEnumDeclaration',
   'TSModuleDeclaration',
+  'TSModuleBlock',
 ]);
 
 /** Whether the key of `node` that holds `key` can read a binding. */

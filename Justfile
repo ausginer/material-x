@@ -136,7 +136,7 @@ release-check NAME:
 # Type checking
 # ---------------------------------------------------------------------------
 
-# Type-check the ten packages, then the root program: the repository's own
+# Type-check the eleven packages, then the root program: the repository's own
 # scripts, its Storybook configuration and its root configuration files. The
 # root check runs after the package checks, never beside one (`repo:RD-92`).
 #
