@@ -86,6 +86,7 @@ Each runs in Chromium, Firefox and WebKit, by the [rule](../../.agents/docs/test
 - **PC-T8, sortable:** the sortable list's rows stay, a plain `mx-list` nested in a sortable list keeps plain items, and a node row finds that no module that `mx-list` or a list item imports is a sortable module.
 - **PC-T9, no context:** a node row finds that no module under `packages/material-x/src` imports `@ydinjs/core/controllers/useContext.js` or `@ydinjs/core/emitter.js`. It fails at `07befdfaf`.
 - **PC-T10, surface:** the published declarations of material-x name no accessor. The existing declaration checks run on the built package.
+- **PC-T11, sequences:** every sequence of moves within one task, in [_The hold_](#the-hold-ruled-2026-12-06). _(Added 2026-12-06.)_
 
 The existing rows of the button family, the groups, the select, the lists and the navigation bar pass in each engine.
 
@@ -154,6 +155,72 @@ By the architect, on the coordinator's task, at `b42a192d5`. The [report](parent
 - **`mx-menu-item`'s exported `label`** is a defect, and not this unit's. `CONTRIBUTING.md` Part I, _Parent and child components_, forbids an entry to export a parent's accessor, and the menu and its items are such a link. It isn't one of `RD-126` property 1's links, it was there before this unit, and this unit's rows don't reach it. Finding #573 holds it. It is small, and it can go with #553, which changes the same parent.
 - **The connected group's `tabindex` on its members** is a defect, and not this unit's. `useRovingTabindex` writes it, a member that leaves keeps it, and `CONTRIBUTING.md` forbids a parent's write on a child. Its repair is a change of core's public controller or an exception, which is the owner's choice, and `mx-search-view` shares the controller. Finding #574 holds it, with the question. `RD-126` property 6 is amended to leave it out, so this unit meets the property as written.
 - **`CONTRIBUTING.md`'s stale names** are owed, as the note above says, by a documentation unit of its own after this unit merges, and not by this unit, because a pull request that changes the file is the owner's to merge. The unit adds a second stale name. Part I, _Class encapsulation_, gives `mx-option`'s `label` as its example of a package-internal accessor in a static block, and this unit removes it. The documentation unit replaces the example with one that still exists, such as `TextFieldCore`'s `input`.
+
+## The hold, ruled 2026-12-06
+
+By the architect, on the coordinator's task, at `899013de0`, whose sources are those of `d7c8a0a6b`. It answers the [recheck](../reviews/parent-child-1/recheck-claude.md)'s `recheck-1` and `recheck-2`. [`RD-126`](../decisions/RD-126.md) properties 3 and 4, as amended on the same day, state the rule. This section gives the readings, the design that the architect recommends and the rows.
+
+### Readings at `d7c8a0a6b`
+
+`useChildren` records, in the module-level `parents` map, the parent that last joined each child, and a read releases an element only while its parent is that last joiner. Each failure below has one cause: a parent's list of children can keep an element that another parent has joined since, and nothing tells the first parent. Each sequence runs in one task. It starts with a child X of a parent A in the document, and a parent B of the same link that isn't in the document.
+
+1. **X into B, B into the document, X into A** (`recheck-1`, probe R). B's connection joins X. A's read finds X before and after, so it doesn't join X again, and B's read releases X, which clears A's values. It fails in the three engines.
+2. **X into B, B into the document, then a change of A's `size`**, for a button group. A writes the new size to X, which is still in its list. A's read then finds X gone, with B as its last joiner, so A doesn't release it, and X keeps A's size in B. Read from the code, not run.
+3. **X into B, B into the document**, where A and B are connected groups and A has a second member Y after X. B's connection makes X both of B's ends. A's read finds X gone, and A's `markEnds` moves `group-first` from X to Y, so X loses B's first end. B's read finds no change and doesn't give it back. Read from the code, not run.
+
+Sequence 3 also shows why a former parent can't simply skip every write to an element that another parent joined. If A were a connected group and B a plain group, X would then keep A's end states in B, because B writes no end state. The former parent's release has to run, and has to run before the new parent's join.
+
+`recheck-2` stands as read: `parents` maps each child to a parent host, which `CONTRIBUTING.md` Part I, _Parent and child components_, forbids.
+
+### The design
+
+The architect recommends this. The implementer may take another that keeps `RD-126` properties 3 and 4, and says so in the report.
+
+- **One mechanism, in the accessor module, for the four links.** The part that a child registers for its link holds the release of the parent that holds the child. A join through it runs that release, if any, and then keeps the joining parent's release. A release clears it. No link writes its own. The release is kept in the child's part, which the link's map from an element to its own part already reaches, and not in a second map keyed by the element. The `parents` map goes.
+- **One release per parent.** `useChildren`'s release of an element removes it from the parent's children, runs `leave` and runs `update` with the children that remain. A read that finds an element gone runs it, and so does another parent's join. Each parent then derives its own states and its pushes from its list, as now, and the list is always the set of elements it holds.
+- **The former parent's release runs before the new parent's `join`,** so each registration, such as the option's `watch` and the item's `sort`, is cleared before it is set again.
+
+The mechanism is a few lines, and the map goes, so no size change is expected beyond the report's usual measurement.
+
+### Rows
+
+**PC-T11, sequences.** For each of the four links: every sequence of one to three operations, within one task, from this list. Each starts with a child X held by a parent A in the document.
+
+- Move X into A; into C, a second parent of the link in the document; into B, a parent of the link that isn't in the document; or into N, a plain element in the document.
+- Remove X from the document.
+- Give X a `slot` attribute that no slot of A, B or C has, or remove its `slot` attribute.
+- Put B in the document. This operation appears once at most in a sequence.
+- Change A's value: a button group's `size`, a navigation bar's `layout`, a select's `value` to X's. The sortable list has no value, and its sequences don't use this operation.
+
+For the button family, A and B are connected groups that each have a second member, and C is a plain group, so the groups' values and the connected groups' end states both show. Each parent's values differ from the others'.
+
+After the task and a frame:
+
+- X has the states, the values and the registrations of the parent whose slot it is assigned to, or none. The row computes that parent from where the sequence put X and from X's `slot` attribute, and doesn't read it from a component.
+- Each connected group's end states are on the first and the last of its members without `hidden`, and on no other element.
+- A change of each parent's value then reaches X from the parent that it is assigned to and from no other. For the select, a change of X's label changes the field of the select that it is assigned to, when that select's `value` is X's. For the sortable list, X has the sortable semantics only in a sortable list.
+
+The fixtures are independent of each other, so a row may build every sequence's fixture in one document, run every sequence in one task and wait for one frame. Three operations reach every failure read here: each needs one parent's stale list across another parent's join, and a move back. A reviewer may run four operations once as a probe.
+
+**Witnesses.** At `d7c8a0a6b`, sequence 1 fails in each link (probe R), and sequences 2 and 3 are expected to fail. The implementer records in the report which sequences fail there, in each link. At `735ef3a78`, _X into B, B into the document_ fails in each link (`review-1`, probe Q). The rows of _"a child moved into a parent that connects in the same task"_ stay, or the report names the sequences of PC-T11 that replace them.
+
+**Mutations,** each run in the three engines, each failing PC-T11:
+
+- **H-no-release:** a join keeps the new parent's release without running the one that the part holds.
+- **H-stale-list:** the release that another parent's join runs takes back the values but leaves the element in its parent's children.
+- **H-no-update:** that release doesn't run `update`.
+
+### Stopping boundary
+
+The implementer stops and returns to the architect when:
+
+- a sequence of PC-T11 fails under the design for a reason that this section doesn't read;
+- a link's registration can't be cleared and then set again in that order;
+- the mechanism needs code in a link beyond its `join`, `leave` and `update`.
+
+### Owed after the merge
+
+The documentation unit owed after the merge, in _The report's findings, ruled 2026-12-06_ above, also names the release in `CONTRIBUTING.md` Part I, _Parent and child components_: a parent's release, registered with the child's accessor, is a callback of that section's third item, and the child's accessor runs it when another parent joins the child. A reader of the section then sees why the link needs no map from a child to its parent.
 
 ## What _Order against other work_ said before the amendment of 2026-12-05
 
