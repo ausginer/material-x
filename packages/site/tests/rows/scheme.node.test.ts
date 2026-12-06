@@ -36,6 +36,8 @@ declare global {
   interface Window {
     /** The body's background at the first frame that has a body. */
     firstBackground?: string;
+    /** The root's scheme choice when the body is inserted, or `''`. */
+    schemeAtBody?: string;
   }
 }
 
@@ -59,6 +61,22 @@ function recordFirstBackground(): void {
   requestAnimationFrame(read);
 }
 
+/**
+ * Records the root's scheme choice once the parser has inserted the body. The
+ * observer's callback runs before the scripts that wait for the end of
+ * parsing, so a choice that such a script applies is not yet there.
+ */
+function recordSchemeAtBody(): void {
+  const observer = new MutationObserver(() => {
+    if (document.querySelector('body')) {
+      window.schemeAtBody = document.documentElement.dataset['scheme'] ?? '';
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document, { childList: true, subtree: true });
+}
+
 async function open(
   options: BrowserContextOptions,
   storedChoice?: string,
@@ -78,8 +96,11 @@ async function open(
   }
 
   await page.addInitScript(recordFirstBackground);
+  await page.addInitScript(recordSchemeAtBody);
   await page.goto(`${server.url}components/`);
-  await page.waitForFunction(() => window.firstBackground);
+  await page.waitForFunction(
+    () => window.firstBackground && window.schemeAtBody !== undefined,
+  );
   return page;
 }
 
@@ -114,6 +135,18 @@ describe('G6: scheme before paint', () => {
     try {
       await expect(page.evaluate(() => window.firstBackground)).resolves.toBe(
         LIGHT,
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should apply a stored choice before the body is parsed', async () => {
+    const page = await open({ colorScheme: 'dark' }, 'light');
+
+    try {
+      await expect(page.evaluate(() => window.schemeAtBody)).resolves.toBe(
+        'light',
       );
     } finally {
       await page.context().close();

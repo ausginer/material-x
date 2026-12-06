@@ -9,12 +9,15 @@ const dockedWindow = matchMedia('(width >= 600px)');
 
 /*
  * ⌘K on Apple's platforms and Ctrl+K elsewhere (`repo:RD-139` property 9). The
- * HTML declares Ctrl+K, which this replaces on Apple's platforms.
+ * HTML declares Ctrl+K on both entry points, which this replaces on Apple's
+ * platforms. The platform comes from `navigator.platform`: WebKit reports a
+ * Macintosh user agent on every platform, and its `platform` is the real one.
  */
-const isApple = /Mac|iPhone|iPad/u.test(navigator.userAgent);
+const isApple = /^(Mac|iP)/u.test(navigator.platform);
 
 if (isApple) {
   bar.setAttribute('aria-keyshortcuts', 'Meta+K');
+  compactButton.setAttribute('aria-keyshortcuts', 'Meta+K');
   bar.querySelector('kbd')!.textContent = '⌘K';
 }
 

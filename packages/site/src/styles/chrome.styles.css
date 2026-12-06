@@ -9,6 +9,7 @@
   --md-ref-typeface-brand: 'Roboto', Arial, Helvetica, sans-serif;
   --md-ref-typeface-plain: 'Roboto', Arial, Helvetica, sans-serif;
   --site-display-font: 'Roboto Flex', 'Roboto', Arial, Helvetica, sans-serif;
+  --site-code-font: 'Roboto Mono', monospace;
   --site-top-bar-height: 64px;
   --site-navigation-bar-height: 64px;
 
@@ -33,6 +34,10 @@ body {
   font-weight: var(--md-sys-typescale-body-large-weight);
   line-height: var(--md-sys-typescale-body-large-line-height);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+
+code {
+  font-family: var(--site-code-font);
 }
 
 /* An icon's ligature before `mx-icon` is defined, at the size it has after. */

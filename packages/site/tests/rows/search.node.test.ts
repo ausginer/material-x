@@ -19,8 +19,24 @@ afterAll(async () => {
   await Promise.all([browser.close(), server.close()]);
 });
 
-async function open(path = 'roadmap/', width = 1280): Promise<Page> {
+const LINUX = 'Linux x86_64';
+const MAC = 'MacIntel';
+
+/**
+ * Opens a page whose `navigator.platform` is `platform`, so the row and the
+ * site agree on the platform whatever the engine and the host report.
+ */
+async function open(
+  path = 'roadmap/',
+  width = 1280,
+  platform = LINUX,
+): Promise<Page> {
   const page = await openPage(browser, { viewport: { width, height: 800 } });
+  await page.addInitScript((value) => {
+    Object.defineProperty(Navigator.prototype, 'platform', {
+      get: () => value,
+    });
+  }, platform);
   await page.goto(`${server.url}${path}`);
   await waitForChrome(page);
   return page;
@@ -122,17 +138,41 @@ describe('G8: open by shortcut', () => {
     }
   });
 
-  it('should declare the shortcut on the bar', async () => {
-    const page = await open();
+  it('should open the view on ⌘K and not on Ctrl+K on Apple platforms', async () => {
+    const page = await open('roadmap/', 1280, MAC);
 
     try {
-      await expect(
-        page.locator('mx-search-bar').getAttribute('aria-keyshortcuts'),
-      ).resolves.toBe('Control+K');
+      await page.keyboard.press('Control+K');
+      await expect(isOpen(page)).resolves.toBe(false);
+      await page.keyboard.press('Meta+K');
+      await expect(isOpen(page)).resolves.toBe(true);
     } finally {
       await page.context().close();
     }
   });
+
+  for (const [platform, shortcut] of [
+    [LINUX, 'Control+K'],
+    [MAC, 'Meta+K'],
+  ] as const) {
+    it(`should declare ${shortcut} on the bar and the compact button on ${platform}`, async () => {
+      const page = await open('roadmap/', 1280, platform);
+
+      try {
+        await expect(
+          page
+            .locator('mx-search-bar, mx-icon-button.search')
+            .evaluateAll((elements) =>
+              elements.map((element) =>
+                element.getAttribute('aria-keyshortcuts'),
+              ),
+            ),
+        ).resolves.toEqual([shortcut, shortcut]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 
   it('should close on Escape and return focus to the bar', async () => {
     const page = await open();

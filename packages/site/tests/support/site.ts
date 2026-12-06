@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import {
   chromium,
   firefox,
@@ -84,12 +85,15 @@ export async function waitForChrome(page: Page): Promise<void> {
 
 /**
  * Waits until the fonts have loaded. Playwright evaluates in a world of its
- * own, so this also runs in a page whose scripts are disabled.
+ * own, so this also runs in a page whose scripts are disabled. It polls the
+ * status from Node, because Firefox never settles `document.fonts.ready` in
+ * such a page.
  */
 export async function waitForFonts(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-  });
+  if ((await page.evaluate(() => document.fonts.status)) !== 'loaded') {
+    await setTimeout(50);
+    await waitForFonts(page);
+  }
 }
 
 export function readBuiltFile(path: string): Promise<string> {
