@@ -1,0 +1,261 @@
+/*
+ * The chrome's layout, and the boxes of its elements before their definitions
+ * load, which match their boxes after, so the page's content doesn't move when
+ * they upgrade (`repo:RD-139` property 4). The window size class chooses the
+ * rail or the bar with no script (`repo:RD-139` property 3).
+ */
+
+:root {
+  --md-ref-typeface-brand: 'Roboto', Arial, Helvetica, sans-serif;
+  --md-ref-typeface-plain: 'Roboto', Arial, Helvetica, sans-serif;
+  --site-display-font: 'Roboto Flex', 'Roboto', Arial, Helvetica, sans-serif;
+  --site-top-bar-height: 64px;
+  --site-navigation-bar-height: 64px;
+
+  color-scheme: light dark;
+  scroll-padding-block-start: var(--site-top-bar-height);
+}
+
+:root[data-scheme='light'] {
+  color-scheme: light;
+}
+
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface);
+  font-family: var(--md-ref-typeface-plain);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+
+/* An icon's ligature before `mx-icon` is defined, at the size it has after. */
+mx-icon:not(:defined) {
+  display: inline-block;
+  overflow: hidden;
+  inline-size: 24px;
+  block-size: 24px;
+  font-family: 'Material Symbols Outlined';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The top app bar */
+
+mx-top-app-bar {
+  block-size: var(--site-top-bar-height);
+}
+
+mx-top-app-bar:not(:defined) {
+  display: flex;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  padding-inline: 16px;
+  background-color: var(--md-sys-color-surface);
+}
+
+mx-top-app-bar:not(:defined) > [slot='trail'] {
+  display: none;
+}
+
+.logo {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--site-display-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: 400;
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  text-decoration: none;
+}
+
+.logo-name {
+  font-weight: 1000;
+}
+
+mx-link-button {
+  white-space: nowrap;
+}
+
+kbd {
+  font-family: inherit;
+  font-size: var(--md-sys-typescale-label-large-size);
+}
+
+/* The navigation */
+
+.frame {
+  display: flex;
+  align-items: flex-start;
+}
+
+/*
+ * The rules for an undefined rail or bar don't outrank the window size
+ * classes' `display: none`, which come last.
+ */
+mx-navigation-rail {
+  position: sticky;
+  inset-block-start: var(--site-top-bar-height);
+  flex: none;
+  block-size: calc(100dvh - var(--site-top-bar-height));
+}
+
+mx-navigation-rail:where(:not(:defined)) {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  inline-size: 96px;
+  overflow: hidden;
+}
+
+mx-navigation-rail[data-expandable]:not(:defined) {
+  @media (width >= 840px) {
+    inline-size: 220px;
+  }
+}
+
+mx-navigation-rail:not(:defined) > *,
+mx-navigation-bar:not(:defined) > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--md-sys-typescale-label-large-size);
+}
+
+mx-navigation-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+}
+
+mx-navigation-bar:where(:not(:defined)) {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  block-size: var(--site-navigation-bar-height);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+main {
+  padding: 24px;
+}
+
+main h1 {
+  margin-block: 24px;
+  font-family: var(--site-display-font);
+  font-size: var(--md-sys-typescale-display-large-size);
+  font-weight: 1000;
+  line-height: var(--md-sys-typescale-display-large-line-height);
+  letter-spacing: var(--md-sys-typescale-display-large-tracking);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-inline: 24px;
+  padding-block: 24px;
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+
+.notices {
+  flex: 1 1 40ch;
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.links a {
+  border-radius: 4px;
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.links a:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+
+/* The search view's results lie on its surface. */
+mx-search-view mx-list-link-item {
+  --md-list-item-container-color: transparent;
+}
+
+mx-search-view [role='status'] {
+  margin: 8px 16px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+mx-search-view:not(:defined) {
+  display: none;
+}
+
+/* Window size classes */
+
+@media (width < 600px) {
+  mx-navigation-rail,
+  .wide,
+  mx-search-bar {
+    display: none;
+  }
+
+  .content {
+    padding-block-end: var(--site-navigation-bar-height);
+  }
+}
+
+@media (width >= 600px) {
+  mx-navigation-bar,
+  mx-icon-button.search {
+    display: none;
+  }
+
+  #search-anchor,
+  mx-search-bar::part(impl) {
+    anchor-name: --site-search;
+  }
+
+  mx-search-view::part(impl) {
+    position-anchor: --site-search;
+  }
+}
+
+@media (600px <= width < 840px) {
+  .wide {
+    display: none;
+  }
+}

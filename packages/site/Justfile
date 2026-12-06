@@ -1,0 +1,46 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+[private]
+_eslint := "eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts"
+
+export ASTRO_TELEMETRY_DISABLED := "1"
+
+default:
+    @just --list
+
+# Build the pages into `dist`, then index them with Pagefind (`repo:RD-138`
+# property 7). It reads material-x's build: build that package first.
+build:
+    astro build
+    pagefind --site dist
+
+# Start Astro's dev server. Search needs the index, which only `build` writes.
+dev:
+    astro dev
+
+# Serve the last build
+preview:
+    astro preview
+
+# Run the site's rows against a fresh build (`repo:RD-139` property 11)
+test *ARGS:
+    vitest run -c vitest.config.ts {{ ARGS }}
+
+# The `.ts` files with tsrs, then the `.astro` files with `astro check`
+typecheck:
+    tsrs -p tsconfig.json --noEmit
+    astro check
+
+fmt *FILES:
+    oxfmt -c ../../.oxfmtrc.json {{ if FILES == "" { "." } else { FILES } }}
+
+fmt-check *FILES:
+    oxfmt -c ../../.oxfmtrc.json --check {{ if FILES == "" { "." } else { FILES } }}
+
+lint *FILES:
+    oxlint {{ if FILES == "" { "." } else { FILES } }}
+    {{ _eslint }} {{ if FILES == "" { "." } else { FILES } }}
+
+lint-fix *FILES:
+    oxlint --fix {{ if FILES == "" { "." } else { FILES } }}
+    {{ _eslint }} --fix {{ if FILES == "" { "." } else { FILES } }}

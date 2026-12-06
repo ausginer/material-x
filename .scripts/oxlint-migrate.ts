@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { rm } from 'node:fs/promises';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 // The recipe writes `.oxlintrc.migrated.json` from `eslint.base.config.ts`, the
@@ -56,3 +56,24 @@ await runMigrate();
 // The tool renames the file it replaces to `<output>.bak`; git holds the
 // previous version.
 await rm(`${configPath}.bak`, { force: true });
+
+type Override = { files: string[] };
+
+/*
+ * An `.astro` file's frontmatter and `<script>` blocks are TypeScript, and
+ * oxlint lints them only where a rule's override names the file
+ * (`repo:RD-138` property 5). So every override that the migration scopes to
+ * TypeScript also names `**\/*.astro`. A test file's override names test
+ * files, and stays as it is.
+ */
+const config = JSON.parse(await readFile(configPath, 'utf8')) as {
+  overrides: Override[];
+};
+
+for (const override of config.overrides) {
+  if (override.files.some((glob) => glob.startsWith('**/*.{ts,'))) {
+    override.files.push('**/*.astro');
+  }
+}
+
+await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`, 'utf8');

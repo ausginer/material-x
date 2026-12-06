@@ -1,0 +1,287 @@
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import {
+  DIST,
+  launchBrowser,
+  openPage,
+  waitForChrome,
+} from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+async function open(path = 'roadmap/', width = 1280): Promise<Page> {
+  const page = await openPage(browser, { viewport: { width, height: 800 } });
+  await page.goto(`${server.url}${path}`);
+  await waitForChrome(page);
+  return page;
+}
+
+function readFocus(page: Page): Promise<string | undefined> {
+  return page.evaluate(() => document.activeElement?.localName);
+}
+
+function isOpen(page: Page): Promise<boolean> {
+  return page
+    .locator('mx-search-view')
+    .evaluate((view) => view.shadowRoot!.querySelector('dialog')!.open);
+}
+
+/** Opens the view with the shortcut and types `term` into its field. */
+async function search(page: Page, term: string): Promise<void> {
+  await page.keyboard.press('Control+K');
+  await page.keyboard.type(term);
+}
+
+type Result = Readonly<{
+  href: string | null;
+  label: string;
+  section: string | null;
+  excerpt: string | null;
+  marks: readonly string[];
+}>;
+
+async function readResults(page: Page): Promise<Result[]> {
+  await page.waitForFunction(
+    () => document.querySelector('mx-search-view [role="status"]')?.textContent,
+  );
+
+  return await page
+    .locator('mx-search-view mx-list-link-item')
+    .evaluateAll((items) =>
+      items.map((item) => ({
+        href: item.getAttribute('href'),
+        label: [...item.childNodes]
+          .filter((node) => node.nodeType === Node.TEXT_NODE)
+          .map((node) => node.textContent)
+          .join(''),
+        section: item.querySelector('[slot="overline"]')!.textContent,
+        excerpt: item.querySelector('[slot="support"]')!.textContent,
+        marks: [...item.querySelectorAll('[slot="support"] mark')].map(
+          (mark) => mark.textContent,
+        ),
+      })),
+    );
+}
+
+function readStatus(page: Page): Promise<string | null> {
+  return page.locator('mx-search-view [role="status"]').textContent();
+}
+
+describe("G2: Pagefind's files", () => {
+  it('should not be requested before search first opens', async () => {
+    const page = await open();
+
+    try {
+      // Hovering and focusing the chrome loads nothing of Pagefind's.
+      await page.locator('mx-search-bar').hover();
+      await page.keyboard.press('Tab');
+      expect(
+        server.requests.filter((path) => path.startsWith('pagefind/')),
+      ).toEqual([]);
+
+      await page.locator('mx-search-bar').click();
+      await page.waitForFunction(
+        () => document.querySelector('mx-search-view mx-list') !== null,
+      );
+      await expect
+        .poll(() => server.requests.includes('pagefind/pagefind.js'))
+        .toBe(true);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('G8: open by shortcut', () => {
+  it('should open the view with focus in its field on Ctrl+K', async () => {
+    const page = await open();
+
+    try {
+      await page.keyboard.press('Control+K');
+      await expect(isOpen(page)).resolves.toBe(true);
+      await expect(
+        page.evaluate(
+          () =>
+            document.activeElement?.shadowRoot?.activeElement?.getAttribute(
+              'role',
+            ) ?? document.activeElement?.shadowRoot?.activeElement?.localName,
+        ),
+      ).resolves.toMatch(/^(searchbox|input)$/u);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should declare the shortcut on the bar', async () => {
+    const page = await open();
+
+    try {
+      await expect(
+        page.locator('mx-search-bar').getAttribute('aria-keyshortcuts'),
+      ).resolves.toBe('Control+K');
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should close on Escape and return focus to the bar', async () => {
+    const page = await open();
+
+    try {
+      await page.keyboard.press('Control+K');
+      await page.keyboard.press('Escape');
+      await expect(isOpen(page)).resolves.toBe(false);
+      await expect.poll(() => readFocus(page)).toBe('mx-search-bar');
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('G9: results from content only', () => {
+  it('should find a page by a word of its content, as a link under the base with its title, section and excerpt', async () => {
+    const page = await open('components/');
+
+    try {
+      await search(page, 'shipped');
+      await expect.poll(() => readStatus(page)).toBe('1 result');
+      await expect(readResults(page)).resolves.toEqual([
+        {
+          href: '/material-x/roadmap/',
+          label: 'Roadmap',
+          section: 'Roadmap',
+          excerpt: expect.stringContaining('shipped'),
+          marks: [expect.stringContaining('shipped')],
+        },
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const word of ['sponsored', 'Storybook']) {
+    it(`should find nothing for "${word}", which is only in the chrome`, async () => {
+      const page = await open();
+
+      try {
+        await search(page, word);
+        await expect.poll(() => readStatus(page)).toBe('No results');
+        await expect(readResults(page)).resolves.toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+describe('G10: Enter follows the first result', () => {
+  it('should load the first result on Enter in the field', async () => {
+    const page = await open('components/');
+
+    try {
+      await search(page, 'shipped');
+      await expect.poll(() => readStatus(page)).toBe('1 result');
+      await Promise.all([
+        page.waitForURL(`${server.url}roadmap/`),
+        page.keyboard.press('Enter'),
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+function readViewBox(page: Page): Promise<DOMRect> {
+  return page
+    .locator('mx-search-view')
+    .evaluate(
+      (view) =>
+        view
+          .shadowRoot!.querySelector('[part~="impl"]')!
+          .getBoundingClientRect()
+          .toJSON() as DOMRect,
+    );
+}
+
+describe('G11: docked and full-screen', () => {
+  it('should dock the view on the bar at 1280px', async () => {
+    const page = await open('roadmap/', 1280);
+
+    try {
+      await page.locator('mx-search-bar').click();
+      const [view, bar] = await Promise.all([
+        readViewBox(page),
+        page
+          .locator('mx-search-bar')
+          .evaluate(
+            (element) =>
+              element
+                .shadowRoot!.querySelector('[part~="impl"]')!
+                .getBoundingClientRect()
+                .toJSON() as DOMRect,
+          ),
+      ]);
+
+      await expect(
+        page.locator('mx-search-view').getAttribute('layout'),
+      ).resolves.toBe('docked');
+      expect(view.width).toBeLessThan(1280);
+      // The view covers the top of the bar, centred on it.
+      expect(view.top).toBeCloseTo(bar.top, 0);
+      expect(view.left + view.width / 2).toBeCloseTo(
+        bar.left + bar.width / 2,
+        0,
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should fill the window at 599px', async () => {
+    const page = await open('roadmap/', 599);
+
+    try {
+      await page.locator('mx-icon-button.search').click();
+      await expect(
+        page.locator('mx-search-view').getAttribute('layout'),
+      ).resolves.toBeNull();
+      await expect(readViewBox(page)).resolves.toMatchObject({
+        top: 0,
+        left: 0,
+        width: 599,
+        height: 800,
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('G12: excerpt as text', () => {
+  it('should show markup in the content as text, with no element for it', async () => {
+    const page = await open();
+
+    try {
+      await search(page, 'mx-button');
+      await expect.poll(() => readStatus(page)).toBe('1 result');
+      const [result] = await readResults(page);
+
+      expect(result?.excerpt).toContain('<mx-button>');
+      await expect(
+        page.locator('mx-search-view mx-list-link-item mx-button').count(),
+      ).resolves.toBe(0);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
