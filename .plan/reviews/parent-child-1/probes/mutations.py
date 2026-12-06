@@ -46,6 +46,13 @@ M = {
         "`${host} ${PARTS}:state(focus-visible)`", "`${host} ${PARTS}:state(never-matched)`")],
     "M-group-focus": [("button-group/connected-button-group.ts",
         "members.some((member) => member.matches(':state(focus-visible)'))", "false")],
+    # The recheck's, at d7c8a0a6b: each removes one fix.
+    "R1-any-leave": [("core/utils/useChildren.ts",
+        "if (!next.includes(child) && parentOf.get(child) === host) {",
+        "if (!next.includes(child)) {")],
+    "R2-text-nodes": [("select/option.ts",
+        "text.observe(node, {\n          characterData: true,\n          childList: true,\n          subtree: true,\n        });",
+        "if (node.nodeType === Node.TEXT_NODE) {\n          text.observe(node, { characterData: true });\n        }")],
 }
 
 pkg, name = sys.argv[1], sys.argv[2]

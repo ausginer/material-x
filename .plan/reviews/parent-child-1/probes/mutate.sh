@@ -18,6 +18,7 @@ files() {
     M-layout) echo tests/navigation/navigation-bar.browser.test.ts tests/navigation/navigation-item.browser.test.ts tests/navigation/navigation-rail.browser.test.ts ;;
     M-split-focus) echo tests/button/split-button.spec.browser.test.ts ;;
     M-group-focus) echo tests/button-group/button-group-focus.spec.browser.test.ts ;;
+    R1-*|R2-*) echo tests/parent-child.browser.test.ts ;;
   esac
 }
 
