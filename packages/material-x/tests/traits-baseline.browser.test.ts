@@ -66,6 +66,7 @@ const { NavigationBarLike } =
   await import('../src/navigation/navigation-bar-like.ts');
 const { NavigationRailLike } =
   await import('../src/navigation/navigation-rail-like.ts');
+const { SearchViewLike } = await import('../src/search/search-view.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
 
@@ -94,6 +95,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   TextFieldLike,
   NavigationBarLike,
   NavigationRailLike,
+  SearchViewLike,
   FocusForwarding,
 };
 

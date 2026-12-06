@@ -1,0 +1,4 @@
+/* An anchor's `auto` cursor is the hand, and a button's is the arrow. */
+.host {
+  cursor: default;
+}

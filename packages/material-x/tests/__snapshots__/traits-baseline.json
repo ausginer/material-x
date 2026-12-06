@@ -47,6 +47,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -221,6 +222,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -364,6 +366,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -531,6 +534,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -655,6 +659,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -846,6 +851,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1068,6 +1074,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1235,6 +1242,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1376,6 +1384,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1538,6 +1547,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -1643,6 +1653,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1804,6 +1815,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -1981,6 +1993,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2165,6 +2178,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2333,6 +2347,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2400,6 +2415,495 @@
     ]
   },
   {
+    "tag": "mx-link-fab",
+    "className": "LinkFAB",
+    "observedAttributes": [
+      "size",
+      "color",
+      "extended",
+      "tonal",
+      "href",
+      "target"
+    ],
+    "reflection": [
+      {
+        "name": "size",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "color",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "extended",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "tonal",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "href",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "target",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": true,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": true,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "LinkFAB"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "LinkFAB",
+        "keys": [
+          {
+            "key": "color",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "extended",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "href",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "size",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FABLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Linkable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "target",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "tonal",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-link-icon-button",
+    "className": "LinkIconButton",
+    "observedAttributes": [
+      "color",
+      "size",
+      "shape",
+      "disabled",
+      "width",
+      "href",
+      "target",
+      "download"
+    ],
+    "reflection": [
+      {
+        "name": "color",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "size",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "shape",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "width",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "href",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "target",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "download",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": true,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": true,
+      "IconButtonLike": true,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "LinkIconButton"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "LinkIconButton",
+        "keys": [
+          {
+            "key": "color",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "download",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "href",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "shape",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "size",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ButtonLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Downloadable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:IconButtonLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Linkable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "target",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "width",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-list",
     "className": "List",
     "observedAttributes": [],
@@ -2428,6 +2932,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2521,6 +3026,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2601,6 +3107,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2728,6 +3235,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2842,6 +3350,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2931,6 +3440,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3020,6 +3530,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3245,6 +3756,7 @@
       "TextFieldLike": true,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3450,6 +3962,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": true,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3583,6 +4096,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3687,6 +4201,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": true,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3803,6 +4318,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3987,6 +4503,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4111,6 +4628,211 @@
           {
             "key": "willValidate",
             "kind": "get",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-search-bar",
+    "className": "SearchBar",
+    "observedAttributes": [],
+    "reflection": [],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "SearchBar"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "SearchBar",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-search-view",
+    "className": "SearchView",
+    "observedAttributes": [
+      "layout",
+      "placeholder"
+    ],
+    "reflection": [
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "placeholder",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": true,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "SearchView"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "SearchView",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "placeholder",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "showModal",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:SearchViewLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "value",
+            "kind": "get+set",
             "enumerable": false
           }
         ]
@@ -4267,6 +4989,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4625,6 +5348,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4804,6 +5528,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4965,6 +5690,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5178,6 +5904,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5475,6 +6202,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -5809,6 +6537,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -6153,6 +6882,7 @@
       "TextFieldLike": true,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6339,6 +7069,7 @@
       "TextFieldLike": false,
       "NavigationBarLike": false,
       "NavigationRailLike": false,
+      "SearchViewLike": false,
       "FocusForwarding": false
     },
     "statics": [

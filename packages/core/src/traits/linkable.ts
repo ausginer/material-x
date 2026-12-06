@@ -1,7 +1,6 @@
 import { setAttribute, Str } from '../attribute.ts';
 import { setOwnARIA } from '../controllers/useARIA.ts';
 import { useAttributes } from '../controllers/useAttributes.ts';
-import { useEvents } from '../controllers/useEvents.ts';
 import type { ControlledElement } from '../element.ts';
 import { AnyElement, attribute, type Props } from './attribute-traits.ts';
 import { trait } from './composition.ts';
@@ -47,12 +46,15 @@ export function useLinkable(
  *
  * @remarks
  * Call after {@link useLinkable}. While disabled: clears `href`, removes
- * `tabindex`, and sets the component's own `aria-disabled`. An anchor without
+ * `tabindex`, sets `role="link"` and the component's own `aria-disabled`, and
+ * stops each `click` on the anchor, preventing its default. An anchor without
  * `href` and `tabindex` can't take focus, from a press, <kbd>Tab</kbd> or
- * `focus()`, as a disabled native button can't. On re-enable: removes that
- * value, and restores the host's `href` and `tabindex`. A host's
- * `aria-disabled` is `useARIA`'s. Also blocks click propagation while
- * disabled.
+ * `focus()`, as a disabled native button can't. The role keeps the anchor a
+ * link without `href`, so a host's `aria-label` names it and `aria-disabled`
+ * applies. On re-enable: removes the role and that `aria-disabled`, stops
+ * listening, and restores the host's `href` and `tabindex`. A host's
+ * `aria-disabled` is `useARIA`'s. An enabled anchor without `href` has no link
+ * role, as a plain `<a>` has none.
  *
  * @param host - Host element that owns the navigation attributes.
  * @param target - Shadow-DOM anchor that performs native navigation.
@@ -63,6 +65,7 @@ export function useDisableableLinkable(
   target: HTMLAnchorElement,
 ): (disabled: boolean) => void {
   let isDisabled = false;
+  let clicks: AbortController | undefined;
 
   useAttributes(host, {
     href() {
@@ -72,19 +75,6 @@ export function useDisableableLinkable(
     },
   });
 
-  useEvents(
-    host,
-    {
-      click: (event) => {
-        if (isDisabled) {
-          event.preventDefault();
-          event.stopPropagation();
-        }
-      },
-    },
-    target,
-  );
-
   return (disabled) => {
     if (disabled === isDisabled) {
       return;
@@ -93,13 +83,25 @@ export function useDisableableLinkable(
     isDisabled = disabled;
 
     if (disabled) {
+      // Listens only while disabled: Chromium exposes an anchor without `href`
+      // that has a `click` listener as a link.
+      clicks = new AbortController();
+      target.addEventListener('click', stopClick, { signal: clicks.signal });
+      setAttribute(target, 'role', 'link');
       setOwnARIA(target, 'aria-disabled', 'true');
       setAttribute(target, 'tabindex', null);
       setAttribute(target, 'href', null);
     } else {
+      clicks?.abort();
+      setAttribute(target, 'role', null);
       setOwnARIA(target, 'aria-disabled', null);
       setAttribute(target, 'tabindex', host.getAttribute('tabindex'));
       setAttribute(target, 'href', host.getAttribute('href'));
     }
   };
+}
+
+function stopClick(event: Event): void {
+  event.preventDefault();
+  event.stopPropagation();
 }

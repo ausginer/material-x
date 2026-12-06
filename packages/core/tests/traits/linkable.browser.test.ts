@@ -100,6 +100,64 @@ describe('useDisableableLinkable', () => {
     expect(native).not.toHaveAttribute('tabindex');
   });
 
+  it('should give the anchor the link role while disabled', () => {
+    const native = document.createElement('a');
+    const el = host(
+      (h) => {
+        useLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
+        h.append(native);
+      },
+      { observed: DISABLEABLE_LINKABLE_ATTRS },
+    );
+
+    el.setAttribute('disabled', '');
+
+    expect(native).toHaveAttribute('role', 'link');
+  });
+
+  it('should remove the link role when re-enabled', () => {
+    const native = document.createElement('a');
+    const el = host(
+      (h) => {
+        useLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
+        h.append(native);
+      },
+      { observed: DISABLEABLE_LINKABLE_ATTRS },
+    );
+
+    el.setAttribute('disabled', '');
+    el.removeAttribute('disabled');
+
+    expect(native).not.toHaveAttribute('role');
+  });
+
+  it('should let a click through once re-enabled', () => {
+    const native = document.createElement('a');
+    const click: Mock<EventListener> = vi.fn();
+    const el = host(
+      (h) => {
+        useLinkable(h, native);
+        useDisableableLinkableOnAttribute(h, native);
+        h.append(native);
+      },
+      { observed: DISABLEABLE_LINKABLE_ATTRS },
+    );
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+
+    el.setAttribute('disabled', '');
+    el.removeAttribute('disabled');
+    el.addEventListener('click', click);
+    document.body.append(el);
+    native.dispatchEvent(event);
+
+    expect([event.defaultPrevented, click.mock.calls.length]).toEqual([
+      false,
+      1,
+    ]);
+  });
+
   it('should restore the latest host href when re-enabled', () => {
     const native = document.createElement('a');
     const el = host(

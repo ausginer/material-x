@@ -68,7 +68,7 @@
 }
 
 /* A page's own level on the FAB wins over the rail's. */
-::slotted(mx-fab) {
+::slotted([slot='fab']) {
   --md-fab-level: var(--_fab-level);
 }
 

@@ -1,0 +1,17 @@
+Unmutated affected files, Chromium, at e4b47b883:
+
+packages/core/tests/traits/linkable.browser.test.ts packages/material-x/tests/aria-own-value.browser.test.ts packages/material-x/tests/axe.browser.test.ts packages/material-x/tests/button-group/button-group-disabled.browser.test.ts packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts packages/material-x/tests/button-group/button-group-leave.browser.test.ts packages/material-x/tests/button/button-label-breaks.browser.test.ts packages/material-x/tests/button/button.browser.test.ts packages/material-x/tests/button/button.override.spec.browser.test.ts packages/material-x/tests/button/link-icon-button.browser.test.ts packages/material-x/tests/button/link-icon-button.spec.browser.test.ts packages/material-x/tests/button/outline-width.spec.browser.test.ts packages/material-x/tests/core/animations/ripple.browser.test.ts packages/material-x/tests/core/elevation.spec.browser.test.ts packages/material-x/tests/core/hidden.browser.test.ts packages/material-x/tests/core/traits/focus-forwarding.browser.test.ts packages/material-x/tests/fab/fab.spec.browser.test.ts packages/material-x/tests/fab/link-fab.browser.test.ts packages/material-x/tests/fab/link-fab.spec.browser.test.ts packages/material-x/tests/icon/icon.browser.test.ts packages/material-x/tests/list/list-item-overflow.spec.browser.test.ts packages/material-x/tests/list/list-item-selected.browser.test.ts packages/material-x/tests/list/list-item.browser.test.ts packages/material-x/tests/list/list-item.spec.browser.test.ts packages/material-x/tests/list/list-roles.browser.test.ts packages/material-x/tests/list/sortable-list.browser.test.ts packages/material-x/tests/list/sortable-list.spec.browser.test.ts packages/material-x/tests/press-target.browser.test.ts packages/material-x/tests/traits-baseline.browser.test.ts  packages/material-x/tests/core/press-target.spec.browser.test.ts
+
+ Test Files  30 passed (30)
+      Tests  2273 passed | 2 skipped (2275)
+
+tests/fab/link-fab.spec.browser.test.ts, Firefox, at e4b47b883:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/material-x/firefox (firefox)| tests/fab/link-fab.spec.browser.test.ts:48 > mx-link-fab drawing > should draw mx-fab's values with { extended: 'open' }, rest
+ FAIL  |spec/material-x/firefox (firefox)| tests/fab/link-fab.spec.browser.test.ts:48 > mx-link-fab drawing > should draw mx-fab's values with { extended: 'open' }, hovered
+ FAIL  |spec/material-x/firefox (firefox)| tests/fab/link-fab.spec.browser.test.ts:48 > mx-link-fab drawing > should draw mx-fab's values with { extended: 'open' }, focused
+AssertionError: expected { width: 133.40000915527344, …(12) } to deeply equal { width: 133.39999389648438, …(12) }
+ FAIL  |spec/material-x/firefox (firefox)| tests/fab/link-fab.spec.browser.test.ts:48 > mx-link-fab drawing > should draw mx-fab's values with { size: 'medium', extended: 'open' }, rest
+AssertionError: expected { width: 186.08334350585938, …(12) } to deeply equal { width: 186.0833282470703, …(12) }
+ Test Files  1 failed (1)
+      Tests  4 failed | 29 passed (33)

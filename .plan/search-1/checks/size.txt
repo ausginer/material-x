@@ -1,0 +1,9 @@
+# Size reading, Brotli bytes, size-limit with size-limit-preset-rolldown (packages/material-x/.size-limit.ts)
+# Command: aube exec just size (build), then aube exec size-limit --json, in packages/material-x
+# The 'without search' figure is the same command with the two search entries removed from files.json for the run, then restored.
+# Read 2026-12-05 on material-x/search-1 after the merge of origin/main at 9a0357551.
+
+search/search-bar          3431
+search/search-view         2562
+complete                   42454
+complete, without search   41279

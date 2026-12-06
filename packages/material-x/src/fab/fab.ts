@@ -1,9 +1,5 @@
-import { Bool } from '@ydinjs/core/attribute.js';
-import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
-import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
-  internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
@@ -12,39 +8,17 @@ import {
   useDisableable,
   type DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
-import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import { useRipple } from '../core/animations/ripple/ripple.ts';
-import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
-import '../core/styles/elevation/elevation.runtime.ts';
-import focusStyles from '../core/styles/focus/focus.css.ts' with { type: 'css' };
-import {
-  type FocusForwarding,
-  useFocusForwarding,
-} from '../core/traits/focus-forwarding.ts';
-import { useCore } from '../core/utils/useCore.ts';
+import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
 import type { FABLike, FABLikeProps } from './fab-like.ts';
 import template from './fab.tpl.html' with { type: 'html' };
-import colorStyles from './styles/color/main.css.ts' with { type: 'css' };
-import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
-import extendedStyles from './styles/extended/main.css.ts' with { type: 'css' };
-import sizeStyles from './styles/size/main.css.ts' with { type: 'css' };
-import tonalStyles from './styles/tonal/main.css.ts' with { type: 'css' };
+import { useFABBehavior, useFABCore } from './FABCore.ts';
 
 export type { FABColor, FABExtended, FABSize } from './fab-like.ts';
 
 export type FABProperties = Readonly<FABLikeProps & DisableableProps>;
 export type FABEvents = EmptyObject;
-export type FABCSSProperties = Readonly<{
-  '--md-fab-container-height'?: string;
-  '--md-fab-container-width'?: string;
-  '--md-fab-icon-size'?: string;
-  '--md-fab-icon-label-space'?: string;
-  '--md-fab-unfold-duration'?: string;
-  '--md-fab-unfold-easing'?: string;
-  '--md-fab-level'?: string;
-  '--md-fab-hover-level'?: string;
-}>;
+export type { FABCSSProperties } from './FABCore.ts';
 
 const FABConstructor: Composed<
   ControlledElementConstructor,
@@ -83,43 +57,10 @@ const FABConstructor: Composed<
 export default class FAB extends FABConstructor {
   constructor() {
     super();
-    const root = useCore(
-      this,
-      [template],
-      {},
-      [
-        elevationStyles,
-        focusStyles,
-        defaultStyles,
-        colorStyles,
-        sizeStyles,
-        tonalStyles,
-        extendedStyles,
-      ],
-      { delegatesFocus: true },
-    );
-
+    const root = useFABCore(this, template);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
-    useARIA(this, target);
-
-    useFocusForwarding(this, target);
-
-    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
-
+    useFABBehavior(this, target, root.querySelector<HTMLElement>('.ripple')!);
     useDisableable(this, target);
-
-    const innards = internals(this);
-
-    useAttributes(this, {
-      extended: (_, newValue) => {
-        toggleState(innards, 'extended', Bool.from(newValue));
-        toggleState(innards, 'open', newValue === 'open');
-      },
-      color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
-      size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
-      tonal: (_, newValue) =>
-        toggleState(innards, 'tonal', Bool.from(newValue)),
-    });
   }
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
 import files from '../../files.json' with { type: 'json' };
+import SearchView from '../../src/search/search-view.ts';
 import { nextFrame } from '../browser.ts';
 
 const modules = import.meta.glob<unknown>('../../src/**/*.ts');
@@ -26,6 +27,11 @@ async function create(
   // A closed popover, such as `mx-menu`, has no box, whatever `hidden` says.
   if (element.popover) {
     element.showPopover();
+  }
+
+  // A closed view has no box either. `hidden` doesn't close an open one.
+  if (element instanceof SearchView) {
+    element.showModal();
   }
 
   await nextFrame();

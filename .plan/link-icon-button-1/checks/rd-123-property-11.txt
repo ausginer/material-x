@@ -1,0 +1,22 @@
+== chromium: none
+      Tests  30 passed | 183 skipped (213)
+== chromium: src/button/styles/default/main.styles.css line 130 removed: outline: 1px solid var(--_forced-edge-color, CanvasText);
+      Tests  6 failed | 24 passed | 183 skipped (213)
+a container (RD-123 property 3) > mx-link-button > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-icon-button  > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-icon-button color="tonal" > should have a 1px CanvasText edge
+a container (RD-123 property 3) > should give the disabled mx-link-button a 1px GrayText edge
+a container (RD-123 property 3) > should give the disabled mx-link-icon-button  a 1px GrayText edge
+a container (RD-123 property 3) > should give the disabled mx-link-icon-button color="tonal" a 1px GrayText edge
+== chromium: src/fab/styles/default/main.styles.css line 52 removed: outline: 1px solid CanvasText;
+      Tests  10 failed | 20 passed | 183 skipped (213)
+a container (RD-123 property 3) > mx-link-fab  > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab color="primary" > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab color="primary" tonal > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab color="secondary" > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab color="secondary" tonal > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab extended="closed" > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab extended="open" > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab size="large" > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab size="medium" > should have a 1px CanvasText edge
+a container (RD-123 property 3) > mx-link-fab tonal > should have a 1px CanvasText edge

@@ -1,0 +1,663 @@
+# Feature proof of #542 at 46120208f: python3 ../mutate.py <engine>, one engine at a time: Chromium, then Firefox, then WebKit.
+# Files: search-bar.spec, search-bar, search-view.spec and search-view browser files. Each block lists the failing rows.
+# Unmutated, Firefox fails the four tree rows and S9's three right-to-left anchor rows, and WebKit the four tree rows, as CI does.
+## chromium none: Test Files  4 passed (4) / Tests  211 passed (211)
+## chromium W1-field-type-search: Test Files  1 failed | 3 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-view.browser.test.ts:108 > mx-search-view closing, docked layout, by Escape > should close the view
+   tests/search/search-view.browser.test.ts:108 > mx-search-view closing, undefined layout, by Escape > should close the view
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by Escape > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, undefined layout, by Escape > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:170 > mx-search-view field > should be a text input with the searchbox role
+## chromium W2-no-autofocus: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-view.browser.test.ts:46 > mx-search-view opening > should focus the field with a focusable lead
+## chromium W3-no-closedby-docked: Test Files  1 failed | 3 passed (4) / Tests  4 failed | 207 passed (211)
+   tests/search/search-view.browser.test.ts:108 > mx-search-view closing, docked layout, by scrim > should close the view
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+   tests/search/search-view.browser.test.ts:260 > mx-search-view closedby > should close a docked view by any
+## chromium W4-no-host-close: Test Files  1 failed | 3 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by close() > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
+## chromium W5-trail-outside-button: Test Files  2 failed | 2 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-bar.browser.test.ts:30 > mx-search-bar button > should hold the icon, the text and the trail in the button
+   tests/search/search-bar.browser.test.ts:76 > mx-search-bar activation > should fire one click on a click on the trail
+   tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, ltr > should place the trail at the trailing space
+   tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, rtl > should place the trail at the trailing space
+   tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, ltr > should end the text the trailing icon space before the trail
+   tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, rtl > should end the text the trailing icon space before the trail
+## chromium W6-docked-width-not-clamped: Test Files  1 failed | 3 passed (4) / Tests  4 failed | 207 passed (211)
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, ltr > should widen the header from a 300px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, ltr > should widen the header from a 800px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, rtl > should widen the header from a 300px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, rtl > should widen the header from a 800px anchor
+## chromium W7-full-screen-bar-margins-24px: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-view.spec.browser.test.ts:156 > mx-search-view full-screen, ltr > should place the bar at the margins from the window’s sides
+   tests/search/search-view.spec.browser.test.ts:156 > mx-search-view full-screen, rtl > should place the bar at the margins from the window’s sides
+## chromium B1-no-haspopup: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-bar.browser.test.ts:20 > mx-search-bar button > should be a button that opens a dialog
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+## chromium B2-bar-no-aria-transfer: Test Files  1 failed | 3 passed (4) / Tests  4 failed | 207 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:40 > mx-search-bar button > should pass the host’s aria-label to the button
+   tests/search/search-bar.browser.test.ts:48 > mx-search-bar button > should pass the host’s aria-keyshortcuts to the button
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+## chromium B3-bar-no-focus-forwarding: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-bar.browser.test.ts:56 > mx-search-bar button > should focus the button on the host’s focus()
+## chromium B4-bar-no-ripple: Test Files  1 failed | 3 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the hovered state layer
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the pressed state layer
+   tests/search/search-bar.spec.browser.test.ts:301 > mx-search-bar states > should draw the hovered state layer in the bar’s box and shape
+   tests/search/search-bar.spec.browser.test.ts:301 > mx-search-bar states > should draw the pressed state layer in the bar’s box and shape
+   tests/search/search-bar.spec.browser.test.ts:76 > mx-search-bar box > should draw no shadow
+## chromium B5-bar-no-max-width: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-bar.spec.browser.test.ts:90 > mx-search-bar box > should be as wide as a 1000px containing block, up to the maximum width
+## chromium B6-bar-no-focus-indicator: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-bar.spec.browser.test.ts:329 > mx-search-bar states > should draw the focus indicator on focus by keyboard
+## chromium B7-bar-no-ellipsis: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-bar.spec.browser.test.ts:196 > mx-search-bar content, ltr > should end a text that doesn’t fit with an ellipsis, on one line
+   tests/search/search-bar.spec.browser.test.ts:196 > mx-search-bar content, rtl > should end a text that doesn’t fit with an ellipsis, on one line
+## chromium B8-hovered-while-pressed: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the pressed state layer
+## chromium V1-show-not-modal: Test Files  2 failed | 2 passed (4) / Tests  7 failed | 204 passed (211)
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:32 > mx-search-view opening > should open as a modal dialog
+   tests/search/search-view.browser.test.ts:53 > mx-search-view opening > should keep focus from a button of the page outside the view
+   tests/search/search-view.spec.browser.test.ts:103 > mx-search-view full-screen, ltr > should cover the window
+   tests/search/search-view.spec.browser.test.ts:103 > mx-search-view full-screen, rtl > should cover the window
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, ltr > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, rtl > should scroll the results while the header stays
+## chromium V2-no-anchor-center: Test Files  1 failed | 3 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## chromium V3-no-anchor-top: Test Files  1 failed | 3 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## chromium V4-no-searchbox-role: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-view.browser.test.ts:170 > mx-search-view field > should be a text input with the searchbox role
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+## chromium V5-dialog-not-named-by-placeholder: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-view.browser.test.ts:185 > mx-search-view field > should be named by the placeholder
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+## chromium V6-dialog-no-host-label: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-view.browser.test.ts:196 > mx-search-view field > should be named by the host’s aria-label
+## chromium V7-view-no-focus-forwarding: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-view.browser.test.ts:66 > mx-search-view opening > should focus the field on the host’s focus()
+## chromium V8-results-overflow-visible: Test Files  1 failed | 3 passed (4) / Tests  4 failed | 207 passed (211)
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, ltr > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, rtl > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+## chromium V9-docked-no-max-height: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+## chromium V10-docked-no-min-height: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-view.spec.browser.test.ts:305 > mx-search-view docked, ltr > should be the minimum height with no results
+   tests/search/search-view.spec.browser.test.ts:305 > mx-search-view docked, rtl > should be the minimum height with no results
+## chromium V11-docked-no-scrim: Test Files  1 failed | 3 passed (4) / Tests  2 failed | 209 passed (211)
+   tests/search/search-view.spec.browser.test.ts:327 > mx-search-view docked, ltr > should draw the scrim
+   tests/search/search-view.spec.browser.test.ts:327 > mx-search-view docked, rtl > should draw the scrim
+## chromium V12-header-is-a-dialog-form: Test Files  1 failed | 3 passed (4) / Tests  1 failed | 210 passed (211)
+   tests/search/search-view.browser.test.ts:232 > mx-search-view field > should neither close nor fire anything of the view’s on Enter
+## chromium V13-value-not-read: Test Files  1 failed | 3 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by close() > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by scrim > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by close() > should keep the text
+   tests/search/search-view.browser.test.ts:207 > mx-search-view field > should read the typed text as value
+## chromium V14-placeholder-not-on-field: Test Files  2 failed | 2 passed (4) / Tests  3 failed | 208 passed (211)
+   tests/search/search-view.browser.test.ts:179 > mx-search-view field > should take the placeholder
+   tests/search/search-view.spec.browser.test.ts:466 > mx-search-view header colors and type, docked layout > should render the placeholder’s color
+   tests/search/search-view.spec.browser.test.ts:466 > mx-search-view header colors and type, undefined layout > should render the placeholder’s color
+## firefox none: Test Files  3 failed | 1 passed (4) / Tests  7 failed | 204 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox W1-field-type-search: Test Files  3 failed | 1 passed (4) / Tests  16 failed | 195 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:108 > mx-search-view closing, docked layout, by Escape > should close the view
+   tests/search/search-view.browser.test.ts:108 > mx-search-view closing, undefined layout, by Escape > should close the view
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by Escape > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, undefined layout, by Escape > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:170 > mx-search-view field > should be a text input with the searchbox role
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox W2-no-autofocus: Test Files  3 failed | 1 passed (4) / Tests  7 failed | 204 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox W3-no-closedby-docked: Test Files  3 failed | 1 passed (4) / Tests  11 failed | 200 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:108 > mx-search-view closing, docked layout, by scrim > should close the view
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+   tests/search/search-view.browser.test.ts:260 > mx-search-view closedby > should close a docked view by any
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox W4-no-host-close: Test Files  3 failed | 1 passed (4) / Tests  12 failed | 199 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by close() > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox W5-trail-outside-button: Test Files  4 failed (4) / Tests  13 failed | 198 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:30 > mx-search-bar button > should hold the icon, the text and the trail in the button
+   tests/search/search-bar.browser.test.ts:76 > mx-search-bar activation > should fire one click on a click on the trail
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, ltr > should place the trail at the trailing space
+   tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, rtl > should place the trail at the trailing space
+   tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, ltr > should end the text the trailing icon space before the trail
+   tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, rtl > should end the text the trailing icon space before the trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox W6-docked-width-not-clamped: Test Files  3 failed | 1 passed (4) / Tests  11 failed | 200 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, ltr > should widen the header from a 300px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, ltr > should widen the header from a 800px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, rtl > should widen the header from a 300px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, rtl > should widen the header from a 800px anchor
+## firefox W7-full-screen-bar-margins-24px: Test Files  3 failed | 1 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:156 > mx-search-view full-screen, ltr > should place the bar at the margins from the window’s sides
+   tests/search/search-view.spec.browser.test.ts:156 > mx-search-view full-screen, rtl > should place the bar at the margins from the window’s sides
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B1-no-haspopup: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:20 > mx-search-bar button > should be a button that opens a dialog
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B2-bar-no-aria-transfer: Test Files  3 failed | 1 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:40 > mx-search-bar button > should pass the host’s aria-label to the button
+   tests/search/search-bar.browser.test.ts:48 > mx-search-bar button > should pass the host’s aria-keyshortcuts to the button
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B3-bar-no-focus-forwarding: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:56 > mx-search-bar button > should focus the button on the host’s focus()
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B4-bar-no-ripple: Test Files  4 failed (4) / Tests  12 failed | 199 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the hovered state layer
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the pressed state layer
+   tests/search/search-bar.spec.browser.test.ts:301 > mx-search-bar states > should draw the hovered state layer in the bar’s box and shape
+   tests/search/search-bar.spec.browser.test.ts:301 > mx-search-bar states > should draw the pressed state layer in the bar’s box and shape
+   tests/search/search-bar.spec.browser.test.ts:76 > mx-search-bar box > should draw no shadow
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B5-bar-no-max-width: Test Files  4 failed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:90 > mx-search-bar box > should be as wide as a 1000px containing block, up to the maximum width
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B6-bar-no-focus-indicator: Test Files  4 failed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:329 > mx-search-bar states > should draw the focus indicator on focus by keyboard
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B7-bar-no-ellipsis: Test Files  4 failed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:196 > mx-search-bar content, ltr > should end a text that doesn’t fit with an ellipsis, on one line
+   tests/search/search-bar.spec.browser.test.ts:196 > mx-search-bar content, rtl > should end a text that doesn’t fit with an ellipsis, on one line
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox B8-hovered-while-pressed: Test Files  4 failed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the pressed state layer
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V1-show-not-modal: Test Files  3 failed | 1 passed (4) / Tests  15 failed | 196 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:32 > mx-search-view opening > should open as a modal dialog
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.browser.test.ts:53 > mx-search-view opening > should keep focus from a button of the page outside the view
+   tests/search/search-view.spec.browser.test.ts:103 > mx-search-view full-screen, ltr > should cover the window
+   tests/search/search-view.spec.browser.test.ts:103 > mx-search-view full-screen, rtl > should cover the window
+   tests/search/search-view.spec.browser.test.ts:156 > mx-search-view full-screen, ltr > should place the bar at the margins from the window’s sides
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, ltr > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, rtl > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V2-no-anchor-center: Test Files  3 failed | 1 passed (4) / Tests  10 failed | 201 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V3-no-anchor-top: Test Files  3 failed | 1 passed (4) / Tests  10 failed | 201 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V4-no-searchbox-role: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:170 > mx-search-view field > should be a text input with the searchbox role
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V5-dialog-not-named-by-placeholder: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:185 > mx-search-view field > should be named by the placeholder
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V6-dialog-no-host-label: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:196 > mx-search-view field > should be named by the host’s aria-label
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V7-view-no-focus-forwarding: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.browser.test.ts:66 > mx-search-view opening > should focus the field on the host’s focus()
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V8-results-overflow-visible: Test Files  3 failed | 1 passed (4) / Tests  11 failed | 200 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, ltr > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, rtl > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+## firefox V9-docked-no-max-height: Test Files  3 failed | 1 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+## firefox V10-docked-no-min-height: Test Files  3 failed | 1 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:305 > mx-search-view docked, ltr > should be the minimum height with no results
+   tests/search/search-view.spec.browser.test.ts:305 > mx-search-view docked, rtl > should be the minimum height with no results
+## firefox V11-docked-no-scrim: Test Files  3 failed | 1 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:327 > mx-search-view docked, ltr > should draw the scrim
+   tests/search/search-view.spec.browser.test.ts:327 > mx-search-view docked, rtl > should draw the scrim
+## firefox V12-header-is-a-dialog-form: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:232 > mx-search-view field > should neither close nor fire anything of the view’s on Enter
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V13-value-not-read: Test Files  3 failed | 1 passed (4) / Tests  13 failed | 198 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by close() > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by scrim > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by close() > should keep the text
+   tests/search/search-view.browser.test.ts:207 > mx-search-view field > should read the typed text as value
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## firefox V14-placeholder-not-on-field: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:179 > mx-search-view field > should take the placeholder
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## webkit none: Test Files  2 failed | 2 passed (4) / Tests  4 failed | 207 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit W1-field-type-search: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:170 > mx-search-view field > should be a text input with the searchbox role
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit W2-no-autofocus: Test Files  2 failed | 2 passed (4) / Tests  4 failed | 207 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit W3-no-closedby-docked: Test Files  2 failed | 2 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:108 > mx-search-view closing, docked layout, by scrim > should close the view
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+   tests/search/search-view.browser.test.ts:260 > mx-search-view closedby > should close a docked view by any
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit W4-no-host-close: Test Files  2 failed | 2 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by close() > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by Escape > should fire close once at the host
+   tests/search/search-view.browser.test.ts:135 > mx-search-view closing, undefined layout, by close() > should fire close once at the host
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit W5-trail-outside-button: Test Files  3 failed | 1 passed (4) / Tests  10 failed | 201 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:30 > mx-search-bar button > should hold the icon, the text and the trail in the button
+   tests/search/search-bar.browser.test.ts:76 > mx-search-bar activation > should fire one click on a click on the trail
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, ltr > should place the trail at the trailing space
+   tests/search/search-bar.spec.browser.test.ts:163 > mx-search-bar content, rtl > should place the trail at the trailing space
+   tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, ltr > should end the text the trailing icon space before the trail
+   tests/search/search-bar.spec.browser.test.ts:175 > mx-search-bar content, rtl > should end the text the trailing icon space before the trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit W6-docked-width-not-clamped: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, ltr > should widen the header from a 300px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, ltr > should widen the header from a 800px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, rtl > should widen the header from a 300px anchor
+   tests/search/search-view.spec.browser.test.ts:248 > mx-search-view docked, rtl > should widen the header from a 800px anchor
+## webkit W7-full-screen-bar-margins-24px: Test Files  3 failed | 1 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:156 > mx-search-view full-screen, ltr > should place the bar at the margins from the window’s sides
+   tests/search/search-view.spec.browser.test.ts:156 > mx-search-view full-screen, rtl > should place the bar at the margins from the window’s sides
+## webkit B1-no-haspopup: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:20 > mx-search-bar button > should be a button that opens a dialog
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit B2-bar-no-aria-transfer: Test Files  2 failed | 2 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:40 > mx-search-bar button > should pass the host’s aria-label to the button
+   tests/search/search-bar.browser.test.ts:48 > mx-search-bar button > should pass the host’s aria-keyshortcuts to the button
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit B3-bar-no-focus-forwarding: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:56 > mx-search-bar button > should focus the button on the host’s focus()
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit B4-bar-no-ripple: Test Files  3 failed | 1 passed (4) / Tests  9 failed | 202 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the hovered state layer
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the pressed state layer
+   tests/search/search-bar.spec.browser.test.ts:301 > mx-search-bar states > should draw the hovered state layer in the bar’s box and shape
+   tests/search/search-bar.spec.browser.test.ts:301 > mx-search-bar states > should draw the pressed state layer in the bar’s box and shape
+   tests/search/search-bar.spec.browser.test.ts:76 > mx-search-bar box > should draw no shadow
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit B5-bar-no-max-width: Test Files  3 failed | 1 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:90 > mx-search-bar box > should be as wide as a 1000px containing block, up to the maximum width
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit B6-bar-no-focus-indicator: Test Files  3 failed | 1 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:329 > mx-search-bar states > should draw the focus indicator on focus by keyboard
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit B7-bar-no-ellipsis: Test Files  3 failed | 1 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:196 > mx-search-bar content, ltr > should end a text that doesn’t fit with an ellipsis, on one line
+   tests/search/search-bar.spec.browser.test.ts:196 > mx-search-bar content, rtl > should end a text that doesn’t fit with an ellipsis, on one line
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit B8-hovered-while-pressed: Test Files  3 failed | 1 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-bar.spec.browser.test.ts:276 > mx-search-bar states > should draw the pressed state layer
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit V1-show-not-modal: Test Files  2 failed | 2 passed (4) / Tests  7 failed | 204 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:126 > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:32 > mx-search-view opening > should open as a modal dialog
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.browser.test.ts:53 > mx-search-view opening > should keep focus from a button of the page outside the view
+## webkit V2-no-anchor-center: Test Files  3 failed | 1 passed (4) / Tests  10 failed | 201 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+   tests/search/search-view.spec.browser.test.ts:230 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+## webkit V3-no-anchor-top: Test Files  2 failed | 2 passed (4) / Tests  4 failed | 207 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit V4-no-searchbox-role: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:170 > mx-search-view field > should be a text input with the searchbox role
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit V5-dialog-not-named-by-placeholder: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:185 > mx-search-view field > should be named by the placeholder
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit V6-dialog-no-host-label: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:196 > mx-search-view field > should be named by the host’s aria-label
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit V7-view-no-focus-forwarding: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.browser.test.ts:66 > mx-search-view opening > should focus the field on the host’s focus()
+## webkit V8-results-overflow-visible: Test Files  3 failed | 1 passed (4) / Tests  8 failed | 203 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, ltr > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:191 > mx-search-view full-screen, rtl > should scroll the results while the header stays
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+## webkit V9-docked-no-max-height: Test Files  3 failed | 1 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+   tests/search/search-view.spec.browser.test.ts:313 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+## webkit V10-docked-no-min-height: Test Files  3 failed | 1 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:305 > mx-search-view docked, ltr > should be the minimum height with no results
+   tests/search/search-view.spec.browser.test.ts:305 > mx-search-view docked, rtl > should be the minimum height with no results
+## webkit V11-docked-no-scrim: Test Files  3 failed | 1 passed (4) / Tests  6 failed | 205 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+   tests/search/search-view.spec.browser.test.ts:327 > mx-search-view docked, ltr > should draw the scrim
+   tests/search/search-view.spec.browser.test.ts:327 > mx-search-view docked, rtl > should draw the scrim
+## webkit V12-header-is-a-dialog-form: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:232 > mx-search-view field > should neither close nor fire anything of the view’s on Enter
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit V13-value-not-read: Test Files  2 failed | 2 passed (4) / Tests  10 failed | 201 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by close() > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, docked layout, by scrim > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by Escape > should keep the text
+   tests/search/search-view.browser.test.ts:117 > mx-search-view closing, undefined layout, by close() > should keep the text
+   tests/search/search-view.browser.test.ts:207 > mx-search-view field > should read the typed text as value
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
+## webkit V14-placeholder-not-on-field: Test Files  2 failed | 2 passed (4) / Tests  5 failed | 206 passed (211)
+   tests/search/search-bar.browser.test.ts:115 > mx-search-bar accessibility tree > should name the button by the host’s aria-label
+   tests/search/search-bar.browser.test.ts:98 > mx-search-bar accessibility tree > should expose a button named by its text, without the hidden trail
+   tests/search/search-view.browser.test.ts:179 > mx-search-view field > should take the placeholder
+   tests/search/search-view.browser.test.ts:313 > mx-search-view accessibility tree > should expose a dialog and a searchbox named by the placeholder
+   tests/search/search-view.browser.test.ts:326 > mx-search-view accessibility tree > should keep the lists and the links of the results inside the dialog
