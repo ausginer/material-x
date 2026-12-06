@@ -1,15 +1,16 @@
-import remapping, { type SourceMapInput } from '@jridgewell/remapping';
-import MagicString, { type SourceMap } from 'magic-string';
-import { parseSync } from 'oxc-parser';
 import type {
   Class,
   Decorator,
   ImportDeclaration,
+  MethodDefinition,
   Node,
   Program,
 } from '@oxc-project/types';
+import MagicString, { type SourceMap } from 'magic-string';
+import { parseSync } from 'oxc-parser';
 import type {
   DecoratorContext,
+  InstanceValueWrap,
   Macro,
   MacroDiagnostic,
   MacroImport,
@@ -29,7 +30,7 @@ export function mayHaveDecorator(code: string): boolean {
   return DECORATOR.test(code);
 }
 
-/** A failure that a lookup or a macro raises, at an offset of current text. */
+/** A failure that a lookup or a macro raises, at an offset of the source. */
 export class MacroError extends Error {
   readonly code: string;
   readonly pos: number | undefined;
@@ -55,62 +56,73 @@ export type Expansion = Readonly<{
   diagnostics: readonly MacroDiagnostic[];
 }>;
 
-type Edit = { start: number; end: number; text: string };
+type Target = DecoratorContext['target'];
 
-type Step = Readonly<{ edits: readonly Edit[]; map: SourceMap }>;
+type Renamable = Parameters<DecoratorContext['rename']>[0];
 
 type LocalImport = MacroImport &
-  Readonly<{ declaration: ImportDeclaration; node: Node }>;
+  Readonly<{
+    declaration: ImportDeclaration;
+    node: Node;
+    /** Whether the binding is a namespace, as `m` in `import * as m`. */
+    namespace: boolean;
+  }>;
 
+/** A decorator that names a macro. */
 type Use = Readonly<{
   decorator: Decorator;
-  target: DecoratorContext['target'];
+  target: Target;
   cls: Class;
+  /** The local binding that the decorator reads, `m` in `@m.bind`. */
   local: string;
   macro: Macro;
   label: string;
+}>;
+
+/** What one macro asked for. */
+type UseEdits = Readonly<{
+  use: Use;
+  wraps: Array<Readonly<{ member: MethodDefinition; wrap: InstanceValueWrap }>>;
+  renames: Array<Readonly<{ member: Renamable; name: string }>>;
+  inserts: string[];
 }>;
 
 function parse(filename: string, code: string): Program {
   const { program, errors } = parseSync(filename, code, {
     sourceType: 'module',
   });
-  if (errors.length > 0) {
-    const [first] = errors;
-    throw new MacroError(
-      'macro-parse',
-      first!.message,
-      first!.labels[0]?.start,
-    );
+  const [first] = errors;
+
+  if (first) {
+    throw new MacroError('macro-parse', first.message, first.labels[0]?.start);
   }
 
   return program;
 }
 
 /** Depth-first walk over every node under `root`, with no parent links. */
-function walk(root: unknown, visit: (node: Node) => boolean | void): void {
+function walk(root: unknown, visit: (node: Node) => boolean | undefined): void {
   const stack: unknown[] = [root];
+
   while (stack.length > 0) {
     const current = stack.pop();
+
     if (Array.isArray(current)) {
       for (let index = current.length - 1; index >= 0; index -= 1) {
         stack.push(current[index]);
       }
-      continue;
-    }
-    if (!current || typeof current !== 'object') {
-      continue;
-    }
-    if (
-      typeof (current as { type?: unknown }).type === 'string' &&
-      visit(current as Node) === false
+    } else if (
+      current &&
+      typeof current === 'object' &&
+      !(
+        typeof (current as { type?: unknown }).type === 'string' &&
+        visit(current as Node) === false
+      )
     ) {
-      continue;
-    }
-    const keys = Object.keys(current).reverse();
-    for (const key of keys) {
-      if (key !== 'type' && key !== 'start' && key !== 'end') {
-        stack.push((current as Record<string, unknown>)[key]);
+      for (const key of Object.keys(current).reverse()) {
+        if (key !== 'type' && key !== 'start' && key !== 'end') {
+          stack.push((current as Record<string, unknown>)[key]);
+        }
       }
     }
   }
@@ -118,6 +130,7 @@ function walk(root: unknown, visit: (node: Node) => boolean | void): void {
 
 function collectImports(program: Program): Map<string, LocalImport> {
   const imports = new Map<string, LocalImport>();
+
   for (const statement of program.body) {
     if (
       statement.type !== 'ImportDeclaration' ||
@@ -125,26 +138,32 @@ function collectImports(program: Program): Map<string, LocalImport> {
     ) {
       continue;
     }
+
     for (const specifier of statement.specifiers) {
-      let imported: string;
+      if (
+        specifier.type === 'ImportSpecifier' &&
+        specifier.importKind === 'type'
+      ) {
+        continue;
+      }
+
+      let imported = '*';
+
       if (specifier.type === 'ImportSpecifier') {
-        if (specifier.importKind === 'type') {
-          continue;
-        }
         imported =
           specifier.imported.type === 'Literal'
-            ? String(specifier.imported.value)
+            ? specifier.imported.value
             : specifier.imported.name;
       } else if (specifier.type === 'ImportDefaultSpecifier') {
         imported = 'default';
-      } else {
-        continue;
       }
+
       imports.set(specifier.local.name, {
         specifier: statement.source.value,
         imported,
         declaration: statement,
         node: specifier,
+        namespace: specifier.type === 'ImportNamespaceSpecifier',
       });
     }
   }
@@ -152,17 +171,45 @@ function collectImports(program: Program): Map<string, LocalImport> {
   return imports;
 }
 
-/** The identifier that a decorator names, as `@name` or `@name(…)`. */
-function decoratorName(decorator: Decorator): string | undefined {
+/**
+ * The import that a decorator names, as `@name`, `@name(…)`, `@ns.name` or
+ * `@ns.name(…)` where `ns` is a namespace import, with its local binding.
+ */
+function importOf(
+  imports: ReadonlyMap<string, LocalImport>,
+  decorator: Decorator,
+): (MacroImport & Readonly<{ local: string }>) | undefined {
   const { expression } = decorator;
-  if (expression.type === 'Identifier') {
-    return expression.name;
+  const named =
+    expression.type === 'CallExpression' ? expression.callee : expression;
+
+  if (named.type === 'Identifier') {
+    const found = imports.get(named.name);
+
+    return found && !found.namespace
+      ? {
+          specifier: found.specifier,
+          imported: found.imported,
+          local: named.name,
+        }
+      : undefined;
   }
+
   if (
-    expression.type === 'CallExpression' &&
-    expression.callee.type === 'Identifier'
+    named.type === 'MemberExpression' &&
+    !named.computed &&
+    named.object.type === 'Identifier' &&
+    named.property.type === 'Identifier'
   ) {
-    return expression.callee.name;
+    const found = imports.get(named.object.name);
+
+    return found?.namespace
+      ? {
+          specifier: found.specifier,
+          imported: named.property.name,
+          local: named.object.name,
+        }
+      : undefined;
   }
 
   return undefined;
@@ -170,10 +217,13 @@ function decoratorName(decorator: Decorator): string | undefined {
 
 function classesOf(program: Program): Class[] {
   const classes: Class[] = [];
+
   walk(program, (node) => {
     if (node.type === 'ClassDeclaration' || node.type === 'ClassExpression') {
       classes.push(node);
     }
+
+    return undefined;
   });
 
   return classes;
@@ -186,16 +236,17 @@ function classesOf(program: Program): Class[] {
  */
 function applicationOrder(
   cls: Class,
-): Array<Readonly<{ decorator: Decorator; target: Use['target'] }>> {
-  const order: Array<
-    Readonly<{ decorator: Decorator; target: Use['target'] }>
-  > = [];
+): Array<Readonly<{ decorator: Decorator; target: Target }>> {
+  const order: Array<Readonly<{ decorator: Decorator; target: Target }>> = [];
+
   for (const member of cls.body.body) {
     const decorators = 'decorators' in member ? member.decorators : [];
+
     for (let index = decorators.length - 1; index >= 0; index -= 1) {
       order.push({ decorator: decorators[index]!, target: member });
     }
   }
+
   for (let index = cls.decorators.length - 1; index >= 0; index -= 1) {
     order.push({ decorator: cls.decorators[index]!, target: cls });
   }
@@ -206,12 +257,15 @@ function applicationOrder(
 /** Every name that the module binds or uses, private names with `#`. */
 function namesOf(program: Program): Set<string> {
   const names = new Set<string>();
+
   walk(program, (node) => {
     if (node.type === 'Identifier') {
       names.add(node.name);
     } else if (node.type === 'PrivateIdentifier') {
       names.add(`#${node.name}`);
     }
+
+    return undefined;
   });
 
   return names;
@@ -227,7 +281,7 @@ const TYPE_KEYS = new Set([
   'implements',
 ]);
 
-/** Expression wrappers of TypeScript, whose operand is a value. */
+/** Nodes of TypeScript that hold values. */
 const TS_VALUE = new Set([
   'TSAsExpression',
   'TSSatisfiesExpression',
@@ -240,340 +294,403 @@ const TS_VALUE = new Set([
   'TSModuleDeclaration',
 ]);
 
+/** Whether the key of `node` that holds `key` can read a binding. */
+function readsThrough(node: Record<string, unknown>, key: string): boolean {
+  if (TYPE_KEYS.has(key)) {
+    return false;
+  }
+
+  // A static key or property names no binding.
+  return !(
+    node['computed'] === false &&
+    ((key === 'property' && node['type'] === 'MemberExpression') ||
+      (key === 'key' && node['type'] !== 'ImportSpecifier'))
+  );
+}
+
 /**
- * Whether the module reads `name` as a value anywhere but in its import.
- * Shadowing isn't considered, so a shadowed read keeps the import.
+ * Whether the module reads `name` as a value anywhere but in its imports and
+ * in the decorators of `skipped`. Shadowing isn't considered, so a shadowed
+ * read keeps the import.
  */
-function readsAsValue(program: Program, name: string): boolean {
-  let found = false;
+function readsAsValue(
+  program: Program,
+  name: string,
+  skipped: ReadonlySet<Decorator>,
+): boolean {
   const stack: unknown[] = [program];
-  while (stack.length > 0 && !found) {
+
+  while (stack.length > 0) {
     const current = stack.pop();
+
     if (Array.isArray(current)) {
       stack.push(...current);
-      continue;
-    }
-    if (!current || typeof current !== 'object') {
-      continue;
-    }
-    const node = current as Record<string, unknown> & { type?: string };
-    if (typeof node.type === 'string') {
-      if (node.type.startsWith('TS') && !TS_VALUE.has(node.type)) {
-        continue;
+    } else if (current && typeof current === 'object') {
+      const node = current as Record<string, unknown>;
+      const { type } = node;
+
+      if (typeof type === 'string') {
+        if (
+          skipped.has(current as Decorator) ||
+          type === 'ImportDeclaration' ||
+          (type.startsWith('TS') && !TS_VALUE.has(type))
+        ) {
+          continue;
+        }
+
+        if (type === 'Identifier' && node['name'] === name) {
+          return true;
+        }
       }
-      if (node.type === 'ImportDeclaration') {
-        continue;
-      }
-      if (node.type === 'Identifier' && node['name'] === name) {
-        found = true;
-        break;
-      }
-    }
-    for (const key of Object.keys(node)) {
-      if (TYPE_KEYS.has(key)) {
-        continue;
-      }
-      if ((key === 'key' || key === 'property') && node['computed'] === false) {
-        continue;
-      }
-      if (key !== 'type' && key !== 'start' && key !== 'end') {
-        stack.push(node[key]);
+
+      for (const key of Object.keys(node)) {
+        if (key !== 'type' && readsThrough(node, key)) {
+          stack.push(node[key]);
+        }
       }
     }
   }
 
-  return found;
+  return false;
 }
 
-/** An offset of a step's output, mapped to the step's input. */
-function mapBack(edits: readonly Edit[], pos: number): number {
-  let delta = 0;
-  for (const edit of edits) {
-    const outStart = edit.start + delta;
-    if (pos < outStart) {
-      break;
-    }
-    if (pos < outStart + edit.text.length) {
-      return edit.start;
-    }
-    delta += edit.text.length - (edit.end - edit.start);
-  }
+/** The decorator's span, with the white space after it. */
+function decoratorEnd(code: string, decorator: Decorator): number {
+  let { end } = decorator;
 
-  return pos - delta;
-}
-
-/**
- * An offset of a step's input, mapped to the step's output. With `after`, an
- * insertion at the offset falls before it; otherwise after it.
- */
-function mapForward(
-  edits: readonly Edit[],
-  pos: number,
-  after: boolean,
-): number {
-  let delta = 0;
-  for (const edit of edits) {
-    if (edit.start > pos) {
-      break;
-    }
-    if (edit.start === edit.end) {
-      if (edit.start < pos || after) {
-        delta += edit.text.length;
-      }
-    } else if (edit.end <= pos) {
-      delta += edit.text.length - (edit.end - edit.start);
-    } else {
-      return edit.start + delta;
-    }
-  }
-
-  return pos + delta;
-}
-
-/** Applies non-overlapping edits, keeping the call order of insertions. */
-function applyEdits(
-  code: string,
-  edits: Edit[],
-  filename: string,
-): Readonly<{ code: string; step: Step }> {
-  const sorted = edits
-    .map((edit, index) => ({ edit, index }))
-    .sort(
-      (a, b) =>
-        a.edit.start - b.edit.start ||
-        // An insertion goes before a replacement that starts where it is.
-        Number(a.edit.end !== a.edit.start) -
-          Number(b.edit.end !== b.edit.start) ||
-        a.index - b.index,
-    )
-    .map(({ edit }) => edit);
-  let previousEnd = 0;
-  let previousStart = -1;
-  for (const edit of sorted) {
-    const replaces = edit.end > edit.start;
-    if (
-      edit.start < previousEnd ||
-      (replaces && edit.start === previousStart)
-    ) {
-      throw new MacroError('macro-edit', 'two edits overlap', edit.start);
-    }
-    if (replaces) {
-      previousStart = edit.start;
-      previousEnd = edit.end;
-    }
-  }
-  const magic = new MagicString(code);
-  for (const edit of sorted) {
-    if (edit.end === edit.start) {
-      magic.appendLeft(edit.start, edit.text);
-    } else if (edit.text === '') {
-      magic.remove(edit.start, edit.end);
-    } else {
-      magic.overwrite(edit.start, edit.end, edit.text);
-    }
-  }
-
-  return {
-    code: magic.toString(),
-    step: {
-      edits: sorted,
-      map: magic.generateMap({ source: filename, hires: true }),
-    },
-  };
-}
-
-/** The decorator's span, with the whitespace after it. */
-function decoratorSpan(code: string, decorator: Decorator): Edit {
-  let end = decorator.end;
   while (end < code.length && /\s/u.test(code[end]!)) {
     end += 1;
   }
 
-  return { start: decorator.start, end, text: '' };
+  return end;
 }
 
-/** The edit that removes one import specifier, or its whole declaration. */
-function importRemoval(
+/** Removes one import specifier, or its whole declaration. */
+function removeImports(
+  magic: MagicString,
   code: string,
   declaration: ImportDeclaration,
   removed: ReadonlySet<Node>,
-): Edit[] {
+): void {
   if (declaration.specifiers.every((specifier) => removed.has(specifier))) {
-    let end = declaration.end;
-    if (code[end] === '\n') {
-      end += 1;
-    }
+    magic.remove(
+      declaration.start,
+      declaration.end + (code[declaration.end] === '\n' ? 1 : 0),
+    );
 
-    return [{ start: declaration.start, end, text: '' }];
+    return;
   }
-  const edits: Edit[] = [];
+
   for (const specifier of declaration.specifiers) {
-    if (!removed.has(specifier)) {
-      continue;
-    }
-    let end = specifier.end;
-    while (/\s/u.test(code[end]!)) {
-      end += 1;
-    }
-    if (code[end] === ',') {
-      end += 1;
-      while (/[\t ]/u.test(code[end]!)) {
+    if (removed.has(specifier)) {
+      let { end } = specifier;
+
+      while (/\s/u.test(code[end]!)) {
         end += 1;
       }
-      edits.push({ start: specifier.start, end, text: '' });
-    } else {
-      let start = specifier.start;
-      while (/\s/u.test(code[start - 1]!)) {
-        start -= 1;
+
+      if (code[end] === ',') {
+        end += 1;
+
+        while (/[\t ]/u.test(code[end]!)) {
+          end += 1;
+        }
+
+        magic.remove(specifier.start, end);
+      } else {
+        let { start } = specifier;
+
+        while (/\s/u.test(code[start - 1]!)) {
+          start -= 1;
+        }
+
+        magic.remove(
+          code[start - 1] === ',' ? start - 1 : start,
+          specifier.end,
+        );
       }
-      if (code[start - 1] === ',') {
-        start -= 1;
+    }
+  }
+}
+
+/** Where an import goes: after a hashbang and the directive prologue. */
+function importOffset(program: Program): number {
+  let offset = program.hashbang?.end ?? 0;
+
+  for (const statement of program.body) {
+    if (statement.type !== 'ExpressionStatement' || !statement.directive) {
+      break;
+    }
+
+    offset = statement.end;
+  }
+
+  return offset;
+}
+
+/** The indentation of the class's first member, or two spaces. */
+function memberIndent(code: string, cls: Class): string {
+  const [first] = cls.body.body;
+
+  if (!first) {
+    return '  ';
+  }
+
+  const lineStart = code.lastIndexOf('\n', first.start - 1) + 1;
+  const indent = code.slice(lineStart, first.start);
+
+  return /^[\t ]*$/u.test(indent) ? indent : '  ';
+}
+
+/** Whether a member is a method that a wrap may take. */
+function isWrappable(target: Target): target is MethodDefinition {
+  return (
+    target.type === 'MethodDefinition' &&
+    target.kind === 'method' &&
+    !target.static &&
+    !target.computed &&
+    target.value.body !== null &&
+    (target.key.type === 'Identifier' ||
+      target.key.type === 'PrivateIdentifier')
+  );
+}
+
+/** A member's name as the source writes its key: `name` or `#name`. */
+function keyName(member: MethodDefinition): string {
+  const { key } = member;
+
+  return key.type === 'PrivateIdentifier'
+    ? `#${key.name}`
+    : (key as { name: string }).name;
+}
+
+type Assembly = Readonly<{
+  program: Program;
+  imports: ReadonlyMap<string, LocalImport>;
+  /** The private names that the wraps' renames take, by member. */
+  privateNames: ReadonlyMap<MethodDefinition, string>;
+  /** The imports that macros added, by `specifier\0name`, in call order. */
+  added: ReadonlyMap<string, string>;
+}>;
+
+/** Writes the edits of `records` over `source`. */
+function assemble(
+  source: string,
+  records: readonly UseEdits[],
+  assembly: Assembly,
+): MagicString {
+  const magic = new MagicString(source);
+  const removed = new Set<Decorator>();
+  const expanded = new Set<string>();
+
+  for (const { use } of records) {
+    removed.add(use.decorator);
+    expanded.add(use.local);
+    magic.remove(use.decorator.start, decoratorEnd(source, use.decorator));
+  }
+
+  // Each class's fields, in its members' source order, then its insertions,
+  // in call order.
+  const byClass = new Map<
+    Class,
+    {
+      wraps: Map<MethodDefinition, InstanceValueWrap[]>;
+      inserts: string[];
+    }
+  >();
+  const renames = new Map<Renamable, string>();
+
+  for (const { use, wraps, renames: named, inserts } of records) {
+    let entry = byClass.get(use.cls);
+
+    if (!entry) {
+      entry = { wraps: new Map(), inserts: [] };
+      byClass.set(use.cls, entry);
+    }
+
+    for (const { member, wrap } of wraps) {
+      const list = entry.wraps.get(member) ?? [];
+      list.push(wrap);
+      entry.wraps.set(member, list);
+    }
+
+    for (const { member, name } of named) {
+      renames.set(member, name);
+    }
+
+    entry.inserts.push(...inserts);
+  }
+
+  for (const [cls, { wraps, inserts }] of byClass) {
+    const indent = memberIndent(source, cls);
+    const members = [...wraps.keys()].sort((a, b) => a.start - b.start);
+    let text = '';
+
+    for (const member of members) {
+      const name = keyName(member);
+      const renamed = assembly.privateNames.get(member);
+      const read = renamed ? `this.${renamed}` : `this.${name}`;
+      const value = wraps
+        .get(member)!
+        .reduce((expression, wrap) => wrap(expression), read);
+      text += `\n${indent}${name} = ${value};`;
+
+      if (renamed) {
+        renames.set(member, renamed);
       }
-      edits.push({ start, end: specifier.end, text: '' });
+    }
+
+    magic.appendLeft(cls.body.start + 1, text + inserts.join(''));
+  }
+
+  for (const [member, name] of renames) {
+    magic.overwrite(member.key.start, member.key.end, name);
+  }
+
+  for (const [local, found] of assembly.imports) {
+    if (
+      expanded.has(local) &&
+      !readsAsValue(assembly.program, local, removed)
+    ) {
+      removeImports(magic, source, found.declaration, new Set([found.node]));
     }
   }
 
-  return edits;
+  if (assembly.added.size > 0) {
+    const lines = [...assembly.added].map(([key, local]) => {
+      const [specifier, name] = key.split('\0') as [string, string];
+
+      return `import { ${name === local ? name : `${name} as ${local}`} } from ${JSON.stringify(specifier)};`;
+    });
+    const offset = importOffset(assembly.program);
+
+    magic.appendLeft(
+      offset,
+      offset === 0 ? `${lines.join('\n')}\n` : `\n${lines.join('\n')}`,
+    );
+  }
+
+  return magic;
 }
 
 /**
- * Expands every macro decorator of a module. Macros run in the order in which
- * JavaScript applies decorators, each on its predecessor's output parsed
- * again. A diagnostic stops the expansion, and its position is in `source`.
+ * Expands every macro decorator of a module. The module is parsed once, every
+ * macro reads its source as written, in the order in which JavaScript applies
+ * decorators, and the macros' edits apply together, after which the result is
+ * parsed once. A diagnostic stops the expansion, at an offset of `source`.
  */
 export async function expandModule(
   source: string,
   filename: string,
   lookup: MacroLookup,
 ): Promise<Expansion> {
-  const steps: Step[] = [];
-  const back = (pos: number | undefined): number => {
-    let mapped = pos ?? 0;
-    for (let index = steps.length - 1; index >= 0; index -= 1) {
-      mapped = mapBack(steps[index]!.edits, mapped);
-    }
-
-    return mapped;
-  };
-  const fail = (error: unknown, label?: string): Expansion => {
+  const fail = (error: unknown): Expansion => {
     if (!(error instanceof MacroError)) {
       throw error;
     }
-    const message =
-      error.code === 'macro-parse' && label
-        ? `${label} wrote text that doesn't parse: ${error.message}`
-        : error.message;
 
     return {
       code: undefined,
       map: undefined,
-      diagnostics: [{ code: error.code, message, pos: back(error.pos) }],
+      diagnostics: [
+        { code: error.code, message: error.message, pos: error.pos ?? 0 },
+      ],
     };
   };
 
-  let code = source;
   let program: Program;
+
   try {
-    program = parse(filename, code);
+    program = parse(filename, source);
   } catch (error) {
     return fail(error);
   }
 
-  const macros = new Map<string, Macro | undefined>();
-  const expandedLocals = new Set<string>();
-  const given = new Set<string>();
-  const added = new Map<string, string>();
-  const additions: string[] = [];
-  // Per class, by its start, where the next member's insertions go: after the
-  // text that the macros of earlier members inserted, so fields keep their
-  // members' source order. Per member, by its start, where a later macro of
-  // the same member inserts: before that member's earlier text, because the
-  // later macro wraps what the earlier one's field reads.
-  let classCursors = new Map<number, number>();
-  let memberCursors = new Map<number, number>();
+  const imports = collectImports(program);
+  const uses: Use[] = [];
+  const macros = new Map<string, Promise<Macro | undefined>>();
 
-  const find = async (): Promise<Use | undefined> => {
-    const imports = collectImports(program);
+  try {
     for (const cls of classesOf(program)) {
       for (const { decorator, target } of applicationOrder(cls)) {
-        const local = decoratorName(decorator);
-        const use = local === undefined ? undefined : imports.get(local);
-        if (!use) {
+        const found = importOf(imports, decorator);
+
+        if (!found) {
           continue;
         }
-        const key = `${use.specifier}\0${use.imported}`;
-        if (!macros.has(key)) {
-          try {
-            // oxlint-disable-next-line no-await-in-loop
-            macros.set(
-              key,
-              await lookup({
-                specifier: use.specifier,
-                imported: use.imported,
-              }),
-            );
-          } catch (error) {
-            // A lookup's failure is at the first decorator that names it.
-            throw error instanceof MacroError && error.pos === undefined
-              ? new MacroError(error.code, error.message, decorator.start)
-              : error;
-          }
+
+        const key = `${found.specifier}\0${found.imported}`;
+        let pending = macros.get(key);
+
+        if (!pending) {
+          pending = lookup({
+            specifier: found.specifier,
+            imported: found.imported,
+          });
+          macros.set(key, pending);
         }
-        const macro = macros.get(key);
+
+        // A lookup's failure is at the first decorator that names it.
+        // oxlint-disable-next-line no-await-in-loop -- in application order
+        const macro = await pending.catch((error: unknown) => {
+          throw error instanceof MacroError && error.pos === undefined
+            ? new MacroError(error.code, error.message, decorator.start)
+            : error;
+        });
+
         if (macro) {
-          return {
+          uses.push({
             decorator,
             target,
             cls,
-            local: local!,
+            local: found.local,
             macro,
-            label: `'${use.imported}' from '${use.specifier}'`,
-          };
+            label: `'${found.imported}' from '${found.specifier}'`,
+          });
         }
       }
     }
+  } catch (error) {
+    return fail(error);
+  }
 
-    return undefined;
+  if (uses.length === 0) {
+    return { code: undefined, map: undefined, diagnostics: [] };
+  }
+
+  const names = namesOf(program);
+  const given = new Set<string>();
+  const added = new Map<string, string>();
+  const privateNames = new Map<MethodDefinition, string>();
+  const wrapped = new Set<MethodDefinition>();
+  const renamed = new Set<Renamable>();
+  const records: UseEdits[] = [];
+
+  const uniqueName = (name: string): string => {
+    const isPrivate = name.startsWith('#');
+    const base = isPrivate ? name.slice(1) : name;
+
+    for (let index = 1; ; index += 1) {
+      const candidate = `${isPrivate ? '#' : ''}${base}_${index}`;
+
+      if (!names.has(candidate) && !given.has(candidate)) {
+        given.add(candidate);
+
+        return candidate;
+      }
+    }
   };
 
-  for (;;) {
-    let use: Use | undefined;
-    try {
-      // oxlint-disable-next-line no-await-in-loop
-      use = await find();
-    } catch (error) {
-      return fail(error);
-    }
-    if (!use) {
-      break;
-    }
+  for (const use of uses) {
     const { decorator, target, cls, macro, label } = use;
-    if (!macro.decorator) {
-      return fail(
-        new MacroError(
-          'macro-missing',
-          `${label} has no decorator expansion`,
-          decorator.start,
-        ),
+    const record: UseEdits = { use, wraps: [], renames: [], inserts: [] };
+    const misuse = (message: string): never => {
+      throw new MacroError(
+        'macro-edit',
+        `${label}: ${message}`,
+        decorator.start,
       );
-    }
-    const edits: Edit[] = [];
-    const memberKey = target === cls ? undefined : target.start;
-    const stacked =
-      memberKey === undefined ? undefined : memberCursors.get(memberKey);
-    const insertAt =
-      stacked ?? classCursors.get(cls.start) ?? cls.body.start + 1;
-    const inClass = (start: number, end: number): void => {
-      if (start < cls.start || end > cls.end || start > end) {
-        throw new MacroError(
-          'macro-edit',
-          `${label} edits outside its class`,
-          start,
-        );
-      }
     };
-    const names = namesOf(program);
-    const imports = collectImports(program);
     const context: DecoratorContext = {
       decorator,
       arguments:
@@ -582,154 +699,139 @@ export async function expandModule(
           : undefined,
       target,
       class: cls,
-      source: code,
+      source,
       importOf: (other) => {
-        const name = decoratorName(other);
-        const found = name === undefined ? undefined : imports.get(name);
+        const found = importOf(imports, other);
 
-        return found
-          ? { specifier: found.specifier, imported: found.imported }
-          : undefined;
+        return (
+          found && { specifier: found.specifier, imported: found.imported }
+        );
       },
-      replace: (start, end, text) => {
-        inClass(start, end);
-        edits.push({ start, end, text });
-      },
-      insertAtBodyStart: (text) => {
-        edits.push({ start: insertAt, end: insertAt, text });
-      },
-      rename: (member, name) => {
-        if (member.computed) {
-          throw new MacroError(
-            'macro-edit',
-            `${label} renames a computed key`,
-            member.start,
+      wrapInstanceValue: (wrap) => {
+        if (!isWrappable(target)) {
+          misuse(
+            'a wrap needs an instance method with a body and a key that is not computed',
           );
         }
-        inClass(member.key.start, member.key.end);
-        edits.push({
-          start: member.key.start,
-          end: member.key.end,
-          text: name,
-        });
-      },
-      uniqueName: (name) => {
-        const isPrivate = name.startsWith('#');
-        const base = isPrivate ? name.slice(1) : name;
-        for (let index = 1; ; index += 1) {
-          const candidate = `${isPrivate ? '#' : ''}${base}_${index}`;
-          if (!names.has(candidate) && !given.has(candidate)) {
-            given.add(candidate);
 
-            return candidate;
-          }
+        const member = target as MethodDefinition;
+
+        if (renamed.has(member)) {
+          misuse('a renamed member cannot be wrapped');
         }
+
+        if (
+          member.key.type === 'PrivateIdentifier' &&
+          !privateNames.has(member)
+        ) {
+          privateNames.set(member, uniqueName(keyName(member)));
+        }
+
+        wrapped.add(member);
+        record.wraps.push({ member, wrap });
       },
+      insertAtBodyStart: (text) => {
+        record.inserts.push(text);
+      },
+      rename: (member, name) => {
+        if (!cls.body.body.includes(member)) {
+          misuse('a macro renames only a member of its own class');
+        }
+
+        if (member.computed) {
+          misuse('a member with a computed key cannot be renamed');
+        }
+
+        if (wrapped.has(member as MethodDefinition)) {
+          misuse('a wrapped member cannot be renamed');
+        }
+
+        if (renamed.has(member)) {
+          misuse('a member is renamed once');
+        }
+
+        renamed.add(member);
+        record.renames.push({ member, name });
+      },
+      uniqueName,
       addImport: (specifier, name) => {
         for (const [local, found] of imports) {
-          if (found.specifier === specifier && found.imported === name) {
+          if (
+            !found.namespace &&
+            found.specifier === specifier &&
+            found.imported === name
+          ) {
             return local;
           }
         }
+
         const key = `${specifier}\0${name}`;
         let local = added.get(key);
+
         if (!local) {
-          local =
-            names.has(name) || given.has(name)
-              ? context.uniqueName(name)
-              : name;
+          local = names.has(name) || given.has(name) ? uniqueName(name) : name;
           given.add(local);
           added.set(key, local);
-          additions.push(
-            `import { ${name === local ? name : `${name} as ${local}`} } from ${JSON.stringify(specifier)};\n`,
-          );
         }
 
         return local;
       },
-      error: (node, errorCode, message) => {
-        throw new MacroError(errorCode, message, node.start);
+      error: (node, code, message) => {
+        throw new MacroError(code, message, node.start);
       },
     };
+
     try {
+      if (!macro.decorator) {
+        throw new MacroError(
+          'macro-missing',
+          `${label} has no decorator expansion`,
+          decorator.start,
+        );
+      }
+
       macro.decorator(context);
-      edits.push(decoratorSpan(code, decorator));
-      const applied = applyEdits(code, edits, filename);
-      const moved = applied.step.edits;
-      const nextClasses = new Map<number, number>();
-      for (const [start, cursor] of classCursors) {
-        nextClasses.set(
-          mapForward(moved, start, false),
-          mapForward(moved, cursor, true),
-        );
-      }
-      const nextMembers = new Map<number, number>();
-      for (const [start, cursor] of memberCursors) {
-        nextMembers.set(
-          mapForward(moved, start, false),
-          mapForward(moved, cursor, false),
-        );
-      }
-      if (stacked === undefined) {
-        nextClasses.set(
-          mapForward(moved, cls.start, false),
-          mapForward(moved, insertAt, true),
-        );
-      }
-      if (memberKey !== undefined) {
-        nextMembers.set(
-          mapForward(moved, memberKey, false),
-          mapForward(moved, insertAt, false),
-        );
-      }
-      classCursors = nextClasses;
-      memberCursors = nextMembers;
-      code = applied.code;
-      steps.push(applied.step);
-      program = parse(filename, code);
     } catch (error) {
-      return fail(error, label);
+      return fail(error);
     }
-    expandedLocals.add(use.local);
+
+    records.push(record);
   }
 
-  if (steps.length === 0) {
-    return { code: undefined, map: undefined, diagnostics: [] };
-  }
+  const assembly: Assembly = { program, imports, privateNames, added };
+  const magic = assemble(source, records, assembly);
+  const code = magic.toString();
 
-  // The imports of expanded macros go when nothing else reads them as values,
-  // and the imports that macros added come first.
-  const removals = new Map<ImportDeclaration, Set<Node>>();
-  for (const [local, found] of collectImports(program)) {
-    if (expandedLocals.has(local) && !readsAsValue(program, local)) {
-      let set = removals.get(found.declaration);
-      if (!set) {
-        set = new Set();
-        removals.set(found.declaration, set);
+  try {
+    parse(filename, code);
+  } catch {
+    // The first macro, in application order, whose edits stop the parse.
+    for (let count = 1; count <= records.length; count += 1) {
+      const prefix = assemble(source, records.slice(0, count), assembly);
+
+      try {
+        parse(filename, prefix.toString());
+      } catch (error) {
+        const { use } = records[count - 1]!;
+
+        return fail(
+          new MacroError(
+            'macro-parse',
+            `${use.label} wrote text that does not parse: ${(error as Error).message}`,
+            use.decorator.start,
+          ),
+        );
       }
-      set.add(found.node);
     }
   }
-  const finalEdits: Edit[] = [];
-  for (const [declaration, removed] of removals) {
-    finalEdits.push(...importRemoval(code, declaration, removed));
-  }
-  if (additions.length > 0) {
-    finalEdits.push({ start: 0, end: 0, text: additions.join('') });
-  }
-  if (finalEdits.length > 0) {
-    const applied = applyEdits(code, finalEdits, filename);
-    code = applied.code;
-    steps.push(applied.step);
-  }
-
-  const maps = steps.map(({ map }) => map as unknown as SourceMapInput);
-  const map = remapping(maps.reverse(), () => null);
-  map.sourcesContent = [source];
 
   return {
     code,
-    map: map as unknown as SourceMap,
+    map: magic.generateMap({
+      source: filename,
+      hires: true,
+      includeContent: true,
+    }),
     diagnostics: [],
   };
 }
@@ -744,23 +846,17 @@ export async function expand(
   macros: Readonly<Record<string, Readonly<Record<string, Macro>>>>,
   filename = 'module.ts',
 ): Promise<Expansion> {
-  return await expandModule(
-    source,
-    filename,
-    async ({ specifier, imported }) => {
-      const sibling = macros[specifier];
-      if (!sibling) {
-        return undefined;
-      }
-      const macro = sibling[imported];
-      if (!macro) {
-        throw new MacroError(
-          'macro-missing',
-          `the macro module of '${specifier}' has no export '${imported}'`,
-        );
-      }
+  return await expandModule(source, filename, ({ specifier, imported }) => {
+    const sibling = macros[specifier];
+    const macro = sibling?.[imported];
 
-      return macro;
-    },
-  );
+    return sibling && !macro
+      ? Promise.reject(
+          new MacroError(
+            'macro-missing',
+            `the macro module of '${specifier}' has no export '${imported}'`,
+          ),
+        )
+      : Promise.resolve(macro);
+  });
 }

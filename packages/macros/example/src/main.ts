@@ -1,15 +1,13 @@
-import { bind } from '@ydinjs/macros/bind.js';
 import { once } from './once.ts';
+import { bind } from '@ydinjs/macros/bind.js';
 
 class Counter {
   count = 0;
 
   @bind
-  increment(): number {
+  increment(): void {
     this.count += 1;
     render();
-
-    return this.count;
   }
 
   @bind #describe(label: string): string {
@@ -32,7 +30,7 @@ class Counter {
     return read();
   }
 
-  isPrivateBound(other: object): boolean {
+  static isPrivateBound(other: object): boolean {
     return #describe in other;
   }
 }
@@ -47,12 +45,13 @@ function render(): void {
     `instance owns increment: ${Object.hasOwn(counter, 'increment')}`,
     `the prototype's increment is unbound: ${Counter.prototype.increment !== counter.increment}`,
     `two instances, two bound functions: ${counter.increment !== other.increment}`,
-    `#describe in counter: ${counter.isPrivateBound(counter)}, in {}: ${counter.isPrivateBound({})}`,
+    `#describe in counter: ${Counter.isPrivateBound(counter)}, in {}: ${Counter.isPrivateBound({})}`,
     `@once, a macro of this project: ${counter.firstSeen()}`,
     `the class's source after expansion:\n${Counter.toString()}`,
   ].join('\n');
 }
 
+// eslint-disable-next-line @typescript-eslint/unbound-method -- @bind binds it to each instance
 const { increment } = counter;
 increment();
 document.querySelector('#increment')!.addEventListener('click', increment);

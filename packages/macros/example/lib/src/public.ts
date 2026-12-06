@@ -1,8 +1,9 @@
 import { bind } from '@ydinjs/macros/bind.js';
 
 /**
- * `@bind` on a public method. tsdown fails to build it: rolldown refuses the
- * expansion's field beside the method of the same name in a `.ts` module.
+ * `@bind` on a public method: a field under the method's name binds it. The
+ * plugin strips this module's types after the expansion, so rolldown reads
+ * the field beside its method as JavaScript.
  */
 export class PublicCounter {
   count = 0;

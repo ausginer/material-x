@@ -2,3 +2,4 @@
 /example/lib/dist/
 /example/lib/dist-public/
 /.probe-*/
+/tests/.fixtures/

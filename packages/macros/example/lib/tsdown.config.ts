@@ -1,8 +1,8 @@
-import { macros } from '@ydinjs/macros/vite';
 import { defineConfig, type UserConfig } from 'tsdown';
+import { macros } from '@ydinjs/macros/vite';
 
 const config: UserConfig = defineConfig({
-  entry: ['src/counter.ts'],
+  entry: ['src/counter.ts', 'src/public.ts'],
   dts: true,
   format: 'esm',
   outDir: 'dist',

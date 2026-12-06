@@ -29,7 +29,7 @@ lint-fix *FILES:
     oxlint --fix {{ if FILES == "" { "." } else { FILES } }}
     {{ _eslint }} --fix {{ if FILES == "" { "." } else { FILES } }}
 
-# Stage A's example: builds the package, prints an expansion, builds a library
+# The example: builds the package, prints an expansion, builds a library
 # with tsdown, builds the page, and serves it on Vite's dev server. Arguments go
 # to Vite, such as `--host` to serve beyond localhost.
 example *VITE_ARGS:
@@ -38,9 +38,9 @@ example *VITE_ARGS:
     cd example/lib && tsdown --config tsdown.config.ts --logLevel warn
     @echo '--- example/lib/dist/counter.js' && cat example/lib/dist/counter.js
     @echo '--- example/lib/dist/counter.d.ts' && cat example/lib/dist/counter.d.ts
+    @echo '--- example/lib/dist/public.js' && cat example/lib/dist/public.js
+    @echo '--- example/lib/dist/public.d.ts' && cat example/lib/dist/public.d.ts
     node example/lib/run.ts
-    @echo '--- example/lib/src/public.ts, built by tsdown: expected to fail (see the report)'
-    -cd example/lib && tsdown --config tsdown.public.config.ts --logLevel warn
     vite build --config example/vite.config.ts --logLevel warn
     @echo '--- example/dist/assets, the page as built' && cat example/dist/assets/*.js
     vite --config example/vite.config.ts {{ VITE_ARGS }}

@@ -1,30 +1,13 @@
 // What a macro's author reads: a source and its expansion by `expand()`, with
-// `@bind` and a test macro that wraps a private method per instance through an
-// import that it adds.
+// `@bind` and a test macro that wraps a method per instance through an import
+// that it adds.
 import { expand, type Macro } from '@ydinjs/macros';
 import { bind } from '@ydinjs/macros/bind.macro.js';
 
 const traced: Macro = {
   decorator(context) {
-    const { target } = context;
-    if (
-      target.type !== 'MethodDefinition' ||
-      target.key.type !== 'PrivateIdentifier'
-    ) {
-      return context.error(
-        context.decorator,
-        'traced-target',
-        'private methods only',
-      );
-    }
     const trace = context.addImport('./trace.ts', 'trace');
-    const renamed = context.uniqueName(`#${target.key.name}`);
-    context.rename(target, renamed);
-    context.insertAtBodyStart(
-      `\n  #${target.key.name} = ${trace}(this.${renamed}.bind(this));`,
-    );
-
-    return undefined;
+    context.wrapInstanceValue((method) => `${trace}(${method})`);
   },
 };
 
@@ -50,8 +33,7 @@ export class Button extends HTMLElement {
 `;
 
 const result = await expand(source, macros, 'button.ts');
-console.log(`--- source\n${source}`);
-console.log(`--- expansion\n${result.code}`);
+process.stdout.write(`--- source\n${source}\n--- expansion\n${result.code}\n`);
 
 const refused = await expand(
   `import { bind } from '@ydinjs/macros/bind.js';
@@ -62,4 +44,6 @@ class A {
   macros,
   'refused.ts',
 );
-console.log('--- @bind on a getter\n', refused.diagnostics);
+process.stdout.write(
+  `--- @bind on a getter\n${JSON.stringify(refused.diagnostics, null, 2)}\n`,
+);

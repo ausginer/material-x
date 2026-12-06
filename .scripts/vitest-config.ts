@@ -190,6 +190,7 @@ type WorkspaceTestConfigOptions = Readonly<{
   tprocRoot: URL;
   viteTraitsPluginRoot: URL;
   mutatorRoot: URL;
+  macrosRoot: URL;
 }>;
 
 type Engine = 'chromium' | 'firefox' | 'webkit' | 'safari';
@@ -743,6 +744,24 @@ function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
   ];
 }
 
+function createMacrosTestProjects(root: URL, scope?: string): [UserConfig] {
+  return [
+    createNodeTestProject({
+      name: scopedName('node', scope),
+      root,
+      include: ['tests/**/*.node.test.ts'],
+    }),
+  ];
+}
+
+export function createMacrosTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(createMacrosTestProjects(root)),
+    },
+  };
+}
+
 export function createMutatorTestConfig(root: URL): UserConfig {
   return {
     test: {
@@ -896,6 +915,7 @@ export function createWorkspaceTestConfig(
           'vite-traits-plugin',
         ),
         ...createMutatorTestProjects(options.mutatorRoot, 'mutator'),
+        ...createMacrosTestProjects(options.macrosRoot, 'macros'),
         repoNode,
       ]),
     },

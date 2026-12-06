@@ -2,10 +2,12 @@
   "extends": "../../tsconfig.base.json",
   "include": [
     "./src/**/*",
+    "./tests/**/*",
     "./example/**/*",
     "./files.json",
     "./tsdown.config.ts",
+    "./vitest.config.ts",
     "./eslint.config.ts"
   ],
-  "exclude": ["./example/**/dist/**"]
+  "exclude": ["./example/**/dist/**", "./tests/.fixtures/**"]
 }

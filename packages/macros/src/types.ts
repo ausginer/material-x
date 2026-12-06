@@ -9,6 +9,7 @@ import type {
   PropertyDefinition,
 } from '@oxc-project/types';
 
+/** oxc's ESTree nodes that a macro's context names. */
 export type {
   AccessorProperty,
   Argument,
@@ -20,18 +21,28 @@ export type {
   PropertyDefinition,
 } from '@oxc-project/types';
 
-/** The import that a decorator's identifier names. */
+/** The import that a decorator names. */
 export type MacroImport = Readonly<{
   /** The module specifier, as the source writes it. */
   specifier: string;
-  /** The exported name, `default` for a default import. */
+  /**
+   * The exported name: `default` for a default import, and the member's name
+   * for a member of a namespace import, as `bind` in `@m.bind`.
+   */
   imported: string;
 }>;
 
 /**
- * What a decorator macro reads and the edits it may make. Positions are
- * offsets in {@link DecoratorContext.source}, the module's text as the
- * preceding macro left it.
+ * Takes the text of an expression and returns the text of an expression that
+ * wraps it. `this` in the returned text is the instance.
+ */
+export type InstanceValueWrap = (expression: string) => string;
+
+/**
+ * What a decorator macro reads and the edits it may make. Every position is an
+ * offset in {@link DecoratorContext.source}, the module's source as written,
+ * which every macro of the module reads. The plugin applies the macros' edits
+ * together after the module's last macro.
  */
 export type DecoratorContext = Readonly<{
   /** The decorator that this expansion replaces. */
@@ -42,30 +53,42 @@ export type DecoratorContext = Readonly<{
   target: ClassElement | Class;
   /** The class that holds the decorator. */
   class: Class;
-  /** The module's current text. */
+  /** The module's source as written. */
   source: string;
   /** The import that a decorator of this class names, if it names one. */
   importOf(decorator: Decorator): MacroImport | undefined;
-  /** Replaces the text between `start` and `end`, both inside the class. */
-  replace(start: number, end: number, text: string): void;
   /**
-   * Inserts text at the start of the class body, after any text that an
-   * earlier call inserted there.
+   * Wraps the decorated method's value per instance: each instance gets a
+   * field under the method's name, whose value is `wrap` applied to a read of
+   * the method. A member's wraps compose in the order in which JavaScript
+   * applies its decorators, the nearest first, and a macro's second call
+   * wraps its first. A private method takes a new name, and a public one
+   * stays on the prototype. The target is a public or private instance method
+   * with a body and a key that isn't computed.
+   */
+  wrapInstanceValue(wrap: InstanceValueWrap): void;
+  /**
+   * Inserts text at the start of the class body, after the wraps' fields and
+   * after the text of earlier calls. An escape hatch: a wrap comes first.
    */
   insertAtBodyStart(text: string): void;
-  /** Renames a member at its declaration. Its references stay as written. */
+  /**
+   * Renames a member of this class at its declaration. Its references stay as
+   * written. A member has one rename, and a wrapped member has none. An
+   * escape hatch: a wrap comes first.
+   */
   rename(
     member: MethodDefinition | PropertyDefinition | AccessorProperty,
     name: string,
   ): void;
   /**
-   * A name that no member of the class and no binding of the module has,
-   * derived from `name`. A `#name` gives a private name.
+   * A name, derived from `name`, that no member of the class, no binding of
+   * the module and no earlier call has. A `#name` gives a private name.
    */
   uniqueName(name: string): string;
   /**
-   * Imports `name` from `specifier` once per module, and returns the local
-   * name that the expansion uses.
+   * Imports `name` from `specifier` once per module, after a hashbang and the
+   * directive prologue, and returns the local name that the expansion uses.
    */
   addImport(specifier: string, name: string): string;
   /** Fails the expansion with a diagnostic at `node`. */
@@ -81,10 +104,12 @@ export type Macro = Readonly<{
   decorator?(context: DecoratorContext): void;
 }>;
 
-/** A failure of an expansion, at an offset of the module's original source. */
+/** A failure of an expansion, at an offset of the module's source. */
 export type MacroDiagnostic = Readonly<{
+  /** `macro-missing`, `bind-target` or another code, a macro's own included. */
   code: string;
+  /** What failed, for a reader. */
   message: string;
-  /** Offset in the original source. */
+  /** Offset in the module's source as written. */
   pos: number;
 }>;
