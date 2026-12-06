@@ -28,7 +28,7 @@ import '../../src/select/select.ts';
 import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
 import {
-  contextResolved,
+  slotChanged,
   nextFrame,
   settleAnimations,
   whenFontsReady,
@@ -57,7 +57,7 @@ function createFixture(name: string, html: string, style = ''): HTMLElement {
 /** Emulates forced colors, and captures the fixture once it has settled. */
 async function capture(fixture: HTMLElement): Promise<void> {
   await commands.emulateForcedColors(true);
-  await contextResolved();
+  await slotChanged();
   await whenFontsReady();
   await Promise.all(
     [...fixture.querySelectorAll<HTMLElement>('*')].map(settleAnimations),

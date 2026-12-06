@@ -168,7 +168,7 @@ describe.each(GROUP_SIZE_CASES)(
       await customElements.whenDefined('mx-button');
       await nextFrame();
 
-      // A middle child carries neither `data-first` nor `data-last`, so all four
+      // A middle child has neither `group-first` nor `group-last`, so all four
       // corners resolve to the group's inner-corner size — an independent
       // geometry observation of the token the group applies to its children.
       const middle = group.children[1] as HTMLElement;

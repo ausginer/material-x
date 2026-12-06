@@ -30,7 +30,7 @@ import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
 import {
   capture,
-  contextResolved,
+  slotChanged,
   nextFrame,
   resolveComputed,
 } from '../browser.ts';
@@ -59,7 +59,7 @@ async function mount(html: string): Promise<HTMLElement> {
   fixture.style.padding = '16px';
   fixture.innerHTML = html;
   document.body.append(fixture);
-  await contextResolved();
+  await slotChanged();
   await nextFrame();
 
   return fixture.firstElementChild as HTMLElement;
@@ -450,7 +450,7 @@ describe.skipIf(server.browser === 'webkit')('forced colors', () => {
         await force(indicator);
 
         expect([
-          item.matches(':state(horizontal)') ? 'horizontal' : 'vertical',
+          item.matches(':state(layout-horizontal)') ? 'horizontal' : 'vertical',
           getComputedStyle(indicator, '::before').backgroundColor,
           getComputedStyle(item.querySelector('mx-icon')!).color,
         ]).toEqual([layout, ...fill('Highlight', 'HighlightText')]);

@@ -57,7 +57,7 @@
  * the item's inline padding. The tracks have fixed sizes, so that in a bar
  * made taller by another item's label, the item keeps its content at the top.
  */
-:host(:state(vertical)) {
+:host(:not(:state(layout-horizontal))) {
   .host {
     grid-template-columns: minmax(0, 1fr) var(--_item-icon-size) minmax(0, 1fr);
     grid-template-rows:
@@ -97,7 +97,7 @@
  * indicator over the item's block size, which a wrapped label makes taller
  * than the indicator's own.
  */
-:host(:state(horizontal)) {
+:host(:state(layout-horizontal)) {
   .host {
     grid-template-columns:
       var(--_active-indicator-leading-space) var(--_item-icon-size)
@@ -294,7 +294,7 @@
     }
   }
 
-  :host(:state(selected):state(horizontal)) .label {
+  :host(:state(selected):state(layout-horizontal)) .label {
     color: HighlightText;
     forced-color-adjust: none;
 

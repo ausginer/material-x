@@ -1,0 +1,329 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../src/button-group/button-group.ts';
+import '../src/button-group/connected-button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/switch-button.ts';
+import '../src/list/list-item.ts';
+import '../src/list/list.ts';
+import '../src/list/sortable-list.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import { nextFrame, slotChanged } from './browser.ts';
+
+// A parent finds its children among its slot's elements and gives them its
+// values, and an element that stops being a child loses them (`repo:RD-126`).
+
+const DESCRIPTION = 'Use the arrow keys to move';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+function render<T extends Element>(html: string, selector: string): T[] {
+  const host = document.createElement('div');
+  host.innerHTML = html;
+  document.body.append(host);
+  return [...host.querySelectorAll<T>(selector)];
+}
+
+/** Whether a button has the values of a group with `size="large" disabled`. */
+function hasGroupValues(button: Element): readonly boolean[] {
+  return [button.matches(':state(large)'), button.matches(':state(disabled)')];
+}
+
+describe('a child that leaves its parent', () => {
+  it("should lose a button group's values when its slot attribute unassigns it", async () => {
+    const [group] = render<HTMLElement>(
+      '<mx-button-group size="large" disabled><mx-button>A</mx-button></mx-button-group>',
+      'mx-button-group',
+    );
+    await nextFrame();
+    const button = group!.querySelector('mx-button')!;
+    const before = hasGroupValues(button);
+
+    button.slot = 'none';
+    await slotChanged();
+
+    expect([before, hasGroupValues(button)]).toEqual([
+      [true, true],
+      [false, false],
+    ]);
+  });
+
+  it('should take the values of the button group it moves to', async () => {
+    const [first, second] = render<HTMLElement>(
+      `<mx-button-group size="large"><mx-button>A</mx-button></mx-button-group>
+<mx-button-group size="xsmall"></mx-button-group>`,
+      'mx-button-group',
+    );
+    await nextFrame();
+    const button = first!.querySelector('mx-button')!;
+
+    second!.append(button);
+    await slotChanged();
+
+    expect([
+      button.matches(':state(large)'),
+      button.matches(':state(xsmall)'),
+    ]).toEqual([false, true]);
+  });
+
+  it("should lose a connected group's end when its slot attribute unassigns it", async () => {
+    const [group] = render<HTMLElement>(
+      `<mx-connected-button-group>
+  <mx-switch-button value="a">A</mx-switch-button>
+  <mx-switch-button value="b">B</mx-switch-button>
+</mx-connected-button-group>`,
+      'mx-connected-button-group',
+    );
+    await nextFrame();
+    const [a, b] = group!.querySelectorAll('mx-switch-button');
+
+    a!.slot = 'none';
+    await slotChanged();
+
+    expect([
+      a!.matches(':state(group-first)'),
+      a!.matches(':state(group-last)'),
+      b!.matches(':state(group-first)'),
+      b!.matches(':state(group-last)'),
+    ]).toEqual([false, false, true, true]);
+  });
+
+  it('should lose the selected state of a select it leaves', async () => {
+    const [select] = render<HTMLElement>(
+      '<mx-select value="a"><mx-option value="a">Apple</mx-option></mx-select>',
+      'mx-select',
+    );
+    await nextFrame();
+    const option = select!.querySelector('mx-option')!;
+    const before = option.matches(':state(selected)');
+
+    option.slot = 'none';
+    await slotChanged();
+
+    expect([before, option.matches(':state(selected)')]).toEqual([true, false]);
+  });
+
+  it("should lose a sortable list's semantics when its slot attribute unassigns it", async () => {
+    const [list] = render<HTMLElement>(
+      '<mx-sortable-list><mx-list-item>A</mx-list-item></mx-sortable-list>',
+      'mx-sortable-list',
+    );
+    await nextFrame();
+    const item = list!.querySelector('mx-list-item')!;
+    const before = item.getAttribute('aria-description');
+
+    item.slot = 'none';
+    await slotChanged();
+
+    expect([before, item.getAttribute('aria-description')]).toEqual([
+      DESCRIPTION,
+      null,
+    ]);
+  });
+
+  it("should lose a navigation bar's layout when its slot attribute unassigns it", async () => {
+    const [bar] = render<HTMLElement>(
+      '<mx-navigation-bar layout="horizontal"><mx-navigation-item href="#a">A</mx-navigation-item></mx-navigation-bar>',
+      'mx-navigation-bar',
+    );
+    await nextFrame();
+    const item = bar!.querySelector('mx-navigation-item')!;
+    const before = item.matches(':state(layout-horizontal)');
+
+    item.slot = 'none';
+    await slotChanged();
+
+    expect([before, item.matches(':state(layout-horizontal)')]).toEqual([
+      true,
+      false,
+    ]);
+  });
+});
+
+describe('slotted content that is no child', () => {
+  const CONTENT = '<button>Native</button><never-defined>Text</never-defined>';
+
+  it.each([
+    ['mx-button-group', '<mx-button>A</mx-button>'],
+    [
+      'mx-connected-button-group',
+      '<mx-switch-button value="a">A</mx-switch-button>',
+    ],
+    ['mx-select', '<mx-option>A</mx-option>'],
+    ['mx-sortable-list', '<mx-list-item>A</mx-list-item>'],
+  ])(
+    'should be laid out in %s and get nothing, with no error',
+    async (tag, child) => {
+      const errors: unknown[] = [];
+      const onError = (event: ErrorEvent) => {
+        errors.push(event.error);
+      };
+      window.addEventListener('error', onError);
+      const [parent] = render<HTMLElement>(
+        `<${tag} size="large" disabled value="a">${CONTENT}${child}</${tag}>`,
+        tag,
+      );
+      await nextFrame();
+      window.removeEventListener('error', onError);
+      const others = [...parent!.querySelectorAll('button, never-defined')];
+
+      expect([
+        errors,
+        others.map((element) => [
+          element.getAttributeNames().length,
+          element.getBoundingClientRect().width > 0 || tag === 'mx-select',
+        ]),
+      ]).toEqual([
+        [],
+        [
+          [0, true],
+          [0, true],
+        ],
+      ]);
+    },
+  );
+
+  it('should become a child of a button group once it is defined', async () => {
+    const [group] = render<HTMLElement>(
+      '<mx-button-group size="large" disabled><later-button>A</later-button></mx-button-group>',
+      'mx-button-group',
+    );
+    await nextFrame();
+    const Button = customElements.get('mx-button')!;
+    customElements.define('later-button', class extends Button {});
+    await nextFrame();
+
+    expect(hasGroupValues(group!.querySelector('later-button')!)).toEqual([
+      true,
+      true,
+    ]);
+  });
+});
+
+describe('a group writes no attribute on its children', () => {
+  // The page's own `hidden`, and the roving tab stop's `tabindex`, which
+  // `useRovingTabindex` writes on the connected group's members and this unit
+  // doesn't change, aren't the group's writes that this row looks for.
+  const PAGE_OR_ROVING = new Set(['hidden', 'tabindex']);
+
+  it.each(['mx-button-group', 'mx-connected-button-group'])(
+    'should change no attribute of %s’s elements through a press, a hidden change and a slot change',
+    async (tag) => {
+      const [group] = render<HTMLElement>(
+        `<${tag} size="large">
+  <mx-switch-button value="a">A</mx-switch-button>
+  <mx-switch-button value="b">B</mx-switch-button>
+  <mx-switch-button value="c">C</mx-switch-button>
+  <button>Native</button>
+</${tag}>`,
+        tag,
+      );
+      await nextFrame();
+      const elements = [...group!.children] as HTMLElement[];
+      const names: string[] = [];
+      const observer = new MutationObserver((records) => {
+        names.push(...records.map(({ attributeName }) => attributeName!));
+      });
+
+      for (const element of elements) {
+        observer.observe(element, { attributes: true });
+      }
+
+      elements[1]!.dispatchEvent(
+        new PointerEvent('pointerdown', { bubbles: true, composed: true }),
+      );
+      group!.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+      elements[0]!.hidden = true;
+      group!.append(document.createElement('mx-switch-button'));
+      await nextFrame();
+
+      names.push(
+        ...observer.takeRecords().map(({ attributeName }) => attributeName!),
+      );
+
+      expect(names.filter((name) => !PAGE_OR_ROVING.has(name))).toEqual([]);
+      observer.disconnect();
+    },
+  );
+});
+
+describe('the connected group’s ends', () => {
+  it('should not move for a hidden element inside a member', async () => {
+    const [group] = render<HTMLElement>(
+      `<mx-connected-button-group>
+  <mx-switch-button value="a">A</mx-switch-button>
+  <mx-switch-button value="b"><span>B</span></mx-switch-button>
+</mx-connected-button-group>`,
+      'mx-connected-button-group',
+    );
+    await nextFrame();
+    const [, b] = group!.querySelectorAll('mx-switch-button');
+
+    b!.querySelector('span')!.hidden = true;
+    await nextFrame();
+
+    expect(b!.matches(':state(group-last)')).toBe(true);
+  });
+});
+
+describe('a member’s keyboard focus', () => {
+  it('should follow its control’s :focus-visible', async () => {
+    const [button] = render<HTMLElement>(
+      '<button>Before</button><mx-button>A</mx-button>',
+      'mx-button',
+    );
+    const before = document.querySelector('button')!;
+    before.focus();
+    await userEvent.keyboard('{Tab}');
+    const keyboard = button!.matches(':state(focus-visible)');
+
+    before.focus();
+    const away = button!.matches(':state(focus-visible)');
+
+    await userEvent.click(button!);
+
+    expect([keyboard, away, button!.matches(':state(focus-visible)')]).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+});
+
+describe('an option’s label', () => {
+  it('should change the field of the select when its text changes', async () => {
+    const [select] = render<HTMLElement>(
+      '<mx-select value="a"><mx-option value="a">Apple</mx-option></mx-select>',
+      'mx-select',
+    );
+    await nextFrame();
+    const option = select!.querySelector('mx-option')!;
+
+    (option.firstChild as Text).data = 'Apricot';
+    await nextFrame();
+
+    expect(select!.shadowRoot!.querySelector('.input')!.textContent).toBe(
+      'Apricot',
+    );
+  });
+});
+
+describe('a plain list nested in a sortable list', () => {
+  it('should keep its items plain', async () => {
+    const [list] = render<HTMLElement>(
+      `<mx-sortable-list>
+  <mx-list-item>A<mx-list slot="trail"><mx-list-item>Inner</mx-list-item></mx-list></mx-list-item>
+</mx-sortable-list>`,
+      'mx-sortable-list',
+    );
+    await nextFrame();
+    const inner = list!.querySelector('mx-list mx-list-item')!;
+
+    expect(inner.hasAttribute('aria-description')).toBe(false);
+  });
+});

@@ -34,18 +34,18 @@
     --_outer-corner: var(--_outer-corner-corner-size);
   }
 
-  ::slotted([data-first]) {
+  ::slotted(:state(group-first)) {
     --_border-radius: var(--_outer-corner) var(--_inner-corner)
       var(--_inner-corner) var(--_outer-corner);
   }
 
-  ::slotted([data-last]) {
+  ::slotted(:state(group-last)) {
     --_border-radius: var(--_inner-corner) var(--_outer-corner)
       var(--_outer-corner) var(--_inner-corner);
   }
 
   /* The only member that isn't hidden. */
-  ::slotted([data-first][data-last]) {
+  ::slotted(:state(group-first):state(group-last)) {
     --_border-radius: var(--_outer-corner);
   }
 }
@@ -56,12 +56,12 @@
  * corners, as logical corner properties on the member would.
  */
 :host(:dir(rtl)) {
-  ::slotted([data-first]:not([data-last])) {
+  ::slotted(:state(group-first):not(:state(group-last))) {
     --_border-radius: var(--_inner-corner) var(--_outer-corner)
       var(--_outer-corner) var(--_inner-corner);
   }
 
-  ::slotted([data-last]:not([data-first])) {
+  ::slotted(:state(group-last):not(:state(group-first))) {
     --_border-radius: var(--_outer-corner) var(--_inner-corner)
       var(--_inner-corner) var(--_outer-corner);
   }

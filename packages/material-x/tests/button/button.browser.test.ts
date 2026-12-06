@@ -4,7 +4,7 @@ import '../../src/button-group/button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
-import { contextResolved, nextFrame } from '../browser.ts';
+import { slotChanged, nextFrame } from '../browser.ts';
 import { readLinks } from '../link-form.ts';
 
 type ButtonTag = 'mx-button' | 'mx-icon-button';
@@ -205,7 +205,7 @@ describe('mx-button in a button group', () => {
     const button = document.createElement('mx-button');
     group.append(button);
     document.body.append(group);
-    await contextResolved();
+    await slotChanged();
 
     expect(getNativeButton(button).disabled).toBe(true);
   });
@@ -216,7 +216,7 @@ describe('mx-button in a button group', () => {
     const button = document.createElement('mx-button');
     group.append(button);
     document.body.append(group);
-    await contextResolved();
+    await slotChanged();
 
     group.toggleAttribute('disabled', false);
 

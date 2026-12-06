@@ -4,7 +4,6 @@ import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
-import { converters } from '@ydinjs/core/traits/attribute-traits.js';
 import type {
   Checkable,
   CheckableProps,
@@ -15,13 +14,8 @@ import {
   useValidatable,
   type ValidatableProps,
 } from '@ydinjs/core/traits/validatable.js';
-import { Valuable, type ValuableProps } from '@ydinjs/core/traits/valuable.js';
+import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import {
-  BUTTON_GROUP_CTX,
-  BUTTON_GROUP_ELEMENTS,
-} from '../button-group/button-group-context.ts';
-import { useContext } from '../core/utils/useContext.ts';
 import { useButtonBehavior, type ButtonCoreTraits } from './ButtonCore.ts';
 
 export type SwitchProps = CheckableProps & ValuableProps & ValidatableProps;
@@ -55,7 +49,18 @@ export function useSwitchBehavior(
   target: HTMLButtonElement,
   ripple: HTMLElement,
 ): void {
-  useButtonBehavior(host, target, ripple);
+  // The group's `value` controls `checked` only while it is set: it selects
+  // the switch with an equal `value`. A switch with no `value` is never
+  // selected. Removing the group's `value` clears the previous selection and
+  // leaves every other switch to the consumer. Leaving the group changes
+  // nothing.
+  useButtonBehavior(host, target, ripple, undefined, (oldValue, newValue) => {
+    if (newValue != null) {
+      host.checked = newValue === host.value;
+    } else if (oldValue != null && oldValue === host.value) {
+      host.checked = false;
+    }
+  });
   useValidatable(host, target);
 
   // An unchecked switch says so before `checked` first changes.
@@ -78,24 +83,6 @@ export function useSwitchBehavior(
       toggleState(innards, 'error', value);
     }),
   });
-
-  // The group's `value` controls `checked` only while it is set: it selects the
-  // switch with an equal `value`. A switch with no `value` is never selected.
-  // Removing the group's `value` clears the previous selection and leaves every
-  // other switch to the consumer. On join, `oldValue` is `null`.
-  useContext(
-    host,
-    BUTTON_GROUP_CTX,
-    BUTTON_GROUP_ELEMENTS,
-    converters(Valuable),
-    (_, oldValue, newValue) => {
-      if (newValue != null) {
-        host.checked = newValue === host.value;
-      } else if (oldValue != null && oldValue === host.value) {
-        host.checked = false;
-      }
-    },
-  );
 
   // A button fires no `input` or `change`. The button's command runs as its
   // activation behaviour: after `click` has finished dispatching, and only if

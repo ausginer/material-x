@@ -1,28 +1,32 @@
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
-import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
+  internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import type { ButtonLike } from '../button/ButtonCore.ts';
+import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
   useButtonGroupCore,
+  useButtonGroupMembers,
   type ButtonGroupCoreCSSProperties,
   type ButtonGroupCoreEvents,
   type ButtonGroupCoreProps,
 } from './ButtonGroupCore.ts';
 import standardStyles from './styles/standard/main.css.ts' with { type: 'css' };
-import { getTarget } from './utils.ts';
 
 export type ButtonGroupProperties = ButtonGroupCoreProps;
 export type ButtonGroupEvents = ButtonGroupCoreEvents;
 export type ButtonGroupCSSProperties = ButtonGroupCoreCSSProperties;
 
-const LEADING_PROP = '--_interaction-direction-leading';
-const TRAILING_PROP = '--_interaction-direction-trailing';
+/**
+ * The states of a pressed member's neighbours, which narrow: the
+ * member before it, and the member after it.
+ */
+const BEFORE_PRESSED = 'group-before-pressed';
+const AFTER_PRESSED = 'group-after-pressed';
 
 const ButtonGroupConstructor: Composed<
   ControlledElementConstructor,
@@ -52,40 +56,63 @@ const ButtonGroupConstructor: Composed<
 export default class ButtonGroup extends ButtonGroupConstructor {
   constructor() {
     super();
-    useButtonGroupCore(this, buttonGroupTemplate, { role: 'group' }, [
-      standardStyles,
-    ]);
+    const root = useButtonGroupCore(
+      this,
+      buttonGroupTemplate,
+      { role: 'group' },
+      [standardStyles],
+    );
 
-    let elements: ReadonlyArray<ButtonLike & ControlledElement> = [];
+    // The pressed member's neighbours, each with its state.
+    let marked: ReadonlyArray<readonly [ControlledElement, string]> = [];
 
-    useSlot(this, 'slot', (slot) => {
-      // The slot's elements, without the text and comment nodes between them.
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      elements = slot.assignedElements() as Array<
-        ButtonLike & ControlledElement
-      >;
-    });
+    const mark = (next: typeof marked) => {
+      for (const [neighbour, state] of marked) {
+        toggleState(internals(neighbour), state, false);
+      }
 
-    const pointerup = () => {
-      elements.forEach((element) => {
-        [LEADING_PROP, TRAILING_PROP].forEach((prop) => {
-          element.style.removeProperty(prop);
-        });
-      });
+      marked = next;
+
+      for (const [neighbour, state] of marked) {
+        toggleState(internals(neighbour), state, true);
+      }
     };
+
+    const getMembers = useButtonGroupMembers(
+      this,
+      root.querySelector('slot')!,
+      // A neighbour that leaves the group loses its state.
+      (members) => {
+        mark(marked.filter(([neighbour]) => members.includes(neighbour)));
+      },
+    );
+
+    const release = () => mark([]);
 
     useEvents(this, {
       pointerdown: (event) => {
-        const target = getTarget(event);
+        const members = getMembers();
+        const path = event.composedPath();
+        const index = members.findIndex((member) => path.includes(member));
 
-        if (target) {
-          const index = elements.indexOf(target);
-          elements[index - 1]?.style.setProperty(LEADING_PROP, '-1');
-          elements[index + 1]?.style.setProperty(TRAILING_PROP, '-1');
+        if (index >= 0) {
+          const next: Array<readonly [ControlledElement, string]> = [];
+          const before = members[index - 1];
+          const after = members[index + 1];
+
+          if (before) {
+            next.push([before, BEFORE_PRESSED]);
+          }
+
+          if (after) {
+            next.push([after, AFTER_PRESSED]);
+          }
+
+          mark(next);
         }
       },
-      pointerup,
-      pointercancel: pointerup,
+      pointerup: release,
+      pointercancel: release,
     });
   }
 }

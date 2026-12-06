@@ -1,17 +1,21 @@
-import { useContext } from '@ydinjs/core/controllers/useContext.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
-import { type ControlledElement, internals } from '@ydinjs/core/element.js';
+import {
+  type ControlledElement,
+  internals,
+  use,
+} from '@ydinjs/core/element.js';
 import type { Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import { useCore } from '../core/utils/useCore.ts';
-import {
-  SORTABLE_LIST_CTX,
-  SORTABLE_LIST_ELEMENTS,
-} from './sortable-list-context.ts';
 import defaultStyles from './styles/item/main.css.ts' with { type: 'css' };
+import {
+  listItems,
+  type SortableItem,
+  type SortableItemWriter,
+} from './utils.ts';
 
 export type ListItemCoreTraits = readonly [];
 export type ListItemCore = InstanceType<
@@ -67,24 +71,32 @@ export function useListItemBehavior(
 ): void {
   useHasSlottedPolyfill(host, slots);
 
-  // While a sortable list is the item's parent, the context's value applies
-  // the item's sortable semantics to its own elements, and returns the update
-  // that each slot change runs. A plain list's items carry none of that code.
-  let update: (() => void) | undefined;
+  // While a sortable list is the item's parent, its writer applies the
+  // list's semantics to the item's own elements, and returns the update that
+  // each slot change runs. A plain list's items carry none of that code.
+  // A reconnection writes them again, as after a move inside the list, which
+  // changes no child of it. It writes them after the connection's other
+  // controllers, such as the one that forwards the host's `aria-*` to the
+  // control.
+  let writer: SortableItemWriter | null = null;
+  let item: SortableItem | undefined;
 
-  useContext(host, SORTABLE_LIST_CTX, SORTABLE_LIST_ELEMENTS, (sort) => {
-    const item = sort?.(host, box);
+  const sort = () => {
+    item?.release();
+    item = writer?.(host, box);
+  };
 
-    if (!item) {
-      return undefined;
-    }
+  listItems.set(host, {
+    sort(next) {
+      writer = next;
+      sort();
+    },
+  });
 
-    ({ update } = item);
-
-    return () => {
-      update = undefined;
-      item.release();
-    };
+  use(host, {
+    connected() {
+      queueMicrotask(sort);
+    },
   });
 
   useSlot(host, lead, (_, nodes) => {
@@ -93,8 +105,8 @@ export function useListItemBehavior(
       'lead-large',
       nodes.some((n) => n instanceof HTMLElement && 'large' in n.dataset),
     );
-    update?.();
+    item?.update();
   });
 
-  useSlot(host, trail, () => update?.());
+  useSlot(host, trail, () => item?.update());
 }

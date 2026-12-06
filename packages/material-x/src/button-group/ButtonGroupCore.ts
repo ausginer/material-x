@@ -12,14 +12,13 @@ import { switchState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
 import {
   ButtonLike,
+  groupMembers,
   type ButtonLikeTraits,
   type ButtonCoreProps,
+  type GroupAttribute,
 } from '../button/ButtonCore.ts';
+import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import {
-  BUTTON_GROUP_CTX,
-  useButtonGroupProvider,
-} from './button-group-context.ts';
 
 @trait
 export class ButtonGroupLike extends Controlled {
@@ -57,8 +56,7 @@ export function useButtonGroupCore(
 ): ShadowRoot {
   const root = useCore(host, [template], aria, styles);
 
-  // The group forwards `size` to its child buttons through the context provider,
-  // but the group's own per-size tokens (`between-space`, connected
+  // The group gives `size` to its members, but the group's own per-size tokens (`between-space`, connected
   // `inner-corner`) live behind `:host(:state(<size>))` rules. Mirror `size`
   // onto the host as a custom state so those rules activate — the value is the
   // state name (e.g. `size="large"` → `:state(large)`); `small` is the default
@@ -68,15 +66,52 @@ export function useButtonGroupCore(
     size: (oldValue, newValue) => switchState(innards, oldValue, newValue),
   });
 
-  useButtonGroupProvider(
+  return root;
+}
+
+const GROUP_ATTRIBUTES: readonly GroupAttribute[] = Object.keys({
+  ...converters(ButtonLike),
+  ...converters(Disableable),
+  ...converters(Valuable),
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+});
+
+/**
+ * Finds the group's members among the elements assigned to `slot`, and gives
+ * each its group's `color`, `size`, `shape`, `disabled` and `value`, when it
+ * joins and on each change. A member that leaves drops them. `update` runs
+ * after each read of the members.
+ *
+ * @returns The members of the last read.
+ */
+export function useButtonGroupMembers(
+  host: ButtonGroupCore,
+  slot: HTMLSlotElement,
+  update?: (members: readonly ControlledElement[]) => void,
+): () => readonly ControlledElement[] {
+  const getMembers = useChildren(host, slot, groupMembers, {
+    join(_, member) {
+      for (const attr of GROUP_ATTRIBUTES) {
+        member.receive(attr, host.getAttribute(attr));
+      }
+    },
+    leave: (_, member) => member.leave(),
+    update,
+  });
+
+  useAttributes(
     host,
-    BUTTON_GROUP_CTX,
-    Object.keys({
-      ...converters(ButtonLike),
-      ...converters(Disableable),
-      ...converters(Valuable),
-    }),
+    Object.fromEntries(
+      GROUP_ATTRIBUTES.map((attr) => [
+        attr,
+        (_: string | null, value: string | null) => {
+          for (const member of getMembers()) {
+            groupMembers.get(member)!.receive(attr, value);
+          }
+        },
+      ]),
+    ),
   );
 
-  return root;
+  return getMembers;
 }

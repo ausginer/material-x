@@ -3,7 +3,7 @@ import { server, userEvent } from 'vitest/browser';
 import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
-import { contextResolved, nextFrame } from '../browser.ts';
+import { slotChanged, nextFrame } from '../browser.ts';
 
 const SWITCH_TAGS = ['mx-switch-button', 'mx-switch-icon-button'] as const;
 
@@ -329,7 +329,7 @@ describe('mx-switch-button in a connected button group', () => {
 
   it('should check the switch whose value matches the group value', async () => {
     const [group, switches] = createGroup();
-    await contextResolved();
+    await slotChanged();
 
     group.setAttribute('value', 'two');
 
@@ -341,7 +341,7 @@ describe('mx-switch-button in a connected button group', () => {
 
   it('should uncheck the previous switch when the group value changes', async () => {
     const [group, switches] = createGroup();
-    await contextResolved();
+    await slotChanged();
     group.setAttribute('value', 'two');
 
     group.setAttribute('value', 'one');
@@ -366,7 +366,7 @@ describe('mx-switch-button in a connected button group', () => {
 
     group.append(...switches);
     document.body.append(group);
-    await contextResolved();
+    await slotChanged();
 
     expect(switches.map(({ checked }) => checked)).toStrictEqual([false, true]);
   });
@@ -383,7 +383,7 @@ describe('mx-switch-button in a connected button group', () => {
     ) as SwitchElement;
     group.append(selected, valueless);
     document.body.append(group);
-    await contextResolved();
+    await slotChanged();
 
     group.removeAttribute('value');
 
@@ -400,7 +400,7 @@ describe('mx-switch-button in a connected button group', () => {
 
     group.append(element);
     document.body.append(group);
-    await contextResolved();
+    await slotChanged();
 
     expect(observeSelection(element)).toStrictEqual({
       checked: true,

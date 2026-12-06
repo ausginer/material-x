@@ -336,7 +336,7 @@ describe('mx-navigation-rail collapsed items', () => {
         items.map((item) => {
           const { width, height } = anchorOf(item).getBoundingClientRect();
           return [
-            item.matches(':state(vertical)'),
+            item.matches(':not(:state(layout-horizontal))'),
             width,
             height >= values['item.container.height']!,
           ];
@@ -476,7 +476,7 @@ describe('mx-navigation-rail expanded items', () => {
           const box = anchorOf(item).getBoundingClientRect();
           const previous = items[index - 1];
           return [
-            item.matches(':state(horizontal)'),
+            item.matches(':state(layout-horizontal)'),
             box.width,
             box.height,
             previous
