@@ -1,0 +1,39 @@
+P1: the vertical set's leading and trailing spaces as the item's inline padding [chromium] -> Tests  6 failed | 133 passed (139)
+   × mx-navigation-rail collapsed items > 3 items, ltr > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 3 items, rtl > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 7 items, ltr > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 7 items, rtl > should give the label the item's whole width
+   × mx-navigation-rail label > should break a label of several words between words
+   × mx-navigation-rail label > should keep a one-word label narrower than the item on one line
+P1: the vertical set's leading and trailing spaces as the item's inline padding [firefox] -> Tests  6 failed | 133 passed (139)
+   × mx-navigation-rail collapsed items > 3 items, ltr > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 3 items, rtl > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 7 items, ltr > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 7 items, rtl > should give the label the item's whole width
+   × mx-navigation-rail label > should break a label of several words between words
+   × mx-navigation-rail label > should keep a one-word label narrower than the item on one line
+P1: the vertical set's leading and trailing spaces as the item's inline padding [webkit] -> Tests  6 failed | 133 passed (139)
+   × mx-navigation-rail collapsed items > 3 items, ltr > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 3 items, rtl > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 7 items, ltr > should give the label the item's whole width
+   × mx-navigation-rail collapsed items > 7 items, rtl > should give the label the item's whole width
+   × mx-navigation-rail label > should break a label of several words between words
+   × mx-navigation-rail label > should keep a one-word label narrower than the item on one line
+P2: no hyphens on the label [chromium] -> Tests  2 failed | 137 passed (139)
+   × mx-navigation-rail label > a word wider than the item > should hyphenate the label
+   × review probe: the label of a word wider than the item > in de, Donaudampfschifffahrtsgesellschaft
+P2: no hyphens on the label [firefox] -> Tests  2 failed | 137 passed (139)
+   × mx-navigation-rail label > a word wider than the item > should hyphenate the label
+   × review probe: the label of a word wider than the item > in de, Donaudampfschifffahrtsgesellschaft
+P2: no hyphens on the label [webkit] -> Tests  1 failed | 138 passed (139)
+   × mx-navigation-rail label > a word wider than the item > should hyphenate the label
+P2: overflow-wrap: normal on the label [chromium] -> Tests  2 failed | 137 passed (139)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not
+   × review probe: the label of a word wider than the item > in en, Internationalization
+P2: overflow-wrap: normal on the label [firefox] -> Tests  2 failed | 137 passed (139)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not
+   × review probe: the label of a word wider than the item > in en, Internationalization
+P2: overflow-wrap: normal on the label [webkit] -> Tests  3 failed | 136 passed (139)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not
+   × review probe: the label of a word wider than the item > in de, Donaudampfschifffahrtsgesellschaft
+   × review probe: the label of a word wider than the item > in en, Internationalization
