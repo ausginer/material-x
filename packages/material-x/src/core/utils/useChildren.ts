@@ -14,6 +14,15 @@ export type ChildrenCallbacks<
 }>;
 
 /**
+ * The parent that last joined each child, for each link's `receivers`. A parent
+ * that reads late, after its child joined another, leaves it to that one.
+ */
+const parents = new WeakMap<
+  WeakMap<Element, unknown>,
+  WeakMap<Element, ControlledElement>
+>();
+
+/**
  * Finds a parent's children among the elements assigned to `slot`: those that
  * have a receiver in `receivers`, which a child of the same copy of the package
  * registers at construction. Every other assigned element is slotted content,
@@ -23,7 +32,8 @@ export type ChildrenCallbacks<
  * assigned element that isn't defined yet is defined, because an upgrade fires
  * no `slotchange`. Each read compares the children with the last read's, so an
  * element that leaves by removal, by a move or by a change of its `slot`
- * attribute is released, without a disconnection of its own.
+ * attribute is released, without a disconnection of its own. An element that
+ * another parent has joined since is that parent's, and isn't released.
  *
  * @internal
  * @returns The children of the last read.
@@ -35,6 +45,13 @@ export function useChildren<T, C extends ControlledElement = ControlledElement>(
   { join, leave, update }: ChildrenCallbacks<T, C>,
 ): () => readonly C[] {
   let children: readonly C[] = [];
+  let parentOf = parents.get(receivers);
+
+  if (!parentOf) {
+    parentOf = new WeakMap();
+    parents.set(receivers, parentOf);
+  }
+
   // The names waited for in this connection.
   const waiting = new Set<string>();
 
@@ -46,13 +63,15 @@ export function useChildren<T, C extends ControlledElement = ControlledElement>(
     );
 
     for (const child of children) {
-      if (!next.includes(child)) {
+      if (!next.includes(child) && parentOf.get(child) === host) {
+        parentOf.delete(child);
         leave?.(child, receivers.get(child)!);
       }
     }
 
     for (const child of next) {
       if (!children.includes(child)) {
+        parentOf.set(child, host);
         join?.(child, receivers.get(child)!);
       }
     }

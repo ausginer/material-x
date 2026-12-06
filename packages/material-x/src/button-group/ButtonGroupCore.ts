@@ -73,7 +73,6 @@ const GROUP_ATTRIBUTES: readonly GroupAttribute[] = Object.keys({
   ...converters(ButtonLike),
   ...converters(Disableable),
   ...converters(Valuable),
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
 });
 
 /**

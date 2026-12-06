@@ -10,7 +10,7 @@
   - It compares each read with the last, and calls the parent's `join` and `leave` for the elements that came and went, then `update` with the children in slot order.
 - **The receivers.** Each child registers its receiver at construction. A receiver maps the element to its own part, and maps no child to a parent. Each map is in a module that no entry's public types reach:
   - **`groupMembers` in `button/ButtonCore.ts`.** `useButtonBehavior` registers `receive(attr, value)` for the group's `color`, `size`, `shape`, `disabled` and `value`, and `leave()`. The button still writes every state that those values give. A switch takes the group's `value` through `useButtonBehavior`'s new `onGroupValue`, with the group's previous value, as the context gave it.
-  - **`optionReceivers` in `select/utils.ts`.** The receiver has `label()` and `watch(callback)`. The option calls the callback when its label's text, its `value` or its `disabled` changes. It observes each text node of its label slot by itself, and reads no descendant of a slotted element. `mx-option`'s exported `label` accessor goes, so `select/option.ts` exports no accessor.
+  - **`optionReceivers` in `select/utils.ts`.** The receiver has `label()` and `watch(callback)`. The option calls the callback when its label's text, its `value` or its `disabled` changes. It observes each node assigned to its label slot by itself, an element's text and children at any depth, by `RD-126` property 9 as amended on Q3 (_Feature proof's fixes_). `mx-option`'s exported `label` accessor goes, so `select/option.ts` exports no accessor.
   - **`listItems` in `list/utils.ts`.** The receiver has `sort(writer)`. The list gives each item `sortItem` when it joins and `null` when it leaves. The item applies the writer to its own elements, and its `lead` and `trail` slot changes run the writer's update.
   - **`navigationItems` in `navigation/utils.ts`.** An item registers with no receiver.
 - **The groups.** `useButtonGroupMembers` in `ButtonGroupCore.ts` gives each member the group's five values when it joins and on each change, and calls `leave()` when it goes.
@@ -83,3 +83,14 @@ Brotli bytes from `just size-reading`, at `main` `78e43f05b` and at the unit. Ev
 - **`menu/menu-item.ts` exports `label`,** a package-internal accessor in an entry, and `menu/menu-item.d.ts` publishes it as `export declare let label`. `RD-126` property 5's wording, _"no material-x entry exports one, and no published declaration of material-x names one"_, would cover it, but the menu isn't one of property 1's links. This unit leaves it.
 - **The connected group's roving tab stop writes `tabindex` on its members** (`useRovingTabindex` in core). `CONTRIBUTING.md` says that a parent writes no attribute on a child. `RD-126` doesn't name the case, and this unit leaves it.
 - **Owed, as the plan says:** `CONTRIBUTING.md` Part I, _Parent and child components_, names `useProvider` and `useContext`, which core no longer has.
+
+## Feature proof's fixes
+
+The fixes for [the feature proof](../reviews/parent-child-1/feature-proof-claude.md)'s `review-1` to `review-4`.
+
+- **`review-1`, a child moved into a parent that connects in the same task.** `useChildren` records which parent last joined each child, per link's receiver map. A parent's read releases a child only while that parent is the one that joined it last. In the reviewer's order, the new parent's connection joins the child first, then the old parent's late `slotchange` finds the child gone and leaves it to the new parent. New rows, _"a child moved into a parent that connects in the same task"_, one for each of the four links. With the head's `useChildren`, all four fail in Chromium.
+- **`review-2`, an option's label inside an element.** By the owner's answer to `RD-126` Q3, the option observes each node assigned to its default slot with `characterData`, `childList` and `subtree`. New rows, _"an option's label inside an element"_: a change of the text inside a `<span>`, and a replacement of the span's children. With the head's `option.ts`, both fail in Chromium.
+- **`review-3`.** PC-T7's row says that WebKit also fires the slot's `slotchange` when a slotted text node's data changes, so in WebKit it passes without the option's observer.
+- **`review-4`.** The `oxlint-disable-next-line` directive before `GROUP_ATTRIBUTES`'s closing line is gone.
+
+In Chromium, material-x's full suite passes with the `review-1` fix: 118 files, 6752 rows. Firefox and WebKit run on CI.

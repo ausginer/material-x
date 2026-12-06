@@ -145,6 +145,85 @@ describe('a child that leaves its parent', () => {
   });
 });
 
+/**
+ * Moves the child that `selector` finds in the rendered `first` parent into
+ * `second`, a parent that isn't in the document, and puts `second` in the
+ * document in the same task. The first parent's `slotchange` then runs after
+ * the second's connection.
+ */
+async function moveIntoConnecting<T extends HTMLElement>(
+  first: string,
+  second: string,
+  selector: string,
+): Promise<[HTMLElement, T]> {
+  const [child] = render<T>(first, selector);
+  await nextFrame();
+  const template = document.createElement('template');
+  template.innerHTML = second;
+  const parent = document.importNode(
+    template.content.firstElementChild!,
+    true,
+  ) as HTMLElement;
+
+  parent.append(child!);
+  document.body.append(parent);
+  await nextFrame();
+  await nextFrame();
+
+  return [parent, child!];
+}
+
+describe('a child moved into a parent that connects in the same task', () => {
+  it("should take the button group's values", async () => {
+    const [, button] = await moveIntoConnecting(
+      '<mx-button-group size="large"><mx-button>A</mx-button></mx-button-group>',
+      '<mx-button-group size="xsmall" disabled></mx-button-group>',
+      'mx-button',
+    );
+
+    expect([
+      button.matches(':state(large)'),
+      button.matches(':state(xsmall)'),
+      button.matches(':state(disabled)'),
+    ]).toEqual([false, true, true]);
+  });
+
+  it("should take the navigation bar's layout", async () => {
+    const [, item] = await moveIntoConnecting(
+      '<mx-navigation-bar><mx-navigation-item href="#a">A</mx-navigation-item></mx-navigation-bar>',
+      '<mx-navigation-bar layout="horizontal"></mx-navigation-bar>',
+      'mx-navigation-item',
+    );
+
+    expect(item.matches(':state(layout-horizontal)')).toBe(true);
+  });
+
+  it("should take the sortable list's semantics", async () => {
+    const [, item] = await moveIntoConnecting(
+      '<mx-sortable-list><mx-list-item>A</mx-list-item></mx-sortable-list>',
+      '<mx-sortable-list></mx-sortable-list>',
+      'mx-list-item',
+    );
+
+    expect(item.getAttribute('aria-description')).toBe(DESCRIPTION);
+  });
+
+  it('should have the select follow its label', async () => {
+    const [select, option] = await moveIntoConnecting(
+      '<mx-select><mx-option value="a">Apple</mx-option></mx-select>',
+      '<mx-select value="a"></mx-select>',
+      'mx-option',
+    );
+    const field = select.shadowRoot!.querySelector('.input')!;
+    const before = field.textContent;
+
+    (option.firstChild as Text).data = 'Apricot';
+    await nextFrame();
+
+    expect([before, field.textContent]).toEqual(['Apple', 'Apricot']);
+  });
+});
+
 describe('slotted content that is no child', () => {
   const CONTENT = '<button>Native</button><never-defined>Text</never-defined>';
 
@@ -304,12 +383,45 @@ describe('an option’s label', () => {
     await nextFrame();
     const option = select!.querySelector('mx-option')!;
 
+    // The option's text observer carries the change. WebKit also fires the
+    // slot's `slotchange` on a change of a slotted text node's data, so there
+    // the row passes without the observer.
     (option.firstChild as Text).data = 'Apricot';
     await nextFrame();
 
     expect(select!.shadowRoot!.querySelector('.input')!.textContent).toBe(
       'Apricot',
     );
+  });
+});
+
+describe('an option’s label inside an element', () => {
+  it.each([
+    [
+      'the text inside it changes',
+      (span: HTMLElement) => {
+        (span.firstChild as Text).data = 'Apricot';
+      },
+    ],
+    [
+      'a child of it is replaced',
+      (span: HTMLElement) => {
+        span.replaceChildren('Apricot');
+      },
+    ],
+  ])('should change the field of the select when %s', async (_, change) => {
+    const [select] = render<HTMLElement>(
+      '<mx-select value="a"><mx-option value="a"><span>Apple</span></mx-option></mx-select>',
+      'mx-select',
+    );
+    await nextFrame();
+    const field = select!.shadowRoot!.querySelector('.input')!;
+    const before = field.textContent;
+
+    change(select!.querySelector('span')!);
+    await nextFrame();
+
+    expect([before, field.textContent]).toEqual(['Apple', 'Apricot']);
   });
 });
 

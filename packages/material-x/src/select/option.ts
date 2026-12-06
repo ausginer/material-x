@@ -81,17 +81,21 @@ export default class Option extends OptionConstructor {
       value: () => notify?.(),
     });
 
-    // The label's text nodes, observed one by one: the option reads no
-    // descendant of an element in its slot.
+    // The label is the text of everything in the slot, as a native
+    // `<option>`'s is, so the option observes each assigned text node, and the
+    // text and children of each assigned element at any depth (`repo:RD-126`
+    // property 9, an exception to `repo:RD-125` property 2).
     const text = new MutationObserver(() => notify?.());
 
     useSlot(this, this.#slot, (_, nodes) => {
       text.disconnect();
 
       for (const node of nodes) {
-        if (node.nodeType === Node.TEXT_NODE) {
-          text.observe(node, { characterData: true });
-        }
+        text.observe(node, {
+          characterData: true,
+          childList: true,
+          subtree: true,
+        });
       }
 
       notify?.();
