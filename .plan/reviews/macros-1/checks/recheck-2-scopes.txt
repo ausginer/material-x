@@ -1,0 +1,167 @@
+=== a var in a static block of another class
+--- source
+import { bind } from './bind.ts';
+export function f() {
+  class X {
+    static {
+      var bind = 1;
+    }
+  }
+  return class A {
+    @bind m() {}
+  };
+}
+--- result
+import { bind } from './bind.ts';
+export function f() {
+  class X {
+    static {
+      var bind = 1;
+    }
+  }
+  return class A {
+    m = this.m.bind(this);
+    m() {}
+  };
+}
+
+=== a const in a namespace
+--- source
+import { bind } from './bind.ts';
+namespace N {
+  const bind = (v: unknown) => v;
+  export class A {
+    @bind m() {}
+  }
+}
+--- result
+(unchanged) []
+=== a function's var, from a class in a static block
+--- source
+import { bind } from './bind.ts';
+export function f() {
+  var bind = (v: unknown) => v;
+  class S {
+    static {
+      class A {
+        @bind m() {}
+      }
+    }
+  }
+}
+--- result
+(unchanged) []
+=== a static block's var, from a nested static block
+--- source
+import { bind } from './bind.ts';
+class S {
+  static {
+    var bind = (v: unknown) => v;
+    class T {
+      static {
+        class A {
+          @bind m() {}
+        }
+      }
+    }
+  }
+}
+--- result
+(unchanged) []
+=== a static block's const
+--- source
+import { bind } from './bind.ts';
+class S {
+  static {
+    const bind = (v: unknown) => v;
+    class A {
+      @bind m() {}
+    }
+  }
+}
+--- result
+(unchanged) []
+=== a dotted namespace's const
+--- source
+import { bind } from './bind.ts';
+namespace N.M {
+  const bind = (v: unknown) => v;
+  export class A {
+    @bind m() {}
+  }
+}
+--- result
+(unchanged) []
+=== an outer namespace's const, from an inner namespace
+--- source
+import { bind } from './bind.ts';
+namespace N {
+  const bind = (v: unknown) => v;
+  export namespace M {
+    export class A {
+      @bind m() {}
+    }
+  }
+}
+--- result
+(unchanged) []
+=== an export of a merged namespace
+--- source
+import { bind } from './bind.ts';
+namespace N {
+  export const bind = (v: unknown) => v;
+}
+namespace N {
+  export class A {
+    @bind m() {}
+  }
+}
+--- result
+import { bind } from './bind.ts';
+namespace N {
+  export const bind = (v: unknown) => v;
+}
+namespace N {
+  export class A {
+    m = this.m.bind(this);
+    m() {}
+  }
+}
+
+=== a namespace's value read
+--- source
+import { bind } from './bind.ts';
+namespace N {
+  export const f = bind;
+}
+export class A {
+  @bind m() {}
+}
+--- result
+import { bind } from './bind.ts';
+namespace N {
+  export const f = bind;
+}
+export class A {
+  m = this.m.bind(this);
+  m() {}
+}
+
+=== an ambient namespace's type read
+--- source
+import { bind } from './bind.ts';
+declare namespace D {
+  const f: typeof bind;
+}
+export class A {
+  @bind m() {}
+}
+--- result
+declare namespace D {
+  const f: typeof bind;
+}
+export class A {
+  m = this.m.bind(this);
+  m() {}
+}
+
