@@ -9,6 +9,9 @@ import {
   url,
 } from '../site.ts';
 import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
+import LinkButton from '../chrome/LinkButton.astro';
+import NavigationItem from '../chrome/NavigationItem.astro';
+import { properties } from '../chrome/prerender.ts';
 import '../styles/chrome.styles.css';
 
 type Props = {
@@ -35,6 +38,7 @@ const githubLabel =
     <link rel="icon" href="data:," />
     <title>{section === 'home' ? title : `${title} · Material X`}</title>
     <script is:inline set:html={schemeScript} />
+    <style is:inline set:html={await properties()} />
     <link rel="stylesheet" href={url('theme.css')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,17 +72,17 @@ const githubLabel =
       >
         <mx-icon>search</mx-icon>
       </mx-icon-button>
-      <mx-link-button
+      <LinkButton
         slot="trail"
         class="wide"
         color="text"
         href={url('storybook/')}
       >
         Storybook
-      </mx-link-button>
-      <mx-link-button slot="trail" class="wide" color="text" href={url('api/')}>
+      </LinkButton>
+      <LinkButton slot="trail" class="wide" color="text" href={url('api/')}>
         API
-      </mx-link-button>
+      </LinkButton>
       <mx-switch-icon-button
         slot="trail"
         class="scheme"
@@ -87,7 +91,7 @@ const githubLabel =
       >
         <mx-icon>dark_mode</mx-icon>
       </mx-switch-icon-button>
-      <mx-link-button
+      <LinkButton
         slot="trail"
         class="wide"
         color="outlined"
@@ -95,7 +99,7 @@ const githubLabel =
       >
         <mx-icon slot="icon">star</mx-icon>
         {githubLabel}
-      </mx-link-button>
+      </LinkButton>
     </mx-top-app-bar>
     <div class="frame">
       <mx-navigation-rail
@@ -111,13 +115,14 @@ const githubLabel =
           {GET_STARTED.label}
         </mx-link-fab>
         {DESTINATIONS.map((destination) => (
-          <mx-navigation-item
+          <NavigationItem
+            container="mx-navigation-rail"
             href={url(destination.path)}
             selected={destination.section === section ? '' : undefined}
           >
             <mx-icon slot="icon">{destination.icon}</mx-icon>
             {destination.label}
-          </mx-navigation-item>
+          </NavigationItem>
         ))}
       </mx-navigation-rail>
       <div class="content">
@@ -146,13 +151,14 @@ const githubLabel =
     </div>
     <mx-navigation-bar aria-label="Main">
       {DESTINATIONS.map((destination) => (
-        <mx-navigation-item
+        <NavigationItem
+          container="mx-navigation-bar"
           href={url(destination.path)}
           selected={destination.section === section ? '' : undefined}
         >
           <mx-icon slot="icon">{destination.icon}</mx-icon>
           {destination.label}
-        </mx-navigation-item>
+        </NavigationItem>
       ))}
     </mx-navigation-bar>
     <mx-search-view placeholder="Search the site">

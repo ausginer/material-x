@@ -1,0 +1,17 @@
+---
+/*
+ * PROTOTYPE P1 of `repo:RD-143` (#570): an `mx-link-button` with its
+ * prerendered root. The props are the host's attributes.
+ */
+import { definedAttributes, render } from './prerender.ts';
+
+type Props = Readonly<Record<string, unknown>>;
+
+const attributes = definedAttributes(Astro.props);
+const prerendered = await render('mx-link-button', attributes);
+---
+
+<mx-link-button {...attributes} {...prerendered.attributes}>
+  <Fragment set:html={prerendered.html} />
+  <slot />
+</mx-link-button>

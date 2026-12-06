@@ -40,7 +40,8 @@
     "switch/switch",
     "text-field/multiline-text-field",
     "text-field/text-field",
-    "top-app-bar/top-app-bar"
+    "top-app-bar/top-app-bar",
+    "prerender/prerender"
   ],
   "typeOnly": ["react"],
   "clean": {

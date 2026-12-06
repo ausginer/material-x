@@ -312,8 +312,9 @@ type Edges = readonly [number, number, number, number] | null;
 
 /**
  * Each chrome part's edges, keyed by its selector and index. A host that is
- * `display: contents` is measured by its shadow root's first element, which
- * draws it.
+ * `display: contents` is measured by its shadow root's first element that
+ * isn't a style element, which draws it: a prerendered root holds its styles
+ * before its anchor until the upgrade (`repo:RD-143`, prototype P1).
  */
 function readChromeBoxes(page: Page): Promise<Record<string, Edges>> {
   return page.evaluate((selectors) => {
@@ -326,7 +327,10 @@ function readChromeBoxes(page: Page): Promise<Record<string, Edges>> {
         const { display } = getComputedStyle(element);
         const drawn =
           display === 'contents'
-            ? element.shadowRoot!.firstElementChild!
+            ? [...element.shadowRoot!.children].find(
+                (child) =>
+                  child.localName !== 'style' && child.localName !== 'link',
+              )!
             : element;
         const { left, top, right, bottom } = drawn.getBoundingClientRect();
 

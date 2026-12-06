@@ -73,10 +73,14 @@ mx-top-app-bar:not(:defined) {
 /*
  * The trailing controls work only once defined, so before that they hold
  * their boxes hidden. `:where()` keeps each `display` below the window size
- * classes' `display: none`.
+ * classes' `display: none`. A link button is a link before it upgrades, in its
+ * prerendered root, and draws its own box (`repo:RD-143`, prototype P1).
  */
 mx-top-app-bar:not(:defined) > [slot='trail'] {
   flex: none;
+}
+
+mx-top-app-bar:not(:defined) > [slot='trail']:not(mx-link-button) {
   box-sizing: border-box;
   visibility: hidden;
 }
@@ -90,22 +94,9 @@ mx-top-app-bar:not(:defined) > :is(mx-icon-button, mx-switch-icon-button) {
   block-size: 40px;
 }
 
-:where(mx-top-app-bar:not(:defined) > :is(mx-link-button, mx-search-bar)) {
+:where(mx-top-app-bar:not(:defined) > mx-search-bar) {
   display: flex;
   align-items: center;
-}
-
-mx-top-app-bar:not(:defined) > mx-link-button {
-  gap: 8px;
-  block-size: 40px;
-  padding-inline: 16px;
-  font-size: var(--md-sys-typescale-label-large-size);
-  font-weight: var(--md-sys-typescale-label-large-weight);
-  letter-spacing: var(--md-sys-typescale-label-large-tracking);
-}
-
-mx-top-app-bar:not(:defined) > mx-link-button[color='outlined'] {
-  border: 1px solid transparent;
 }
 
 mx-top-app-bar:not(:defined) > mx-link-button > mx-icon {
@@ -171,10 +162,11 @@ mx-navigation-rail {
 }
 
 /*
- * Before the upgrade, the rail, the bar, the FAB and the items take the boxes
- * that their shadow trees give them after: the rail's items are 96×64, with
- * the label under the icon, in a collapsed rail, and 220×56, with the label
- * beside it, in an expanded one. The bar's items share its width.
+ * Before the upgrade, the rail, the bar and the FAB take the boxes that their
+ * shadow trees give them after. An item draws its own box, in its prerendered
+ * root (`repo:RD-143`, prototype P1); its host has `display: contents`, so the
+ * rail's and the bar's placement of it goes to its anchor, `::part(impl)`: the
+ * rail's items span the rail, and the bar's share its width.
  */
 mx-navigation-rail:where(:not(:defined)) {
   display: flex;
@@ -203,37 +195,8 @@ mx-navigation-rail:not(:defined) > mx-link-fab {
   white-space: nowrap;
 }
 
-mx-navigation-rail:not(:defined) > mx-navigation-item,
-mx-navigation-bar:not(:defined) > mx-navigation-item {
-  display: flex;
-  box-sizing: border-box;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-block-size: 64px;
-  padding: 10px 16px 6px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0.5px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-:is(mx-navigation-rail, mx-navigation-bar):not(:defined)
-  > mx-navigation-item[selected] {
-  font-weight: 700;
-}
-
-mx-navigation-rail:not(:defined) > mx-navigation-item {
+mx-navigation-rail:not(:defined) > mx-navigation-item::part(impl) {
   align-self: stretch;
-}
-
-/* The icon's 4px above and below are the active indicator's. */
-:is(mx-navigation-rail, mx-navigation-bar):not(:defined)
-  > mx-navigation-item
-  > mx-icon {
-  margin-block-end: 4px;
 }
 
 mx-navigation-rail[data-expandable]:not(:defined) {
@@ -251,20 +214,6 @@ mx-navigation-rail[data-expandable]:not(:defined) {
       line-height: 20px;
       letter-spacing: var(--md-sys-typescale-title-medium-tracking);
     }
-
-    & > mx-navigation-item {
-      flex-direction: row;
-      gap: 8px;
-      min-block-size: 56px;
-      padding: 0 36px;
-      font-size: var(--md-sys-typescale-label-large-size);
-      line-height: var(--md-sys-typescale-label-large-line-height);
-      letter-spacing: var(--md-sys-typescale-label-large-tracking);
-    }
-
-    & > mx-navigation-item > mx-icon {
-      margin-block-end: 0;
-    }
   }
 }
 
@@ -280,9 +229,8 @@ mx-navigation-bar:where(:not(:defined)) {
   background-color: var(--md-sys-color-surface-container);
 }
 
-mx-navigation-bar:not(:defined) > mx-navigation-item {
+mx-navigation-bar:not(:defined) > mx-navigation-item::part(impl) {
   flex: 1 1 0;
-  padding-inline: 0;
 }
 
 .content {

@@ -1,0 +1,42 @@
+## dist/index.html
+parse5: 11 link hosts, 11 <template shadowrootmode> in the tree
+  <a href> in the tree: 6
+  <a href> with the templates' content: 17
+  host hrefs: /material-x/storybook/ /material-x/api/ https://github.com/ausginer/material-x /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+  hrefs only in the templates: /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+cheerio: $('a[href]') 17, $('[href]') 36, $('template a[href]') 0
+  text of the first link button, 12896 characters: ":host,:host([data-mx-state~=\"square\"][data-mx-state~=\"checke…}}\n        Storybook"
+  the text includes the root's CSS: true
+## dist/components/index.html
+parse5: 11 link hosts, 11 <template shadowrootmode> in the tree
+  <a href> in the tree: 6
+  <a href> with the templates' content: 17
+  host hrefs: /material-x/storybook/ /material-x/api/ https://github.com/ausginer/material-x /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+  hrefs only in the templates: /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+cheerio: $('a[href]') 17, $('[href]') 36, $('template a[href]') 0
+  text of the first link button, 12896 characters: ":host,:host([data-mx-state~=\"square\"][data-mx-state~=\"checke…}}\n        Storybook"
+  the text includes the root's CSS: true
+## dist-link/index.html
+parse5: 11 link hosts, 11 <template shadowrootmode> in the tree
+  <a href> in the tree: 6
+  <a href> with the templates' content: 17
+  host hrefs: /material-x/storybook/ /material-x/api/ https://github.com/ausginer/material-x /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+  hrefs only in the templates: /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+cheerio: $('a[href]') 17, $('[href]') 47, $('template a[href]') 0
+  text of the first link button, 9 characters: "Storybook…Storybook"
+  the text includes the root's CSS: false
+## dist-link/components/index.html
+parse5: 11 link hosts, 11 <template shadowrootmode> in the tree
+  <a href> in the tree: 6
+  <a href> with the templates' content: 17
+  host hrefs: /material-x/storybook/ /material-x/api/ https://github.com/ausginer/material-x /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+  hrefs only in the templates: /material-x/components/ /material-x/spec/ /material-x/roadmap/ /material-x/components/ /material-x/spec/ /material-x/roadmap/
+cheerio: $('a[href]') 17, $('[href]') 47, $('template a[href]') 0
+  text of the first link button, 9 characters: "Storybook…Storybook"
+  the text includes the root's CSS: false
+chromium, scripts off: 13 links by role; - link "Storybook":   - /url: /material-x/storybook/ | - link "Home":   - /url: /material-x/
+chromium, scripts on: 14 links by role; - link "Storybook":   - /url: /material-x/storybook/ | - link "Home":   - /url: /material-x/
+firefox, scripts off: 13 links by role; - link "Storybook":   - /url: /material-x/storybook/ | - link "Home":   - /url: /material-x/
+firefox, scripts on: 14 links by role; - link "Storybook":   - /url: /material-x/storybook/ | - link "Home":   - /url: /material-x/
+webkit, scripts off: 13 links by role; - link "Storybook":   - /url: /material-x/storybook/ | - link "Home":   - /url: /material-x/
+webkit, scripts on: 14 links by role; - link "Storybook":   - /url: /material-x/storybook/ | - link "Home":   - /url: /material-x/

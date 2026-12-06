@@ -27,6 +27,7 @@
     "menu",
     "navigation",
     "preflight-restore.css",
+    "prerender",
     "progress-indicator",
     "radio",
     "react.d.ts",
@@ -203,6 +204,10 @@
     "./top-app-bar/top-app-bar.js": {
       "types": "./top-app-bar/top-app-bar.d.ts",
       "default": "./top-app-bar/top-app-bar.js"
+    },
+    "./prerender/prerender.js": {
+      "types": "./prerender/prerender.d.ts",
+      "default": "./prerender/prerender.js"
     },
     "./react.js": {
       "types": "./react.d.ts"

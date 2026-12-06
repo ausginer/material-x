@@ -1,0 +1,25 @@
+---
+/*
+ * PROTOTYPE P1 of `repo:RD-143` (#570): an `mx-navigation-item` with its
+ * prerendered root. `container` is the tag of the rail or the bar that holds
+ * it, as the page renders it, with no attributes; the other props are the
+ * host's attributes.
+ */
+import type { PrerenderContainer } from '@ydinjs/material-x/prerender/prerender.js';
+import { definedAttributes, render } from './prerender.ts';
+
+type Props = Readonly<
+  { container: PrerenderContainer } & Record<string, unknown>
+>;
+
+const { container, ...rest } = Astro.props;
+const attributes = definedAttributes(rest);
+const prerendered = await render('mx-navigation-item', attributes, {
+  container,
+});
+---
+
+<mx-navigation-item {...attributes} {...prerendered.attributes}>
+  <Fragment set:html={prerendered.html} />
+  <slot />
+</mx-navigation-item>
