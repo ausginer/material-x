@@ -97,3 +97,17 @@ Brotli, `just size`:
   The traits' `use*` functions and `useClickActivation` are gone. The plan expected this trade. The two entries don't share the switch's chunk, so the gain is larger than the loss.
 
 - **The switch** grows by 60 B. The activator rule moved from its sheet into a sheet module that the three elements share, and the core has the `firesWhenChecked` branch. The switch has no code of its own beyond that.
+
+## Repair of `reviewer-1`
+
+From `3cdd035e6`, on the [feature proof](reviews/feature-proof-claude.md#reviewer-1)'s finding. The keyboard-focused host of `mx-checkbox` and `mx-radio` drew the browser's own focus ring, besides Material's indicator.
+
+- **Change:** `outline: none` on each element's `:host`, as `mx-switch`'s `:host` has. The indicator is still the `.indicator` outline on `:host(:focus-visible)`, so each element draws Material's indicator and focus layer and nothing else, as it did before the move.
+- **Row:** `focus-layer.spec.browser.test.ts` › _focus indicator_ › _"should draw no browser focus ring on the host on keyboard focus"_. It checks each case's host after `Tab`: the button, the two switch buttons, the checkbox, the checkbox with `error` and the radio. It is not a visual row, so it runs in Firefox and WebKit too, where no visual row runs.
+- **Witness:** with the two `outline: none` declarations removed, the row fails for the checkbox, the checkbox with `error` and the radio in Chromium (3 failed, 5 passed).
+- **Runs, with the repair:**
+  - Chromium: the `spec` project's `focus-layer`, checkbox and radio files, 116 passed and 1 skipped, and the `browser` project's checkbox, radio and `core/elements` files, 162 passed;
+  - Firefox and WebKit: the new row, 8 passed in each;
+  - the material-x typecheck passes.
+- **Visual rows:** not run locally, because the baselines are CI's (see the feature proof's _Not covered_). The repair removes only the ring that CI's two failing images showed. The recorded baselines have no ring, so they are expected to pass unchanged, and none is recorded again. CI's `chromium` job checks this.
+- **Sizes**, Brotli: `checkbox/checkbox` 5.14 kB, unchanged; `radio/radio` 4.60 kB, +0.01 kB; `switch/switch` 5.31 kB, unchanged.

@@ -332,6 +332,16 @@ describe.each(CASES)('$name focus indicator', (testCase) => {
     );
   });
 
+  // The browser's own focus ring on a focused host would be a second ring,
+  // which Material doesn't draw: each case's indicator is inside the host.
+  it('should draw no browser focus ring on the host on keyboard focus', async () => {
+    const element = create(testCase.tag, testCase.attributes);
+
+    await tabTo(element, testCase.control);
+
+    expect(getComputedStyle(element).outlineStyle).toBe('none');
+  });
+
   it('should draw no focus indicator after a mouse click', async () => {
     const element = create(testCase.tag, testCase.attributes);
 

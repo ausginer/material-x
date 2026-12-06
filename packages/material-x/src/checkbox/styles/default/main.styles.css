@@ -20,6 +20,8 @@
   user-select: none;
   border-radius: var(--_state-layer-shape);
   position: relative; /* For ripple */
+  /* The host takes focus, and Material's indicator is the focus ring. */
+  outline: none;
 
   &::after {
     /* No alternative text, so the box adds no node inside the checkbox. */

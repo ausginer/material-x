@@ -16,6 +16,8 @@
   aspect-ratio: 1;
   position: relative; /* For ripple */
   border-radius: calc(var(--_state-layer-size) / 2);
+  /* The host takes focus, and Material's indicator is the focus ring. */
+  outline: none;
 }
 
 /*
