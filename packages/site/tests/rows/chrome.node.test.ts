@@ -292,28 +292,90 @@ describe('G4: selected destination', () => {
   });
 });
 
-describe('G5: no shift on upgrade', () => {
-  for (const width of [599, 1280]) {
-    for (const path of ['', 'components/']) {
-      it(`should keep main's box on /${path} at ${width}px`, async () => {
-        const [before, after] = await Promise.all([
-          openWithoutScripts(path, width),
-          openWithScripts(path, width),
-        ]);
+/**
+ * `<main>`, the chrome's containers, and each element that the page's HTML
+ * puts in them (`repo:RD-139` property 4, as ruled on 2026-12-06).
+ */
+const CHROME_PARTS = [
+  'main',
+  'mx-top-app-bar',
+  'mx-top-app-bar > .logo',
+  'mx-top-app-bar > [slot="trail"]',
+  'mx-navigation-rail',
+  'mx-navigation-rail > *',
+  'mx-navigation-bar',
+  'mx-navigation-bar > *',
+];
 
-        try {
-          const [boxBefore, boxAfter] = await Promise.all(
-            [before, after].map((page) => page.locator('main').boundingBox()),
-          );
+/** `[left, top, right, bottom]`, or null for an element with no box. */
+type Edges = readonly [number, number, number, number] | null;
 
-          expect(boxAfter).toEqual(boxBefore);
-        } finally {
-          await Promise.all([
-            before.context().close(),
-            after.context().close(),
-          ]);
-        }
-      });
+/**
+ * Each chrome part's edges, keyed by its selector and index. A host that is
+ * `display: contents` is measured by its shadow root's first element, which
+ * draws it.
+ */
+function readChromeBoxes(page: Page): Promise<Record<string, Edges>> {
+  return page.evaluate((selectors) => {
+    const boxes: Record<string, Edges> = {};
+
+    for (const selector of selectors) {
+      for (const [index, element] of document
+        .querySelectorAll(selector)
+        .entries()) {
+        const { display } = getComputedStyle(element);
+        const drawn =
+          display === 'contents'
+            ? element.shadowRoot!.firstElementChild!
+            : element;
+        const { left, top, right, bottom } = drawn.getBoundingClientRect();
+
+        boxes[`${selector} #${index}`] =
+          display === 'none' ? null : [left, top, right, bottom];
+      }
     }
+
+    return boxes;
+  }, CHROME_PARTS);
+}
+
+describe('G5: no shift on upgrade', () => {
+  for (const [path, width] of [
+    ['components/', 599],
+    ['components/', 700],
+    ['components/', 1280],
+    ['', 1280],
+  ] as const) {
+    it(`should keep each chrome part's box on /${path} at ${width}px`, async () => {
+      const [before, after] = await Promise.all([
+        openWithoutScripts(path, width),
+        openWithScripts(path, width),
+      ]);
+
+      try {
+        const [boxesBefore, boxesAfter] = await Promise.all([
+          readChromeBoxes(before),
+          readChromeBoxes(after),
+        ]);
+        // Each part displayed once defined, whose edges move by over 1px.
+        const shifts = Object.entries(boxesAfter)
+          .filter(
+            ([part, edges]) =>
+              edges &&
+              !boxesBefore[part]?.every(
+                (edge, index) => Math.abs(edge - edges[index]!) <= 1,
+              ),
+          )
+          .map(([part, edges]) => ({
+            part,
+            before: boxesBefore[part],
+            after: edges,
+          }));
+
+        expect(shifts).toEqual([]);
+      } finally {
+        await Promise.all([before.context().close(), after.context().close()]);
+      }
+    });
   }
 });

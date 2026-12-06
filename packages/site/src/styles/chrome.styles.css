@@ -65,22 +65,77 @@ mx-top-app-bar:not(:defined) {
   inset-block-start: 0;
   z-index: 1;
   align-items: center;
-  gap: 8px;
   overflow: hidden;
-  padding-inline: 16px;
+  padding-inline: 16px 4px;
   background-color: var(--md-sys-color-surface);
 }
 
+/*
+ * The trailing controls work only once defined, so before that they hold
+ * their boxes hidden. `:where()` keeps each `display` below the window size
+ * classes' `display: none`.
+ */
 mx-top-app-bar:not(:defined) > [slot='trail'] {
-  display: none;
+  flex: none;
+  box-sizing: border-box;
+  visibility: hidden;
 }
 
+mx-top-app-bar:not(:defined) > .logo {
+  margin-inline-end: auto;
+}
+
+mx-top-app-bar:not(:defined) > :is(mx-icon-button, mx-switch-icon-button) {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+:where(mx-top-app-bar:not(:defined) > :is(mx-link-button, mx-search-bar)) {
+  display: flex;
+  align-items: center;
+}
+
+mx-top-app-bar:not(:defined) > mx-link-button {
+  gap: 8px;
+  block-size: 40px;
+  padding-inline: 16px;
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+mx-top-app-bar:not(:defined) > mx-link-button[color='outlined'] {
+  border: 1px solid transparent;
+}
+
+mx-top-app-bar:not(:defined) > mx-link-button > mx-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  font-size: 20px;
+}
+
+mx-top-app-bar:not(:defined) > mx-search-bar {
+  block-size: 56px;
+  padding-inline: 16px;
+}
+
+mx-top-app-bar:not(:defined) > mx-search-bar > mx-icon {
+  margin-inline-end: 16px;
+}
+
+mx-top-app-bar:not(:defined) > mx-search-bar > kbd {
+  margin-inline-start: 16px;
+}
+
+/* Inline-block, so the logo's box is its line's in the bar's headline too. */
 .logo {
+  display: inline-block;
   color: var(--md-sys-color-on-surface);
   font-family: var(--site-display-font);
   font-size: var(--md-sys-typescale-title-large-size);
   font-weight: 400;
   line-height: var(--md-sys-typescale-title-large-line-height);
+  letter-spacing: 0;
   text-decoration: none;
 }
 
@@ -115,28 +170,102 @@ mx-navigation-rail {
   block-size: calc(100dvh - var(--site-top-bar-height));
 }
 
+/*
+ * Before the upgrade, the rail, the bar, the FAB and the items take the boxes
+ * that their shadow trees give them after: the rail's items are 96×64, with
+ * the label under the icon, in a collapsed rail, and 220×56, with the label
+ * beside it, in an expanded one. The bar's items share its width.
+ */
 mx-navigation-rail:where(:not(:defined)) {
   display: flex;
   box-sizing: border-box;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 4px;
   inline-size: 96px;
   overflow: hidden;
+  padding-block-start: 44px;
+}
+
+mx-navigation-rail:not(:defined) > mx-link-fab {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  margin: 0 0 36px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+mx-navigation-rail:not(:defined) > mx-navigation-item,
+mx-navigation-bar:not(:defined) > mx-navigation-item {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 64px;
+  padding: 10px 16px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+:is(mx-navigation-rail, mx-navigation-bar):not(:defined)
+  > mx-navigation-item[selected] {
+  font-weight: 700;
+}
+
+mx-navigation-rail:not(:defined) > mx-navigation-item {
+  align-self: stretch;
+}
+
+/* The icon's 4px above and below are the active indicator's. */
+:is(mx-navigation-rail, mx-navigation-bar):not(:defined)
+  > mx-navigation-item
+  > mx-icon {
+  margin-block-end: 4px;
 }
 
 mx-navigation-rail[data-expandable]:not(:defined) {
   @media (width >= 840px) {
+    gap: 0;
     inline-size: 220px;
-  }
-}
 
-mx-navigation-rail:not(:defined) > *,
-mx-navigation-bar:not(:defined) > * {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: var(--md-sys-typescale-label-large-size);
+    & > mx-link-fab {
+      flex-direction: row;
+      gap: 8px;
+      inline-size: auto;
+      margin-block-end: 40px;
+      padding-inline: 16px;
+      font-size: var(--md-sys-typescale-title-medium-size);
+      line-height: 20px;
+      letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    }
+
+    & > mx-navigation-item {
+      flex-direction: row;
+      gap: 8px;
+      min-block-size: 56px;
+      padding: 0 36px;
+      font-size: var(--md-sys-typescale-label-large-size);
+      line-height: var(--md-sys-typescale-label-large-line-height);
+      letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    }
+
+    & > mx-navigation-item > mx-icon {
+      margin-block-end: 0;
+    }
+  }
 }
 
 mx-navigation-bar {
@@ -147,10 +276,13 @@ mx-navigation-bar {
 
 mx-navigation-bar:where(:not(:defined)) {
   display: flex;
-  justify-content: space-around;
-  align-items: center;
   block-size: var(--site-navigation-bar-height);
   background-color: var(--md-sys-color-surface-container);
+}
+
+mx-navigation-bar:not(:defined) > mx-navigation-item {
+  flex: 1 1 0;
+  padding-inline: 0;
 }
 
 .content {

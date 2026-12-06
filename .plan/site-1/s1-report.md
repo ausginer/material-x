@@ -15,7 +15,7 @@
   - the top app bar with the logo, the search bar or, in compact windows, a search icon button, _Storybook_ and _API_, the dark-mode switch, and the GitHub link with its star count;
   - the rail with Home, Components, Spec and Roadmap, and _Get started_ as its link FAB;
   - the navigation bar with the same items, and the footer with the notices and five `<a>` links.
-- **The window size class,** by CSS alone (`src/styles/chrome.styles.css`). `src/chrome/rail-expansion.ts` sets the rail's `expanded` and the FAB's `extended` before either is defined, from `(width >= 840px)` and the page's section. Before the definitions load, the site's styles give the top bar, the rail and the bar the boxes that they have after.
+- **The window size class,** by CSS alone (`src/styles/chrome.styles.css`). `src/chrome/rail-expansion.ts` sets the rail's `expanded` and the FAB's `extended` before either is defined, from `(width >= 840px)` and the page's section. Before the definitions load, the site's styles give the top bar, the rail, the bar and each element in them the boxes that they have after, as `RD-139` property 4's ruling of 2026-12-06 says ([_Remediation_](#remediation-of-the-feature-proof)).
 - **The theme,** from `packages/site/material-theme.json`, the owner's export, moved here from the record. `src/pages/theme.css.ts` writes `theme.css` at build time: each colour role as `light-dark(<light>, <dark>)`, and `md.sys.typescale` for the seven styles that the site uses, from tproc's store. The root's `color-scheme` selects the scheme. `data-scheme` on the root overrides it, and the head's inline script, compiled from `src/theme/apply-stored-scheme.ts`, sets it before the body is parsed. `src/theme/scheme-switch.ts` drives the switch with signals.
 - **Search,** `src/search/`. The first opening imports the results module, which imports `pagefind.js` from the output. The results are `mx-list-link-item`s with the section as the overline and the excerpt as the supporting text. The status counts the results, and Enter in the field follows the first. Only `<mark>` in the excerpt becomes an element. The rest is text, with Pagefind's five escapes decoded.
 - **The pages:** a stub for each destination and for Get started, and `404.html`, which isn't indexed.
@@ -40,7 +40,7 @@
 - **Under 840px the top bar hides _Storybook_, _API_ and GitHub,** which the footer also has, so the bar fits in one row from 600px. The phone board draws an overflow menu there, which S1 doesn't build.
 - **The logo is the wordmark _ydinjs_,** _ydin_ in Roboto Flex at weight 1000. The repository has no logo file.
 - **The rail's FAB keeps `mx-link-fab`'s default colour,** which isn't the board's lime.
-- **The fonts:** Roboto Flex at weight 1000 for the page titles and the logo, Roboto at 400, 500 and 700, and Material Symbols Outlined limited by `icon_names` to the nine icons that the chrome uses. Roboto Mono isn't loaded, because S1 has no code.
+- **The fonts:** Roboto Flex at weight 1000 for the page titles and the logo, Roboto at 400, 500 and 700, Roboto Mono at 400 for code, which the Components stub has, and Material Symbols Outlined limited by `icon_names` to the nine icons that the chrome uses.
 - **The star count** is read once per build from GitHub's API, with a 5 s timeout. A build without it draws _GitHub_.
 
 ## Confirmed from the plan's _Not read_
@@ -51,7 +51,27 @@
 
 ## Verification
 
-- In Chromium: the 97 tests of the 13 rows pass, and so do the site's `fmt-check`, `lint` and `typecheck`.
+- In Chromium, at the implementation: the 97 tests of the 13 rows pass, and so do the site's `fmt-check`, `lint` and `typecheck`.
 - **Witnesses:** 12 of the 13 mutations fail their row. The plan's G12 mutation passes, as reading 1 says. The transcript is [`s1-witnesses.txt`](checks/s1-witnesses.txt).
 - **Firefox and WebKit** run in CI only. Firefox wasn't run locally.
-- **Not exercised:** ⌘K on Apple's platforms, because CI's runners are Linux. G8 checks Ctrl+K, and the bar's `aria-keyshortcuts` in the HTML.
+- **⌘K on Apple's platforms** wasn't exercised at the implementation. The remediation's G8 rows exercise it by setting `navigator.platform`.
+
+## Remediation of the feature proof
+
+**Remediated 2026-12-06 by the implementer, on `repo/site-1`,** from `650838eaa` and the architect's ruling at `58f0dd2e5`, on the coordinator's task: the [feature proof](../reviews/site-1/feature-proof-claude.md)'s findings 1 to 7. The witnesses and the engine runs are in [`s1-remediation-witnesses.txt`](checks/s1-remediation-witnesses.txt).
+
+- **Finding 1, the platform.** `search-entry.ts` reads the platform from `navigator.platform`, not the user agent. Playwright's WebKit reports a Macintosh user agent on Linux, and its `navigator.platform` is `Linux x86_64`, as Chromium's and Firefox's are. The search rows set `navigator.platform` on each page, `Linux x86_64` unless a test names another, so the row and the site agree on the platform whatever the engine and the host report.
+- **Finding 2, fonts with scripts disabled.** `waitForFonts()` polls `document.fonts.status` from Node until it reads `loaded`. Firefox never settles `document.fonts.ready` in a page whose scripts are disabled, and its status reaches `loaded`. The chrome file's 73 tests pass in Firefox.
+- **Finding 3, each element's box** (`RD-139` property 4, ruled 2026-12-06). `chrome.styles.css` gives each undefined element the box that its shadow tree gives it, by material-x's metrics, and changes no material-x element:
+  - the logo is `inline-block` with no tracking in both states, so its box is its 28px line inside the bar's headline as well;
+  - the top bar's trailing controls hold their boxes hidden: the icon buttons 40×40, the link buttons 40px high with their padding, gap and label type, the outlined one with its 1px border, and the search bar 56px high with its icon, label and `<kbd>`;
+  - the rail has its 44px top padding, and the FAB its 40px margin below. Collapsed, the FAB is 56×56 with its label under its icon at the items' type, and each item 96px wide and at least 64px high, with its label wrapping as material-x's does. Expanded, the FAB is extended and each item is 220×56 with its label beside its icon;
+  - the bar's items share its width and are 64px high.
+
+  G5 measures every edge of `<main>`, the containers and each element in them, within 1px, at 599px, 700px and 1280px on `/components/` and at 1280px on Home. It passes in the three engines, and each of the plan's six witnesses fails it in Chromium.
+
+- **Finding 4, G6 before the body.** A third G6 test records the root's stored scheme when the parser has inserted the body, from a `MutationObserver` that an init script installs. Its callback runs before the scripts that wait for the end of parsing. With the head's script as `type="module"`, the test fails in the three engines.
+- **Findings 5 and 6, ⌘K.** On Apple's platforms the site declares `Meta+K` on the compact search button too. G8 has three new tests: ⌘K opens the view and Ctrl+K doesn't, on `MacIntel`, and both entry points declare the platform's shortcut, on `Linux x86_64` and on `MacIntel`. Reading the user agent fails G8 in Chromium and WebKit, and leaving out the button's declaration fails it in Chromium.
+- **Finding 7, code.** The page loads Roboto Mono at 400, and `code` is set in it. The stub's `<code>` computes `"Roboto Mono", monospace`, and the face loads. No row reads the code's font, because the plan has none for `RD-139` property 7.
+
+**Verification.** In Chromium, the site's 100 tests pass, and so do the site's `lint` and `typecheck` on the changed files. In Firefox, the chrome file's 73 tests pass. In WebKit, the chrome file's 73 tests and the search file's 13 pass. Both engines pass the scheme file's 7. The rest of Firefox and WebKit is CI's.
