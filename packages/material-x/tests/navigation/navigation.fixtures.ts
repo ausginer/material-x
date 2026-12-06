@@ -1,6 +1,7 @@
 import '../../src/badge/badge.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
 import '../../src/icon/icon.ts';
 import '../../src/navigation/navigation-bar.ts';
 import '../../src/navigation/navigation-item.ts';
@@ -105,8 +106,10 @@ export type RailOptions = Readonly<{
   icon?: string;
   /** Whether the rail has a menu button in its `menu` slot. */
   menu?: boolean;
-  /** Whether the rail has an `mx-fab` in its `fab` slot. */
+  /** Whether the rail has a FAB in its `fab` slot. */
   fab?: boolean;
+  /** The FAB's element: `mx-fab`, or `mx-link-fab` with an `href`. */
+  fabTag?: 'mx-fab' | 'mx-link-fab';
 }>;
 
 export type Rail = Readonly<{
@@ -129,6 +132,7 @@ export async function createRail({
   icon,
   menu = false,
   fab = false,
+  fabTag = 'mx-fab',
 }: RailOptions = {}): Promise<Rail> {
   const rail = document.createElement('mx-navigation-rail');
   rail.setAttribute('aria-label', 'Main');
@@ -157,8 +161,13 @@ export async function createRail({
   }
 
   if (fab) {
-    fabButton = document.createElement('mx-fab');
+    fabButton = document.createElement(fabTag);
     fabButton.slot = 'fab';
+
+    if (fabTag === 'mx-link-fab') {
+      fabButton.setAttribute('href', '#compose');
+    }
+
     fabButton.setAttribute('aria-label', 'Compose');
     const glyph = document.createElement('mx-icon');
     glyph.slot = 'icon';

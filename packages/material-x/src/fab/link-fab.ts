@@ -1,0 +1,75 @@
+import {
+  ControlledElement,
+  type ControlledElementConstructor,
+} from '@ydinjs/core/element.js';
+import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import {
+  type Linkable,
+  useLinkable,
+  type LinkableProps,
+} from '@ydinjs/core/traits/linkable.js';
+import type { EmptyObject } from 'type-fest';
+import type { FocusForwarding } from '../core/traits/focus-forwarding.ts';
+import type { FABLike, FABLikeProps } from './fab-like.ts';
+import { useFABCore } from './FABCore.ts';
+import template from './link-fab.tpl.html' with { type: 'html' };
+import linkStyles from './styles/link/main.css.ts' with { type: 'css' };
+
+export type LinkFABProperties = Readonly<FABLikeProps & LinkableProps>;
+export type LinkFABEvents = EmptyObject;
+export type { FABCSSProperties as LinkFABCSSProperties } from './FABCore.ts';
+
+const LinkFABConstructor: Composed<
+  ControlledElementConstructor,
+  [typeof FABLike, typeof Linkable, typeof FocusForwarding]
+> = compose(ControlledElement);
+
+/**
+ * @tag mx-link-fab
+ *
+ * @summary Link FABs are floating action buttons that navigate: an anchor
+ * drawn as `mx-fab`.
+ *
+ * @attr {"medium"|"large"} size - Container size. Omit to use the default
+ * size.
+ * @attr {"primary"|"secondary"} color - Color variant. Omit to use the
+ * tertiary default.
+ * @attr {"open"|"closed"} extended - Extended label state.
+ * @attr {boolean} tonal - Enables tonal style.
+ * @attr {string} href - Link destination URL. Without it, the element isn't a
+ * link and isn't a tab stop.
+ * @attr {string} target - Navigation target (for example `_blank`).
+ *
+ * @slot - Label content for extended FAB.
+ * @slot icon - Leading icon content.
+ *
+ * @csspart impl - Internal native anchor element.
+ *
+ * @cssprop --md-fab-container-height - Overrides container height.
+ * @cssprop --md-fab-container-width - Overrides container width.
+ * @cssprop --md-fab-icon-size - Overrides icon size.
+ * @cssprop --md-fab-icon-label-space - Overrides icon and label spacing.
+ * @cssprop --md-fab-unfold-duration - Overrides unfold transition duration.
+ * @cssprop --md-fab-unfold-easing - Overrides unfold transition easing.
+ * @cssprop --md-fab-level - Overrides default elevation level.
+ * @cssprop --md-fab-hover-level - Overrides hovered elevation level.
+ *
+ * @event click - Fired when the link is activated.
+ */
+export default class LinkFAB extends LinkFABConstructor {
+  constructor() {
+    super();
+    useLinkable(
+      this,
+      useFABCore(this, template, [linkStyles]).querySelector('a')!,
+    );
+  }
+}
+
+customElements.define('mx-link-fab', LinkFAB);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'mx-link-fab': LinkFAB;
+  }
+}
