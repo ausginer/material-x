@@ -16,11 +16,11 @@ Browsers: Playwright's Chromium, Firefox and WebKit, one engine at a time. Writt
 - `review-1` is repaired for the order it named, but not for every order. A child moved into a connecting parent and back, in one task, loses its first parent's values (`recheck-1`, tier A).
 - The fix keeps a module-level map from each child to its parent, which `CONTRIBUTING.md` forbids (`recheck-2`, tier C).
 
-Both are for the implementer. `verify` on the head is pending.
+Both are for the implementer. `verify` passed on the head.
 
 ## `verify`
 
-Run [47696331498](https://github.com/ausginer/material-x/actions/runs/47696331498) on `d7c8a0a6b` is in progress. The runs on `a33f7a7f3` and `34f93adc5` were cancelled by the next push. **Pending:** the Firefox and WebKit readings of the affected files wait for that run.
+Run [47696331498](https://github.com/ausginer/material-x/actions/runs/47696331498) on `d7c8a0a6b` is full, and it **passed**: `static`, `docs`, `measurements`, `chromium`, `firefox` and `webkit` all succeeded. So the affected files pass in Firefox and WebKit, `parent-child.browser` among them. The runs on `a33f7a7f3` and `34f93adc5` were cancelled by the next push.
 
 ## Readings
 
@@ -66,6 +66,6 @@ The transcript is [`checks/recheck.txt`](checks/recheck.txt).
 - the fixes' mutations and probe R in the three engines;
 - probe R at the unit's start in Chromium;
 - the affected files unmutated in Chromium;
-- `verify` on the head, pending.
+- `verify` on the head, which passed.
 
 **Not covered:** the rest of the unit, which the feature proof read and the delta doesn't change, and the sizes.
