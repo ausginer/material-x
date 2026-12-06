@@ -1,0 +1,17 @@
+# .plan/macros-1/probes/stage-a-example-page.ts — Chromium through Playwright 1.65.0, Node v26.13.1
+== http://localhost:5391/
+a detached private method: count is 3
+instance owns increment: true
+the prototype's increment is unbound: true
+two instances, two bound functions: true
+#describe in counter: true, in {}: false
+@once, a macro of this project: first seen at count 1
+page errors: none
+== http://localhost:5392/
+a detached private method: count is 3
+instance owns increment: true
+the prototype's increment is unbound: true
+two instances, two bound functions: true
+#describe in counter: true, in {}: false
+@once, a macro of this project: first seen at count 1
+page errors: none

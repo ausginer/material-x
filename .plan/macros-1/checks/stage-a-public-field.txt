@@ -1,0 +1,7 @@
+# node .plan/macros-1/probes/stage-a-public-field.ts — Node v26.13.1, on repo/macros-1 (Stage A working tree over b98a8a8cb)
+increment = this.increment.bind(this);             [PARSE_ERROR] Identifier `increment` has already been declared
+'increment' = this.increment.bind(this);           [PARSE_ERROR] Identifier `'increment'` has already been declared
+['increment'] = this.increment.bind(this);         [PARSE_ERROR] Identifier `'increment'` has already been declared
+[`increment`] = this.increment.bind(this);         [PARSE_ERROR] Identifier ``increment`` has already been declared
+[(0, 'increment')] = this.increment.bind(this);    parses; detached call counts 1, own true, prototype's unbound true
+[INCREMENT] = this.increment.bind(this);           parses; detached call counts 1, own true, prototype's unbound true

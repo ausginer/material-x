@@ -1,0 +1,46 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+[private]
+_eslint := "eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts"
+
+build:
+    tsdown --config tsdown.config.ts
+
+clean-build:
+    node ../../.scripts/package-files.ts clean --package .
+
+typecheck:
+    tsrs -p tsconfig.json --noEmit
+
+test *ARGS:
+    vitest run -c vitest.config.ts {{ ARGS }}
+
+fmt *FILES:
+    oxfmt -c ../../.oxfmtrc.json {{ if FILES == "" { "." } else { FILES } }}
+
+fmt-check *FILES:
+    oxfmt -c ../../.oxfmtrc.json --check {{ if FILES == "" { "." } else { FILES } }}
+
+lint *FILES:
+    oxlint {{ if FILES == "" { "." } else { FILES } }}
+    {{ _eslint }} {{ if FILES == "" { "." } else { FILES } }}
+
+lint-fix *FILES:
+    oxlint --fix {{ if FILES == "" { "." } else { FILES } }}
+    {{ _eslint }} --fix {{ if FILES == "" { "." } else { FILES } }}
+
+# Stage A's example: builds the package, prints an expansion, builds a library
+# with tsdown, builds the page, and serves it on Vite's dev server. Arguments go
+# to Vite, such as `--host` to serve beyond localhost.
+example *VITE_ARGS:
+    tsdown --config tsdown.config.ts --logLevel warn
+    node example/expand.ts
+    cd example/lib && tsdown --config tsdown.config.ts --logLevel warn
+    @echo '--- example/lib/dist/counter.js' && cat example/lib/dist/counter.js
+    @echo '--- example/lib/dist/counter.d.ts' && cat example/lib/dist/counter.d.ts
+    node example/lib/run.ts
+    @echo '--- example/lib/src/public.ts, built by tsdown: expected to fail (see the report)'
+    -cd example/lib && tsdown --config tsdown.public.config.ts --logLevel warn
+    vite build --config example/vite.config.ts --logLevel warn
+    @echo '--- example/dist/assets, the page as built' && cat example/dist/assets/*.js
+    vite --config example/vite.config.ts {{ VITE_ARGS }}

@@ -1,0 +1,3 @@
+{
+  "runtime": ["index.js", "vite.js", "bind.js", "bind.macro.js"]
+}

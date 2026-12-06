@@ -1,0 +1,19 @@
+# node .plan/macros-1/probes/stage-a-p-b-order.ts — Node v26.13.1, on repo/macros-1 (Stage A working tree over b98a8a8cb)
+== macros first
+component.ts: built and ran; ["hello from component","component"] 
+bound-consumer.ts: failed: RolldownError: trait-flattener (trait-member): Bound.press: a member has a decorator
+bound-private-consumer.ts: failed: RolldownError: trait-flattener (trait-member): BoundPrivate.#press: a member has a decorator
+bound-trait-entry.ts: built and ran; ["function"] 
+field-consumer.ts: failed: RolldownError: trait-flattener (component-field): the component's field initializer reads this, before the traits' constructors run; initialize the field in the constructor, after super(…)
+== flattener first
+component.ts: built and ran; ["hello from component","component"] 
+bound-consumer.ts: failed: RolldownError: trait-flattener (trait-member): Bound.press: a member has a decorator
+bound-private-consumer.ts: failed: RolldownError: trait-flattener (trait-member): BoundPrivate.#press: a member has a decorator
+bound-trait-entry.ts: built and ran; ["function"] 
+field-consumer.ts: failed: RolldownError: trait-flattener (component-field): the component's field initializer reads this, before the traits' constructors run; initialize the field in the constructor, after super(…)
+== control, flattener first, no hook order
+component.ts: built and ran; ["hello from component","component"] 
+bound-consumer.ts: failed: RolldownError: trait-flattener (trait-member): Bound.press: a member has a decorator
+bound-private-consumer.ts: failed: RolldownError: trait-flattener (trait-member): BoundPrivate.#press: a member has a decorator
+bound-trait-entry.ts: built and ran; ["function"] 
+field-consumer.ts: built and ran; ["handled"] 
