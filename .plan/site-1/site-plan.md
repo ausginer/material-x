@@ -1,6 +1,6 @@
 # The landing site's first unit: Astro generates the pages, Pagefind searches them, and every page has the chrome
 
-**Status: decided as [`repo:RD-138`](../decisions/RD-138.md) and [`repo:RD-139`](../decisions/RD-139.md), with three questions for the owner ([Questions](#questions-for-the-owner)).** Written by the architect on 2026-12-06, on the coordinator's task for #54, _plan the site generator unit_, on `repo/site-1` from `origin/main` at `e035ef8b7`. It settles the site's toolchain, which `repo:RD-134` and `repo:RD-135` left to this plan, divides v1 into units, and plans the first of them, S1. The implementer continues on this branch.
+**Status: decided as [`repo:RD-138`](../decisions/RD-138.md), [`repo:RD-139`](../decisions/RD-139.md) and [`repo:RD-140`](../decisions/RD-140.md), with no question open. Approved by the owner on 2026-12-06. Ready for an implementer once #546 merges.** Written by the architect on 2026-12-06, on the coordinator's task for #54, _plan the site generator unit_, on `repo/site-1` from `origin/main` at `e035ef8b7`. It settles the site's toolchain, which `repo:RD-134` and `repo:RD-135` left to this plan, divides v1 into units, and plans the first of them, S1. The implementer continues on this branch.
 
 ## The answer in short
 
@@ -91,7 +91,7 @@ The probe's `.npmrc` keeps the repository's `strictDepBuilds=true`, `useDefaultT
 
    The page's section selects its destination in both navigations. The breadcrumbs and the page tree belong to the units whose pages have them.
 
-5. **The theme of `RD-139` property 6,** from the Material Theme Builder export that Q2 names, with `RD-48` property 5's type scale from tproc and the fonts of `RD-139` property 7.
+5. **The theme of `RD-139` property 6,** from the Material Theme Builder export that Q2 names, which S1 moves from [`checks/material-theme.json`](checks/material-theme.json) into `packages/site`, with `RD-48` property 5's type scale from tproc and the fonts of `RD-139` property 7.
 6. **Search,** as `RD-139` property 9 says, over the pages that S1 generates.
 7. **Pages:** a stub for each destination, with its title and a paragraph that says it is coming, so that the chrome's links and selection and the index have pages; and `404.html`. The later units replace the stubs.
 8. **CI:** the site's static checks in `verify`'s `static` job through the root recipes, and its rows in the three engines' test jobs. `docs-build`, `docs-smoke` and `deploy` don't change.
@@ -138,7 +138,13 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 - a material-x element of the chrome can't do what a row needs;
 - a row can't be met without an Astro integration, a client island or a script on top of signals (`RD-134` property 2).
 
-## Questions for the owner
+## Answered questions
+
+**The owner answered (a) to each question on 2026-12-06,** relayed by the coordinator, and approved the plan. The questions stay below as they were asked.
+
+- **Q1 (a)** is [`RD-140`](../decisions/RD-140.md), which supersedes `RD-110` property 1's start and `RD-139` property 1's _When each starts_. S1 waits only for #546.
+- **Q2 (a):** the record keeps the owner's export as [`checks/material-theme.json`](checks/material-theme.json), and S1 moves that file into `packages/site`, so the repository has one copy. oxfmt formats it as it does every JSON file, so its bytes differ from the export's, and its SHA-256 is `47844b28a9edb11f13251a32cda714a8f49f929c13d560855a1ec5dd91e6d696`. Parsed, it is equal to the export whose SHA-256 is below, compared with Node's `util.isDeepStrictEqual` on 2026-12-06. It holds colours only: its one value that isn't a hex colour is its `description`, _"TYPE: CUSTOM / Material Theme Builder export 2026-12-03 07:14:47"_.
+- **Q3 (a):** `RD-139` property 10 stands. The site goes live at S7.
 
 **Q1. May S1 start before tabs merge?** `RD-110` property 1 starts the site after all seven material-x units. S1 uses no tabs, and tabs (#531) has no plan yet.
 
