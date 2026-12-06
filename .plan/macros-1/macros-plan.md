@@ -9,7 +9,7 @@
 - [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md), for the flattener's order of transforms and its `load` stage;
 - `CONTRIBUTING.md` Part I, _Dependencies of a published package_, for the manifest.
 
-**Open questions:** `RD-137` Q1 changes row 4's last witness, and Q2 decides a later unit. Neither stops anything else in this plan.
+**Answered 2026-12-06 by the owner,** and relayed by the coordinator with his approval of this plan: `RD-137` Q1 (a) and Q2 (a). Q1 sets row 4's last witness. Q2 puts the wiring into the repository's builds in a unit after this one (`RD-137` property 13). Before this amendment, this paragraph said that both questions were open and that neither stopped the plan.
 
 ## Stage A: the prototype
 
@@ -51,7 +51,7 @@ It starts on the owner's word after Stage A, from this plan as the architect rev
 
 **The manifest** follows `CONTRIBUTING.md` Part I, _Dependencies of a published package_. `oxc-parser` is a dependency, at the version that the flattener pins. Vite and rolldown are peers, with the flattener's ranges. A published declaration that names a host's type makes that host a peer.
 
-**The plugin's options:** `allow`, the names of the packages that macros may come from, empty by default (`RD-137` property 3). Q1 decides whether `@ydinjs/macros` counts as listed.
+**The plugin's options:** `allow`, the names of the packages that macros may come from, empty by default (`RD-137` property 3). The plugin allows `@ydinjs/macros`'s own macros without a listing (Q1 (a)).
 
 ## The macro API
 
@@ -86,7 +86,7 @@ Each row is a property and its witness. "Expected text" means an exact compariso
    - A package whose real path is under `node_modules`, through a symlink into a store too, is `macro-not-allowed` with its name, and expands once `allow` names it.
    - A Vite alias to an allowed file expands. An alias to a file under `node_modules` that isn't allowed fails the same way.
    - A virtual module provides no macro.
-   - `@ydinjs/macros`'s own `@bind` from under `node_modules`: as Q1's answer says.
+   - `@ydinjs/macros`'s own `@bind`, from a real path under `node_modules`, expands with `allow` empty (Q1 (a)). With `allow` empty, another package's macro under `node_modules` is still `macro-not-allowed`.
 5. **`@bind` on a public method** (`RD-137` property 4):
    - expected text: `method = this.method.bind(this);` first in the class body;
    - runs:
@@ -135,7 +135,7 @@ Each row is a property and its witness. "Expected text" means an exact compariso
     - the published files include `bind.macro.js`;
     - the manifest follows _Dependencies of a published package_.
 
-**Mutations owed in Stage B:** the binding field placed after the class's other fields (rows 5 and 6 fail); no `bind` call in the field (rows 5 and 6); the allowlist ignored (row 4); a store path treated as the own project (row 4); the decorator left in the output (rows 3 and 13); the macros transform placed after the flattener's (row 12); declarations read from the expansion (row 13). The report names each one and the row that fails.
+**Mutations owed in Stage B:** the plugin's own package refused with `allow` empty (row 4); the binding field placed after the class's other fields (rows 5 and 6 fail); no `bind` call in the field (rows 5 and 6); the allowlist ignored (row 4); a store path treated as the own project (row 4); the decorator left in the output (rows 3 and 13); the macros transform placed after the flattener's (row 12); declarations read from the expansion (row 13). The report names each one and the row that fails.
 
 ## Documentation
 
@@ -146,13 +146,13 @@ Each row is a property and its witness. "Expected text" means an exact compariso
   - `@bind`, with what it refuses;
   - testing a macro with `expand()`.
 - **JSDoc** on every export, as `CONTRIBUTING.md` _Comments and JSDoc_ says.
-- **No agent document and no `CONTRIBUTING.md` change in this unit.** The repository's own code doesn't use macros until Q2's unit, and that unit owes them.
+- **No agent document and no `CONTRIBUTING.md` change in this unit.** The repository's own code doesn't use macros until `RD-137` property 13's unit, and that unit owes them.
 
 ## Not in iteration 1
 
 - call-expression macros, a macro that reads another module, and the families' move (`RD-137` property 5);
 - any change to the trait flattener (`RD-137` property 7);
-- wiring the plugin into the repository's shared Vite, Vitest or tsdown configuration, and any use of `@bind` in `@ydinjs/core` or `@ydinjs/material-x` (Q2);
+- wiring the plugin into the repository's shared Vite, Vitest or tsdown configuration, and any use of `@bind` in `@ydinjs/core` or `@ydinjs/material-x`. They come in `RD-137` property 13's unit, after this unit's feature proof;
 - a shipped wrap macro (`RD-137` property 12);
 - rewriting `this.#method(…)` calls to call the body directly (`RD-137` property 4).
 
