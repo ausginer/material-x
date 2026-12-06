@@ -15,6 +15,8 @@
 
 **Amended again 2026-12-06 by the architect,** on the owner's evaluation of Stage A, which Mx Architect Explainer relayed through the coordinator, read at `15ec71c8d`. The owner accepted the prototype. `RD-137` records his rulings as ER1 to ER4 and changes properties 3, 4 and 10 to 12, and adds property 14. This plan follows them. [Stage B](#stage-b-the-production-unit) lists what changes from the prototype, and [the macro API](#the-macro-api) is no longer provisional. Rows 2, 5, 8, 9, 11 to 13, 15 and 17 changed and row 18 is new, and so did the mutations and the documentation. What they said before is [at the end](#what-the-plan-said-before-the-evaluation).
 
+**Amended a third time 2026-12-06 by the architect,** on #579's [feature proof](../reviews/macros-1/feature-proof-claude.md), read at `2d0058bd7`, with `RD-137`'s ruling of the same date. Row 5 adds a key that is a string or a numeric literal (`reviewer-3`), and the macro API's wrap says how it reads one. Row 7 names `macro-parse` for a method with no body, which the parser refuses. Row 12 names `trait-field` for a public binding field in a built trait. What they said before is [at the end](#what-the-plan-said-before-the-feature-proof).
+
 ## Stage A: the prototype
 
 **Done:** the prototype is `0120be9c2`, its [report](stage-a-report.md) is `9f8877837`, and the owner accepted it on 2026-12-06 (`RD-137` ER1 to ER4).
@@ -77,9 +79,9 @@ The prototype's shape, which the owner accepted, with the wrap as its primary op
 - **A macro is an export of the sibling module,** an object whose `decorator(context)` expands one use as a decorator. Iteration 2 adds `call(context)` beside it, so a macro module of iteration 1 stays valid. A use as a decorator of a macro that has no `decorator` fails the build.
 - **The context reads:** the decorator's node, and its arguments when it is a call; the decorated member's node, or the class's for a class decorator; the class's node; the module's source as written, which every macro of the module reads, with its tree parsed once; and, for each of the class's decorators, the import that it names, by specifier and imported name.
 - **The wrap, `wrapInstanceValue(wrap)`,** is the primary operation. It applies to the decorated member, which must be a public or private instance method with a body and a key that isn't computed. `wrap` takes an expression's text and returns the text of an expression that wraps it, in which `this` is the instance. The plugin:
-  - composes a member's wraps in the order in which JavaScript applies its decorators, the nearest first, around a read of the method: `this.method` for a public one, and `this.#method_1` for a private one, after its rename. A macro that calls the wrap twice composes its second call outside its first;
+  - composes a member's wraps in the order in which JavaScript applies its decorators, the nearest first, around a read of the method: `this.method` for a public one, `this['m']` or `this[0]` for a public one whose key is a string or a numeric literal, with the key as written, and `this.#method_1` for a private one, after its rename. A macro that calls the wrap twice composes its second call outside its first;
   - renames a private method once, with `uniqueName`, and leaves a public one where it is;
-  - writes one field per wrapped member, under the member's name, first in the class body and in the members' source order.
+  - writes one field per wrapped member, under the member's key as written, first in the class body and in the members' source order.
 
   So `@traced @bind #onKey() {}` gives `#onKey = trace(this.#onKey_1.bind(this));` and `@traced @bind onKey() {}` gives `onKey = trace(this.onKey.bind(this));`.
 
@@ -116,6 +118,7 @@ Each row is a property and its witness. "Expected text" means an exact compariso
    - `@ydinjs/macros`'s own `@bind`, from a real path under `node_modules`, expands with `allow` empty (Q1 (a)). With `allow` empty, another package's macro under `node_modules` is still `macro-not-allowed`.
 5. **`@bind` on a public method** (`RD-137` property 4):
    - expected text: `method = this.method.bind(this);`, first in the class body, and the method unchanged;
+   - expected text for a key that is a string or a numeric literal: `@bind 'm'() {}` gives `'m' = this['m'].bind(this);`, and `@bind 0() {}` gives `0 = this[0].bind(this);`. Each runs as the items below say;
    - a tsdown build of the module, with `macros()`, succeeds and has the field (row 18);
    - runs:
      - `const { method } = instance; method()` gets `instance` as `this`;
@@ -129,7 +132,7 @@ Each row is a property and its witness. "Expected text" means an exact compariso
      - the function, called with no receiver, gets the instance as `this`;
      - `#method in instance` is true, and `#method in {}` is false;
      - `this.#method(…)` inside the class calls the body with its arguments and returns its result.
-7. **`@bind` refuses** a static method, a getter, a setter, an `accessor`, a field, a computed key, a method with no body, a class and `@bind(…)` with `bind-target`. Each is reported at the decorator's position in the original source.
+7. **`@bind` refuses** a static method, a getter, a setter, an `accessor`, a field, a computed key, a class and `@bind(…)` with `bind-target`. A method with no body, as an overload, an `abstract` method and a method of a `declare class`, fails to parse, as `macro-parse`, before any macro runs. Each is reported at the decorator's position in the original source.
 8. **Order** (`RD-137` property 10):
    - two test macros on one member run in the order in which JavaScript applies decorators, and a member's macros run before the class's;
    - every macro of a module reads the source as written: the second macro of a member reads no text that the first one wrote, and the module is parsed once before the macros and once after them, which the witness counts;
@@ -145,7 +148,7 @@ Each row is a property and its witness. "Expected text" means an exact compariso
 12. **The macros run before the flattener's transform** (`RD-137` property 7), in a build with both plugins, in either order in the plugin array, with Vite and with tsdown:
     - `@bind` on a public and on a private method of a component that composes traits, none with a constructor, expands and runs. A trait's members carry type annotations, so in tsdown a strip that ran before the flattener would leave the flattener's copied TypeScript in a JavaScript module, and the build would fail;
     - `@bind` in a trait module of the source, which the flattener loads from its file, is `trait-member` for a decorator, on a public and on a private method;
-    - `@bind` in a trait that a library build expanded, read by a consumer from the built JavaScript, is `trait-member` for `this` in an initializer, on a public and on a private method;
+    - `@bind` in a trait that a library build expanded, read by a consumer from the built JavaScript, is `trait-field` on a public method, a public instance field, and `trait-member` on a private method, for `this` in an initializer;
     - `@bind` in a component whose list has a trait with a constructor is `component-field`.
 
     Each failure is a build error, not a result.
@@ -275,3 +278,12 @@ Before the amendment of 2026-12-06 on the owner's evaluation of Stage A:
 - The mutations:
 
   > **Mutations owed in Stage B:** the plugin's own package refused with `allow` empty (row 4); the binding field placed after the class's other fields (rows 5 and 6 fail); no `bind` call in the field (rows 5 and 6); the allowlist ignored (row 4); a store path treated as the own project (row 4); the decorator left in the output (rows 3 and 13); the macros transform placed after the flattener's (row 12); declarations read from the expansion (row 13). The report names each one and the row that fails.
+
+## What the plan said before the feature proof
+
+Before the amendment of 2026-12-06 on #579's feature proof:
+
+- the macro API's wrap composed _"around a read of the method: `this.method` for a public one, and `this.#method_1` for a private one, after its rename."_, and wrote _"one field per wrapped member, under the member's name"_;
+- row 5 had no expected text for a literal key;
+- row 7: _"**`@bind` refuses** a static method, a getter, a setter, an `accessor`, a field, a computed key, a method with no body, a class and `@bind(…)` with `bind-target`. Each is reported at the decorator's position in the original source."_;
+- row 12's third item: _"`@bind` in a trait that a library build expanded, read by a consumer from the built JavaScript, is `trait-member` for `this` in an initializer, on a public and on a private method;"_
