@@ -16,4 +16,4 @@
 ## Limits
 
 - No size was measured. The change replaces a static block and an exported binding with one `WeakMap` and a closure per item.
-- [`repo:RD-125`](../decisions/RD-125.md)'s status sentences for property 5 called it unimplemented after #572 merged. This unit adds its own pull request to them, with #572's merge.
+- [`repo:RD-125`](../decisions/RD-125.md)'s status sentences for property 5 called it unimplemented after #572 merged. This unit adds #572's merge and its own pull request, #588, to them.
