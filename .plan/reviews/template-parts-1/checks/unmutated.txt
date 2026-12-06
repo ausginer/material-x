@@ -1,0 +1,8 @@
+$ aube exec -- just test --project node/vite-traits-plugin --project node/vite-custom-element-assets --project declaration/core --project "browser/core*"   # root, at 2cada6ca1, Chromium
+ Test Files  53 passed (53)
+      Tests  905 passed (905)
+
+$ aube exec -- just test --project "browser/material-x*" --project "spec/material-x*" --project node/material-x   # root, at 2cada6ca1, Chromium, nothing else running
+ Test Files  116 passed (116)
+      Tests  6793 passed | 13 skipped (6806)
+   Duration  358.09s (tests 97%, import 2%, worker 1%)

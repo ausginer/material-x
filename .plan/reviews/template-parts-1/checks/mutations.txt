@@ -1,0 +1,104 @@
+Reviewer's mutations for #580, at 2cada6ca1 in slot g, 2026-12-06. Each was applied
+with sed to the one source line shown, the row's files run, and the file restored
+from a copy taken before the edit. A mutation of a plugin that material-x's Vite
+config reads through its build was rebuilt (`aube run build` in the plugin) before
+the run and rebuilt again after the restore. The browser runs are one engine at a
+time, with nothing else running. `git status` was clean of tracked changes after
+each.
+
+## R1 = the implementer's m01, in its effect: the assets plugin's resolveId drops the
+## `parts` query, so every importer of a template shares the plain module
+- return query < 0 || !resolved
++ return true || query < 0 || !resolved
+$ aube run build   # packages/vite-custom-element-assets
+$ MX_TEST_ENGINES=<engine> aube exec just test [--project browser] tests/core/parts.browser.test.ts   # packages/material-x
+== chromium
+     × should hold the part in the shadow root of the class that lists it 169ms
+      Tests  1 failed | 1 passed (2)
+== firefox
+     × should hold the part in the shadow root of the class that lists it 187ms
+AssertionError: expected  to have a length of 1 but got +0
+      Tests  1 failed | 1 passed (2)
+== webkit
+     × should hold the part in the shadow root of the class that lists it 192ms
+AssertionError: expected  to have a length of 1 but got +0
+      Tests  1 failed | 1 passed (2)
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # packages/vite-custom-element-assets
+      Tests  8 failed | 2 passed (10)
+
+## m10: text-field's @withParts removed with its two imports
+- import { withParts } from '@ydinjs/core/parts.js';
+- import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
+- @withParts($notchedOutline)
+$ aube exec just test --project node tests/core/parts.node.test.ts   # packages/material-x
+     × should list the parts that text-field/text-field.tpl.html marks on the class of the module that imports it 15ms
+      Tests  1 failed | 61 passed (62)
+$ MX_TEST_ENGINES=<engine> aube exec just test tests/text-field/text-field.browser.test.ts -t "notched outline part"
+== chromium
+     × should hold the notched outline's three sections where the template's marker stands 152ms
+      Tests  1 failed | 1 passed | 181 skipped (183)
+== firefox
+     × should hold the notched outline's three sections where the template's marker stands 187ms
+      Tests  1 failed | 1 passed | 181 skipped (183)
+== webkit
+     × should hold the notched outline's three sections where the template's marker stands 201ms
+      Tests  1 failed | 1 passed | 181 skipped (183)
+
+## m05: the descriptors kept (transformParts skips removeDeclarations)
+-    removeDeclarations(text, removals, edit);
++    void removeDeclarations;
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # packages/vite-traits-plugin
+     × should remove the declaration, its doc and the imports only it reads 3ms
+     × should fail at definePart not exported 1ms
+     × should fail at definePart not at module scope 1ms
+     × should fail at definePart with a name that is not a literal 1ms
+     × should fail at definePart with a name that has a capital letter 1ms
+     × should fail at definePart with a template that is a string 1ms
+     × should fail at definePart with sub-parts given as a variable 1ms
+      Tests  7 failed | 15 passed (22)
+
+## m07: the marker check skipped
+-    if (!filled.has(part)) {
++    if (false && !filled.has(part)) {
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # packages/vite-traits-plugin
+     × should fail when a listed part has no marker in the templates 2ms
+      Tests  1 failed | 21 passed (22)
+
+## m08: the cycle check skipped
+-  if (chain.includes(identity)) {
++  if (false && chain.includes(identity)) {
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts --reporter=verbose   # packages/vite-traits-plugin
+ × |node| tests/parts.node.test.ts:214 > build errors of parts > should fail at a cycle of two parts 5642ms
+ × |node| tests/parts.node.test.ts:229 > build errors of parts > should fail at a part that lists itself 6194ms
+      Tests  2 failed | 11 passed (22)
+(The unbounded recursion keeps the worker busy, so 9 tests don't report. The
+interrupted run left a fixture directory under tests/fixtures, which was removed.)
+
+## m09: the watch of a part's template dropped (the parts read without addWatchFile)
+- parts ? await composeParts(source, cleanId, parts, read) : source,
++ parts ? await composeParts(source, cleanId, parts, async (f) => await this.fs.readFile(f, { encoding: "utf8" })) : source,
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # packages/vite-custom-element-assets
+     × should serve a part's changed markup without a restart 5004ms
+      Tests  1 failed | 9 passed (10)
+
+## The implementer's two open choices, each replaced by the alternative it rejected
+
+### Q-a: each path encoded per segment, so `/` and `..` stay bare in the query
+-      `${parent === null ? '' : `${parent}/`}${part.name}@${encodeURIComponent(part.path)}`,
++      `${parent === null ? '' : `${parent}/`}${part.name}@${part.path.split("/").map(encodeURIComponent).join("/")}`,
+$ aube run build   # packages/vite-traits-plugin; the assets plugin's tests read its build
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # packages/vite-custom-element-assets
+     × should serve the composed template 28ms
+     × should serve a part's changed markup without a restart 5001ms
+     × should serve a part's new sub-part without a restart 5001ms
+      Tests  3 failed | 7 passed (10)
+(Without the rebuild, the same edit passes 10 of 10: the tests import the plugin's
+build, not its source.)
+
+### Q-b: `raw` before `parts` in the resolved id
+-              id: `${resolved.id.split('?', 1)[0]!}?${source.slice(query + 1)}&raw`,
++              id: `${resolved.id}&${source.slice(query + 1)}`,
+$ aube exec vitest run -c vitest.config.ts tests/parts.node.test.ts   # packages/vite-custom-element-assets
+     × should hold the part's markup 83ms
+[MISSING_EXPORT] "default" is not exported by "tests/gen-parts-LwPbVe/case-8/host.tpl.html?raw&parts=a@.%2Fa.tpl.html".
+      Tests  1 failed | 9 passed (10)
