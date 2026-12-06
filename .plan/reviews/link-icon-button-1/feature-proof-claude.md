@@ -331,3 +331,42 @@ The rows and images meet its required property. The gate still reads a passing `
 **Covered:** `45e620563`'s diff, the three images of #566 at `34523d46d`, and `verify` on `45e620563`.
 
 **Not covered:** the images in Firefox and WebKit, which have no baselines (`repo:RD-13`). Safari. The existing images of the file, which #557 recorded and its review read.
+
+## Merge of `main` at `e035ef8b7`, and the traits baseline
+
+**Files read at `e21b71821`**, the head of `material-x/link-icon-button-1` and of #546, in slot g with a clean tree. Written by the reviewer on 2026-12-06, on the coordinator's task. Subject: the commits after my review at `9a467f0a4`:
+
+- `b18421af4`, the owner's squash merge of #566;
+- `42927d45e`, which merges `origin/main` at `e035ef8b7` (#542, `mx-search-bar` and `mx-search-view`) with no conflict;
+- `61e195217`, which regenerates `tests/__snapshots__/traits-baseline.json`;
+- `e21b71821`, the implementer's [report](../../link-icon-button-1/link-forms-report.md#main-merged-at-e035ef8b7-2026-12-06).
+
+Evidence: [`checks/merge-e035ef8b7.txt`](checks/merge-e035ef8b7.txt), with [`probes/merge-e035ef8b7.sh`](probes/merge-e035ef8b7.sh).
+
+**Result: the merge adds only `main`'s change, and the regenerated snapshot adds only the two sides' entries and keys. reviewer-4 is resolved.** `verify` passes on the head, so my acceptance carries to `e21b71821`.
+
+### Readings
+
+1. **`b18421af4`** has the single parent `9a467f0a4` and adds the three images and nothing else. Each image's blob is the one I approved at `34523d46d`.
+2. **The merge adds only each side's change.** The merge base is `bc4511953`.
+   - The branch's change: `bc4511953..b18421af4` and `e035ef8b7..42927d45e` touch the same 71 files, and their sorted added and removed lines are identical.
+   - `main`'s change: `bc4511953..e035ef8b7` and `b18421af4..42927d45e` touch the same 77 files, and their sorted lines are identical too.
+   - Seven files are changed on both sides, among them `traits-baseline.json`, `axe.browser.test.ts`, `press-target.fixtures.ts` and `package.json`. Git merged them without a conflict.
+3. **The traits baseline.** At `61e195217`, against `e035ef8b7`, the file adds 489 lines and removes none: the entries of `mx-link-fab` and `mx-link-icon-button`. Against `b18421af4`, it removes nothing, and what it adds is `mx-search-bar`, `mx-search-view` and the `SearchViewLike` key. `61e195217` itself adds `"SearchViewLike": false` to the two link forms' entries, and nothing else. This matches the implementer's account.
+4. **Why `verify` failed on `b18421af4`.** Run [47663288886](https://github.com/ausginer/material-x/actions/runs/47663288886) tests the pull request's merge with `main`. The only failure in each of `chromium`, `firefox` and `webkit` is `traits-baseline.browser.test.ts`, _"should keep the runtime shape of every element"_. `chromium` passes 282 of 283 files, and `forced-colors.visual.browser.test.ts`, with #566's three images, is not among the failures.
+5. **The affected files, unmutated, in Chromium:** `traits-baseline.browser`, `axe.browser`, `press-target.browser`, and the link forms' browser and spec files. 7 files: 617 rows pass and 11 are skipped.
+6. **Mutation, in the three engines.** M1 removes `"SearchViewLike": false` from `mx-link-fab`'s entry, a key that `61e195217` adds. The traits row fails in Chromium, Firefox and WebKit. The implementer's record has no mutation, and its traits row passes in the three engines.
+
+### reviewer-4: resolved
+
+#566 is merged, and on `b18421af4`, CI's `chromium` job passes the three rows against their images.
+
+### `verify`
+
+Run [47666934008](https://github.com/ausginer/material-x/actions/runs/47666934008) on `e21b71821` (`pull_request`): **success**. `chromium` passes 283 files of 283, visual included. `firefox` passes 200 and skips 1, and `webkit` passes 199 and skips 2. `static`, `docs` and `measurements` pass too. `e21b71821` changes only a record, so this run is the run on the head.
+
+### Scope
+
+**Covered:** the four commits, the merge against both sides, the regenerated snapshot, the affected files in Chromium, M1 in the three engines, and `verify`.
+
+**Not covered:** `main`'s own change, which #542 was reviewed for. Safari.
