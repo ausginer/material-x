@@ -11,6 +11,8 @@
 
 **Answered 2026-12-06 by the owner,** and relayed by the coordinator with his approval of this plan: `RD-137` Q1 (a) and Q2 (a). Q1 sets row 4's last witness. Q2 puts the wiring into the repository's builds in a unit after this one (`RD-137` property 13). Before this amendment, this paragraph said that both questions were open and that neither stopped the plan.
 
+**Amended 2026-12-06 by the architect,** on Stage A's [report](stage-a-report.md), at `9f8877837`: `RD-137` properties 4 and 7 changed on its findings P-a and P-b. Row 5's expected text is property 4's new public field. Row 12 names the refusal that each read of a trait gives, and adds tsdown, which Stage A didn't probe. Row 13 builds `@bind` on a public method. Before this amendment, row 5 expected `method = this.method.bind(this);`, row 12's trait witness was _"`@bind` in a trait is `trait-field` for a public method and `trait-member` for a private one"_, and row 12 named no bundler. The rest of Stage A's findings wait for the owner's evaluation and the architect's revision for Stage B.
+
 ## Stage A: the prototype
 
 `@ydinjs/macros` is a new architecture with a public surface for macro authors, so it goes through the [prototype checkpoint](../../.agents/docs/agent-workflow.md#architecture-prototypes) before its rows are owed in full. The owner judges what a macro's author writes and reads.
@@ -88,7 +90,8 @@ Each row is a property and its witness. "Expected text" means an exact compariso
    - A virtual module provides no macro.
    - `@ydinjs/macros`'s own `@bind`, from a real path under `node_modules`, expands with `allow` empty (Q1 (a)). With `allow` empty, another package's macro under `node_modules` is still `macro-not-allowed`.
 5. **`@bind` on a public method** (`RD-137` property 4):
-   - expected text: `method = this.method.bind(this);` first in the class body;
+   - expected text: `#method_1 = (this.method = this.method.bind(this));`, with the name that `uniqueName` gives, first in the class body;
+   - the expansion of a `.ts` module parses in rolldown as tsdown runs it, and TypeScript checks it with no error;
    - runs:
      - `const { method } = instance; method()` gets `instance` as `this`;
      - the instance owns `method`, and `Class.prototype.method` is the unbound method;
@@ -113,14 +116,15 @@ Each row is a property and its witness. "Expected text" means an exact compariso
    - a module that two macros expand keeps a correct map.
 10. **`uniqueName`** gives a name that no member of the class, no private name of the class and no binding of the module has. Two runs over one source give one output, and so do two copies of the fixture at two paths.
 11. **`addImport`** gives one import declaration when two expansions add the same import, and the local name that it returns is free in the module.
-12. **The macros run before the flattener** (`RD-137` property 7), in a build with both plugins, in either order in the plugin array:
+12. **The macros run before the flattener's transform** (`RD-137` property 7), in a build with both plugins, in either order in the plugin array, with Vite and with tsdown:
     - `@bind` on a component that composes traits, none with a constructor, expands and runs;
-    - `@bind` in a trait is `trait-field` for a public method and `trait-member` for a private one;
+    - `@bind` in a trait module of the source, which the flattener loads from its file, is `trait-member` for a decorator, on a public and on a private method;
+    - `@bind` in a trait that a library build expanded, read by a consumer from the built JavaScript, is `trait-member` for `this` in an initializer, on a public and on a private method;
     - `@bind` in a component whose list has a trait with a constructor is `component-field`.
 
     Each failure is a build error, not a result.
 
-13. **A library build** with tsdown and the plugin (`RD-137` properties 7 and 9):
+13. **A library build** with tsdown and the plugin, of `@bind` on a public and on a private method (`RD-137` properties 4, 7 and 9):
     - the JavaScript has no decorator and imports nothing from `@ydinjs/macros`, and it runs;
     - its declarations equal those of the same source without `@bind`: `method(): …;` and `#private;`, and no generated field.
 14. **Vite:**
