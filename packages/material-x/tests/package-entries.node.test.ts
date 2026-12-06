@@ -33,6 +33,39 @@ async function staticImports(file: string): Promise<readonly string[]> {
 }
 
 /**
+ * The names that a built module exports at runtime, read from its export
+ * declarations, since the module defines a custom element and Node can't
+ * evaluate it. An export of another form than `export default` or a list of
+ * names, which the build doesn't write, is listed by its node type.
+ */
+async function runtimeExports(file: string): Promise<readonly string[]> {
+  const program = parseAst(
+    await readFile(file, 'utf8'),
+    { sourceType: 'module' },
+    file,
+  );
+  const names: string[] = [];
+
+  for (const node of program.body) {
+    if (node.type === 'ExportDefaultDeclaration') {
+      names.push('default');
+    } else if (
+      node.type === 'ExportNamedDeclaration' &&
+      !node.declaration &&
+      !node.source
+    ) {
+      for (const { exported } of node.specifiers) {
+        names.push('name' in exported ? exported.name : exported.value);
+      }
+    } else if (node.type.startsWith('Export')) {
+      names.push(node.type);
+    }
+  }
+
+  return names;
+}
+
+/**
  * Whether the built entry reaches, through its static imports, a module whose
  * specifier `matches`. It follows relative imports and the `@ydinjs` packages'
  * published files, and no other package.
@@ -96,6 +129,16 @@ describe('runtime entries', () => {
     expect(
       await reaches(entry, (specifier) => /sortable/iu.test(specifier)),
     ).toBe(false);
+  });
+});
+
+describe('menu/menu-item', () => {
+  // The menu reads an item's label through an accessor that no entry exports
+  // (#573).
+  it('should export the element alone at runtime', async () => {
+    expect(await runtimeExports(resolve(ROOT, 'menu/menu-item.js'))).toEqual([
+      'default',
+    ]);
   });
 });
 

@@ -1,0 +1,49 @@
+# #573 witnesses, read 2026-12-06 in Chromium and Node, on material-x/menu-label-accessor-1 from d7c9010ae
+
+## The implementation
+
+After a clean build (just clean-build, just build):
+just test tests/package-entries.node.test.ts tests/parent-child.node.test.ts: Tests 84 passed (84)
+
+Before the mutations, browser rows in Chromium:
+just test tests/package-entries.node.test.ts tests/parent-child.node.test.ts tests/menu tests/select: Test Files 11 passed (11), Tests 558 passed | 1 skipped (559)
+
+## Base: src/menu/{menu-item,menu,utils}.ts at d7c9010ae, built; tests of the branch
+
+just test tests/package-entries.node.test.ts
+     × should export the element alone at runtime 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++ Received
++   "label",
+ Test Files  1 failed (1)
+      Tests  1 failed | 81 passed (82)
+
+## Mutation 1: menu-item.ts appends export { menuItemLabels } from './utils.ts';
+
+just test tests/package-entries.node.test.ts tests/parent-child.node.test.ts
+     × should name no accessor of a parent to its children 15ms
+     × should export the element alone at runtime 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |node| tests/package-entries.node.test.ts:138 > menu/menu-item > should export the element alone at runtime
+- Expected
++ Received
++   "menuItemLabels",
+ FAIL  |node| tests/parent-child.node.test.ts:55 > the published declarations > should name no accessor of a parent to its children
+- Expected
++ Received
++   [
++     "menu/menu-item.d.ts: menuItemLabels",
++     "menu/utils.d.ts: menuItemLabels",
++   ],
+ Test Files  2 failed (2)
+      Tests  2 failed | 82 passed (84)
+
+## Mutation 2: menu-item.ts registers menuItemLabels.set(this, () => '')
+
+just test tests/menu/menu.browser.test.ts (Chromium)
+     × should focus the next item whose label starts with a typed character 207ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 passed (44)
+
+Each mutation was reverted. Mutation 1's build left menu/utils.d.ts behind, so the implementation's node rows were read again after a clean build.
