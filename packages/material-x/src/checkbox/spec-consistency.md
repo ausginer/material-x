@@ -27,7 +27,7 @@ Structure, sizing, selection/indeterminate states, disabled treatment, focus ind
 ### Custom-state wiring (the button-group failure mode — checked here)
 
 - `checked` → `CheckableCore` calls `toggleState(innards, 'checked', …)`, activating `:host(:state(checked))`.
-- `indeterminate` → `checkbox.ts` calls `toggleState(innards, 'indeterminate', …)`, activating `:host(:state(indeterminate))` and setting native `input.indeterminate`.
+- `indeterminate` → `checkbox.ts` calls `toggleState(innards, 'indeterminate', …)`, activating `:host(:state(indeterminate))`, and sets the internals' `ariaChecked` to `mixed`.
 - `disabled` → a form-associated element with the `disabled` attribute matches `:host(:disabled)` per spec (no extra wiring needed, same as `mx-button`).
 
 ### Icon-size note (intentional override)
@@ -38,4 +38,4 @@ Structure, sizing, selection/indeterminate states, disabled treatment, focus ind
 
 None requiring a code change.
 
-- The shared `core/elements/styles/main.css.ts` sources the focus ring from `md.comp.checkbox.focus.indicator.*`. This is shared by all `CheckableCore` elements; `mx-radio` reuses it because `md.comp.radio-button.focus.indicator.*` **does not exist upstream** (verified MISSING in the token DB). Faithful, not a bug — see the radio review.
+- The shared `core/elements/styles/main.css.ts` sources the focus ring from `md.comp.checkbox.focus.indicator.*`. `mx-checkbox` and `mx-radio` adopt it; `mx-radio` reuses it because `md.comp.radio-button.focus.indicator.*` **does not exist upstream** (verified MISSING in the token DB). Faithful, not a bug — see the radio review.

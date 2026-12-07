@@ -49,15 +49,6 @@ export const SECTION_LABELS: Readonly<Record<Section, string>> = {
   spec: 'Spec',
 };
 
-/**
- * The sections whose rail is collapsed in expanded windows (`repo:RD-108`
- * property 3). Every other page, and a page with no section, expands it.
- */
-export const COLLAPSED_RAIL_SECTIONS: ReadonlySet<Section> = new Set([
-  'home',
-  'spec',
-]);
-
 export function url(path: string): string {
   return `${BASE}${path}`;
 }

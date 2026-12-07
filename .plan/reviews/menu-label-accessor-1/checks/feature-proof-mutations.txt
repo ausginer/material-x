@@ -1,0 +1,39 @@
+# #573's feature proof (#588): mutations
+# Read at 4b430c4a0, slot g, detached. Each mutation applied by feature-proof-mutations.sh to packages/material-x/src/menu/menu-item.ts,
+# the files named run with MX_TEST_ENGINES=<engine> aube exec just test <files>, and the source restored with git checkout.
+# One engine at a time, nothing else running in the slot. Node rows run in Node whatever the engine.
+
+## Unmutated, chromium and node: tests/package-entries.node.test.ts tests/parent-child.node.test.ts tests/menu tests/select
+ Test Files  11 passed (11)
+      Tests  558 passed | 1 skipped (559)
+
+## reexport: menu-item.ts appends export { menuItemLabels } from './utils.ts'; (node)
+     × should name no accessor of a parent to its children 12ms
+     × should export the element alone at runtime 3ms
++   "menuItemLabels",
++     "menu/menu-item.d.ts: menuItemLabels",
++     "menu/utils.d.ts: menuItemLabels",
+      Tests  2 failed | 82 passed (84)
+After it: just clean-build, just build; menu/utils.d.ts absent; the two node files: Tests 84 passed (84)
+
+## empty-reader: menuItemLabels.set(this, () => "")
+== chromium
+     × should focus the next item whose label starts with a typed character 202ms
+      Tests  1 failed | 43 passed (44)
+== firefox
+     × should focus the next item whose label starts with a typed character 213ms
+      Tests  1 failed | 43 passed (44)
+== webkit
+     × should focus the next item whose label starts with a typed character 223ms
+      Tests  1 failed | 43 passed (44)
+
+## cached-label: the label read once in the constructor, const text = readLabel(slot); menuItemLabels.set(this, () => text)
+== chromium
+     × should focus the next item whose label starts with a typed character 208ms
+      Tests  1 failed | 43 passed (44)
+== firefox
+     × should focus the next item whose label starts with a typed character 224ms
+      Tests  1 failed | 43 passed (44)
+== webkit
+     × should focus the next item whose label starts with a typed character 211ms
+      Tests  1 failed | 43 passed (44)

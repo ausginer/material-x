@@ -53,7 +53,7 @@ export const usageSnippet = '<mx-radio name="group" value="a"></mx-radio>';
 
 Radio buttons of a group share the same `name` attribute, which is the key their `value` is submitted under.
 
-`name` does **not** enforce mutual exclusion. Each `mx-radio` renders its own `<input type="radio">` inside its own shadow root, so native radio grouping does not apply — same-named radios can all be checked at once. As a controlled component, `mx-radio` leaves single selection to the host application: listen for `change` and set `checked` on exactly one radio, as the example below does.
+`name` does **not** enforce mutual exclusion. Each `mx-radio` is its own control, so native radio grouping does not apply — same-named radios can all be checked at once. As a controlled component, `mx-radio` leaves single selection to the host application: listen for `change` and set `checked` on exactly one radio, as the example below does.
 
 Arrow-key navigation and `role="radiogroup"` semantics are likewise not provided; see [Accessibility](#accessibility).
 
@@ -61,7 +61,7 @@ Arrow-key navigation and `role="radiogroup"` semantics are likewise not provided
 
 ## With label
 
-Associate a label using a wrapping `<label>` element or via `for`/`id`.
+The element is the radio button. Name it with a wrapping `<label>`, a `<label for>`, or `aria-label` or `aria-labelledby` on the element.
 
 <Canvas of={RadioStories.WithLabel} />
 
@@ -82,7 +82,7 @@ Use the live example below to inspect interaction states:
 The element has no native validators: its validity and its error display are both yours to set.
 
 - **Validity:** `setCustomValidity(message)` makes the element invalid with a non-empty message, and valid with `''`. An invalid element blocks form submission and fires `invalid` at the host, which doesn't bubble. `validity`, `validationMessage`, `willValidate`, `checkValidity()` and `reportValidity()` behave as a native control's.
-- **Error display:** the `error` attribute. While it is set, the radio matches `:state(error)` and its input is announced as invalid. Material defines no error appearance for a radio, so it draws nothing: style `:state(error)` yourself if you need one. No method, event, submission or reset sets or clears it.
+- **Error display:** the `error` attribute. While it is set, the radio matches `:state(error)` and is announced as invalid. Material defines no error appearance for a radio, so it draws nothing: style `:state(error)` yourself if you need one. No method, event, submission or reset sets or clears it.
 - **`required`:** announces the control as required and does nothing else. It doesn't block submission and doesn't make `:required` match: validate in your own code, and select `[required]` in styles.
 - **Form reset** leaves custom validity and `error` as they are. Clear them in the form's `reset` listener.
 - Set `error` and `required` rather than `aria-invalid` and `aria-required` on the host.
@@ -102,9 +102,9 @@ field.addEventListener('change', () => {
 
 ## Accessibility
 
-- **Keyboard:** `Tab` moves focus to each radio in turn; `Space` activates the focused radio. Arrow-key roving **is not implemented** — every radio is a separate tab stop, which departs from the expected radio-group keyboard pattern.
+- **Keyboard:** `Tab` moves focus to each radio in turn; `Space` activates the focused radio, and no other key does. Arrow-key roving **is not implemented** — every radio is a separate tab stop, which departs from the expected radio-group keyboard pattern.
 - **Focus indicator:** Drawn around the radio icon (not the full touch target).
-- **Name:** Provide an accessible name via a wrapping `<label>` or `aria-label`.
+- **Name:** the element is the radio button, named by a wrapping `<label>`, a `<label for>`, or `aria-label` or `aria-labelledby` on the element.
 - **Grouping:** `role="radiogroup"` is **not** provided automatically. Wrap a group in an element with `role="radiogroup"` and give it an accessible name, or assistive technology will announce each radio in isolation.
 - **Press target:** the radio takes presses 4 px past each edge of its 40 × 40 px box, a target of 48 px in each axis, without changing its layout. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by up to 4 px: a container whose end padding is at least that much doesn't scroll for it.
 - **Disabled:** `disabled` blocks interaction and form participation.
@@ -119,7 +119,7 @@ field.addEventListener('change', () => {
 
 ## Anatomy
 
-- `impl` CSS part: internal native `<input type="radio">` element.
+- The element is the radio button, and has no CSS part.
 
 ## Theming
 

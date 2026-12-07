@@ -146,16 +146,15 @@ Reviewed 2026-11-06, with the production package. Tests: `packages/drag/tests/fo
 
 ### Fulfilled requirements
 
-- Native `<input type="radio">` is used inside the shadow root, so `Space` activation, `:disabled` semantics, and the `checked` state are built-in (`src/radio/radio.tpl.html`, `src/core/elements/CheckableCore.ts`).
-- Focus is delegated to the internal control via `delegatesFocus`, and a visible focus indicator is drawn on `:focus-visible` (`src/radio/radio.ts`, `src/radio/styles/default/main.css.ts`).
-- `error` gives the internal `<input>` `aria-invalid="true"` and `required` gives it `aria-required="true"`. `useValidatable` writes them to the input directly, so they reach it although the host's `aria-*` doesn't. Chromium's accessibility tree reports the radio as invalid (`packages/core/src/traits/validatable.ts`, called from `src/core/elements/CheckableCore.ts`; `tests/validatable.browser.test.ts`).
+- The element is the radio button: its internals carry the `radio` role, the checked state, the disabled state, `error` as invalid and `required`, so a `<label for>`, a wrapping `<label>`, `aria-label` and `aria-labelledby` on the element name one node (`src/radio/radio.ts`, `src/core/elements/CheckableCore.ts`; `tests/core/elements/CheckableCore-a11y.browser.test.ts`, `repo:RD-133`).
+- The element takes focus itself, by `tabindex="0"` unless the page sets one, and draws its focus indicator on `:host(:focus-visible)`. `Space` activates it, and no other key does (`src/core/elements/CheckableCore.ts`, `src/radio/styles/default/main.styles.css`).
 - The element is form-associated and submits `value` under `name` when checked (`src/core/elements/CheckableCore.ts`).
 
 ### Missing requirements
 
 - **No `role="radiogroup"` and no accessible group name.** Nothing in the repo exposes radiogroup semantics, so a set of `mx-radio` elements is announced as unrelated radios rather than "N of M" within a named group (verified 2026-07-15 in Chromium: no `[role="radiogroup"]` is produced for same-named radios). [Docs]
 - **No arrow-key roving.** Each `mx-radio` is its own tab stop; `ArrowDown`/`ArrowUp`/`ArrowLeft`/`ArrowRight` do not move or change selection within a group (verified 2026-07-15 in Chromium). This departs from the expected radio-group keyboard pattern, where the group is one tab stop and arrows select. [Docs]
-- **Single selection is not enforced.** Each control lives in its own shadow root, so native radio grouping does not apply and same-named radios can all be checked simultaneously; the host application must enforce mutual exclusion. Pinned by `test/radio/radio.browser.test.ts`. [Docs]
+- **Single selection is not enforced.** Each radio is its own control, so native radio grouping does not apply and same-named radios can all be checked simultaneously; the host application must enforce mutual exclusion. Pinned by `test/radio/radio.browser.test.ts`. [Docs]
 
 These three gaps share one root cause and one intended fix: a grouping component (`mx-radio-group`) owning the wrapper role, accessible name, roving tabindex, and single-selection logic. `src/radio/spec-consistency.md` records this as a deliberate deferral, not a defect in `mx-radio` itself. Until it exists, the obligation sits with the host application and is documented in `src/radio/radio.mdx`.
 

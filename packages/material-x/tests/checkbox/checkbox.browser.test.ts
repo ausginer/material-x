@@ -1,11 +1,13 @@
+import { internals } from '@ydinjs/core/element.js';
 import { describe, expect, it } from 'vitest';
 import type Checkbox from '../../src/checkbox/checkbox.ts';
 import '../../src/checkbox/checkbox.ts';
 
 /**
- * `mx-checkbox` deltas only. The checked/value/name/disabled sync, activation
- * sequence, focus delegation and form participation shared with `mx-radio` are
- * covered once in `tests/core/elements/CheckableCore.browser.test.ts`.
+ * `mx-checkbox` deltas only. The states, focus, keys, activation and form
+ * participation shared with `mx-radio` and `mx-switch` are covered once in
+ * `tests/core/elements/CheckableCore.browser.test.ts`, and its accessibility in
+ * `tests/core/elements/CheckableCore-a11y.browser.test.ts`.
  */
 const CHECKED_ICON = 'check_small';
 const INDETERMINATE_ICON = 'check_indeterminate_small';
@@ -14,16 +16,6 @@ function createCheckbox(): Checkbox {
   const element = document.createElement('mx-checkbox');
   document.body.append(element);
   return element;
-}
-
-function getControl(element: Checkbox): HTMLInputElement {
-  const control = element.shadowRoot!.querySelector<HTMLInputElement>('#input');
-
-  if (!control) {
-    throw new Error('Missing internal control');
-  }
-
-  return control;
 }
 
 function getIcon(element: Checkbox): HTMLElement {
@@ -55,12 +47,6 @@ function revealedClipPathWithoutAnimation(element: Checkbox): string {
 
   return getComputedStyle(getIcon(element)).clipPath;
 }
-
-describe('mx-checkbox control', () => {
-  it('should use a native checkbox control', () => {
-    expect(getControl(createCheckbox()).type).toBe('checkbox');
-  });
-});
 
 describe('mx-checkbox icon', () => {
   it('should render the check icon when checked', () => {
@@ -97,24 +83,16 @@ describe('mx-checkbox indeterminate', () => {
     expect(getIcon(element).textContent).toBe(INDETERMINATE_ICON);
   });
 
-  it('should synchronize indeterminate to the native control', () => {
-    const element = createCheckbox();
-
-    element.indeterminate = true;
-
-    expect(getControl(element).indeterminate).toBe(true);
-  });
-
-  it('should stay indeterminate in the host and the control after a click without a handler', () => {
+  it('should stay indeterminate after a click without a handler', () => {
     const element = createCheckbox();
     element.indeterminate = true;
 
     element.click();
 
-    expect([element.indeterminate, getControl(element).indeterminate]).toEqual([
-      true,
-      true,
-    ]);
+    expect([
+      element.indeterminate,
+      element.matches(':state(indeterminate)'),
+    ]).toStrictEqual([true, true]);
   });
 
   it('should expose indeterminate as a host custom state', () => {
@@ -189,5 +167,42 @@ describe('mx-checkbox indeterminate', () => {
     document.body.append(form);
 
     expect([...new FormData(form).entries()]).toContainEqual(['choice', 'yes']);
+  });
+});
+
+describe('mx-checkbox mixed', () => {
+  it('should be mixed while indeterminate, with checked unset and set', () => {
+    const element = createCheckbox();
+    element.indeterminate = true;
+    const states = [internals(element).ariaChecked];
+
+    element.checked = true;
+    states.push(internals(element).ariaChecked);
+    element.checked = false;
+    states.push(internals(element).ariaChecked);
+
+    expect(states).toStrictEqual(['mixed', 'mixed', 'mixed']);
+  });
+
+  it('should be mixed when indeterminate is set while checked', () => {
+    const element = createCheckbox();
+    element.checked = true;
+
+    element.indeterminate = true;
+
+    expect(internals(element).ariaChecked).toBe('mixed');
+  });
+
+  it('should follow checked once indeterminate is cleared', () => {
+    const element = createCheckbox();
+    element.indeterminate = true;
+    element.checked = true;
+
+    element.indeterminate = false;
+    const states = [internals(element).ariaChecked];
+    element.checked = false;
+    states.push(internals(element).ariaChecked);
+
+    expect(states).toStrictEqual(['true', 'false']);
   });
 });

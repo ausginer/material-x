@@ -41,6 +41,16 @@ function createConnected(values: readonly string[]): HTMLElement {
   return group;
 }
 
+/**
+ * The member that Tab reaches from an element before the group: its tab stop.
+ * A member's host reads `tabIndex` -1 whether or not it is the tab stop.
+ */
+async function tabInto(group: HTMLElement): Promise<Element | null> {
+  await focusFirst(group);
+
+  return document.activeElement;
+}
+
 function getNativeButton(element: Element): HTMLButtonElement {
   const button = (
     element as HTMLElement
@@ -319,9 +329,7 @@ describe('mx-connected-button-group with buttons cloned from a template', () => 
   it('should have one tab stop', async () => {
     const group = await createFromTemplate();
 
-    expect(
-      Array.from(group.children, (item) => item.getAttribute('tabindex')),
-    ).toEqual(['0', '-1', '-1']);
+    expect(await tabInto(group)).toBe(group.firstElementChild);
   });
 
   it('should move focus with an arrow key', async () => {
@@ -338,11 +346,8 @@ describe('mx-connected-button-group roving tabindex', () => {
   it('should make only the first enabled item tabbable', async () => {
     const group = createConnected(['one', 'two', 'three']);
     await nextFrame();
-    const [first, second, third] = [...group.children] as HTMLElement[];
 
-    expect(first!.tabIndex).toBe(0);
-    expect(second!.tabIndex).toBe(-1);
-    expect(third!.tabIndex).toBe(-1);
+    expect(await tabInto(group)).toBe(group.children[0]);
   });
 
   it('should move the tab stop to the next item on ArrowRight', async () => {
@@ -352,9 +357,9 @@ describe('mx-connected-button-group roving tabindex', () => {
 
     first!.focus();
     await userEvent.keyboard('{ArrowRight}');
+    first!.blur();
 
-    expect(second!.tabIndex).toBe(0);
-    expect(first!.tabIndex).toBe(-1);
+    expect(await tabInto(group)).toBe(second);
   });
 
   it('should move the tab stop to the last item on End', async () => {
@@ -364,8 +369,9 @@ describe('mx-connected-button-group roving tabindex', () => {
 
     first!.focus();
     await userEvent.keyboard('{End}');
+    third!.blur();
 
-    expect(third!.tabIndex).toBe(0);
+    expect(await tabInto(group)).toBe(third);
   });
 });
 
@@ -442,17 +448,17 @@ describe('mx-connected-button-group selection following focus', () => {
     await userEvent.keyboard('{ArrowRight}');
     outside.focus();
 
-    expect(members.map((member) => member.tabIndex)).toEqual([-1, 0, -1]);
+    expect(await tabInto(group)).toBe(members[1]);
   });
 
   it('should give the tab stop back to the button of the value when focus leaves', async () => {
-    const { members, outside } = await mountGroup('one');
+    const { group, members, outside } = await mountGroup('one');
 
     members[0]!.focus();
     await userEvent.keyboard('{ArrowRight}');
     outside.focus();
 
-    expect(members.map((member) => member.tabIndex)).toEqual([0, -1, -1]);
+    expect(await tabInto(group)).toBe(members[0]);
   });
 
   it('should move the tab stop to the button of a value that the page sets while focus is outside', async () => {
@@ -460,18 +466,11 @@ describe('mx-connected-button-group selection following focus', () => {
 
     group.setAttribute('value', 'three');
 
-    expect(members.map((member) => member.tabIndex)).toEqual([-1, -1, 0]);
+    expect(await tabInto(group)).toBe(members[2]);
   });
 });
 
 describe('mx-connected-button-group with members that cannot take focus', () => {
-  /** The member that Tab reaches. */
-  async function tabInto(group: HTMLElement): Promise<Element | null> {
-    await focusFirst(group);
-
-    return document.activeElement;
-  }
-
   it.each(['hidden', 'disabled'] as const)(
     'should be entered at the second member when the first is %s',
     async (attribute) => {

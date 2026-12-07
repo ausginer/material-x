@@ -59,7 +59,13 @@ export type GroupMember = Readonly<{
    * group has none.
    */
   receive: (attr: GroupAttribute, value: string | null) => void;
-  /** Drops the values of the group that the member left. */
+  /**
+   * Takes the member in or out of the tab order, inside its own shadow tree,
+   * as the group's tab stop or not. Only a member that a connected group can
+   * give its tab stop has it.
+   */
+  setTabStop?: ((isTabStop: boolean) => void) | undefined;
+  /** Drops the values and the tab stop of the group that the member left. */
   leave: () => void;
 }> & {
   /**
@@ -169,6 +175,10 @@ export function useButtonCore(
  * `setDisabled` is the treatment, and by default toggles the target's
  * `disabled` attribute, which disables a `<button>`.
  *
+ * `setTabStop` takes the button in or out of the tab order as its group's tab
+ * stop. A button that gives it is one that a connected group's keys move
+ * between, and it is in the tab order again when it leaves the group.
+ *
  * The `focus-visible` custom state follows the target's `:focus-visible`,
  * which the host never matches, so that a group's styles can read it.
  */
@@ -179,6 +189,7 @@ export function useButtonBehavior(
   setDisabled: (disabled: boolean) => void = (disabled) =>
     target.toggleAttribute('disabled', disabled),
   onGroupValue?: GroupValueCallback,
+  setTabStop?: (isTabStop: boolean) => void,
 ): void {
   useARIA(host, target);
 
@@ -248,12 +259,15 @@ export function useButtonBehavior(
 
   groupMembers.set(host, {
     receive,
+    setTabStop,
     leave() {
       receive('color', null);
       receive('size', null);
       receive('shape', null);
       receive('disabled', null);
       groupValues.value = null;
+      // A button outside a group is in the tab order, as a tab stop is.
+      setTabStop?.(true);
     },
   });
 

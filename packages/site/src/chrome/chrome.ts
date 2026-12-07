@@ -1,5 +1,3 @@
-// The rail's attributes are written before its definition runs.
-import './rail-expansion.ts';
 import '@ydinjs/material-x/button/link-button.js';
 import '@ydinjs/material-x/button/icon-button.js';
 import '@ydinjs/material-x/button/switch-icon-button.js';

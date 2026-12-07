@@ -1,0 +1,88 @@
+# #577's recheck at 60a885516, slot f. core and material-x built with `aube exec just build`.
+
+## 1. The remediation: git diff --stat 3cdd035e6 60a885516
+ .plan/checkable-core-1/checkable-core-report.md            | 14 ++++++++++++++
+ .../material-x/src/checkbox/styles/default/main.styles.css |  2 ++
+ .../material-x/src/radio/styles/default/main.styles.css    |  2 ++
+ .../material-x/tests/core/focus-layer.spec.browser.test.ts | 10 ++++++++++
+ 4 files changed, 28 insertions(+)
+
+## 2. Unmutated, Chromium (packages/material-x)
+$ aube exec just test tests/core/focus-layer.spec.browser.test.ts tests/checkbox/checkbox.browser.test.ts tests/checkbox/checkbox.spec.browser.test.ts tests/radio/radio.browser.test.ts tests/radio/radio.spec.browser.test.ts --project '!*visual*'
+      Tests  135 passed | 1 skipped (136)
+ Test Files  5 passed (5)
+
+## 3. Mutation: both 'outline: none' declarations, with their comment, removed from the :host of
+##    src/checkbox/styles/default/main.styles.css and src/radio/styles/default/main.styles.css.
+##    Restored with git checkout after each run; git status clean after.
+$ MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/core/focus-layer.spec.browser.test.ts -t 'should draw no browser focus ring'
+      Tests  3 failed | 5 passed | 74 skipped (82)
+ FAIL  |spec (chromium)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-checkbox focus indicator > should draw no browser focus ring on the host on keyboard focus
+ FAIL  |spec (chromium)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-checkbox with error focus indicator > should draw no browser focus ring on the host on keyboard focus
+ FAIL  |spec (chromium)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-radio focus indicator > should draw no browser focus ring on the host on keyboard focus
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+$ MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts tests/core/focus-layer.spec.browser.test.ts -t 'should draw no browser focus ring'
+      Tests  3 failed | 5 passed | 74 skipped (82)
+ FAIL  |spec/firefox (firefox)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-checkbox focus indicator > should draw no browser focus ring on the host on keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-checkbox with error focus indicator > should draw no browser focus ring on the host on keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-radio focus indicator > should draw no browser focus ring on the host on keyboard focus
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+$ MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts tests/core/focus-layer.spec.browser.test.ts -t 'should draw no browser focus ring'
+      Tests  3 failed | 5 passed | 74 skipped (82)
+ FAIL  |spec/webkit (webkit)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-checkbox focus indicator > should draw no browser focus ring on the host on keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-checkbox with error focus indicator > should draw no browser focus ring on the host on keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/core/focus-layer.spec.browser.test.ts:337 > mx-radio focus indicator > should draw no browser focus ring on the host on keyboard focus
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## 4. Unmutated, the new row in Firefox and WebKit
+$ MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts tests/core/focus-layer.spec.browser.test.ts -t 'should draw no browser focus ring'
+      Tests  8 passed | 74 skipped (82)
+ Test Files  1 passed (1)
+
+$ MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts tests/core/focus-layer.spec.browser.test.ts -t 'should draw no browser focus ring'
+      Tests  8 passed | 74 skipped (82)
+ Test Files  1 passed (1)
+
+## 5. CI: verify run 47701109972 on 60a885516
+head 60a885516ed7228fac0e633ba6f9f8c9501db2e9 conclusion success
+  scope: success
+  system-deps (firefox): success
+  system-deps (webkit): success
+  static: success
+  system-deps (chromium): success
+  records: skipped
+  measurements: success
+  firefox: success
+  chromium: success
+  docs: success
+  webkit: success
+  deploy: skipped
+  verify: success
+-- chromium job, the affected files
+✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (16 tests)
+✓  browser/material-x (chromium)  tests/radio/radio.browser.test.ts (3 tests)
+✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests)
+✓  spec/material-x (chromium)  tests/core/focus-layer.spec.browser.test.ts (82 tests)
+✓  spec/material-x (chromium)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped)
+✓  visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts (5 tests)
+✓  visual/material-x (chromium)  tests/radio/radio.visual.browser.test.ts (4 tests)
+Test Files  288 passed (288)
+-- firefox job, the affected files
+✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (16 tests)
+✓  browser/material-x/firefox (firefox)  tests/radio/radio.browser.test.ts (3 tests)
+✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests)
+✓  spec/material-x/firefox (firefox)  tests/core/focus-layer.spec.browser.test.ts (82 tests)
+✓  spec/material-x/firefox (firefox)  tests/radio/radio.spec.browser.test.ts (4 tests)
+Test Files  205 passed | 1 skipped (206)
+-- webkit job, the affected files
+✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (16 tests)
+✓  browser/material-x/webkit (webkit)  tests/radio/radio.browser.test.ts (3 tests)
+✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests)
+✓  spec/material-x/webkit (webkit)  tests/core/focus-layer.spec.browser.test.ts (82 tests)
+✓  spec/material-x/webkit (webkit)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped)
+Test Files  204 passed | 2 skipped (206)
