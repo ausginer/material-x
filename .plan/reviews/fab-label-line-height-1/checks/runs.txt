@@ -1,0 +1,81 @@
+# #618's feature proof at 098b05b22, slot e, detached, 2026-12-07, after aube install and just _package-builds (tproc included).
+# probes/run.sh <engine> head, then m1 (src/fab/styles/utils.ts as at 614c22266), one engine at a time, nothing else running.
+# Each run: tests/fab/fab.spec.browser.test.ts, tests/fab/link-fab.spec.browser.test.ts and the reviewer's probe.
+# Probe lines: <element> <size>: font-size/line-height weight letter-spacing family [colour forms that read it].
+
+== chromium, head: 13 s
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+  mx-fab small: 16px/24px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab small: 16px/24px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+== chromium, selector-reverted (m1): 12 s
+ × |spec (chromium)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small default label line height > should render the small size’s tokenized line height
+ × |spec (chromium)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small primary label line height > should render the small size’s tokenized line height
+ × |spec (chromium)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small secondary label line height > should render the small size’s tokenized line height
+ × |spec (chromium)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal label line height > should render the small size’s tokenized line height
+ × |spec (chromium)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal primary label line height > should render the small size’s tokenized line height
+ × |spec (chromium)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal secondary label line height > should render the small size’s tokenized line height
+ Test Files  1 failed | 2 passed (3)
+      Tests  6 failed | 37 passed (43)
+  mx-fab small: 16px/20px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab small: 16px/20px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+== firefox, head: 18 s
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+  mx-fab small: 16px/24px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab small: 16px/24px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+== firefox, selector-reverted (m1): 20 s
+ × |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small default label line height > should render the small size’s tokenized line height
+ × |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small primary label line height > should render the small size’s tokenized line height
+ × |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small secondary label line height > should render the small size’s tokenized line height
+ × |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal label line height > should render the small size’s tokenized line height
+ × |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal primary label line height > should render the small size’s tokenized line height
+ × |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal secondary label line height > should render the small size’s tokenized line height
+ Test Files  1 failed | 2 passed (3)
+      Tests  6 failed | 37 passed (43)
+  mx-fab small: 16px/20px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab small: 16px/20px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+== webkit, head: 16 s
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+  mx-fab small: 16px/24px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab small: 16px/24px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+== webkit, selector-reverted (m1): 16 s
+ × |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small default label line height > should render the small size’s tokenized line height
+ × |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small primary label line height > should render the small size’s tokenized line height
+ × |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small secondary label line height > should render the small size’s tokenized line height
+ × |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal label line height > should render the small size’s tokenized line height
+ × |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal primary label line height > should render the small size’s tokenized line height
+ × |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:59 > mx-fab extended small tonal secondary label line height > should render the small size’s tokenized line height
+ Test Files  1 failed | 2 passed (3)
+      Tests  6 failed | 37 passed (43)
+  mx-fab small: 16px/20px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab small: 16px/20px 500 0.15px Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab medium: 22px/28px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+  mx-link-fab large: 24px/32px 400 normal Roboto [default, primary, secondary, tonal default, tonal primary, tonal secondary]
+
+== chromium, 098b05b22, --project browser --project spec tests/fab tests/forced-colors tests/navigation, unmutated
+ Test Files  14 passed (14)
+      Tests  567 passed (567)

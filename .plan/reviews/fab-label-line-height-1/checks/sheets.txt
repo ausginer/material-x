@@ -1,0 +1,52 @@
+# just debug on each FAB sheet, at 614c22266's src/fab/styles/utils.ts (before) and at 098b05b22 (after), slot e, 2026-12-07.
+# color, default, link, size and tonal: no difference. extended:
+
+19d18
+<   --_label-text-line-height: 20px;
+27d25
+<   --_label-text-line-height: 20px;
+34d31
+<   --_label-text-line-height: 20px;
+
+# The head's extended sheet, its first rules:
+:host(:state(extended)) {
+  --_label-text-font-name: var(--md-ref-typeface-plain, 'Roboto');
+  --_label-text-font-weight: var(--md-ref-typeface-weight-medium, 500);
+  --_label-text-font-size: 16px;
+  --_label-text-font-tracking: 0.15px;
+  --_label-text-line-height: 24px;
+  --_icon-label-space: 8px;
+}
+
+:host(:state(extended):state(tonal)) {
+  --_container-color: var(--md-sys-color-tertiary-container, #bcece7);
+  --_label-text-color: var(--md-sys-color-on-tertiary-container, #1f4e4b);
+  --_icon-color: var(--md-sys-color-on-tertiary-container, #1f4e4b);
+}
+
+:host(:state(extended)) {
+  --_label-text-color: var(--md-sys-color-on-tertiary, #fff);
+  --_container-width: var(--_container-height);
+}
+
+:host(:state(primary):state(extended)) {
+  --_container-color: var(--md-sys-color-primary, #4c662b);
+  --_label-text-color: var(--md-sys-color-on-primary, #fff);
+  --_icon-color: var(--md-sys-color-on-primary, #fff);
+}
+
+:host(:state(secondary):state(extended)) {
+  --_container-color: var(--md-sys-color-secondary, #586249);
+  --_label-text-color: var(--md-sys-color-on-secondary, #fff);
+  --_icon-color: var(--md-sys-color-on-secondary, #fff);
+}
+
+:host(:state(primary):state(extended):state(tonal)) {
+  --_container-color: var(--md-sys-color-primary-container, #cdeda3);
+  --_label-text-color: var(--md-sys-color-on-primary-container, #354e16);
+  --_icon-color: var(--md-sys-color-on-primary-container, #354e16);
+}
+
+:host(:state(secondary):state(extended):state(tonal)) {
+  --_container-color: var(--md-sys-color-secondary-container, #dce7c8);
+  --_label-text-color: var(--md-sys-color-on-secondary-container, #404a33);

@@ -1,0 +1,38 @@
+# Property 1's witness: each read of an assigned item, or of anything inside one, by the code that mx-sortable-list runs,
+# read at 6018fd423. The modules: packages/material-x/src/list/{sortable-list,useSortable,utils,ListItemCore,ListCore}.ts,
+# core/utils/useChildren.ts, core/polyfills/aria-notify/aria-notify.ts, and @ydinjs/drag's 28 modules that
+# sortable.js, sortable/landing.js, sortable/layout-animation.js and sortable/y.js import (listed below), grepped for
+# querySelector, closest, matches, contains, children, childNodes, parentElement, parentNode, getRootNode, activeElement,
+# MutationObserver, ResizeObserver, IntersectionObserver, composedPath, elementFromPoint, getAttribute, hasAttribute,
+# getComputedStyle, focus(), then read in context.
+
+## The list (material-x) - the assigned item itself, or a question to the item
+useSortable.ts:47      isDisabled(item): item.matches(':state(disabled)')                       the item itself
+useSortable.ts:279     read(): slot.assignedElements()                                            the slot
+useSortable.ts:295     handle: (item) => isDisabled(item) ? null : (listItems.get(item)?.handle() ?? item)   asks the item
+useSortable.ts:309     onStart: getComputedStyle(dragged), internals(dragged)                     the item itself
+useChildren.ts:69,100  slot.assignedElements(), element.matches(':defined')                       the slot, the item itself
+
+## The item (sortItem, which each item runs on its own elements, with ListItemCore's useSlot on lead and trail)
+useSortable.ts:36      handleOf(host): host.querySelector(':scope > [data-handle]:is([slot=lead],[slot=trail])')   the item's own children in lead/trail (#593: "Not read")
+useSortable.ts:106-114 the handle's aria-labelledby, style.touchAction; AttributeClaimer on handle and control     the item's own lead/trail element and shadow tree
+useSortable.ts:128     MutationObserver(host, { attributeFilter: ['disabled'] })                  the item's own host
+
+## @ydinjs/drag
+kernel/gesture.ts:74   ownsInteraction: each composed-path hop up to the handle or item, .matches('[data-drag-ignore]')   RD-125 property 2's exception (8101ec6e1)
+sortable/behavior.ts:257-271  #admission: path.find(node => items.includes(node)); path.includes(handle(item))   identity of the event's path entries, no read of them
+sortable/placement.ts:36      item.getAttribute('slot')                                           the item itself
+sortable/operation.ts:267-328, layout-animation.ts:187, placement.ts:85   parentNode/parentElement of items and the placeholder   the list's host
+sortable/behavior.ts:189, lift.ts:149-392, shared/landing.ts:98   the visual and box, which are the item (the list sets no visual or box)   the item itself
+shared/focus.ts:2-9    deepActiveElement(document): document.activeElement, then each active element's shadowRoot.activeElement   reads the document and, through the item's shadow root, the focused element inside the item
+kernel/session.ts:24-37  focusedWithin(item): deepActiveElement, then node.parentNode / ShadowRoot.host up to the item; called at :453 and :563   reads the focused descendant of the item and its ancestors
+kernel/session.ts:44-52  restoreFocus(focused): focused.isConnected, document.activeElement, focused.focus(); called at :599 and :605   acts on that descendant
+lift.ts:184-198        showKeepingFocus(visual): deepActiveElement before and after showPopover(); focused.focus() or current.blur()   reads and acts on the focused element inside the item
+# The last four are neither the item's read of its own lead and trail elements nor the [data-drag-ignore] exception.
+# They came with 5b581fbdf (#17). RD-125 property 6 lists useRovingTabindex's read of document.activeElement as such code.
+
+## drag's modules read
+draggable.ts fault.ts kernel/admission.ts kernel/behavior.ts kernel/callbacks.ts kernel/drag.ts kernel/gesture.ts kernel/outcome.ts
+kernel/session.ts lift.ts shared/focus.ts shared/invalidation.ts shared/landing.ts sortable.ts sortable/axis.ts sortable/behavior.ts
+sortable/collection.ts sortable/domain.ts sortable/invalidatable.ts sortable/keyboard.ts sortable/landing.ts sortable/layout-animation.ts
+sortable/linear-shift.ts sortable/operation.ts sortable/placement.ts sortable/rect-index.ts sortable/retirable.ts sortable/y.ts
