@@ -1,0 +1,7 @@
+# verify on #623's head 266ee2ed7, run 47843324264 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because 266ee2ed7's message carries no [noci]
+chromium  success   job 146712906298   Test Files 311 passed (311); sortable-list.browser (228)
+firefox   success   job 146712906396   Test Files 216 passed | 1 skipped (217); sortable-list.browser (228, 14 skipped)
+webkit    success   job 146712906278   Test Files 215 passed | 2 skipped (217); sortable-list.browser (228, 14 skipped)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+# main has moved to ac309bf46 since; git merge-tree finds no conflict (see runs.txt for the merged file's Chromium run).
