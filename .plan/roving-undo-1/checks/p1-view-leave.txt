@@ -1,0 +1,46 @@
+# P-1 of roving-undo-plan.md, read 2026-12-07 by the architect at 45b6b1bb1 (core/roving-undo-1), core built.
+# The controller, mx-search-view, the list items and useDisableableLinkable are the same at 45b6b1bb1 and at main's 065796092.
+# Probe: ../probes/view-leave.browser.test.ts, copied to packages/material-x/tests/zz-probe/ and removed after the run.
+# MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/zz-probe
+# A closed mx-search-view whose one mx-list holds the items, between two native buttons, before and after.
+# Reads:
+#   moveItems     i1 (the tab stop) and i2 move out of the list to the page, before `after`: the attributes in the view
+#                 and after the move, and three Tabs from before
+#   moveList      the list moves out of the view, before `after`: the attributes, and three Tabs from before
+#   slotChange    the list's slot becomes `trail`: the attributes
+#   pageTabindex  the page writes tabindex="0" on i2 before it joins: the attributes in the view and after i2 moves out
+#   linkPlain     the view open; l2, an mx-list-link-item, takes focus by script and keeps the tab stop when focus returns
+#                 to the field: the anchor's tabindex before and at the stop, the hosts' attributes, one Tab from the field;
+#                 then the view closes, l2 moves out, and two Tabs from before
+#   linkReenabled the same, after l2 is disabled and re-enabled while the view is open and it isn't the tab stop
+PROBE Chrome/158.0.0.0 moveItems {"inView":["0","-1","-1"],"afterLeave":["0","-1"],"tabs":["i1","after",null]}
+PROBE Chrome/158.0.0.0 moveList {"afterLeave":["0","-1"],"tabs":["i1","after",null]}
+PROBE Chrome/158.0.0.0 slotChange {"afterLeave":["0","-1"]}
+PROBE Chrome/158.0.0.0 pageTabindex {"inView":["0","-1"],"afterLeave":["-1"]}
+PROBE Chrome/158.0.0.0 linkPlain {"anchorBefore":null,"focusedLink":"l2","hosts":["-1","0"],"anchorAtStop":null,"tabFromField":"l2","afterLeave":{"host":"0","anchor":null},"tabsOut":["l2","after"]}
+PROBE Chrome/158.0.0.0 linkReenabled {"anchorBefore":"-1","focusedLink":"l2","hosts":["-1","0"],"anchorAtStop":"-1","tabFromField":null,"afterLeave":{"host":"0","anchor":"-1"},"tabsOut":["after",null]}
+PROBE Firefox/159.0 moveItems {"inView":["0","-1","-1"],"afterLeave":["0","-1"],"tabs":["i1","after",null]}
+PROBE Firefox/159.0 moveList {"afterLeave":["0","-1"],"tabs":["i1","after","after"]}
+PROBE Firefox/159.0 slotChange {"afterLeave":["0","-1"]}
+PROBE Firefox/159.0 pageTabindex {"inView":["0","-1"],"afterLeave":["-1"]}
+PROBE Firefox/159.0 linkPlain {"anchorBefore":null,"focusedLink":"l2","hosts":["-1","0"],"anchorAtStop":null,"tabFromField":"l2","afterLeave":{"host":"0","anchor":null},"tabsOut":["l2","after"]}
+PROBE Firefox/159.0 linkReenabled {"anchorBefore":"-1","focusedLink":"l2","hosts":["-1","0"],"anchorAtStop":"-1","tabFromField":null,"afterLeave":{"host":"0","anchor":"-1"},"tabsOut":["after","after"]}
+PROBE Version/27.2 moveItems {"inView":["0","-1","-1"],"afterLeave":["0","-1"],"tabs":["i1","after",null]}
+PROBE Version/27.2 moveList {"afterLeave":["0","-1"],"tabs":["i1","after",null]}
+PROBE Version/27.2 slotChange {"afterLeave":["0","-1"]}
+PROBE Version/27.2 pageTabindex {"inView":["0","-1"],"afterLeave":["-1"]}
+PROBE Version/27.2 linkPlain {"anchorBefore":null,"focusedLink":"l2","hosts":["-1","0"],"anchorAtStop":null,"tabFromField":"l2","afterLeave":{"host":"0","anchor":null},"tabsOut":["l2","after"]}
+PROBE Version/27.2 linkReenabled {"anchorBefore":"-1","focusedLink":"l2","hosts":["-1","0"],"anchorAtStop":"-1","tabFromField":null,"afterLeave":{"host":"0","anchor":"-1"},"tabsOut":["after",null]}
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+
+# Reading
+# - In Chromium 158, Firefox 159 and WebKit 27.2, RD-20's floor, every read is the same, except where a Tab past the
+#   last element leaves the document, which differs by engine and isn't read.
+# - #594 holds at the base. An item that stops being one of the view's items, by any of the three ways, keeps the
+#   tabindex that the view wrote: the former tab stop keeps "0", and every other item keeps "-1" and is skipped by Tab
+#   on the page. A page's tabindex="0" on an item is overwritten in the view and isn't given back.
+# - The second effect of #594's "Not read" holds. A re-enabled mx-list-link-item's anchor gets the view's "-1" from its
+#   host, and keeps it when the host becomes the tab stop: Tab from the field then reaches no result, with the view
+#   open, and the link is still skipped by Tab after it leaves. Without the re-enable, the anchor has no tabindex, Tab
+#   from the field reaches the link, and the link that leaves as the tab stop is reached by Tab on the page.

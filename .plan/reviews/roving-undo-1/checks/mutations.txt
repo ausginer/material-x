@@ -1,0 +1,156 @@
+# Feature proof of #597 at 2d43a59cf: probes/mutate.py, run from the repository's root, local container.
+# Each state runs core's useRovingTabindex.browser.test.ts and linkable.browser.test.ts, and material-x's
+# search-view.browser.test.ts and link-icon-button.browser.test.ts, with MX_TEST_ENGINES=<engine> aube exec just test.
+# core is rebuilt after each edit, for material-x. The × lines are the run's, with repeats merged.
+# The 6 skipped in Firefox and WebKit are the two files' Chromium-only describe blocks (runIf chromium).
+
+## unmutated
+chromium core: exit 0; Tests  191 passed (191)
+chromium material-x: exit 0; Tests  97 passed (97)
+firefox core: exit 0; Tests  191 passed (191)
+firefox material-x: exit 0; Tests  91 passed | 6 skipped (97)
+webkit core: exit 0; Tests  191 passed (191)
+webkit material-x: exit 0; Tests  91 passed | 6 skipped (97)
+
+## U1: no undo (the read gives nothing back)
+chromium core: exit 1; Tests  15 failed | 176 passed (191)
+    × should give an element that leaves again the tabindex that it had just before it became an item again
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that had no tabindex that attribute back when it is removed while focus is in it
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by removal
+chromium material-x: exit 1; Tests  9 failed | 88 passed (97)
+    × should leave an item that was not the tab stop with no tabindex
+    × should leave an item that was the tab stop with no tabindex
+    × should let Tab reach an item that was not the tab stop, with the view closed
+firefox core: exit 1; Tests  15 failed | 176 passed (191)
+    × should give an element that leaves again the tabindex that it had just before it became an item again
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that had no tabindex that attribute back when it is removed while focus is in it
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by removal
+firefox material-x: exit 1; Tests  9 failed | 82 passed | 6 skipped (97)
+    × should leave an item that was not the tab stop with no tabindex
+    × should leave an item that was the tab stop with no tabindex
+    × should let Tab reach an item that was not the tab stop, with the view closed
+webkit core: exit 1; Tests  15 failed | 176 passed (191)
+    × should give an element that leaves again the tabindex that it had just before it became an item again
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that had no tabindex that attribute back when it is removed while focus is in it
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by removal
+webkit material-x: exit 1; Tests  9 failed | 82 passed | 6 skipped (97)
+    × should leave an item that was not the tab stop with no tabindex
+    × should leave an item that was the tab stop with no tabindex
+    × should let Tab reach an item that was not the tab stop, with the view closed
+
+## U2: the write records the attribute at every write, not before the first
+chromium core: exit 1; Tests  2 failed | 189 passed (191)
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that had no tabindex that attribute back when it is removed while focus is in it
+chromium material-x: exit 0; Tests  97 passed (97)
+firefox core: exit 1; Tests  2 failed | 189 passed (191)
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that had no tabindex that attribute back when it is removed while focus is in it
+firefox material-x: exit 0; Tests  91 passed | 6 skipped (97)
+webkit core: exit 1; Tests  2 failed | 189 passed (191)
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that had no tabindex that attribute back when it is removed while focus is in it
+webkit material-x: exit 0; Tests  91 passed | 6 skipped (97)
+
+## U3: the undo removes the attribute, whatever the item had
+chromium core: exit 1; Tests  8 failed | 183 passed (191)
+    × should give an element that leaves again the tabindex that it had just before it became an item again
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by removal
+chromium material-x: exit 0; Tests  97 passed (97)
+firefox core: exit 1; Tests  8 failed | 183 passed (191)
+    × should give an element that leaves again the tabindex that it had just before it became an item again
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by removal
+firefox material-x: exit 0; Tests  91 passed | 6 skipped (97)
+webkit core: exit 1; Tests  8 failed | 183 passed (191)
+    × should give an element that leaves again the tabindex that it had just before it became an item again
+    × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by removal
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a move
+    × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by removal
+webkit material-x: exit 0; Tests  91 passed | 6 skipped (97)
+
+## L1: a re-enabled anchor gets the host's tabindex, as at 42699a18c
+chromium core: exit 1; Tests  2 failed | 189 passed (191)
+    × should give a re-enabled anchor with its own tabindex its own back, and not the host tabindex
+    × should give a re-enabled anchor with no tabindex its own back, and not the host tabindex
+chromium material-x: exit 1; Tests  3 failed | 94 passed (97)
+    × should give the anchor back the host's href and no tabindex when re-enabled
+    × should let Tab from the field reach it once it is the tab stop
+    × should let Tab reach it after it leaves the results, with the view closed
+firefox core: exit 1; Tests  2 failed | 189 passed (191)
+    × should give a re-enabled anchor with its own tabindex its own back, and not the host tabindex
+    × should give a re-enabled anchor with no tabindex its own back, and not the host tabindex
+firefox material-x: exit 1; Tests  3 failed | 88 passed | 6 skipped (97)
+    × should give the anchor back the host's href and no tabindex when re-enabled
+    × should let Tab from the field reach it once it is the tab stop
+    × should let Tab reach it after it leaves the results, with the view closed
+webkit core: exit 1; Tests  2 failed | 189 passed (191)
+    × should give a re-enabled anchor with its own tabindex its own back, and not the host tabindex
+    × should give a re-enabled anchor with no tabindex its own back, and not the host tabindex
+webkit material-x: exit 1; Tests  3 failed | 88 passed | 6 skipped (97)
+    × should give the anchor back the host's href and no tabindex when re-enabled
+    × should let Tab from the field reach it once it is the tab stop
+    × should let Tab reach it after it leaves the results, with the view closed
+
+## L2: a re-enabled anchor gets no tabindex
+chromium core: exit 1; Tests  1 failed | 190 passed (191)
+    × should give a re-enabled anchor with its own tabindex its own back, and not the host tabindex
+chromium material-x: exit 0; Tests  97 passed (97)
+firefox core: exit 1; Tests  1 failed | 190 passed (191)
+    × should give a re-enabled anchor with its own tabindex its own back, and not the host tabindex
+firefox material-x: exit 0; Tests  91 passed | 6 skipped (97)
+webkit core: exit 1; Tests  1 failed | 190 passed (191)
+    × should give a re-enabled anchor with its own tabindex its own back, and not the host tabindex
+webkit material-x: exit 0; Tests  91 passed | 6 skipped (97)
+

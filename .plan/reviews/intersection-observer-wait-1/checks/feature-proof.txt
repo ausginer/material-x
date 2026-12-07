@@ -1,0 +1,109 @@
+# The feature proof of #605 at c06985885 in /workspaces/worktrees/e, 2026-12-07, Playwright's Chromium, Firefox and WebKit, one engine at a time.
+# Another session's Vitest run in slot f was active during these runs (a short material-x file run).
+
+## The implementer's probes/run.py, repeated
+chromium, without the probe: exit 0; Tests  6 passed (6)
+chromium, with the probe: exit 0; Tests  6 passed (6)
+chromium, with the probe, m1: observation starts when the hook is called: exit 0; Tests  6 passed (6)
+chromium, with the probe, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    should report nothing after the host disconnects
+chromium, with the probe, the rows as at 42699a18c: exit 1; Tests  3 failed | 3 passed (6)
+    should observe the host by default once it connects
+    should observe a provided target instead of the host
+    should report a change of the intersection
+
+firefox, without the probe: exit 0; Tests  6 passed (6)
+firefox, with the probe: exit 0; Tests  6 passed (6)
+firefox, with the probe, m1: observation starts when the hook is called: exit 1; Tests  1 failed | 5 passed (6)
+    should observe nothing while the host is disconnected
+firefox, with the probe, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    should report nothing after the host disconnects
+firefox, with the probe, the rows as at 42699a18c: exit 1; Tests  3 failed | 3 passed (6)
+    should observe the host by default once it connects
+    should observe a provided target instead of the host
+    should report a change of the intersection
+
+webkit, without the probe: exit 0; Tests  6 passed (6)
+webkit, with the probe: exit 0; Tests  6 passed (6)
+webkit, with the probe, m1: observation starts when the hook is called: exit 1; Tests  1 failed | 5 passed (6)
+    should observe nothing while the host is disconnected
+webkit, with the probe, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    should report nothing after the host disconnects
+webkit, with the probe, the rows as at 42699a18c: exit 1; Tests  3 failed | 3 passed (6)
+    should observe the host by default once it connects
+    should observe a provided target instead of the host
+    should report a change of the intersection
+
+## The reviewer's probes/run-review.py: plain base order (and bound in Chromium)
+chromium, without the delay, m1: observation starts when the hook is called: exit 0; Tests  6 passed (6)
+chromium, without the delay, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    useIntersectionObserver > should report nothing after the host disconnects 146ms
+chromium, with the delay, the rows as at 42699a18c, m1: observation starts when the hook is called: exit 1; Tests  3 failed | 3 passed (6)
+    useIntersectionObserver > should observe the host by default once it connects 84ms
+    useIntersectionObserver > should observe a provided target instead of the host 10ms
+    useIntersectionObserver > should report a change of the intersection 71ms
+chromium, with the delay, the rows as at 42699a18c, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  3 failed | 3 passed (6)
+    useIntersectionObserver > should observe the host by default once it connects 130ms
+    useIntersectionObserver > should observe a provided target instead of the host 23ms
+    useIntersectionObserver > should report a change of the intersection 71ms
+chromium, observer order, no delay: exit 1; Tests  2 failed (2)
+    first reports: [["newer",28],["older then newer",22]]
+    intersection observers report in creation order > first reports of an older and a newer observer, 50 rounds 891ms
+    change reports: [["newer, in a later task",28],["older then newer",22]]
+    # (reviewer's note) in the change case the task mark was already set by the older observer's first report,
+    # so "in a later task" there means only that the newer observer reported with no older report before it.
+    intersection observers report in creation order > an older observer's change report and a newer observer's first report, 50 rounds 1660ms
+    63|     console.log('first reports:', JSON.stringify([...orders]));
+    99|     console.log('change reports:', JSON.stringify([...orders]));
+chromium, with a 1500 ms delay: exit 1; Tests  4 failed | 2 passed (6)
+    useIntersectionObserver > should observe the host by default once it connects 1113ms
+    useIntersectionObserver > should observe a provided target instead of the host 1016ms
+    useIntersectionObserver > should report a change of the intersection 1019ms
+    useIntersectionObserver > should report nothing after the host disconnects 1017ms
+
+firefox, without the delay, m1: observation starts when the hook is called: exit 1; Tests  1 failed | 5 passed (6)
+    useIntersectionObserver > should observe nothing while the host is disconnected 125ms
+firefox, without the delay, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    useIntersectionObserver > should report nothing after the host disconnects 206ms
+firefox, with the delay, the rows as at 42699a18c, m1: observation starts when the hook is called: exit 1; Tests  3 failed | 3 passed (6)
+    useIntersectionObserver > should observe the host by default once it connects 96ms
+    useIntersectionObserver > should observe a provided target instead of the host 127ms
+    useIntersectionObserver > should report a change of the intersection 72ms
+firefox, with the delay, the rows as at 42699a18c, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  3 failed | 3 passed (6)
+    useIntersectionObserver > should observe the host by default once it connects 110ms
+    useIntersectionObserver > should observe a provided target instead of the host 96ms
+    useIntersectionObserver > should report a change of the intersection 104ms
+firefox, observer order, no delay: exit 0; Tests  2 passed (2)
+    first reports: [["older then newer",50]]
+    intersection observers report in creation order > first reports of an older and a newer observer, 50 rounds 817ms
+    change reports: [["older then newer",50]]
+    intersection observers report in creation order > an older observer's change report and a newer observer's first report, 50 rounds 1667ms
+
+webkit, without the delay, m1: observation starts when the hook is called: exit 1; Tests  1 failed | 5 passed (6)
+    useIntersectionObserver > should observe nothing while the host is disconnected 85ms
+webkit, without the delay, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    useIntersectionObserver > should report nothing after the host disconnects 137ms
+webkit, with the delay, the rows as at 42699a18c, m1: observation starts when the hook is called: exit 1; Tests  3 failed | 3 passed (6)
+    useIntersectionObserver > should observe the host by default once it connects 89ms
+    useIntersectionObserver > should observe a provided target instead of the host 36ms
+    useIntersectionObserver > should report a change of the intersection 78ms
+webkit, with the delay, the rows as at 42699a18c, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  3 failed | 3 passed (6)
+    useIntersectionObserver > should observe the host by default once it connects 86ms
+    useIntersectionObserver > should observe a provided target instead of the host 26ms
+    useIntersectionObserver > should report a change of the intersection 81ms
+webkit, observer order, no delay: exit 0; Tests  2 passed (2)
+    first reports: [["older then newer",50]]
+    intersection observers report in creation order > first reports of an older and a newer observer, 50 rounds 814ms
+    change reports: [["older then newer",50]]
+    intersection observers report in creation order > an older observer's change report and a newer observer's first report, 50 rounds 1604ms
+
+## The reviewer's probes/run-review.py repeat=N: m1 and m2 with the 100 ms delay, the rows at the head
+chromium, with the delay, m1: observation starts when the hook is called: caught in 9 of 10 runs
+chromium, with the delay, m2: disconnected() doesn't disconnect the observer: caught in 6 of 10 runs
+
+firefox, with the delay, m1: observation starts when the hook is called: caught in 5 of 5 runs
+firefox, with the delay, m2: disconnected() doesn't disconnect the observer: caught in 5 of 5 runs
+
+webkit, with the delay, m1: observation starts when the hook is called: caught in 5 of 5 runs
+webkit, with the delay, m2: disconnected() doesn't disconnect the observer: caught in 5 of 5 runs
+

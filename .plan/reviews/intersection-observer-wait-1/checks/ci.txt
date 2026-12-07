@@ -1,0 +1,14 @@
+# verify on #605's head c06985885, run 47807599160 (pull_request), read 2026-12-07 with gh.
+scope     success   (mode full: the head's message carries no [noci])
+static, docs, measurements, system-deps (3): success; records, deploy: skipped
+chromium  failure   job 146589804553   Test Files  1 failed | 307 passed (308)
+          FAIL visual/material-x (chromium) tests/button/split-button.visual.browser.test.ts > mx-split-button visual regression
+               > should match the sizes, closed and open: "Screenshot does not match the stored reference. 4 pixels (ratio 0.01) differ."
+               That is #552 (open): "The split button's sizes screenshot fails in CI on unchanged code, by four edge pixels".
+          ✓ browser/core (chromium) tests/controllers/useIntersectionObserver.browser.test.ts (6 tests)
+firefox   success   job 146589804606   Test Files  214 passed | 1 skipped (215)
+          ✓ browser/core/firefox (firefox) tests/controllers/useIntersectionObserver.browser.test.ts (6 tests)
+webkit    success   job 146589804520   Test Files  213 passed | 2 skipped (215)
+          ✓ browser/core/webkit (webkit) tests/controllers/useIntersectionObserver.browser.test.ts (6 tests)
+verify    failure
+# The base 42699a18c's verify, run 47804374149, passed.

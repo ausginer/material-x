@@ -1,0 +1,20 @@
+# Feature proof of #606 at 08038bb8b: probes/clean-lint.py, run from the repository's root, local container.
+# The last line: 'aube exec just clean-build', then 'nx run @ydinjs/tproc:typecheck --skipNxCache' alone (#596's property, after the merge).
+
+## unmutated
+tproc:lint: exit 0; builds run: @ydinjs/core, @ydinjs/macros, @ydinjs/tproc, @ydinjs/vite-traits-plugin; files changed: none
+tproc:lint:fix: exit 0; builds run: @ydinjs/core, @ydinjs/macros, @ydinjs/tproc, @ydinjs/vite-traits-plugin; files changed: none
+core:lint: exit 0; builds run: @ydinjs/macros, @ydinjs/vite-traits-plugin; files changed: none
+drag:lint: exit 0; builds run: @ydinjs/box-quad, @ydinjs/drag, @ydinjs/macros, @ydinjs/vite-traits-plugin; files changed: none
+
+## M1: tproc's lint override is ["^build"]
+tproc:lint: exit 1; builds run: @ydinjs/core, @ydinjs/macros, @ydinjs/vite-traits-plugin; files changed: none
+    tests/default/motion-effects.node.test.ts:52:28: error typescript(no-unsafe-member-access): Unsafe member access [key] on an `error` typed value.
+    tests/default/motion-effects.node.test.ts:53:28: error typescript(no-unsafe-member-access): Unsafe member access [`${key}.duration`] on an `error` typed value.
+
+## M2: tproc's lint:fix override is ["^build"]
+tproc:lint:fix: exit 1; builds run: @ydinjs/core, @ydinjs/macros, @ydinjs/vite-traits-plugin; files changed: none
+    tests/default/motion-effects.node.test.ts:52:28: error typescript(no-unsafe-member-access): Unsafe member access [key] on an `error` typed value.
+    tests/default/motion-effects.node.test.ts:53:28: error typescript(no-unsafe-member-access): Unsafe member access [`${key}.duration`] on an `error` typed value.
+
+tproc:typecheck from a clean tree: exit 0; builds run: @ydinjs/core,@ydinjs/macros,@ydinjs/tproc,@ydinjs/vite-custom-element-assets,@ydinjs/vite-traits-plugin

@@ -1,0 +1,42 @@
+# Recheck of #596 at 85bb905cc: the reviewer's readings, local container, Node 26.13.1.
+
+## reviewer-2: probes/recheck-clean-tree.py, run from the repository's root
+# Before each run, aube exec just clean-build; then nx run <project>:<target> --skipNxCache, alone. 'Without the entry'
+# takes the typecheck entry for the three plugins' builds out of nx.json and macros' and tproc's project.json.
+typecheck @ydinjs/box-quad: exit 0; tasks @ydinjs/box-quad:typecheck, @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+typecheck @ydinjs/core: exit 0; tasks @ydinjs/core:typecheck, @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+typecheck @ydinjs/drag: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/drag:typecheck, @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+typecheck @ydinjs/macros: exit 0; tasks @ydinjs/core:build, @ydinjs/macros:build, @ydinjs/macros:typecheck, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+typecheck @ydinjs/material-x: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/core:build, @ydinjs/drag:build, @ydinjs/macros:build, @ydinjs/material-x:typecheck, @ydinjs/tproc:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+typecheck @ydinjs/mutator: exit 0; tasks @ydinjs/macros:build, @ydinjs/mutator:typecheck, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+typecheck @ydinjs/site: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/core:build, @ydinjs/drag:build, @ydinjs/macros:build, @ydinjs/material-x:build, @ydinjs/site:typecheck, @ydinjs/tproc:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+typecheck @ydinjs/tproc: exit 0; tasks @ydinjs/core:build, @ydinjs/macros:build, @ydinjs/tproc:build, @ydinjs/tproc:typecheck, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+typecheck @ydinjs/vite-traits-plugin: exit 0; tasks @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, @ydinjs/vite-traits-plugin:typecheck
+typecheck @ydinjs/vite-custom-element-assets: exit 0; tasks @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-custom-element-assets:typecheck, @ydinjs/vite-traits-plugin:build
+typecheck size-limit-preset-rolldown: exit 0; tasks @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:typecheck
+typecheck @ydinjs/vite-traits-plugin without the entry: exit 1; tasks @ydinjs/vite-traits-plugin:typecheck
+    TS2307: Cannot find module '@ydinjs/macros/vite' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-traits-plugin' or its corresponding type declarations.
+typecheck @ydinjs/mutator without the entry: exit 1; tasks @ydinjs/mutator:typecheck
+    TS2307: Cannot find module '@ydinjs/macros/vite' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-traits-plugin' or its corresponding type declarations.
+lint @ydinjs/tproc: exit 1; tasks @ydinjs/core:build, @ydinjs/macros:build, @ydinjs/tproc:lint, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+lint @ydinjs/drag: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/drag:build, @ydinjs/drag:lint, @ydinjs/macros:build, @ydinjs/vite-traits-plugin:build, size-limit-preset-rolldown:build
+# tproc's lint error, from a clean tree, the same at 993d5cd51 (main before #596) as at the head:
+#   tests/default/motion-effects.node.test.ts:52:28: error typescript(no-unsafe-member-access): Unsafe member access [key] on an `error` typed value.
+#   tests/default/motion-effects.node.test.ts:53:28: error typescript(no-unsafe-member-access): Unsafe member access [`${key}.duration`] on an `error` typed value.
+# The file's import of @ydinjs/tproc/default/motion-effects.js came with 9a0357551 (#524).
+
+## reviewer-1, after aube run build
+aube exec vitest run --project 'node/*' --project repo --project 'rows/*': Test Files 61 passed (61); Tests 1795 passed (1795)
+# The witness, aube exec vitest run --project repo .scripts/macros.node.test.ts, and the feature proof's probe
+# (probes/recheck-bind-node.node.test.ts.txt with probes/zz-probe-counter.ts.txt, copied into the package's tests/).
+# Mutated: createNodeTestBaseConfig returns createTestBaseConfig(root), without macros().
+unmutated repo witness: Test Files 1 passed (1); Tests 1 passed (1)
+unmutated tproc probe: Received: "detached call returned 1"
+unmutated material-x probe: Received: "detached call returned 1"
+mutated repo witness: Test Files 1 failed (1); Tests no tests; SyntaxError: Invalid or unexpected token
+mutated tproc probe: Received: "SyntaxError: Invalid or unexpected token"
+mutated material-x probe: Received: "SyntaxError: Invalid or unexpected token"

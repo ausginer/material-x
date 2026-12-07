@@ -1,0 +1,33 @@
+chromium, without the error: exit 0 after 20 s
+  Test Files  7 passed (7)
+  Tests  299 passed (299)
+  overlay lines: 0
+chromium, with the error: exit 1 after 16 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  150 passed (150)
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore-a11y.browser.test.ts [ packages/material-x/tests/core/elements/CheckableCore-a11y.browser.test.ts ]
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore.browser.test.ts [ packages/material-x/tests/core/elements/CheckableCore.browser.test.ts ]
+  FAIL  |spec/material-x (chromium)| tests/core/elements/checkbox-radio.spec.browser.test.ts [ packages/material-x/tests/core/elements/checkbox-radio.spec.browser.test.ts ]
+  overlay lines: 0
+firefox, without the error: exit 0 after 28 s
+  Test Files  7 passed (7)
+  Tests  269 passed | 30 skipped (299)
+  overlay lines: 0
+firefox, with the error: exit 1 after 19 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  139 passed | 11 skipped (150)
+  FAIL  |browser/material-x/firefox (firefox)| tests/core/elements/CheckableCore-a11y.browser.test.ts [ packages/material-x/tests/core/elements/CheckableCore-a11y.browser.test.ts ]
+  FAIL  |browser/material-x/firefox (firefox)| tests/core/elements/CheckableCore.browser.test.ts [ packages/material-x/tests/core/elements/CheckableCore.browser.test.ts ]
+  FAIL  |spec/material-x/firefox (firefox)| tests/core/elements/checkbox-radio.spec.browser.test.ts [ packages/material-x/tests/core/elements/checkbox-radio.spec.browser.test.ts ]
+  overlay lines: 0
+webkit, without the error: exit 0 after 17 s
+  Test Files  7 passed (7)
+  Tests  268 passed | 31 skipped (299)
+  overlay lines: 0
+webkit, with the error: exit 1 after 14 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  138 passed | 12 skipped (150)
+  FAIL  |browser/material-x/webkit (webkit)| tests/core/elements/CheckableCore-a11y.browser.test.ts [ packages/material-x/tests/core/elements/CheckableCore-a11y.browser.test.ts ]
+  FAIL  |browser/material-x/webkit (webkit)| tests/core/elements/CheckableCore.browser.test.ts [ packages/material-x/tests/core/elements/CheckableCore.browser.test.ts ]
+  FAIL  |spec/material-x/webkit (webkit)| tests/core/elements/checkbox-radio.spec.browser.test.ts [ packages/material-x/tests/core/elements/checkbox-radio.spec.browser.test.ts ]
+  overlay lines: 0

@@ -1,5 +1,27 @@
 {
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "name": "@ydinjs/tproc",
-  "implicitDependencies": ["@ydinjs/vite-traits-plugin"]
+  "implicitDependencies": ["@ydinjs/macros", "@ydinjs/vite-traits-plugin"],
+  "targets": {
+    "lint": {
+      "dependsOn": ["^build", "build"]
+    },
+    "lint:fix": {
+      "dependsOn": ["^build", "build"]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^build",
+        "build",
+        {
+          "projects": [
+            "@ydinjs/vite-custom-element-assets",
+            "@ydinjs/vite-traits-plugin",
+            "@ydinjs/macros"
+          ],
+          "target": "build"
+        }
+      ]
+    }
+  }
 }
