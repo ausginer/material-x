@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
 
 function createSelect(): Select {
   const select = document.createElement('mx-select');
@@ -56,5 +57,33 @@ describe('mx-select reduced motion', () => {
     await userEvent.keyboard('{Escape}');
 
     expect(getComputedStyle(menuOf(select)).transitionDuration).toBe('0s');
+  });
+
+  // #401's sequence: an earlier select is drawn without reduced motion and
+  // removed, so no select is connected when the setting changes.
+  it('should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)', async () => {
+    await commands.emulateReducedMotion(false);
+    createSelect();
+    await nextFrame();
+    await nextFrame();
+    document.body.replaceChildren();
+    await reduceMotion();
+    const select = createSelect();
+    await nextFrame();
+    await nextFrame();
+
+    select.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const menu = getComputedStyle(menuOf(select));
+
+    expect({
+      menuAnimation: menu.animationDuration,
+      menuTransition: menu.transitionDuration,
+      arrowTransition: getComputedStyle(select, '::after').transitionDuration,
+    }).toStrictEqual({
+      menuAnimation: '0s',
+      menuTransition: '0s',
+      arrowTransition: '0s',
+    });
   });
 });
