@@ -1,6 +1,6 @@
 #### DRD-74 — The placeholder stands for the lifted visual: the library gives it the visual's margins as well as its size
 
-**Status:** decided on 2026-12-07 by the owner, on the architect's [plan](../placeholder-footprint-1/placeholder-footprint-plan.md), for [#289](https://github.com/ausginer/material-x/issues/289) (`drag:DRF-57`). **Unimplemented:** #289 is its unit.
+**Status:** decided on 2026-12-07 by the owner, on the architect's [plan](../placeholder-footprint-1/placeholder-footprint-plan.md), for [#289](https://github.com/ausginer/material-x/issues/289) (`drag:DRF-57`). **Unimplemented:** #289 is its unit. **Implemented** by #635.
 
 **Decided on 2026-12-07 by the owner,** with answer (a) to the plan's Q1. Mx Architect Explainer relayed the answer, the owner confirmed it to the coordinator, and the coordinator relayed it. Recorded by the architect on `drag/placeholder-footprint-1`, from `main` at `614c22266`. `.scripts/next-id.sh` handed out the number. The architect's ruling on a visual that isn't the item, in the plan, was made before the question, holds with either answer, and is property 2.
 
