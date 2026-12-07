@@ -1,0 +1,10 @@
+# The implementer's runs at 47d328eaa (#607's branch with origin/main 97793cc7f merged), 2026-12-07, in /workspaces/worktrees/d,
+# Chromium only. Unmutated: material-x's tests/list. m1: the feature proof's probes/run.sh chromium m1, which restores the sources after it.
+
+== chromium, unmutated, tests/list
+  Test Files  9 passed (9)
+  Tests  1002 passed (1002)
+== chromium, m1: 73 s
+  Tests  2 failed | 228 passed (230)
+  × mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+  × mx-sortable-list handle semantics > should drag an item by the handle that replaced the one it joined with

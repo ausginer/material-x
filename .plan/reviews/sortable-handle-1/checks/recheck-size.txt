@@ -1,0 +1,11 @@
+# just size-reading at 019433077, slot e, 2026-12-07, compared row by row with the after column of
+# .plan/sortable-handle-1/checks/size-rows.tsv (read at 47d328eaa): 54 rows, 0 differ.
+
+package	row	brotli
+material-x	list/list	599
+material-x	list/list-item	2886
+material-x	list/list-button-item	5404
+material-x	list/list-link-item	5655
+material-x	list/sortable-list	10425
+material-x	complete	44413
+drag	complete	7678

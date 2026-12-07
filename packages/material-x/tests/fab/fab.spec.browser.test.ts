@@ -41,3 +41,46 @@ describe.each(SIZES)(
     });
   },
 );
+
+const COLORS = [
+  { name: 'default', color: null, tonal: false },
+  { name: 'primary', color: 'primary', tonal: false },
+  { name: 'secondary', color: 'secondary', tonal: false },
+  { name: 'tonal', color: null, tonal: true },
+  { name: 'tonal primary', color: 'primary', tonal: true },
+  { name: 'tonal secondary', color: 'secondary', tonal: true },
+] as const;
+
+// The label's line height is the small size's own; no colour set gives one
+// (#193).
+describe.each(COLORS)(
+  'mx-fab extended small $name label line height',
+  ({ color, tonal }) => {
+    it('should render the small size’s tokenized line height', async () => {
+      const { values } = await commands.resolveTokenContract({
+        contract: 'fab.extended.small',
+        state: 'default',
+        tokens: ['label-text.line-height'],
+      });
+      const fab = document.createElement('mx-fab');
+      fab.setAttribute('extended', 'open');
+
+      if (color) {
+        fab.setAttribute('color', color);
+      }
+
+      fab.toggleAttribute('tonal', tonal);
+      fab.textContent = 'Compose';
+      document.body.append(fab);
+      await nextFrame();
+      const label = fab.shadowRoot!.querySelector('.label')!;
+
+      expect(getComputedStyle(label).lineHeight).toBe(
+        resolveComputed(
+          'line-height',
+          String(values['label-text.line-height']),
+        ),
+      );
+    });
+  },
+);

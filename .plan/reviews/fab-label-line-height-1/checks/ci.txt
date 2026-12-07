@@ -1,0 +1,13 @@
+# verify on #618's head 098b05b22, run 47835495839 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because 098b05b22's message carries no [noci]
+chromium  success   job 146685590764   Test Files 311 passed (311)
+          ✓ fab.spec (9); link-fab.spec (33); fab-disabled-press (7); fab-extended-transition (8); link-fab.browser (25); forced-colors.spec (213); forced-colors.visual (27); navigation-rail browser, spec and visual
+firefox   success   job 146685590849   Test Files 216 passed | 1 skipped (217)
+          ✓ the same files but the visual ones
+webkit    success   job 146685590859   Test Files 215 passed | 2 skipped (217)
+          ✓ the same files; forced-colors.spec is skipped whole in WebKit, as on main
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+
+# baselines run 47835544511 on 098b05b22 (record, propose, unlabel: success). The artifact held files.txt, empty, and environment.txt
+# (342 bytes). The propose step's branch for an empty list writes "Every baseline matches on the runner at $SHA. Nothing was pushed
+# or opened." No pull request has the head baselines/material-x/fab-label-line-height-1.

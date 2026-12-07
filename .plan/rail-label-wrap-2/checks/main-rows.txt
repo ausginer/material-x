@@ -1,0 +1,19 @@
+# tests/navigation/navigation-rail.browser.test.ts -t 'every frame', with src/navigation/navigation-rail.ts from origin/main e2d372ee9 and this unit's rows, 2026-12-07
+== chromium, main's source
+     × should lay out each item as it ends on every frame of an expansion to its own width
+     × should lay out each item as it ends on every frame of an expansion to a page's width
+     × should lay out each item as it ends on every frame of a collapse
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 25 skipped (28)
+== firefox, main's source
+     × should lay out each item as it ends on every frame of an expansion to its own width
+     × should lay out each item as it ends on every frame of an expansion to a page's width
+     × should lay out each item as it ends on every frame of a collapse
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 25 skipped (28)
+== webkit, main's source
+     × should lay out each item as it ends on every frame of an expansion to its own width
+     × should lay out each item as it ends on every frame of an expansion to a page's width
+     × should lay out each item as it ends on every frame of a collapse
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 25 skipped (28)

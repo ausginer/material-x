@@ -1,0 +1,9 @@
+# verify on #607's head 6018fd423, run 47810018747 (pull_request), read 2026-12-07 with gh. Runs on 2bac9fc0d and 8101ec6e1 were cancelled.
+scope     success   mode: full, because 6018fd4235047ec43e2e8595fbbdb87376f6b646's message carries no [noci]
+chromium  success   job 146598254262   Test Files 308 passed (308)
+          ✓ tests/list/sortable-list.browser.test.ts (230 tests); list-item.browser (23); sortable-list-item-order.browser (1)
+firefox   success   job 146598254392   Test Files 214 passed | 1 skipped (215)
+          ✓ tests/list/sortable-list.browser.test.ts (230 tests | 14 skipped); list-item.browser (23); sortable-list-item-order.browser (1)
+webkit    success   job 146598254343   Test Files 213 passed | 2 skipped (215)
+          ✓ tests/list/sortable-list.browser.test.ts (230 tests | 14 skipped); list-item.browser (23); sortable-list-item-order.browser (1)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

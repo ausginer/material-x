@@ -1,13 +1,13 @@
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import {
-  type Disableable,
-  useDisableable,
-  type DisableableProps,
+import type {
+  Disableable,
+  DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import type { EmptyObject } from 'type-fest';
 import { $ripple } from '../core/animations/ripple/ripple.ts';
@@ -58,12 +58,17 @@ const FABConstructor: Composed<
  */
 @withParts($ripple)
 export default class FAB extends FABConstructor {
+  static override formAssociated = true;
+
   constructor() {
     super();
     const root = useFABCore(this, template);
     const target = root.querySelector<HTMLButtonElement>('.host')!;
     useFABBehavior(this, target, root.querySelector<HTMLElement>('.ripple')!);
-    useDisableable(this, target);
+    // Its own `disabled` and a disabled fieldset's both call back here.
+    useFormDisabled(this, (disabled) => {
+      target.disabled = disabled;
+    });
   }
 }
 
