@@ -8,16 +8,8 @@
   background-color: var(--md-card-container-color, var(--_container-color));
 }
 
-/*
- * The content inherits the custom properties from the slot, so the slot resets
- * those that another component reads without setting: a filled button would
- * draw the card's shadow, and an unchecked checkbox its container color.
- */
+/* Passes the card's radius to the content that inherits it. */
 slot {
-  --_level: 0;
-  --_container-color: initial;
-
-  /* Passes the card's radius to the content that inherits it. */
   border-radius: inherit;
 }
 

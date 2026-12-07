@@ -88,3 +88,18 @@
 .tail:where(:not(:state(disabled))) .arrow:active {
   transform: rotate(180deg);
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_container-shape-square: initial;
+    --_leading-button-leading-space: initial;
+    --_leading-button-trailing-space: initial;
+    --_shape-full: initial;
+    --_trailing-button-icon-size: initial;
+    --_trailing-button-leading-space: initial;
+    --_trailing-button-trailing-space: initial;
+  }
+}

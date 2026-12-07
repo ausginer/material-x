@@ -236,3 +236,14 @@ slot:has-slotted {
     );
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_leading-icon-icon-color: initial;
+    --_trailing-icon-icon-color: initial;
+    --_trailing-supporting-text-opacity: initial;
+  }
+}
