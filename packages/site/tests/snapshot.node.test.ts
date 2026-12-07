@@ -1,0 +1,571 @@
+/**
+ * `repo:RD-143`'s rows that read the builds: the site's, the site's without
+ * the snapshot, the fixture's, and material-x's. They run once, in the
+ * Chromium project, because the snapshot runs in Chromium alone.
+ */
+import {
+  cp,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { join, resolve } from 'node:path';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import {
+  MARKER,
+  record,
+  RECORDING,
+  type Recording,
+} from '../src/snapshot/page.ts';
+import { serializePages } from '../src/snapshot/snapshot.ts';
+import { serveSite, type SiteServer } from './support/serve.ts';
+import { DIST, launchBrowser } from './support/site.ts';
+import {
+  BUILDS,
+  FIXTURE_BASE,
+  settle,
+  SITE_ASTRO,
+} from './support/snapshot.ts';
+
+type Element5 = DefaultTreeAdapterMap['element'];
+type Node5 = DefaultTreeAdapterMap['node'];
+type Template5 = DefaultTreeAdapterMap['template'];
+
+const ROOT = resolve(import.meta.dirname, '..');
+const SITE_BASE = '/material-x/';
+const PASS = resolve(BUILDS, 'pass');
+const PASS_ASTRO = resolve(BUILDS, 'pass-astro');
+const FAIL = resolve(BUILDS, 'fail');
+const FAIL_ASTRO = resolve(BUILDS, 'fail-astro');
+
+/** The six link elements, which delegate their focus. */
+const LINKS = [
+  'mx-link-button',
+  'mx-link-icon-button',
+  'mx-link-fab',
+  'mx-link-card',
+  'mx-list-link-item',
+  'mx-navigation-item',
+];
+
+async function listPages(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { recursive: true });
+  return entries.filter((entry) => entry.endsWith('.html')).sort();
+}
+
+async function readPages(dir: string): Promise<Map<string, string>> {
+  const pages = await listPages(dir);
+  return new Map(
+    await Promise.all(
+      pages.map(
+        async (page) =>
+          [page, await readFile(join(dir, page), 'utf8')] as const,
+      ),
+    ),
+  );
+}
+
+/** The elements of a tree in tree order, without a template's content. */
+function elementsOf(node: Node5, found: Element5[] = []): Element5[] {
+  if ('tagName' in node) {
+    found.push(node);
+  }
+
+  if ('childNodes' in node) {
+    for (const child of node.childNodes) {
+      elementsOf(child, found);
+    }
+  }
+
+  return found;
+}
+
+function attributeOf(element: Element5, name: string): string | undefined {
+  return element.attrs.find((attribute) => attribute.name === name)?.value;
+}
+
+function isDeclarativeRoot(element: Element5): element is Template5 {
+  return (
+    element.tagName === 'template' &&
+    attributeOf(element, 'shadowrootmode') !== undefined
+  );
+}
+
+/** Every declarative root of `html`, nested ones included, with its host. */
+function rootsOf(
+  html: string,
+): Array<Readonly<{ host: Element5; root: Template5 }>> {
+  const roots: Array<Readonly<{ host: Element5; root: Template5 }>> = [];
+  const walk = (node: Node5) => {
+    for (const element of elementsOf(node)) {
+      if (isDeclarativeRoot(element)) {
+        roots.push({ host: element.parentNode as Element5, root: element });
+        walk(element.content);
+      }
+    }
+  };
+
+  walk(parse(html));
+  return roots;
+}
+
+/** The style element of the head that holds the `@property` rules. */
+function isPropertyRules(element: Element5): boolean {
+  const [text] = element.childNodes;
+
+  return (
+    element.tagName === 'style' &&
+    text !== undefined &&
+    'value' in text &&
+    text.value.startsWith('@property')
+  );
+}
+
+/**
+ * `html` without what the snapshot adds: its declarative roots, its markers
+ * and its `@property` rules.
+ */
+function strip(html: string): string {
+  const removals: Array<readonly [start: number, end: number]> = [];
+
+  for (const element of elementsOf(
+    parse(html, { sourceCodeLocationInfo: true }),
+  )) {
+    const location = element.sourceCodeLocation!;
+
+    if (isDeclarativeRoot(element)) {
+      removals.push([location.startOffset, location.endOffset]);
+    }
+
+    const marker = location.attrs?.[MARKER];
+
+    if (marker) {
+      // With the space before it.
+      removals.push([marker.startOffset - 1, marker.endOffset]);
+    }
+
+    if (isPropertyRules(element)) {
+      removals.push([location.startOffset, location.endOffset]);
+    }
+  }
+
+  let result = html;
+
+  for (const [start, end] of removals.sort((a, b) => b[0] - a[0])) {
+    result = result.slice(0, start) + result.slice(end);
+  }
+
+  return result;
+}
+
+let browser: Browser;
+let astroServer: SiteServer;
+let site: Map<string, string>;
+let siteAstro: Map<string, string>;
+
+beforeAll(async () => {
+  [browser, astroServer, site, siteAstro] = await Promise.all([
+    launchBrowser(),
+    serveSite(SITE_ASTRO),
+    readPages(DIST),
+    readPages(SITE_ASTRO),
+  ]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), astroServer.close()]);
+});
+
+/** The serialized site's page at `path`. */
+function sitePage(path: string): string {
+  return site.get(`${path}index.html`)!;
+}
+
+describe('PL-2: one tree, in the build', () => {
+  for (const [name, dir] of [
+    ['the site', DIST],
+    ['the fixture', PASS],
+  ] as const) {
+    it(`should declare shadowrootdelegatesfocus on each link element's root of ${name}`, async () => {
+      const roots = [...(await readPages(dir)).values()].flatMap(rootsOf);
+      const links = roots.filter(({ host }) => LINKS.includes(host.tagName));
+
+      expect(
+        new Set(links.map(({ host }) => host.tagName)).size,
+      ).toBeGreaterThan(name === 'the site' ? 2 : 5);
+      expect(
+        links.filter(
+          ({ root }) =>
+            attributeOf(root, 'shadowrootdelegatesfocus') === undefined,
+        ),
+      ).toEqual([]);
+    });
+
+    it(`should end each root of ${name} with its style elements`, async () => {
+      const roots = [...(await readPages(dir)).values()].flatMap(rootsOf);
+      const misplaced = roots.filter(({ root }) => {
+        const children = root.content.childNodes.filter(
+          (node) => 'tagName' in node,
+        ) as Element5[];
+        const first = children.findIndex(({ tagName }) => tagName === 'style');
+
+        return (
+          first !== -1 &&
+          children.slice(first).some(({ tagName }) => tagName !== 'style')
+        );
+      });
+
+      expect(roots.length).toBeGreaterThan(0);
+      expect(misplaced.map(({ host }) => host.tagName)).toEqual([]);
+    });
+  }
+});
+
+describe('PL-5: the cost', () => {
+  const MATERIAL_X = resolve(ROOT, '../material-x');
+
+  it('should have no prerender entry in material-x', async () => {
+    const manifest = JSON.parse(
+      await readFile(join(MATERIAL_X, 'package.json'), 'utf8'),
+    ) as Readonly<{ exports: object; files: readonly string[] }>;
+    const files = JSON.parse(
+      await readFile(join(MATERIAL_X, 'files.json'), 'utf8'),
+    ) as Readonly<{ runtime: readonly string[] }>;
+
+    expect(
+      [
+        ...Object.keys(manifest.exports),
+        ...manifest.files,
+        ...files.runtime,
+      ].filter((entry) => entry.includes('prerender')),
+    ).toEqual([]);
+  });
+
+  it("should import no module of the serialization from material-x's build", async () => {
+    const manifest = JSON.parse(
+      await readFile(join(MATERIAL_X, 'package.json'), 'utf8'),
+    ) as Readonly<{ files: readonly string[] }>;
+    const modules = (
+      await Promise.all(
+        manifest.files.map(async (entry) =>
+          (
+            await readdir(join(MATERIAL_X, entry), { recursive: true }).catch(
+              () => [],
+            )
+          )
+            .filter((file) => file.endsWith('.js'))
+            .map((file) => join(MATERIAL_X, entry, file)),
+        ),
+      )
+    ).flat();
+    const importers = (
+      await Promise.all(
+        modules.map(async (file) => {
+          const text = await readFile(file, 'utf8');
+          return /\bfrom\s*["'](?:playwright|parse5|[^"']*snapshot[^"']*)["']/u.test(
+            text,
+          )
+            ? [file]
+            : [];
+        }),
+      )
+    ).flat();
+
+    expect(modules.length).toBeGreaterThan(0);
+    expect(importers).toEqual([]);
+  });
+});
+
+describe('PL-6: the site, in its sheet', () => {
+  it('should have no :not(:defined) rule and no ::part(impl) rule that places a navigation item', async () => {
+    const sheet = await readFile(
+      join(ROOT, 'src/styles/chrome.styles.css'),
+      'utf8',
+    );
+
+    expect(sheet).not.toMatch(/:not\(:defined\)/u);
+    expect(sheet).not.toMatch(
+      /mx-navigation-(?:item|rail|bar)[^{]*::part\(impl\)/u,
+    );
+  });
+});
+
+/** What the recorder kept on a page, for its light DOM's elements. */
+type Recorded = Readonly<{
+  /** Each element's adopted sheets' given texts, by its index. */
+  sheets: Readonly<Record<number, readonly string[]>>;
+  /** Each element's custom states, by its index. */
+  states: Readonly<Record<number, readonly string[]>>;
+  /** Each registered property's name, in order. */
+  properties: readonly string[];
+}>;
+
+/**
+ * Opens the site's page at `path`, without the snapshot, with the snapshot's
+ * recorder, once its elements upgrade.
+ */
+async function readRecording(path: string): Promise<Recorded> {
+  const context = await browser.newContext({
+    viewport: { width: 800, height: 900 },
+  });
+
+  try {
+    await context.addInitScript(record, RECORDING);
+    const page = await context.newPage();
+    await page.goto(`${astroServer.url}${path}`);
+    await settle(page);
+
+    return await page.evaluate((name) => {
+      const { texts, internals, registered } = (
+        window as unknown as Record<string, Recording>
+      )[name]!;
+      const sheets: Record<number, string[]> = {};
+      const states: Record<number, string[]> = {};
+
+      [...document.querySelectorAll('*')].forEach((element, index) => {
+        const given = element.shadowRoot?.adoptedStyleSheets.flatMap(
+          (sheet) => texts.get(sheet) ?? [],
+        );
+        const own = internals.get(element)?.states;
+
+        if (given?.length) {
+          sheets[index] = given;
+        }
+
+        if (own?.size) {
+          states[index] = [...own].sort();
+        }
+      });
+
+      return {
+        sheets,
+        states,
+        properties: registered.map(({ name: property }) => property),
+      };
+    }, RECORDING);
+  } finally {
+    await context.close();
+  }
+}
+
+/**
+ * The serialized page's light DOM elements, without the elements that the
+ * snapshot adds: its declarative roots and its `@property` rules.
+ */
+function lightElementsOf(html: string): Element5[] {
+  return elementsOf(parse(html)).filter(
+    (element) => !isDeclarativeRoot(element) && !isPropertyRules(element),
+  );
+}
+
+describe('PL-7: the serialization', () => {
+  for (const path of ['', 'components/']) {
+    describe(`/${path}`, () => {
+      // A constant binding, which the rows below read.
+      const read: {
+        recorded?: Recorded;
+        elements?: Element5[];
+        html?: string;
+      } = {};
+
+      beforeAll(async () => {
+        read.recorded = await readRecording(path);
+        read.html = sitePage(path);
+        read.elements = lightElementsOf(read.html);
+      });
+
+      it("should hold each sheet's given text in its root, with the marker for :state()", () => {
+        const given = Object.fromEntries(
+          Object.entries(read.recorded!.sheets).map(([index, texts]) => [
+            index,
+            texts.map((text) =>
+              text.replaceAll(/:state\(([^)]+)\)/gu, `[${MARKER}~="$1"]`),
+            ),
+          ]),
+        );
+        const serialized = Object.fromEntries(
+          read.elements!.flatMap((element, index) => {
+            const root = element.childNodes.find(
+              (node): node is Template5 =>
+                'tagName' in node && isDeclarativeRoot(node),
+            );
+            const styles = root?.content.childNodes.flatMap((node) =>
+              'tagName' in node && node.tagName === 'style'
+                ? node.childNodes.map((text) =>
+                    'value' in text ? text.value : '',
+                  )
+                : [],
+            );
+
+            return styles?.length ? [[String(index), styles]] : [];
+          }),
+        );
+
+        expect(Object.keys(given).length).toBeGreaterThan(0);
+        expect(serialized).toEqual(given);
+      });
+
+      it('should mark each host with exactly its custom states', () => {
+        const markers = Object.fromEntries(
+          read.elements!.flatMap((element, index) => {
+            const marker = attributeOf(element, MARKER);
+            return marker ? [[String(index), marker.split(' ').sort()]] : [];
+          }),
+        );
+
+        expect(Object.keys(markers).length).toBeGreaterThan(0);
+        expect(markers).toEqual(read.recorded!.states);
+      });
+
+      it('should write each registered property as an @property rule in the head', () => {
+        const head = elementsOf(parse(read.html!)).find(
+          ({ tagName }) => tagName === 'head',
+        )!;
+        const rules = elementsOf(head)
+          .filter(({ tagName }) => tagName === 'style')
+          .flatMap(({ childNodes }) =>
+            childNodes.flatMap((text) =>
+              'value' in text
+                ? [...text.value.matchAll(/@property (--[\w-]+)/gu)]
+                : [],
+            ),
+          )
+          .map(([, name]) => name);
+
+        expect(rules.length).toBeGreaterThan(0);
+        expect(rules).toEqual([...new Set(read.recorded!.properties)]);
+      });
+    });
+  }
+
+  it('should leave each page of the site, without what it adds, as Astro wrote it', () => {
+    expect([...site.keys()]).toEqual([...siteAstro.keys()]);
+
+    for (const [page, html] of site) {
+      expect(strip(html), page).toBe(siteAstro.get(page));
+    }
+  });
+
+  it('should serialize the site to the same bytes a second time', async () => {
+    const again = await serializePages(SITE_ASTRO, SITE_BASE);
+
+    expect(again).toEqual(site);
+  });
+
+  it('should serialize the site to the same bytes with the network available', async () => {
+    const networked = await serializePages(SITE_ASTRO, SITE_BASE, {
+      isNetworkAllowed: true,
+    });
+
+    expect(networked).toEqual(site);
+  });
+
+  it('should leave each page of the fixture, without what it adds, as Astro wrote it', async () => {
+    const [pass, passAstro] = await Promise.all([
+      readPages(PASS),
+      readPages(PASS_ASTRO),
+    ]);
+
+    expect([...pass.keys()]).toEqual([...passAstro.keys()]);
+
+    for (const [page, html] of pass) {
+      expect(strip(html), page).toBe(passAstro.get(page));
+    }
+  });
+
+  it("should keep a declaration that Chromium doesn't parse", async () => {
+    await expect(
+      readFile(join(PASS, 'edge/index.html'), 'utf8'),
+    ).resolves.toContain('-moz-osx-font-smoothing:grayscale');
+  });
+
+  describe('a build that fails', () => {
+    const output = inject('fixtureFailOutput') ?? '';
+
+    for (const failure of [
+      'css-text/index.html: x-odd: sheet 0 differs from its given text',
+      'delete-rule/index.html: x-odd: sheet 0 differs from its given text',
+      'grouping-rule/index.html: x-odd: sheet 0 differs from its given text',
+      'insert-rule/index.html: x-odd: sheet 0 differs from its given text',
+      'set-property/index.html: x-odd: sheet 0 differs from its given text',
+      'never/index.html: x-never is still undefined',
+      'writes/index.html: html > body > x-odd: added data-late=""',
+    ]) {
+      it(`should name ${failure.slice(0, failure.indexOf(':'))}`, () => {
+        expect(output).toContain(failure);
+      });
+    }
+
+    it('should write no page, the passing one included', async () => {
+      const [fail, failAstro] = await Promise.all([
+        readPages(FAIL),
+        readPages(FAIL_ASTRO),
+      ]);
+
+      expect(output).not.toBe('');
+      expect(fail.get('ok/index.html')).toBeDefined();
+      expect(fail).toEqual(failAstro);
+    });
+  });
+
+  describe('a page that requests another origin', () => {
+    let directory: string;
+    let requests: number;
+    let close: () => Promise<void>;
+
+    beforeAll(async () => {
+      const remote = createServer((_, response) => {
+        requests += 1;
+        response
+          .writeHead(200, { 'content-type': 'text/css' })
+          .end('x-odd{outline:1px solid red}');
+      });
+      await new Promise<void>((done) => {
+        remote.listen(0, '127.0.0.1', done);
+      });
+      const { port } = remote.address() as { port: number };
+      close = () =>
+        new Promise((done) => {
+          remote.close(() => done());
+        });
+
+      directory = await mkdtemp(
+        join(ROOT, 'tests', 'fixture', 'dist', 'remote-'),
+      );
+      await cp(PASS_ASTRO, directory, { recursive: true });
+      const edge = join(directory, 'edge/index.html');
+      await writeFile(
+        edge,
+        (await readFile(edge, 'utf8')).replace(
+          'http://127.0.0.1:1/remote.css',
+          `http://127.0.0.1:${port}/remote.css`,
+        ),
+      );
+    });
+
+    afterAll(async () => {
+      await close();
+      await rm(directory, { recursive: true, force: true });
+    });
+
+    it('should serialize it, and send no request out of the served build', async () => {
+      requests = 0;
+      const pages = await serializePages(directory, FIXTURE_BASE);
+
+      expect(pages.get('edge/index.html')).toContain('shadowrootmode');
+      expect(requests).toBe(0);
+    });
+
+    it('should send the request when the refusal is removed', async () => {
+      requests = 0;
+      await serializePages(directory, FIXTURE_BASE, { isNetworkAllowed: true });
+
+      expect(requests).toBeGreaterThan(0);
+    });
+  });
+});

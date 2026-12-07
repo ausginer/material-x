@@ -1,7 +1,7 @@
 /*
  * The chrome's layout. Before their definitions load, the material-x elements
  * draw their boxes from the shadow roots that the build serializes into each
- * page (`repo:RD-143`, prototype P2), so no rule here gives one. The window size
+ * page (`repo:RD-143` property 6), so no rule here gives one. The window size
  * class chooses the rail or the bar with no script (`repo:RD-139` property 3).
  */
 

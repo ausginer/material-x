@@ -8,8 +8,6 @@ import {
   url,
 } from '../site.ts';
 import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
-import { expandRailEarly } from '../chrome/rail-early.ts';
-import { MARKER } from '../snapshot/page.ts';
 import '../styles/chrome.styles.css';
 
 type Props = {
@@ -23,11 +21,6 @@ type Props = {
 
 const { title, section } = Astro.props;
 const schemeScript = `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`;
-// PROTOTYPE P2 of `repo:RD-143` (#570): Q2 (b), behind a flag.
-const railScript =
-  process.env['MX_SNAPSHOT_RAIL'] === 'b'
-    ? `(${expandRailEarly.toString()})(${JSON.stringify(MARKER)})`
-    : undefined;
 const githubLabel =
   starCount === null ? 'GitHub' : `GitHub ${starCount.toLocaleString('en')}`;
 ---
@@ -125,7 +118,6 @@ const githubLabel =
           </mx-navigation-item>
         ))}
       </mx-navigation-rail>
-      {railScript && <script is:inline set:html={railScript} />}
       <div class="content">
         <main
           data-pagefind-body={section ? '' : undefined}

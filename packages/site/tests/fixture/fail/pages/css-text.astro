@@ -1,0 +1,21 @@
+---
+// Fails: an assignment to a declaration block's cssText.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>css-text</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+      (
+        document.querySelector('x-odd')!.shadowRoot!.adoptedStyleSheets[0]!
+          .cssRules[0] as CSSStyleRule
+      ).style.cssText = 'display:inline';
+    </script>
+  </body>
+</html>

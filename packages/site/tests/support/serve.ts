@@ -28,19 +28,23 @@ async function resolveFile(root: string, path: string): Promise<string> {
 
 /**
  * Serves the built site at its base path, as GitHub Pages does: a directory
- * serves its `index.html`, and a missing file serves `404.html` with 404.
+ * serves its `index.html`, and a missing file serves `404.html` with 404, or
+ * nothing when the build has none.
  */
-export async function serveSite(root: string): Promise<SiteServer> {
+export async function serveSite(
+  root: string,
+  base: string = BASE,
+): Promise<SiteServer> {
   const requests: string[] = [];
   const server: Server = createServer((request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost');
 
-    if (!pathname.startsWith(BASE)) {
+    if (!pathname.startsWith(base)) {
       response.writeHead(404).end();
       return;
     }
 
-    const path = decodeURIComponent(pathname.slice(BASE.length));
+    const path = decodeURIComponent(pathname.slice(base.length));
     requests.push(path);
 
     void resolveFile(root, path)
@@ -55,7 +59,7 @@ export async function serveSite(root: string): Promise<SiteServer> {
       .catch(async () => {
         response
           .writeHead(404, { 'content-type': 'text/html' })
-          .end(await readFile(join(root, '404.html')));
+          .end(await readFile(join(root, '404.html')).catch(() => ''));
       });
   });
 
@@ -67,7 +71,7 @@ export async function serveSite(root: string): Promise<SiteServer> {
   const port = typeof address === 'object' && address ? address.port : 0;
 
   return {
-    url: `http://127.0.0.1:${port}${BASE}`,
+    url: `http://127.0.0.1:${port}${base}`,
     requests,
     close: () =>
       new Promise((resolve, reject) => {

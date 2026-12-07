@@ -1,0 +1,18 @@
+---
+// Fails: a script writes an attribute on a host.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>writes</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+      document.querySelector('x-odd')!.setAttribute('data-late', '');
+    </script>
+  </body>
+</html>

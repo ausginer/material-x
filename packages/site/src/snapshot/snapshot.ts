@@ -1,17 +1,14 @@
 /*
- * PROTOTYPE P2 of `repo:RD-143` (#570): the site's build serializes each
- * element's upgraded shadow root into the page that the build wrote, as a
- * declarative root. It serves the built pages, opens each in Chromium at rest,
- * checks that no script changed the page, and writes each open root, each
- * element's custom states as a marker and the registered custom properties
- * into the page's HTML. It imports no material-x module and names no element.
+ * The site's build serializes each element's upgraded shadow root into the
+ * page that the build wrote, as a declarative root (`repo:RD-143` property 2).
+ * It serves the built pages, opens each in Chromium at rest, checks that no
+ * script changed the page, and writes each open root, each element's custom
+ * states as a marker and the registered custom properties into the page's
+ * HTML. It imports no material-x module and names no element.
  *
  * Run as `node src/snapshot/snapshot.ts <dist> <base>`; the integration in
  * `integration.ts` runs it at the end of `astro build`. Node runs it rather
  * than Vite, so each function of `page.ts` reaches the page as it is written.
- *
- * - `MX_SNAPSHOT_REPORT=<file>` writes what each page found as JSON, writes no
- *   page and fails on nothing.
  */
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -40,11 +37,19 @@ const BOUND = 10_000;
 type Element5 = DefaultTreeAdapterMap['element'];
 type Node5 = DefaultTreeAdapterMap['node'];
 
-export type PageReport = Readonly<{
+type PageReport = Readonly<{
   page: string;
   unrest: Unrest;
   changes: readonly Change[];
   serialization: Serialization;
+}>;
+
+export type SnapshotOptions = Readonly<{
+  /**
+   * Lets the pages' requests to other origins through. The build refuses
+   * them, and the rows compare the two serializations.
+   */
+  isNetworkAllowed?: boolean;
 }>;
 
 const TYPES: Readonly<Record<string, string>> = {
@@ -178,24 +183,40 @@ function describeFailures(report: PageReport): string[] {
   ].map((failure) => `${page}: ${failure}`);
 }
 
-/** Serializes every page of `dir`, and returns what each one found. */
-export async function snapshot(
+/**
+ * Serializes every page of `dir`, and returns each page's HTML as serialized,
+ * by its path under `dir`. It writes nothing.
+ */
+export async function serializePages(
   dir: string,
   base: string,
-  { isReport = false }: Readonly<{ isReport?: boolean }> = {},
-): Promise<PageReport[]> {
+  { isNetworkAllowed = false }: SnapshotOptions = {},
+): Promise<Map<string, string>> {
   const server = await serve(dir, base);
-  const browser = await chromium.launch();
+  const { origin } = new URL(server.url);
+  const browser = await chromium.launch(
+    isNetworkAllowed
+      ? {}
+      : // No host name resolves, so not even a preconnect leaves the machine.
+        { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] },
+  );
   const context = await browser.newContext({ viewport: VIEWPORT });
-  const reports: PageReport[] = [];
+  const pages = new Map<string, string>();
   const failures: string[] = [];
 
   await context.addInitScript(record, RECORDING);
 
-  /** Serializes one page, and writes it when nothing fails. */
+  if (!isNetworkAllowed) {
+    await context.route('**/*', async (route) => {
+      await (new URL(route.request().url()).origin === origin
+        ? route.continue()
+        : route.abort('blockedbyclient'));
+    });
+  }
+
+  /** Serializes one page, and keeps it when nothing fails. */
   const serializePage = async (page: string) => {
-    const file = join(dir, page);
-    const html = await readFile(file, 'utf8');
+    const html = await readFile(join(dir, page), 'utf8');
     const tab = await context.newPage();
     const path = page.replace(/(^|\/)index\.html$/u, '$1');
 
@@ -207,17 +228,20 @@ export async function snapshot(
       RECORDING,
       MARKER,
     ] as const);
-    const report = { page, unrest, changes, serialization };
 
-    reports.push(report);
     await tab.close();
 
-    const pageFailures = describeFailures(report);
+    const pageFailures = describeFailures({
+      page,
+      unrest,
+      changes,
+      serialization,
+    });
 
     if (pageFailures.length > 0) {
       failures.push(...pageFailures);
-    } else if (!isReport) {
-      await writeFile(file, splice(html, serialization));
+    } else {
+      pages.set(page, splice(html, serialization));
     }
   };
 
@@ -232,24 +256,33 @@ export async function snapshot(
     await server.close();
   }
 
-  if (failures.length > 0 && !isReport) {
+  if (failures.length > 0) {
     throw new Error(`The snapshot failed:\n${failures.join('\n')}`);
   }
 
-  return reports;
+  return pages;
+}
+
+/**
+ * Serializes every page of `dir` and writes them, or, when any page fails,
+ * writes none and throws with every failure named.
+ */
+export async function snapshot(dir: string, base: string): Promise<number> {
+  const pages = await serializePages(dir, base);
+
+  await Promise.all(
+    pages.entries().map(([page, html]) => writeFile(join(dir, page), html)),
+  );
+
+  return pages.size;
 }
 
 if (import.meta.main) {
   const [dir = 'dist', base = '/'] = process.argv.slice(2);
-  const reportFile = process.env['MX_SNAPSHOT_REPORT'];
   const started = performance.now();
-  const reports = await snapshot(dir, base, { isReport: Boolean(reportFile) });
-
-  if (reportFile) {
-    await writeFile(reportFile, JSON.stringify(reports, null, 2));
-  }
+  const count = await snapshot(dir, base);
 
   process.stdout.write(
-    `snapshot: ${reports.length} pages of ${relative(process.cwd(), dir) || '.'} in ${Math.round(performance.now() - started)} ms\n`,
+    `snapshot: ${count} pages of ${relative(process.cwd(), dir) || '.'} in ${Math.round(performance.now() - started)} ms\n`,
   );
 }

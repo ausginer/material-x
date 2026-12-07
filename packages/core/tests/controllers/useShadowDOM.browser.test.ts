@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { useShadowDOM } from '../../src/controllers/useShadowDOM.ts';
-import { host } from '../browser.ts';
+import { ControlledElement } from '../../src/element.ts';
+import { cleanupDOM, defineCE, host, nameCE } from '../browser.ts';
 
 function createTemplate(html: string): HTMLTemplateElement {
   const template = document.createElement('template');
@@ -55,5 +56,82 @@ describe('useShadowDOM', () => {
     );
 
     expect(ids).toEqual(['first', 'second']);
+  });
+
+  describe('over a declarative root', () => {
+    afterEach(cleanupDOM);
+
+    /**
+     * An undefined element with a declarative root that holds `tree`, the
+     * element at `focused` in it focused, and its definition, whose root
+     * clones `template`.
+     */
+    function prepare(tree: string, focused: string, template: string) {
+      const name = nameCE();
+      const container = document.createElement('div');
+      container.setHTMLUnsafe(
+        `<${name}><template shadowrootmode="open" shadowrootdelegatesfocus>${tree}</template></${name}>`,
+      );
+      const element = container.firstElementChild!;
+      document.body.append(container);
+      element.shadowRoot!.querySelector<HTMLElement>(focused)!.focus();
+      const cloned = createTemplate(template);
+
+      return {
+        element,
+        define: () => {
+          defineCE(
+            name,
+            class extends ControlledElement {
+              constructor() {
+                super();
+                useShadowDOM(this, [cloned], [], { delegatesFocus: true });
+              }
+            },
+          );
+        },
+      };
+    }
+
+    it('should focus the element at the focused place in the new tree', async () => {
+      const { element, define } = prepare(
+        '<span></span><div><a href="#a">a</a><a href="#b" id="old">b</a></div>',
+        '#old',
+        '<span></span><div><a href="#a">a</a><a href="#b" id="new">b</a></div>',
+      );
+
+      define();
+      await Promise.resolve();
+
+      expect(document.activeElement).toBe(element);
+      expect(element.shadowRoot!.activeElement?.id).toBe('new');
+    });
+
+    it('should find the place when style elements follow the tree', async () => {
+      const { element, define } = prepare(
+        '<a href="#a">a</a><a href="#b" id="old">b</a><style>a{color:red}</style>',
+        '#old',
+        '<a href="#a">a</a><a href="#b" id="new">b</a>',
+      );
+
+      define();
+      await Promise.resolve();
+
+      expect(element.shadowRoot!.activeElement?.id).toBe('new');
+    });
+
+    it('should focus nothing when nothing in the root was focused', async () => {
+      const { element, define } = prepare(
+        '<a href="#a" id="old">a</a>',
+        '#old',
+        '<a href="#a" id="new">a</a>',
+      );
+
+      (document.activeElement as HTMLElement).blur();
+      define();
+      await Promise.resolve();
+
+      expect(element.shadowRoot!.activeElement).toBeNull();
+    });
   });
 });

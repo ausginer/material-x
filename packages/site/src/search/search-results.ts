@@ -97,8 +97,7 @@ export async function connectResults(view: SearchView): Promise<void> {
 
   const status = view.querySelector('[role="status"]')!;
   // The list is created here, with its definition, so that no page holds an
-  // element whose definition it doesn't load (`repo:RD-143` property 2,
-  // prototype P2).
+  // element whose definition it doesn't load (`repo:RD-143` property 2).
   const list = document.createElement('mx-list');
   view.append(list);
   let firstURL: string | undefined;

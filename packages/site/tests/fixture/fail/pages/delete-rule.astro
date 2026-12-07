@@ -1,0 +1,20 @@
+---
+// Fails: the sheet's deleteRule.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>delete-rule</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+      document
+        .querySelector('x-odd')!
+        .shadowRoot!.adoptedStyleSheets[0]!.deleteRule(0);
+    </script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 /*
- * PROTOTYPE P2 of `repo:RD-143` (#570): the functions that the snapshot runs
- * in each built page, in Chromium. Playwright sends each function's source to
+ * The functions that the snapshot runs in each built page, in Chromium
+ * (`repo:RD-143` property 2). Playwright sends each function's source to
  * the page, so each one is self-contained: it reads nothing of this module but
  * its parameters, and declares its helpers inside.
  */
@@ -9,8 +9,6 @@
 export type Recording = Readonly<{
   /** The text that each sheet was given, by `replaceSync` or `replace`. */
   texts: WeakMap<CSSStyleSheet, string>;
-  /** The sheets whose rules a script changed after their text was given. */
-  changed: WeakSet<CSSStyleSheet>;
   /** Each element's `ElementInternals`, for its custom states. */
   internals: WeakMap<Element, ElementInternals>;
   /** Each `CSS.registerProperty` call's definition, in order. */
@@ -31,8 +29,6 @@ export type Unrest = Readonly<{
   focused: string | null;
   runningAnimations: readonly string[];
   scrolled: boolean;
-  /** Open popovers, which `repo:RD-143` property 2 allows, for the report. */
-  openPopovers: readonly string[];
 }>;
 
 /** One element of the page's light DOM that the snapshot writes on. */
@@ -52,49 +48,36 @@ export type Serialization = Readonly<{
   properties: string;
   /** The sheets that can't be serialized, and why. */
   failures: readonly string[];
-  /** Each root's sheets' text: host, given text and the CSSOM's text. */
-  sheets: ReadonlyArray<
-    Readonly<{ host: string; index: number; given: string; cssom: string }>
-  >;
 }>;
 
 /**
  * Wraps the calls whose results a declarative root can't read back: a sheet's
- * given text, a change of its rules, `attachInternals` and
- * `CSS.registerProperty`. It runs before the page's scripts.
+ * given text, `attachInternals` and `CSS.registerProperty`. It runs before the
+ * page's scripts.
  */
 export function record(name: string): void {
   const texts = new WeakMap<CSSStyleSheet, string>();
-  const changed = new WeakSet<CSSStyleSheet>();
   const internals = new WeakMap<Element, ElementInternals>();
   const registered: PropertyDefinition[] = [];
   const sheet = CSSStyleSheet.prototype;
-  // The engine's own methods, which each recording one calls.
+  // The engine's own methods, which each recording one calls with the
+  // receiver that the page called it on.
   const native = {
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call(this, …)`
     replaceSync: sheet.replaceSync,
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call(this, …)`
     replace: sheet.replace,
-    insertRule: sheet.insertRule,
-    deleteRule: sheet.deleteRule,
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call(this)`
     attachInternals: HTMLElement.prototype.attachInternals,
   };
 
   sheet.replaceSync = function replaceSync(this: CSSStyleSheet, text: string) {
     texts.set(this, text);
-    changed.delete(this);
     native.replaceSync.call(this, text);
   };
   sheet.replace = function replace(this: CSSStyleSheet, text: string) {
     texts.set(this, text);
-    changed.delete(this);
     return native.replace.call(this, text);
-  };
-  sheet.insertRule = function insertRule(this: CSSStyleSheet, rule, index) {
-    changed.add(this);
-    return native.insertRule.call(this, rule, index);
-  };
-  sheet.deleteRule = function deleteRule(this: CSSStyleSheet, index) {
-    changed.add(this);
-    native.deleteRule.call(this, index);
   };
 
   HTMLElement.prototype.attachInternals = function attachInternals(
@@ -112,7 +95,7 @@ export function record(name: string): void {
   };
 
   Object.defineProperty(window, name, {
-    value: { texts, changed, internals, registered },
+    value: { texts, internals, registered },
   });
 }
 
@@ -191,14 +174,6 @@ export async function checkRest(bound: number): Promise<Unrest> {
         return `${target ? describe(target) : '?'}: ${animation.constructor.name}`;
       }),
     scrolled: scrollX !== 0 || scrollY !== 0,
-    openPopovers: all()
-      .filter((element) => element.matches(':popover-open'))
-      .map((element) => {
-        const root = element.getRootNode();
-        return root instanceof ShadowRoot
-          ? `${describe(root.host)} > ${describe(element)}`
-          : describe(element);
-      }),
   };
 }
 
@@ -276,24 +251,18 @@ export function findChanges(html: string): Change[] {
 /**
  * Serializes every open shadow root of the page: each root of the light DOM
  * as a declarative root for its host's start tag, each nested one inside it.
- * Each root's sheets are `<style>`s at its start, with `:state(x)` read as
- * `[marker~="x"]`, and each element's states are its marker. It changes the
- * running page, which the snapshot then closes.
+ * Each root's sheets are `<style>`s after its own nodes, in adoption order,
+ * with `:state(x)` read as `[marker~="x"]`, and each element's states are its
+ * marker. It changes the running page, which the snapshot then closes.
  */
 export function serialize([name, marker]: readonly [
   name: string,
   marker: string,
 ]): Serialization {
-  const { texts, changed, internals, registered } = (
+  const { texts, internals, registered } = (
     window as unknown as Record<string, Recording>
   )[name]!;
   const failures: string[] = [];
-  const sheets: Array<{
-    host: string;
-    index: number;
-    given: string;
-    cssom: string;
-  }> = [];
   const describe = (element: Element): string => {
     const id = element.id ? `#${element.id}` : '';
     return `${element.localName}${id}`;
@@ -320,11 +289,12 @@ export function serialize([name, marker]: readonly [
 
   const readMarker = (text: string) =>
     text.replaceAll(/:state\(([^)]+)\)/gu, `[${marker}~="$1"]`);
+  const rulesOf = (sheet: CSSStyleSheet) =>
+    [...sheet.cssRules].map((rule) => rule.cssText).join('\n');
 
   for (const root of roots) {
     const styles = root.adoptedStyleSheets.flatMap((sheet, index) => {
       const given = texts.get(sheet);
-      const cssom = [...sheet.cssRules].map((rule) => rule.cssText).join('\n');
 
       // A constructed sheet that was never given a text is empty, and adds
       // nothing to the root.
@@ -334,22 +304,29 @@ export function serialize([name, marker]: readonly [
 
       if (given === undefined) {
         failures.push(
-          `${describe(root.host)}: sheet ${index} has no given text; its CSSOM has ${sheet.cssRules.length} rules: ${cssom.slice(0, 120)}`,
+          `${describe(root.host)}: sheet ${index} has no given text, and ${sheet.cssRules.length} rules`,
         );
-      } else if (changed.has(sheet)) {
+        return [];
+      }
+
+      // The rules that the given text parses to in this page, against the
+      // sheet's rules now: a script that changed the sheet by any path, a
+      // rule's declarations included, makes them differ.
+      const parsed = new CSSStyleSheet();
+      parsed.replaceSync(given);
+
+      if (rulesOf(parsed) !== rulesOf(sheet)) {
         failures.push(
-          `${describe(root.host)}: sheet ${index} was changed after its text`,
+          `${describe(root.host)}: sheet ${index} differs from its given text`,
         );
-      } else {
-        sheets.push({ host: describe(root.host), index, given, cssom });
       }
 
       const style = document.createElement('style');
-      style.textContent = readMarker(given ?? cssom);
+      style.textContent = readMarker(given);
       return [style];
     });
 
-    root.prepend(...styles);
+    root.append(...styles);
   }
 
   const statesOf = (element: Element): string | null => {
@@ -402,5 +379,5 @@ export function serialize([name, marker]: readonly [
     )
     .join('');
 
-  return { elements: serialized, properties, failures, sheets };
+  return { elements: serialized, properties, failures };
 }

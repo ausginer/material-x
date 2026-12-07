@@ -23,7 +23,7 @@ if (isApple) {
 
 /**
  * The view is docked on the bar in medium and wider windows. The page's HTML
- * docks it, as the snapshot's viewport does (`repo:RD-143`, prototype P2).
+ * docks it, as the snapshot's viewport does (`repo:RD-143` property 2).
  */
 function updateLayout(): void {
   if (dockedWindow.matches) {

@@ -480,3 +480,143 @@ The other two conditions weren't reached:
 - **Builds:** core and material-x built. The site builds with the snapshot, with Q2 (b) and without the snapshot.
 - **The site's `just test`, in Chromium:** 98 of 100. G3 at 840px with scripts off and G5 at 1280px fail, as above.
 - **The probes** ran in Chromium, Firefox and WebKit through Playwright, P2-a, P2-b and P2-d in Chromium. Material-x's and core's suites weren't run: P2 changes neither package's source, except the removal of P1's `prerender` entry.
+
+# Production
+
+**The production unit of [`repo:RD-143`](../decisions/RD-143.md) (#570),** as the plan's [_After P2_](prerender-links-plan.md#after-p2-the-production-unit-2026-12-07) states it, with `RD-143` as amended a third time and `repo:RD-139` property 4 as restated, at `cfdd5065f`. Built by the implementer on 2026-12-07, on `material-x/prerender-links-1`, after merging `origin/main` at `948d3d269`. No file says `PROTOTYPE` now.
+
+## The result in short
+
+- **Every row of _After P2_ has a test, and each passes in Chromium:** 226 of the site's rows, 106 of them new (`checks/production-rows-chromium.txt`), and core's 317 controller tests, 3 of them new. Firefox and WebKit run in CI.
+- **Each witness that the plan names fails its row** (`checks/production-witnesses.txt`).
+- **The cost:** about 173.5 kB raw and 7.1 kB brotli on each page, as in P2. The snapshot adds 2.7 to 3.6 s to a 4 s `astro build` of six pages. The six link elements grow by 116 to 133 B brotli each, and `useShadowDOM`'s entry by 111 B, for property 4's focus restore (`checks/production-cost.txt`).
+- **The stopping boundary wasn't reached.**
+
+## The merge of `main`
+
+- **One conflict,** in `packages/site/src/styles/chrome.styles.css`. On `main`, #586 rewrote the rail's and the bar's `:not(:defined)` rules for a rail that is always collapsed. P2 had removed those rules. `RD-143` property 6's side is kept, as the plan's design says, so the file has no `:not(:defined)` rule.
+- **`main`'s side for the rail:** `rail-expansion.ts` is gone, and G3 and G5 are as #586 wrote them.
+- **After the merge, before any change,** the site's G3 failed its eight rows with scripts off at 600px and wider. `fabWidth` read 0, because G3 measures a `display: contents` host by its root's first element, and that element was a `<style>` in P2's roots. With the styles at the end of each root, G3 passes. No package row failed.
+- **#580's composed templates and `@withParts`** change nothing for the snapshot. PL-2's rows hold, so the stopping boundary's first condition isn't reached.
+
+## What changed from P2
+
+The design is _After P2_'s, with no departure:
+
+- **`page.ts`:**
+  - the recorder keeps the given texts, the internals and the registrations. It doesn't wrap `insertRule` or `deleteRule` any more;
+  - `serialize` compares each adopted sheet's rules with the rules that a new sheet parses from its given text, in the same page, and a difference fails the page with the element and the sheet's index;
+  - the `<style>`s are appended after the root's own nodes;
+  - the report-only fields are gone (`sheets`, `openPopovers`);
+  - each `@typescript-eslint/unbound-method` report on the recorder's kept native methods has a disable comment that gives the reason.
+- **`snapshot.ts`:**
+  - `serializePages` serializes every page and returns the HTML, writing nothing;
+  - `snapshot` writes the pages only when every page has passed, and otherwise throws with every failure named;
+  - Playwright's routing aborts every request whose origin isn't the served build's, and Chromium's `--host-resolver-rules` resolves no host but `127.0.0.1`, so a page's `preconnect` doesn't leave the machine either;
+  - the `isNetworkAllowed` option turns both off. Only the rows use it;
+  - `MX_SNAPSHOT_REPORT`'s report mode is gone, because no row reads it.
+- **`integration.ts`:** `MX_SNAPSHOT=off` stays, because the rows build the site's pages without the snapshot to compare with.
+- **Removed:**
+  - `src/chrome/rail-early.ts`, and `Page.astro`'s `MX_SNAPSHOT_RAIL` flag and its imports;
+  - G5's skip of a root's style and link elements in `chrome.node.test.ts`. G5 measures a root's first element again.
+- **`@ydinjs/core`'s `useShadowDOM`:** the focus restore stays, without its skip of style and link elements. A serialized root's styles come after the template's nodes, so a child's index in the old root is its index in the new one. Its comment no longer says `PROTOTYPE P1`.
+- **The site's `devDependencies`:**
+  - `playwright` 1.65.0 and `parse5` 8.1.1, at the root's versions;
+  - `pngjs` 7.0.0 and `@types/pngjs` 6.0.5, which the drawing rows use to compare the pixels inside each box. Before this, `pngjs` was only a transitive dependency.
+- **Comments:** `search-entry.ts`, `search-results.ts` and `chrome.styles.css` cite `RD-143`'s properties in place of prototype P2.
+
+## The fixture
+
+`packages/site/tests/fixture/` is an Astro project that the site's own integration serializes, at the base `/fixture/`. It isn't published. Its `astro.config.ts` chooses its pages through `SNAPSHOT_FIXTURE`:
+
+- **`pass/`** serializes:
+  - `links` holds `mx-link-icon-button` with `download`, `target` and `aria-label`, `mx-link-card`, and a selected and a `target` `mx-list-link-item`;
+  - `contexts` holds the contexts that _After P1_ lists: each `color` and `size` of the two buttons, `shape="square"`, the icon button's `width`, the FAB's `extended` by `size`, the card's variants, a selected and an unselected list item, and a selected and an unselected navigation item in a collapsed rail, an expanded rail and a bar;
+  - `edge` holds the fixture's own elements from `elements.ts`, an elevated `mx-link-button` and a stylesheet at `http://127.0.0.1:1/remote.css`. Its own elements are `x-pop`, whose popover opens on connection and draws nothing, as `mx-top-app-bar`'s sentinel does; `x-odd`, which has a Chromium-unparsed declaration, a custom state and a grouping rule; and `x-late`, which writes its state in a later task.
+- **`fail/`** makes the build fail. It has `ok`, `never`, `writes`, and one page for each of the five ways to change a sheet: `insert-rule`, `delete-rule`, `grouping-rule`, `set-property` and `css-text`.
+
+The rows' global setup, `tests/support/build-site.node.ts`, also builds these into `tests/fixture/dist/` on each run, which `.gitignore` ignores:
+
+- the site without the snapshot (`site-astro`);
+- the passing fixture with and without the snapshot (`pass`, `pass-astro`);
+- the failing fixture without the snapshot (`fail-astro`);
+- the failing fixture with it (`fail`). This build is expected to fail, and its output is given to the rows.
+
+## The rows
+
+The tests are in three files:
+
+- `tests/rows/snapshot.node.test.ts`, the site's pages, in each engine;
+- `tests/rows/snapshot-fixture.node.test.ts`, the fixture's pages, in each engine;
+- `tests/snapshot.node.test.ts`, the rows that read the builds, once, in the Chromium project. `.scripts/vitest-config.ts` adds it beside `gates.node.test.ts`.
+
+| Row | Tests |
+| --- | --- |
+| PL-1 | Home and Components at 1280px, scripts off and with the definitions held. Each `mx-link-button`, `mx-link-fab` and rail `mx-navigation-item` has the upgraded element's aria snapshot, which is a `link` with its name, and the same anchor attributes. The Tab order is the upgraded one, with each link reached once. A click and Enter follow `href` for each element type, a bar item at 412px included. A selected item's anchor has `aria-current="page"`. The fixture's `links` page does the same for the other three elements, with `download`, `target`, `aria-label` and `aria-current`. |
+| PL-2 | After the upgrade, every root's `getHTML()`, nested ones included, is the root on the page without the snapshot: on Home and Components, and on the fixture's three pages. In the build: each of the six elements' roots declares `shadowrootdelegatesfocus`, and each root's `<style>`s are its last children, on the site and the fixture. |
+| PL-3 | Home and Components at 412, 800 and 1280px, and the fixture's three pages at 1280px, scripts off and held, against the upgraded page. The border box of each host and anchor is compared, and so is every pixel inside those boxes. An image difference counts only when a second pair of pages repeats it. The elevated link button's `box-shadow` before the upgrade is its shadow after. |
+| PL-4 | The focus row is on a serialized anchor of each of the site's three link elements. After the upgrade, the focus is on the host and the root's anchor, and `host.focus()` delegates to the anchor. The layout is read before the definitions, after 100 microtask turns in the defining task, and in the first frame. It is read on Home and Components at 800 and 1280px and on the fixture's `contexts`, with the containers first and with the items first. Witness: on the fixture's `edge`, only `x-late` differs after the microtasks. |
+| PL-5 | A Node row finds no `prerender` in material-x's `exports`, `files` or `files.json`. A second one finds that no built `.js` file of material-x imports `playwright`, `parse5` or a `snapshot` module. The size bench, the bytes and the time are in the next section. |
+| PL-6 | G1, G3 and G5 pass as `main` states them. With scripts off, PL-1 follows every chrome link type. `chrome.styles.css` has no `:not(:defined)` and no `::part(impl)` of a navigation item, rail or bar. With the definitions held, at 412 and 1280px, no host's marker differs from the page's HTML. |
+| PL-7 | On Home and Components: each root's `<style>`s are the recorder's given texts, in order, with the marker for `:state()`; each host's marker is its custom states; each registered property is an `@property` rule in `<head>`. Each site and fixture page, without what the snapshot adds, is byte for byte what Astro wrote. A second serialization, and one with the refusal removed and the network available, give the site's bytes. The Chromium-unparsed declaration is in `x-odd`'s root. The failing build names all seven failures, and every page of `fail/`, `ok` included, is Astro's. `edge` with a counting server in place of the remote stylesheet is serialized with 0 requests, and with 1 or more once the refusal is removed. The popover is closed before the upgrade and open after it. |
+
+## Witnesses
+
+From `checks/production-witnesses.txt`. Each was run in Chromium, over a fresh build:
+
+| Mutation | Fails |
+| --- | --- |
+| No marker on the hosts | 19 PL-3 rows, on the site and the fixture |
+| No `shadowrootdelegatesfocus` | PL-2's two build rows, and PL-4's focus row for `mx-navigation-item` |
+| `<style>`s at the start of the root | PL-2's two build rows on style placement |
+| `useShadowDOM`'s focus restore removed | PL-4's three focus rows, and core's two new tests |
+| The rule comparison removed | PL-7's five changed-sheet rows |
+| Each page written as soon as it passes | PL-7's _write no page_ row. Two other rows fail as a side effect, because the mutation also writes into the directories that they read |
+| The refusal removed | PL-7's _no request out of the served build_ |
+| `x-late`'s state written in a later task | This is the row itself: only `x-late` differs after the microtasks |
+
+**The PL-4 focus row was strengthened by its witness.** Without `shadowrootdelegatesfocus`, it at first passed, because the focus restore lands the focus on the anchor whether or not the root delegates. The row now also blurs and calls `host.focus()`. Without the attribute, the navigation item fails that check. The link button and the FAB still pass it, so something else in their code delegates the host's focus. PL-2's build rows catch the missing attribute for all six elements.
+
+## PL-5 — the weight, the time and the size
+
+From `checks/production-cost.txt`.
+
+- **Bytes added, raw / gzip / brotli:**
+  - the home page: 173,527 / 10,291 / 7,053;
+  - the largest page, `/components/`: 173,527 / 10,295 / 7,076.
+  - Every page adds the same within about 100 bytes, because the roots are the chrome's.
+- **Time:** `astro build` takes 4.0 to 4.7 s without the snapshot and 7.3 to 8.2 s with it. The snapshot logs 2.7 to 3.6 s for six pages, Chromium's start included.
+- **Size, Brotli bytes, against the merge base `948d3d269`:**
+  - the link button +124, the link icon button +130, the link FAB +116, the link card +133, the list link item +121 and the navigation item +127;
+  - `complete` +48;
+  - core's `controllers/useShadowDOM.js` grows from 144 to 255 (+111).
+  - Every one of these changes is `useShadowDOM`'s focus restore, property 4's handling. `RD-143` sets no ceiling.
+
+## Readings and limits
+
+- **Site scripts that write before the upgrade.** Under 600px, `search-entry.ts` removes `layout="docked"` from `mx-search-view` before the elements upgrade, as P2-c recorded. That is an attribute of the page's, and no element's custom state. PL-6's row on the state reads the markers, which no script changes. PL-3 holds at 412px, where the view is closed.
+- **`::part(impl)` in `chrome.styles.css`.** The two rules on `mx-search-bar` and `mx-search-view` anchor the search view. They hold the same before and after the upgrade, and they place no navigation item. `RD-143` property 6 removes the rules by which P1 placed a navigation item, and PL-6's row reads it so. The plan's row says _no `::part(impl)` rule for a serialized element_. If it means every such rule, these two need a ruling.
+- **PL-4's microtasks** are a chain of 100 `await`s in the defining task. A definition that queues a deeper chain would be read early.
+- **The fixture's failing build** waits the snapshot's 10 s bound on its `never` page, which adds about 10 s to each run of the site's rows.
+- **Engines.** I ran every row in Chromium only. Firefox and WebKit run the two `rows/` files in CI.
+
+## The stopping boundary
+
+Not reached:
+
+- After the merge, each root upgrades to the root on the page without the snapshot (PL-2).
+- No element's script writes outside its root. The serialization's unchanged-page check passes on every site page.
+- No serialized element draws differently before its upgrade in Chromium, and no image difference repeated.
+- The bytes with the network available are the same.
+- No row that passes on `main` fails.
+
+## Checks run
+
+- Format, lint and typecheck of every changed file, as `handoff.md` says:
+  - `just lint` passes on the site's and core's changed files and on `.scripts/vitest-config.ts`;
+  - the `.astro` and `.css` files were formatted. The site's lint configuration ignores them;
+  - the site's `just typecheck`, tsrs and `astro check`, has 0 errors. Core's typecheck passes.
+- **Tests, in Chromium:**
+  - the site's `just test --project rows`: 8 files, 226 passed;
+  - core's controller tests: 317 passed, the 3 new `useShadowDOM` tests included.
+- **Builds:** macros, the Vite plugins, the size-limit preset, box-quad, core, tproc and material-x; the site with the snapshot, and without it; and the fixture.

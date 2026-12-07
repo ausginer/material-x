@@ -1,7 +1,8 @@
 /*
- * PROTOTYPE P2 of `repo:RD-143` (#570): the Astro integration that serializes
- * the built pages' shadow roots at the end of `astro build`. It adds nothing
- * to the pages' client code. `MX_SNAPSHOT=off` builds the pages without it.
+ * The Astro integration that serializes the built pages' shadow roots at the
+ * end of `astro build` (`repo:RD-143` property 2). It adds nothing to the
+ * pages' client code. `MX_SNAPSHOT=off` builds the pages without it, which
+ * the rows use to read the pages as Astro wrote them.
  */
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
