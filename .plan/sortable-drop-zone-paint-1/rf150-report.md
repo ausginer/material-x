@@ -26,3 +26,28 @@ The implementer's report for `repo:RF-150` at revision 0, the entry's text on `m
 ## Not read
 
 CI's history of the row, Firefox under the same load, and Safari.
+
+## `reviewer-1`: the row reads the first 100 ms of the pending commit (2026-12-07)
+
+**Implemented 2026-12-07 by the implementer,** on the coordinator's task for `reviewer-1` (tier B) of the [feature proof](../reviews/sortable-drop-zone-paint-1/feature-proof-claude.md) committed at `1d9d3e56a`, `repo:RF-150` with decisions at `1d9d3e56a`. The branch merges `origin/main` at `a73c67d11` (`f48414b96`), and the change is `9378d2c4b`. It replaces the repair above, whose commit came two frames after `reorder`, so the row read only the handler and one frame.
+
+**The change.** `commitLater` in `tests/list/sortable-list.browser.test.ts` commits the move in the first frame after a frame that came `PENDING` (100 ms) or more after `reorder`. Each frame, its callback runs before the reader's, because its `reorder` listener is added first. So the reader reads the handler, every frame before the commit, and that frame among them. The row reads:
+
+- **at least two values however long a frame takes,** the handler's and the first frame's, because the commit comes no earlier than the second frame. So the load reading's fix stands: the count doesn't depend on a frame's length;
+- **and a last read 100 ms or more after `reorder`,** as the row at `614c22266` did with its 100 ms `setTimeout` commit, so a drop zone that stops painting in the first 100 ms of the commit fails it.
+
+The bound left is the list's `COMMIT_TIMEOUT` of 500 ms. If the frame that ends the 100 ms came after 500 ms, the list would end the wait first, and the row would fail with its message naming the frames. Both drop-zone rows that use the helper, the pointer drop's and the key move's, get the change. No row repeats or retries.
+
+**The mutations,** with the reviewer's [`run.sh`](../reviews/sortable-drop-zone-paint-1/probes/run.sh), one run each, over the file's 11 drop-zone rows ([transcript](checks/reviewer-1-runs.txt)):
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| none | 11 passed | 11 passed | 11 passed |
+| hidden: the placeholder has no fill | 7 fail, the pending-commit row with `frames read: [false,false,false,false,false,false,false,false]` | the same 7, eight `false` | the same 7, nine `false` |
+| late: the drop zone hidden 50 ms after `reorder` | 1 fails: the pending-commit row, `frames read: [true,true,true,true,false,false,false,false]` | the same row, the same reads | 2 fail: the same row, `[true,true,true,true,false,false,false]`, and _"…after a disconnection during the commit of a key move"_ |
+
+WebKit's second `late` row is the one that the reviewer read under `late` with the file at `614c22266`, a side effect of the mutation's 50 ms timer.
+
+**Other checks.** Chromium, `tests/list`: `Test Files 5 passed (5)`, `Tests 312 passed (312)`. Format, lint and typecheck pass on the changed file.
+
+**Not read.** The row under load again. It wasn't rerun, because a loaded machine would disturb the other slots' runs. The argument above stands in for it: the number of reads is fixed by frames and not by time.
