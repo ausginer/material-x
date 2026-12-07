@@ -26,7 +26,9 @@ def run(label):
 
 try:
     data = json.loads(saved)
-    data.pop('targets')
+    # Only the lint overrides go: #596's typecheck target stays.
+    for target in ['lint', 'lint:fix']:
+        data['targets'].pop(target)
     PROJECT.write_text(json.dumps(data, indent=2) + '\n')
     run("without tproc's own build")
     PROJECT.write_text(saved)

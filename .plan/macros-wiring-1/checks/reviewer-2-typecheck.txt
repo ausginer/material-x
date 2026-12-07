@@ -1,0 +1,33 @@
+## typecheck, without the entry
+box-quad: exit 1; tasks @ydinjs/box-quad:typecheck, @ydinjs/macros:build, @ydinjs/vite-traits-plugin:build
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+core: exit 1; tasks @ydinjs/core:typecheck, @ydinjs/macros:build, @ydinjs/vite-traits-plugin:build
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+drag: exit 1; tasks @ydinjs/box-quad:build, @ydinjs/drag:typecheck, @ydinjs/macros:build, @ydinjs/vite-traits-plugin:build
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+macros: exit 1; tasks @ydinjs/core:build, @ydinjs/macros:build, @ydinjs/macros:typecheck, @ydinjs/vite-traits-plugin:build
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+material-x: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/core:build, @ydinjs/drag:build, @ydinjs/macros:build, @ydinjs/material-x:typecheck, @ydinjs/tproc:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+mutator: exit 1; tasks @ydinjs/mutator:typecheck
+    TS2307: Cannot find module '@ydinjs/macros/vite' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-traits-plugin' or its corresponding type declarations.
+site: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/core:build, @ydinjs/drag:build, @ydinjs/macros:build, @ydinjs/material-x:build, @ydinjs/site:typecheck, @ydinjs/tproc:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+tproc: exit 1; tasks @ydinjs/core:build, @ydinjs/macros:build, @ydinjs/tproc:build, @ydinjs/tproc:typecheck, @ydinjs/vite-traits-plugin:build
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+vite-traits-plugin: exit 1; tasks @ydinjs/vite-traits-plugin:typecheck
+    TS2307: Cannot find module '@ydinjs/macros/vite' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+    TS2307: Cannot find module '@ydinjs/vite-traits-plugin' or its corresponding type declarations.
+
+## typecheck, with the entry
+box-quad: exit 0; tasks @ydinjs/box-quad:typecheck, @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+core: exit 0; tasks @ydinjs/core:typecheck, @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+drag: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/drag:typecheck, @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+macros: exit 0; tasks @ydinjs/core:build, @ydinjs/macros:build, @ydinjs/macros:typecheck, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+material-x: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/core:build, @ydinjs/drag:build, @ydinjs/macros:build, @ydinjs/material-x:typecheck, @ydinjs/tproc:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+mutator: exit 0; tasks @ydinjs/macros:build, @ydinjs/mutator:typecheck, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+site: exit 0; tasks @ydinjs/box-quad:build, @ydinjs/core:build, @ydinjs/drag:build, @ydinjs/macros:build, @ydinjs/material-x:build, @ydinjs/site:typecheck, @ydinjs/tproc:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+tproc: exit 0; tasks @ydinjs/core:build, @ydinjs/macros:build, @ydinjs/tproc:build, @ydinjs/tproc:typecheck, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build
+vite-traits-plugin: exit 0; tasks @ydinjs/macros:build, @ydinjs/vite-custom-element-assets:build, @ydinjs/vite-traits-plugin:build, @ydinjs/vite-traits-plugin:typecheck
+

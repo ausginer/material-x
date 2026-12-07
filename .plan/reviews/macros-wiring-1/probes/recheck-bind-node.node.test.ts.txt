@@ -1,0 +1,14 @@
+// Probe: a module of this repository with `@bind`, run by a node test project.
+import { expect, it } from 'vitest';
+
+it('probe', async () => {
+  let line: string;
+  try {
+    const { Counter } = await import('./zz-probe-counter.ts');
+    const { increment } = new Counter();
+    line = `detached call returned ${increment()}`;
+  } catch (error) {
+    line = `${(error as Error).name}: ${(error as Error).message}`;
+  }
+  expect.soft(line).toBe('the line');
+});

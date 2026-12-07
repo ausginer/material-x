@@ -16,3 +16,14 @@
 ## Merging with #596
 
 `repo/macros-wiring-1` (#596) also adds `targets` to `packages/tproc/project.json`, with `typecheck`, and adds `@ydinjs/macros` to its implicit dependencies. The branch that merges second resolves the conflict by keeping both: all three targets, and both implicit dependencies.
+
+**Merged 2026-12-07,** after #596 merged into `main` as `da853fbc0`, on the coordinator's task. The conflict in `packages/tproc/project.json` was resolved by keeping both changes:
+
+- the implicit dependencies are `@ydinjs/macros` and `@ydinjs/vite-traits-plugin`;
+- `lint` and `lint:fix` keep `dependsOn: ["^build", "build"]`;
+- `typecheck` keeps #596's dependencies, the plugins' builds and tproc's own.
+
+The witness's case without the override now removes only `lint` and `lint:fix`, so that #596's `typecheck` stays. Re-run on the merge ([transcript](checks/clean-tree-after-596.txt)), it reads as before:
+
+- without the override, `lint` and `lint:fix` each exit 1 with the two errors at `:52` and `:53`;
+- with it, `@ydinjs/tproc:build` runs first, each exits 0, and no file changes.

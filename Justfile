@@ -140,10 +140,11 @@ release-check NAME:
 # scripts, its Storybook configuration and its root configuration files. The
 # root check runs after the package checks, never beside one (`repo:RD-92`).
 #
-# The root program reads the built declarations of six packages and
-# material-x's custom elements manifest. The package checks build the six,
+# The root program reads the built declarations of seven packages and
+# material-x's custom elements manifest. The package checks build the seven,
 # through `typecheck`'s `^build`: box-quad, core, drag and tproc, and the two
-# Vite plugins, which the packages list as implicit dependencies. The site's
+# Vite plugins and `@ydinjs/macros`, which the packages list as implicit
+# dependencies. The site's
 # check builds material-x, whose declarations it reads. The next line
 # writes the manifest, which `.storybook/docs/` imports. A missing input fails
 # the check with TS2307.
