@@ -850,42 +850,50 @@ describe('mx-navigation-rail label', () => {
   });
 
   describe('a word wider than the item', () => {
-    const WORD = 'Internationalization';
-
     it('should hyphenate the label', async () => {
-      const { items } = await createRail({ labels: ['Home', WORD] });
+      const { items } = await createRail({
+        labels: ['Home', 'Internationalization'],
+      });
 
       expect(getComputedStyle(part(items[1]!, '.label')).hyphens).toBe('auto');
     });
 
-    it('should break the word inside the item, uncut, where the engine hyphenates it and where it does not', async () => {
-      const { rail, items } = await createRail({ labels: ['Home', WORD] });
-      rail.lang = 'en';
-      const item = items[1]!;
-      const label = part(item, '.label');
-      const style = getComputedStyle(label);
-      // A box of the label's width and type that only hyphenation breaks.
-      const reference = document.createElement('div');
-      reference.lang = 'en';
-      reference.textContent = WORD;
-      Object.assign(reference.style, {
-        inlineSize: `${label.getBoundingClientRect().width}px`,
-        font: style.font,
-        letterSpacing: style.letterSpacing,
-        hyphens: 'auto',
-        overflowWrap: 'normal',
-      });
-      document.body.append(reference);
-      const hyphenated = lineBreaks(reference.firstChild as Text);
-      reference.remove();
+    // No engine hyphenates English, so its word breaks between letters in
+    // each. Chromium and Firefox hyphenate German, and WebKit doesn't.
+    it.each([
+      ['en', 'Internationalization'],
+      ['de', 'Donaudampfschifffahrtsgesellschaft'],
+    ])(
+      'should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in %s',
+      async (lang, word) => {
+        const { rail, items } = await createRail({ labels: ['Home', word] });
+        rail.lang = lang;
+        const item = items[1]!;
+        const label = part(item, '.label');
+        const style = getComputedStyle(label);
+        // A box of the label's width and type that only hyphenation breaks.
+        const reference = document.createElement('div');
+        reference.lang = lang;
+        reference.textContent = word;
+        Object.assign(reference.style, {
+          inlineSize: `${label.getBoundingClientRect().width}px`,
+          font: style.font,
+          letterSpacing: style.letterSpacing,
+          hyphens: 'auto',
+          overflowWrap: 'normal',
+        });
+        document.body.append(reference);
+        const hyphenated = lineBreaks(reference.firstChild as Text);
+        reference.remove();
 
-      expect({
-        breaks: lineBreaks(labelText(item)).length > 0,
-        cut: label.scrollWidth > label.clientWidth,
-        hyphenated:
-          hyphenated.length > 0 ? lineBreaks(labelText(item)) : hyphenated,
-      }).toEqual({ breaks: true, cut: false, hyphenated });
-    });
+        expect({
+          breaks: lineBreaks(labelText(item)).length > 0,
+          cut: label.scrollWidth > label.clientWidth,
+          hyphenated:
+            hyphenated.length > 0 ? lineBreaks(labelText(item)) : hyphenated,
+        }).toEqual({ breaks: true, cut: false, hyphenated });
+      },
+    );
   });
 
   it('should wrap a long collapsed label, uncut, and grow the item', async () => {
