@@ -412,6 +412,127 @@ describe('mx-search-view arrow keys (S12)', () => {
   });
 });
 
+/** Presses Tab from `start` `times` times, and returns the focused host. */
+async function tabFrom(start: HTMLElement, times: number): Promise<Element> {
+  start.focus();
+
+  for (let index = 0; index < times; index += 1) {
+    // Each Tab moves from where the one before left focus.
+    // oxlint-disable-next-line no-await-in-loop
+    await userEvent.keyboard(TAB);
+  }
+
+  return focusedHost();
+}
+
+/*
+ * A closed view's results take no focus, so Tab from the opener reaches an item
+ * that left the view after the view, or the items of a list moved there in
+ * order.
+ */
+const LEAVES = [
+  {
+    way: 'a move of the item out of the view',
+    leave: ({ view }: View, item: HTMLElement) => {
+      view.after(item);
+    },
+    show: () => {},
+    tabs: () => 1,
+  },
+  {
+    way: 'a move of its list out of the view',
+    leave: ({ view, list }: View) => {
+      view.after(list!);
+    },
+    show: () => {},
+    tabs: (index: number) => index + 1,
+  },
+  {
+    way: "a change of its list's slot attribute",
+    leave: ({ list }: View) => {
+      list!.slot = 'elsewhere';
+    },
+    // A list in a slot that the view doesn't have isn't rendered, so the list
+    // goes after the view, where the page can reach it.
+    show: ({ view, list }: View) => {
+      view.after(list!);
+    },
+    tabs: (index: number) => index + 1,
+  },
+] as const;
+
+const POSITIONS = [
+  { index: 0, position: 'the tab stop' },
+  { index: 1, position: 'not the tab stop' },
+] as const;
+
+describe('mx-search-view result items that leave the results (#594)', () => {
+  describe.each(LEAVES)('by $way', ({ leave, show, tabs }) => {
+    it.each(POSITIONS)(
+      'should leave an item that was $position with no tabindex',
+      async ({ index }) => {
+        const view = await createView({ results: 3 });
+        const item = view.list!.children[index] as HTMLElement;
+
+        leave(view, item);
+        await nextFrame();
+
+        expect(item.getAttribute('tabindex')).toBeNull();
+      },
+    );
+
+    it.each(POSITIONS)(
+      'should let Tab reach an item that was $position, with the view closed',
+      async ({ index }) => {
+        const view = await createView({ results: 3 });
+        const item = view.list!.children[index] as HTMLElement;
+
+        leave(view, item);
+        await nextFrame();
+        show(view);
+        await nextFrame();
+
+        expect(await tabFrom(view.opener, tabs(index))).toBe(item);
+      },
+    );
+  });
+
+  describe('a link item disabled and enabled again while it is not the tab stop', () => {
+    async function mountReenabled() {
+      const view = await createView({ results: 3 });
+      const item = view.list!.children[1] as HTMLElement;
+
+      await open(view);
+      item.setAttribute('disabled', '');
+      await nextFrame();
+      item.removeAttribute('disabled');
+      await nextFrame();
+      // Two keys give the item focus, and so the tab stop.
+      await pressEach('ArrowDown', 2);
+      view.field.focus();
+
+      return { view, item };
+    }
+
+    it('should let Tab from the field reach it once it is the tab stop', async () => {
+      const { view, item } = await mountReenabled();
+
+      expect(await tabFrom(view.field, 1)).toBe(item);
+    });
+
+    it('should let Tab reach it after it leaves the results, with the view closed', async () => {
+      const { view, item } = await mountReenabled();
+
+      view.view.close();
+      await nextFrame();
+      view.view.after(item);
+      await nextFrame();
+
+      expect(await tabFrom(view.opener, 1)).toBe(item);
+    });
+  });
+});
+
 /*
  * The rows read Chromium's tree, the only one a row can read. It puts an open
  * modal dialog under the document, beside the inert page, and not under its

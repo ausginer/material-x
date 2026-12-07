@@ -199,26 +199,33 @@ describe('useDisableableLinkable', () => {
     expect(native).not.toHaveAttribute('href');
   });
 
-  it('should restore host-provided tabindex when re-enabled', () => {
-    const native = document.createElement('a');
-    const el = host(
-      (h) => {
-        useLinkable(h, native);
-        useDisableableLinkableOnAttribute(h, native);
-        h.append(native);
-      },
-      { observed: DISABLEABLE_LINKABLE_ATTRS },
-    );
+  it.each([
+    { anchor: '2', tabindex: 'its own tabindex' },
+    { anchor: null, tabindex: 'no tabindex' },
+  ])(
+    'should give a re-enabled anchor with $tabindex its own back, and not the host tabindex',
+    ({ anchor }) => {
+      const native = document.createElement('a');
+      const el = host(
+        (h) => {
+          useLinkable(h, native);
+          useDisableableLinkableOnAttribute(h, native);
+          h.append(native);
+        },
+        { observed: DISABLEABLE_LINKABLE_ATTRS },
+      );
 
-    el.setAttribute('tabindex', '3');
-    el.setAttribute('disabled', '');
+      if (anchor !== null) {
+        native.setAttribute('tabindex', anchor);
+      }
 
-    expect(native).not.toHaveAttribute('tabindex');
+      el.setAttribute('tabindex', '3');
+      el.setAttribute('disabled', '');
+      el.removeAttribute('disabled');
 
-    el.removeAttribute('disabled');
-
-    expect(native).toHaveAttribute('tabindex', '3');
-  });
+      expect(native.getAttribute('tabindex')).toBe(anchor);
+    },
+  );
 
   it('should leave a host-provided aria-disabled on a mirrored anchor when re-enabled, and none after the host loses it', async () => {
     const native = document.createElement('a');
