@@ -48,11 +48,15 @@ customElements.define('x-text', Text);
 customElements.define('x-box', Box);
 `;
 
-const form = '<form><input name=native><x-text name=t1></x-text><x-box name=cb></x-box><x-text name=t2></x-text></form><a href="/other">x</a>';
+const form =
+  '<form><input name=native><x-text name=t1></x-text><x-box name=cb></x-box><x-text name=t2></x-text></form><a href="/other">x</a>';
 
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://x');
-  response.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-cache' });
+  response.writeHead(200, {
+    'content-type': 'text/html',
+    'cache-control': 'no-cache',
+  });
   if (url.pathname === '/other') {
     response.end('other');
     return;
@@ -68,7 +72,9 @@ const server = createServer((request, response) => {
 await new Promise((r) => server.listen(0, r));
 const base = `http://localhost:${server.address().port}`;
 
-for (const name of process.argv[2] ? [process.argv[2]] : ['chromium', 'firefox', 'webkit']) {
+for (const name of process.argv[2]
+  ? [process.argv[2]]
+  : ['chromium', 'firefox', 'webkit']) {
   const browser = await playwright[name].launch();
   console.log(`## ${name} ${browser.version()}`);
   for (const { define, state } of VARIANTS) {
@@ -89,7 +95,9 @@ for (const name of process.argv[2] ? [process.argv[2]] : ['chromium', 'firefox',
       native: document.querySelector('input[name=native]').value,
       restored: window.restored,
     }));
-    console.log(`  define ${define}, state ${state}: native ${JSON.stringify(out.native)} restored ${JSON.stringify(out.restored)}`);
+    console.log(
+      `  define ${define}, state ${state}: native ${JSON.stringify(out.native)} restored ${JSON.stringify(out.restored)}`,
+    );
     await page.close();
   }
   await browser.close();
