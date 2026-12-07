@@ -1,0 +1,11 @@
+# verify on #608's head ef0a56f86, run 47809630434 (pull_request), read 2026-12-07 with gh.
+scope, static, docs, measurements, system-deps (3): success; records, deploy: skipped
+chromium  failure   job 146596789951   Test Files  1 failed | 307 passed (308)   Tests  1 failed | 10412 passed | 25 skipped (10438)
+          FAIL visual/material-x (chromium) tests/button/split-button.visual.browser.test.ts > mx-split-button visual regression
+               > should match the sizes, closed and open: "4 pixels (ratio 0.01) differ." That is #552 (open).
+          ✓ node/vite-traits-plugin tests/parts.node.test.ts (32 tests)
+          ✓ node/material-x tests/core/parts.node.test.ts (62 tests)
+firefox   success   job 146596789984
+webkit    success   job 146596789927
+verify    failure
+# The node projects run in the chromium job only. The unit changes no browser file.

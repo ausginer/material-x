@@ -1,0 +1,62 @@
+# The feature proof of #608 at ef0a56f86 in /workspaces/worktrees/e, 2026-12-07: probes/run.sh <variant>, which runs
+# packages/vite-traits-plugin/tests (the plugin's 312 rows) with probes/place-cases.node.test.ts.txt copied in (9 rows).
+# m1: no mapping. m2: the line is mapped and the column isn't. m3: the line's first segment instead of the last at or before the column.
+
+== repair
+  Tests  321 passed (321)
+  non-ASCII comment lines above a trait above the misuse: expected a.ts:17:50, named a.ts:17:50
+  non-ASCII text before the misuse on its line: expected a.ts:14:58, named a.ts:14:58
+  the misuse after the trait, on its line: expected a.ts:8:188, named a.ts:8:188
+  the misuse before the trait, on its line: expected a.ts:8:50, named a.ts:8:50
+  the misuse on the line of the import that loses attribute: expected a.ts:6:131, named a.ts:6:131
+  the same, with non-ASCII text before the trait on its line: expected a.ts:8:201, named a.ts:8:201
+  the trait below the misuse: expected a.ts:8:50, named a.ts:8:50
+  the witness: a trait above the misuse: expected a.ts:14:50, named a.ts:14:50
+  two traits around the misuse: expected a.ts:14:50, named a.ts:14:50
+== m1
+  Tests  10 failed | 311 passed (321)
+  × |node| tests/parts.node.test.ts:385 > build errors of parts > in a build, a misuse in a part's module > should name its place in the file as written when the part's module lowers an @attribute accessor above it
+  × |node| tests/zz-place-cases.node.test.ts:54 > non-ASCII comment lines above a trait above the misuse
+  × |node| tests/zz-place-cases.node.test.ts:54 > non-ASCII text before the misuse on its line
+  × |node| tests/zz-place-cases.node.test.ts:54 > the misuse after the trait, on its line
+  × |node| tests/zz-place-cases.node.test.ts:54 > the misuse before the trait, on its line
+  × |node| tests/zz-place-cases.node.test.ts:54 > the misuse on the line of the import that loses attribute
+  × |node| tests/zz-place-cases.node.test.ts:54 > the same, with non-ASCII text before the trait on its line
+  × |node| tests/zz-place-cases.node.test.ts:54 > the trait below the misuse
+  × |node| tests/zz-place-cases.node.test.ts:54 > the witness: a trait above the misuse
+  × |node| tests/zz-place-cases.node.test.ts:54 > two traits around the misuse
+  non-ASCII comment lines above a trait above the misuse: expected a.ts:17:50, named a.ts:22:50
+  non-ASCII text before the misuse on its line: expected a.ts:14:58, named a.ts:19:58
+  the misuse after the trait, on its line: expected a.ts:8:188, named a.ts:13:128
+  the misuse before the trait, on its line: expected a.ts:8:50, named a.ts:9:50
+  the misuse on the line of the import that loses attribute: expected a.ts:6:131, named a.ts:7:120
+  the same, with non-ASCII text before the trait on its line: expected a.ts:8:201, named a.ts:13:128
+  the trait below the misuse: expected a.ts:8:50, named a.ts:9:50
+  the witness: a trait above the misuse: expected a.ts:14:50, named a.ts:19:50
+  two traits around the misuse: expected a.ts:14:50, named a.ts:19:50
+== m2
+  Tests  3 failed | 318 passed (321)
+  × |node| tests/zz-place-cases.node.test.ts:54 > the misuse after the trait, on its line
+  × |node| tests/zz-place-cases.node.test.ts:54 > the misuse on the line of the import that loses attribute
+  × |node| tests/zz-place-cases.node.test.ts:54 > the same, with non-ASCII text before the trait on its line
+  non-ASCII comment lines above a trait above the misuse: expected a.ts:17:50, named a.ts:17:50
+  non-ASCII text before the misuse on its line: expected a.ts:14:58, named a.ts:14:58
+  the misuse after the trait, on its line: expected a.ts:8:188, named a.ts:8:128
+  the misuse before the trait, on its line: expected a.ts:8:50, named a.ts:8:50
+  the misuse on the line of the import that loses attribute: expected a.ts:6:131, named a.ts:6:120
+  the same, with non-ASCII text before the trait on its line: expected a.ts:8:201, named a.ts:8:128
+  the trait below the misuse: expected a.ts:8:50, named a.ts:8:50
+  the witness: a trait above the misuse: expected a.ts:14:50, named a.ts:14:50
+  two traits around the misuse: expected a.ts:14:50, named a.ts:14:50
+== m3
+  Tests  1 failed | 320 passed (321)
+  × |node| tests/zz-place-cases.node.test.ts:54 > the misuse on the line of the import that loses attribute
+  non-ASCII comment lines above a trait above the misuse: expected a.ts:17:50, named a.ts:17:50
+  non-ASCII text before the misuse on its line: expected a.ts:14:58, named a.ts:14:58
+  the misuse after the trait, on its line: expected a.ts:8:188, named a.ts:8:188
+  the misuse before the trait, on its line: expected a.ts:8:50, named a.ts:8:50
+  the misuse on the line of the import that loses attribute: expected a.ts:6:131, named a.ts:6:120
+  the same, with non-ASCII text before the trait on its line: expected a.ts:8:201, named a.ts:8:201
+  the trait below the misuse: expected a.ts:8:50, named a.ts:8:50
+  the witness: a trait above the misuse: expected a.ts:14:50, named a.ts:14:50
+  two traits around the misuse: expected a.ts:14:50, named a.ts:14:50
