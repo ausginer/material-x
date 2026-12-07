@@ -1,0 +1,10 @@
+# verify on #620's head f276a8d57, run 47838715342 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because f276a8d57's message carries no [noci]
+chromium  success   job 146696855291   Test Files 311 passed (311)
+          ✓ drag landing (39) and frameworks (9), browser and consumer projects; drag size.node (21, 10 skipped); material-x sortable-list.browser (228)
+firefox   success   job 146696855093   Test Files 216 passed | 1 skipped (217)
+          ✓ drag landing (39) and frameworks (9), both projects; material-x sortable-list.browser (228, 14 skipped)
+webkit    success   job 146696855071   Test Files 215 passed | 2 skipped (217)
+          ✓ the same files and counts as firefox
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+# The pull request has no labels.
