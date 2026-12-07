@@ -1,0 +1,41 @@
+# The architect's reading for the finding on a browser run that a transform error stops, 2026-12-07,
+# in a scratch clone outside the repository's worktrees, Chromium 158 and Firefox 159 (Playwright), Vitest 5.1.0, Vite 8.4.0-beta.1.
+
+## The observation: Mx Reviewer B's recheck 3 of #580, at 6c6674e24 (repo/template-parts-1)
+# .plan/reviews/template-parts-1/recheck-3-claude.md, Observation; checks/recheck-3-mutations.txt, k5 and k6: a template without its
+# part marker is a trait-flattener error; the Node rows failed at once, and the browser runs stopped at their 900 s timeout or by hand.
+
+## Readings at 6c6674e24, k5's mutation (checkbox.tpl.html without <!--#ripple-->), Chromium
+# root:    aube exec vitest run <the reviewer's six paths>                                     -> exit 124 after 300 s (timeout)
+# one:     material-x config, tests/checkbox/checkbox.browser.test.ts alone                     -> exit 1 after 2 s, the file fails to import
+# package: material-x config, --project 'browser*', tests/checkbox tests/radio tests/core/elements -> exit 1 after 96 s: three files fail
+#          to import, and each of radio.browser.test.ts's three rows, which import no checkbox, fails after 30 s:
+#            TimeoutError: locator.hover ... <vite-error-overlay></vite-error-overlay> intercepts pointer events
+# root, tests/core/elements and tests/switch: every row of switch.browser and switch-a11y fails after 30 s on the same overlay,
+#          and the run reaches its 200 s timeout. Each of the files alone ends in seconds.
+# The same with a plain syntax error in checkbox.ts in place of k5 (`export const broken = ;`): the same overlay, the same timeout.
+# So the plugin isn't the cause: any error that Vite's dev server meets while it transforms a module that a browser file imports does it.
+
+## Why the overlay can't be turned off by configuration, read in node_modules at 6c6674e24
+# vitest/dist/chunks/index.Di8au7q4.js, plugin `vitest:config:server-defaults`, order "pre": returns { server: { hmr: false } }.
+# vite/dist/node/chunks/node.js, the client's injections:
+#   const overlay = (isObject$1(config.server.hmr) ? config.server.hmr : void 0)?.overlay !== false;
+# With `hmr: false`, `overlay` is true. `server: { hmr: { overlay: false } }` in createBrowserTestConfig changed nothing: the
+# root run above still reached its timeout, with the overlay in the logs.
+# The overlay is drawn in the orchestrator's page, over the test frame, and in the tester frames: a setup-file style that hides it
+# in the frames alone still timed out; `browser.orchestratorScripts` alone ended in 77 s with two rows still on the overlay.
+
+## The probe at main's 9848131c9, ../probes/error-overlay.sh, a syntax error in checkbox.ts
+# none (Chromium):              exit 124 after 300 s; overlay lines: 54
+# hide (Chromium):              exit 1 after 18 s; Test Files 3 failed | 4 passed (7); Tests 150 passed (150); overlay lines: 0
+# none (Firefox, then WebKit):  exit 124 after 300 s; overlay lines: 24; every row of switch-a11y and switch-motion that ran
+#                               failed in Firefox; WebKit's project didn't start before the timeout
+
+# Reading
+# - A build error of one module doesn't stop a browser run. It fails the files that import the module at once, and Vite's dev server
+#   sends the error to every page that its client runs in. Vite's error overlay then covers the orchestrator's page and the tester
+#   frames, and every later row that acts with the pointer, through Playwright's actionability check, waits until its test timeout,
+#   about 30 s, and fails. Rows that don't act with the pointer pass. The run ends, but after about 30 s per such row.
+# - The harness's, and not the trait-flattener's: Vitest forces `server.hmr: false`, and Vite then enables the overlay; the shared
+#   browser configuration in .scripts/vitest-config.ts sets nothing that hides it. It holds for every package's browser projects.
+# - Hiding the overlay in both documents ends the run in seconds, with the importing files failed and every other row passed.
