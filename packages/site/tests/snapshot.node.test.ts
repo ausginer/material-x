@@ -22,7 +22,7 @@ import {
   RECORDING,
   type Recording,
 } from '../src/snapshot/page.ts';
-import { serializePages } from '../src/snapshot/snapshot.ts';
+import { serializePages, UNDEFINED_RULE } from '../src/snapshot/snapshot.ts';
 import { serveSite, type SiteServer } from './support/serve.ts';
 import { DIST, launchBrowser } from './support/site.ts';
 import {
@@ -114,21 +114,24 @@ function rootsOf(
   return roots;
 }
 
-/** The style element of the head that holds the `@property` rules. */
-function isPropertyRules(element: Element5): boolean {
+/**
+ * The style element of the head that holds the rule on undefined elements and
+ * the `@property` rules.
+ */
+function isHeadRules(element: Element5): boolean {
   const [text] = element.childNodes;
 
   return (
     element.tagName === 'style' &&
     text !== undefined &&
     'value' in text &&
-    text.value.startsWith('@property')
+    text.value.startsWith(UNDEFINED_RULE)
   );
 }
 
 /**
- * `html` without what the snapshot adds: its declarative roots, its markers
- * and its `@property` rules.
+ * `html` without what the snapshot adds: its declarative roots, its markers,
+ * and its rule on undefined elements with the `@property` rules.
  */
 function strip(html: string): string {
   const removals: Array<readonly [start: number, end: number]> = [];
@@ -149,7 +152,7 @@ function strip(html: string): string {
       removals.push([marker.startOffset - 1, marker.endOffset]);
     }
 
-    if (isPropertyRules(element)) {
+    if (isHeadRules(element)) {
       removals.push([location.startOffset, location.endOffset]);
     }
   }
@@ -206,21 +209,23 @@ describe('PL-2: one tree, in the build', () => {
       ).toEqual([]);
     });
 
-    it(`should end each root of ${name} with its style elements`, async () => {
+    it(`should start each root of ${name} with its style elements`, async () => {
       const roots = [...(await readPages(dir)).values()].flatMap(rootsOf);
-      const misplaced = roots.filter(({ root }) => {
-        const children = root.content.childNodes.filter(
-          (node) => 'tagName' in node,
-        ) as Element5[];
-        const first = children.findIndex(({ tagName }) => tagName === 'style');
+      const isStyle = (node: Node5) =>
+        'tagName' in node && node.tagName === 'style';
+      const styled = roots.filter(({ root }) =>
+        root.content.childNodes.some(isStyle),
+      );
+      // A node of any kind, text included, before a style element.
+      const misplaced = styled.filter(({ root }) => {
+        const nodes = root.content.childNodes;
 
-        return (
-          first !== -1 &&
-          children.slice(first).some(({ tagName }) => tagName !== 'style')
-        );
+        return nodes
+          .slice(0, nodes.findLastIndex(isStyle))
+          .some((node) => !isStyle(node));
       });
 
-      expect(roots.length).toBeGreaterThan(0);
+      expect(styled.length).toBeGreaterThan(0);
       expect(misplaced.map(({ host }) => host.tagName)).toEqual([]);
     });
   }
@@ -355,11 +360,12 @@ async function readRecording(path: string): Promise<Recorded> {
 
 /**
  * The serialized page's light DOM elements, without the elements that the
- * snapshot adds: its declarative roots and its `@property` rules.
+ * snapshot adds: its declarative roots, and its rule on undefined elements with
+ * the `@property` rules.
  */
 function lightElementsOf(html: string): Element5[] {
   return elementsOf(parse(html)).filter(
-    (element) => !isDeclarativeRoot(element) && !isPropertyRules(element),
+    (element) => !isDeclarativeRoot(element) && !isHeadRules(element),
   );
 }
 
@@ -440,6 +446,33 @@ describe('PL-7: the serialization', () => {
         expect(rules.length).toBeGreaterThan(0);
         expect(rules).toEqual([...new Set(read.recorded!.properties)]);
       });
+    });
+  }
+
+  for (const [name, dir] of [
+    ['the site', DIST],
+    ['the fixture', PASS],
+  ] as const) {
+    it(`should hold, in the head of each page of ${name}, a rule that sets transition: none on every undefined element`, async () => {
+      const pages = await readPages(dir);
+      const missing = [...pages].filter(([, html]) => {
+        const head = elementsOf(parse(html)).find(
+          ({ tagName }) => tagName === 'head',
+        )!;
+
+        return !elementsOf(head).some(
+          ({ tagName, childNodes }) =>
+            tagName === 'style' &&
+            childNodes.some(
+              (text) =>
+                'value' in text &&
+                text.value.includes(':not(:defined){transition:none}'),
+            ),
+        );
+      });
+
+      expect(pages.size).toBeGreaterThan(0);
+      expect(missing.map(([page]) => page)).toEqual([]);
     });
   }
 

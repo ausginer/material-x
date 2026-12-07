@@ -3,8 +3,9 @@
  * page that the build wrote, as a declarative root (`repo:RD-143` property 2).
  * It serves the built pages, opens each in Chromium at rest, checks that no
  * script changed the page, and writes each open root, each element's custom
- * states as a marker and the registered custom properties into the page's
- * HTML. It imports no material-x module and names no element.
+ * states as a marker, the registered custom properties and a rule that holds
+ * undefined elements' transitions off into the page's HTML. It imports no
+ * material-x module and names no element.
  *
  * Run as `node src/snapshot/snapshot.ts <dist> <base>`; the integration in
  * `integration.ts` runs it at the end of `astro build`. Node runs it rather
@@ -33,6 +34,14 @@ const VIEWPORT = { width: 800, height: 900 } as const;
 
 /** How long a page may take to define its elements and settle. */
 const BOUND = 10_000;
+
+/**
+ * Holds every host's transitions off until its element is defined. The parser
+ * styles a host at its start tag, before its root's styles, and a transition
+ * that the root's `:host` rules declare would run from the host's values
+ * without them. A rule of the document outranks a `:host` rule.
+ */
+export const UNDEFINED_RULE = ':not(:defined){transition:none}';
 
 type Element5 = DefaultTreeAdapterMap['element'];
 type Node5 = DefaultTreeAdapterMap['node'];
@@ -126,7 +135,10 @@ function elementsOf(node: Node5, found: Element5[] = []): Element5[] {
   return found;
 }
 
-/** Writes the roots, the markers and the `@property` rules into `html`. */
+/**
+ * Writes the roots, the markers, and the rule on undefined elements with the
+ * `@property` rules into `html`.
+ */
 export function splice(html: string, serialization: Serialization): string {
   const elements = elementsOf(parse(html, { sourceCodeLocationInfo: true }));
   const insertions: Array<readonly [offset: number, text: string]> = [];
@@ -151,16 +163,17 @@ export function splice(html: string, serialization: Serialization): string {
     }
   }
 
-  if (serialization.properties) {
-    const head = elements.find(({ tagName }) => tagName === 'head');
-    const end = head?.sourceCodeLocation?.endTag?.startOffset;
+  const head = elements.find(({ tagName }) => tagName === 'head');
+  const end = head?.sourceCodeLocation?.endTag?.startOffset;
 
-    if (end === undefined) {
-      throw new Error('the page has no </head>');
-    }
-
-    insertions.push([end, `<style>${serialization.properties}</style>`]);
+  if (end === undefined) {
+    throw new Error('the page has no </head>');
   }
+
+  insertions.push([
+    end,
+    `<style>${UNDEFINED_RULE}${serialization.properties}</style>`,
+  ]);
 
   let result = html;
 

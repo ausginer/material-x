@@ -107,9 +107,9 @@ describe('useShadowDOM', () => {
       expect(element.shadowRoot!.activeElement?.id).toBe('new');
     });
 
-    it('should find the place when style elements follow the tree', async () => {
+    it('should find the place when style elements precede the tree', async () => {
       const { element, define } = prepare(
-        '<a href="#a">a</a><a href="#b" id="old">b</a><style>a{color:red}</style>',
+        '<style>a{color:red}</style><style>a{color:blue}</style><a href="#a">a</a><a href="#b" id="old">b</a>',
         '#old',
         '<a href="#a">a</a><a href="#b" id="new">b</a>',
       );

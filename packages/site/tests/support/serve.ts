@@ -1,6 +1,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { extname, join, normalize } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 
 const BASE = '/material-x/';
 
@@ -11,6 +12,15 @@ const TYPES: Readonly<Record<string, string>> = {
   '.json': 'application/json',
   '.txt': 'text/plain',
 };
+
+export type ServeOptions = Readonly<{
+  /**
+   * Sends each HTML page in parts, cut at the offsets that this returns for
+   * the page's text, with a pause of `pause` ms after each part.
+   */
+  splitPage?: (html: string) => readonly number[];
+  pause?: number;
+}>;
 
 export type SiteServer = Readonly<{
   /** The site's address, ending in the base path. */
@@ -34,6 +44,7 @@ async function resolveFile(root: string, path: string): Promise<string> {
 export async function serveSite(
   root: string,
   base: string = BASE,
+  { splitPage, pause = 0 }: ServeOptions = {},
 ): Promise<SiteServer> {
   const requests: string[] = [];
   const server: Server = createServer((request, response) => {
@@ -50,11 +61,30 @@ export async function serveSite(
     void resolveFile(root, path)
       .then(async (file) => {
         const body = await readFile(file);
-        response
-          .writeHead(200, {
-            'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
-          })
-          .end(body);
+        response.writeHead(200, {
+          'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+        });
+
+        if (!splitPage || extname(file) !== '.html') {
+          response.end(body);
+          return;
+        }
+
+        const html = body.toString('utf8');
+        let start = 0;
+
+        // Each part as soon as it is written, so that the engine parses and
+        // draws it before the next one arrives.
+        response.socket?.setNoDelay(true);
+
+        for (const end of [...splitPage(html), html.length]) {
+          response.write(html.slice(start, end));
+          start = end;
+          // oxlint-disable-next-line no-await-in-loop -- a pause after each part
+          await setTimeout(pause);
+        }
+
+        response.end();
       })
       .catch(async () => {
         response

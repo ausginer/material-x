@@ -21,7 +21,7 @@ export function useShadowDOM(
 ): ShadowRoot {
   // Attaching over a declarative root removes its children, and the focus
   // with them. The focused element's place in that tree is focused again in
-  // the template's tree, which a serialized root repeats before its trailing
+  // the template's tree, which a serialized root repeats after its leading
   // style elements.
   const focused = host.shadowRoot && placeOf(host.shadowRoot);
   const root = host.attachShadow({ mode: 'open', ...init });
@@ -52,14 +52,18 @@ export function useShadowDOM(
 function placeOf(root: ShadowRoot): number[] | undefined {
   const place: number[] = [];
 
-  // A child of the root has no parent element.
+  // A child of the root has no parent element. The root's style elements
+  // aren't in the template's tree.
   for (
     let element = root.activeElement;
     element;
     element = element.parentElement
   ) {
     place.unshift(
-      [...(element.parentElement ?? root).children].indexOf(element),
+      (element.parentElement
+        ? [...element.parentElement.children]
+        : [...root.children].filter(({ localName }) => localName !== 'style')
+      ).indexOf(element),
     );
   }
 

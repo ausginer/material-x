@@ -672,3 +672,48 @@ The six pages of `tests/fixture/fail/pages/` have an empty line after the import
 - `just fmt`, `just lint` and `just typecheck` in `packages/site` pass, the last with `astro check`'s 0 errors.
 - **The two snapshot row files,** three runs per engine on the remediated rows, before the probes: Chromium 95 passed each time; Firefox 94 passed and 1 expected failure each time. That was with a wait for each root's animations, which isn't committed (`reviewer-3`). Without it, PL-3's and PL-4's `/contexts/` rows still fail as the proof found.
 - `verify`'s `firefox` and `webkit` jobs are read in CI.
+
+# The remediation of `reviewer-3`
+
+**The implementer's repair of `reviewer-3`,** on 2026-12-07, at the architect's [second ruling](review-ruling.md#reviewer-3-the-styles-go-first) and `RD-143`'s fourth amendment (`845478f3f`). The evidence is in [checks/remediation-style-placement.txt](checks/remediation-style-placement.txt).
+
+## The change
+
+- **`page.ts`:** `serialize` prepends each root's `<style>`s, so they are the root's first children, in adoption order.
+- **`snapshot.ts`:** `splice` writes one `<style>` before each page's `</head>`. It holds `:not(:defined){transition:none}` followed by the page's `@property` rules. Every page that the snapshot writes gets it, including a page that registers no property.
+- **`@ydinjs/core`'s `useShadowDOM`:** the focus restore skips the root's `<style>` elements when it reads the focused element's index among the root's children. The template's tree has no `<style>`, so this keeps PL-4's first row. Core's test reads it with two leading `<style>`s, and fails without the skip.
+- **G3 and G5** (`chrome.node.test.ts`) measure a `display: contents` host by its root's first element after the `<style>`s, as the plan's design says.
+- **The size,** Brotli, against _PL-5_'s head reading above: `useShadowDOM.js` 255 → 284 (+29). The link button is 5,640, the link icon button 6,025, the link FAB 4,825, the link card 3,864, the list link item 5,750, the navigation item 4,259, and `complete` 44,533. Those are within 25 bytes of the reading above. The same method: core's entry is read with a row added to `.size-limit.json` for this reading and then removed.
+
+## The rows
+
+- **PL-2's third row** reads, in the build of the site and of the fixture, that no node of any kind, text included, comes before a root's last `<style>`.
+- **PL-3 and PL-4 read every root.** `readAnimations` lists the running or pending animations of the document and of every shadow root as `host > target: property`. `compareWithUpgraded` reads it on the page that hasn't upgraded, before the boxes and the screenshots, in each pair of pages, and the row expects none. `defineAndRead` reads it before the definitions, and PL-4's layout rows expect none. The upgraded page still waits only for its document's animations, as before.
+- **The page that arrives in parts.** `serveSite` can send a page in parts. `readArrivalAnimations` cuts the page after each serialized host's start tag and after each root's first child, nested roots included, with 20 ms after each part. It opens the page with scripts off at 1280×900, and reads `readAnimations` every 25 ms until the page has loaded and for 500 ms after. The rows are in PL-3 of the two engine files: the site's `/` and the fixture's `/contexts/`. Each expects none.
+- **PL-7's row on the rule** reads, for each page of the site and of the fixture, a `<style>` in `<head>` that holds `:not(:defined){transition:none}`. The rows that strip what the snapshot adds remove that `<style>` too.
+
+## Witnesses
+
+| Mutation | Fails | Engines read |
+| --- | --- | --- |
+| Each root's `<style>`s appended after its nodes | PL-2's third row on the site and on the fixture; the in-parts rows on `/` and `/contexts/` | PL-2: Chromium, where the build rows run. The in-parts rows: Chromium and Firefox |
+| The rule left out of `<head>` | PL-7's row on the site and on the fixture; the in-parts row on `/contexts/`, which reads the extended `mx-link-fab`'s `--mx-sm` and its anchor's `box-shadow` | Chromium. In Firefox, both in-parts rows pass without the rule, and in Chromium the row on `/` passes, as the architect's probe read |
+| `useShadowDOM`'s style skip removed | Core's new test | Chromium |
+
+## The runs
+
+The two snapshot row files, six runs, each in Chromium and in Firefox, with fresh builds each time and no wait for the roots' animations. Each run has 194 rows: 97 in each engine, and Firefox's navigation item focus row is the expected failure of #622.
+
+- **Chromium:** every row passed in all six runs. Two later runs failed once each, below.
+- **Firefox:** every row passed in five runs. **In run 3, PL-3's _"should draw / at 412px, off, as upgraded"_ failed** on the images of the top app bar, the navigation bar and three of its items, and the second pair of pages repeated the difference. It read no animation and no box difference.
+- **What the failure is.** A probe ([probes/upgraded-text-variant.ts.txt](probes/upgraded-text-variant.ts.txt)) repeated that pair in Firefox. Alone, 20 of 20 rounds were equal. With four probes at once, 2 of 60 rounds differed in the same five boxes. In both rounds, the page before the upgrade is pixel for pixel a normal upgraded page taken alone, and the upgraded page differs: 466 pixels in 33 rows of text, the bar's labels and some text of the page, rasterized differently. The difference stays the same a second later, and neither page runs an animation.
+- **Chromium shows the same,** on another row. After the six runs, a run of all the site's rows in Chromium failed PL-3's _"should draw /components/ at 800px, held, as upgraded"_, and so did one of two later runs of the two engine files. The images of the top app bar, the rail and three of its items differed, with no animation and no box difference. With four probes at once, 4 of 60 rounds differed. In three of them the upgraded page was the variant. **In the fourth, the held page was the variant and the upgraded page was normal,** and that held page is pixel for pixel the variant upgraded page of another round.
+- **So it isn't the serialization's.** A page draws its text in one of two variants, the same variant before the upgrade as after it, and keeps it for its life. A row compares one page of each state, and fails when the two pages drew different variants. Neither page drew differently because it hadn't upgraded, which is what the ruling's seventh item and the plan's third stopping condition ask about, so I didn't stop. It is the class of the WebKit antialiasing that the remediation above reported and the ruling left unruled, now read in Chromium and Firefox under load. I didn't find what chooses the variant, and I didn't read whether the rows showed it before this remediation.
+- **The proof's required property isn't met:** PL-3's image rows didn't pass on every run, in Chromium or in Firefox. The failures are this variant. The second pair of pages doesn't remove it, because both pairs drew it in each failure. Whether the row should compare otherwise, or the variant is a finding, is the architect's.
+
+## Checks run
+
+- `just fmt`, `just lint` and the typecheck pass on every changed file in `packages/site` and `packages/core`. Core is rebuilt, and material-x is rebuilt on it.
+- **Core:** `useShadowDOM.browser.test.ts` in Chromium, 7 passed.
+- **The site's rows in Chromium:** `--project rows`, 8 files, 230 rows, the 226 above and 4 new: all passed before the witnesses, and 229 passed with the variant's failure after the six runs. The two engine files in Chromium again, twice: 97 passed, then 96 with the variant's failure.
+- The six runs and the witnesses above. WebKit runs in CI.

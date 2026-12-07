@@ -13,6 +13,7 @@ import {
   compareWithUpgraded,
   defineAndRead,
   openState,
+  readArrivalAnimations,
   SITE_ASTRO,
   type Difference,
   type LoadState,
@@ -307,11 +308,15 @@ describe('PL-3: no jump and no flash', () => {
               width,
               height: 900,
             }),
-          ).resolves.toEqual({ boxes: [], images: [] });
+          ).resolves.toEqual({ animations: [], boxes: [], images: [] });
         });
       }
     }
   }
+
+  it('should run no transition on a host or in a root of / while it arrives in parts, scripts off', async () => {
+    await expect(readArrivalAnimations(browser, DIST, '')).resolves.toEqual([]);
+  });
 });
 
 describe('PL-4: the upgrade', () => {
@@ -375,16 +380,15 @@ describe('PL-4: the upgrade', () => {
           const page = await open(path, 'held', { width, height: 900 });
 
           try {
-            const { before, microtasks, frame, names } = await defineAndRead(
-              page,
-              order,
-            );
+            const { animations, before, microtasks, frame, names } =
+              await defineAndRead(page, order);
 
             expect(names.length).toBeGreaterThan(0);
             expect({
+              animations,
               microtasks: compareBoxes(before, microtasks),
               frame: compareBoxes(before, frame),
-            }).toEqual({ microtasks: [], frame: [] });
+            }).toEqual({ animations: [], microtasks: [], frame: [] });
           } finally {
             await page.context().close();
           }

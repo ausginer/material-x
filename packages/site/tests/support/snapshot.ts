@@ -4,8 +4,11 @@
  * compare.
  */
 import { resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Page, ViewportSize } from 'playwright';
 import { PNG } from 'pngjs';
+import { serveSite } from './serve.ts';
 import { openPage, waitForFonts } from './site.ts';
 
 /** The builds that the global setup writes beside the site's `dist`. */
@@ -34,6 +37,7 @@ declare global {
     /** Defines the held elements in one task. Returns their names. */
     __release?: (order: Order) => string[];
     __readBoxes?: () => Boxes;
+    __readAnimations?: () => string[];
   }
 }
 
@@ -131,9 +135,48 @@ export async function openState(
     await waitForFonts(page);
   }
 
-  await page.evaluate(`window.__readBoxes = ${readBoxes.toString()}`);
+  await page.evaluate(
+    `window.__readBoxes = ${readBoxes.toString()}; window.__readAnimations = ${readAnimations.toString()}`,
+  );
 
   return page;
+}
+
+/**
+ * Each animation that runs or is pending in the document or in any shadow
+ * root, as its host, its target and its property, such as
+ * `mx-link-fab > a: box-shadow`. `document.getAnimations()` alone lists none
+ * of a root's.
+ */
+export function readAnimations(): string[] {
+  const roots: Array<Document | ShadowRoot> = [document];
+
+  for (const root of roots) {
+    for (const element of root.querySelectorAll('*')) {
+      if (element.shadowRoot) {
+        roots.push(element.shadowRoot);
+      }
+    }
+  }
+
+  return roots
+    .flatMap((root) => root.getAnimations())
+    .filter(
+      (animation) => animation.playState === 'running' || animation.pending,
+    )
+    .map((animation) => {
+      const target = (animation.effect as KeyframeEffect | null)?.target;
+      const root = target?.getRootNode();
+      const host = root instanceof ShadowRoot ? root.host : target;
+      const property =
+        animation instanceof CSSTransition
+          ? animation.transitionProperty
+          : animation instanceof CSSAnimation
+            ? animation.animationName
+            : animation.constructor.name;
+
+      return `${host?.localName ?? '?'} > ${target?.localName ?? '?'}: ${property}`;
+    });
 }
 
 /** `[x, y, width, height]`, in the document's coordinates. */
@@ -228,6 +271,8 @@ export function compareImages(
 }
 
 type Reads = Readonly<{
+  /** The animations that run before the definitions. */
+  animations: readonly string[];
   before: Boxes;
   microtasks: Boxes;
   frame: Boxes;
@@ -241,6 +286,7 @@ type Reads = Readonly<{
 export function defineAndRead(page: Page, order: Order): Promise<Reads> {
   return page.evaluate(async (chosen) => {
     const read = window.__readBoxes!;
+    const animations = window.__readAnimations!();
     const before = read();
     const names = window.__release!(chosen);
     // Registered after the definitions, so it runs after the elements' own
@@ -258,16 +304,23 @@ export function defineAndRead(page: Page, order: Order): Promise<Reads> {
 
     const microtasks = read();
 
-    return { before, microtasks, frame: await frame, names };
+    return { animations, before, microtasks, frame: await frame, names };
   }, order);
 }
 
-export type Difference = Readonly<{ boxes: string[]; images: string[] }>;
+export type Difference = Readonly<{
+  /** The animations that run on the page in `state`, from `readAnimations`. */
+  animations: string[];
+  boxes: string[];
+  images: string[];
+}>;
 
 /**
- * Compares `state` with the upgraded page: the boxes, and the image inside
- * each box. An image that differs counts only when it differs again in a
- * second pair of pages.
+ * Compares `state` with the upgraded page: the animations that run before the
+ * upgrade, which are none on a page that is at rest, the boxes, and the image
+ * inside each box. An image that differs counts only when it differs again in
+ * a second pair of pages. The upgraded page waits for its document's
+ * animations; the page in `state` waits for none.
  */
 export async function compareWithUpgraded(
   browser: Browser,
@@ -282,6 +335,7 @@ export async function compareWithUpgraded(
     ]);
 
     try {
+      const animations = await before.evaluate(readAnimations);
       const [boxesBefore, boxesAfter, imageBefore, imageAfter] =
         await Promise.all([
           before.evaluate(readBoxes),
@@ -291,6 +345,7 @@ export async function compareWithUpgraded(
         ]);
 
       return {
+        animations,
         boxes: compareBoxes(boxesBefore, boxesAfter),
         images: compareImages(imageBefore, imageAfter, boxesAfter),
       };
@@ -308,7 +363,114 @@ export async function compareWithUpgraded(
   const second = await read();
 
   return {
+    animations: [...new Set([...first.animations, ...second.animations])],
     boxes: first.boxes,
     images: first.images.filter((key) => second.images.includes(key)),
   };
+}
+
+type Node5 = DefaultTreeAdapterMap['node'];
+type Element5 = DefaultTreeAdapterMap['element'];
+type Template5 = DefaultTreeAdapterMap['template'];
+
+/** The pause after each part of a page that arrives in parts, past a frame. */
+const PART_PAUSE = 20;
+
+/**
+ * Where a page is cut to arrive in parts: after each serialized host's start
+ * tag, and after each root's first child, nested roots included.
+ */
+function splitAtRoots(html: string): number[] {
+  const offsets = new Set<number>();
+  const walk = (node: Node5) => {
+    if (!('childNodes' in node)) {
+      return;
+    }
+
+    if (
+      'tagName' in node &&
+      node.tagName === 'template' &&
+      node.attrs.some(({ name }) => name === 'shadowrootmode')
+    ) {
+      const { content, parentNode } = node as Template5;
+      const host = (parentNode as Element5).sourceCodeLocation?.startTag;
+      const first = content.childNodes[0]?.sourceCodeLocation;
+
+      if (host) {
+        offsets.add(host.endOffset);
+      }
+
+      if (first) {
+        offsets.add(first.endOffset);
+      }
+
+      for (const child of content.childNodes) {
+        walk(child);
+      }
+    }
+
+    for (const child of node.childNodes) {
+      walk(child);
+    }
+  };
+
+  walk(parse(html, { sourceCodeLocationInfo: true }));
+  return [...offsets].sort((a, b) => a - b);
+}
+
+/**
+ * Each animation that runs on a host or in a root while the page at `path`
+ * of `dir`, served at `base`, arrives in parts, with scripts off, at 1280px: the server pauses
+ * after each serialized host's start tag and after each root's first child,
+ * so that the engine draws between the parts. It reads every 25 ms until the
+ * page has loaded and for 500 ms after, which outlasts material-x's
+ * transitions.
+ */
+export async function readArrivalAnimations(
+  browser: Browser,
+  dir: string,
+  path: string,
+  base?: string,
+): Promise<string[]> {
+  const server = await serveSite(dir, base, {
+    splitPage: splitAtRoots,
+    pause: PART_PAUSE,
+  });
+  const page = await openPage(browser, {
+    viewport: { width: 1280, height: 900 },
+    javaScriptEnabled: false,
+  });
+  const found = new Set<string>();
+
+  try {
+    await page.goto(`${server.url}${path}`, { waitUntil: 'commit' });
+
+    let loadedAt: number | null = null;
+
+    while (loadedAt === null || performance.now() - loadedAt < 500) {
+      // Before the document exists, a read fails, and the next one is made.
+      // oxlint-disable-next-line no-await-in-loop -- one read every 25 ms
+      const read = await Promise.all([
+        page.evaluate(readAnimations),
+        page.evaluate(() => document.readyState),
+      ]).catch(() => null);
+
+      if (read) {
+        for (const animation of read[0]) {
+          found.add(animation);
+        }
+
+        if (read[1] === 'complete' && loadedAt === null) {
+          loadedAt = performance.now();
+        }
+      }
+
+      // oxlint-disable-next-line no-await-in-loop -- one read every 25 ms
+      await setTimeout(25);
+    }
+  } finally {
+    await Promise.all([page.context().close(), server.close()]);
+  }
+
+  return [...found].sort();
 }

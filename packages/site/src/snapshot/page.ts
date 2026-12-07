@@ -251,7 +251,7 @@ export function findChanges(html: string): Change[] {
 /**
  * Serializes every open shadow root of the page: each root of the light DOM
  * as a declarative root for its host's start tag, each nested one inside it.
- * Each root's sheets are `<style>`s after its own nodes, in adoption order,
+ * Each root's sheets are `<style>`s before its own nodes, in adoption order,
  * with `:state(x)` read as `[marker~="x"]`, and each element's states are its
  * marker. It changes the running page, which the snapshot then closes.
  */
@@ -326,7 +326,9 @@ export function serialize([name, marker]: readonly [
       return [style];
     });
 
-    root.append(...styles);
+    // First, so that the parser puts each node of the root after every style
+    // of the root, and no frame draws a node without them.
+    root.prepend(...styles);
   }
 
   const statesOf = (element: Element): string | null => {

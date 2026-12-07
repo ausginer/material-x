@@ -15,6 +15,7 @@ import {
   defineAndRead,
   FIXTURE_BASE,
   openState,
+  readArrivalAnimations,
   type Difference,
   type LoadState,
 } from '../support/snapshot.ts';
@@ -241,12 +242,24 @@ describe('PL-3: no jump and no flash, on the fixture', () => {
     for (const state of ['off', 'held'] as const) {
       it(`should draw /${path}, ${state}, as upgraded`, async () => {
         await expect(compare(path, state)).resolves.toEqual({
+          animations: [],
           boxes: [],
           images: [],
         });
       });
     }
   }
+
+  it('should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off', async () => {
+    await expect(
+      readArrivalAnimations(
+        browser,
+        resolve(BUILDS, 'pass'),
+        'contexts/',
+        FIXTURE_BASE,
+      ),
+    ).resolves.toEqual([]);
+  });
 
   it("should draw the elevated link button's shadow before the upgrade", async () => {
     const read = (page: Page) =>
@@ -278,12 +291,16 @@ describe('PL-4: the upgrade, on the fixture', () => {
       const page = await open('contexts/', 'held');
 
       try {
-        const { before, microtasks, frame } = await defineAndRead(page, order);
+        const { animations, before, microtasks, frame } = await defineAndRead(
+          page,
+          order,
+        );
 
         expect({
+          animations,
           microtasks: compareBoxes(before, microtasks),
           frame: compareBoxes(before, frame),
-        }).toEqual({ microtasks: [], frame: [] });
+        }).toEqual({ animations: [], microtasks: [], frame: [] });
       } finally {
         await page.context().close();
       }
