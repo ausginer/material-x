@@ -1552,6 +1552,10 @@
     },
     "statics": [
       {
+        "key": "formAssociated",
+        "value": true
+      },
+      {
         "key": "length",
         "value": 0
       },
