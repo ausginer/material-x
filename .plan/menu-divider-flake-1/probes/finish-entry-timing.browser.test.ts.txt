@@ -1,0 +1,68 @@
+// #585's timing probe. Append it to packages/material-x/tests/menu/menu.browser.test.ts,
+// which defines createMenu, finishEntry and nextFrame, and run that file with
+// MX_TEST_ENGINES=webkit aube exec just test tests/menu/menu.browser.test.ts -t 'probe 585'
+// from packages/material-x. Each variant opens a menu with a divider by its own
+// timing, and reads the divider and the menu's scale as the divider row does.
+
+const busy = (ms: number) => {
+  const end = performance.now() + ms;
+  while (performance.now() < end) {
+    // spin
+  }
+};
+let divider: Element;
+const VARIANTS: Record<string, (menu: Menu) => Promise<void>> = {
+  frameBeforeToggle: async (menu) => {
+    const toggled = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+    menu.showPopover();
+    await nextFrame();
+    await toggled;
+    finishEntry(menu);
+    await nextFrame();
+  },
+  busyBeforeToggle: async (menu) => {
+    const toggled = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+    menu.showPopover();
+    busy(60);
+    await toggled;
+    finishEntry(menu);
+    await nextFrame();
+  },
+  busyAfterFinish: async (menu) => {
+    const toggled = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+    menu.showPopover();
+    await toggled;
+    finishEntry(menu);
+    busy(60);
+    await nextFrame();
+  },
+  timeoutBeforeFinish: async (menu) => {
+    const toggled = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+    menu.showPopover();
+    await toggled;
+    await new Promise((r) => setTimeout(r, 30));
+    finishEntry(menu);
+    await nextFrame();
+  },
+  finishBeforeToggle: async (menu) => {
+    const toggled = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+    menu.showPopover();
+    finishEntry(menu);
+    await toggled;
+    await nextFrame();
+  },
+};
+describe('probe 585', () => {
+  it.each(Object.keys(VARIANTS))('should read full scale: %s', async (name) => {
+    await import('../../src/divider/divider.ts');
+    const { menu } = createMenu({ labels: Array.from({ length: 6 }, (_, i) => `Item ${i}`) });
+    divider = document.createElement('mx-divider');
+    divider.setAttribute('role', 'separator');
+    menu.children[2]!.before(divider);
+    await VARIANTS[name]!(menu);
+    const a = divider.getBoundingClientRect().height;
+    menu.style.maxBlockSize = '100px';
+    await nextFrame();
+    expect([a, divider.getBoundingClientRect().height, getComputedStyle(menu).scale]).toEqual([1, 1, 'none']);
+  });
+});
