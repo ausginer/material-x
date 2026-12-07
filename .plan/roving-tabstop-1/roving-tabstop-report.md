@@ -2,7 +2,7 @@
 
 **Implemented by the implementer, on `material-x/roving-tabstop-1`,** from `45b6b1bb1` merged with `origin/main` at `065796092`, on the coordinator's task: #574 r2, decisions at `45b6b1bb1`, and the [plan](roving-tabstop-plan.md). The witnesses and mutations are in [`checks/implementation-witnesses.txt`](checks/implementation-witnesses.txt).
 
-**Status: stopped at the plan's stopping boundary.** A row of the body fails in Chromium, for a reason that P-1 didn't read ([_The blocker_](#the-blocker)). Everything else of the plan's work, items 1 to 4 and 6, is done. Item 5, `RD-144`'s status sentence, waits for the pull request, which isn't opened while the unit is blocked.
+**Status: implemented, on #574 r3, decisions at `7d0d9e52e`.** The unit first stopped at the plan's stopping boundary ([_The blocker_](#the-blocker)). The architect's [ruling](roving-tabstop-plan.md#the-ruling-on-the-blocker-2026-12-07) amended `RD-144` property 2 and its witness, and left the controller and the group as they are. The two core rows changed to the new witness ([_After the ruling_](#after-the-ruling-2026-12-07)). `RD-144`'s status sentence names the pull request.
 
 ## What changed
 
@@ -21,11 +21,13 @@ The design is the plan's, with no departure.
 - **#572's row** in `parent-child.browser.test.ts` no longer leaves `tabindex` out. It adds a key that moves the tab stop and a change of the group's `value` to the press, the `hidden` change and the slot change. It leaves out `checked`, which a switch reflects from its group's `value` as its own state, and the page's `hidden`.
 - **The body's property 1**, in `button-group-leave.browser.test.ts`: per way of leaving, by removal, by a move and by a change of its `slot` attribute, a switch that was the tab stop or another member has the `tabindex` that it had before it joined, none or the page's `0`, and Tab reaches it. That's 18 rows.
 - **`RD-144` property 1**, in core's `useRovingTabindex.browser.test.ts`: no attribute write on the items through a key, a change of the current item and a slot change. Also, the function is called for each item, in slot order, with whether it is the tab stop, through each of the three.
-- **`RD-144` property 2**, in core: no call for an element after it stops being an item, by removal, by a move and by a change of its `slot` attribute. The item is focused before it leaves. Two of these three fail ([_The blocker_](#the-blocker)).
+- **`RD-144` property 2**, in core: no call for an element from the controller's first read of the slot after it stops being an item, by removal, by a move and by a change of its `slot` attribute, through that read, a change of the current item and focus on another item. The item is focused before it leaves, and the calls during the leave aren't counted.
 
 **Mutations, in Chromium.** M1: with the member and the group as at the merge, the controller writes `tabIndex`. #572's row and 12 of the 18 leave rows fail. The 6 that pass are the 3 tab stop rows with the page's `0`, which the controller also wrote, and the 3 Tab rows of the tab stop. M2: the controller writes `tabIndex` as well as calling the function. Core's no-write row fails, and so do the same 13 material-x rows.
 
 ## The blocker
+
+_As the unit stopped at `ea6f0cedf`. The ruling settles it, below._
 
 **`RD-144` property 2's row fails for removal and for a move, in Chromium.** Removing or moving a focused item fires `focusout` during the removal, before `slotchange`. The controller's `focusout` handler chooses the tab stop over the items of its last read, which still hold the removed item. That item is the item that focus was in last, and its `canTakeFocus` is true out of the tree, so the function is called with it as the tab stop and with every other item as not. The `slotchange` read then chooses again without it. A change of the `slot` attribute passes: the unassigned item loses focus only after the read. Firefox and WebKit weren't run.
 
@@ -36,6 +38,12 @@ The design is the plan's, with no departure.
 - the controller's tab stop leaves out an item that is no longer assigned to its slot, or, with `nested`, under an assigned element. That's a check per item at each choice;
 - `focusout` reads the slot again when its target item is no longer assigned;
 - `RD-144` property 2 holds from the controller's next read of the slot, and the component's leave undoes what the function applied in between, as the group's does.
+
+## After the ruling, 2026-12-07
+
+- **The rows.** The two failing rows and the slot change's row count the calls from the controller's first read of the slot after the leave: the row clears its record right after the leave, before `slotchange`, so a call from a `focusout` inside the removal isn't counted. They then read the calls through that read, a change of the current item and focus on another item. They pass in Chromium.
+- **The mutation** M3: the controller calls the function, with `false`, for each element of its last read that a read no longer finds, at that read. It fails the three rows ([witnesses](checks/implementation-witnesses.txt)).
+- **No source changed.** The controller and the group are as at `ea6f0cedf`, as the ruling says.
 
 ## Size
 
@@ -54,4 +62,4 @@ The controller grows by more than 1%: the option's default function, the constru
 
 ## Verification
 
-In Chromium: the rows above, with `tests/search`, `tests/button` and `tests/axe` in material-x's browser project, and the button and button-group spec rows. `fmt`, `lint-fix`, `fmt` and `lint` pass on every changed TypeScript file, and `just typecheck` passes in core, rebuilt, and in material-x. Firefox and WebKit are CI's, and no `verify` has run: the branch has no pull request.
+In Chromium: the rows above, with `tests/search`, `tests/button` and `tests/axe` in material-x's browser project, and the button and button-group spec rows. `fmt`, `lint-fix`, `fmt` and `lint` pass on every changed TypeScript file, and `just typecheck` passes in core, rebuilt, and in material-x. Firefox and WebKit are CI's `verify`'s, on the pull request.

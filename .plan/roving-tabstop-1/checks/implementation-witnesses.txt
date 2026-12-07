@@ -57,3 +57,13 @@ change of its slot attribute: after leave calls= | focusout calls=4 | after fram
           × should be reached by Tab, as another member 129ms
    ⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
          Tests  13 failed | 46 passed (59)
+
+## After the ruling (#574 r3, decisions at 7d0d9e52e)
+# RD-144 property 2's rows count the calls from the controller's first read of the slot after the leave.
+core, tests/controllers/useRovingTabindex.browser.test.ts, unmutated: Tests  159 passed (159)
+== M3: the controller calls the function, with false, for each element of its last read that the read no longer finds, at that read
+       × should not call the function for an element from the first read of the slot after it stops being an item by removal 96ms
+       × should not call the function for an element from the first read of the slot after it stops being an item by a move 24ms
+       × should not call the function for an element from the first read of the slot after it stops being an item by a change of its slot attribute 46ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 156 passed (159)
