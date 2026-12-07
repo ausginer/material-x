@@ -145,16 +145,19 @@ function isCandidate(id: string): boolean {
   return CANDIDATE.test(id) && !id.includes('/node_modules/.vite/');
 }
 
-/** A module's text as the flattener reads it: with layer (b) lowered. */
-function lowered(id: string, code: string): string {
+/** The edits that lower a module's layer (b), or `null` when it has none. */
+function lowering(id: string, code: string): RolldownMagicString | null {
   if (!code.includes('attribute')) {
-    return code;
+    return null;
   }
   const program = parseModule(id, code);
 
-  return importsAttribute(program)
-    ? (lowerAttributes(code, program)?.toString() ?? code)
-    : code;
+  return importsAttribute(program) ? lowerAttributes(code, program) : null;
+}
+
+/** A module's text as the flattener reads it: with layer (b) lowered. */
+function lowered(id: string, code: string): string {
+  return lowering(id, code)?.toString() ?? code;
 }
 
 /** A loader through the host's resolver, and Node's for `@ydinjs/*` packages. */
@@ -188,14 +191,32 @@ function hostLoader(context: PluginContext): ModuleLoader {
 
 /**
  * Offset `pos` of the text that the flattener read from module `file`, as
- * `file:line:column`, each from 1, as an editor opens it.
+ * `file:line:column` of the file as written, each from 1, as an editor opens
+ * it. When the flattener read the module with layer (b) lowered, the place is
+ * mapped back through the lowering's edits.
  */
 async function place(file: string, pos: number): Promise<string> {
-  const lines = lowered(file, await readFile(file, 'utf8'))
-    .slice(0, pos)
-    .split('\n');
+  const code = await readFile(file, 'utf8');
+  const magic = lowering(file, code);
+  const lines = (magic?.toString() ?? code).slice(0, pos).split('\n');
+  let line = lines.length - 1;
+  let column = lines.at(-1)!.length;
 
-  return `${file}:${lines.length}:${lines.at(-1)!.length + 1}`;
+  if (magic) {
+    // Each segment is `[generated column, source, line, column]`, from 0. A
+    // misuse is outside the edits, so the segment that starts its text
+    // carries it to the file.
+    const segment = magic
+      .generateDecodedMap({ hires: true })
+      .mappings[line]?.findLast(([start]) => start! <= column);
+
+    if (segment) {
+      column = segment[3]! + column - segment[0]!;
+      line = segment[2]!;
+    }
+  }
+
+  return `${file}:${line + 1}:${column + 1}`;
 }
 
 /** Analyzes one composition into what lowering reads. */

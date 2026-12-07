@@ -382,6 +382,28 @@ describe('build errors of parts', () => {
       expect(first).not.toHaveProperty('pos');
     });
 
+    it("should name its place in the file as written when the part's module lowers an @attribute accessor above it", async () => {
+      const dir = await tree({
+        ...files,
+        'a.ts': `import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool, Str } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n\n@trait\nexport class Open extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n  @attribute(Str) accessor label!: string | null;\n}\n\n${files['a.ts']}`,
+      });
+      const error = await rejection(async () => {
+        const bundle = await rolldown({
+          input: join(dir, 'host.ts'),
+          plugins: [viteTraitsPlugin(), templates],
+          external: [/^@ydinjs\//u],
+          logLevel: 'silent',
+        });
+        await bundle.generate({});
+      });
+      const [first] = (error as { errors: Array<Record<string, unknown>> })
+        .errors;
+
+      expect(first?.['message']).toBe(
+        `trait-flattener (part-duplicate): c is listed twice in the sub-parts of a, at ${await place(dir)}`,
+      );
+    });
+
     it("should name its place in the message of Vite's build", async () => {
       const dir = await tree(files);
       const error = await rejection(() =>
