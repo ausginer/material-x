@@ -1,5 +1,5 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
 import '../../src/icon/icon.ts';
@@ -1422,6 +1422,36 @@ describe('mx-sortable-list handle semantics', () => {
     ]).toEqual(['button', 'Reorder']);
   });
 
+  it('should drag an item by a handle added after the item joined, and not by its surface', async () => {
+    const [list, [a, b]] = await createList(['A', 'B', 'C']);
+    const handle = createHandle();
+    a!.prepend(handle);
+    await nextFrame();
+    commitOnReorder(list);
+
+    await lift(visualOf(a!));
+    const bySurface = isDragged(a!);
+    await commands.pointerRelease();
+    await whenSettled(list, a!);
+    await dragOnto(handle, visualOf(b!));
+    await whenSettled(list, a!);
+
+    expect([bySurface, order(list)]).toEqual([false, ['B', 'A', 'C']]);
+  });
+
+  it('should drag an item by the handle that replaced the one it joined with', async () => {
+    const [list, [a, b]] = await createList(['A', 'B', 'C'], { handles: true });
+    const handle = createHandle();
+    handleOf(a!).replaceWith(handle);
+    await nextFrame();
+    commitOnReorder(list);
+
+    await dragOnto(handle, visualOf(b!));
+    await whenSettled(list, a!);
+
+    expect(order(list)).toEqual(['B', 'A', 'C']);
+  });
+
   it('should describe a button item without a handle on its button', async () => {
     const [, [a]] = await createList(['A'], { item: 'mx-list-button-item' });
     await nextFrame();
@@ -2362,9 +2392,6 @@ describe('mx-sortable-list announcement', () => {
   });
 
   it('should announce nothing when the consumer removes the item', async () => {
-    // drag reports that the landing has no placeholder beside the removed item.
-    const report = vi.spyOn(window, 'reportError').mockImplementation(() => {});
-    onTestFinished(() => report.mockRestore());
     const list = await moveFirst(({ item }) => {
       item.remove();
     });

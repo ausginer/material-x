@@ -1,0 +1,123 @@
+// #552's probe. It builds the fixture of the split button's sizes row in
+// `tests/button/split-button.visual.browser.test.ts` four times, and counts the
+// animations of every shadow root under the fixture, the split buttons' parts
+// included, one frame after each way of settling it:
+//
+// - A: no style read and no settling;
+// - B: `settleAnimations` on each split button, as the row calls it;
+// - C: a style read right after the fixture is built;
+// - D: one microtask, then `settleAnimations` as in B.
+//
+// B also lists each animation that it finds. The probe fails, so that Vitest
+// prints the reading.
+//
+// Run it from `packages/material-x`, copied to
+// `tests/probe552/settle-probe.browser.test.ts`:
+//
+//   MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts \
+//     --project 'browser*' tests/probe552/settle-probe.browser.test.ts
+import { describe, expect, it } from 'vitest';
+import '../../src/button/split-button.ts';
+import { settleAnimations } from '../browser.ts';
+
+function shadowRoots(node: Node): ShadowRoot[] {
+  const roots: ShadowRoot[] = [];
+  const walk = (n: Node) => {
+    if (n instanceof Element && n.shadowRoot) {
+      roots.push(n.shadowRoot);
+      n.shadowRoot.childNodes.forEach(walk);
+    }
+    n.childNodes.forEach(walk);
+  };
+  walk(node);
+  return roots;
+}
+
+const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+function build() {
+  const fixture = document.createElement('div');
+  fixture.className = 'mx-test-fixture';
+  document.body.append(fixture);
+  const splits: HTMLElement[] = [];
+
+  for (const size of ['xsmall', '', 'medium', 'large', 'xlarge']) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display: flex; align-items: center; gap: 16px;';
+    fixture.append(row);
+
+    for (const open of [false, true]) {
+      const split = document.createElement('mx-split-button');
+      if (size) split.setAttribute('size', size);
+      split.toggleAttribute('open', open);
+      split.setAttribute('secondarylabel', 'More');
+      const glyph = document.createElement('span');
+      glyph.slot = 'icon';
+      glyph.textContent = '+';
+      split.append(glyph, 'Save');
+      row.append(split);
+      splits.push(split);
+    }
+  }
+
+  return { fixture, splits };
+}
+
+const animations = (fixture: Node) =>
+  shadowRoots(fixture).flatMap((root) => root.getAnimations());
+
+function describeAnimation(animation: Animation): string {
+  const target = (animation.effect as KeyframeEffect).target!;
+  const host = (target.getRootNode() as ShadowRoot).host;
+  const timing = animation.effect!.getComputedTiming();
+  const split = host.getRootNode() instanceof ShadowRoot ? 'in a split button' : '';
+
+  return `${host.localName} ${split} .${target.className} ${animation.constructor.name} ${(animation as CSSTransition).transitionProperty} ${timing.duration}ms`;
+}
+
+describe('#552 probe', () => {
+  const reading: string[] = [];
+
+  it('A: no style read and no settling', async () => {
+    const { fixture } = build();
+    await frame();
+    reading.push(`A: ${animations(fixture).length} animations`);
+    fixture.remove();
+  });
+
+  it('B: settleAnimations as the row calls it', async () => {
+    const { fixture, splits } = build();
+    await Promise.all(splits.map(settleAnimations));
+    await frame();
+    const found = animations(fixture);
+    reading.push(`B: ${found.length} animations`);
+    const kinds = new Map<string, number>();
+    for (const animation of found) {
+      const kind = describeAnimation(animation);
+      kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
+    }
+    for (const [kind, n] of kinds) reading.push(`   ${n} × ${kind}`);
+    fixture.remove();
+  });
+
+  it('C: a style read right after the fixture is built', async () => {
+    const { fixture, splits } = build();
+    void getComputedStyle(splits[0]!).color;
+    await frame();
+    reading.push(`C: ${animations(fixture).length} animations`);
+    fixture.remove();
+  });
+
+  it('D: one microtask, then settleAnimations', async () => {
+    const { fixture, splits } = build();
+    await Promise.resolve();
+    await Promise.all(splits.map(settleAnimations));
+    await frame();
+    reading.push(`D: ${animations(fixture).length} animations`);
+    fixture.remove();
+  });
+
+  it('prints the reading', () => {
+    expect(reading.join('\n')).toBe('');
+  });
+});

@@ -1,0 +1,9 @@
+# verify on #615's head 22999f5d7, run 47831106483 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because 22999f5d70d4b6f2c310ad690a5e13b717d43b77's message carries no [noci]
+chromium  success   job 146670406693   Test Files 310 passed (310)
+          ✓ tests/navigation/navigation-rail.browser (30 tests); rail-reduced-motion.browser (1); bar.browser (7); item.browser (20); item-order (1); item-reduced-motion (1); rail.spec (138); bar.spec (79); rail.visual (4); bar.visual (4)
+firefox   success   job 146670406551   Test Files 215 passed | 1 skipped (216)
+          ✓ tests/navigation/navigation-rail.browser (30 tests | 1 skipped, the Chromium-only describe at :152); the other navigation files pass
+webkit    success   job 146670406486   Test Files 214 passed | 2 skipped (216)
+          ✓ tests/navigation/navigation-rail.browser (30 tests | 1 skipped, the same); the other navigation files pass
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

@@ -1,0 +1,9 @@
+# verify on #620's head 49439fe4f, run 47914424259 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because the last fully verified commit can't be found (a gh api error on run 47711040633)
+chromium  success   job 146960930066   Test Files 312 passed (312)
+          ✓ drag landing (42) and frameworks (9), browser and consumer projects; drag size.node (21, 10 skipped); material-x sortable-list.browser (230)
+firefox   success   job 146960930147   Test Files 217 passed | 1 skipped (218)
+          ✓ drag landing (42) and frameworks (9), both projects; material-x sortable-list.browser (230, 14 skipped)
+webkit    success   job 146960930059   Test Files 216 passed | 2 skipped (218)
+          ✓ the same files and counts as firefox
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

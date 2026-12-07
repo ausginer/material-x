@@ -1,0 +1,320 @@
+# #619's feature proof at 9c597a777, slot e, detached, 2026-12-07, after aube install and just _package-builds (core rebuilt).
+# probes/run.sh <engine> <label> [m1..m5], one engine at a time. Each run: tests/fieldset-disabled.browser.test.ts (40 rows) and the reviewer's probe (1 row, asserts nothing).
+# Other slots' vitest runs were live on the machine during these runs.
+# Probe lines: focusable after upgrade inside a disabled fieldset / with own disabled, in a fieldset, moved out, moved back, in the first legend, and a native <button> in that legend.
+
+== chromium, head: 7 s
+ Test Files  2 passed (2)
+      Tests  41 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== chromium, mutated (m1): 6 s
+  × a disabled fieldset (#212) > mx-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-icon-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-icon-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-split-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-split-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-split-button > should draw as it does with its own disabled
+  × a disabled fieldset (#212) > mx-fab > should not take focus from a script
+  × a disabled fieldset (#212) > mx-fab > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-fab > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-text-field > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-multiline-text-field > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-button disabled until the last of ["group","own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["own","fieldset"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  27 failed | 14 passed (41)
+  mx-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+== chromium, mutated (m2): 6 s
+  × a disabled fieldset (#212) > mx-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-icon-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-icon-button > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-button disabled until the last of ["group","own","fieldset"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  13 failed | 28 passed (41)
+  mx-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== chromium, mutated (m3): 8 s
+  × a disabled fieldset (#212) > mx-split-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-split-button > should take no input from the keyboard or the pointer
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 39 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== chromium, mutated (m4): 6 s
+  × a disabled fieldset (#212) > mx-fab > should not take focus from a script
+  × a disabled fieldset (#212) > mx-fab > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-fab > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["fieldset","own"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 36 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== chromium, mutated (m5): 6 s
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-text-field > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-multiline-text-field > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["fieldset","own"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 33 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+== firefox, head: 8 s
+ Test Files  2 passed (2)
+      Tests  41 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== firefox, mutated (m1): 10 s
+  × a disabled fieldset (#212) > mx-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-icon-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-split-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-split-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-split-button > should draw as it does with its own disabled
+  × a disabled fieldset (#212) > mx-fab > should not take focus from a script
+  × a disabled fieldset (#212) > mx-fab > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-fab > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-text-field > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-multiline-text-field > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-button disabled until the last of ["group","own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["own","fieldset"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  25 failed | 16 passed (41)
+  mx-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+== firefox, mutated (m2): 9 s
+  × a disabled fieldset (#212) > mx-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-icon-button > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-button disabled until the last of ["group","own","fieldset"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 30 passed (41)
+  mx-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== firefox, mutated (m3): 9 s
+  × a disabled fieldset (#212) > mx-split-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-split-button > should take no input from the keyboard or the pointer
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 39 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== firefox, mutated (m4): 10 s
+  × a disabled fieldset (#212) > mx-fab > should not take focus from a script
+  × a disabled fieldset (#212) > mx-fab > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-fab > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["fieldset","own"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 36 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== firefox, mutated (m5): 9 s
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-text-field > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-multiline-text-field > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["fieldset","own"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 33 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+== webkit, head: 5 s
+ Test Files  2 passed (2)
+      Tests  41 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== webkit, mutated (m1): 6 s
+  × a disabled fieldset (#212) > mx-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-icon-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-split-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-split-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-split-button > should draw as it does with its own disabled
+  × a disabled fieldset (#212) > mx-fab > should not take focus from a script
+  × a disabled fieldset (#212) > mx-fab > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-fab > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-text-field > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-multiline-text-field > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-button disabled until the last of ["group","own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["own","fieldset"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  25 failed | 16 passed (41)
+  mx-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+== webkit, mutated (m2): 6 s
+  × a disabled fieldset (#212) > mx-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-button > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from a script
+  × a disabled fieldset (#212) > mx-switch-icon-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-switch-icon-button > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-button disabled until the last of ["group","own","fieldset"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 30 passed (41)
+  mx-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=false, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== webkit, mutated (m3): 6 s
+  × a disabled fieldset (#212) > mx-split-button > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-split-button > should take no input from the keyboard or the pointer
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 39 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== webkit, mutated (m4): 6 s
+  × a disabled fieldset (#212) > mx-fab > should not take focus from a script
+  × a disabled fieldset (#212) > mx-fab > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-fab > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-fab disabled until the last of ["fieldset","own"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 36 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+== webkit, mutated (m5): 6 s
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-text-field > should take no input from the keyboard or the pointer
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from a script
+  × a disabled fieldset (#212) > mx-multiline-text-field > should not take focus from Tab
+  × a disabled fieldset (#212) > mx-multiline-text-field > should take no input from the keyboard or the pointer
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["own","fieldset"] is removed
+  × each source of disabling (#212) > should keep mx-text-field disabled until the last of ["fieldset","own"] is removed
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 33 passed (41)
+  mx-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-split-button: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-fab: upgraded in fieldset focusable=false, upgraded with own disabled focusable=false, in fieldset focusable=false, moved out focusable=true, moved back focusable=false, in first legend focusable=true, native in first legend focusable=true
+  mx-text-field: upgraded in fieldset focusable=true, upgraded with own disabled focusable=true, in fieldset focusable=true, moved out focusable=true, moved back focusable=true, in first legend focusable=true, native in first legend focusable=true
+
+== chromium, m3, tests/button/split-button.browser.test.ts (the split button's own disabled rows)
+       × should disable both native buttons
+       × should leave no tab stop
+       × should fire no event for a click on the leading button
+       × should fire no event for a click on the trailing button
+       × should fire no event for a key on the leading button
+       × should fire no event for a key on the trailing button
+       × should draw the leading button as disabled
+       × should draw the trailing button as disabled
+       × should disable both native buttons
+       × should leave no tab stop
+       × should fire no event for a click on the leading button
+       × should fire no event for a click on the trailing button
+       × should fire no event for a key on the leading button
+       × should fire no event for a key on the trailing button
+       × should draw the leading button as disabled
+       × should draw the trailing button as disabled
+       × should disable both native buttons
+       × should leave no tab stop
+       × should fire no event for a click on the leading button
+       × should fire no event for a click on the trailing button
+       × should fire no event for a key on the leading button
+       × should fire no event for a key on the trailing button
+       × should draw the leading button as disabled
+       × should draw the trailing button as disabled
+ Test Files  1 failed (1)
+      Tests  24 failed | 37 passed (61)
+
+== chromium, 9c597a777, unmutated: --project 'browser*' --project 'spec*' tests/button tests/button-group tests/fab tests/text-field tests/fieldset-disabled.browser.test.ts tests/traits-baseline.browser.test.ts tests/forced-colors
+ Test Files  33 passed (33)
+      Tests  1854 passed (1854)
