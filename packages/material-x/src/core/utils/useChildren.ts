@@ -29,15 +29,16 @@ export type Held = { release?: (() => void) | undefined };
  * registers at construction. Every other assigned element is slotted content,
  * and the parent gives it nothing.
  *
- * It reads the slot on each `slotchange` and each connection, and again once an
- * assigned element that isn't defined yet is defined, because an upgrade fires
- * no `slotchange`. Each read compares the children with the last read's, so an
- * element that leaves by removal, by a move or by a change of its `slot`
- * attribute is released, without a disconnection of its own. A parent holds
- * a child from its join to its release, and one parent holds it at a time: a
- * join first runs the release of the parent that holds the child, which takes
- * the child out of that parent's children, takes back its values and runs its
- * `update`. So a parent's children are always the elements it holds.
+ * It reads the slot on each `slotchange` and each connection. It upgrades an
+ * assigned element whose definition exists, and reads again once one that
+ * isn't defined yet is defined, because an upgrade fires no `slotchange`. Each
+ * read compares the children with the last read's, so an element that leaves
+ * by removal, by a move or by a change of its `slot` attribute is released,
+ * without a disconnection of its own. A parent holds a child from its join to
+ * its release, and one parent holds it at a time: a join first runs the
+ * release of the parent that holds the child, which takes the child out of
+ * that parent's children, takes back its values and runs its `update`. So a
+ * parent's children are always the elements it holds.
  *
  * @internal
  * @returns The children of the last read.
@@ -67,6 +68,17 @@ export function useChildren<
 
   const read = (): void => {
     const assigned = slot.assignedElements();
+
+    // A template's clone upgrades its elements only as they connect, after a
+    // parent in it has connected and read them. Upgraded at the read, they
+    // join before the page can read a style, which would start transitions
+    // toward the values and states that the parent gives them.
+    for (const element of assigned) {
+      if (!element.matches(':defined')) {
+        customElements.upgrade(element);
+      }
+    }
+
     // Only an element of class `C` registers in `receivers`.
     const next = assigned.filter((element): element is C =>
       receivers.has(element),
