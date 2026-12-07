@@ -45,6 +45,10 @@ _As the unit stopped at `ea6f0cedf`. The ruling settles it, below._
 - **The mutation** M3: the controller calls the function, with `false`, for each element of its last read that a read no longer finds, at that read. It fails the three rows ([witnesses](checks/implementation-witnesses.txt)).
 - **No source changed.** The controller and the group are as at `ea6f0cedf`, as the ruling says.
 
+## After the feature proof, 2026-12-07
+
+- **[`reviewer-1`](../reviews/roving-tabstop-1/feature-proof-claude.md#reviewer-1).** `applyTabStop`'s JSDoc says what `RD-144` property 2 says as amended: an element that stops being an item is still an item until the controller's next read of the slot, and a choice before that read calls the function for it. No call tells the function that the element left, and the component ignores a call for an element that it no longer counts among its items. Only the comment changed. Format, lint and core's typecheck pass on it.
+
 ## Size
 
 Brotli, in bytes, before at `147b3b080` and after. material-x's entries are from its size bench. Core's bench has no row for the module, so its figures are the published file and, for the code alone, `esbuild --minify` of the source.

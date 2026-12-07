@@ -75,10 +75,18 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
   readonly onEnd?: (end: RovingEnd, event: KeyboardEvent) => void;
   /**
    * Applies the tab stop in place of the controller. Each time the tab stop is
-   * chosen, it is called once for each item, in slot order, with whether that
-   * item is the tab stop, and the controller writes no `tabindex` on any item.
-   * It isn't called for an element that stops being an item, which keeps what
-   * the function applied until the component undoes it.
+   * chosen, it is called once for each item of the controller's last read of
+   * its slot, in slot order, with whether that item is the tab stop, and the
+   * controller writes no `tabindex` on any item.
+   *
+   * An element that stops being an item, by its removal, its move or a change
+   * of its `slot` attribute, is still an item until the controller's next read
+   * of the slot. A choice before that read calls the function for it, such as
+   * the choice at a `focusout` that the engine fires during the removal of a
+   * focused item, or a call of the returned function in the same task. No call
+   * tells the function that the element left. The element keeps what the
+   * function applied until the component undoes it, and the component ignores
+   * a call for an element that it no longer counts among its items.
    */
   readonly applyTabStop?: (item: T, isTabStop: boolean) => void;
 }
