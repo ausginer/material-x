@@ -21,10 +21,24 @@ function getAnchor(element: HTMLElement): HTMLElement {
 }
 
 /**
- * The running transitions in the shadow tree, as `<class>:<property>`. A
- * transition of a shorthand, such as `gap`, runs as one of each longhand.
+ * Computes the style of the element's anchor, and returns its transition
+ * properties. A transition starts from a computed style, so a row computes the
+ * style before a change, and each engine applies the change before a read.
+ * Firefox starts none from a style that it hasn't computed, and may report none
+ * before it computes the change.
+ */
+function applyStyle(element: HTMLElement): string {
+  return getComputedStyle(getAnchor(element)).transitionProperty;
+}
+
+/**
+ * The running transitions in the shadow tree, as `<class>:<property>`, once
+ * the engine has applied the last change. A transition of a shorthand, such as
+ * `gap`, runs as one of each longhand.
  */
 function readTransitions(element: HTMLElement): string[] {
+  applyStyle(element);
+
   return element
     .shadowRoot!.getAnimations()
     .filter(
@@ -73,6 +87,7 @@ describe.each(['mx-fab', 'mx-link-fab'] as const)(
     it('should transition the columns and the gap of its anchor and the opacity of its label when it opens', async () => {
       const element = create(tag, 'closed');
       await nextFrame();
+      applyStyle(element);
       element.setAttribute('extended', 'open');
 
       expect(readTransitions(element)).toEqual([
@@ -86,6 +101,7 @@ describe.each(['mx-fab', 'mx-link-fab'] as const)(
     it('should transition the columns and the gap of its anchor and the opacity of its label when it closes', async () => {
       const element = create(tag, 'open');
       await nextFrame();
+      applyStyle(element);
       element.setAttribute('extended', 'closed');
 
       expect(readTransitions(element)).toEqual([

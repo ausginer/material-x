@@ -23,3 +23,10 @@
 ## Limits
 
 - Firefox and WebKit weren't run locally. CI's `verify` runs them.
+
+## After the feature proof
+
+- **[`reviewer-1`](../reviews/fab-extended-transition-1/feature-proof-claude.md#reviewer-1).** Property 3's rows compute the anchor's style before the attribute change and again before the read. They pass 8 of 8 in Chromium, Firefox and WebKit ([check](checks/reviewer-1.txt)).
+  - **Firefox needs the computation before the change.** A transition starts from a computed style, and the rows had computed none since the element connected. With the computation before the read alone, Firefox still fails the open and close rows.
+  - **The review's mutations:** F1 to F3 fail properties 1 and 3, and F0 fails properties 1 and 2, in each engine.
+  - **No source changed.**
