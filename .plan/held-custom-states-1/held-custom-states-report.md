@@ -38,3 +38,27 @@ Read on 2026-12-07 in Playwright's engines. The figures are copied from each run
 ## Not read
 
 Safari. Elements whose internals don't come from `ControlledElement`: none in material-x reads a custom state through such internals.
+
+## `reviewer-1`: each reading fails without the held set on every run
+
+The repair of `reviewer-1` of #634's [feature proof](../reviews/held-custom-states-1/feature-proof-claude.md), at `ca4ed21b8` merged with `main`.
+
+**Cause.** The rows' loop allocated garbage and yielded until the `WeakRef` to the set was empty, for at most 100 rounds. Allocation drives the engine's young-generation collections, and a set that has survived one of them waits for a full collection, which 100 rounds don't always bring. Then the loop reached its bound, the row read a set that was never collected, and it passed under the mutation.
+
+**The change.**
+
+- **A browser command, `requestGC`** (`packages/material-x/tests/support/memory-commands.node.ts`), calls Playwright's `page.requestGC()`, which asks the engine for a full collection. Playwright only. Safari runs through WebDriver, which can't request one, so the file is skipped there.
+- **`collect` requests a full collection a task apart,** until the `WeakRef` to the set is empty or for 3 rounds. A target stays alive until the job that read it ends, hence the task.
+- **Each row fails when no collection could take the set.** It makes a `WeakRef` to an object that nothing holds before it creates its element, so the object is at least as old as the set. After the loop, the row requires that object to be gone. A row whose control is still there observed no collection that could take the set, and fails on the control instead of reading a set that was never at stake. The control holds in every engine, so the check is the same in each one.
+- There are no repeated runs and no retry (`591-Q1` (c)).
+
+**Runs** ([`witness-m1.sh`](witness-m1.sh), [`checks/witness-webkit.txt`](checks/witness-webkit.txt)), in WebKit. In each run the script runs each row alone, the whole file, and the file beside `button/button-disabled-press.browser.test.ts`.
+
+| Code | Runs | The text-field row (`isPopulated`) | The ripple row (`isHostDisabled`) |
+| --- | --: | --- | --- |
+| m1: `#states` removed, core rebuilt | 5 | failed 15 of 15: `expected false to be true` | failed 15 of 15: 2 `::after` animations |
+| As committed | 3 | passed 9 of 9 | passed 9 of 9 |
+
+- Under m1, each row fails on its reading. Its control was gone each time.
+- At the head, in Chromium and in Firefox, the file passes, controls included, in one run each. CI runs Firefox and WebKit on the head.
+- `just fmt`, `just lint` and `just typecheck` are clean on the four changed files in `packages/material-x`.
