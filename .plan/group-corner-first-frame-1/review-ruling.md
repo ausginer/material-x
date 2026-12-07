@@ -44,3 +44,45 @@
 - The bytes of the announcement, against the `upgrade()` loop's.
 - Whether a list, a select or a navigation container shows #611's transitions without the repair.
 - A child created by the HTML parser while it parses the document, which #611 excludes.
+
+# The second ruling: `recheck-1`, what an announcement costs
+
+**Ruled 2026-12-07 by the architect,** on the coordinator's task, on #614's [recheck](../reviews/group-corner-first-frame-1/recheck-claude.md) committed at `33341b195`, which read the code at `a2bd71be1`, under #611 r1. The decisions were at `33341b195`. This ruling amends #611 to r2 with property 3. It changes no decision: `repo:RD-125` and `CONTRIBUTING.md`'s _Parent and child components_ hold as they read.
+
+## The cost isn't accepted, and the announcement's read changes
+
+**What the reviewer read.** Inserting N children into a connected parent with one `innerHTML` takes, at 1000 children, 149 ms for `mx-select` in Chromium against `main`'s 11, and 774 ms for `mx-connected-button-group` against 29. The time grows faster than N. Without the announcement's listener, the times are `main`'s.
+
+**What the architect read** ([variants](probes/announce-cost-variants.md), [reading](checks/announce-cost.txt)). The reviewer's probe was run in slot d at `33341b195`, in Chromium, with `useChildren.ts` as at the head, as on `main`, and in three variants. This machine is slower: the head's `mx-select` at 1000 reads 320 ms, and `main`'s 36.
+
+| At 1000 children, ms | head | `Set` comparisons | the announcing child joined alone, then `update` | joined alone, no `update` | `main` |
+| --- | --: | --: | --: | --: | --: |
+| `mx-select` | 320 | 301 | 230 | 46 | 36 |
+| `mx-sortable-list` | 277 | 156 | 42 | 66 | 40 |
+| `mx-navigation-rail` | 265 | 152 | 48 | 53 | 66 |
+| `mx-connected-button-group` | 1402 | 1135 | 1178 | 81 | 82 |
+
+- **Each announcement now runs work over all of the parent's children:** the read of the slot, its two `includes` comparisons, and the parent's `update`. An `innerHTML` insertion upgrades and connects its children one at a time, so each announcement finds one more child, and none can be skipped.
+- **The comparisons are a part of it, and the parents' `update` is the rest.** With the announcing child joined alone, the list and the rail are at `main`'s times. The select's and the group's `update` keep them slow: the select re-reads its selection and form value, and the group observes every member again and moves its ends. Without `update` on the announcement, all four are at `main`'s times.
+
+**The ruling.**
+
+- **The cost isn't accepted.** A select, a list or a rail holds hundreds of children in ordinary use, and this library prefers performance (`CONTRIBUTING.md`). #611 asks for a child's join in the inserting task so that a group's corners are final in the first frame. It doesn't ask for any parent's whole-list work at each child.
+- **An announcement joins its announcing child alone.** The parent takes the event's target, an element assigned to its slot, and reads nothing below it, as `repo:RD-125` property 1 allows. When that element has a receiver, isn't a child yet and follows the parent's last child in its slot's order, as each child of an insertion does, the parent joins it and appends it to its children. Otherwise it reads its slot.
+- **The whole-list work runs a number of times that doesn't grow with the announcements:** on the slot's `slotchange` and the parent's connection, as before, and in one read that an announced join queues in a microtask when none is queued. That read is what a child connected without `slotchange` gets, such as one defined after the parent.
+- **The connected group gives a member that joins by announcement its end in time that doesn't depend on its members:** the joined member, when shown, becomes the last end and the one before it stops being it, and the first end when the group has no other shown member. So #611 property 1 holds without the group's `update` in the inserting task.
+- **Rejected:**
+  - **Accepting the cost.** It is a regression of every parent for a property of one.
+  - **Only the `Set` comparisons.** The parents' `update` stays at each announcement, and the select and the group stay several times slower than `main`.
+  - **The announcement scoped to the group's members.** A list item, an option or a navigation item that connects without `slotchange`, such as one defined later, would then join a microtask later again. That is the case that the ruling on `reviewer-1` moved from `customElements.upgrade()` to the announcement.
+
+**What the implementer owes on #614** (#611 r2, property 3):
+
+1. **`useChildren`:** the announcement joins its child alone, as above, in time that doesn't depend on the number of children, and queues one read in a microtask. The read on `slotchange` and on connection doesn't change.
+2. **The connected group:** a member that joins by announcement gets its end at once, as above.
+3. **Property 3's row,** as #611 r2 states it, and its witness at `33341b195`.
+4. **The reading:** the scale probe at 100, 500 and 1000 children in Chromium and Firefox, against `main`'s `useChildren.ts` in the same run, in the report. It isn't a row and has no ceiling.
+5. **The rows:** property 1's and 2's rows, the parent-child files and the select, list, navigation and button-group files, in Chromium, as the recheck ran them.
+6. **Stop and return** if a row that passes at `33341b195` fails, and the change of a select's or a list's update to the microtask causes it.
+
+**Not read:** WebKit; Firefox for the variants; an insertion in reverse order, which reads the slot at each child.
