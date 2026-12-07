@@ -75,3 +75,13 @@
 - **Finding 7, code.** The page loads Roboto Mono at 400, and `code` is set in it. The stub's `<code>` computes `"Roboto Mono", monospace`, and the face loads. No row reads the code's font, because the plan has none for `RD-139` property 7.
 
 **Verification.** In Chromium, the site's 100 tests pass, and so do the site's `lint` and `typecheck` on the changed files. In Firefox, the chrome file's 73 tests pass. In WebKit, the chrome file's 73 tests and the search file's 13 pass. Both engines pass the scheme file's 7. The rest of Firefox and WebKit is CI's.
+
+## The rail collapsed on every page
+
+**Implemented 2026-12-06 by the implementer, on `repo/site-rail-collapsed-1`,** from `e6274724c`, on the coordinator's task for #578: [`repo:RD-141`](../decisions/RD-141.md), with the [site plan](site-plan.md)'s G3 and G5 as amended on 2026-12-06. The witnesses are in [`rd141-witnesses.txt`](checks/rd141-witnesses.txt).
+
+- **Removed:** `src/chrome/rail-expansion.ts` and its import, `COLLAPSED_RAIL_SECTIONS`, the rail's `data-expandable`, and the expanded rail's styles before the upgrade. No script writes the rail's state, and `<mx-navigation-rail>` has no attribute that a page sets.
+- **The FAB's state is in the HTML:** `extended="closed"`, which the removed script wrote under 840px. `mx-link-fab` with no `extended` draws its label beside its icon, 110px wide in the collapsed rail, and fails G3 and G5. G3's _"its FAB not extended"_ is read as the FAB drawn closed, 56px wide: its `extended` attribute is `closed`, and not absent.
+- **G3** runs at 599px, 600px, 839px, 840px and 1280px, on Home and on Components, with scripts on and off. Where the rail is displayed, it is 96px wide and its FAB 56px wide. **G5** no longer measures Home at 1280px.
+
+**Verification.** In Chromium, the site's 103 tests pass, and so do the site's `lint` and `typecheck`. Four mutations fail their rows: the rail expanded at 840px and wider on Components fails G3, which is the plan's new witness; `extended="closed"` removed fails G3 and G5; and the rail's reserved width and the FAB's reserved box, each removed, fail G5. Firefox and WebKit are CI's.

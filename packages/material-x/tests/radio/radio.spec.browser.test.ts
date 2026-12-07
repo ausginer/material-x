@@ -8,7 +8,7 @@ const CONTRACT = 'radio.default';
 /**
  * `mx-radio` visual-contract deltas. The state-layer box, full radius and icon
  * size shared with `mx-checkbox` are covered in
- * `tests/core/elements/CheckableCore.spec.browser.test.ts`.
+ * `tests/core/elements/checkbox-radio.spec.browser.test.ts`.
  */
 function createRadio(...attributes: readonly string[]): HTMLElement {
   const element = document.createElement('mx-radio');

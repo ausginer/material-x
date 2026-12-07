@@ -55,14 +55,6 @@ type Row = Readonly<{
   violations?: readonly Violation[];
 }>;
 
-const CHECKBOX_LABEL: readonly Violation[] = [
-  { rule: 'label', target: 'mx-checkbox > #input', owner: 'repo:RF-94' },
-];
-
-const RADIO_LABEL: readonly Violation[] = [
-  { rule: 'label', target: 'mx-radio > #input', owner: 'repo:RF-94' },
-];
-
 const ITEM_NESTED: readonly Violation[] = [
   {
     rule: 'nested-interactive',
@@ -230,34 +222,26 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'unchecked',
       html: '<mx-checkbox aria-label="C"></mx-checkbox>',
-      violations: CHECKBOX_LABEL,
     },
     {
       state: 'checked',
       html: '<mx-checkbox checked aria-label="C"></mx-checkbox>',
-      violations: CHECKBOX_LABEL,
     },
     {
       state: 'indeterminate',
       html: '<mx-checkbox indeterminate aria-label="C"></mx-checkbox>',
-      violations: CHECKBOX_LABEL,
     },
     {
       state: 'disabled',
       html: '<mx-checkbox disabled aria-label="C"></mx-checkbox>',
-      violations: CHECKBOX_LABEL,
     },
     {
       state: 'required with an error',
       html: '<mx-checkbox error required aria-label="C"></mx-checkbox>',
-      violations: CHECKBOX_LABEL,
     },
     {
       state: 'with a label element',
       html: '<label for="c">C</label><mx-checkbox id="c"></mx-checkbox>',
-      violations: [
-        { rule: 'label', target: '#c > #input', owner: 'repo:RF-94' },
-      ],
     },
   ],
   'mx-badge': [
@@ -357,22 +341,18 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'unchecked',
       html: '<mx-radio aria-label="R"></mx-radio>',
-      violations: RADIO_LABEL,
     },
     {
       state: 'checked',
       html: '<mx-radio checked aria-label="R"></mx-radio>',
-      violations: RADIO_LABEL,
     },
     {
       state: 'disabled',
       html: '<mx-radio disabled aria-label="R"></mx-radio>',
-      violations: RADIO_LABEL,
     },
     {
       state: 'required with an error',
       html: '<mx-radio error required aria-label="R"></mx-radio>',
-      violations: RADIO_LABEL,
     },
   ],
   'mx-fab': [

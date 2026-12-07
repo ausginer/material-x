@@ -43,8 +43,11 @@ type Case = Readonly<{
   target: (element: HTMLElement) => HTMLElement;
   /** The element that draws the keyboard focus indicator. */
   indicator: (element: HTMLElement) => HTMLElement;
-  /** The native control that keyboard focus reaches. */
-  control: string;
+  /**
+   * The native control that keyboard focus reaches, or `null` where the host
+   * is the control.
+   */
+  control: string | null;
 }>;
 
 const SWITCH_CASES: readonly Case[] = (
@@ -90,7 +93,7 @@ const CASES: readonly Case[] = [
     target: (element) => element,
     indicator: (element) =>
       element.shadowRoot!.querySelector<HTMLElement>('.indicator')!,
-    control: '.input',
+    control: null,
   },
   // Material's error state layer has no selection, so it is the same when
   // checked.
@@ -104,7 +107,7 @@ const CASES: readonly Case[] = [
     target: (element) => element,
     indicator: (element) =>
       element.shadowRoot!.querySelector<HTMLElement>('.indicator')!,
-    control: '.input',
+    control: null,
   },
   {
     name: 'mx-radio',
@@ -116,7 +119,7 @@ const CASES: readonly Case[] = [
     target: (element) => element,
     indicator: (element) =>
       element.shadowRoot!.querySelector<HTMLElement>('.off')!,
-    control: '.input',
+    control: null,
   },
 ];
 
@@ -131,7 +134,7 @@ type MappingCase = Readonly<{
   attributes: readonly Attribute[];
   contract: string;
   focused: LayerState;
-  control: string;
+  control: string | null;
 }>;
 
 const MAPPING_CASES: readonly MappingCase[] = [
@@ -159,7 +162,7 @@ const MAPPING_CASES: readonly MappingCase[] = [
     attributes: [[state, '']],
     contract: 'checkbox.default',
     focused: 'selected.focus',
-    control: '.input',
+    control: null,
   })),
   ...(['checked', 'indeterminate'] as const).map((state): MappingCase => ({
     name: `mx-checkbox ${state} with error`,
@@ -170,7 +173,7 @@ const MAPPING_CASES: readonly MappingCase[] = [
     ],
     contract: 'checkbox.error',
     focused: 'error.focus',
-    control: '.input',
+    control: null,
   })),
   {
     name: 'mx-radio checked',
@@ -178,7 +181,7 @@ const MAPPING_CASES: readonly MappingCase[] = [
     attributes: [['checked', '']],
     contract: 'radio.default',
     focused: 'selected.focus',
-    control: '.input',
+    control: null,
   },
   ...(
     [
@@ -219,15 +222,19 @@ function create(tag: Tag, attributes: readonly Attribute[]): HTMLElement {
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
 /**
- * Presses Tab and asserts that it reached the host's native control, so a
- * failed reach doesn't read as a missing layer or indicator.
+ * Presses Tab and asserts that it reached the host's native control, or the
+ * host where it is the control, so a failed reach doesn't read as a missing
+ * layer or indicator.
  */
-async function tabTo(element: HTMLElement, control: string): Promise<void> {
+async function tabTo(
+  element: HTMLElement,
+  control: string | null,
+): Promise<void> {
   await userEvent.keyboard(TAB);
 
   expect(document.activeElement).toBe(element);
   expect(element.shadowRoot?.activeElement).toBe(
-    element.shadowRoot!.querySelector(control),
+    control === null ? null : element.shadowRoot!.querySelector(control),
   );
 }
 
@@ -323,6 +330,16 @@ describe.each(CASES)('$name focus indicator', (testCase) => {
     expect(getComputedStyle(testCase.indicator(element)).outlineStyle).toBe(
       'solid',
     );
+  });
+
+  // The browser's own focus ring on a focused host would be a second ring,
+  // which Material doesn't draw: each case's indicator is inside the host.
+  it('should draw no browser focus ring on the host on keyboard focus', async () => {
+    const element = create(testCase.tag, testCase.attributes);
+
+    await tabTo(element, testCase.control);
+
+    expect(getComputedStyle(element).outlineStyle).toBe('none');
   });
 
   it('should draw no focus indicator after a mouse click', async () => {
