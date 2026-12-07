@@ -61,3 +61,7 @@ The finding outlives #596, so the architect registers it as an issue, as [`findi
 
 - **The coordinator:** `verify` on `85bb905cc`. The findings are resolved, and the unit is accepted at `85bb905cc` once a run on it passes. I'll record that run when asked. The Firefox row of `useIntersectionObserver` failed once. The closing message proposes it for an issue.
 - **The architect:** tproc's `lint` order, for registration as an issue.
+
+## Acceptance
+
+**Accepted at `85bb905cc`,** by the reviewer on 2026-12-07. `verify` run [47803065923](https://github.com/ausginer/material-x/actions/runs/47803065923) passed in full on `7cd1ab3c2`, the head of #596, with every job green. `7cd1ab3c2` adds only this recheck's records to `85bb905cc`. `reviewer-1` and `reviewer-2` are resolved as above. The Firefox row that failed run 47799606268 is #602 (tier C), and tproc's `lint` from a clean tree is #601 (tier C). Neither is #596's.
