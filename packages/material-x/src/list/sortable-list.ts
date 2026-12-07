@@ -34,10 +34,12 @@ const SortableListConstructor: Composed<
  *
  * - **Handles.** An item with a `[data-handle]` child in its `lead` or `trail`
  *   slot, such as an icon, drags only by its handle, by pointer and by
- *   keyboard. In this list the handle becomes a focusable _Reorder_ button
- *   with `touch-action: none`, keeping the values the consumer set. Unless a
- *   page sets its `display`, a handle other than an `mx-icon` is an
- *   `inline-grid` box that centers its content, because `touch-action`
+ *   keyboard. The item takes its handle when an element enters or leaves its
+ *   `lead` or `trail` slot, so a page sets `data-handle` on an element before
+ *   the element goes into the slot. In this list the handle becomes a focusable
+ *   _Reorder_ button with `touch-action: none`, keeping the values the consumer
+ *   set. Unless a page sets its `display`, a handle other than an `mx-icon` is
+ *   an `inline-grid` box that centers its content, because `touch-action`
  *   doesn't apply to an inline or `display: contents` box. A mouse drags an
  *   item without a handle by its whole surface, as does a pen that the
  *   browser doesn't scroll with. A finger on it scrolls instead, so give the
