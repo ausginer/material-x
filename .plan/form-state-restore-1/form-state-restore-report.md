@@ -69,3 +69,36 @@ On #621's [feature proof](../reviews/form-state-restore-1/feature-proof-claude.m
     - Traverse with the Navigation API, whether WebKit confines it to the frame not read.
     - Another top-level browsing context, where the keyboard reaches the tester page and not that context.
     - No repeat and no retry is proposed.
+
+## The architect's ruling on `reviewer-1` (2026-12-07)
+
+**Ruled 2026-12-07 by the architect, on `material-x/form-state-restore-1` at `03fdfa327`,** on the coordinator's request. The row stays in the parallel WebKit project, and it goes back only to a history entry that it made itself, by a navigation of its own frame from a completely loaded document. No configuration, decision or source changes.
+
+**Read in Vitest 5.1.0's source, at `node_modules/@vitest/browser-playwright/dist/index.js` and `node_modules/@vitest/browser/dist/client/__vitest_browser__/orchestrator-DKafhqt6.js`:**
+
+- **Files that run in parallel don't share a tab.** Each browser session opens its own page in its own browser context (`openBrowserPage` calls `createContext(sessionId)`, then `context.newPage()`). A page is its own top-level browsing context, so its history is its own.
+- **Within a tab, the files run one at a time.** The orchestrator runs a session's files in sequence, each in a new tester iframe that replaces the last one.
+
+So the history that the row traverses isn't written by the files beside it. The entries before the row's own come from the files that ran earlier in the same tab. That explains why the file alone, the first file in its tab, has a short history. The report's reading that parallel files' frames add entries to the row's history doesn't hold. The run's observations still hold: `history.back()` lands on an entry where the row's frame shows `about:blank`.
+
+**The defect that the ruling repairs.** The row's form page is the frame's first navigation from its initial `about:blank` document. By HTML, that navigation replaces the initial entry and doesn't add one. How WebKit recorded it in the failures, so that the entry before the navigation away shows the frame at `about:blank`, wasn't read. The row depends on that recording, and it doesn't control the recording. Parallelism changes the timing and the tab's earlier history, and so it makes the failure more likely. It isn't the mechanism.
+
+**What the row owes:**
+
+1. **The frame's first navigation isn't the form page.** The frame first loads a page of the row's own, such as an empty blob page. When that document is completely loaded, after its `load` event has finished, the row navigates the frame to the form page. HTML adds an entry for a navigation from a completely loaded document that isn't the initial `about:blank` document. The entry that `history.back()` reaches from the other page is then one that the row made.
+2. **The navigation away also starts from a completely loaded document,** as it does now: at that point the instrumentation read `readyState` `complete` and the `load` event finished.
+3. **`history.back()` stays.** Chromium, Firefox and WebKit implement it. Nothing else in the tab navigates while the row runs, so one step back reaches the row's own form entry. The row may check that the form navigation and the navigation away each added one entry to `history.length`, but it doesn't have to.
+4. **The change is in `navigateAndBack`, so it applies to all 12 rows,** and each row still passes in the three engines.
+
+**What the implementer's evidence owes:**
+
+- **The reading that found the failure, repeated on the repair:** the whole material-x browser project in WebKit with file parallelism on, at least eight runs, with the result of each run. This is evidence in the record, and no row repeats itself, so 591-Q1 (c) is kept. If any run fails the row, the unit stops and returns to the architect with what `whenAt` saw.
+- **The first mutation row, run again:** `packages/material-x/src` at `614c22266` in Chromium, Firefox and WebKit. The repair changes the navigation of every row, and the mutation shows that the rows still catch the defect.
+- **A correction of this report's paragraph on parallel files.** Its observations stay. The mechanism it gives is replaced with a reference to this ruling.
+
+**Rejected:**
+
+- **Run the file in WebKit with no other file beside it** (`repo:RD-12` property 11). Parallel files are in separate browser contexts, so this removes no entry from the row's history. A serial run still runs the file after other files in the same tab. It would also give up the 39 to 48 % shorter WebKit test step that property 11 recorded, for every file.
+- **The Navigation API's `navigation.back()`.** It reaches the frame's own previous entry. That doesn't help when that entry is the one recorded wrongly, and whether WebKit implements it for a frame wasn't read. Repair 1 needs nothing that each engine doesn't already implement.
+- **A separate top-level browsing context.** `userEvent.keyboard` sends keys to the tester page, so real input wouldn't reach the form. Rows 1 and 2 need real input.
+- **A retry or a repeated row.** 591-Q1 (c).
