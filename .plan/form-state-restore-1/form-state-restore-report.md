@@ -52,3 +52,20 @@ All 12 rows pass in Chromium, Firefox and WebKit.
 - **Firefox, with a definition order that hands an element another's state.** With `mx-checkbox` defined before the text fields after parsing, `mx-text-field` gets the checkbox's `on` and never its own state. Revision 2 accepts this as the engine's limit. The element takes no other element's state, keeps its attributes' value, and its form value equals its `value` (property 1's second row). The pages document it (property 4).
 - **`mx-checkbox`'s form value after a restore** was `on` in Chromium and Firefox while it was unchecked. Revision 2's property 3 asks each controlled element's form value to follow its state, and the controllers above write it.
 - **Autofill (`'autocomplete'`)** isn't read. The repair ignores a state without the element's tag name, so an autofilled value isn't written.
+
+## The feature proof's findings (2026-12-07)
+
+On #621's [feature proof](../reviews/form-state-restore-1/feature-proof-claude.md), read at `f54039503` and merged with `main` at `8cc4c3b20`.
+
+- **`reviewer-2`, fixed at `57757bd34`.** `probes/restore-order.mjs` is formatted, and `oxfmt --check . '!packages/**'` passes.
+- **`reviewer-1`, stopped for a ruling.** The cause is read, and a sound repair needs a ruling on how the row's history traversal is isolated. The evidence is [`checks/webkit-history.txt`](checks/webkit-history.txt), with the instrumentation in [`probes/webkit-history-instrumentation.diff.txt`](probes/webkit-history-instrumentation.diff.txt).
+  - **It fails only beside other files.** The file alone passed six runs out of six in WebKit, with the cores busy. The whole material-x browser project failed the row in three runs out of eight. WebKit runs the files in parallel (`fileParallelism`), and Firefox runs them serially.
+  - **The wait that times out is the one after `history.back()`, not the navigation away.** The frame goes from the other page to `about:blank` and stays there. CI's `:100:9` is that wait, in the source that CI ran.
+  - **The navigation away adds an entry, after the form page has loaded.** At the navigation away, the form page's `readyState` is `complete`, its load event has finished, and so has the tester's and the top document's. `history.length` grows from 32 to 33, and from 4 to 5, in the two failures.
+  - **So `history.back()` traverses the tab's history, which the parallel files' frames also write to.** A length of 32 counts entries that the row didn't make. In the failures, the entry before the row's own has the row's frame at `about:blank`. Why WebKit records that entry wasn't read.
+  - **The traversal can reach another file's frame as well.** It goes back one step in the tab, so it can step back another frame's navigation.
+  - **What needs a ruling is how the traversal is isolated.**
+    - Run the file with no other file beside it in WebKit, which changes the shared browser config's parallelism (`repo:RD-12` property 11).
+    - Traverse with the Navigation API, whether WebKit confines it to the frame not read.
+    - Another top-level browsing context, where the keyboard reaches the tester page and not that context.
+    - No repeat and no retry is proposed.
