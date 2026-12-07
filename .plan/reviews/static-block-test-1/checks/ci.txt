@@ -1,0 +1,8 @@
+# verify on #609's head 18406c99b, run 47809783993 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because 18406c99b0cfc3f6f6f4d59d18ef43da50a5203c's message carries no [noci]
+chromium  success   job 146597436209   Test Files  308 passed (308)
+          ✓ node/macros tests/expand.node.test.ts (63 tests)
+firefox   success   job 146597436524   Test Files  214 passed | 1 skipped (215)
+webkit    success   job 146597436453   Test Files  213 passed | 2 skipped (215)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+# The node projects run in the chromium job only.

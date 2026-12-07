@@ -1,0 +1,18 @@
+# The feature proof of #609 at 18406c99b in /workspaces/worktrees/e, 2026-12-07: probes/run.sh, packages/macros' tests (Node).
+== the head
+  Tests  113 passed (113)
+== M4: the static block's lexical declarations not read (declaredIn removed)
+  Tests  2 failed | 111 passed (113)
+  × |node| tests/expand.node.test.ts:422 > a decorator whose name an inner binding shadows > should stay as written when a const of a static block binds it, and the import stays
+  × |node| tests/expand.node.test.ts:422 > a decorator whose name an inner binding shadows > should stay as written when a let of a static block binds it, and the import stays
+== M4v: the static block's vars not read (varsOf removed)
+  Tests  1 failed | 112 passed (113)
+  × |node| tests/expand.node.test.ts:422 > a decorator whose name an inner binding shadows > should stay as written when a var of a static block binds it, and the import stays
+== M4b: neither read
+  Tests  3 failed | 110 passed (113)
+  × |node| tests/expand.node.test.ts:422 > a decorator whose name an inner binding shadows > should stay as written when a const of a static block binds it, and the import stays
+  × |node| tests/expand.node.test.ts:422 > a decorator whose name an inner binding shadows > should stay as written when a let of a static block binds it, and the import stays
+  × |node| tests/expand.node.test.ts:422 > a decorator whose name an inner binding shadows > should stay as written when a var of a static block binds it, and the import stays
+
+# M4's failure, the const row: AssertionError: expected [ false, true, true ] to deeply equal [ true, true, true ]
+# (the first element is code.includes('@bind m() {}'): the static block's @bind was expanded).
