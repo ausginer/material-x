@@ -366,10 +366,20 @@ describe('mx-navigation-rail width transition', () => {
     ['its own', ''],
     ["a page's", '300px'],
     ['the maximum from a wider page', '480px'],
+    // 300px in the 1200px container.
+    ["a page's percentage", '25%'],
+    ["a page's calc() with a percentage", 'calc(20% + 60px)'],
   ])(
     'should lay out each item as it ends on every frame of an expansion to %s width',
     async (_, inlineSize) => {
       const { rail, items } = await createRail({ labels: WRAP_LABELS });
+      // The containing block that a page's percentage resolves against.
+      const container = document.createElement('div');
+      container.style.inlineSize = '1200px';
+      rail.before(container);
+      container.append(rail);
+      // Styled where it now is, so that `expanded` transitions its width.
+      await nextFrame();
       const sheet = new CSSStyleSheet();
 
       if (inlineSize) {
@@ -388,6 +398,43 @@ describe('mx-navigation-rail width transition', () => {
         );
 
         expect(frames).toEqual([end, end, end]);
+      } finally {
+        document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+          (adopted) => adopted !== sheet,
+        );
+      }
+    },
+  );
+
+  // The test engines draw overlay scrollbars. Chromium alone reserves a
+  // scrollbar's inline space for a page's `::-webkit-scrollbar` with a stable
+  // gutter, as a classic scrollbar takes it.
+  it.runIf(server.browser === 'chromium')(
+    'should lay out each item as it ends on every frame of an expansion with a classic scrollbar',
+    async () => {
+      const { rail, items } = await createRail({
+        labels: WRAP_LABELS,
+        height: 120,
+      });
+      const sheet = new CSSStyleSheet();
+      // As a page's rule: a scrollbar that takes inline space.
+      sheet.replaceSync(
+        'mx-navigation-rail { scrollbar-gutter: stable; } mx-navigation-rail::-webkit-scrollbar { width: 16px; }',
+      );
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+
+      try {
+        await nextFrame();
+        const [frames, end] = await geometryThroughTransition(
+          rail,
+          items,
+          true,
+        );
+
+        expect([rail.offsetWidth - rail.clientWidth, frames]).toEqual([
+          16,
+          [end, end, end],
+        ]);
       } finally {
         document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
           (adopted) => adopted !== sheet,
