@@ -5,6 +5,7 @@ import '../src/list/list-item.ts';
 import '../src/text-field/multiline-text-field.ts';
 import '../src/text-field/text-field.ts';
 import { nextFrame } from './browser.ts';
+import { focusFirst } from './focus-indicator.ts';
 
 type Change = (element: HTMLElement) => void;
 
@@ -117,10 +118,14 @@ describe('mx-connected-button-group buttons', () => {
     return group;
   }
 
-  function tabIndexes(group: HTMLElement): ReadonlyArray<string | null> {
-    return Array.from(group.children, (button) =>
-      button.getAttribute('tabindex'),
-    );
+  /**
+   * The value of the button that Tab reaches from an element before the
+   * group: its tab stop.
+   */
+  async function tabStop(group: HTMLElement): Promise<string | null> {
+    await focusFirst(group);
+
+    return (document.activeElement as HTMLElement).getAttribute('value');
   }
 
   /** The values of the buttons that have the group's end shapes. */
@@ -143,28 +148,28 @@ describe('mx-connected-button-group buttons', () => {
       what: 'an added button',
       initial: ['one', 'two'],
       change: (group: HTMLElement) => group.append(createButton('three')),
-      expectedTabIndexes: ['0', '-1', '-1'],
+      expectedTabStop: 'one',
       expectedEnds: { first: ['one'], last: ['three'] },
     },
     {
       what: 'the rest after the first button is removed',
       initial: ['one', 'two', 'three'],
       change: (group: HTMLElement) => group.firstElementChild!.remove(),
-      expectedTabIndexes: ['0', '-1'],
+      expectedTabStop: 'two',
       expectedEnds: { first: ['two'], last: ['three'] },
     },
   ] as const;
 
   describe.each(CHANGES)(
     'with $what',
-    ({ initial, change, expectedTabIndexes, expectedEnds }) => {
+    ({ initial, change, expectedTabStop, expectedEnds }) => {
       it.each(WAYS)(
         'should have one tab stop when the content $when',
         async ({ run }) => {
           const group = createGroup(initial);
           await run(group, change);
 
-          expect(tabIndexes(group)).toEqual(expectedTabIndexes);
+          expect(await tabStop(group)).toBe(expectedTabStop);
         },
       );
 

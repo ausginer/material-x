@@ -1510,6 +1510,143 @@ describe('useRovingTabindex', () => {
     });
   });
 
+  describe('a component that applies the tab stop', () => {
+    function mountApplying() {
+      let current: HTMLElement | undefined;
+      const applyTabStop: Mock<
+        (item: HTMLElement, isTabStop: boolean) => void
+      > = vi.fn();
+      const host = createHost({
+        dir: 'ltr',
+        roving: { getCurrent: () => current, applyTabStop },
+      });
+      const items = createButtons(3);
+      const setCurrent = (item: HTMLElement) => {
+        current = item;
+        host.update();
+      };
+
+      return { applyTabStop, host, items, setCurrent };
+    }
+
+    it('should write no attribute on the items through a key, a change of the current item and a slot change', async () => {
+      const { host, items, setCurrent } = mountApplying();
+      const added = createButtons(1)[0]!;
+      const names: string[] = [];
+      const observer = new MutationObserver((records) => {
+        names.push(...records.map(({ attributeName }) => attributeName!));
+      });
+
+      for (const item of [...items, added]) {
+        observer.observe(item, { attributes: true });
+      }
+
+      onTestFinished(() => {
+        observer.disconnect();
+      });
+
+      await mountHost(host, ...items);
+      items[0]!.focus();
+      await userEvent.setup().keyboard('{ArrowRight}');
+      items[1]!.blur();
+      setCurrent(items[2]!);
+      host.append(added);
+      await nextFrame();
+      names.push(
+        ...observer.takeRecords().map(({ attributeName }) => attributeName!),
+      );
+
+      expect(names).toEqual([]);
+    });
+
+    it.each([
+      {
+        change: 'a key',
+        run: async ({ items }: ReturnType<typeof mountApplying>) => {
+          items[0]!.focus();
+          await userEvent.setup().keyboard('{ArrowRight}');
+        },
+        tabStop: 1,
+      },
+      {
+        change: 'a change of the current item',
+        run: async ({
+          items,
+          setCurrent,
+        }: ReturnType<typeof mountApplying>) => {
+          setCurrent(items[2]!);
+          await nextFrame();
+        },
+        tabStop: 2,
+      },
+      {
+        change: 'a slot change',
+        run: async ({ host, items }: ReturnType<typeof mountApplying>) => {
+          host.prepend(items[2]!);
+          await nextFrame();
+        },
+        tabStop: 2,
+      },
+    ])(
+      'should call the function for each item, in slot order, with whether it is the tab stop, through $change',
+      async ({ run, tabStop }) => {
+        const applying = mountApplying();
+        const { applyTabStop, host, items } = applying;
+
+        await mountHost(host, ...items);
+        applyTabStop.mockClear();
+        await run(applying);
+        const ordered = [...host.children] as HTMLElement[];
+
+        expect(applyTabStop.mock.calls.slice(-ordered.length)).toEqual(
+          ordered.map((item) => [item, item === items[tabStop]]),
+        );
+      },
+    );
+
+    it.each([
+      {
+        way: 'removal',
+        leave: (item: HTMLElement) => {
+          item.remove();
+        },
+      },
+      {
+        way: 'a move',
+        leave: (item: HTMLElement) => {
+          const container = document.createElement('div');
+          document.body.append(container);
+          container.append(item);
+        },
+      },
+      {
+        way: 'a change of its slot attribute',
+        leave: (item: HTMLElement) => {
+          item.slot = 'elsewhere';
+        },
+      },
+    ])(
+      'should not call the function for an element after it stops being an item by $way',
+      async ({ leave }) => {
+        const { applyTabStop, host, items, setCurrent } = mountApplying();
+
+        await mountHost(host, ...items);
+        items[1]!.focus();
+        applyTabStop.mockClear();
+        leave(items[1]!);
+        await nextFrame();
+        setCurrent(items[2]!);
+        items[0]!.focus();
+        await userEvent.setup().keyboard('{End}');
+
+        expect([
+          applyTabStop.mock.calls.length > 0,
+          applyTabStop.mock.calls.filter(([item]) => item === items[1]),
+        ]).toEqual([true, []]);
+      },
+    );
+  });
+
   describe('selection following focus', () => {
     it.each(['{ArrowRight}', '{Home}', '{End}'])(
       'should dispatch nothing at the item on %s without a function',

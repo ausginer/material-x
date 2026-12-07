@@ -6,11 +6,12 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { Checkable } from '@ydinjs/core/traits/checkable.js';
+import type { Checkable } from '@ydinjs/core/traits/checkable.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { Disableable } from '@ydinjs/core/traits/disableable.js';
-import { Valuable } from '@ydinjs/core/traits/valuable.js';
+import type { Disableable } from '@ydinjs/core/traits/disableable.js';
+import type { Valuable } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { groupMembers } from '../button/ButtonCore.ts';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
@@ -28,13 +29,12 @@ export type ConnectedButtonGroupCSSProperties = ButtonGroupCoreCSSProperties;
 
 type Member = ControlledElement & Checkable & Valuable & Disableable;
 
-function isMember(element: Element): element is Member {
-  return (
-    element instanceof ControlledElement &&
-    element instanceof Valuable &&
-    element instanceof Checkable &&
-    element instanceof Disableable
-  );
+/**
+ * Accepts a member of the button family that can take the group's tab stop.
+ * Only the switch buttons, which are checkable, give one.
+ */
+function canTakeTabStop(element: Element): element is Member {
+  return !!groupMembers.get(element)?.setTabStop;
 }
 
 const ConnectedButtonGroupConstructor: Composed<
@@ -79,8 +79,10 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       [connectedStyles],
     );
 
+    let members: readonly ControlledElement[] = [];
+
     const updateTabStop = useRovingTabindex(this, {
-      isItem: isMember,
+      isItem: canTakeTabStop,
       getCurrent: (members) =>
         members.find((member) => member.value === this.value),
       // Selection follows focus, as in a native radio group. The group is
@@ -93,12 +95,19 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
           member.dispatchEvent(new Event('change', { bubbles: true }));
         }
       },
+      // The controller reads the slot apart from the group, so an item may not
+      // be a member yet, or be held by another group since. The group gives
+      // the tab stop only to a member that it holds.
+      applyTabStop(member, isTabStop) {
+        if (members.includes(member)) {
+          groupMembers.get(member)!.setTabStop!(isTabStop);
+        }
+      },
     });
 
     useAttributes(this, { value: updateTabStop });
 
     const innards = internals(this);
-    let members: readonly ControlledElement[] = [];
     let first: ControlledElement | undefined;
     let last: ControlledElement | undefined;
 
@@ -161,6 +170,9 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       }
 
       markEnds();
+      // The tab stop follows the members at once: a member that joins after
+      // the controller's read of the same change gets its own.
+      updateTabStop();
     });
   }
 }

@@ -285,13 +285,13 @@ describe('slotted content that is no child', () => {
 });
 
 describe('a group writes no attribute on its children', () => {
-  // The page's own `hidden`, and the roving tab stop's `tabindex`, which
-  // `useRovingTabindex` writes on the connected group's members and this unit
-  // doesn't change, aren't the group's writes that this row looks for.
-  const PAGE_OR_ROVING = new Set(['hidden', 'tabindex']);
+  // The page's own `hidden`, and the `checked` that a switch reflects from its
+  // group's `value` as its own state, aren't the group's writes that this row
+  // looks for.
+  const PAGE_OR_OWN = new Set(['hidden', 'checked']);
 
   it.each(['mx-button-group', 'mx-connected-button-group'])(
-    'should change no attribute of %s’s elements through a press, a hidden change and a slot change',
+    'should change no attribute of %s’s elements through a press, a key, a value change, a hidden change and a slot change',
     async (tag) => {
       const [group] = render<HTMLElement>(
         `<${tag} size="large">
@@ -317,6 +317,10 @@ describe('a group writes no attribute on its children', () => {
         new PointerEvent('pointerdown', { bubbles: true, composed: true }),
       );
       group!.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+      // A key that moves the connected group's tab stop.
+      elements[1]!.focus();
+      await userEvent.keyboard('{ArrowRight}');
+      group!.setAttribute('value', 'a');
       elements[0]!.hidden = true;
       group!.append(document.createElement('mx-switch-button'));
       await nextFrame();
@@ -325,7 +329,7 @@ describe('a group writes no attribute on its children', () => {
         ...observer.takeRecords().map(({ attributeName }) => attributeName!),
       );
 
-      expect(names.filter((name) => !PAGE_OR_ROVING.has(name))).toEqual([]);
+      expect(names.filter((name) => !PAGE_OR_OWN.has(name))).toEqual([]);
       observer.disconnect();
     },
   );

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../../src/button-group/connected-button-group.ts';
 import { nextFrame } from '../browser.ts';
+import { focusFirst } from '../focus-indicator.ts';
 
 // This file imports no member's module statically: the members are defined
 // only after the group has read its slot.
@@ -20,15 +21,14 @@ describe('mx-connected-button-group defined before its members', () => {
     const switches = [
       ...document.querySelectorAll<HTMLElement>('mx-switch-button'),
     ];
-    const tabStops = switches.map((element) =>
-      element.getAttribute('tabindex'),
-    );
-    switches[0]!.focus();
+    // The member that Tab reaches from an element before the group.
+    await focusFirst(switches[0]!.parentElement!);
+    const tabStop = document.activeElement;
     await userEvent.keyboard('{ArrowRight}');
 
-    expect([undefinedBefore, tabStops, document.activeElement]).toEqual([
+    expect([undefinedBefore, tabStop, document.activeElement]).toEqual([
       true,
-      ['0', '-1'],
+      switches[0],
       switches[1],
     ]);
   });

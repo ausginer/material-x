@@ -73,6 +73,14 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
    * and the key's event. The function may move focus and prevent the default.
    */
   readonly onEnd?: (end: RovingEnd, event: KeyboardEvent) => void;
+  /**
+   * Applies the tab stop in place of the controller. Each time the tab stop is
+   * chosen, it is called once for each item, in slot order, with whether that
+   * item is the tab stop, and the controller writes no `tabindex` on any item.
+   * It isn't called for an element that stops being an item, which keeps what
+   * the function applied until the component undoes it.
+   */
+  readonly applyTabStop?: (item: T, isTabStop: boolean) => void;
 }
 
 /**
@@ -83,6 +91,10 @@ export type RovingTabStopUpdate = () => void;
 
 function isHTMLElement(element: Element): element is HTMLElement {
   return element instanceof HTMLElement;
+}
+
+function writeTabIndex(item: HTMLElement, isTabStop: boolean): void {
+  item.tabIndex = isTabStop ? 0 : -1;
 }
 
 function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
@@ -119,12 +131,17 @@ function hasKeyModifier(event: KeyboardEvent): boolean {
  */
 class RovingItems<T extends HTMLElement> {
   readonly #host: ControlledElement;
+  readonly #applyTabStop: (item: T, isTabStop: boolean) => void;
   #items: readonly T[] = [];
   // The item that focus was in last, while it is an item.
   #chosen: T | undefined;
 
-  constructor(host: ControlledElement) {
+  constructor(
+    host: ControlledElement,
+    applyTabStop: (item: T, isTabStop: boolean) => void,
+  ) {
     this.#host = host;
+    this.#applyTabStop = applyTabStop;
   }
 
   // Signal-style API: avoids `items.items` at the call site.
@@ -172,7 +189,7 @@ class RovingItems<T extends HTMLElement> {
    */
   setTabStop(target?: T): void {
     for (const item of this.#items) {
-      item.tabIndex = item === target ? 0 : -1;
+      this.#applyTabStop(item, item === target);
     }
   }
 
@@ -236,8 +253,10 @@ class RovingItems<T extends HTMLElement> {
  * the assigned elements and their light-DOM descendants, in tree order. An item
  * can take focus when it has no `disabled` attribute, and neither it nor an
  * element between it and the slot has a `hidden` attribute or a computed
- * `display` of `none`. Exactly one item that can take focus has `tabIndex` 0,
- * or none when no item can, and every other item has -1.
+ * `display` of `none`. Exactly one item that can take focus is the tab stop,
+ * or none when no item can. By default, the controller gives the tab stop
+ * `tabIndex` 0 and every other item -1. With `options.applyTabStop`, the
+ * component applies it instead, and the controller writes no `tabindex`.
  *
  * While focus is in an item that can take focus, that item is the tab stop.
  * Otherwise, it is the first of these that can take focus: the current item
@@ -269,8 +288,8 @@ class RovingItems<T extends HTMLElement> {
  *
  * @typeParam T - The component's items.
  * @param host - Host element whose slot holds the items.
- * @param options - The component's items, current item, axis, ends and
- *   selection.
+ * @param options - The component's items, current item, axis, ends,
+ *   selection and tab stop.
  * @returns The function that says the current item may have changed.
  */
 export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
@@ -286,9 +305,10 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     onKeyFocus,
     stopAtEnds = false,
     onEnd,
+    applyTabStop = writeTabIndex,
   }: RovingTabindexOptions<T> = {},
 ): RovingTabStopUpdate {
-  const items = new RovingItems<T>(host);
+  const items = new RovingItems<T>(host, applyTabStop);
 
   const chooseTabStop = (focused: T | undefined) => {
     items.setTabStop(items.getTabStop(focused, getCurrent));
