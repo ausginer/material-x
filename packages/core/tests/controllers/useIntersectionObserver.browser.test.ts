@@ -2,27 +2,33 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useIntersectionObserver } from '../../src/controllers/useIntersectionObserver.ts';
 import { cleanupDOM, host } from '../browser.ts';
 
-/**
- * Waits until every report that is due for `target` has been delivered. The
- * engine notifies a document's intersection observers together, in the order
- * in which they were created, so an observer created now reports `target` for
- * the first time after each older observer has had its due report. When the
- * engine delivers that report is the engine's choice.
- */
-async function dueReports(target: Element): Promise<void> {
-  await new Promise<void>((resolve) => {
-    const observer = new IntersectionObserver(() => {
-      observer.disconnect();
-      resolve();
-    });
-    observer.observe(target);
-  });
-}
-
 function targetsOf(callback: ReturnType<typeof vi.fn>): Element[] {
   return callback.mock.calls.flatMap(([entries]) =>
     (entries as IntersectionObserverEntry[]).map((entry) => entry.target),
   );
+}
+
+/**
+ * Waits until `observer` has delivered every report that was due for its
+ * targets, and returns the targets of the reports other than its own. It has
+ * the observer observe a new element. An observer queues its reports in the
+ * order of its rendering updates and delivers them in that order, so the new
+ * element's first report comes after each report that was already due. When
+ * the engine delivers them is the engine's choice.
+ */
+async function reportsBeforeDue(
+  observer: IntersectionObserver,
+  callback: ReturnType<typeof vi.fn>,
+): Promise<Element[]> {
+  const due = document.createElement('div');
+  due.style.blockSize = '10px';
+  document.body.append(due);
+  observer.observe(due);
+
+  await expect.poll(() => targetsOf(callback)).toContain(due);
+  observer.unobserve(due);
+
+  return targetsOf(callback).filter((target) => target !== due);
 }
 
 afterEach(() => {
@@ -62,13 +68,12 @@ describe('useIntersectionObserver', () => {
     const target = document.createElement('div');
     target.style.blockSize = '10px';
     document.body.append(target);
+    let observer!: IntersectionObserver;
     host((h) => {
-      useIntersectionObserver(h, callback, undefined, target);
+      observer = useIntersectionObserver(h, callback, undefined, target);
     });
 
-    await dueReports(target);
-
-    expect(callback).not.toHaveBeenCalled();
+    expect(await reportsBeforeDue(observer, callback)).toEqual([]);
   });
 
   it('should report a change of the intersection', async () => {
@@ -94,8 +99,9 @@ describe('useIntersectionObserver', () => {
     const target = document.createElement('div');
     target.style.blockSize = '10px';
     document.body.append(target);
+    let observer!: IntersectionObserver;
     const el = host((h) => {
-      useIntersectionObserver(h, callback, undefined, target);
+      observer = useIntersectionObserver(h, callback, undefined, target);
     });
     document.body.append(el);
     await expect.poll(() => callback.mock.calls.length).toBe(1);
@@ -103,9 +109,8 @@ describe('useIntersectionObserver', () => {
 
     el.remove();
     target.style.translate = '0 -100vh';
-    await dueReports(target);
 
-    expect(callback).not.toHaveBeenCalled();
+    expect(await reportsBeforeDue(observer, callback)).toEqual([]);
   });
 
   it('should return its observer', () => {

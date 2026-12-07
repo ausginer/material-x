@@ -33,3 +33,16 @@ The finding's witness requires all three engines, so the rows ran in Firefox and
 ## Limits
 
 - The order in which observers are notified is the HTML specification's, and these runs show it in each engine. A repeated run of the file under load in Firefox wasn't made.
+
+## After the feature proof
+
+- **[`reviewer-1`](../reviews/intersection-observer-wait-1/feature-proof-claude.md#reviewer-1).** The rows that expect no report don't depend on the order in which the engine notifies different observers any more, which Chromium doesn't keep.
+  - **What they read:** they have the hook's own observer, which the hook returns, observe a new element, and wait for that element's report.
+  - **Why that is reliable:** one observer queues its reports in the order of its rendering updates and delivers them in that order. So every report that was due for the target comes before that report.
+  - **The expectation:** the rows then expect no report for any target other than the new element. `dueReports` is gone.
+- **Repeated runs with the 100 ms delay** ([script](probes/repeat.py), [transcript](checks/reviewer-1.txt)):
+  - unmutated, the 6 rows pass in each run;
+  - m1 fails _"should observe nothing while the host is disconnected"_, and m2 fails _"should report nothing after the host disconnects"_;
+  - each mutation fails its row in 20 of 20 runs in Chromium and 5 of 5 in Firefox and WebKit.
+- **Without the delay,** m1 and m2 each fail their row in 10 of 10 runs in Chromium.
+- **Not changed:** the hook's source, and the report rows' `expect.poll` bound of 1 s, which the review noted and didn't make a finding.
