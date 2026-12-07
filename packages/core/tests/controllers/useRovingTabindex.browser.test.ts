@@ -1649,6 +1649,132 @@ describe('useRovingTabindex', () => {
     );
   });
 
+  describe('an element that stops being an item', () => {
+    const LEAVES = [
+      {
+        way: 'removal',
+        leave: (item: HTMLElement) => {
+          item.remove();
+        },
+      },
+      {
+        way: 'a move',
+        leave: (item: HTMLElement) => {
+          const container = document.createElement('div');
+          document.body.append(container);
+          container.append(item);
+        },
+      },
+      {
+        way: 'a change of its slot attribute',
+        leave: (item: HTMLElement) => {
+          item.slot = 'elsewhere';
+        },
+      },
+    ];
+
+    const CASES = LEAVES.flatMap((leave) =>
+      [
+        { index: 0, position: 'the tab stop' },
+        { index: 1, position: 'not the tab stop' },
+      ].flatMap((position) =>
+        [
+          { own: '2', tabindex: 'its own tabindex' },
+          { own: null, tabindex: 'no tabindex' },
+        ].map((own) => ({ ...leave, ...position, ...own })),
+      ),
+    );
+
+    it.each(CASES)(
+      'should give an item that is $position and had $tabindex that attribute back when it leaves by $way',
+      async ({ index, leave, own }) => {
+        const host = createHost({ dir: 'ltr', roving: {} });
+        const items = createButtons(3);
+
+        if (own !== null) {
+          items[index]!.setAttribute('tabindex', own);
+        }
+
+        await mountHost(host, ...items);
+        leave(items[index]!);
+        await nextFrame();
+
+        expect(items[index]!.getAttribute('tabindex')).toBe(own);
+      },
+    );
+
+    it.each([
+      { own: '2', tabindex: 'its own tabindex' },
+      { own: null, tabindex: 'no tabindex' },
+    ])(
+      'should give an item that had $tabindex that attribute back when it is removed while focus is in it',
+      async ({ own }) => {
+        const host = createHost({ dir: 'ltr', roving: {} });
+        const items = createButtons(3);
+
+        if (own !== null) {
+          items[1]!.setAttribute('tabindex', own);
+        }
+
+        await mountHost(host, ...items);
+        items[1]!.focus();
+        items[1]!.remove();
+        await nextFrame();
+
+        expect(items[1]!.getAttribute('tabindex')).toBe(own);
+      },
+    );
+
+    it('should give an element that leaves again the tabindex that it had just before it became an item again', async () => {
+      const host = createHost({ dir: 'ltr', roving: {} });
+      const items = createButtons(3);
+      const container = document.createElement('div');
+
+      items[1]!.setAttribute('tabindex', '2');
+      document.body.append(container);
+      await mountHost(host, ...items);
+      container.append(items[1]!);
+      await nextFrame();
+      items[1]!.setAttribute('tabindex', '5');
+      host.append(items[1]!);
+      await nextFrame();
+      container.append(items[1]!);
+      await nextFrame();
+
+      expect(items[1]!.getAttribute('tabindex')).toBe('5');
+    });
+
+    it.each(LEAVES)(
+      'should write nothing on an element that leaves by $way when the component applies the tab stop',
+      async ({ leave }) => {
+        const host = createHost({
+          dir: 'ltr',
+          roving: { applyTabStop: () => {} },
+        });
+        const items = createButtons(3);
+        const names: string[] = [];
+        const observer = new MutationObserver((records) => {
+          names.push(...records.map(({ attributeName }) => attributeName!));
+        });
+
+        items[1]!.setAttribute('tabindex', '2');
+        await mountHost(host, ...items);
+        observer.observe(items[1]!, { attributes: true });
+        onTestFinished(() => {
+          observer.disconnect();
+        });
+        items[1]!.focus();
+        leave(items[1]!);
+        await nextFrame();
+        names.push(
+          ...observer.takeRecords().map(({ attributeName }) => attributeName!),
+        );
+
+        expect(names.filter((name) => name !== 'slot')).toEqual([]);
+      },
+    );
+  });
+
   describe('selection following focus', () => {
     it.each(['{ArrowRight}', '{Home}', '{End}'])(
       'should dispatch nothing at the item on %s without a function',

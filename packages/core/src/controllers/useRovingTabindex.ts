@@ -1,3 +1,4 @@
+import { setAttribute } from '../attribute.ts';
 import type { ControlledElement } from '../element.ts';
 import { useConnected } from './useConnected.ts';
 import { useEvents } from './useEvents.ts';
@@ -76,9 +77,9 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
   /**
    * Applies the tab stop in place of the controller. Each time the tab stop is
    * chosen, it is called once for each item, in slot order, with whether that
-   * item is the tab stop, and the controller writes no `tabindex` on any item.
-   * It isn't called for an element that stops being an item, which keeps what
-   * the function applied until the component undoes it.
+   * item is the tab stop, and the controller writes no `tabindex` on any item
+   * and gives none back. It isn't called for an element that stops being an
+   * item, which keeps what the function applied until the component undoes it.
    */
   readonly applyTabStop?: (item: T, isTabStop: boolean) => void;
 }
@@ -91,10 +92,6 @@ export type RovingTabStopUpdate = () => void;
 
 function isHTMLElement(element: Element): element is HTMLElement {
   return element instanceof HTMLElement;
-}
-
-function writeTabIndex(item: HTMLElement, isTabStop: boolean): void {
-  item.tabIndex = isTabStop ? 0 : -1;
 }
 
 function canTakeFocus(item: HTMLElement, host: ControlledElement): boolean {
@@ -255,8 +252,10 @@ class RovingItems<T extends HTMLElement> {
  * element between it and the slot has a `hidden` attribute or a computed
  * `display` of `none`. Exactly one item that can take focus is the tab stop,
  * or none when no item can. By default, the controller gives the tab stop
- * `tabIndex` 0 and every other item -1. With `options.applyTabStop`, the
- * component applies it instead, and the controller writes no `tabindex`.
+ * `tabIndex` 0 and every other item -1, and an element that stops being an
+ * item gets back the `tabindex` attribute that it had before the controller
+ * first wrote on it, or none. With `options.applyTabStop`, the component
+ * applies the tab stop instead, and the controller writes no `tabindex`.
  *
  * While focus is in an item that can take focus, that item is the tab stop.
  * Otherwise, it is the first of these that can take focus: the current item
@@ -305,10 +304,25 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     onKeyFocus,
     stopAtEnds = false,
     onEnd,
-    applyTabStop = writeTabIndex,
+    applyTabStop,
   }: RovingTabindexOptions<T> = {},
 ): RovingTabStopUpdate {
-  const items = new RovingItems<T>(host, applyTabStop);
+  // The `tabindex` attribute of each item that the default write wrote on, as
+  // it was before the first write since the element became an item. Only items
+  // are keys, so an element that left isn't kept reachable.
+  const former = new Map<T, string | null>();
+
+  const items = new RovingItems<T>(
+    host,
+    applyTabStop ??
+      ((item, isTabStop) => {
+        if (!former.has(item)) {
+          former.set(item, item.getAttribute('tabindex'));
+        }
+
+        item.tabIndex = isTabStop ? 0 : -1;
+      }),
+  );
 
   const chooseTabStop = (focused: T | undefined) => {
     items.setTabStop(items.getTabStop(focused, getCurrent));
@@ -346,6 +360,18 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     const value = candidates.filter(
       (node): node is T => node instanceof Element && isItem(node),
     );
+
+    if (former.size > 0) {
+      const kept = new Set(value);
+
+      for (const [element, attribute] of former) {
+        if (!kept.has(element)) {
+          setAttribute(element, 'tabindex', attribute);
+          former.delete(element);
+        }
+      }
+    }
+
     items.value = value;
     update();
 

@@ -52,7 +52,8 @@ export function useLinkable(
  * `focus()`, as a disabled native button can't. The role keeps the anchor a
  * link without `href`, so a host's `aria-label` names it and `aria-disabled`
  * applies. On re-enable: removes the role and that `aria-disabled`, stops
- * listening, and restores the host's `href` and `tabindex`. A host's
+ * listening, gives the anchor the host's `href`, and gives back the anchor's
+ * own `tabindex` from before the disable, or none. A host's
  * `aria-disabled` is `useARIA`'s. An enabled anchor without `href` has no link
  * role, as a plain `<a>` has none.
  *
@@ -66,6 +67,8 @@ export function useDisableableLinkable(
 ): (disabled: boolean) => void {
   let isDisabled = false;
   let clicks: AbortController | undefined;
+  // The anchor's own `tabindex` attribute from before the disable.
+  let tabIndex: string | null = null;
 
   useAttributes(host, {
     href() {
@@ -89,13 +92,14 @@ export function useDisableableLinkable(
       target.addEventListener('click', stopClick, { signal: clicks.signal });
       setAttribute(target, 'role', 'link');
       setOwnARIA(target, 'aria-disabled', 'true');
+      tabIndex = target.getAttribute('tabindex');
       setAttribute(target, 'tabindex', null);
       setAttribute(target, 'href', null);
     } else {
       clicks?.abort();
       setAttribute(target, 'role', null);
       setOwnARIA(target, 'aria-disabled', null);
-      setAttribute(target, 'tabindex', host.getAttribute('tabindex'));
+      setAttribute(target, 'tabindex', tabIndex);
       setAttribute(target, 'href', host.getAttribute('href'));
     }
   };

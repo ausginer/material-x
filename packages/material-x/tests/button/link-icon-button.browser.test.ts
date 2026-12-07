@@ -93,7 +93,7 @@ describe('mx-link-icon-button disabled', () => {
     expect(click).not.toHaveBeenCalled();
   });
 
-  it("should give the anchor back the host's href and tabindex when re-enabled", () => {
+  it("should give the anchor back the host's href and no tabindex when re-enabled", () => {
     const element = create({ href: HREF, disabled: '', tabindex: '0' });
 
     element.disabled = false;
@@ -101,7 +101,7 @@ describe('mx-link-icon-button disabled', () => {
     expect([
       getAnchor(element).getAttribute('href'),
       getAnchor(element).getAttribute('tabindex'),
-    ]).toEqual([HREF, '0']);
+    ]).toEqual([HREF, null]);
   });
 });
 
