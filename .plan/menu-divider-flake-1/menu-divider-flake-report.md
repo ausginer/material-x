@@ -17,6 +17,7 @@ The menu's source isn't the cause. A page doesn't finish the entry. When the ent
 ## Witnesses
 
 - **Property 1, full scale.** The probe's three failing orders pass with the fixed helper, in WebKit, and all five pass in Chromium. 20 consecutive local whole-file runs in WebKit pass. **The 20 runs in CI's WebKit environment are not made.** No role can dispatch a workflow, and the owner starts them, as the closing message says.
+- **The witness of property 1 was amended 2026-12-07 by the architect,** in #585 r1, on the owner's answer: 20 local whole-file runs in WebKit, and the probe's forced orders, which fail with `d7c9010ae`'s helper and pass with the fixed one. The 20 runs in CI's WebKit environment are no longer owed.
 - **#429's witness.** With `::slotted(*) { flex-shrink: 1 }`, the row fails in WebKit and Chromium, with the divider at 0.
 
 ## Limits
