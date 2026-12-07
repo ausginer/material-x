@@ -41,7 +41,24 @@ document.body.dataset.ready = '';
   return `${URL.createObjectURL(new Blob([page], { type: 'text/html' }))}#form`;
 }
 
-async function whenAt(frame: HTMLIFrameElement, href: string): Promise<void> {
+/**
+ * A page of the row's own, which marks its body a task after its `load` event,
+ * when the document is completely loaded.
+ */
+function startURL(): string {
+  const page = `<!doctype html><script>
+addEventListener('load', () => setTimeout(() => { document.body.dataset.ready = ''; }));
+</script>`;
+
+  return URL.createObjectURL(new Blob([page], { type: 'text/html' }));
+}
+
+/** Waits until the frame shows `href`, and, if `isReady`, its body is marked. */
+async function whenAt(
+  frame: HTMLIFrameElement,
+  href: string,
+  isReady = true,
+): Promise<void> {
   await expect
     .poll(
       () => {
@@ -50,8 +67,7 @@ async function whenAt(frame: HTMLIFrameElement, href: string): Promise<void> {
 
           return (
             contentWindow!.location.href === href &&
-            (!href.endsWith('#form') ||
-              contentDocument!.body.dataset['ready'] === '')
+            (!isReady || contentDocument!.body.dataset['ready'] === '')
           );
         } catch {
           return false;
@@ -71,7 +87,11 @@ type Restored = Readonly<{
 /**
  * Opens `page`, types into its native field, runs `act`, navigates away and
  * back, and returns the restored document, its form's data and the events
- * that reached it.
+ * that reached it. The frame's first navigation, from its initial
+ * `about:blank`, replaces that entry, and WebKit sometimes records it so that
+ * going back reaches the frame at `about:blank`. So the frame loads a page of
+ * the row's own first, and the form page is a navigation from that completely
+ * loaded document, which adds the entry that `history.back()` returns to.
  */
 async function navigateAndBack(
   page: Page,
@@ -86,7 +106,10 @@ async function navigateAndBack(
   onTestFinished(() => {
     frame.remove();
   });
-  frame.src = formURL;
+  const start = startURL();
+  frame.src = start;
+  await whenAt(frame, start);
+  frame.contentWindow!.location.href = formURL;
   await whenAt(frame, formURL);
 
   const before = frame.contentDocument!;
@@ -95,7 +118,7 @@ async function navigateAndBack(
   await act(before);
 
   frame.contentWindow!.location.href = otherURL;
-  await whenAt(frame, otherURL);
+  await whenAt(frame, otherURL, false);
   frame.contentWindow!.history.back();
   await whenAt(frame, formURL);
 
