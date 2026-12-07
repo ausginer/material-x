@@ -20,6 +20,7 @@ import type {
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject, Simplify } from 'type-fest';
 import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
+import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
@@ -95,6 +96,7 @@ export default class NavigationItem extends NavigationItemConstructor {
 
     // A container finds the item by it, and lays it out.
     navigationItems.set(this, {});
+    useConnectionAnnouncement(this);
   }
 }
 

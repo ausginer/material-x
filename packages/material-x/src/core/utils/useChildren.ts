@@ -1,4 +1,5 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { CHILD_CONNECTED } from './useConnectionAnnouncement.ts';
 
 /** What a parent does with its children, each with its receiver. */
 export type ChildrenCallbacks<
@@ -29,12 +30,13 @@ export type Held = { release?: (() => void) | undefined };
  * registers at construction. Every other assigned element is slotted content,
  * and the parent gives it nothing.
  *
- * It reads the slot on each `slotchange` and each connection. It upgrades an
- * assigned element whose definition exists, and reads again once one that
- * isn't defined yet is defined, because an upgrade fires no `slotchange`. Each
- * read compares the children with the last read's, so an element that leaves
- * by removal, by a move or by a change of its `slot` attribute is released,
- * without a disconnection of its own. A parent holds a child from its join to
+ * It reads the slot on each `slotchange`, each connection of its own, and each
+ * connection that a child announces with `useConnectionAnnouncement`, because
+ * a child that upgrades or connects after the read fires no `slotchange`.
+ * Every child calls that hook, so it joins before the call that inserts it
+ * returns. Each read compares the children with the last read's, so an
+ * element that leaves by removal, by a move or by a change of its `slot`
+ * attribute is released, without a disconnection of its own. A parent holds a child from its join to
  * its release, and one parent holds it at a time: a join first runs the
  * release of the parent that holds the child, which takes the child out of
  * that parent's children, takes back its values and runs its `update`. So a
@@ -63,21 +65,8 @@ export function useChildren<
     update?.(children);
   };
 
-  // The names waited for in this connection.
-  const waiting = new Set<string>();
-
   const read = (): void => {
     const assigned = slot.assignedElements();
-
-    // A template's clone upgrades its elements only as they connect, after a
-    // parent in it has connected and read them. Upgraded at the read, they
-    // join before the page can read a style, which would start transitions
-    // toward the values and states that the parent gives them.
-    for (const element of assigned) {
-      if (!element.matches(':defined')) {
-        customElements.upgrade(element);
-      }
-    }
 
     // Only an element of class `C` registers in `receivers`.
     const next = assigned.filter((element): element is C =>
@@ -105,25 +94,13 @@ export function useChildren<
 
     children = next;
     update?.(children);
-
-    for (const element of assigned) {
-      const { localName } = element;
-
-      if (!waiting.has(localName) && !element.matches(':defined')) {
-        waiting.add(localName);
-        void customElements.whenDefined(localName).then(read);
-      }
-    }
   };
 
   slot.addEventListener('slotchange', read);
+  // The event doesn't bubble, so only the capture phase reaches the slot.
+  slot.addEventListener(CHILD_CONNECTED, read, { capture: true });
 
-  use(host, {
-    connected: read,
-    disconnected() {
-      waiting.clear();
-    },
-  });
+  use(host, { connected: read });
 
   return () => children;
 }
