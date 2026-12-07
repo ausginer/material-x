@@ -266,7 +266,7 @@ describe('a React consumer', () => {
     expect(faultMessages()).toEqual([]);
   });
 
-  it('should finish, report and stay usable when the commit unmounts the dragged item', async () => {
+  it('should finish with no report and stay usable when the commit unmounts the dragged item (#200)', async () => {
     const fixture = mountReact(['a', 'b', 'c']);
 
     fixture.setOnReorder(
@@ -283,7 +283,7 @@ describe('a React consumer', () => {
     await grab('#a', 0, 50);
     await release();
     expect(fixture.results[0]?.type).toBe('accepted');
-    expect(faultMessages()).toEqual(['sortable/landing-placeholder-lost']);
+    expect(faultMessages()).toEqual([]);
     expect(fixture.list.querySelector('[data-drag-placeholder]')).toBeNull();
 
     fixture.setOnReorder(() => Promise.resolve(ReorderResolution.reject('no')));
