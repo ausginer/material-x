@@ -265,7 +265,7 @@ The consumer still owns `tabindex`, roles and any announcement of the new order.
 
 #### DRI-13 — Landing
 
-A landing runs only when `settle` named one with a `Landing`. `sortable` names a landing for every outcome but a fault: an accepted drop lands at its new place, and a rejection, a cancel and a drop on the item's own gap land home. It starts from the position last translated to. A landing that can't run, including a throw from `start`, is reported and skipped, and the outcome stands. A landing whose item has left its list, or whose placeholder is gone, is skipped with no report. It is cancelled by the same `Lifter`'s next `acquire` or by its `cancelLanding` at destruction, and not by a press that never activates. **A grab during a landing keeps the visual under the pointer:** the activation measures the visual with the flight's current offset, then cancels the flight before the first lifted frame.
+A landing runs only when `settle` named one with a `Landing`. `sortable` names a landing for every outcome but a fault: an accepted drop lands at its new place, and a rejection, a cancel and a drop on the item's own gap land home. It starts from the position last translated to. A landing that can't run, including a throw from `start`, is reported and skipped, and the outcome stands. A landing whose item has left its list, or whose placeholder is gone, or a home landing whose gap's neighbor has left the list, is skipped with no report. It is cancelled by the same `Lifter`'s next `acquire` or by its `cancelLanding` at destruction, and not by a press that never activates. **A grab during a landing keeps the visual under the pointer:** the activation measures the visual with the flight's current offset, then cancels the flight before the first lifted frame.
 
 The library's `landing()` is additive and has these properties. A third-party `Landing` owns its own animation. Its cancel is held and called as above.
 
@@ -388,6 +388,7 @@ With `targets: dropTargets({ targets })`:
 
 | Date | Entry | Change |
 | --- | --- | --- |
+| 2026-12-07 | `DRI-13` | **Changed:** a home landing whose gap's neighbor has left the list is skipped with no report too. It used to be reported as `sortable/anchor-outside-container`. `DRD-75` property 4, #632 |
 | 2026-12-07 | `DRI-13` | **Changed:** a landing whose item has left its list, or whose placeholder is gone, is skipped with no report. It used to say that every landing that can't run is reported and skipped. `DRD-75`, #200 |
 | 2026-12-01 | Vocabulary | **Changed:** the _Lift_ preserves the visual's rendering except a descendant's transition of a property that promotion changed. When the visual's own rules don't set `color`, a descendant's `color` transition that is running at the grab is replaced by one toward the same color, and may end later than it would have, by at most the time it had run and a frame. It used to say that the lift preserves the visual's rendering, with no exception. `DRD-73`, #373 |
 | 2026-11-30 | `DRI-9` | **Changed:** the lift writes padding, border, overflow, `color` and `background-color` only where promotion changed them, and keeps the visual's transitions of custom properties. It used to write all five from their values before promotion, and `transition: none`. `DRD-73`, #373 |
