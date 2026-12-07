@@ -16,7 +16,6 @@ import {
 } from './drawing.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
-const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
 
 /** `md.sys.motion.easing.emphasized.accelerate` and `.standard`. */
 const EMPHASIZED_ACCELERATE = cubicBezier(0.3, 0, 0.8, 0.15);
@@ -125,9 +124,8 @@ async function createRendered(
 }
 
 /**
- * An indicator under `prefers-reduced-motion: reduce`. It connects first:
- * WebKit doesn't apply a changed media feature to a shared stylesheet that no
- * connected shadow root uses at the change (#401).
+ * An indicator under `prefers-reduced-motion: reduce`, which is turned on
+ * while the indicator is connected.
  */
 async function createReducedMotionIndicator(
   attributes: Readonly<Record<string, string>>,
@@ -431,29 +429,23 @@ describe('mx-linear-progress-indicator', () => {
 
     // #401's sequence: an earlier indicator is drawn without reduced motion,
     // which it takes while connected, and is removed, so no indicator is
-    // connected when the setting changes. In WebKit, an indicator first drawn
-    // determinate takes the change. One first drawn indeterminate keeps the
-    // wave's travel, and keeps it and the value's transition after it gets a
-    // value.
-    itFailsInWebKit(
-      'should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)',
-      async () => {
-        const indicator = await createAfterReducedMotionChange({ wavy: '' });
+    // connected when the setting changes.
+    it('should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)', async () => {
+      const indicator = await createAfterReducedMotionChange({ wavy: '' });
 
-        expect(runningAnimations(indicator).toSorted()).toStrictEqual([
-          'head1',
-          'head2',
-          'tail1',
-          'tail2',
-        ]);
+      expect(runningAnimations(indicator).toSorted()).toStrictEqual([
+        'head1',
+        'head2',
+        'tail1',
+        'tail2',
+      ]);
 
-        indicator.setAttribute('value', '0.5');
-        await nextFrame();
-        await nextFrame();
+      indicator.setAttribute('value', '0.5');
+      await nextFrame();
+      await nextFrame();
 
-        expect(runningAnimations(indicator)).toStrictEqual([]);
-      },
-    );
+      expect(runningAnimations(indicator)).toStrictEqual([]);
+    });
 
     it('should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed', async () => {
       const indicator = await createAfterReducedMotionChange({

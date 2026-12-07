@@ -1,0 +1,185 @@
+Runs of probes/mutate.py in slot f at 7f5f42278, one engine at a time, nothing else running, 2026-12-07.
+Each state is the helper in packages/material-x/tests/browser.ts as the script's MUTS gives it; the helper is restored after each.
+'the affected files' are the 29 non-visual test files that use settleAnimations directly or through focus-indicator.ts, link-form-parity.ts or support/disabled-press.ts:
+  tests/button-group/button-group-focus.spec.browser.test.ts
+  tests/button-group/button-group-late-switch.browser.test.ts
+  tests/button-group/button-group-leave.browser.test.ts
+  tests/button-group/button-group-rtl.spec.browser.test.ts
+  tests/button-group/button-group.browser.test.ts
+  tests/button-group/button-group.spec.browser.test.ts
+  tests/button/button-disabled-press.browser.test.ts
+  tests/button/link-icon-button.spec.browser.test.ts
+  tests/button/split-button.browser.test.ts
+  tests/button/split-button.spec.browser.test.ts
+  tests/card/interactive-card.spec.browser.test.ts
+  tests/checkbox/checkbox.spec.browser.test.ts
+  tests/core/focus-layer.spec.browser.test.ts
+  tests/fab/fab-disabled-press.browser.test.ts
+  tests/fab/link-fab.spec.browser.test.ts
+  tests/list/list-item.browser.test.ts
+  tests/list/list-item.spec.browser.test.ts
+  tests/list/sortable-list.browser.test.ts
+  tests/navigation/navigation-bar.spec.browser.test.ts
+  tests/navigation/navigation-item.browser.test.ts
+  tests/navigation/navigation-rail.browser.test.ts
+  tests/navigation/navigation-rail.spec.browser.test.ts
+  tests/press-target.browser.test.ts
+  tests/search/search-bar.browser.test.ts
+  tests/search/search-bar.spec.browser.test.ts
+  tests/search/search-view.browser.test.ts
+  tests/select/select.browser.test.ts
+  tests/select/select.spec.browser.test.ts
+  tests/slotted-content.browser.test.ts
+
+== head 7f5f42278, started 2026-12-07T18:57:41Z
+## unmutated, 29 file(s): the affected files
+chromium: exit 0; Test Files 29 passed (29); Tests 2419 passed | 12 skipped (2431)
+
+## U, 1 file(s): tests/button/split-button.browser.test.ts
+chromium: exit 1; Test Files 1 failed (1); Tests 2 failed | 61 passed (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+    × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+      AssertionError: expected [ …(46) ] to deeply equal []
+firefox: exit 1; Test Files 1 failed (1); Tests 2 failed | 57 passed | 4 skipped (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+    × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+      AssertionError: expected [ …(46) ] to deeply equal []
+webkit: exit 1; Test Files 1 failed (1); Tests 2 failed | 57 passed | 4 skipped (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+    × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+      AssertionError: expected [ …(46) ] to deeply equal []
+
+## T, 1 file(s): tests/button/split-button.browser.test.ts
+chromium: exit 1; Test Files 1 failed (1); Tests 2 failed | 61 passed (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+    × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+      AssertionError: expected [ …(46) ] to deeply equal []
+firefox: exit 1; Test Files 1 failed (1); Tests 2 failed | 57 passed | 4 skipped (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+    × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+      AssertionError: expected [ …(46) ] to deeply equal []
+webkit: exit 1; Test Files 1 failed (1); Tests 2 failed | 57 passed | 4 skipped (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+    × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+      AssertionError: expected [ …(46) ] to deeply equal []
+
+## O, 1 file(s): tests/button/split-button.browser.test.ts
+chromium: exit 1; Test Files 1 failed (1); Tests 1 failed | 62 passed (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+      AssertionError: expected [ …(46) ] to deeply equal []
+firefox: exit 1; Test Files 1 failed (1); Tests 1 failed | 58 passed | 4 skipped (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+      AssertionError: expected [ …(46) ] to deeply equal []
+webkit: exit 1; Test Files 1 failed (1); Tests 1 failed | 58 passed | 4 skipped (63)
+    × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+      AssertionError: expected [ …(46) ] to deeply equal []
+
+## S, 1 file(s): tests/button/split-button.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 63 passed (63)
+firefox: exit 0; Test Files 1 passed (1); Tests 59 passed | 4 skipped (63)
+webkit: exit 0; Test Files 1 passed (1); Tests 59 passed | 4 skipped (63)
+
+## L, 1 file(s): tests/button/split-button.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 63 passed (63)
+firefox: exit 0; Test Files 1 passed (1); Tests 59 passed | 4 skipped (63)
+webkit: exit 0; Test Files 1 passed (1); Tests 59 passed | 4 skipped (63)
+
+## F, 29 file(s): the affected files
+chromium: exit 124; no summary
+    error: recipe `test` failed on line 73 with exit code 143
+
+## S, 29 file(s): the affected files
+chromium: exit 0; Test Files 29 passed (29); Tests 2419 passed | 12 skipped (2431)
+
+## L, 29 file(s): the affected files
+chromium: exit 0; Test Files 29 passed (29); Tests 2419 passed | 12 skipped (2431)
+
+?? .plan/reviews/nested-settle-1/
+?? packages/site/tests/fixture/
+2026-12-07T19:38:51Z
+
+== F per file, Chromium, MUT_TIMEOUT=150
+## F, 1 file(s): tests/button-group/button-group-focus.spec.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 50 passed (50)
+## F, 1 file(s): tests/button-group/button-group-late-switch.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 3 passed (3)
+## F, 1 file(s): tests/button-group/button-group-leave.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 36 passed (36)
+## F, 1 file(s): tests/button-group/button-group-rtl.spec.browser.test.ts
+chromium: exit 124; no summary
+## F, 1 file(s): tests/button-group/button-group.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 37 passed (37)
+## F, 1 file(s): tests/button-group/button-group.spec.browser.test.ts
+chromium: exit 124; no summary
+## F, 1 file(s): tests/button/button-disabled-press.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 192 passed (192)
+## F, 1 file(s): tests/button/link-icon-button.spec.browser.test.ts
+chromium: exit 124; no summary
+## F, 1 file(s): tests/button/split-button.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 63 passed (63)
+## F, 1 file(s): tests/button/split-button.spec.browser.test.ts
+chromium: exit 124; no summary
+## F, 1 file(s): tests/card/interactive-card.spec.browser.test.ts
+chromium: exit 124; no summary
+## F, 1 file(s): tests/checkbox/checkbox.spec.browser.test.ts
+chromium: exit 124; no summary
+## F, 1 file(s): tests/core/focus-layer.spec.browser.test.ts
+chromium: exit 124; no summary
+## F, 1 file(s): tests/fab/fab-disabled-press.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 7 passed (7)
+## F, 1 file(s): tests/fab/link-fab.spec.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 33 passed (33)
+## F, 1 file(s): tests/list/list-item.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 23 passed (23)
+## F, 1 file(s): tests/list/list-item.spec.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 134 passed (134)
+## F, 1 file(s): tests/list/sortable-list.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 228 passed (228)
+## F, 1 file(s): tests/navigation/navigation-bar.spec.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 79 passed (79)
+## F, 1 file(s): tests/navigation/navigation-item.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 20 passed (20)
+## F, 1 file(s): tests/navigation/navigation-rail.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 25 passed (25)
+## F, 1 file(s): tests/navigation/navigation-rail.spec.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 138 passed (138)
+## F, 1 file(s): tests/press-target.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 339 passed | 11 skipped (350)
+## F, 1 file(s): tests/search/search-bar.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 16 passed (16)
+## F, 1 file(s): tests/search/search-bar.spec.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 39 passed (39)
+## F, 1 file(s): tests/search/search-view.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 64 passed (64)
+## F, 1 file(s): tests/select/select.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 111 passed | 1 skipped (112)
+## F, 1 file(s): tests/select/select.spec.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 214 passed (214)
+## F, 1 file(s): tests/slotted-content.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 29 passed (29)
+
+== F, Firefox and WebKit, MUT_TIMEOUT=150
+## F, 1 file(s): tests/checkbox/checkbox.spec.browser.test.ts
+firefox: exit 124; no summary
+    RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+    
+    vitest run -c vitest.config.ts tests/checkbox/checkbox.spec.browser.test.ts
+    error: recipe `test` failed on line 73 with exit code 143
+webkit: exit 124; no summary
+    RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+    
+    vitest run -c vitest.config.ts tests/checkbox/checkbox.spec.browser.test.ts
+    error: recipe `test` failed on line 73 with exit code 143
+
+## F, 1 file(s): tests/button-group/button-group.spec.browser.test.ts
+firefox: exit 124; no summary
+    RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+    
+    vitest run -c vitest.config.ts tests/button-group/button-group.spec.browser.test.ts
+    error: recipe `test` failed on line 73 with exit code 143
+webkit: exit 124; no summary
+    RUN  v5.1.0 /workspaces/worktrees/f/packages/material-x
+    
+    vitest run -c vitest.config.ts tests/button-group/button-group.spec.browser.test.ts
+    error: recipe `test` failed on line 73 with exit code 143
+

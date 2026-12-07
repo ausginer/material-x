@@ -98,8 +98,7 @@ export default class CircularProgressIndicator extends CircularProgressIndicator
      * callbacks while connected, before its states are known, and an
      * `<animate>` begun then would stay over the one that its connection begins
      * at the same time. On a connection, and under reduced motion, the change
-     * takes 1ms: SMIL doesn't read the media query, and the adopted sheet's
-     * `@media` may keep a stale result in WebKit (#401).
+     * takes 1ms: SMIL doesn't read the media query.
      */
     const update = (immediate: boolean) => {
       const next = states.has('wavy') && !states.has('flat-wave');

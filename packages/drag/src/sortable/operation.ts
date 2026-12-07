@@ -158,11 +158,15 @@ export class SortableOperation implements BehaviorOperation<ReorderResolution> {
       this.#returnPlaceholder(recovery);
     }
 
-    if (this.#behavior.landing && recovery !== RECOVERY_IMMEDIATE) {
-      // Called once: it moves the placeholder and then reads layout.
-      const { left, top } = this.#landingTarget(recovery);
+    const { landing } = this.#behavior;
+    // Called once: it moves the placeholder and then reads layout.
+    const target =
+      landing &&
+      recovery !== RECOVERY_IMMEDIATE &&
+      this.#landingTarget(recovery);
 
-      this.#lift.land(left, top, this.#behavior.landing);
+    if (target) {
+      this.#lift.land(target.left, target.top, landing);
     }
   }
 
@@ -307,29 +311,27 @@ export class SortableOperation implements BehaviorOperation<ReorderResolution> {
 
   /**
    * Only with a landing composed: the one forced layout a drop adds. Returns the
-   * placeholder's rect, whose top-left is where the visual lands.
+   * placeholder's rect, whose top-left is where the visual lands, or nothing
+   * when the item has nothing to land.
    */
-  #landingTarget(recovery: Recovery): DOMRectReadOnly {
-    if (recovery === RECOVERY_DESTINATION) {
-      if (
-        this.#query.item.isConnected &&
-        this.#query.item.parentElement ===
-          this.#context.placeholder.parentElement &&
-        this.#context.placeholder.nextElementSibling !== this.#query.item
-      ) {
-        this.#query.item.before(this.#context.placeholder);
-      }
-    } else {
-      movePlaceholder(this.#context.placeholder, this.#home);
+  #landingTarget(recovery: Recovery): DOMRectReadOnly | undefined {
+    const { item } = this.#query;
+    const { placeholder } = this.#context;
+
+    // An item that the consumer removed or moved out of the placeholder's list,
+    // or a placeholder that the consumer's commit removed, leaves nothing to
+    // land, which is no failure. A connected item always has a parent, so the
+    // comparison also skips a placeholder that has none.
+    if (!item.isConnected || item.parentNode !== placeholder.parentNode) {
+      return undefined;
     }
 
-    if (
-      !this.#context.placeholder.isConnected ||
-      this.#context.placeholder.parentElement !== this.#query.item.parentElement
-    ) {
-      throw new Error('sortable/landing-placeholder-lost');
+    if (recovery !== RECOVERY_DESTINATION) {
+      movePlaceholder(placeholder, this.#home);
+    } else if (placeholder.nextElementSibling !== item) {
+      item.before(placeholder);
     }
 
-    return this.#context.placeholder.getBoundingClientRect();
+    return placeholder.getBoundingClientRect();
   }
 }

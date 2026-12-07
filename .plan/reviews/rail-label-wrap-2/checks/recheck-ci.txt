@@ -1,0 +1,12 @@
+# verify on #615's head 611312b0e, run 47909350277 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because the range changes paths that are neither records nor Markdown
+chromium  success   job 146942853403   Test Files 311 passed (311)
+          ✓ navigation-rail browser (33), reduced-motion (1), spec (138), visual (4)
+firefox   success   job 146942853298   Test Files 216 passed | 1 skipped (217)
+          ✓ navigation-rail browser (33, 2 skipped: the Chromium-only rows), reduced-motion (1), spec (138)
+webkit    success   job 146942853318   Test Files 215 passed | 2 skipped (217)
+          ✓ the same files and counts as firefox
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+# verify 47909321603 on bde02d99c was cancelled by the push of 611312b0e. d7a1afa7e had no run of its own.
+# Size, from the implementer's .plan/rail-label-wrap-2/checks/size-rows.tsv (Brotli, this tree against navigation-rail.ts at e2d372ee9):
+material-x navigation/navigation-rail 2223 -> 2438 (+215); material-x complete 44449 -> 44669 (+220).
