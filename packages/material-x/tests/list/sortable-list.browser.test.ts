@@ -1,5 +1,5 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
 import '../../src/icon/icon.ts';
@@ -2392,9 +2392,6 @@ describe('mx-sortable-list announcement', () => {
   });
 
   it('should announce nothing when the consumer removes the item', async () => {
-    // drag reports that the landing has no placeholder beside the removed item.
-    const report = vi.spyOn(window, 'reportError').mockImplementation(() => {});
-    onTestFinished(() => report.mockRestore());
     const list = await moveFirst(({ item }) => {
       item.remove();
     });

@@ -1,0 +1,87 @@
+# #629's review: drag's focus reads at origin/main ac309bf46, read 2026-12-07. kernel/session.ts, lift.ts and shared/focus.ts are unchanged between 17249c986 and that main (git diff --stat prints nothing).
+
+== grep: every focus, activeElement, shadowRoot, host, ownerDocument and isConnected read in packages/drag/src that concerns focus
+lift.ts:13:import { deepActiveElement } from './shared/focus.ts';
+lift.ts:185:  const focused = deepActiveElement(visual.ownerDocument);
+lift.ts:191:  if (current !== focused) {
+lift.ts:192:    if (focused && focused !== visual.ownerDocument.body) {
+lift.ts:193:      (focused as HTMLElement).focus({ preventScroll: true });
+shared/focus.ts:3:  let active = document.activeElement;
+shared/focus.ts:5:  while (active?.shadowRoot?.activeElement) {
+shared/focus.ts:6:    active = active.shadowRoot.activeElement;
+kernel/session.ts:1:import { deepActiveElement } from '../shared/focus.ts';
+kernel/session.ts:24:function focusedWithin(item: HTMLElement): HTMLElement | null {
+kernel/session.ts:33:    node = node.parentNode ?? (node as Partial<ShadowRoot>).host ?? null;
+kernel/session.ts:44:function restoreFocus(focused: HTMLElement | null, pointerId: number): void {
+kernel/session.ts:45:  if (focused?.isConnected) {
+kernel/session.ts:47:      !focused.ownerDocument.activeElement ||
+kernel/session.ts:48:      focused.ownerDocument.activeElement === focused.ownerDocument.body
+kernel/session.ts:50:      focused.focus({ preventScroll: pointerId !== COMMAND_POINTER_ID });
+kernel/session.ts:165:  #focused: HTMLElement | null = null;
+kernel/session.ts:453:    this.#focused = focusedWithin(this.#drag.item);
+kernel/session.ts:563:      this.#focused = focusedWithin(this.#drag.item);
+kernel/session.ts:599:          restoreFocus(this.#focused, this.#drag.pointerId);
+kernel/session.ts:605:      restoreFocus(this.#focused, this.#drag.pointerId);
+
+== packages/drag/src/shared/focus.ts
+/** The focused element, through open shadow roots. */
+export function deepActiveElement(document: Document): Element | null {
+  let active = document.activeElement;
+
+  while (active?.shadowRoot?.activeElement) {
+    active = active.shadowRoot.activeElement;
+  }
+
+  return active;
+}
+
+== packages/drag/src/kernel/session.ts:22-53
+
+/** The focused element when it is `item` or inside it, through shadow roots. */
+function focusedWithin(item: HTMLElement): HTMLElement | null {
+  const active = deepActiveElement(item.ownerDocument);
+  let node: Node | null = active;
+
+  while (node) {
+    if (node === item) {
+      return active as HTMLElement;
+    }
+
+    node = node.parentNode ?? (node as Partial<ShadowRoot>).host ?? null;
+  }
+
+  return null;
+}
+
+/**
+ * Gives focus back to the element focused inside the item at the drop, unless the
+ * user or the consumer has focused anything since. A command restores with normal
+ * scrolling, so that a row moved by keyboard stays visible.
+ */
+function restoreFocus(focused: HTMLElement | null, pointerId: number): void {
+  if (focused?.isConnected) {
+    if (
+      !focused.ownerDocument.activeElement ||
+      focused.ownerDocument.activeElement === focused.ownerDocument.body
+    ) {
+      focused.focus({ preventScroll: pointerId !== COMMAND_POINTER_ID });
+    }
+  }
+}
+
+== packages/drag/src/lift.ts, showKeepingFocus
+function showKeepingFocus(visual: HTMLElement): void {
+  const focused = deepActiveElement(visual.ownerDocument);
+
+  visual.showPopover();
+
+  const current = deepActiveElement(visual.ownerDocument);
+
+  if (current !== focused) {
+    if (focused && focused !== visual.ownerDocument.body) {
+      (focused as HTMLElement).focus({ preventScroll: true });
+    } else {
+      (current as HTMLElement).blur();
+    }
+  }
+}
