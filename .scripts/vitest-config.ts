@@ -191,6 +191,7 @@ type WorkspaceTestConfigOptions = Readonly<{
   viteTraitsPluginRoot: URL;
   viteCustomElementAssetsRoot: URL;
   mutatorRoot: URL;
+  macrosRoot: URL;
   siteRoot: URL;
 }>;
 
@@ -758,6 +759,24 @@ function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
   ];
 }
 
+function createMacrosTestProjects(root: URL, scope?: string): [UserConfig] {
+  return [
+    createNodeTestProject({
+      name: scopedName('node', scope),
+      root,
+      include: ['tests/**/*.node.test.ts'],
+    }),
+  ];
+}
+
+export function createMacrosTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(createMacrosTestProjects(root)),
+    },
+  };
+}
+
 /**
  * The site's rows, which drive Playwright from Node against the built site
  * served at its base path, because a row loads whole pages, some of them with
@@ -964,6 +983,7 @@ export function createWorkspaceTestConfig(
           'vite-custom-element-assets',
         ),
         ...createMutatorTestProjects(options.mutatorRoot, 'mutator'),
+        ...createMacrosTestProjects(options.macrosRoot, 'macros'),
         ...createSiteTestProjects(options.siteRoot, 'site'),
         repoNode,
       ]),

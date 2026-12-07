@@ -1,0 +1,57 @@
+{
+  "name": "@ydinjs/macros",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Build-time macros that expand decorators, and the Vite and tsdown plugin that runs them",
+  "license": "Apache-2.0",
+  "files": [
+    "*.js",
+    "*.js.map",
+    "*.d.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./vite": {
+      "types": "./vite.d.ts",
+      "default": "./vite.js"
+    },
+    "./bind.js": {
+      "types": "./bind.d.ts",
+      "default": "./bind.js"
+    },
+    "./bind.macro.js": {
+      "types": "./bind.macro.d.ts",
+      "default": "./bind.macro.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown --config tsdown.config.ts",
+    "clean:build": "node ../../.scripts/package-files.ts clean --package .",
+    "typecheck": "just typecheck",
+    "test": "just test",
+    "fmt": "oxfmt -c ../../.oxfmtrc.json",
+    "fmt:check": "oxfmt -c ../../.oxfmtrc.json --check",
+    "lint": "oxlint && eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts",
+    "lint:fix": "oxlint --fix && eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --fix"
+  },
+  "dependencies": {
+    "@oxc-project/types": "0.158.0",
+    "magic-string": "^1.4.5",
+    "oxc-parser": "0.158.0"
+  },
+  "peerDependencies": {
+    "rolldown": "^1.1.4",
+    "vite": "^8.1.4 || ^8.4.0-beta.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

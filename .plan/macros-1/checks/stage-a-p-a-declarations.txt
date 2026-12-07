@@ -1,0 +1,35 @@
+# node .plan/macros-1/probes/stage-a-p-a-declarations.ts — Node v26.13.1, on repo/macros-1 (Stage A working tree over b98a8a8cb)
+== widened.ts
+-- widened.js
+// widened.ts
+var Widened = class {
+	added = 1;
+	method() {}
+};
+export { Widened };
+-- widened.d.ts
+export declare class Widened {
+  method(): void;
+}
+== private.ts
+-- private.js
+// private.ts
+var Private = class {
+	#report = this.#report_1.bind(this);
+	count = 0;
+	#report_1() {
+		return this.count;
+	}
+	reporter() {
+		return this.#report;
+	}
+};
+export { Private };
+-- private.d.ts
+export declare class Private {
+  #private;
+  count: number;
+  reporter(): () => number;
+}
+== public.ts
+failed: [PARSE_ERROR] Identifier `increment` has already been declared

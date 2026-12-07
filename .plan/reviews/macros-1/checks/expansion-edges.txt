@@ -1,0 +1,119 @@
+=== two macros of one declaration, on one member
+--- source
+import { bind, traced } from './decorators.ts';
+class A {
+  @traced @bind m() {}
+}
+--- result
+import {  } from './decorators.ts';
+class A {
+  m = (this.m.bind(this));
+  m() {}
+}
+
+=== two macros of one declaration, on two members
+--- source
+import { bind, traced } from './decorators.ts';
+class A {
+  @bind m() {}
+  @traced n() {}
+}
+--- result
+import {  } from './decorators.ts';
+class A {
+  m = this.m.bind(this);
+  n = (this.n);
+  m() {}
+  n() {}
+}
+
+=== a public method whose key is a string literal
+--- source
+import { bind } from './decorators.ts';
+class A {
+  @bind 'm'() {}
+}
+--- result
+[{"code":"macro-edit","message":"'bind' from './decorators.ts': a wrap needs an instance method with a body and a key that is not computed","pos":52}]
+=== a public method whose key is a numeric literal
+--- source
+import { bind } from './decorators.ts';
+class A {
+  @bind 0() {}
+}
+--- result
+[{"code":"macro-edit","message":"'bind' from './decorators.ts': a wrap needs an instance method with a body and a key that is not computed","pos":52}]
+=== a decorator that names a parameter, which shadows the import
+--- source
+import { bind } from './decorators.ts';
+function f(bind: any) {
+  return class {
+    @bind m() {}
+  };
+}
+--- result
+import { bind } from './decorators.ts';
+function f(bind: any) {
+  return class {
+    m = this.m.bind(this);
+    m() {}
+  };
+}
+
+=== an abstract method
+--- source
+import { bind } from './decorators.ts';
+abstract class A {
+  @bind abstract m(): void;
+}
+--- result
+[{"code":"macro-parse","message":"A decorator can only decorate a method implementation, not an overload.","pos":61}]
+=== a method of a declared class
+--- source
+import { bind } from './decorators.ts';
+declare class A {
+  @bind m(): void;
+}
+--- result
+[{"code":"macro-parse","message":"A decorator can only decorate a method implementation, not an overload.","pos":60}]
+=== an overload
+--- source
+import { bind } from './decorators.ts';
+class A {
+  @bind m(): void;
+  m() {}
+}
+--- result
+[{"code":"macro-parse","message":"A decorator can only decorate a method implementation, not an overload.","pos":52}]
+=== the README's quick start
+--- source
+import { bind } from '@ydinjs/macros/bind.js';
+
+class Menu {
+  @bind
+  open(): void {
+    this.#visible = true;
+  }
+
+  @bind #onKey(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.#visible = false;
+    }
+  }
+}
+--- result
+
+class Menu {
+  open = this.open.bind(this);
+  #onKey = this.#onKey_1.bind(this);
+  open(): void {
+    this.#visible = true;
+  }
+
+  #onKey_1(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.#visible = false;
+    }
+  }
+}
+

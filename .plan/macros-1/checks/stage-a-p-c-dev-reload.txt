@@ -1,0 +1,34 @@
+# node .plan/macros-1/probes/stage-a-p-c-dev-reload.ts, three runs — Node v26.13.1, Vite 8.4.0-beta.1
+# run 1
+== the plugin
+first request: tag = 'v1-a', main.ts transformed 1 times so far
+the same request again: tag = 'v1-a', main.ts transformed 1 times so far
+after editing tag.macro.ts to v2: tag = 'v2-a', main.ts transformed 2 times so far
+after editing words.ts, which the macro imports, to -b: tag = 'v2-a', main.ts transformed 2 times so far
+== control, addWatchFile a no-op
+first request: tag = 'v1-a', main.ts transformed 1 times so far
+the same request again: tag = 'v1-a', main.ts transformed 1 times so far
+after editing tag.macro.ts to v2: tag = 'v1-a', main.ts transformed 1 times so far
+after editing words.ts, which the macro imports, to -b: tag = 'v1-a', main.ts transformed 1 times so far
+# run 2
+== the plugin
+first request: tag = 'v1-a', main.ts transformed 1 times so far
+the same request again: tag = 'v1-a', main.ts transformed 1 times so far
+after editing tag.macro.ts to v2: tag = 'v2-a', main.ts transformed 2 times so far
+after editing words.ts, which the macro imports, to -b: tag = 'v2-a', main.ts transformed 2 times so far
+== control, addWatchFile a no-op
+first request: tag = 'v1-a', main.ts transformed 1 times so far
+the same request again: tag = 'v1-a', main.ts transformed 1 times so far
+after editing tag.macro.ts to v2: tag = 'v1-a', main.ts transformed 1 times so far
+after editing words.ts, which the macro imports, to -b: tag = 'v1-a', main.ts transformed 1 times so far
+# run 3
+== the plugin
+first request: tag = 'v1-a', main.ts transformed 1 times so far
+the same request again: tag = 'v1-a', main.ts transformed 1 times so far
+after editing tag.macro.ts to v2: tag = 'v2-a', main.ts transformed 2 times so far
+after editing words.ts, which the macro imports, to -b: tag = 'v2-a', main.ts transformed 2 times so far
+== control, addWatchFile a no-op
+first request: tag = 'v1-a', main.ts transformed 1 times so far
+the same request again: tag = 'v1-a', main.ts transformed 1 times so far
+after editing tag.macro.ts to v2: tag = 'v2-a', main.ts transformed 2 times so far
+after editing words.ts, which the macro imports, to -b: tag = 'v2-a', main.ts transformed 2 times so far
