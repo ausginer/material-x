@@ -11,6 +11,8 @@
 - **The `const` row is the witness** that #589 asks for, and the `let` row adds the same for `let`. Both pass on the head and fail under M4.
 - **One tier-C finding on the record:** `reviewer-1`, the unit has no record on its branch.
 
+**Accepted at `18406c99b`,** with `reviewer-1` recorded and not blocking. #589's property holds, and `verify` run 47809783993 passes on `18406c99b`, which is the last commit that changes more than records. `reviewer-1` doesn't block, because this review records what the unit's record would hold: the head, `verify`'s result and M4's run. The branch's later commits change only records.
+
 No baselines proposal exists for the unit, and none is owed: it changes no visual row.
 
 ## Scope
@@ -64,3 +66,11 @@ The node projects run in the `chromium` job only.
 - **Why it is a problem.** The [handoff](../../../.agents/docs/handoff.md#record-the-handoff) puts substantive results in a `.plan/` record, with the head and `verify`'s state. A pull request's description isn't in the repository after its squash merge. For this unit the gap is small: the change is two rows, and this review records M4's run.
 - **Evidence.** `git diff --stat origin/main...18406c99b`: one file, `packages/macros/tests/expand.node.test.ts`.
 - **Required property.** The unit's record is on its branch, with its head, `verify`'s state on it, and the witness's result.
+
+## Acceptance
+
+_Added 2026-12-07, on the coordinator's request to state acceptance._
+
+- **Accepted at `18406c99b`.** No finding blocks.
+- **`reviewer-1`** is recorded here and doesn't need a repair before merge. The head, `verify` run 47809783993 and M4's run are in this review's [`checks/`](checks/).
+- **The branch's later commits,** `bbaa6d2db` and the commit that adds this section, change only `.plan/reviews/static-block-test-1/`. `verify` run 47814255052 on `bbaa6d2db` was in progress when this section was written.
