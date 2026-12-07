@@ -1,0 +1,91 @@
+# #617's feature proof at 775cdbb79, slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# probes/run.sh <engine> head, then m1 (useCore.ts's listener without its insertRule and deleteRule), one engine at a time, nothing else running.
+# Each run: the unit's five test files (loading, linear, circular indicators, select-motion, switch-motion) and the reviewer's probe.
+# Then material-x's browser and spec projects in Chromium, unmutated. git status after: only this review's untracked directory.
+
+== webkit, head: 19 s
+PROBE select, earlier removed: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE select, earlier kept connected: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE navigation item, earlier removed: {"fillTransition":"none","fillScale":[1,1]}
+PROBE navigation item, earlier kept connected: {"fillTransition":"none","fillScale":[1,1]}
+ Test Files  6 passed (6)
+      Tests  154 passed | 1 skipped (155)
+ ✓ |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:433 > mx-linear-progress-indicator > reduced motion > should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser/webkit (webkit)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:589 > mx-circular-progress-indicator > reduced motion > should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:266 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:278 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:122 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:64 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+== webkit, repair-removed (m1): 17 s
+ × |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:433 > mx-linear-progress-indicator > reduced motion > should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ × |browser/webkit (webkit)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:589 > mx-circular-progress-indicator > reduced motion > should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+PROBE select, earlier removed: {"menuAnimation":"0.138s, 0.348s","menuTransition":"0.138s, 0.348s, 0.348s, 0.348s","arrowTransition":"0.348s"}
+PROBE select, earlier kept connected: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE navigation item, earlier removed: {"fillTransition":"running","fillScale":[0,1]}
+PROBE navigation item, earlier kept connected: {"fillTransition":"none","fillScale":[1,1]}
+ × |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:266 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+ × |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:278 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+ Test Files  3 failed | 3 passed (6)
+      Tests  4 failed | 150 passed | 1 skipped (155)
+ × |browser/webkit (webkit)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:433 > mx-linear-progress-indicator > reduced motion > should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ × |browser/webkit (webkit)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:589 > mx-circular-progress-indicator > reduced motion > should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ × |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:266 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+ × |browser/webkit (webkit)| tests/loading-indicator/loading-indicator.browser.test.ts:278 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:122 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:64 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+== chromium, head: 20 s
+PROBE select, earlier removed: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE select, earlier kept connected: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE navigation item, earlier removed: {"fillTransition":"none","fillScale":[1,1]}
+PROBE navigation item, earlier kept connected: {"fillTransition":"none","fillScale":[1,1]}
+ Test Files  6 passed (6)
+      Tests  155 passed (155)
+ ✓ |browser (chromium)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:433 > mx-linear-progress-indicator > reduced motion > should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser (chromium)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:589 > mx-circular-progress-indicator > reduced motion > should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser (chromium)| tests/loading-indicator/loading-indicator.browser.test.ts:266 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/loading-indicator/loading-indicator.browser.test.ts:278 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/switch/switch-motion.browser.test.ts:122 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:64 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+== chromium, repair-removed (m1): 18 s
+PROBE select, earlier removed: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE select, earlier kept connected: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE navigation item, earlier removed: {"fillTransition":"none","fillScale":[1,1]}
+PROBE navigation item, earlier kept connected: {"fillTransition":"none","fillScale":[1,1]}
+ Test Files  6 passed (6)
+      Tests  155 passed (155)
+ ✓ |browser (chromium)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:433 > mx-linear-progress-indicator > reduced motion > should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser (chromium)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:589 > mx-circular-progress-indicator > reduced motion > should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser (chromium)| tests/loading-indicator/loading-indicator.browser.test.ts:266 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/loading-indicator/loading-indicator.browser.test.ts:278 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/switch/switch-motion.browser.test.ts:122 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:64 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+== firefox, head: 31 s
+PROBE select, earlier removed: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE select, earlier kept connected: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE navigation item, earlier removed: {"fillTransition":"none","fillScale":[1,1]}
+PROBE navigation item, earlier kept connected: {"fillTransition":"none","fillScale":[1,1]}
+ Test Files  6 passed (6)
+      Tests  155 passed (155)
+ ✓ |browser/firefox (firefox)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:589 > mx-circular-progress-indicator > reduced motion > should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser/firefox (firefox)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:433 > mx-linear-progress-indicator > reduced motion > should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser/firefox (firefox)| tests/loading-indicator/loading-indicator.browser.test.ts:266 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/loading-indicator/loading-indicator.browser.test.ts:278 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:122 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:64 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+== firefox, repair-removed (m1): 33 s
+PROBE select, earlier removed: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE select, earlier kept connected: {"menuAnimation":"0s","menuTransition":"0s","arrowTransition":"0s"}
+PROBE navigation item, earlier removed: {"fillTransition":"none","fillScale":[1,1]}
+PROBE navigation item, earlier kept connected: {"fillTransition":"none","fillScale":[1,1]}
+ Test Files  6 passed (6)
+      Tests  155 passed (155)
+ ✓ |browser/firefox (firefox)| tests/progress-indicator/circular-progress-indicator.browser.test.ts:589 > mx-circular-progress-indicator > reduced motion > should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser/firefox (firefox)| tests/progress-indicator/linear-progress-indicator.browser.test.ts:433 > mx-linear-progress-indicator > reduced motion > should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+ ✓ |browser/firefox (firefox)| tests/loading-indicator/loading-indicator.browser.test.ts:266 > mx-loading-indicator > reduced motion > should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/loading-indicator/loading-indicator.browser.test.ts:278 > mx-loading-indicator > reduced motion > should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:122 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:64 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+
+== chromium, 775cdbb79, material-x --project browser --project spec, unmutated
+ Test Files  112 passed (112)
+      Tests  6408 passed | 13 skipped (6421)

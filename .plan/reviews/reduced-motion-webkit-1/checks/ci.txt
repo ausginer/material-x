@@ -1,0 +1,9 @@
+# verify on #617's head 775cdbb79, run 47834393319 (pull_request), read 2026-12-07 with gh. The run on 7a334cd8b was cancelled.
+scope     success   mode: full, because the range changes paths that are neither records nor Markdown
+chromium  success   job 146681819148   Test Files 310 passed (310)
+          ✓ loading-indicator.browser (47); linear-progress-indicator.browser (45); circular-progress-indicator.browser (51); select-motion.browser (3); switch-motion.browser (5); navigation-item-reduced-motion.browser (1)
+firefox   success   job 146681819081   Test Files 215 passed | 1 skipped (216)
+          ✓ the same files, the same counts
+webkit    success   job 146681819262   Test Files 214 passed | 2 skipped (216)
+          ✓ the same files; circular-progress-indicator.browser (51 | 1 skipped)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
