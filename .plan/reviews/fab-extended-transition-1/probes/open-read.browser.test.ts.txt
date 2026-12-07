@@ -1,0 +1,39 @@
+// Probe: when does each engine report the transitions that opening an extended
+// FAB starts? Reads the shadow root's running CSSTransitions right after the
+// attribute change, as the row does, after a style flush, and after a frame.
+import { expect, it } from 'vitest';
+import '../../src/fab/fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+
+function read(element: HTMLElement): string {
+  return element
+    .shadowRoot!.getAnimations()
+    .filter((a): a is CSSTransition => a instanceof CSSTransition && a.playState === 'running')
+    .map((a) => `${(a.effect as KeyframeEffect).target!.className}:${a.transitionProperty}`)
+    .sort()
+    .join(' ');
+}
+
+async function run(how: 'sync' | 'flush' | 'document' | 'frame', to: 'open' | 'closed') {
+  const element = document.createElement('mx-fab');
+  element.innerHTML = '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Get started';
+  element.setAttribute('extended', to === 'open' ? 'closed' : 'open');
+  document.body.append(element);
+  await nextFrame();
+  element.setAttribute('extended', to);
+  if (how === 'flush') getComputedStyle(element.shadowRoot!.querySelector('.host')!).gridTemplateColumns;
+  if (how === 'document') document.getAnimations();
+  if (how === 'frame') await nextFrame();
+  const line = `${to === 'open' ? 'opens' : 'closes'}, read ${how}: [${read(element)}]`;
+  element.remove();
+  return line;
+}
+
+it('probe', async () => {
+  const lines: string[] = [];
+  for (const to of ['open', 'closed'] as const) {
+    for (const how of ['sync', 'flush', 'document', 'frame'] as const) lines.push(await run(how, to));
+  }
+  expect.soft(lines).toBe('the lines');
+});
