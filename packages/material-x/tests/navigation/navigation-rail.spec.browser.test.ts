@@ -858,8 +858,9 @@ describe('mx-navigation-rail label', () => {
       expect(getComputedStyle(part(items[1]!, '.label')).hyphens).toBe('auto');
     });
 
-    // No engine hyphenates English, so its word breaks between letters in
-    // each. Chromium and Firefox hyphenate German, and WebKit doesn't.
+    // Of the three Playwright engines on Linux, none hyphenates English, so
+    // its word breaks between letters in each. Chromium and Firefox hyphenate
+    // German, and WebKit doesn't. Safari on macOS wasn't read.
     it.each([
       ['en', 'Internationalization'],
       ['de', 'Donaudampfschifffahrtsgesellschaft'],
