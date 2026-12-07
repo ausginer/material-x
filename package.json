@@ -26,6 +26,7 @@
     "@custom-elements-manifest/analyzer": "0.11.0",
     "@eslint/config-helpers": "0.7.0",
     "@jridgewell/gen-mapping": "0.3.13",
+    "@jridgewell/trace-mapping": "0.3.31",
     "@mdx-js/react": "catalog:",
     "@minify-html/node": "0.18.1",
     "@mizchi/lsmcp": "0.10.0",

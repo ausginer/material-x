@@ -1,0 +1,18 @@
+# Version 7.0.2, oxc-parser 0.158.0, at origin/main e035ef8b7
+$ aube exec -- tsc -p .plan/macros-1/probes/tsconfig.json  # exit status, then the emitted declarations
+exit 0
+export declare function bind<This, T extends (this: This, ...args: any[]) => any>(_value: T, _context: ClassMethodDecoratorContext<This, T> & {
+    static: false;
+}): void;
+export declare class Example {
+    #private;
+    method(): this;
+    get value(): number;
+    static create(): void;
+}
+
+$ node .plan/macros-1/probes/oxc-decorators.ts
+errors: 0
+body starts at 80 "{"
+Identifier method decorator Identifier b span 97 99 "@b"
+PrivateIdentifier handle decorator Identifier b span 120 122 "@b"

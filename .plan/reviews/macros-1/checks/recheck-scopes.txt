@@ -1,0 +1,105 @@
+=== a sibling function binds the name
+--- source
+import { bind } from './bind.ts';
+function g(bind: unknown) {
+  return bind;
+}
+export class A {
+  @bind m() {}
+}
+--- result
+import { bind } from './bind.ts';
+function g(bind: unknown) {
+  return bind;
+}
+export class A {
+  m = this.m.bind(this);
+  m() {}
+}
+
+=== an enclosing class named bind
+--- source
+import { bind } from './bind.ts';
+export const C = class bind {
+  make() {
+    return class {
+      @bind m() {}
+    };
+  }
+};
+--- result
+(unchanged) []
+=== a let declared after the class in its block
+--- source
+import { bind } from './bind.ts';
+{
+  class A {
+    @bind m() {}
+  }
+  let bind = 1;
+}
+--- result
+(unchanged) []
+=== a var in a static block of another class
+--- source
+import { bind } from './bind.ts';
+export function f() {
+  class X {
+    static {
+      var bind = 1;
+    }
+  }
+  return class A {
+    @bind m() {}
+  };
+}
+--- result
+(unchanged) []
+=== a const in a namespace
+--- source
+import { bind } from './bind.ts';
+namespace N {
+  const bind = (v: unknown) => v;
+  export class A {
+    @bind m() {}
+  }
+}
+--- result
+namespace N {
+  const bind = (v: unknown) => v;
+  export class A {
+    m = this.m.bind(this);
+    m() {}
+  }
+}
+
+=== the README's quick start
+--- the README's output
+class Menu {
+  open = this.open.bind(this);
+  #onKey = this.#onKey_1.bind(this);
+  #visible = false;
+  open() {
+    this.#visible = true;
+  }
+  #onKey_1(event) {
+    if (event.key === 'Escape') {
+      this.#visible = false;
+    }
+  }
+}
+--- expanded and stripped
+class Menu {
+	open = this.open.bind(this);
+	#onKey = this.#onKey_1.bind(this);
+	#visible = false;
+	open() {
+		this.#visible = true;
+	}
+	#onKey_1(event) {
+		if (event.key === "Escape") {
+			this.#visible = false;
+		}
+	}
+}
+

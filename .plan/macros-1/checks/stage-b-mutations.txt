@@ -1,0 +1,101 @@
+M1. the plugin's own package refused with allow empty (owed: row 4) -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/plugin.node.test.ts:291 > where a macro may come from > should allow @ydinjs/macros's own macros from node_modules with allow empty
+M2. the binding field placed after the class's other fields (owed: row 5, 6) -> Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:119 > @bind on a public method > should put the binding field first, and leave the method
+    tests/expand.node.test.ts:138 > @bind on a public method > should bind the method to each instance, and leave the prototype
+    tests/expand.node.test.ts:182 > @bind on a private method > should rename the method and put a binding field under its name first
+    tests/expand.node.test.ts:38 > the output holds no macro > should remove the decorator and its import declaration
+    tests/expand.node.test.ts:435 > edits > should put the insertions after the wraps' fields, in call order
+    tests/expand.node.test.ts:53 > the output holds no macro > should remove only the macro's specifier from a shared declaration
+    tests/expand.node.test.ts:531 > addImport > should add one import for two expansions, under a free name
+    tests/expand.node.test.ts:576 > a wrap per instance > should compose the nearest decorator first, on a private and a public method
+    tests/expand.node.test.ts:661 > expand > should expand a member of a namespace import
+    tests/expand.node.test.ts:70 > the output holds no macro > should keep the import when the module reads the binding as a value
+M3. no bind call in the field (owed: row 5, 6) -> Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:119 > @bind on a public method > should put the binding field first, and leave the method
+    tests/expand.node.test.ts:138 > @bind on a public method > should bind the method to each instance, and leave the prototype
+    tests/expand.node.test.ts:182 > @bind on a private method > should rename the method and put a binding field under its name first
+    tests/expand.node.test.ts:207 > @bind on a private method > should give one bound function per instance, which the brand check finds
+    tests/expand.node.test.ts:38 > the output holds no macro > should remove the decorator and its import declaration
+    tests/expand.node.test.ts:435 > edits > should put the insertions after the wraps' fields, in call order
+    tests/expand.node.test.ts:53 > the output holds no macro > should remove only the macro's specifier from a shared declaration
+    tests/expand.node.test.ts:576 > a wrap per instance > should compose the nearest decorator first, on a private and a public method
+    tests/expand.node.test.ts:601 > a wrap per instance > should give each instance its own wrap of the bound method
+    tests/expand.node.test.ts:661 > expand > should expand a member of a namespace import
+    tests/expand.node.test.ts:70 > the output holds no macro > should keep the import when the module reads the binding as a value
+M4. the allowlist ignored (owed: row 4) -> Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+    tests/plugin.node.test.ts:235 > where a macro may come from > should refuse a package under node_modules until allow names it
+    tests/plugin.node.test.ts:249 > where a macro may come from > should refuse a package that a symlink into a store reaches
+    tests/plugin.node.test.ts:261 > where a macro may come from > should judge an alias by the file that it resolves to
+    tests/plugin.node.test.ts:291 > where a macro may come from > should allow @ydinjs/macros's own macros from node_modules with allow empty
+M5. a store path treated as the own project (owed: row 4) -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/plugin.node.test.ts:249 > where a macro may come from > should refuse a package that a symlink into a store reaches
+M6. the decorator left in the output (owed: row 3, 13) -> Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:218 > the macros and the flattener, with tsdown > the flattener first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:218 > the macros and the flattener, with tsdown > the macros first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:218 > the macros and the flattener, with vite > the flattener first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:218 > the macros and the flattener, with vite > the macros first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:296 > a library build with tsdown > should hold the expansion, import nothing of the macros, and run
+    tests/expand.node.test.ts:119 > @bind on a public method > should put the binding field first, and leave the method
+    tests/expand.node.test.ts:138 > @bind on a public method > should bind the method to each instance, and leave the prototype
+    tests/expand.node.test.ts:182 > @bind on a private method > should rename the method and put a binding field under its name first
+    tests/expand.node.test.ts:207 > @bind on a private method > should give one bound function per instance, which the brand check finds
+    tests/expand.node.test.ts:38 > the output holds no macro > should remove the decorator and its import declaration
+    tests/expand.node.test.ts:435 > edits > should put the insertions after the wraps' fields, in call order
+    tests/expand.node.test.ts:53 > the output holds no macro > should remove only the macro's specifier from a shared declaration
+    tests/expand.node.test.ts:531 > addImport > should add one import for two expansions, under a free name
+    tests/expand.node.test.ts:576 > a wrap per instance > should compose the nearest decorator first, on a private and a public method
+    tests/expand.node.test.ts:601 > a wrap per instance > should give each instance its own wrap of the bound method
+    tests/expand.node.test.ts:661 > expand > should expand a member of a namespace import
+    tests/expand.node.test.ts:70 > the output holds no macro > should keep the import when the module reads the binding as a value
+    tests/expand.node.test.ts:87 > the output holds no macro > should remove the import that a type alone reads, and the strip removes the type
+M7. the macros transform placed after the flattener's (owed: row 12) -> Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:263 > the macros and the flattener, with tsdown > the flattener first > should refuse @bind in a component whose list has a trait with a constructor
+    tests/builds.node.test.ts:263 > the macros and the flattener, with vite > the flattener first > should refuse @bind in a component whose list has a trait with a constructor
+    tests/builds.node.test.ts:263 > the macros and the flattener, with vite > the macros first > should refuse @bind in a component whose list has a trait with a constructor
+M8. declarations read from the expansion (owed: row 13) -> Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:241 > the macros and the flattener, with tsdown > the flattener first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:241 > the macros and the flattener, with tsdown > the macros first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:241 > the macros and the flattener, with vite > the flattener first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:241 > the macros and the flattener, with vite > the macros first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:296 > a library build with tsdown > should hold the expansion, import nothing of the macros, and run
+    tests/builds.node.test.ts:322 > a library build with tsdown > should emit the declarations of the source without @bind
+M9. a member's wraps composed the farthest first (owed: row 15) -> Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:576 > a wrap per instance > should compose the nearest decorator first, on a private and a public method
+    tests/expand.node.test.ts:601 > a wrap per instance > should give each instance its own wrap of the bound method
+M10. the require condition used to resolve an external import (owed: row 2) -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/plugin.node.test.ts:190 > the macro of a decorator > should resolve an external import with the import condition in a tsdown build
+M11. addImport at offset 0 (owed: row 11) -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:554 > addImport > should follow a hashbang and the directive prologue
+M12. the strip left out of macros() (owed: row 5, 13) -> Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:218 > the macros and the flattener, with tsdown > the flattener first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:218 > the macros and the flattener, with tsdown > the macros first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:241 > the macros and the flattener, with tsdown > the flattener first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:241 > the macros and the flattener, with tsdown > the macros first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:241 > the macros and the flattener, with vite > the flattener first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:241 > the macros and the flattener, with vite > the macros first > should refuse @bind on a public method of a trait that a library build expanded, with trait-field
+    tests/builds.node.test.ts:296 > a library build with tsdown > should hold the expansion, import nothing of the macros, and run
+    tests/builds.node.test.ts:322 > a library build with tsdown > should emit the declarations of the source without @bind
+    tests/builds.node.test.ts:360 > the strip > should strip each module that it expanded in a tsdown build, and no other
+    tests/builds.node.test.ts:478 > the strip > should keep a map from the built class to its source
+M13. the strip run on every TypeScript module (owed: row 18) -> Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:296 > a library build with tsdown > should hold the expansion, import nothing of the macros, and run
+    tests/builds.node.test.ts:322 > a library build with tsdown > should emit the declarations of the source without @bind
+    tests/builds.node.test.ts:360 > the strip > should strip each module that it expanded in a tsdown build, and no other
+M14. the strip run on a module that the host already stripped (owed: row 18, in Vite) -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:368 > the strip > should strip nothing in Vite's build, its dev server and its SSR transform
+M15. the strip without the build's tsconfig (owed: row 18) -> Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:391 > the strip > should give what rolldown's own strip gives, under the build's tsconfig
+    tests/builds.node.test.ts:442 > the strip > should read a relative tsconfig from the build's cwd, as rolldown does
+M16. the strip placed before the flattener's transform (owed: row 12) -> Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:218 > the macros and the flattener, with tsdown > the flattener first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:218 > the macros and the flattener, with tsdown > the macros first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:218 > the macros and the flattener, with vite > the flattener first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:218 > the macros and the flattener, with vite > the macros first > should expand and run @bind in a component that composes traits
+    tests/builds.node.test.ts:263 > the macros and the flattener, with tsdown > the flattener first > should refuse @bind in a component whose list has a trait with a constructor
+    tests/builds.node.test.ts:263 > the macros and the flattener, with tsdown > the macros first > should refuse @bind in a component whose list has a trait with a constructor
+    tests/builds.node.test.ts:263 > the macros and the flattener, with vite > the flattener first > should refuse @bind in a component whose list has a trait with a constructor
+    tests/builds.node.test.ts:263 > the macros and the flattener, with vite > the macros first > should refuse @bind in a component whose list has a trait with a constructor
+    tests/builds.node.test.ts:368 > the strip > should strip nothing in Vite's build, its dev server and its SSR transform
+M17. a relative tsconfig given to the strip as written (owed: row 18) -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/builds.node.test.ts:442 > the strip > should read a relative tsconfig from the build's cwd, as rolldown does
