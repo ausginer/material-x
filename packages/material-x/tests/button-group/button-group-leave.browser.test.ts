@@ -6,7 +6,8 @@ import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
-import { slotChanged } from '../browser.ts';
+import { nextFrame, slotChanged } from '../browser.ts';
+import { focusFirst } from '../focus-indicator.ts';
 
 // A button taken out of a group keeps none of what the group gave it: outside a
 // group, its disabled state, colour, size and shape come from its own
@@ -233,3 +234,99 @@ describe.each(GROUPS)(
     });
   },
 );
+
+// A switch takes itself in or out of the tab order as its connected group's
+// tab stop, and drops it when it leaves the group (#574).
+describe('a switch that leaves a connected group', () => {
+  const WAYS = [
+    {
+      way: 'removal',
+      leave: (element: HTMLElement) => {
+        element.remove();
+      },
+    },
+    {
+      way: 'a move',
+      leave: (element: HTMLElement) => {
+        const container = document.createElement('div');
+        document.body.append(container);
+        container.append(element);
+      },
+    },
+    {
+      way: 'a change of its slot attribute',
+      leave: (element: HTMLElement) => {
+        element.slot = 'elsewhere';
+      },
+    },
+  ] as const;
+
+  const MEMBERS = [
+    { member: 'the tab stop', index: 0 },
+    { member: 'another member', index: 1 },
+  ] as const;
+
+  const OWN = [
+    { own: 'no tabindex', tabindex: null },
+    { own: "the page's tabindex", tabindex: '0' },
+  ] as const;
+
+  /**
+   * Connects three switches in a connected group, the one at `index` with
+   * `tabindex`, and takes it out of the group by `leave`.
+   */
+  async function joinAndLeave(
+    index: number,
+    tabindex: string | null,
+    leave: (element: HTMLElement) => void,
+  ): Promise<HTMLElement> {
+    const group = connectGroup('mx-connected-button-group', {});
+    const switches = ['a', 'b', 'c'].map((value) => {
+      const element = document.createElement('mx-switch-button');
+      element.setAttribute('value', value);
+      element.textContent = value;
+      return element;
+    });
+    const element = switches[index]!;
+
+    if (tabindex !== null) {
+      element.setAttribute('tabindex', tabindex);
+    }
+
+    group.append(...switches);
+    await nextFrame();
+    leave(element);
+    await nextFrame();
+
+    return element;
+  }
+
+  describe.each(WAYS)('by $way', ({ leave }) => {
+    it.each(
+      MEMBERS.flatMap((member) => OWN.map((own) => ({ ...member, ...own }))),
+    )(
+      'should have the tabindex it had before it joined, as $member with $own',
+      async ({ index, tabindex }) => {
+        const element = await joinAndLeave(index, tabindex, leave);
+
+        expect(element.getAttribute('tabindex')).toBe(tabindex);
+      },
+    );
+
+    it.each(MEMBERS)(
+      'should be reached by Tab, as $member',
+      async ({ index }) => {
+        const element = await joinAndLeave(index, null, leave);
+
+        // A removed or unassigned switch is drawn nowhere until it is placed.
+        if (!element.parentElement || element.slot) {
+          document.body.append(element);
+        }
+
+        await focusFirst(element);
+
+        expect(document.activeElement).toBe(element);
+      },
+    );
+  });
+});

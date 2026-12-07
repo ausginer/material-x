@@ -1,0 +1,51 @@
+// Probe: a switch moved from one connected group to another in one task,
+// focused or not. Reads each switch's inner control's tabindex after a frame:
+// each group should have exactly one member without -1.
+import { expect, it } from 'vitest';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/switch-button.ts';
+import { nextFrame } from '../browser.ts';
+
+function group(values: string[]) {
+  const g = document.createElement('mx-connected-button-group');
+  g.append(
+    ...values.map((value) => {
+      const s = document.createElement('mx-switch-button');
+      s.setAttribute('value', value);
+      s.textContent = value;
+      return s;
+    }),
+  );
+  document.body.append(g);
+  return g;
+}
+
+const stops = (g: Element) =>
+  [...g.children]
+    .map((s) => `${s.getAttribute('value')}=${s.shadowRoot!.querySelector('button')!.getAttribute('tabindex')}`)
+    .join(' ');
+
+async function run(focused: boolean, index: number) {
+  const a = group(['a1', 'a2', 'a3']);
+  const b = group(['b1', 'b2']);
+  await nextFrame();
+  const moved = a.children[index] as HTMLElement;
+  if (focused) moved.focus();
+  b.append(moved);
+  if (focused) moved.focus();
+  await nextFrame();
+  const line = `${focused ? 'focused' : 'unfocused'} a${index + 1} moved: A[${stops(a)}] B[${stops(b)}] host tabindex ${moved.getAttribute('tabindex')}`;
+  a.remove();
+  b.remove();
+  return line;
+}
+
+it('probe', async () => {
+  const lines: string[] = [];
+  for (const focused of [false, true]) {
+    for (const index of [0, 1]) {
+      lines.push(await run(focused, index));
+    }
+  }
+  expect.soft(lines).toBe('the lines');
+});

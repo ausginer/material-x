@@ -1,4 +1,4 @@
-import { Bool } from '@ydinjs/core/attribute.js';
+import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { setOwnARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
@@ -54,13 +54,25 @@ export function useSwitchBehavior(
   // selected. Removing the group's `value` clears the previous selection and
   // leaves every other switch to the consumer. Leaving the group changes
   // nothing.
-  useButtonBehavior(host, target, ripple, undefined, (oldValue, newValue) => {
-    if (newValue != null) {
-      host.checked = newValue === host.value;
-    } else if (oldValue != null && oldValue === host.value) {
-      host.checked = false;
-    }
-  });
+  //
+  // The group's tab stop is the target's: a `tabindex` of -1 takes it out of
+  // the tab order, and the host's `tabindex` stays the page's.
+  useButtonBehavior(
+    host,
+    target,
+    ripple,
+    undefined,
+    (oldValue, newValue) => {
+      if (newValue != null) {
+        host.checked = newValue === host.value;
+      } else if (oldValue != null && oldValue === host.value) {
+        host.checked = false;
+      }
+    },
+    (isTabStop) => {
+      setAttribute(target, 'tabindex', isTabStop ? null : '-1');
+    },
+  );
   useValidatable(host, target);
 
   // An unchecked switch says so before `checked` first changes.

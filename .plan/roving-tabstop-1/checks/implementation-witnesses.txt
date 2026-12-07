@@ -1,0 +1,69 @@
+# #574 r2, RD-144: the implementer's witnesses
+# On material-x/roving-tabstop-1, from 45b6b1bb1 merged with origin/main at 065796092 (147b3b080), in Chromium.
+# material-x: vitest run -c vitest.config.ts --project browser|spec <files>. core: vitest run -c vitest.config.ts <file>.
+
+## Unmutated
+core, tests/controllers/useRovingTabindex.browser.test.ts: Tests  2 failed | 157 passed (159)
+       × should not call the function for an element after it stops being an item by removal
+       × should not call the function for an element after it stops being an item by a move
+material-x browser, tests/button-group tests/slotted-content tests/parent-child tests/parent-child-sequences tests/button tests/axe tests/search: Tests  786 passed (786)
+material-x browser, tests/button-group/button-group-leave.browser.test.ts after its lint repair: Tests  36 passed (36)
+material-x spec, tests/button-group tests/button tests/core/press-target tests/forced-colors/forced-colors.spec: Tests  758 passed (758)
+
+## The two failing core rows: what calls the function
+# A log in the row: the number of calls at the host's focusout, and the calls (item index:isTabStop) after the leave and after a frame.
+# items[1] is focused, the calls are cleared, then items[1] leaves.
+removal:                   focusout calls=3 | after leave calls=0:false,1:true,2:false | after frame calls=0:false,1:true,2:false,0:true,2:false
+change of its slot attribute: after leave calls= | focusout calls=4 | after frame calls=0:true,2:false,0:true,2:false
+# Removing or moving a focused item fires focusout during the removal, before slotchange. The controller's focusout
+# chooses the tab stop over the items of its last read, which still hold the removed item, and the item that focus
+# was in last is chosen: the function is called with it, as the tab stop. An unassigned item loses focus only after the read.
+
+## Mutation M1: the member and the group as at 147b3b080 (the controller writes tabIndex), the rows as now
+        × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change 164ms
+          × should have the tabindex it had before it joined, as the tab stop with no tabindex 132ms
+          × should have the tabindex it had before it joined, as another member with no tabindex 87ms
+          × should have the tabindex it had before it joined, as another member with the page's tabindex 92ms
+          × should be reached by Tab, as another member 129ms
+          × should have the tabindex it had before it joined, as the tab stop with no tabindex 105ms
+          × should have the tabindex it had before it joined, as another member with no tabindex 87ms
+          × should have the tabindex it had before it joined, as another member with the page's tabindex 83ms
+          × should be reached by Tab, as another member 129ms
+          × should have the tabindex it had before it joined, as the tab stop with no tabindex 96ms
+          × should have the tabindex it had before it joined, as another member with no tabindex 87ms
+          × should have the tabindex it had before it joined, as another member with the page's tabindex 84ms
+          × should be reached by Tab, as another member 120ms
+   ⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+         Tests  13 failed | 219 passed (232)
+
+## Mutation M2: the controller writes tabIndex as well as calling the function
+          × should write no attribute on the items through a key, a change of the current item and a slot change 85ms
+          × should not call the function for an element after it stops being an item by removal 39ms
+          × should not call the function for an element after it stops being an item by a move 38ms
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+         Tests  3 failed | 4 passed | 152 skipped (159)
+        × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change 135ms
+          × should have the tabindex it had before it joined, as the tab stop with no tabindex 174ms
+          × should have the tabindex it had before it joined, as another member with no tabindex 87ms
+          × should have the tabindex it had before it joined, as another member with the page's tabindex 84ms
+          × should be reached by Tab, as another member 127ms
+          × should have the tabindex it had before it joined, as the tab stop with no tabindex 93ms
+          × should have the tabindex it had before it joined, as another member with no tabindex 86ms
+          × should have the tabindex it had before it joined, as another member with the page's tabindex 83ms
+          × should be reached by Tab, as another member 121ms
+          × should have the tabindex it had before it joined, as the tab stop with no tabindex 82ms
+          × should have the tabindex it had before it joined, as another member with no tabindex 92ms
+          × should have the tabindex it had before it joined, as another member with the page's tabindex 98ms
+          × should be reached by Tab, as another member 129ms
+   ⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+         Tests  13 failed | 46 passed (59)
+
+## After the ruling (#574 r3, decisions at 7d0d9e52e)
+# RD-144 property 2's rows count the calls from the controller's first read of the slot after the leave.
+core, tests/controllers/useRovingTabindex.browser.test.ts, unmutated: Tests  159 passed (159)
+== M3: the controller calls the function, with false, for each element of its last read that the read no longer finds, at that read
+       × should not call the function for an element from the first read of the slot after it stops being an item by removal 96ms
+       × should not call the function for an element from the first read of the slot after it stops being an item by a move 24ms
+       × should not call the function for an element from the first read of the slot after it stops being an item by a change of its slot attribute 46ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 156 passed (159)

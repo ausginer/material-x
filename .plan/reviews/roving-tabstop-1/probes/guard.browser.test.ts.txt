@@ -1,0 +1,82 @@
+// Probe: a switch moved from group A to group B in one task. Records the
+// tabindex writes on the moved switch's control, in order, and each group's
+// controls after a frame. "B first" signals B's slot before the move, so B's
+// slotchange, and B's join, which runs A's release, come before A's read.
+import { expect, it } from 'vitest';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/switch-button.ts';
+import { nextFrame } from '../browser.ts';
+
+function group(values: string[], value?: string) {
+  const g = document.createElement('mx-connected-button-group');
+  if (value) g.setAttribute('value', value);
+  g.append(
+    ...values.map((v) => {
+      const s = document.createElement('mx-switch-button');
+      s.setAttribute('value', v);
+      s.textContent = v;
+      return s;
+    }),
+  );
+  document.body.append(g);
+  return g;
+}
+
+const control = (s: Element) => s.shadowRoot!.querySelector('button')!;
+const stops = (g: Element) =>
+  [...g.children]
+    .filter((s) => s.localName === 'mx-switch-button')
+    .map((s) => `${s.getAttribute('value')}=${control(s).getAttribute('tabindex')}`)
+    .join(' ');
+
+async function run(bFirst: boolean, index: number, bValue?: string) {
+  const a = group(['a1', 'a2', 'a3']);
+  const b = group(['b1', 'b2'], bValue);
+  await nextFrame();
+  const moved = a.children[index]!;
+  const writes: string[] = [];
+  const observer = new MutationObserver((records) => {
+    for (const r of records) writes.push(String(control(moved).getAttribute('tabindex')));
+  });
+  observer.observe(control(moved), { attributeFilter: ['tabindex'] });
+  if (bFirst) b.append(document.createElement('span'));
+  b.append(moved);
+  await nextFrame();
+  observer.disconnect();
+  const line = `${bFirst ? 'B first' : 'A first'}, a${index + 1} moved, B value ${bValue ?? 'none'}: writes [${writes.join(',')}] A[${stops(a)}] B[${stops(b)}]`;
+  a.remove();
+  b.remove();
+  return line;
+}
+
+async function initial(connectFirst: boolean) {
+  let g: HTMLElement;
+  if (connectFirst) {
+    g = group([]);
+    await nextFrame();
+    g.append(...['x1', 'x2', 'x3'].map((v) => {
+      const s = document.createElement('mx-switch-button');
+      s.setAttribute('value', v);
+      s.textContent = v;
+      return s;
+    }));
+  } else {
+    g = group(['x1', 'x2', 'x3']);
+  }
+  await nextFrame();
+  const line = `initial, members ${connectFirst ? 'appended to a connected group' : 'appended before the connection'}: [${stops(g)}]`;
+  g.remove();
+  return line;
+}
+
+it('probe', async () => {
+  const lines: string[] = [await initial(false), await initial(true)];
+  for (const bFirst of [false, true]) {
+    for (const index of [0, 1]) {
+      for (const bValue of [undefined, 'a1', 'a2']) {
+        lines.push(await run(bFirst, index, bValue));
+      }
+    }
+  }
+  expect.soft(lines).toBe('the lines');
+});
