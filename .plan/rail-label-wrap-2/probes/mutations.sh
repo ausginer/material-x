@@ -4,7 +4,7 @@
 # tests/navigation/navigation-rail.browser.test.ts in the engine given, under
 # each mutation of src/navigation/navigation-rail.ts, one at a time, restoring
 # the source after each.
-#   mutations.sh <engine> m1 m2 m3
+#   mutations.sh <engine> m1 r0 m3 m4 m5
 set -euo pipefail
 engine=${1:?chromium, firefox or webkit}; shift
 root=$(pwd)
@@ -19,11 +19,19 @@ rail, variant = sys.argv[1:3]
 edits = {
   # m1: nothing lays the items out when `expanded` changes.
   'm1': ('    useAttributes(this, { expanded: layOutAtEndWidth });\n', ''),
-  # m2: the items take the transition's end without the maximum.
-  'm2': ('`min(${end}, var(--_container-width-maximum))`', 'end'),
   # m3: the items keep the transition's end once it has ended.
   'm3': ("    this.addEventListener('transitionend', onTransitionEnd);\n    this.addEventListener('transitioncancel', onTransitionEnd);\n", '    void onTransitionEnd;\n'),
+  # m4: the running transition is sought to its end without a pause first.
+  'm4': ('        transition.pause();\n', ''),
+  # m5: the items take the rail's end width, a classic scrollbar's included.
+  'm5': ('`${Number.parseFloat(getComputedStyle(this).width) - this.offsetWidth + this.clientWidth}px`', 'getComputedStyle(this).width'),
 }
+if variant == 'r0':
+  # r0: #610 r0's repair, at 22999f5d7, which reads the last keyframe in px.
+  import subprocess
+  src = subprocess.run(['git', 'show', '22999f5d7:packages/material-x/src/navigation/navigation-rail.ts'], capture_output=True, text=True, check=True).stdout
+  open(rail, 'w').write(src)
+  sys.exit(0)
 old, new = edits[variant]
 s = open(rail).read()
 assert s.count(old) == 1, variant

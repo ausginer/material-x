@@ -1,7 +1,4 @@
-# just size-reading, Brotli bytes, 2026-12-07, in /workspaces/worktrees/c: this unit (after) and the same tree with src/navigation/navigation-rail.ts
-# from origin/main e2d372ee9 (before).
-
-package	row	before	after	delta
+package	row	base	head	delta
 box-quad	index	1182	1182	0
 core	element	280	280	0
 material-x	badge/badge	1327	1327	0
@@ -19,7 +16,7 @@ material-x	card/link-card	3724	3724	0
 material-x	card/button-card	3625	3625	0
 material-x	checkbox/checkbox	5138	5138	0
 material-x	divider/divider	969	969	0
-material-x	fab/fab	4645	4645	0
+material-x	fab/fab	4641	4641	0
 material-x	fab/link-fab	4686	4686	0
 material-x	icon/icon	735	735	0
 material-x	loading-indicator/loading-indicator	4220	4220	0
@@ -27,14 +24,14 @@ material-x	menu/menu	4607	4607	0
 material-x	menu/menu-item	2131	2131	0
 material-x	navigation/navigation-bar	1543	1543	0
 material-x	navigation/navigation-item	4107	4107	0
-material-x	navigation/navigation-rail	2223	2400	177
+material-x	navigation/navigation-rail	2223	2438	215
 material-x	progress-indicator/linear-progress-indicator	2692	2692	0
 material-x	progress-indicator/circular-progress-indicator	3244	3244	0
 material-x	list/list	599	599	0
-material-x	list/list-item	2850	2850	0
-material-x	list/list-button-item	5387	5387	0
-material-x	list/list-link-item	5627	5627	0
-material-x	list/sortable-list	10413	10413	0
+material-x	list/list-item	2886	2886	0
+material-x	list/list-button-item	5404	5404	0
+material-x	list/list-link-item	5655	5655	0
+material-x	list/sortable-list	10425	10425	0
 material-x	radio/radio	4600	4600	0
 material-x	search/search-bar	3598	3598	0
 material-x	search/search-view	4043	4043	0
@@ -45,7 +42,7 @@ material-x	switch/switch	5309	5309	0
 material-x	text-field/multiline-text-field	4981	4981	0
 material-x	text-field/text-field	9279	9279	0
 material-x	top-app-bar/top-app-bar	1623	1623	0
-material-x	complete	44492	44492	0
+material-x	complete	44449	44669	220
 drag	draggable alone	2189	2189	0
 drag	draggable + lift	4054	4054	0
 drag	example: resize handle	3265	3265	0
