@@ -1,0 +1,87 @@
+# Feature proof of #595 at aaeffc8f1: mutations, one at a time, each in Chromium, Firefox and WebKit.
+# probes/mutate.py, run from the repository's root. material-x: tests/button-group, tests/slotted-content.browser.test.ts,
+# tests/parent-child.browser.test.ts. core: tests/controllers/useRovingTabindex.browser.test.ts. Core is rebuilt after
+# a core mutation and again after its restore. The × lines are the run's, without durations, with repeats merged;
+# the Tests line gives the count.
+
+## M1: the group gives no applyTabStop, so the controller writes tabIndex
+chromium material-x: exit 1; Tests  13 failed | 394 passed (407)
+    × should be reached by Tab, as another member
+    × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change
+    × should have the tabindex it had before it joined, as another member with no tabindex
+    × should have the tabindex it had before it joined, as another member with the page's tabindex
+    × should have the tabindex it had before it joined, as the tab stop with no tabindex
+firefox material-x: exit 1; Tests  13 failed | 394 passed (407)
+    × should be reached by Tab, as another member
+    × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change
+    × should have the tabindex it had before it joined, as another member with no tabindex
+    × should have the tabindex it had before it joined, as another member with the page's tabindex
+    × should have the tabindex it had before it joined, as the tab stop with no tabindex
+webkit material-x: exit 1; Tests  13 failed | 394 passed (407)
+    × should be reached by Tab, as another member
+    × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change
+    × should have the tabindex it had before it joined, as another member with no tabindex
+    × should have the tabindex it had before it joined, as another member with the page's tabindex
+    × should have the tabindex it had before it joined, as the tab stop with no tabindex
+
+## M2: the controller writes tabIndex as well as calling the function
+chromium core: exit 1; Tests  1 failed | 158 passed (159)
+    × should write no attribute on the items through a key, a change of the current item and a slot change
+chromium material-x: exit 1; Tests  13 failed | 394 passed (407)
+    × should be reached by Tab, as another member
+    × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change
+    × should have the tabindex it had before it joined, as another member with no tabindex
+    × should have the tabindex it had before it joined, as another member with the page's tabindex
+    × should have the tabindex it had before it joined, as the tab stop with no tabindex
+firefox core: exit 1; Tests  1 failed | 158 passed (159)
+    × should write no attribute on the items through a key, a change of the current item and a slot change
+firefox material-x: exit 1; Tests  13 failed | 394 passed (407)
+    × should be reached by Tab, as another member
+    × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change
+    × should have the tabindex it had before it joined, as another member with no tabindex
+    × should have the tabindex it had before it joined, as another member with the page's tabindex
+    × should have the tabindex it had before it joined, as the tab stop with no tabindex
+webkit core: exit 1; Tests  1 failed | 158 passed (159)
+    × should write no attribute on the items through a key, a change of the current item and a slot change
+webkit material-x: exit 1; Tests  13 failed | 394 passed (407)
+    × should be reached by Tab, as another member
+    × should change no attribute of mx-connected-button-group’s elements through a press, a key, a value change, a hidden change and a slot change
+    × should have the tabindex it had before it joined, as another member with no tabindex
+    × should have the tabindex it had before it joined, as another member with the page's tabindex
+    × should have the tabindex it had before it joined, as the tab stop with no tabindex
+
+## M3: at each read, the controller calls the function with false for each element of its last read that the read no longer finds
+chromium core: exit 1; Tests  3 failed | 156 passed (159)
+    × should not call the function for an element from the first read of the slot after it stops being an item by a change of its slot attribute
+    × should not call the function for an element from the first read of the slot after it stops being an item by a move
+    × should not call the function for an element from the first read of the slot after it stops being an item by removal
+chromium material-x: exit 0; Tests  407 passed (407)
+firefox core: exit 1; Tests  3 failed | 156 passed (159)
+    × should not call the function for an element from the first read of the slot after it stops being an item by a change of its slot attribute
+    × should not call the function for an element from the first read of the slot after it stops being an item by a move
+    × should not call the function for an element from the first read of the slot after it stops being an item by removal
+firefox material-x: exit 0; Tests  407 passed (407)
+webkit core: exit 1; Tests  3 failed | 156 passed (159)
+    × should not call the function for an element from the first read of the slot after it stops being an item by a change of its slot attribute
+    × should not call the function for an element from the first read of the slot after it stops being an item by a move
+    × should not call the function for an element from the first read of the slot after it stops being an item by removal
+webkit material-x: exit 0; Tests  407 passed (407)
+
+## R1: the group's guard removed: it applies the tab stop to any item
+chromium material-x: exit 0; Tests  407 passed (407)
+firefox material-x: exit 0; Tests  407 passed (407)
+webkit material-x: exit 0; Tests  407 passed (407)
+
+## R2: the group's update doesn't choose the tab stop again
+chromium material-x: exit 0; Tests  407 passed (407)
+firefox material-x: exit 0; Tests  407 passed (407)
+webkit material-x: exit 0; Tests  407 passed (407)
+
+## R3: a member's leave doesn't put it back in the tab order
+chromium material-x: exit 1; Tests  3 failed | 404 passed (407)
+    × should be reached by Tab, as another member
+firefox material-x: exit 1; Tests  3 failed | 404 passed (407)
+    × should be reached by Tab, as another member
+webkit material-x: exit 1; Tests  3 failed | 404 passed (407)
+    × should be reached by Tab, as another member
+
