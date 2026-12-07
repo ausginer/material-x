@@ -717,3 +717,40 @@ The two snapshot row files, six runs, each in Chromium and in Firefox, with fres
 - **Core:** `useShadowDOM.browser.test.ts` in Chromium, 7 passed.
 - **The site's rows in Chromium:** `--project rows`, 8 files, 230 rows, the 226 above and 4 new: all passed before the witnesses, and 229 passed with the variant's failure after the six runs. The two engine files in Chromium again, twice: 97 passed, then 96 with the variant's failure.
 - The six runs and the witnesses above. WebKit runs in CI.
+
+# The third ruling: the rows read no network
+
+**The implementer's work on the architect's [third ruling](review-ruling.md#the-third-ruling-pl-3s-text-variant),** on 2026-12-07, at `932a639ab`, with `origin/main` at `8cc4c3b20` merged first. The merge had no conflict and changed no manifest. The evidence is in [checks/refusal-fonts.txt](checks/refusal-fonts.txt).
+
+## The change
+
+- **`refuseOtherOrigins(context, url)`** in `tests/support/snapshot.ts` aborts each request whose origin isn't the served build's, and lets the build's own requests through, as the serialization does.
+- **Every page that the snapshot's rows open uses it:**
+  - `openState`, which opens PL-1's to PL-4's pages, PL-6's and PL-7's popover pages included;
+  - `readArrivalAnimations`, which opens the pages that arrive in parts;
+  - the build rows' `readRecording`.
+- The site's other rows don't change. PL-3's comparison doesn't change.
+
+## The reading
+
+The architect's probe, unchanged, with four probes at once, PL-3's pair counted per round:
+
+| Engine, page | Without the refusal | With it |
+| --- | --- | --- |
+| Chromium, `/components/` at 800px, held | 17 of 120 rounds differ, in the five boxes of the earlier failures | 0 of 120 |
+| Firefox, `/` at 412px, off | 3 of 60, in run 3's five boxes | 0 of 60 |
+
+- With the refusal, every font request failed: 120 per Chromium probe and 60 per Firefox probe.
+- Without it, Firefox's first attempt ended in each probe with Playwright's timeout on the page's `load`. Run alone, a probe loaded, and the second attempt is the one in the table.
+
+**The markers left out, with the refusal:** 19 PL-3 rows fail in each engine, the same rows that the production witness failed. The refusal hides none of them.
+
+## The runs
+
+The two snapshot row files, six runs, each in Chromium and in Firefox, with the refusal and no wait for the roots' animations. Every run: 193 passed and Firefox's #622 row as its expected failure. A run took about 77 s, where the runs before the refusal took 100 to 260 s. No PL-3 image row failed, so the ruling's stopping condition isn't reached.
+
+## Checks run
+
+- `just fmt` and `just lint` on the two changed files, and the site's `tsrs` typecheck, pass.
+- The site's rows in Chromium, `--project rows`: 230 passed, after core and material-x were rebuilt on the merged `main`.
+- WebKit is CI's.

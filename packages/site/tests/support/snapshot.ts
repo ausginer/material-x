@@ -6,7 +6,7 @@
 import { resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import type { Browser, Page, ViewportSize } from 'playwright';
+import type { Browser, BrowserContext, Page, ViewportSize } from 'playwright';
 import { PNG } from 'pngjs';
 import { serveSite } from './serve.ts';
 import { openPage, waitForFonts } from './site.ts';
@@ -111,7 +111,26 @@ export async function settle(page: Page): Promise<void> {
   });
 }
 
-/** Opens `url` in `state`, in a context of its own. */
+/**
+ * Refuses each request of `context` whose origin isn't `url`'s, as the
+ * serialization does, and answers the served build's own. A page then draws
+ * with the same fallback fonts in each state, where the site's remote fonts
+ * draw its text in one of two rasterizations by when they arrive.
+ */
+export async function refuseOtherOrigins(
+  context: BrowserContext,
+  url: string,
+): Promise<void> {
+  const { origin } = new URL(url);
+
+  await context.route('**/*', async (route) => {
+    await (new URL(route.request().url()).origin === origin
+      ? route.continue()
+      : route.abort('blockedbyclient'));
+  });
+}
+
+/** Opens `url` in `state`, in a context of its own that reads no network. */
 export async function openState(
   browser: Browser,
   url: string,
@@ -122,6 +141,7 @@ export async function openState(
     viewport,
     javaScriptEnabled: state !== 'off',
   });
+  await refuseOtherOrigins(page.context(), url);
 
   if (state === 'held') {
     await page.addInitScript(holdDefinitions);
@@ -424,7 +444,7 @@ function splitAtRoots(html: string): number[] {
  * after each serialized host's start tag and after each root's first child,
  * so that the engine draws between the parts. It reads every 25 ms until the
  * page has loaded and for 500 ms after, which outlasts material-x's
- * transitions.
+ * transitions. The page reads no network.
  */
 export async function readArrivalAnimations(
   browser: Browser,
@@ -443,6 +463,7 @@ export async function readArrivalAnimations(
   const found = new Set<string>();
 
   try {
+    await refuseOtherOrigins(page.context(), server.url);
     await page.goto(`${server.url}${path}`, { waitUntil: 'commit' });
 
     let loadedAt: number | null = null;

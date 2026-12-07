@@ -28,6 +28,7 @@ import { DIST, launchBrowser } from './support/site.ts';
 import {
   BUILDS,
   FIXTURE_BASE,
+  refuseOtherOrigins,
   settle,
   SITE_ASTRO,
 } from './support/snapshot.ts';
@@ -320,6 +321,7 @@ async function readRecording(path: string): Promise<Recorded> {
   });
 
   try {
+    await refuseOtherOrigins(context, astroServer.url);
     await context.addInitScript(record, RECORDING);
     const page = await context.newPage();
     await page.goto(`${astroServer.url}${path}`);
