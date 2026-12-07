@@ -109,6 +109,15 @@ The implementer stops and returns to the architect when:
 - **The group doesn't change.** In Chromium, the call gives the removed switch the tab stop while the group still holds it, and the others none. The `slotchange` read runs the switch's `leave` and chooses again, in a microtask of the same task, so no rendering and no input sees the group without a tab stop. The switch ends as #574's property 1 says, as the report reads.
 - **Firefox and WebKit** run the rows in CI's `verify`, as the plan's _Rows_ says.
 
+## The ruling on `reviewer-2`, 2026-12-07
+
+**Ruled by the architect** on #595's [feature proof](../reviews/roving-tabstop-1/feature-proof-claude.md#reviewer-2), read at `3e52af821`. #574's witness of its property 2 changes, in the issue's Amendment 4, and the repair is in this unit.
+
+- **The witness changes.** The member that Tab enters is the group's first tab stop, so it is the same with one tab stop or with several, and mutation R2, which drops the group's choice in `update`, passes every row in each engine. A row that reads the tab stop now also finds that Shift+Tab from an element after the group reaches the member that Tab reaches from an element before it. With more than one tab stop the two differ, because each reaches the end of the group's tab stops that is nearest to it. The row reads the tab order as a reader meets it, and reads no member's shadow tree. Rows read it after a member joins a connected group that is already connected, and after a member that isn't the group's current one moves in from another group. They fail under R2.
+- **In this unit, not after it.** The gap is in #574's own witness, its repair is in this branch's rows, and R2 removes code that this unit added. A finding that outlived the branch would leave #574 accepted on a witness that its own mutation passes.
+- **No code changes.** The unmutated tree has one tab stop in each group, as the review's probes B and C read.
+- **`core/roving-undo-1` (#594) is stacked on this branch,** and takes the rows when it merges this branch again.
+
 ## Out of scope
 
 - `mx-search-view`'s write, as ruled above.
