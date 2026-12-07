@@ -1,0 +1,121 @@
+// Architect's probe for #612 reviewer-3: do the load transitions in serialized
+// roots go when each root's <style>s are its first children instead of its
+// last? Reads the fixture's built /contexts/ page as the build wrote it (end),
+// and the same page with each root's trailing <style>s moved to its start.
+// Usage: node probe.mjs <site dir> <engine>
+import { readFile, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join, normalize } from 'node:path';
+
+const [siteDir, engineName] = process.argv.slice(2);
+const require = createRequire(join(siteDir, 'package.json'));
+const pw = require('playwright');
+const parse5 = require('parse5');
+
+const ROOT = process.env.PAGE_ROOT ?? join(siteDir, 'tests/fixture/dist/pass');
+const PAGE = process.env.PAGE_FILE ?? 'contexts/index.html';
+const BASE = process.env.BASE ?? '/fixture/';
+const endHtml = await readFile(join(ROOT, PAGE), 'utf8');
+
+const doc = parse5.parse(endHtml);
+let moved = 0;
+const walk = (node) => {
+  if (node.nodeName === 'template' && node.attrs?.some((a) => a.name === 'shadowrootmode')) {
+    const kids = node.content.childNodes;
+    let k = kids.length;
+    while (k > 0 && kids[k - 1].nodeName === 'style') k -= 1;
+    const styles = kids.splice(k);
+    if (styles.length) moved += 1;
+    kids.unshift(...styles);
+    for (const c of kids) walk(c);
+  }
+  for (const c of node.childNodes ?? []) walk(c);
+};
+walk(doc);
+const startHtml = parse5.serialize(doc);
+const guarded = startHtml.replace('</head>', '<style>:not(:defined){transition:none}</style></head>');
+const hostNoTransition = startHtml.replace(/:host\{[^{}]*\}/g, (r) => r.replace(/;?transition(-property)?:[^;}]*/g, ''));
+const endReserialized = parse5.serialize(parse5.parse(endHtml));
+
+const TYPES = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript' };
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  const chunked = url.searchParams.has('chunked');
+  let body;
+  if (url.pathname === '/fixture/end/') body = endReserialized;
+  else if (url.pathname === '/fixture/start/') body = startHtml;
+  else if (url.pathname === '/fixture/hostfree/') body = hostNoTransition;
+  else if (url.pathname === '/fixture/guarded/') body = guarded;
+  if (body !== undefined) {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    if (!chunked) return res.end(body);
+    const buf = Buffer.from(body);
+    for (let i = 0; i < buf.length; i += 8192) {
+      res.write(buf.subarray(i, i + 8192));
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    return res.end();
+  }
+  try {
+    let file = join(ROOT, normalize(decodeURIComponent(url.pathname.replace(/^\/fixture\//, '').replace(BASE.slice(1), ''))));
+    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(await readFile(file));
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const origin = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await (engineName === 'chromium'
+  ? pw.chromium.launch({ channel: 'chromium' })
+  : pw[engineName].launch());
+
+const sample = (detail) => {
+  const roots = [document];
+  for (const root of roots) for (const e of root.querySelectorAll('*')) if (e.shadowRoot) roots.push(e.shadowRoot);
+  const transitions = roots.flatMap((r) => r.getAnimations()).map((a) => {
+    const t = a.effect.target;
+    const h = t.getRootNode().host ?? t; const k = a.effect.getKeyframes(); const p = a.transitionProperty; const c = p?.startsWith('--') ? p : p?.replace(/-([a-z])/g, (_, x) => x.toUpperCase()); return detail ? `${h.localName}#${[...document.querySelectorAll(h.localName)].indexOf(h)}[${[...h.attributes].map((x) => x.name + '=' + x.value).join(' ')}]>${t.localName} ${p}: ${k[0]?.[c]} -> ${k.at(-1)?.[c]} t=${Math.round(document.timeline.currentTime)} rs=${document.readyState} hover=${h.matches(":hover")}` : `${h.localName}>${t.localName} ${p ?? a.animationName}`;
+  });
+  // A root that holds an element other than <style> and no <style> yet.
+  const bare = roots.slice(1).filter((r) => [...r.children].some((c) => c.localName !== 'style') && ![...r.children].some((c) => c.localName === 'style')).length;
+  return { transitions, bare, done: document.readyState === 'complete' };
+};
+
+const out = [`${engineName}: ${moved} roots reordered`];
+for (const delivery of (process.env.ONLY ? [process.env.ONLY] : ['five at once', 'chunked'])) {
+  for (const variant of (process.env.VARIANT ? [process.env.VARIANT] : ['end', 'start', 'guarded'])) {
+    const hits = new Set();
+    let bare = 0;
+    for (let round = 0; round < 3; round += 1) {
+      const n = delivery === 'chunked' ? 1 : 5;
+      const pages = await Promise.all(Array.from({ length: n }, async () => {
+        const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+        const page = await ctx.newPage(); if (process.env.MOUSE_AWAY) await page.mouse.move(1279, 899); return page;
+      }));
+      const url = `${origin}/fixture/${variant}/${delivery === 'chunked' ? '?chunked' : ''}`;
+      await Promise.all(pages.map((p) => p.goto(url, { waitUntil: 'commit' })));
+      let settled = 0;
+      for (let i = 0; i < 400 && settled < 12; i += 1) {
+        let allDone = true;
+        for (const p of pages) {
+          try {
+            const s = await p.evaluate(sample, Boolean(process.env.DETAIL));
+            for (const t of s.transitions) hits.add(t);
+            bare = Math.max(bare, s.bare);
+            allDone &&= s.done && s.transitions.length === 0;
+          } catch (e) { if (process.env.DEBUG) console.error(String(e).slice(0, 300)); allDone = false; }
+        }
+        settled = allDone ? settled + 1 : 0;
+        await new Promise((r) => setTimeout(r, 25));
+      }
+      await Promise.all(pages.map((p) => p.context().close()));
+    }
+    out.push(`  ${delivery}, styles at the ${variant}: transitions ${hits.size ? [...hits].sort().join(', ') : 'none'}; roots read with content and no style: ${bare ? `up to ${bare}` : 'none'}`);
+  }
+}
+console.log(out.join('\n'));
+await browser.close();
+server.close();

@@ -175,7 +175,7 @@ The implementer stops and returns to the architect when:
 
 **Written by the architect** on the owner's evaluation of P2, which `RD-143`'s third amendment of 2026-12-07 and `repo:RD-139`'s amendment of property 4 of that day record, at `578755e1d`. The owner accepted P2 as the mechanism, and answered Q2 with (a). He accepted (a) on the condition that #610 is repaired, a material-x finding outside this unit. He restated `RD-139` property 4. The architect's [ruling on P2](p2-ruling.md) stands. Mx Architect Explainer's proposals on P2 were weighed as input, not as the owner's decisions:
 
-- **Taken:** the roots' `<style>`s at the end of the root; a serialization that reads no network, in place of the site serving its own fonts (`RD-143`, rejected (m)); and a check that sees a sheet changed through a rule's `style` or `cssText` or through a grouping rule, which `RD-143` property 2 now makes a comparison with the sheet's own text.
+- **Taken:** the roots' `<style>`s at the end of the root, which `RD-143`'s fourth amendment reverses ([ruling on `reviewer-3`](review-ruling.md#reviewer-3-the-styles-go-first)); a serialization that reads no network, in place of the site serving its own fonts (`RD-143`, rejected (m)); and a check that sees a sheet changed through a rule's `style` or `cssText` or through a grouping rule, which `RD-143` property 2 now makes a comparison with the sheet's own text.
 - **Already ruled:** all the pages or none, and `playwright` and `parse5` in the site's manifest ([ruling](p2-ruling.md), 2 and 3).
 - **PL-4:** his reading, _"before the first frame after the definitions, once their microtasks have run"_, is the first of the ruling's two reads. The second, at the first frame, stays.
 
@@ -191,7 +191,7 @@ P2's, as `RD-143` property 2 now states it, with these changes. The implementer 
 
 - **The branch merges `main` first.** For the rail, `main`'s side is the one kept: no `rail-expansion.ts`, and G3 and G5 as #586 wrote them. For `chrome.styles.css`, `RD-143` property 6's side is kept: no `:not(:defined)` rule and no `::part(impl)` rule for a serialized element.
 - **Removed from P2:** `src/chrome/rail-early.ts`, and the `MX_SNAPSHOT_RAIL` flag in `Page.astro` (`RD-143`, rejected (k)). The `MX_SNAPSHOT=off` switch stays only if a row or the site's README uses it.
-- **The styles go at the end of each root,** after the template's nodes. G5's skip of a root's style elements, kept from P1, goes if nothing else needs it.
+- **The styles go at the start of each root,** before the template's nodes, and the page's `<head>` holds a rule that sets `transition: none` on every element that isn't defined (`RD-143`'s fourth amendment). A row that reads a root's first element skips the styles. _(Amended 2026-12-07 by the [ruling on `reviewer-3`](review-ruling.md#reviewer-3-the-styles-go-first). It said: "The styles go at the end of each root, after the template's nodes. G5's skip of a root's style elements, kept from P1, goes if nothing else needs it.")_
 - **The sheet check compares rules.** At the serialization, each adopted sheet's rules are compared with the rules that its given text parses to in the same page. A difference fails the build and names the sheet. This replaces the recorder's watch on `insertRule` and `deleteRule`.
 - **No network.** The integration answers the requests for the build's files and fails every other request.
 - **All the pages or none.** No page is written until every page has passed.
@@ -208,8 +208,10 @@ P2's, as `RD-143` property 2 now states it, with these changes. The implementer 
 - **PL-2, one tree.**
   - After the upgrade, each serialized element's root serializes as the root of the same element on a page that wasn't serialized.
   - Each of the six has `shadowrootdelegatesfocus`.
-  - Each root's `<style>`s are its last children, in adoption order.
+  - Each root's `<style>`s are its first children, in adoption order. _(Amended 2026-12-07 by the [ruling on `reviewer-3`](review-ruling.md#reviewer-3-the-styles-go-first). It said "last children".)_
 - **PL-3, no jump and no flash.** For every serialized element on the site's pages at 412, 800 and 1280px, on Home and on Components, and for the fixture's contexts as _After P1_ lists them: with scripts off, and with scripts on and the definitions held, the host's border box and each anchor's are the same as after the upgrade, and an image of the element is the image after. A pixel difference must repeat in a second run before it counts. One that repeats is a failure, unless the row records what explains it.
+  - **The rows read every root.** Before a page that hasn't upgraded is compared, the rows read the animations of the document and of every shadow root, not the document's alone. One that runs fails the row and names its element and property, and isn't waited out. The upgraded page may wait for them. This holds for PL-4's read before the definitions too. _(Added 2026-12-07 by the [ruling on `reviewer-3`](review-ruling.md#reviewer-3-the-styles-go-first).)_
+  - **A page that arrives in parts.** The fixture's `contexts` and the site's Home, at 1280px with scripts off, are served with a pause after each serialized host's start tag and after each root's first child, long enough that the engine draws between the parts. Until the page has loaded, no transition runs on a host or in a root. Witnesses: the `<style>`s placed at the end of each root fails it, and so does the page's rule on undefined elements' transitions left out. _(Added 2026-12-07 by the [ruling on `reviewer-3`](review-ruling.md#reviewer-3-the-styles-go-first).)_
 - **PL-4, the upgrade.**
   - With a serialized anchor focused, defining the element leaves `document.activeElement` on the host and the root's `activeElement` on the anchor.
   - The row then clears the focus by focusing an element outside the host, reads that neither the host nor the anchor is focused, and reads that the host's `focus()` focuses the anchor. For `mx-navigation-item` it is expected to fail in Firefox until #622 is repaired, and its title names #622. _(Added 2026-12-07 by the [ruling on the feature proof](review-ruling.md).)_
@@ -225,13 +227,14 @@ P2's, as `RD-143` property 2 now states it, with these changes. The implementer 
   - No script of the site writes an element's state before the element upgrades.
 - **PL-7, the serialization.** Rows that read the build, over the built pages and over the fixture:
   - _After P1_'s rows on the sheets' text, the markers, the `@property` rules, the popover, and the unchanged page with its same bytes;
+  - each serialized page's `<head>` holds the rule that sets `transition: none` on every element that isn't defined _(added 2026-12-07 by the [ruling on `reviewer-3`](review-ruling.md#reviewer-3-the-styles-go-first))_;
   - a fixture page fails the build, naming the page, the element and the sheet, for a sheet changed after its text through each of: `CSSStyleSheet.insertRule`, `CSSStyleSheet.deleteRule`, a grouping rule's `insertRule`, a rule's `style.setProperty`, and an assignment to a declaration block's `cssText`;
   - a fixture page that never defines an element, and one whose script writes an attribute on a host, fail the build and are named;
   - after the fixture's build fails, its passing page is byte for byte as `astro build` wrote it ([ruling](p2-ruling.md), 2);
   - a fixture page that requests a stylesheet from another origin is serialized, and the serialization reads that no request left the served build. Witness: with the integration's refusal of other origins removed, the row fails;
   - the site's pages, serialized as the build does, are the same bytes as when serialized with the refusal removed and the network available.
 
-**Witnesses,** each a mutation that removes a row's mechanism and fails it, besides those that the rows name: the markers left out for PL-3; `shadowrootdelegatesfocus` left out for PL-2's second row and PL-4's first; the `<style>`s placed at the start for PL-2's third row; `useShadowDOM`'s focus restore removed for PL-4's first row; the rule comparison removed for PL-7's changed sheets; and each page written as soon as it passes, for PL-7's all-or-none row.
+**Witnesses,** each a mutation that removes a row's mechanism and fails it, besides those that the rows name: the markers left out for PL-3; `shadowrootdelegatesfocus` left out for PL-2's second row and PL-4's first; the `<style>`s placed at the end of each root for PL-2's third row _(amended 2026-12-07 by the [ruling on `reviewer-3`](review-ruling.md#reviewer-3-the-styles-go-first); it said "placed at the start")_; `useShadowDOM`'s focus restore removed for PL-4's first row; the rule comparison removed for PL-7's changed sheets; and each page written as soon as it passes, for PL-7's all-or-none row.
 
 ### Stopping boundary
 
