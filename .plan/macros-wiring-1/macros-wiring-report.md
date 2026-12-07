@@ -22,3 +22,9 @@ No source uses `@bind`. The arrow functions in the code stay, as property 13 say
 
 - The probe builds a module under `packages/core/tests`, not a module of core's `src`, because no source uses `@bind`. The probe removes it.
 - Safari, Firefox and WebKit weren't run locally. CI runs them.
+
+## After the feature proof, 2026-12-07
+
+- **[`reviewer-1`](../reviews/macros-wiring-1/feature-proof-claude.md#reviewer-1).** The Node test projects now expand macros as well: `.scripts/vitest-config.ts`'s `createNodeTestBaseConfig` adds `macros()` to the test base. `createNodeTestProject` starts from it, so tproc's, the traits plugin's, the mutator's, macros' and the repository's projects, and material-x's and drag's `*.node.test.ts` files, take it. So do the site's rows. The declaration projects still run no plugin, because they only typecheck. A browser project takes `macros()` through its Vite configuration and not through the test base, so no project lists the plugin twice. This replaces the last sentence of the first item of _What changed_.
+- **The witness.** `.scripts/macros.node.test.ts`, in the repository's Node project, imports [`fixtures/macros/counter.ts`](../../.scripts/fixtures/macros/counter.ts), a class with `@bind` on a method, and calls the method detached. It passes. When `createNodeTestBaseConfig` returns the test base without `macros()`, the file fails to import with _"SyntaxError: Invalid or unexpected token"_ ([transcript](checks/reviewer-1-mutation.txt), [script](probes/reviewer-1-mutate.py)).
+- **Nothing else changes.** Every `node/*` project and the `repo` project pass: 56 files and 1,692 tests. The site's rows pass in Chromium, 5 files and 103 tests. The root `just typecheck` passes.

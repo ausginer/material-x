@@ -1,0 +1,10 @@
+## unmutated
+exit 0
+    Test Files  1 passed (1)
+    Tests  1 passed (1)
+
+## the Node projects' macros() removed
+exit 1
+    Test Files  1 failed (1)
+    SyntaxError: Invalid or unexpected token
+
