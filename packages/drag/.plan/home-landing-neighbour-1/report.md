@@ -1,6 +1,6 @@
 # #632: a home landing whose gap's neighbor left the list is skipped with no report
 
-The implementer's note for #632 r0, which implements `drag:DRD-75` property 2 and property 4's last sentence. Read at `origin/main` `ac309bf46`, decisions at the same commit. **Stopped before the pull request:** the repair grows three rows, and `drag:DRD-68` property 4 stops a unit whose rows grow without the owner's approval (see _Size_).
+The implementer's note for #632 r0, which implements `drag:DRD-75` property 2 and property 4's last sentence. Read at `origin/main` `ac309bf46`, decisions at the same commit. The repair stopped before its pull request because it grows three rows without the owner's approval (`drag:DRD-68` property 4). **The owner approved the growth on 2026-12-07,** and the unit was finished on `origin/main` `a73c67d11`, decisions at that commit (see _The owner's approval and the ceilings_).
 
 ## The change
 
@@ -28,7 +28,7 @@ In `packages/drag/tests/displacement.browser.test.ts`, _"should report what a la
 | this branch | 14 passed |
 | as at `ac309bf46` (`main`) | 14 failed, each with `sortable/anchor-outside-container` reported |
 
-Firefox and WebKit weren't run locally, by the engine rule; CI runs them on the head.
+After the owner's approval, the rows were run once in Firefox and once in WebKit with `main`'s `operation.ts`, on the merge of `a73c67d11` ([`checks/witnesses-firefox-webkit.txt`](checks/witnesses-firefox-webkit.txt)). All 14 fail in each engine, each reporting `sortable/anchor-outside-container`. CI runs the branch's rows in both engines on the head.
 
 ## Size (`drag:DRI-18`)
 
@@ -47,13 +47,35 @@ Firefox and WebKit weren't run locally, by the engine rule; CI runs them on the 
 | sortable + xy | 6768 | 6727 | 6749 | 6733 | +6 |
 | complete | 7678 | 7647 | 7667 | 7651 | +4 |
 
-No row is over its ceiling on `main`, and the control holds. Three rows grow, by the `try`/`catch` and its branch. Under `drag:DRD-68` property 4 and `drag:DRD-76` property 2, a row that grows from a change the owner hasn't approved stops the unit, and no approval of these bytes is recorded. With #637 merged first, whose ceilings are 6782, 6727 and 7647, all three rows would be over.
+No row is over its ceiling on `main`, and the control holds. Three rows grow, by the `try`/`catch` and its branch. Under `drag:DRD-68` property 4 and `drag:DRD-76` property 2, a row that grows from a change the owner hasn't approved stops the unit, and no approval of these bytes was recorded then. With #637 merged first, whose ceilings are 6782, 6727 and 7647, all three rows would be over.
 
 ## Verification
 
 In Chromium: drag's whole suite, 1290 passed in 70 files; material-x's `sortable-list.browser.test.ts`, 230 passed. fmt, lint-fix, fmt and lint are clean on the three changed TypeScript files, and `just typecheck` in drag is clean.
 
+## The owner's approval and the ceilings
+
+**The owner approved the growth on 2026-12-07,** relayed by the coordinator as `632-size` answer (a): +3 B on _sortable + y_, +6 B on _sortable + xy_ and +4 B on _complete_ against `main`. It is the smallest form measured; form a's explicit check of the neighbor cost +18, +22 and +20 B.
+
+**The ceilings follow the reading (`drag:DRD-68` property 3).** `aube exec just size` in `packages/drag`, after the merge of `origin/main` at `a73c67d11` and a fresh build ([`checks/size-final.txt`](checks/size-final.txt)). `main`'s drag sources didn't change between `ac309bf46` and `a73c67d11`, and a reading with `main`'s `operation.ts` on the merged tree gave 6782, 6727 and 7647 again.
+
+| Row | Ceiling was | `main` (`a73c67d11`) | Reading, the new ceiling | against `main` |
+| --- | --: | --: | --: | --: |
+| draggable alone (control 2189) | 2189 | 2189 | 2189 | 0 |
+| draggable + lift | 4054 | 4054 | 4054 | 0 |
+| example: resize handle | 3265 | 3265 | 3265 | 0 |
+| example: drop zone | 4694 | 4694 | 4694 | 0 |
+| example: canvas group | 3261 | 3261 | 3261 | 0 |
+| freeDrag | 5115 | 5115 | 5115 | 0 |
+| freeDrag + bounds + landing | 5583 | 5583 | 5583 | 0 |
+| sortable + y | 6822 | 6782 | 6785 | +3 |
+| sortable + xy | 6768 | 6727 | 6733 | +6 |
+| complete | 7678 | 7647 | 7651 | +4 |
+
+`bench/size/measure.ts` moves the three ceilings to their readings. The other seven rows and the control already equal their readings. `just size` exits 0, and the control doesn't move.
+
+On the merged tree with the new ceilings, drag's whole suite passes in Chromium: 1290 passed in 70 files, the size rows included.
+
 ## Open
 
-- The owner's approval of +3/+6/+4 B, which moves the ceilings under `drag:DRD-68` property 3, or a decision that does without the bytes. Until then, no pull request.
-- `drag:DRD-75`'s status names the pull request once it opens.
+- #637 (`drag:DRD-76`'s re-base) moves the same three ceilings to `main`'s readings, 6782, 6727 and 7647. Whichever merges second merges the other's ceilings and keeps this unit's readings, since the approval covers them.
