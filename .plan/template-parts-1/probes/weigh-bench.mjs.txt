@@ -1,0 +1,51 @@
+import { chromium, firefox, webkit } from '/workspaces/material-x/node_modules/playwright/index.mjs';
+import { readFileSync } from 'node:fs';
+const T = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+for (const engine of [chromium, firefox, webkit]) {
+  const b = await engine.launch(); const p = await b.newPage();
+  const r = await p.evaluate((T) => {
+    const tpl = (h) => { const t = document.createElement('template'); t.innerHTML = h; return t; };
+    function fill(node, parts, active = new Set()) {
+      const markers = []; const w = document.createTreeWalker(node, NodeFilter.SHOW_COMMENT);
+      while (w.nextNode()) markers.push(w.currentNode);
+      const out = [];
+      for (const marker of markers) {
+        const name = marker.data.slice(1); const part = parts[name]; if (!part) continue;
+        const clone = part.content.cloneNode(true); active.add(name); fill(clone, parts, active); active.delete(name);
+        out.push(...clone.children); marker.replaceWith(clone);
+      }
+      return out;
+    }
+    const cases = {
+      button: { inline: tpl(T.button), marked: tpl(T.button.replace(T.ripple, '<!--#ripple-->')), parts: { ripple: tpl(T.ripple) } },
+      field: { inline: tpl(T.field), marked: tpl(T.field.replace(T.outline, '<!--#outline-->')), parts: { outline: tpl(T.outline) } },
+    };
+    const N = 2000, ROUNDS = 7, res = {};
+    const make = (c, dynamic) => {
+      const hosts = [];
+      const t0 = performance.now();
+      for (let i = 0; i < N; i++) {
+        const h = document.createElement('div'); const root = h.attachShadow({ mode: 'open' });
+        if (dynamic) { root.append(c.marked.content.cloneNode(true)); fill(root, c.parts); }
+        else { root.append(c.inline.content.cloneNode(true)); root.querySelector(Object.keys(c.parts)[0] === 'ripple' ? '.ripple' : '.notched-outline'); }
+        hosts.push(h);
+      }
+      const t = performance.now() - t0;
+      return t;
+    };
+    for (const [name, c] of Object.entries(cases)) {
+      // check equivalence
+      const a = document.createElement('div').attachShadow({ mode: 'open' }); a.append(c.inline.content.cloneNode(true));
+      const d = document.createElement('div').attachShadow({ mode: 'open' }); d.append(c.marked.content.cloneNode(true)); fill(d, c.parts);
+      const same = a.innerHTML === d.innerHTML;
+      for (let w = 0; w < 2; w++) { make(c, false); make(c, true); }
+      const ti = [], td = [];
+      for (let r = 0; r < ROUNDS; r++) { ti.push(make(c, false)); td.push(make(c, true)); }
+      const med = (xs) => xs.sort((x, y) => x - y)[xs.length >> 1];
+      res[name] = { same, inline_us: +(med(ti) / N * 1000).toFixed(2), dynamic_us: +(med(td) / N * 1000).toFixed(2) };
+    }
+    return res;
+  }, T);
+  console.log(engine.name().padEnd(9), JSON.stringify(r));
+  await b.close();
+}

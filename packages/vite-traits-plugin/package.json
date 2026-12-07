@@ -7,13 +7,20 @@
   "files": [
     "index.js",
     "index.js.map",
-    "index.d.ts"
+    "index.d.ts",
+    "parts.js",
+    "parts.js.map",
+    "parts.d.ts"
   ],
   "type": "module",
   "exports": {
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"
+    },
+    "./parts.js": {
+      "types": "./parts.d.ts",
+      "default": "./parts.js"
     },
     "./package.json": "./package.json"
   },

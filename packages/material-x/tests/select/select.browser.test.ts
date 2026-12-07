@@ -1435,3 +1435,16 @@ describe('mx-select color', () => {
     expect(menuOf(select).matches(':state(vibrant)')).toBe(false);
   });
 });
+
+describe('mx-select notched outline part', () => {
+  it("should hold the notched outline's three sections where the template's marker stands", () => {
+    const select = createSelect();
+    const outline = select.shadowRoot!.firstElementChild!;
+
+    expect([
+      outline.className,
+      [...outline.children].map((section) => section.localName),
+      outline.querySelectorAll('*').length,
+    ]).toEqual(['notched-outline', ['div', 'div', 'div'], 3]);
+  });
+});

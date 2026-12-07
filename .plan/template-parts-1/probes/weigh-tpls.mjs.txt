@@ -1,0 +1,14 @@
+import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+const require = createRequire(process.cwd() + '/package.json');
+const m = require('@minify-html/node');
+const B = 'origin/material-x/owner-review-2026-12-05';
+const cfg = { minify_css: true, minify_js: true, keep_comments: false, keep_ssi_comments: true, allow_removing_spaces_between_attributes: true };
+const min = (s) => m.minify(Buffer.from(s), cfg).toString().replace(/>\s+</gu, '><');
+const show = (p) => execSync(`git -C /workspaces/material-x show ${B}:${p}`).toString();
+const button = min(show('packages/material-x/src/list/list-button-item.tpl.html'));
+const field = min(show('packages/material-x/src/text-field/text-field.tpl.html')) + min(show('packages/material-x/src/text-field/text-field-core.tpl.html'));
+const ripple = min('<div class="ripple"></div>');
+const outline = min('<div class="notched-outline">\n<div></div>\n<div></div>\n<div></div>\n</div>');
+writeFileSync(process.argv[2], JSON.stringify({ button, field, ripple, outline }));

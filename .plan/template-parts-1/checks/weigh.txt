@@ -1,0 +1,20 @@
+# RD-136 B1: the 18 templates with a part, inlined (composition at build) against marked and filled at runtime.
+# Probes by Mx Architect Explainer, run again by the architect on 2026-12-05 from slot b, against
+# origin/material-x/owner-review-2026-12-05 at 836711449, whose templates are 9d3247b0f's inlined ones.
+# weigh-size reads that branch through /workspaces/material-x's git and esbuild; it runs from
+# packages/vite-custom-element-assets for @minify-html/node. The runtime fill it sizes has a cycle check
+# that RD-136's alternative (b) didn't. weigh-bench reads weigh-tpls.json, which weigh-tpls writes.
+# Timings move by about 10% between runs; the Explainer's own run gave 3.3 -> 5.1 and 5.9 -> 8.7 us in Chromium.
+
+$ node probes/weigh-size.mjs.txt
+templates with parts: 18 { ripple: 14, notify: 1, outline: 3 }
+inline                       4653 B raw    665 B gzip
+dynamic                      5107 B raw    939 B gzip
+  of which fill()             397 B raw    297 B gzip
+  of which part modules       381 B raw    163 B gzip
+per use, raw: ripple 24 vs marker 14 | outline 66 vs 15 | notify 46 vs 14
+
+$ node probes/weigh-bench.mjs.txt probes/weigh-tpls.json.txt   # 2000 roots per round, median of 7 rounds, us per root
+chromium  {"button":{"same":true,"inline_us":3.4,"dynamic_us":5.3},"field":{"same":true,"inline_us":6,"dynamic_us":9.4}}
+firefox   {"button":{"same":true,"inline_us":5.5,"dynamic_us":7.5},"field":{"same":true,"inline_us":9.5,"dynamic_us":11.5}}
+webkit    {"button":{"same":true,"inline_us":5.5,"dynamic_us":7.5},"field":{"same":true,"inline_us":10.5,"dynamic_us":12.5}}

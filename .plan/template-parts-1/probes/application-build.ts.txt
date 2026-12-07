@@ -1,0 +1,35 @@
+// Row 4: an application build of mx-button and mx-text-field through
+// material-x's Vite configuration, unminified so that a name would show, and
+// what of a part is left in it. Copied to packages/material-x/application-build.ts
+// and run there: node application-build.ts
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { build, mergeConfig, type Rolldown } from 'vite';
+import { createMaterialXViteConfig } from '../../.scripts/vite-config.ts';
+
+const root = new URL('./', import.meta.url);
+const dir = await mkdtemp(join(root.pathname, 'node_modules/.cache/app-'));
+const entry = join(dir, 'main.ts');
+await writeFile(
+  entry,
+  `import '${root.pathname}src/button/button.ts';\nimport '${root.pathname}src/text-field/text-field.ts';\n`,
+);
+const result = (await build(
+  mergeConfig(createMaterialXViteConfig({ command: 'build', mode: 'production' }, root), {
+    configFile: false,
+    logLevel: 'silent',
+    build: { write: false, minify: false, rolldownOptions: { input: entry } },
+  }),
+)) as Rolldown.RolldownOutput;
+const code = result.output.map((chunk) => ('code' in chunk ? chunk.code : '')).join('\n');
+const modules = result.output.flatMap((chunk) => ('modules' in chunk ? Object.keys(chunk.modules) : []));
+for (const name of ['definePart', 'withParts', '$ripple', '$notchedOutline', '@withParts']) {
+  console.log(`${code.includes(name) ? 'FOUND ' : 'absent'} ${name}`);
+}
+for (const name of ['ripple.tpl.html', 'notched-outline.tpl.html']) {
+  const found = modules.filter((id) => id.split('?', 1)[0]!.endsWith(name));
+  console.log(`${found.length > 0 ? 'FOUND ' : 'absent'} module ${name}${found.length > 0 ? `: ${found.join(', ')}` : ''}`);
+}
+console.log(`.ripple and .notched-outline markup: ${code.includes('<div class=ripple></div>')} ${code.includes('<div class=notched-outline><div></div><div></div><div></div></div>')}`);
+console.log(`template modules: ${modules.filter((id) => id.includes('.tpl.html')).map((id) => id.slice(id.indexOf('/src/'))).join(' ')}`);
+await rm(dir, { recursive: true, force: true });

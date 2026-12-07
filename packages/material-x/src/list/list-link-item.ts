@@ -3,6 +3,7 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Linkable,
@@ -11,6 +12,7 @@ import {
   type LinkableProps,
 } from '@ydinjs/core/traits/linkable.js';
 import type { EmptyObject, Simplify } from 'type-fest';
+import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './list-link-item.tpl.html' with { type: 'html' };
 import {
   type ListInteractiveItemCoreTraits,
@@ -55,6 +57,7 @@ const ListLinkItemConstructor: Composed<
  *
  * @event click - Fired when the item is activated.
  */
+@withParts($ripple)
 export default class ListLinkItem extends ListLinkItemConstructor {
   constructor() {
     super();

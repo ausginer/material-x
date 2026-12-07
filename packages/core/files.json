@@ -18,6 +18,7 @@
     "controllers/useShadowDOM",
     "controllers/useSlot",
     "element",
+    "parts",
     "traits/attribute-traits",
     "traits/checkable",
     "traits/composition",

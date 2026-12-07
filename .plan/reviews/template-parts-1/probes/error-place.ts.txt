@@ -1,0 +1,25 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { viteTraitsPlugin } from '@ydinjs/vite-traits-plugin';
+import { rolldown } from 'rolldown';
+import { build as viteBuild } from 'vite';
+import { constructHTMLTemplate } from './src/index.ts';
+const I = `import { definePart, withParts } from '@ydinjs/core/parts.js';\n`;
+const root = await mkdtemp(join(tmpdir(), 'parts-probe-3-'));
+const files: Record<string, string> = {
+  'c.ts': `${I}import t from './c.tpl.html';\nexport const $c = definePart('c', t);\n`, 'c.tpl.html': '<i></i>\n',
+  'a.ts': `${I}import { $c } from './c.ts';\nimport t from './a.tpl.html';\nexport const $a = definePart('a', t, [$c, $c]);\n`, 'a.tpl.html': '<a><!--#c--></a>\n',
+  'host.tpl.html': '<div><!--#a--></div>\n',
+  'host.ts': `${I}import { $a } from './a.ts';\nimport tpl from './host.tpl.html';\n@withParts($a)\nexport class Host { static t = tpl; }\n`,
+};
+for (const [f, t] of Object.entries(files)) { await mkdir(dirname(join(root, f)), { recursive: true }); await writeFile(join(root, f), t); }
+const show = (label: string, error: unknown) => {
+  const e = error as { errors?: Array<Record<string, unknown>>; message?: string; id?: string; loc?: unknown; frame?: string };
+  const first = e.errors?.[0] ?? e;
+  console.log(Object.keys(first), JSON.stringify(first, (k, v) => typeof v === "string" ? v.replaceAll(root, "") : v).slice(0, 900));
+  console.log(`== ${label}\n  id: ${String(first.id).slice(root.length)}\n  loc: ${JSON.stringify(first.loc)}\n  ${String(first.message).split('\n').slice(0, 8).join('\n  ').replaceAll(root, '')}`);
+};
+try { const b = await rolldown({ input: join(root, 'host.ts'), cwd: root, plugins: [...viteTraitsPlugin(), constructHTMLTemplate()], external: [/^@ydinjs\//u], logLevel: 'silent' }); await b.generate({}); console.log('built'); } catch (error) { show('rolldown', error); }
+try { await viteBuild({ configFile: false, root, logLevel: 'silent', plugins: [viteTraitsPlugin(), constructHTMLTemplate()], build: { write: false, rolldownOptions: { input: join(root, 'host.ts'), external: [/^@ydinjs\//u] } } }); console.log('built'); } catch (error) { show('vite build', error); }
+await rm(root, { recursive: true, force: true });
