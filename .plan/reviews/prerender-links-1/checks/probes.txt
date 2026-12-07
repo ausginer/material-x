@@ -1,0 +1,125 @@
+# Feature proof of #612 at a0cea2de3: the reviewer's unmutated runs and probes, local container, one engine at a time.
+
+## The site's rows, Chromium, unmutated: aube exec just test in packages/site (all of rows/site), after aube run build
+     × should keep the layout of /contexts/ with the containers defined first
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 225 passed (226)
+core, tests/controllers/useShadowDOM.browser.test.ts, Chromium: Tests 7 passed (7)
+
+## PL-4 on the fixture, Chromium: tests/rows/snapshot-fixture.node.test.ts -t 'PL-4', five runs (3 rows each)
+run 1: 3 passed; run 2: 3 passed; run 3: 2 failed (/contexts/ containers first: mx-link-fab #5-#8 anchors and icons; items first: mx-link-icon-button #15-#22 anchors and icons, in both the read after the microtasks and the frame); run 4: 3 passed; run 5: 3 passed
+
+## probes/pl4-repeat.node.test.ts.txt, Chromium: /contexts/ held, defined in each order, 15 rounds in one browser
+"0 containers: differ 16 [mx-link-icon-button #15 a #0 [8,584,36,32]->[1236,440,36,32]; mx-icon #15 [14,588,24,24]->[1242,444,24,24]; mx-link-icon-button #16 a #0 [52,584,40,40]->[8,584,40,40]; mx-icon #16 [60,592,24,24]->[16,592,24,24]]; after 1 s differ 16; animations 0 []",
+"0 items: differ 9 [mx-link-fab #4 a #0 [485.28125,728,142.65625,80.53125]->[485.28125,728,142.125,80]; mx-link-fab #5 a #0 [635.9375,728,166.671875,96]->[635.40625,728,166.671875,96]; mx-icon #28 [665.9375,758,36,36]->[665.40625,758,36,36]; mx-link-fab #6 a #0 [810.609375,728,56,56]->[810.078125,728,56,56]]; after 1 s differ 9; animations 1 [>mx-link-fab.:--mx-sm]",
+"1 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"1 items: differ 20 [mx-link-icon-button #13 a #0 [988,440,98.25,96]->[988,440,96,96]; mx-icon #13 [1021.125,472,32,32]->[1020,472,32,32]; mx-link-icon-button #14 a #0 [1094.25,440,136,136]->[1092,440,136,136]; mx-icon #14 [1142.25,488,40,40]->[1140,488,40,40]]; after 1 s differ 20; animations 0 []",
+"2 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"2 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"3 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"3 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"4 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"4 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"5 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"5 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"6 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"6 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"7 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"7 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"8 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"8 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"9 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"9 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"10 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"10 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"11 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"11 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"12 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"12 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"13 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"13 items: differ 0 []; after 1 s differ 0; animations 0 []",
+"14 containers: differ 0 []; after 1 s differ 0; animations 0 []",
+"14 items: differ 0 []; after 1 s differ 0; animations 0 []",
+
+## probes/pl4-wait.node.test.ts.txt, Chromium: the same with a fresh browser each round and the boxes read twice before the definitions, 1.5 s apart
+"0 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"0 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"1 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"1 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"2 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"2 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"3 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"3 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"4 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"4 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"5 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"5 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"6 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"6 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"7 containers: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+"7 items: held, before vs 1.5 s later, no definition: differ 0 []; then after the definitions: differ 0 []; after 1 s differ 0; animations 0 []",
+
+## The two row files in Firefox, unmutated, twice more (beside the mutation run's unmutated state)
+run 1:
+     × should draw /contexts/, off, as upgraded
+     × should draw /contexts/, held, as upgraded
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+      Tests  3 failed | 92 passed (95)
+run 2:
+     × should draw /contexts/, off, as upgraded
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+      Tests  2 failed | 93 passed (95)
+run 1's assertions:
+AssertionError: expected { boxes: [ …(5) ], images: [] } to deeply equal { boxes: [], images: [] }
++   "boxes": [
++     "mx-link-button #18 a #0",
++     "mx-link-button #19 a #0",
++     "mx-link-button #20 a #0",
++     "mx-link-button #21 a #0",
++     "mx-link-button #22 a #0",
+AssertionError: expected { boxes: [ …(3) ], images: [ …(3) ] } to deeply equal { boxes: [], images: [] }
++   "boxes": [
++     "mx-link-button #9 a #0",
++     "mx-link-button #10 a #0",
++     "mx-link-button #11 a #0",
++   "images": [
++     "mx-link-button #9 a #0",
++     "mx-link-button #10 a #0",
++     "mx-link-button #11 a #0",
+AssertionError: expected { isKept: true, isDelegated: false } to deeply equal { isKept: true, isDelegated: true }
++   "isDelegated": false,
+    "isKept": true,
+
+## probes/settle-and-delegation.node.test.ts.txt, in each engine (copied from the run's output)
+## (1) /contexts/ on the fixture, scripts off against upgraded, read at once as PL-3 reads it and again 1.5 s later;
+## (2) the site's home page: the first rail item's root and where host.focus() puts the focus.
+== firefox
+"contexts round 0: off vs on at once 0 []; off at once vs off 1.5 s later 0; on vs on 0; off vs on 1.5 s later 0",
+"contexts round 1: off vs on at once 3 [mx-link-button #9 a #0 [919.5999755859375,8,197.7333221435547,136] vs [919.5999755859375,8,190.89999389648438,136]; mx-link-button #10 a #0 [1125.3333740234375,8,49.30000305175781,32] vs [1118.5,8,49.30000305175781,32]]; off at once vs off 1.5 s later 3; on vs on 0; off vs on 1.5 s later 0",
+"contexts round 2: off vs on at once 3 [mx-link-button #9 a #0 [919.5999755859375,8,199.8666534423828,136] vs [919.5999755859375,8,190.89999389648438,136]; mx-link-button #10 a #0 [1127.4666748046875,8,49.30000305175781,32] vs [1118.5,8,49.30000305175781,32]]; off at once vs off 1.5 s later 3; on vs on 0; off vs on 1.5 s later 0",
+"contexts round 3: off vs on at once 0 []; off at once vs off 1.5 s later 0; on vs on 0; off vs on 1.5 s later 0",
+"contexts round 4: off vs on at once 0 []; off at once vs off 1.5 s later 0; on vs on 0; off vs on 1.5 s later 0",
+"contexts round 5: off vs on at once 3 [mx-link-button #9 a #0 [919.5999755859375,8,192.09999084472656,136] vs [919.5999755859375,8,190.89999389648438,136]; mx-link-button #10 a #0 [1119.699951171875,8,49.30000305175781,32] vs [1118.5,8,49.30000305175781,32]]; off at once vs off 1.5 s later 3; on vs on 0; off vs on 1.5 s later 0",
+"site home, held: delegatesFocus true; defined false",
+"site home, held then defined: after the definitions: delegatesFocus true; host.focus() puts the focus on nothing in the root",
+"site home, on: delegatesFocus true; defined true",
+"site home, on: host.focus() puts the focus on nothing in the root",
+== chromium
+"contexts round 0..5: off vs on at once 0 []; off at once vs off 1.5 s later 0; on vs on 0; off vs on 1.5 s later 0" (six identical lines)
+"site home, held: delegatesFocus true; defined false",
+"site home, held then defined: after the definitions: delegatesFocus true; host.focus() puts the focus on a",
+"site home, on: delegatesFocus true; defined true",
+"site home, on: host.focus() puts the focus on a",
+== webkit
+"contexts round 0..5: off vs on at once 0 []; off at once vs off 1.5 s later 0; on vs on 0; off vs on 1.5 s later 0" (six identical lines)
+"site home, held: delegatesFocus true; defined false",
+"site home, held then defined: after the definitions: delegatesFocus true; host.focus() puts the focus on a",
+"site home, on: delegatesFocus true; defined true",
+"site home, on: host.focus() puts the focus on a",
+
+## A second probe, on the site's home page as Astro wrote it without the snapshot (tests/fixture/dist/site-astro), timed out
+## in Firefox and Chromium at 600 s before it read anything, and isn't recorded as a result.
+
+## The site's lint, local: aube exec just lint in packages/site
+tests/fixture/fail/pages/{insert-rule,set-property,grouping-rule,delete-rule,writes,css-text}.astro:14:7: error import(newline-after-import): Expected 1 empty line after import statement not followed by another import.
+error: recipe `lint` failed on line 41 with exit code 1
