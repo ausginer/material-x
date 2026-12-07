@@ -1,21 +1,27 @@
 #!/usr/bin/env bash
-# #611 r1's witnesses, from the repository's root after `aube install` and a
-# build of @ydinjs/core, with useChildren.ts committed:
-#   witnesses.sh <engine> [main|upgrade|silent]
-#   main:    packages/material-x/src/core/utils/useChildren.ts as at afa7232ef.
-#   upgrade: the read's `customElements.upgrade()` loop, as at d987e1a58, put back.
-#   silent:  the parent doesn't listen for the announcement.
-# Runs the first-frame rows and the parent-child rows, then restores
-# useChildren.ts from HEAD. It refuses to run over an uncommitted
-# useChildren.ts, which the restore would discard.
+# #611 r2's witnesses, from the repository's root after `aube install` and a
+# build of @ydinjs/core, with the mutated files committed:
+#   witnesses.sh <engine> [main|r1|upgrade|silent|noappend]
+#   main:     packages/material-x/src/core/utils/useChildren.ts as at afa7232ef.
+#   r1:       useChildren.ts as at 33341b195, where each announcement reads the slot.
+#   upgrade:  a `customElements.upgrade()` loop over the assigned elements,
+#             as at d987e1a58, put back in the read.
+#   silent:   the parent doesn't listen for the announcement.
+#   noappend: the connected group gives a member that joins by announcement
+#             no end; its ends move only at the read that the join queues.
+# Runs the first-frame rows and the parent-child rows, then restores the
+# mutated files from HEAD. It refuses to run over uncommitted changes to them,
+# which the restore would discard.
 set -euo pipefail
 engine=${1:?chromium, firefox or webkit}; mutation=${2:-}
 root=$(pwd)
-file="${root:?}/packages/material-x/src/core/utils/useChildren.ts"
-if ! git -C "${root:?}" diff --quiet HEAD -- "${file:?}"; then
-  echo "useChildren.ts has uncommitted changes; commit them first"; exit 2
+src="${root:?}/packages/material-x/src"
+file="${src:?}/core/utils/useChildren.ts"
+group="${src:?}/button-group/connected-button-group.ts"
+if ! git -C "${root:?}" diff --quiet HEAD -- "${file:?}" "${group:?}"; then
+  echo "useChildren.ts or connected-button-group.ts has uncommitted changes; commit them first"; exit 2
 fi
-restore() { git -C "${root:?}" checkout -q HEAD -- "${file:?}"; }
+restore() { git -C "${root:?}" checkout -q HEAD -- "${file:?}" "${group:?}"; }
 trap restore EXIT
 replace() { python3 -I -c 'import sys
 p, a, b = sys.argv[1:]
@@ -25,18 +31,22 @@ open(p, "w").write(s.replace(a, b))' "$@"; }
 case "$mutation" in
   "") ;;
   main) git -C "${root:?}" show afa7232ef:packages/material-x/src/core/utils/useChildren.ts > "${file:?}" ;;
-  upgrade) replace "${file:?}" '    const assigned = slot.assignedElements();
-' '    const assigned = slot.assignedElements();
-
-    for (const element of assigned) {
+  r1) git -C "${root:?}" show 33341b195:packages/material-x/src/core/utils/useChildren.ts > "${file:?}" ;;
+  upgrade) replace "${file:?}" '    // Only an element of class `C` registers in `receivers`.
+' '    for (const element of slot.assignedElements()) {
       if (!element.matches(":defined")) {
         customElements.upgrade(element);
       }
     }
+
+    // Only an element of class `C` registers in `receivers`.
 ' ;;
-  silent) replace "${file:?}" '  slot.addEventListener(CHILD_CONNECTED, read, { capture: true });
-' '  void CHILD_CONNECTED;
-' ;;
+  silent) replace "${file:?}" '    CHILD_CONNECTED,
+    (event) => {' '    `${CHILD_CONNECTED}-silent`,
+    (event) => {' ;;
+  noappend) replace "${group:?}" '        if (!member.hidden) {
+          last = moveEnd(' '        if (!member.hidden && member.isConnected === false) {
+          last = moveEnd(' ;;
   *) echo "unknown mutation $mutation"; exit 2 ;;
 esac
 out=$( (cd "${root:?}/packages/material-x" && MX_TEST_ENGINES=$engine aube exec vitest run --project 'browser*' --reporter=verbose \

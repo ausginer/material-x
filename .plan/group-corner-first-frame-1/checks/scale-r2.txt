@@ -1,0 +1,64 @@
+# #611 r2: the reviewer's scale probe (../../reviews/group-corner-first-frame-1/probes/reviewer-scale-probe.browser.test.ts), copied into packages/material-x/tests/ while it runs.
+# Median of three innerHTML insertions of N children into a connected parent, ms. Slot d, 2026-12-07, at 68fcfa80f's sources with useChildren.ts as:
+#   head: 68fcfa80f; main: afa7232ef; r1: 33341b195. The group's append callback is in place in every run; main's and r1's hook ignore it.
+# The machine's load average rose from about 20 to 37 during the Firefox runs, from other slots' work.
+# Round 1: each hook once per engine.
+== chromium head
+mx-select 100: 2 ms, 500: 6 ms, 1000: 14 ms
+mx-sortable-list 100: 2 ms, 500: 8 ms, 1000: 22 ms
+mx-navigation-rail 100: 3 ms, 500: 18 ms, 1000: 30 ms
+mx-connected-button-group 100: 4 ms, 500: 12 ms, 1000: 28 ms
+      Tests  1 passed (1)
+== chromium main
+mx-select 100: 2 ms, 500: 6 ms, 1000: 10 ms
+mx-sortable-list 100: 3 ms, 500: 11 ms, 1000: 12 ms
+mx-navigation-rail 100: 5 ms, 500: 15 ms, 1000: 21 ms
+mx-connected-button-group 100: 3 ms, 500: 15 ms, 1000: 23 ms
+      Tests  1 passed (1)
+== chromium r1
+mx-select 100: 10 ms, 500: 91 ms, 1000: 345 ms
+mx-sortable-list 100: 8 ms, 500: 39 ms, 1000: 163 ms
+mx-navigation-rail 100: 6 ms, 500: 47 ms, 1000: 205 ms
+mx-connected-button-group 100: 21 ms, 500: 279 ms, 1000: 1215 ms
+      Tests  1 passed (1)
+== firefox head
+mx-select 100: 11 ms, 500: 61 ms, 1000: 105 ms
+mx-sortable-list 100: 22 ms, 500: 98 ms, 1000: 190 ms
+mx-navigation-rail 100: 30 ms, 500: 88 ms, 1000: 168 ms
+mx-connected-button-group 100: 29 ms, 500: 114 ms, 1000: 227 ms
+      Tests  1 passed (1)
+== firefox main
+mx-select 100: 13 ms, 500: 55 ms, 1000: 92 ms
+mx-sortable-list 100: 13 ms, 500: 54 ms, 1000: 72 ms
+mx-navigation-rail 100: 17 ms, 500: 47 ms, 1000: 93 ms
+mx-connected-button-group 100: 11 ms, 500: 32 ms, 1000: 98 ms
+      Tests  1 passed (1)
+== firefox r1
+mx-select 100: 20 ms, 500: 215 ms, 1000: 552 ms
+mx-sortable-list 100: 8 ms, 500: 64 ms, 1000: 155 ms
+mx-navigation-rail 100: 8 ms, 500: 77 ms, 1000: 151 ms
+mx-connected-button-group 100: 11 ms, 500: 131 ms, 1000: 390 ms
+      Tests  1 passed (1)
+# Round 2: Firefox again, main and head alternated. The second pair timed out at 15 s under load and printed nothing.
+== firefox main
+mx-select 100: 22 ms, 500: 54 ms, 1000: 102 ms
+mx-sortable-list 100: 17 ms, 500: 68 ms, 1000: 137 ms
+mx-navigation-rail 100: 13 ms, 500: 99 ms, 1000: 142 ms
+mx-connected-button-group 100: 22 ms, 500: 130 ms, 1000: 213 ms
+      Tests  1 passed (1)
+== firefox head
+mx-select 100: 11 ms, 500: 46 ms, 1000: 78 ms
+mx-sortable-list 100: 20 ms, 500: 86 ms, 1000: 126 ms
+mx-navigation-rail 100: 21 ms, 500: 87 ms, 1000: 147 ms
+mx-connected-button-group 100: 12 ms, 500: 56 ms, 1000: 149 ms
+      Tests  1 passed (1)
+== firefox main
+mx-select 100: 12 ms, 500: 72 ms, 1000: 140 ms
+mx-sortable-list 100: 18 ms, 500: 62 ms, 1000: 185 ms
+mx-navigation-rail 100: 27 ms, 500: 152 ms, 1000: 218 ms
+mx-connected-button-group 100: 75 ms, 500: 356 ms, 1000: 383 ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed (1)
+== firefox head
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed (1)

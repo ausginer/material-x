@@ -2,6 +2,68 @@
 
 **Implemented 2026-12-07 by the implementer, on `material-x/group-corner-first-frame-1`,** on the coordinator's task for #611 r0, decisions at `e2d372ee9`, from `origin/main` at `e2d372ee9`.
 
+## #611 r2: an announced child joins alone (2026-12-07)
+
+**Implemented 2026-12-07 by the implementer,** on the coordinator's task for #611 r2, decisions at `9da8c4080`, under the architect's [second ruling](review-ruling.md) on `recheck-1` of the [recheck](../reviews/group-corner-first-frame-1/recheck-claude.md). The branch merges `origin/main` at `ac309bf46` (`f5d0bef8e`), and the repair is `68fcfa80f`. It changes no decision. The section after this one describes the announcement, which stands, and its `useChildren` read, which this one replaces.
+
+### What changed
+
+- **`packages/material-x/src/core/utils/useChildren.ts`.** The announcement's listener reads only its target, and the position of the target after the last child:
+  - **A target with no receiver, a target the parent holds, or one that isn't assigned to the slot** changes nothing. The first is no child; the second's move within the slot fires `slotchange`; the third is nested in an assigned element. So an element nested in an undefined wrapper no longer causes the extra read that the first ruling's probe read.
+  - **A target that follows the last child** (`compareDocumentPosition` gives exactly `FOLLOWING`, or there is no child) joins alone: the joining parent runs the holder's release, keeps its own and runs `join`, then the target is appended and `append` runs. No `update` runs. The join queues one read in a microtask, unless one is queued.
+  - **Any other target,** one that precedes the last child, or a last child that left the tree, makes the parent read the slot, as before.
+  - **Each read clears the queued read,** so a `slotchange` read that runs first makes the queued one do nothing. An insertion in order therefore reads the slot once: property 3's row counts 1 call for 50 children and 1 for 200, in each of the four parents.
+  - **Constant time per announcement.** A `Set` of the held children replaces `includes`, in the announcement and in the read's two comparisons. The array of children is appended in place, and copied once first when it was given to `update` or a caller since it was made, because `mx-sortable-list`'s `update` keeps the array and compares the next one with it element by element.
+  - **`ChildrenCallbacks` gains `append`,** which runs after a join by announcement with the joined child. The JSDoc states the triggers and the cost.
+- **`packages/material-x/src/button-group/ButtonGroupCore.ts`.** `useButtonGroupMembers` takes `append` as a fourth parameter and passes it on.
+- **`packages/material-x/src/button-group/connected-button-group.ts`.** A member that joins by announcement and isn't `hidden` becomes the last end, and the member that was the last end loses it. It becomes the first end when the group has none. The read that the join queues observes the member's `hidden` and moves the tab stop. `mx-button-group`, `mx-select`, `mx-sortable-list` and the navigation containers pass no `append`: their `update` runs at that read.
+
+### Rows
+
+- **Property 3,** in `packages/material-x/tests/parent-child.browser.test.ts`, _an insertion of children into a connected parent (#611)_: for each of `mx-select`, `mx-sortable-list`, `mx-navigation-rail` and `mx-connected-button-group`, connected, an `innerHTML` of 50 children and then of 200. `vi.spyOn` records `HTMLSlotElement.prototype.assignedElements`'s calls through the insertion and a task after it, and the row counts those whose `this` is the parent's unnamed slot. It expects the two counts to be equal.
+- **Properties 1 and 2:** the rows of the r1 section, unchanged.
+
+### Witnesses
+
+[`witnesses.sh`](witnesses.sh) gains the mutations `r1` and `noappend`, and its `upgrade` and `silent` mutations follow the new read. From the repository's root at `68fcfa80f`, in Chromium; the transcript is [`checks/witnesses-r2.txt`](checks/witnesses-r2.txt). It runs the first-frame file and both parent-child files, 35 rows.
+
+| Mutation | Failing rows in Chromium |
+| --- | --- |
+| none | none: 35 passed |
+| `main`: `useChildren.ts` as at `afa7232ef` | the three property 1 rows |
+| `r1`: `useChildren.ts` as at `33341b195` | the four property 3 rows. Each reads 51 calls for 50 children and 201 for 200, against 1 and 1 at the head |
+| `upgrade`: the `upgrade()` loop put back | the property 2 row |
+| `silent`: no listener for the announcement | the three property 1 rows, and _"should become a child of a button group once it is defined"_ |
+| `noappend`: the group gives an announced member no end | the three property 1 rows |
+
+The `noappend` row shows that #611 property 1 now rests on the group's `append`, since a join by announcement runs no `update`.
+
+### The scale probe
+
+The reviewer's [scale probe](../reviews/group-corner-first-frame-1/probes/reviewer-scale-probe.browser.test.ts), median of three `innerHTML` insertions, ms, with `useChildren.ts` as at the head, as at `main` (`afa7232ef`) and as at `33341b195`, in one run per engine ([transcript](checks/scale-r2.txt)). Load from other slots rose from about 20 to 37 during the Firefox runs.
+
+| N = 1000 (500) | Chromium head | Chromium `main` | Chromium `33341b195` | Firefox head | Firefox `main` | Firefox `33341b195` |
+| --- | --: | --: | --: | --: | --: | --: |
+| `mx-select` | 14 (6) | 10 (6) | 345 (91) | 105 (61) | 92 (55) | 552 (215) |
+| `mx-sortable-list` | 22 (8) | 12 (11) | 163 (39) | 190 (98) | 72 (54) | 155 (64) |
+| `mx-navigation-rail` | 30 (18) | 21 (15) | 205 (47) | 168 (88) | 93 (47) | 151 (77) |
+| `mx-connected-button-group` | 28 (12) | 23 (15) | 1215 (279) | 227 (114) | 98 (32) | 390 (131) |
+
+- **Chromium:** the head is within a few milliseconds of `main` at each size, and grows with N as `main` does.
+- **Firefox:** the first round reads the head up to about twice `main` for three parents. A second round, `main` then the head, read 102, 137, 142 and 213 ms for `main` and 78, 126, 147 and 149 ms for the head, at 1000 in the table's order. Under this load the two hooks' Firefox readings overlap, and a run that separates them needs a quieter machine. Each head reading grows about linearly from 100 to 1000, as `main`'s does.
+
+### Other checks
+
+- **Chromium, the affected files,** as the recheck ran them: `tests/button`, `tests/button-group`, `tests/list`, `tests/select`, `tests/navigation` and both parent-child files, in `browser*` and `spec*`: `Test Files 48 passed (48)`, `Tests 2748 passed | 1 skipped (2749)`. No row that passes at `33341b195` fails, so the stop that the ruling names for a select's or a list's `update` at the microtask doesn't apply.
+- **Chromium, every material-x project:** `Test Files 126 passed (126)`, `Tests 7044 passed | 13 skipped (7057)`.
+- **Format, lint and typecheck** pass on the four changed files in material-x. Lint asked for `??=` and a named counting function in lines that this change wrote; the row then took `vi.spyOn`, which needs neither.
+
+### Not read
+
+- WebKit, which CI runs.
+- The size of the change. No material-x row has a limit.
+- An insertion in reverse order or into the middle, which reads the slot at each child, as the ruling says.
+
 ## #611 r1: a child announces its connection (2026-12-07)
 
 **Implemented 2026-12-07 by the implementer,** on the coordinator's task for #611 r1, decisions at `0a4dba01c`, under the architect's [ruling](review-ruling.md) on `reviewer-1` of the [feature proof](../reviews/group-corner-first-frame-1/feature-proof-claude.md). The branch merges `origin/main` at `afa7232ef`, which was `main`'s head when the slot switched, later than the `356799acc` that the task named. The repair is `49b8701f8`. The sections after this one describe the first repair at `d987e1a58`, which this one replaces: the `customElements.upgrade()` loop and its size table no longer hold.
