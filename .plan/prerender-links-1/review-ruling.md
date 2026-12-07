@@ -82,3 +82,47 @@ With the `<style>`s at the end, the anchors' transitions are the variant's prope
 7. **Stop and return** if, with the remedy, a page that hasn't upgraded differs from the upgraded page while no transition runs, or if a transition runs before the upgrade that the styles' place and the rule don't explain. Both are the plan's third stopping condition.
 
 **Not read:** Safari; a reader's network; the site's pages other than Home in parts; a page whose element is defined while its container's state changes, where the rule holds an undefined item's transition off; the top app bar's background at a script's upgrade, on a page without the snapshot, which is material-x's and outside #570.
+
+# The third ruling: PL-3's text variant
+
+**Ruled 2026-12-07 by the architect,** on the coordinator's task, on the implementer's remediation of `reviewer-3` at `2d65e0f82` ([report](prerender-links-report.md#the-remediation-of-reviewer-3)). The governing text is `RD-143` as amended a fourth time, with the decisions at `2d65e0f82`. `RD-143` doesn't change. This ruling changes the plan's PL-3.
+
+## The variant comes from the remote fonts
+
+**What the implementer read** ([probe](probes/upgraded-text-variant.ts.txt), [reading](checks/remediation-style-placement.txt)). In six runs each, PL-3's image rows failed once in Firefox (`/` at 412px, off). In later runs they failed twice in Chromium (`/components/` at 800px, held). Each time, only images differed, in the text of the top app bar and of the navigation bar or rail. No animation ran and no box differed. A page drew its text in one of two rasterizations, for its whole life, and the same one before the upgrade as after it. The row failed when its two pages drew different ones. So no page drew differently because it hadn't upgraded.
+
+**What the architect read** ([probe](probes/text-variant-fonts.ts.txt), [reading](checks/text-variant-fonts.txt)), at `2d65e0f82`. PL-3's pair was compared once per round, with four probes at once. The site's pages load Roboto, Roboto Flex, Roboto Mono and Material Symbols from `fonts.googleapis.com` and `fonts.gstatic.com`, and the rows let those requests reach the network.
+
+| Engine, page | Fonts through | Fonts refused |
+| --- | --- | --- |
+| Chromium, `/components/` at 800px, held | 11 of 120 rounds differ | 0 of 120 |
+| Firefox, `/` at 412px, off | 5 of 60, run 3's five boxes | 0 of 60 |
+| WebKit, `/components/` at 1280px, held | 1 of 60 | 0 of 60 |
+
+- **The variant is the remote fonts'.** With the font requests aborted, no round differed in any engine. With them let through, every engine drew the variant, in the boxes where the failures were. Which part of the font loading chooses it wasn't read. A page that keeps one rasterization for its life fits a choice made once, when the font arrives.
+- **WebKit's antialiasing variant,** which the second ruling left unruled, appears in the same boxes and vanishes the same way.
+
+**The ruling.**
+
+- **It is not a breach of `RD-143` and not a finding of the serialization.** Both pages draw the same text, and the variant depends on Google's servers and the load, not on the upgrade.
+- **PL-3's comparison stays exact, and its pages stop reading the network.** Every page that the snapshot's rows open refuses each request that leaves the served build, as the serialization does (`RD-143` property 2). That includes PL-3's pairs, PL-4's pages and the pages that arrive in parts. Both pages of a pair then draw with the same fallback fonts.
+  - This hides no difference that the upgrade could cause. The fonts are the page's, and they are the same in both states.
+  - A root's rule that sets a font family, missing before the upgrade, still shows wherever that family falls back to another font than the page's. A family whose fallback is the page's own is the limit of the refusal.
+  - A tolerance for antialiasing, or a third pair of pages, would also make the row pass, but it would accept a small real difference or retry until the row passes (rejected below).
+- **The proof's required property is then met on its own terms:** PL-3's rows pass on every run on correct code, and the comparison is unchanged. No CI job is run more than once for it, as the owner's answer to 591-Q1 (c) keeps.
+
+**Rejected:**
+
+- **A tolerance, or a comparator that skips antialiased pixels.** The variant's pixels differ by up to 77 in a channel, so a tolerance wide enough for them would accept a real change of a text colour or weight at the edges of glyphs.
+- **More pairs of pages, a difference counting only when every pair repeats it.** That retries until the row passes, and the variant comes in bursts under load: in each failure, both pairs drew it.
+- **Serving copies of the fonts in the rows.** The drawing would keep the site's fonts, but the repository would gain the font files and Google's stylesheets to keep current, for rows that compare a page with itself.
+
+**What the implementer owes on #612:**
+
+1. **The snapshot's rows refuse every request that leaves the served build,** on every page that they open: PL-1's to PL-4's and the pages that arrive in parts. The build's own files are answered as before.
+2. **The witness is the reading, not a CI run.** The report gives the probe's rounds with four probes at once, with and without the refusal, in Chromium and Firefox. It also re-reads one PL-3 witness with the refusal in place: the markers left out still fail PL-3.
+3. **The runs:** the two snapshot row files, six runs each in Chromium and in Firefox, with the refusal and no animation wait.
+4. **The report** gives the change, the reading and the runs.
+5. **Stop and return** if, with the refusal, a PL-3 image row still fails on a difference that no box and no animation shows.
+
+**Not read:** what in the font loading chooses the rasterization; Safari; whether the site's other rows, which compare no pair of pages, are affected by the network. They aren't part of #612.
