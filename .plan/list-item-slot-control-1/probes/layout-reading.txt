@@ -1,0 +1,21 @@
+LAYOUT Chrome/158.0.0.0
+today50: item 360.0, trail 128.0, actions 48.0, trail+actions 176.0, half 180.0
+cqi: item 360.0, trail 76.0, actions 48.0, trail+actions 124.0, half 180.0
+cqiContentSized: item 0.0, trail 10.1, actions 48.0, trail+actions 58.1, half 0.0
+todayContentSized: item 563.9, trail 230.0, actions 48.0, trail+actions 278.0, half 282.0
+today50TwoButtons: item 360.0, trail 104.0, actions 96.0, trail+actions 200.0, half 180.0
+cqiTwoButtons: item 360.0, trail 28.0, actions 96.0, trail+actions 124.0, half 180.0
+LAYOUT Firefox/159.0
+today50: item 360.0, trail 128.0, actions 48.0, trail+actions 176.0, half 180.0
+cqi: item 360.0, trail 76.0, actions 48.0, trail+actions 124.0, half 180.0
+cqiContentSized: item 0.0, trail 9.2, actions 48.0, trail+actions 57.2, half 0.0
+todayContentSized: item 558.5, trail 227.2, actions 48.0, trail+actions 275.2, half 279.2
+today50TwoButtons: item 360.0, trail 104.0, actions 96.0, trail+actions 200.0, half 180.0
+cqiTwoButtons: item 360.0, trail 28.0, actions 96.0, trail+actions 124.0, half 180.0
+LAYOUT Version/27.2
+today50: item 360.0, trail 128.0, actions 48.0, trail+actions 176.0, half 180.0
+cqi: item 360.0, trail 76.0, actions 48.0, trail+actions 124.0, half 180.0
+cqiContentSized: item 0.0, trail 9.2, actions 48.0, trail+actions 57.2, half 0.0
+todayContentSized: item 558.4, trail 227.2, actions 48.0, trail+actions 275.2, half 279.2
+today50TwoButtons: item 360.0, trail 104.0, actions 96.0, trail+actions 200.0, half 180.0
+cqiTwoButtons: item 360.0, trail 28.0, actions 96.0, trail+actions 124.0, half 180.0
