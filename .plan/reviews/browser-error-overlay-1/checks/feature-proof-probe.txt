@@ -1,0 +1,243 @@
+# The feature proof's probe of #598 on #599, probes/feature-proof.sh, at 11ae0fe10 in /workspaces/worktrees/e, 2026-12-07.
+# Playwright's Chromium, Firefox and WebKit, one engine at a time, no other test run on the machine. m1 removes the
+# orchestrator's guard (browser.orchestratorScripts), m2 the tester frame's (no-error-overlay.browser.ts in setupFiles).
+# A run's row diff is cut at 40 lines.
+
+chromium, repair, without: exit 0 after 21 s
+  Test Files  7 passed (7)
+  Tests  299 passed (299)
+  rows of the other four files: 150, passed 150, failed 0, skipped 0
+  overlay lines: 0
+chromium, repair, with: exit 1 after 16 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  150 passed (150)
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore-a11y.browser.test.ts
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore.browser.test.ts
+  FAIL  |spec/material-x (chromium)| tests/core/elements/checkbox-radio.spec.browser.test.ts
+  rows of the other four files: 150, passed 150, failed 0, skipped 0
+  overlay lines: 0
+  each row of the other four files has its result without the error
+  mutation:  .scripts/vitest-config.ts | 1 -
+  mutation:  1 file changed, 1 deletion(-)
+chromium, m1, with: exit 124 after 420 s
+  rows of the other four files: 26, passed 0, failed 26, skipped 0
+  overlay lines: 78
+  rows whose result differs from the run without the error (< without, > with):
+    1,150c1,26
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:104 > mx-switch accessibility tree > should have no node inside the switch
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:115 > mx-switch accessibility tree > should keep its icons’ glyph names out of the tree
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:128 > mx-switch accessibility tree > should follow checked with its checked state
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:138 > mx-switch accessibility tree > should be disabled while disabled
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:144 > mx-switch accessibility tree > should be disabled in a disabled fieldset
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:152 > mx-switch accessibility tree > should be invalid while error is set
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:160 > mx-switch accessibility through the platform > should be a switch, unchecked until checked
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:175 > mx-switch accessibility through the platform > should be disabled through its internals while its own or a fieldset’s disabled is set
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:193 > mx-switch accessibility through the platform > should give its internals aria-invalid and aria-required
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:204 > mx-switch accessibility through the platform > should leave the host’s ARIA attributes to the consumer
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a <label for>
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a host aria-label
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a host aria-labelledby
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a wrapping <label>
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-a11y.browser.test.ts:96 > mx-switch accessibility tree > should have no node between the switch and its parent
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-motion.browser.test.ts:110 > mx-switch motion > under reduced motion > should run no transition of the handle when checked changes
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-motion.browser.test.ts:117 > mx-switch motion > under reduced motion > should run no transition of the handle when pressed
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-motion.browser.test.ts:126 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-motion.browser.test.ts:91 > mx-switch motion > should move and resize the handle on the fast spatial duration when checked changes
+    < ✓ |browser/material-x (chromium)| tests/switch/switch-motion.browser.test.ts:99 > mx-switch motion > should resize the handle on the fast spatial duration when pressed
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Enter
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Space
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a click on its <label for>
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a press
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:113 > mx-switch activation > should change neither checked nor its state when activated
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:123 > mx-switch activation > should fire neither input nor change when a listener cancels the click
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:140 > mx-switch activation > should fire input and change when a listener stops the click
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:184 > mx-switch activation > should fire input and change after the window's click listeners and before click() returns
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:184 > mx-switch activation > should fire input and change after the window's click listeners and before dispatchEvent() returns
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:208 > mx-switch activation > should fire composed input and uncomposed change, both bubbling
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:226 > mx-switch activation > should prevent Space's keydown default, which scrolls the page
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:246 > mx-switch activation > should match :state(pressed) while Space is held down
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:262 > mx-switch activation > should neither be pressed nor draw a pressed handle once disabled while Space is held
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:363 > mx-switch click > should give each listener the press’s own click once, with Shift held, on the target
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:363 > mx-switch click > should give each listener the press’s own click once, with Shift held, on the track
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:392 > mx-switch click > should fire neither input nor change when a window capture listener cancels a press on the target
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:392 > mx-switch click > should fire neither input nor change when a window capture listener cancels a press on the track
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:407 > mx-switch click > should fire input and change when a window capture listener stops a press on the target
+    < ✓ |browser/material-x (chromium)| tests/switch/switch.browser.test.ts:407 > mx-switch click > should fire input and change when a window capture listener stops a press on the track
+  mutation:  .scripts/vitest-config.ts | 1 -
+  mutation:  1 file changed, 1 deletion(-)
+chromium, m2, with: exit 1 after 46 s
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  Test Files  4 failed | 3 passed (7)
+  Tests  1 failed | 149 passed (150)
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore-a11y.browser.test.ts
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore.browser.test.ts
+  FAIL  |spec/material-x (chromium)| tests/core/elements/checkbox-radio.spec.browser.test.ts
+  FAIL  |spec/material-x (chromium)| tests/switch/switch.spec.browser.test.ts:186 > mx-switch track contract > should be the track’s width and height
+  rows of the other four files: 150, passed 149, failed 1, skipped 0
+  overlay lines: 6
+  rows whose result differs from the run without the error (< without, > with):
+    0a1
+    > × |spec/material-x (chromium)| tests/switch/switch.spec.browser.test.ts:186 > mx-switch track contract > should be the track’s width and height
+    79d79
+    < ✓ |spec/material-x (chromium)| tests/switch/switch.spec.browser.test.ts:186 > mx-switch track contract > should be the track’s width and height
+firefox, repair, without: exit 0 after 27 s
+  Test Files  7 passed (7)
+  Tests  269 passed | 30 skipped (299)
+  rows of the other four files: 150, passed 139, failed 0, skipped 11
+  overlay lines: 0
+firefox, repair, with: exit 1 after 19 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  139 passed | 11 skipped (150)
+  FAIL  |browser/material-x/firefox (firefox)| tests/core/elements/CheckableCore-a11y.browser.test.ts
+  FAIL  |browser/material-x/firefox (firefox)| tests/core/elements/CheckableCore.browser.test.ts
+  FAIL  |spec/material-x/firefox (firefox)| tests/core/elements/checkbox-radio.spec.browser.test.ts
+  rows of the other four files: 150, passed 139, failed 0, skipped 11
+  overlay lines: 0
+  each row of the other four files has its result without the error
+  mutation:  .scripts/vitest-config.ts | 1 -
+  mutation:  1 file changed, 1 deletion(-)
+firefox, m1, with: exit 124 after 420 s
+  rows of the other four files: 13, passed 0, failed 13, skipped 0
+  overlay lines: 39
+  rows whose result differs from the run without the error (< without, > with):
+    1,150c1,13
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:104 > mx-switch accessibility tree > should have no node inside the switch
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:115 > mx-switch accessibility tree > should keep its icons’ glyph names out of the tree
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:128 > mx-switch accessibility tree > should follow checked with its checked state
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:138 > mx-switch accessibility tree > should be disabled while disabled
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:144 > mx-switch accessibility tree > should be disabled in a disabled fieldset
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:152 > mx-switch accessibility tree > should be invalid while error is set
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a <label for>
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a host aria-label
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a host aria-labelledby
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:88 > mx-switch accessibility tree > should be one switch named by a wrapping <label>
+    < ↓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:96 > mx-switch accessibility tree > should have no node between the switch and its parent
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:160 > mx-switch accessibility through the platform > should be a switch, unchecked until checked
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:175 > mx-switch accessibility through the platform > should be disabled through its internals while its own or a fieldset’s disabled is set
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:193 > mx-switch accessibility through the platform > should give its internals aria-invalid and aria-required
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-a11y.browser.test.ts:204 > mx-switch accessibility through the platform > should leave the host’s ARIA attributes to the consumer
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:110 > mx-switch motion > under reduced motion > should run no transition of the handle when checked changes
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:117 > mx-switch motion > under reduced motion > should run no transition of the handle when pressed
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:126 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:91 > mx-switch motion > should move and resize the handle on the fast spatial duration when checked changes
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:99 > mx-switch motion > should resize the handle on the fast spatial duration when pressed
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Enter
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Space
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a click on its <label for>
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a press
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:113 > mx-switch activation > should change neither checked nor its state when activated
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:123 > mx-switch activation > should fire neither input nor change when a listener cancels the click
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:140 > mx-switch activation > should fire input and change when a listener stops the click
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:184 > mx-switch activation > should fire input and change after the window's click listeners and before click() returns
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:184 > mx-switch activation > should fire input and change after the window's click listeners and before dispatchEvent() returns
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:208 > mx-switch activation > should fire composed input and uncomposed change, both bubbling
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:226 > mx-switch activation > should prevent Space's keydown default, which scrolls the page
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:246 > mx-switch activation > should match :state(pressed) while Space is held down
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:262 > mx-switch activation > should neither be pressed nor draw a pressed handle once disabled while Space is held
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:363 > mx-switch click > should give each listener the press’s own click once, with Shift held, on the target
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:363 > mx-switch click > should give each listener the press’s own click once, with Shift held, on the track
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:392 > mx-switch click > should fire neither input nor change when a window capture listener cancels a press on the target
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:392 > mx-switch click > should fire neither input nor change when a window capture listener cancels a press on the track
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:407 > mx-switch click > should fire input and change when a window capture listener stops a press on the target
+    < ✓ |browser/material-x/firefox (firefox)| tests/switch/switch.browser.test.ts:407 > mx-switch click > should fire input and change when a window capture listener stops a press on the track
+  mutation:  .scripts/vitest-config.ts | 1 -
+  mutation:  1 file changed, 1 deletion(-)
+firefox, m2, with: exit 1 after 18 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  139 passed | 11 skipped (150)
+  FAIL  |browser/material-x/firefox (firefox)| tests/core/elements/CheckableCore-a11y.browser.test.ts
+  FAIL  |browser/material-x/firefox (firefox)| tests/core/elements/CheckableCore.browser.test.ts
+  FAIL  |spec/material-x/firefox (firefox)| tests/core/elements/checkbox-radio.spec.browser.test.ts
+  rows of the other four files: 150, passed 139, failed 0, skipped 11
+  overlay lines: 0
+  each row of the other four files has its result without the error
+webkit, repair, without: exit 0 after 17 s
+  Test Files  7 passed (7)
+  Tests  268 passed | 31 skipped (299)
+  rows of the other four files: 150, passed 138, failed 0, skipped 12
+  overlay lines: 0
+webkit, repair, with: exit 1 after 14 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  138 passed | 12 skipped (150)
+  FAIL  |browser/material-x/webkit (webkit)| tests/core/elements/CheckableCore-a11y.browser.test.ts
+  FAIL  |browser/material-x/webkit (webkit)| tests/core/elements/CheckableCore.browser.test.ts
+  FAIL  |spec/material-x/webkit (webkit)| tests/core/elements/checkbox-radio.spec.browser.test.ts
+  rows of the other four files: 150, passed 138, failed 0, skipped 12
+  overlay lines: 0
+  each row of the other four files has its result without the error
+  mutation:  .scripts/vitest-config.ts | 1 -
+  mutation:  1 file changed, 1 deletion(-)
+webkit, m1, with: exit 124 after 420 s
+  rows of the other four files: 33, passed 0, failed 22, skipped 11
+  overlay lines: 66
+  rows whose result differs from the run without the error (< without, > with):
+    0a1,22
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:160 > mx-switch accessibility through the platform > should be a switch, unchecked until checked
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:175 > mx-switch accessibility through the platform > should be disabled through its internals while its own or a fieldset’s disabled is set
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:193 > mx-switch accessibility through the platform > should give its internals aria-invalid and aria-required
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:204 > mx-switch accessibility through the platform > should leave the host’s ARIA attributes to the consumer
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:110 > mx-switch motion > under reduced motion > should run no transition of the handle when checked changes
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:117 > mx-switch motion > under reduced motion > should run no transition of the handle when pressed
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:126 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:91 > mx-switch motion > should move and resize the handle on the fast spatial duration when checked changes
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:99 > mx-switch motion > should resize the handle on the fast spatial duration when pressed
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Enter
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Space
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a click on its <label for>
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a press
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:113 > mx-switch activation > should change neither checked nor its state when activated
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:123 > mx-switch activation > should fire neither input nor change when a listener cancels the click
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:140 > mx-switch activation > should fire input and change when a listener stops the click
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:184 > mx-switch activation > should fire input and change after the window's click listeners and before click() returns
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:184 > mx-switch activation > should fire input and change after the window's click listeners and before dispatchEvent() returns
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:208 > mx-switch activation > should fire composed input and uncomposed change, both bubbling
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:226 > mx-switch activation > should prevent Space's keydown default, which scrolls the page
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:246 > mx-switch activation > should match :state(pressed) while Space is held down
+    > × |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:262 > mx-switch activation > should neither be pressed nor draw a pressed handle once disabled while Space is held
+    12,150d33
+    < ↓ |spec/material-x/webkit (webkit)| tests/switch/switch.spec.browser.test.ts:503 > mx-switch focus indicator contract > should outline the focused track in Highlight in forced colours
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:160 > mx-switch accessibility through the platform > should be a switch, unchecked until checked
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:175 > mx-switch accessibility through the platform > should be disabled through its internals while its own or a fieldset’s disabled is set
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:193 > mx-switch accessibility through the platform > should give its internals aria-invalid and aria-required
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-a11y.browser.test.ts:204 > mx-switch accessibility through the platform > should leave the host’s ARIA attributes to the consumer
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:110 > mx-switch motion > under reduced motion > should run no transition of the handle when checked changes
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:117 > mx-switch motion > under reduced motion > should run no transition of the handle when pressed
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:126 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:91 > mx-switch motion > should move and resize the handle on the fast spatial duration when checked changes
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:99 > mx-switch motion > should resize the handle on the fast spatial duration when pressed
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Enter
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on Space
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a click on its <label for>
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:104 > mx-switch activation > should fire click, input and change on a press
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:113 > mx-switch activation > should change neither checked nor its state when activated
+    < ✓ |browser/material-x/webkit (webkit)| tests/switch/switch.browser.test.ts:123 > mx-switch activation > should fire neither input nor change when a listener cancels the click
+  mutation:  .scripts/vitest-config.ts | 1 -
+  mutation:  1 file changed, 1 deletion(-)
+webkit, m2, with: exit 1 after 45 s
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  Test Files  4 failed | 3 passed (7)
+  Tests  1 failed | 137 passed | 12 skipped (150)
+  FAIL  |browser/material-x/webkit (webkit)| tests/core/elements/CheckableCore-a11y.browser.test.ts
+  FAIL  |browser/material-x/webkit (webkit)| tests/core/elements/CheckableCore.browser.test.ts
+  FAIL  |spec/material-x/webkit (webkit)| tests/core/elements/checkbox-radio.spec.browser.test.ts
+  FAIL  |spec/material-x/webkit (webkit)| tests/switch/switch.spec.browser.test.ts:186 > mx-switch track contract > should be the track’s width and height
+  rows of the other four files: 150, passed 137, failed 1, skipped 12
+  overlay lines: 6
+  rows whose result differs from the run without the error (< without, > with):
+    0a1
+    > × |spec/material-x/webkit (webkit)| tests/switch/switch.spec.browser.test.ts:186 > mx-switch track contract > should be the track’s width and height
+    80d80
+    < ✓ |spec/material-x/webkit (webkit)| tests/switch/switch.spec.browser.test.ts:186 > mx-switch track contract > should be the track’s width and height
+
+# The reviewer's follow-up: m2 in Chromium with VITEST_MAX_WORKERS=1, one file at a time, as Firefox's projects run.
+  mutation:  .scripts/vitest-config.ts | 1 -
+  mutation:  1 file changed, 1 deletion(-)
+chromium, m2, with: exit 1 after 18 s
+  Test Files  3 failed | 4 passed (7)
+  Tests  150 passed (150)
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore-a11y.browser.test.ts
+  FAIL  |browser/material-x (chromium)| tests/core/elements/CheckableCore.browser.test.ts
+  FAIL  |spec/material-x (chromium)| tests/core/elements/checkbox-radio.spec.browser.test.ts
+  rows of the other four files: 150, passed 150, failed 0, skipped 0
+  overlay lines: 0
+  each row of the other four files has its result without the error
