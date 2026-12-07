@@ -43,7 +43,7 @@
 
 - **The `budget` docblock** now says: _"each change the owner approves moves every ceiling, and the control, to its reading (`drag:DRD-68`), and a change that grows no row moves each ceiling above its reading down to it (`drag:DRD-76`). After release, a reading over its ceiling is a decision again."_ That is property 5's rule, and it names both decisions.
 - **`DRD-76`'s status** gives the date, the architect, the cause (#620's recheck, whose relative link resolves) and the number's source. It says that it amends `DRD-68` property 3 and nothing else, and ends with _"**Implemented** by #637."_ The earlier sentence, _"Not implemented yet: the pull request that implements it names itself here."_, stays as the status at decision, which is how `repo:RD-125`'s status adds _Implemented_ after _unimplemented_.
-- **`DRD-68`'s status** ends with _"**Property 3 is amended on 2026-12-07 by [`DRD-76`](DRD-76.md):** …"_, and the link resolves.
+- **`DRD-68`'s status** ends with _"**Property 3 is amended on 2026-12-07 by `DRD-76`:** …"_, and the link resolves.
 
 ## CI
 
