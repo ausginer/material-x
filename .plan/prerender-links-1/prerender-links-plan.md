@@ -131,6 +131,7 @@ The architect recommends this. The implementer may take another that keeps `RD-1
   - each host's marker names exactly the states that `:state()` matches on it after the upgrade;
   - each registered property is an `@property` rule in `<head>`: the elevated link button's `box-shadow` before the upgrade (PL-3) and a Node row that lists them;
   - a fixture page with an element that is never defined fails the build, and so does one whose script writes an attribute on a host or whose sheet is changed by `insertRule`, and the failure names it;
+  - a fixture element that opens a popover of its own root on its connection, as `mx-top-app-bar` does, is serialized without a failure: its popover is closed before the upgrade and open after it. _(Added 2026-12-07 with `RD-143`'s second amendment of that day.)_
   - each serialized page, without its roots, markers and `@property` rules, parses as the page that the build wrote, and two serializations of one build give the same bytes.
 
 ### The prototype, P2
