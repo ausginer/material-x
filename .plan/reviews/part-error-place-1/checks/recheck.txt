@@ -1,0 +1,20 @@
+# The recheck of #608 at 3ebcd887b in /workspaces/worktrees/e, 2026-12-07: probes/run.sh <variant>, the plugin's tests (314 rows) with
+# probes/place-cases.node.test.ts.txt copied in (9 rows). Only the plugin's own failing rows are listed; the reviewer's cases fail as at d543f0e97.
+== repair
+  Tests  323 passed (323)
+== m1
+  Tests  12 failed | 311 passed (323)
+  × |node| tests/parts.node.test.ts:385 > build errors of parts > in a build, a misuse in a part's module > should name its place in the file as written when the part's module lowers an @attribute accessor above it
+  × |node| tests/parts.node.test.ts:429 > build errors of parts > in a build, a misuse in a part's module > should name its line and column in the file as written when it is after a trait with @attribute accessors on its line
+  × |node| tests/parts.node.test.ts:429 > build errors of parts > in a build, a misuse in a part's module > should name its line and column in the file as written when it is on the line of the import that loses attribute
+== m2
+  Tests  5 failed | 318 passed (323)
+  × |node| tests/parts.node.test.ts:429 > build errors of parts > in a build, a misuse in a part's module > should name its line and column in the file as written when it is after a trait with @attribute accessors on its line
+  × |node| tests/parts.node.test.ts:429 > build errors of parts > in a build, a misuse in a part's module > should name its line and column in the file as written when it is on the line of the import that loses attribute
+== m3
+  Tests  2 failed | 321 passed (323)
+  × |node| tests/parts.node.test.ts:429 > build errors of parts > in a build, a misuse in a part's module > should name its line and column in the file as written when it is on the line of the import that loses attribute
+
+# verify run 47815489563 on 3ebcd887b: success. scope: mode: full, because 3ebcd887b89616b1b1b98a93a04dbfda7d2c95c0's message carries no [noci]
+# chromium job 146617093054: Test Files 310 passed (310); ✓ node/vite-traits-plugin tests/parts.node.test.ts (34 tests)
+# firefox job 146617093086: Test Files 215 passed | 1 skipped (216); webkit job 146617093167: Test Files 214 passed | 2 skipped (216)
