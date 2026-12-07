@@ -1,6 +1,6 @@
 # Reduced motion in material-x — plan
 
-**Status: planned 2026-12-07 by the architect, on `material-x/reduced-motion-1` from `ac309bf46`, on the coordinator's task for #183. The contract is #183's body from revision 1, which names [`repo:RD-148`](../decisions/RD-148.md) and `repo:RD-84` property 4. No owner question is open. Next: an implementer, on this branch.**
+**Status: planned 2026-12-07 by the architect, on `material-x/reduced-motion-1` from `ac309bf46`, on the coordinator's task for #183. The contract is to be #183's body at revision 1, which names [`repo:RD-148`](../decisions/RD-148.md) and `repo:RD-84` property 4. That revision is [drafted](issue-183-r1-draft.md) and not posted: writing to #183 was refused by this session's permission settings. Until it is posted, #183 is at revision 0, whose property 1 contradicts `RD-84` property 4, so the implementation waits for it. No owner question is open. Next: revision 1 posted by an architect, then an implementer, on this branch.**
 
 The plan holds the readings, the design and the work list. It restates no property and no witness: those are `RD-148`'s and #183's.
 
