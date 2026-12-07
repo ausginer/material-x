@@ -91,6 +91,7 @@ export function useListItemBehavior(
       writer = next;
       sort();
     },
+    handle: () => item?.handle() ?? null,
   });
 
   use(host, {
