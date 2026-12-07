@@ -1,0 +1,57 @@
+// Probe for the feature proof of #577: the computed outline of each element's
+// host and of its focus indicator, keyboard-focused by Tab, in one engine.
+// node outline.ts <packages/material-x> <engine>
+import { rolldown } from 'rolldown';
+import { chromium, firefox, webkit } from 'playwright';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [MX, ENGINE] = process.argv.slice(2) as [string, string];
+const dir = await mkdtemp(join(tmpdir(), 'outline-'));
+const entry = join(dir, 'entry.js');
+await writeFile(
+  entry,
+  ['checkbox/checkbox.js', 'radio/radio.js', 'switch/switch.js']
+    .map((f) => `import ${JSON.stringify(join(MX, f))};`)
+    .join('\n'),
+);
+const build = await rolldown({ input: entry, platform: 'browser' });
+const { output } = await build.generate({ format: 'iife' });
+const code = output.map((c) => ('code' in c ? c.code : '')).join('\n');
+const file = join(dir, 'index.html');
+await writeFile(
+  file,
+  `<!doctype html><html><body><button id="start">start</button>
+<mx-checkbox aria-label="c"></mx-checkbox><mx-radio aria-label="r"></mx-radio><mx-switch aria-label="s"></mx-switch>
+<script>${code}</script></body></html>`,
+);
+const browser = await { chromium, firefox, webkit }[ENGINE]!.launch();
+const page = await browser.newPage();
+await page.goto(pathToFileURL(file).href);
+await page.evaluate(() =>
+  Promise.all(['mx-checkbox', 'mx-radio', 'mx-switch'].map((t) => customElements.whenDefined(t))),
+);
+console.log(`# engine ${ENGINE} ${browser.version()}`);
+await page.focus('#start');
+for (const tag of ['mx-checkbox', 'mx-radio', 'mx-switch']) {
+  await page.keyboard.press('Tab');
+  console.log(
+    ' ',
+    JSON.stringify(
+      await page.evaluate((t) => {
+        const host = document.querySelector(t)!;
+        const s = getComputedStyle(host);
+        return {
+          tag: t,
+          focused: document.activeElement === host,
+          focusVisible: host.matches(':focus-visible'),
+          hostOutline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`,
+        };
+      }, tag),
+    ),
+  );
+}
+await browser.close();
+await rm(dir, { recursive: true });

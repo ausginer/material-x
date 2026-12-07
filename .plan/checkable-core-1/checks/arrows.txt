@@ -1,0 +1,115 @@
+# node .plan/checkable-core-1/probes/arrows.ts <packages/material-x> <engine>
+# run 2026-12-06 by the architect in slot e on material-x/checkable-core-1 at 78e43f05b (origin/main), built with aube exec just build in packages/core and packages/material-x; Playwright's Chromium 158.0.8127.18, Firefox 159.0 and WebKit 27.2
+# The first control of each form focused with focus(), then the key. The list is the form's submit and each control's click, input and change, numbered by its place in the form; then each control's checked (the inner input's for mx-*) and where the focus is.
+
+# engine chromium 158.0.8127.18
+  mx-checkbox, alone             focus input  ArrowDown  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowRight [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowUp    [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  Home       [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  End        [] {"first":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  End        [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowDown  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowRight [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowUp    [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  Home       [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  End        [] {"first":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  End        [] {"first":false,"second":false,"focus":"first"}
+  native radio, alone            focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowRight [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself Home       [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself End        [] {"first":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowDown  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowRight ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowUp    ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowLeft  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself End        [] {"first":false,"second":false,"focus":"first"}
+# engine firefox 159.0
+  mx-checkbox, alone             focus input  ArrowDown  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowRight [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowUp    [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  Home       [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  End        [] {"first":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  End        [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowDown  ["click0","input0","change0"] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowRight ["click0","input0","change0"] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowUp    ["click0","input0","change0"] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowLeft  ["click0","input0","change0"] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  Home       [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  End        [] {"first":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowDown  ["click0","input0","change0"] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowRight ["click0","input0","change0"] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowUp    ["click0","input0","change0"] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowLeft  ["click0","input0","change0"] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  End        [] {"first":false,"second":false,"focus":"first"}
+  native radio, alone            focus itself ArrowDown  ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself ArrowRight ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself ArrowUp    ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself ArrowLeft  ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself Home       [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself End        [] {"first":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowDown  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowRight ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowUp    ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowLeft  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself End        [] {"first":false,"second":false,"focus":"first"}
+# engine webkit 27.2
+  mx-checkbox, alone             focus input  ArrowDown  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowRight [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowUp    [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  Home       [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus input  End        [] {"first":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus input  End        [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowDown  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowRight [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowUp    [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  Home       [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus input  End        [] {"first":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus input  End        [] {"first":false,"second":false,"focus":"first"}
+  native radio, alone            focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowRight [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself Home       [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself End        [] {"first":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowDown  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowRight ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself End        [] {"first":false,"second":false,"focus":"first"}

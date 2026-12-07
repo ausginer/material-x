@@ -38,9 +38,13 @@ describe('no context links a parent and its children', () => {
   });
 });
 
-/** The package-internal accessors of `repo:RD-126` property 5. */
+/**
+ * The package-internal accessors of `repo:RD-126` property 5, and the menu's
+ * accessor to its items' labels (#573).
+ */
 const ACCESSORS = [
   'groupMembers',
+  'menuItemLabels',
   'optionReceivers',
   'listItems',
   'navigationItems',

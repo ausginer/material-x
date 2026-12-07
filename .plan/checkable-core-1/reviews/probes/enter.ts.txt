@@ -1,0 +1,96 @@
+// Feature proof of #577: the plan's probe, run on the moved elements at 7ef192269.
+// Probe for the plan of repo:RD-133 (#562), its "Not read": whether `Enter` on
+// today's mx-checkbox or mx-radio submits its form, in each engine, beside a
+// native checkbox and radio, and mx-switch, whose core the two move onto.
+// Each control is alone in its own form, with a submit button and without one.
+// The probe focuses the element with `focus()` and presses `Enter` through
+// Playwright, then reads the form's `submit` events and the host's `click`,
+// `input` and `change`.
+//
+// node enter.ts <packages/material-x> <engine>
+import { rolldown } from 'rolldown';
+import { chromium, firefox, webkit } from 'playwright';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [MX, ENGINE] = process.argv.slice(2) as [string, string];
+
+const CONTROLS: Readonly<Record<string, string>> = {
+  'mx-checkbox': '<mx-checkbox name="c" aria-label="x"></mx-checkbox>',
+  'mx-radio': '<mx-radio name="r" aria-label="x"></mx-radio>',
+  'mx-switch': '<mx-switch name="s" aria-label="x"></mx-switch>',
+  'native checkbox': '<input type="checkbox" name="c" aria-label="x">',
+  'native radio': '<input type="radio" name="r" aria-label="x">',
+};
+
+const BODY = Object.entries(CONTROLS)
+  .flatMap(([label, html], i) => [
+    `<form data-label="${label}, a submit button" id="f${i}s">${html}<button>Submit</button></form>`,
+    `<form data-label="${label}, no submit button" id="f${i}n">${html}</form>`,
+  ])
+  .join('\n');
+
+async function bundle(): Promise<string> {
+  const dir = await mkdtemp(join(tmpdir(), 'enter-'));
+  const entry = join(dir, 'entry.js');
+  await writeFile(
+    entry,
+    ['checkbox/checkbox.js', 'radio/radio.js', 'switch/switch.js']
+      .map((f) => `import ${JSON.stringify(join(MX, f))};`)
+      .join('\n'),
+  );
+  const build = await rolldown({ input: entry, platform: 'browser' });
+  const { output } = await build.generate({ format: 'iife' });
+  await rm(dir, { recursive: true });
+  return output
+    .filter((c) => c.type === 'chunk')
+    .map((c) => (c as { code: string }).code)
+    .join('\n');
+}
+
+const SETUP = `window.__log = {};
+for (const form of document.forms) {
+  const log = (window.__log[form.dataset.label] = []);
+  const control = form.firstElementChild;
+  form.addEventListener('submit', (e) => { e.preventDefault(); log.push('submit'); });
+  for (const type of ['click', 'input', 'change']) {
+    control.addEventListener(type, () => log.push(type));
+  }
+}
+window.__ready = Promise.all(['mx-checkbox', 'mx-radio', 'mx-switch'].map((t) => customElements.whenDefined(t)))
+  .then(() => new Promise((r) => setTimeout(r, 200)));`;
+
+const dir = await mkdtemp(join(tmpdir(), 'enter-page-'));
+const file = join(dir, 'index.html');
+await writeFile(
+  file,
+  `<!doctype html><html><head><meta charset="utf-8"></head><body>${BODY}
+<script>${await bundle()}</script><script>${SETUP}</script></body></html>`,
+);
+
+const browser = await { chromium, firefox, webkit }[ENGINE]!.launch();
+const page = await browser.newPage();
+await page.goto(pathToFileURL(file).href);
+await page.evaluate(() => (window as any).__ready);
+console.log(`# engine ${ENGINE} ${browser.version()}`);
+const labels: string[] = await page.evaluate(() =>
+  [...document.forms].map((f) => f.dataset['label']!),
+);
+for (const [i, label] of labels.entries()) {
+  const focused = await page.evaluate((index) => {
+    const control = document.forms[index]!.firstElementChild as HTMLElement;
+    control.focus();
+    const active = document.activeElement;
+    return active === control
+      ? (control.shadowRoot?.activeElement?.localName ?? 'itself')
+      : String(active?.localName);
+  }, i);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(100);
+  const log = await page.evaluate((l) => (window as any).__log[l], label);
+  console.log(`  ${label.padEnd(36)} focus ${focused.padEnd(7)} ${JSON.stringify(log)}`);
+}
+await browser.close();
+await rm(dir, { recursive: true });

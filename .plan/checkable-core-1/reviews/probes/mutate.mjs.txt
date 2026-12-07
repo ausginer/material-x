@@ -1,0 +1,67 @@
+// Applies one named mutation to material-x's sources in slot e, each
+// replacement exactly as often as stated, and fails if its text isn't found.
+// Usage: node mutate.mjs <name>
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const SRC = '/workspaces/worktrees/e/packages/material-x/src/';
+const CORE = 'core/elements/CheckableCore.ts';
+const CB = 'checkbox/checkbox.ts';
+const RA = 'radio/radio.ts';
+
+const CB_BEHAVIOR = `    useCheckableBehavior(
+      this,
+      root.querySelector<HTMLButtonElement>('#activator')!,
+      root.querySelector<HTMLElement>('.indicator')!,
+      [],
+      true,
+    );
+`;
+
+const M = {
+  // The plan's witnesses.
+  'role-checkbox': [[CB, "{ role: 'checkbox' }", '{}']],
+  'role-radio': [[RA, "{ role: 'radio' }", '{}']],
+  'activator-visible': [
+    ['checkbox/checkbox.tpl.html', '  aria-hidden="true"\n', ''],
+  ],
+  'mixed-branch': [
+    [
+      CB,
+      "innards.ariaChecked = this.indeterminate ? 'mixed' : String(this.checked);",
+      'innards.ariaChecked = String(this.checked);',
+    ],
+  ],
+  // The checkbox's attribute handlers registered before the core's.
+  'handler-order': [
+    [CB, CB_BEHAVIOR, ''],
+    [CB, "    });\n  }\n}\n\ncustomElements.define('mx-checkbox'", `    });\n${CB_BEHAVIOR}  }\n}\n\ncustomElements.define('mx-checkbox'`],
+  ],
+  'delegates-focus': [
+    [CORE, '    [pressTargetStyles, activatorStyles, ...styles],\n    init,', '    [pressTargetStyles, activatorStyles, ...styles],\n    { delegatesFocus: true, ...init },'],
+  ],
+  'enter-checkbox': [[CB, '      [],\n      true,', "      ['Enter'],\n      true,"]],
+  'enter-radio': [[RA, '      [],\n      false,', "      ['Enter'],\n      false,"]],
+  'radio-fires': [[RA, '      [],\n      false,', '      [],\n      true,']],
+  'part-impl': [
+    ['checkbox/checkbox.tpl.html', '  class="activator"\n', '  class="activator"\n  part="impl"\n'],
+  ],
+  // The reviewer's.
+  'arrow-radio': [[RA, '      [],\n      false,', "      ['ArrowDown'],\n      false,"]],
+  'no-focus-move': [[CORE, '      focusin() {\n        host.focus();\n      },', '      focusin() {},']],
+  'space-guard': [[CORE, '        if (isSpaceDown) {', '        if (true) {']],
+  'after-content': [
+    ['checkbox/styles/default/main.styles.css', "content: '' / '';", "content: '';"],
+  ],
+};
+
+const name = process.argv[2];
+const steps = M[name];
+if (!steps) throw new Error(`unknown ${name}`);
+for (const [file, from, to, count = 1] of steps) {
+  const path = SRC + file;
+  const text = readFileSync(path, 'utf8');
+  const found = text.split(from).length - 1;
+  if (found !== count) throw new Error(`${name}: ${file}: found ${found}, expected ${count}`);
+  writeFileSync(path, text.replaceAll(from, to));
+}
+console.log(`applied ${name}`);

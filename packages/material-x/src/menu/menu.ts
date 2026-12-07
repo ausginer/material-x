@@ -14,10 +14,11 @@ import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import { useCore } from '../core/utils/useCore.ts';
-import MenuItem, { label } from './menu-item.ts';
+import MenuItem from './menu-item.ts';
 import type { MenuLike, MenuLikeProps } from './menu-like.ts';
 import menuTemplate from './menu.tpl.html' with { type: 'html' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
+import { menuItemLabels } from './utils.ts';
 
 export type { MenuColor } from './menu-like.ts';
 export type {
@@ -133,7 +134,9 @@ export default class Menu extends MenuConstructor {
     ]);
 
     const slot = root.querySelector('slot')!;
-    const typeahead = new Typeahead<MenuItem>(label);
+    const typeahead = new Typeahead<MenuItem>((item) =>
+      menuItemLabels.get(item)!(),
+    );
     const innards = internals(this);
     // Ends the window's listener for presses, while the menu is open.
     let presses: AbortController | undefined;

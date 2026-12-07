@@ -172,9 +172,9 @@ mx-navigation-rail {
 
 /*
  * Before the upgrade, the rail, the bar, the FAB and the items take the boxes
- * that their shadow trees give them after: the rail's items are 96×64, with
- * the label under the icon, in a collapsed rail, and 220×56, with the label
- * beside it, in an expanded one. The bar's items share its width.
+ * that their shadow trees give them after. The rail is collapsed on every page
+ * (`repo:RD-141`), so its items are 96×64, with the label under the icon. The
+ * bar's items share its width.
  */
 mx-navigation-rail:where(:not(:defined)) {
   display: flex;
@@ -234,38 +234,6 @@ mx-navigation-rail:not(:defined) > mx-navigation-item {
   > mx-navigation-item
   > mx-icon {
   margin-block-end: 4px;
-}
-
-mx-navigation-rail[data-expandable]:not(:defined) {
-  @media (width >= 840px) {
-    gap: 0;
-    inline-size: 220px;
-
-    & > mx-link-fab {
-      flex-direction: row;
-      gap: 8px;
-      inline-size: auto;
-      margin-block-end: 40px;
-      padding-inline: 16px;
-      font-size: var(--md-sys-typescale-title-medium-size);
-      line-height: 20px;
-      letter-spacing: var(--md-sys-typescale-title-medium-tracking);
-    }
-
-    & > mx-navigation-item {
-      flex-direction: row;
-      gap: 8px;
-      min-block-size: 56px;
-      padding: 0 36px;
-      font-size: var(--md-sys-typescale-label-large-size);
-      line-height: var(--md-sys-typescale-label-large-line-height);
-      letter-spacing: var(--md-sys-typescale-label-large-tracking);
-    }
-
-    & > mx-navigation-item > mx-icon {
-      margin-block-end: 0;
-    }
-  }
 }
 
 mx-navigation-bar {

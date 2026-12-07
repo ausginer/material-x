@@ -1,0 +1,113 @@
+# verify run 47695247149 on 7ef192269 (pull_request): conclusion failure; chromium fails, firefox and webkit pass. Each job's affected files and totals, from gh api .../actions/jobs/<id>/logs, colour codes stripped.
+
+## chromium (job 146226922630)
+ ✓  browser/material-x (chromium)  tests/switch/switch.browser.test.ts (58 tests) 4685ms
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (126 tests) 12296ms
+ ✓  browser/material-x (chromium)  tests/core/elements/CheckableCore.browser.test.ts (112 tests) 7474ms
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple.browser.test.ts (30 tests) 18269ms
+ ✓  browser/material-x (chromium)  tests/validatable.browser.test.ts (132 tests) 6771ms
+ ✓  browser/material-x (chromium)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 33741ms
+ ✓  browser/material-x (chromium)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests) 1979ms
+ ✓  browser/material-x (chromium)  tests/switch/switch-a11y.browser.test.ts (15 tests) 961ms
+ ✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (16 tests) 858ms
+ ✓  browser/material-x (chromium)  tests/switch/switch-motion.browser.test.ts (5 tests) 755ms
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests) 2000ms
+ ✓  browser/material-x (chromium)  tests/preflight-restore.browser.test.ts (3 tests) 169ms
+ ✓  browser/material-x (chromium)  tests/radio/radio.browser.test.ts (3 tests) 162ms
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 193ms
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 91ms
+ ✓  spec/material-x (chromium)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests) 20424ms
+ ✓  spec/material-x (chromium)  tests/switch/switch.spec.browser.test.ts (72 tests) 7671ms
+ ✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2940ms
+ ✓  spec/material-x (chromium)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 7561ms
+ ✓  spec/material-x (chromium)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 366ms
+ ✓  spec/material-x (chromium)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 324ms
+ ✓  spec/material-x (chromium)  tests/core/press-target.spec.browser.test.ts (33 tests) 1724ms
+ ✓  visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts (27 tests) 4340ms
+ ✓  visual/material-x (chromium)  tests/switch/switch.visual.browser.test.ts (10 tests) 2059ms
+ ❯  visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts (5 tests | 1 failed) 1062ms
+ ❯  visual/material-x (chromium)  tests/radio/radio.visual.browser.test.ts (4 tests | 1 failed) 919ms
+ ✓  browser/core (chromium)  tests/traits/validatable.browser.test.ts (19 tests) 9ms
+ ✓  node/material-x  tests/preflight-restore.node.test.ts (1 test) 6ms
+ ✓  declaration/core   TS  tests/traits/validatable.declaration.test.ts (4 tests)
+ ❯ tests/checkbox/checkbox.visual.browser.test.ts:111:8
+ ❯ tests/radio/radio.visual.browser.test.ts:98:8
+ ❯ tests/checkbox/checkbox.visual.browser.test.ts:111:8
+ ❯ tests/radio/radio.visual.browser.test.ts:98:8
+375 pixels (ratio 0.08) differ.
+370 pixels (ratio 0.08) differ.
+ Test Files  2 failed | 286 passed (288)
+      Tests  2 failed | 10032 passed | 25 skipped (10059)
+375 pixels (ratio 0.08) differ.
+370 pixels (ratio 0.08) differ.
+
+## firefox (job 146226922651)
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch.browser.test.ts (58 tests) 4279ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/elements/CheckableCore.browser.test.ts (112 tests) 6656ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple.browser.test.ts (30 tests) 18063ms
+ ✓  browser/material-x/firefox (firefox)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 28679ms
+ ✓  browser/material-x/firefox (firefox)  tests/validatable.browser.test.ts (132 tests | 9 skipped) 6166ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests | 19 skipped) 632ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped) 237ms
+ ✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (16 tests) 826ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-motion.browser.test.ts (5 tests) 688ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests) 1474ms
+ ✓  browser/material-x/firefox (firefox)  tests/preflight-restore.browser.test.ts (3 tests) 172ms
+ ✓  browser/material-x/firefox (firefox)  tests/radio/radio.browser.test.ts (3 tests) 173ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 218ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 94ms
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests) 20279ms
+ ✓  spec/material-x/firefox (firefox)  tests/switch/switch.spec.browser.test.ts (72 tests) 6438ms
+ ✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2281ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 6826ms
+ ✓  spec/material-x/firefox (firefox)  tests/radio/radio.spec.browser.test.ts (4 tests) 405ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/press-target.spec.browser.test.ts (33 tests) 1693ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 337ms
+ ✓  browser/core/firefox (firefox)  tests/traits/validatable.browser.test.ts (19 tests) 9ms
+ Test Files  205 passed | 1 skipped (206)
+      Tests  7922 passed | 1 expected fail | 366 skipped (8289)
+
+## webkit (job 146226922578)
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch.browser.test.ts (58 tests) 4164ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/elements/CheckableCore.browser.test.ts (112 tests) 6297ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests) 18783ms
+ ✓  browser/material-x/webkit (webkit)  tests/validatable.browser.test.ts (132 tests | 9 skipped) 6125ms
+ ✓  browser/material-x/webkit (webkit)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 28789ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests | 19 skipped) 625ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped) 216ms
+ ✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (16 tests) 806ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-motion.browser.test.ts (5 tests) 721ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests) 2187ms
+ ✓  browser/material-x/webkit (webkit)  tests/preflight-restore.browser.test.ts (3 tests) 177ms
+ ✓  browser/material-x/webkit (webkit)  tests/radio/radio.browser.test.ts (3 tests) 179ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (2 tests) 214ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 127ms
+ ✓  spec/material-x/webkit (webkit)  tests/switch/switch.spec.browser.test.ts (72 tests | 1 skipped) 6368ms
+ ✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2235ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/focus-layer.spec.browser.test.ts (74 tests) 6610ms
+ ✓  spec/material-x/webkit (webkit)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 292ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 346ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/press-target.spec.browser.test.ts (33 tests) 1754ms
+ ✓  browser/core/webkit (webkit)  tests/traits/validatable.browser.test.ts (19 tests) 9ms
+ Test Files  204 passed | 2 skipped (206)
+      Tests  7686 passed | 7 expected fail | 596 skipped (8289)
+
+## The focused visual rows: reference (tests/*/__screenshots__) against the job's actual image (the run's screenshots artifact), 72x72, read with pngjs
+checkbox-focused-chromium-linux.png: 382 pixels whose RGB differ at all
+  middle row x=10: reference 255,255,255, actual 255,255,255
+  middle row x=12: reference 88,98,73, actual 88,98,73
+  middle row x=14: reference 248,248,247, actual 248,248,247
+  middle row x=16: reference 233,233,232, actual 16,16,15
+  middle row x=18: reference 232,232,231, actual 232,232,231
+  middle row x=20: reference 232,232,231, actual 232,232,231
+  middle row x=24: reference 232,232,231, actual 232,232,231
+  middle row x=36: reference 232,232,231, actual 232,232,231
+radio-focused-chromium-linux.png: 372 pixels whose RGB differ at all
+  middle row x=10: reference 255,255,255, actual 255,255,255
+  middle row x=12: reference 255,255,255, actual 255,255,255
+  middle row x=14: reference 255,255,255, actual 255,255,255
+  middle row x=16: reference 233,233,232, actual 16,16,15
+  middle row x=18: reference 232,232,231, actual 232,232,231
+  middle row x=20: reference 232,232,231, actual 232,232,231
+  middle row x=24: reference 225,225,223, actual 225,225,223
+  middle row x=36: reference 232,232,231, actual 232,232,231
