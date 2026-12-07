@@ -6,6 +6,7 @@ import '../../src/button/split-button.ts';
 import { nextFrame, settleAnimations, srgb } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+import { appendSizesFixture } from './split-button-sizes.ts';
 
 type Part = 'leading' | 'trailing';
 
@@ -221,6 +222,61 @@ describe('mx-split-button chevron', () => {
 
     expect(readChevronTransform(splitButton)).toBe('none');
   });
+});
+
+describe('mx-split-button settled sizes fixture', () => {
+  function shadowRoots(node: Node): ShadowRoot[] {
+    const children = [...node.childNodes].flatMap(shadowRoots);
+    const root = node instanceof Element ? node.shadowRoot : null;
+
+    return root ? [root, ...shadowRoots(root), ...children] : children;
+  }
+
+  function describeAnimation(animation: Animation): string {
+    const target = (animation.effect as KeyframeEffect).target!;
+    const { host } = target.getRootNode() as ShadowRoot;
+    const name =
+      animation instanceof CSSTransition
+        ? animation.transitionProperty
+        : animation instanceof CSSAnimation
+          ? animation.animationName
+          : animation.id;
+
+    return `${host.localName} .${target.className} ${name}`;
+  }
+
+  // The visual row's fixture, settled as that row settles it. The connected
+  // button group in each split button gives its end members their outer
+  // corners a microtask after the fixture connects, and those members' corner
+  // transitions are in their own shadow roots. A style read while the fixture
+  // is built starts them before the settling.
+  it.each([
+    ['as the visual row builds it', false],
+    ['after a style read while it is built', true],
+  ])(
+    'should run no finite animation in any shadow tree a frame after settling the fixture %s',
+    async (_, read) => {
+      const { fixture, splits } = appendSizesFixture();
+
+      if (read) {
+        getComputedStyle(splits[0]!).getPropertyValue('color');
+      }
+
+      await Promise.all(splits.map(settleAnimations));
+      await nextFrame();
+
+      const running = shadowRoots(fixture)
+        .flatMap((root) => root.getAnimations())
+        .filter(
+          (animation) =>
+            animation.playState !== 'finished' &&
+            animation.effect?.getComputedTiming().iterations !== Infinity,
+        )
+        .map(describeAnimation);
+
+      expect(running).toEqual([]);
+    },
+  );
 });
 
 // Only Chromium exposes its accessibility tree to the test.

@@ -2,6 +2,7 @@ import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
   AnyElement,
@@ -167,8 +168,10 @@ export function useButtonCore(
  * gives its values through the button's receiver in `groupMembers`, and drops
  * them when the button leaves it. `onGroupValue` takes the group's `value`.
  *
- * The button is disabled when either source is set. One function writes the
- * `disabled` custom state and the target's treatment from both sources. The
+ * The button is disabled when either source is set, or when the platform
+ * disables a form-associated host, as a disabled fieldset around it does. One
+ * function writes the `disabled` custom state and the target's treatment from
+ * every source. The
  * custom state that either source's `color`, `size` or `shape` names is
  * present, and no other state of that attribute is.
  *
@@ -199,9 +202,10 @@ export function useButtonBehavior(
 
   const innards = internals(host);
   let isGroupDisabled = false;
+  let isFormDisabled = false;
 
   const updateDisabled = () => {
-    const disabled = host.disabled || isGroupDisabled;
+    const disabled = host.disabled || isFormDisabled || isGroupDisabled;
     toggleState(innards, 'disabled', disabled);
     setDisabled(disabled);
   };
@@ -239,6 +243,11 @@ export function useButtonBehavior(
     size: createOwnStateUpdate('size'),
     shape: createOwnStateUpdate('shape'),
     disabled: updateDisabled,
+  });
+
+  useFormDisabled(host, (disabled) => {
+    isFormDisabled = disabled;
+    updateDisabled();
   });
 
   const receive = (attr: GroupAttribute, value: string | null) => {

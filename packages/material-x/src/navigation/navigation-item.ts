@@ -20,6 +20,10 @@ import type {
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject, Simplify } from 'type-fest';
 import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
+import {
+  type FocusForwarding,
+  useFocusForwarding,
+} from '../core/traits/focus-forwarding.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
@@ -35,7 +39,7 @@ export type NavigationItemCSSProperties = Readonly<{
 
 const NavigationItemConstructor: Composed<
   ControlledElementConstructor,
-  [typeof Linkable, typeof Selectable]
+  [typeof Linkable, typeof Selectable, typeof FocusForwarding]
 > = compose(ControlledElement);
 
 /**
@@ -84,6 +88,7 @@ export default class NavigationItem extends NavigationItemConstructor {
 
     useARIA(this, anchor);
     useLinkable(this, anchor);
+    useFocusForwarding(this, anchor);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, indicator);
 
     useAttributes(this, {

@@ -1,3 +1,4 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
@@ -34,7 +35,9 @@ const NavigationRailConstructor: Composed<
  * itself, and writes no attribute of the elements in its slots. A page's
  * handler on the menu button sets `expanded`, and also the button's
  * `aria-expanded` and icon, and the FAB's `extended`. The rail's width changes
- * with a transition, and its items change their layout at once.
+ * with a transition, and its items change their layout at once, at the width
+ * that the transition ends at, whatever unit the page sets it in. The rail
+ * clips them until it reaches it.
  *
  * Tab visits the menu button, the FAB, then each item.
  *
@@ -56,7 +59,58 @@ export default class NavigationRail extends NavigationRailConstructor {
   constructor() {
     super([railStyles], ['expanded', (value) => value !== null], template);
     // `NavigationCore`'s constructor gives the shadow root and can't return it.
-    useHasSlottedPolyfill(this, this.shadowRoot!.querySelectorAll('slot'));
+    const root = this.shadowRoot!;
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+    const items = root.querySelector<HTMLSlotElement>('slot:not([name])')!;
+
+    // While `expanded` transitions the width, the items take the width that it
+    // ends at, so that each frame lays them out as the last one does, and the
+    // rail clips what passes its current width. Chromium, Firefox and WebKit
+    // name the transition by the physical `width`.
+    const layOutAtEndWidth = (): void => {
+      // `getAnimations` computes the rail's style first, which starts the
+      // transition of a change made in this task.
+      const transition = this.getAnimations().find(
+        (animation): animation is CSSTransition =>
+          animation instanceof CSSTransition &&
+          animation.transitionProperty === 'width',
+      );
+      let end = '';
+
+      if (transition) {
+        // At its end the transition no longer applies, so the rail's used
+        // width is the one that it ends at, in pixels whatever unit the page
+        // gives, within the maximum. The items take it less a classic
+        // scrollbar's width. The seek is undone in the same task, so no frame
+        // and no event sees it. WebKit starts a second transition when a
+        // running one is sought to its end, and not a paused one.
+        const { currentTime, playState } = transition;
+        transition.pause();
+        transition.currentTime =
+          transition.effect!.getComputedTiming().endTime!;
+        end = `${Number.parseFloat(getComputedStyle(this).width) - this.offsetWidth + this.clientWidth}px`;
+        transition.currentTime = currentTime;
+
+        if (playState === 'running') {
+          transition.play();
+        }
+      }
+
+      items.style.inlineSize = end;
+    };
+
+    useAttributes(this, { expanded: layOutAtEndWidth });
+
+    // Once the transition ends, the items follow the rail's width again, or
+    // take the end of the transition that replaced it.
+    const onTransitionEnd = (event: Event): void => {
+      if (event.target === this) {
+        layOutAtEndWidth();
+      }
+    };
+
+    this.addEventListener('transitionend', onTransitionEnd);
+    this.addEventListener('transitioncancel', onTransitionEnd);
   }
 }
 

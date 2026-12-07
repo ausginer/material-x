@@ -1,0 +1,287 @@
+# #615's recheck at 611312b0e (the source at d7a1afa7e), slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# probes/recheck.sh <engine> <label> [main|r0|m4|m5|m6], one engine at a time: the feature proof's probe (P1-P5), the recheck probe (S, E) and navigation-rail.browser.test.ts (browser project).
+# Other slots' Vitest runs were live on the machine.
+# P lines: rail widths at a tenth, a half and nine tenths -> end; item [width, icon x, label height] per frame. S: offsetWidth - clientWidth of a 200px overflow-y: scroll box under each page rule. E: the rail's own width transition events and wall time of an expansion and a collapse.
+
+== chromium, head: 9 s
+      Tests  41 passed (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=15px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 417 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== chromium, mutated (main): 8 s
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to its own width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of a collapse
+      Tests  7 failed | 34 passed (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=15px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 417 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[193,85,14],[193,85,14],[193,85,14],[193,85,14]],[[97,36,14],[97,36,14],[97,36,14],[97,36,14]],[[95,36,14],[95,36,14],[95,36,14],[95,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== chromium, mutated (r0): 8 s
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+      Tests  3 failed | 38 passed (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=15px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 417 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== chromium, mutated (m4): 8 s
+      Tests  41 passed (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=15px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 417 ms of 412, collapse 416 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== chromium, mutated (m5): 9 s
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+      Tests  1 failed | 40 passed (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=15px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 417 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== chromium, mutated (m6): 8 s
+      Tests  41 passed (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=15px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 417 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== firefox, head: 11 s
+      Tests  39 passed | 2 skipped (41)
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P3 collapse from half an expansion: rail [96,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 415 ms of 412, collapse 416 ms of 412
+== firefox, mutated (main): 13 s
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to its own width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of a collapse
+      Tests  6 failed | 33 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 415 ms of 412, collapse 416 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P3 collapse from half an expansion: rail [98,96,96] -> 96; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[98,37,15],[98,37,15],[98,37,15],[98,37,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== firefox, mutated (r0): 13 s
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+      Tests  2 failed | 37 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 416 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P3 collapse from half an expansion: rail [96,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== firefox, mutated (m4): 12 s
+      Tests  39 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 415 ms of 412, collapse 415 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P3 collapse from half an expansion: rail [97,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== firefox, mutated (m5): 12 s
+      Tests  39 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 415 ms of 412, collapse 416 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P3 collapse from half an expansion: rail [96,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== firefox, mutated (m6): 14 s
+      Tests  39 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=0px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 415 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+  PROBE P3 collapse from half an expansion: rail [97,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== webkit, head: 9 s
+      Tests  39 passed | 2 skipped (41)
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=16px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 416 ms of 412, collapse 418 ms of 412
+== webkit, mutated (main): 8 s
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to its own width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of a collapse
+      Tests  6 failed | 33 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=16px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 419 ms of 412, collapse 418 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[193,85,14],[193,85,14],[193,85,14],[193,85,14]],[[97,36,14],[97,36,14],[97,36,14],[97,36,14]],[[95,36,14],[95,36,14],[95,36,14],[95,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== webkit, mutated (r0): 8 s
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+      Tests  2 failed | 37 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=16px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 419 ms of 412, collapse 417 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== webkit, mutated (m4): 7 s
+  × mx-navigation-rail width transition > should be between the two widths at a tenth of the transition, with horizontal items
+  × mx-navigation-rail width transition > should run the transition back when expanded is removed
+      Tests  2 failed | 37 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=16px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","run@0.00","start@0.00","end@0.41","end@0.41","run@0.00","start@0.00","run@0.00","start@0.00","end@0.41","end@0.41"]; expand took 418 ms of 412, collapse 418 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [96,96,96] -> 104; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [96,96,96] -> 104; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [101,101,101] -> 109; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[220,36,16],[220,36,16],[220,36,16],[220,36,16]],[[220,36,16],[220,36,16],[220,36,16],[220,36,16]],[[220,36,16],[220,36,16],[220,36,16],[220,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [219,219,219] -> 214; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size "96px"
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== webkit, mutated (m5): 8 s
+      Tests  39 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=16px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 418 ms of 412, collapse 419 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== webkit, mutated (m6): 8 s
+      Tests  39 passed | 2 skipped (41)
+  PROBE S scrollbar space: plain=0px, scrollbar-gutter stable=0px, ::-webkit-scrollbar 16px=16px, scrollbar-width thin=0px
+  PROBE E events ["run@0.00","start@0.00","end@0.41","run@0.00","start@0.00","end@0.41"]; expand took 416 ms of 412, collapse 418 ms of 412
+  PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+  PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+  PROBE P3 after the cancel's event: slot inline-size ""
+  PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+  PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+
+# The classic-scrollbar row forced to run (it.only) in WebKit and Firefox, unchanged otherwise. Its expected scrollbar width fails first.
+== webkit, the classic-scrollbar row run in webkit, head
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:413 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ +0, [ …(3) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+== firefox, the classic-scrollbar row run in firefox, head
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:412 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ +0, [ …(3) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+== webkit, the classic-scrollbar row run in webkit, m5
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:413 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ +0, [ …(3) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+== firefox, the classic-scrollbar row run in firefox, m5
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:412 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ +0, [ …(3) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+== webkit, the classic-scrollbar row run in webkit, main
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:413 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ +0, [ [ …(4) ], [ …(4) ], …(1) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+== firefox, the classic-scrollbar row run in firefox, main
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:412 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ +0, [ …(3) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+
+# The rail's scrollbar space under three page rules, height 120, collapsed then expanded (a one-off probe, not kept).
+== webkit
+[mx-navigation-rail { scrollbar-gutter: stable; } mx-navigation-rail::-webkit-scrollbar { width: 16px; }] collapsed: scrollbar=0 scrollH=260 clientH=120 overflowY=auto; expanded: scrollbar=0 scrollH=212 clientH=120 overflowY=auto rail=220 item=0
+[mx-navigation-rail::-webkit-scrollbar { width: 16px; }] collapsed: scrollbar=0 scrollH=260 clientH=120 overflowY=auto; expanded: scrollbar=0 scrollH=212 clientH=120 overflowY=auto rail=220 item=0
+[mx-navigation-rail { overflow-y: scroll; } mx-navigation-rail::-webkit-scrollbar { width: 16px; }] collapsed: scrollbar=16 scrollH=276 clientH=120 overflowY=scroll; expanded: scrollbar=16 scrollH=216 clientH=120 overflowY=scroll rail=220 item=0
+      Tests  1 passed (1)
+== chromium
+[mx-navigation-rail { scrollbar-gutter: stable; } mx-navigation-rail::-webkit-scrollbar { width: 16px; }] collapsed: scrollbar=16 scrollH=276 clientH=120 overflowY=auto; expanded: scrollbar=16 scrollH=216 clientH=120 overflowY=auto rail=220 item=0
+[mx-navigation-rail::-webkit-scrollbar { width: 16px; }] collapsed: scrollbar=0 scrollH=260 clientH=120 overflowY=auto; expanded: scrollbar=0 scrollH=212 clientH=120 overflowY=auto rail=220 item=0
+[mx-navigation-rail { overflow-y: scroll; } mx-navigation-rail::-webkit-scrollbar { width: 16px; }] collapsed: scrollbar=0 scrollH=260 clientH=120 overflowY=scroll; expanded: scrollbar=0 scrollH=212 clientH=120 overflowY=scroll rail=220 item=0
+      Tests  1 passed (1)
+
+# The classic-scrollbar row forced to run in WebKit, with the page's overflow-y: scroll in place of scrollbar-gutter: stable.
+== webkit, the classic-scrollbar row with the page's overflow-y: scroll in place of scrollbar-gutter, head
+  ✓ mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+      Tests  1 passed | 31 skipped (33)
+== webkit, the classic-scrollbar row with the page's overflow-y: scroll in place of scrollbar-gutter, m5
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ 16, [ …(3) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+== webkit, the classic-scrollbar row with the page's overflow-y: scroll in place of scrollbar-gutter, main
+  × mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+AssertionError: expected [ 16, [ [ …(4) ], [ …(4) ], …(1) ] ] to deeply equal [ 16, [ …(3) ] ]
+      Tests  1 failed | 31 skipped (33)
+
+== chromium, 611312b0e, unmutated: --project 'browser*' --project 'spec*' tests/navigation tests/fab tests/forced-colors
+ Test Files  14 passed (14)
+      Tests  569 passed (569)

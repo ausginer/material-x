@@ -40,8 +40,9 @@ const MenuItemConstructor: Composed<
  * from a press, and has no tab stop: it writes `tabindex="-1"` when it
  * connects without a `tabindex`.
  *
- * **Activation.** A press, `Enter` and `Space` fire `click` at the item, and
- * the menu then closes, unless a listener cancelled the `click`. Listen for
+ * **Activation.** A press, `Enter` and `Space` fire `click` at the item. When
+ * the `click` reaches the menu, the menu closes, unless a listener cancelled
+ * it. A `click` stopped before it reaches the menu closes nothing. Listen for
  * `click` to act on the item. Activation changes no state of the item.
  *
  * @attr {boolean} disabled - Disables the item. It still takes focus, so that
@@ -53,7 +54,8 @@ const MenuItemConstructor: Composed<
  * @slot trail - A trailing icon, or trailing text such as a shortcut.
  *
  * @event click - Fired at the item when the user activates it. It bubbles, is
- *   composed and is cancelable. Cancelling it keeps the menu open.
+ *   composed and is cancelable. Cancelling it keeps the menu open, and so does
+ *   stopping it before it reaches the menu.
  */
 export default class MenuItem extends MenuItemConstructor {
   constructor() {

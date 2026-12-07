@@ -1552,6 +1552,10 @@
     },
     "statics": [
       {
+        "key": "formAssociated",
+        "value": true
+      },
+      {
         "key": "length",
         "value": 0
       },
@@ -4097,7 +4101,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
-      "FocusForwarding": false
+      "FocusForwarding": true
     },
     "statics": [
       {
@@ -4125,6 +4129,11 @@
             "enumerable": false
           },
           {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
             "key": "href",
             "kind": "get+set",
             "enumerable": false
@@ -4132,6 +4141,11 @@
           {
             "key": "selected",
             "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
             "enumerable": false
           },
           {
