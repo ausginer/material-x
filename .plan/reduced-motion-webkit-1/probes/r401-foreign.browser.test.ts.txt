@@ -1,0 +1,58 @@
+// Implementer's probe for #401 with the repair: a shadow root that isn't
+// material-x's is drawn and removed, reduced motion is turned on, then the
+// page's first mx-loading-indicator connects. A second row repeats it with an
+// mx-button drawn and removed first. Copy it to
+// packages/material-x/tests/zz-probe/ and run it alone in a fresh page.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/loading-indicator/loading-indicator.ts';
+import '../../src/button/button.ts';
+
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const frames = async () => {
+  await frame();
+  await frame();
+};
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(
+  '.inner{animation:a 1s infinite} @media (prefers-reduced-motion: reduce){.inner{animation:none}} @keyframes a{to{opacity:.5}}',
+);
+customElements.define(
+  'probe-foreign',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      const root = this.attachShadow({ mode: 'open' });
+      root.adoptedStyleSheets = [sheet];
+      root.innerHTML = '<div class="inner"></div>';
+    }
+  },
+);
+
+async function sequence(earlierTag: string): Promise<string> {
+  await commands.emulateReducedMotion(false);
+  const earlier = document.createElement(earlierTag);
+  document.body.append(earlier);
+  await frames();
+  earlier.remove();
+  await commands.emulateReducedMotion(true);
+  const indicator = document.createElement('mx-loading-indicator');
+  document.body.append(indicator);
+  await frames();
+  const names = indicator
+    .getAnimations({ subtree: true })
+    .map((a) => (a as CSSAnimation).animationName)
+    .join(' ');
+  indicator.remove();
+  await commands.emulateReducedMotion(false);
+  return names;
+}
+
+it('probe', async () => {
+  const out = [
+    `foreign root, then the first indicator: [${await sequence('probe-foreign')}]`,
+    `mx-button, then an indicator: [${await sequence('mx-button')}]`,
+  ];
+  throw new Error(`PROBE ${server.browser}\n${out.join('\n')}`);
+});
