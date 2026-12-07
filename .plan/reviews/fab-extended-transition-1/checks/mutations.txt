@@ -1,0 +1,93 @@
+# Feature proof of #604 at d18b9e790: probes/mutate.py, run from the repository's root, local container.
+# Each state of the extended sheet runs tests/fab/fab-extended-transition.browser.test.ts alone, in each engine:
+# MX_TEST_ENGINES=<engine> aube exec just test <file> in packages/material-x. The × lines are the run's, with
+# repeats merged; the Tests line gives the count.
+
+## unmutated
+chromium: exit 0; Tests  8 passed (8)
+firefox: exit 1; Tests  4 failed | 4 passed (8)
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [] to deeply equal [ 'host:column-gap', …(3) ]
+webkit: exit 0; Tests  8 passed (8)
+
+## F0: the order as at 42699a18c (the shorthand after transition-property)
+chromium: exit 1; Tests  4 failed | 4 passed (8)
+    × should start no transition of its anchor when its color changes
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    AssertionError: expected [ 'all', '0.123s', 'linear' ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [ true, [ 'host:background-color' ] ] to deeply equal [ false, [] ]
+firefox: exit 1; Tests  8 failed (8)
+    × should start no transition of its anchor when its color changes
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'all', '0.123s', 'linear' ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [ true, [ 'host:background-color' ] ] to deeply equal [ false, [] ]
+    AssertionError: expected [] to deeply equal [ 'host:column-gap', …(3) ]
+webkit: exit 1; Tests  4 failed | 4 passed (8)
+    × should start no transition of its anchor when its color changes
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    AssertionError: expected [ 'all', '0.123s', 'linear' ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [ true, [ 'host:background-color' ] ] to deeply equal [ false, [] ]
+
+## F1: the anchor's transition-property without gap
+chromium: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'grid-template-columns', …(2) ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [ 'host:grid-template-columns', …(1) ] to deeply equal [ 'host:column-gap', …(3) ]
+firefox: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'grid-template-columns', …(2) ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [] to deeply equal [ 'host:column-gap', …(3) ]
+webkit: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'grid-template-columns', …(2) ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [ 'host:grid-template-columns', …(1) ] to deeply equal [ 'host:column-gap', …(3) ]
+
+## F2: the anchor's transition shorthand removed
+chromium: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'grid-template-columns, gap', …(2) ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [ 'label:opacity' ] to deeply equal [ 'host:column-gap', …(3) ]
+firefox: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'grid-template-columns, gap', …(2) ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [] to deeply equal [ 'host:column-gap', …(3) ]
+webkit: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'grid-template-columns, gap', …(2) ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [ 'label:opacity' ] to deeply equal [ 'host:column-gap', …(3) ]
+
+## F3: the anchor's transition-property is opacity, as the label's
+chromium: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'label:opacity' ] to deeply equal [ 'host:column-gap', …(3) ]
+    AssertionError: expected [ 'opacity', '0.123s', 'linear' ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+firefox: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'opacity', '0.123s', 'linear' ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+    AssertionError: expected [] to deeply equal [ 'host:column-gap', …(3) ]
+webkit: exit 1; Tests  6 failed | 2 passed (8)
+    × should transition only the columns and the gap of its anchor, with the unfold duration and easing
+    × should transition the columns and the gap of its anchor and the opacity of its label when it closes
+    × should transition the columns and the gap of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'label:opacity' ] to deeply equal [ 'host:column-gap', …(3) ]
+    AssertionError: expected [ 'opacity', '0.123s', 'linear' ] to deeply equal [ 'grid-template-columns, gap', …(2) ]
+
