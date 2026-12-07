@@ -1,0 +1,12 @@
+## without tproc's own build
+lint: exit 1; tasks @ydinjs/core:build, @ydinjs/tproc:lint, @ydinjs/vite-traits-plugin:build; files changed: none
+    tests/default/motion-effects.node.test.ts:52:28: error typescript(no-unsafe-member-access): Unsafe member access [key] on an `error` typed value.
+    tests/default/motion-effects.node.test.ts:53:28: error typescript(no-unsafe-member-access): Unsafe member access [`${key}.duration`] on an `error` typed value.
+lint:fix: exit 1; tasks @ydinjs/core:build, @ydinjs/vite-traits-plugin:build; files changed: none
+    tests/default/motion-effects.node.test.ts:52:28: error typescript(no-unsafe-member-access): Unsafe member access [key] on an `error` typed value.
+    tests/default/motion-effects.node.test.ts:53:28: error typescript(no-unsafe-member-access): Unsafe member access [`${key}.duration`] on an `error` typed value.
+
+## with tproc's own build
+lint: exit 0; tasks @ydinjs/core:build, @ydinjs/tproc:build, @ydinjs/tproc:lint, @ydinjs/vite-traits-plugin:build; files changed: none
+lint:fix: exit 0; tasks @ydinjs/core:build, @ydinjs/tproc:build, @ydinjs/vite-traits-plugin:build; files changed: none
+
