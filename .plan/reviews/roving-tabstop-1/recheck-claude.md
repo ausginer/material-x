@@ -26,6 +26,7 @@ Written by the reviewer on 2026-12-07, in place of the feature proof's author.
    - **The component's part.** It undoes what it applied, and it ignores a call for an element that it no longer counts among its items.
 
    The sentence that the finding quoted, _"It isn't called for an element that stops being an item"_, is gone. Only the comment changed, and core's controller rows pass: 159 of 159, in Chromium.
+
 2. **`reviewer-2`, the rows.** _mx-connected-button-group with one tab stop_ (line 394) reads the member that Shift+Tab reaches from an element after the group (`shiftTabInto`, line 55), then the member that Tab reaches from an element before it. It expects the group's first member both times.
    - **The first row** reads after two switches join a connected group that is already connected.
    - **The second row** reads after a switch that isn't the destination group's tab stop moves in from another connected group.
