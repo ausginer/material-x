@@ -137,7 +137,7 @@ The rail takes the same `mx-navigation-item` as the <LinkTo kind="Navigation bar
 
 <Source code={mirrorSnippet} language="css" />
 
-- The rail's width changes with a transition, and its items change their layout at once. Each icon keeps its place on the inline axis. With reduced motion, the width changes at once.
+- The rail's width changes with a transition, and its items change their layout at once, at the width that the transition ends at, so a label keeps its lines while the rail clips the item. Each icon keeps its place on the inline axis. With reduced motion, the width changes at once.
 - A page may add destinations while the rail is expanded, and remove them when it collapses.
 - The expanded rail is 220px wide unless the page sets its `inline-size`, and never wider than 360px:
 

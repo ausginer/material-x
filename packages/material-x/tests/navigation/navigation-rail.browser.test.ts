@@ -9,6 +9,8 @@ import {
   anchorOf,
   createItem,
   createRail,
+  iconOf,
+  labelRect,
   setExpanded,
   widthTransition,
 } from './navigation.fixtures.ts';
@@ -311,6 +313,120 @@ describe('mx-navigation-rail width transition', () => {
     }
 
     expect(widths.filter((width) => width > maximum)).toEqual([]);
+  });
+
+  /**
+   * Each item's inline size, its icon's inline offset from the rail's inline
+   * start, and its label's block size, which counts the label's lines.
+   */
+  function itemGeometry(
+    rail: HTMLElement,
+    items: readonly HTMLElement[],
+  ): ReadonlyArray<readonly [number, number, number]> {
+    const { left } = rail.getBoundingClientRect();
+
+    return items.map((item) => [
+      anchorOf(item).getBoundingClientRect().width,
+      iconOf(item).getBoundingClientRect().left - left,
+      labelRect(item).height,
+    ]);
+  }
+
+  /**
+   * The items' geometry at a tenth, a half and nine tenths of the width's
+   * transition, and once it has ended.
+   */
+  async function geometryThroughTransition(
+    rail: HTMLElement,
+    items: readonly HTMLElement[],
+    expanded: boolean,
+  ): Promise<
+    readonly [
+      ReadonlyArray<ReadonlyArray<readonly [number, number, number]>>,
+      ReadonlyArray<readonly [number, number, number]>,
+    ]
+  > {
+    rail.toggleAttribute('expanded', expanded);
+    const transition = widthTransition(rail)!;
+    transition.pause();
+    const duration = Number(transition.effect!.getComputedTiming().duration);
+    const frames = [0.1, 0.5, 0.9].map((fraction) => {
+      transition.currentTime = duration * fraction;
+      return itemGeometry(rail, items);
+    });
+    transition.finish();
+    await nextFrame();
+
+    return [frames, itemGeometry(rail, items)];
+  }
+
+  const WRAP_LABELS = ['Home', 'Saved articles', 'Inbox', 'More'];
+
+  it.each([
+    ['its own', ''],
+    ["a page's", '300px'],
+    ['the maximum from a wider page', '480px'],
+  ])(
+    'should lay out each item as it ends on every frame of an expansion to %s width',
+    async (_, inlineSize) => {
+      const { rail, items } = await createRail({ labels: WRAP_LABELS });
+      const sheet = new CSSStyleSheet();
+
+      if (inlineSize) {
+        // As a page's rule on `mx-navigation-rail[expanded]`.
+        sheet.replaceSync(
+          `mx-navigation-rail[expanded] { inline-size: ${inlineSize}; }`,
+        );
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+      }
+
+      try {
+        const [frames, end] = await geometryThroughTransition(
+          rail,
+          items,
+          true,
+        );
+
+        expect(frames).toEqual([end, end, end]);
+      } finally {
+        document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+          (adopted) => adopted !== sheet,
+        );
+      }
+    },
+  );
+
+  it('should lay out each item as it ends on every frame of a collapse', async () => {
+    const { rail, items } = await createRail({
+      expanded: true,
+      labels: WRAP_LABELS,
+    });
+
+    const [frames, end] = await geometryThroughTransition(rail, items, false);
+
+    expect(frames).toEqual([end, end, end]);
+  });
+
+  it("should lay out its items at a page's width set once an expansion has ended", async () => {
+    const { rail, items } = await createRail();
+    await setExpanded(rail, true);
+    const sheet = new CSSStyleSheet();
+    // As a page's rule on `mx-navigation-rail[expanded]`.
+    sheet.replaceSync('mx-navigation-rail[expanded] { inline-size: 300px; }');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+
+    try {
+      await widthTransition(rail)?.finished;
+      await nextFrame();
+
+      expect(
+        items.map((item) => anchorOf(item).getBoundingClientRect().width),
+      ).toEqual(items.map(() => 300));
+    } finally {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (adopted) => adopted !== sheet,
+      );
+    }
   });
 
   it('should clip its content on the inline axis', async () => {

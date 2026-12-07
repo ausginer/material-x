@@ -1,3 +1,4 @@
+import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
@@ -34,7 +35,8 @@ const NavigationRailConstructor: Composed<
  * itself, and writes no attribute of the elements in its slots. A page's
  * handler on the menu button sets `expanded`, and also the button's
  * `aria-expanded` and icon, and the FAB's `extended`. The rail's width changes
- * with a transition, and its items change their layout at once.
+ * with a transition, and its items change their layout at once, at the width
+ * that the transition ends at. The rail clips them until it reaches it.
  *
  * Tab visits the menu button, the FAB, then each item.
  *
@@ -56,7 +58,47 @@ export default class NavigationRail extends NavigationRailConstructor {
   constructor() {
     super([railStyles], ['expanded', (value) => value !== null], template);
     // `NavigationCore`'s constructor gives the shadow root and can't return it.
-    useHasSlottedPolyfill(this, this.shadowRoot!.querySelectorAll('slot'));
+    const root = this.shadowRoot!;
+    useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
+    const items = root.querySelector<HTMLSlotElement>('slot:not([name])')!;
+
+    // While `expanded` transitions the width, the items take the width that it
+    // ends at, so that each frame lays them out as the last one does, and the
+    // rail clips what passes its current width. Chromium, Firefox and WebKit
+    // name the transition and its keyframes by the physical `width`. A
+    // percentage would resolve against the rail's current width, so with one
+    // the items follow the width.
+    const layOutAtEndWidth = (): void => {
+      // `getAnimations` computes the rail's style first, which starts the
+      // transition of a change made in this task.
+      const transition = this.getAnimations().find(
+        (animation): animation is CSSTransition =>
+          animation instanceof CSSTransition &&
+          animation.transitionProperty === 'width',
+      );
+      // A CSS transition's effect is a keyframe effect.
+      const end = (transition?.effect as KeyframeEffect | undefined)
+        ?.getKeyframes()
+        .at(-1)!['width'];
+
+      items.style.inlineSize =
+        typeof end === 'string' && end.endsWith('px')
+          ? `min(${end}, var(--_container-width-maximum))`
+          : '';
+    };
+
+    useAttributes(this, { expanded: layOutAtEndWidth });
+
+    // Once the transition ends, the items follow the rail's width again, or
+    // take the end of the transition that replaced it.
+    const onTransitionEnd = (event: Event): void => {
+      if (event.target === this) {
+        layOutAtEndWidth();
+      }
+    };
+
+    this.addEventListener('transitionend', onTransitionEnd);
+    this.addEventListener('transitioncancel', onTransitionEnd);
   }
 }
 
