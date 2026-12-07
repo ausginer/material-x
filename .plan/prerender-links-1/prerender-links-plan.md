@@ -1,6 +1,6 @@
 # Link elements that are links before they upgrade — plan
 
-**Status: `RD-143` amended 2026-12-07 on the owner's answer to P1, (b), changes needed. Its next step is the prototype P2 of [_After P1_](#after-p1-the-snapshot-2026-12-07), for an implementer, and then the owner's evaluation; Q2, in _Questions_, waits for that evaluation.** Written by the architect on 2026-12-06, on the coordinator's task for #570, on `material-x/prerender-links-1` from `origin/main` at `e6274724c`, and revised on 2026-12-07 at `4ba656afc`. Where `RD-143` and this plan differ, the decision governs. Size: _large_. The plan, the prototypes and the implementation share this branch. _(The status of 2026-12-06 said: decided, with no question open, and P1 next.)_
+**Status: `RD-143` amended 2026-12-07 on the owner's answer to P1, (b), changes needed. Prototype P2 of [_After P1_](#after-p1-the-snapshot-2026-12-07) was built at `e01bb024a` and waits for the owner's evaluation, and Q2, in _Questions_, waits for that evaluation. The architect ruled on three of P2's points on 2026-12-07 ([ruling](p2-ruling.md)), which changed PL-4, PL-7 and the design.** Written by the architect on 2026-12-06, on the coordinator's task for #570, on `material-x/prerender-links-1` from `origin/main` at `e6274724c`, and revised on 2026-12-07 at `4ba656afc`. Where `RD-143` and this plan differ, the decision governs. Size: _large_. The plan, the prototypes and the implementation share this branch. _(The status of 2026-12-06 said: decided, with no question open, and P1 next. Until the ruling on P2, the status's second sentence said: "Its next step is the prototype P2 of *After P1*, for an implementer, and then the owner's evaluation; Q2, in *Questions*, waits for that evaluation.")_
 
 ## Inputs
 
@@ -49,7 +49,7 @@ For each element in each of `RD-143` property 3's contexts, the host's border bo
 ### PL-4 — The upgrade
 
 - With the prerendered anchor focused, defining the element leaves `document.activeElement` on the host and the root's `activeElement` on the anchor.
-- A layout read before the definition and one in the same task after it agree.
+- A layout read before the definition agrees with one read in the task that defines it, after the microtasks that the definition queues, and with one read in the animation callbacks of the first frame after that task. _(Changed 2026-12-07 by the [ruling on P2](p2-ruling.md). It said: "A layout read before the definition and one in the same task after it agree.")_
 
 ### PL-5 — The cost
 
@@ -103,6 +103,7 @@ _Superseded on 2026-12-07 by [*After P1*](#after-p1-the-snapshot-2026-12-07)'s o
 The architect recommends this. The implementer may take another that keeps `RD-143` and the rows, and says so in the report.
 
 - **Where it runs:** an Astro integration of the site, at the end of its build, or a step over the built `dist/`. It serves the built pages, opens each in the Chromium of the repository's tests, and writes each page back. It imports no material-x module and names no element.
+- **Its dependencies:** the site's `devDependencies` name `playwright` and `parse5`, which the serialization imports, each at the version that the root names. _(Added 2026-12-07 by the [ruling on P2](p2-ruling.md).)_
 - **What it records while a page loads,** through a script that runs before the page's: the text that each `CSSStyleSheet` receives from `replaceSync` or `replace`, whether a script changes its rules afterwards, each `CSS.registerProperty` call, and each element's `ElementInternals`, from `attachInternals`, for its `states`.
 - **What it writes:** each open shadow root of a custom element through `getHTML({ shadowRoots })`, which needs no `serializable` root (`RD-143`, rejected (h)); in each root, a `<style>` for each adopted sheet with `:state(x)` read as the marker; the marker on each host that has a state; and the `@property` rules in `<head>`. The marker's name is the integration's, and a page that already uses it fails the build.
 - **The viewport** is a width below 840px, so the site's rail is serialized collapsed, as it is without its script (Q2).
@@ -120,7 +121,7 @@ The architect recommends this. The implementer may take another that keeps `RD-1
 - **PL-3, the same box and drawing.** For every serialized element on the site's pages at 412, 800 and 1280px, and for the fixture's contexts (P1's: each `color`, `size` and `shape` of the buttons, the FAB's `extended` and `size`, the card's variants, a selected and an unselected list item and navigation item, and a navigation item in a collapsed rail, a rail with `expanded` in the page's HTML and a bar): the host's border box and each anchor's are the same before the definitions load and after the upgrade, and an image of the element before is the image after. The rail of an expandable page at 1280px follows Q2's answer.
 - **PL-4, the upgrade.**
   - With a serialized anchor focused, defining the element leaves `document.activeElement` on the host and the root's `activeElement` on the anchor.
-  - A layout read before the definitions and one in the same task after them agree, with the container defined before its items and with the items defined before their container.
+  - A layout read before the definitions agrees with one read in the task that defines them, after the microtasks that the definitions queue, and with one read in the animation callbacks of the first frame after that task, with the container defined before its items and with the items defined before their container. A read at once after the last definition isn't one of them: no frame can draw it. Witness: a fixture element whose script writes its custom state in a later task, through `setTimeout`, fails the read after the microtasks in each engine. _(Changed 2026-12-07 by the [ruling on P2](p2-ruling.md). It said: "A layout read before the definitions and one in the same task after them agree, with the container defined before its items and with the items defined before their container.")_
 - **PL-5, the cost.**
   - A Node row over the built package: no `prerender` entry, and no element's module imports a module of the serialization.
   - The size bench reports `useShadowDOM`'s entry and the six elements, against this branch's base.
@@ -133,6 +134,7 @@ The architect recommends this. The implementer may take another that keeps `RD-1
   - a fixture page with an element that is never defined fails the build, and so does one whose script writes an attribute on a host or whose sheet is changed by `insertRule`, and the failure names it;
   - a fixture element that opens a popover of its own root on its connection, as `mx-top-app-bar` does, is serialized without a failure: its popover is closed before the upgrade and open after it. _(Added 2026-12-07 with `RD-143`'s second amendment of that day.)_
   - each serialized page, without its roots, markers and `@property` rules, parses as the page that the build wrote, and two serializations of one build give the same bytes.
+  - a build in which the serialization fails on any page writes no serialized page: each page in `dist/` is byte for byte the page that the build wrote before the serialization, and the build fails with every failure named. Witness: after the fixture's build fails, its passing page is byte for byte as the build wrote it. _(Added 2026-12-07 by the [ruling on P2](p2-ruling.md).)_
 
 ### The prototype, P2
 
