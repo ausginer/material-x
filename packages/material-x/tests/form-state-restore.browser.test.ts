@@ -1,77 +1,40 @@
 /**
  * After a navigation away and back, with the page kept out of the
  * back/forward cache, the text fields and the slider have back the value that
- * the user gave them, as a native field beside them has (#214). The form runs
- * in an iframe whose history the row walks.
+ * the user gave them, as a native field beside them has, and no element takes
+ * another element's state. A controlled element's state stays the markup's,
+ * and its form value follows that state (#214). The form runs in an iframe
+ * whose history the row walks.
  */
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { userEvent } from 'vitest/browser';
 
-type Case = Readonly<{
-  tag: string;
-  module: string;
-  /** What the user does in the element's focused control. */
-  keys: string;
-  /** The value that the user gave the element. */
-  expected: string | number;
-  /** Whether the element draws the value, read after the restore. */
-  draws: (element: HTMLElement) => boolean;
-}>;
-
-const CASES: readonly Case[] = [
-  {
-    tag: 'mx-text-field',
-    module: new URL('../src/text-field/text-field.ts', import.meta.url).href,
-    keys: 'typed',
-    expected: 'typed',
-    draws: (element) => element.matches(':state(populated)'),
-  },
-  {
-    tag: 'mx-multiline-text-field',
-    module: new URL(
-      '../src/text-field/multiline-text-field.ts',
-      import.meta.url,
-    ).href,
-    keys: 'typed',
-    expected: 'typed',
-    draws: (element) => element.matches(':state(populated)'),
-  },
-  {
-    tag: 'mx-slider',
-    module: new URL('../src/slider/slider.ts', import.meta.url).href,
-    keys: '{ArrowRight}{ArrowRight}',
-    expected: 52,
-    draws: (element) =>
-      element
-        .shadowRoot!.querySelector<HTMLElement>('.track')!
-        .style.getPropertyValue('--_fraction') === '0.52',
-  },
-];
-
 const CHECKBOX = new URL('../src/checkbox/checkbox.ts', import.meta.url).href;
 
-type FrameWindow = Window &
-  Readonly<{
-    events: readonly string[];
-    HTMLFormElement: typeof HTMLFormElement;
-  }>;
+type FrameWindow = Window & Readonly<{ events: readonly string[] }>;
+
+type Page = Readonly<{
+  /** The form's markup after its native field. */
+  markup: string;
+  /** The modules that define the elements, in the order that they run. */
+  modules: readonly string[];
+}>;
 
 /**
- * A page with a form of a native field, the element and a checked
- * `mx-checkbox`, whose state isn't the element's. The `unload` listener keeps
- * the page out of the back/forward cache. The page records each `input` and
- * `change` that reaches its document.
+ * A page with a form of a native field and `markup`. Its module script, after
+ * the form, defines the elements, so they upgrade after the form is parsed.
+ * The `unload` listener keeps the page out of the back/forward cache. The page
+ * records each `input` and `change` that reaches its document.
  */
-function formPage({ tag, module }: Case): string {
-  const page = `<!doctype html><form><input name=native><${tag} name=element></${tag}><mx-checkbox name=checkbox></mx-checkbox></form>
+function pageURL({ markup, modules }: Page): string {
+  const page = `<!doctype html><form><input name=native>${markup}</form>
 <script type=module>
 window.events = [];
 for (const type of ['input', 'change']) {
   document.addEventListener(type, (event) => events.push(type + ':' + event.target.localName), true);
 }
 addEventListener('unload', () => {});
-await import(${JSON.stringify(module)});
-await import(${JSON.stringify(CHECKBOX)});
+${modules.map((module) => `await import(${JSON.stringify(module)});`).join('\n')}
 document.body.dataset.ready = '';
 </script>`;
 
@@ -99,58 +62,264 @@ async function whenAt(frame: HTMLIFrameElement, href: string): Promise<void> {
     .toBe(true);
 }
 
+type Restored = Readonly<{
+  document: Document;
+  data: FormData;
+  events: readonly string[];
+}>;
+
+/**
+ * Opens `page`, types into its native field, runs `act`, navigates away and
+ * back, and returns the restored document, its form's data and the events
+ * that reached it.
+ */
+async function navigateAndBack(
+  page: Page,
+  act: (document: Document) => Promise<void> | void,
+): Promise<Restored> {
+  const formURL = pageURL(page);
+  const otherURL = URL.createObjectURL(
+    new Blob(['other'], { type: 'text/html' }),
+  );
+  const frame = document.createElement('iframe');
+  document.body.append(frame);
+  onTestFinished(() => {
+    frame.remove();
+  });
+  frame.src = formURL;
+  await whenAt(frame, formURL);
+
+  const before = frame.contentDocument!;
+  before.querySelector<HTMLInputElement>('[name=native]')!.focus();
+  await userEvent.keyboard('native');
+  await act(before);
+
+  frame.contentWindow!.location.href = otherURL;
+  await whenAt(frame, otherURL);
+  frame.contentWindow!.history.back();
+  await whenAt(frame, formURL);
+
+  const restored = frame.contentDocument!;
+
+  return {
+    document: restored,
+    data: new FormData(restored.querySelector('form')!),
+    events: [...(frame.contentWindow as FrameWindow).events],
+  };
+}
+
 function control(element: Element): HTMLElement {
   return element.shadowRoot!.querySelector<HTMLElement>('input, textarea')!;
 }
 
-describe('a restore after a navigation (#214)', () => {
-  it.each(CASES)(
-    'should give $tag back the value that the user gave it',
-    async (testCase) => {
-      const formURL = formPage(testCase);
-      const otherURL = URL.createObjectURL(
-        new Blob(['other'], { type: 'text/html' }),
-      );
-      const frame = document.createElement('iframe');
-      document.body.append(frame);
-      onTestFinished(() => {
-        frame.remove();
-      });
-      frame.src = formURL;
-      await whenAt(frame, formURL);
+type ValueCase = Readonly<{
+  tag: string;
+  module: string;
+  /** What the user does in the element's focused control. */
+  keys: string;
+  /** The value that the user gave the element. */
+  typed: string | number;
+  /** The value that the element's attributes give it. */
+  initial: string | number;
+  /** Whether the element draws `value`. */
+  draws: (element: HTMLElement, value: unknown) => boolean;
+}>;
 
-      const page = frame.contentDocument!;
-      page.querySelector<HTMLInputElement>('[name=native]')!.focus();
-      await userEvent.keyboard('native');
+const drawsText = (element: HTMLElement, value: unknown): boolean =>
+  element.matches(':state(populated)') === (value !== '');
+
+const VALUE_CASES: readonly ValueCase[] = [
+  {
+    tag: 'mx-text-field',
+    module: new URL('../src/text-field/text-field.ts', import.meta.url).href,
+    keys: 'typed',
+    typed: 'typed',
+    initial: '',
+    draws: drawsText,
+  },
+  {
+    tag: 'mx-multiline-text-field',
+    module: new URL(
+      '../src/text-field/multiline-text-field.ts',
+      import.meta.url,
+    ).href,
+    keys: 'typed',
+    typed: 'typed',
+    initial: '',
+    draws: drawsText,
+  },
+  {
+    tag: 'mx-slider',
+    module: new URL('../src/slider/slider.ts', import.meta.url).href,
+    keys: '{ArrowRight}{ArrowRight}',
+    typed: 52,
+    initial: 50,
+    draws: (element, value) =>
+      element
+        .shadowRoot!.querySelector<HTMLElement>('.track')!
+        .style.getPropertyValue('--_fraction') === String(Number(value) / 100),
+  },
+];
+
+/**
+ * Restores a page whose form holds the element and a checked `mx-checkbox`,
+ * with `mx-checkbox` defined first or last.
+ */
+async function restoreValue(
+  testCase: ValueCase,
+  checkboxFirst: boolean,
+): Promise<Readonly<{ element: HTMLElement & { value: unknown } } & Restored>> {
+  const restored = await navigateAndBack(
+    {
+      markup: `<${testCase.tag} name=element></${testCase.tag}><mx-checkbox name=checkbox></mx-checkbox>`,
+      modules: checkboxFirst
+        ? [CHECKBOX, testCase.module]
+        : [testCase.module, CHECKBOX],
+    },
+    async (page) => {
       control(page.querySelector('[name=element]')!).focus();
       await userEvent.keyboard(testCase.keys);
       page.querySelector<HTMLElement & { checked: boolean }>(
         'mx-checkbox',
       )!.checked = true;
+    },
+  );
 
-      frame.contentWindow!.location.href = otherURL;
-      await whenAt(frame, otherURL);
-      frame.contentWindow!.history.back();
-      await whenAt(frame, formURL);
+  return {
+    ...restored,
+    element: restored.document.querySelector<HTMLElement & { value: unknown }>(
+      '[name=element]',
+    )!,
+  };
+}
 
-      const view = frame.contentWindow as FrameWindow;
-      const restored = frame.contentDocument!;
-      const element = restored.querySelector<HTMLElement & { value: unknown }>(
-        '[name=element]',
-      )!;
-      const data = new FormData(restored.querySelector('form')!);
+describe('a restore after a navigation (#214)', () => {
+  it.each(VALUE_CASES)(
+    'should give $tag back the value that the user gave it',
+    async (testCase) => {
+      const { element, data, events } = await restoreValue(testCase, false);
 
       expect({
         native: data.get('native'),
         value: element.value,
         formValue: data.get('element'),
-        draws: testCase.draws(element),
-        events: [...view.events],
+        draws: testCase.draws(element, element.value),
+        events,
       }).toStrictEqual({
         native: 'native',
-        value: testCase.expected,
-        formValue: String(testCase.expected),
+        value: testCase.typed,
+        formValue: String(testCase.typed),
         draws: true,
+        events: [],
+      });
+    },
+  );
+
+  // Firefox hands states out by the order in which the elements are defined
+  // after parsing, so an element may get another element's state.
+  it.each(VALUE_CASES)(
+    'should give $tag no other element’s state when mx-checkbox is defined first',
+    async (testCase) => {
+      const { element, data, events } = await restoreValue(testCase, true);
+
+      expect({
+        native: data.get('native'),
+        isOwnValue: [testCase.typed, testCase.initial].includes(
+          element.value as string | number,
+        ),
+        formValue: data.get('element'),
+        draws: testCase.draws(element, element.value),
+        events,
+      }).toStrictEqual({
+        native: 'native',
+        isOwnValue: true,
+        formValue: String(element.value),
+        draws: true,
+        events: [],
+      });
+    },
+  );
+});
+
+type StateCase = Readonly<{
+  tag: string;
+  module: string;
+  /** The element's markup, which sets no state that gives a form value. */
+  markup: string;
+  /** Sets, by property, a state that gives the element a form value. */
+  set: (element: HTMLElement & Record<string, unknown>) => void;
+  /** The element's state. */
+  state: (element: HTMLElement & Record<string, unknown>) => unknown;
+  /** The markup's state. */
+  initial: unknown;
+}>;
+
+const checkable = (tag: string, module: string): StateCase => ({
+  tag,
+  module,
+  markup: `<${tag} name=element aria-label=Element>Element</${tag}>`,
+  set: (element) => {
+    element['checked'] = true;
+  },
+  state: (element) => element['checked'],
+  initial: false,
+});
+
+const STATE_CASES: readonly StateCase[] = [
+  checkable(
+    'mx-checkbox',
+    new URL('../src/checkbox/checkbox.ts', import.meta.url).href,
+  ),
+  checkable('mx-radio', new URL('../src/radio/radio.ts', import.meta.url).href),
+  checkable(
+    'mx-switch',
+    new URL('../src/switch/switch.ts', import.meta.url).href,
+  ),
+  checkable(
+    'mx-switch-button',
+    new URL('../src/button/switch-button.ts', import.meta.url).href,
+  ),
+  checkable(
+    'mx-switch-icon-button',
+    new URL('../src/button/switch-icon-button.ts', import.meta.url).href,
+  ),
+  {
+    tag: 'mx-select',
+    module: new URL('../src/select/select.ts', import.meta.url).href,
+    markup:
+      '<mx-select name=element aria-label=Element><mx-option value=a>A</mx-option><mx-option value=b>B</mx-option></mx-select>',
+    set: (element) => {
+      element['value'] = 'b';
+    },
+    state: (element) => element['value'],
+    initial: null,
+  },
+];
+
+describe('a restore of a controlled element (#214)', () => {
+  it.each(STATE_CASES)(
+    'should keep the markup’s state of $tag and its form value',
+    async ({ markup, module, set, state, initial }) => {
+      const {
+        document: restored,
+        data,
+        events,
+      } = await navigateAndBack({ markup, modules: [module] }, (page) => {
+        set(page.querySelector('[name=element]')!);
+      });
+      const element = restored.querySelector<
+        HTMLElement & Record<string, unknown>
+      >('[name=element]')!;
+
+      expect({
+        native: data.get('native'),
+        state: state(element),
+        formValue: data.get('element'),
+        events,
+      }).toStrictEqual({
+        native: 'native',
+        state: initial,
+        formValue: null,
         events: [],
       });
     },
