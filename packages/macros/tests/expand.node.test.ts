@@ -404,6 +404,14 @@ describe('a decorator whose name an inner binding shadows', () => {
       'for (const bind of []) {\n  class C {\n    @bind m() {}\n  }\n}',
     ],
     [
+      'a const of a static block',
+      'class S {\n  static {\n    const bind = (v) => v;\n    class C {\n      @bind m() {}\n    }\n  }\n}',
+    ],
+    [
+      'a let of a static block',
+      'class S {\n  static {\n    let bind = (v) => v;\n    class C {\n      @bind m() {}\n    }\n  }\n}',
+    ],
+    [
       'a var of a static block',
       'class S {\n  static {\n    if (true) { var bind = (v) => v; }\n    class C {\n      @bind m() {}\n    }\n  }\n}',
     ],
