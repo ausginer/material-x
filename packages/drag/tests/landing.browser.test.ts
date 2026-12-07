@@ -340,7 +340,7 @@ describe('drag:DRI-13 landing', () => {
     expect(row('r0').getBoundingClientRect().top).toBeCloseTo(80, 0);
   });
 
-  it('should report and skip a landing when the consumer unmounted the item, and stay usable', async () => {
+  it('should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)', async () => {
     const list = makeList(4);
     const outcomes: string[] = [];
 
@@ -357,7 +357,7 @@ describe('drag:DRI-13 landing', () => {
     await grab('#r0', 0, 60);
     await release();
     expect(outcomes).toEqual(['accepted']);
-    expect(faultMessages()).toEqual(['sortable/landing-placeholder-lost']);
+    expect(faultMessages()).toEqual([]);
     expect(list.querySelector('[data-drag-placeholder]')).toBeNull();
     await grab('#r1', 0, 45);
     await release();
@@ -625,7 +625,7 @@ describe('drag:DRI-13 sortable landing after the commit', () => {
     }).toEqual({ left: 4, targets: [80], final: 80 });
   });
 
-  it('should skip the landing with one fault when the commit moves the item to another container, and let the outcome stand', async () => {
+  it('should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)', async () => {
     const list = makeList(4);
     const other = document.createElement('div');
     const outcomes: string[] = [];
@@ -653,10 +653,71 @@ describe('drag:DRI-13 sortable landing after the commit', () => {
       parent: row('r0').parentElement,
     }).toEqual({
       outcomes: ['accepted'],
-      faults: ['sortable/landing-placeholder-lost'],
+      faults: [],
       animations: 0,
       parent: other,
     });
+  });
+
+  it('should report and skip a landing whose placeholder the commit removed while the item stays (#200)', async () => {
+    const list = makeList(4);
+    const outcomes: string[] = [];
+
+    basicSortable(list, {
+      landing: landing({ duration: 100 }),
+      onReorder() {
+        list.querySelector('[data-drag-placeholder]')!.remove();
+        return ReorderResolution.accept();
+      },
+      onEnd(result) {
+        outcomes.push(result.type);
+      },
+    });
+    await grab('#r0', 0, 60);
+    await release();
+
+    expect([outcomes, faultMessages()]).toEqual([
+      ['accepted'],
+      ['sortable/landing-placeholder-lost'],
+    ]);
+  });
+
+  it('should skip the home landing with no report when the consumer removes the item and rejects (#200)', async () => {
+    const list = makeList(4);
+    const outcomes: string[] = [];
+
+    basicSortable(list, {
+      landing: landing({ duration: 100 }),
+      onReorder({ item }) {
+        item.remove();
+        return ReorderResolution.reject('gone');
+      },
+      onEnd(result) {
+        outcomes.push(result.type);
+      },
+    });
+    await grab('#r0', 0, 60);
+    await release();
+
+    expect([outcomes, faultMessages()]).toEqual([['rejected'], []]);
+  });
+
+  it('should skip the home landing with no report when a cancel is requested after the root left the document (#200)', async () => {
+    const list = makeList(4);
+    const outcomes: string[] = [];
+    const controller = basicSortable(list, {
+      landing: landing({ duration: 100 }),
+      onEnd(result) {
+        outcomes.push(result.type);
+      },
+    });
+    await grab('#r0', 0, 60);
+
+    list.remove();
+    controller.requestCancel();
+    await frames();
+
+    expect([outcomes, faultMessages()]).toEqual([['canceled'], []]);
   });
 });
 
