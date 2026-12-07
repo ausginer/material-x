@@ -14,19 +14,6 @@ function updateRail(): void {
 
   rail.toggleAttribute('expanded', isExpanded);
   fab.setAttribute('extended', isExpanded ? 'open' : 'closed');
-
-  // PROTOTYPE P1 of `repo:RD-143`: a prerendered item draws the layout that
-  // its marker names until it upgrades, so the marker follows the rail.
-  for (const item of rail.querySelectorAll('mx-navigation-item')) {
-    const states = (item.dataset['mxState'] ?? '')
-      .split(' ')
-      .filter((state) => state !== 'horizontal' && state !== 'vertical');
-
-    item.dataset['mxState'] = [
-      isExpanded ? 'horizontal' : 'vertical',
-      ...states,
-    ].join(' ');
-  }
 }
 
 expandedWindow.addEventListener('change', updateRail);

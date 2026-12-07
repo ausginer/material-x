@@ -1,8 +1,8 @@
 /*
- * The chrome's layout, and the boxes of its elements before their definitions
- * load, which match their boxes after, so the page's content doesn't move when
- * they upgrade (`repo:RD-139` property 4). The window size class chooses the
- * rail or the bar with no script (`repo:RD-139` property 3).
+ * The chrome's layout. Before their definitions load, the material-x elements
+ * draw their boxes from the shadow roots that the build serializes into each
+ * page (`repo:RD-143`, prototype P2), so no rule here gives one. The window size
+ * class chooses the rail or the bar with no script (`repo:RD-139` property 3).
  */
 
 :root {
@@ -40,82 +40,10 @@ code {
   font-family: var(--site-code-font);
 }
 
-/* An icon's ligature before `mx-icon` is defined, at the size it has after. */
-mx-icon:not(:defined) {
-  display: inline-block;
-  overflow: hidden;
-  inline-size: 24px;
-  block-size: 24px;
-  font-family: 'Material Symbols Outlined';
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1;
-  white-space: nowrap;
-}
-
 /* The top app bar */
 
 mx-top-app-bar {
   block-size: var(--site-top-bar-height);
-}
-
-mx-top-app-bar:not(:defined) {
-  display: flex;
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 1;
-  align-items: center;
-  overflow: hidden;
-  padding-inline: 16px 4px;
-  background-color: var(--md-sys-color-surface);
-}
-
-/*
- * The trailing controls work only once defined, so before that they hold
- * their boxes hidden. `:where()` keeps each `display` below the window size
- * classes' `display: none`. A link button is a link before it upgrades, in its
- * prerendered root, and draws its own box (`repo:RD-143`, prototype P1).
- */
-mx-top-app-bar:not(:defined) > [slot='trail'] {
-  flex: none;
-}
-
-mx-top-app-bar:not(:defined) > [slot='trail']:not(mx-link-button) {
-  box-sizing: border-box;
-  visibility: hidden;
-}
-
-mx-top-app-bar:not(:defined) > .logo {
-  margin-inline-end: auto;
-}
-
-mx-top-app-bar:not(:defined) > :is(mx-icon-button, mx-switch-icon-button) {
-  inline-size: 40px;
-  block-size: 40px;
-}
-
-:where(mx-top-app-bar:not(:defined) > mx-search-bar) {
-  display: flex;
-  align-items: center;
-}
-
-mx-top-app-bar:not(:defined) > mx-link-button > mx-icon {
-  inline-size: 20px;
-  block-size: 20px;
-  font-size: 20px;
-}
-
-mx-top-app-bar:not(:defined) > mx-search-bar {
-  block-size: 56px;
-  padding-inline: 16px;
-}
-
-mx-top-app-bar:not(:defined) > mx-search-bar > mx-icon {
-  margin-inline-end: 16px;
-}
-
-mx-top-app-bar:not(:defined) > mx-search-bar > kbd {
-  margin-inline-start: 16px;
 }
 
 /* Inline-block, so the logo's box is its line's in the bar's headline too. */
@@ -150,10 +78,6 @@ kbd {
   align-items: flex-start;
 }
 
-/*
- * The rules for an undefined rail or bar don't outrank the window size
- * classes' `display: none`, which come last.
- */
 mx-navigation-rail {
   position: sticky;
   inset-block-start: var(--site-top-bar-height);
@@ -161,76 +85,10 @@ mx-navigation-rail {
   block-size: calc(100dvh - var(--site-top-bar-height));
 }
 
-/*
- * Before the upgrade, the rail, the bar and the FAB take the boxes that their
- * shadow trees give them after. An item draws its own box, in its prerendered
- * root (`repo:RD-143`, prototype P1); its host has `display: contents`, so the
- * rail's and the bar's placement of it goes to its anchor, `::part(impl)`: the
- * rail's items span the rail, and the bar's share its width.
- */
-mx-navigation-rail:where(:not(:defined)) {
-  display: flex;
-  box-sizing: border-box;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  inline-size: 96px;
-  overflow: hidden;
-  padding-block-start: 44px;
-}
-
-mx-navigation-rail:not(:defined) > mx-link-fab {
-  display: flex;
-  box-sizing: border-box;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  inline-size: 56px;
-  block-size: 56px;
-  margin: 0 0 36px 20px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-}
-
-mx-navigation-rail:not(:defined) > mx-navigation-item::part(impl) {
-  align-self: stretch;
-}
-
-mx-navigation-rail[data-expandable]:not(:defined) {
-  @media (width >= 840px) {
-    gap: 0;
-    inline-size: 220px;
-
-    & > mx-link-fab {
-      flex-direction: row;
-      gap: 8px;
-      inline-size: auto;
-      margin-block-end: 40px;
-      padding-inline: 16px;
-      font-size: var(--md-sys-typescale-title-medium-size);
-      line-height: 20px;
-      letter-spacing: var(--md-sys-typescale-title-medium-tracking);
-    }
-  }
-}
-
 mx-navigation-bar {
   position: fixed;
   inset: auto 0 0;
   z-index: 1;
-}
-
-mx-navigation-bar:where(:not(:defined)) {
-  display: flex;
-  block-size: var(--site-navigation-bar-height);
-  background-color: var(--md-sys-color-surface-container);
-}
-
-mx-navigation-bar:not(:defined) > mx-navigation-item::part(impl) {
-  flex: 1 1 0;
 }
 
 .content {
@@ -303,10 +161,6 @@ mx-search-view [role='status'] {
   margin: 8px 16px;
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-medium-size);
-}
-
-mx-search-view:not(:defined) {
-  display: none;
 }
 
 /* Window size classes */

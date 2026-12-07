@@ -249,3 +249,234 @@ The element modules could export their style list and their template, or the bui
 ## Scratch
 
 The link-mode build that P1-a and P1-e read lives in the session's scratchpad, not in the tree. `MX_PRERENDER_STYLES=link aube exec astro build --outDir dist-link` from `packages/site` rebuilds it. The probes' fixtures are written under the system's temporary directory.
+
+---
+
+# Prototype P2: the snapshot
+
+**Prototype P2 of [`repo:RD-143`](../decisions/RD-143.md) (#570), for the owner's evaluation.** The plan's [_After P1_](prerender-links-plan.md#after-p1-the-snapshot-2026-12-07) names it. Built by the implementer on 2026-12-07, on `material-x/prerender-links-1` from `8ece29733`, with `RD-143` as amended at `92e3d8bfe`, the second amendment of that day, which allows a popover that a script opens while the page loads. The code is provisional. Each file that it adds says `PROTOTYPE P2`.
+
+## The result in short
+
+- **The site's build serializes every open root on its pages,** 33 on each of the six pages. It names no element and imports no material-x module. Two builds write the same bytes. Each page, without its roots, markers and `@property` rule, is byte for byte the page that Astro wrote.
+- **Before the upgrade, every element draws its upgraded box,** in Chromium, Firefox and WebKit, with scripts off and with scripts on before the definitions load. This holds at 412, 800 and 1280px on `/`, and at 412 and 800px on `/components/`. The exception is Q2: the expandable rail at 1280px. Under Q2 (b), with scripts on, it holds there too.
+- **The weight:** 173.7 kB raw and 7.1 kB brotli on each page. P1's 11 roots added 3.7 kB brotli.
+- **The time:** about 2.3 s added to a 1.3 s `astro build` for six pages, or 0.35 s a page.
+- **At the stopping boundary:** the site's row G3 fails at 840px with scripts off, which isn't one of the plan's exceptions. The cause is Q2's, as the plan says. See _The stopping boundary_.
+
+## Launch
+
+From the repository root, after `aube install`:
+
+```sh
+(cd packages/core && aube exec just build)
+(cd packages/material-x && aube exec just build)
+cd packages/site && aube exec just build && aube exec astro preview --host
+```
+
+The site is then at `http://localhost:4321/material-x/`. `just build` runs `astro build`, whose last step is the snapshot, and then Pagefind.
+
+- **Q2 (b):** `MX_SNAPSHOT_RAIL=b aube exec just build`.
+- **Without the snapshot:** `MX_SNAPSHOT=off aube exec just build`.
+- **With scripts off:** P1's viewer, `node .plan/prerender-links-1/probes/view.ts --no-scripts [--engine=firefox|webkit] [url]`.
+
+## What P2 changes
+
+- **Removed from P1,** as the plan lists: `packages/material-x/src/prerender/` with its `files.json` and `package.json` entries, the site's `LinkButton.astro`, `NavigationItem.astro`, `src/chrome/prerender.ts` and `src/pages/mx-styles/`, the `@property` rule of `Page.astro` and the marker loop of `rail-expansion.ts`. Every `:not(:defined)` rule of `chrome.styles.css` is removed too, because every material-x element on the site is serialized. The two `::part(impl)` rules that remain anchor the search view, and they place no item.
+- **Kept from P1:** `useShadowDOM`'s focus restore, and G5's skip of a root's style elements.
+- **The snapshot,** in `packages/site/src/snapshot/`:
+  - `integration.ts` is an Astro integration. At `astro:build:done` it runs `snapshot.ts` in Node, over the built `dist/` with the site's base. Node runs the snapshot, not Vite, so the functions that it sends to the page reach the page as written.
+  - `snapshot.ts` serves `dist/` at the base and opens each page in Playwright's Chromium at 800×900. It checks the page's rest and that the page is unchanged, serializes it, and splices the roots, markers and `@property` rules into the HTML that Astro wrote, at offsets that parse5 gives. It writes no page if any page fails, and names each failure.
+  - `page.ts` holds the functions that run in the page:
+    - `record`, an init script, keeps each sheet's text from `replaceSync` and `replace`, marks a sheet that `insertRule` or `deleteRule` changes after its text, keeps each `attachInternals` result and each `CSS.registerProperty` definition;
+    - `checkRest` waits, for at most 10 s, for no element to be undefined, the fonts to load and no animation to run. It then reports what is still undefined, focused, running or scrolled, and lists the open popovers for the report. It presses, focuses, scrolls and opens nothing;
+    - `findChanges` compares the light DOM with the built HTML, as `DOMParser` parses it;
+    - `serialize` writes each root: a `<style>` for each adopted sheet's given text, in adoption order, with `:state(x)` read as `[data-snapshot-state~="x"]`, then `getHTML({ shadowRoots })` over every root of the page, so a nested root is a nested declarative root. It writes `shadowrootdelegatesfocus` and `shadowrootclonable` as the root has them, and each element's states as its marker.
+  - The marker is `data-snapshot-state`. A page that already uses it fails.
+- **The site's repairs from P2-c:** `extended="closed"` on the FAB and `layout="docked"` on the search view are in the page's HTML, and the search results module creates its `mx-list`.
+- **Q2 (b):** `src/chrome/rail-early.ts` and the flag in `Page.astro`.
+- **`astro.config.ts`** installs the integration. It adds no client code, so the pages still ship no Astro runtime.
+
+## P2-a — the sheets' text
+
+[`checks/p2-abd-build.txt`](checks/p2-abd-build.txt), from [`probes/p2-build.ts`](probes/p2-build.ts). The probe read 32 distinct sheets that the pages' roots adopt. Before comparing, it passes the given text and the text of Chromium's CSSOM through lightningcss, so that differences of serialization alone don't count. I checked each remaining candidate against the CSSOM's text.
+
+| Sheet | Given text | Chromium's CSSOM |
+| --- | --- | --- |
+| `mx-icon` | `-moz-osx-font-smoothing: grayscale` | **dropped** |
+| `mx-icon` | `word-wrap: normal` | `overflow-wrap: normal`, the alias |
+| `.host` of the search bar, the icon button, the FAB and the navigation item, and `.field` of the search view | `all: unset` | **Chromium's longhands**, each `unset`, and no `all` |
+| the FAB's `extended` sheet | `transition-property: grid-template-columns,gap`, then `transition: …` | the later shorthand's `transition-property: opacity`. The given text overrides it too, in every engine |
+
+- **So today's sheets need the given text in two places.** The Firefox-only `-moz-osx-font-smoothing` would be lost. `all: unset` would reset only the properties that Chromium knows, and a property that only Firefox or WebKit has would keep its value in those engines.
+- **An observation outside P2:** in the extended FAB, `transition-property: grid-template-columns,gap` has no effect in any engine, because the `transition` shorthand after it resets the property. It isn't the snapshot's, and I left it as it is.
+
+## P2-b — the states
+
+Same check file. The markers on the six pages:
+
+| Element | Marker |
+| --- | --- |
+| `mx-top-app-bar` | `has-default has-trail` |
+| `mx-search-bar` | `has-icon has-default has-trail` |
+| `mx-icon-button`, `mx-switch-icon-button` | `standard` |
+| `mx-link-button` | `text`, or `outlined` |
+| `mx-navigation-rail` | `has-fab has-default` |
+| `mx-link-fab` | `extended` |
+| `mx-navigation-item` | `vertical`, or `selected vertical` |
+| `mx-search-view` | `has-lead has-default` |
+
+- **States that a slot's content gives** (`has-*`), which P1 would have had to read from the host's children, come from the running element, with no list.
+- **The bar's items are `vertical`,** as the page has them at 800px, where the bar isn't shown.
+- **The site's own sheets read no `:state()`:** `theme.css` and the inline chrome sheet have none, so the snapshot rewrites nothing of the site's.
+
+## P2-c — what the page's scripts change
+
+[`checks/p2-c-page-changes.txt`](checks/p2-c-page-changes.txt), from the snapshot's report mode. Before any repair, each page had:
+
+| Finding | Whose | What was done |
+| --- | --- | --- |
+| `extended="closed"` added on `mx-link-fab` | the site's `rail-expansion.ts` | The HTML has it. The script writes the same value there. |
+| `layout="docked"` added on `mx-search-view` | the site's `search-entry.ts`, at 600px and wider | The HTML has it. The script removes it under 600px. |
+| `mx-list` undefined after 10 s | the page held it, and only the results module, loaded at the first search, defines it | The results module creates the list. |
+| a sheet of `mx-switch-icon-button` with no given text | an empty `new CSSStyleSheet()`, which the CSS plugin builds for a file with no rules | A constructed sheet that was never given a text and has no rules is serialized as nothing. One with rules still fails. |
+| a popover open: `mx-top-app-bar`'s `.scroll-start` | the element's own script, on connection | Allowed by `RD-143` property 2 as amended at `92e3d8bfe`. Listed, not a failure. |
+
+**No element's script writes outside its root on the site's pages.** Each change came from the site's scripts or HTML, and a change of the site removed it.
+
+## P2-d — the weight and the time
+
+Same check file. Bytes, raw / gzip / brotli:
+
+| Page | Without | With | Added |
+| --- | --: | --: | --: |
+| `/` (33 roots) | 7,666 / 2,454 / 1,953 | 181,429 / 12,744 / 9,040 | 173,763 / 10,290 / 7,087 |
+| `/components/`, the largest | 7,727 / 2,488 / 1,992 | 181,490 / 12,784 / 9,079 | 173,763 / 10,296 / 7,087 |
+
+- **Every page adds the same, within 60 bytes,** because the roots are the chrome's.
+- **The roots repeat** (eight navigation items in the rail, eight in the bar), and that repetition compresses: 7.1 kB brotli for 173.7 kB raw.
+
+**The time,** `astro build` alone, warm, three runs each, in this container:
+
+| Build                     | Runs                |
+| ------------------------- | ------------------- |
+| `MX_SNAPSHOT=off`         | 1.7 s, 1.3 s, 1.3 s |
+| with the snapshot         | 4.1 s, 3.9 s, 3.6 s |
+| with the snapshot, Q2 (b) | 4.1 s, 3.3 s, 4.0 s |
+
+The snapshot logs 2.1 s for six pages, of which about 0.35 s a page. Chromium's start is in it.
+
+**CI:** only the `chromium` job of `verify.yml` builds the landing site, through the site's rows, and that job already installs Chromium through `.github/actions/browser`. The `firefox` and `webkit` jobs select `*/firefox` and `*/webkit` projects, which don't include the site's. No workflow deploys the landing site yet. A job that builds it would need Playwright's Chromium and its system dependencies, as `verify.yml`'s `chromium` job installs them. The site's `package.json` names neither `playwright` nor `parse5`, which the snapshot imports and the root's `devDependencies` hoist. The production unit adds them to the site's manifest.
+
+## P2-e — the drawing
+
+[`checks/p2-ef-drawing-a.txt`](checks/p2-ef-drawing-a.txt) and [`checks/p2-e-drawing-b.txt`](checks/p2-e-drawing-b.txt), from [`probes/p2-drawing.ts`](probes/p2-drawing.ts). For each element of the light DOM with a root, the probe reads its border box and its root's `part` elements' boxes, and the pixels inside them. It compares scripts off, and scripts on with every definition held back, against the upgraded page.
+
+**Q2 (a), the default build.** Boxes that differ / pixels that differ inside the boxes:
+
+| Page, width | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| `/`, 412 | 0 / 0 | 0 / 0 | 0 / 0 |
+| `/`, 800 | 0 / 0 (held: 62 px, ≤ 7/255) | 0 / 0 | 0 / 0 |
+| `/`, 1280 | 0 / 0 | 0 / 0 (held: 575 px, ≤ 87/255) | 0 / 0 |
+| `/components/`, 412 | 0 / 0 | 0 / 0 | 0 / 0 |
+| `/components/`, 800 | 0 / 0 | 0 / 0 | 0 / 0 |
+| `/components/`, 1280 | **off 10 / 17,559; held 9 / 15,975** | **off 10 / 17,630; held 9 / 16,391** | **off 10 / 17,494; held 9 / 15,957** |
+
+- **The `/components/` row at 1280px is Q2.** With scripts off, the rail stays collapsed at 96px, and the upgrade widens it to 220px and lays its items out horizontally. With scripts on and the definitions held, `rail-expansion.ts` has already written `expanded`. So the rail's root draws 220px, and the items still have their `vertical` markers: 96px items of 64 to 80px in a 220px rail, against 220×56 after. The content beside the rail moves when the rail widens.
+- **The small pixel counts are unexplained, and they didn't repeat.** In a first, identical run they came out elsewhere: Chromium `/` at 1280px 158 px (≤ 27/255) with scripts off and held, and Firefox `/components/` at 800px 90 px (≤ 87/255). In this run those cells are 0. No box moved with them. I didn't isolate them. The Google fonts, which load from the network, are the first thing to rule out.
+
+**Q2 (b)** (`MX_SNAPSHOT_RAIL=b`), at 1280 and 800px on `/components/` and `/`, in each engine:
+
+- **with the definitions held:** 0 boxes and 0 pixels differ everywhere, the expanded rail at 1280px included;
+- **with scripts off:** the rail at 1280px is collapsed, as under (a), 10 boxes. No script runs, so (b) can't change that.
+
+So (b) closes the gap with scripts on, and doesn't close it with scripts off. Only a rail that decides its expansion without a script, Q2 (c), would close both.
+
+## P2-f — the order
+
+Same files. The probe holds every definition back, then defines them all in one task, containers first or items first. It reads the boxes before the first definition and then:
+
+1. at once, after the last;
+2. after 20 microtask turns, still in that task;
+3. in the first frame's animation callbacks;
+4. once settled.
+
+| Read | `/` and `/components/` at 800px, `/` at 1280px | `/components/` at 1280px |
+| --- | --- | --- |
+| 1. at once | 14 or 18 boxes differ | 18 |
+| 2. after the microtasks | 0 | 9, Q2's |
+| 3. first frame | 0 | 9, Q2's |
+| 4. settled | 0 | 9, Q2's |
+
+The two orders give the same numbers, in each engine.
+
+- **Nothing that a frame shows differs, in either order.**
+- **A read at once, before the microtasks, differs.** The upgraded items have no custom state yet, and the declarative root's styles, which read the marker, are gone: `attachShadow` removed them. A navigation item is 96×56 at that moment, not 96×64, and the search bar's and the switch's parts have no box. The elements write their states in microtasks that the definitions queue.
+- **PL-4's row says "in the same task".** Read at once, it fails. Read once the definitions' microtasks have run, it holds. Which one the row means is the architect's ruling (_For the architect_, 2).
+
+## PL-7 — the fixture
+
+[`checks/p2-fixture.txt`](checks/p2-fixture.txt), from [`probes/p2-fixture.ts`](probes/p2-fixture.ts). This is a probe in place of the production unit's rows.
+
+- **The build fails and names each failure:**
+  - `inserted.html: x-odd: sheet 0 was changed after its text`;
+  - `never.html: x-never is still undefined`;
+  - `writes.html: html > body > x-odd: added data-late="1"`.
+- **The page that passes is serialized.** `ok.html` is written even though the other pages fail. That is a departure from "writes no page if any page fails", which I describe in the next section.
+- **Chromium's unparsed declaration is kept:** `-moz-osx-font-smoothing:grayscale` is in `x-odd`'s root.
+- **The marker and the delegation:** `<x-odd data-snapshot-state="on"><template shadowrootmode="open" shadowrootdelegatesfocus>`.
+- **The popover row,** in each engine: `x-pop`'s popover, which it opens on connection, is serialized without a failure. It is closed with scripts off (`:popover-open` false, no box) and open once the element upgrades.
+
+## Departures and limits
+
+- **A page that passes is written even when another fails.** The build still fails. For production, the snapshot should write nothing until every page passes, so that a failed build leaves no half-serialized `dist/`.
+- **The recorder sees `insertRule` and `deleteRule`,** not a change through a rule's `style` or `cssText`, or through `CSSGroupingRule.insertRule`.
+- **The unchanged-page check compares the light DOM's elements, attributes and text.** It doesn't read comments' text, the `<template>` content of the page, or properties that a script sets without an attribute.
+- **The rest check doesn't blur, scroll or close anything.** A page that a script scrolls or focuses fails.
+- **The `@property` rules** are written as the definitions give them, in the order of registration, with `syntax:"*"` when a definition has none.
+
+## The plan's rows, as far as P2 reaches them
+
+| Row | In P2 |
+| --- | --- |
+| PL-1 | No row run for the snapshot. On `/`, each of the 12 link roots (3 link buttons, the FAB, 8 navigation items) has its anchor with its `href`. P1's PL-1 readings were on P1's render, and the fixture's other three link elements aren't built yet. |
+| PL-2 | Each root is the running element's own. On `/`, the 12 link roots all have `shadowrootdelegatesfocus`. No row compares the upgraded root yet. |
+| PL-3 | P2-e, in each engine at three widths on two pages: holds except Q2's cell and the unrepeated pixel residues. |
+| PL-4 | First row: `useShadowDOM`'s focus restore is kept, and P2 didn't run it again. Second row: P2-f, which holds once the microtasks have run. |
+| PL-5 | No material-x `prerender` entry. The snapshot names no material-x module. P2-d gives the bytes and the time. The size bench wasn't run. |
+| PL-6 | `chrome.styles.css` has no `:not(:defined)` rule. The two remaining `::part(impl)` rules anchor the search view. G1: the site's rows pass. G5: fails at 1280px on `/components/`, as Q2 (a) says. **G3: fails at 840px with scripts off** (below). |
+| PL-7 | Same bytes twice; each page without the snapshot is the built page; the fixture's three failures, its unparsed declaration and its popover; the markers and the `@property` rule on the site. |
+
+## The stopping boundary
+
+**Reached:** _"a row of the site or the package that passed at `4ba656afc` fails, other than G5 at 1280px."_
+
+- **The row:** G3, _should show only the 220px rail on /components/ at 840px, scripts off_. It reads `railWidth` 96, not 220.
+- **Why it passed at `4ba656afc`:** P1 kept the rail's `:not(:defined)` rule, which gave it 220px at 840px and wider. `RD-143` property 6 removes that rule. The serialized rail is collapsed, because the snapshot's viewport is 800px.
+- **The cause is Q2's,** as the plan's Q2 says: _"With scripts off, the rail stays collapsed at every width."_ (b) doesn't change it, because no script runs. Only (c) would.
+- **What I didn't do:** I changed no row. The site's other 98 rows pass, and G5 at 1280px fails as expected.
+
+The other two conditions weren't reached:
+
+- No element's script writes outside its root (P2-c).
+- No serialized element draws differently in an engine for a reason that its sheets' text and marker don't explain, except the small pixel residues of P2-e. Those didn't repeat between two runs, and no box moved with them.
+
+## For the architect
+
+1. **Q2 and G3.** At 840px and wider, the plan's Q2 decides the expandable rail with scripts on, and G3's scripts-off row needs a ruling of its own. G5's exception doesn't cover it.
+2. **PL-4's "same task".** Read at once after the definitions, the layout differs, because the elements write their states in microtasks. Read once those microtasks have run, before any frame, it agrees in each engine and in either order.
+3. **The given text is needed** on today's sheets for `-moz-osx-font-smoothing` and for `all: unset` (P2-a).
+4. **A failed snapshot writes the pages that passed.** Production should write all or none.
+5. **The site's manifest** should name `playwright` and `parse5`, which the snapshot imports.
+
+## Checks run
+
+- **Format, lint and typecheck** of every changed file of the site, as `handoff.md` says.
+  - `just lint` leaves five errors in `src/snapshot/page.ts`: `@typescript-eslint/unbound-method`, on the engine's own methods that the recorder keeps and calls with `.call(this, …)`. That is how the recorder wraps them, so I didn't work around the rule.
+  - Earlier lint errors that I fixed by rewriting statements: `no-await-in-loop`, `no-console`, `func-names`, `func-name-matching` and `no-unnecessary-type-conversion`. The one loop that awaits on purpose, one page at a time, carries a disable comment.
+  - `just typecheck`, tsrs and `astro check`, has 0 errors.
+  - The `.astro` and `.css` files were formatted. The site's lint configuration ignores them.
+- **Builds:** core and material-x built. The site builds with the snapshot, with Q2 (b) and without the snapshot.
+- **The site's `just test`, in Chromium:** 98 of 100. G3 at 840px with scripts off and G5 at 1280px fail, as above.
+- **The probes** ran in Chromium, Firefox and WebKit through Playwright, P2-a, P2-b and P2-d in Chromium. Material-x's and core's suites weren't run: P2 changes neither package's source, except the removal of P1's `prerender` entry.

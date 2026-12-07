@@ -9,9 +9,8 @@ import {
   url,
 } from '../site.ts';
 import { applyStoredScheme, SCHEME_KEY } from '../theme/apply-stored-scheme.ts';
-import LinkButton from '../chrome/LinkButton.astro';
-import NavigationItem from '../chrome/NavigationItem.astro';
-import { properties } from '../chrome/prerender.ts';
+import { expandRailEarly } from '../chrome/rail-early.ts';
+import { MARKER } from '../snapshot/page.ts';
 import '../styles/chrome.styles.css';
 
 type Props = {
@@ -26,6 +25,11 @@ type Props = {
 const { title, section } = Astro.props;
 const isRailExpandable = !(section && COLLAPSED_RAIL_SECTIONS.has(section));
 const schemeScript = `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`;
+// PROTOTYPE P2 of `repo:RD-143` (#570): Q2 (b), behind a flag.
+const railScript =
+  process.env['MX_SNAPSHOT_RAIL'] === 'b'
+    ? `(${expandRailEarly.toString()})(${JSON.stringify(MARKER)})`
+    : undefined;
 const githubLabel =
   starCount === null ? 'GitHub' : `GitHub ${starCount.toLocaleString('en')}`;
 ---
@@ -38,7 +42,6 @@ const githubLabel =
     <link rel="icon" href="data:," />
     <title>{section === 'home' ? title : `${title} · Material X`}</title>
     <script is:inline set:html={schemeScript} />
-    <style is:inline set:html={await properties()} />
     <link rel="stylesheet" href={url('theme.css')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,17 +75,17 @@ const githubLabel =
       >
         <mx-icon>search</mx-icon>
       </mx-icon-button>
-      <LinkButton
+      <mx-link-button
         slot="trail"
         class="wide"
         color="text"
         href={url('storybook/')}
       >
         Storybook
-      </LinkButton>
-      <LinkButton slot="trail" class="wide" color="text" href={url('api/')}>
+      </mx-link-button>
+      <mx-link-button slot="trail" class="wide" color="text" href={url('api/')}>
         API
-      </LinkButton>
+      </mx-link-button>
       <mx-switch-icon-button
         slot="trail"
         class="scheme"
@@ -91,7 +94,7 @@ const githubLabel =
       >
         <mx-icon>dark_mode</mx-icon>
       </mx-switch-icon-button>
-      <LinkButton
+      <mx-link-button
         slot="trail"
         class="wide"
         color="outlined"
@@ -99,7 +102,7 @@ const githubLabel =
       >
         <mx-icon slot="icon">star</mx-icon>
         {githubLabel}
-      </LinkButton>
+      </mx-link-button>
     </mx-top-app-bar>
     <div class="frame">
       <mx-navigation-rail
@@ -108,6 +111,7 @@ const githubLabel =
       >
         <mx-link-fab
           slot="fab"
+          extended="closed"
           href={url(GET_STARTED.path)}
           aria-label={GET_STARTED.label}
         >
@@ -115,16 +119,16 @@ const githubLabel =
           {GET_STARTED.label}
         </mx-link-fab>
         {DESTINATIONS.map((destination) => (
-          <NavigationItem
-            container="mx-navigation-rail"
+          <mx-navigation-item
             href={url(destination.path)}
             selected={destination.section === section ? '' : undefined}
           >
             <mx-icon slot="icon">{destination.icon}</mx-icon>
             {destination.label}
-          </NavigationItem>
+          </mx-navigation-item>
         ))}
       </mx-navigation-rail>
+      {railScript && <script is:inline set:html={railScript} />}
       <div class="content">
         <main
           data-pagefind-body={section ? '' : undefined}
@@ -151,20 +155,18 @@ const githubLabel =
     </div>
     <mx-navigation-bar aria-label="Main">
       {DESTINATIONS.map((destination) => (
-        <NavigationItem
-          container="mx-navigation-bar"
+        <mx-navigation-item
           href={url(destination.path)}
           selected={destination.section === section ? '' : undefined}
         >
           <mx-icon slot="icon">{destination.icon}</mx-icon>
           {destination.label}
-        </NavigationItem>
+        </mx-navigation-item>
       ))}
     </mx-navigation-bar>
-    <mx-search-view placeholder="Search the site">
+    <mx-search-view placeholder="Search the site" layout="docked">
       <mx-icon slot="lead">search</mx-icon>
       <p role="status"></p>
-      <mx-list></mx-list>
     </mx-search-view>
     <script>
       import '../chrome/chrome.ts';

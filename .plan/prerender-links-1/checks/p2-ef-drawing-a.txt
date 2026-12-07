@@ -1,0 +1,318 @@
+# P2-e and P2-f, Q2 (a): node .plan/prerender-links-1/probes/p2-drawing.ts <dist>
+# Chromium 1254 build, Firefox 1572 build, WebKit 2388 build (Playwright 1.65.0), viewport height 900.
+# Q2 (a): the default build: /tmp/claude-1000/s/735538169261/scratchpad/dist-on
+
+## chromium, /, 412px: 14 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## chromium, /, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 62, in x 17–74, y 25–477, largest channel difference 7 of 255
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## chromium, /, 1280px: 20 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 18, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 18, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## chromium, /components/, 412px: 14 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## chromium, /components/, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## chromium, /components/, 1280px: 20 boxes
+- off against on: 10 boxes differ, pixels inside the boxes: 17559, in x 17–1258, y 25–479, largest channel difference 233 of 255
+    mx-navigation-rail#0: 0,64 96×836 → 0,64 220×836
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    mx-navigation-item#0::part(impl): 0,204 96×64 → 0,204 220×56
+    mx-icon#5: 36,214 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,272 96×80 → 0,260 220×56
+    mx-icon#6: 36,282 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,356 96×64 → 0,316 220×56
+    mx-icon#7: 36,366 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,424 96×64 → 0,372 220×56
+    mx-icon#8: 36,434 24×24 → 36,388 24×24
+- held against on: 9 boxes differ, pixels inside the boxes: 15975, in x 20–165, y 108–579, largest channel difference 199 of 255
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    mx-icon#5: 98,226 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    mx-icon#6: 98,322 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    mx-icon#7: 98,418 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    mx-icon#8: 98,514 24×24 → 36,388 24×24
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 18, after the microtasks 9, first frame 9, settled 9 boxes differ
+    after the microtasks: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    after the microtasks: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    after the microtasks: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    after the microtasks: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    after the microtasks: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    after the microtasks: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    after the microtasks: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    after the microtasks: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    after the microtasks: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    first frame: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    first frame: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    first frame: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    first frame: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    first frame: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    first frame: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    first frame: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    first frame: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    first frame: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    settled: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    settled: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    settled: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    settled: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    settled: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    settled: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    settled: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    settled: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    settled: mx-icon#8: 98,514 24×24 → 36,388 24×24
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 18, after the microtasks 9, first frame 9, settled 9 boxes differ
+    after the microtasks: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    after the microtasks: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    after the microtasks: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    after the microtasks: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    after the microtasks: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    after the microtasks: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    after the microtasks: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    after the microtasks: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    after the microtasks: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    first frame: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    first frame: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    first frame: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    first frame: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    first frame: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    first frame: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    first frame: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    first frame: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    first frame: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    settled: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    settled: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    settled: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    settled: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    settled: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    settled: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    settled: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    settled: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    settled: mx-icon#8: 98,514 24×24 → 36,388 24×24
+
+## firefox, /, 412px: 14 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## firefox, /, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## firefox, /, 1280px: 20 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 575, in x 17–1258, y 23–481, largest channel difference 87 of 255
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 18, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 18, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## firefox, /components/, 412px: 14 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## firefox, /components/, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## firefox, /components/, 1280px: 20 boxes
+- off against on: 10 boxes differ, pixels inside the boxes: 17630, in x 17–219, y 108–481, largest channel difference 233 of 255
+    mx-navigation-rail#0: 0,64 96×836 → 0,64 220×836
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    mx-navigation-item#0::part(impl): 0,204 96×64 → 0,204 220×56
+    mx-icon#5: 36,214 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,272 96×80 → 0,260 220×56
+    mx-icon#6: 36,282 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,356 96×64 → 0,316 220×56
+    mx-icon#7: 36,366 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,424 96×64 → 0,372 220×56
+    mx-icon#8: 36,434 24×24 → 36,388 24×24
+- held against on: 9 boxes differ, pixels inside the boxes: 16391, in x 20–1258, y 23–579, largest channel difference 199 of 255
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    mx-icon#5: 98,226 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    mx-icon#6: 98,322 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    mx-icon#7: 98,418 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    mx-icon#8: 98,514 24×24 → 36,388 24×24
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 18, after the microtasks 9, first frame 9, settled 9 boxes differ
+    after the microtasks: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    after the microtasks: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    after the microtasks: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    after the microtasks: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    after the microtasks: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    after the microtasks: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    after the microtasks: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    after the microtasks: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    after the microtasks: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    first frame: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    first frame: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    first frame: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    first frame: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    first frame: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    first frame: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    first frame: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    first frame: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    first frame: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    settled: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    settled: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    settled: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    settled: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    settled: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    settled: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    settled: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    settled: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    settled: mx-icon#8: 98,514 24×24 → 36,388 24×24
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 18, after the microtasks 9, first frame 9, settled 9 boxes differ
+    after the microtasks: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    after the microtasks: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    after the microtasks: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    after the microtasks: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    after the microtasks: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    after the microtasks: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    after the microtasks: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    after the microtasks: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    after the microtasks: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    first frame: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    first frame: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    first frame: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    first frame: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    first frame: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    first frame: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    first frame: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    first frame: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    first frame: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    settled: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    settled: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    settled: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    settled: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    settled: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    settled: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    settled: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    settled: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    settled: mx-icon#8: 98,514 24×24 → 36,388 24×24
+
+## webkit, /, 412px: 14 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## webkit, /, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## webkit, /, 1280px: 20 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 18, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 18, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## webkit, /components/, 412px: 14 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## webkit, /components/, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 14, after the microtasks 0, first frame 0, settled 0 boxes differ
+
+## webkit, /components/, 1280px: 20 boxes
+- off against on: 10 boxes differ, pixels inside the boxes: 17494, in x 17–219, y 108–480, largest channel difference 233 of 255
+    mx-navigation-rail#0: 0,64 96×836 → 0,64 220×836
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    mx-navigation-item#0::part(impl): 0,204 96×64 → 0,204 220×56
+    mx-icon#5: 36,214 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,272 96×80 → 0,260 220×56
+    mx-icon#6: 36,282 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,356 96×64 → 0,316 220×56
+    mx-icon#7: 36,366 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,424 96×64 → 0,372 220×56
+    mx-icon#8: 36,434 24×24 → 36,388 24×24
+- held against on: 9 boxes differ, pixels inside the boxes: 15957, in x 20–165, y 108–579, largest channel difference 199 of 255
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    mx-icon#5: 98,226 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    mx-icon#6: 98,322 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    mx-icon#7: 98,418 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    mx-icon#8: 98,514 24×24 → 36,388 24×24
+- P2-f, containers first (mx-navigation-bar, mx-top-app-bar, mx-search-view, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-link-fab, mx-icon, mx-navigation-item): same task 18, after the microtasks 9, first frame 9, settled 9 boxes differ
+    after the microtasks: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    after the microtasks: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    after the microtasks: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    after the microtasks: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    after the microtasks: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    after the microtasks: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    after the microtasks: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    after the microtasks: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    after the microtasks: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    first frame: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    first frame: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    first frame: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    first frame: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    first frame: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    first frame: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    first frame: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    first frame: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    first frame: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    settled: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    settled: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    settled: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    settled: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    settled: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    settled: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    settled: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    settled: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    settled: mx-icon#8: 98,514 24×24 → 36,388 24×24
+- P2-f, items first (mx-link-fab, mx-icon, mx-navigation-item, mx-link-button, mx-icon-button, mx-switch-icon-button, mx-navigation-rail, mx-search-bar, mx-navigation-bar, mx-top-app-bar, mx-search-view): same task 18, after the microtasks 9, first frame 9, settled 9 boxes differ
+    after the microtasks: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    after the microtasks: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    after the microtasks: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    after the microtasks: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    after the microtasks: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    after the microtasks: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    after the microtasks: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    after the microtasks: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    after the microtasks: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    first frame: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    first frame: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    first frame: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    first frame: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    first frame: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    first frame: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    first frame: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    first frame: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    first frame: mx-icon#8: 98,514 24×24 → 36,388 24×24
+    settled: mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    settled: mx-navigation-item#0::part(impl): 0,204 220×96 → 0,204 220×56
+    settled: mx-icon#5: 98,226 24×24 → 36,220 24×24
+    settled: mx-navigation-item#1::part(impl): 0,300 220×96 → 0,260 220×56
+    settled: mx-icon#6: 98,322 24×24 → 36,276 24×24
+    settled: mx-navigation-item#2::part(impl): 0,396 220×96 → 0,316 220×56
+    settled: mx-icon#7: 98,418 24×24 → 36,332 24×24
+    settled: mx-navigation-item#3::part(impl): 0,492 220×96 → 0,372 220×56
+    settled: mx-icon#8: 98,514 24×24 → 36,388 24×24

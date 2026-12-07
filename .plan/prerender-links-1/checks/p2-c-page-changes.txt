@@ -1,0 +1,20 @@
+# P2-c: what the unchanged-page check and the rest check find on the site's pages
+# The snapshot's report mode (MX_SNAPSHOT_REPORT) over the six pages that `MX_SNAPSHOT=off astro build` wrote, in Chromium at 800×900.
+
+## Before any repair, on material-x/prerender-links-1 at 92e3d8bfe with P1's render removed
+Each of the six pages found the same:
+ unrest: {"undefinedElements":["mx-list"],"focused":null,"runningAnimations":[],"scrolled":false,"openPopovers":["mx-top-app-bar > div.scroll-start"]}
+ change: html > body > div.frame > mx-navigation-rail > mx-link-fab — added extended="closed"
+ change: html > body > mx-search-view — added layout="docked"
+ failure: mx-switch-icon-button: sheet 13 has no given text; its CSSOM has 0 rules
+
+## What was done
+- extended="closed": written by the site's rail-expansion.ts in a window under 840px. The page's HTML now has it; the script writes the same value there, and "open" at 840px and wider on an expandable page.
+- layout="docked": written by the site's search-entry.ts in a window of 600px and wider, which the snapshot's 800px is. The page's HTML now has it; the script removes it under 600px.
+- mx-list undefined: the page held an <mx-list> in the search view, whose definition only the search's results module loads, on the first search. The results module now creates the list, so no page holds it before.
+- sheet 13: an empty sheet that the CSS plugin builds as `new CSSStyleSheet()` for a CSS file that compiles to no rules. Which of the switch icon button's sheets it is wasn't read. A constructed sheet that was never given a text and has no rules is serialized as nothing; one with rules and no given text still fails.
+- The open popover is mx-top-app-bar's scroll sentinel, which RD-143 property 2, as amended at 92e3d8bfe, allows. It isn't a failure.
+
+## After
+`astro build` passes the snapshot on all six pages: no change, no undefined element, nothing focused, no animation running, not scrolled. The open popover above is the one entry, on every page.
+No element's script writes outside its root on the site's pages.

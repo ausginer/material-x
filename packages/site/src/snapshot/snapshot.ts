@@ -1,0 +1,255 @@
+/*
+ * PROTOTYPE P2 of `repo:RD-143` (#570): the site's build serializes each
+ * element's upgraded shadow root into the page that the build wrote, as a
+ * declarative root. It serves the built pages, opens each in Chromium at rest,
+ * checks that no script changed the page, and writes each open root, each
+ * element's custom states as a marker and the registered custom properties
+ * into the page's HTML. It imports no material-x module and names no element.
+ *
+ * Run as `node src/snapshot/snapshot.ts <dist> <base>`; the integration in
+ * `integration.ts` runs it at the end of `astro build`. Node runs it rather
+ * than Vite, so each function of `page.ts` reaches the page as it is written.
+ *
+ * - `MX_SNAPSHOT_REPORT=<file>` writes what each page found as JSON, writes no
+ *   page and fails on nothing.
+ */
+import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { extname, join, relative } from 'node:path';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import { chromium } from 'playwright';
+import {
+  checkRest,
+  findChanges,
+  MARKER,
+  record,
+  RECORDING,
+  serialize,
+  type Change,
+  type Serialization,
+  type Unrest,
+} from './page.ts';
+
+/** The width below 840px, so the site's rail is serialized collapsed. */
+const VIEWPORT = { width: 800, height: 900 } as const;
+
+/** How long a page may take to define its elements and settle. */
+const BOUND = 10_000;
+
+type Element5 = DefaultTreeAdapterMap['element'];
+type Node5 = DefaultTreeAdapterMap['node'];
+
+export type PageReport = Readonly<{
+  page: string;
+  unrest: Unrest;
+  changes: readonly Change[];
+  serialization: Serialization;
+}>;
+
+const TYPES: Readonly<Record<string, string>> = {
+  '.css': 'text/css',
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+};
+
+async function listPages(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { recursive: true });
+  return entries.filter((entry) => entry.endsWith('.html')).sort();
+}
+
+/** Serves `dir` at `base`, as GitHub Pages does. */
+async function serve(dir: string, base: string) {
+  const server = createServer((request, response) => {
+    void (async () => {
+      const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+
+      if (!pathname.startsWith(base)) {
+        response.writeHead(404).end();
+        return;
+      }
+
+      let file = join(dir, decodeURIComponent(pathname.slice(base.length)));
+
+      try {
+        if ((await stat(file)).isDirectory()) {
+          file = join(file, 'index.html');
+        }
+
+        const body = await readFile(file);
+        response
+          .writeHead(200, {
+            'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+          })
+          .end(body);
+      } catch {
+        response.writeHead(404).end();
+      }
+    })();
+  });
+
+  await new Promise<void>((resolve) => {
+    server.listen(0, '127.0.0.1', resolve);
+  });
+
+  const { port } = server.address() as AddressInfo;
+
+  return {
+    url: `http://127.0.0.1:${port}${base}`,
+    close: () =>
+      new Promise<void>((resolve) => {
+        server.close(() => resolve());
+      }),
+  };
+}
+
+/** The document's elements in tree order, as `querySelectorAll('*')` has them. */
+function elementsOf(node: Node5, found: Element5[] = []): Element5[] {
+  if ('tagName' in node) {
+    found.push(node);
+  }
+
+  // A template's content is a fragment of its own, outside the tree.
+  if ('childNodes' in node) {
+    for (const child of node.childNodes) {
+      elementsOf(child, found);
+    }
+  }
+
+  return found;
+}
+
+/** Writes the roots, the markers and the `@property` rules into `html`. */
+export function splice(html: string, serialization: Serialization): string {
+  const elements = elementsOf(parse(html, { sourceCodeLocationInfo: true }));
+  const insertions: Array<readonly [offset: number, text: string]> = [];
+
+  for (const { index, localName, template, states } of serialization.elements) {
+    const element = elements[index];
+    const location = element?.sourceCodeLocation?.startTag;
+
+    if (element?.tagName !== localName || !location) {
+      throw new Error(
+        `the page's element ${index} is ${element?.tagName ?? 'missing'}, not ${localName}`,
+      );
+    }
+
+    if (states) {
+      const end = html[location.endOffset - 2] === '/' ? 2 : 1;
+      insertions.push([location.endOffset - end, ` ${MARKER}="${states}"`]);
+    }
+
+    if (template) {
+      insertions.push([location.endOffset, template]);
+    }
+  }
+
+  if (serialization.properties) {
+    const head = elements.find(({ tagName }) => tagName === 'head');
+    const end = head?.sourceCodeLocation?.endTag?.startOffset;
+
+    if (end === undefined) {
+      throw new Error('the page has no </head>');
+    }
+
+    insertions.push([end, `<style>${serialization.properties}</style>`]);
+  }
+
+  let result = html;
+
+  for (const [offset, text] of insertions.sort((a, b) => b[0] - a[0])) {
+    result = result.slice(0, offset) + text + result.slice(offset);
+  }
+
+  return result;
+}
+
+function describeFailures(report: PageReport): string[] {
+  const { page, unrest, changes, serialization } = report;
+  return [
+    ...unrest.undefinedElements.map((name) => `${name} is still undefined`),
+    ...(unrest.focused ? [`${unrest.focused} has the focus`] : []),
+    ...unrest.runningAnimations.map((name) => `${name} still runs`),
+    ...(unrest.scrolled ? ['the page is scrolled'] : []),
+    ...changes.map(({ path, change }) => `${path}: ${change}`),
+    ...serialization.failures,
+  ].map((failure) => `${page}: ${failure}`);
+}
+
+/** Serializes every page of `dir`, and returns what each one found. */
+export async function snapshot(
+  dir: string,
+  base: string,
+  { isReport = false }: Readonly<{ isReport?: boolean }> = {},
+): Promise<PageReport[]> {
+  const server = await serve(dir, base);
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: VIEWPORT });
+  const reports: PageReport[] = [];
+  const failures: string[] = [];
+
+  await context.addInitScript(record, RECORDING);
+
+  /** Serializes one page, and writes it when nothing fails. */
+  const serializePage = async (page: string) => {
+    const file = join(dir, page);
+    const html = await readFile(file, 'utf8');
+    const tab = await context.newPage();
+    const path = page.replace(/(^|\/)index\.html$/u, '$1');
+
+    await tab.goto(`${server.url}${path}`, { waitUntil: 'load' });
+
+    const unrest = await tab.evaluate(checkRest, BOUND);
+    const changes = await tab.evaluate(findChanges, html);
+    const serialization = await tab.evaluate(serialize, [
+      RECORDING,
+      MARKER,
+    ] as const);
+    const report = { page, unrest, changes, serialization };
+
+    reports.push(report);
+    await tab.close();
+
+    const pageFailures = describeFailures(report);
+
+    if (pageFailures.length > 0) {
+      failures.push(...pageFailures);
+    } else if (!isReport) {
+      await writeFile(file, splice(html, serialization));
+    }
+  };
+
+  try {
+    for (const page of await listPages(dir)) {
+      // One page at a time: each waits for its own rest, in one browser.
+      // oxlint-disable-next-line no-await-in-loop
+      await serializePage(page);
+    }
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+
+  if (failures.length > 0 && !isReport) {
+    throw new Error(`The snapshot failed:\n${failures.join('\n')}`);
+  }
+
+  return reports;
+}
+
+if (import.meta.main) {
+  const [dir = 'dist', base = '/'] = process.argv.slice(2);
+  const reportFile = process.env['MX_SNAPSHOT_REPORT'];
+  const started = performance.now();
+  const reports = await snapshot(dir, base, { isReport: Boolean(reportFile) });
+
+  if (reportFile) {
+    await writeFile(reportFile, JSON.stringify(reports, null, 2));
+  }
+
+  process.stdout.write(
+    `snapshot: ${reports.length} pages of ${relative(process.cwd(), dir) || '.'} in ${Math.round(performance.now() - started)} ms\n`,
+  );
+}

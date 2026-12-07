@@ -21,7 +21,10 @@ if (isApple) {
   bar.querySelector('kbd')!.textContent = '⌘K';
 }
 
-/** The view is docked on the bar in medium and wider windows. */
+/**
+ * The view is docked on the bar in medium and wider windows. The page's HTML
+ * docks it, as the snapshot's viewport does (`repo:RD-143`, prototype P2).
+ */
 function updateLayout(): void {
   if (dockedWindow.matches) {
     view.setAttribute('layout', 'docked');
