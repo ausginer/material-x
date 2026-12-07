@@ -1,0 +1,11 @@
+# #592 and #608's reviewer-1: python3 -I .plan/part-error-place-1/probes/mutations.py, the plugin's whole suite on the repair's source with the same-line rows.
+== unmutated: Tests  314 passed (314)
+== m1: no mapping: Tests  3 failed | 311 passed (314)
+    should name its line and column in the file as written when it is after a trait with @attribute accessors on its line
+    should name its line and column in the file as written when it is on the line of the import that loses attribute
+    should name its place in the file as written when the part's module lowers an @attribute accessor above it
+== m2: the line is mapped and the column isn't: Tests  2 failed | 312 passed (314)
+    should name its line and column in the file as written when it is after a trait with @attribute accessors on its line
+    should name its line and column in the file as written when it is on the line of the import that loses attribute
+== m3: the line's first segment: Tests  1 failed | 313 passed (314)
+    should name its line and column in the file as written when it is on the line of the import that loses attribute

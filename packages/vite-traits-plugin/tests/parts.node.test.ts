@@ -404,6 +404,50 @@ describe('build errors of parts', () => {
       );
     });
 
+    // The lowering's edits share the misuse's line: an accessor of a trait on
+    // one line before it, and the import that loses `attribute`.
+    const ACCESSORS =
+      '@trait export class Open extends AnyElement { @attribute(Bool) accessor open!: boolean; @attribute(Str) accessor label!: string | null; }';
+    const SUBS =
+      "import { $c, $c as $again } from './c.ts';\nimport template from './a.tpl.html';\n";
+    const MISUSE = "export const $a = definePart('a', template, [$c, $again]);";
+    const DEFINE = "import { definePart } from '@ydinjs/core/parts.js';\n";
+    const ATTRIBUTE =
+      "import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\n";
+    const OTHERS =
+      "import { Bool, Str } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n";
+
+    it.each([
+      [
+        'after a trait with @attribute accessors on its line',
+        `${ATTRIBUTE}${OTHERS}${DEFINE}${SUBS}\n${ACCESSORS} ${MISUSE}\n`,
+      ],
+      [
+        'on the line of the import that loses attribute',
+        `${OTHERS}${DEFINE}${SUBS}${ATTRIBUTE.trimEnd()} ${MISUSE}\n\n${ACCESSORS}\n`,
+      ],
+    ])(
+      'should name its line and column in the file as written when it is %s',
+      async (_, text) => {
+        const dir = await tree({ ...files, 'a.ts': text });
+        const error = await rejection(async () => {
+          const bundle = await rolldown({
+            input: join(dir, 'host.ts'),
+            plugins: [viteTraitsPlugin(), templates],
+            external: [/^@ydinjs\//u],
+            logLevel: 'silent',
+          });
+          await bundle.generate({});
+        });
+        const [first] = (error as { errors: Array<Record<string, unknown>> })
+          .errors;
+
+        expect(first?.['message']).toBe(
+          `trait-flattener (part-duplicate): c is listed twice in the sub-parts of a, at ${await place(dir)}`,
+        );
+      },
+    );
+
     it("should name its place in the message of Vite's build", async () => {
       const dir = await tree(files);
       const error = await rejection(() =>
