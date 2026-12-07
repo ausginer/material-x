@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { mergeConfig, type ConfigEnv, type UserConfig } from 'vite';
 import inspect from 'vite-plugin-inspect';
 import { constructCustomElementsHMR } from './vite-plugins.ts';
+import { macros } from '@ydinjs/macros/vite';
 import {
   constructCSSStyles,
   constructCSSTokens,
@@ -30,6 +31,7 @@ const inspectEnabled =
 export function createViteConfig(root: URL): UserConfig {
   return {
     root: fileURLToPath(root),
+    plugins: [macros()],
     build: {
       target: 'esnext',
       rolldownOptions: {

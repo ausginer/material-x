@@ -20,6 +20,7 @@ import {
   createCoreViteConfig,
 } from './vite-config.ts';
 import { oneShotTestExecution } from './vitest-one-shot.ts';
+import { macros } from '@ydinjs/macros/vite';
 
 const isCI = process.env['CI'] === 'true';
 const isDebug = process.env['DEBUG'] === '1';
@@ -465,8 +466,17 @@ function createVisualTestProjects(
     : [];
 }
 
+/**
+ * The base of a project whose tests run in Node. It takes no Vite
+ * configuration, so it expands the macros itself, as a browser project does
+ * through its Vite configuration: Node doesn't parse a decorator.
+ */
+function createNodeTestBaseConfig(root: URL): UserConfig {
+  return mergeConfig(createTestBaseConfig(root), { plugins: [macros()] });
+}
+
 function createNodeTestProject(options: NodeTestProjectOptions): UserConfig {
-  return mergeConfig(createTestBaseConfig(options.root), {
+  return mergeConfig(createNodeTestBaseConfig(options.root), {
     test: {
       name: options.name,
       include: [...options.include],
@@ -791,7 +801,7 @@ function createSiteTestProjects(root: URL, scope?: string): UserConfig[] {
   return engines
     .filter((engine) => engine !== 'safari')
     .map((engine) =>
-      mergeConfig(createTestBaseConfig(root), {
+      mergeConfig(createNodeTestBaseConfig(root), {
         test: {
           name: engine === 'chromium' ? name : `${name}/${engine}`,
           include: [
