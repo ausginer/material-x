@@ -45,3 +45,21 @@ sortable + xy                   21661 min   7537 gz   6816 br  19 modules
   VIOLATION: over its 6768 B ceiling by 48 B
 complete                        24491 min   8540 gz   7718 br  22 modules
   VIOLATION: over its 7678 B ceiling by 40 B
+
+## P1's price, read by the architect on 2026-12-07 at 04bf63d36 (drag's source as at 614c22266), the same bench. Three trial edits of
+## sortable/behavior.ts, measured and reverted, not committed. Only the sortable compositions and the lift are shown; the others don't change.
+## trial 2 again: activate reads the visual's four computed margins before acquire and writes placeholder.style.margin
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+sortable + y                    21936 min   7566 gz   6858 br  20 modules
+sortable + xy                   21629 min   7528 gz   6802 br  19 modules
+complete                        24459 min   8531 gz   7713 br  22 modules
+## P1 by the shorthand: the write only when placeholder.style.margin is empty (all four sides set inline keeps them)
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+sortable + y                    21954 min   7573 gz   6862 br  20 modules
+sortable + xy                   21647 min   7532 gz   6807 br  19 modules
+complete                        24477 min   8536 gz   7712 br  22 modules
+## P1 by each side: placeholder.style[side] ||= the visual's computed margin on that side
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+sortable + y                    21962 min   7598 gz   6876 br  20 modules
+sortable + xy                   21655 min   7554 gz   6823 br  19 modules
+complete                        24485 min   8560 gz   7732 br  22 modules
