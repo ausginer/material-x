@@ -826,13 +826,19 @@ describe('mx-sortable-list keyboard', () => {
 });
 
 describe('mx-sortable-list drop zone', () => {
-  /** Commits each proposed move 100 ms after it. */
+  /**
+   * Commits each proposed move two frames after it, inside the list's commit
+   * wait, so a reader of each frame from the proposal reads at least two
+   * frames however long a frame takes (#306).
+   */
   function commitLater(list: HTMLElement): void {
     list.addEventListener('reorder', (event) => {
       const { item, next } = event as ReorderEvent;
-      setTimeout(() => {
-        list.insertBefore(item, next);
-      }, 100);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          list.insertBefore(item, next);
+        });
+      });
     });
   }
 
@@ -890,11 +896,18 @@ describe('mx-sortable-list drop zone', () => {
     await moveDown(a!);
     const read = await frames!;
 
-    expect([read.length > 1, read.includes(true), order(list)]).toEqual([
-      true,
-      false,
-      ['B', 'A', 'C'],
-    ]);
+    expect(
+      {
+        severalFrames: read.length > 1,
+        paintedFrames: read.flatMap((paints, index) => (paints ? [index] : [])),
+        order: order(list),
+      },
+      `frames read: ${JSON.stringify(read)}`,
+    ).toEqual({
+      severalFrames: true,
+      paintedFrames: [],
+      order: ['B', 'A', 'C'],
+    });
   });
 
   it('should paint nothing in the handler of a refused key move', async () => {
@@ -938,11 +951,20 @@ describe('mx-sortable-list drop zone', () => {
     await dragOnto(visualOf(a!), visualOf(b!));
     const read = await frames!;
 
-    expect([read.length > 1, read.includes(false), order(list)]).toEqual([
-      true,
-      false,
-      ['B', 'A', 'C'],
-    ]);
+    expect(
+      {
+        severalFrames: read.length > 1,
+        unpaintedFrames: read.flatMap((paints, index) =>
+          paints ? [] : [index],
+        ),
+        order: order(list),
+      },
+      `frames read: ${JSON.stringify(read)}`,
+    ).toEqual({
+      severalFrames: true,
+      unpaintedFrames: [],
+      order: ['B', 'A', 'C'],
+    });
   });
 
   it.each<
