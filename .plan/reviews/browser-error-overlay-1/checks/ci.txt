@@ -1,0 +1,11 @@
+# verify on #599's head 11ae0fe10, run 47801738269 (pull_request), read 2026-12-07 with gh.
+scope       success   mode: full, because 11ae0fe1035a899a250e7071e17f8321ac8d4069's message carries no [noci]
+static      success
+chromium    success   job 146569812346   Test Files  301 passed (301)               Duration 770.96s
+firefox     success   job 146569812627   Test Files  212 passed | 1 skipped (213)   Duration 1052.86s
+webkit      success   job 146569812332   Test Files  211 passed | 2 skipped (213)   Duration 473.52s
+docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+# The affected files pass in each engine's job, among them tests/switch/switch.browser.test.ts (58 tests) and
+# tests/core/elements/CheckableCore.browser.test.ts (112 tests), and every other browser project's file: the setup
+# file and the orchestrator script run in each browser project (checks/resolved-guards.txt).
+# No CI run with a transform error was read.
