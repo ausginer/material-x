@@ -1,0 +1,33 @@
+chromium, without the probe: exit 0; Tests  6 passed (6)
+chromium, with the probe: exit 0; Tests  6 passed (6)
+chromium, with the probe, m1: observation starts when the hook is called: exit 1; Tests  1 failed | 5 passed (6)
+    should observe nothing while the host is disconnected
+chromium, with the probe, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    should report nothing after the host disconnects
+chromium, with the probe, the rows as at 42699a18c: exit 1; Tests  3 failed | 3 passed (6)
+    should observe the host by default once it connects
+    should observe a provided target instead of the host
+    should report a change of the intersection
+
+firefox, without the probe: exit 0; Tests  6 passed (6)
+firefox, with the probe: exit 0; Tests  6 passed (6)
+firefox, with the probe, m1: observation starts when the hook is called: exit 1; Tests  1 failed | 5 passed (6)
+    should observe nothing while the host is disconnected
+firefox, with the probe, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    should report nothing after the host disconnects
+firefox, with the probe, the rows as at 42699a18c: exit 1; Tests  3 failed | 3 passed (6)
+    should observe the host by default once it connects
+    should observe a provided target instead of the host
+    should report a change of the intersection
+
+webkit, without the probe: exit 0; Tests  6 passed (6)
+webkit, with the probe: exit 0; Tests  6 passed (6)
+webkit, with the probe, m1: observation starts when the hook is called: exit 1; Tests  1 failed | 5 passed (6)
+    should observe nothing while the host is disconnected
+webkit, with the probe, m2: disconnected() doesn't disconnect the observer: exit 1; Tests  1 failed | 5 passed (6)
+    should report nothing after the host disconnects
+webkit, with the probe, the rows as at 42699a18c: exit 1; Tests  3 failed | 3 passed (6)
+    should observe the host by default once it connects
+    should observe a provided target instead of the host
+    should report a change of the intersection
+
