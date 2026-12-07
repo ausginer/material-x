@@ -1,0 +1,68 @@
+# 993d5cd51 + working tree, 2026-12-07, node v26.13.1, tsdown 0.23.7
+## with the shared plugins
+plugins: [
+  'ydinjs-macros',
+  'ydinjs-macros:strip',
+  'trait-attributes',
+  'trait-flattener',
+  'tsdown:drop-empty-chunks',
+  'tsdown:class-var-cleanup'
+]
+--- counter.js
+// tests/.probe-bind/counter.ts
+var Counter = class {
+	increment = this.increment.bind(this);
+	#decrement = this.#decrement_1.bind(this);
+	count = 0;
+	increment() {
+		return this.count += 1;
+	}
+	#decrement_1() {
+		return this.count -= 1;
+	}
+	get decrement() {
+		return this.#decrement;
+	}
+};
+export { Counter };
+
+--- counter.d.ts
+export declare class Counter {
+  #private;
+  count: number;
+  increment(): number;
+  get decrement(): () => number;
+}
+detached increment(): 1 decrement(): 0
+## CONTROL=1, without macros()
+plugins: [
+  'trait-attributes',
+  'trait-flattener',
+  'tsdown:drop-empty-chunks',
+  'tsdown:class-var-cleanup'
+]
+--- counter.js
+import { bind } from "./macros/bind.js";
+// tests/.probe-bind/counter.ts
+var Counter = class {
+	count = 0;
+	@bind increment() {
+		return this.count += 1;
+	}
+	@bind #decrement() {
+		return this.count -= 1;
+	}
+	get decrement() {
+		return this.#decrement;
+	}
+};
+export { Counter };
+
+--- counter.d.ts
+export declare class Counter {
+  #private;
+  count: number;
+  increment(): number;
+  get decrement(): () => number;
+}
+build failed: Invalid or unexpected token

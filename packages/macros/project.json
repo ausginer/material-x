@@ -1,16 +1,37 @@
 {
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "name": "@ydinjs/macros",
-  "implicitDependencies": ["@ydinjs/core", "@ydinjs/vite-traits-plugin"],
+  "implicitDependencies": ["@ydinjs/vite-traits-plugin"],
   "targets": {
     "lint": {
-      "dependsOn": ["^build", "build"]
+      "dependsOn": [
+        "^build",
+        "build",
+        {
+          "projects": ["@ydinjs/core"],
+          "target": "build"
+        }
+      ]
     },
     "lint:fix": {
-      "dependsOn": ["^build", "build"]
+      "dependsOn": [
+        "^build",
+        "build",
+        {
+          "projects": ["@ydinjs/core"],
+          "target": "build"
+        }
+      ]
     },
     "typecheck": {
-      "dependsOn": ["^build", "build"]
+      "dependsOn": [
+        "^build",
+        "build",
+        {
+          "projects": ["@ydinjs/core"],
+          "target": "build"
+        }
+      ]
     }
   }
 }

@@ -1,4 +1,5 @@
 import type { Rolldown } from 'tsdown';
+import { macros } from '@ydinjs/macros/vite';
 import { viteTraitsPlugin } from '@ydinjs/vite-traits-plugin';
 
 export function classVarCleanupPlugin(): Rolldown.Plugin {
@@ -51,6 +52,7 @@ export function dropEmptyChunksPlugin(): Rolldown.Plugin {
 
 export function constructLibraryTsdownPlugins(): Rolldown.Plugin[] {
   return [
+    ...macros(),
     ...viteTraitsPlugin(),
     dropEmptyChunksPlugin(),
     classVarCleanupPlugin(),
