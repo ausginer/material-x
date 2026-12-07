@@ -287,6 +287,17 @@ function createEngineProvider(
   return playwright({ contextOptions: { deviceScaleFactor: 1 } });
 }
 
+/**
+ * Hides Vite's error overlay in the orchestrator's page. A module that fails to
+ * transform fails the files that import it, and Vite's client then draws the
+ * overlay in every page that it runs in, the orchestrator's and each tester
+ * frame. Vitest sets `server.hmr` to `false`, so the overlay can't be turned off
+ * by configuration, and over a frame it intercepts the pointer, so each later
+ * row that acts with the pointer waits for its test timeout and fails. The
+ * tester frames hide it in `no-error-overlay.browser.ts`.
+ */
+const HIDE_ERROR_OVERLAY = `document.head.append(Object.assign(document.createElement('style'), { textContent: 'vite-error-overlay { display: none !important; }' }));`;
+
 function createBrowserTestConfig(
   engine: Engine,
   commands?: Record<string, BrowserCommand<any[]>>,
@@ -316,6 +327,7 @@ function createBrowserTestConfig(
         // rasters for failed/expected-fail assertions in the behavior/spec
         // projects, which would otherwise litter __screenshots__.
         screenshotFailures: false,
+        orchestratorScripts: [{ content: HIDE_ERROR_OVERLAY }],
         provider: createEngineProvider(engine, options?.launchArgs),
         // Pin the viewport and device scale so raster output is reproducible
         // across machines and CI. Screenshots are only valid for a fixed
@@ -331,16 +343,17 @@ function createBrowserTestConfig(
         ],
         commands: isSafari ? { ...commands, fitSafariWindow } : commands,
       },
-      // Runs before the project's own setup files.
-      ...(isSafari
-        ? {
-            setupFiles: [
+      // Run before the project's own setup files.
+      setupFiles: [
+        fileURLToPath(new URL('no-error-overlay.browser.ts', import.meta.url)),
+        ...(isSafari
+          ? [
               fileURLToPath(
                 new URL('safari-window.browser.ts', import.meta.url),
               ),
-            ],
-          }
-        : {}),
+            ]
+          : []),
+      ],
     },
   } satisfies UserConfig;
 }
