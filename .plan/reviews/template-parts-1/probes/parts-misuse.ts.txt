@@ -1,0 +1,109 @@
+// Reviewer's probe for #580: misuses that property 8 names, through the two
+// plugins in a Rolldown build. Prints each case's outcome.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { viteTraitsPlugin } from '@ydinjs/vite-traits-plugin';
+import { rolldown } from 'rolldown';
+import { constructHTMLTemplate } from './src/index.ts';
+
+const IMPORTS = `import { definePart, withParts } from '@ydinjs/core/parts.js';\n`;
+const root = await mkdtemp(join(tmpdir(), 'parts-probe-'));
+
+async function tree(name: string, files: Record<string, string>): Promise<string> {
+  const dir = join(root, name);
+  for (const [file, text] of Object.entries(files)) {
+    await mkdir(dirname(join(dir, file)), { recursive: true });
+    await writeFile(join(dir, file), text);
+  }
+  return dir;
+}
+
+function part(name: string, subs: string[] = []): string {
+  return `${IMPORTS}${subs.map((s) => `import { $${s} } from './${s}.ts';\n`).join('')}import t from './${name}.tpl.html';\nexport const $${name} = definePart('${name}', t${subs.length ? `, [${subs.map((s) => `$${s}`).join(', ')}]` : ''});\n`;
+}
+
+async function run(label: string, dir: string, entry: string): Promise<void> {
+  try {
+    const bundle = await rolldown({
+      input: join(dir, entry),
+      cwd: dir,
+      plugins: [...viteTraitsPlugin(), constructHTMLTemplate()],
+      external: [/^@ydinjs\//u],
+      logLevel: 'silent',
+    });
+    const out = await bundle.generate({ format: 'es' });
+    await bundle.close();
+    console.log(`${label}: BUILT\n${out.output[0].code.slice(0, 600)}\n`);
+  } catch (error) {
+    const e = error as { message?: string; errors?: Array<{ message: string; code?: string; id?: string }> };
+    const first = e.errors?.[0];
+    console.log(`${label}: FAILED ${first?.code ?? ''} ${first?.id?.slice(root.length) ?? ''}\n  ${(first?.message ?? e.message ?? String(error)).split('\n').slice(0, 3).join('\n  ')}\n`);
+  }
+}
+
+// A: a barrel re-exports a part's module with `export *`, and a module reads
+// the descriptor through it as a value.
+await run(
+  'A export-star barrel, descriptor read as a value',
+  await tree('a', {
+    'ripple.ts': part('ripple'),
+    'ripple.tpl.html': '<div class="ripple"></div>\n',
+    'index.ts': "export * from './ripple.ts';\n",
+    'use.ts': "import { $ripple } from './index.ts';\nconsole.log($ripple);\n",
+  }),
+  'use.ts',
+);
+
+// A2: the same, with a named re-export (the case the unit's tests cover).
+await run(
+  'A2 named re-export barrel, descriptor read as a value',
+  await tree('a2', {
+    'ripple.ts': part('ripple'),
+    'ripple.tpl.html': '<div class="ripple"></div>\n',
+    'index.ts': "export { $ripple } from './ripple.ts';\n",
+    'use.ts': "import { $ripple } from './index.ts';\nconsole.log($ripple);\n",
+  }),
+  'use.ts',
+);
+
+// B: two listed parts share one sub-part, the same descriptor.
+await run(
+  'B two parts share a sub-part',
+  await tree('b', {
+    'c.ts': part('c'),
+    'c.tpl.html': '<i></i>\n',
+    'a.ts': part('a', ['c']),
+    'a.tpl.html': '<a><!--#c--></a>\n',
+    'b.ts': part('b', ['c']),
+    'b.tpl.html': '<b><!--#c--></b>\n',
+    'host.tpl.html': '<div><!--#a--><!--#b--></div>\n',
+    'host.ts': `${IMPORTS}import { $a } from './a.ts';\nimport { $b } from './b.ts';\nimport tpl from './host.tpl.html';\n@withParts($a, $b)\nexport class Host { static t = tpl; }\n`,
+  }),
+  'host.ts',
+);
+
+// C: a namespace import passed whole to a function.
+await run(
+  'C namespace of a part module passed whole',
+  await tree('c', {
+    'ripple.ts': part('ripple'),
+    'ripple.tpl.html': '<div class="ripple"></div>\n',
+    'use.ts': "import * as r from './ripple.ts';\nconsole.log(r);\n",
+  }),
+  'use.ts',
+);
+
+// D: one class lists the same part in two @withParts decorators.
+await run(
+  'D one part in two decorators of one class',
+  await tree('d', {
+    'ripple.ts': part('ripple'),
+    'ripple.tpl.html': '<div class="ripple"></div>\n',
+    'host.tpl.html': '<div><!--#ripple--></div>\n',
+    'host.ts': `${IMPORTS}import { $ripple } from './ripple.ts';\nimport tpl from './host.tpl.html';\n@withParts($ripple)\n@withParts($ripple)\nexport class Host { static t = tpl; }\n`,
+  }),
+  'host.ts',
+);
+
+await rm(root, { recursive: true, force: true });

@@ -1,0 +1,22 @@
+# The recheck of reviewer-1 at 456d0fc10: python3 .plan/reviews/rail-label-wrap-1/probes/recheck-mutate.py <repo root>, from a clean tree.
+# The rail's spec file only, one engine at a time. Failed rows listed under each run.
+none: unmutated [chromium] -> Tests  138 passed (138)
+P2a: no hyphens on the label [chromium] -> Tests  2 failed | 136 passed (138)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in de
+   × mx-navigation-rail label > a word wider than the item > should hyphenate the label
+P2a: no hyphens on the label [firefox] -> Tests  2 failed | 136 passed (138)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in de
+   × mx-navigation-rail label > a word wider than the item > should hyphenate the label
+P2a: no hyphens on the label [webkit] -> Tests  1 failed | 137 passed (138)
+   × mx-navigation-rail label > a word wider than the item > should hyphenate the label
+P2b: overflow-wrap: normal on the label [chromium] -> Tests  1 failed | 137 passed (138)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in en
+P2b: overflow-wrap: normal on the label [firefox] -> Tests  1 failed | 137 passed (138)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in en
+P2b: overflow-wrap: normal on the label [webkit] -> Tests  2 failed | 136 passed (138)
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in de
+   × mx-navigation-rail label > a word wider than the item > should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in en
+
+# tests/navigation unmutated, in Chromium (MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts tests/navigation):
+ Test Files  8 passed (8)
+      Tests  272 passed (272)

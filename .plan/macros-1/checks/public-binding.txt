@@ -1,0 +1,11 @@
+# node v26.13.1, rolldown 1.3.2, Version 7.0.2, on repo/macros-1 at 9f8877837
+$ node .plan/macros-1/probes/public-binding.ts
+rolldown parses the .ts module: yes
+detached call counts on the instance: true
+instance owns increment: true
+own property is writable, enumerable, configurable: true true true
+prototype's increment is unbound: true
+a later field reads the bound function: true
+two instances, two functions: true
+subclass's override is the bound method: true
+TypeScript checks the expansion with no error: yes

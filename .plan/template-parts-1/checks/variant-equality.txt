@@ -1,0 +1,23 @@
+$ node variant-equality.ts   # packages/vite-custom-element-assets, after just build-lib in packages/material-x; branch repo/template-parts-1 on e0f35b722 with the unit's working tree
+same   button/button
+same   button/icon-button
+same   button/link-button
+same   button/link-icon-button
+same   button/switch-button
+same   button/switch-icon-button
+same   card/button-card
+same   card/link-card
+same   checkbox/checkbox
+same   fab/fab
+same   fab/link-fab
+same   list/list-button-item
+same   list/list-link-item
+same   list/sortable-list
+same   navigation/navigation-item
+same   radio/radio
+same   search/search-bar
+same   select/select
+same   switch/switch
+same   text-field/multiline-text-field
+same   text-field/text-field
+21 of 21 byte for byte

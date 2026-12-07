@@ -5,10 +5,11 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
-import { useRipple } from '../core/animations/ripple/ripple.ts';
+import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreTraits,
   useCheckableBehavior,
@@ -100,6 +101,7 @@ const CheckboxConstructor: Composed<
  *   It doesn't bubble and is cancelable.
  * @event input - Fired after `click` when the user activates the checkbox.
  */
+@withParts($ripple)
 export default class Checkbox extends CheckboxConstructor {
   static override formAssociated = true;
 

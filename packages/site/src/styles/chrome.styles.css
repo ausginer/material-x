@@ -211,13 +211,14 @@ mx-navigation-bar:not(:defined) > mx-navigation-item {
   align-items: center;
   gap: 4px;
   min-block-size: 64px;
-  padding: 10px 16px 6px;
+  padding: 10px 0 6px;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
   letter-spacing: 0.5px;
   text-align: center;
   overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 :is(mx-navigation-rail, mx-navigation-bar):not(:defined)
@@ -250,7 +251,6 @@ mx-navigation-bar:where(:not(:defined)) {
 
 mx-navigation-bar:not(:defined) > mx-navigation-item {
   flex: 1 1 0;
-  padding-inline: 0;
 }
 
 .content {

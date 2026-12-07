@@ -5,7 +5,7 @@ import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/switch-button.ts';
 import { slotChanged, nextFrame } from '../browser.ts';
-import { focusFirst } from '../focus-indicator.ts';
+import { focusFirst, TAB } from '../focus-indicator.ts';
 
 const SIZE_STATE_CASES = [
   { attribute: 'xsmall' },
@@ -27,16 +27,16 @@ function createStandard(count = 3): HTMLElement {
   return group;
 }
 
+function createSwitch(value: string): HTMLElement {
+  const button = document.createElement('mx-switch-button');
+  button.setAttribute('value', value);
+  button.textContent = value;
+  return button;
+}
+
 function createConnected(values: readonly string[]): HTMLElement {
   const group = document.createElement('mx-connected-button-group');
-
-  for (const value of values) {
-    const button = document.createElement('mx-switch-button');
-    button.setAttribute('value', value);
-    button.textContent = value;
-    group.append(button);
-  }
-
+  group.append(...values.map(createSwitch));
   document.body.append(group);
   return group;
 }
@@ -47,6 +47,18 @@ function createConnected(values: readonly string[]): HTMLElement {
  */
 async function tabInto(group: HTMLElement): Promise<Element | null> {
   await focusFirst(group);
+
+  return document.activeElement;
+}
+
+/** The member that Shift+Tab reaches from an element after the group. */
+async function shiftTabInto(group: HTMLElement): Promise<Element | null> {
+  const after = document.createElement('button');
+  group.after(after);
+  after.focus();
+  await userEvent.keyboard(`{Shift>}${TAB}{/Shift}`);
+  after.remove();
+  await nextFrame();
 
   return document.activeElement;
 }
@@ -372,6 +384,37 @@ describe('mx-connected-button-group roving tabindex', () => {
     third!.blur();
 
     expect(await tabInto(group)).toBe(third);
+  });
+});
+
+// With more than one tab stop among the members, Tab from before the group
+// reaches the first of them and Shift+Tab from after it the last. Shift+Tab
+// reads first: focus entering a member gives it the tab stop and takes it from
+// every other member.
+describe('mx-connected-button-group with one tab stop', () => {
+  it('should be entered at the same member by Tab and Shift+Tab after members join it while connected', async () => {
+    const group = createConnected(['one', 'two']);
+    await nextFrame();
+    group.append(createSwitch('three'), createSwitch('four'));
+    await nextFrame();
+
+    expect([await shiftTabInto(group), await tabInto(group)]).toEqual([
+      group.children[0],
+      group.children[0],
+    ]);
+  });
+
+  it('should be entered at the same member by Tab and Shift+Tab after a member that is not its current one moves in from another group', async () => {
+    const source = createConnected(['a1', 'a2']);
+    const group = createConnected(['b1', 'b2']);
+    await nextFrame();
+    group.append(source.children[0]!);
+    await nextFrame();
+
+    expect([await shiftTabInto(group), await tabInto(group)]).toEqual([
+      group.children[0],
+      group.children[0],
+    ]);
   });
 });
 

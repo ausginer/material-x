@@ -1,0 +1,54 @@
+# #585 witnesses, read 2026-12-06 on material-x/menu-divider-flake-1 from d7c9010ae, local container, Playwright's WebKit and Chromium
+
+## The probe at d7c9010ae's finishEntry (probes/finish-entry-timing.browser.test.ts.txt appended to the menu file)
+
+MX_TEST_ENGINES=webkit: frameBeforeToggle, busyBeforeToggle and timeoutBeforeFinish fail; busyAfterFinish and finishBeforeToggle pass.
+  frameBeforeToggle: [0.7999954223632812, 0.8446197509765625, "1 0.84462"], expected [1, 1, "none"]
+  busyBeforeToggle:  [0.7999954223632812, 0.8395538330078125, "1 0.839548"]
+  timeoutBeforeFinish: [0.8169708251953125, 0.8651123046875, "1 0.865117"]
+  (CI run 47703990429 read 0.8000030517578125 and 0.8446197509765625.)
+MX_TEST_ENGINES=chromium: all five pass.
+
+What runs after finish(), frameBeforeToggle, read after the frame that follows finishEntry:
+  h0=0.88397216796875 CSSTransition/opacity/running/41 | CSSTransition/scale/running/41 scale=1 0.883971
+  one frame later: CSSTransition/opacity/running/49 | CSSTransition/scale/running/49 scale=1 0.906072
+Before finish(), menu.getAnimations() lists CSSAnimation menu-fade and menu-grow alone.
+
+## The fixed finishEntry
+
+Probe appended, MX_TEST_ENGINES=webkit, whole file, 3 runs: Tests 49 passed (49) each.
+Whole file without the probe, MX_TEST_ENGINES=webkit, 20 consecutive runs:
+  run 1:      Tests  44 passed (44)
+  run 2:      Tests  44 passed (44)
+  run 3:      Tests  44 passed (44)
+  run 4:      Tests  44 passed (44)
+  run 5:      Tests  44 passed (44)
+  run 6:      Tests  44 passed (44)
+  run 7:      Tests  44 passed (44)
+  run 8:      Tests  44 passed (44)
+  run 9:      Tests  44 passed (44)
+  run 10:      Tests  44 passed (44)
+  run 11:      Tests  44 passed (44)
+  run 12:      Tests  44 passed (44)
+  run 13:      Tests  44 passed (44)
+  run 14:      Tests  44 passed (44)
+  run 15:      Tests  44 passed (44)
+  run 16:      Tests  44 passed (44)
+  run 17:      Tests  44 passed (44)
+  run 18:      Tests  44 passed (44)
+  run 19:      Tests  44 passed (44)
+  run 20:      Tests  44 passed (44)
+Whole file, Chromium: Tests 44 passed (44)
+
+## #429's witness: ::slotted(*) { flex-shrink: 1 } in src/menu/styles/default/main.styles.css, reverted after
+
+webkit:
+       × should keep a divider at its thickness while it scrolls 161ms
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  +   0,
+        Tests  1 failed | 43 passed (44)
+chromium:
+       × should keep a divider at its thickness while it scrolls 170ms
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  +   0,
+        Tests  1 failed | 43 passed (44)

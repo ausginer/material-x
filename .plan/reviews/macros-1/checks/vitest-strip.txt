@@ -1,0 +1,11 @@
+
+ RUN  v5.1.0 /tmp/macros-vitest-5IRp7s
+
+ ✓ bound.test.ts (1 test) 5ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:03:48
+   Duration  142ms (transform 59%, import 16%, worker 14%, tests 11%)
+
+{"failed":0,"expanded":["ssr:bound.test.ts"],"stripCalls":1,"stripped":[]}

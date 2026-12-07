@@ -1,0 +1,51 @@
+# packages/macros at 868d1276b. The package built, then cleaned, as a fresh checkout has it.
+$ aube exec just clean-build
+node ../../.scripts/package-files.ts clean --package .
+Removing bind.d.ts
+Removing bind.js
+Removing bind.js.map
+Removing bind.macro.d.ts
+Removing bind.macro.js
+Removing bind.macro.js.map
+Removing index.d.ts
+Removing index.js
+Removing vite.d.ts
+Removing vite.js
+Removing vite.js.map
+$ ls *.js *.d.ts   # what clean-build leaves
+expand-DL4dDSlQ.js
+types-wKTtOnqa.d.ts
+$ rm -f types-*.d.ts expand-*.js expand-*.js.map   # the reviewer, so that no declaration is left
+$ aube exec just lint
+oxlint .
+example/expand.ts:9:19: error typescript(no-unsafe-call): Unsafe call of a(n) `any` typed value.
+example/expand.ts:9:27: error typescript(no-unsafe-member-access): Unsafe member access .addImport on an `any` value.
+example/expand.ts:10:5: error typescript(no-unsafe-call): Unsafe call of a(n) `any` typed value.
+example/expand.ts:10:13: error typescript(no-unsafe-member-access): Unsafe member access .wrapInstanceValue on an `any` value.
+example/expand.ts:35:22: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+example/expand.ts:36:70: error typescript(no-unsafe-member-access): Unsafe member access .code on an `error` typed value.
+example/expand.ts:38:23: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+example/expand.ts:48:52: error typescript(no-unsafe-member-access): Unsafe member access .diagnostics on an `error` typed value.
+example/lib/tsdown.config.ts:11:13: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+example/src/once.macro.ts:9:5: error typescript(no-unsafe-call): Unsafe call of a(n) `any` typed value.
+example/src/once.macro.ts:9:13: error typescript(no-unsafe-member-access): Unsafe member access .wrapInstanceValue on an `any` value.
+example/vite.config.ts:6:13: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+error: recipe `lint` failed on line 25 with exit code 1
+exit: 1
+$ aube exec just typecheck
+tsrs -p tsconfig.json --noEmit
+example/expand.ts(4,36): error TS2307: Cannot find module '@ydinjs/macros' or its corresponding type declarations.
+example/expand.ts(5,22): error TS2307: Cannot find module '@ydinjs/macros/bind.macro.js' or its corresponding type declarations.
+example/expand.ts(8,13): error TS7006: Parameter 'context' implicitly has an 'any' type.
+example/expand.ts(10,32): error TS7006: Parameter 'method' implicitly has an 'any' type.
+example/lib/src/counter.ts(1,22): error TS2307: Cannot find module '@ydinjs/macros/bind.js' or its corresponding type declarations.
+example/lib/src/public.ts(1,22): error TS2307: Cannot find module '@ydinjs/macros/bind.js' or its corresponding type declarations.
+example/lib/tsdown.config.ts(2,24): error TS2307: Cannot find module '@ydinjs/macros/vite' or its corresponding type declarations.
+example/src/main.ts(2,22): error TS2307: Cannot find module '@ydinjs/macros/bind.js' or its corresponding type declarations.
+example/src/once.macro.ts(1,28): error TS2307: Cannot find module '@ydinjs/macros' or its corresponding type declarations.
+example/src/once.macro.ts(8,13): error TS7006: Parameter 'context' implicitly has an 'any' type.
+example/src/once.macro.ts(10,8): error TS7006: Parameter 'method' implicitly has an 'any' type.
+example/vite.config.ts(2,24): error TS2307: Cannot find module '@ydinjs/macros/vite' or its corresponding type declarations.
+error: recipe `typecheck` failed on line 13 with exit code 2
+$ aube exec just build && aube exec just lint && aube exec just typecheck
+exit: 0

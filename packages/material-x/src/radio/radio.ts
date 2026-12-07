@@ -2,9 +2,10 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
-import { useRipple } from '../core/animations/ripple/ripple.ts';
+import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreTraits,
   useCheckableBehavior,
@@ -84,6 +85,7 @@ const RadioConstructor: Composed<
  *   It doesn't bubble and is cancelable.
  * @event input - Fired after `click` when the user activates an unchecked radio.
  */
+@withParts($ripple)
 export default class Radio extends RadioConstructor {
   static override formAssociated = true;
 

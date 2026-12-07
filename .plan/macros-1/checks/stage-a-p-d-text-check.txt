@@ -1,0 +1,9 @@
+# node .plan/macros-1/probes/stage-a-p-d-text-check.ts — Node v26.13.1, on repo/macros-1 (Stage A working tree over b98a8a8cb)
+modules: 384
+with a decorator (parsed): 27
+let through by the text check: 29
+misses (a decorator the check passes over): 0
+false alarms (let through, no decorator): 2
+  packages/vite-traits-plugin/src/composition/trait-class.ts
+  packages/material-x/src/loading-indicator/styles/default/main.css.ts
+all modules, mean of 20 rounds: text check 4.98 ms, parse 18.06 ms

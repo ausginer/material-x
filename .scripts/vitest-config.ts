@@ -189,7 +189,9 @@ type WorkspaceTestConfigOptions = Readonly<{
   dragRoot: URL;
   tprocRoot: URL;
   viteTraitsPluginRoot: URL;
+  viteCustomElementAssetsRoot: URL;
   mutatorRoot: URL;
+  macrosRoot: URL;
   siteRoot: URL;
 }>;
 
@@ -734,6 +736,19 @@ function createViteTraitsPluginTestProjects(
   ];
 }
 
+function createViteCustomElementAssetsTestProjects(
+  root: URL,
+  scope?: string,
+): [UserConfig] {
+  return [
+    createNodeTestProject({
+      name: scopedName('node', scope),
+      root,
+      include: ['tests/**/*.node.test.ts'],
+    }),
+  ];
+}
+
 function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
   return [
     createNodeTestProject({
@@ -742,6 +757,24 @@ function createMutatorTestProjects(root: URL, scope?: string): [UserConfig] {
       include: ['tests/**/*.node.test.ts'],
     }),
   ];
+}
+
+function createMacrosTestProjects(root: URL, scope?: string): [UserConfig] {
+  return [
+    createNodeTestProject({
+      name: scopedName('node', scope),
+      root,
+      include: ['tests/**/*.node.test.ts'],
+    }),
+  ];
+}
+
+export function createMacrosTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(createMacrosTestProjects(root)),
+    },
+  };
 }
 
 /**
@@ -900,6 +933,16 @@ export function createViteTraitsPluginTestConfig(root: URL): UserConfig {
   };
 }
 
+export function createViteCustomElementAssetsTestConfig(root: URL): UserConfig {
+  return {
+    test: {
+      projects: assignGroupOrder(
+        createViteCustomElementAssetsTestProjects(root),
+      ),
+    },
+  };
+}
+
 export function createWorkspaceTestConfig(
   env: ConfigEnv,
   options: WorkspaceTestConfigOptions,
@@ -935,7 +978,12 @@ export function createWorkspaceTestConfig(
           options.viteTraitsPluginRoot,
           'vite-traits-plugin',
         ),
+        ...createViteCustomElementAssetsTestProjects(
+          options.viteCustomElementAssetsRoot,
+          'vite-custom-element-assets',
+        ),
         ...createMutatorTestProjects(options.mutatorRoot, 'mutator'),
+        ...createMacrosTestProjects(options.macrosRoot, 'macros'),
         ...createSiteTestProjects(options.siteRoot, 'site'),
         repoNode,
       ]),

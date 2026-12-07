@@ -1,3 +1,4 @@
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   GenMapping,
@@ -6,6 +7,7 @@ import {
   toEncodedMap,
 } from '@jridgewell/gen-mapping';
 import minifier from '@minify-html/node';
+import type { PartSource } from '@ydinjs/vite-traits-plugin/parts.js';
 import { type SourceMapInput, RolldownMagicString } from 'rolldown';
 // eslint-disable-next-line import-x/no-unresolved
 import * as sorcery from 'sorcery';
@@ -22,6 +24,52 @@ const MINIFY_CONFIG = {
   keep_comments: false,
   allow_removing_spaces_between_attributes: true,
 } as const;
+
+/** A marker, `<!--#name-->`, and the name it captures. */
+const MARKER = /<!--#([a-z][a-z\d-]*)-->/gu;
+
+/**
+ * `source` with each marker of `parts` replaced by the part's markup, whose own
+ * markers its sub-parts fill first. One pass over each text replaces only the
+ * markers of the parts that text lists, so a marker in a part's markup that
+ * isn't one of its sub-parts stays, as does any marker of no listed part. The
+ * minifier removes every marker left.
+ *
+ * @param file - The composed template, whose directory the parts' paths are
+ *   relative to.
+ * @param read - Reads a file, which the host then watches.
+ */
+export async function composeParts(
+  source: string,
+  file: string,
+  parts: readonly PartSource[],
+  read: (file: string) => Promise<string>,
+): Promise<string> {
+  const dir = dirname(file);
+  const fill = async (
+    text: string,
+    listed: readonly PartSource[],
+  ): Promise<string> => {
+    const markup = new Map(
+      await Promise.all(
+        listed.map(
+          async (part) =>
+            [
+              part.name,
+              await fill(await read(resolve(dir, part.path)), part.parts),
+            ] as const,
+        ),
+      ),
+    );
+
+    return text.replace(
+      MARKER,
+      (marker, name: string) => markup.get(name) ?? marker,
+    );
+  };
+
+  return await fill(source, parts);
+}
 
 function locAtEndOf(text: string): { line: number; column: number } {
   // sourcemap: line 1-based, column 0-based

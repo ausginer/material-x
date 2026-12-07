@@ -1,0 +1,152 @@
+# aube exec just example, in packages/macros, stopped after the dev server started
+tsdown --config tsdown.config.ts --logLevel warn
+node example/expand.ts
+--- source
+import { bind as b } from '@ydinjs/macros/bind.js';
+import { traced } from './traced.ts';
+
+export class Button extends HTMLElement {
+  readonly label = 'Save';
+
+  @b handleClick(event: MouseEvent): void {
+    this.#onKey(event);
+  }
+
+  @traced @b #onKey(event: Event): void {
+    console.log(this.label, event.type);
+  }
+}
+
+--- expansion
+import { trace } from "./trace.ts";
+
+export class Button extends HTMLElement {
+  handleClick = this.handleClick.bind(this);
+  #onKey_1 = trace(this.#onKey_1_1.bind(this));
+  #onKey = this.#onKey_1.bind(this);
+  readonly label = 'Save';
+
+  handleClick(event: MouseEvent): void {
+    this.#onKey(event);
+  }
+
+  #onKey_1_1(event: Event): void {
+    console.log(this.label, event.type);
+  }
+}
+
+--- @bind on a getter
+ [
+  {
+    code: 'bind-target',
+    message: '@bind stands only on an instance method with a body and a static name',
+    pos: 59
+  }
+]
+cd example/lib && tsdown --config tsdown.config.ts --logLevel warn
+--- example/lib/dist/counter.js
+// src/counter.ts
+/** A library's class: its users get a bound method and need no plugin. */
+var Counter = class {
+	#report = this.#report_1.bind(this);
+	count = 0;
+	increment() {
+		this.count += 1;
+		return this.count;
+	}
+	#report_1() {
+		return `count is ${this.count}`;
+	}
+	/** The private method, detached: it stays bound to this instance. */
+	reporter() {
+		return this.#report;
+	}
+};
+export { Counter };
+--- example/lib/dist/counter.d.ts
+/** A library's class: its users get a bound method and need no plugin. */
+export declare class Counter {
+  #private;
+  count: number;
+  increment(): number;
+  /** The private method, detached: it stays bound to this instance. */
+  reporter(): () => string;
+}node example/lib/run.ts
+the built Counter, its detached private method: count is 1
+--- example/lib/src/public.ts, built by tsdown: expected to fail (see the report)
+cd example/lib && tsdown --config tsdown.public.config.ts --logLevel warn
+
+ ERROR  Error: Build failed with 1 error:
+
+[PARSE_ERROR] Identifier `increment` has already been declared
+    ╭─[ src/public.ts:7:3 ]
+    │
+  7 │   increment = this.increment.bind(this);
+    │   ────┬────  
+    │       ╰────── `increment` has already been declared here
+    │ 
+ 10 │   increment(): number {
+    │   ────┬────  
+    │       ╰────── It can not be redeclared here
+────╯
+
+
+vite build --config example/vite.config.ts --logLevel warn
+--- example/dist/assets, the page as built
+// example/src/main.ts
+var Counter = class {
+	increment = this.increment.bind(this);
+	#describe = this.#describe_1.bind(this);
+	#firstSeen = ((method) => {
+		let called = false;
+		let result;
+		return (...args) => called ? result : (called = true, result = method(...args));
+	})(this.#firstSeen_1.bind(this));
+	count = 0;
+	increment() {
+		this.count += 1;
+		render();
+		return this.count;
+	}
+	#describe_1(label) {
+		return `${label}: count is ${this.count}`;
+	}
+	#firstSeen_1() {
+		return `first seen at count ${this.count}`;
+	}
+	readCount() {
+		const describe = this.#describe;
+		return describe("a detached private method");
+	}
+	firstSeen() {
+		const read = this.#firstSeen;
+		return read();
+	}
+	isPrivateBound(other) {
+		return #describe in other;
+	}
+};
+var counter = new Counter();
+var other = new Counter();
+var out = document.querySelector("#out");
+function render() {
+	out.textContent = [
+		counter.readCount(),
+		`instance owns increment: ${Object.hasOwn(counter, "increment")}`,
+		`the prototype's increment is unbound: ${Counter.prototype.increment !== counter.increment}`,
+		`two instances, two bound functions: ${counter.increment !== other.increment}`,
+		`#describe in counter: ${counter.isPrivateBound(counter)}, in {}: ${counter.isPrivateBound({})}`,
+		`@once, a macro of this project: ${counter.firstSeen()}`,
+		`the class's source after expansion:\n${Counter.toString()}`
+	].join("\n");
+}
+var { increment } = counter;
+increment();
+document.querySelector("#increment").addEventListener("click", increment);
+vite --config example/vite.config.ts 
+
+  VITE v8.4.0-beta.1  ready in 120 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+error: recipe `example` was terminated on line 46 by signal 15

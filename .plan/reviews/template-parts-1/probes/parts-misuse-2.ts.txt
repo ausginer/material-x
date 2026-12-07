@@ -1,0 +1,135 @@
+// Reviewer's second probe for #580, at cdd29d9c5: RD-136 property 8 as amended
+// on 2026-12-06, through the two plugins in a Rolldown build. Prints each case's
+// specifier and composed markup, or its error.
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { viteTraitsPlugin } from '@ydinjs/vite-traits-plugin';
+import { rolldown } from 'rolldown';
+import { constructHTMLTemplate } from './src/index.ts';
+
+const IMPORTS = `import { definePart, withParts } from '@ydinjs/core/parts.js';\n`;
+const root = await mkdtemp(join(tmpdir(), 'parts-probe-2-'));
+
+async function tree(name: string, files: Record<string, string>): Promise<string> {
+  const dir = join(root, name);
+  for (const [file, text] of Object.entries(files)) {
+    await mkdir(dirname(join(dir, file)), { recursive: true });
+    await writeFile(join(dir, file), text);
+  }
+  return dir;
+}
+
+/** `$<local>` in `<local>.ts` declares the part `name` with `subs`. */
+function part(local: string, name = local, subs: string[] = []): string {
+  return `${IMPORTS}${[...new Set(subs)].map((s) => `import { $${s} } from './${s}.ts';\n`).join('')}import t from './${local}.tpl.html';\nexport const $${local} = definePart('${name}', t${subs.length ? `, [${subs.map((s) => `$${s}`).join(', ')}]` : ''});\n`;
+}
+
+function host(parts: string[], template: string): Record<string, string> {
+  return {
+    'host.tpl.html': template,
+    'host.ts': `${IMPORTS}${parts.map((p) => `import { $${p} } from './${p}.ts';\n`).join('')}import tpl from './host.tpl.html';\n@withParts(${parts.map((p) => `$${p}`).join(', ')})\nexport class Host { static t = tpl; }\n`,
+  };
+}
+
+async function run(label: string, dir: string, entry = 'host.ts'): Promise<void> {
+  try {
+    const bundle = await rolldown({
+      input: join(dir, entry),
+      cwd: dir,
+      plugins: [...viteTraitsPlugin(), constructHTMLTemplate()],
+      external: [/^@ydinjs\//u],
+      logLevel: 'silent',
+    });
+    const { output } = await bundle.generate({ format: 'es' });
+    await bundle.close();
+    const code = output[0].code;
+    const spec = /\/\/ (host\.tpl\.html\?[^\n]*)/u.exec(code)?.[1] ?? '(no variant)';
+    const markup = /tpl\.innerHTML = (".*");/u.exec(code)?.[1];
+    console.log(`${label}: BUILT\n  ${spec}\n  ${markup ? JSON.parse(markup) : code.slice(0, 300)}\n`);
+  } catch (error) {
+    const e = error as { message?: string; errors?: Array<{ message: string; code?: string; id?: string }> };
+    const first = e.errors?.[0];
+    console.log(`${label}: FAILED ${first?.code ?? ''} ${first?.id?.slice(root.length) ?? ''}\n  ${(first?.message ?? e.message ?? String(error)).split("\n").slice(0, 12).join("\n  ")} [loc: ${JSON.stringify((first as {loc?: unknown})?.loc)}]}\n`);
+  }
+}
+
+// E: a diamond whose shared sub-part has its own sub-part.
+await run(
+  'E a and b share c, which lists d',
+  await tree('e', {
+    'd.ts': part('d'), 'd.tpl.html': '<u></u>\n',
+    'c.ts': part('c', 'c', ['d']), 'c.tpl.html': '<i><!--#d--></i>\n',
+    'a.ts': part('a', 'a', ['c']), 'a.tpl.html': '<a><!--#c--></a>\n',
+    'b.ts': part('b', 'b', ['c']), 'b.tpl.html': '<b><!--#c--></b>\n',
+    ...host(['a', 'b'], '<div><!--#a--><!--#b--></div>\n'),
+  }),
+);
+
+// F: the class lists a and then c, which a also lists; c lists d.
+await run(
+  'F the class lists a, then c, which a lists',
+  await tree('f', {
+    'd.ts': part('d'), 'd.tpl.html': '<u></u>\n',
+    'c.ts': part('c', 'c', ['d']), 'c.tpl.html': '<i><!--#d--></i>\n',
+    'a.ts': part('a', 'a', ['c']), 'a.tpl.html': '<a><!--#c--></a>\n',
+    ...host(['a', 'c'], '<div><!--#a--><!--#c--></div>\n'),
+  }),
+);
+
+// G: two descriptors named alike, one under each parent.
+await run(
+  'G two descriptors named c, under a and under b',
+  await tree('g', {
+    'c.ts': part('c'), 'c.tpl.html': '<i></i>\n',
+    'c2.ts': part('c2', 'c'), 'c2.tpl.html': '<s></s>\n',
+    'a.ts': part('a', 'a', ['c']), 'a.tpl.html': '<a><!--#c--></a>\n',
+    'b.ts': part('b', 'b', ['c2']), 'b.tpl.html': '<b><!--#c--></b>\n',
+    ...host(['a', 'b'], '<div><!--#a--><!--#b--></div>\n'),
+  }),
+);
+
+// H: one definePart lists one descriptor twice.
+await run(
+  'H a lists c twice',
+  await tree('h', {
+    'c.ts': part('c'), 'c.tpl.html': '<i></i>\n',
+    'a.ts': part('a', 'a', ['c', 'c']), 'a.tpl.html': '<a><!--#c--></a>\n',
+    ...host(['a'], '<div><!--#a--></div>\n'),
+  }),
+);
+
+// I: a namespace of a part's module read by a member that isn't a descriptor.
+await run(
+  'I namespace read by a non-descriptor member',
+  await tree('i', {
+    'ripple.ts': `${part('ripple')}export function useRipple() { return 1; }\n`,
+    'ripple.tpl.html': '<div class="ripple"></div>\n',
+    'use.ts': "import * as r from './ripple.ts';\nconsole.log(r.useRipple());\n",
+  }),
+  'use.ts',
+);
+
+// J: `export * as` of a part's module.
+await run(
+  'J export * as ns of a part module',
+  await tree('j', {
+    'ripple.ts': part('ripple'),
+    'ripple.tpl.html': '<div class="ripple"></div>\n',
+    'index.ts': "export * as ns from './ripple.ts';\n",
+  }),
+  'index.ts',
+);
+
+// K: a namespace read by a computed member.
+await run(
+  'K namespace read by a computed member',
+  await tree('k', {
+    'ripple.ts': `${part('ripple')}export function useRipple() { return 1; }\n`,
+    'ripple.tpl.html': '<div class="ripple"></div>\n',
+    'use.ts': "import * as r from './ripple.ts';\nconsole.log(r['useRipple']());\n",
+  }),
+  'use.ts',
+);
+
+await rm(root, { recursive: true, force: true });

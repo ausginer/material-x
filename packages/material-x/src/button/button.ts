@@ -3,6 +3,7 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import {
   type Nameable,
@@ -11,6 +12,7 @@ import {
 } from '@ydinjs/core/traits/nameable.js';
 import { type Typeable, useTypeable } from '@ydinjs/core/traits/typeable.js';
 import type { EmptyObject } from 'type-fest';
+import { $ripple } from '../core/animations/ripple/ripple.ts';
 import buttonTemplate from './button.tpl.html' with { type: 'html' };
 import {
   type ButtonCoreTraits,
@@ -65,6 +67,7 @@ const ButtonConstructor: Composed<
  *
  * @event click - Fired when the button is activated.
  */
+@withParts($ripple)
 export default class Button extends ButtonConstructor {
   static override formAssociated = true;
 

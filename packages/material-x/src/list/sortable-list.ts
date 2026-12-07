@@ -2,8 +2,10 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import { $ariaNotify } from '../core/polyfills/aria-notify/aria-notify.ts';
 import { type ListCoreCSSProperties, useListCore } from './ListCore.ts';
 import type { ReorderEvent } from './ReorderEvent.ts';
 import template from './sortable-list.tpl.html' with { type: 'html' };
@@ -91,6 +93,7 @@ const SortableListConstructor: Composed<
  * @cssprop --md-list-container-color - Overrides the list container color.
  * @cssprop --md-list-container-shape - Overrides the list container shape.
  */
+@withParts($ariaNotify)
 export default class SortableList extends SortableListConstructor {
   constructor() {
     super();

@@ -1,0 +1,6 @@
+{
+  "runtime": ["index.js", "vite.js", "bind.js", "bind.macro.js"],
+  "clean": {
+    "extras": ["expand-*.js", "expand-*.js.map", "types-*.d.ts"]
+  }
+}

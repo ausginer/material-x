@@ -1,0 +1,23 @@
+# The label probe (probes/label-hyphenation.spec.browser.test.ts.txt) at 15c1b3a36, unmutated, one engine at a time.
+# Each case fails only its soft expectation, which reports the lines; the row's own expectation passes in each engine (2 passed in each, without the soft expectation).
+##### chromium
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/navigation/zz-review-probe.spec.browser.test.ts:41 > review probe: the label of a word wider than the item > in en, Internationalization
+Received: "{"lang":"en","label":["Internationaliza","tion"],"reference":["Internationalization"],"labelWidth":96}"
+ FAIL  |spec (chromium)| tests/navigation/zz-review-probe.spec.browser.test.ts:41 > review probe: the label of a word wider than the item > in de, Donaudampfschifffahrtsgesellschaft
+Received: "{"lang":"de","label":["Donaudampfs","chifffahrtsges","ellschaft"],"reference":["Donaudampfs","chifffahrtsges","ellschaft"],"labelWidth":96}"
+      Tests  2 failed (2)
+##### firefox
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/navigation/zz-review-probe.spec.browser.test.ts:41 > review probe: the label of a word wider than the item > in en, Internationalization
+Received: "{"lang":"en","label":["Internationaliza","tion"],"reference":["Internationalization"],"labelWidth":96}"
+ FAIL  |spec/firefox (firefox)| tests/navigation/zz-review-probe.spec.browser.test.ts:41 > review probe: the label of a word wider than the item > in de, Donaudampfschifffahrtsgesellschaft
+Received: "{"lang":"de","label":["Donaudampf","schifffahrtsge","sellschaft"],"reference":["Donaudampf","schifffahrtsge","sellschaft"],"labelWidth":96}"
+      Tests  2 failed (2)
+##### webkit
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/webkit (webkit)| tests/navigation/zz-review-probe.spec.browser.test.ts:41 > review probe: the label of a word wider than the item > in en, Internationalization
+Received: "{"lang":"en","label":["Internationaliza","tion"],"reference":["Internationalization"],"labelWidth":96}"
+ FAIL  |spec/webkit (webkit)| tests/navigation/zz-review-probe.spec.browser.test.ts:41 > review probe: the label of a word wider than the item > in de, Donaudampfschifffahrtsgesellschaft
+Received: "{"lang":"de","label":["Donaudampfsch","ifffahrtsgesells","chaft"],"reference":["Donaudampfschifffahrtsgesellschaft"],"labelWidth":96}"
+      Tests  2 failed (2)

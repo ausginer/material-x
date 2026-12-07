@@ -1,0 +1,26 @@
+$ aube exec size-limit --json   # packages/material-x, after just build; before: the same tree with packages/material-x/src stashed to e0f35b722 (78e43f05b's templates), after: the unit's tree
+row | before | after | delta (Brotli bytes, size-limit)
+button/button | 5690 | 5690 | 0
+button/icon-button | 5971 | 5971 | 0
+button/link-button | 5691 | 5691 | 0
+button/link-icon-button | 6086 | 6086 | 0
+button/switch-button | 6253 | 6253 | 0
+button/switch-icon-button | 6634 | 6634 | 0
+card/button-card | 3634 | 3634 | 0
+card/link-card | 3726 | 3726 | 0
+checkbox/checkbox | 4811 | 4811 | 0
+fab/fab | 4655 | 4655 | 0
+fab/link-fab | 4670 | 4670 | 0
+list/list-button-item | 5595 | 5595 | 0
+list/list-link-item | 5834 | 5834 | 0
+list/sortable-list | 10437 | 10437 | 0
+navigation/navigation-item | 4359 | 4359 | 0
+radio/radio | 4269 | 4269 | 0
+search/search-bar | 3595 | 3595 | 0
+select/select | 9117 | 9117 | 0
+switch/switch | 5249 | 5249 | 0
+text-field/multiline-text-field | 4970 | 4970 | 0
+text-field/text-field | 9494 | 9494 | 0
+complete | 44528 | 44528 | 0
+rows that differ among the 22: 0
+other rows that differ: none

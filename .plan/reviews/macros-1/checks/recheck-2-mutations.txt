@@ -1,0 +1,20 @@
+M1. recheck-1: a static block not a var scope of its own in varsOf ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:439 > a binding of the same name in another scope > should expand the decorator when a var in another class static block binds the name
+M2. recheck-1: a namespace's body not read by isShadowed ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when a const of a namespace binds it, and the import stays
+M3. recheck-1: a static block's vars not read ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when a var of a static block binds it, and the import stays
+M4. recheck-1: a static block's lexical declarations not read ->       Tests  111 passed (111)
+M5. recheck-1: a namespace's body skipped by the value read ->       Tests  2 failed | 109 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when a const of a namespace binds it, and the import stays
+    tests/expand.node.test.ts:448 > a binding of the same name in another scope > should keep the import that a namespace reads as a value
+M6. recheck-2: a switch case not read ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when a const of a switch case binds it, and the import stays
+M7. recheck-2: a function expression's name not read ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when a function expression own name binds it, and the import stays
+M8. recheck-2: a for's init not read ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when a let of a for binds it, and the import stays
+M9. recheck-2: a for-in or for-of's left side not read ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when a const of a for-of binds it, and the import stays
+M10. recheck-2: an enclosing class's name not read ->       Tests  1 failed | 110 passed (111)
+    tests/expand.node.test.ts:414 > a decorator whose name an inner binding shadows > should stay as written when an enclosing class name binds it, and the import stays

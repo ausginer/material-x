@@ -1,0 +1,80 @@
+# Recheck 3, at 5aa3d9018: mutations of the merge's resolution, in Chromium and Node.
+# Each runs tests/checkbox, tests/radio, tests/switch, tests/core/elements,
+# tests/core/parts* and tests/core/shadow-tree-lint. Visual rows don't run locally.
+
+## k1: checkbox.ts without @withParts($ripple)
+exit 1
+  Test Files  7 failed | 7 passed (14)
+  Tests  158 passed | 1 skipped (159)
+  Type Errors  no errors
+  FAIL tests/checkbox/checkbox.browser.test.ts > 
+  FAIL tests/checkbox/checkbox.spec.browser.test.ts > 
+  FAIL tests/core/elements/CheckableCore-a11y.browser.test.ts > 
+  FAIL tests/core/elements/CheckableCore.browser.test.ts > 
+  FAIL tests/core/elements/checkbox-radio.spec.browser.test.ts > 
+  FAIL tests/core/parts.node.test.ts > 
+  FAIL tests/core/shadow-tree-lint.node.test.ts > 
+
+## k2: checkbox.ts without its useRipple call
+exit 1
+  Test Files  1 failed | 13 passed (14)
+  Tests  2 failed | 418 passed | 1 skipped (421)
+  Type Errors  no errors
+  FAIL tests/checkbox/checkbox.spec.browser.test.ts > 
+
+## k3: radio.ts without @withParts($ripple)
+exit 1
+  Test Files  7 failed | 7 passed (14)
+  Tests  199 passed (199)
+  Type Errors  no errors
+  FAIL tests/core/elements/CheckableCore-a11y.browser.test.ts > 
+  FAIL tests/core/elements/CheckableCore.browser.test.ts > 
+  FAIL tests/core/elements/checkbox-radio.spec.browser.test.ts > 
+  FAIL tests/core/parts.node.test.ts > 
+  FAIL tests/core/shadow-tree-lint.node.test.ts > 
+  FAIL tests/radio/radio.browser.test.ts > 
+  FAIL tests/radio/radio.spec.browser.test.ts > 
+
+## k4: radio.ts without its useRipple call
+exit 1
+  Test Files  1 failed | 13 passed (14)
+  Tests  3 failed | 417 passed | 1 skipped (421)
+  Type Errors  no errors
+  FAIL tests/radio/radio.spec.browser.test.ts > 
+
+## k5: checkbox.tpl.html with main's literal ripple in place of the marker
+exit 124 (stopped by its 900 s timeout; the browser run doesn't finish)
+  9:12:44 AM [vite] (client) Pre-transform error: trait-flattener (part-marker): <!--#ripple--> is in none of the module's .tpl.html files
+    Plugin: trait-flattener
+    File: <root>/packages/material-x/src/checkbox/checkbox.ts:104:11
+    102 |   * @event input - Fired after `click` when the user activates the checkbox.
+    103 |   */
+    104 |  @withParts($ripple)
+        |             ^
+    105 |  export default class Checkbox extends CheckboxConstructor {
+    106 |    static override formAssociated = true;
+
+## k6: radio.tpl.html with main's literal ripple in place of the marker
+exit 143 (stopped by hand at the same state as k5)
+  9:27:43 AM [vite] (client) Pre-transform error: trait-flattener (part-marker): <!--#ripple--> is in none of the module's .tpl.html files
+    Plugin: trait-flattener
+    File: <root>/packages/material-x/src/radio/radio.ts:88:11
+    86 |   * @event input - Fired after `click` when the user activates an unchecked radio.
+    87 |   */
+    88 |  @withParts($ripple)
+       |             ^
+    89 |  export default class Radio extends RadioConstructor {
+    90 |    static override formAssociated = true;
+
+# k5 and k6 again, on the two Node rows only
+
+## checkbox.tpl.html with main's literal ripple in place of the marker
+ Test Files  2 failed (2)
+      Tests  no tests
+exit 1
+## radio.tpl.html with main's literal ripple in place of the marker
+ Test Files  2 failed (2)
+      Tests  no tests
+exit 1
+  (both files: the package build fails with
+   RolldownError: trait-flattener (part-marker): <!--#ripple--> is in none of the module's .tpl.html files)

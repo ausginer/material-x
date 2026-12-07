@@ -2,8 +2,10 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './list-button-item.tpl.html' with { type: 'html' };
 import {
   type ListInteractiveItemCoreTraits,
@@ -45,6 +47,7 @@ const ListButtonItemConstructor: Composed<
  *
  * @event click - Fired when the item is activated.
  */
+@withParts($ripple)
 export default class ListButtonItem extends ListButtonItemConstructor {
   constructor() {
     super();

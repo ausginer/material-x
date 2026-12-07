@@ -1,0 +1,28 @@
+# #595's recheck at 4254a2f0f: python3 .plan/reviews/roving-tabstop-1/probes/recheck.py . [unmutated|r2], from a clean tree, one engine at a time.
+# Failed rows are listed under each run.
+
+unmutated [core, chromium] -> Tests  159 passed (159)
+unmutated [material-x, chromium] -> Tests  1126 passed (1126)
+R2: the group's update doesn't choose the tab stop again [material-x, chromium] -> Tests  2 failed | 35 passed (37)
+   × mx-connected-button-group with one tab stop > should be entered at the same member by Tab and Shift+Tab after a member that is not its current one moves in from another group
+   × mx-connected-button-group with one tab stop > should be entered at the same member by Tab and Shift+Tab after members join it while connected
+      AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+      AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+R2: the group's update doesn't choose the tab stop again [material-x, firefox] -> Tests  2 failed | 35 passed (37)
+   × mx-connected-button-group with one tab stop > should be entered at the same member by Tab and Shift+Tab after a member that is not its current one moves in from another group
+   × mx-connected-button-group with one tab stop > should be entered at the same member by Tab and Shift+Tab after members join it while connected
+      AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+      AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+R2: the group's update doesn't choose the tab stop again [material-x, webkit] -> Tests  2 failed | 35 passed (37)
+   × mx-connected-button-group with one tab stop > should be entered at the same member by Tab and Shift+Tab after a member that is not its current one moves in from another group
+   × mx-connected-button-group with one tab stop > should be entered at the same member by Tab and Shift+Tab after members join it while connected
+      AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+      AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+# What each row read under R2: a console.log of the members that Shift+Tab and then Tab reached, and each member's control's tabindex after the reads,
+# added to the two rows by hand and removed after (-t 'with one tab stop').
+R2 [chromium] join:  reached ["four","four"], tabindex [-1,-1,-1,none]
+R2 [chromium] move:  reached ["a1","a1"], tabindex [-1,-1,none]
+R2 [webkit]   join:  reached ["four","four"], tabindex [-1,-1,-1,none]
+R2 [webkit]   move:  reached ["a1","a1"], tabindex [-1,-1,none]
+Unmutated, chromium and webkit: 2 passed.

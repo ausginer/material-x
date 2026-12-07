@@ -1,0 +1,51 @@
+$ node application-build.ts   # packages/material-x
+absent definePart
+absent withParts
+absent $ripple
+absent $notchedOutline
+absent @withParts
+absent module ripple.tpl.html
+absent module notched-outline.tpl.html
+.ripple and .notched-outline markup: true true
+template modules: /src/button/button.tpl.html?parts=ripple@..%2Fcore%2Fanimations%2Fripple%2Fripple.tpl.html&raw /src/button/icon-button.tpl.html?parts=ripple@..%2Fcore%2Fanimations%2Fripple%2Fripple.tpl.html&raw /src/icon/icon.tpl.html?raw /src/text-field/text-field.tpl.html?parts=notched-outline@..%2Fcore%2Fanimations%2Fnotched-outline%2Fnotched-outline.tpl.html&raw /src/text-field/text-field-core.tpl.html?raw
+
+$ ls of the library build's template modules and the hooks' directories, after just build-lib
+button/button.tpl.html.js
+button/icon-button.tpl.html.js
+button/link-button.tpl.html.js
+button/link-icon-button.tpl.html.js
+button/switch-button.tpl.html.js
+button/switch-icon-button.tpl.html.js
+card/button-card.tpl.html.js
+card/link-card.tpl.html.js
+checkbox/checkbox.tpl.html.js
+fab/fab.tpl.html.js
+fab/link-fab.tpl.html.js
+list/list-button-item.tpl.html.js
+list/list-link-item.tpl.html.js
+list/sortable-list.tpl.html.js
+navigation/navigation-item.tpl.html.js
+radio/radio.tpl.html.js
+search/search-bar.tpl.html.js
+select/select.tpl.html.js
+switch/switch.tpl.html.js
+text-field/multiline-text-field.tpl.html.js
+text-field/text-field.tpl.html.js
+core/animations/notched-outline:
+notched-outline.ctr.css.js
+notched-outline.ctr.css.js.map
+notched-outline.js
+notched-outline.js.map
+
+core/animations/ripple:
+ripple.js
+ripple.js.map
+styles
+
+core/polyfills/aria-notify:
+aria-notify.ctr.css.js
+aria-notify.ctr.css.js.map
+aria-notify.js
+aria-notify.js.map
+$ grep -l of definePart, withParts and the descriptors in the hooks' built modules
+(none)

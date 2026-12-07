@@ -10,6 +10,7 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type {
   Disableable,
@@ -26,7 +27,10 @@ import { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
 import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
-import { useNotchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
+import {
+  useNotchedOutline,
+  $notchedOutline,
+} from '../core/animations/notched-outline/notched-outline.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
@@ -210,6 +214,7 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  * @event invalid - Fired at the host when a validity check finds it invalid.
  *   It doesn't bubble and is cancelable.
  */
+@withParts($notchedOutline)
 export default class Select extends SelectConstructor {
   static override formAssociated = true;
 

@@ -1,0 +1,184 @@
+# Feature proof of #595 at aaeffc8f1: the reviewer's probes, local container. Each probe file is copied into the
+# package's tests, run with MX_TEST_ENGINES=<engine> aube exec just test <file>, and deleted. A probe reports its
+# lines through an assertion that fails on purpose, so each run reads 'Tests 1 failed'.
+
+## Probe A, probes/apply-after-leave.browser.test.ts.txt, in packages/core/tests/controllers/
+# Item b leaves without focus; then, in the same task, the returned function runs or item c is focused.
+chromium:
+  removal, then update: calls for b in the leave's task ["b:false"], after it 0
+  removal, then focus: calls for b in the leave's task ["b:false"], after it 0
+  move, then update: calls for b in the leave's task ["b:false"], after it 0
+  move, then focus: calls for b in the leave's task ["b:false"], after it 0
+  slot, then update: calls for b in the leave's task ["b:false"], after it 0
+  slot, then focus: calls for b in the leave's task ["b:false"], after it 0
+firefox:
+  removal, then update: calls for b in the leave's task ["b:false"], after it 0
+  removal, then focus: calls for b in the leave's task ["b:false"], after it 0
+  move, then update: calls for b in the leave's task ["b:false"], after it 0
+  move, then focus: calls for b in the leave's task ["b:false"], after it 0
+  slot, then update: calls for b in the leave's task ["b:false"], after it 0
+  slot, then focus: calls for b in the leave's task ["b:false"], after it 0
+webkit:
+  removal, then update: calls for b in the leave's task ["b:false"], after it 0
+  removal, then focus: calls for b in the leave's task ["b:false"], after it 0
+  move, then update: calls for b in the leave's task ["b:false"], after it 0
+  move, then focus: calls for b in the leave's task ["b:false"], after it 0
+  slot, then update: calls for b in the leave's task ["b:false"], after it 0
+  slot, then focus: calls for b in the leave's task ["b:false"], after it 0
+
+## Probe B, probes/move-between-groups.browser.test.ts.txt, in packages/material-x/tests/button-group/
+# Each switch's control's tabindex after a frame; host tabindex is the moved switch's host attribute.
+chromium:
+  unfocused a1 moved: A[a2=null a3=-1] B[b1=null b2=-1 a1=-1] host tabindex null
+  unfocused a2 moved: A[a1=null a3=-1] B[b1=null b2=-1 a2=-1] host tabindex null
+  focused a1 moved: A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null] host tabindex null
+  focused a2 moved: A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null] host tabindex null
+firefox:
+  unfocused a1 moved: A[a2=null a3=-1] B[b1=null b2=-1 a1=-1] host tabindex null
+  unfocused a2 moved: A[a1=null a3=-1] B[b1=null b2=-1 a2=-1] host tabindex null
+  focused a1 moved: A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null] host tabindex null
+  focused a2 moved: A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null] host tabindex null
+webkit:
+  unfocused a1 moved: A[a2=null a3=-1] B[b1=null b2=-1 a1=-1] host tabindex null
+  unfocused a2 moved: A[a1=null a3=-1] B[b1=null b2=-1 a2=-1] host tabindex null
+  focused a1 moved: A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null] host tabindex null
+  focused a2 moved: A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null] host tabindex null
+
+## Probe C, probes/guard.browser.test.ts.txt, through probes/probe-c.py: unmutated, under R1 and under R2
+# 'writes' lists the moved switch's control's tabindex at each write, in order. A first: the move alone.
+# B first: B's slot changes before the move in the same task, so B's join, which runs A's release, precedes A's read.
+## unmutated, chromium
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=-1 x3=-1]
+  A first, a1 moved, B value none: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a2 moved, B value none: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a1: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a2 moved, B value none: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a1: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## unmutated, firefox
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=-1 x3=-1]
+  A first, a1 moved, B value none: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a2 moved, B value none: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a1: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a2 moved, B value none: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a1: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## unmutated, webkit
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=-1 x3=-1]
+  A first, a1 moved, B value none: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a2 moved, B value none: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a1: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a2 moved, B value none: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a1: writes [-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## R1, chromium
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=-1 x3=-1]
+  A first, a1 moved, B value none: writes [-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a2 moved, B value none: writes [-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a1: writes [-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [-1,-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [-1,-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a2 moved, B value none: writes [-1,-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a1: writes [-1,-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a2: writes [null,null,null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## R1, firefox
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=-1 x3=-1]
+  A first, a1 moved, B value none: writes [-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a2 moved, B value none: writes [-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a1: writes [-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [-1,-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [-1,-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a2 moved, B value none: writes [-1,-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a1: writes [-1,-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a2: writes [null,null,null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## R1, webkit
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=-1 x3=-1]
+  A first, a1 moved, B value none: writes [-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  A first, a2 moved, B value none: writes [-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a1: writes [-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [-1,-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [-1,-1,-1] A[a2=null a3=-1] B[b1=null b2=-1 a1=-1]
+  B first, a2 moved, B value none: writes [-1,-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a1: writes [-1,-1,-1,-1] A[a1=null a3=-1] B[b1=null b2=-1 a2=-1]
+  B first, a2 moved, B value a2: writes [null,null,null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## R2, chromium
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=null x3=null]
+  A first, a1 moved, B value none: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  A first, a2 moved, B value none: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  A first, a2 moved, B value a1: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  B first, a2 moved, B value none: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  B first, a2 moved, B value a1: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  B first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## R2, firefox
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=null x3=null]
+  A first, a1 moved, B value none: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  A first, a2 moved, B value none: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  A first, a2 moved, B value a1: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  B first, a2 moved, B value none: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  B first, a2 moved, B value a1: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  B first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+## R2, webkit
+  initial, members appended before the connection: [x1=null x2=-1 x3=-1]
+  initial, members appended to a connected group: [x1=null x2=null x3=null]
+  A first, a1 moved, B value none: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  A first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  A first, a1 moved, B value a2: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  A first, a2 moved, B value none: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  A first, a2 moved, B value a1: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  A first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]
+  B first, a1 moved, B value none: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  B first, a1 moved, B value a1: writes [] A[a2=null a3=-1] B[b1=-1 b2=-1 a1=null]
+  B first, a1 moved, B value a2: writes [] A[a2=null a3=-1] B[b1=null b2=-1 a1=null]
+  B first, a2 moved, B value none: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  B first, a2 moved, B value a1: writes [null] A[a1=null a3=-1] B[b1=null b2=-1 a2=null]
+  B first, a2 moved, B value a2: writes [null] A[a1=null a3=-1] B[b1=-1 b2=-1 a2=null]

@@ -76,6 +76,10 @@
       "types": "./element.d.ts",
       "default": "./element.js"
     },
+    "./parts.js": {
+      "types": "./parts.d.ts",
+      "default": "./parts.js"
+    },
     "./traits/attribute-traits.js": {
       "types": "./traits/attribute-traits.d.ts",
       "default": "./traits/attribute-traits.js"

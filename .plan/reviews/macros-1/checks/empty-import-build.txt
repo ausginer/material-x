@@ -1,0 +1,17 @@
+=== two.ts, built
+import "@acme/decos/decorators.js";
+// two.ts
+var Counter = class {
+	m = this.m.bind(this);
+	m() {}
+};
+export { Counter };
+
+=== one.ts, built
+// one.ts
+var Counter = class {
+	m = this.m.bind(this);
+	m() {}
+};
+export { Counter };
+

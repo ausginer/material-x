@@ -1,0 +1,45 @@
+# #591's feature proof at 93bf92b14: python3 .plan/reviews/menu-divider-flake-1/probes/proof.py . [unmutated|probe|429|runs], from a clean tree, local container, Playwright's engines, one engine at a time.
+# Failed rows are listed under each run, with the first 200 characters of each assertion.
+
+unmutated, whole file [chromium] -> Tests  44 passed (44)
+probe, head's finishEntry [chromium] -> Tests  5 passed | 44 skipped (49)
+probe, d7c9010ae's finishEntry [chromium] -> Tests  5 passed | 44 skipped (49)
+probe, head's finishEntry [firefox] -> Tests  5 passed | 44 skipped (49)
+probe, d7c9010ae's finishEntry [firefox] -> Tests  5 passed | 44 skipped (49)
+probe, head's finishEntry [webkit] -> Tests  5 passed | 44 skipped (49)
+probe, d7c9010ae's finishEntry [webkit] -> Tests  3 failed | 2 passed | 44 skipped (49)
+   × probe 585 > should read full scale: busyBeforeToggle
+   × probe 585 > should read full scale: frameBeforeToggle
+   × probe 585 > should read full scale: timeoutBeforeFinish
+      AssertionError: expected [ 0.9730377197265625, …(2) ] to deeply equal [ 1, 1, 'none' ]
+      AssertionError: expected [ 0.7999954223632812, …(2) ] to deeply equal [ 1, 1, 'none' ]
+      AssertionError: expected [ 0.7999954223632812, …(2) ] to deeply equal [ 1, 1, 'none' ]
+#429: ::slotted(*) { flex-shrink: 1 }, whole file [chromium] -> Tests  1 failed | 43 passed (44)
+   × mx-menu alone > should keep a divider at its thickness while it scrolls
+      AssertionError: expected [ true, +0 ] to deeply equal [ true, 1 ]
+#429: ::slotted(*) { flex-shrink: 1 }, whole file [firefox] -> Tests  1 failed | 43 passed (44)
+   × mx-menu alone > should keep a divider at its thickness while it scrolls
+      AssertionError: expected [ true, +0 ] to deeply equal [ true, 1 ]
+#429: ::slotted(*) { flex-shrink: 1 }, whole file [webkit] -> Tests  1 failed | 43 passed (44)
+   × mx-menu alone > should keep a divider at its thickness while it scrolls
+      AssertionError: expected [ true, +0 ] to deeply equal [ true, 1 ]
+run 1, whole file [webkit] -> Tests  44 passed (44)
+run 2, whole file [webkit] -> Tests  44 passed (44)
+run 3, whole file [webkit] -> Tests  44 passed (44)
+run 4, whole file [webkit] -> Tests  44 passed (44)
+run 5, whole file [webkit] -> Tests  44 passed (44)
+run 6, whole file [webkit] -> Tests  44 passed (44)
+run 7, whole file [webkit] -> Tests  44 passed (44)
+run 8, whole file [webkit] -> Tests  44 passed (44)
+run 9, whole file [webkit] -> Tests  44 passed (44)
+run 10, whole file [webkit] -> Tests  44 passed (44)
+run 11, whole file [webkit] -> Tests  44 passed (44)
+run 12, whole file [webkit] -> Tests  44 passed (44)
+run 13, whole file [webkit] -> Tests  44 passed (44)
+run 14, whole file [webkit] -> Tests  44 passed (44)
+run 15, whole file [webkit] -> Tests  44 passed (44)
+run 16, whole file [webkit] -> Tests  44 passed (44)
+run 17, whole file [webkit] -> Tests  44 passed (44)
+run 18, whole file [webkit] -> Tests  44 passed (44)
+run 19, whole file [webkit] -> Tests  44 passed (44)
+run 20, whole file [webkit] -> Tests  44 passed (44)
