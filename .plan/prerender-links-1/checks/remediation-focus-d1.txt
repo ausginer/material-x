@@ -1,0 +1,87 @@
+# #612's remediation: PL-4's focus row, unmutated and under D1 (no shadowrootdelegatesfocus), in each engine.
+# Implementer, 2026-12-07, on d93d4b8b1 plus the remediation. 'the Firefox expectation removed' runs the navigation item's row as a plain row everywhere, to show its assertion.
+# tests/rows/snapshot.node.test.ts -t 'should keep the focus', MX_TEST_ENGINES per engine, each over a fresh build.
+-- unmutated, as committed, chromium
+      Tests  3 passed | 59 skipped (62)
+-- unmutated, as committed, firefox
+      Tests  2 passed | 1 expected fail | 59 skipped (62)
+-- unmutated, as committed, webkit
+      Tests  3 passed | 59 skipped (62)
+-- unmutated, the Firefox expectation removed, chromium
+      Tests  3 passed | 59 skipped (62)
+-- unmutated, the Firefox expectation removed, firefox
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 712ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { isKept: true, isCleared: true, …(1) } to deeply equal { isKept: true, isCleared: true, …(1) }
+    "isCleared": true,
+-   "isDelegated": true,
++   "isDelegated": false,
+    "isKept": true,
+    357|               return { isKept, isCleared, isDelegated };
+    360|             isKept: true,
+    361|             isCleared: true,
+      Tests  1 failed | 2 passed | 59 skipped (62)
+-- unmutated, the Firefox expectation removed, webkit
+      Tests  3 passed | 59 skipped (62)
+-- D1, the Firefox expectation removed, chromium
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 507ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { isKept: true, isCleared: true, …(1) } to deeply equal { isKept: true, isCleared: true, …(1) }
+    "isCleared": true,
+-   "isDelegated": true,
++   "isDelegated": false,
+    "isKept": true,
+    357|               return { isKept, isCleared, isDelegated };
+    360|             isKept: true,
+    361|             isCleared: true,
+      Tests  1 failed | 2 passed | 59 skipped (62)
+-- D1, the Firefox expectation removed, firefox
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 696ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { isKept: true, isCleared: true, …(1) } to deeply equal { isKept: true, isCleared: true, …(1) }
+    "isCleared": true,
+-   "isDelegated": true,
++   "isDelegated": false,
+    "isKept": true,
+    357|               return { isKept, isCleared, isDelegated };
+    360|             isKept: true,
+    361|             isCleared: true,
+      Tests  1 failed | 2 passed | 59 skipped (62)
+-- D1, the Firefox expectation removed, webkit
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 546ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { isKept: true, isCleared: true, …(1) } to deeply equal { isKept: true, isCleared: true, …(1) }
+    "isCleared": true,
+-   "isDelegated": true,
++   "isDelegated": false,
+    "isKept": true,
+    357|               return { isKept, isCleared, isDelegated };
+    360|             isKept: true,
+    361|             isCleared: true,
+      Tests  1 failed | 2 passed | 59 skipped (62)
+-- D1, as committed, chromium
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 510ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { isKept: true, isCleared: true, …(1) } to deeply equal { isKept: true, isCleared: true, …(1) }
+    "isCleared": true,
+-   "isDelegated": true,
++   "isDelegated": false,
+    "isKept": true,
+    357|               return { isKept, isCleared, isDelegated };
+    360|             isKept: true,
+    361|             isCleared: true,
+      Tests  1 failed | 2 passed | 59 skipped (62)
+-- D1, as committed, firefox
+      Tests  2 passed | 1 expected fail | 59 skipped (62)
+-- D1, as committed, webkit
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 619ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { isKept: true, isCleared: true, …(1) } to deeply equal { isKept: true, isCleared: true, …(1) }
+    "isCleared": true,
+-   "isDelegated": true,
++   "isDelegated": false,
+    "isKept": true,
+    357|               return { isKept, isCleared, isDelegated };
+    360|             isKept: true,
+    361|             isCleared: true,
+      Tests  1 failed | 2 passed | 59 skipped (62)

@@ -555,7 +555,7 @@ The tests are in three files:
 | PL-1 | Home and Components at 1280px, scripts off and with the definitions held. Each `mx-link-button`, `mx-link-fab` and rail `mx-navigation-item` has the upgraded element's aria snapshot, which is a `link` with its name, and the same anchor attributes. The Tab order is the upgraded one, with each link reached once. A click and Enter follow `href` for each element type, a bar item at 412px included. A selected item's anchor has `aria-current="page"`. The fixture's `links` page does the same for the other three elements, with `download`, `target`, `aria-label` and `aria-current`. |
 | PL-2 | After the upgrade, every root's `getHTML()`, nested ones included, is the root on the page without the snapshot: on Home and Components, and on the fixture's three pages. In the build: each of the six elements' roots declares `shadowrootdelegatesfocus`, and each root's `<style>`s are its last children, on the site and the fixture. |
 | PL-3 | Home and Components at 412, 800 and 1280px, and the fixture's three pages at 1280px, scripts off and held, against the upgraded page. The border box of each host and anchor is compared, and so is every pixel inside those boxes. An image difference counts only when a second pair of pages repeats it. The elevated link button's `box-shadow` before the upgrade is its shadow after. |
-| PL-4 | The focus row is on a serialized anchor of each of the site's three link elements. After the upgrade, the focus is on the host and the root's anchor, and `host.focus()` delegates to the anchor. The layout is read before the definitions, after 100 microtask turns in the defining task, and in the first frame. It is read on Home and Components at 800 and 1280px and on the fixture's `contexts`, with the containers first and with the items first. Witness: on the fixture's `edge`, only `x-late` differs after the microtasks. |
+| PL-4 | The focus row is on a serialized anchor of each of the site's three link elements. After the upgrade, the focus is on the host and the root's anchor. The row then focuses an element outside the host, reads that neither the host nor the anchor is focused, and `host.focus()` delegates to the anchor. The navigation item's row is expected to fail in Firefox (#622). The layout is read before the definitions, after 100 microtask turns in the defining task, and in the first frame. It is read on Home and Components at 800 and 1280px and on the fixture's `contexts`, with the containers first and with the items first. Witness: on the fixture's `edge`, only `x-late` differs after the microtasks. |
 | PL-5 | A Node row finds no `prerender` in material-x's `exports`, `files` or `files.json`. A second one finds that no built `.js` file of material-x imports `playwright`, `parse5` or a `snapshot` module. The size bench, the bytes and the time are in the next section. |
 | PL-6 | G1, G3 and G5 pass as `main` states them. With scripts off, PL-1 follows every chrome link type. `chrome.styles.css` has no `:not(:defined)` and no `::part(impl)` of a navigation item, rail or bar. With the definitions held, at 412 and 1280px, no host's marker differs from the page's HTML. |
 | PL-7 | On Home and Components: each root's `<style>`s are the recorder's given texts, in order, with the marker for `:state()`; each host's marker is its custom states; each registered property is an `@property` rule in `<head>`. Each site and fixture page, without what the snapshot adds, is byte for byte what Astro wrote. A second serialization, and one with the refusal removed and the network available, give the site's bytes. The Chromium-unparsed declaration is in `x-odd`'s root. The failing build names all seven failures, and every page of `fail/`, `ok` included, is Astro's. `edge` with a counting server in place of the remote stylesheet is serialized with 0 requests, and with 1 or more once the refusal is removed. The popover is closed before the upgrade and open after it. |
@@ -575,7 +575,7 @@ From `checks/production-witnesses.txt`. Each was run in Chromium, over a fresh b
 | The refusal removed | PL-7's _no request out of the served build_ |
 | `x-late`'s state written in a later task | This is the row itself: only `x-late` differs after the microtasks |
 
-**The PL-4 focus row was strengthened by its witness.** Without `shadowrootdelegatesfocus`, it at first passed, because the focus restore lands the focus on the anchor whether or not the root delegates. The row now also blurs and calls `host.focus()`. Without the attribute, the navigation item fails that check. The link button and the FAB still pass it, so something else in their code delegates the host's focus. PL-2's build rows catch the missing attribute for all six elements.
+**The PL-4 focus row was strengthened by its witness.** Without `shadowrootdelegatesfocus`, it at first passed, because the focus restore lands the focus on the anchor whether or not the root delegates. The row now also moves the focus off the host and calls `host.focus()`. Without the attribute, the navigation item fails that check. The link button and the FAB still pass it, because their `FocusForwarding` trait forwards the host's `focus()` to the anchor (the architect's ruling). PL-2's build rows catch the missing attribute for all six elements.
 
 ## PL-5 — the weight, the time and the size
 
@@ -594,7 +594,7 @@ From `checks/production-cost.txt`.
 
 ## Readings and limits
 
-- **Site scripts that write before the upgrade.** Under 600px, `search-entry.ts` removes `layout="docked"` from `mx-search-view` before the elements upgrade, as P2-c recorded. That is an attribute of the page's, and no element's custom state. PL-6's row on the state reads the markers, which no script changes. PL-3 holds at 412px, where the view is closed.
+- **Site scripts that write before the upgrade.** None does. Under 600px, `search-entry.ts` removes `layout="docked"` from `mx-search-view`, but after the view's upgrade: the module imports `@ydinjs/material-x/search/search-view.js` before its body, so the view is defined before `updateLayout()` runs. That makes it `RD-143` property 3's case, and the closed view draws nothing (the architect's ruling; this corrects the reading that the write comes before the upgrade). PL-6's row on the state reads the markers, which no script changes. PL-3 holds at 412px, where the view is closed.
 - **`::part(impl)` in `chrome.styles.css`.** The two rules on `mx-search-bar` and `mx-search-view` anchor the search view. They hold the same before and after the upgrade, and they place no navigation item. `RD-143` property 6 removes the rules by which P1 placed a navigation item, and PL-6's row reads it so. The plan's row says _no `::part(impl)` rule for a serialized element_. If it means every such rule, these two need a ruling.
 - **PL-4's microtasks** are a chain of 100 `await`s in the defining task. A definition that queues a deeper chain would be read early.
 - **The fixture's failing build** waits the snapshot's 10 s bound on its `never` page, which adds about 10 s to each run of the site's rows.
@@ -614,9 +614,61 @@ Not reached:
 
 - Format, lint and typecheck of every changed file, as `handoff.md` says:
   - `just lint` passes on the site's and core's changed files and on `.scripts/vitest-config.ts`;
-  - the `.astro` and `.css` files were formatted. The site's lint configuration ignores them;
+  - the `.astro` and `.css` files were formatted. _Corrected:_ the site's ESLint configuration ignores the `.astro` files, but its oxlint doesn't. Six of the fixture's `fail/` pages failed `import(newline-after-import)`, and the remediation below fixes them;
   - the site's `just typecheck`, tsrs and `astro check`, has 0 errors. Core's typecheck passes.
 - **Tests, in Chromium:**
   - the site's `just test --project rows`: 8 files, 226 passed;
   - core's controller tests: 317 passed, the 3 new `useShadowDOM` tests included.
 - **Builds:** macros, the Vite plugins, the size-limit preset, box-quad, core, tproc and material-x; the site with the snapshot, and without it; and the fixture.
+
+# The remediation of #612's feature proof
+
+**The implementer's repair of the [feature proof](../reviews/prerender-links-1/feature-proof-claude.md)'s findings,** on 2026-12-07, at the architect's [ruling](review-ruling.md) (`d93d4b8b1`). No material-x source changes.
+
+## `reviewer-1`: the site's build in the `firefox` and `webkit` jobs
+
+- **`verify.yml`'s `firefox` and `webkit` jobs now install Chromium** through `.github/actions/browser` with `engine: chromium`, after their own engine and before their tests, whose global setup builds the site with the snapshot.
+- **The install provides the build that the serialization launches,** so `snapshot.ts` keeps `chromium.launch()`. The action runs `playwright install chromium`, which installs the headless shell as well as the full build. The `chromium` job installs Chromium through the same action, and its site build passed in run 47825244001. Locally, `~/.cache/ms-playwright` holds `chromium-1254` and `chromium_headless_shell-1254` after the same install.
+- **The change is under `.github/`,** so the owner merges the pull request.
+
+## `reviewer-2`: PL-4's focus row
+
+- **The row no longer calls `blur()`.** It focuses an element outside the host, a `<button>` appended to the body and then removed, and reads that the document's focus is that element and the root's is `null`. Then it calls `host.focus()`. The row reads `{ isKept, isCleared, isDelegated }`.
+- **The navigation item's row is expected to fail in Firefox,** with `it.fails`, and its title names #622 there. The other two link elements' rows stay plain.
+- **D1 read again,** with the new row, in each engine ([checks/remediation-focus-d1.txt](checks/remediation-focus-d1.txt)):
+
+| State | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| Unmutated | 3 pass | 2 pass, 1 expected failure | 3 pass |
+| Unmutated, the navigation item's row plain | 3 pass | the navigation item fails: `isDelegated: false` | 3 pass |
+| D1, the navigation item's row plain | the navigation item fails: `isDelegated: false` | the navigation item fails: `isDelegated: false` | the navigation item fails: `isDelegated: false` |
+| D1, as committed | the navigation item fails | 2 pass, 1 expected failure | the navigation item fails |
+
+- With the new row, D1 fails the navigation item's assertion in the three engines, and `isKept` and `isCleared` hold in each.
+- In Firefox, the row as committed doesn't tell D1 from #622: both fail its assertion, and `it.fails` passes either way. Chromium and WebKit catch D1, and PL-2's build rows catch it in the build.
+
+## `reviewer-3`: not repaired, for a ruling
+
+**What the rows read before the page settles is a drawing that a reader sees before the upgrade.** The proof's tier note names that case as a question of `RD-139` property 4, so I stopped there and changed no row for it.
+
+- **The cause.** When a page's parse is slow, the engine styles and draws a serialized root before it has parsed the root's later `<style>`s. The given texts sit at the end of each root in adoption order (`RD-143` property 2), so the first styles are the base sheet's and the variant's come later. The variant's values then reach the anchor through the anchor's own transitions, `padding-inline`, `border-radius`, `background-color` and `color`, at 348 ms.
+- **The readings** ([probe](probes/load-transitions.node.test.ts.txt), [checks/remediation-load-transitions.txt](checks/remediation-load-transitions.txt)), with five pages loading at once and scripts off on the fixture's `/contexts/` (1 MB):
+  - In Chromium, `mx-link-icon-button`'s anchor runs from `rgb(76, 102, 43)` to transparent, from white text to `rgb(68, 72, 61)`, from a 20px radius to 48px and from 16px padding to 32px.
+  - In Firefox, `mx-link-button`'s anchor runs from `rgb(76, 102, 43)` to transparent or to `rgb(220, 231, 200)`, from white text, from a 20px radius to 68px, and from 16px padding to 64px.
+  - That is the filled default drawn first, then the outlined, text or tonal variant.
+  - WebKit showed none.
+  - On the site's own pages, smaller, none showed in any engine, and loaded one page at a time none showed on any page.
+  - The proof's drifting boxes are these transitions part way through: `mx-link-button #9`, outlined and extra-large, read 181 to 199.9px wide with its padding at 68.5px, and settled at 190.9px with 64px.
+- **Why the rows' waits miss it.** `document.getAnimations()` doesn't list a transition inside a shadow root, and the off and held states wait for the fonts alone. A row that waited for each root's animations would pass, and would hide the drawing.
+- **The question for the architect.** Is a variant drawn first as the filled default, then transitioning, before the upgrade on a slowly parsed page, a breach of `RD-139` property 4's no flash? If it is, the remedy is in the serialization or the decision: the order of the given texts, or no transition until the root's styles are parsed. If it isn't, the rows wait for every root's animations.
+- **Also seen, in WebKit.** A page draws the navigation bar's and the rail's text in one of two antialiasing variants, which stay for the page's life. Two upgraded pages differed so in up to 4 of 16 pairs, alike with the support file as it was and with an added wait for animations. PL-3's second pair of pages usually hides it: with the support file as committed, WebKit's PL-3 rows passed 8 of 8 runs. With a wait for the roots' animations they failed 3 of 13 runs on it. I didn't find what chooses the variant.
+
+## `reviewer-4`: the site's lint
+
+The six pages of `tests/fixture/fail/pages/` have an empty line after the import in their `<script>`. `just lint` in `packages/site` passes. `just lint` in `packages/site` runs oxlint, which reads `.astro` files, and ESLint, which ignores them. _Checks run_ above corrects the claim that the lint configuration ignores them.
+
+## Checks run
+
+- `just fmt`, `just lint` and `just typecheck` in `packages/site` pass, the last with `astro check`'s 0 errors.
+- **The two snapshot row files,** three runs per engine on the remediated rows, before the probes: Chromium 95 passed each time; Firefox 94 passed and 1 expected failure each time. That was with a wait for each root's animations, which isn't committed (`reviewer-3`). Without it, PL-3's and PL-4's `/contexts/` rows still fail as the proof found.
+- `verify`'s `firefox` and `webkit` jobs are read in CI.
