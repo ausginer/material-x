@@ -1,0 +1,67 @@
+# The feature proof of #607 at 6018fd423 in /workspaces/worktrees/e, 2026-12-07: probes/run.sh <engine> m1 m2 m3, material-x's
+# tests/list/sortable-list.browser.test.ts in Playwright's Chromium, Firefox and WebKit, one engine at a time, no other test run.
+# Unmutated, Chromium, tests/list: Test Files 9 passed (9), Tests 1002 passed (1002), 100 s.
+
+== chromium, m1: 59 s
+  Tests  2 failed | 228 passed (230)
+  × mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+  × mx-sortable-list handle semantics > should drag an item by the handle that replaced the one it joined with
+== chromium, m2: 57 s
+  Tests  3 failed | 227 passed (230)
+  × mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+  × mx-sortable-list keyboard > should not move an item with a handle from another focused element
+  × mx-sortable-list pointer > should not start a drag when the press misses the handle
+== chromium, m3: 58 s
+  Tests  10 failed | 220 passed (230)
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on a page's control in an item without a handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on its focused handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing in a pointer drag by its handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing in a pointer drag without a handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on a page's control in an item without a handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on its focused handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing in a pointer drag by its handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing in a pointer drag without a handle
+  × mx-sortable-list disabled items > should keep focus on a button handle that has it, and move with it again once enabled
+  × mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+== firefox, m1: 53 s
+  Tests  2 failed | 214 passed | 14 skipped (230)
+  × mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+  × mx-sortable-list handle semantics > should drag an item by the handle that replaced the one it joined with
+== firefox, m2: 54 s
+  Tests  3 failed | 213 passed | 14 skipped (230)
+  × mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+  × mx-sortable-list keyboard > should not move an item with a handle from another focused element
+  × mx-sortable-list pointer > should not start a drag when the press misses the handle
+== firefox, m3: 53 s
+  Tests  10 failed | 206 passed | 14 skipped (230)
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on a page's control in an item without a handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on its focused handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing in a pointer drag by its handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing in a pointer drag without a handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on a page's control in an item without a handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on its focused handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing in a pointer drag by its handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing in a pointer drag without a handle
+  × mx-sortable-list disabled items > should keep focus on a button handle that has it, and move with it again once enabled
+  × mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+== webkit, m1: 39 s
+  Tests  2 failed | 214 passed | 14 skipped (230)
+  × mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+  × mx-sortable-list handle semantics > should drag an item by the handle that replaced the one it joined with
+== webkit, m2: 38 s
+  Tests  3 failed | 213 passed | 14 skipped (230)
+  × mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+  × mx-sortable-list keyboard > should not move an item with a handle from another focused element
+  × mx-sortable-list pointer > should not start a drag when the press misses the handle
+== webkit, m3: 39 s
+  Tests  10 failed | 206 passed | 14 skipped (230)
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on a page's control in an item without a handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on its focused handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing in a pointer drag by its handle
+  × mx-sortable-list disabled items > mx-list-button-item > should propose nothing in a pointer drag without a handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on a page's control in an item without a handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on its focused handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing in a pointer drag by its handle
+  × mx-sortable-list disabled items > mx-list-link-item > should propose nothing in a pointer drag without a handle
+  × mx-sortable-list disabled items > should keep focus on a button handle that has it, and move with it again once enabled
+  × mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled

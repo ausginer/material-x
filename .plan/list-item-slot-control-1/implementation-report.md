@@ -11,7 +11,7 @@ The implementer's report for #279 r3 and [`repo:RD-146`](../decisions/RD-146.md)
   - `main.styles.css`: `.actions` takes `flex: 0 0 auto`, at most 50% of the item, the between-space before it and the trailing space after it. The handle rules cover `.actions` as well.
   - `interactive-box.styles.css`: while `actions` has elements (`:host:has(.actions:has-slotted)`, which the build rewrites with `:state(has-actions)` beside it), the host is a flex row. It draws the container's colour, its shape, its elevation and the press shape transition. The native element draws no background or shadow, gives up its trailing padding, and shrinks first. The host has `pointer-events: none`, and the native element and `actions`' elements have `auto`. The state layer draws only while the native element is hovered (`.host:not(:hover) > .ripple::before`). Forced colours fill the host when it is selected.
   - `static-box.styles.css`: `.primary` is the flex box of the primary area. With `actions`, the content and `trail` give up their trailing margin.
-- **`useSortable.ts`.** `handleOf` takes `[data-handle]` children of `actions` alone from an item whose shadow root delegates focus, which is an interactive item. From `mx-list-item`, it takes those of `lead`, `trail` and `actions`.
+- **`useSortable.ts`.** `handleOf` takes `[data-handle]` children of `actions` alone from an interactive item, whose control isn't its host. From `mx-list-item`, it takes those of `lead`, `trail` and `actions`.
 - **Documentation.** The JSDoc of the three items covers:
   - `@slot actions`;
   - the narrower `lead` and `trail`;
@@ -72,7 +72,7 @@ At `614c22266`, the axe rows, the trailing-space rows and the ripple rows pass, 
 
 ## #607
 
-The two units meet in `handleOf` (see the [layout report](layout-reading-report.md#607)). Here, `handleOf` takes the kind from the item's own `shadowRoot.delegatesFocus`, in both `sortItem` and the drag configuration. When #607 lands, the drag configuration asks the item through `handle()`, and `handleOf`'s kind stays inside `sortItem`. Whichever lands second resolves the conflict that way.
+#607 landed on `main` at `17249c986` while this unit was open, and the branch merged it. The conflict was in `handleOf` and the _Handles_ bullet of `mx-sortable-list`, and the resolution is the one the [layout report](layout-reading-report.md#607) named. The drag configuration asks the item through `handle()`, as #607 made it. `handleOf` is called only in `sortItem`, which takes the item's kind as `control !== host`, so the list reads no shadow root. The bullet keeps #607's sentence on when the item takes its handle, over the three slots. After the merge, the list, search and axe files pass in Chromium (550 rows) and in Firefox and WebKit (395 rows, with 155 skipped).
 
 ## Size
 

@@ -5,6 +5,8 @@ export type SortableItem = Readonly<{
   update: () => void;
   /** Removes what the item wrote, when it leaves the list. */
   release: () => void;
+  /** The item's handle as its last write found it, or `null`. */
+  handle: () => HTMLElement | null;
 }>;
 
 /**
@@ -24,6 +26,11 @@ export type ListItemReceiver = Held &
      * them, with `null`.
      */
     sort: (writer: SortableItemWriter | null) => void;
+    /**
+     * The handle that the item found among its slots'
+     * elements, or `null` when it has none or applies no sortable semantics.
+     */
+    handle: () => HTMLElement | null;
   }>;
 
 /**

@@ -32,13 +32,13 @@ const DESCRIPTION = 'Use the arrow keys to move';
  * The item's handle: a child element with `data-handle` in its `actions` slot,
  * or, in a static item, also in its `lead` or `trail` slot. An interactive
  * item's `lead` and `trail` are inside its native element, where a handle
- * would be a control inside a control (`repo:RD-146`). Its shadow root, and no
- * other, delegates focus. The item's semantics and drag's `handle(item)` use
- * this one rule, so they agree.
+ * would be a control inside a control (`repo:RD-146`). Only the item reads it,
+ * on its own children, and drag's `handle(item)` asks the item for the one
+ * that it found.
  */
-function handleOf(item: HTMLElement): HTMLElement | null {
+function handleOf(item: HTMLElement, interactive: boolean): HTMLElement | null {
   return item.querySelector(
-    item.shadowRoot?.delegatesFocus
+    interactive
       ? ':scope > [data-handle][slot=actions]'
       : ':scope > [data-handle]:is([slot=lead],[slot=trail],[slot=actions])',
   );
@@ -91,7 +91,7 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
   };
 
   const update = (): void => {
-    const next = handleOf(host);
+    const next = handleOf(host, control !== host);
     const disabled = isDisabled(host);
     const description = disabled ? null : DESCRIPTION;
 
@@ -160,6 +160,7 @@ function sortItem(host: HTMLElement, control: HTMLElement): SortableItem {
       state.disconnect();
       handle = null;
     },
+    handle: () => handle,
   };
 }
 
@@ -294,7 +295,9 @@ export function useSortable(
   const config: SortableConfig = {
     items: () => items,
     axis: y(),
-    handle: (item) => (isDisabled(item) ? null : (handleOf(item) ?? item)),
+    // The item finds its own handle: the list reads no element inside it.
+    handle: (item) =>
+      isDisabled(item) ? null : (listItems.get(item)?.handle() ?? item),
     displacement: layoutAnimation({
       timing: useCSSProps(host, LAYOUT_CSS_PROPS),
     }),
