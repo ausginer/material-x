@@ -1,0 +1,151 @@
+// Implementer's probe for #401: which candidate repair makes WebKit apply a
+// change of reduced motion to a shared constructed sheet in #401's sequence.
+// No material-x code is used. Each variant is its own element with its own
+// constructed sheet. Copy it to packages/material-x/tests/zz-probe/ and run:
+//   MX_TEST_ENGINES=webkit aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/zz-probe/r401-repair.browser.test.ts
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+
+type Variant = {
+  name: string;
+  html?: string;
+  onDefine?: (sheet: CSSStyleSheet, text: string) => void;
+  setup?: (host: HTMLElement, root: ShadowRoot, sheet: CSSStyleSheet) => void;
+  connected?: (host: HTMLElement) => void;
+};
+
+const QUERY = '(prefers-reduced-motion: reduce)';
+const SHARED = new CSSStyleSheet();
+SHARED.replaceSync(':host{color:inherit}');
+const SHARED_NO_LISTENER = new CSSStyleSheet();
+SHARED_NO_LISTENER.replaceSync(':host{color:inherit}');
+const LOOSE = new CSSStyleSheet();
+const DOC = new CSSStyleSheet();
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, DOC];
+const bump = (s: CSSStyleSheet) => {
+  s.insertRule(':host{}');
+  s.deleteRule(0);
+};
+const onChange = (listener: () => void) =>
+  matchMedia(QUERY).addEventListener('change', listener);
+
+// Variants that register no listener run first, then those whose listener
+// bumps a sheet that the probe's roots don't adopt, then the repairs.
+const VARIANTS: Variant[] = [
+  { name: 'A plain' },
+  { name: 'B template style attribute', html: '<div class="inner" style="--_x: 0"></div>' },
+  { name: 'C template empty style attribute', html: '<div class="inner" style=""></div>' },
+  { name: 'E empty listener', onDefine: () => onChange(() => {}) },
+  {
+    name: 'F adoptedStyleSheets reassigned on connect',
+    connected: (host) => {
+      host.shadowRoot!.adoptedStyleSheets = [...host.shadowRoot!.adoptedStyleSheets];
+    },
+  },
+  {
+    name: 'G a per-root empty second sheet',
+    setup: (_h, root, sheet) => {
+      root.adoptedStyleSheets = [sheet, new CSSStyleSheet()];
+    },
+  },
+  {
+    name: 'J host inline style on connect',
+    connected: (host) => host.style.setProperty('--_x', '0'),
+  },
+  {
+    name: 'S a shared second sheet, no listener',
+    setup: (_h, root, sheet) => {
+      root.adoptedStyleSheets = [sheet, SHARED_NO_LISTENER];
+    },
+  },
+  {
+    name: 'H sheet.disabled toggled on change',
+    onDefine: (sheet) =>
+      onChange(() => {
+        sheet.disabled = true;
+        sheet.disabled = false;
+      }),
+  },
+  { name: 'N a sheet no root adopts, bumped on change', onDefine: () => onChange(() => bump(LOOSE)) },
+  { name: 'O a document sheet, bumped on change', onDefine: () => onChange(() => bump(DOC)) },
+  {
+    name: 'K inner inline style set in the constructor',
+    setup: (_h, root) => (root.firstElementChild as HTMLElement).style.setProperty('--_x', '0'),
+  },
+  { name: 'D replaceSync of the sheet on change', onDefine: (sheet, text) => onChange(() => sheet.replaceSync(text)) },
+  { name: 'I the sheet bumped on change', onDefine: (sheet) => onChange(() => bump(sheet)) },
+  {
+    name: 'R a shared second sheet, bumped on change',
+    setup: (_h, root, sheet) => {
+      root.adoptedStyleSheets = [sheet, SHARED];
+    },
+    onDefine: () => onChange(() => bump(SHARED)),
+  },
+];
+
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+const frames = async () => {
+  await frame();
+  await frame();
+};
+const names = (el: Element) =>
+  el
+    .shadowRoot!.getAnimations()
+    .map((a) => (a as CSSAnimation).animationName)
+    .sort()
+    .join(' ');
+
+let n = 0;
+function define(v: Variant): string {
+  const tag = `probe-repair-${n++}`;
+  const sheet = new CSSStyleSheet();
+  const text = `:host{display:block} .inner{animation:a 1s infinite} @media ${QUERY}{ .inner{ animation: none; } } @keyframes a{to{opacity:.5}}`;
+  sheet.replaceSync(text);
+  v.onDefine?.(sheet, text);
+  const template = document.createElement('template');
+  template.innerHTML = v.html ?? '<div class="inner"></div>';
+  customElements.define(
+    tag,
+    class extends HTMLElement {
+      constructor() {
+        super();
+        const root = this.attachShadow({ mode: 'open' });
+        root.adoptedStyleSheets = [sheet];
+        root.append(template.content.cloneNode(true));
+        v.setup?.(this, root, sheet);
+      }
+      connectedCallback() {
+        v.connected?.(this);
+      }
+    },
+  );
+  return tag;
+}
+
+it('probe', async () => {
+  const out: string[] = [];
+  for (const v of VARIANTS) {
+    for (const [first, second] of [
+      [false, true],
+      [true, false],
+    ] as const) {
+      const tag = define(v);
+      await commands.emulateReducedMotion(first);
+      const earlier = document.createElement(tag);
+      document.body.append(earlier);
+      await frames();
+      const before = names(earlier);
+      earlier.remove();
+      await commands.emulateReducedMotion(second);
+      const next = document.createElement(tag);
+      document.body.append(next);
+      await frames();
+      const after = names(next);
+      const ok = (first ? before === '' : before === 'a') && (second ? after === '' : after === 'a');
+      out.push(`${ok ? 'OK  ' : 'FAIL'} ${v.name} ${first}->${second}: earlier [${before}] new [${after}]`);
+      next.remove();
+    }
+  }
+  await commands.emulateReducedMotion(false);
+  throw new Error(`PROBE ${server.browser}\n${out.join('\n')}`);
+});

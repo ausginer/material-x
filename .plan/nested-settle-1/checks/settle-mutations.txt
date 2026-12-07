@@ -1,0 +1,381 @@
+=== settleAnimations: unrepaired
+--- diff from the repair:
+93,108d92
+< /** The shadow roots in `node`'s subtree, its own and nested ones included. */
+< function shadowRootsUnder(node: Node): ShadowRoot[] {
+<   const roots: ShadowRoot[] = [];
+<   const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT);
+< 
+<   for (let current: Node | null = node; current; current = walker.nextNode()) {
+<     const root = (current as Element).shadowRoot;
+< 
+<     if (root) {
+<       roots.push(root, ...shadowRootsUnder(root));
+<     }
+<   }
+< 
+<   return roots;
+< }
+< 
+110,112c94,96
+<  * Fast-forwards the finite animations of `element`, of its subtree and of
+<  * every shadow tree under it, nested ones included, to their end state, so a
+<  * raster captures the settled rendering rather than a frame mid-flight.
+---
+>  * Fast-forwards the finite animations inside `element`'s shadow root to their
+>  * end state, so a raster captures the settled rendering rather than a frame
+>  * mid-flight.
+120,129c104,106
+<  * `Document.getAnimations()` does not report them, so each shadow root has to
+<  * be asked directly. Infinite animations are skipped — `finish()` throws on
+<  * them, and they have no end state to settle to — and so are finished ones
+<  * that a `forwards` fill keeps in the list.
+<  *
+<  * It first lets the task that built the fixture end. A component that reads
+<  * its slot in a microtask, as the connected button group gives its end
+<  * members their outer corners, changes their style then, and a style read
+<  * before it would start transitions toward that change. Finishing an
+<  * animation can also start another, so it reads again until none is left.
+---
+>  * `Document.getAnimations()` does not report them, so the shadow root has to be
+>  * asked directly. Infinite animations are skipped — `finish()` throws on them,
+>  * and they have no end state to settle to.
+132,134c109
+<   await new Promise<void>((resolve) => {
+<     setTimeout(resolve);
+<   });
+---
+>   const root = element.shadowRoot;
+136,147c111,113
+<   for (;;) {
+<     const running = [element, ...shadowRootsUnder(element)]
+<       .flatMap((target) =>
+<         target instanceof ShadowRoot
+<           ? target.getAnimations()
+<           : target.getAnimations({ subtree: true }),
+<       )
+<       .filter(
+<         (animation) =>
+<           animation.playState !== 'finished' &&
+<           animation.effect?.getComputedTiming().iterations !== Infinity,
+<       );
+---
+>   if (!root) {
+>     return;
+>   }
+149,151c115,119
+<     if (running.length === 0) {
+<       return;
+<     }
+---
+>   await Promise.all(
+>     root.getAnimations().map(async (animation) => {
+>       if (animation.effect?.getComputedTiming().iterations === Infinity) {
+>         return;
+>       }
+153d120
+<     for (const animation of running) {
+155,162c122,124
+<     }
+< 
+<     // A finished animation's end can start the next ones that the loop reads.
+<     // oxlint-disable-next-line no-await-in-loop -- each read follows the last
+
+ RUN  v5.1.0 packages/material-x
+
+ ❯ |browser (chromium)| tests/button/split-button.browser.test.ts (63 tests | 2 failed | 61 skipped) 297ms
+   ❯ mx-split-button settled sizes fixture (2)
+     × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it 211ms
+     × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built 72ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:257 > mx-split-button settled sizes fixture > should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:257 > mx-split-button settled sizes fixture > should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+AssertionError: expected [ …(46) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++ ]
+
+ ❯ tests/button/split-button.browser.test.ts:277:23
+    275|         .map(describeAnimation);
+    276|
+    277|       expect(running).toEqual([]);
+       |                       ^
+    278|     },
+    279|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +6ms     109ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 61 skipped (63)
+   Start at  13:14:37
+   Duration  1.89s (import 52%, worker 24%, tests 19%, setup 5%)
+
+
+=== settleAnimations: no-task
+--- diff from the repair:
+132,134d131
+<   await new Promise<void>((resolve) => {
+<     setTimeout(resolve);
+<   });
+
+ RUN  v5.1.0 packages/material-x
+
+ ❯ |browser (chromium)| tests/button/split-button.browser.test.ts (63 tests | 2 failed | 61 skipped) 577ms
+   ❯ mx-split-button settled sizes fixture (2)
+     × should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it 416ms
+     × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built 130ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:257 > mx-split-button settled sizes fixture > should run no finite animation in any shadow tree a frame after settling the fixture as the visual row builds it
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:257 > mx-split-button settled sizes fixture > should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+AssertionError: expected [ …(46) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++ ]
+
+ ❯ tests/button/split-button.browser.test.ts:277:23
+    275|         .map(describeAnimation);
+    276|
+    277|       expect(running).toEqual([]);
+       |                       ^
+    278|     },
+    279|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +9ms     206ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      69ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 61 skipped (63)
+   Start at  13:14:41
+   Duration  3.13s (import 56%, tests 21%, worker 20%, setup 3%)
+
+
+=== settleAnimations: own-root
+--- diff from the repair:
+137c137
+<     const running = [element, ...shadowRootsUnder(element)]
+---
+>     const running = [element.shadowRoot!]
+
+ RUN  v5.1.0 packages/material-x
+
+ ❯ |browser (chromium)| tests/button/split-button.browser.test.ts (63 tests | 1 failed | 61 skipped) 280ms
+   ❯ mx-split-button settled sizes fixture (2)
+     × should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built 141ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:257 > mx-split-button settled sizes fixture > should run no finite animation in any shadow tree a frame after settling the fixture after a style read while it is built
+AssertionError: expected [ …(46) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-right-radius",
++   "mx-button .host border-bottom-left-radius",
++   "mx-button .host border-top-left-radius",
++   "mx-icon-button .host border-bottom-left-radius",
++   "mx-icon-button .host border-bottom-right-radius",
++   "mx-icon-button .host border-top-left-radius",
++   "mx-icon-button .host border-top-right-radius",
++ ]
+
+ ❯ tests/button/split-button.browser.test.ts:277:23
+    275|         .map(describeAnimation);
+    276|
+    277|       expect(running).toEqual([]);
+       |                       ^
+    278|     },
+    279|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      42ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 61 skipped (63)
+   Start at  13:14:46
+   Duration  2.15s (import 49%, worker 32%, tests 16%, setup 3%)
+
+
+=== settleAnimations: repaired
+--- diff from the repair:
+
+ RUN  v5.1.0 packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 61 skipped (63)
+   Start at  13:14:50
+   Duration  1.87s (import 50%, worker 29%, tests 16%, setup 5%)
+
+

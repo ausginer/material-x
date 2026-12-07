@@ -1,7 +1,5 @@
 /**
- * The switch's motion, in a file of its own: in WebKit, a changed
- * `prefers-reduced-motion` doesn't reach a shared stylesheet that no connected
- * shadow root uses at the change (#401), so the rows' order matters.
+ * The transitions of the switch's handle, with and without reduced motion.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server } from 'vitest/browser';
@@ -105,8 +103,6 @@ describe('mx-switch motion', () => {
   });
 
   describe.skipIf(server.browser === 'safari')('under reduced motion', () => {
-    // The switch connects before the setting changes, so a connected shadow
-    // root uses the sheet at the change (#401).
     it('should run no transition of the handle when checked changes', async () => {
       const element = await createRendered();
       await reduceMotion();

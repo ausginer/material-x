@@ -12,6 +12,7 @@ import {
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
@@ -29,10 +30,9 @@ import {
   trait,
   type Composed,
 } from '@ydinjs/core/traits/composition.js';
-import {
-  type Disableable,
-  useDisableable,
-  type DisableableProps,
+import type {
+  Disableable,
+  DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import { type Nameable, useNameable } from '@ydinjs/core/traits/nameable.js';
 import {
@@ -207,7 +207,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     this.#sync();
 
     useNameable(this, field);
-    useDisableable(this, field);
+    // Its own `disabled` and a disabled fieldset's both call back here.
+    useFormDisabled(this, (disabled) => {
+      field.disabled = disabled;
+    });
     useValidatable(this, field);
 
     useAttributes(this, {
