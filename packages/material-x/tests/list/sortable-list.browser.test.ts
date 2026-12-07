@@ -33,7 +33,8 @@ const DESCRIPTION = 'Use the arrow keys to move';
 function createHandle(): HTMLElement {
   const handle = document.createElement('span');
   handle.dataset['handle'] = '';
-  handle.slot = 'lead';
+  // Every kind of item takes a handle in `actions` (`repo:RD-146`).
+  handle.slot = 'actions';
   handle.textContent = '≡';
   return handle;
 }
@@ -1381,6 +1382,82 @@ describe('mx-sortable-list static item focus', () => {
   });
 });
 
+describe('mx-sortable-list handle slot (#279)', () => {
+  /** A handle in `slot` of the list's first item. */
+  async function createWithHandle(
+    item: ItemTag,
+    slot: 'lead' | 'actions',
+  ): Promise<readonly [HTMLElement, readonly HTMLElement[], HTMLElement]> {
+    const [list, items] = await createList(['A', 'B', 'C'], { item });
+    const handle = createHandle();
+    handle.slot = slot;
+    items[0]!.append(handle);
+    await nextFrame();
+
+    return [list, items, handle];
+  }
+
+  it('should move an mx-list-button-item by its handle in actions, by pointer and by keyboard', async () => {
+    const [list, [a, b], handle] = await createWithHandle(
+      'mx-list-button-item',
+      'actions',
+    );
+    commitOnReorder(list);
+
+    await dragOnto(handle, b!);
+    await whenSettled(list, a!);
+    const byPointer = order(list);
+    handle.focus();
+    await userEvent.keyboard('{ArrowUp}');
+    await whenSettled(list, a!);
+
+    expect({ byPointer, byKeyboard: order(list) }).toEqual({
+      byPointer: ['B', 'A', 'C'],
+      byKeyboard: ['A', 'B', 'C'],
+    });
+  });
+
+  it('should start no move on a press on the surface of an mx-list-button-item with a handle in actions', async () => {
+    const [, [a]] = await createWithHandle('mx-list-button-item', 'actions');
+    await lift(visualOf(a!));
+
+    expect(isDragged(a!)).toBe(false);
+  });
+
+  it('should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child', async () => {
+    const [list, [a], handle] = await createWithHandle(
+      'mx-list-button-item',
+      'lead',
+    );
+    await lift(visualOf(a!));
+    const dragged = isDragged(a!);
+    await commands.pointerRelease();
+    await whenSettled(list, a!);
+
+    expect({ dragged, written: written(handle) }).toEqual({
+      dragged: true,
+      written: [],
+    });
+  });
+
+  it('should move an mx-list-item by its handle in actions', async () => {
+    const [list, [a], handle] = await createWithHandle(
+      'mx-list-item',
+      'actions',
+    );
+    await lift(visualOf(a!));
+    const bySurface = isDragged(a!);
+    await commands.pointerRelease();
+    await whenSettled(list, a!);
+    await lift(handle);
+
+    expect({ bySurface, byHandle: isDragged(a!) }).toEqual({
+      bySurface: false,
+      byHandle: true,
+    });
+  });
+});
+
 describe('mx-sortable-list handle semantics', () => {
   it('should make the handle a described Reorder button', async () => {
     const [, [a]] = await createList(['A'], { handles: true });
@@ -1636,7 +1713,7 @@ describe('mx-sortable-list disabled items', () => {
         for (const item of [a!, b!]) {
           const handle = document.createElement(name);
           handle.dataset['handle'] = '';
-          handle.slot = 'lead';
+          handle.slot = 'actions';
           handle.textContent = '≡';
           item.append(handle);
         }
@@ -1778,7 +1855,7 @@ describe('mx-sortable-list disabled items', () => {
       const events = recordReorders(list);
       const handle = document.createElement(name);
       handle.dataset['handle'] = '';
-      handle.slot = 'lead';
+      handle.slot = 'actions';
       handle.textContent = '≡';
       a!.append(handle);
       await nextFrame();

@@ -1,0 +1,56 @@
+# just size-reading, Brotli bytes, 2026-12-07, slot g: after = the branch's tree; before = the same with packages/material-x/src from 614c22266.
+package	row	before	after	delta	limit
+box-quad	index	1182	1182	0	1182
+core	element	280	280	0	340
+material-x	badge/badge	1327	1327	0	None
+material-x	button/button	5485	5527	42	None
+material-x	button/icon-button	5765	5815	50	None
+material-x	button/link-button	5491	5532	41	None
+material-x	button/link-icon-button	5894	5939	45	None
+material-x	button/switch-button	6039	6094	55	None
+material-x	button/switch-icon-button	6459	6478	19	None
+material-x	button/split-button	9022	9066	44	None
+material-x	button-group/button-group	3850	3850	0	None
+material-x	button-group/connected-button-group	5235	5235	0	None
+material-x	card/card	1352	1352	0	None
+material-x	card/link-card	3724	3774	50	None
+material-x	card/button-card	3625	3681	56	None
+material-x	checkbox/checkbox	5138	5180	42	None
+material-x	divider/divider	969	969	0	None
+material-x	fab/fab	4641	4685	44	None
+material-x	fab/link-fab	4686	4708	22	None
+material-x	icon/icon	735	735	0	None
+material-x	loading-indicator/loading-indicator	4220	4220	0	None
+material-x	menu/menu	4607	4607	0	None
+material-x	menu/menu-item	2131	2131	0	None
+material-x	navigation/navigation-bar	1543	1543	0	None
+material-x	navigation/navigation-item	4107	4162	55	None
+material-x	navigation/navigation-rail	2223	2223	0	None
+material-x	progress-indicator/linear-progress-indicator	2692	2692	0	None
+material-x	progress-indicator/circular-progress-indicator	3244	3244	0	None
+material-x	list/list	599	599	0	None
+material-x	list/list-item	2850	2944	94	None
+material-x	list/list-button-item	5387	5632	245	None
+material-x	list/list-link-item	5627	5852	225	None
+material-x	list/sortable-list	10413	10435	22	None
+material-x	radio/radio	4600	4633	33	None
+material-x	search/search-bar	3598	3635	37	None
+material-x	search/search-view	4043	4043	0	None
+material-x	select/option	2164	2164	0	None
+material-x	select/select	9116	9116	0	None
+material-x	slider/slider	4184	4184	0	None
+material-x	switch/switch	5309	5339	30	None
+material-x	text-field/multiline-text-field	4981	4981	0	None
+material-x	text-field/text-field	9279	9314	35	None
+material-x	top-app-bar/top-app-bar	1623	1623	0	None
+material-x	complete	44433	44668	235	None
+drag	draggable alone	2189	2189	0	2189
+drag	draggable + lift	4054	4054	0	4054
+drag	example: resize handle	3265	3265	0	3265
+drag	example: drop zone	4694	4694	0	4694
+drag	example: canvas group	3261	3261	0	3261
+drag	freeDrag	5115	5115	0	5115
+drag	freeDrag + bounds + landing	5583	5583	0	5583
+drag	sortable + y	6822	6822	0	6822
+drag	sortable + xy	6768	6768	0	6768
+drag	complete	7678	7678	0	7678

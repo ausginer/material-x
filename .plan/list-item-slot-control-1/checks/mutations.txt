@@ -1,0 +1,89 @@
+# #279 r3 mutations, 2026-12-07, slot g on a1f00c85b plus the unit's changes, Chromium 158.
+# Each run: tests/list/list-item-actions, list-roles, sortable-list and tests/axe, with one change to the source, restored after.
+
+### (a) packages/material-x/src at 614c22266
+      Tests  65 failed | 367 passed (432)
+mx-list item roles > Chromium's accessibility tree > should name an interactive item by its label alone, with its actions beside it
+mx-list item roles > should hold only the native control and the actions slot in mx-list-button-item's shadow root
+mx-list item roles > should hold only the native control and the actions slot in mx-list-link-item's shadow root
+mx-list item roles > should hold only the shared content in mx-list-item's shadow root
+mx-list-button-item actions layout > should keep actions within half of the item
+mx-list-button-item actions layout > should keep trail within half of the primary area and the actions’ size
+mx-list-button-item with an action > should draw a selected item’s container behind the action
+mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+mx-list-button-item with an action > should fire the action’s click alone on a press and on Enter
+mx-list-button-item with an action > should keep the action enabled and focusable in a disabled item
+mx-list-button-item with an action > should reach its native element and then the action with Tab
+mx-list-item actions layout > should keep actions within half of the item
+mx-list-item actions layout > should keep trail within half of the primary area and the actions’ size
+mx-list-link-item actions layout > should keep actions within half of the item
+mx-list-link-item actions layout > should keep trail within half of the primary area and the actions’ size
+mx-list-link-item with an action > should draw a selected item’s container behind the action
+mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+mx-list-link-item with an action > should fire the action’s click alone on a press and on Enter
+mx-list-link-item with an action > should keep the action enabled and focusable in a disabled item
+mx-list-link-item with an action > should reach its native element and then the action with Tab
+mx-sortable-list disabled items > disabled in its reorder handler > should be moved by a drop
+mx-sortable-list disabled items > disabled in its reorder handler > should be moved by an arrow key
+mx-sortable-list disabled items > mx-list-button-item > should have a button handle that Tab skips
+mx-sortable-list disabled items > mx-list-button-item > should have a mx-icon-button handle that Tab skips
+mx-sortable-list disabled items > mx-list-button-item > should have a span handle that Tab skips
+mx-sortable-list disabled items > mx-list-button-item > should let an enabled item move past it
+mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on its focused handle
+mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle after it is disabled
+mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle from the start
+mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a handle again after it is enabled
+mx-sortable-list disabled items > mx-list-link-item > should have a button handle that Tab skips
+mx-sortable-list disabled items > mx-list-link-item > should have a mx-icon-button handle that Tab skips
+mx-sortable-list disabled items > mx-list-link-item > should have a span handle that Tab skips
+mx-sortable-list disabled items > mx-list-link-item > should let an enabled item move past it
+mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on its focused handle
+mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle after it is disabled
+mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle from the start
+mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a handle again after it is enabled
+mx-sortable-list disabled items > should go on with a pointer drag whose item is disabled
+mx-sortable-list disabled items > should keep focus on a button handle that has it, and move with it again once enabled
+mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+mx-sortable-list disabled items > should lift and move an item that is disabled between the press and the lift
+mx-sortable-list disabled items > should move an mx-list-item with the attribute
+mx-sortable-list disabled items > should write the semantics of an enabled handle on an mx-list-item with the attribute
+mx-sortable-list handle box > should keep a hidden handle hidden
+mx-sortable-list handle box > should keep a page's display on a handle
+mx-sortable-list handle box > should keep the inline-grid box of a handle hidden until found
+mx-sortable-list handle semantics > should cover a handle added after the item is slotted
+mx-sortable-list handle semantics > should make the handle a described Reorder button
+mx-sortable-list handle semantics > should move the description from the button to a handle added later
+mx-sortable-list handle slot (#279) > should move an mx-list-button-item by its handle in actions, by pointer and by keyboard
+mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child
+mx-sortable-list handle slot (#279) > should move an mx-list-item by its handle in actions
+mx-sortable-list handle slot (#279) > should start no move on a press on the surface of an mx-list-button-item with a handle in actions
+mx-sortable-list interactive item pointer > should lift mx-list-button-item (handle: true) in a pointer drag
+mx-sortable-list interactive item pointer > should lift mx-list-link-item (handle: true) in a pointer drag
+mx-sortable-list keyboard > should announce a keyboard move by position
+mx-sortable-list keyboard > should keep focus on the handle and move again on a second ArrowDown
+mx-sortable-list keyboard > should move the item one slot on ArrowDown from its focused handle
+mx-sortable-list keyboard > should not move an item with a handle from another focused element
+mx-sortable-list keyboard > should settle promptly on the consumer commit
+mx-sortable-list pointer > should not start a drag when the press misses the handle
+mx-sortable-list pointer > should start a drag when the press lands on the handle
+mx-sortable-list static item focus > should remove the tab stop once the item has a handle
+mx-sortable-list values a consumer writes after the claim > should keep a consumer's tabindex of the item's value on the host once it gains a handle
+
+### (b) the ripple's press area not passed
+      Tests  2 failed | 430 passed (432)
+mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+
+### (c) the hover rule on .host removed
+      Tests  2 failed | 430 passed (432)
+mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+
+### (d) pointer-events: none removed
+      Tests  2 failed | 430 passed (432)
+mx-list-button-item with an action > should fire no click on a press in its trailing space
+mx-list-link-item with an action > should fire no click on a press in its trailing space
+
+### (e) handleOf reads lead, trail and actions in every item
+      Tests  1 failed | 431 passed (432)
+mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child

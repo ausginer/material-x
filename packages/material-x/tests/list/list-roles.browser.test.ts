@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
@@ -123,7 +124,7 @@ describe('mx-list item roles', () => {
       [...root.children].map(
         (child) => `${child.localName}.${child.className}`,
       ),
-    ).toEqual(['slot.lead', 'div.content', 'slot.trail']);
+    ).toEqual(['div.primary', 'slot.actions']);
     expect(root.querySelector('.host')).toBeNull();
   });
 
@@ -131,13 +132,13 @@ describe('mx-list item roles', () => {
     { tag: 'mx-list-button-item', control: 'button' },
     { tag: 'mx-list-link-item', control: 'a' },
   ] as const)(
-    "should hold only the native control in $tag's shadow root",
+    "should hold only the native control and the actions slot in $tag's shadow root",
     ({ tag, control }) => {
       const [item] = createList([{ tag, disabled: false }]).children;
 
       expect(
         [...item!.shadowRoot!.children].map((child) => child.localName),
-      ).toEqual([control]);
+      ).toEqual([control, 'slot']);
       expect(getControl(item as HTMLElement).localName).toBe(control);
     },
   );
@@ -470,6 +471,50 @@ describe('mx-list item roles', () => {
           [{ role: 'button', name: 'Item 2' }],
           [{ role: 'link', name: 'Item 3' }],
           [{ role: 'link', name: 'Item 4' }],
+        ]);
+      });
+
+      // An action is the native element's sibling, and not inside it
+      // (`repo:RD-146`).
+      it('should name an interactive item by its label alone, with its actions beside it', async () => {
+        const list = document.createElement('mx-list');
+        list.id = 'list';
+
+        for (const tag of ['mx-list-button-item', 'mx-list-link-item']) {
+          const item = createItem(tag as ItemTag, 'Label');
+          item.insertAdjacentHTML(
+            'beforeend',
+            '<mx-icon-button slot="actions" aria-label="More"><mx-icon aria-hidden="true">more_vert</mx-icon></mx-icon-button><button slot="actions">Edit</button>',
+          );
+          list.append(item);
+        }
+
+        document.body.append(list);
+        await nextFrame();
+
+        // The `actions` slot's box is a `generic` node beside the native
+        // element, which holds the actions.
+        const flat = (
+          nodes: readonly AccessibilityNode[],
+        ): Array<Readonly<{ role: string; name: string }>> =>
+          nodes.flatMap(({ role, name, children }) =>
+            role === 'generic' ? flat(children) : [{ role, name }],
+          );
+        const items = listItemsBelow(
+          await commands.readAccessibilityTree('#list'),
+        ).map(({ children }) => flat(children));
+
+        expect(items).toEqual([
+          [
+            { role: 'button', name: 'Label' },
+            { role: 'button', name: 'More' },
+            { role: 'button', name: 'Edit' },
+          ],
+          [
+            { role: 'link', name: 'Label' },
+            { role: 'button', name: 'More' },
+            { role: 'button', name: 'Edit' },
+          ],
         ]);
       });
     },

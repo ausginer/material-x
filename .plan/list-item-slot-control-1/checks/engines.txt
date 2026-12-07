@@ -1,0 +1,6 @@
+firefox:  Test Files  8 passed | 1 skipped (9)
+firefox:       Tests  393 passed | 155 skipped (548)
+webkit:  Test Files  8 passed | 1 skipped (9)
+webkit:       Tests  393 passed | 155 skipped (548)
+chromium (whole suite, browser and spec):  Test Files  114 passed (114)
+chromium (whole suite, browser and spec):       Tests  6450 passed | 13 skipped (6463)

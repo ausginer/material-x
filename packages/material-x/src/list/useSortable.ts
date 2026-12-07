@@ -29,13 +29,18 @@ import { listItems, type SortableItem } from './utils.ts';
 const DESCRIPTION = 'Use the arrow keys to move';
 
 /**
- * The item's handle: a child element with `data-handle` in its `lead` or
- * `trail` slot. The item's semantics and drag's `handle(item)` use this one
- * rule, so they agree.
+ * The item's handle: a child element with `data-handle` in its `actions` slot,
+ * or, in a static item, also in its `lead` or `trail` slot. An interactive
+ * item's `lead` and `trail` are inside its native element, where a handle
+ * would be a control inside a control (`repo:RD-146`). Its shadow root, and no
+ * other, delegates focus. The item's semantics and drag's `handle(item)` use
+ * this one rule, so they agree.
  */
 function handleOf(item: HTMLElement): HTMLElement | null {
   return item.querySelector(
-    ':scope > [data-handle]:is([slot=lead],[slot=trail])',
+    item.shadowRoot?.delegatesFocus
+      ? ':scope > [data-handle][slot=actions]'
+      : ':scope > [data-handle]:is([slot=lead],[slot=trail],[slot=actions])',
   );
 }
 

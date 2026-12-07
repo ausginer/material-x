@@ -60,13 +60,15 @@ export function useListItemCore(
 /**
  * Attaches a list item's behavior to the elements of its shadow tree that the
  * component finds and passes: `box`, the item's box, which is the host for a
- * static item, its `lead` and `trail` slots, and every slot of its tree.
+ * static item, its `lead`, `trail` and `actions` slots, and every slot of its
+ * tree.
  */
 export function useListItemBehavior(
   host: ListItemCore,
   box: HTMLElement,
   lead: HTMLSlotElement,
   trail: HTMLSlotElement,
+  actions: HTMLSlotElement,
   slots: Iterable<HTMLSlotElement>,
 ): void {
   useHasSlottedPolyfill(host, slots);
@@ -109,4 +111,5 @@ export function useListItemBehavior(
   });
 
   useSlot(host, trail, () => item?.update());
+  useSlot(host, actions, () => item?.update());
 }
