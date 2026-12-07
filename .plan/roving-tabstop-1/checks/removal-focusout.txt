@@ -1,0 +1,10 @@
+# The architect's reading for the ruling of 2026-12-07, on material-x/roving-tabstop-1 at ea6f0cedf, local container.
+# probes/removal-focusout.browser.test.ts, copied to packages/core/tests/ and run with
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <file>, then deleted. The log, in order:
+
+chromium: [{"inHost":true,"assigned":true,"isConnected":true,"related":null}, "after remove", "slotchange"]
+firefox:  ["after remove", "slotchange"]
+webkit:   ["after remove", "slotchange"]
+
+# Chromium fires focusout inside remove(), while the item is still the host's child, connected and assigned to the
+# slot. Firefox and WebKit fire none for the removal.

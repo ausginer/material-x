@@ -100,6 +100,15 @@ The implementer stops and returns to the architect when:
 - a row of the body fails in an engine for a reason that P-1 didn't read;
 - the guard of _The group_ leaves out an element that a row or a story puts in a connected group.
 
+## The ruling on the blocker, 2026-12-07
+
+**Ruled by the architect** on the report's [_The blocker_](roving-tabstop-report.md#the-blocker), read at `ea6f0cedf`. `RD-144` property 2 is amended, and #574's witness of it changes in the issue's Amendment 3.
+
+- **The controller doesn't change.** In Chromium, a focused item's removal fires `focusout` while the item is still assigned to the slot, and Firefox and WebKit fire none ([reading](checks/removal-focusout.txt), [probe](probes/removal-focusout.browser.test.ts)). The controller's choice at that `focusout` calls the function for an item of its last read, which `RD-144` property 2 now allows until the next read. The report's first two repairs wouldn't leave the item out, because it is still assigned.
+- **The two failing core rows change** as #574's witness of `RD-144` property 2 now says: they count the calls from the controller's first read of the slot after the leave, and not the calls during the leave itself. They still fail under a mutation that calls the function for the element at that read.
+- **The group doesn't change.** In Chromium, the call gives the removed switch the tab stop while the group still holds it, and the others none. The `slotchange` read runs the switch's `leave` and chooses again, in a microtask of the same task, so no rendering and no input sees the group without a tab stop. The switch ends as #574's property 1 says, as the report reads.
+- **Firefox and WebKit** run the rows in CI's `verify`, as the plan's _Rows_ says.
+
 ## Out of scope
 
 - `mx-search-view`'s write, as ruled above.
