@@ -30,7 +30,6 @@ import {
   row,
   rowsOf,
   targetOf,
-  wait,
 } from './support/harness.ts';
 
 const rejecting = {
@@ -632,7 +631,7 @@ describe('drag:DRI-13 sortable landing after the commit', () => {
 
     document.body.append(other);
     basicSortable(list, {
-      landing: landing({ duration: 100 }),
+      landing: landing({ duration: 1000 }),
       onReorder({ item }) {
         other.append(item);
         return ReorderResolution.accept();
@@ -643,8 +642,7 @@ describe('drag:DRI-13 sortable landing after the commit', () => {
     });
     await grab('#r0', 0, 90);
     await commands.pointerUp();
-    // Past the 100 ms the landing would have taken.
-    await wait(150);
+    // Within the 1000 ms that a landing of the item would still be running.
     await frames();
     expect({
       outcomes,
@@ -659,28 +657,75 @@ describe('drag:DRI-13 sortable landing after the commit', () => {
     });
   });
 
-  it('should report and skip a landing whose placeholder the commit removed while the item stays (#200)', async () => {
-    const list = makeList(4);
-    const outcomes: string[] = [];
+  it.each([
+    ['accepted', () => ReorderResolution.accept()],
+    ['rejected', () => ReorderResolution.reject('no')],
+  ] as const)(
+    'should skip the landing with no report when the commit moves the item to another container and removes the placeholder, %s (#200)',
+    async (outcome, verdict) => {
+      const list = makeList(4);
+      const other = document.createElement('div');
+      const outcomes: string[] = [];
 
-    basicSortable(list, {
-      landing: landing({ duration: 100 }),
-      onReorder() {
-        list.querySelector('[data-drag-placeholder]')!.remove();
-        return ReorderResolution.accept();
-      },
-      onEnd(result) {
-        outcomes.push(result.type);
-      },
-    });
-    await grab('#r0', 0, 60);
-    await release();
+      document.body.append(other);
+      basicSortable(list, {
+        landing: landing({ duration: 1000 }),
+        onReorder({ item }) {
+          other.append(item);
+          list.querySelector('[data-drag-placeholder]')!.remove();
+          return verdict();
+        },
+        onEnd(result) {
+          outcomes.push(result.type);
+        },
+      });
+      await grab('#r0', 0, 60);
+      await release();
 
-    expect([outcomes, faultMessages()]).toEqual([
-      ['accepted'],
-      ['sortable/landing-placeholder-lost'],
-    ]);
-  });
+      expect({
+        outcomes,
+        faults: faultMessages(),
+        animations: row('r0').getAnimations().length,
+      }).toEqual({ outcomes: [outcome], faults: [], animations: 0 });
+    },
+  );
+
+  it.each([
+    ['accepted', () => ReorderResolution.accept()],
+    ['rejected', () => ReorderResolution.reject('no')],
+  ] as const)(
+    'should skip the landing with no report when the commit removes the placeholder and the item stays, %s (#200)',
+    async (outcome, verdict) => {
+      const list = makeList(4);
+      const outcomes: string[] = [];
+
+      basicSortable(list, {
+        landing: landing({ duration: 1000 }),
+        onReorder() {
+          list.querySelector('[data-drag-placeholder]')!.remove();
+          return verdict();
+        },
+        onEnd(result) {
+          outcomes.push(result.type);
+        },
+      });
+      await grab('#r0', 0, 60);
+      await release();
+
+      // Within the 1000 ms that a landing of the item would still be running.
+      expect({
+        outcomes,
+        faults: faultMessages(),
+        parent: row('r0').parentElement,
+        animations: row('r0').getAnimations().length,
+      }).toEqual({
+        outcomes: [outcome],
+        faults: [],
+        parent: list,
+        animations: 0,
+      });
+    },
+  );
 
   it('should skip the home landing with no report when the consumer removes the item and rejects (#200)', async () => {
     const list = makeList(4);

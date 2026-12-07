@@ -317,16 +317,13 @@ export class SortableOperation implements BehaviorOperation<ReorderResolution> {
   #landingTarget(recovery: Recovery): DOMRectReadOnly | undefined {
     const { item } = this.#query;
     const { placeholder } = this.#context;
-    const list = placeholder.parentNode;
 
-    // An item that the consumer removed, or moved out of the list that holds
-    // the placeholder, has nothing to land, which is no failure.
-    if (!item.isConnected || (list && item.parentNode !== list)) {
+    // An item that the consumer removed or moved out of the placeholder's list,
+    // or a placeholder that the consumer's commit removed, leaves nothing to
+    // land, which is no failure. A connected item always has a parent, so the
+    // comparison also skips a placeholder that has none.
+    if (!item.isConnected || item.parentNode !== placeholder.parentNode) {
       return undefined;
-    }
-
-    if (!list) {
-      throw new Error('sortable/landing-placeholder-lost');
     }
 
     if (recovery !== RECOVERY_DESTINATION) {
