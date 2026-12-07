@@ -1,0 +1,85 @@
+// The feature proof's probe of #608: the place that a rolldown build names for
+// `$again]`, the second listing of a sub-part in a.ts, against its place in the
+// file as written, for a.ts written several ways around a trait with
+// @attribute accessors. Copied into packages/vite-traits-plugin/tests as a
+// .node.test.ts to run. Each case logs its expected and named places.
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { rolldown, type Plugin } from 'rolldown';
+import { afterAll, expect, it } from 'vitest';
+import { viteTraitsPlugin } from '../src/plugin.ts';
+import { FIXTURES } from './helpers.ts';
+
+const PARTS = `import { definePart } from '@ydinjs/core/parts.js';\n`;
+const TRAIT_IMPORTS = `import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool, Str } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n`;
+const SUBS = `import { $c, $c as $again } from './c.ts';\nimport template from './a.tpl.html';\n`;
+const MISUSE = `export const $a = definePart('a', template, [$c, $again]);`;
+const TRAIT = `@trait\nexport class Open extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n  @attribute(Str) accessor label!: string | null;\n}\n`;
+const ONE_LINE = `@trait export class Open extends AnyElement { @attribute(Bool) accessor open!: boolean; @attribute(Str) accessor label!: string | null; }`;
+
+const CASES: Record<string, string> = {
+  'the witness: a trait above the misuse': `${TRAIT_IMPORTS}${PARTS}${SUBS}\n${TRAIT}\n${MISUSE}\n`,
+  'the misuse after the trait, on its line': `${TRAIT_IMPORTS}${PARTS}${SUBS}\n${ONE_LINE} ${MISUSE}\n`,
+  'the same, with non-ASCII text before the trait on its line': `${TRAIT_IMPORTS}${PARTS}${SUBS}\n/* café ☕ */ ${ONE_LINE} ${MISUSE}\n`,
+  'non-ASCII comment lines above a trait above the misuse': `// café ☕ — ünïcödé\n${TRAIT_IMPORTS}${PARTS}${SUBS}\n/** Opens. ☕ */\n${TRAIT}\n// ☕ ☕\n${MISUSE}\n`,
+  'non-ASCII text before the misuse on its line': `${TRAIT_IMPORTS}${PARTS}${SUBS}\n${TRAIT}\n/* ☕ */ ${MISUSE}\n`,
+  'the trait below the misuse': `${TRAIT_IMPORTS}${PARTS}${SUBS}\n${MISUSE}\n\n${TRAIT}`,
+  'the misuse before the trait, on its line': `${TRAIT_IMPORTS}${PARTS}${SUBS}\n${MISUSE} ${ONE_LINE}\n`,
+  'the misuse on the line of the import that loses attribute': `import { Bool, Str } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n${PARTS}${SUBS}import { attribute, AnyElement } from '@ydinjs/core/traits/attribute-traits.js'; ${MISUSE}\n\n${TRAIT}`,
+  'two traits around the misuse': `${TRAIT_IMPORTS}${PARTS}${SUBS}\n${TRAIT}\n${MISUSE}\n\n${TRAIT.replace('Open', 'Shut')}`,
+};
+
+const OTHERS = {
+  'a.tpl.html': '<i><!--#c--></i>\n',
+  'c.ts': `${PARTS}import template from './c.tpl.html';\n\nexport const $c = definePart('c', template);\n`,
+  'c.tpl.html': '<u></u>\n',
+  'host.tpl.html': '<div><!--#a--></div>\n',
+  'host.ts': `import { withParts } from '@ydinjs/core/parts.js';\nimport { $a } from './a.ts';\nimport template from './host.tpl.html';\n\n@withParts($a)\nexport class Host extends HTMLElement {\n  static template = template;\n}\n`,
+};
+
+const templates: Plugin = {
+  name: 'templates',
+  load: async (id) =>
+    id.endsWith('.tpl.html')
+      ? `export default ${JSON.stringify(await readFile(id, 'utf8'))};`
+      : null,
+};
+
+const root = await mkdtemp(join(fileURLToPath(FIXTURES), 'place-cases-'));
+afterAll(() => rm(root, { recursive: true, force: true }));
+
+let count = 0;
+for (const [name, text] of Object.entries(CASES)) {
+  it(name, async () => {
+    count += 1;
+    const dir = join(root, `case-${count}`);
+    await Promise.all(
+      Object.entries({ ...OTHERS, 'a.ts': text }).map(async ([file, body]) => {
+        await mkdir(dirname(join(dir, file)), { recursive: true });
+        await writeFile(join(dir, file), body);
+      }),
+    );
+    const lines = text.slice(0, text.indexOf('$again]')).split('\n');
+    const expected = `${join(dir, 'a.ts')}:${lines.length}:${lines.at(-1)!.length + 1}`;
+    const error: unknown = await (async () => {
+      const bundle = await rolldown({
+        input: join(dir, 'host.ts'),
+        plugins: [viteTraitsPlugin(), templates],
+        external: [/^@ydinjs\//u],
+        logLevel: 'silent',
+      });
+      await bundle.generate({});
+    })().then(
+      () => null,
+      (caught: unknown) => caught,
+    );
+    const message = String(
+      (error as { errors?: Array<{ message?: string }> } | null)?.errors?.[0]
+        ?.message ?? error,
+    );
+    const named = /at (\S+)$/u.exec(message)?.[1] ?? message;
+    console.log(`${name}: expected ${expected.slice(dir.length + 1)}, named ${named.startsWith(dir) ? named.slice(dir.length + 1) : named}`);
+    expect(named).toBe(expected);
+  });
+}

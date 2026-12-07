@@ -1,0 +1,102 @@
+// The feature proof's probe of #605: the order in which the engine delivers two
+// intersection observers' reports for one target, with no delay. `dueReports`
+// relies on an older observer's due report coming before a newer observer's
+// first report. Copied into core's tests/controllers as a .browser.test.ts.
+import { describe, expect, it } from 'vitest';
+
+const ROUNDS = 50;
+
+function newTarget(): HTMLElement {
+  const target = document.createElement('div');
+  target.style.blockSize = '10px';
+  document.body.append(target);
+  return target;
+}
+
+/** Observes `target` with a new observer, and resolves at its first report. */
+async function newerReport(
+  target: Element,
+  seq: string[],
+  marks: { taskPassed: boolean },
+): Promise<void> {
+  await new Promise<void>((resolve) => {
+    const newer = new IntersectionObserver(() => {
+      seq.push(marks.taskPassed ? 'newer, in a later task' : 'newer');
+      newer.disconnect();
+      resolve();
+    });
+    newer.observe(target);
+  });
+}
+
+function olderObserver(
+  seq: string[],
+  marks: { taskPassed: boolean },
+): IntersectionObserver {
+  return new IntersectionObserver(() => {
+    seq.push('older');
+    marks.taskPassed = false;
+    setTimeout(() => {
+      marks.taskPassed = true;
+    });
+  });
+}
+
+describe('intersection observers report in creation order', () => {
+  it(`first reports of an older and a newer observer, ${ROUNDS} rounds`, async () => {
+    const orders = new Map<string, number>();
+
+    for (let i = 0; i < ROUNDS; i += 1) {
+      const target = newTarget();
+      const seq: string[] = [];
+      const marks = { taskPassed: false };
+      const older = olderObserver(seq, marks);
+      older.observe(target);
+      // oxlint-disable-next-line no-await-in-loop -- one round at a time
+      await newerReport(target, seq, marks);
+      older.disconnect();
+      target.remove();
+      const key = seq.join(' then ');
+      orders.set(key, (orders.get(key) ?? 0) + 1);
+    }
+
+    console.log('first reports:', JSON.stringify([...orders]));
+    expect([...orders.keys()]).toEqual(['older then newer']);
+  });
+
+  it(`an older observer's change report and a newer observer's first report, ${ROUNDS} rounds`, async () => {
+    const orders = new Map<string, number>();
+
+    for (let i = 0; i < ROUNDS; i += 1) {
+      const target = newTarget();
+      const seq: string[] = [];
+      const marks = { taskPassed: false };
+      let first!: () => void;
+      const reported = new Promise<void>((resolve) => {
+        first = resolve;
+      });
+      const older = new IntersectionObserver(() => {
+        seq.push('older');
+        marks.taskPassed = false;
+        setTimeout(() => {
+          marks.taskPassed = true;
+        });
+        first();
+      });
+      older.observe(target);
+      // oxlint-disable-next-line no-await-in-loop -- one round at a time
+      await reported;
+      seq.length = 0;
+      target.style.translate = '0 -100vh';
+      // oxlint-disable-next-line no-await-in-loop -- one round at a time
+      await newerReport(target, seq, marks);
+      older.disconnect();
+      target.remove();
+      const key = seq.join(' then ');
+      orders.set(key, (orders.get(key) ?? 0) + 1);
+    }
+
+    console.log('change reports:', JSON.stringify([...orders]));
+    expect([...orders.keys()]).toEqual(['older then newer']);
+  });
+});

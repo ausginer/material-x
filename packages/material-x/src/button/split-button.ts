@@ -4,6 +4,7 @@ import {
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import {
   ControlledElement,
   internals,
@@ -11,7 +12,6 @@ import {
 } from '@ydinjs/core/element.js';
 import { converters } from '@ydinjs/core/traits/attribute-traits.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { Disableable } from '@ydinjs/core/traits/disableable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { Simplify } from 'type-fest';
 import '../button-group/connected-button-group.ts';
@@ -126,12 +126,18 @@ export default class SplitButton extends SplitButtonConstructor {
     useAttributes(
       this,
       Object.fromEntries(
-        Object.keys({
-          ...converters(ButtonLike),
-          ...converters(Disableable),
-        }).map((attr) => [attr, transfer(group, attr)]),
+        Object.keys(converters(ButtonLike)).map((attr) => [
+          attr,
+          transfer(group, attr),
+        ]),
       ),
     );
+
+    // The actions are in the shadow tree, where no fieldset reaches them. The
+    // host's own `disabled` and a disabled fieldset's both call back here.
+    useFormDisabled(this, (disabled) => {
+      group.toggleAttribute('disabled', disabled);
+    });
   }
 }
 

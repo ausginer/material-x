@@ -1,0 +1,25 @@
+# #603: the rows of fab-extended-transition.browser.test.ts in Chromium, at 42699a18c with the fix and without it
+# (the sheet stashed; the test file as committed).
+
+## Without the fix
+ × |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:44 > extended mx-fab transitions > should transition only the columns and the gap of its anchor, with the unfold duration and easing
+ × |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should start no transition of its anchor when its color changes
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:73 > extended mx-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it opens
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:86 > extended mx-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it closes
+ × |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:44 > extended mx-link-fab transitions > should transition only the columns and the gap of its anchor, with the unfold duration and easing
+ × |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should start no transition of its anchor when its color changes
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:73 > extended mx-link-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it opens
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:86 > extended mx-link-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it closes
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 4 passed (8)
+
+## With the fix
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:44 > extended mx-fab transitions > should transition only the columns and the gap of its anchor, with the unfold duration and easing
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should start no transition of its anchor when its color changes
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:73 > extended mx-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it opens
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:86 > extended mx-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it closes
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:44 > extended mx-link-fab transitions > should transition only the columns and the gap of its anchor, with the unfold duration and easing
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should start no transition of its anchor when its color changes
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:73 > extended mx-link-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it opens
+ ✓ |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:86 > extended mx-link-fab transitions > should transition the columns and the gap of its anchor and the opacity of its label when it closes
+      Tests  8 passed (8)

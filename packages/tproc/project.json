@@ -3,6 +3,12 @@
   "name": "@ydinjs/tproc",
   "implicitDependencies": ["@ydinjs/macros", "@ydinjs/vite-traits-plugin"],
   "targets": {
+    "lint": {
+      "dependsOn": ["^build", "build"]
+    },
+    "lint:fix": {
+      "dependsOn": ["^build", "build"]
+    },
     "typecheck": {
       "dependsOn": [
         "^build",

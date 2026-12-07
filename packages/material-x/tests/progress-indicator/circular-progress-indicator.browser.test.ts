@@ -24,7 +24,6 @@ import { cubicBezier } from './drawing.ts';
 const OVERRIDE = 'rgb(0, 160, 0)';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
-const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
 
 /** `md.sys.motion.easing.standard` and `.emphasized.accelerate`. */
 const STANDARD = cubicBezier(0.2, 0, 0, 1);
@@ -142,9 +141,8 @@ async function createRendered(
 }
 
 /**
- * An indicator under `prefers-reduced-motion: reduce`. It connects first:
- * WebKit doesn't apply a changed media feature to a shared stylesheet that no
- * connected shadow root uses at the change (#401).
+ * An indicator under `prefers-reduced-motion: reduce`, which is turned on
+ * while the indicator is connected.
  */
 async function createReducedMotionIndicator(
   attributes: Readonly<Record<string, string>>,
@@ -570,9 +568,8 @@ document.body.dataset.ready = '';
       },
     );
 
-    // An indicator first drawn indeterminate after #401's sequence keeps the
-    // sheet's stale result in WebKit. The script reads `matchMedia`, so the
-    // wave's change still takes no time there.
+    // The wave's change is SMIL's, which doesn't read the media query: the
+    // script reads `matchMedia` for it.
     it('should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value', async () => {
       const indicator = await createAfterReducedMotionChange({ wavy: '' });
       indicator.setAttribute('value', '0.97');
@@ -588,27 +585,21 @@ document.body.dataset.ready = '';
 
     // #401's sequence: an earlier indicator is drawn without reduced motion,
     // which it takes while connected, and is removed, so no indicator is
-    // connected when the setting changes. In WebKit, an indicator first drawn
-    // determinate takes the change. One first drawn indeterminate keeps the
-    // spins and the wave's travel, and keeps the travel and the value's
-    // transition after it gets a value.
-    itFailsInWebKit(
-      'should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)',
-      async () => {
-        const indicator = await createAfterReducedMotionChange({ wavy: '' });
+    // connected when the setting changes.
+    it('should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)', async () => {
+      const indicator = await createAfterReducedMotionChange({ wavy: '' });
 
-        expect(runningAnimations(indicator).toSorted()).toStrictEqual([
-          'arc-head',
-          'rotation',
-        ]);
+      expect(runningAnimations(indicator).toSorted()).toStrictEqual([
+        'arc-head',
+        'rotation',
+      ]);
 
-        indicator.setAttribute('value', '0.5');
-        await nextFrame();
-        await nextFrame();
+      indicator.setAttribute('value', '0.5');
+      await nextFrame();
+      await nextFrame();
 
-        expect(runningAnimations(indicator)).toStrictEqual([]);
-      },
-    );
+      expect(runningAnimations(indicator)).toStrictEqual([]);
+    });
 
     it('should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed', async () => {
       const indicator = await createAfterReducedMotionChange({

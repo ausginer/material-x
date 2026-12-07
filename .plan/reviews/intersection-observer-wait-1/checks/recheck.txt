@@ -1,0 +1,28 @@
+# Recheck of #605 at 5eb0d48b0, local container. With the delay: python3 -I .plan/intersection-observer-wait-1/probes/repeat.py <engine> <rounds>,
+# the implementer's script, unchanged. Without it: probes/recheck-repeat-nodelay.py, the same script with the delay probe's copy and import left out.
+
+chromium, unmutated, 20 runs:
+    20: all 6 pass
+chromium, m1: observation starts when the hook is called, 20 runs:
+    20: × should observe nothing while the host is disconnected
+chromium, m2: disconnected() doesn't disconnect the observer, 20 runs:
+    20: × should report nothing after the host disconnects
+firefox, unmutated, 5 runs:
+    5: all 6 pass
+firefox, m1: observation starts when the hook is called, 5 runs:
+    5: × should observe nothing while the host is disconnected
+firefox, m2: disconnected() doesn't disconnect the observer, 5 runs:
+    5: × should report nothing after the host disconnects
+webkit, unmutated, 5 runs:
+    5: all 6 pass
+webkit, m1: observation starts when the hook is called, 5 runs:
+    5: × should observe nothing while the host is disconnected
+webkit, m2: disconnected() doesn't disconnect the observer, 5 runs:
+    5: × should report nothing after the host disconnects
+# without the delay
+chromium, unmutated, 10 runs:
+    10: all 6 pass
+chromium, m1: observation starts when the hook is called, 10 runs:
+    10: × should observe nothing while the host is disconnected
+chromium, m2: disconnected() doesn't disconnect the observer, 10 runs:
+    10: × should report nothing after the host disconnects

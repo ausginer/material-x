@@ -6,7 +6,6 @@ import { shapePolygons } from '../../src/loading-indicator/styles/default/geomet
 import { nextFrame } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
-const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
 
 /**
  * A full rotation, in ms: Compose's `GlobalRotationDurationMillis`, which the
@@ -31,10 +30,8 @@ function createIndicator(): LoadingIndicator {
 }
 
 /**
- * An indicator under `prefers-reduced-motion: reduce`. The indicator connects
- * first: WebKit doesn't apply a changed media feature to a shared stylesheet
- * that no connected shadow root uses at the change, and the rows before this
- * one have removed theirs.
+ * An indicator under `prefers-reduced-motion: reduce`, which is turned on
+ * while the indicator is connected.
  */
 async function createReducedMotionIndicator(): Promise<LoadingIndicator> {
   const indicator = createIndicator();
@@ -266,38 +263,32 @@ describe('mx-loading-indicator', () => {
     // In each row, an earlier indicator is drawn under the other setting, which
     // it takes while connected, and is removed, so no indicator is connected
     // when the setting changes.
-    itFailsInWebKit(
-      'should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)',
-      async () => {
-        const earlier = createIndicator();
-        await commands.emulateReducedMotion(false);
-        await animationNames(earlier);
-        earlier.remove();
-        await commands.emulateReducedMotion(true);
+    it('should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)', async () => {
+      const earlier = createIndicator();
+      await commands.emulateReducedMotion(false);
+      await animationNames(earlier);
+      earlier.remove();
+      await commands.emulateReducedMotion(true);
 
-        expect(await animationNames(createIndicator())).toStrictEqual([
-          'rotation',
-        ]);
-      },
-    );
+      expect(await animationNames(createIndicator())).toStrictEqual([
+        'rotation',
+      ]);
+    });
 
-    itFailsInWebKit(
-      'should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)',
-      async () => {
-        const earlier = createIndicator();
-        await commands.emulateReducedMotion(true);
-        await animationNames(earlier);
-        earlier.remove();
-        await commands.emulateReducedMotion(false);
+    it('should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)', async () => {
+      const earlier = createIndicator();
+      await commands.emulateReducedMotion(true);
+      await animationNames(earlier);
+      earlier.remove();
+      await commands.emulateReducedMotion(false);
 
-        expect(await animationNames(createIndicator())).toStrictEqual([
-          'rotation',
-          'turn',
-          'morph',
-          'pulse',
-        ]);
-      },
-    );
+      expect(await animationNames(createIndicator())).toStrictEqual([
+        'rotation',
+        'turn',
+        'morph',
+        'pulse',
+      ]);
+    });
   });
 
   describe('focus', () => {
