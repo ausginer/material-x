@@ -1,0 +1,72 @@
+// The second recheck's probe of where a build reports a misuse in a part's
+// module (#580's fix of `recheck-1`, `33d457045`). Case 1 is probe 3 again.
+// In case 2, the part's module lowers an `@attribute` accessor before its
+// misuse, which the fix's report names as a limit. Each case prints the place
+// that the message names and the place of the misuse in the source on disk.
+// Run from packages/vite-traits-plugin, saved as a .ts file there.
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { rolldown } from 'rolldown';
+import { build as viteBuild, type Plugin } from 'vite';
+import { viteTraitsPlugin } from './src/plugin.ts';
+
+const I = "import { definePart, withParts } from '@ydinjs/core/parts.js';\n";
+const TRAIT =
+  "import { AnyElement, attribute } from '@ydinjs/core/traits/attribute-traits.js';\nimport { Bool, Str } from '@ydinjs/core/attribute.js';\nimport { trait } from '@ydinjs/core/traits/composition.js';\n\n@trait\nexport class Open extends AnyElement {\n  @attribute(Bool) accessor open!: boolean;\n  @attribute(Str) accessor label!: string | null;\n}\n\n";
+const MISUSE = '$c, $c]';
+
+const cases: Record<string, string> = {
+  'probe 3: a part module that nothing lowers': '',
+  'a part module that lowers an @attribute accessor before the misuse': TRAIT,
+};
+
+const templates: Plugin = {
+  name: 'templates',
+  load: async (id) =>
+    id.endsWith('.tpl.html')
+      ? `export default ${JSON.stringify(await readFile(id, 'utf8'))};`
+      : null,
+};
+
+for (const [label, before] of Object.entries(cases)) {
+  const root = await mkdtemp(join(tmpdir(), 'parts-probe-4-'));
+  const files: Record<string, string> = {
+    'c.ts': `${I}import t from './c.tpl.html';\nexport const $c = definePart('c', t);\n`,
+    'c.tpl.html': '<i></i>\n',
+    'a.ts': `${I}import { $c } from './c.ts';\nimport t from './a.tpl.html';\n${before}export const $a = definePart('a', t, [${MISUSE});\n`,
+    'a.tpl.html': '<a><!--#c--></a>\n',
+    'host.tpl.html': '<div><!--#a--></div>\n',
+    'host.ts': `${I}import { $a } from './a.ts';\nimport tpl from './host.tpl.html';\n@withParts($a)\nexport class Host extends HTMLElement { static t = tpl; }\n`,
+  };
+  for (const [f, t] of Object.entries(files)) {
+    await mkdir(dirname(join(root, f)), { recursive: true });
+    await writeFile(join(root, f), t);
+  }
+  const text = files['a.ts']!;
+  const lines = text.slice(0, text.indexOf(MISUSE) + 4).split('\n');
+  console.log(`== ${label}`);
+  console.log(`  the second $c in the source: a.ts:${lines.length}:${lines.at(-1)!.length + 1}`);
+  console.log(`  that line: ${JSON.stringify(text.split('\n')[lines.length - 1])}`);
+  const named = (message: string): string => {
+    const m = /a\.ts:(\d+):(\d+)/u.exec(message);
+    if (!m) return `no place in ${JSON.stringify(message.slice(0, 200))}`;
+    const line = text.split('\n')[Number(m[1]) - 1] ?? '(no such line)';
+    return `a.ts:${m[1]}:${m[2]}, which is ${JSON.stringify(line.slice(Number(m[2]) - 1, Number(m[2]) + 11))} on ${JSON.stringify(line)}`;
+  };
+  try {
+    const b = await rolldown({ input: join(root, 'host.ts'), plugins: [viteTraitsPlugin(), templates], external: [/^@ydinjs\//u], logLevel: 'silent' });
+    await b.generate({});
+    console.log('  rolldown: built');
+  } catch (error) {
+    const first = (error as { errors?: Array<{ message: string }> }).errors?.[0] ?? (error as Error);
+    console.log(`  rolldown names ${named(first.message)}`);
+  }
+  try {
+    await viteBuild({ configFile: false, root, logLevel: 'silent', plugins: [viteTraitsPlugin(), templates], build: { write: false, rolldownOptions: { input: join(root, 'host.ts'), external: [/^@ydinjs\//u] } } });
+    console.log('  vite build: built');
+  } catch (error) {
+    console.log(`  vite build names ${named((error as Error).message)}`);
+  }
+  await rm(root, { recursive: true, force: true });
+}

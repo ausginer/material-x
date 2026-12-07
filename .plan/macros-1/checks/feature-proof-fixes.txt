@@ -1,0 +1,153 @@
+The feature proof's probes, rerun on the remediation, 2026-12-06.
+
+$ node .plan/reviews/macros-1/probes/empty-import-build.ts
+=== two.ts, built
+// two.ts
+var Counter = class {
+	m = this.m.bind(this);
+	m() {}
+};
+export { Counter };
+
+=== one.ts, built
+// one.ts
+var Counter = class {
+	m = this.m.bind(this);
+	m() {}
+};
+export { Counter };
+
+
+$ node .plan/reviews/macros-1/probes/expansion-edges.ts
+=== two macros of one declaration, on one member
+--- source
+import { bind, traced } from './decorators.ts';
+class A {
+  @traced @bind m() {}
+}
+--- result
+class A {
+  m = (this.m.bind(this));
+  m() {}
+}
+
+=== two macros of one declaration, on two members
+--- source
+import { bind, traced } from './decorators.ts';
+class A {
+  @bind m() {}
+  @traced n() {}
+}
+--- result
+class A {
+  m = this.m.bind(this);
+  n = (this.n);
+  m() {}
+  n() {}
+}
+
+=== a public method whose key is a string literal
+--- source
+import { bind } from './decorators.ts';
+class A {
+  @bind 'm'() {}
+}
+--- result
+class A {
+  'm' = this['m'].bind(this);
+  'm'() {}
+}
+
+=== a public method whose key is a numeric literal
+--- source
+import { bind } from './decorators.ts';
+class A {
+  @bind 0() {}
+}
+--- result
+class A {
+  0 = this[0].bind(this);
+  0() {}
+}
+
+=== a decorator that names a parameter, which shadows the import
+--- source
+import { bind } from './decorators.ts';
+function f(bind: any) {
+  return class {
+    @bind m() {}
+  };
+}
+--- result
+[]
+=== an abstract method
+--- source
+import { bind } from './decorators.ts';
+abstract class A {
+  @bind abstract m(): void;
+}
+--- result
+[{"code":"macro-parse","message":"A decorator can only decorate a method implementation, not an overload.","pos":61}]
+=== a method of a declared class
+--- source
+import { bind } from './decorators.ts';
+declare class A {
+  @bind m(): void;
+}
+--- result
+[{"code":"macro-parse","message":"A decorator can only decorate a method implementation, not an overload.","pos":60}]
+=== an overload
+--- source
+import { bind } from './decorators.ts';
+class A {
+  @bind m(): void;
+  m() {}
+}
+--- result
+[{"code":"macro-parse","message":"A decorator can only decorate a method implementation, not an overload.","pos":52}]
+=== the README's quick start
+--- source
+import { bind } from '@ydinjs/macros/bind.js';
+
+class Menu {
+  @bind
+  open(): void {
+    this.#visible = true;
+  }
+
+  @bind #onKey(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.#visible = false;
+    }
+  }
+}
+--- result
+
+class Menu {
+  open = this.open.bind(this);
+  #onKey = this.#onKey_1.bind(this);
+  open(): void {
+    this.#visible = true;
+  }
+
+  #onKey_1(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.#visible = false;
+    }
+  }
+}
+
+
+## The new tests of tests/expand.node.test.ts against de79ef871's src/expand.ts
+$ aube exec vitest run -c vitest.config.ts tests/expand.node.test.ts   # packages/macros
+     × should remove a declaration whose two macros expand, on one member 5ms
+     × should remove a declaration whose two macros expand, on two members 2ms
+     × should give a field under the key as written, which reads the method by it 5ms
+     × should bind each method to the instance, and leave the prototype 1ms
+     × should stay as written when a parameter binds it, and the import stays 1ms
+     × should stay as written when a const in a block binds it, and the import stays 1ms
+     × should stay as written when a var of the function binds it, and the import stays 1ms
+     × should stay as written when a catch parameter binds it, and the import stays 1ms
+     × should stay as written when the class own name binds it, and the import stays 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  9 failed | 42 passed (51)

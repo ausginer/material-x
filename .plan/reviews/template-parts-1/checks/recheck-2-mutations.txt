@@ -1,0 +1,6 @@
+m12 again: a misuse in another module reported through the class's module's path -> Tests  2 failed | 29 skipped (31)
+   × should name its place and have no position in the class's module, in rolldown
+   × should name its place in the message of Vite's build
+R1: the column counted from 0 -> Tests  2 failed | 29 skipped (31)
+   × should name its place and have no position in the class's module, in rolldown
+   × should name its place in the message of Vite's build

@@ -24,7 +24,7 @@ const SELECTED = SELECTIONS.slice(1);
 /**
  * `mx-checkbox` visual-contract deltas. The state-layer box, full radius and
  * icon size shared with `mx-radio` are covered in
- * `tests/core/elements/CheckableCore.spec.browser.test.ts`.
+ * `tests/core/elements/checkbox-radio.spec.browser.test.ts`.
  *
  * The visible box is the `:host::after` pseudo-element, so its geometry is read
  * through `getComputedStyle(host, '::after')` rather than a `DOMRect`.

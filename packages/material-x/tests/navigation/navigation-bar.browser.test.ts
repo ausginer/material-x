@@ -2,11 +2,14 @@ import { internals } from '@ydinjs/core/element.js';
 import { describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import type NavigationBar from '../../src/navigation/navigation-bar.ts';
-import { contextResolved } from '../browser.ts';
+import { slotChanged } from '../browser.ts';
 import { createBar } from './navigation.fixtures.ts';
 
 function layoutStates(item: HTMLElement): readonly boolean[] {
-  return [item.matches(':state(vertical)'), item.matches(':state(horizontal)')];
+  return [
+    item.matches(':not(:state(layout-horizontal))'),
+    item.matches(':state(layout-horizontal)'),
+  ];
 }
 
 describe('mx-navigation-bar layout', () => {
@@ -44,7 +47,7 @@ describe('mx-navigation-bar layout', () => {
     const item = items[0]!;
 
     other.append(item);
-    await contextResolved();
+    await slotChanged();
 
     expect(layoutStates(item)).toEqual([false, true]);
   });
@@ -54,7 +57,7 @@ describe('mx-navigation-bar layout', () => {
     const item = items[0]!.cloneNode(true) as HTMLElement;
 
     bar.append(item);
-    await contextResolved();
+    await slotChanged();
 
     expect(layoutStates(item)).toEqual([false, true]);
   });

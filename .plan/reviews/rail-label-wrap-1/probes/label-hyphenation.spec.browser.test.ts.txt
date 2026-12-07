@@ -1,0 +1,82 @@
+// The feature proof's probe of the label's hyphenation (#590, RD-142
+// property 2). It is the unit's R8 row "should break the word inside the
+// item, uncut, where the engine hyphenates it and where it does not", run
+// for a word of a language that the engine hyphenates as well as for the
+// row's English word, and it prints the lines of the label and of the
+// reference in a soft expectation that always fails. Copy into packages/material-x/tests/navigation/ as
+// `zz-review-probe.spec.browser.test.ts`, run it there, and remove it.
+import { describe, expect, it } from 'vitest';
+import { createRail, part } from './navigation.fixtures.ts';
+
+function labelText(item: HTMLElement): Text {
+  return [...item.childNodes].find(
+    (node): node is Text =>
+      node.nodeType === Node.TEXT_NODE && node.textContent!.trim() !== '',
+  )!;
+}
+
+function lineBreaks(text: Text): number[] {
+  const range = document.createRange();
+  const tops = Array.from(text.data, (_, offset) => {
+    range.setStart(text, offset);
+    range.setEnd(text, offset + 1);
+    const [rect] = range.getClientRects();
+    return rect && rect.width > 0 ? ([offset, rect.top] as const) : null;
+  }).filter((entry) => entry !== null);
+
+  return tops
+    .filter(([, top], index) => index > 0 && top > tops[index - 1]![1] + 1)
+    .map(([offset]) => offset);
+}
+
+const lines = (text: Text, breaks: number[]): string[] =>
+  [0, ...breaks].map((start, index) =>
+    text.data.slice(start, breaks[index] ?? text.data.length),
+  );
+
+describe('review probe: the label of a word wider than the item', () => {
+  it.each([
+    ['en', 'Internationalization'],
+    ['de', 'Donaudampfschifffahrtsgesellschaft'],
+  ])('in %s, %s', async (lang, word) => {
+    const { rail, items } = await createRail({ labels: ['Home', word] });
+    rail.lang = lang;
+    const item = items[1]!;
+    const label = part(item, '.label');
+    const style = getComputedStyle(label);
+    const reference = document.createElement('div');
+    reference.lang = lang;
+    reference.textContent = word;
+    Object.assign(reference.style, {
+      inlineSize: `${label.getBoundingClientRect().width}px`,
+      font: style.font,
+      letterSpacing: style.letterSpacing,
+      hyphens: 'auto',
+      overflowWrap: 'normal',
+    });
+    document.body.append(reference);
+    const referenceText = reference.firstChild as Text;
+    const hyphenated = lineBreaks(referenceText);
+    const referenceLines = lines(referenceText, hyphenated);
+    reference.remove();
+    const text = labelText(item);
+    const labelBreaks = lineBreaks(text);
+
+    // The test runner drops the console here, so the lines are reported as a
+    // soft expectation that always fails, beside the row's own.
+    expect.soft(
+      JSON.stringify({
+        lang,
+        label: lines(text, labelBreaks),
+        reference: referenceLines,
+        labelWidth: label.getBoundingClientRect().width,
+      }),
+    ).toBe('the lines');
+
+    expect({
+      breaks: labelBreaks.length > 0,
+      cut: label.scrollWidth > label.clientWidth,
+      hyphenated: hyphenated.length > 0 ? labelBreaks : hyphenated,
+    }).toEqual({ breaks: true, cut: false, hyphenated });
+  });
+});

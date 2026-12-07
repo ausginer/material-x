@@ -19,8 +19,8 @@ dev:
     astro dev
 
 # Serve the last build
-preview:
-    astro preview
+preview *ARGS:
+    astro preview {{ ARGS }}
 
 # Run the site's rows against a fresh build (`repo:RD-139` property 11)
 test *ARGS:

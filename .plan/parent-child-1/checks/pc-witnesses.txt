@@ -1,0 +1,98 @@
+# #555's witnesses and sizes: each mutation removes one row's mechanism, and the row's file runs in Chromium
+
+Run by the implementer on 2026-12-06 in slot c, on `material-x/parent-child-1` from `be61282f7` (the plan's branch with `main` at `78e43f05b` merged) with the unit's working tree. Each run applies one mutation to a copy of `packages/material-x/src`, runs `aube exec -- vitest run --project <project> <files>` in `packages/material-x` (rebuilding the package first for the node rows that read the build), and restores the sources. The unmutated runs: material-x `browser` 67 files, 3054 passed, 12 skipped; `spec`, `visual` and `node` 47 files, 3674 passed, 1 skipped; core 35 files, 548 passed.
+
+## Mutations
+
+- T1-no-wait: `useChildren` doesn't wait for an undefined element's definition.
+- T2-no-leave: `useChildren` calls no `leave` for an element that stopped being a child.
+- T3-any-element: `useChildren` takes every assigned element as a child.
+- T4-data-first: the connected group also writes `data-first` on its first shown member.
+- T4-inline-style: the button group also writes an inline custom property on a pressed member's neighbour.
+- T5-subtree: the connected group's ends skip a member with a hidden descendant, and observe `hidden` in the subtree.
+- T6-focus-any: a member's `focus-visible` state follows the control's `:focus` instead of `:focus-visible`.
+- T7-no-text: the option doesn't observe its label's text nodes.
+- T8-sortable-import: `ListItemCore.ts` imports `useSortable.ts`.
+- T9-context-import: a source module names `@ydinjs/core/emitter.js`.
+- T10-entry-export: `button/button.ts`, an entry, re-exports `groupMembers`.
+
+## Results (summary line, then each failing test)
+
+== T1-no-wait:       Tests  6 failed | 17 passed (23)
+tests/button-group/button-group-late-switch.browser.test.ts:36 > mx-connected-button-group defined before its members > should mark the ends where a page hides the members until they are defined
+tests/button-group/button-group-late-switch.browser.test.ts:66 > mx-connected-button-group with members defined after it > should give its values to the members once they are defined
+tests/list/sortable-list-item-order.browser.test.ts:9 > mx-sortable-list with items defined after its last slot change > should give the items its semantics
+tests/navigation/navigation-item-order.browser.test.ts:10 > navigation containers with items defined after their last slot change > should lay the items out
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+tests/select/select-option-order.browser.test.ts:11 > mx-select with an option defined after its last slot change > should show the option that its value selects
+== T2-no-leave:       Tests  3 failed | 14 passed (17)
+tests/parent-child.browser.test.ts:111 > a child that leaves its parent > should lose a sortable list's semantics when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:129 > a child that leaves its parent > should lose a navigation bar's layout when its slot attribute unassigns it
+tests/parent-child.browser.test.ts:38 > a child that leaves its parent > should lose a button group's values when its slot attribute unassigns it
+== T3-any-element:       Tests  5 failed | 12 passed (17)
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-connected-button-group and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-select and get nothing, with no error
+tests/parent-child.browser.test.ts:160 > slotted content that is no child > should be laid out in mx-sortable-list and get nothing, with no error
+tests/parent-child.browser.test.ts:191 > slotted content that is no child > should become a child of a button group once it is defined
+== T5-subtree:       Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:254 > the connected group’s ends > should not move for a hidden element inside a member
+== T6-focus-any:       Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:273 > a member’s keyboard focus > should follow its control’s :focus-visible
+== T7-no-text:       Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:297 > an option’s label > should change the field of the select when its text changes
+== T4-data-first:       Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-connected-button-group’s elements through a press, a hidden change and a slot change
+== T4-inline-style:       Tests  1 failed | 16 passed (17)
+tests/parent-child.browser.test.ts:215 > a group writes no attribute on its children > should change no attribute of mx-button-group’s elements through a press, a hidden change and a slot change
+== T8-sortable-import:       Tests  6 failed | 75 passed (81)
+tests/package-entries.node.test.ts:78 > runtime entries > should not reach @ydinjs/drag from list/list-button-item
+tests/package-entries.node.test.ts:78 > runtime entries > should not reach @ydinjs/drag from list/list-item
+tests/package-entries.node.test.ts:78 > runtime entries > should not reach @ydinjs/drag from list/list-link-item
+tests/package-entries.node.test.ts:95 > runtime entries > should reach no sortable module from list/list-button-item
+tests/package-entries.node.test.ts:95 > runtime entries > should reach no sortable module from list/list-item
+tests/package-entries.node.test.ts:95 > runtime entries > should reach no sortable module from list/list-link-item
+== T9-context-import:       Tests  1 failed | 1 passed (2)
+tests/parent-child.node.test.ts:22 > no context links a parent and its children > should import neither useContext nor the emitter in any source module
+== T10-entry-export:       Tests  1 failed | 1 passed (2)
+tests/parent-child.node.test.ts:51 > the published declarations > should name no accessor of a parent to its children
+
+T4-data-first's first run passed, because the row's observer delivered the records to its callback before the row read them with `takeRecords()`. The row now collects them in the callback, and the second run above fails it.
+
+T2-no-leave fails three of the five leaving rows. The connected group's ends and the select's selected state also follow from the group's and the select's own reads of their children, so those two rows hold without `leave`.
+
+## Brotli bytes of each entry that changed, `main` at 78e43f05b, then the unit (`just size-reading`)
+
+core emitter: 198 -> None 
+material-x button-group/button-group: 3779 -> 3806 +0.7%
+material-x button-group/connected-button-group: 5143 -> 5165 +0.4%
+material-x button/button: 5690 -> 5464 -4.0%
+material-x button/icon-button: 5971 -> 5751 -3.7%
+material-x button/link-button: 5691 -> 5469 -3.9%
+material-x button/link-icon-button: 6086 -> 5871 -3.5%
+material-x button/split-button: 9077 -> 8963 -1.3%
+material-x button/switch-button: 6253 -> 6015 -3.8%
+material-x button/switch-icon-button: 6634 -> 6428 -3.1%
+material-x card/button-card: 3634 -> 3625 -0.2%
+material-x card/link-card: 3726 -> 3724 -0.1%
+material-x checkbox/checkbox: 4811 -> 4832 +0.4%
+material-x complete: 44528 -> 44439 -0.2%
+material-x fab/fab: 4655 -> 4645 -0.2%
+material-x fab/link-fab: 4670 -> 4686 +0.3%
+material-x list/list-button-item: 5595 -> 5387 -3.7%
+material-x list/list-item: 3082 -> 2850 -7.5%
+material-x list/list-link-item: 5834 -> 5630 -3.5%
+material-x list/sortable-list: 10437 -> 10370 -0.6%
+material-x menu/menu: 4551 -> 4558 +0.2%
+material-x menu/menu-item: 2131 -> 2123 -0.4%
+material-x navigation/navigation-bar: 1467 -> 1484 +1.2%
+material-x navigation/navigation-item: 4359 -> 4109 -5.7%
+material-x navigation/navigation-rail: 2198 -> 2193 -0.2%
+material-x radio/radio: 4269 -> 4265 -0.1%
+material-x search/search-bar: 3595 -> 3598 +0.1%
+material-x select/option: 2317 -> 2170 -6.3%
+material-x select/select: 9117 -> 9090 -0.3%
+material-x slider/slider: 4191 -> 4203 +0.3%
+material-x switch/switch: 5249 -> 5273 +0.5%
+material-x text-field/multiline-text-field: 4970 -> 4981 +0.2%
+material-x text-field/text-field: 9494 -> 9249 -2.6%

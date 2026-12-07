@@ -1,0 +1,293 @@
+// Probe for the plan of repo:RD-133 (#562): each engine's own accessibility
+// tree for mx-checkbox and mx-radio as built, and for the host model that the
+// move gives them, under the four names of RD-133 property 2. The readers are
+// those of .plan/form-validation-1/probes/aria-states.ts (RF-94's probe):
+// Chromium through CDP, WebKit through its inspector, Firefox through
+// Marionette, which reports no invalid state.
+//
+// The host model is read on mx-switch, whose core the two elements move onto,
+// with its internals' role set to `checkbox` or `radio` once it is defined, and
+// for the mixed state its `ariaChecked` set to `mixed`. The core takes its role
+// from the element, so only the role and the mixed state differ from the move.
+//
+// node host-model.ts <packages/material-x> <engine>
+import { rolldown } from 'rolldown';
+import { chromium, firefox, webkit } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createConnection } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [MX, ENGINE] = process.argv.slice(2) as [string, string];
+
+const NAMES = (tag: string, id: string, extra = '') => `
+  <mx-${tag} id="${id}-al" aria-label="${id} aria-label" ${extra}></mx-${tag}>
+  <span id="${id}-ref">${id} aria-labelledby</span><mx-${tag} id="${id}-lb" aria-labelledby="${id}-ref" ${extra}></mx-${tag}>
+  <label for="${id}-for">${id} label for</label><mx-${tag} id="${id}-for" ${extra}></mx-${tag}>
+  <label>${id} wrapping label <mx-${tag} id="${id}-wrap" ${extra}></mx-${tag}></label>`;
+
+const BODY = `<form id="f">
+  ${NAMES('checkbox', 'cb')}
+  ${NAMES('radio', 'ra')}
+  ${NAMES('switch', 'hc', 'data-role="checkbox"')}
+  ${NAMES('switch', 'hr', 'data-role="radio"')}
+  <mx-switch id="hc-mixed" data-role="checkbox" data-mixed checked aria-label="hc mixed"></mx-switch>
+  <mx-switch id="hc-states" data-role="checkbox" checked disabled required error aria-label="hc states"></mx-switch>
+  <mx-switch id="hr-states" data-role="radio" checked required error aria-label="hr states"></mx-switch>
+  <input id="n-mixed" type="checkbox" aria-label="native mixed">
+</form>`;
+
+const WAYS = ['al', 'lb', 'for', 'wrap'];
+const TARGETS: ReadonlyArray<readonly [string, string]> = [
+  ...['cb', 'ra'].flatMap((id) =>
+    WAYS.flatMap((w) => [
+      [`${id}-${w} input`, `document.querySelector('#${id}-${w}').shadowRoot.querySelector('#input')`],
+      [`${id}-${w} host`, `document.querySelector('#${id}-${w}')`],
+    ] as const),
+  ),
+  ...['hc', 'hr'].flatMap((id) =>
+    WAYS.map((w) => [`${id}-${w} host`, `document.querySelector('#${id}-${w}')`] as const),
+  ),
+  ['hc-wrap activator', `document.querySelector('#hc-wrap').shadowRoot.querySelector('#activator')`],
+  ['hc-mixed host', `document.querySelector('#hc-mixed')`],
+  ['hc-states host', `document.querySelector('#hc-states')`],
+  ['hr-states host', `document.querySelector('#hr-states')`],
+  ['native mixed', `document.querySelector('#n-mixed')`],
+];
+
+async function bundle(): Promise<string> {
+  const dir = await mkdtemp(join(tmpdir(), 'host-model-'));
+  const entry = join(dir, 'entry.js');
+  await writeFile(
+    entry,
+    [
+      ...['checkbox/checkbox.js', 'radio/radio.js', 'switch/switch.js'].map(
+        (f) => `import ${JSON.stringify(join(MX, f))};`,
+      ),
+      `import { internals } from ${JSON.stringify(resolve(MX, '../core/element.js'))};`,
+      'window.__internals = internals;',
+    ].join('\n'),
+  );
+  const build = await rolldown({ input: entry, platform: 'browser' });
+  const { output } = await build.generate({ format: 'iife' });
+  await rm(dir, { recursive: true });
+  return output
+    .filter((c) => c.type === 'chunk')
+    .map((c) => (c as { code: string }).code)
+    .join('\n');
+}
+
+const PAGE_CHECK = `window.__ready = (async () => {
+  await customElements.whenDefined('mx-switch');
+  await new Promise((r) => setTimeout(r, 300));
+  for (const el of document.querySelectorAll('[data-role]')) {
+    const i = window.__internals(el);
+    i.role = el.dataset.role;
+    if ('mixed' in el.dataset) i.ariaChecked = 'mixed';
+  }
+  document.querySelector('#n-mixed').indeterminate = true;
+  window.__roles = [...document.querySelectorAll('[data-role]')].map((el) => window.__internals(el).role).join(',');
+  await new Promise((r) => setTimeout(r, 300));
+})();`;
+
+async function page(code: string): Promise<string> {
+  const dir = await mkdtemp(join(tmpdir(), 'host-model-page-'));
+  const file = join(dir, 'index.html');
+  await writeFile(
+    file,
+    `<!doctype html><html><head><meta charset="utf-8"></head><body>${BODY}
+<script>${code}</script>
+<script>${PAGE_CHECK}</script></body></html>`,
+  );
+  return pathToFileURL(file).href;
+}
+
+const line = (label: string, o: Readonly<Record<string, unknown>>) =>
+  console.log(`  ${label.padEnd(20)} ${JSON.stringify(o)}`);
+
+async function readChromium(url: string) {
+  const browser = await chromium.launch();
+  const p = await browser.newPage();
+  await p.goto(url);
+  await p.evaluate(() => (window as any).__ready);
+  console.log('  roles ' + (await p.evaluate(() => (window as any).__roles)));
+  const cdp = await p.context().newCDPSession(p);
+  await cdp.send('Accessibility.enable');
+  for (const [label, expr] of TARGETS) {
+    const { result } = (await cdp.send('Runtime.evaluate', {
+      expression: expr,
+    })) as {
+      result: { objectId: string };
+    };
+    const { nodes } = (await cdp.send('Accessibility.getPartialAXTree', {
+      objectId: result.objectId,
+      fetchRelatives: false,
+    })) as {
+      nodes: Array<{
+        ignored: boolean;
+        role?: { value: string };
+        name?: { value: string };
+        properties?: Array<{ name: string; value: { value: unknown } }>;
+      }>;
+    };
+    const n = nodes[0]!;
+    const props = Object.fromEntries(
+      (n.properties ?? [])
+        .filter((x) => ['invalid', 'required', 'checked', 'disabled'].includes(x.name))
+        .map((x) => [x.name, x.value.value]),
+    );
+    line(label, {
+      role: n.role?.value,
+      name: n.name?.value ?? '',
+      ignored: n.ignored,
+      ...props,
+    });
+  }
+  await browser.close();
+}
+
+async function readWebKit(url: string) {
+  const browser = await webkit.launch();
+  const p = await browser.newPage();
+  await p.goto(url);
+  await p.evaluate(() => (window as any).__ready);
+  console.log('  roles ' + (await p.evaluate(() => (window as any).__roles)));
+  const conn = (
+    p as unknown as { _connection: { toImpl(x: unknown): unknown } }
+  )._connection;
+  const impl = conn.toImpl(p) as {
+    delegate: { _session: { send(m: string, a?: object): Promise<any> } };
+  };
+  const s = impl.delegate._session;
+  await s.send('DOM.getDocument');
+  for (const [label, expr] of TARGETS) {
+    const { result } = await s.send('Runtime.evaluate', { expression: expr });
+    const { nodeId } = await s.send('DOM.requestNode', {
+      objectId: result.objectId,
+    });
+    const { properties: a } = await s.send(
+      'DOM.getAccessibilityPropertiesForNode',
+      {
+        nodeId,
+      },
+    );
+    line(label, {
+      exists: a.exists,
+      role: a.role,
+      name: a.label ?? '',
+      ignored: a.ignored,
+      invalid: a.invalid,
+      required: a.required,
+      checked: a.checked,
+      disabled: a.disabled,
+    });
+  }
+  await browser.close();
+}
+
+// Marionette: 'len:json' frames; [0, id, name, params] → [1, id, error, result].
+async function readFirefox(url: string) {
+  const exe = firefox.executablePath();
+  const profile = await mkdtemp(join(tmpdir(), 'aria-states-ff-'));
+  await writeFile(
+    join(profile, 'user.js'),
+    'user_pref("marionette.port", 2829);\nuser_pref("browser.shell.checkDefaultBrowser", false);\n',
+  );
+  const proc = spawn(
+    exe,
+    ['--marionette', '-headless', '-no-remote', '-profile', profile],
+    {
+      stdio: ['ignore', 'pipe', 'pipe'],
+    },
+  );
+  await new Promise<void>((resolve) => {
+    const on = (d: Buffer) => {
+      if (d.toString().includes('Listening on port')) resolve();
+    };
+    proc.stdout.on('data', on);
+    proc.stderr.on('data', on);
+  });
+  const sock = createConnection(2829, '127.0.0.1');
+  let buf = Buffer.alloc(0);
+  const pending = new Map<number, (v: [unknown, any]) => void>();
+  sock.on('data', (d: Buffer) => {
+    buf = Buffer.concat([buf, d]);
+    for (;;) {
+      const colon = buf.indexOf(':');
+      if (colon < 0) return;
+      const len = Number(buf.subarray(0, colon).toString());
+      if (buf.length < colon + 1 + len) return;
+      const msg = JSON.parse(
+        buf.subarray(colon + 1, colon + 1 + len).toString(),
+      );
+      buf = buf.subarray(colon + 1 + len);
+      if (Array.isArray(msg)) pending.get(msg[1])?.([msg[2], msg[3]]);
+    }
+  });
+  let seq = 0;
+  const send = (name: string, params: object = {}) =>
+    new Promise<any>((resolve, reject) => {
+      const id = ++seq;
+      pending.set(id, ([err, res]) =>
+        err
+          ? reject(new Error(JSON.stringify(err)))
+          : resolve(
+              res && typeof res === 'object' && 'value' in res
+                ? res.value
+                : res,
+            ),
+      );
+      const s = JSON.stringify([0, id, name, params]);
+      sock.write(`${Buffer.byteLength(s)}:${s}`);
+    });
+  await new Promise((r) => setTimeout(r, 300));
+  await send('WebDriver:NewSession', { capabilities: {} });
+  await send('WebDriver:Navigate', { url });
+  await send('WebDriver:ExecuteAsyncScript', {
+    script: 'const done = arguments[0]; window.__ready.then(() => done());',
+    args: [],
+  });
+  console.log(
+    '  roles ' +
+      (await send('WebDriver:ExecuteScript', {
+        script: 'return window.__roles;',
+        args: [],
+      })),
+  );
+  for (const [label, expr] of TARGETS) {
+    const ref = await send('WebDriver:ExecuteScript', {
+      script: `return ${expr};`,
+      args: [],
+    });
+    const a = await send('Marionette:GetAccessibilityPropertiesForElement', {
+      id: Object.values(ref)[0],
+    });
+    // Marionette's properties carry `required` and `checked`, and no
+    // invalid state, so Firefox's `invalid` isn't read here.
+    line(
+      label,
+      a
+        ? {
+            role: a.role,
+            name: a.label ?? '',
+            required: a.required,
+            checked: a.checked,
+            disabled: a.disabled,
+          }
+        : { accessible: null },
+    );
+  }
+  await send('WebDriver:DeleteSession');
+  sock.end();
+  proc.kill();
+  await rm(profile, { recursive: true, force: true });
+}
+
+const url = await page(await bundle());
+console.log(`# engine ${ENGINE}`);
+if (ENGINE === 'chromium') await readChromium(url);
+else if (ENGINE === 'webkit') await readWebKit(url);
+else if (ENGINE === 'firefox') await readFirefox(url);
+else throw new Error('engine?');

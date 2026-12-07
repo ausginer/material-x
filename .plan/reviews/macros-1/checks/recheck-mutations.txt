@@ -1,0 +1,21 @@
+R1. reviewer-2: each specifier removed alone, not each declaration's together -> Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:100 > the output holds no macro > should remove a declaration whose two macros expand, on one member
+    tests/expand.node.test.ts:100 > the output holds no macro > should remove a declaration whose two macros expand, on two members
+R2. reviewer-3: a literal key refused by the wrap -> Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:211 > @bind on a method whose key is a literal > should give a field under the key as written, which reads the method by it
+    tests/expand.node.test.ts:221 > @bind on a method whose key is a literal > should bind each method to the instance, and leave the prototype
+R3. reviewer-4: no scope check -> Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when a catch parameter binds it, and the import stays
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when a const in a block binds it, and the import stays
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when a parameter binds it, and the import stays
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when a var of the function binds it, and the import stays
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when the class own name binds it, and the import stays
+R4. reviewer-4: a block's declarations not read -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when a const in a block binds it, and the import stays
+R5. reviewer-4: a function's vars not read -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when a var of the function binds it, and the import stays
+R6. reviewer-4: a catch parameter not read -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when a catch parameter binds it, and the import stays
+R7. reviewer-4: the class's own name not read for a member -> Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    tests/expand.node.test.ts:386 > a decorator whose name an inner binding shadows > should stay as written when the class own name binds it, and the import stays
+R8. reviewer-4: an enclosing class's name not read -> Tests  101 passed (101)

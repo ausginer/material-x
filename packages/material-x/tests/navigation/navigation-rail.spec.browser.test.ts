@@ -336,7 +336,7 @@ describe('mx-navigation-rail collapsed items', () => {
         items.map((item) => {
           const { width, height } = anchorOf(item).getBoundingClientRect();
           return [
-            item.matches(':state(vertical)'),
+            item.matches(':not(:state(layout-horizontal))'),
             width,
             height >= values['item.container.height']!,
           ];
@@ -399,24 +399,22 @@ describe('mx-navigation-rail collapsed items', () => {
       );
     });
 
-    it('should keep the label inside the leading and trailing spaces', async () => {
-      const values = await resolveRail([
-        'item.vertical.leading-space',
-        'item.vertical.trailing-space',
-      ]);
+    it("should give the label the item's whole width", async () => {
       const { items } = await create();
 
       expect(
         items.map((item) => {
           const anchor = anchorOf(item);
-          const [start, end] = span(part(item, '.label'), anchor);
-          return [start, anchor.getBoundingClientRect().width - end];
+          return [
+            ...span(part(item, '.label'), anchor),
+            anchor.getBoundingClientRect().width,
+          ];
         }),
       ).toEqual(
-        items.map(() => [
-          values['item.vertical.leading-space'],
-          values['item.vertical.trailing-space'],
-        ]),
+        items.map((item) => {
+          const { width } = anchorOf(item).getBoundingClientRect();
+          return [0, width, width];
+        }),
       );
     });
 
@@ -476,7 +474,7 @@ describe('mx-navigation-rail expanded items', () => {
           const box = anchorOf(item).getBoundingClientRect();
           const previous = items[index - 1];
           return [
-            item.matches(':state(horizontal)'),
+            item.matches(':state(layout-horizontal)'),
             box.width,
             box.height,
             previous
@@ -800,7 +798,105 @@ describe('mx-navigation-rail state layers', () => {
   );
 });
 
+/** The label's text node, which the item's default slot shows. */
+function labelText(item: HTMLElement): Text {
+  return [...item.childNodes].find(
+    (node): node is Text =>
+      node.nodeType === Node.TEXT_NODE && node.textContent!.trim() !== '',
+  )!;
+}
+
+/** The offsets in `text` where a new line starts. */
+function lineBreaks(text: Text): number[] {
+  const range = document.createRange();
+  // Each drawn character's offset and top, in order.
+  const tops = Array.from(text.data, (_, offset) => {
+    range.setStart(text, offset);
+    range.setEnd(text, offset + 1);
+    const [rect] = range.getClientRects();
+    return rect && rect.width > 0 ? ([offset, rect.top] as const) : null;
+  }).filter((entry) => entry !== null);
+
+  return tops
+    .filter(([, top], index) => index > 0 && top > tops[index - 1]![1] + 1)
+    .map(([offset]) => offset);
+}
+
 describe('mx-navigation-rail label', () => {
+  it('should keep a one-word label narrower than the item on one line', async () => {
+    const values = await resolveRail([
+      'item.vertical.label-text.font.line-height',
+    ]);
+    const { items } = await createRail({
+      labels: ['Home', 'Components', 'Inbox'],
+    });
+
+    expect(part(items[1]!, '.label').getBoundingClientRect().height).toBe(
+      values['item.vertical.label-text.font.line-height'],
+    );
+  });
+
+  it('should break a label of several words between words', async () => {
+    const { items } = await createRail({
+      labels: ['Home', 'Notifications and messages', 'Inbox'],
+    });
+    const text = labelText(items[1]!);
+    const breaks = lineBreaks(text);
+
+    expect(breaks.length).toBeGreaterThan(0);
+    expect(breaks.map((offset) => text.data[offset - 1])).toEqual(
+      breaks.map(() => ' '),
+    );
+  });
+
+  describe('a word wider than the item', () => {
+    it('should hyphenate the label', async () => {
+      const { items } = await createRail({
+        labels: ['Home', 'Internationalization'],
+      });
+
+      expect(getComputedStyle(part(items[1]!, '.label')).hyphens).toBe('auto');
+    });
+
+    // Of the three Playwright engines on Linux, none hyphenates English, so
+    // its word breaks between letters in each. Chromium and Firefox hyphenate
+    // German, and WebKit doesn't. Safari on macOS wasn't read.
+    it.each([
+      ['en', 'Internationalization'],
+      ['de', 'Donaudampfschifffahrtsgesellschaft'],
+    ])(
+      'should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in %s',
+      async (lang, word) => {
+        const { rail, items } = await createRail({ labels: ['Home', word] });
+        rail.lang = lang;
+        const item = items[1]!;
+        const label = part(item, '.label');
+        const style = getComputedStyle(label);
+        // A box of the label's width and type that only hyphenation breaks.
+        const reference = document.createElement('div');
+        reference.lang = lang;
+        reference.textContent = word;
+        Object.assign(reference.style, {
+          inlineSize: `${label.getBoundingClientRect().width}px`,
+          font: style.font,
+          letterSpacing: style.letterSpacing,
+          hyphens: 'auto',
+          overflowWrap: 'normal',
+        });
+        document.body.append(reference);
+        const hyphenated = lineBreaks(reference.firstChild as Text);
+        reference.remove();
+
+        expect({
+          breaks: lineBreaks(labelText(item)).length > 0,
+          cut: label.scrollWidth > label.clientWidth,
+          hyphenated:
+            hyphenated.length > 0 ? lineBreaks(labelText(item)) : hyphenated,
+        }).toEqual({ breaks: true, cut: false, hyphenated });
+      },
+    );
+  });
+
   it('should wrap a long collapsed label, uncut, and grow the item', async () => {
     const values = await resolveRail([
       'item.container.height',

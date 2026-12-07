@@ -1,0 +1,37 @@
+# P-1 of roving-tabstop-plan.md, read 2026-12-06T22:17Z by the architect at d7c9010ae (material-x/roving-tabstop-1), core built.
+# Probe: ../probes/delegates-focus.browser.test.ts, copied to packages/material-x/tests/zz-probe/ and removed after the run.
+# MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts --project 'browser*' --silent=false tests/zz-probe
+# The real mx-switch-button (delegatesFocus, a display: contents host, a native <button> inside), three of them, m1 to m3,
+# between two native buttons, before and after, outside any group. m1 is the tab stop; the probe writes it by hand:
+#   host:  today's mechanism. m1's host has tabindex="0", m2's and m3's tabindex="-1", no inner control has one.
+#   inner: the repair. No host has a tabindex. m2's and m3's inner <button> has tabindex="-1", m1's has tabindex="0".
+# An id is the document's active element with its shadow root's active element set, so the member's own control has focus.
+# Reads:
+#   tab, shiftTab          the elements that two Tabs from before, and two Shift+Tabs from after, focus
+#   scriptFocusOfOther     m2.focus() from before, while m1 is the tab stop
+#   keyFocus               from m1 focused, the tab stop moves to m2 and then m2.focus(), as useRovingTabindex's key does;
+#                          then one Tab (keyFocusThenTab) and one Shift+Tab (keyFocusThenShiftTab)
+#   clickOfOther           a pointer click on m2, while m1 is the tab stop
+#   tabWithNoStop          one Tab from before, when no member is the tab stop
+#   pageZeroOnOther        inner only: the page writes tabindex="0" on m2's host; two Tabs from before
+#   pageMinusOneOnStop     inner only: the page writes tabindex="-1" on m1's host; one Tab from before
+#   hostTabIndexProperty   inner only: each host's tabIndex property, which no attribute sets
+      Tests  6 passed (6)
+ Test Files  3 passed (3)
+PROBE Chrome/158.0.0.0 host {"tab":["m1","after"],"shiftTab":["m1","before"],"scriptFocusOfOther":"m2","keyFocus":"m2","keyFocusThenTab":"after","keyFocusThenShiftTab":"m2","clickOfOther":"m2","tabWithNoStop":["after"]}
+PROBE Chrome/158.0.0.0 inner {"tab":["m1","after"],"shiftTab":["m1","before"],"scriptFocusOfOther":"m2","keyFocus":"m2","keyFocusThenTab":"after","keyFocusThenShiftTab":"m2","clickOfOther":"m2","tabWithNoStop":["after"],"pageZeroOnOther":["m1","after"],"pageMinusOneOnStop":["after"],"hostTabIndexProperty":[-1,-1,-1]}
+PROBE Firefox/159.0 host {"tab":["m1","after"],"shiftTab":["m1","before"],"scriptFocusOfOther":"m2","keyFocus":"m2","keyFocusThenTab":"after","keyFocusThenShiftTab":"m2","clickOfOther":"m2","tabWithNoStop":["after"]}
+PROBE Firefox/159.0 inner {"tab":["m1","after"],"shiftTab":["m1","before"],"scriptFocusOfOther":"m2","keyFocus":"m2","keyFocusThenTab":"after","keyFocusThenShiftTab":"m2","clickOfOther":"m2","tabWithNoStop":["after"],"pageZeroOnOther":["m1","after"],"pageMinusOneOnStop":["after"],"hostTabIndexProperty":[-1,-1,-1]}
+PROBE Version/27.2 host {"tab":["m1","after"],"shiftTab":["m1","before"],"scriptFocusOfOther":"m2","keyFocus":"m2","keyFocusThenTab":"after","keyFocusThenShiftTab":"m2","clickOfOther":"m2","tabWithNoStop":["after"]}
+PROBE Version/27.2 inner {"tab":["m1","after"],"shiftTab":["m1","before"],"scriptFocusOfOther":"m2","keyFocus":"m2","keyFocusThenTab":"after","keyFocusThenShiftTab":"m2","clickOfOther":"m2","tabWithNoStop":["after"],"pageZeroOnOther":["m1","after"],"pageMinusOneOnStop":["after"],"hostTabIndexProperty":[-1,-1,-1]}
+
+# Reading
+# - In Chromium 158, Firefox 159 and WebKit 27.2 (Safari 27.2), RD-20's floor, every read that both modes make is the same
+#   in both. A member whose inner control has tabindex="-1" is skipped by Tab and Shift+Tab, and is still focused by a
+#   script's focus() on its host, by a pointer's click, and by the group's key, which gives it the tab stop before it
+#   focuses it. P-1 holds: the member can take itself out of the tab order inside its own shadow tree.
+# - The page's own tabindex on a member's host doesn't undo the member's: tabindex="0" on a host whose control has
+#   tabindex="-1" leaves it out of the tab order, because a delegatesFocus host isn't a tab stop of its own. A page's
+#   tabindex="-1" on the tab stop's host takes the member out of the tab order, which is the page's choice.
+# - A host with no tabindex attribute reads tabIndex -1 in each engine, the tab stop's included. A row that reads a
+#   member's tabIndex can't tell the tab stop under the repair.

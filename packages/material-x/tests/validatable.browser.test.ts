@@ -45,8 +45,8 @@ const TEXT_FIELD_CASES: ReadonlyArray<
 
 const CASES: readonly ValidatableCase[] = [
   ...TEXT_FIELD_CASES,
-  { tag: 'mx-checkbox', control: '#input', role: 'checkbox' },
-  { tag: 'mx-radio', control: '#input', role: 'radio' },
+  { tag: 'mx-checkbox', control: null, role: 'checkbox' },
+  { tag: 'mx-radio', control: null, role: 'radio' },
   { tag: 'mx-switch-button', control: '.host', role: 'switch' },
   { tag: 'mx-switch-icon-button', control: '.host', role: 'switch' },
   { tag: 'mx-switch', control: null, role: 'switch' },

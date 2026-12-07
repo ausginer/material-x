@@ -1,0 +1,31 @@
+$ node review-probe.ts   # packages/vite-custom-element-assets, at 2cada6ca1, plugins built
+A export-star barrel, descriptor read as a value: FAILED MISSING_EXPORT /a/use.ts
+  [MISSING_EXPORT] "$ripple" is not exported by "index.ts".
+     ╭─[ use.ts:1:10 ]
+     │
+
+A2 named re-export barrel, descriptor read as a value: FAILED PLUGIN_ERROR /a2/index.ts
+  trait-flattener (part-reference): $ripple is a part's descriptor, which is imported from the module that declares it and never re-exported
+
+B two parts share a sub-part: FAILED PLUGIN_ERROR /b/host.ts
+  trait-flattener (part-duplicate): two parts of the composition are named c
+
+C namespace of a part module passed whole: BUILT
+// \0rolldown/runtime.js
+var __defProp = Object.defineProperty;
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
+	for (var name in all) __defProp(target, name, {
+		get: all[name],
+		enumerable: true
+	});
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
+};
+// use.ts
+console.log(/* @__PURE__ */ __exportAll({}));
+
+
+D one part in two decorators of one class: FAILED PLUGIN_ERROR /d/host.ts
+  trait-flattener (part-duplicate): $ripple is listed twice
+

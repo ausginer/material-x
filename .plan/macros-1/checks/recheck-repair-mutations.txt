@@ -1,0 +1,19 @@
+static block as a var scope: KILLED 1
+  × should expand the decorator when a var in another class static block binds the name 1ms
+namespace body in isShadowed: KILLED 1
+  × should stay as written when a const of a namespace binds it, and the import stays 5ms
+namespace body read as value: KILLED 2
+  × should stay as written when a const of a namespace binds it, and the import stays 6ms
+  × should keep the import that a namespace reads as a value 2ms
+enclosing class name: KILLED 1
+  × should stay as written when an enclosing class name binds it, and the import stays 5ms
+function expression name: KILLED 1
+  × should stay as written when a function expression own name binds it, and the import stays 3ms
+switch: KILLED 1
+  × should stay as written when a const of a switch case binds it, and the import stays 5ms
+for: KILLED 1
+  × should stay as written when a let of a for binds it, and the import stays 3ms
+for-of: KILLED 1
+  × should stay as written when a const of a for-of binds it, and the import stays 5ms
+static block var in isShadowed: KILLED 1
+  × should stay as written when a var of a static block binds it, and the import stays 6ms

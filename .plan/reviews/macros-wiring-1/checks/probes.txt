@@ -1,0 +1,101 @@
+# Feature proof of #596 at 0632e9e1d: the reviewer's readings, local container, Node 26.13.1.
+
+## A module with @bind, run by a test project
+# probes/bind-node.node.test.ts.txt and probes/zz-probe-counter.ts.txt, copied into the package's tests/ and run with
+# aube exec just test <file>, then deleted. The test reports its line through an assertion that fails on purpose.
+tproc, node project:       Received: "SyntaxError: Invalid or unexpected token"
+material-x, node project:  Received: "SyntaxError: Invalid or unexpected token"
+core, browser project, Chromium (the same files, renamed .browser.test.ts): Received: "detached call returned 1"
+
+## @ydinjs/vite-traits-plugin's typecheck from a clean tree
+# aube run clean:build, then tsrs -p tsconfig.json --noEmit in packages/vite-traits-plugin.
+at 0632e9e1d:
+  ../../.scripts/vite-config.ts(7,24): error TS2307: Cannot find module '@ydinjs/macros/vite' or its corresponding type declarations.
+  ../../.scripts/vite-config.ts(12,8): error TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+  ../../.scripts/vite-config.ts(13,34): error TS2307: Cannot find module '@ydinjs/vite-traits-plugin' or its corresponding type declarations.
+with .scripts/vite-config.ts as at 993d5cd51:
+  ../../.scripts/vite-config.ts(11,8): error TS2307: Cannot find module '@ydinjs/vite-custom-element-assets' or its corresponding type declarations.
+  ../../.scripts/vite-config.ts(12,34): error TS2307: Cannot find module '@ydinjs/vite-traits-plugin' or its corresponding type declarations.
+the root's aube exec just typecheck, after aube run clean:build, at 0632e9e1d: exit 0, NX 20 tasks: 20 succeeded
+
+## core's tests/bind.browser.test.ts, MX_TEST_ENGINES=<engine> aube exec just test tests/bind.browser.test.ts in packages/core
+unmutated chromium: Test Files 1 passed (1); Tests 2 passed (2)
+unmutated firefox:  Test Files 1 passed (1); Tests 2 passed (2)
+unmutated webkit:   Test Files 1 passed (1); Tests 2 passed (2)
+# Mutation: createViteConfig's plugins: [macros()] replaced with plugins: [].
+mutated chromium: Test Files 1 failed (1); Tests no tests; Error: Failed to import test file ...; Caused by: SyntaxError: Invalid or unexpected token
+mutated firefox:  Test Files 1 failed (1); Tests no tests; Error: Failed to import test file ...; Caused by: SyntaxError: illegal character U+0040
+mutated webkit:   Test Files 1 failed (1); Tests no tests; Error: Failed to import test file ...; Caused by: SyntaxError: Invalid character: '@'
+
+## The implementer's tsdown probe, node ../../.plan/macros-wiring-1/probes/tsdown-library.ts in packages/core
+# Its output and the CONTROL=1 output are identical to checks/tsdown-library.txt in the implementer's record.
+plugins: [
+  'ydinjs-macros',
+  'ydinjs-macros:strip',
+  'trait-attributes',
+  'trait-flattener',
+  'tsdown:drop-empty-chunks',
+  'tsdown:class-var-cleanup'
+]
+--- counter.js
+// tests/.probe-bind/counter.ts
+var Counter = class {
+	increment = this.increment.bind(this);
+	#decrement = this.#decrement_1.bind(this);
+	count = 0;
+	increment() {
+		return this.count += 1;
+	}
+	#decrement_1() {
+		return this.count -= 1;
+	}
+	get decrement() {
+		return this.#decrement;
+	}
+};
+export { Counter };
+
+--- counter.d.ts
+export declare class Counter {
+  #private;
+  count: number;
+  increment(): number;
+  get decrement(): () => number;
+}
+detached increment(): 1 decrement(): 0
+--- CONTROL=1
+plugins: [
+  'trait-attributes',
+  'trait-flattener',
+  'tsdown:drop-empty-chunks',
+  'tsdown:class-var-cleanup'
+]
+--- counter.js
+import { bind } from "./macros/bind.js";
+// tests/.probe-bind/counter.ts
+var Counter = class {
+	count = 0;
+	@bind increment() {
+		return this.count += 1;
+	}
+	@bind #decrement() {
+		return this.count -= 1;
+	}
+	get decrement() {
+		return this.#decrement;
+	}
+};
+export { Counter };
+
+--- counter.d.ts
+export declare class Counter {
+  #private;
+  count: number;
+  increment(): number;
+  get decrement(): () => number;
+}
+build failed: Invalid or unexpected token
+
+## @ydinjs/macros' suite, aube exec just test in packages/macros: Test Files 4 passed (4); Tests 111 passed (111)
+## nx graph: @ydinjs/macros -> [@ydinjs/vite-traits-plugin]; @ydinjs/core -> [@ydinjs/macros, @ydinjs/vite-traits-plugin, size-limit-preset-rolldown];
+##           @ydinjs/tproc -> [@ydinjs/core, @ydinjs/macros, @ydinjs/vite-traits-plugin]; @ydinjs/vite-traits-plugin -> []

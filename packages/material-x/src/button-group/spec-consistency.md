@@ -26,7 +26,7 @@ Structure, variants, sizing model, connected corner morphing, and the standard p
 | Sizes | XS, S, M, L, XL | `size` = xsmall / small / medium / large / xlarge | ✅ |
 | Shapes | Round, square | `shape` = round / square (forwarded to buttons) | ✅ |
 | Selection | Single / multi-select | group `value` + `mx-switch-button` / `mx-switch-icon-button` | ✅ |
-| Color | Group has no color; uses button color styles | Group is an invisible container; `color` is forwarded to child buttons via context | ✅ |
+| Color | Group has no color; uses button color styles | Group is an invisible container; `color` is given to child buttons through their package-internal receivers | ✅ |
 
 ### Connected group — padding & corner morphing (measured)
 

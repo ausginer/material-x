@@ -2,29 +2,21 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import type { CheckableProps } from '@ydinjs/core/traits/checkable.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import type { DisableableProps } from '@ydinjs/core/traits/disableable.js';
-import type { NameableProps } from '@ydinjs/core/traits/nameable.js';
-import type { ValidatableProps } from '@ydinjs/core/traits/validatable.js';
-import type { ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import type { EmptyObject } from 'type-fest';
-import { useRipple } from '../core/animations/ripple/ripple.ts';
+import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
 import {
-  type HostCheckableCoreTraits,
-  useHostCheckableBehavior,
-  useHostCheckableCore,
-} from '../core/elements/HostCheckableCore.ts';
+  type CheckableCoreProps,
+  type CheckableCoreTraits,
+  useCheckableBehavior,
+  useCheckableCore,
+} from '../core/elements/CheckableCore.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
-import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import switchTemplate from './switch.tpl.html' with { type: 'html' };
 
-export type SwitchProperties = CheckableProps &
-  ValuableProps &
-  DisableableProps &
-  NameableProps &
-  ValidatableProps;
+export type SwitchProperties = CheckableCoreProps;
 export type SwitchEvents = Readonly<{
   change: Event;
   input: Event;
@@ -35,7 +27,7 @@ export type SwitchCSSProperties = EmptyObject;
 
 const SwitchConstructor: Composed<
   ControlledElementConstructor,
-  HostCheckableCoreTraits
+  CheckableCoreTraits
 > = compose(ControlledElement);
 
 /**
@@ -99,21 +91,19 @@ const SwitchConstructor: Composed<
  * @event invalid - Fired at the switch when a validity check finds it
  *   invalid. It doesn't bubble and is cancelable.
  */
+@withParts($ripple)
 export default class Switch extends SwitchConstructor {
   static override formAssociated = true;
 
   constructor() {
     super();
 
-    const root = useHostCheckableCore(
-      this,
-      [switchTemplate],
-      { role: 'switch' },
-      [pressTargetStyles, defaultStyles],
-    );
+    const root = useCheckableCore(this, [switchTemplate], { role: 'switch' }, [
+      defaultStyles,
+    ]);
     const activator = root.querySelector<HTMLButtonElement>('#activator')!;
     const handle = root.querySelector<HTMLElement>('.handle')!;
-    useHostCheckableBehavior(this, activator, handle, ['Enter']);
+    useCheckableBehavior(this, activator, handle, ['Enter'], true);
 
     // The press wave is drawn on the state layer, the handle's box.
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, handle);

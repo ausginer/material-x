@@ -1,0 +1,160 @@
+# Feature proof of #577 at 7ef192269: each mutation applied alone to packages/material-x/src, the row's file run with -t on its rows, one engine at a time, the sources restored (probes/mutate.mjs.txt, probes/run-mutations.sh.txt).
+# Engine selected with MX_TEST_ENGINES=<engine>; vitest run -c vitest.config.ts <file> -t <pattern>.
+
+== chromium role-checkbox (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox": Tests  11 failed | 5 passed | 15 skipped (31)
+   × should be a checkbox, unchecked until checked 65ms
+   × should be disabled in a disabled fieldset 83ms
+   × should be invalid while error is set 85ms
+   × should be mixed while indeterminate, and follow checked once cleared 82ms
+   × should be one checkbox named by a <label for> 87ms
+   × should be one checkbox named by a host aria-label 230ms
+   × should be one checkbox named by a host aria-labelledby 83ms
+   × should be one checkbox named by a wrapping <label> 82ms
+   × should follow checked with its checked state 83ms
+   × should have no node between the checkbox and its parent 90ms
+   × should have no node inside the checkbox 76ms
+== chromium role-radio (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-radio": Tests  10 failed | 5 passed | 16 skipped (31)
+   × should be a radio, unchecked until checked 58ms
+   × should be disabled in a disabled fieldset 81ms
+   × should be invalid while error is set 91ms
+   × should be one radio named by a <label for> 86ms
+   × should be one radio named by a host aria-label 206ms
+   × should be one radio named by a host aria-labelledby 86ms
+   × should be one radio named by a wrapping <label> 83ms
+   × should follow checked with its checked state 86ms
+   × should have no node between the radio and its parent 87ms
+   × should have no node inside the radio 77ms
+== chromium activator-visible (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox": Tests  2 failed | 14 passed | 15 skipped (31)
+   × should have no element in its shadow tree that takes focus or has a role 54ms
+   × should have no node inside the checkbox 129ms
+== chromium mixed-branch (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  2 failed | 1 passed | 13 skipped (16)
+   × should be mixed when indeterminate is set while checked 67ms
+   × should be mixed while indeterminate, with checked unset and set 323ms
+== chromium handler-order (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  1 failed | 2 passed | 13 skipped (16)
+   × should be mixed while indeterminate, with checked unset and set 237ms
+== chromium delegates-focus (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "focus": Tests  12 failed | 9 passed | 91 skipped (112)
+   × should be reached by Tab 264ms
+   × should be reached by Tab 73ms
+   × should be reached by Tab 74ms
+   × should not delegate focus 64ms
+   × should not delegate focus 69ms
+   × should take focus by focus(), with no focused element in its shadow root 53ms
+   × should take focus by focus(), with no focused element in its shadow root 68ms
+   × should take focus by focus(), with no focused element in its shadow root 87ms
+   × should take focus on a press with no ring 126ms
+   × should take focus on a press with no ring 133ms
+   × should take focus on a press with no ring 136ms
+== chromium enter-checkbox (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-checkbox other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on Enter 356ms
+== chromium enter-radio (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on Enter 331ms
+== chromium radio-fires (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio checked activation": Tests  1 failed | 111 skipped (112)
+   × should fire click and neither input nor change while checked 368ms
+== chromium part-impl (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "part impl": Tests  1 failed | 1 passed | 29 skipped (31)
+   × should have no part impl 213ms
+== chromium arrow-radio (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on ArrowDown 174ms
+== chromium no-focus-move (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "focus": Tests  3 failed | 18 passed | 91 skipped (112)
+   × should take focus on a press with no ring 104ms
+   × should take focus on a press with no ring 112ms
+   × should take focus on a press with no ring 198ms
+== chromium space-guard (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "Space": Tests  6 failed | 12 passed | 94 skipped (112)
+   × should fire nothing at the keyup after a blur while Space is held 85ms
+   × should fire nothing at the keyup after a blur while Space is held 95ms
+   × should fire nothing at the keyup after a blur while Space is held 97ms
+   × should fire nothing when Space went down elsewhere 195ms
+   × should fire nothing when Space went down elsewhere 88ms
+   × should fire nothing when Space went down elsewhere 91ms
+== chromium after-content (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox accessibility tree": Tests  1 failed | 8 passed | 22 skipped (31)
+   × should have no node inside the checkbox 178ms
+== firefox role-checkbox (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox": Tests  1 failed | 5 passed | 25 skipped (31)
+   × should be a checkbox, unchecked until checked 288ms
+== firefox role-radio (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-radio": Tests  1 failed | 5 passed | 25 skipped (31)
+   × should be a radio, unchecked until checked 266ms
+== firefox activator-visible (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox": Tests  1 failed | 5 passed | 25 skipped (31)
+   × should have no element in its shadow tree that takes focus or has a role 213ms
+== firefox mixed-branch (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  2 failed | 1 passed | 13 skipped (16)
+   × should be mixed when indeterminate is set while checked 187ms
+   × should be mixed while indeterminate, with checked unset and set 242ms
+== firefox handler-order (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  1 failed | 2 passed | 13 skipped (16)
+   × should be mixed while indeterminate, with checked unset and set 207ms
+== firefox delegates-focus (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "focus": Tests  12 failed | 9 passed | 91 skipped (112)
+   × should be reached by Tab 130ms
+   × should be reached by Tab 254ms
+   × should be reached by Tab 73ms
+   × should not delegate focus 113ms
+   × should not delegate focus 114ms
+   × should not delegate focus 137ms
+   × should take focus by focus(), with no focused element in its shadow root 106ms
+   × should take focus by focus(), with no focused element in its shadow root 190ms
+   × should take focus by focus(), with no focused element in its shadow root 60ms
+   × should take focus on a press with no ring 110ms
+   × should take focus on a press with no ring 139ms
+   × should take focus on a press with no ring 85ms
+== firefox enter-checkbox (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-checkbox other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on Enter 361ms
+== firefox enter-radio (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on Enter 361ms
+== firefox radio-fires (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio checked activation": Tests  1 failed | 111 skipped (112)
+   × should fire click and neither input nor change while checked 265ms
+== firefox part-impl (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "part impl": Tests  1 failed | 1 passed | 29 skipped (31)
+   × should have no part impl 552ms
+== firefox arrow-radio (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on ArrowDown 245ms
+== firefox no-focus-move (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "focus": Tests  3 failed | 18 passed | 91 skipped (112)
+   × should take focus on a press with no ring 104ms
+   × should take focus on a press with no ring 121ms
+   × should take focus on a press with no ring 203ms
+== firefox space-guard (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "Space": Tests  6 failed | 12 passed | 94 skipped (112)
+   × should fire nothing at the keyup after a blur while Space is held 253ms
+   × should fire nothing at the keyup after a blur while Space is held 272ms
+   × should fire nothing at the keyup after a blur while Space is held 340ms
+   × should fire nothing when Space went down elsewhere 141ms
+   × should fire nothing when Space went down elsewhere 241ms
+   × should fire nothing when Space went down elsewhere 89ms
+== webkit role-checkbox (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox": Tests  1 failed | 5 passed | 25 skipped (31)
+   × should be a checkbox, unchecked until checked 443ms
+== webkit role-radio (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-radio": Tests  1 failed | 5 passed | 25 skipped (31)
+   × should be a radio, unchecked until checked 689ms
+== webkit activator-visible (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox": Tests  1 failed | 5 passed | 25 skipped (31)
+   × should have no element in its shadow tree that takes focus or has a role 290ms
+== webkit mixed-branch (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  2 failed | 1 passed | 13 skipped (16)
+   × should be mixed when indeterminate is set while checked 161ms
+   × should be mixed while indeterminate, with checked unset and set 397ms
+== webkit handler-order (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  1 failed | 2 passed | 13 skipped (16)
+   × should be mixed while indeterminate, with checked unset and set 371ms
+== webkit delegates-focus (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "focus": Tests  12 failed | 9 passed | 91 skipped (112)
+   × should be reached by Tab 114ms
+   × should be reached by Tab 395ms
+   × should be reached by Tab 90ms
+   × should not delegate focus 130ms
+   × should not delegate focus 161ms
+   × should not delegate focus 99ms
+   × should take focus by focus(), with no focused element in its shadow root 129ms
+   × should take focus by focus(), with no focused element in its shadow root 78ms
+   × should take focus by focus(), with no focused element in its shadow root 95ms
+   × should take focus on a press with no ring 123ms
+   × should take focus on a press with no ring 175ms
+   × should take focus on a press with no ring 191ms
+== webkit enter-checkbox (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-checkbox other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on Enter 499ms
+== webkit enter-radio (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on Enter 411ms
+== webkit radio-fires (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio checked activation": Tests  1 failed | 111 skipped (112)
+   × should fire click and neither input nor change while checked 441ms
+== webkit part-impl (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "part impl": Tests  1 failed | 1 passed | 29 skipped (31)
+   × should have no part impl 354ms
+== webkit arrow-radio (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   × should fire nothing on ArrowDown 214ms
+== webkit no-focus-move (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "focus": Tests  3 failed | 18 passed | 91 skipped (112)
+   × should take focus on a press with no ring 141ms
+   × should take focus on a press with no ring 148ms
+   × should take focus on a press with no ring 233ms
+== webkit space-guard (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "Space": Tests  6 failed | 12 passed | 94 skipped (112)
+   × should fire nothing at the keyup after a blur while Space is held 124ms
+   × should fire nothing at the keyup after a blur while Space is held 139ms
+   × should fire nothing at the keyup after a blur while Space is held 159ms
+   × should fire nothing when Space went down elsewhere 132ms
+   × should fire nothing when Space went down elsewhere 189ms
+   × should fire nothing when Space went down elsewhere 392ms
+== done chromium firefox webkit

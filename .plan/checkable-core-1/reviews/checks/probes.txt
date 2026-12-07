@@ -1,0 +1,234 @@
+# Feature proof of #577 at 7ef192269: the plan's three probes, adapted to read the built mx-checkbox and mx-radio without the role override, and the reviewer's outline probe. Run as node <probe>.ts <packages/material-x> <engine> after aube exec just build in packages/core and packages/material-x, one engine at a time.
+
+## host-model, chromium
+# engine chromium
+  roles cb-al=checkbox/false,cb-lb=checkbox/false,cb-for=checkbox/false,cb-wrap=checkbox/false,ra-al=radio/false,ra-lb=radio/false,ra-for=radio/false,ra-wrap=radio/false,cb-mixed=checkbox/mixed,cb-mixed-off=checkbox/mixed,cb-states=checkbox/true,ra-states=radio/true,cb-fs=checkbox/false,ra-fs=radio/false
+  cb-al host           {"role":"checkbox","name":"cb aria-label","ignored":false,"invalid":"false","checked":"false"}
+  cb-lb host           {"role":"checkbox","name":"cb aria-labelledby","ignored":false,"invalid":"false","checked":"false"}
+  cb-for host          {"role":"checkbox","name":"cb label for","ignored":false,"invalid":"false","checked":"false"}
+  cb-wrap host         {"role":"checkbox","name":"cb wrapping label","ignored":false,"invalid":"false","checked":"false"}
+  ra-al host           {"role":"radio","name":"ra aria-label","ignored":false,"invalid":"false","checked":"false"}
+  ra-lb host           {"role":"radio","name":"ra aria-labelledby","ignored":false,"invalid":"false","checked":"false"}
+  ra-for host          {"role":"radio","name":"ra label for","ignored":false,"invalid":"false","checked":"false"}
+  ra-wrap host         {"role":"radio","name":"ra wrapping label","ignored":false,"invalid":"false","checked":"false"}
+  cb-wrap activator    {"role":"none","name":"","ignored":true}
+  ra-wrap activator    {"role":"none","name":"","ignored":true}
+  cb-mixed host        {"role":"checkbox","name":"cb mixed","ignored":false,"invalid":"false","checked":"mixed"}
+  cb-mixed-off host    {"role":"checkbox","name":"cb mixed unchecked","ignored":false,"invalid":"false","checked":"mixed"}
+  cb-states host       {"role":"checkbox","name":"cb states","ignored":false,"disabled":true,"invalid":"true","checked":"true"}
+  ra-states host       {"role":"radio","name":"ra states","ignored":false,"disabled":true,"invalid":"true","checked":"true"}
+  cb-fs host           {"role":"checkbox","name":"cb fieldset","ignored":false,"disabled":true,"invalid":"false","checked":"false"}
+  ra-fs host           {"role":"radio","name":"ra fieldset","ignored":false,"disabled":true,"invalid":"false","checked":"false"}
+  native mixed         {"role":"checkbox","name":"native mixed","ignored":false,"invalid":"false","checked":"mixed"}
+
+## host-model, firefox
+# engine firefox
+  roles cb-al=checkbox/false,cb-lb=checkbox/false,cb-for=checkbox/false,cb-wrap=checkbox/false,ra-al=radio/false,ra-lb=radio/false,ra-for=radio/false,ra-wrap=radio/false,cb-mixed=checkbox/mixed,cb-mixed-off=checkbox/mixed,cb-states=checkbox/true,ra-states=radio/true,cb-fs=checkbox/false,ra-fs=radio/false
+  cb-al host           {"role":"checkbox","name":"cb aria-label","required":"false","checked":"false"}
+  cb-lb host           {"role":"checkbox","name":"cb aria-labelledby","required":"false","checked":"false"}
+  cb-for host          {"role":"checkbox","name":"cb label for","required":"false","checked":"false"}
+  cb-wrap host         {"role":"checkbox","name":"cb wrapping label","required":"false","checked":"false"}
+  ra-al host           {"role":"radio","name":"ra aria-label","required":"false","checked":"false"}
+  ra-lb host           {"role":"radio","name":"ra aria-labelledby","required":"false","checked":"false"}
+  ra-for host          {"role":"radio","name":"ra label for","required":"false","checked":"false"}
+  ra-wrap host         {"role":"radio","name":"ra wrapping label","required":"false","checked":"false"}
+  cb-wrap activator    {"accessible":null}
+  ra-wrap activator    {"accessible":null}
+  cb-mixed host        {"role":"checkbox","name":"cb mixed","required":"false","checked":"mixed"}
+  cb-mixed-off host    {"role":"checkbox","name":"cb mixed unchecked","required":"false","checked":"mixed"}
+  cb-states host       {"role":"checkbox","name":"cb states","required":"true","checked":"true"}
+  ra-states host       {"role":"radio","name":"ra states","required":"true","checked":"true"}
+  cb-fs host           {"role":"checkbox","name":"cb fieldset","required":"false","checked":"false"}
+  ra-fs host           {"role":"radio","name":"ra fieldset","required":"false","checked":"false"}
+  native mixed         {"role":"checkbox","name":"native mixed","required":"false","checked":"mixed"}
+
+## host-model, webkit
+# engine webkit
+  roles cb-al=checkbox/false,cb-lb=checkbox/false,cb-for=checkbox/false,cb-wrap=checkbox/false,ra-al=radio/false,ra-lb=radio/false,ra-for=radio/false,ra-wrap=radio/false,cb-mixed=checkbox/mixed,cb-mixed-off=checkbox/mixed,cb-states=checkbox/true,ra-states=radio/true,cb-fs=checkbox/false,ra-fs=radio/false
+  cb-al host           {"exists":true,"role":"checkbox","name":"cb aria-label","required":false,"checked":"false"}
+  cb-lb host           {"exists":true,"role":"checkbox","name":"cb aria-labelledby","required":false,"checked":"false"}
+  cb-for host          {"exists":true,"role":"checkbox","name":"cb label for","required":false,"checked":"false"}
+  cb-wrap host         {"exists":true,"role":"checkbox","name":"cb wrapping label","required":false,"checked":"false"}
+  ra-al host           {"exists":true,"role":"radio","name":"ra aria-label","required":false,"checked":"false"}
+  ra-lb host           {"exists":true,"role":"radio","name":"ra aria-labelledby","required":false,"checked":"false"}
+  ra-for host          {"exists":true,"role":"radio","name":"ra label for","required":false,"checked":"false"}
+  ra-wrap host         {"exists":true,"role":"radio","name":"ra wrapping label","required":false,"checked":"false"}
+  cb-wrap activator    {"exists":true,"role":"button","name":"","ignored":true}
+  ra-wrap activator    {"exists":true,"role":"button","name":"","ignored":true}
+  cb-mixed host        {"exists":true,"role":"checkbox","name":"cb mixed","required":false,"checked":"mixed"}
+  cb-mixed-off host    {"exists":true,"role":"checkbox","name":"cb mixed unchecked","required":false,"checked":"mixed"}
+  cb-states host       {"exists":true,"role":"checkbox","name":"cb states","invalid":"true","required":true,"checked":"true","disabled":true}
+  ra-states host       {"exists":true,"role":"radio","name":"ra states","invalid":"true","required":true,"checked":"true","disabled":true}
+  cb-fs host           {"exists":true,"role":"checkbox","name":"cb fieldset","required":false,"checked":"false","disabled":true}
+  ra-fs host           {"exists":true,"role":"radio","name":"ra fieldset","required":false,"checked":"false","disabled":true}
+  native mixed         {"exists":true,"role":"checkbox","name":"native mixed","required":false,"checked":"mixed"}
+
+## enter, chromium
+# engine chromium 158.0.8127.18
+  mx-checkbox, a submit button         focus itself  []
+  mx-checkbox, no submit button        focus itself  []
+  mx-radio, a submit button            focus itself  []
+  mx-radio, no submit button           focus itself  []
+  mx-switch, a submit button           focus itself  ["click","input","change"]
+  mx-switch, no submit button          focus itself  ["click","input","change"]
+  native checkbox, a submit button     focus itself  ["submit"]
+  native checkbox, no submit button    focus itself  []
+  native radio, a submit button        focus itself  ["submit"]
+  native radio, no submit button       focus itself  []
+
+## enter, firefox
+# engine firefox 159.0
+  mx-checkbox, a submit button         focus itself  []
+  mx-checkbox, no submit button        focus itself  []
+  mx-radio, a submit button            focus itself  []
+  mx-radio, no submit button           focus itself  []
+  mx-switch, a submit button           focus itself  ["click","input","change"]
+  mx-switch, no submit button          focus itself  ["click","input","change"]
+  native checkbox, a submit button     focus itself  ["submit"]
+  native checkbox, no submit button    focus itself  []
+  native radio, a submit button        focus itself  ["submit"]
+  native radio, no submit button       focus itself  []
+
+## enter, webkit
+# engine webkit 27.2
+  mx-checkbox, a submit button         focus itself  []
+  mx-checkbox, no submit button        focus itself  []
+  mx-radio, a submit button            focus itself  []
+  mx-radio, no submit button           focus itself  []
+  mx-switch, a submit button           focus itself  ["click","input","change"]
+  mx-switch, no submit button          focus itself  ["click","input","change"]
+  native checkbox, a submit button     focus itself  ["submit"]
+  native checkbox, no submit button    focus itself  []
+  native radio, a submit button        focus itself  ["submit"]
+  native radio, no submit button       focus itself  []
+
+## arrows, chromium
+# engine chromium 158.0.8127.18
+  mx-checkbox, alone             focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowRight [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself Home       [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself End        [] {"first":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself End        [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowRight [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself Home       [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself End        [] {"first":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself End        [] {"first":false,"second":false,"focus":"first"}
+  native radio, alone            focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowRight [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself Home       [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself End        [] {"first":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowDown  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowRight ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowUp    ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowLeft  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself End        [] {"first":false,"second":false,"focus":"first"}
+
+## arrows, firefox
+# engine firefox 159.0
+  mx-checkbox, alone             focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowRight [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself Home       [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself End        [] {"first":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself End        [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowRight [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself Home       [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself End        [] {"first":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself End        [] {"first":false,"second":false,"focus":"first"}
+  native radio, alone            focus itself ArrowDown  ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself ArrowRight ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself ArrowUp    ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself ArrowLeft  ["click0","input0","change0"] {"first":true,"focus":"first"}
+  native radio, alone            focus itself Home       [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself End        [] {"first":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowDown  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowRight ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowUp    ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowLeft  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself End        [] {"first":false,"second":false,"focus":"first"}
+
+## arrows, webkit
+# engine webkit 27.2
+  mx-checkbox, alone             focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowRight [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself Home       [] {"first":false,"focus":"first"}
+  mx-checkbox, alone             focus itself End        [] {"first":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-checkbox, with a sibling    focus itself End        [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowRight [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself Home       [] {"first":false,"focus":"first"}
+  mx-radio, alone                focus itself End        [] {"first":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowDown  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowRight [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  mx-radio, with a sibling       focus itself End        [] {"first":false,"second":false,"focus":"first"}
+  native radio, alone            focus itself ArrowDown  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowRight [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowUp    [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself ArrowLeft  [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself Home       [] {"first":false,"focus":"first"}
+  native radio, alone            focus itself End        [] {"first":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowDown  ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowRight ["click1","input1","change1"] {"first":false,"second":true,"focus":"second"}
+  native radio, with a sibling   focus itself ArrowUp    [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself ArrowLeft  [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself Home       [] {"first":false,"second":false,"focus":"first"}
+  native radio, with a sibling   focus itself End        [] {"first":false,"second":false,"focus":"first"}
+
+## outline, the three engines
+# engine chromium 158.0.8127.18
+  {"tag":"mx-checkbox","focused":true,"focusVisible":true,"hostOutline":"auto 1px rgb(16, 16, 16)"}
+  {"tag":"mx-radio","focused":true,"focusVisible":true,"hostOutline":"auto 1px rgb(16, 16, 16)"}
+  {"tag":"mx-switch","focused":true,"focusVisible":true,"hostOutline":"solid 3px rgb(88, 98, 73)"}
+# engine firefox 159.0
+  {"tag":"mx-checkbox","focused":true,"focusVisible":true,"hostOutline":"auto 1px rgb(0, 0, 0)"}
+  {"tag":"mx-radio","focused":true,"focusVisible":true,"hostOutline":"auto 1px rgb(0, 0, 0)"}
+  {"tag":"mx-switch","focused":true,"focusVisible":true,"hostOutline":"solid 3px rgb(88, 98, 73)"}
+# engine webkit 27.2
+  {"tag":"mx-checkbox","focused":true,"focusVisible":true,"hostOutline":"auto 3px rgb(0, 0, 0)"}
+  {"tag":"mx-radio","focused":true,"focusVisible":true,"hostOutline":"auto 3px rgb(0, 0, 0)"}
+  {"tag":"mx-switch","focused":true,"focusVisible":true,"hostOutline":"solid 3px rgb(88, 98, 73)"}

@@ -1,0 +1,18 @@
+chromium en hyphens: auto, Internationalization in 64px: Internationalization, scrollWidth 111
+chromium en hyphens: auto, Internationalization in 96px: Internationalization, scrollWidth 111
+chromium en-US hyphens: auto, Internationalization in 64px: Internationalization, scrollWidth 111
+chromium de hyphens: auto, Donaudampfschifffahrtsgesellschaft in 96px: Donaudampfs / chifffahrtsges / ellschaft, scrollWidth 96
+chromium de hyphens: manual, Donaudampfschifffahrtsgesellschaft in 96px: Donaudampfschifffahrtsgesellschaft, scrollWidth 207
+chromium de hyphens: auto, Internationalisierung in 64px: Internation / alisierung, scrollWidth 64
+firefox en hyphens: auto, Internationalization in 64px: Internationalization, scrollWidth 110
+firefox en hyphens: auto, Internationalization in 96px: Internationalization, scrollWidth 110
+firefox en-US hyphens: auto, Internationalization in 64px: Internationalization, scrollWidth 110
+firefox de hyphens: auto, Donaudampfschifffahrtsgesellschaft in 96px: Donaudampf / schifffahrtsge / sellschaft, scrollWidth 96
+firefox de hyphens: manual, Donaudampfschifffahrtsgesellschaft in 96px: Donaudampfschifffahrtsgesellschaft, scrollWidth 206
+firefox de hyphens: auto, Internationalisierung in 64px: Internatio / nalisierung, scrollWidth 64
+webkit en hyphens: auto, Internationalization in 64px: Internationalization, scrollWidth 110
+webkit en hyphens: auto, Internationalization in 96px: Internationalization, scrollWidth 110
+webkit en-US hyphens: auto, Internationalization in 64px: Internationalization, scrollWidth 110
+webkit de hyphens: auto, Donaudampfschifffahrtsgesellschaft in 96px: Donaudampfschifffahrtsgesellschaft, scrollWidth 206
+webkit de hyphens: manual, Donaudampfschifffahrtsgesellschaft in 96px: Donaudampfschifffahrtsgesellschaft, scrollWidth 206
+webkit de hyphens: auto, Internationalisierung in 64px: Internationalisierung, scrollWidth 117

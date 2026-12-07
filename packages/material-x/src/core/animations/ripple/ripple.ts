@@ -16,7 +16,9 @@ import {
   use,
   type ControlledElement,
 } from '@ydinjs/core/element.js';
+import { definePart, type Part } from '@ydinjs/core/parts.js';
 import { identity } from '../../utils/fns.ts';
+import rippleTemplate from './ripple.tpl.html' with { type: 'html' };
 import css from './styles/main.css.ts' with { type: 'css' };
 
 type Point = Readonly<{
@@ -178,6 +180,12 @@ function shouldReactToEvent(
   const isPrimaryButton = event.buttons === 1;
   return isTouch(event) || isPrimaryButton;
 }
+
+/**
+ * The ripple's element, `<div class="ripple">`, which a template places with
+ * `<!--#ripple-->` and the class lists with `@withParts($ripple)`.
+ */
+export const $ripple: Part<'ripple'> = definePart('ripple', rippleTemplate);
 
 /**
  * Draws the press ripple on `rippleElement`, the component's own `.ripple`

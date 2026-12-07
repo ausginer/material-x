@@ -53,11 +53,11 @@
 }
 
 /*
- * Vertical: the icon centred in the indicator, and the label below it, inside
- * the item's inline padding. The tracks have fixed sizes, so that in a bar
+ * Vertical: the icon centred in the indicator, and the label below it, as wide
+ * as the item. The tracks have fixed sizes, so that in a bar
  * made taller by another item's label, the item keeps its content at the top.
  */
-:host(:state(vertical)) {
+:host(:not(:state(layout-horizontal))) {
   .host {
     grid-template-columns: minmax(0, 1fr) var(--_item-icon-size) minmax(0, 1fr);
     grid-template-rows:
@@ -73,7 +73,6 @@
     align-content: start;
     min-block-size: var(--_item-container-height, auto);
     padding-block: var(--_container-between-space);
-    padding-inline: var(--_leading-space, 0) var(--_trailing-space, 0);
   }
 
   .indicator {
@@ -97,7 +96,7 @@
  * indicator over the item's block size, which a wrapped label makes taller
  * than the indicator's own.
  */
-:host(:state(horizontal)) {
+:host(:state(layout-horizontal)) {
   .host {
     grid-template-columns:
       var(--_active-indicator-leading-space) var(--_item-icon-size)
@@ -218,7 +217,11 @@
   color: var(--_icon-color);
 }
 
-/* The label wraps, and is never cut or truncated. */
+/*
+ * The label wraps between words, and is never cut or truncated. A word wider
+ * than the label is hyphenated where the engine hyphenates the content's
+ * language, and otherwise breaks between any two letters.
+ */
 .label {
   position: relative;
   display: block;
@@ -231,6 +234,7 @@
   letter-spacing: var(--_label-text-font-font-tracking);
   text-align: center;
   overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /*
@@ -294,7 +298,7 @@
     }
   }
 
-  :host(:state(selected):state(horizontal)) .label {
+  :host(:state(selected):state(layout-horizontal)) .label {
     color: HighlightText;
     forced-color-adjust: none;
 

@@ -1,0 +1,46 @@
+$ node ../../.plan/macros-1/probes/post-strip.ts   # from packages/macros, at 15ec71c8d, Node 26.13.1, tsdown 0.23.7, rolldown 1.3.2
+## 1. tsdown with macros() and a post strip
+
+// example/lib/src/public.ts
+/**
+* `@bind` on a public method. tsdown fails to build it: rolldown refuses the
+* expansion's field beside the method of the same name in a `.ts` module.
+*/
+var PublicCounter = class {
+	increment = this.increment.bind(this);
+	count = 0;
+	increment() {
+		this.count += 1;
+		return this.count;
+	}
+};
+export { PublicCounter };
+
+/**
+ * `@bind` on a public method. tsdown fails to build it: rolldown refuses the
+ * expansion's field beside the method of the same name in a `.ts` module.
+ */
+export declare class PublicCounter {
+  count: number;
+  increment(): number;
+}
+detached call counts: 2 | own property: true | prototype method unbound: true
+
+## 2. tsdown with macros() alone
+
+build fails: Build failed with 1 error:
+[PARSE_ERROR] Identifier `increment` has already been declared
+
+## 3. the strip under two tsconfigs
+
+useDefineForClassFields: true
+export class A {
+	x;
+	m() {}
+}
+
+useDefineForClassFields: false
+export class A {
+	m() {}
+}
+

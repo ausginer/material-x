@@ -148,56 +148,76 @@ type Navigation = Readonly<{
   bar: boolean;
   /** The rail's width, when it is displayed. */
   railWidth: number | null;
+  /** The width of the rail's FAB, when the rail is displayed. */
+  fabWidth: number | null;
 }>;
+
+/** The width of an element's box, or of its shadow root's first element's. */
+function readDrawnWidth(element: Element): number {
+  const drawn =
+    getComputedStyle(element).display === 'contents'
+      ? element.shadowRoot!.firstElementChild!
+      : element;
+
+  return Math.round(drawn.getBoundingClientRect().width);
+}
 
 async function readNavigation(page: Page): Promise<Navigation> {
   const [rail, bar] = await Promise.all([
     page.locator('mx-navigation-rail').isVisible(),
     page.locator('mx-navigation-bar').isVisible(),
   ]);
-  const box = rail
-    ? await page.locator('mx-navigation-rail').boundingBox()
-    : null;
+  const [railWidth, fabWidth] = rail
+    ? await Promise.all([
+        page.locator('mx-navigation-rail').evaluate(readDrawnWidth),
+        page
+          .locator('mx-navigation-rail > mx-link-fab')
+          .evaluate(readDrawnWidth),
+      ])
+    : [null, null];
 
-  return { rail, bar, railWidth: box && Math.round(box.width) };
+  return { rail, bar, railWidth, fabWidth };
 }
 
-const WINDOW_CLASSES = [
-  { width: 599, home: 'bar', components: 'bar' },
-  { width: 600, home: 96, components: 96 },
-  { width: 839, home: 96, components: 96 },
-  { width: 840, home: 96, components: 220 },
-] as const;
+/**
+ * The rail is collapsed and its FAB isn't extended on every page, at every
+ * width that displays the rail (`repo:RD-141`).
+ */
+const COLLAPSED_RAIL: Navigation = {
+  rail: true,
+  bar: false,
+  railWidth: 96,
+  fabWidth: 56,
+};
+const BAR: Navigation = {
+  rail: false,
+  bar: true,
+  railWidth: null,
+  fabWidth: null,
+};
 
 describe('G3: navigation by window class', () => {
   for (const scripts of [true, false]) {
-    for (const { width, ...pages } of WINDOW_CLASSES) {
-      for (const [path, expected] of [
-        ['', pages.home],
-        ['components/', pages.components],
-      ] as const) {
+    for (const width of [599, 600, 839, 840, 1280]) {
+      const expected = width < 600 ? BAR : COLLAPSED_RAIL;
+
+      for (const path of ['', 'components/']) {
         const name = `/${path} at ${width}px, scripts ${scripts ? 'on' : 'off'}`;
 
-        it(`should show ${expected === 'bar' ? 'only the bar' : `only the ${expected}px rail`} on ${name}`, async () => {
+        it(`should show ${expected.bar ? 'only the bar' : 'only the collapsed rail'} on ${name}`, async () => {
           const page = scripts
             ? await openWithScripts(path, width)
             : await openWithoutScripts(path, width);
 
           try {
-            await expect(readNavigation(page)).resolves.toEqual(
-              expected === 'bar'
-                ? { rail: false, bar: true, railWidth: null }
-                : { rail: true, bar: false, railWidth: expected },
-            );
+            await expect(readNavigation(page)).resolves.toEqual(expected);
 
             // The other navigation isn't rendered, so it isn't in the
             // accessibility tree either.
             await expect(
               page
                 .locator(
-                  expected === 'bar'
-                    ? 'mx-navigation-rail'
-                    : 'mx-navigation-bar',
+                  expected.bar ? 'mx-navigation-rail' : 'mx-navigation-bar',
                 )
                 .evaluate((element) => getComputedStyle(element).display),
             ).resolves.toBe('none');
@@ -348,7 +368,6 @@ describe('G5: no shift on upgrade', () => {
     ['components/', 599],
     ['components/', 700],
     ['components/', 1280],
-    ['', 1280],
   ] as const) {
     it(`should keep each chrome part's box on /${path} at ${width}px`, async () => {
       const [before, after] = await Promise.all([

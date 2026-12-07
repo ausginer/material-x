@@ -1,4 +1,3 @@
-// oxlint-disable import/no-mutable-exports
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
@@ -18,7 +17,7 @@ import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import menuItemTemplate from './menu-item.tpl.html' with { type: 'html' };
 import itemStyles from './styles/item/main.css.ts' with { type: 'css' };
-import { readLabel } from './utils.ts';
+import { menuItemLabels, readLabel } from './utils.ts';
 
 export type MenuItemProperties = DisableableProps;
 export type MenuItemEvents = Readonly<{
@@ -30,9 +29,6 @@ const MenuItemConstructor: Composed<
   ControlledElementConstructor,
   [typeof Disableable]
 > = compose(ControlledElement);
-
-/** The item's label: the text of its default slot. */
-export let label: (item: MenuItem) => string;
 
 /**
  * @tag mx-menu-item
@@ -60,12 +56,6 @@ export let label: (item: MenuItem) => string;
  *   composed and is cancelable. Cancelling it keeps the menu open.
  */
 export default class MenuItem extends MenuItemConstructor {
-  static {
-    label = (item: MenuItem): string => readLabel(item.#slot);
-  }
-
-  readonly #slot: HTMLSlotElement;
-
   constructor() {
     super();
 
@@ -73,7 +63,9 @@ export default class MenuItem extends MenuItemConstructor {
       itemStyles,
     ]);
 
-    this.#slot = root.querySelector<HTMLSlotElement>('.label')!;
+    const slot = root.querySelector<HTMLSlotElement>('.label')!;
+
+    menuItemLabels.set(this, () => readLabel(slot));
 
     const innards = internals(this);
 

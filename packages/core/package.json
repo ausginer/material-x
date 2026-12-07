@@ -24,10 +24,6 @@
       "types": "./controllers/useConnected.d.ts",
       "default": "./controllers/useConnected.js"
     },
-    "./controllers/useContext.js": {
-      "types": "./controllers/useContext.d.ts",
-      "default": "./controllers/useContext.js"
-    },
     "./controllers/useCSSProps.js": {
       "types": "./controllers/useCSSProps.d.ts",
       "default": "./controllers/useCSSProps.js"
@@ -80,9 +76,9 @@
       "types": "./element.d.ts",
       "default": "./element.js"
     },
-    "./emitter.js": {
-      "types": "./emitter.d.ts",
-      "default": "./emitter.js"
+    "./parts.js": {
+      "types": "./parts.d.ts",
+      "default": "./parts.js"
     },
     "./traits/attribute-traits.js": {
       "types": "./traits/attribute-traits.d.ts",

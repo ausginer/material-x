@@ -1,0 +1,26 @@
+# Feature proof of #595 at aaeffc8f1: the affected files unmutated.
+
+## Chromium, local container
+core, aube exec just test tests/controllers/useRovingTabindex.browser.test.ts: Test Files 1 passed (1); Tests 159 passed (159)
+material-x, aube exec just test tests/button-group tests/slotted-content tests/parent-child tests/parent-child-sequences tests/button tests/axe tests/search:
+  Test Files 32 passed (32); Tests 1475 passed (1475)
+
+## firefox, verify run 47790476341, job log
+✓  browser/core/firefox (firefox)  tests/controllers/useRovingTabindex.browser.test.ts (159 tests)
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-leave.browser.test.ts (36 tests)
+✓  browser/material-x/firefox (firefox)  tests/parent-child.browser.test.ts (23 tests)
+✓  browser/material-x/firefox (firefox)  tests/slotted-content.browser.test.ts (29 tests)
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (35 tests)
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (3 tests)
+Test Files  212 passed | 1 skipped (213)
+Tests  8047 passed | 1 expected fail | 366 skipped (8414)
+
+## webkit, verify run 47790476341, job log
+✓  browser/core/webkit (webkit)  tests/controllers/useRovingTabindex.browser.test.ts (159 tests)
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-leave.browser.test.ts (36 tests)
+✓  browser/material-x/webkit (webkit)  tests/parent-child.browser.test.ts (23 tests)
+✓  browser/material-x/webkit (webkit)  tests/slotted-content.browser.test.ts (29 tests)
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (35 tests)
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (3 tests)
+Test Files  211 passed | 2 skipped (213)
+Tests  7811 passed | 7 expected fail | 596 skipped (8414)

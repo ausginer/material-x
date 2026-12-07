@@ -1,0 +1,112 @@
+# RD-141's feature proof (#586): mutations in the three engines
+# Read at 2a759ae16, slot g, detached. Each mutation applied by feature-proof-mutations.sh to packages/site/src,
+# the chrome file run with MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/rows/chrome.node.test.ts -t <row>,
+# and the source restored with git checkout. One engine at a time, nothing else running in the slot.
+
+## Unmutated, chromium, the site's five files (aube exec just test)
+ Test Files  5 passed (5)
+      Tests  103 passed (103)
+
+## chromium
+== chromium G3-expanded
+     × should show only the collapsed rail on /components/ at 840px, scripts on 566ms
+     × should show only the collapsed rail on /components/ at 1280px, scripts on 576ms
+      Tests  2 failed | 18 passed | 56 skipped (76)
+== chromium G3-fab-closed
+     × should show only the collapsed rail on / at 600px, scripts on 519ms
+     × should show only the collapsed rail on /components/ at 600px, scripts on 550ms
+     × should show only the collapsed rail on / at 839px, scripts on 458ms
+     × should show only the collapsed rail on /components/ at 839px, scripts on 458ms
+     × should show only the collapsed rail on / at 840px, scripts on 418ms
+     × should show only the collapsed rail on /components/ at 840px, scripts on 446ms
+     × should show only the collapsed rail on / at 1280px, scripts on 441ms
+     × should show only the collapsed rail on /components/ at 1280px, scripts on 470ms
+     × should keep each chrome part's box on /components/ at 700px 544ms
+     × should keep each chrome part's box on /components/ at 1280px 893ms
+      Tests  10 failed | 13 passed | 53 skipped (76)
+== chromium G5-rail-width
+     × should keep each chrome part's box on /components/ at 700px 582ms
+     × should keep each chrome part's box on /components/ at 1280px 710ms
+      Tests  2 failed | 1 passed | 73 skipped (76)
+== chromium G5-fab
+     × should keep each chrome part's box on /components/ at 700px 625ms
+     × should keep each chrome part's box on /components/ at 1280px 616ms
+      Tests  2 failed | 1 passed | 73 skipped (76)
+== chromium G3-media
+     × should show only the bar on / at 599px, scripts on 612ms
+     × should show only the bar on /components/ at 599px, scripts on 474ms
+     × should show only the bar on / at 599px, scripts off 439ms
+     × should show only the bar on /components/ at 599px, scripts off 474ms
+      Tests  4 failed | 16 passed | 56 skipped (76)
+
+## firefox
+== firefox G3-expanded
+     × should show only the collapsed rail on /components/ at 840px, scripts on 682ms
+     × should show only the collapsed rail on /components/ at 1280px, scripts on 1176ms
+      Tests  2 failed | 18 passed | 56 skipped (76)
+== firefox G3-fab-closed
+     × should show only the collapsed rail on / at 600px, scripts on 964ms
+     × should show only the collapsed rail on /components/ at 600px, scripts on 672ms
+     × should show only the collapsed rail on / at 839px, scripts on 596ms
+     × should show only the collapsed rail on /components/ at 839px, scripts on 988ms
+     × should show only the collapsed rail on / at 840px, scripts on 656ms
+     × should show only the collapsed rail on /components/ at 840px, scripts on 586ms
+     × should show only the collapsed rail on / at 1280px, scripts on 578ms
+     × should show only the collapsed rail on /components/ at 1280px, scripts on 1032ms
+     × should keep each chrome part's box on /components/ at 700px 700ms
+     × should keep each chrome part's box on /components/ at 1280px 709ms
+      Tests  10 failed | 13 passed | 53 skipped (76)
+== firefox G5-rail-width
+     × should keep each chrome part's box on /components/ at 700px 927ms
+     × should keep each chrome part's box on /components/ at 1280px 851ms
+      Tests  2 failed | 1 passed | 73 skipped (76)
+== firefox G5-fab
+     × should keep each chrome part's box on /components/ at 700px 711ms
+     × should keep each chrome part's box on /components/ at 1280px 959ms
+      Tests  2 failed | 1 passed | 73 skipped (76)
+== firefox G3-media
+     × should show only the bar on / at 599px, scripts on 1484ms
+     × should show only the bar on /components/ at 599px, scripts on 594ms
+     × should show only the bar on / at 599px, scripts off 678ms
+     × should show only the bar on /components/ at 599px, scripts off 716ms
+      Tests  4 failed | 16 passed | 56 skipped (76)
+
+## webkit
+== webkit G3-expanded
+     × should show only the collapsed rail on /components/ at 840px, scripts on 562ms
+     × should show only the collapsed rail on /components/ at 1280px, scripts on 568ms
+      Tests  2 failed | 18 passed | 56 skipped (76)
+== webkit G3-fab-closed
+     × should show only the collapsed rail on / at 600px, scripts on 526ms
+     × should show only the collapsed rail on /components/ at 600px, scripts on 444ms
+     × should show only the collapsed rail on / at 839px, scripts on 513ms
+     × should show only the collapsed rail on /components/ at 839px, scripts on 432ms
+     × should show only the collapsed rail on / at 840px, scripts on 447ms
+     × should show only the collapsed rail on /components/ at 840px, scripts on 1193ms
+     × should show only the collapsed rail on / at 1280px, scripts on 439ms
+     × should show only the collapsed rail on /components/ at 1280px, scripts on 654ms
+     × should keep each chrome part's box on /components/ at 700px 1457ms
+     × should keep each chrome part's box on /components/ at 1280px 423ms
+      Tests  10 failed | 13 passed | 53 skipped (76)
+== webkit G5-rail-width
+     × should keep each chrome part's box on /components/ at 700px 498ms
+     × should keep each chrome part's box on /components/ at 1280px 502ms
+      Tests  2 failed | 1 passed | 73 skipped (76)
+== webkit G5-fab
+     × should keep each chrome part's box on /components/ at 700px 534ms
+     × should keep each chrome part's box on /components/ at 1280px 491ms
+      Tests  2 failed | 1 passed | 73 skipped (76)
+== webkit G3-media
+     × should show only the bar on / at 599px, scripts on 667ms
+     × should show only the bar on /components/ at 599px, scripts on 834ms
+     × should show only the bar on / at 599px, scripts off 433ms
+     × should show only the bar on /components/ at 599px, scripts off 447ms
+      Tests  4 failed | 16 passed | 56 skipped (76)
+
+## G3-fab-closed: the FAB's width received, each engine (expected 56)
+== chromium
+      2 +   "fabWidth": 110,
+== firefox
+      1 +   "fabWidth": 110,
+== webkit
+      2 +   "fabWidth": 110,

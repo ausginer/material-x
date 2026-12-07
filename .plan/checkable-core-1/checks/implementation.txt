@@ -1,0 +1,66 @@
+# #562's implementation checks, 2026-12-06, slot e
+
+## Witnesses, Chromium. Each mutation applied alone to src, the row's file run with vitest's -t, the sources restored.
+
+== chromium role-checkbox (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox": Tests  10 failed | 5 passed | 15 skipped (30)
+   mx-checkbox accessibility through the platform > should be a checkbox, unchecked until checked
+   mx-checkbox accessibility tree > should be disabled in a disabled fieldset
+   mx-checkbox accessibility tree > should be invalid while error is set
+   mx-checkbox accessibility tree > should be one checkbox named by a <label for>
+   mx-checkbox accessibility tree > should be one checkbox named by a host aria-label
+   mx-checkbox accessibility tree > should be one checkbox named by a host aria-labelledby
+   mx-checkbox accessibility tree > should be one checkbox named by a wrapping <label>
+   mx-checkbox accessibility tree > should follow checked with its checked state
+   mx-checkbox accessibility tree > should have no node between the checkbox and its parent
+   mx-checkbox accessibility tree > should have no node inside the checkbox
+== chromium role-radio (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-radio": Tests  10 failed | 5 passed | 15 skipped (30)
+   mx-radio accessibility through the platform > should be a radio, unchecked until checked
+   mx-radio accessibility tree > should be disabled in a disabled fieldset
+   mx-radio accessibility tree > should be invalid while error is set
+   mx-radio accessibility tree > should be one radio named by a <label for>
+   mx-radio accessibility tree > should be one radio named by a host aria-label
+   mx-radio accessibility tree > should be one radio named by a host aria-labelledby
+   mx-radio accessibility tree > should be one radio named by a wrapping <label>
+   mx-radio accessibility tree > should follow checked with its checked state
+   mx-radio accessibility tree > should have no node between the radio and its parent
+   mx-radio accessibility tree > should have no node inside the radio
+== chromium activator-visible (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "^mx-checkbox accessibility tree": Tests  1 failed | 8 passed | 21 skipped (30)
+   mx-checkbox accessibility tree > should have no node inside the checkbox
+== chromium mixed-branch (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  2 failed | 1 passed | 13 skipped (16)
+   mx-checkbox mixed > should be mixed when indeterminate is set while checked
+   mx-checkbox mixed > should be mixed while indeterminate, with checked unset and set
+== chromium handler-order (exit 1), tests/checkbox/checkbox.browser.test.ts -t "mixed": Tests  1 failed | 2 passed | 13 skipped (16)
+   mx-checkbox mixed > should be mixed while indeterminate, with checked unset and set
+== chromium delegates-focus (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-(checkbox|radio) focus": Tests  8 failed | 6 passed | 98 skipped (112)
+   mx-checkbox focus > should be reached by Tab
+   mx-checkbox focus > should not delegate focus
+   mx-checkbox focus > should take focus by focus(), with no focused element in its shadow root
+   mx-checkbox focus > should take focus on a press with no ring
+   mx-radio focus > should be reached by Tab
+   mx-radio focus > should not delegate focus
+   mx-radio focus > should take focus by focus(), with no focused element in its shadow root
+   mx-radio focus > should take focus on a press with no ring
+== chromium enter-checkbox (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-checkbox other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   mx-checkbox other keys > should fire nothing on Enter
+== chromium enter-radio (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio other keys": Tests  1 failed | 7 passed | 104 skipped (112)
+   mx-radio other keys > should fire nothing on Enter
+== chromium radio-fires (exit 1), tests/core/elements/CheckableCore.browser.test.ts -t "^mx-radio checked activation": Tests  1 failed | 111 skipped (112)
+   mx-radio checked activation > should fire click and neither input nor change while checked
+== chromium part-impl (exit 1), tests/core/elements/CheckableCore-a11y.browser.test.ts -t "part impl": Tests  1 failed | 1 passed | 28 skipped (30)
+   mx-checkbox accessibility through the platform > should have no part impl
+== chromium mixed-branch, tests/core/elements/CheckableCore-a11y.browser.test.ts -t "mixed": Tests  1 failed | 30 skipped (31)
+   mx-checkbox mixed in the accessibility tree > should be mixed while indeterminate, and follow checked once cleared
+
+## Firefox and WebKit, MX_TEST_ENGINES=<engine>: CheckableCore, CheckableCore-a11y, checkbox and radio browser rows
+
+firefox: Tests  143 passed | 18 skipped (161)
+webkit: Tests  143 passed | 18 skipped (161)
+
+## Sizes, just size (Brotli)
+
+  checkbox/checkbox
+  Size: 5.14 kB brotlied
+  radio/radio
+  Size: 4.59 kB brotlied
+  switch/switch
+  Size: 5.31 kB brotlied

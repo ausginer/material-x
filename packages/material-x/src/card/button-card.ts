@@ -2,7 +2,9 @@ import {
   ControlledElement,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
+import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { $ripple } from '../core/animations/ripple/ripple.ts';
 import template from './button-card.tpl.html' with { type: 'html' };
 import {
   type InteractiveCardCoreCSSProperties,
@@ -66,6 +68,7 @@ const ButtonCardConstructor: Composed<
  *
  * @event click - Fired when the card is activated.
  */
+@withParts($ripple)
 export default class ButtonCard extends ButtonCardConstructor {
   constructor() {
     super();

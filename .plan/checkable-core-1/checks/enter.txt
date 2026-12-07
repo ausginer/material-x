@@ -1,0 +1,37 @@
+# node .plan/checkable-core-1/probes/enter.ts <packages/material-x> <engine>
+# run 2026-12-06 by the architect in slot e on material-x/checkable-core-1 at 78e43f05b (origin/main), built with aube exec just build in packages/core and packages/material-x; Playwright's Chromium 158.0.8127.18, Firefox 159.0 and WebKit 27.2
+# Each control alone in its own form, focused with focus(), then Enter. The list is the form's submit and the control's click, input and change.
+
+# engine chromium 158.0.8127.18
+  mx-checkbox, a submit button         focus input   []
+  mx-checkbox, no submit button        focus input   []
+  mx-radio, a submit button            focus input   []
+  mx-radio, no submit button           focus input   []
+  mx-switch, a submit button           focus itself  ["click","input","change"]
+  mx-switch, no submit button          focus itself  ["click","input","change"]
+  native checkbox, a submit button     focus itself  ["submit"]
+  native checkbox, no submit button    focus itself  []
+  native radio, a submit button        focus itself  ["submit"]
+  native radio, no submit button       focus itself  []
+# engine firefox 159.0
+  mx-checkbox, a submit button         focus input   []
+  mx-checkbox, no submit button        focus input   []
+  mx-radio, a submit button            focus input   []
+  mx-radio, no submit button           focus input   []
+  mx-switch, a submit button           focus itself  ["click","input","change"]
+  mx-switch, no submit button          focus itself  ["click","input","change"]
+  native checkbox, a submit button     focus itself  ["submit"]
+  native checkbox, no submit button    focus itself  []
+  native radio, a submit button        focus itself  ["submit"]
+  native radio, no submit button       focus itself  []
+# engine webkit 27.2
+  mx-checkbox, a submit button         focus input   []
+  mx-checkbox, no submit button        focus input   []
+  mx-radio, a submit button            focus input   []
+  mx-radio, no submit button           focus input   []
+  mx-switch, a submit button           focus itself  ["click","input","change"]
+  mx-switch, no submit button          focus itself  ["click","input","change"]
+  native checkbox, a submit button     focus itself  ["submit"]
+  native checkbox, no submit button    focus itself  []
+  native radio, a submit button        focus itself  ["submit"]
+  native radio, no submit button       focus itself  []

@@ -1,0 +1,8 @@
+## unmutated
+chromium material-x: exit 0; Tests  409 passed (409)
+
+## R2: the group's update doesn't choose the tab stop again
+chromium material-x: exit 1; Tests  2 failed | 407 passed (409)
+    × should be entered at the same member by Tab and Shift+Tab after a member that is not its current one moves in from another group
+    × should be entered at the same member by Tab and Shift+Tab after members join it while connected
+

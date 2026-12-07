@@ -4,8 +4,8 @@ import '../../src/button-group/button-group.ts';
 import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/switch-button.ts';
-import { contextResolved, nextFrame } from '../browser.ts';
-import { focusFirst } from '../focus-indicator.ts';
+import { slotChanged, nextFrame } from '../browser.ts';
+import { focusFirst, TAB } from '../focus-indicator.ts';
 
 const SIZE_STATE_CASES = [
   { attribute: 'xsmall' },
@@ -13,9 +13,6 @@ const SIZE_STATE_CASES = [
   { attribute: 'large' },
   { attribute: 'xlarge' },
 ] as const;
-
-const LEADING_PROP = '--_interaction-direction-leading';
-const TRAILING_PROP = '--_interaction-direction-trailing';
 
 function createStandard(count = 3): HTMLElement {
   const group = document.createElement('mx-button-group');
@@ -30,18 +27,40 @@ function createStandard(count = 3): HTMLElement {
   return group;
 }
 
+function createSwitch(value: string): HTMLElement {
+  const button = document.createElement('mx-switch-button');
+  button.setAttribute('value', value);
+  button.textContent = value;
+  return button;
+}
+
 function createConnected(values: readonly string[]): HTMLElement {
   const group = document.createElement('mx-connected-button-group');
-
-  for (const value of values) {
-    const button = document.createElement('mx-switch-button');
-    button.setAttribute('value', value);
-    button.textContent = value;
-    group.append(button);
-  }
-
+  group.append(...values.map(createSwitch));
   document.body.append(group);
   return group;
+}
+
+/**
+ * The member that Tab reaches from an element before the group: its tab stop.
+ * A member's host reads `tabIndex` -1 whether or not it is the tab stop.
+ */
+async function tabInto(group: HTMLElement): Promise<Element | null> {
+  await focusFirst(group);
+
+  return document.activeElement;
+}
+
+/** The member that Shift+Tab reaches from an element after the group. */
+async function shiftTabInto(group: HTMLElement): Promise<Element | null> {
+  const after = document.createElement('button');
+  group.after(after);
+  after.focus();
+  await userEvent.keyboard(`{Shift>}${TAB}{/Shift}`);
+  after.remove();
+  await nextFrame();
+
+  return document.activeElement;
 }
 
 function getNativeButton(element: Element): HTMLButtonElement {
@@ -89,7 +108,7 @@ describe('mx-button-group host size state', () => {
 describe('mx-button-group context forwarding', () => {
   it('should forward the size to child buttons as a custom state', async () => {
     const group = createStandard();
-    await contextResolved();
+    await slotChanged();
     group.setAttribute('size', 'large');
 
     expect(group.children[0]!.matches(':state(large)')).toBe(true);
@@ -97,7 +116,7 @@ describe('mx-button-group context forwarding', () => {
 
   it('should forward the color to child buttons as a custom state', async () => {
     const group = createStandard();
-    await contextResolved();
+    await slotChanged();
     group.setAttribute('color', 'elevated');
 
     expect(group.children[0]!.matches(':state(elevated)')).toBe(true);
@@ -105,7 +124,7 @@ describe('mx-button-group context forwarding', () => {
 
   it('should forward the shape to child buttons as a custom state', async () => {
     const group = createStandard();
-    await contextResolved();
+    await slotChanged();
     group.setAttribute('shape', 'square');
 
     expect(group.children[0]!.matches(':state(square)')).toBe(true);
@@ -113,7 +132,7 @@ describe('mx-button-group context forwarding', () => {
 
   it('should forward disabled to the native child buttons', async () => {
     const group = createStandard();
-    await contextResolved();
+    await slotChanged();
     group.toggleAttribute('disabled', true);
 
     expect(getNativeButton(group.children[0]!).disabled).toBe(true);
@@ -122,7 +141,7 @@ describe('mx-button-group context forwarding', () => {
   it('should re-enable child buttons when the group clears disabled', async () => {
     const group = createStandard();
     group.toggleAttribute('disabled', true);
-    await contextResolved();
+    await slotChanged();
 
     group.toggleAttribute('disabled', false);
 
@@ -135,7 +154,7 @@ describe('mx-button-group context forwarding', () => {
 
     const button = document.createElement('mx-button');
     group.append(button);
-    await contextResolved();
+    await slotChanged();
 
     expect(button.matches(':state(large)')).toBe(true);
   });
@@ -151,8 +170,10 @@ describe('mx-button-group press interaction', () => {
       new PointerEvent('pointerdown', { bubbles: true, composed: true }),
     );
 
-    expect(first!.style.getPropertyValue(LEADING_PROP)).toBe('-1');
-    expect(last!.style.getPropertyValue(TRAILING_PROP)).toBe('-1');
+    expect([
+      first!.matches(':state(group-before-pressed)'),
+      last!.matches(':state(group-after-pressed)'),
+    ]).toEqual([true, true]);
   });
 
   it('should restore the neighbours on pointer release', async () => {
@@ -165,8 +186,10 @@ describe('mx-button-group press interaction', () => {
     );
     group.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
 
-    expect(first!.style.getPropertyValue(LEADING_PROP)).toBe('');
-    expect(last!.style.getPropertyValue(TRAILING_PROP)).toBe('');
+    expect([
+      first!.matches(':state(group-before-pressed)'),
+      last!.matches(':state(group-after-pressed)'),
+    ]).toEqual([false, false]);
   });
 });
 
@@ -208,9 +231,9 @@ describe('mx-button-group with whitespace between its buttons', () => {
     );
 
     expect([
-      first!.style.getPropertyValue(LEADING_PROP),
-      last!.style.getPropertyValue(TRAILING_PROP),
-    ]).toEqual(['-1', '-1']);
+      first!.matches(':state(group-before-pressed)'),
+      last!.matches(':state(group-after-pressed)'),
+    ]).toEqual([true, true]);
   });
 
   it('should press and release without an error', async () => {
@@ -238,13 +261,13 @@ describe('mx-connected-button-group with whitespace between its buttons', () => 
 
     expect(
       buttons.map((button) => [
-        button.dataset['first'],
-        button.dataset['last'],
+        button.matches(':state(group-first)'),
+        button.matches(':state(group-last)'),
       ]),
     ).toEqual([
-      ['', undefined],
-      [undefined, undefined],
-      [undefined, ''],
+      [true, false],
+      [false, false],
+      [false, true],
     ]);
   });
 
@@ -268,10 +291,16 @@ describe('mx-connected-button-group slot bookkeeping', () => {
     await nextFrame();
     const [first, middle, last] = [...group.children] as HTMLElement[];
 
-    expect(first!.dataset['first']).toBe('');
-    expect(last!.dataset['last']).toBe('');
-    expect(middle!.dataset['first']).toBeUndefined();
-    expect(middle!.dataset['last']).toBeUndefined();
+    expect(
+      [first, middle, last].map((member) => [
+        member!.matches(':state(group-first)'),
+        member!.matches(':state(group-last)'),
+      ]),
+    ).toEqual([
+      [true, false],
+      [false, false],
+      [false, true],
+    ]);
   });
 
   it('should re-mark the edges when the children change', async () => {
@@ -284,8 +313,10 @@ describe('mx-connected-button-group slot bookkeeping', () => {
     group.prepend(prepended);
     await nextFrame();
 
-    expect(prepended.dataset['first']).toBe('');
-    expect(originalFirst.dataset['first']).toBeUndefined();
+    expect([
+      prepended.matches(':state(group-first)'),
+      originalFirst.matches(':state(group-first)'),
+    ]).toEqual([true, false]);
   });
 });
 
@@ -310,9 +341,7 @@ describe('mx-connected-button-group with buttons cloned from a template', () => 
   it('should have one tab stop', async () => {
     const group = await createFromTemplate();
 
-    expect(
-      Array.from(group.children, (item) => item.getAttribute('tabindex')),
-    ).toEqual(['0', '-1', '-1']);
+    expect(await tabInto(group)).toBe(group.firstElementChild);
   });
 
   it('should move focus with an arrow key', async () => {
@@ -329,11 +358,8 @@ describe('mx-connected-button-group roving tabindex', () => {
   it('should make only the first enabled item tabbable', async () => {
     const group = createConnected(['one', 'two', 'three']);
     await nextFrame();
-    const [first, second, third] = [...group.children] as HTMLElement[];
 
-    expect(first!.tabIndex).toBe(0);
-    expect(second!.tabIndex).toBe(-1);
-    expect(third!.tabIndex).toBe(-1);
+    expect(await tabInto(group)).toBe(group.children[0]);
   });
 
   it('should move the tab stop to the next item on ArrowRight', async () => {
@@ -343,9 +369,9 @@ describe('mx-connected-button-group roving tabindex', () => {
 
     first!.focus();
     await userEvent.keyboard('{ArrowRight}');
+    first!.blur();
 
-    expect(second!.tabIndex).toBe(0);
-    expect(first!.tabIndex).toBe(-1);
+    expect(await tabInto(group)).toBe(second);
   });
 
   it('should move the tab stop to the last item on End', async () => {
@@ -355,8 +381,40 @@ describe('mx-connected-button-group roving tabindex', () => {
 
     first!.focus();
     await userEvent.keyboard('{End}');
+    third!.blur();
 
-    expect(third!.tabIndex).toBe(0);
+    expect(await tabInto(group)).toBe(third);
+  });
+});
+
+// With more than one tab stop among the members, Tab from before the group
+// reaches the first of them and Shift+Tab from after it the last. Shift+Tab
+// reads first: focus entering a member gives it the tab stop and takes it from
+// every other member.
+describe('mx-connected-button-group with one tab stop', () => {
+  it('should be entered at the same member by Tab and Shift+Tab after members join it while connected', async () => {
+    const group = createConnected(['one', 'two']);
+    await nextFrame();
+    group.append(createSwitch('three'), createSwitch('four'));
+    await nextFrame();
+
+    expect([await shiftTabInto(group), await tabInto(group)]).toEqual([
+      group.children[0],
+      group.children[0],
+    ]);
+  });
+
+  it('should be entered at the same member by Tab and Shift+Tab after a member that is not its current one moves in from another group', async () => {
+    const source = createConnected(['a1', 'a2']);
+    const group = createConnected(['b1', 'b2']);
+    await nextFrame();
+    group.append(source.children[0]!);
+    await nextFrame();
+
+    expect([await shiftTabInto(group), await tabInto(group)]).toEqual([
+      group.children[0],
+      group.children[0],
+    ]);
   });
 });
 
@@ -370,7 +428,7 @@ describe('mx-connected-button-group selection following focus', () => {
       group.setAttribute('value', value);
     }
 
-    await contextResolved();
+    await slotChanged();
 
     return {
       group,
@@ -433,17 +491,17 @@ describe('mx-connected-button-group selection following focus', () => {
     await userEvent.keyboard('{ArrowRight}');
     outside.focus();
 
-    expect(members.map((member) => member.tabIndex)).toEqual([-1, 0, -1]);
+    expect(await tabInto(group)).toBe(members[1]);
   });
 
   it('should give the tab stop back to the button of the value when focus leaves', async () => {
-    const { members, outside } = await mountGroup('one');
+    const { group, members, outside } = await mountGroup('one');
 
     members[0]!.focus();
     await userEvent.keyboard('{ArrowRight}');
     outside.focus();
 
-    expect(members.map((member) => member.tabIndex)).toEqual([0, -1, -1]);
+    expect(await tabInto(group)).toBe(members[0]);
   });
 
   it('should move the tab stop to the button of a value that the page sets while focus is outside', async () => {
@@ -451,18 +509,11 @@ describe('mx-connected-button-group selection following focus', () => {
 
     group.setAttribute('value', 'three');
 
-    expect(members.map((member) => member.tabIndex)).toEqual([-1, -1, 0]);
+    expect(await tabInto(group)).toBe(members[2]);
   });
 });
 
 describe('mx-connected-button-group with members that cannot take focus', () => {
-  /** The member that Tab reaches. */
-  async function tabInto(group: HTMLElement): Promise<Element | null> {
-    await focusFirst(group);
-
-    return document.activeElement;
-  }
-
   it.each(['hidden', 'disabled'] as const)(
     'should be entered at the second member when the first is %s',
     async (attribute) => {
@@ -491,8 +542,8 @@ describe('mx-connected-button-group with members that cannot take focus', () => 
     ancestor.hidden = false;
     await nextFrame();
     const ends = members.map((member) => [
-      member.hasAttribute('data-first'),
-      member.hasAttribute('data-last'),
+      member.matches(':state(group-first)'),
+      member.matches(':state(group-last)'),
     ]);
 
     expect([await tabInto(group), ends]).toEqual([
@@ -522,7 +573,7 @@ describe('mx-connected-button-group with members that cannot take focus', () => 
 describe('mx-connected-button-group selection', () => {
   it('should check the child whose value matches the group value', async () => {
     const group = createConnected(['one', 'two', 'three']);
-    await contextResolved();
+    await slotChanged();
 
     group.setAttribute('value', 'two');
 

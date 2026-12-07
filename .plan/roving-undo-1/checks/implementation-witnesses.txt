@@ -1,0 +1,47 @@
+# #594 r2, RD-145: the implementer's witnesses
+# On core/roving-undo-1 at 5f6d307f1 (171282971 merged with origin/material-x/roving-tabstop-1 at aaeffc8f1), in Chromium.
+# core: vitest run -c vitest.config.ts <files>. material-x: vitest run -c vitest.config.ts --project browser <files>.
+# material-x reads core's build, rebuilt from the sources of each run.
+
+## Repaired
+core, tests/controllers/useRovingTabindex.browser.test.ts tests/traits/linkable.browser.test.ts: Tests  191 passed (191)
+core, the whole suite: Tests  574 passed (574)
+material-x browser, tests/search/search-view.browser.test.ts tests/button/link-icon-button.browser.test.ts: Tests  97 passed (97)
+material-x browser, the whole project: Test Files  73 passed (73), Tests  3207 passed | 12 skipped (3219)
+
+## Unrepaired: core's two source files as at 5f6d307f1, the rows as now
+core: Tests  17 failed | 174 passed (191)
+       × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by removal
+       × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a move
+       × should give an item that is the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+       × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by removal
+       × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a move
+       × should give an item that is the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+       × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by removal
+       × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a move
+       × should give an item that is not the tab stop and had its own tabindex that attribute back when it leaves by a change of its slot attribute
+       × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by removal
+       × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a move
+       × should give an item that is not the tab stop and had no tabindex that attribute back when it leaves by a change of its slot attribute
+       × should give an item that had its own tabindex that attribute back when it is removed while focus is in it
+       × should give an item that had no tabindex that attribute back when it is removed while focus is in it
+       × should give an element that leaves again the tabindex that it had just before it became an item again
+       × should give a re-enabled anchor with its own tabindex its own back, and not the host tabindex
+       × should give a re-enabled anchor with no tabindex its own back, and not the host tabindex
+# Pass unrepaired, as expected: the three rows "should write nothing on an element that leaves by ... when the component applies the tab stop".
+
+material-x: Tests  12 failed | 85 passed (97)
+mx-link-icon-button disabled > should give the anchor back the host's href and no tabindex when re-enabled
+mx-search-view result items that leave the results (#594) > by a move of the item out of the view > should leave an item that was the tab stop with no tabindex
+mx-search-view result items that leave the results (#594) > by a move of the item out of the view > should leave an item that was not the tab stop with no tabindex
+mx-search-view result items that leave the results (#594) > by a move of the item out of the view > should let Tab reach an item that was not the tab stop, with the view closed
+mx-search-view result items that leave the results (#594) > by a move of its list out of the view > should leave an item that was the tab stop with no tabindex
+mx-search-view result items that leave the results (#594) > by a move of its list out of the view > should leave an item that was not the tab stop with no tabindex
+mx-search-view result items that leave the results (#594) > by a move of its list out of the view > should let Tab reach an item that was not the tab stop, with the view closed
+mx-search-view result items that leave the results (#594) > by a change of its list's slot attribute > should leave an item that was the tab stop with no tabindex
+mx-search-view result items that leave the results (#594) > by a change of its list's slot attribute > should leave an item that was not the tab stop with no tabindex
+mx-search-view result items that leave the results (#594) > by a change of its list's slot attribute > should let Tab reach an item that was not the tab stop, with the view closed
+mx-search-view result items that leave the results (#594) > a link item disabled and enabled again while it is not the tab stop > should let Tab from the field reach it once it is the tab stop
+mx-search-view result items that leave the results (#594) > a link item disabled and enabled again while it is not the tab stop > should let Tab reach it after it leaves the results, with the view closed
+# Pass unrepaired, as expected: "should let Tab reach an item that was the tab stop, with the view closed", by each way.
+# The tab stop leaves with the view's tabindex="0", which Tab reaches. The attribute rows read that it isn't the item's own.

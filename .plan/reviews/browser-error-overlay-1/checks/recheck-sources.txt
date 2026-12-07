@@ -1,0 +1,28 @@
+# The recheck's readings of the amended report's sources, at 9c85603d0 in /workspaces/worktrees/e after `aube install`:
+# Vite 8.4.0-beta.1, Vitest 5.1.0 (each package.json's "version").
+
+## node_modules/vite/dist/node/chunks/node.js
+8434: function logError(server, err) {
+8441:     server.environments.client.hot.send({
+8442:         type: "error",
+# `hot.send` with a payload and no client: every connected client of the client environment receives it.
+
+## node_modules/@vitest/browser/dist/client/__vitest_browser__/orchestrator-DKafhqt6.js
+70-74:   if (config.isolate === false) { await this.runNonIsolatedTests(...); return; }
+75-78:   this.iframes.forEach((iframe) => iframe.remove()); this.iframes.clear(); ...   <- each batch removes the frames of the one before
+79-87:   for each file of options.files: await this.runIsolatedTestInIframe(container, file, ...)
+131-135: runIsolatedTestInIframe: if (this.iframes.has(file)) this.removeIframe(file); await this.prepareIframe(container, file, ...)
+158:     container.appendChild(iframe)                                                   <- a new frame per file
+# A frame of an earlier file of the same batch isn't removed until the next batch, so its client is still connected when
+# a later file of that batch fails to import. It runs no further row.
+
+## .scripts/vitest-config.ts at 9c85603d0
+31:  const BROWSER_WORKERS = 2;
+316: fileParallelism: isParallel && !isDebug,
+317: maxWorkers: isParallel ? (requestedWorkers ?? BROWSER_WORKERS) : 1,
+# isParallel is `engine === 'chromium' || engine === 'webkit'`, so Firefox and Safari run one file at a time.
+
+## Commits after the reviewed head 11ae0fe10
+b3b23d194 repo: #599's feature proof, ...               (.plan/reviews/browser-error-overlay-1/ only)
+9c85603d0 repo: #598's report says when each overlay guard is needed, and reads verify on its head
+                                                        (.plan/browser-error-overlay-1/browser-error-overlay-report.md only)

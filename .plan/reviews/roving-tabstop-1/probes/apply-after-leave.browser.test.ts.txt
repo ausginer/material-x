@@ -1,0 +1,59 @@
+// Probe: does `applyTabStop` get called for an element that has stopped being
+// an item, before the controller's next read of the slot? The JSDoc of the
+// option says it isn't. Each case leaves without focus on the item, then calls
+// the returned function in the same task, or focuses another item.
+import { expect, it } from 'vitest';
+import { useRovingTabindex } from '../../src/controllers/useRovingTabindex.ts';
+import { host, nextFrame } from '../browser.ts';
+
+const WAYS = {
+  removal: (item: HTMLElement) => item.remove(),
+  move: (item: HTMLElement) => document.body.append(item),
+  slot: (item: HTMLElement) => {
+    item.slot = 'elsewhere';
+  },
+} as const;
+
+async function run(way: keyof typeof WAYS, then: 'update' | 'focus') {
+  const calls: string[] = [];
+  let update!: () => void;
+  const h = host((el) => {
+    el.attachShadow({ mode: 'open' }).append(document.createElement('slot'));
+    update = useRovingTabindex(el, {
+      applyTabStop: (item, isTabStop) => {
+        calls.push(`${item.textContent}:${isTabStop}`);
+      },
+    });
+  });
+  const items = ['a', 'b', 'c'].map((text) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    return b;
+  });
+  h.append(...items);
+  document.body.append(h);
+  await nextFrame();
+  calls.length = 0;
+  WAYS[way](items[1]!);
+  if (then === 'update') {
+    update();
+  } else {
+    items[2]!.focus();
+  }
+  const inTask = calls.filter((c) => c.startsWith('b:'));
+  await nextFrame();
+  const after = calls.filter((c) => c.startsWith('b:')).length - inTask.length;
+  h.remove();
+  items[1]!.remove();
+  return `${way}, then ${then}: calls for b in the leave's task ${JSON.stringify(inTask)}, after it ${after}`;
+}
+
+it('probe', async () => {
+  const lines: string[] = [];
+  for (const way of ['removal', 'move', 'slot'] as const) {
+    for (const then of ['update', 'focus'] as const) {
+      lines.push(await run(way, then));
+    }
+  }
+  expect.soft(lines).toBe('the lines');
+});

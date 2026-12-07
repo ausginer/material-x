@@ -1,0 +1,8 @@
+$ cmp custom-elements.json <before>   # just build-cem in packages/material-x, before as for size.txt
+identical
+
+$ cmp of each built .d.ts under the 11 component directories, before and after
+50 files, 0 differ
+
+$ grep -c '@summary' button/button.d.ts
+1

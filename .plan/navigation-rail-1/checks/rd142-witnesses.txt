@@ -1,0 +1,61 @@
+# RD-142, the collapsed item's label: witnesses
+# On material-x/rail-label-wrap-1, from d7c9010ae, in Chromium. Each mutation applied to the source, the file run, and the source restored.
+# material-x: vitest run -c vitest.config.ts --project 'spec*' tests/navigation/navigation-rail.spec.browser.test.ts. site: just test tests/rows/chrome.node.test.ts -t G5.
+
+## Unmutated
+chromium, navigation-rail.spec.browser.test.ts: Tests  137 passed (137)
+chromium, tests/navigation with MX_TEST_VISUAL=1: 279 tests, 271 passed; the 8 visual rows fail here at d7c9010ae as well, and capture byte-identical images at d7c9010ae and with the change
+chromium, the site's rows: Tests  100 passed (100)
+
+## Hyphenation probe
+A <div lang="en"> 64px wide, hyphens: auto, overflow-wrap: normal, 12px/16px sans-serif, holding Internationalization: one line, scrollWidth 101 in Chromium, 100 in Firefox and 100 in WebKit. No engine hyphenates English in the Playwright builds on Linux.
+
+## Mutations
+== R4-padding: the vertical set's leading and trailing spaces as the item's inline padding, the item's sheet and the rail's tokens as at d7c9010ae (so with no hyphens either)
+   × should give the label the item's whole width 130ms
+   × should give the label the item's whole width 69ms
+   × should give the label the item's whole width 73ms
+   × should give the label the item's whole width 70ms
+   × should keep a one-word label narrower than the item on one line 67ms
+   × should break a label of several words between words 73ms
+   × should hyphenate the label 66ms
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+   Tests  7 failed | 130 passed (137)
+== R8-hyphens: hyphens: auto removed from the label
+   × should hyphenate the label 137ms
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   Tests  1 failed | 136 passed (137)
+== R8-overflow-wrap: overflow-wrap: normal on the label
+   × should break the word inside the item, uncut, where the engine hyphenates it and where it does not 127ms
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   Tests  1 failed | 136 passed (137)
+== R8-nowrap: white-space: nowrap on the label
+   × should break a label of several words between words 132ms
+   × should break the word inside the item, uncut, where the engine hyphenates it and where it does not 76ms
+   × should wrap a long collapsed label, uncut, and grow the item 66ms
+   × should wrap a long expanded label inside the indicator, uncut, and grow the item 63ms
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+   Tests  4 failed | 133 passed (137)
+== site G5-item-padding: packages/site/src/styles/chrome.styles.css as at d7c9010ae, its collapsed item with 16px inline padding
+   +     "part": "mx-navigation-rail > * #2",
+   +     "part": "mx-navigation-rail > * #3",
+   +     "part": "mx-navigation-rail > * #4",
+   Tests  2 failed | 2 passed | 69 skipped (73)
+   × should keep each chrome part's box on / at 1280px 527ms
+   × should keep each chrome part's box on /components/ at 700px 676ms
+   ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## reviewer-1
+# The feature proof's reviewer-1: the long-word row runs for Internationalization in en and Donaudampfschifffahrtsgesellschaft in de.
+# On material-x/rail-label-wrap-1 at 1b54194bd with the row changed, in Chromium. Same command as above; each mutation applied to the item's sheet and restored.
+== unmutated
+      Tests  138 passed (138)
+== R8-hyphens: hyphens: auto removed from the label (the feature proof's P2a)
+       × should hyphenate the label 142ms
+       × should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in de 73ms
+      Tests  2 failed | 136 passed (138)
+== R8-overflow-wrap: overflow-wrap: normal on the label (the feature proof's P2b)
+       × should break the word inside the item, uncut, where the engine hyphenates it and where it does not, in en 180ms
+      Tests  1 failed | 137 passed (138)
+== the row with the German case only, R8-overflow-wrap: passes, because Chromium hyphenates the word inside the item
+      Tests  137 passed (137)

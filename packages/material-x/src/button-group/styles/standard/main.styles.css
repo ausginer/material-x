@@ -42,4 +42,13 @@
   ::slotted(:active:where(:not(:state(disabled))):last-child) {
     --_interaction-direction-leading: 1;
   }
+
+  /* A pressed member's neighbours narrow. */
+  ::slotted(:state(group-before-pressed)) {
+    --_interaction-direction-leading: -1;
+  }
+
+  ::slotted(:state(group-after-pressed)) {
+    --_interaction-direction-trailing: -1;
+  }
 }

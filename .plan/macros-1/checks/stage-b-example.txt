@@ -1,0 +1,95 @@
+--- source
+import { bind as b } from '@ydinjs/macros/bind.js';
+import { traced } from './traced.ts';
+
+export class Button extends HTMLElement {
+  readonly label = 'Save';
+
+  @b handleClick(event: MouseEvent): void {
+    this.#onKey(event);
+  }
+
+  @traced @b #onKey(event: Event): void {
+    console.log(this.label, event.type);
+  }
+}
+
+--- expansion
+import { trace } from "./trace.ts";
+
+export class Button extends HTMLElement {
+  handleClick = this.handleClick.bind(this);
+  #onKey = trace(this.#onKey_1.bind(this));
+  readonly label = 'Save';
+
+  handleClick(event: MouseEvent): void {
+    this.#onKey(event);
+  }
+
+  #onKey_1(event: Event): void {
+    console.log(this.label, event.type);
+  }
+}
+
+--- @bind on a getter
+[
+  {
+    "code": "bind-target",
+    "message": "@bind stands only on an instance method with a body and a key that is not computed",
+    "pos": 59
+  }
+]
+--- example/lib/dist/counter.js
+// src/counter.ts
+/** A library's class: its users get a bound method and need no plugin. */
+var Counter = class {
+	#report = this.#report_1.bind(this);
+	count = 0;
+	increment() {
+		this.count += 1;
+		return this.count;
+	}
+	#report_1() {
+		return `count is ${this.count}`;
+	}
+	/** The private method, detached: it stays bound to this instance. */
+	reporter() {
+		return this.#report;
+	}
+};
+export { Counter };
+--- example/lib/dist/counter.d.ts
+/** A library's class: its users get a bound method and need no plugin. */
+export declare class Counter {
+  #private;
+  count: number;
+  increment(): number;
+  /** The private method, detached: it stays bound to this instance. */
+  reporter(): () => string;
+}--- example/lib/dist/public.js
+// src/public.ts
+/**
+* `@bind` on a public method: a field under the method's name binds it. The
+* plugin strips this module's types after the expansion, so rolldown reads
+* the field beside its method as JavaScript.
+*/
+var PublicCounter = class {
+	increment = this.increment.bind(this);
+	count = 0;
+	increment() {
+		this.count += 1;
+		return this.count;
+	}
+};
+export { PublicCounter };
+--- example/lib/dist/public.d.ts
+/**
+ * `@bind` on a public method: a field under the method's name binds it. The
+ * plugin strips this module's types after the expansion, so rolldown reads
+ * the field beside its method as JavaScript.
+ */
+export declare class PublicCounter {
+  count: number;
+  increment(): number;
+}the built Counter, its detached private method: count is 1
+the built PublicCounter, its detached public method: 2

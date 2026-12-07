@@ -7,7 +7,7 @@ import '../../src/button/link-button.ts';
 import '../../src/button/link-icon-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
-import { contextResolved } from '../browser.ts';
+import { slotChanged } from '../browser.ts';
 
 // A button in a group has two sources of its disabled state, its own
 // `disabled` and its group's. It's disabled exactly when either is set.
@@ -92,7 +92,7 @@ async function createFixture(
   element.textContent = 'Button';
   group.append(element);
   document.body.append(group);
-  await contextResolved();
+  await slotChanged();
 
   return {
     group,

@@ -33,11 +33,47 @@ async function staticImports(file: string): Promise<readonly string[]> {
 }
 
 /**
- * Whether the built entry reaches `@ydinjs/drag` through its static imports.
- * It follows relative imports and the `@ydinjs` packages' published files, and
- * no other package, since only `@ydinjs` packages can lead to drag.
+ * The names that a built module exports at runtime, read from its export
+ * declarations, since the module defines a custom element and Node can't
+ * evaluate it. An export of another form than `export default` or a list of
+ * names, which the build doesn't write, is listed by its node type.
  */
-async function reachesDrag(entry: string): Promise<boolean> {
+async function runtimeExports(file: string): Promise<readonly string[]> {
+  const program = parseAst(
+    await readFile(file, 'utf8'),
+    { sourceType: 'module' },
+    file,
+  );
+  const names: string[] = [];
+
+  for (const node of program.body) {
+    if (node.type === 'ExportDefaultDeclaration') {
+      names.push('default');
+    } else if (
+      node.type === 'ExportNamedDeclaration' &&
+      !node.declaration &&
+      !node.source
+    ) {
+      for (const { exported } of node.specifiers) {
+        names.push('name' in exported ? exported.name : exported.value);
+      }
+    } else if (node.type.startsWith('Export')) {
+      names.push(node.type);
+    }
+  }
+
+  return names;
+}
+
+/**
+ * Whether the built entry reaches, through its static imports, a module whose
+ * specifier `matches`. It follows relative imports and the `@ydinjs` packages'
+ * published files, and no other package.
+ */
+async function reaches(
+  entry: string,
+  matches: (specifier: string) => boolean,
+): Promise<boolean> {
   const seen = new Set<string>();
   const pending = [resolve(ROOT, `${entry}.js`)];
 
@@ -50,7 +86,7 @@ async function reachesDrag(entry: string): Promise<boolean> {
 
     // oxlint-disable-next-line no-await-in-loop -- one module at a time
     for (const specifier of await staticImports(file)) {
-      if (specifier === DRAG || specifier.startsWith(`${DRAG}/`)) {
+      if (matches(specifier)) {
         return true;
       }
 
@@ -65,6 +101,12 @@ async function reachesDrag(entry: string): Promise<boolean> {
   return false;
 }
 
+const reachesDrag = (entry: string) =>
+  reaches(
+    entry,
+    (specifier) => specifier === DRAG || specifier.startsWith(`${DRAG}/`),
+  );
+
 describe('runtime entries', () => {
   it.each(files.runtime.filter((entry) => entry !== 'list/sortable-list'))(
     'should not reach @ydinjs/drag from %s',
@@ -75,6 +117,28 @@ describe('runtime entries', () => {
 
   it('should reach @ydinjs/drag from list/sortable-list', async () => {
     expect(await reachesDrag('list/sortable-list')).toBe(true);
+  });
+
+  // A plain list's items carry no sortable code (`repo:RD-126` property 8).
+  it.each([
+    'list/list',
+    'list/list-item',
+    'list/list-button-item',
+    'list/list-link-item',
+  ])('should reach no sortable module from %s', async (entry) => {
+    expect(
+      await reaches(entry, (specifier) => /sortable/iu.test(specifier)),
+    ).toBe(false);
+  });
+});
+
+describe('menu/menu-item', () => {
+  // The menu reads an item's label through an accessor that no entry exports
+  // (#573).
+  it('should export the element alone at runtime', async () => {
+    expect(await runtimeExports(resolve(ROOT, 'menu/menu-item.js'))).toEqual([
+      'default',
+    ]);
   });
 });
 

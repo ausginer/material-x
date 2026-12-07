@@ -24,6 +24,7 @@
     "build": "just build",
     "clean:build": "just clean-build",
     "typecheck": "just typecheck",
+    "test": "just test",
     "fmt": "just fmt",
     "fmt:check": "just fmt-check",
     "lint": "just lint",
@@ -32,6 +33,7 @@
   "dependencies": {
     "@jridgewell/gen-mapping": "0.3.13",
     "@minify-html/node": "0.18.1",
+    "@ydinjs/vite-traits-plugin": "0.1.0",
     "lightningcss": "1.33.0",
     "oxfmt": "0.78.0",
     "sorcery": "1.0.0"

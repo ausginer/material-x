@@ -1,0 +1,35 @@
+# the markers' probes, for the runtime fill that RD-136 rejects (RD-129 property 6 on #560's branch at 836711449, withdrawn), run by the architect on 2026-12-05 at e9cdabdde in slot b.
+# Written by Mx Architect Explainer, except markers-unchecked, the architect's. Node and Playwright from the repository's install.
+# markers-walker and markers-recursive import Playwright from this checkout, not /workspaces/material-x; nothing else changed.
+# The minify probes run from packages/vite-custom-element-assets, which depends on @minify-html/node.
+# Mx Architect Explainer's findings, which RD-136 cites as A1 to A5:
+#   A1 (the Explainer's F1) the minifier's keep_comments: false removes <!--{{name}}-->; keep_ssi_comments: true keeps <!--#name--> and removes other comments (markers-minify, markers-minify-text).
+#   A2 (the Explainer's F2) a TreeWalker loop that replaces the current node stops after the first marker (markers-walker).
+#   A3 (the Explainer's F3) a fragment is empty once inserted, so a clone's markers are replaced before it is (markers-recursive).
+#   A4 (the Explainer's F4) text markers {{name}} were rejected with the owner: leftover visible text, accessible name, stray whitespace (markers-minify-text).
+#   A5 (the Explainer's F5) a hook whose marker is missing fails; a marker whose hook is gone stays an inert comment (markers-unchecked: "missing" and "#other").
+# markers-unchecked is the shape that the withdrawn RD-129 property 6 prescribed, with no cycle or missing-marker check: a cycle overflows the stack in each engine.
+
+$ node probes/markers-minify.mjs.txt
+current  <button class=host><slot></slot><template data-part=ripple></template></button>
+ssi      <button class=host><slot></slot><!--#ripple--><template data-part=ripple></template></button>
+brace    <button class=host><slot></slot><template data-part=ripple></template></button>
+
+$ node probes/markers-minify-text.mjs.txt
+current  "<button class=host>{{ripple}} <slot></slot></button>"
+ssi      "<button class=host>{{ripple}} <slot></slot><!--#outline--></button>"
+
+$ node probes/markers-walker.mjs.txt
+chromium <button><div class="x"></div></button><span><!--{{ripple}}--></span><i><!--{{outline}}--></i>
+firefox <button><div class="x"></div></button><span><!--{{ripple}}--></span><i><!--{{outline}}--></i>
+webkit <button><div class="x"></div></button><span><!--{{ripple}}--></span><i><!--{{outline}}--></i>
+
+$ node probes/markers-recursive.mjs.txt
+chromium {"afterInsert":0,"result":"<button><div class=\"a\"><em class=\"b\"></em></div></button><span><div class=\"a\"><em class=\"b\"></em></div></span>","cycle":"part cycle: x > y > x"}
+firefox {"afterInsert":0,"result":"<button><div class=\"a\"><em class=\"b\"></em></div></button><span><div class=\"a\"><em class=\"b\"></em></div></span>","cycle":"part cycle: x > y > x"}
+webkit {"afterInsert":0,"result":"<button><div class=\"a\"><em class=\"b\"></em></div></button><span><div class=\"a\"><em class=\"b\"></em></div></span>","cycle":"part cycle: x > y > x"}
+
+$ node probes/markers-unchecked.mjs.txt
+chromium {"html":"<button>\n<div class=\"a\"><em class=\"b\"></em></div>\n<!-- plain --><!--#other--></button>","a":"a","b":"b","bInA":true,"aInRoot":true,"missing":null,"cycle":"RangeError: Maximum call stack size exceeded"}
+firefox {"html":"<button>\n<div class=\"a\"><em class=\"b\"></em></div>\n<!-- plain --><!--#other--></button>","a":"a","b":"b","bInA":true,"aInRoot":true,"missing":null,"cycle":"InternalError: too much recursion"}
+webkit {"html":"<button>\n<div class=\"a\"><em class=\"b\"></em></div>\n<!-- plain --><!--#other--></button>","a":"a","b":"b","bInA":true,"aInRoot":true,"missing":null,"cycle":"RangeError: Maximum call stack size exceeded."}

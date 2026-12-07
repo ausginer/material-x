@@ -104,6 +104,51 @@ import { Valuable } from '@ydinjs/core/traits/valuable.js'; // value: string | n
 import { Checkable } from '@ydinjs/core/traits/checkable.js'; // checked: boolean, indeterminate: boolean
 ```
 
+### Parts
+
+A part is a hook's own markup: the elements that exist only for the hook's behavior, such as a ripple's `<div class="ripple">`. The hook's module declares it once, beside the hook, from a `.tpl.html` file:
+
+```ts
+// ripple.ts
+import { definePart, type Part } from '@ydinjs/core/parts.js';
+import rippleTemplate from './ripple.tpl.html' with { type: 'html' };
+
+export const $ripple: Part<'ripple'> = definePart('ripple', rippleTemplate);
+
+export function useRipple(host: ControlledElement, element: HTMLElement) {
+  /* … */
+}
+```
+
+A component's template marks where the part goes with a comment, `<!--#ripple-->`, anywhere in the template, and the component's class lists the part:
+
+```html
+<!-- button.tpl.html -->
+<button class="host"><slot></slot><!--#ripple--></button>
+```
+
+```ts
+// button.ts
+import { withParts } from '@ydinjs/core/parts.js';
+import { $ripple, useRipple } from './ripple.ts';
+import template from './button.tpl.html' with { type: 'html' };
+
+@withParts($ripple)
+export default class Button extends ControlledElement {
+  constructor() {
+    super();
+    // The shadow root holds the template with the part's markup at the
+    // marker, so the component finds the element and passes it to the hook.
+  }
+}
+```
+
+The build composes each `.tpl.html` that the class's module imports with the parts whose markers it holds, so the composed template is the one that had the markup inline. Removing `@withParts($ripple)` removes the element; a decorator left without its hook is acceptable. A part may list sub-parts, `definePart('outline', template, [$sub])`, whose markers are in its own markup.
+
+`@ydinjs/vite-traits-plugin` and `@ydinjs/vite-custom-element-assets` are required build steps. They remove every `definePart` declaration and `@withParts` decorator, so nothing of a part ships but its markup. A misuse fails the build where it stands: a listed part with no marker, two parts with one name, a cycle of sub-parts, a declaration or a decorator of another form, or a descriptor read anywhere but in a `@withParts` list or a `definePart` list. Without the plugins, `definePart` and `withParts` throw when they run.
+
+A part is composed in the build of the package that lists it, from source: a descriptor imported from another package's built JavaScript fails the build.
+
 ### Controllers
 
 All controllers are registered with `use(host, controller)` in the constructor.
@@ -113,7 +158,6 @@ All controllers are registered with `use(host, controller)` in the constructor.
 | `@ydinjs/core/controllers/useShadowDOM.js` | Attach shadow root, adopt stylesheets |
 | `@ydinjs/core/controllers/useAttributes.js` | Mirror host attributes to an internal element |
 | `@ydinjs/core/controllers/useARIA.js` | Sync `aria-*` host attributes to a target element; `setOwnARIA` sets the component's own value under the host's |
-| `@ydinjs/core/controllers/useContext.js` | Lightweight provider / consumer context |
 | `@ydinjs/core/controllers/useEvents.js` | Declarative event listener registration |
 | `@ydinjs/core/controllers/useClickActivation.js` | Replace a click on the host with a click on its internal native control |
 | `@ydinjs/core/controllers/useFormActivation.js` | Submit or reset the host's form, as a native submit or reset button does |
