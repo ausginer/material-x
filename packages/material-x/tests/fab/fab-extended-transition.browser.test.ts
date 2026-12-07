@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+
+function create(
+  tag: 'mx-fab' | 'mx-link-fab',
+  extended: 'open' | 'closed',
+): HTMLElement {
+  const element = document.createElement(tag);
+  element.innerHTML =
+    '<mx-icon slot="icon" aria-hidden="true">add</mx-icon>Get started';
+  element.setAttribute('extended', extended);
+  document.body.append(element);
+  return element;
+}
+
+function getAnchor(element: HTMLElement): HTMLElement {
+  return element.shadowRoot!.querySelector<HTMLElement>('.host')!;
+}
+
+/**
+ * The running transitions in the shadow tree, as `<class>:<property>`. A
+ * transition of a shorthand, such as `gap`, runs as one of each longhand.
+ */
+function readTransitions(element: HTMLElement): string[] {
+  return element
+    .shadowRoot!.getAnimations()
+    .filter(
+      (animation): animation is CSSTransition =>
+        animation instanceof CSSTransition && animation.playState === 'running',
+    )
+    .map(
+      ({ effect, transitionProperty }) =>
+        `${(effect as KeyframeEffect).target!.className}:${transitionProperty}`,
+    )
+    .sort();
+}
+
+describe.each(['mx-fab', 'mx-link-fab'] as const)(
+  'extended %s transitions',
+  (tag) => {
+    it('should transition only the columns and the gap of its anchor, with the unfold duration and easing', async () => {
+      const element = create(tag, 'open');
+      element.style.setProperty('--md-fab-unfold-duration', '123ms');
+      element.style.setProperty('--md-fab-unfold-easing', 'linear');
+      await nextFrame();
+      const {
+        transitionProperty,
+        transitionDuration,
+        transitionTimingFunction,
+      } = getComputedStyle(getAnchor(element));
+
+      expect([
+        transitionProperty,
+        transitionDuration,
+        transitionTimingFunction,
+      ]).toEqual(['grid-template-columns, gap', '0.123s', 'linear']);
+    });
+
+    it('should start no transition of its anchor when its color changes', async () => {
+      const element = create(tag, 'open');
+      await nextFrame();
+      const anchor = getAnchor(element);
+      const before = getComputedStyle(anchor).backgroundColor;
+      element.setAttribute('color', 'secondary');
+      const after = getComputedStyle(anchor).backgroundColor;
+
+      expect([after === before, readTransitions(element)]).toEqual([false, []]);
+    });
+
+    it('should transition the columns and the gap of its anchor and the opacity of its label when it opens', async () => {
+      const element = create(tag, 'closed');
+      await nextFrame();
+      element.setAttribute('extended', 'open');
+
+      expect(readTransitions(element)).toEqual([
+        'host:column-gap',
+        'host:grid-template-columns',
+        'host:row-gap',
+        'label:opacity',
+      ]);
+    });
+
+    it('should transition the columns and the gap of its anchor and the opacity of its label when it closes', async () => {
+      const element = create(tag, 'open');
+      await nextFrame();
+      element.setAttribute('extended', 'closed');
+
+      expect(readTransitions(element)).toEqual([
+        'host:column-gap',
+        'host:grid-template-columns',
+        'host:row-gap',
+        'label:opacity',
+      ]);
+    });
+  },
+);

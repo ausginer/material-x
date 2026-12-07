@@ -12,9 +12,9 @@
     cursor: default;
     user-select: none;
     gap: 0;
-    transition-property: grid-template-columns, gap;
     transition: var(--md-fab-unfold-duration, var(--_unfold-duration))
       var(--md-fab-unfold-easing, var(--_unfold-easing));
+    transition-property: grid-template-columns, gap;
   }
 
   .icon {
