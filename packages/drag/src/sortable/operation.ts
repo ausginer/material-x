@@ -341,5 +341,7 @@ export class SortableOperation implements BehaviorOperation<ReorderResolution> {
 
       return placeholder.getBoundingClientRect();
     } catch {}
+
+    return undefined;
   }
 }

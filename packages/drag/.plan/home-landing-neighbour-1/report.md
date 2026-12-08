@@ -81,3 +81,28 @@ On the merged tree with the new ceilings, drag's whole suite passes in Chromium:
 #637 (`drag:DRD-76`'s re-base) merged into `main` before this unit and moved the same three ceilings to `main`'s readings, 6782, 6727 and 7647. The merge of `origin/main` at `de4f4ed88` conflicts on those three lines of `bench/size/measure.ts` and takes `main`'s docblock, which now names `drag:DRD-76`. `main`'s drag sources, tests and bench didn't change since `a73c67d11` except for those ceilings.
 
 **The ceilings stay at this unit's readings, 6785, 6733 and 7651.** The merged tree reads them again ([`checks/size-main-637.txt`](checks/size-main-637.txt)), so `drag:DRD-76` moves nothing: no ceiling is above its reading. The owner's approval covers the +3, +6 and +4 B over `main`'s ceilings, and with `main`'s `operation.ts` the merged tree reads 6782, 6727 and 7647, the ceilings `main` has. `just size` exits 0, the control holds at 2189, and drag's whole suite passes in Chromium: 1290 passed in 70 files.
+
+## Main's single landing move and the `try` form
+
+`main` at `ffaf4325a` (`landing-own-place-1`) folds the two landing moves of `#landingTarget` into one `movePlaceholder` call, and moves the three ceilings to its readings, 6772, 6719 and 7637. The merge of `ffaf4325a` wraps that call in this unit's `try`. `DRI-13` in `contract.md` keeps `main`'s sentence with this unit's clause, and both change-record rows. The merge of `origin/main` at `1a39fad2c` follows it, and `main` changes no file under `packages/drag/src` between the two.
+
+**The form is the one the owner chose:** the `getBoundingClientRect` return is inside the `try`, after `movePlaceholder`, and the `catch` is empty. That form alone fails oxlint's `consistent-return` on `#landingTarget`. On the owner's answer of 2026-12-08, a `return undefined;` follows the `try`; lint passes, and every row reads the same bytes as without it.
+
+**The owner approved +5, +3 and +4 B** on _sortable + y_, _sortable + xy_ and _complete_ (Brotli) against `main`, relayed by the coordinator on 2026-12-08. The ceilings move to the readings (`drag:DRD-68` property 3 with `drag:DRD-76`). `aube exec just size` in `packages/drag` on the merge of `1a39fad2c` ([`checks/size-1a39fad2c.txt`](checks/size-1a39fad2c.txt)), with `main`'s `operation.ts` for the `main` column:
+
+| Row | `main` (`1a39fad2c`) and its ceiling | Reading, the new ceiling | against `main` |
+| --- | --: | --: | --: |
+| draggable alone (control 2189) | 2189 | 2189 | 0 |
+| draggable + lift | 4054 | 4054 | 0 |
+| example: resize handle | 3265 | 3265 | 0 |
+| example: drop zone | 4694 | 4694 | 0 |
+| example: canvas group | 3261 | 3261 | 0 |
+| freeDrag | 5115 | 5115 | 0 |
+| freeDrag + bounds + landing | 5583 | 5583 | 0 |
+| sortable + y | 6772 | 6777 | +5 |
+| sortable + xy | 6719 | 6722 | +3 |
+| complete | 7637 | 7641 | +4 |
+
+`just size` exits 0, and the control doesn't move.
+
+**Verification on the merged tree, in Chromium.** Drag's whole suite passes, 1306 in 70 files, the size rows included, with the empty `catch` before the trailing `return` was added. With it, `landing.browser.test.ts` passes again in drag's source and consumer projects, 112 tests. fmt and lint are clean on `operation.ts` and `bench/size/measure.ts`, and `just typecheck` in drag is clean. Firefox and WebKit run in CI on the head.
