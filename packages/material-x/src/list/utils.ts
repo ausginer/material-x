@@ -27,7 +27,7 @@ export type ListItemReceiver = Held &
      */
     sort: (writer: SortableItemWriter | null) => void;
     /**
-     * The handle that the item found among its `lead` and `trail` slots'
+     * The handle that the item found among its slots'
      * elements, or `null` when it has none or applies no sortable semantics.
      */
     handle: () => HTMLElement | null;

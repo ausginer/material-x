@@ -190,12 +190,15 @@ export const $ripple: Part<'ripple'> = definePart('ripple', rippleTemplate);
 /**
  * Draws the press ripple on `rippleElement`, the component's own `.ripple`
  * element, for the presses on `rippleHost`, which sizes the wave and places
- * its origin.
+ * its origin. With `pressArea`, a press or a `click` outside its composed path
+ * starts no wave, as on a control beside the component's own (`repo:RD-146`).
+ * The component's sheet then draws the hover from `pressArea` too.
  */
 export function useRipple(
   host: ControlledElement,
   rippleElement: HTMLElement,
   rippleHost: HTMLElement = host,
+  pressArea?: HTMLElement,
 ): void {
   host.shadowRoot!.adoptedStyleSheets.push(css);
 
@@ -341,8 +344,11 @@ export function useRipple(
     },
   });
 
+  const isOutside = (event: Event): boolean =>
+    !!pressArea && !event.composedPath().includes(pressArea);
+
   useEvents(host, {
-    click() {
+    click(event: MouseEvent) {
       if (
         shouldIgnoreForForcedColors() ||
         // Click is a MouseEvent in Firefox and Safari, so we cannot use
@@ -357,7 +363,7 @@ export function useRipple(
         return;
       }
 
-      if (state === INACTIVE) {
+      if (state === INACTIVE && !isOutside(event)) {
         // keyboard synthesized click event
         startAnimation();
         void endAnimation();
@@ -374,6 +380,7 @@ export function useRipple(
     pointerdown(event: PointerEvent) {
       if (
         shouldIgnoreForForcedColors() ||
+        isOutside(event) ||
         !shouldReactToEvent(event, host, startEvent)
       ) {
         return;

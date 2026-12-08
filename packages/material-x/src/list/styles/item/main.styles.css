@@ -60,7 +60,7 @@ slot:has-slotted {
  * the grid would move its glyph. A page's own `display` on the handle wins, and
  * `hidden` still hides it.
  */
-:is(.lead, .trail)::slotted([data-handle]:not(
+:is(.lead, .trail, .actions)::slotted([data-handle]:not(
   mx-icon,
   [hidden]:not([hidden='until-found' i])
 )) {
@@ -80,7 +80,7 @@ slot:has-slotted {
  * The consumer's element, so a page's own rule on it wins. The element's own
  * `:host` rule doesn't.
  */
-:is(.lead, .trail)::slotted([data-handle]:focus-visible) {
+:is(.lead, .trail, .actions)::slotted([data-handle]:focus-visible) {
   outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
   outline-offset: var(--_handle-focus-indicator-outline-offset);
 }
@@ -235,4 +235,19 @@ slot:has-slotted {
       var(--_trailing-icon-expressive-size)
     );
   }
+}
+
+/*
+ * The secondary actions, after the primary area (`repo:RD-146`). They take no
+ * part of the row's shrinking until the primary area has none left, and at
+ * most half of the item, inside which a control wraps as in `trail`. `trail`'s
+ * percentage resolves against the primary area.
+ */
+.actions {
+  flex: 0 0 auto;
+  max-inline-size: 50%;
+  align-content: center;
+  margin-inline: var(--_between-space)
+    var(--md-list-item-trailing-space, var(--_trailing-space));
+  line-height: normal;
 }
