@@ -85,3 +85,15 @@ The no-motion rows move by +12, +14 and +35 B. The badge's larger share comes fr
 ## Not in this pull request
 
 - **`accessibility.md`'s line** (plan step 7) is project documentation. [The workflow](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) gives it a pull request of its own. The proposed text is in [`checks/accessibility-rd148.diff`](checks/accessibility-rd148.diff), ready for that unit.
+
+## Remediation of the feature proof
+
+The [feature proof](../reviews/reduced-motion-1/feature-proof-claude.md) at `931f3e172` found `reviewer-1` to `reviewer-5`. The repairs are in `634ed231a`. The readings are from [`remediation-witnesses.sh`](remediation-witnesses.sh), run on that commit.
+
+- **`reviewer-1`.** `tests/browser.ts`'s `setReducedMotion` emulates the preference and waits for the query's `change` event. `useCore`'s listener of #401 has run by then, because its query was created first. Both the select's rows and the sweep use it, in place of a wait of two frames or no wait at all. The two file comments no longer say that WebKit keeps an animation's duration, because no reading shows that. The select's rows passed 24 of 24 runs in WebKit ([readings](checks/remediation-select-webkit.txt)). The sweep and the select's rows passed once in Chromium and once in WebKit ([readings](checks/remediation-sweep.txt)).
+- **`reviewer-2`.** The sweep's checkbox interaction and change rows now check the box as its controller does: `checked` is set on the click's `change`. The change rows uncheck a checked box first and finish what that starts. Without the visitor, the interaction row, the resting row and the two property 3 rows fail in Chromium, along with the computed rows ([readings](checks/remediation-no-visitor.txt)). Before the repair those four rows passed.
+- **`reviewer-3`.** `checks/size-report.md` is formatted.
+- **`reviewer-4`.** The visitor now also rewrites a `nested-declarations` rule, which is how Lightning CSS gives the declarations of a `@media` or `@starting-style` nested in a style rule. Such a block has its own cascade. A transition there is multiplied. A duration longhand in a block that names no properties fails the build, even when the parent rule names them, as `RD-148` property 4 says of a rule that names none. Three visitor rows cover this, and they fail on the visitor at `e86850278`.
+- **`reviewer-5`.** A keyframe's `animation-*` declarations, such as its `animation-timing-function`, no longer count as properties that the animation animates, under `RD-148` property 3. One visitor row covers this, and it fails at `e86850278`.
+
+**Engines.** Each row's property shows in Chromium, and the select's flaky rows also show in WebKit, so those two engines ran locally. Firefox is left to CI.
