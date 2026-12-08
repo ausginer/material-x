@@ -327,6 +327,22 @@ export default class Slider extends SliderConstructor {
       this.#write();
     });
 
+    // Firefox can hand an element that upgrades after parsing another
+    // element's state, and set the form value to it, so only a state that
+    // names the element is its own, and the form value is written again either
+    // way. A value that follows the attribute gives no state to restore.
+    use(this, {
+      formStateRestore: (state) => {
+        const prefix = `${this.localName}:`;
+
+        if (typeof state === 'string' && state.startsWith(prefix)) {
+          this.#requested = Number(state.slice(prefix.length));
+        }
+
+        this.#write();
+      },
+    });
+
     useARIA(this, input, (name, value) => {
       if (UNMIRRORED_ARIA.includes(name)) {
         return null;
@@ -446,7 +462,12 @@ export default class Slider extends SliderConstructor {
     const fraction = (Number(value) - min) / ((this.max ?? 100) - min) || 0;
 
     this.#track.style.setProperty('--_fraction', String(fraction));
-    internals(this).setFormValue(value);
+    // The number that the user or a script asked for is also the state that
+    // the browser restores, after the element's tag name.
+    internals(this).setFormValue(
+      value,
+      this.#requested === undefined ? null : `${this.localName}:${value}`,
+    );
     this.#writeIndicator();
   }
 

@@ -8,6 +8,7 @@ import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
+  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { withParts } from '@ydinjs/core/parts.js';
@@ -385,6 +386,15 @@ export default class Select extends SelectConstructor {
       }),
       color: (_, value) => {
         setAttribute(menu, 'color', value);
+      },
+    });
+
+    // A restore after a navigation may write another element's state into the
+    // form value, so the form value is written again from the selected option,
+    // which only the consumer changes (#214).
+    use(this, {
+      formStateRestore: () => {
+        innards.setFormValue(selected ? selected.value : null);
       },
     });
 

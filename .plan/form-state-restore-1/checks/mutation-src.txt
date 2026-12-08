@@ -1,0 +1,42 @@
+== chromium (src at 614c22266)
+  × a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-text-field no other element’s state when mx-checkbox is defined first
+  × a restore after a navigation (#214) > should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+  × a restore after a navigation (#214) > should give mx-slider no other element’s state when mx-checkbox is defined first
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-checkbox and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-radio and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-switch and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-button and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-icon-button and its form value
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-select and its form value
+      Tests  11 failed | 1 passed (12)
+== firefox (src at 614c22266)
+  × a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-text-field no other element’s state when mx-checkbox is defined first
+  × a restore after a navigation (#214) > should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+  × a restore after a navigation (#214) > should give mx-slider no other element’s state when mx-checkbox is defined first
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-checkbox and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-radio and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-switch and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-button and its form value
+  × a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-icon-button and its form value
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-select and its form value
+      Tests  11 failed | 1 passed (12)
+== webkit (src at 614c22266)
+  × a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+  × a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+  ✓ a restore after a navigation (#214) > should give mx-text-field no other element’s state when mx-checkbox is defined first
+  ✓ a restore after a navigation (#214) > should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+  ✓ a restore after a navigation (#214) > should give mx-slider no other element’s state when mx-checkbox is defined first
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-checkbox and its form value
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-radio and its form value
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-switch and its form value
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-button and its form value
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-icon-button and its form value
+  ✓ a restore of a controlled element (#214) > should keep the markup’s state of mx-select and its form value
+      Tests  3 failed | 9 passed (12)

@@ -1,0 +1,39 @@
+import { expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+
+const MODULES = ['../../src/checkbox/checkbox.ts', '../../src/text-field/text-field.ts', '../../src/text-field/multiline-text-field.ts', '../../src/slider/slider.ts'].map((m) => new URL(m, import.meta.url).href);
+
+async function loaded(frame: HTMLIFrameElement, href: string): Promise<void> {
+  await expect.poll(() => { try { return frame.contentWindow!.location.href === href && frame.contentDocument!.readyState === 'complete' && (frame.contentDocument!.body.dataset['ready'] === '' || !href.includes('form')); } catch { return false; } }, { timeout: 10_000 }).toBe(true);
+}
+
+it('probe', async () => {
+  const form = `<!doctype html><form><input name=native><mx-text-field name=tf></mx-text-field><mx-checkbox name=cb></mx-checkbox><mx-multiline-text-field name=mtf></mx-multiline-text-field><mx-slider name=sl></mx-slider></form>
+<script type=module>addEventListener('unload', () => {}); window.restored = []; const c = customElements.define.bind(customElements); customElements.define = (n, k) => { const p = k.prototype; const f = p.formStateRestoreCallback; p.formStateRestoreCallback = function (...a) { const r = f.apply(this, a); window.restored.push([n, ...a, 'then', this.value, this.isConnected, document.readyState].join('|')); queueMicrotask(() => window.restored.push(n + ' microtask ' + this.value)); setTimeout(() => window.restored.push(n + ' task ' + this.value)); return r; }; c(n, k); }; ${MODULES.map((m) => `await import(${JSON.stringify(m)});`).join('')} document.body.dataset.ready = '';</script>`;
+  const formURL = URL.createObjectURL(new Blob([form], { type: 'text/html' })) + '#form';
+  const otherURL = URL.createObjectURL(new Blob(['other'], { type: 'text/html' }));
+  const frame = document.createElement('iframe');
+  document.body.append(frame);
+  frame.src = formURL;
+  await loaded(frame, formURL);
+  const doc = () => frame.contentDocument!;
+  const inner = (sel: string) => doc().querySelector(sel)!.shadowRoot!.querySelector<HTMLElement>('input,textarea')!;
+  (doc().querySelector('input[name=native]') as HTMLInputElement).focus();
+  await userEvent.keyboard('native');
+  inner('[name=tf]').focus();
+  await userEvent.keyboard('one');
+  inner('[name=mtf]').focus();
+  await userEvent.keyboard('two');
+  inner('[name=sl]').focus();
+  await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+  (doc().querySelector('mx-checkbox') as HTMLElement & { checked: boolean }).checked = true;
+  const before = JSON.stringify([...new FormData(doc().querySelector('form')!)]);
+  frame.contentWindow!.location.href = otherURL;
+  await expect.poll(() => { try { return frame.contentWindow!.location.href; } catch { return ''; } }, { timeout: 10_000 }).toBe(otherURL);
+  frame.contentWindow!.history.back();
+  await loaded(frame, formURL);
+  await new Promise((r) => setTimeout(r, 300));
+  const after = JSON.stringify([...new FormData(doc().querySelector('form')!)]);
+  const values = ['tf', 'mtf', 'sl'].map((n) => { const e = doc().querySelector(`[name=${n}]`) as HTMLElement & { value: unknown }; return [e.value, inner(`[name=${n}]`) && (inner(`[name=${n}]`) as HTMLInputElement).value, e.matches(':state(populated)')]; });
+  throw new Error(`PROBE ${server.browser}\nrestored ${JSON.stringify((frame.contentWindow as any).restored)}\nbefore ${before}\nafter  ${after}\nvalues ${JSON.stringify(values)}`);
+});
