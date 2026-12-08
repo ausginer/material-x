@@ -1,0 +1,30 @@
+# verify on #626's head b0a60a240, run 47895023626 (pull_request), read 2026-12-07 with gh.
+scope: success, mode: full, because b0a60a240's message carries no [noci]
+job: system-deps (webkit) success 146895402536
+job: system-deps (firefox) success 146895402600
+job: system-deps (chromium) success 146895402618
+job: static success 146895403031
+job: records skipped 146895405399
+job: measurements success 146895604539
+job: firefox success 146895604553
+job: chromium success 146895604603
+job: webkit success 146895604641
+job: docs success 146895604684
+job: deploy skipped 146897196184
+job: verify success 146908572584
+
+== chromium
+ Test Files  311 passed (311)
+ ✓  browser/material-x (chromium)  tests/core/traits/focus-forwarding.browser.test.ts (19 tests)
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-item.browser.test.ts (21 tests)
+ ✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test)
+== firefox
+ Test Files  216 passed | 1 skipped (217)
+ ✓  browser/material-x/firefox (firefox)  tests/core/traits/focus-forwarding.browser.test.ts (19 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item.browser.test.ts (21 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test)
+== webkit
+ Test Files  215 passed | 2 skipped (217)
+ ✓  browser/material-x/webkit (webkit)  tests/core/traits/focus-forwarding.browser.test.ts (19 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item.browser.test.ts (21 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test)

@@ -1,0 +1,26 @@
+# #637's review: drag's size at 2283b0810, slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# main had moved to a73c67d11 (#629, records only); git diff ac309bf46 a73c67d11 -- packages/drag is empty, so the readings are main's.
+
+== cd packages/drag && aube exec just size (build output omitted)
+node bench/size/measure.ts 
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21564 min   7493 gz   6782 br  20 modules
+sortable + xy                   21257 min   7451 gz   6727 br  19 modules
+complete                        24087 min   8459 gz   7647 br  22 modules
+exit=0
+
+== mutation: sortable + y ceiling 6781 (one byte under its reading)
+sortable + y                    21564 min   7493 gz   6782 br  20 modules
+  VIOLATION: over its 6781 B ceiling by 1 B
+exit=1
+# measure.ts restored with git checkout.
+
+== packages/drag, Chromium, unmutated
+ Test Files  32 passed (32)
+      Tests  614 passed (614)
