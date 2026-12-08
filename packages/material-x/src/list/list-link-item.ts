@@ -42,20 +42,30 @@ const ListLinkItemConstructor: Composed<
  * @attr {boolean} selected - Applies selected visual state, and sets the link's
  *   own `aria-current="page"`. An `aria-current` of the host comes first.
  * @attr {boolean} disabled - Disables navigation and focus. In
- *   `mx-sortable-list`, the user can't reorder the item. Controls in the item's
- *   slots aren't disabled.
+ *   `mx-sortable-list`, the user can't reorder the item. Controls in `actions`
+ *   aren't disabled.
  * @attr {string} href - Link destination URL.
  * @attr {string} target - Navigation target (for example `_blank`).
  *
  * @slot - Primary label text.
- * @slot lead - Leading icon, avatar, or image.
+ * @slot lead - Leading icon, avatar, or image. Nothing interactive: the slot
+ *   is inside the link, and a press on it activates the item.
  * @slot overline - Overline text.
  * @slot support - Supporting text below the label.
- * @slot trail - Trailing icon, control, or text.
+ * @slot trail - Trailing icon or text. Nothing interactive, as for `lead`.
+ * @slot actions - The item's secondary actions and controls, such as an
+ *   `mx-icon-button`, a checkbox, a switch or a sortable handle. They sit
+ *   beside the link, at the item's trailing end, and take at most half of
+ *   the item. Each is a tab stop of its own after the link, and isn't part
+ *   of the item's name. A press between them activates nothing. A disabled
+ *   item draws them dimmed and doesn't disable them.
  *
  * @csspart impl - Internal native anchor element.
  *
- * @event click - Fired when the item is activated.
+ * @event click - Fired when the item is activated, with the item as its
+ *   target, or the element of `lead`, `trail` or the label that the user
+ *   pressed. A `click` on an element of `actions` bubbles through the item too,
+ *   with that element as its target: tell them apart by the target.
  */
 @withParts($ripple)
 export default class ListLinkItem extends ListLinkItemConstructor {
@@ -68,6 +78,7 @@ export default class ListLinkItem extends ListLinkItemConstructor {
       target,
       root.querySelector<HTMLSlotElement>('.lead')!,
       root.querySelector<HTMLSlotElement>('.trail')!,
+      root.querySelector<HTMLSlotElement>('.actions')!,
       root.querySelectorAll('slot'),
     );
     useInteractiveListItemBehavior(

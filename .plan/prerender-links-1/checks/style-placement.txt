@@ -1,0 +1,56 @@
+# #612 reviewer-3: the architect's probe of the roots' <style>s at the end, at the start, and at the start with
+# <style>:not(:defined){transition:none}</style> in <head> ("guarded"). probes/style-placement.mjs.txt, run with node from a scratch directory
+# against slot h's last builds (the implementer's D1 run: no shadowrootdelegatesfocus), 2026-12-07.
+# Scripts off, 1280x900, 3 rounds per line. "five at once": the page whole, to five pages loading together. "chunked": one page, 8 KB parts 15 ms apart.
+# Each line lists every distinct transition read on a host (host>host) or in a root (host>node), every 25 ms until the page has loaded and is still.
+# "roots read with content and no style" never caught a root between two reads, so it shows nothing either way.
+== fixture /contexts/ (1022716 bytes)
+chromium: 111 roots reordered
+  five at once, styles at the end: transitions mx-link-icon-button>a background-color, mx-link-icon-button>a color, mx-link-icon-button>a padding-left, mx-link-icon-button>a padding-right; roots read with content and no style: none
+  five at once, styles at the start: transitions none; roots read with content and no style: none
+  five at once, styles at the guarded: transitions none; roots read with content and no style: none
+  chunked, styles at the end: transitions mx-link-button>a background-color, mx-link-button>a border-bottom-left-radius, mx-link-button>a border-bottom-right-radius, mx-link-button>a border-top-left-radius, mx-link-button>a border-top-right-radius, mx-link-button>a color, mx-link-button>a padding-left, mx-link-button>a padding-right, mx-link-fab>a background-color, mx-link-fab>a border-bottom-left-radius, mx-link-fab>a border-bottom-right-radius, mx-link-fab>a border-top-left-radius, mx-link-fab>a border-top-right-radius, mx-link-fab>a box-shadow, mx-link-fab>a color, mx-link-fab>a font-weight, mx-link-fab>a letter-spacing, mx-link-fab>a padding-bottom, mx-link-fab>a padding-left, mx-link-fab>a padding-right, mx-link-fab>a padding-top, mx-link-fab>mx-link-fab --mx-sm, mx-link-fab>slot opacity, mx-link-icon-button>a background-color, mx-link-icon-button>a border-bottom-left-radius, mx-link-icon-button>a border-bottom-right-radius, mx-link-icon-button>a border-top-left-radius, mx-link-icon-button>a border-top-right-radius, mx-link-icon-button>a color, mx-link-icon-button>a padding-left, mx-link-icon-button>a padding-right, mx-list-link-item>a border-bottom-left-radius, mx-list-link-item>a border-bottom-right-radius, mx-list-link-item>a border-top-left-radius, mx-list-link-item>a border-top-right-radius; roots read with content and no style: none
+  chunked, styles at the start: transitions mx-link-fab>a box-shadow, mx-link-fab>mx-link-fab --mx-sm; roots read with content and no style: none
+  chunked, styles at the guarded: transitions none; roots read with content and no style: none
+== site Home (180791 bytes), in parts only
+chromium: 33 roots reordered
+  chunked, styles at the end: transitions mx-link-fab>a color, mx-link-fab>a font-weight, mx-link-fab>a letter-spacing, mx-link-fab>a line-height, mx-link-fab>slot opacity; roots read with content and no style: none
+  chunked, styles at the start: transitions none; roots read with content and no style: none
+  chunked, styles at the guarded: transitions none; roots read with content and no style: none
+== fixture /contexts/ (1022716 bytes)
+firefox: 111 roots reordered
+  five at once, styles at the end: transitions mx-link-button>a background-color, mx-link-button>a border-bottom-left-radius, mx-link-button>a border-bottom-right-radius, mx-link-button>a border-top-left-radius, mx-link-button>a border-top-right-radius, mx-link-button>a color, mx-link-button>a padding-left, mx-link-button>a padding-right, mx-link-icon-button>a border-bottom-left-radius, mx-link-icon-button>a border-bottom-right-radius, mx-link-icon-button>a border-top-left-radius, mx-link-icon-button>a border-top-right-radius, mx-link-icon-button>a color, mx-link-icon-button>a padding-left, mx-link-icon-button>a padding-right; roots read with content and no style: none
+  five at once, styles at the start: transitions none; roots read with content and no style: none
+  five at once, styles at the guarded: transitions none; roots read with content and no style: none
+  chunked, styles at the end: transitions mx-link-button>a background-color, mx-link-button>a border-bottom-left-radius, mx-link-button>a border-bottom-right-radius, mx-link-button>a border-top-left-radius, mx-link-button>a border-top-right-radius, mx-link-button>a color, mx-link-button>a padding-left, mx-link-button>a padding-right, mx-link-fab>a background-color, mx-link-fab>a border-bottom-left-radius, mx-link-fab>a border-bottom-right-radius, mx-link-fab>a border-top-left-radius, mx-link-fab>a border-top-right-radius, mx-link-fab>a box-shadow, mx-link-fab>a color, mx-link-fab>a font-weight, mx-link-fab>a letter-spacing, mx-link-fab>a padding-bottom, mx-link-fab>a padding-left, mx-link-fab>a padding-right, mx-link-fab>a padding-top, mx-link-fab>slot opacity, mx-link-icon-button>a background-color, mx-link-icon-button>a border-bottom-left-radius, mx-link-icon-button>a border-bottom-right-radius, mx-link-icon-button>a border-top-left-radius, mx-link-icon-button>a border-top-right-radius, mx-link-icon-button>a color, mx-link-icon-button>a padding-left, mx-link-icon-button>a padding-right, mx-list-link-item>a border-bottom-left-radius, mx-list-link-item>a border-bottom-right-radius, mx-list-link-item>a border-top-left-radius, mx-list-link-item>a border-top-right-radius; roots read with content and no style: none
+  chunked, styles at the start: transitions none; roots read with content and no style: none
+  chunked, styles at the guarded: transitions none; roots read with content and no style: none
+== site Home (180791 bytes), in parts only
+firefox: 33 roots reordered
+  chunked, styles at the end: transitions mx-link-button>a background-color, mx-link-button>a color, mx-link-fab>a color, mx-link-fab>a font-weight, mx-link-fab>a letter-spacing, mx-link-fab>a line-height, mx-link-fab>slot opacity; roots read with content and no style: none
+  chunked, styles at the start: transitions none; roots read with content and no style: none
+  chunked, styles at the guarded: transitions none; roots read with content and no style: none
+== fixture /contexts/ (1022716 bytes)
+webkit: 111 roots reordered
+  five at once, styles at the end: transitions none; roots read with content and no style: none
+  five at once, styles at the start: transitions none; roots read with content and no style: none
+  five at once, styles at the guarded: transitions none; roots read with content and no style: none
+  chunked, styles at the end: transitions mx-link-button>a background-color, mx-link-button>a border-bottom-left-radius, mx-link-button>a border-bottom-right-radius, mx-link-button>a border-top-left-radius, mx-link-button>a border-top-right-radius, mx-link-button>a color, mx-link-button>a padding-left, mx-link-button>a padding-right, mx-link-fab>a --mx-sm, mx-link-fab>a box-shadow, mx-link-fab>a color, mx-link-fab>mx-link-fab --mx-sm, mx-link-fab>slot opacity, mx-link-icon-button>a background-color, mx-link-icon-button>a border-bottom-left-radius, mx-link-icon-button>a border-bottom-right-radius, mx-link-icon-button>a border-top-left-radius, mx-link-icon-button>a border-top-right-radius, mx-link-icon-button>a color, mx-link-icon-button>a padding-left, mx-link-icon-button>a padding-right; roots read with content and no style: none
+  chunked, styles at the start: transitions mx-link-fab>a --mx-sm, mx-link-fab>a box-shadow, mx-link-fab>mx-link-fab --mx-sm; roots read with content and no style: none
+  chunked, styles at the guarded: transitions none; roots read with content and no style: none
+== site Home (180791 bytes), in parts only
+webkit: 33 roots reordered
+  chunked, styles at the end: transitions mx-link-fab>a color, mx-link-fab>a font-weight, mx-link-fab>a letter-spacing, mx-link-fab>a line-height, mx-link-fab>slot opacity; roots read with content and no style: none
+  chunked, styles at the start: transitions none; roots read with content and no style: none
+  chunked, styles at the guarded: transitions none; roots read with content and no style: none
+
+# An earlier run of the same probe on /contexts/ in parts, with a fourth page: styles at the start and every transition
+# declaration removed from the roots' :host rules ("hostfree"). Probe lines abridged, three rounds each:
+chromium start:   chunked, styles at the start: transitions mx-link-fab>a box-shadow
+chromium hostfree:   chunked: transitions none
+webkit start:   chunked, styles at the start: transitions mx-link-fab>a --mx-sm, mx-link-fab>a box-shadow
+webkit hostfree:   chunked: transitions none
+firefox start:   chunked, styles at the start: transitions none
+firefox hostfree:   chunked: transitions none
+# The transitions with the styles at the start were all on the fixture's fifth mx-link-fab, extended="open" size="medium";
+# its :host rule declares transition: --mx-sm, and --mx-sm, registered with initial-value 0, rose from 0 toward 6 while the page loaded.

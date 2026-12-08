@@ -33,7 +33,8 @@ const DESCRIPTION = 'Use the arrow keys to move';
 function createHandle(): HTMLElement {
   const handle = document.createElement('span');
   handle.dataset['handle'] = '';
-  handle.slot = 'lead';
+  // Every kind of item takes a handle in `actions` (`repo:RD-146`).
+  handle.slot = 'actions';
   handle.textContent = '≡';
   return handle;
 }
@@ -826,13 +827,34 @@ describe('mx-sortable-list keyboard', () => {
 });
 
 describe('mx-sortable-list drop zone', () => {
-  /** Commits each proposed move 100 ms after it. */
+  /** How long, in ms, a commit stays pending at least. */
+  const PENDING = 100;
+
+  /**
+   * Commits each proposed move in the first frame after a frame that came
+   * `PENDING` ms or more after it, inside the list's commit wait. A reader of
+   * each frame that starts in a later `reorder` listener reads in each frame
+   * after this callback, so it reads the frame before the commit, which came
+   * `PENDING` ms or more after the proposal, and the handler before it. So it
+   * reads at least two values however long a frame takes, and the last of them
+   * after `PENDING` ms (#306).
+   */
   function commitLater(list: HTMLElement): void {
     list.addEventListener('reorder', (event) => {
       const { item, next } = event as ReorderEvent;
-      setTimeout(() => {
-        list.insertBefore(item, next);
-      }, 100);
+      const start = performance.now();
+      let pendingLongEnough = false;
+
+      const frame = () => {
+        if (pendingLongEnough) {
+          list.insertBefore(item, next);
+        } else {
+          pendingLongEnough = performance.now() - start >= PENDING;
+          requestAnimationFrame(frame);
+        }
+      };
+
+      requestAnimationFrame(frame);
     });
   }
 
@@ -890,11 +912,18 @@ describe('mx-sortable-list drop zone', () => {
     await moveDown(a!);
     const read = await frames!;
 
-    expect([read.length > 1, read.includes(true), order(list)]).toEqual([
-      true,
-      false,
-      ['B', 'A', 'C'],
-    ]);
+    expect(
+      {
+        severalFrames: read.length > 1,
+        paintedFrames: read.flatMap((paints, index) => (paints ? [index] : [])),
+        order: order(list),
+      },
+      `frames read: ${JSON.stringify(read)}`,
+    ).toEqual({
+      severalFrames: true,
+      paintedFrames: [],
+      order: ['B', 'A', 'C'],
+    });
   });
 
   it('should paint nothing in the handler of a refused key move', async () => {
@@ -938,11 +967,20 @@ describe('mx-sortable-list drop zone', () => {
     await dragOnto(visualOf(a!), visualOf(b!));
     const read = await frames!;
 
-    expect([read.length > 1, read.includes(false), order(list)]).toEqual([
-      true,
-      false,
-      ['B', 'A', 'C'],
-    ]);
+    expect(
+      {
+        severalFrames: read.length > 1,
+        unpaintedFrames: read.flatMap((paints, index) =>
+          paints ? [] : [index],
+        ),
+        order: order(list),
+      },
+      `frames read: ${JSON.stringify(read)}`,
+    ).toEqual({
+      severalFrames: true,
+      unpaintedFrames: [],
+      order: ['B', 'A', 'C'],
+    });
   });
 
   it.each<
@@ -1381,6 +1419,82 @@ describe('mx-sortable-list static item focus', () => {
   });
 });
 
+describe('mx-sortable-list handle slot (#279)', () => {
+  /** A handle in `slot` of the list's first item. */
+  async function createWithHandle(
+    item: ItemTag,
+    slot: 'lead' | 'actions',
+  ): Promise<readonly [HTMLElement, readonly HTMLElement[], HTMLElement]> {
+    const [list, items] = await createList(['A', 'B', 'C'], { item });
+    const handle = createHandle();
+    handle.slot = slot;
+    items[0]!.append(handle);
+    await nextFrame();
+
+    return [list, items, handle];
+  }
+
+  it('should move an mx-list-button-item by its handle in actions, by pointer and by keyboard', async () => {
+    const [list, [a, b], handle] = await createWithHandle(
+      'mx-list-button-item',
+      'actions',
+    );
+    commitOnReorder(list);
+
+    await dragOnto(handle, b!);
+    await whenSettled(list, a!);
+    const byPointer = order(list);
+    handle.focus();
+    await userEvent.keyboard('{ArrowUp}');
+    await whenSettled(list, a!);
+
+    expect({ byPointer, byKeyboard: order(list) }).toEqual({
+      byPointer: ['B', 'A', 'C'],
+      byKeyboard: ['A', 'B', 'C'],
+    });
+  });
+
+  it('should start no move on a press on the surface of an mx-list-button-item with a handle in actions', async () => {
+    const [, [a]] = await createWithHandle('mx-list-button-item', 'actions');
+    await lift(visualOf(a!));
+
+    expect(isDragged(a!)).toBe(false);
+  });
+
+  it('should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child', async () => {
+    const [list, [a], handle] = await createWithHandle(
+      'mx-list-button-item',
+      'lead',
+    );
+    await lift(visualOf(a!));
+    const dragged = isDragged(a!);
+    await commands.pointerRelease();
+    await whenSettled(list, a!);
+
+    expect({ dragged, written: written(handle) }).toEqual({
+      dragged: true,
+      written: [],
+    });
+  });
+
+  it('should move an mx-list-item by its handle in actions', async () => {
+    const [list, [a], handle] = await createWithHandle(
+      'mx-list-item',
+      'actions',
+    );
+    await lift(visualOf(a!));
+    const bySurface = isDragged(a!);
+    await commands.pointerRelease();
+    await whenSettled(list, a!);
+    await lift(handle);
+
+    expect({ bySurface, byHandle: isDragged(a!) }).toEqual({
+      bySurface: false,
+      byHandle: true,
+    });
+  });
+});
+
 describe('mx-sortable-list handle semantics', () => {
   it('should make the handle a described Reorder button', async () => {
     const [, [a]] = await createList(['A'], { handles: true });
@@ -1666,7 +1780,7 @@ describe('mx-sortable-list disabled items', () => {
         for (const item of [a!, b!]) {
           const handle = document.createElement(name);
           handle.dataset['handle'] = '';
-          handle.slot = 'lead';
+          handle.slot = 'actions';
           handle.textContent = '≡';
           item.append(handle);
         }
@@ -1808,7 +1922,7 @@ describe('mx-sortable-list disabled items', () => {
       const events = recordReorders(list);
       const handle = document.createElement(name);
       handle.dataset['handle'] = '';
-      handle.slot = 'lead';
+      handle.slot = 'actions';
       handle.textContent = '≡';
       a!.append(handle);
       await nextFrame();

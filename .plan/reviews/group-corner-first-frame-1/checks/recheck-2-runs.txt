@@ -1,0 +1,350 @@
+# #614's second recheck (#611 r2): ../probes/recheck2.sh <engine> <label> [mutation] [probes|mechanism|wide|sortable], from the repository's root at 22d00cec4 in slot d, after aube install and just _package-builds, one engine at a time, one run each, 2026-12-08.
+# The mutations are listed in recheck2.sh's header. Without a probe mode, a run covers button-group-first-frame, parent-child and parent-child-sequences (35 rows).
+
+## The witnesses, the linear probe and the nested probe
+== chromium, plain: 31 s, loadavg 7.61
+         Tests  37 passed (37)
+    Test Files  5 passed (5)
+  PROBE nested
+  mx-connected-button-group 50: 1 reads, 200: 1 reads
+  mx-select 50: 1 reads, 200: 1 reads
+  mx-sortable-list 50: 1 reads, 0 nested described, 200: 1 reads, 0 nested described
+  PROBE linear (sync/settled)
+  mx-select 1000: 29/357 ms, 2000: 47/952 ms, 4000: 88/5503 ms
+  mx-sortable-list 1000: 33/65 ms, 2000: 34/118 ms, 4000: 66/221 ms
+  mx-navigation-rail 1000: 22/82 ms, 2000: 39/159 ms, 4000: 109/404 ms
+  mx-connected-button-group 1000: 27/65 ms, 2000: 63/135 ms, 4000: 106/303 ms
+== chromium, main (main): 47 s, loadavg 14.17
+         Tests  3 failed | 34 passed (37)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 4 passed (5)
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+  PROBE nested
+  mx-connected-button-group 50: 1 reads, 200: 1 reads
+  mx-select 50: 1 reads, 200: 1 reads
+  mx-sortable-list 50: 1 reads, 0 nested described, 200: 1 reads, 0 nested described
+  PROBE linear (sync/settled)
+  mx-select 1000: 20/176 ms, 2000: 97/2896 ms, 4000: 126/7528 ms
+  mx-sortable-list 1000: 12/49 ms, 2000: 27/95 ms, 4000: 48/182 ms
+  mx-navigation-rail 1000: 22/85 ms, 2000: 45/208 ms, 4000: 104/462 ms
+  mx-connected-button-group 1000: 45/92 ms, 2000: 59/182 ms, 4000: 132/310 ms
+== chromium, r1 (r1): 12 s, loadavg 10.93
+         Tests  4 failed | 31 passed (35)
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected 201 to be 51 // Object.is equality
+== chromium, upgrade (upgrade): 23 s, loadavg 13.84
+         Tests  1 failed | 34 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ 'in-member constructed', …(7) ] to deeply equal [ 'in-member constructed', …(7) ]
+== chromium, silent (silent): 17 s, loadavg 12.56
+         Tests  4 failed | 31 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+     × tests/parent-child.browser.test.ts:271 > slotted content that is no child > should become a child of a button group once it is defined
+    Test Files  2 failed | 1 passed (3)
+   AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== chromium, noappend (noappend): 17 s, loadavg 13.27
+         Tests  3 failed | 32 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== chromium, noqueue (noqueue): 12 s, loadavg 11.29
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== chromium, noorder (noorder): 11 s, loadavg 11.00
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== chromium, nocopy (nocopy): 13 s, loadavg 9.52
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== firefox, plain: 98 s, loadavg 8.58
+         Tests  37 passed (37)
+    Test Files  5 passed (5)
+  PROBE nested
+  mx-connected-button-group 50: 1 reads, 200: 1 reads
+  mx-select 50: 1 reads, 200: 1 reads
+  mx-sortable-list 50: 1 reads, 0 nested described, 200: 1 reads, 0 nested described
+  PROBE linear (sync/settled)
+  mx-select 1000: 98/1537 ms, 2000: 155/5004 ms, 4000: 118/12663 ms
+  mx-sortable-list 1000: 48/87 ms, 2000: 94/192 ms, 4000: 175/337 ms
+  mx-navigation-rail 1000: 71/135 ms, 2000: 63/171 ms, 4000: 172/459 ms
+  mx-connected-button-group 1000: 81/123 ms, 2000: 156/227 ms, 4000: 221/383 ms
+== firefox, main (main): 75 s, loadavg 4.75
+         Tests  3 failed | 34 passed (37)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 4 passed (5)
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+  PROBE linear (sync/settled)
+  mx-select 1000: 52/591 ms, 2000: 54/2017 ms, 4000: 77/11386 ms
+  mx-sortable-list 1000: 32/112 ms, 2000: 47/131 ms, 4000: 102/353 ms
+  mx-navigation-rail 1000: 39/110 ms, 2000: 58/183 ms, 4000: 113/388 ms
+  mx-connected-button-group 1000: 46/124 ms, 2000: 81/175 ms, 4000: 170/366 ms
+  PROBE nested
+  mx-connected-button-group 50: 1 reads, 200: 1 reads
+  mx-select 50: 1 reads, 200: 1 reads
+  mx-sortable-list 50: 1 reads, 0 nested described, 200: 1 reads, 0 nested described
+== firefox, r1 (r1): 16 s, loadavg 4.94
+         Tests  4 failed | 31 passed (35)
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected 201 to be 51 // Object.is equality
+== firefox, upgrade (upgrade): 16 s, loadavg 4.50
+         Tests  1 failed | 34 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ 'in-member constructed', …(7) ] to deeply equal [ 'in-member constructed', …(7) ]
+# (here the first firefox silent run stopped at a syntax error: the runner was edited while it ran, before it mutated anything; it is rerun at the end)
+== firefox, noappend (noappend): 13 s, loadavg 4.26
+         Tests  3 failed | 32 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== firefox, noqueue (noqueue): 14 s, loadavg 4.36
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== firefox, noorder (noorder): 14 s, loadavg 3.92
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== firefox, nocopy (nocopy): 15 s, loadavg 3.70
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== webkit, plain: 69 s, loadavg 2.92
+         Tests  37 passed (37)
+    Test Files  5 passed (5)
+  PROBE nested
+  mx-connected-button-group 50: 1 reads, 200: 1 reads
+  mx-select 50: 1 reads, 200: 1 reads
+  mx-sortable-list 50: 1 reads, 0 nested described, 200: 1 reads, 0 nested described
+  PROBE linear (sync/settled)
+  mx-select 1000: 122/370 ms, 2000: 393/1909 ms, 4000: 1335/9200 ms
+  mx-sortable-list 1000: 97/143 ms, 2000: 329/426 ms, 4000: 1431/1619 ms
+  mx-navigation-rail 1000: 100/201 ms, 2000: 374/650 ms, 4000: 1617/2705 ms
+  mx-connected-button-group 1000: 126/207 ms, 2000: 408/600 ms, 4000: 1424/1973 ms
+== webkit, main (main): 82 s, loadavg 3.00
+         Tests  3 failed | 34 passed (37)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 4 passed (5)
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+  PROBE nested
+  mx-connected-button-group 50: 1 reads, 200: 1 reads
+  mx-select 50: 1 reads, 200: 1 reads
+  mx-sortable-list 50: 1 reads, 0 nested described, 200: 1 reads, 0 nested described
+  PROBE linear (sync/settled)
+  mx-select 1000: 192/640 ms, 2000: 667/2947 ms, 4000: 1414/12295 ms
+  mx-sortable-list 1000: 104/165 ms, 2000: 387/504 ms, 4000: 1613/2158 ms
+  mx-navigation-rail 1000: 141/317 ms, 2000: 445/766 ms, 4000: 2059/3083 ms
+  mx-connected-button-group 1000: 153/251 ms, 2000: 414/640 ms, 4000: 1551/2146 ms
+== webkit, r1 (r1): 13 s, loadavg 2.71
+         Tests  4 failed | 31 passed (35)
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected 201 to be 51 // Object.is equality
+== webkit, upgrade (upgrade): 17 s, loadavg 3.33
+         Tests  1 failed | 34 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ 'in-member constructed', …(7) ] to deeply equal [ 'in-member constructed', …(7) ]
+== webkit, silent (silent): 19 s, loadavg 3.28
+         Tests  4 failed | 31 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+     × tests/parent-child.browser.test.ts:271 > slotted content that is no child > should become a child of a button group once it is defined
+    Test Files  2 failed | 1 passed (3)
+   AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== webkit, noappend (noappend): 16 s, loadavg 2.77
+         Tests  3 failed | 32 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== webkit, noqueue (noqueue): 17 s, loadavg 3.16
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== webkit, noorder (noorder): 16 s, loadavg 2.97
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== webkit, nocopy (nocopy): 19 s, loadavg 5.35
+         Tests  35 passed (35)
+    Test Files  3 passed (3)
+== firefox, silent (silent): 15 s, loadavg 6.64
+         Tests  4 failed | 31 passed (35)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+     × tests/parent-child.browser.test.ts:271 > slotted content that is no child > should become a child of a button group once it is defined
+    Test Files  2 failed | 1 passed (3)
+   AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+
+## The mechanism probe (../probes/reviewer-mechanism-probe.browser.test.ts)
+== chromium, plain: 10 s, loadavg 4.81
+         Tests  39 passed (39)
+    Test Files  4 passed (4)
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== chromium, noqueue (noqueue): 10 s, loadavg 6.08
+         Tests  1 failed | 38 passed (39)
+     × tests/reviewer-mechanism-probe.browser.test.ts:92 > queue: should give one tab stop to a connected group whose switches are defined after it
+    Test Files  1 failed | 3 passed (4)
+   AssertionError: expected +0 to be 1 // Object.is equality
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,0]
+  PROBE copy: ["B","C","A"]
+== firefox, plain: 16 s, loadavg 5.30
+         Tests  39 passed (39)
+    Test Files  4 passed (4)
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== firefox, noorder (noorder): 18 s, loadavg 4.95
+         Tests  1 failed | 38 passed (39)
+     × tests/reviewer-mechanism-probe.browser.test.ts:40 > order: should start no corner transition when a member is prepended in the task that inserts the group
+    Test Files  1 failed | 3 passed (4)
+   AssertionError: expected { …(2) } to deeply equal { …(2) }
+  PROBE order: ends in the task [["group-last"],["group-first"],[]], transitions 8
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== firefox, noqueue (noqueue): 17 s, loadavg 5.56
+         Tests  1 failed | 38 passed (39)
+     × tests/reviewer-mechanism-probe.browser.test.ts:92 > queue: should give one tab stop to a connected group whose switches are defined after it
+    Test Files  1 failed | 3 passed (4)
+   AssertionError: expected +0 to be 1 // Object.is equality
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,0]
+  PROBE copy: ["B","C","A"]
+== firefox, nocopy (nocopy): 15 s, loadavg 4.71
+         Tests  39 passed (39)
+    Test Files  4 passed (4)
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== webkit, plain: 21 s, loadavg 4.08
+         Tests  39 passed (39)
+    Test Files  4 passed (4)
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== webkit, noorder (noorder): 18 s, loadavg 6.69
+         Tests  1 failed | 38 passed (39)
+     × tests/reviewer-mechanism-probe.browser.test.ts:40 > order: should start no corner transition when a member is prepended in the task that inserts the group
+    Test Files  1 failed | 3 passed (4)
+   AssertionError: expected { …(2) } to deeply equal { …(2) }
+  PROBE order: ends in the task [["group-last"],["group-first"],[]], transitions 8
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== webkit, noqueue (noqueue): 15 s, loadavg 6.61
+         Tests  1 failed | 38 passed (39)
+     × tests/reviewer-mechanism-probe.browser.test.ts:92 > queue: should give one tab stop to a connected group whose switches are defined after it
+    Test Files  1 failed | 3 passed (4)
+   AssertionError: expected +0 to be 1 // Object.is equality
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,0]
+  PROBE copy: ["B","C","A"]
+== webkit, nocopy (nocopy): 15 s, loadavg 5.73
+         Tests  39 passed (39)
+    Test Files  4 passed (4)
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== chromium, noorder (noorder): 10 s, loadavg 6.58
+         Tests  1 failed | 38 passed (39)
+     × tests/reviewer-mechanism-probe.browser.test.ts:40 > order: should start no corner transition when a member is prepended in the task that inserts the group
+    Test Files  1 failed | 3 passed (4)
+   AssertionError: expected { …(2) } to deeply equal { …(2) }
+  PROBE order: ends in the task [["group-last"],["group-first"],[]], transitions 8
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+== chromium, nocopy (nocopy): 10 s, loadavg 5.80
+         Tests  39 passed (39)
+    Test Files  4 passed (4)
+  PROBE order: ends in the task [["group-first"],[],["group-last"]], transitions 0
+  PROBE queue: {"populated":true,"selected":[false,true]}
+  PROBE queue (group): controls out of the tab order [0,1]
+  PROBE copy: ["B","C","A"]
+
+## The wide Chromium suites, and sortable-list.browser in Firefox and WebKit (browser* project)
+== chromium, plain: 82 s, loadavg 3.32
+         Tests  1131 passed | 1 skipped (1132)
+    Test Files  33 passed (33)
+== chromium, noorder (noorder): 82 s, loadavg 3.52
+         Tests  1131 passed | 1 skipped (1132)
+    Test Files  33 passed (33)
+== chromium, noqueue (noqueue): 83 s, loadavg 4.82
+         Tests  2 failed | 1129 passed | 1 skipped (1132)
+     × tests/list/sortable-list.browser.test.ts:2299 > mx-sortable-list definition order > should move a static item by keyboard when sortable-list.js is evaluated first
+     × tests/list/sortable-list.browser.test.ts:2311 > mx-sortable-list definition order > should move a static item by pointer when sortable-list.js is evaluated first
+    Test Files  1 failed | 32 passed (33)
+      2 AssertionError: expected +0 to be 1 // Object.is equality
+== chromium, nocopy (nocopy): 81 s, loadavg 4.83
+         Tests  1131 passed | 1 skipped (1132)
+    Test Files  33 passed (33)
+== firefox, plain: 59 s, loadavg 3.19
+         Tests  251 passed | 14 skipped (265)
+    Test Files  4 passed (4)
+== firefox, noqueue (noqueue): 63 s, loadavg 3.08
+         Tests  2 failed | 249 passed | 14 skipped (265)
+     × tests/list/sortable-list.browser.test.ts:2299 > mx-sortable-list definition order > should move a static item by keyboard when sortable-list.js is evaluated first
+     × tests/list/sortable-list.browser.test.ts:2311 > mx-sortable-list definition order > should move a static item by pointer when sortable-list.js is evaluated first
+    Test Files  1 failed | 3 passed (4)
+      2 AssertionError: expected +0 to be 1 // Object.is equality
+== webkit, plain: 39 s, loadavg 3.62
+         Tests  251 passed | 14 skipped (265)
+    Test Files  4 passed (4)
+== webkit, noqueue (noqueue): 44 s, loadavg 5.17
+         Tests  2 failed | 249 passed | 14 skipped (265)
+     × tests/list/sortable-list.browser.test.ts:2299 > mx-sortable-list definition order > should move a static item by keyboard when sortable-list.js is evaluated first
+     × tests/list/sortable-list.browser.test.ts:2311 > mx-sortable-list definition order > should move a static item by pointer when sortable-list.js is evaluated first
+    Test Files  1 failed | 3 passed (4)
+      2 AssertionError: expected +0 to be 1 // Object.is equality
+
+## The merge 22d00cec4
+# git merge-tree --write-tree 05be6ab60 de4f4ed88 conflicts in packages/material-x/src/navigation/navigation-item.ts only (tree 48badbb08).
+# git diff 48badbb08 22d00cec4: the conflict markers replaced by both imports, main's first; and the report's merge section. Nothing else differs.
+# git diff de4f4ed88 22d00cec4 -- navigation-item.ts: the branch's import and useConnectionAnnouncement(this) only.

@@ -1,0 +1,40 @@
+# #621 reviewer-1, read by the implementer on 2026-12-07 in slot g at 57757bd34 (the branch merged with main 8cc4c3b20), Playwright's WebKit, MX_TEST_ENGINES=webkit.
+# The instrumentation is probes/webkit-history-instrumentation.diff.txt, applied to tests/form-state-restore.browser.test.ts only while it ran.
+
+## The file alone, 6 runs, 16 busy-loop processes on 12 cores: 12 passed in each (16.1-17.9 s).
+
+## The whole material-x browser project in WebKit (fileParallelism on), 3 runs, whenAt reporting what it saw:
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+     × should give mx-text-field back the value that the user gave it 10336ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: DIAG want blob:http://127.0.0.1:23315/0ebda88a-717b-4546-8393-7fa177b442f2#form
+0 blob:http://127.0.0.1:23315/666e0a08-ac52-4abd-a0b7-041bc2758838 ready=undefined state=complete
+50 about:blank ready=undefined state=complete
+     70|     throw new Error(`DIAG want ${href}\n${seen.join('\n')}`, { cause: …
+ Test Files  1 failed | 75 passed | 1 skipped (77)
+      Tests  1 failed | 2946 passed | 3 expected fail | 350 skipped (3300)
+
+[exited with code 0]
+
+## The same, 5 runs, with the form page's readyState, a flag set a task after its load event, history.length before and after the navigation away, and the tester's and top's readyState:
+      1       Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 1 done
+      1       Tests  1 failed | 2946 passed | 3 expected fail | 350 skipped (3300)
+      1     116|     throw new Error(`NAVINFO ${info} ${info2}`, { cause: error });
+      1     118|   console.log(`NAVOK ${info} ${info2}`);
+      1 Error: NAVINFO formState=complete loadDone=true len=32 tester=complete top=complete afterAwayLen=33
+== run 2 done
+      1       Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 3 done
+      1       Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 4 done
+      1       Tests  1 failed | 2946 passed | 3 expected fail | 350 skipped (3300)
+      1     116|     throw new Error(`NAVINFO ${info} ${info2}`, { cause: error });
+      1     118|   console.log(`NAVOK ${info} ${info2}`);
+      1 Error: NAVINFO formState=complete loadDone=true len=4 tester=complete top=complete afterAwayLen=5
+== run 5 done
+
+[exited with code 0]

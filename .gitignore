@@ -14,6 +14,10 @@
 # The site's build, and the types that Astro generates.
 /packages/site/dist
 /packages/site/.astro
+# The snapshot fixture's builds, which the site's rows write on each run.
+/packages/site/tests/fixture/dist
+/packages/site/tests/fixture/.astro
+/packages/site/tests/fixture/node_modules
 # The scratch files of the site's gates row, which removes them after itself.
 /packages/site/tests/gate-*
 /packages/material-x/shape

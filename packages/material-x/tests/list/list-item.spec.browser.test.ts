@@ -379,7 +379,7 @@ async function focusControl(
   expect(indicatorBoxOf(control).matches(':focus-visible')).toBe(true);
 }
 
-const CONTROL_SLOTS = ['lead', 'trail'] as const;
+const CONTROL_SLOTS = ['lead', 'trail', 'actions'] as const;
 
 type ControlSlot = (typeof CONTROL_SLOTS)[number];
 
@@ -454,7 +454,10 @@ async function resolveHandleIndicator(
 }
 
 describe.each(SORTABLE_ITEMS)('handle focus indicator in %s', (tag) => {
-  describe.each(CONTROL_SLOTS)('in the %s slot', (slot) => {
+  // An interactive item takes a handle in `actions` alone (`repo:RD-146`).
+  const slots = tag === 'mx-list-item' ? CONTROL_SLOTS : (['actions'] as const);
+
+  describe.each(slots)('in the %s slot', (slot) => {
     describe.each(HANDLES)('of %s', (handleTag) => {
       it.each([
         ['thickness', 'outline-width'],

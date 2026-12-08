@@ -1,0 +1,65 @@
+// Probe for #612's feature proof: PL-4's read of the fixture's /contexts/ after the definitions, repeated in one
+// engine, with the boxes that differ and the animations that run at the read after the microtasks.
+import { resolve } from 'node:path';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { launchBrowser } from '../support/site.ts';
+import { BUILDS, compareBoxes, FIXTURE_BASE, openState, type Boxes } from '../support/snapshot.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(resolve(BUILDS, 'pass'), FIXTURE_BASE)]);
+});
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+it('probe', { timeout: 600_000 }, async () => {
+  const lines: string[] = [];
+  for (let round = 0; round < 8; round += 1) {
+    // A fresh browser each round, so each round's first page is cold.
+    // oxlint-disable-next-line no-await-in-loop
+    await browser.close();
+    // oxlint-disable-next-line no-await-in-loop
+    browser = await launchBrowser();
+    for (const order of ['containers', 'items'] as const) {
+      // oxlint-disable-next-line no-await-in-loop
+      const page = await openState(browser, `${server.url}contexts/`, 'held', { width: 1280, height: 900 });
+      // oxlint-disable-next-line no-await-in-loop
+      const { before, microtasks, animations, later, first } = await page.evaluate(async (chosen) => {
+        const w = window as unknown as { __readBoxes: () => Boxes; __release: (o: string) => string[] };
+        const read = w.__readBoxes;
+        const first = read();
+        await new Promise((r) => setTimeout(r, 1500));
+        const before = read();
+        w.__release(chosen);
+        for (let turn = 0; turn < 100; turn += 1) {
+          // oxlint-disable-next-line no-await-in-loop
+          await Promise.resolve();
+        }
+        const microtasks = read();
+        const describe = (a: Animation) => {
+          const target = (a.effect as KeyframeEffect | null)?.target as Element | null;
+          const host = (target?.getRootNode() as ShadowRoot | Document) instanceof ShadowRoot ? (target!.getRootNode() as ShadowRoot).host : null;
+          return `${host?.localName ?? ''}>${target?.localName ?? '?'}.${target?.className ?? ''}:${(a as CSSTransition).transitionProperty ?? a.constructor.name}`;
+        };
+        const all = (root: Document | ShadowRoot): Animation[] => [
+          ...root.getAnimations(),
+          ...[...root.querySelectorAll('*')].flatMap((e) => (e.shadowRoot ? all(e.shadowRoot) : [])),
+        ];
+        const animations = [...new Set(all(document).map(describe))].sort();
+        await new Promise((r) => setTimeout(r, 1000));
+        return { before, microtasks, animations, later: read(), first };
+      }, order);
+      const differ = compareBoxes(before, microtasks);
+      const settled = compareBoxes(before, later);
+      const waited = compareBoxes(first, before);
+      lines.push(`${round} ${order}: held, before vs 1.5 s later, no definition: differ ${waited.length} [${waited.slice(0, 2).map((k) => `${k} ${JSON.stringify(first[k])}->${JSON.stringify(before[k])}`).join('; ')}]; then after the definitions: differ ${differ.length} [${differ.slice(0, 4).map((k) => `${k} ${JSON.stringify(before[k])}->${JSON.stringify(microtasks[k])}`).join('; ')}]; after 1 s differ ${settled.length}; animations ${animations.length} [${animations.slice(0, 6).join(', ')}]`);
+      // oxlint-disable-next-line no-await-in-loop
+      await page.context().close();
+    }
+  }
+  expect.soft(lines).toBe('the lines');
+});

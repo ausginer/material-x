@@ -1,0 +1,66 @@
+diff --git a/packages/material-x/tests/form-state-restore.browser.test.ts b/packages/material-x/tests/form-state-restore.browser.test.ts
+index 078483d05..45da637d6 100644
+--- a/packages/material-x/tests/form-state-restore.browser.test.ts
++++ b/packages/material-x/tests/form-state-restore.browser.test.ts
+@@ -34,6 +34,7 @@ for (const type of ['input', 'change']) {
+   document.addEventListener(type, (event) => events.push(type + ':' + event.target.localName), true);
+ }
+ addEventListener('unload', () => {});
++addEventListener('load', () => setTimeout(() => { window.loadDone = true; }));
+ ${modules.map((module) => `await import(${JSON.stringify(module)});`).join('\n')}
+ document.body.dataset.ready = '';
+ </script>`;
+@@ -42,10 +43,15 @@ document.body.dataset.ready = '';
+ }
+
+ async function whenAt(frame: HTMLIFrameElement, href: string): Promise<void> {
++  const seen: string[] = [];
++  const t0 = performance.now();
++  try {
+   await expect
+     .poll(
+       () => {
+         try {
++          const at = `${Math.round(performance.now() - t0)} ${frame.contentWindow?.location.href} ready=${frame.contentDocument?.body?.dataset['ready']} state=${frame.contentDocument?.readyState}`;
++          if (seen.at(-1)?.split(' ').slice(1).join(' ') !== at.split(' ').slice(1).join(' ')) seen.push(at);
+           const { contentDocument, contentWindow } = frame;
+
+           return (
+@@ -53,13 +59,17 @@ async function whenAt(frame: HTMLIFrameElement, href: string): Promise<void> {
+             (!href.endsWith('#form') ||
+               contentDocument!.body.dataset['ready'] === '')
+           );
+-        } catch {
++        } catch (error) {
++          seen.push(`${Math.round(performance.now() - t0)} threw ${String(error)}`);
+           return false;
+         }
+       },
+       { timeout: 10_000 },
+     )
+     .toBe(true);
++  } catch (error) {
++    throw new Error(`DIAG want ${href}\n${seen.join('\n')}`, { cause: error });
++  }
+ }
+
+ type Restored = Readonly<{
+@@ -94,10 +104,18 @@ async function navigateAndBack(
+   await userEvent.keyboard('native');
+   await act(before);
+
++  const w = frame.contentWindow as any;
++  const info = `formState=${frame.contentDocument!.readyState} loadDone=${w.loadDone} len=${w.history.length} tester=${document.readyState} top=${(() => { try { return window.top!.document.readyState; } catch { return 'x'; } })()}`;
+   frame.contentWindow!.location.href = otherURL;
+   await whenAt(frame, otherURL);
++  const info2 = `afterAwayLen=${frame.contentWindow!.history.length}`;
+   frame.contentWindow!.history.back();
+-  await whenAt(frame, formURL);
++  try {
++    await whenAt(frame, formURL);
++  } catch (error) {
++    throw new Error(`NAVINFO ${info} ${info2}`, { cause: error });
++  }
++  console.log(`NAVOK ${info} ${info2}`);
+
+   const restored = frame.contentDocument!;

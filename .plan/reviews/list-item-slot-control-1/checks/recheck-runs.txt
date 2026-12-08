@@ -1,0 +1,45 @@
+# #628's recheck of reviewer-1: ../probes/run.sh <engine> <label> [mutation], from the repository's root at 4cd7fee51 in slot e, after aube install and just _package-builds, one engine at a time, one run each, 2026-12-08.
+# Each run covers list-item-actions, axe, list-roles, sortable-list and list-item.spec (571 rows).
+== chromium, head: 96 s
+         Tests  571 passed (571)
+== chromium, m7 (m7): 91 s
+         Tests  3 failed | 568 passed (571)
+      × tests/list/list-item-actions.browser.test.ts:271 > mx-list-item actions layout > should keep trail within half of the primary area and the actions’ size
+      × tests/list/sortable-list.browser.test.ts:1443 > mx-sortable-list handle slot (#279) > should move an mx-list-item by its handle in actions
+      × tests/list/sortable-list.browser.test.ts:1502 > mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+   AssertionError: expected [ false, [ 'A', 'B', 'C' ] ] to deeply equal [ false, [ 'B', 'A', 'C' ] ]
+   AssertionError: expected { bySurface: false, byHandle: false } to deeply equal { bySurface: false, byHandle: true }
+   AssertionError: expected { trailWithinHalf: false, …(2) } to deeply equal { trailWithinHalf: true, …(2) }
+== firefox, m7 (m7): 94 s
+         Tests  1 failed | 421 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:271 > mx-list-item actions layout > should keep trail within half of the primary area and the actions’ size
+   AssertionError: expected { trailWithinHalf: false, …(2) } to deeply equal { trailWithinHalf: true, …(2) }
+== webkit, m7 (m7): 79 s
+         Tests  1 failed | 421 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:271 > mx-list-item actions layout > should keep trail within half of the primary area and the actions’ size
+   AssertionError: expected { trailWithinHalf: false, …(2) } to deeply equal { trailWithinHalf: true, …(2) }
+== chromium, m4 (m4): 92 s
+         Tests  2 failed | 569 passed (571)
+      × tests/list/list-item-actions.browser.test.ts:204 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:204 > mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+   AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+== firefox, m4 (m4): 99 s
+         Tests  4 failed | 418 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:204 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:204 > mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:226 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:226 > mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+      2 AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+   AssertionError: expected { pressed: 1, entered: +0, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+== webkit, m4 (m4): 66 s
+         Tests  4 failed | 418 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:204 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:204 > mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:226 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:226 > mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+   AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+   AssertionError: expected { pressed: 1, entered: +0, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+   AssertionError: expected { pressed: 1, entered: 1, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+
+# The merge with origin/main at ecf24990b: git merge-tree --write-tree reports no conflict. Merged tree 49cd0f833 (a probe commit, not pushed), built, Chromium, browser* and spec*:
+#   the same five files: Test Files 5 passed (5), Tests 571 passed (571)

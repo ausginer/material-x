@@ -79,14 +79,16 @@ const GROUP_ATTRIBUTES: readonly GroupAttribute[] = Object.keys({
  * Finds the group's members among the elements assigned to `slot`, and gives
  * each its group's `color`, `size`, `shape`, `disabled` and `value`, when it
  * joins and on each change. A member that leaves drops them. `update` runs
- * after each read of the members.
+ * after each read of the members, and `append` after a member that announced
+ * its connection joins after the last one, as `useChildren` says.
  *
- * @returns The members of the last read.
+ * @returns The members, in their slot's order.
  */
 export function useButtonGroupMembers(
   host: ButtonGroupCore,
   slot: HTMLSlotElement,
   update?: (members: readonly ControlledElement[]) => void,
+  append?: (member: ControlledElement) => void,
 ): () => readonly ControlledElement[] {
   const getMembers = useChildren(host, slot, groupMembers, {
     join(_, member) {
@@ -96,6 +98,7 @@ export function useButtonGroupMembers(
     },
     leave: (_, member) => member.leave(),
     update,
+    append,
   });
 
   useAttributes(

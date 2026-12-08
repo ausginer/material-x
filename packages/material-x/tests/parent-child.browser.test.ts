@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '../src/button-group/button-group.ts';
 import '../src/button-group/connected-button-group.ts';
@@ -9,6 +9,7 @@ import '../src/list/list.ts';
 import '../src/list/sortable-list.ts';
 import '../src/navigation/navigation-bar.ts';
 import '../src/navigation/navigation-item.ts';
+import '../src/navigation/navigation-rail.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
 import { nextFrame, slotChanged } from './browser.ts';
@@ -442,4 +443,55 @@ describe('a plain list nested in a sortable list', () => {
 
     expect(inner.hasAttribute('aria-description')).toBe(false);
   });
+});
+
+describe('an insertion of children into a connected parent (#611)', () => {
+  const PARENTS = [
+    ['mx-select', (i: number) => `<mx-option value="${i}">${i}</mx-option>`],
+    ['mx-sortable-list', (i: number) => `<mx-list-item>${i}</mx-list-item>`],
+    [
+      'mx-navigation-rail',
+      (i: number) =>
+        `<mx-navigation-item href="#${i}">${i}</mx-navigation-item>`,
+    ],
+    ['mx-connected-button-group', (i: number) => `<mx-button>${i}</mx-button>`],
+  ] as const;
+
+  // Counts the reads of the parent's default slot from an `innerHTML` of
+  // `count` children to the end of the microtasks after it.
+  async function countSlotReads(
+    tag: string,
+    child: (i: number) => string,
+    count: number,
+  ): Promise<number> {
+    const parent = document.createElement(tag);
+    document.body.append(parent);
+    await nextFrame();
+
+    const html = Array.from({ length: count }, (_, i) => child(i)).join('');
+    const slot = parent.shadowRoot!.querySelector('slot:not([name])');
+    const spy = vi.spyOn(HTMLSlotElement.prototype, 'assignedElements');
+
+    try {
+      parent.innerHTML = html;
+      await new Promise((resolve) => {
+        setTimeout(resolve);
+      });
+
+      return spy.mock.contexts.filter((context) => context === slot).length;
+    } finally {
+      spy.mockRestore();
+      parent.remove();
+    }
+  }
+
+  it.each(PARENTS)(
+    'should read the slot of %s as often for 200 children as for 50',
+    async (tag, child) => {
+      const few = await countSlotReads(tag, child, 50);
+      const many = await countSlotReads(tag, child, 200);
+
+      expect(many).toBe(few);
+    },
+  );
 });

@@ -1,0 +1,216 @@
+verify run 47845019315 on 7e0da2ab7 (pull_request, #621), read on 2026-12-07: failure.
+Jobs: static 146718552742 failure; webkit 146718700589 failure; firefox 146718700550 success; chromium 146718700677 success; records skipped.
+
+== static, the failure
+Checking formatting...
+
+.plan/form-state-restore-1/probes/restore-order.mjs (0ms)
+
+Format issues found in above 1 files. Run without `--check` to fix.
+Finished in 392ms on 1679 files using 4 threads.
+error: recipe `fmt-check` failed on line 177 with exit code 1
+
+== job 146718700677
+ Test Files  312 passed (312)
+      Tests  10474 passed | 25 skipped (10499)
+ ✓  browser/material-x (chromium)  tests/slider/slider.browser.test.ts (293 tests)
+ ✓  browser/material-x (chromium)  tests/select/select.browser.test.ts (112 tests | 1 skipped)
+ ✓  browser/material-x (chromium)  tests/switch/switch.browser.test.ts (58 tests)
+ ✓  browser/material-x (chromium)  tests/text-field/text-field.browser.test.ts (64 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group.browser.test.ts (37 tests)
+ ✓  browser/material-x (chromium)  tests/parent-child.browser.test.ts (23 tests)
+ ✓  browser/material-x (chromium)  tests/core/elements/CheckableCore.browser.test.ts (112 tests)
+ ✓  browser/material-x (chromium)  tests/button/SwitchCore.browser.test.ts (46 tests)
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple.browser.test.ts (30 tests)
+ ✓  browser/material-x (chromium)  tests/validatable.browser.test.ts (132 tests)
+ ✓  browser/material-x (chromium)  tests/parent-child-sequences.browser.test.ts (4 tests)
+ ✓  browser/material-x (chromium)  tests/press-target.browser.test.ts (350 tests | 11 skipped)
+ ✓  browser/material-x (chromium)  tests/select/select-a11y.browser.test.ts (30 tests)
+ ✓  browser/material-x (chromium)  tests/form-state-restore.browser.test.ts (12 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-leave.browser.test.ts (36 tests)
+ ✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test)
+ ✓  browser/material-x (chromium)  tests/icon/icon.browser.test.ts (27 tests)
+ ✓  browser/material-x (chromium)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-disabled.browser.test.ts (68 tests)
+ ✓  browser/material-x (chromium)  tests/switch/switch-a11y.browser.test.ts (15 tests)
+ ✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (16 tests)
+ ✓  browser/material-x (chromium)  tests/slotted-content.browser.test.ts (29 tests)
+ ✓  browser/material-x (chromium)  tests/aria-own-value.browser.test.ts (59 tests)
+ ✓  browser/material-x (chromium)  tests/button/button-label-breaks.browser.test.ts (15 tests)
+ ✓  browser/material-x (chromium)  tests/switch/switch-motion.browser.test.ts (5 tests)
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests)
+ ✓  browser/material-x (chromium)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-late-switch.browser.test.ts (3 tests)
+ ✓  browser/material-x (chromium)  tests/core/traits/focus-forwarding.browser.test.ts (17 tests)
+ ✓  browser/material-x (chromium)  tests/preflight-restore.browser.test.ts (3 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-rtl.browser.test.ts (8 tests)
+ ✓  browser/material-x (chromium)  tests/radio/radio.browser.test.ts (3 tests)
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x (chromium)  tests/select/select-option-order.browser.test.ts (1 test)
+ ✓  browser/material-x (chromium)  tests/core/polyfills/has-slotted.browser.test.ts (2 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group-switch-order.browser.test.ts (1 test)
+ ✓  browser/material-x (chromium)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  spec/material-x (chromium)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests)
+ ✓  spec/material-x (chromium)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x (chromium)  tests/card/interactive-card.spec.browser.test.ts (114 tests)
+ ✓  spec/material-x (chromium)  tests/slider/slider.spec.browser.test.ts (85 tests)
+ ✓  spec/material-x (chromium)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+ ✓  spec/material-x (chromium)  tests/switch/switch.spec.browser.test.ts (72 tests)
+ ✓  spec/material-x (chromium)  tests/card/card.spec.browser.test.ts (51 tests)
+ ✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests)
+ ✓  spec/material-x (chromium)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests)
+ ✓  spec/material-x (chromium)  tests/button-group/button-group.spec.browser.test.ts (57 tests)
+ ✓  spec/material-x (chromium)  tests/core/focus-layer.spec.browser.test.ts (82 tests)
+ ✓  spec/material-x (chromium)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests)
+ ✓  spec/material-x (chromium)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests)
+ ✓  spec/material-x (chromium)  tests/button/button.override.spec.browser.test.ts (19 tests)
+ ✓  spec/material-x (chromium)  tests/button/outline-width.spec.browser.test.ts (55 tests)
+ ✓  spec/material-x (chromium)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped)
+ ✓  spec/material-x (chromium)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests)
+ ✓  browser/core (chromium)  tests/element.browser.test.ts (13 tests)
+
+== job 146718700550
+ Test Files  217 passed | 1 skipped (218)
+      Tests  8118 passed | 1 expected fail | 366 skipped (8485)
+ ✓  browser/material-x/firefox (firefox)  tests/slider/slider.browser.test.ts (293 tests | 62 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select.browser.test.ts (112 tests | 1 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch.browser.test.ts (58 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/text-field/text-field.browser.test.ts (64 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (37 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/core/elements/CheckableCore.browser.test.ts (112 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/parent-child.browser.test.ts (23 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple.browser.test.ts (30 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/SwitchCore.browser.test.ts (46 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/press-target.browser.test.ts (350 tests | 11 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/validatable.browser.test.ts (132 tests | 9 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/parent-child-sequences.browser.test.ts (4 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/form-state-restore.browser.test.ts (12 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-leave.browser.test.ts (36 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/icon/icon.browser.test.ts (27 tests | 17 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests | 19 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-disabled.browser.test.ts (68 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/slotted-content.browser.test.ts (29 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (16 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/aria-own-value.browser.test.ts (59 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-label-breaks.browser.test.ts (15 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-motion.browser.test.ts (5 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (3 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/core/traits/focus-forwarding.browser.test.ts (17 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/preflight-restore.browser.test.ts (3 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-rtl.browser.test.ts (8 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/radio/radio.browser.test.ts (3 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-option-order.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/core/polyfills/has-slotted.browser.test.ts (2 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-switch-order.browser.test.ts (1 test)
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/card/interactive-card.spec.browser.test.ts (114 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/slider/slider.spec.browser.test.ts (85 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/switch/switch.spec.browser.test.ts (72 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/card/card.spec.browser.test.ts (51 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group.spec.browser.test.ts (57 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/core/focus-layer.spec.browser.test.ts (82 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button/button.override.spec.browser.test.ts (19 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/button/outline-width.spec.browser.test.ts (55 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/radio/radio.spec.browser.test.ts (4 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests)
+ ✓  browser/core/firefox (firefox)  tests/element.browser.test.ts (13 tests)
+
+== job 146718700589
+ Test Files  1 failed | 215 passed | 2 skipped (218)
+      Tests  1 failed | 7881 passed | 7 expected fail | 596 skipped (8485)
+ ✓  browser/material-x/webkit (webkit)  tests/slider/slider.browser.test.ts (293 tests | 62 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select.browser.test.ts (112 tests | 3 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch.browser.test.ts (58 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/text-field/text-field.browser.test.ts (64 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (37 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/parent-child.browser.test.ts (23 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/core/elements/CheckableCore.browser.test.ts (112 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/SwitchCore.browser.test.ts (46 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/validatable.browser.test.ts (132 tests | 9 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/press-target.browser.test.ts (350 tests | 11 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-a11y.browser.test.ts (30 tests | 23 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/parent-child-sequences.browser.test.ts (4 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-leave.browser.test.ts (36 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/icon/icon.browser.test.ts (27 tests | 17 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests | 19 skipped)
+ ❯  browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts (12 tests | 1 failed)
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-disabled.browser.test.ts (68 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (16 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/slotted-content.browser.test.ts (29 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/aria-own-value.browser.test.ts (59 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-label-breaks.browser.test.ts (15 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-motion.browser.test.ts (5 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/option.browser.test.ts (11 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (3 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/core/traits/focus-forwarding.browser.test.ts (17 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/preflight-restore.browser.test.ts (3 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/radio/radio.browser.test.ts (3 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-rtl.browser.test.ts (8 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (2 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-option-order.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/core/polyfills/has-slotted.browser.test.ts (2 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-switch-order.browser.test.ts (1 test)
+ ↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests | 213 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/select/select.spec.browser.test.ts (214 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/card/interactive-card.spec.browser.test.ts (114 tests | 2 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/slider/slider.spec.browser.test.ts (85 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/text-field/text-field.spec.browser.test.ts (390 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/switch/switch.spec.browser.test.ts (72 tests | 1 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/card/card.spec.browser.test.ts (51 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group.spec.browser.test.ts (57 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/core/focus-layer.spec.browser.test.ts (82 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/button/button.override.spec.browser.test.ts (19 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/button/outline-width.spec.browser.test.ts (55 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests)
+ ✓  browser/core/webkit (webkit)  tests/element.browser.test.ts (13 tests)
+ FAIL   browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+
+== webkit, the failed row
+ FAIL   browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ whenAt tests/form-state-restore.browser.test.ts:62:6
+     60|       { timeout: 10_000 },
+     61|     )
+     62|     .toBe(true);
+       |      ^
+     63| }
+     64|
+ ❯ navigateAndBack tests/form-state-restore.browser.test.ts:100:9
+ ❯ async restoreValue tests/form-state-restore.browser.test.ts:172:26
+ ❯ tests/form-state-restore.browser.test.ts:200:47
+
+Caused by: Error: Matcher did not succeed in time.
+
+Trace:
+  step      locator          start  duration  location
+  hover     locator('div')    +7ms      93ms  packages/material-x/tests/support/browser-setup.ts:77:19

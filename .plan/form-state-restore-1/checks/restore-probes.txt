@@ -1,0 +1,32 @@
+# The implementer's #214 probes, 2026-12-07, in slot g on 614c22266.
+
+## probes/restore-order.mjs, no material-x code, Playwright's builds
+## chromium 158.0.8127.18
+  define parse, state none: native "native" restored ["t1=one:restore","cb=on:restore","t2=two:restore"]
+  define parse, state string: native "native" restored ["t1=x:one:restore","cb=on:restore","t2=x:two:restore"]
+  define parse, state formdata: native "native" restored ["t1=FormData(text:one):restore","cb=on:restore","t2=FormData(text:two):restore"]
+  define after, state none: native "native" restored ["t1=one:restore","t2=two:restore","cb=on:restore"]
+  define after, state string: native "native" restored ["t1=x:one:restore","t2=x:two:restore","cb=on:restore"]
+  define after, state formdata: native "native" restored ["t1=FormData(text:one):restore","t2=FormData(text:two):restore","cb=on:restore"]
+## firefox 159.0
+  define parse, state none: native "native" restored ["t1=one:restore","cb=on:restore","t2=two:restore"]
+  define parse, state string: native "native" restored ["t1=x:one:restore","cb=on:restore","t2=x:two:restore"]
+  define parse, state formdata: native "native" restored ["t1=FormData(text:one):restore","cb=on:restore","t2=FormData(text:two):restore"]
+  define after, state none: native "native" restored ["t1=one:restore","t2=two:restore","cb=two:restore"]
+  define after, state string: native "native" restored ["t1=x:one:restore","t2=x:two:restore","cb=x:two:restore"]
+  define after, state formdata: native "native" restored ["t1=FormData(text:one):restore","t2=FormData(text:two):restore","cb=[object FormData]:restore"]
+## webkit 27.2
+  define parse, state none: native "native" restored ["t1=one:restore","cb=on:restore","t2=two:restore"]
+  define parse, state string: native "native" restored ["t1=x:one:restore","cb=on:restore","t2=x:two:restore"]
+  define parse, state formdata: native "native" restored ["t1=FormData(text:one):restore","cb=on:restore","t2=FormData(text:two):restore"]
+  define after, state none: native "native" restored ["t1=one:restore","t2=two:restore","cb=on:restore"]
+  define after, state string: native "native" restored ["t1=x:one:restore","t2=x:two:restore","cb=on:restore"]
+  define after, state formdata: native "native" restored ["t1=FormData(text:one):restore","t2=FormData(text:two):restore","cb=on:restore"]
+
+## probes/restore-fixture.browser.test.ts.txt, with the repair, in Firefox:
+## the checkbox's module is imported before the text fields' and the slider's
+restored: mx-checkbox|on, mx-text-field|on, mx-multiline-text-field|mx-multiline-text-field:two, mx-slider|mx-slider:52
+after  [["native","native"],["tf",""],["cb","on"],["mtf","two"],["sl","52"]]
+values [["","",false],["two","two",true],[52,"52",false]]
+# Before the form value was written again on every restore, Firefox left tf's form value "on" with its value "".
+# With the checkbox's module imported last, as the witness does, each element gets its own state in the three engines.

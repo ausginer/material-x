@@ -1,0 +1,60 @@
+# #614's feature proof at d987e1a58, slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# probes/run.sh <engine> head, then <engine> base m1 (useChildren.ts as at e2d372ee9), one engine at a time, nothing else running.
+# Each run: the witness file and probes/reviewer-upgrade-probe.browser.test.ts. Then material-x's affected files in Chromium, unmutated.
+# git status after: only this review's untracked directory.
+
+== firefox, head: 6 s
+PROBE innerHTML transitions []
+PROBE order ["in-member constructed inside useChildren","in-member connected inside useChildren","in-undefined constructed inside useChildren","in-undefined connected inside useChildren"]
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+      Tests  4 passed (4)
+== firefox, base (m1): 8 s
+PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+ × |browser/firefox (firefox)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+ × |browser/firefox (firefox)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
++   "mx-button border-bottom-left-radius",
++   "mx-button border-top-left-radius",
++   "mx-icon-button border-bottom-right-radius",
++   "mx-icon-button border-top-right-radius",
+      Tests  2 failed | 2 passed (4)
+== webkit, head: 4 s
+PROBE innerHTML transitions []
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+PROBE order ["in-member constructed inside useChildren","in-member connected inside useChildren","in-undefined constructed inside useChildren","in-undefined connected inside useChildren"]
+      Tests  4 passed (4)
+== webkit, base (m1): 4 s
+PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+ × |browser/webkit (webkit)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+ × |browser/webkit (webkit)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
++   "mx-button border-bottom-left-radius",
++   "mx-button border-top-left-radius",
++   "mx-icon-button border-bottom-right-radius",
++   "mx-icon-button border-top-right-radius",
++   "mx-button border-bottom-left-radius",
++   "mx-button border-top-left-radius",
++   "mx-icon-button border-bottom-right-radius",
++   "mx-icon-button border-top-right-radius",
+      Tests  2 failed | 2 passed (4)
+== chromium, head: 5 s
+PROBE innerHTML transitions []
+PROBE order ["in-member constructed inside useChildren","in-member connected inside useChildren","in-undefined constructed inside useChildren","in-undefined connected inside useChildren"]
+ ✓ |browser (chromium)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+ ✓ |browser (chromium)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+      Tests  4 passed (4)
+== chromium, base (m1): 4 s
+PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+ × |browser (chromium)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+ × |browser (chromium)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
++   "mx-button border-bottom-left-radius",
++   "mx-button border-top-left-radius",
++   "mx-icon-button border-bottom-right-radius",
++   "mx-icon-button border-top-right-radius",
+      Tests  2 failed | 2 passed (4)
+== chromium, d987e1a58, affected files unmutated
+ Test Files  39 passed (39)
+      Tests  2215 passed | 1 skipped (2216)

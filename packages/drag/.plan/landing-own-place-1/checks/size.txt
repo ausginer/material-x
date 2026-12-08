@@ -1,0 +1,37 @@
+# aube exec just size in packages/drag, slot f. Each reading builds first.
+# The base: origin/main de4f4ed88, before the repair, ceilings 6782, 6727 and 7647.
+node bench/size/measure.ts 
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21564 min   7493 gz   6782 br  20 modules
+sortable + xy                   21257 min   7451 gz   6727 br  19 modules
+complete                        24087 min   8459 gz   7647 br  22 modules
+# The repair (fe7925bc6), with main's ceilings: no row grows, and the three sortable rows shrink.
+node bench/size/measure.ts 
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21573 min   7483 gz   6772 br  20 modules
+sortable + xy                   21266 min   7442 gz   6719 br  19 modules
+complete                        24096 min   8447 gz   7637 br  22 modules
+# After drag:DRD-76 moved those three ceilings to 6772, 6719 and 7637: the same reading, and just size exits 0.
+node bench/size/measure.ts 
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21573 min   7483 gz   6772 br  20 modules
+sortable + xy                   21266 min   7442 gz   6719 br  19 modules
+complete                        24096 min   8447 gz   7637 br  22 modules

@@ -1,9 +1,10 @@
 import type { AstroUserConfig } from 'astro';
 import { defineConfig } from 'astro/config';
+import { snapshotIntegration } from './src/snapshot/integration.ts';
 
-// Static pages under the Pages base, each at `<route>/index.html`. No
-// integration is installed: the pages ship no Astro client runtime
-// (`repo:RD-134`, `repo:RD-138`).
+// Static pages under the Pages base, each at `<route>/index.html`. The pages
+// ship no Astro client runtime (`repo:RD-134`, `repo:RD-138`): the one
+// integration runs at the end of the build, and adds no client code.
 const config: AstroUserConfig = defineConfig({
   site: 'https://ausginer.github.io',
   base: '/material-x/',
@@ -11,6 +12,7 @@ const config: AstroUserConfig = defineConfig({
   output: 'static',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
+  integrations: [snapshotIntegration()],
   vite: {
     // tproc's store reads its files beside its own module, so the build
     // imports it from the package rather than bundling it.
