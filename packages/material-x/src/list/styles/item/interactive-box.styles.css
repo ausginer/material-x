@@ -193,3 +193,14 @@
     }
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_container-opacity: initial;
+    --_forced-content-color: initial;
+    --_opacity: initial;
+  }
+}

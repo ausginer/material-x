@@ -6,3 +6,13 @@
     var(--md-card-outline-color, var(--_outline-color));
   outline-offset: calc(-1 * var(--_outline-width));
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_outline-color: initial;
+    --_outline-width: initial;
+  }
+}

@@ -279,3 +279,52 @@
     color: CanvasText;
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_active-handle-height: initial;
+    --_active-handle-leading-space: initial;
+    --_active-handle-trailing-space: initial;
+    --_active-track-color: initial;
+    --_active-track-height: initial;
+    --_active-track-inner-corner-corner-size-bottom-right: initial;
+    --_active-track-inner-corner-corner-size-top-right: initial;
+    --_active-track-opacity: initial;
+    --_active-track-shape-leading: initial;
+    --_active-track-size: initial;
+    --_center: initial;
+    --_focus-indicator-color: initial;
+    --_focus-indicator-outline-offset: initial;
+    --_focus-indicator-thickness: initial;
+    --_fraction: initial;
+    --_handle-color: initial;
+    --_handle-opacity: initial;
+    --_handle-shape: initial;
+    --_handle-width: initial;
+    --_inactive-track-color: initial;
+    --_inactive-track-height: initial;
+    --_inactive-track-opacity: initial;
+    --_inactive-track-shape-trailing: initial;
+    --_inactive-track-size: initial;
+    --_part-color: initial;
+    --_stop-indicator-color: initial;
+    --_stop-indicator-opacity: initial;
+    --_stop-indicator-shape: initial;
+    --_stop-indicator-size: initial;
+    --_stop-indicator-trailing-space: initial;
+    --_thumb-width: initial;
+    --_value-indicator-active-bottom-space: initial;
+    --_value-indicator-container-color: initial;
+    --_value-indicator-duration: initial;
+    --_value-indicator-easing: initial;
+    --_value-indicator-label-label-text-color: initial;
+    --_value-indicator-label-label-text-font: initial;
+    --_value-indicator-label-label-text-line-height: initial;
+    --_value-indicator-label-label-text-size: initial;
+    --_value-indicator-label-label-text-tracking: initial;
+    --_value-indicator-label-label-text-weight: initial;
+  }
+}
