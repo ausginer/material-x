@@ -14,7 +14,7 @@ Written by the reviewer on 2026-12-08.
 
 `reviewer-1` required that _"a reader of `DRD-68` property 3 learns there that `DRD-76` amends it"_.
 
-- **Property 3** now ends with _"(Amended 2026-12-07 by [`DRD-76`](DRD-76.md): until release, a change that grows no row also moves each ceiling above its reading down to it, whoever decided the change.)"_. That is `DRD-76` property 1's rule, of a unit _"whose change makes no row grow, whoever decided the change"_. The date is `DRD-76`'s, as `DRD-68`'s status already gives it, and the link resolves.
+- **Property 3** now ends with _"(Amended 2026-12-07 by `DRD-76`: until release, a change that grows no row also moves each ceiling above its reading down to it, whoever decided the change.)"_. That is `DRD-76` property 1's rule, of a unit _"whose change makes no row grow, whoever decided the change"_. The date is `DRD-76`'s, as `DRD-68`'s status already gives it, and the mark's link to `DRD-76.md` resolves in the decisions directory.
 - **The status line** has the full stop after _"(§Disposition of the size acceptance cleanup report)"_ that the review noted.
 - **Nothing else changes.** The diff is those two lines.
 
