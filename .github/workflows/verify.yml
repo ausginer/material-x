@@ -292,6 +292,11 @@ jobs:
       - uses: ./.github/actions/browser
         with:
           engine: firefox
+      # The site's build serializes its pages in Chromium (`repo:RD-143`), and
+      # this job's site rows run that build first.
+      - uses: ./.github/actions/browser
+        with:
+          engine: chromium
       - run: aube exec -- just test --project '*/firefox' --tags-filter '!measurement'
         env:
           MX_TEST_ENGINES: firefox
@@ -322,6 +327,11 @@ jobs:
       - uses: ./.github/actions/browser
         with:
           engine: webkit
+      # The site's build serializes its pages in Chromium (`repo:RD-143`), and
+      # this job's site rows run that build first.
+      - uses: ./.github/actions/browser
+        with:
+          engine: chromium
       - run: aube exec -- just test --project '*/webkit' --tags-filter '!measurement'
         env:
           MX_TEST_ENGINES: webkit

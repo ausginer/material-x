@@ -1,0 +1,40 @@
+---
+// PL-1's three link elements that the site's pages don't hold, each with the
+// anchor attributes that its script writes from the host.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Links</title>
+  </head>
+  <body>
+    <mx-link-icon-button
+      href="/fixture/files/report.txt"
+      download="report.txt"
+      target="_blank"
+      aria-label="Download the report"
+    >
+      <mx-icon>download</mx-icon>
+    </mx-link-icon-button>
+    <mx-link-card href="/fixture/contexts/" variant="outlined">
+      A card that links to the contexts
+    </mx-link-card>
+    <mx-list>
+      <mx-list-link-item href="/fixture/edge/" selected>
+        The edge cases
+      </mx-list-link-item>
+      <mx-list-link-item href="/fixture/contexts/" target="_self">
+        The contexts
+      </mx-list-link-item>
+    </mx-list>
+    <script>
+      import '@ydinjs/material-x/button/link-icon-button.js';
+      import '@ydinjs/material-x/card/link-card.js';
+      import '@ydinjs/material-x/icon/icon.js';
+      import '@ydinjs/material-x/list/list.js';
+      import '@ydinjs/material-x/list/list-link-item.js';
+    </script>
+  </body>
+</html>

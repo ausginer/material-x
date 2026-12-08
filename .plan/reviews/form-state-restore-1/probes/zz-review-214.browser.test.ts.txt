@@ -1,0 +1,115 @@
+/**
+ * Review probe for #621 (#214): can an element take the saved state of
+ * another element of its own tag? Forms with two elements of one tag beside
+ * an element of another tag, defined after parsing in each order. Each
+ * element is given its own value; after a navigation back with the page kept
+ * out of the back/forward cache, the probe reads each element's value and
+ * form value.
+ */
+import { expect, it, onTestFinished } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+
+const MOD = {
+  'mx-text-field': new URL('../src/text-field/text-field.ts', import.meta.url).href,
+  'mx-multiline-text-field': new URL('../src/text-field/multiline-text-field.ts', import.meta.url).href,
+  'mx-checkbox': new URL('../src/checkbox/checkbox.ts', import.meta.url).href,
+  'mx-slider': new URL('../src/slider/slider.ts', import.meta.url).href,
+} as const;
+type Tag = keyof typeof MOD;
+
+function pageURL(markup: string, modules: readonly string[]): string {
+  const page = `<!doctype html><form><input name=native>${markup}</form>
+<script type=module>
+addEventListener('unload', () => {});
+${modules.map((m) => `await import(${JSON.stringify(m)});`).join('\n')}
+document.body.dataset.ready = '';
+</script>`;
+  return `${URL.createObjectURL(new Blob([page], { type: 'text/html' }))}#form`;
+}
+
+async function whenAt(frame: HTMLIFrameElement, href: string) {
+  await expect
+    .poll(() => {
+      try {
+        return frame.contentWindow!.location.href === href &&
+          (!href.endsWith('#form') || frame.contentDocument!.body.dataset['ready'] === '');
+      } catch {
+        return false;
+      }
+    }, { timeout: 10_000 })
+    .toBe(true);
+}
+
+// Each element: [tag, name, keys typed into it, the value that the keys give].
+type El = readonly [Tag, string, string, string];
+const CASES: ReadonlyArray<readonly [string, readonly El[], readonly Tag[]]> = [];
+const TF_A: El = ['mx-text-field', 'a', 'alpha', 'alpha'];
+const TF_B: El = ['mx-text-field', 'b', 'beta', 'beta'];
+const MTF: El = ['mx-multiline-text-field', 'm', 'mmm', 'mmm'];
+const CB: El = ['mx-checkbox', 'cb', '', 'on'];
+const SL_A: El = ['mx-slider', 'sa', '{ArrowRight}', '51'];
+const SL_B: El = ['mx-slider', 'sb', '{ArrowLeft}', '49'];
+const layouts: ReadonlyArray<readonly El[]> = [
+  [TF_A, TF_B, MTF],
+  [MTF, TF_A, TF_B],
+  [TF_A, MTF, TF_B],
+  [TF_A, CB, TF_B],
+  [CB, TF_A, TF_B],
+  [SL_A, CB, SL_B],
+  [CB, SL_A, SL_B],
+  [SL_A, TF_A, SL_B],
+];
+for (const layout of layouts) {
+  const tags = [...new Set(layout.map(([t]) => t))];
+  for (const order of [tags, [...tags].reverse()]) {
+    (CASES as unknown as unknown[]).push([
+      `${layout.map(([t, n]) => `${t}#${n}`).join(' ')} | defined ${order.join(', ')}`,
+      layout,
+      order,
+    ]);
+  }
+}
+
+let n = 0;
+it.each(CASES)('%s', async (_, layout, order) => {
+  const index = n++;
+  const markup = layout.map(([t, n]) => `<${t} name=${n}${t === 'mx-checkbox' ? ' aria-label=cb' : ''}></${t}>`).join('');
+  const formURL = pageURL(markup, order.map((t) => MOD[t]));
+  const otherURL = URL.createObjectURL(new Blob(['other'], { type: 'text/html' }));
+  const frame = document.createElement('iframe');
+  document.body.append(frame);
+  onTestFinished(() => frame.remove());
+  frame.src = formURL;
+  await whenAt(frame, formURL);
+  const before = frame.contentDocument!;
+  before.querySelector<HTMLInputElement>('[name=native]')!.focus();
+  await userEvent.keyboard('native');
+  for (const [t, n, keys] of layout) {
+    const el = before.querySelector<HTMLElement & { checked: boolean }>(`[name=${n}]`)!;
+    if (t === 'mx-checkbox') {
+      el.checked = true;
+    } else {
+      el.shadowRoot!.querySelector<HTMLElement>('input, textarea')!.focus();
+      await userEvent.keyboard(keys);
+    }
+  }
+  frame.contentWindow!.location.href = otherURL;
+  await whenAt(frame, otherURL);
+  frame.contentWindow!.history.back();
+  await whenAt(frame, formURL);
+  const doc = frame.contentDocument!;
+  const data = new FormData(doc.querySelector('form')!);
+  const read = layout.map(([t, n]) => {
+    const el = doc.querySelector<HTMLElement & { value: unknown; checked: boolean }>(`[name=${n}]`)!;
+    return [n, t === 'mx-checkbox' ? el.checked : el.value, data.get(n)] as const;
+  });
+  const own = new Map(layout.map(([, n, , v]) => [n, v]));
+  // A value that is another element's given value, never its own.
+  const foreign = read.filter(([n, v]) => {
+    const s = String(v);
+    return s !== own.get(n) && [...own].some(([m, w]) => m !== n && w === s);
+  });
+  await commands.writeFile(`./zz-out/${server.browser}-${String(index).padStart(2, '0')}.txt`, `${_} => ${JSON.stringify(read)}${foreign.length ? ` FOREIGN ${JSON.stringify(foreign)}` : ''}\n`);
+  console.log(`PROBE ${_} => ${JSON.stringify(read)}${foreign.length ? ` FOREIGN ${JSON.stringify(foreign)}` : ''}`);
+  expect(foreign).toEqual([]);
+});

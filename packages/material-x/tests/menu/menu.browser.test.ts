@@ -240,6 +240,22 @@ describe('mx-menu focus and keys', () => {
     ]);
   });
 
+  // RD-147 property 3: focus that moves to no element, as when the window
+  // loses focus, leaves the menu open.
+  it('should stay open when focus moves from an item to no element', async () => {
+    const { button, menu, items } = createMenu();
+    await open(button, menu);
+    items[0]!.focus();
+
+    items[0]!.blur();
+    await afterDispatch();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([
+      true,
+      document.body,
+    ]);
+  });
+
   it('should take no focus itself', () => {
     const { menu } = createMenu();
 
@@ -530,8 +546,6 @@ describe('mx-menu composed by another element', () => {
     expect([document.activeElement, prevented]).toEqual([focusable, false]);
   });
 
-  // Content slotted through the composing element's slot is in the menu's
-  // flat tree, and not among its light children (#429 fp-3).
   // A focusable descendant of slotted content that isn't an item is in the
   // menu's flat tree, and the menu reads no ancestor to know it (RD-147
   // property 3, #553).
@@ -557,6 +571,8 @@ describe('mx-menu composed by another element', () => {
     ]);
   });
 
+  // Content slotted through the composing element's slot is in the menu's
+  // flat tree, and not among its light children (#429 fp-3).
   it('should stay open when focus moves between foreign content', async () => {
     const composing = createComposing();
     const field = document.createElement('input');

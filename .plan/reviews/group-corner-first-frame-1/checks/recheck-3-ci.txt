@@ -1,0 +1,6 @@
+# verify on #614's head 0c7eced4d, run 48151542777 (pull_request), read 2026-12-08 with gh after it completed.
+scope     success   mode: full, because 0c7eced4d's message carries no [noci]
+chromium  success   job 147780832531   Test Files 314 passed (314); button-group-first-frame.browser (5 rows), parent-child.browser (27), parent-child-sequences.browser (4)
+firefox   success   job 147780832304   Test Files 219 passed | 1 skipped (220); the same three files, the same rows
+webkit    success   job 147780832509   Test Files 218 passed | 2 skipped (220); the same three files, the same rows
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

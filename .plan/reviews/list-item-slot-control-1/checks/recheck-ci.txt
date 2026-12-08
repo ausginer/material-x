@@ -1,0 +1,6 @@
+# verify on #628's head 4cd7fee51, run 48148297376 (pull_request), read 2026-12-08 with gh after it completed.
+scope     success   mode: full, because 4cd7fee51's message carries no [noci]
+chromium  success   job 147768694881   Test Files 314 passed (314); list-item-actions.browser (22)
+firefox   success   job 147768694926   Test Files 219 passed | 1 skipped (220); list-item-actions.browser (22)
+webkit    success   job 147768694843   Test Files 218 passed | 2 skipped (220); list-item-actions.browser (22)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

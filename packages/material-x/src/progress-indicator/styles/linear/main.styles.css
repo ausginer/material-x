@@ -309,3 +309,32 @@ path {
     --_progress-indicator-phase: 1;
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_center: initial;
+    --_from: initial;
+    --_gap: initial;
+    --_head: initial;
+    --_head-x: initial;
+    --_line1: initial;
+    --_line2: initial;
+    --_progress-indicator-amplitude: initial;
+    --_progress-indicator-head1: initial;
+    --_progress-indicator-head2: initial;
+    --_progress-indicator-phase: initial;
+    --_progress-indicator-progress: initial;
+    --_progress-indicator-tail1: initial;
+    --_progress-indicator-tail2: initial;
+    --_r: initial;
+    --_tail: initial;
+    --_tail-x: initial;
+    --_to: initial;
+    --_track-r: initial;
+    --_wavelength: initial;
+    --_x: initial;
+  }
+}

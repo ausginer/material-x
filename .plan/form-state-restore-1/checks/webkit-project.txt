@@ -1,0 +1,25 @@
+== run 1
+     × should start no ripple when pressed
+ Test Files  1 failed | 75 passed | 1 skipped (77)
+      Tests  1 failed | 2946 passed | 3 expected fail | 350 skipped (3300)
+== run 2
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 3
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 4
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 5
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 6
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 7
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)
+== run 8
+ Test Files  76 passed | 1 skipped (77)
+      Tests  2947 passed | 3 expected fail | 350 skipped (3300)

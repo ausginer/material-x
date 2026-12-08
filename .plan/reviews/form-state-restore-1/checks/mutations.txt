@@ -1,0 +1,159 @@
+Runs of probes/mutate.py in slot f at 7e0da2ab7, one engine at a time, nothing else running, 2026-12-07. Core was rebuilt at the head first.
+The 54 material-x files are those that import a changed source (text field, slider, checkbox, radio, switch, select, switch buttons, CheckableCore, SwitchCore), visual files out:
+  tests/aria-own-value.browser.test.ts
+  tests/button-group/button-group-disabled.browser.test.ts
+  tests/button-group/button-group-focus.spec.browser.test.ts
+  tests/button-group/button-group-late-switch.browser.test.ts
+  tests/button-group/button-group-leave.browser.test.ts
+  tests/button-group/button-group-rtl.browser.test.ts
+  tests/button-group/button-group-rtl.spec.browser.test.ts
+  tests/button-group/button-group-switch-order.browser.test.ts
+  tests/button-group/button-group.browser.test.ts
+  tests/button-group/button-group.spec.browser.test.ts
+  tests/button/SwitchCore.browser.test.ts
+  tests/button/button-disabled-press.browser.test.ts
+  tests/button/button-label-breaks.browser.test.ts
+  tests/button/button.override.spec.browser.test.ts
+  tests/button/outline-width.spec.browser.test.ts
+  tests/card/card.spec.browser.test.ts
+  tests/card/interactive-card.spec.browser.test.ts
+  tests/checkbox/checkbox.browser.test.ts
+  tests/checkbox/checkbox.spec.browser.test.ts
+  tests/core/animations/ripple-wiring.browser.test.ts
+  tests/core/animations/ripple.browser.test.ts
+  tests/core/elements/CheckableCore-a11y.browser.test.ts
+  tests/core/elements/CheckableCore.browser.test.ts
+  tests/core/elements/checkbox-radio.spec.browser.test.ts
+  tests/core/focus-layer.spec.browser.test.ts
+  tests/core/polyfills/has-slotted.browser.test.ts
+  tests/core/traits/focus-forwarding.browser.test.ts
+  tests/forced-colors/forced-colors.spec.browser.test.ts
+  tests/form-state-restore.browser.test.ts
+  tests/icon/icon.browser.test.ts
+  tests/list/list-item-overflow.spec.browser.test.ts
+  tests/parent-child-sequences.browser.test.ts
+  tests/parent-child.browser.test.ts
+  tests/preflight-restore.browser.test.ts
+  tests/press-target.browser.test.ts
+  tests/radio/radio.browser.test.ts
+  tests/radio/radio.spec.browser.test.ts
+  tests/select/option.browser.test.ts
+  tests/select/select-a11y.browser.test.ts
+  tests/select/select-motion.browser.test.ts
+  tests/select/select-option-order.browser.test.ts
+  tests/select/select.browser.test.ts
+  tests/select/select.spec.browser.test.ts
+  tests/slider/slider.browser.test.ts
+  tests/slider/slider.spec.browser.test.ts
+  tests/slotted-content.browser.test.ts
+  tests/switch/switch-a11y.browser.test.ts
+  tests/switch/switch-motion.browser.test.ts
+  tests/switch/switch.browser.test.ts
+  tests/switch/switch.spec.browser.test.ts
+  tests/text-field/text-field.browser.test.ts
+  tests/text-field/text-field.spec.browser.test.ts
+  tests/traits-baseline.browser.test.ts
+  tests/validatable.browser.test.ts
+
+== head 7e0da2ab7, started 2026-12-07T20:35:21Z
+## unmutated, material-x: 54 files
+chromium: exit 0; Test Files 54 passed (54); Tests 3867 passed | 13 skipped (3880)
+
+## unmutated, core: tests/element.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 13 passed (13)
+
+# WebKit, unmutated, run 1
+## unmutated, material-x: tests/form-state-restore.browser.test.ts
+webkit: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+
+# WebKit, unmutated, run 2
+## unmutated, material-x: tests/form-state-restore.browser.test.ts
+webkit: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+
+# WebKit, unmutated, run 3
+## unmutated, material-x: tests/form-state-restore.browser.test.ts
+webkit: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+
+## SRC, material-x: tests/form-state-restore.browser.test.ts
+chromium: exit 1; Test Files 1 failed (1); Tests 11 failed | 1 passed (12)
+    × should give mx-multiline-text-field back the value that the user gave it
+    × should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+    × should give mx-slider back the value that the user gave it
+    × should give mx-slider no other element’s state when mx-checkbox is defined first
+    × should give mx-text-field back the value that the user gave it
+    × should give mx-text-field no other element’s state when mx-checkbox is defined first
+    × should keep the markup’s state of mx-checkbox and its form value
+    × should keep the markup’s state of mx-radio and its form value
+    × should keep the markup’s state of mx-switch and its form value
+    × should keep the markup’s state of mx-switch-button and its form value
+    × should keep the markup’s state of mx-switch-icon-button and its form value
+firefox: exit 1; Test Files 1 failed (1); Tests 11 failed | 1 passed (12)
+    × should give mx-multiline-text-field back the value that the user gave it
+    × should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+    × should give mx-slider back the value that the user gave it
+    × should give mx-slider no other element’s state when mx-checkbox is defined first
+    × should give mx-text-field back the value that the user gave it
+    × should give mx-text-field no other element’s state when mx-checkbox is defined first
+    × should keep the markup’s state of mx-checkbox and its form value
+    × should keep the markup’s state of mx-radio and its form value
+    × should keep the markup’s state of mx-switch and its form value
+    × should keep the markup’s state of mx-switch-button and its form value
+    × should keep the markup’s state of mx-switch-icon-button and its form value
+webkit: exit 1; Test Files 1 failed (1); Tests 3 failed | 9 passed (12)
+    × should give mx-multiline-text-field back the value that the user gave it
+    × should give mx-slider back the value that the user gave it
+    × should give mx-text-field back the value that the user gave it
+
+## TAG, material-x: tests/form-state-restore.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+firefox: exit 1; Test Files 1 failed (1); Tests 2 failed | 10 passed (12)
+    × should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+    × should give mx-text-field no other element’s state when mx-checkbox is defined first
+webkit: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+
+## REWRITE, material-x: tests/form-state-restore.browser.test.ts
+chromium: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+firefox: exit 1; Test Files 1 failed (1); Tests 3 failed | 9 passed (12)
+    × should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+    × should give mx-slider no other element’s state when mx-checkbox is defined first
+    × should give mx-text-field no other element’s state when mx-checkbox is defined first
+webkit: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+
+## CTL, material-x: tests/form-state-restore.browser.test.ts
+chromium: exit 1; Test Files 1 failed (1); Tests 5 failed | 7 passed (12)
+    × should keep the markup’s state of mx-checkbox and its form value
+    × should keep the markup’s state of mx-radio and its form value
+    × should keep the markup’s state of mx-switch and its form value
+    × should keep the markup’s state of mx-switch-button and its form value
+    × should keep the markup’s state of mx-switch-icon-button and its form value
+firefox: exit 1; Test Files 1 failed (1); Tests 5 failed | 7 passed (12)
+    × should keep the markup’s state of mx-checkbox and its form value
+    × should keep the markup’s state of mx-radio and its form value
+    × should keep the markup’s state of mx-switch and its form value
+    × should keep the markup’s state of mx-switch-button and its form value
+    × should keep the markup’s state of mx-switch-icon-button and its form value
+webkit: exit 0; Test Files 1 passed (1); Tests 12 passed (12)
+
+## CORE, core: tests/element.browser.test.ts
+chromium: exit 1; Test Files 1 failed (1); Tests 1 failed | 12 passed (13)
+    × should pass the restored state and its mode to formStateRestore hooks (#214)
+firefox: exit 1; Test Files 1 failed (1); Tests 1 failed | 12 passed (13)
+    × should pass the restored state and its mode to formStateRestore hooks (#214)
+webkit: exit 1; Test Files 1 failed (1); Tests 1 failed | 12 passed (13)
+    × should pass the restored state and its mode to formStateRestore hooks (#214)
+
+?? .plan/reviews/form-state-restore-1/
+?? packages/site/tests/fixture/
+2026-12-07T20:47:08Z
+
+# WebKit, unmutated, runs 4 to 13, tests/form-state-restore.browser.test.ts
+run 4: Tests 12 passed (12)
+run 5: Tests 12 passed (12)
+run 6: Tests 12 passed (12)
+run 7: Tests 12 passed (12)
+run 8: Tests 12 passed (12)
+run 9: Tests 12 passed (12)
+run 10: Tests 12 passed (12)
+run 11: Tests 12 passed (12)
+run 12: Tests 12 passed (12)
+run 13: Tests 12 passed (12)

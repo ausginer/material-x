@@ -76,6 +76,12 @@ Use the live example below to inspect interaction states:
   Playground
 </LinkTo>
 
+## After a navigation
+
+When the user comes back to the page with the browser's Back button, and the browser doesn't serve the page from its back/forward cache, the field has back the text that the user typed, as a native field has. The restore fires no event.
+
+The text isn't restored when the browser hands the field another element's saved state. Firefox does so when the elements are defined after the page is parsed, depending on the order in which they are defined. The field then keeps the value that its `value` attribute gives.
+
 ## Validation
 
 The element has no native validators: its validity and its error display are both yours to set.

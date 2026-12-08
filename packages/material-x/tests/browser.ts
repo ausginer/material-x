@@ -143,8 +143,16 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * It first lets the task that built the fixture end. A component that reads
  * its slot in a microtask, as the connected button group gives its end
  * members their outer corners, changes their style then, and a style read
- * before it would start transitions toward that change. Finishing an
- * animation can also start another, so it reads again until none is left.
+ * before it would start transitions toward that change.
+ *
+ * A shadow root lists only the animations whose target is in its own tree, and
+ * a host is in the tree that holds it. So the element's own read is what
+ * reaches the transitions of its host and of its light subtree, such as the
+ * `--_level` transition that a FAB's `:host` rule declares.
+ *
+ * It reads again until a read finds nothing. No material-x element starts an
+ * animation when another finishes. The re-read keeps the result settled when
+ * one does, and for that reason no row shows it.
  */
 export async function settleAnimations(element: HTMLElement): Promise<void> {
   await new Promise<void>((resolve) => {
@@ -172,7 +180,6 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
       animation.finish();
     }
 
-    // A finished animation's end can start the next ones that the loop reads.
     // oxlint-disable-next-line no-await-in-loop -- each read follows the last
     await Promise.all(
       running.map(async (animation) => await animation.finished),

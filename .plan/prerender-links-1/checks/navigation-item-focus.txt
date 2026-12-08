@@ -1,0 +1,34 @@
+# #612 reviewer-2's ruling. Read by the architect on 2026-12-07 at c29a72e34 (material-x/prerender-links-1), whose material-x source
+# this branch doesn't change, in Playwright's Firefox, Chromium and WebKit, from ../probes/navigation-item-focus.browser.test.ts.txt,
+# copied to packages/material-x/tests/navigation and run with MX_TEST_ENGINES=<engine> aube exec -- vitest run --project 'browser*' <file>.
+# 'script-built' items come from navigation.fixtures.ts, with no serialized root. 'plain' hosts are a bare custom element with an anchor.
+firefox script-built rail item, delegatesFocus=true, display=contents: host.focus() -> active=body rootActive=null
+firefox script-built rail item: anchor.focus() -> active=host rootActive=anchor
+firefox script-built rail item: then host.blur() -> active=body rootActive=null
+firefox script-built bar item, delegatesFocus=true, display=contents: host.focus() -> active=body rootActive=null
+firefox script-built bar item: anchor.focus() -> active=host rootActive=anchor
+firefox script-built bar item: then host.blur() -> active=body rootActive=null
+firefox plain delegatesFocus=true display=contents: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=body rootActive=null
+firefox plain delegatesFocus=true display=inline: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=host rootActive=anchor
+firefox plain delegatesFocus=false display=contents: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=host rootActive=anchor; host.focus() -> active=host rootActive=anchor
+firefox plain delegatesFocus=false display=inline: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=host rootActive=anchor; host.focus() -> active=host rootActive=anchor
+chromium script-built rail item, delegatesFocus=true, display=contents: host.focus() -> active=host rootActive=anchor
+chromium script-built rail item: anchor.focus() -> active=host rootActive=anchor
+chromium script-built rail item: then host.blur() -> active=body rootActive=null
+chromium script-built bar item, delegatesFocus=true, display=contents: host.focus() -> active=host rootActive=anchor
+chromium script-built bar item: anchor.focus() -> active=host rootActive=anchor
+chromium script-built bar item: then host.blur() -> active=body rootActive=null
+chromium plain delegatesFocus=true display=contents: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=host rootActive=anchor
+chromium plain delegatesFocus=true display=inline: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=host rootActive=anchor
+chromium plain delegatesFocus=false display=contents: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=body rootActive=null
+chromium plain delegatesFocus=false display=inline: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=body rootActive=null
+webkit script-built rail item, delegatesFocus=true, display=contents: host.focus() -> active=host rootActive=anchor
+webkit script-built rail item: anchor.focus() -> active=host rootActive=anchor
+webkit script-built rail item: then host.blur() -> active=body rootActive=null
+webkit script-built bar item, delegatesFocus=true, display=contents: host.focus() -> active=host rootActive=anchor
+webkit script-built bar item: anchor.focus() -> active=host rootActive=anchor
+webkit script-built bar item: then host.blur() -> active=body rootActive=null
+webkit plain delegatesFocus=true display=contents: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=host rootActive=anchor
+webkit plain delegatesFocus=true display=inline: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=host rootActive=anchor
+webkit plain delegatesFocus=false display=contents: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=body rootActive=null
+webkit plain delegatesFocus=false display=inline: anchor.focus() -> active=host rootActive=anchor; document.activeElement.blur() -> active=body rootActive=null; host.focus() -> active=body rootActive=null

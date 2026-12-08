@@ -1,0 +1,78 @@
+Runs of probes/recheck-mutate.py in slot f at e67207a78, one engine at a time, nothing else running, 2026-12-07. Core was rebuilt at the head first; the rows' global setup rebuilds material-x, the site and the fixture for each state.
+== head e67207a78, started 2026-12-07T21:59:33Z
+# Chromium: the site's rows project, and core's useShadowDOM rows
+      Tests  230 passed (230)
+ Test Files  8 passed (8)
+      Tests  7 passed (7)
+# unmutated, run 1
+## unmutated
+chromium site snapshot.node.test.ts snapshot-fixture.node.test.ts snapshot.node.test.ts: exit 0; Tests 127 passed (127)
+firefox site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 0; Tests 96 passed | 1 expected fail (97)
+webkit site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 0; Tests 97 passed (97)
+
+# unmutated, run 2
+## unmutated
+chromium site snapshot.node.test.ts snapshot-fixture.node.test.ts snapshot.node.test.ts: exit 0; Tests 127 passed (127)
+firefox site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 0; Tests 96 passed | 1 expected fail (97)
+webkit site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 0; Tests 97 passed (97)
+
+## S1
+chromium site snapshot.node.test.ts snapshot-fixture.node.test.ts snapshot.node.test.ts: exit 1; Tests 5 failed | 122 passed (127)
+    × should draw /contexts/, off, as upgraded
+    × should run no transition on a host or in a root of / while it arrives in parts, scripts off
+    × should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+    × should start each root of the fixture with its style elements
+    × should start each root of the site with its style elements
+firefox site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 1; Tests 3 failed | 93 passed | 1 expected fail (97)
+    × should keep the layout of /contexts/ with the containers defined first
+    × should run no transition on a host or in a root of / while it arrives in parts, scripts off
+    × should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+webkit site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 1; Tests 2 failed | 95 passed (97)
+    × should run no transition on a host or in a root of / while it arrives in parts, scripts off
+    × should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+
+## S2
+chromium site snapshot.node.test.ts snapshot-fixture.node.test.ts snapshot.node.test.ts: exit 1; Tests 9 failed | 118 passed (127)
+    × should hold each sheet's given text in its root, with the marker for :state()
+    × should hold, in the head of each page of the fixture, a rule that sets transition: none on every undefined element
+    × should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element
+    × should leave each page of the fixture, without what it adds, as Astro wrote it
+    × should leave each page of the site, without what it adds, as Astro wrote it
+    × should mark each host with exactly its custom states
+    × should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+firefox site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 1; Tests 1 failed | 95 passed | 1 expected fail (97)
+    × should run no transition on a host or in a root of / while it arrives in parts, scripts off
+webkit site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 1; Tests 1 failed | 96 passed (97)
+    × should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+
+## D1
+chromium site snapshot.node.test.ts snapshot-fixture.node.test.ts snapshot.node.test.ts: exit 1; Tests 3 failed | 124 passed (127)
+    × should declare shadowrootdelegatesfocus on each link element's root of the fixture
+    × should declare shadowrootdelegatesfocus on each link element's root of the site
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+firefox site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 0; Tests 96 passed | 1 expected fail (97)
+webkit site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 1; Tests 1 failed | 96 passed (97)
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+
+## F4
+chromium site snapshot.node.test.ts snapshot-fixture.node.test.ts snapshot.node.test.ts: exit 1; Tests 3 failed | 124 passed (127)
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+chromium core useShadowDOM.browser.test.ts: exit 1; Tests 1 failed | 6 passed (7)
+    × should find the place when style elements precede the tree
+firefox site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 1; Tests 2 failed | 94 passed | 1 expected fail (97)
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+firefox core useShadowDOM.browser.test.ts: exit 1; Tests 1 failed | 6 passed (7)
+    × should find the place when style elements precede the tree
+webkit site snapshot.node.test.ts snapshot-fixture.node.test.ts: exit 1; Tests 3 failed | 94 passed (97)
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+webkit core useShadowDOM.browser.test.ts: exit 1; Tests 1 failed | 6 passed (7)
+    × should find the place when style elements precede the tree
+
+?? .plan/reviews/prerender-links-1/checks/recheck-ci.txt
+?? .plan/reviews/prerender-links-1/probes/recheck-mutate.py
+2026-12-07T22:27:16Z

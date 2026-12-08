@@ -1,0 +1,121 @@
+# packages/drag/.plan/landing-own-place-1/witnesses.sh from the repository's root, slot f, at fe7925bc6 (origin/main de4f4ed88 and the repair).
+== chromium (main)
+  × browser (chromium): should land r1 at its own place from where it was drawn, with y()
+  × browser (chromium): should land r3 at its own place from where it was drawn, with y()
+  × browser (chromium): should land r1 at its own place from where it was drawn, with y() and a displacement
+  × browser (chromium): should land r3 at its own place from where it was drawn, with y() and a displacement
+  × browser (chromium): should land r1 at its own place from where it was drawn, with xy()
+  × browser (chromium): should land r3 at its own place from where it was drawn, with xy()
+  × browser (chromium): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  × browser (chromium): should land r3 at its own place from where it was drawn, with xy() and a displacement
+  × consumer (chromium): should land r1 at its own place from where it was drawn, with y()
+  × consumer (chromium): should land r3 at its own place from where it was drawn, with y()
+  × consumer (chromium): should land r1 at its own place from where it was drawn, with y() and a displacement
+  × consumer (chromium): should land r3 at its own place from where it was drawn, with y() and a displacement
+  × consumer (chromium): should land r1 at its own place from where it was drawn, with xy()
+  × consumer (chromium): should land r3 at its own place from where it was drawn, with xy()
+  × consumer (chromium): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  × consumer (chromium): should land r3 at its own place from where it was drawn, with xy() and a displacement
+ Test Files  2 failed (2)
+      Tests  16 failed | 84 skipped (100)
+      2 AssertionError: expected 170 to be close to 130, received difference is 40, but expected 0.5
+      2 AssertionError: expected 170 to be close to 50, received difference is 120, but expected 0.5
+== chromium
+  ✓ browser (chromium): should land r1 at its own place from where it was drawn, with y()
+  ✓ browser (chromium): should land r3 at its own place from where it was drawn, with y()
+  ✓ browser (chromium): should land r1 at its own place from where it was drawn, with y() and a displacement
+  ✓ browser (chromium): should land r3 at its own place from where it was drawn, with y() and a displacement
+  ✓ browser (chromium): should land r1 at its own place from where it was drawn, with xy()
+  ✓ browser (chromium): should land r3 at its own place from where it was drawn, with xy()
+  ✓ browser (chromium): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  ✓ browser (chromium): should land r3 at its own place from where it was drawn, with xy() and a displacement
+  ✓ consumer (chromium): should land r1 at its own place from where it was drawn, with y()
+  ✓ consumer (chromium): should land r3 at its own place from where it was drawn, with y()
+  ✓ consumer (chromium): should land r1 at its own place from where it was drawn, with y() and a displacement
+  ✓ consumer (chromium): should land r3 at its own place from where it was drawn, with y() and a displacement
+  ✓ consumer (chromium): should land r1 at its own place from where it was drawn, with xy()
+  ✓ consumer (chromium): should land r3 at its own place from where it was drawn, with xy()
+  ✓ consumer (chromium): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  ✓ consumer (chromium): should land r3 at its own place from where it was drawn, with xy() and a displacement
+ Test Files  2 passed (2)
+      Tests  16 passed | 84 skipped (100)
+== firefox (main)
+  × browser/firefox (firefox): should land r1 at its own place from where it was drawn, with y()
+  × browser/firefox (firefox): should land r3 at its own place from where it was drawn, with y()
+  × browser/firefox (firefox): should land r1 at its own place from where it was drawn, with y() and a displacement
+  × browser/firefox (firefox): should land r3 at its own place from where it was drawn, with y() and a displacement
+  × browser/firefox (firefox): should land r1 at its own place from where it was drawn, with xy()
+  × browser/firefox (firefox): should land r3 at its own place from where it was drawn, with xy()
+  × browser/firefox (firefox): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  × browser/firefox (firefox): should land r3 at its own place from where it was drawn, with xy() and a displacement
+  × consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with y()
+  × consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with y()
+  × consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with y() and a displacement
+  × consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with y() and a displacement
+  × consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with xy()
+  × consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with xy()
+  × consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  × consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with xy() and a displacement
+ Test Files  2 failed (2)
+      Tests  16 failed | 84 skipped (100)
+      2 AssertionError: expected 170 to be close to 130, received difference is 40, but expected 0.5
+      2 AssertionError: expected 170 to be close to 50, received difference is 120, but expected 0.5
+== firefox
+  ✓ browser/firefox (firefox): should land r1 at its own place from where it was drawn, with y()
+  ✓ browser/firefox (firefox): should land r3 at its own place from where it was drawn, with y()
+  ✓ browser/firefox (firefox): should land r1 at its own place from where it was drawn, with y() and a displacement
+  ✓ browser/firefox (firefox): should land r3 at its own place from where it was drawn, with y() and a displacement
+  ✓ browser/firefox (firefox): should land r1 at its own place from where it was drawn, with xy()
+  ✓ browser/firefox (firefox): should land r3 at its own place from where it was drawn, with xy()
+  ✓ browser/firefox (firefox): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  ✓ browser/firefox (firefox): should land r3 at its own place from where it was drawn, with xy() and a displacement
+  ✓ consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with y()
+  ✓ consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with y()
+  ✓ consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with y() and a displacement
+  ✓ consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with y() and a displacement
+  ✓ consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with xy()
+  ✓ consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with xy()
+  ✓ consumer/firefox (firefox): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  ✓ consumer/firefox (firefox): should land r3 at its own place from where it was drawn, with xy() and a displacement
+ Test Files  2 passed (2)
+      Tests  16 passed | 84 skipped (100)
+== webkit (main)
+  × browser/webkit (webkit): should land r1 at its own place from where it was drawn, with y()
+  × browser/webkit (webkit): should land r3 at its own place from where it was drawn, with y()
+  × browser/webkit (webkit): should land r1 at its own place from where it was drawn, with y() and a displacement
+  × browser/webkit (webkit): should land r3 at its own place from where it was drawn, with y() and a displacement
+  × browser/webkit (webkit): should land r1 at its own place from where it was drawn, with xy()
+  × browser/webkit (webkit): should land r3 at its own place from where it was drawn, with xy()
+  × browser/webkit (webkit): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  × browser/webkit (webkit): should land r3 at its own place from where it was drawn, with xy() and a displacement
+  × consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with y()
+  × consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with y()
+  × consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with y() and a displacement
+  × consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with y() and a displacement
+  × consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with xy()
+  × consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with xy()
+  × consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  × consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with xy() and a displacement
+ Test Files  2 failed (2)
+      Tests  16 failed | 84 skipped (100)
+      2 AssertionError: expected 170 to be close to 130, received difference is 40, but expected 0.5
+      2 AssertionError: expected 170 to be close to 50, received difference is 120, but expected 0.5
+== webkit
+  ✓ browser/webkit (webkit): should land r1 at its own place from where it was drawn, with y()
+  ✓ browser/webkit (webkit): should land r3 at its own place from where it was drawn, with y()
+  ✓ browser/webkit (webkit): should land r1 at its own place from where it was drawn, with y() and a displacement
+  ✓ browser/webkit (webkit): should land r3 at its own place from where it was drawn, with y() and a displacement
+  ✓ browser/webkit (webkit): should land r1 at its own place from where it was drawn, with xy()
+  ✓ browser/webkit (webkit): should land r3 at its own place from where it was drawn, with xy()
+  ✓ browser/webkit (webkit): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  ✓ browser/webkit (webkit): should land r3 at its own place from where it was drawn, with xy() and a displacement
+  ✓ consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with y()
+  ✓ consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with y()
+  ✓ consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with y() and a displacement
+  ✓ consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with y() and a displacement
+  ✓ consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with xy()
+  ✓ consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with xy()
+  ✓ consumer/webkit (webkit): should land r1 at its own place from where it was drawn, with xy() and a displacement
+  ✓ consumer/webkit (webkit): should land r3 at its own place from where it was drawn, with xy() and a displacement
+ Test Files  2 passed (2)
+      Tests  16 passed | 84 skipped (100)

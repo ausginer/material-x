@@ -33,6 +33,11 @@ declare module 'vitest/browser' {
     emulateReducedMotion(reduced: boolean): Promise<void>;
     /** Dispatches one event of a pen at the viewport point. Chromium only. */
     pen(type: 'down' | 'up', x: number, y: number): Promise<void>;
+    /**
+     * Asks the engine for a full garbage collection, which may still leave an
+     * unreachable object. Playwright only.
+     */
+    requestGC(): Promise<void>;
     /** Emulates `forced-colors`. Playwright only. */
     emulateForcedColors(forced: boolean): Promise<void>;
     /**

@@ -102,3 +102,13 @@
     scale: var(--_pulse-scale);
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_pulse-easing: initial;
+    --_tick: initial;
+  }
+}

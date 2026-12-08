@@ -1,0 +1,39 @@
+## chromium
+hosts: 15
+before: delegatesFocus true, root children style+a / style+style+a
+after: same root true, delegatesFocus true, root children a
+boxes that differ, same task: []
+boxes that differ, two frames: []
+pixels that differ: 23, in x 117–204, y 44–46, largest channel difference 2 of 255
+pixels that differ before the definition, a frame apart (the control): 0
+pixels that differ, control to after: 23, in x 117–204, y 44–46, largest channel difference 2 of 255
+focus: before mx-link-button##b0 > a, focus-visible true; after mx-link-button##b0 > a, focus-visible true
+focus events during the upgrade: focusout:mx-link-button, focusin:mx-link-button
+before the definition: Enter on the focused link goes to #b0; a click on the second collapsed-rail item goes to #c1
+roots that serialize as a script-created element's: 15 of 15
+## firefox
+hosts: 15
+before: delegatesFocus true, root children style+a / style+style+a
+after: same root true, delegatesFocus true, root children a
+boxes that differ, same task: []
+boxes that differ, two frames: []
+pixels that differ: 0
+pixels that differ before the definition, a frame apart (the control): 0
+pixels that differ, control to after: 0
+focus: before mx-link-button##b0 > a, focus-visible true; after mx-link-button##b0 > a, focus-visible true
+focus events during the upgrade: focusin:mx-link-button
+before the definition: Enter on the focused link goes to #b0; a click on the second collapsed-rail item goes to #c1
+roots that serialize as a script-created element's: 15 of 15
+## webkit
+hosts: 15
+before: delegatesFocus true, root children style+a / style+style+a
+after: same root true, delegatesFocus true, root children a
+boxes that differ, same task: []
+boxes that differ, two frames: []
+pixels that differ: 0
+pixels that differ before the definition, a frame apart (the control): 0
+pixels that differ, control to after: 0
+focus: before mx-link-button##b0 > a, focus-visible true; after mx-link-button##b0 > a, focus-visible true
+focus events during the upgrade: focusin:mx-link-button
+before the definition: Enter on the focused link goes to #b0; a click on the second collapsed-rail item goes to #c1
+roots that serialize as a script-created element's: 15 of 15

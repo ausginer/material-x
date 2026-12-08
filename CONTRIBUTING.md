@@ -207,6 +207,15 @@ A package's manifest names every package that its published files import. Publis
 
 **What checks it.** A program that type-checks every published declaration file as a consumer does, with `skipLibCheck` off, finds an import that doesn't resolve (`repo:RF-51`). It doesn't find an import that resolves only because the workspace hoists an undeclared package to the root. That still needs a reader, or a per-package lint rule, which the repository doesn't run today.
 
+## Exact dependency versions
+
+The workspace keeps its dependencies at exact versions, so a version changes only by an edit of a manifest, and a consumer installs the version that the workspace built and tested.
+
+- **The `dependencies`, `devDependencies` and `optionalDependencies` of every workspace manifest, the root's included, are exact versions,** and so are the root's `aube.catalog` entries and `overrides` values. A specifier is written as a version, such as `1.4.5` or `8.4.0-beta.1`, as a `catalog:` reference to an exact catalog entry, or as an `npm:` alias at a version, such as `npm:typescript@7.0.2`.
+- **`peerDependencies` and `engines` are ranges,** as the peer rules above set.
+- **`aube add` writes an exact version,** because `.npmrc` sets `savePrefix=` (empty). A hand edit of a manifest writes one too.
+- **The root `lint` recipe checks it,** with `.scripts/exact-versions.ts`, and names the manifest, the field, the package and the specifier of each one that isn't exact.
+
 # Part II — Code of Size
 
 How we reduce bundle size. The goal is **not code golf**: it is to remove runtime machinery the library does not need, move guarantees to compile time, preserve tree-shaking, and keep the public API and lifecycle semantics clear. A size pass must make the implementation smaller **without making the contract worse**.
@@ -511,3 +520,4 @@ What this document used to say, and what changed it, so a measurement already ma
 | 2026-12-05 | Part I, Shadow tree structure | **Added:** at the owner's direction in his review of 2026-12-05, a component's template holds every element of its shadow tree, no code moves a node to another parent, a helper adds and finds no element and takes each as an argument, and a shared core is split into a function that gives the shadow root and one that takes the elements. No document stated it before. Record: `repo:RD-129` |
 | 2026-12-05 | Part I, Shape | **Clarified:** an element whose base class's constructor calls `useCore` gets no root back, and reads `this.shadowRoot` where it needs the root, once. The rule said only that a component uses the shadow root that its core returns rather than reading `shadowRoot` again, and named no case where the core returns none. Record: `repo:RD-128` |
 | 2026-12-06 | Part I, Parent and child components; Class encapsulation | **Changed:** a parent finds its children among its slots' elements, no child is held by more than one parent at once, a parent joins a child through the child's accessor, which first runs the release that the holding parent registered, and no published declaration names an accessor. The access rule names a child's internals, and a parent reads and observes a child's attributes, public properties and custom states as it does any assigned element's. The section named `useProvider` and `useContext`, which `@ydinjs/core` no longer has, and said nothing of the hold. Class encapsulation's example of a package-internal accessor is `TextFieldCore`'s `input`, where it was `mx-option`'s `label`, which no longer exists. Record: `repo:RD-126` |
+| 2026-12-08 | Part I, Exact dependency versions | **Added:** the `dependencies`, `devDependencies` and `optionalDependencies` of every workspace manifest, and the root's catalog entries and `overrides` values, are exact versions, while `peerDependencies` and `engines` are ranges, and the root `lint` recipe checks it. No document stated the rule before. Record: #648 |

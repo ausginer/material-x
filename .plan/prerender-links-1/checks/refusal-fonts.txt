@@ -1,0 +1,99 @@
+# #612's third ruling: the snapshot's rows refuse every request that leaves the served build.
+# Implementer, 2026-12-07, slot h, at 932a639ab with origin/main 8cc4c3b20 merged. Playwright's chromium-1254 and firefox-1572.
+# The probe is the architect's, probes/text-variant-fonts.ts.txt, run unchanged with block 0: its own route lets the fonts through,
+# and with the refusal in openState, registered after it, the refusal answers first. Four probes at once each time.
+# Chromium: /components/ at 800x900, held against upgraded, 30 rounds each. Firefox: / at 412x900, off against upgraded, 15 rounds each.
+
+== With the refusal (as committed)
+chromium:
+  {"pid":2620463,"block":"0","rounds":30,"differ":0,"keys":[],"requests":{"font":0,"failed":120}}
+  {"pid":2620464,"block":"0","rounds":30,"differ":0,"keys":[],"requests":{"font":0,"failed":120}}
+  {"pid":2620465,"block":"0","rounds":30,"differ":0,"keys":[],"requests":{"font":0,"failed":120}}
+  {"pid":2620466,"block":"0","rounds":30,"differ":0,"keys":[],"requests":{"font":0,"failed":120}}
+firefox:
+  {"pid":2636012,"block":"0","rounds":15,"differ":0,"keys":[],"requests":{"font":0,"failed":60}}
+  {"pid":2636013,"block":"0","rounds":15,"differ":0,"keys":[],"requests":{"font":0,"failed":60}}
+  {"pid":2636014,"block":"0","rounds":15,"differ":0,"keys":[],"requests":{"font":0,"failed":60}}
+  {"pid":2636015,"block":"0","rounds":15,"differ":0,"keys":[],"requests":{"font":0,"failed":60}}
+
+== Without it (openState's refuseOtherOrigins call removed for the reading, then restored)
+chromium:
+  {"pid":2642003,"block":"0","rounds":30,"differ":5,"keys":["mx-top-app-bar #0","mx-navigation-rail #0","mx-navigation-item #0 a #0","mx-navigation-item #2 a #0","mx-navigation-item #3 a #0"],"requests":{"font":360,"failed":0}}
+  {"pid":2642004,"block":"0","rounds":30,"differ":1,"keys":["mx-top-app-bar #0","mx-navigation-rail #0","mx-navigation-item #0 a #0","mx-navigation-item #2 a #0","mx-navigation-item #3 a #0"],"requests":{"font":360,"failed":0}}
+  {"pid":2642005,"block":"0","rounds":30,"differ":7,"keys":["mx-top-app-bar #0","mx-navigation-rail #0","mx-navigation-item #0 a #0","mx-navigation-item #2 a #0","mx-navigation-item #3 a #0"],"requests":{"font":360,"failed":0}}
+  {"pid":2642006,"block":"0","rounds":30,"differ":4,"keys":["mx-top-app-bar #0","mx-navigation-rail #0","mx-navigation-item #0 a #0","mx-navigation-item #2 a #0","mx-navigation-item #3 a #0"],"requests":{"font":360,"failed":0}}
+firefox, first attempt: each of the four probes ended with Playwright's TimeoutError on page.goto(…, load);
+  one probe alone, 3 rounds, then loaded: {"rounds":3,"differ":0,"requests":{"font":42,"failed":0}}
+firefox, second attempt:
+  {"pid":2659401,"block":"0","rounds":15,"differ":0,"keys":[],"requests":{"font":210,"failed":0}}
+  {"pid":2659402,"block":"0","rounds":15,"differ":0,"keys":[],"requests":{"font":210,"failed":0}}
+  {"pid":2659403,"block":"0","rounds":15,"differ":2,"keys":["mx-top-app-bar #0","mx-navigation-bar #0","mx-navigation-item #5 a #0","mx-navigation-item #6 a #0","mx-navigation-item #7 a #0"],"requests":{"font":210,"failed":0}}
+  {"pid":2659404,"block":"0","rounds":15,"differ":1,"keys":["mx-top-app-bar #0","mx-navigation-bar #0","mx-navigation-item #5 a #0","mx-navigation-item #6 a #0","mx-navigation-item #7 a #0"],"requests":{"font":210,"failed":0}}
+
+== Summary
+  Chromium: refused 0 of 120 rounds differ; through 17 of 120 (5, 1, 7, 4), in the same five boxes
+  Firefox:  refused 0 of 60; through 3 of 60 (0, 0, 2, 1), in run 3's five boxes
+
+== Witness with the refusal: no marker written on the hosts (splice's marker insertion skipped)
+# --project rows --project rows/firefox, the two engine files, -t PL-3
+⎯⎯⎯⎯⎯⎯ Failed Tests 38 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /links/, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /links/, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /contexts/, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /contexts/, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /edge/, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /edge/, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:264 > PL-3: no jump and no flash, on the fixture > should draw the elevated link button's shadow before the upgrade
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 800px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 800px, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 1280px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 1280px, held, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 412px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 412px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /links/, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /links/, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /contexts/, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /contexts/, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /edge/, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:243 > PL-3: no jump and no flash, on the fixture > should draw /edge/, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:264 > PL-3: no jump and no flash, on the fixture > should draw the elevated link button's shadow before the upgrade
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 800px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 800px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 1280px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 1280px, held, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 412px, off, as upgraded
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 412px, held, as upgraded
+      Tests  38 failed | 4 passed | 152 skipped (194)
+
+== Six runs with the refusal: tests/rows/snapshot.node.test.ts and tests/rows/snapshot-fixture.node.test.ts, --project rows --project rows/firefox,
+# fresh builds each run, no wait for the roots' animations. 194 = 97 Chromium + 97 Firefox, Firefox's #622 row an expected failure.
+run 1:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  78.01s (tests 99%, import 1%)
+run 2:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  76.84s (tests 99%, import 1%)
+run 3:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  77.11s (tests 99%, import 1%)
+run 4:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  75.23s (tests 99%, import 1%)
+run 5:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  76.69s (tests 99%, import 1%)
+run 6:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  76.70s (tests 99%, import 1%)

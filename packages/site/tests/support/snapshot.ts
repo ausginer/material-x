@@ -1,0 +1,497 @@
+/**
+ * What the snapshot's rows share (`repo:RD-143`): the builds that they read,
+ * a page in each of its three states, and the boxes and pixels that they
+ * compare.
+ */
+import { resolve } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import type { Browser, BrowserContext, Page, ViewportSize } from 'playwright';
+import { PNG } from 'pngjs';
+import { serveSite } from './serve.ts';
+import { openPage, waitForFonts } from './site.ts';
+
+/** The builds that the global setup writes beside the site's `dist`. */
+export const BUILDS: string = resolve(import.meta.dirname, '../fixture/dist');
+
+/** The site's pages as Astro writes them, without the snapshot. */
+export const SITE_ASTRO: string = resolve(BUILDS, 'site-astro');
+
+/** The fixture's base path. */
+export const FIXTURE_BASE = '/fixture/';
+
+/**
+ * A page's state:
+ * - `off`, scripts disabled;
+ * - `held`, scripts on and every `customElements.define` held back, so the
+ *   page's scripts have run and no element is defined;
+ * - `on`, every element upgraded and the page settled.
+ */
+export type LoadState = 'off' | 'held' | 'on';
+
+/** The order in which `release` defines the held elements. */
+export type Order = 'containers' | 'items';
+
+declare global {
+  interface Window {
+    /** Defines the held elements in one task. Returns their names. */
+    __release?: (order: Order) => string[];
+    __readBoxes?: () => Boxes;
+    __readAnimations?: () => string[];
+  }
+}
+
+/** Holds every definition until `__release`, as an init script. */
+function holdDefinitions(): void {
+  const held: Array<
+    [string, CustomElementConstructor, ElementDefinitionOptions | undefined]
+  > = [];
+  const define = customElements.define.bind(customElements);
+
+  customElements.define = (name, constructor, options) => {
+    held.push([name, constructor, options]);
+  };
+
+  window.__release = (order) => {
+    // An element's depth in the document, so that a container comes before
+    // the items in its slots or after them.
+    const depth = (name: string): number => {
+      let count = 0;
+
+      for (
+        let element = document.querySelector(name);
+        element;
+        element = element.parentElement
+      ) {
+        count += 1;
+      }
+
+      return count;
+    };
+    const sorted = held.toSorted(([a], [b]) =>
+      order === 'containers' ? depth(a) - depth(b) : depth(b) - depth(a),
+    );
+
+    for (const [name, constructor, options] of sorted) {
+      define(name, constructor, options);
+    }
+
+    return sorted.map(([name]) => name);
+  };
+}
+
+/** Waits for every element to upgrade, the fonts and the animations. */
+export async function settle(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const isUndefined = (root: Document | ShadowRoot): boolean =>
+      [...root.querySelectorAll('*')].some(
+        (element) =>
+          (element.localName.includes('-') && !element.matches(':defined')) ||
+          (element.shadowRoot !== null && isUndefined(element.shadowRoot)),
+      );
+
+    return !isUndefined(document);
+  });
+  await waitForFonts(page);
+  await page.evaluate(async () => {
+    const frame = () =>
+      new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+      });
+
+    while (
+      document.getAnimations().some(({ playState }) => playState === 'running')
+    ) {
+      // oxlint-disable-next-line no-await-in-loop -- each frame reads again
+      await frame();
+    }
+
+    await frame();
+    await frame();
+  });
+}
+
+/**
+ * Refuses each request of `context` whose origin isn't `url`'s, as the
+ * serialization does, and answers the served build's own. A page then draws
+ * with the same fallback fonts in each state, where the site's remote fonts
+ * draw its text in one of two rasterizations by when they arrive.
+ */
+export async function refuseOtherOrigins(
+  context: BrowserContext,
+  url: string,
+): Promise<void> {
+  const { origin } = new URL(url);
+
+  await context.route('**/*', async (route) => {
+    await (new URL(route.request().url()).origin === origin
+      ? route.continue()
+      : route.abort('blockedbyclient'));
+  });
+}
+
+/** Opens `url` in `state`, in a context of its own that reads no network. */
+export async function openState(
+  browser: Browser,
+  url: string,
+  state: LoadState,
+  viewport: ViewportSize,
+): Promise<Page> {
+  const page = await openPage(browser, {
+    viewport,
+    javaScriptEnabled: state !== 'off',
+  });
+  await refuseOtherOrigins(page.context(), url);
+
+  if (state === 'held') {
+    await page.addInitScript(holdDefinitions);
+  }
+
+  await page.goto(url);
+
+  if (state === 'on') {
+    await settle(page);
+  } else {
+    await waitForFonts(page);
+  }
+
+  await page.evaluate(
+    `window.__readBoxes = ${readBoxes.toString()}; window.__readAnimations = ${readAnimations.toString()}`,
+  );
+
+  return page;
+}
+
+/**
+ * Each animation that runs or is pending in the document or in any shadow
+ * root, as its host, its target and its property, such as
+ * `mx-link-fab > a: box-shadow`. `document.getAnimations()` alone lists none
+ * of a root's.
+ */
+export function readAnimations(): string[] {
+  const roots: Array<Document | ShadowRoot> = [document];
+
+  for (const root of roots) {
+    for (const element of root.querySelectorAll('*')) {
+      if (element.shadowRoot) {
+        roots.push(element.shadowRoot);
+      }
+    }
+  }
+
+  return roots
+    .flatMap((root) => root.getAnimations())
+    .filter(
+      (animation) => animation.playState === 'running' || animation.pending,
+    )
+    .map((animation) => {
+      const target = (animation.effect as KeyframeEffect | null)?.target;
+      const root = target?.getRootNode();
+      const host = root instanceof ShadowRoot ? root.host : target;
+      const property =
+        animation instanceof CSSTransition
+          ? animation.transitionProperty
+          : animation instanceof CSSAnimation
+            ? animation.animationName
+            : animation.constructor.name;
+
+      return `${host?.localName ?? '?'} > ${target?.localName ?? '?'}: ${property}`;
+    });
+}
+
+/** `[x, y, width, height]`, in the document's coordinates. */
+export type Box = readonly [number, number, number, number];
+
+export type Boxes = Readonly<Record<string, Box>>;
+
+/**
+ * The border box of each element of the light DOM that has a root, and of
+ * each anchor in its root, keyed by the element's name and index. An element
+ * that draws no box is left out.
+ */
+export function readBoxes(): Boxes {
+  const boxes: Record<string, Box> = {};
+  const counts = new Map<string, number>();
+  const read = (element: Element, key: string) => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+
+    if (width > 0 && height > 0) {
+      boxes[key] = [x + scrollX, y + scrollY, width, height];
+    }
+  };
+
+  for (const host of document.querySelectorAll('*')) {
+    if (host.shadowRoot) {
+      const index = counts.get(host.localName) ?? 0;
+      const key = `${host.localName} #${index}`;
+      counts.set(host.localName, index + 1);
+      read(host, key);
+
+      for (const [anchor, link] of host.shadowRoot
+        .querySelectorAll('a')
+        .entries()) {
+        read(link, `${key} a #${anchor}`);
+      }
+    }
+  }
+
+  return boxes;
+}
+
+/** The keys whose boxes differ by more than half a pixel, or are in one only. */
+export function compareBoxes(before: Boxes, after: Boxes): string[] {
+  return [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(
+    (key) => {
+      const one = before[key];
+      const two = after[key];
+
+      return (
+        !one ||
+        !two ||
+        one.some((value, index) => Math.abs(value - two[index]!) > 0.5)
+      );
+    },
+  );
+}
+
+/** The keys whose boxes hold a pixel that differs between the two images. */
+export function compareImages(
+  before: Buffer,
+  after: Buffer,
+  boxes: Boxes,
+): string[] {
+  const one = PNG.sync.read(before);
+  const two = PNG.sync.read(after);
+
+  return Object.entries(boxes)
+    .filter(([, [x, y, width, height]]) => {
+      const right = Math.min(Math.ceil(x + width), one.width, two.width);
+      const bottom = Math.min(Math.ceil(y + height), one.height, two.height);
+
+      for (let row = Math.max(Math.floor(y), 0); row < bottom; row += 1) {
+        for (
+          let column = Math.max(Math.floor(x), 0);
+          column < right;
+          column += 1
+        ) {
+          const a = (row * one.width + column) * 4;
+          const b = (row * two.width + column) * 4;
+
+          for (let channel = 0; channel < 4; channel += 1) {
+            if (one.data[a + channel] !== two.data[b + channel]) {
+              return true;
+            }
+          }
+        }
+      }
+
+      return false;
+    })
+    .map(([key]) => key);
+}
+
+type Reads = Readonly<{
+  /** The animations that run before the definitions. */
+  animations: readonly string[];
+  before: Boxes;
+  microtasks: Boxes;
+  frame: Boxes;
+  names: readonly string[];
+}>;
+
+/**
+ * Defines the held elements of `page` in one task, in `order`, and reads the
+ * boxes before, after the definitions' microtasks and in the first frame.
+ */
+export function defineAndRead(page: Page, order: Order): Promise<Reads> {
+  return page.evaluate(async (chosen) => {
+    const read = window.__readBoxes!;
+    const animations = window.__readAnimations!();
+    const before = read();
+    const names = window.__release!(chosen);
+    // Registered after the definitions, so it runs after the elements' own
+    // callbacks of that frame.
+    const frame = new Promise<Boxes>((resolve) => {
+      requestAnimationFrame(() => resolve(read()));
+    });
+
+    // A chain of microtasks, still in the task of the definitions, which
+    // runs after the microtasks that they queue.
+    for (let turn = 0; turn < 100; turn += 1) {
+      // oxlint-disable-next-line no-await-in-loop -- one microtask a turn
+      await Promise.resolve();
+    }
+
+    const microtasks = read();
+
+    return { animations, before, microtasks, frame: await frame, names };
+  }, order);
+}
+
+export type Difference = Readonly<{
+  /** The animations that run on the page in `state`, from `readAnimations`. */
+  animations: string[];
+  boxes: string[];
+  images: string[];
+}>;
+
+/**
+ * Compares `state` with the upgraded page: the animations that run before the
+ * upgrade, which are none on a page that is at rest, the boxes, and the image
+ * inside each box. An image that differs counts only when it differs again in
+ * a second pair of pages. The upgraded page waits for its document's
+ * animations; the page in `state` waits for none.
+ */
+export async function compareWithUpgraded(
+  browser: Browser,
+  url: string,
+  state: Exclude<LoadState, 'on'>,
+  viewport: ViewportSize,
+): Promise<Difference> {
+  const read = async () => {
+    const [before, after] = await Promise.all([
+      openState(browser, url, state, viewport),
+      openState(browser, url, 'on', viewport),
+    ]);
+
+    try {
+      const animations = await before.evaluate(readAnimations);
+      const [boxesBefore, boxesAfter, imageBefore, imageAfter] =
+        await Promise.all([
+          before.evaluate(readBoxes),
+          after.evaluate(readBoxes),
+          before.screenshot({ fullPage: true }),
+          after.screenshot({ fullPage: true }),
+        ]);
+
+      return {
+        animations,
+        boxes: compareBoxes(boxesBefore, boxesAfter),
+        images: compareImages(imageBefore, imageAfter, boxesAfter),
+      };
+    } finally {
+      await Promise.all([before.context().close(), after.context().close()]);
+    }
+  };
+
+  const first = await read();
+
+  if (first.images.length === 0) {
+    return first;
+  }
+
+  const second = await read();
+
+  return {
+    animations: [...new Set([...first.animations, ...second.animations])],
+    boxes: first.boxes,
+    images: first.images.filter((key) => second.images.includes(key)),
+  };
+}
+
+type Node5 = DefaultTreeAdapterMap['node'];
+type Element5 = DefaultTreeAdapterMap['element'];
+type Template5 = DefaultTreeAdapterMap['template'];
+
+/** The pause after each part of a page that arrives in parts, past a frame. */
+const PART_PAUSE = 20;
+
+/**
+ * Where a page is cut to arrive in parts: after each serialized host's start
+ * tag, and after each root's first child, nested roots included.
+ */
+function splitAtRoots(html: string): number[] {
+  const offsets = new Set<number>();
+  const walk = (node: Node5) => {
+    if (!('childNodes' in node)) {
+      return;
+    }
+
+    if (
+      'tagName' in node &&
+      node.tagName === 'template' &&
+      node.attrs.some(({ name }) => name === 'shadowrootmode')
+    ) {
+      const { content, parentNode } = node as Template5;
+      const host = (parentNode as Element5).sourceCodeLocation?.startTag;
+      const first = content.childNodes[0]?.sourceCodeLocation;
+
+      if (host) {
+        offsets.add(host.endOffset);
+      }
+
+      if (first) {
+        offsets.add(first.endOffset);
+      }
+
+      for (const child of content.childNodes) {
+        walk(child);
+      }
+    }
+
+    for (const child of node.childNodes) {
+      walk(child);
+    }
+  };
+
+  walk(parse(html, { sourceCodeLocationInfo: true }));
+  return [...offsets].sort((a, b) => a - b);
+}
+
+/**
+ * Each animation that runs on a host or in a root while the page at `path`
+ * of `dir`, served at `base`, arrives in parts, with scripts off, at 1280px: the server pauses
+ * after each serialized host's start tag and after each root's first child,
+ * so that the engine draws between the parts. It reads every 25 ms until the
+ * page has loaded and for 500 ms after, which outlasts material-x's
+ * transitions. The page reads no network.
+ */
+export async function readArrivalAnimations(
+  browser: Browser,
+  dir: string,
+  path: string,
+  base?: string,
+): Promise<string[]> {
+  const server = await serveSite(dir, base, {
+    splitPage: splitAtRoots,
+    pause: PART_PAUSE,
+  });
+  const page = await openPage(browser, {
+    viewport: { width: 1280, height: 900 },
+    javaScriptEnabled: false,
+  });
+  const found = new Set<string>();
+
+  try {
+    await refuseOtherOrigins(page.context(), server.url);
+    await page.goto(`${server.url}${path}`, { waitUntil: 'commit' });
+
+    let loadedAt: number | null = null;
+
+    while (loadedAt === null || performance.now() - loadedAt < 500) {
+      // Before the document exists, a read fails, and the next one is made.
+      // oxlint-disable-next-line no-await-in-loop -- one read every 25 ms
+      const read = await Promise.all([
+        page.evaluate(readAnimations),
+        page.evaluate(() => document.readyState),
+      ]).catch(() => null);
+
+      if (read) {
+        for (const animation of read[0]) {
+          found.add(animation);
+        }
+
+        if (read[1] === 'complete' && loadedAt === null) {
+          loadedAt = performance.now();
+        }
+      }
+
+      // oxlint-disable-next-line no-await-in-loop -- one read every 25 ms
+      await setTimeout(25);
+    }
+  } finally {
+    await Promise.all([page.context().close(), server.close()]);
+  }
+
+  return [...found].sort();
+}

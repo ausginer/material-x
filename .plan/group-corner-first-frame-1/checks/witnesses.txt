@@ -1,0 +1,60 @@
+== chromium
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+== chromium (main)
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 28 passed (31)
+== chromium (upgrade)
+  × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 30 passed (31)
+== chromium (silent)
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 27 passed (31)
+== firefox
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+== firefox (main)
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 28 passed (31)
+== firefox (upgrade)
+  × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 30 passed (31)
+== firefox (silent)
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 27 passed (31)
+== webkit
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+== webkit (main)
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 28 passed (31)
+== webkit (upgrade)
+  × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 30 passed (31)
+== webkit (silent)
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 27 passed (31)

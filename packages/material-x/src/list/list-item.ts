@@ -39,6 +39,8 @@ const ListItemConstructor: Composed<
  * @slot overline - Overline text.
  * @slot support - Supporting text below the label.
  * @slot trail - Trailing icon, control, or text.
+ * @slot actions - Secondary actions and controls, after `trail`, as in the
+ *   interactive items. They take at most half of the item.
  */
 export default class ListItem extends ListItemConstructor {
   constructor() {
@@ -52,6 +54,7 @@ export default class ListItem extends ListItemConstructor {
       this,
       root.querySelector<HTMLSlotElement>('.lead')!,
       root.querySelector<HTMLSlotElement>('.trail')!,
+      root.querySelector<HTMLSlotElement>('.actions')!,
       root.querySelectorAll('slot'),
     );
   }

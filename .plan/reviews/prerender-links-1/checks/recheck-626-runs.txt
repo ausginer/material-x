@@ -1,0 +1,41 @@
+# #612's recheck after #626: ../probes/recheck-626.sh <engine> [n626], from the repository's root at d00dd9bcd in slot c, after aube install --frozen-lockfile and just _package-builds, one engine at a time, one run each, 2026-12-08.
+# n626: navigation-item.ts as at f5c1d6de6^, before #626. The rows' global setup rebuilds material-x, the site and the fixture.
+== chromium: 43 s
+ Test Files  1 passed (1)
+      Tests  63 passed (63)
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+== chromium (n626): 60 s
+ Test Files  1 passed (1)
+      Tests  63 passed (63)
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+== firefox: 71 s
+ Test Files  1 passed (1)
+      Tests  63 passed (63)
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+== firefox (n626): 74 s
+ Test Files  1 failed (1)
+      Tests  1 failed | 62 passed (63)
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+  × PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+      1 AssertionError: expected { isKept: true, isCleared: true, …(1) } to deeply equal { isKept: true, isCleared: true, …(1) }
+== webkit: 53 s
+ Test Files  1 passed (1)
+      Tests  63 passed (63)
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+== webkit (n626): 60 s
+ Test Files  1 passed (1)
+      Tests  63 passed (63)
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+  ✓ PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+
+# The merge 07509432d: parents 5d3d6feb8 and de4f4ed88. git merge-tree --write-tree 5d3d6feb8 de4f4ed88 gives tree 1bae78801, which is 07509432d's tree: no conflict and no hand edit.

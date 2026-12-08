@@ -1,0 +1,11 @@
+1. DOM globals before the render: none; after: none
+3. the first render, with the modules' evaluation: 10.2 ms; a render after: 194 µs
+2. chromium:
+  mx-link-button: 13 sheets adopted, 47 rules; the render's 47 rules; the same, in order
+  mx-navigation-item: 3 sheets adopted, 19 rules; the render's 19 rules; the same, in order
+2. firefox:
+  mx-link-button: 13 sheets adopted, 47 rules; the render's 47 rules; the same, in order
+  mx-navigation-item: 3 sheets adopted, 19 rules; the render's 19 rules; the same, in order
+2. webkit:
+  mx-link-button: 13 sheets adopted, 47 rules; the render's 47 rules; the same, in order
+  mx-navigation-item: 3 sheets adopted, 19 rules; the render's 19 rules; the same, in order

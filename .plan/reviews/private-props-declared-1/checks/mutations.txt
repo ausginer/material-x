@@ -1,0 +1,674 @@
+# The reviewer's runs for #624, slot b at 0a520e9c0, 2026-12-08: ../probes/mutate.sh <engine> <mutation>
+# One engine at a time, nothing else running. Each run's diff --shortstat is printed before its '==' header.
+# none: browser and spec projects whole. checkbox-decl, no-layer-blocks: tests/private-properties.browser.test.ts.
+# unlayered: browser and spec projects over the private-properties file and the button, FAB, card, checkbox, list, text field, select, slider, progress indicator, search, navigation and button group directories.
+
+== chromium (none)
+      Tests  6587 passed | 13 skipped (6600)
+ Test Files  119 passed (119)
+ 1 file changed, 1 deletion(-)
+== chromium (checkbox-decl)
+      Tests  4 failed | 45 passed (49)
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should draw in a list item as it does alone
+     × should draw in a text field as it does alone
+     × should draw in a top app bar as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a list item as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a text field as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a top app bar as it does alone
+ Test Files  1 failed (1)
+ 28 files changed, 295 deletions(-)
+== chromium (no-layer-blocks)
+      Tests  40 failed | 9 passed (49)
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+     × should draw in a disabled text field as it does alone
+     × should draw in a lifted list item as it does alone
+     × should draw in a list item as it does alone
+     × should draw in a text field as it does alone
+     × should draw in a top app bar as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-button>Button</mx-button> in a container (#217) > should draw in a lifted list item as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a list item as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a text field as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a top app bar as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-list><mx-list-button-item>Item</mx-… in a container (#217) > should draw in a disabled text field as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-text-field></mx-text-field> in a container (#217) > should draw in a disabled text field as it does alone
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:298 > <mx-text-field></mx-text-field> in a container (#217) > should draw in a text field as it does alone
+ Test Files  1 failed (1)
+ 28 files changed, 28 insertions(+), 84 deletions(-)
+== chromium (unlayered)
+         × should take the hovered inner corners when hovered
+         × should take the hovered inner corners with keyboard focus
+         × should take the pressed inner corners and keep its resting outer ones while pressed
+       × should draw an open trailing part as a pill with hover: false
+       × should draw an open trailing part as a pill with hover: true
+       × should give both parts their resting corners
+       × should have its outer corners at the outer side at rest
+       × should have the overridden inner corners at the inner side
+       × should keep an open trailing part a pill while it is pressed
+       × should keep its resting corners when hovered
+      Tests  99 failed | 4288 passed | 1 skipped (4388)
+     × should all be outer on the only shown member
+     × should be outer on the first and the last shown member in the markup
+     × should be right in a group that was built while out
+     × should be right in a group that was changed while out
+     × should derive the round radius from the rendered height
+     × should follow dir="ltr" of the group on the first button with dir="rtl"
+     × should follow dir="ltr" of the group on the last button with dir="rtl"
+     × should follow dir="rtl" of the group on the first button with dir="ltr"
+     × should follow dir="rtl" of the group on the last button with dir="ltr"
+     × should follow the group's dir on the first button when it changes
+     × should follow the group's dir on the last button when it changes
+     × should keep the resting inner corners on the neighbour of a selected button
+     × should move back when the ends are shown again
+     × should move to the next members when the ends are hidden
+     × should pass over a hidden member that a page's display shows
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with LTR group in an RTL ancestor > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with LTR group in an RTL ancestor > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL ancestor > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL ancestor > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL group > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL group > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with no dir > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with no dir > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with LTR group in an RTL ancestor > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with LTR group in an RTL ancestor > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL ancestor > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL ancestor > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL group > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL group > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with no dir > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with no dir > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:231 > connected group corners when a direction changes or is mixed > should follow the group's dir on the first button when it changes
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:231 > connected group corners when a direction changes or is mixed > should follow the group's dir on the last button when it changes
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="ltr" of the group on the first button with dir="rtl"
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="ltr" of the group on the last button with dir="rtl"
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="rtl" of the group on the first button with dir="ltr"
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="rtl" of the group on the last button with dir="ltr"
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with LTR group in an RTL ancestor > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with LTR group in an RTL ancestor > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL ancestor > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL ancestor > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL group > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL group > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with no dir > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with no dir > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group large visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group medium visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group small visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group xlarge visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group xsmall visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:335 > mx-connected-button-group corners with hidden members > should be outer on the first and the last shown member in the markup
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:342 > mx-connected-button-group corners with hidden members > should move to the next members when the ends are hidden
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:353 > mx-connected-button-group corners with hidden members > should move back when the ends are shown again
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:364 > mx-connected-button-group corners with hidden members > should be right in a group that was built while out
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:373 > mx-connected-button-group corners with hidden members > should be right in a group that was changed while out
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:387 > mx-connected-button-group corners with hidden members > should all be outer on the only shown member
+ FAIL  |spec (chromium)| tests/button-group/button-group.spec.browser.test.ts:394 > mx-connected-button-group corners with hidden members > should pass over a hidden member that a page's display shows
+ FAIL  |spec (chromium)| tests/button/button.spec.browser.test.ts:83 > mx-button large visual contract > should derive the round radius from the rendered height
+ FAIL  |spec (chromium)| tests/button/button.spec.browser.test.ts:83 > mx-button medium visual contract > should derive the round radius from the rendered height
+ FAIL  |spec (chromium)| tests/button/button.spec.browser.test.ts:83 > mx-button small visual contract > should derive the round radius from the rendered height
+ FAIL  |spec (chromium)| tests/button/button.spec.browser.test.ts:83 > mx-button xlarge visual contract > should derive the round radius from the rendered height
+ FAIL  |spec (chromium)| tests/button/button.spec.browser.test.ts:83 > mx-button xsmall visual contract > should derive the round radius from the rendered height
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > large > should give both parts their resting corners
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > medium > should give both parts their resting corners
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > small > should give both parts their resting corners
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > xlarge > should give both parts their resting corners
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > xsmall > should give both parts their resting corners
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > large > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > large > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > medium > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > medium > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > small > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > small > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > large > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > large > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > medium > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > medium > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > small > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > small > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xlarge > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xlarge > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xsmall > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xsmall > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > large > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > large > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > medium > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > medium > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > small > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > small > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xlarge > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xlarge > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xsmall > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xsmall > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > large > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > medium > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > small > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > xlarge > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > xsmall > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:431 > mx-split-button corners > leading part of a disabled split button > should keep its resting corners when hovered
+ FAIL  |spec (chromium)| tests/button/split-button.spec.browser.test.ts:431 > mx-split-button corners > trailing part of a disabled split button > should keep its resting corners when hovered
+ Test Files  4 failed | 70 passed (74)
+ 1 file changed, 1 deletion(-)
+== firefox (checkbox-decl)
+      Tests  4 failed | 45 passed (49)
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should draw in a list item as it does alone
+     × should draw in a text field as it does alone
+     × should draw in a top app bar as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a list item as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a text field as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a top app bar as it does alone
+ Test Files  1 failed (1)
+ 28 files changed, 295 deletions(-)
+== firefox (no-layer-blocks)
+      Tests  40 failed | 9 passed (49)
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+     × should draw in a disabled text field as it does alone
+     × should draw in a lifted list item as it does alone
+     × should draw in a list item as it does alone
+     × should draw in a text field as it does alone
+     × should draw in a top app bar as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-button>Button</mx-button> in a container (#217) > should draw in a lifted list item as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a list item as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a text field as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a top app bar as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-list><mx-list-button-item>Item</mx-… in a container (#217) > should draw in a disabled text field as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-text-field></mx-text-field> in a container (#217) > should draw in a disabled text field as it does alone
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:298 > <mx-text-field></mx-text-field> in a container (#217) > should draw in a text field as it does alone
+ Test Files  1 failed (1)
+ 28 files changed, 28 insertions(+), 84 deletions(-)
+== firefox (unlayered)
+         × should take the hovered inner corners when hovered
+         × should take the hovered inner corners with keyboard focus
+         × should take the pressed inner corners and keep its resting outer ones while pressed
+       × should draw an open trailing part as a pill with hover: false
+       × should draw an open trailing part as a pill with hover: true
+       × should give both parts their resting corners
+       × should have its outer corners at the outer side at rest
+       × should have the overridden inner corners at the inner side
+       × should keep an open trailing part a pill while it is pressed
+       × should keep its resting corners when hovered
+      Tests  99 failed | 4149 passed | 1 expected fail | 139 skipped (4388)
+     × should all be outer on the only shown member
+     × should be outer on the first and the last shown member in the markup
+     × should be right in a group that was built while out
+     × should be right in a group that was changed while out
+     × should derive the round radius from the rendered height
+     × should follow dir="ltr" of the group on the first button with dir="rtl"
+     × should follow dir="ltr" of the group on the last button with dir="rtl"
+     × should follow dir="rtl" of the group on the first button with dir="ltr"
+     × should follow dir="rtl" of the group on the last button with dir="ltr"
+     × should follow the group's dir on the first button when it changes
+     × should follow the group's dir on the last button when it changes
+     × should keep the resting inner corners on the neighbour of a selected button
+     × should move back when the ends are shown again
+     × should move to the next members when the ends are hidden
+     × should pass over a hidden member that a page's display shows
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with LTR group in an RTL ancestor > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with LTR group in an RTL ancestor > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL ancestor > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL ancestor > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL group > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL group > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with no dir > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with no dir > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with LTR group in an RTL ancestor > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with LTR group in an RTL ancestor > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL ancestor > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL ancestor > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL group > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL group > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with no dir > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with no dir > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:231 > connected group corners when a direction changes or is mixed > should follow the group's dir on the first button when it changes
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:231 > connected group corners when a direction changes or is mixed > should follow the group's dir on the last button when it changes
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="ltr" of the group on the first button with dir="rtl"
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="ltr" of the group on the last button with dir="rtl"
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="rtl" of the group on the first button with dir="ltr"
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="rtl" of the group on the last button with dir="ltr"
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with LTR group in an RTL ancestor > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with LTR group in an RTL ancestor > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL ancestor > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL ancestor > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL group > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL group > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with no dir > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with no dir > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group large visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group medium visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group small visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group xlarge visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group xsmall visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:335 > mx-connected-button-group corners with hidden members > should be outer on the first and the last shown member in the markup
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:342 > mx-connected-button-group corners with hidden members > should move to the next members when the ends are hidden
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:353 > mx-connected-button-group corners with hidden members > should move back when the ends are shown again
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:364 > mx-connected-button-group corners with hidden members > should be right in a group that was built while out
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:373 > mx-connected-button-group corners with hidden members > should be right in a group that was changed while out
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:387 > mx-connected-button-group corners with hidden members > should all be outer on the only shown member
+ FAIL  |spec/firefox (firefox)| tests/button-group/button-group.spec.browser.test.ts:394 > mx-connected-button-group corners with hidden members > should pass over a hidden member that a page's display shows
+ FAIL  |spec/firefox (firefox)| tests/button/button.spec.browser.test.ts:83 > mx-button large visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/firefox (firefox)| tests/button/button.spec.browser.test.ts:83 > mx-button medium visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/firefox (firefox)| tests/button/button.spec.browser.test.ts:83 > mx-button small visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/firefox (firefox)| tests/button/button.spec.browser.test.ts:83 > mx-button xlarge visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/firefox (firefox)| tests/button/button.spec.browser.test.ts:83 > mx-button xsmall visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > large > should give both parts their resting corners
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > medium > should give both parts their resting corners
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > small > should give both parts their resting corners
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > xlarge > should give both parts their resting corners
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > xsmall > should give both parts their resting corners
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > large > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > large > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > medium > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > medium > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > small > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > small > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > large > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > large > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > medium > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > medium > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > small > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > small > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xlarge > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xlarge > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xsmall > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xsmall > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > large > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > large > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > medium > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > medium > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > small > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > small > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xlarge > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xlarge > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xsmall > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xsmall > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > large > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > medium > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > small > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > xlarge > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > xsmall > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:431 > mx-split-button corners > leading part of a disabled split button > should keep its resting corners when hovered
+ FAIL  |spec/firefox (firefox)| tests/button/split-button.spec.browser.test.ts:431 > mx-split-button corners > trailing part of a disabled split button > should keep its resting corners when hovered
+ Test Files  4 failed | 70 passed (74)
+ 1 file changed, 1 deletion(-)
+== webkit (checkbox-decl)
+      Tests  4 failed | 45 passed (49)
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should draw in a list item as it does alone
+     × should draw in a text field as it does alone
+     × should draw in a top app bar as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a list item as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a text field as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a top app bar as it does alone
+ Test Files  1 failed (1)
+ 28 files changed, 295 deletions(-)
+== webkit (no-layer-blocks)
+      Tests  40 failed | 9 passed (49)
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+     × should draw in a disabled text field as it does alone
+     × should draw in a lifted list item as it does alone
+     × should draw in a list item as it does alone
+     × should draw in a text field as it does alone
+     × should draw in a top app bar as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-button>Button</mx-button> in a container (#217) > should draw in a lifted list item as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a list item as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a text field as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-checkbox></mx-checkbox> in a container (#217) > should draw in a top app bar as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-list><mx-list-button-item>Item</mx-… in a container (#217) > should draw in a disabled text field as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-text-field></mx-text-field> in a container (#217) > should draw in a disabled text field as it does alone
+ FAIL  |browser/webkit (webkit)| tests/private-properties.browser.test.ts:298 > <mx-text-field></mx-text-field> in a container (#217) > should draw in a text field as it does alone
+ Test Files  1 failed (1)
+ 28 files changed, 28 insertions(+), 84 deletions(-)
+== webkit (unlayered)
+         × should take the hovered inner corners when hovered
+         × should take the hovered inner corners with keyboard focus
+         × should take the pressed inner corners and keep its resting outer ones while pressed
+       × should draw an open trailing part as a pill with hover: false
+       × should draw an open trailing part as a pill with hover: true
+       × should give both parts their resting corners
+       × should have its outer corners at the outer side at rest
+       × should have the overridden inner corners at the inner side
+       × should keep an open trailing part a pill while it is pressed
+       × should keep its resting corners when hovered
+      Tests  99 failed | 4137 passed | 3 expected fail | 149 skipped (4388)
+     × should all be outer on the only shown member
+     × should be outer on the first and the last shown member in the markup
+     × should be right in a group that was built while out
+     × should be right in a group that was changed while out
+     × should derive the round radius from the rendered height
+     × should follow dir="ltr" of the group on the first button with dir="rtl"
+     × should follow dir="ltr" of the group on the last button with dir="rtl"
+     × should follow dir="rtl" of the group on the first button with dir="ltr"
+     × should follow dir="rtl" of the group on the last button with dir="ltr"
+     × should follow the group's dir on the first button when it changes
+     × should follow the group's dir on the last button when it changes
+     × should keep the resting inner corners on the neighbour of a selected button
+     × should move back when the ends are shown again
+     × should move to the next members when the ends are hidden
+     × should pass over a hidden member that a page's display shows
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with LTR group in an RTL ancestor > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with LTR group in an RTL ancestor > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL ancestor > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL ancestor > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL group > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with RTL group > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with no dir > first button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:154 > connected group corners with no dir > last button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with LTR group in an RTL ancestor > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with LTR group in an RTL ancestor > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL ancestor > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL ancestor > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL group > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with RTL group > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with no dir > first button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:214 > connected group corners with no dir > last button > should have the overridden inner corners at the inner side
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:231 > connected group corners when a direction changes or is mixed > should follow the group's dir on the first button when it changes
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:231 > connected group corners when a direction changes or is mixed > should follow the group's dir on the last button when it changes
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="ltr" of the group on the first button with dir="rtl"
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="ltr" of the group on the last button with dir="rtl"
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="rtl" of the group on the first button with dir="ltr"
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:259 > connected group corners when a direction changes or is mixed > should follow dir="rtl" of the group on the last button with dir="ltr"
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with LTR group in an RTL ancestor > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with LTR group in an RTL ancestor > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL ancestor > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL ancestor > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL group > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with RTL group > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with no dir > leading button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group-rtl.spec.browser.test.ts:323 > mx-split-button corners with no dir > trailing button > should have its outer corners at the outer side at rest
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group large visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group medium visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group small visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group xlarge visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:254 > mx-connected-button-group xsmall visual contract > should keep the resting inner corners on the neighbour of a selected button
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:335 > mx-connected-button-group corners with hidden members > should be outer on the first and the last shown member in the markup
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:342 > mx-connected-button-group corners with hidden members > should move to the next members when the ends are hidden
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:353 > mx-connected-button-group corners with hidden members > should move back when the ends are shown again
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:364 > mx-connected-button-group corners with hidden members > should be right in a group that was built while out
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:373 > mx-connected-button-group corners with hidden members > should be right in a group that was changed while out
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:387 > mx-connected-button-group corners with hidden members > should all be outer on the only shown member
+ FAIL  |spec/webkit (webkit)| tests/button-group/button-group.spec.browser.test.ts:394 > mx-connected-button-group corners with hidden members > should pass over a hidden member that a page's display shows
+ FAIL  |spec/webkit (webkit)| tests/button/button.spec.browser.test.ts:83 > mx-button large visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/webkit (webkit)| tests/button/button.spec.browser.test.ts:83 > mx-button medium visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/webkit (webkit)| tests/button/button.spec.browser.test.ts:83 > mx-button small visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/webkit (webkit)| tests/button/button.spec.browser.test.ts:83 > mx-button xlarge visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/webkit (webkit)| tests/button/button.spec.browser.test.ts:83 > mx-button xsmall visual contract > should derive the round radius from the rendered height
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > large > should give both parts their resting corners
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > medium > should give both parts their resting corners
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > small > should give both parts their resting corners
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > xlarge > should give both parts their resting corners
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:335 > mx-split-button corners > xsmall > should give both parts their resting corners
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > large > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > large > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > medium > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > medium > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > small > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > small > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:347 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > large > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > medium > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > small > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xlarge > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > leading part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:359 > mx-split-button corners > xsmall > trailing part > should take the hovered inner corners with keyboard focus
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > large > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > large > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > medium > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > medium > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > small > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > small > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xlarge > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xlarge > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xsmall > leading part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:373 > mx-split-button corners > xsmall > trailing part > should take the pressed inner corners and keep its resting outer ones while pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > large > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > large > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > medium > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > medium > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > small > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > small > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xlarge > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xlarge > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xsmall > should draw an open trailing part as a pill with hover: false
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:392 > mx-split-button corners > xsmall > should draw an open trailing part as a pill with hover: true
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > large > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > medium > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > small > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > xlarge > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:410 > mx-split-button corners > xsmall > should keep an open trailing part a pill while it is pressed
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:431 > mx-split-button corners > leading part of a disabled split button > should keep its resting corners when hovered
+ FAIL  |spec/webkit (webkit)| tests/button/split-button.spec.browser.test.ts:431 > mx-split-button corners > trailing part of a disabled split button > should keep its resting corners when hovered
+ Test Files  4 failed | 70 passed (74)

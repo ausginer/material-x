@@ -1,0 +1,43 @@
+import { expect, it } from 'vitest';
+
+// A stand-in of an interactive item: a host with a native button that holds
+// lead, content and trail, and an actions slot beside it.
+const CSS = `
+:host { display: flex; align-items: center; font: 14px/20px sans-serif; }
+button { all: unset; box-sizing: border-box; display: flex; align-items: center;
+  flex: 1 1 auto; min-inline-size: 0; padding-inline: 16px 0; }
+.lead { flex: 0 0 auto; inline-size: 24px; margin-inline-end: 16px; }
+.content { flex: 1 1 15%; min-inline-size: 0; }
+.trail { flex: 0 1000 auto; min-inline-size: min-content; max-inline-size: var(--max);
+  margin-inline-start: 16px; overflow-wrap: anywhere; }
+.actions { display: block; flex: 0 0 auto; margin-inline: 16px 24px; }
+`;
+
+function build(max: string, container: boolean, parentStyle: string, buttons = 1) {
+  const parent = document.createElement('div');
+  parent.setAttribute('style', parentStyle);
+  const host = document.createElement('div');
+  const root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>${CSS} :host { ${container ? 'container-type: inline-size;' : ''} --max: ${max}; }</style>
+<button><span class="lead"></span><span class="content">Label</span><span class="trail">A trailing text long enough to wrap across several lines here</span></button>
+<span class="actions">${'<span style="display:inline-block;inline-size:48px;block-size:48px"></span>'.repeat(buttons)}</span>`;
+  parent.append(host);
+  document.body.append(parent);
+  const r = (s: string) => root.querySelector(s)!.getBoundingClientRect().width;
+
+  return { item: host.getBoundingClientRect().width, trail: r('.trail'), actions: r('.actions') };
+}
+
+it('reads the layouts', () => {
+  const rows = {
+    today50: build('50%', false, 'width: 360px'),
+    cqi: build('calc(100% - 50cqi)', true, 'width: 360px'),
+    cqiContentSized: build('calc(100% - 50cqi)', true, 'display: inline-block'),
+    todayContentSized: build('50%', false, 'display: inline-block'),
+    today50TwoButtons: build('50%', false, 'width: 360px', 2),
+    cqiTwoButtons: build('calc(100% - 50cqi)', true, 'width: 360px', 2),
+  };
+  const out = Object.entries(rows).map(([k, v]) => `${k}: item ${v.item.toFixed(1)}, trail ${v.trail.toFixed(1)}, actions ${v.actions.toFixed(1)}, trail+actions ${(v.trail + v.actions).toFixed(1)}, half ${(v.item / 2).toFixed(1)}`);
+  expect.fail(`LAYOUT ${navigator.userAgent.match(/(Chrome|Firefox|Version)\/[\d.]+/)?.[0]}\n${out.join('\n')}`);
+
+});

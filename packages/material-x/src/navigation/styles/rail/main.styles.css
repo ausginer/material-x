@@ -98,3 +98,14 @@ slot:not([name]) {
     --_badge-space: var(--_active-indicator-icon-label-space);
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_active-indicator-icon-label-space: initial;
+    --_container-width-minimum: initial;
+    --_shape-full: initial;
+  }
+}
