@@ -1,0 +1,47 @@
+# The reviewer's runs for #645, slot c at 18e18d01d, 2026-12-08, one engine at a time, nothing else running.
+# ../probes/mutate.sh <engine> <none|L>: tests/settle-animations.browser.test.ts and tests/button/split-button.browser.test.ts.
+# L: settleAnimations reads shadowRootsUnder(element) alone. Each run's diff stat is printed before its '==' header.
+
+== chromium (none)
+ Test Files  2 passed (2)
+      Tests  64 passed (64)
+ packages/material-x/tests/browser.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium (L)
+   × should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 63 passed (64)
+== firefox (none)
+ Test Files  2 passed (2)
+      Tests  60 passed | 4 skipped (64)
+ packages/material-x/tests/browser.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== firefox (L)
+   × should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 59 passed | 4 skipped (64)
+== webkit (none)
+ Test Files  2 passed (2)
+      Tests  60 passed | 4 skipped (64)
+ packages/material-x/tests/browser.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit (L)
+   × should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 59 passed | 4 skipped (64)
+
+# tests/settle-animations.browser.test.ts alone, unmutated, in WebKit, 8 runs
+      8       Tests  1 passed (1)
+
+# ../probes/zz-reviewer-settle-probe.browser.test.ts.txt, in tests/ while it ran: an mx-navigation-rail given 'expanded' after a style read and a frame,
+# settled by a copy of settleAnimations' loop that counts its reads that found something, then read a frame later.
+# Each row expects one read and no finite animation after: 'loop' is the helper's loop, 'one read' is mutation S. 3 runs each.
+== chromium
+      Tests  6 passed (6)
+== firefox
+      Tests  6 passed (6)
+== webkit
+      Tests  6 passed (6)

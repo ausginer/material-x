@@ -1,0 +1,22 @@
+# #636: menu.browser and select.browser, one engine at a time, at the branch and under NULLREL (menu.ts's focusout sets leaving = true on every focusout)
+== chromium, head
+      Tests  155 passed | 1 skipped (156)
+== firefox, head
+      Tests  155 passed | 1 skipped (156)
+== webkit, head
+      Tests  150 passed | 3 expected fail | 3 skipped (156)
+== chromium, NULLREL
+ × |browser (chromium)| tests/menu/menu.browser.test.ts:245 > mx-menu focus and keys > should stay open when focus moves from an item to no element
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ false, …(1) ] to deeply equal [ true, …(1) ]
+      Tests  1 failed | 154 passed | 1 skipped (156)
+== firefox, NULLREL
+ × |browser/firefox (firefox)| tests/menu/menu.browser.test.ts:245 > mx-menu focus and keys > should stay open when focus moves from an item to no element
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ false, …(1) ] to deeply equal [ true, …(1) ]
+      Tests  1 failed | 154 passed | 1 skipped (156)
+== webkit, NULLREL
+ × |browser/webkit (webkit)| tests/menu/menu.browser.test.ts:245 > mx-menu focus and keys > should stay open when focus moves from an item to no element
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ false, …(1) ] to deeply equal [ true, …(1) ]
+      Tests  1 failed | 149 passed | 3 expected fail | 3 skipped (156)

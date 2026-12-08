@@ -1,0 +1,80 @@
+# #630: select-motion and the two navigation files, one engine at a time
+# 'head': the branch. 'without the repair': useCore.ts without hostSheet.insertRule and deleteRule.
+== chromium, head
+ ✓ |browser (chromium)| tests/navigation/navigation-item-reduced-motion.browser.test.ts:19 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:63 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:89 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:124 > mx-select reduced motion > should open with no duration
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:134 > mx-select reduced motion > should close with no duration
+      Tests  6 passed (6)
+== firefox, head
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:63 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:89 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was re
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:124 > mx-select reduced motion > should open with no duration
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:134 > mx-select reduced motion > should close with no duration
+ ✓ |browser/firefox (firefox)| tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
+ ✓ |browser/firefox (firefox)| tests/navigation/navigation-item-reduced-motion.browser.test.ts:19 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+      Tests  6 passed (6)
+== webkit, head
+ ✓ |browser/webkit (webkit)| tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:63 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/navigation/navigation-item-reduced-motion.browser.test.ts:19 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:89 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was remo
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:124 > mx-select reduced motion > should open with no duration
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:134 > mx-select reduced motion > should close with no duration
+      Tests  6 passed (6)
+== chromium, without the repair
+ ✓ |browser (chromium)| tests/navigation/navigation-item-reduced-motion.browser.test.ts:19 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:63 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ ✓ |browser (chromium)| tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:89 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:124 > mx-select reduced motion > should open with no duration
+ ✓ |browser (chromium)| tests/select/select-motion.browser.test.ts:134 > mx-select reduced motion > should close with no duration
+      Tests  6 passed (6)
+== firefox, without the repair
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:63 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:89 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was re
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:124 > mx-select reduced motion > should open with no duration
+ ✓ |browser/firefox (firefox)| tests/select/select-motion.browser.test.ts:134 > mx-select reduced motion > should close with no duration
+ ✓ |browser/firefox (firefox)| tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
+ ✓ |browser/firefox (firefox)| tests/navigation/navigation-item-reduced-motion.browser.test.ts:19 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+      Tests  6 passed (6)
+== webkit, without the repair
+ ✓ |browser/webkit (webkit)| tests/navigation/navigation-rail-reduced-motion.browser.test.ts:14 > mx-navigation-rail reduced motion > should change its width at once with reduced motion
+ × |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:63 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/navigation/navigation-item-reduced-motion.browser.test.ts:19 > mx-navigation-item reduced motion > should show the full indicator at once with reduced motion
+ × |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:89 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was remov
+ × |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:124 > mx-select reduced motion > should open with no duration
+ × |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:134 > mx-select reduced motion > should close with no duration
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(3) } to strictly equal { menuAnimation: '0s', …(2) }
+AssertionError: expected { …(3) } to strictly equal { menuAnimation: '0s', …(2) }
+AssertionError: expected '0.138s, 0.348s' to be '0s' // Object.is equality
+AssertionError: expected '0.138s, 0.348s, 0.348s, 0.348s' to be '0s' // Object.is equality
+      Tests  4 failed | 2 passed (6)
+
+# The same file with the #401 rows after the two plain rows, as on main, WebKit, without the repair
+== webkit, rows in main's order, without the repair
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:59 > mx-select reduced motion > should open with no duration
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:69 > mx-select reduced motion > should close with no duration
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:82 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ ✓ |browser/webkit (webkit)| tests/select/select-motion.browser.test.ts:108 > mx-select reduced motion > should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was rem
+      Tests  4 passed (4)
+
+# The new row alone (-t 'opened and closed'), WebKit, without the repair: the received durations
+AssertionError: expected { …(3) } to strictly equal { menuAnimation: '0s', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "arrowTransition": "0s",
+-   "menuAnimation": "0s",
+-   "menuTransition": "0s",
++   "arrowTransition": "0.348s",
++   "menuAnimation": "0.138s, 0.348s",
++   "menuTransition": "0.138s, 0.348s, 0.348s, 0.348s",
+  }
+
+ ❯ tests/select/select-motion.browser.test.ts:117:8
