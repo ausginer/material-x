@@ -178,6 +178,11 @@ export class ControlledElement extends HTMLElement implements CustomElement {
   }
 
   readonly #internals = this.attachInternals();
+  // Held for the element's life. WebKit collects a `states` set that nothing
+  // holds, and its next `states` is a new set that reads as empty, though the
+  // element keeps its states (#627).
+  // eslint-disable-next-line @typescript-eslint/no-unused-private-class-members -- held, never read
+  readonly #states = this.#internals.states;
   readonly #controllers: ElementController[] = [];
 
   attributeChangedCallback(

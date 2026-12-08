@@ -1,0 +1,217 @@
+# #634's recheck: ../probes/recheck.sh <engine> <runs> [m1] [g0], from the repository's root at 924648510 in slot c, after aube install and just _package-builds, one engine at a time, 2026-12-08.
+# m1: core's #states field removed, core rebuilt. g0: the requestGC command returns without asking Playwright for a collection.
+== chromium, 1 runs
+-- run 1: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 1: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+== chromium, m1, 1 runs
+-- run 1: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 1: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+== chromium, g0, 1 runs
+-- run 1: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed (2)
+-- run 1: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed | 192 passed (194)
+== firefox, m1, 1 runs
+-- run 1: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 1: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+== firefox, g0, 1 runs
+-- run 1: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed (2)
+-- run 1: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed | 192 passed (194)
+== webkit, 5 runs
+-- run 1: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 1: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+-- run 2: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 2: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+-- run 3: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 3: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+-- run 4: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 4: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+-- run 5: the file alone
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 5: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+== webkit, m1, 5 runs
+-- run 1: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed (2)
+-- run 1: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed | 192 passed (194)
+-- run 2: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed (2)
+-- run 2: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed | 192 passed (194)
+-- run 3: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed (2)
+-- run 3: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed | 192 passed (194)
+-- run 4: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed (2)
+-- run 4: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed | 192 passed (194)
+-- run 5: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed (2)
+-- run 5: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+      Tests  2 failed | 192 passed (194)
+== webkit, g0, 1 runs
+-- run 1: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed (2)
+-- run 1: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed | 192 passed (194)
+== webkit, m1, g0, 1 runs
+-- run 1: the file alone
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed (2)
+-- run 1: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+AssertionError: expected {} to be undefined
+AssertionError: expected {} to be undefined
+      Tests  2 failed | 192 passed (194)
+
+# Each row alone, under m1, in WebKit: the implementer's ../../../held-custom-states-1/witness-m1.sh webkit 2 m1 (its output keeps the result lines only).
+== webkit (m1), 2 runs each
+-- run 1: the text-field row alone
+  × should read a text field with a value as populated
+      Tests  1 failed | 1 skipped (2)
+-- run 1: the ripple row alone
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 1: the file
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed (2)
+-- run 1: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed | 192 passed (194)
+-- run 2: the text-field row alone
+  × should read a text field with a value as populated
+      Tests  1 failed | 1 skipped (2)
+-- run 2: the ripple row alone
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 2: the file
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed (2)
+-- run 2: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed | 192 passed (194)
+
+# The merge with origin/main at de4f4ed88: git merge-tree --write-tree reports no conflict. Merged tree a27286c3b (a probe commit, not pushed), built, Chromium:
+#   custom-states-collected.browser and button-disabled-press.browser: Test Files 2 passed (2), Tests 194 passed (194)

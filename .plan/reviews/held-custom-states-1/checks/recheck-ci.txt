@@ -1,0 +1,7 @@
+# verify on #634's head 924648510, run 47934336217 (pull_request), read 2026-12-08 with gh after it completed.
+scope     success   mode: full, because the range changes paths that are neither records nor Markdown
+chromium  success   job 147031224746   Test Files 313 passed (313); custom-states-collected.browser (2), button-disabled-press.browser (192)
+firefox   success   job 147031224574   Test Files 218 passed | 1 skipped (219); custom-states-collected.browser (2), button-disabled-press.browser (192)
+webkit    success   job 147031224749   Test Files 217 passed | 2 skipped (219); custom-states-collected.browser (2), button-disabled-press.browser (192)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+# 924648510 changes records only; the witness and the command are e0efb27ad's.
