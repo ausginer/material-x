@@ -1,0 +1,9 @@
+# verify on #614's head a2bd71be1, run 47918320536 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because the range changes paths that are neither records nor Markdown
+chromium  success   job 146974548448   Test Files 313 passed (313)
+          ✓ button-group-first-frame (4), parent-child (23), parent-child-sequences (4), parent-child.node (2)
+firefox   success   job 146974548615   Test Files 218 passed | 1 skipped (219)
+          ✓ button-group-first-frame (4), parent-child (23), parent-child-sequences (4)
+webkit    success   job 146974548585   Test Files 217 passed | 2 skipped (219)
+          ✓ the same files and counts as firefox
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

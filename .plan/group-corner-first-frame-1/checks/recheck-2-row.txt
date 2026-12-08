@@ -1,0 +1,166 @@
+# #614 recheck-2: the reviewer's probes/recheck2.sh with the new prepend row in button-group-first-frame, each engine, the head and each mutation
+== chromium, head: 14 s, loadavg 4.32
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== chromium, noorder (noorder): 13 s, loadavg 4.48
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(8) ] to deeply equal []
+== chromium, main (main): 11 s, loadavg 4.71
+         Tests  4 failed | 32 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== chromium, r1 (r1): 13 s, loadavg 4.99
+         Tests  4 failed | 32 passed (36)
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected 201 to be 51 // Object.is equality
+== chromium, upgrade (upgrade): 14 s, loadavg 6.11
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:157 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ 'in-member constructed', …(7) ] to deeply equal [ 'in-member constructed', …(7) ]
+== chromium, silent (silent): 10 s, loadavg 6.03
+         Tests  5 failed | 31 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+     × tests/parent-child.browser.test.ts:271 > slotted content that is no child > should become a child of a button group once it is defined
+    Test Files  2 failed | 1 passed (3)
+   AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== chromium, noappend (noappend): 12 s, loadavg 6.44
+         Tests  3 failed | 33 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== chromium, noqueue (noqueue): 9 s, loadavg 7.25
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== chromium, nocopy (nocopy): 11 s, loadavg 7.11
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== firefox, head: 18 s, loadavg 6.64
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== firefox, noorder (noorder): 18 s, loadavg 6.58
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(8) ] to deeply equal []
+== firefox, main (main): 17 s, loadavg 5.64
+         Tests  4 failed | 32 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== firefox, r1 (r1): 17 s, loadavg 4.83
+         Tests  4 failed | 32 passed (36)
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected 201 to be 51 // Object.is equality
+== firefox, upgrade (upgrade): 19 s, loadavg 4.40
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:157 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ 'in-member constructed', …(7) ] to deeply equal [ 'in-member constructed', …(7) ]
+== firefox, silent (silent): 19 s, loadavg 4.97
+         Tests  5 failed | 31 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+     × tests/parent-child.browser.test.ts:271 > slotted content that is no child > should become a child of a button group once it is defined
+    Test Files  2 failed | 1 passed (3)
+   AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== firefox, noappend (noappend): 16 s, loadavg 4.73
+         Tests  3 failed | 33 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== firefox, noqueue (noqueue): 12 s, loadavg 4.35
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== firefox, nocopy (nocopy): 18 s, loadavg 4.37
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== webkit, head: 19 s, loadavg 4.59
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== webkit, noorder (noorder): 20 s, loadavg 4.86
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(8) ] to deeply equal []
+== webkit, main (main): 20 s, loadavg 4.52
+         Tests  4 failed | 32 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+      3 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== webkit, r1 (r1): 16 s, loadavg 5.17
+         Tests  4 failed | 32 passed (36)
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+     × tests/parent-child.browser.test.ts:489 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected 201 to be 51 // Object.is equality
+== webkit, upgrade (upgrade): 13 s, loadavg 4.60
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:157 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ 'in-member constructed', …(7) ] to deeply equal [ 'in-member constructed', …(7) ]
+== webkit, silent (silent): 16 s, loadavg 4.40
+         Tests  5 failed | 31 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+     × tests/parent-child.browser.test.ts:271 > slotted content that is no child > should become a child of a button group once it is defined
+    Test Files  2 failed | 1 passed (3)
+   AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+      3 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== webkit, noappend (noappend): 18 s, loadavg 4.31
+         Tests  3 failed | 33 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+     × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+    Test Files  1 failed | 2 passed (3)
+      2 AssertionError: expected [ …(4) ] to deeply equal []
+   AssertionError: expected [ …(8) ] to deeply equal []
+== webkit, noqueue (noqueue): 31 s, loadavg 6.83
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== webkit, nocopy (nocopy): 19 s, loadavg 6.98
+         Tests  36 passed (36)
+    Test Files  3 passed (3)

@@ -1,0 +1,66 @@
+// #612's remediation, reviewer-3: lists the transitions that run in any root
+// of a page as it loads. Placed in packages/site/tests/rows/ to run, in each
+// engine's rows project. Output: checks/remediation-load-transitions.txt.
+import { resolve } from 'node:path';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+import { BUILDS, FIXTURE_BASE, SITE_ASTRO } from '../support/snapshot.ts';
+
+let browser: Browser;
+let site: SiteServer;
+let astro: SiteServer;
+let fixture: SiteServer;
+
+beforeAll(async () => {
+  [browser, site, astro, fixture] = await Promise.all([
+    launchBrowser(),
+    serveSite(DIST),
+    serveSite(SITE_ASTRO),
+    serveSite(resolve(BUILDS, 'pass'), FIXTURE_BASE),
+  ]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), site.close(), astro.close(), fixture.close()]);
+});
+
+/** Each transition of the document and of every root, first keyframe -> last. */
+const list = () => {
+  const roots: Array<Document | ShadowRoot> = [document];
+  for (const root of roots) for (const e of root.querySelectorAll('*')) if (e.shadowRoot) roots.push(e.shadowRoot);
+  return roots.flatMap((root) => root.getAnimations()).map((a) => {
+    const t = (a.effect as KeyframeEffect).target as Element;
+    const host = (t.getRootNode() as ShadowRoot).host;
+    const k = (a.effect as KeyframeEffect).getKeyframes();
+    const prop = (a as CSSTransition).transitionProperty;
+    const camel = prop?.replace(/-([a-z])/gu, (_, c: string) => c.toUpperCase());
+    return `${host?.localName ?? 'doc'}>${t.localName} ${prop}: ${String(k[0]?.[camel!] ?? '')} -> ${String(k.at(-1)?.[camel!] ?? '')}`;
+  });
+};
+
+it('probe', { timeout: 900_000 }, async () => {
+  const out: string[] = [];
+  for (const [label, url] of [
+    ['site /', site.url],
+    ['site /components/', `${site.url}components/`],
+    ['astro /', astro.url],
+    ['fixture /contexts/', `${fixture.url}contexts/`],
+  ] as const) {
+    for (const js of [false, true]) {
+      const hits = new Set<string>();
+      for (let round = 0; round < 3; round += 1) {
+        const pages = await Promise.all(Array.from({ length: 5 }, () => openPage(browser, { viewport: { width: 1280, height: 900 }, javaScriptEnabled: js })));
+        await Promise.all(pages.map((page) => page.goto(url)));
+        for (let i = 0; i < 8; i += 1) {
+          for (const page of pages) for (const line of await page.evaluate(list)) hits.add(line);
+          await pages[0]!.waitForTimeout(25);
+        }
+        await Promise.all(pages.map((page) => page.context().close()));
+      }
+      out.push(`${ENGINE} ${label} scripts ${js ? 'on' : 'off'}: ${hits.size ? '\n    ' + [...hits].slice(0, 14).join('\n    ') : 'none'}`);
+    }
+  }
+  console.log(out.join('\n'));
+});

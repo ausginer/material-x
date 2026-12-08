@@ -11,6 +11,7 @@ import { Lifter } from '../src/lift.ts';
 import { landing } from '../src/sortable/landing.ts';
 import { layoutAnimation } from '../src/sortable/layout-animation.ts';
 import { xy } from '../src/sortable/xy.ts';
+import { y } from '../src/sortable/y.ts';
 import { ReorderResolution } from '../src/sortable.ts';
 import {
   basicSortable,
@@ -927,4 +928,101 @@ describe("drag:DRI-13 sortable landing of a drop on the item's own gap", () => {
     expect(flights(row('r0'))).toBe(0);
     expect([log, faults.length]).toEqual([['start', 'end:canceled'], 1]);
   });
+});
+
+describe('drag:DRI-13 sortable landing of an item that left the collection and stays in its list (#276)', () => {
+  // Each duration tells its animations apart: a displacement's row moves and
+  // the drop's flight.
+  const DISPLACEMENT = 3_600_000;
+  const LANDING = 100_000;
+  const AXES = [
+    ['y()', y],
+    ['xy()', xy],
+  ] as const;
+  // r1 goes down past r2 and r3, and r3 up past r2.
+  const ITEMS = [
+    ['r1', 90],
+    ['r3', -70],
+  ] as const;
+
+  const finishAll = (list: HTMLElement, duration: number): void => {
+    for (const element of rowsOf(list)) {
+      for (const animation of element.getAnimations()) {
+        if (animation.effect!.getTiming().duration === duration) {
+          animation.finish();
+        }
+      }
+    }
+  };
+  const tops = (list: HTMLElement): string =>
+    rowsOf(list)
+      .map(
+        (element) =>
+          `${element.id}:${Math.round(element.getBoundingClientRect().top)}`,
+      )
+      .join(' ');
+
+  for (const [axisName, axis] of AXES) {
+    for (const displaced of [false, true]) {
+      for (const [id, dy] of ITEMS) {
+        it(`should land ${id} at its own place from where it was drawn, with ${axisName}${displaced ? ' and a displacement' : ''}`, async () => {
+          let present = true;
+          const list = makeList(
+            5,
+            document.body,
+            'position:absolute;top:0;left:0;',
+          );
+
+          for (const element of rowsOf(list)) {
+            element.style.width = '100px';
+            element.textContent = '';
+          }
+
+          const controller = basicSortable(list, {
+            axis: axis(),
+            ...(displaced
+              ? {
+                  displacement: layoutAnimation({
+                    timing: () => ({
+                      duration: DISPLACEMENT,
+                      easing: 'linear',
+                    }),
+                  }),
+                }
+              : {}),
+            landing: landing({ duration: LANDING, easing: 'linear' }),
+            items: () =>
+              rowsOf(list).filter((element) => present || element.id !== id),
+          });
+          const item = row(id);
+          const { left, top } = item.getBoundingClientRect();
+
+          await commands.pointerMove(left + 20, top + 10);
+          await commands.pointerDown();
+          await commands.pointerMove(left + 20, top + 22, 2);
+          await frames();
+          await commands.pointerMove(left + 20, top + 10 + dy, 2);
+          await frames(3);
+          finishAll(list, DISPLACEMENT);
+
+          const drawn = item.getBoundingClientRect().top;
+
+          present = false;
+          controller.invalidate();
+
+          // The first frame after the cancel draws the visual where it was.
+          expect(item.getBoundingClientRect().top).toBeCloseTo(drawn, 0);
+          expect([log, faultMessages()]).toEqual([
+            ['start', 'end:canceled'],
+            [],
+          ]);
+
+          finishAll(list, DISPLACEMENT);
+          finishAll(list, LANDING);
+
+          expect(tops(list)).toBe('r0:0 r1:40 r2:80 r3:120 r4:160');
+        });
+      }
+    }
+  }
 });

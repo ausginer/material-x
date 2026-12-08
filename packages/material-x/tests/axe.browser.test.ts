@@ -55,14 +55,6 @@ type Row = Readonly<{
   violations?: readonly Violation[];
 }>;
 
-const ITEM_NESTED: readonly Violation[] = [
-  {
-    rule: 'nested-interactive',
-    target: 'mx-list-button-item > button',
-    owner: 'repo:RF-144',
-  },
-];
-
 const ICON = '<mx-icon aria-hidden="true">check</mx-icon>';
 const ICON_SLOT = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
 const NAV_ICON = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
@@ -81,6 +73,35 @@ const MENU =
 const ARROW_FAMILY = 'Keyboard Arrow Down';
 const ARROW_STYLE = `style="--md-icon-font: ${ARROW_FAMILY}"`;
 const HANDLE = '<span data-handle slot="lead" aria-label="Move A">=</span>';
+/** A handle, and two controls, in an item's `actions` (`repo:RD-146`). */
+const ACTION_HANDLE =
+  '<span data-handle slot="actions" aria-label="Move A">=</span>';
+const ACTION_ICON_BUTTON = `<mx-icon-button slot="actions" aria-label="More">${ICON}</mx-icon-button>`;
+const ACTION_BUTTON = '<button slot="actions">Edit</button>';
+
+/** An interactive item's rows with an element in `actions`. */
+function actionRows(item: string, attributes: string): readonly Row[] {
+  const open = `<${item} ${attributes}`.trimEnd();
+
+  return [
+    {
+      state: 'with a handle in actions',
+      html: `<mx-sortable-list>${open}>A${ACTION_HANDLE}</${item}></mx-sortable-list>`,
+    },
+    {
+      state: 'disabled with a handle in actions',
+      html: `<mx-sortable-list>${open} disabled>A${ACTION_HANDLE}</${item}></mx-sortable-list>`,
+    },
+    {
+      state: 'with an icon button in actions',
+      html: `<mx-list>${open}>A${ACTION_ICON_BUTTON}</${item}></mx-list>`,
+    },
+    {
+      state: 'with a native button in actions',
+      html: `<mx-list>${open}>A${ACTION_BUTTON}</${item}></mx-list>`,
+    },
+  ];
+}
 
 /** The rows of each element, by tag. */
 const ROWS: Readonly<Record<string, readonly Row[]>> = {
@@ -422,21 +443,7 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'disabled',
       html: '<mx-list><mx-list-button-item disabled>Item</mx-list-button-item></mx-list>',
     },
-    {
-      state: 'with a handle',
-      html: `<mx-sortable-list><mx-list-button-item>${HANDLE}A</mx-list-button-item></mx-sortable-list>`,
-      violations: ITEM_NESTED,
-    },
-    {
-      state: 'disabled with a handle',
-      html: `<mx-sortable-list><mx-list-button-item disabled>${HANDLE}A</mx-list-button-item></mx-sortable-list>`,
-      violations: ITEM_NESTED,
-    },
-    {
-      state: 'with a trailing control',
-      html: `<mx-list><mx-list-button-item>A<mx-icon-button slot="trail" aria-label="More">${ICON}</mx-icon-button></mx-list-button-item></mx-list>`,
-      violations: ITEM_NESTED,
-    },
+    ...actionRows('mx-list-button-item', ''),
   ],
   'mx-list-link-item': [
     {
@@ -451,6 +458,7 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'disabled',
       html: '<mx-list><mx-list-link-item href="#x" disabled>Item</mx-list-link-item></mx-list>',
     },
+    ...actionRows('mx-list-link-item', 'href="#x"'),
   ],
   'mx-sortable-list': [
     {

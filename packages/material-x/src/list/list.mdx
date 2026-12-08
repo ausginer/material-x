@@ -60,6 +60,12 @@ export const usageSnippet = `<mx-list>
 
 <Canvas of={Stories.Interactive} />
 
+### Secondary actions
+
+An interactive item is one button or one link: a press on its icon, its label or its trailing text activates it. Put its secondary actions and controls, such as an icon button, a checkbox or a switch, in its `actions` slot. They sit beside the button or the link, and each is activated and focused on its own. A press between them activates nothing. A `click` on an action bubbles through the item with the action as its target, so a listener on the item tells the item's own `click` from an action's by its target.
+
+<Canvas of={Stories.MultiAction} />
+
 ### Media
 
 <Canvas of={Stories.Media} />
@@ -68,7 +74,7 @@ export const usageSnippet = `<mx-list>
 
 `mx-sortable-list` renders and styles like `mx-list`, takes the same items, and lets the user reorder them by pointer and keyboard. Import it from its own entry, `@ydinjs/material-x/list/sortable-list.js`, and install `@ydinjs/drag`, an optional peer dependency. A list that doesn't sort carries no drag code.
 
-- An item with a `data-handle` child drags only by its handle, by pointer and keyboard. The list makes the handle a focusable _Reorder_ button. Unless the page sets its `display`, a handle other than an `mx-icon` is an `inline-grid` box that centers its content.
+- An item with a `data-handle` child in its `actions` slot, or, for `mx-list-item`, also in its `lead` or `trail` slot, drags only by its handle, by pointer and keyboard. A `data-handle` child of a button or link item's `lead` or `trail` isn't a handle, because those slots are inside its button or link. The list makes the handle a focusable _Reorder_ button. Unless the page sets its `display`, a handle other than an `mx-icon` is an `inline-grid` box that centers its content.
 - A mouse drags an item without a handle by its whole surface, as does a pen that the browser doesn't scroll with. A finger on it scrolls instead, so give the items of a list that is used by touch a handle. A static `mx-list-item` without a handle becomes a tab stop in the sortable list only.
 - The user can't reorder an item with `disabled`, by pointer or by keyboard, and other items move past it. Its handle isn't a tab stop and has `aria-disabled`. Disabling an item doesn't end a move that has begun. Other controls in the item stay enabled, dimmed with the item, and are the page's to disable.
 - An arrow key moves the focused item, or the item of the focused handle, one slot. Mark a nested control that uses arrow keys itself, such as a text field, with `data-drag-ignore`.
@@ -79,6 +85,8 @@ export const usageSnippet = `<mx-list>
 <Canvas of={Stories.Draggable} />
 
 <Canvas of={Stories.DraggableButtons} />
+
+<Canvas of={Stories.DraggableButtonsWithHandles} />
 
 <Canvas of={Stories.DraggableMixedHandles} />
 
@@ -97,12 +105,13 @@ Use the live example below to inspect selected state, disabled state, and slotte
 - `mx-list-item`: static content item.
 - `mx-list-button-item`: native button-backed action item.
 - `mx-list-link-item`: native anchor-backed navigation item.
-- Item slots, the same in the three items:
+- Item slots, the same in the three items. In a button or link item, `lead`, `overline`, the label, `support` and `trail` are inside its button or link, and take nothing interactive:
   - `lead` slot: leading icon, avatar, or image.
   - `overline` slot: overline text.
   - `default` slot: primary label text.
   - `support` slot: supporting text below the label.
-  - `trail` slot: trailing icon, control, or text. A text that is too long wraps in at most half of the item. A control wider than half of the item is made narrower. In a narrow list, a control beside a wide leading child may be made narrower too, but never narrower than its longest word. A control of a page's own breaks inside its words unless the page sets `overflow-wrap: normal` on it. In a list as wide as its contents, a text wider than half of the item wraps too, so give such a list a width. Trailing children are side by side while together they fit in half of the item, and wrap to another line beyond that.
+  - `trail` slot: trailing icon or text, or, in `mx-list-item` only, a control. A text that is too long wraps in at most half of the item. A control wider than half of the item is made narrower. In a narrow list, a control beside a wide leading child may be made narrower too, but never narrower than its longest word. A control of a page's own breaks inside its words unless the page sets `overflow-wrap: normal` on it. In a list as wide as its contents, a text wider than half of the item wraps too, so give such a list a width. Trailing children are side by side while together they fit in half of the item, and wrap to another line beyond that. Half of the item is measured over the part before `actions`.
+  - `actions` slot: the item's secondary actions and controls, such as an icon button, a checkbox, a switch, a radio button or a sortable handle, after `trail`. Each is a tab stop of its own and stays out of the item's name. The slot takes at most half of the item, and its controls wrap inside it as in `trail`. The part before it gives up its room first. Together, `trail` and `actions` can take more than half of the item. A disabled item draws its actions dimmed and doesn't disable them.
 
 ## Theming
 

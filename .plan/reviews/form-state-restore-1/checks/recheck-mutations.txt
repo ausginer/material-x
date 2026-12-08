@@ -1,0 +1,84 @@
+# Recheck of #621 at 6ef386d91: local runs in slot b, one engine at a time with nothing else running
+# Script: ../probes/recheck-mutate.py. Core built first. The file runs, then the whole WebKit browser project, the states alternated.
+
+# python3 -I .plan/reviews/form-state-restore-1/probes/recheck-mutate.py file chromium unmutated
+# python3 -I .plan/reviews/form-state-restore-1/probes/recheck-mutate.py file chromium,firefox,webkit SRC,REVERT
+start 2026-12-08T20:04:30Z
+## unmutated: tests/form-state-restore.browser.test.ts
+  chromium: exit 0; Test Files 1 passed (1); Tests 12 passed (12); Duration 5.68s (tests 93%, worker 6%)
+
+## SRC: tests/form-state-restore.browser.test.ts
+  chromium: exit 1; Test Files 1 failed (1); Tests 11 failed | 1 passed (12); Duration 6.50s (tests 94%, worker 6%)
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:244 > a restore after a navigation (#214) > should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:244 > a restore after a navigation (#214) > should give mx-slider no other element’s state when mx-checkbox is defined first
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:244 > a restore after a navigation (#214) > should give mx-text-field no other element’s state when mx-checkbox is defined first
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-checkbox and its form value
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-radio and its form value
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch and its form value
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-button and its form value
+    × |browser (chromium)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-icon-button and its form value
+  firefox: exit 1; Test Files 1 failed (1); Tests 11 failed | 1 passed (12); Duration 11.63s (tests 91%, worker 8%)
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:244 > a restore after a navigation (#214) > should give mx-multiline-text-field no other element’s state when mx-checkbox is defined first
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:244 > a restore after a navigation (#214) > should give mx-slider no other element’s state when mx-checkbox is defined first
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:244 > a restore after a navigation (#214) > should give mx-text-field no other element’s state when mx-checkbox is defined first
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-checkbox and its form value
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-radio and its form value
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch and its form value
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-button and its form value
+    × |browser/firefox (firefox)| tests/form-state-restore.browser.test.ts:324 > a restore of a controlled element (#214) > should keep the markup’s state of mx-switch-icon-button and its form value
+  webkit: exit 1; Test Files 1 failed (1); Tests 3 failed | 9 passed (12); Duration 6.56s (tests 94%, worker 6%)
+    × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-multiline-text-field back the value that the user gave it
+    × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-slider back the value that the user gave it
+    × |browser/webkit (webkit)| tests/form-state-restore.browser.test.ts:221 > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+
+## REVERT: tests/form-state-restore.browser.test.ts
+  chromium: exit 0; Test Files 1 passed (1); Tests 12 passed (12); Duration 5.94s (tests 90%, worker 9%)
+  firefox: exit 0; Test Files 1 passed (1); Tests 12 passed (12); Duration 9.39s (tests 91%, worker 9%)
+  webkit: exit 0; Test Files 1 passed (1); Tests 12 passed (12); Duration 5.98s (tests 90%, worker 9%)
+
+files done 2026-12-08T20:05:34Z
+
+# python3 -I .plan/reviews/form-state-restore-1/probes/recheck-mutate.py project 5 unmutated,REVERT
+# REVERT's line 100 is, in the witness file as at 8cef36057, `await whenAt(frame, formURL);` after `history.back()`.
+
+start 2026-12-08T20:14:41Z
+## run 1, unmutated: the whole browser project
+  webkit: exit 0; Test Files 76 passed | 1 skipped (77); Tests 2947 passed | 3 expected fail | 350 skipped (3300); Duration 203.25s (tests 94%, import 3%, worker 3%)
+## run 1, REVERT: the whole browser project
+  webkit: exit 1; Test Files 1 failed | 75 passed | 1 skipped (77); Tests 1 failed | 2946 passed | 3 expected fail | 350 skipped (3300); Duration 209.87s (tests 95%, import 3%, worker 2%)
+    × should give mx-text-field back the value that the user gave it
+    ❯ whenAt tests/form-state-restore.browser.test.ts:62:6
+    ❯ navigateAndBack tests/form-state-restore.browser.test.ts:100:9
+## run 2, unmutated: the whole browser project
+  webkit: exit 0; Test Files 76 passed | 1 skipped (77); Tests 2947 passed | 3 expected fail | 350 skipped (3300); Duration 182.36s (tests 95%, worker 3%, import 2%)
+## run 2, REVERT: the whole browser project
+  webkit: exit 0; Test Files 76 passed | 1 skipped (77); Tests 2947 passed | 3 expected fail | 350 skipped (3300); Duration 182.42s (tests 94%, import 3%, worker 3%)
+## run 3, unmutated: the whole browser project
+  webkit: exit 0; Test Files 76 passed | 1 skipped (77); Tests 2947 passed | 3 expected fail | 350 skipped (3300); Duration 185.27s (tests 94%, import 3%, worker 3%)
+## run 3, REVERT: the whole browser project
+  webkit: exit 1; Test Files 1 failed | 75 passed | 1 skipped (77); Tests 1 failed | 2946 passed | 3 expected fail | 350 skipped (3300); Duration 171.31s (tests 95%, worker 2%, import 2%)
+    × should give mx-text-field back the value that the user gave it
+    ❯ whenAt tests/form-state-restore.browser.test.ts:62:6
+    ❯ navigateAndBack tests/form-state-restore.browser.test.ts:100:9
+## run 4, unmutated: the whole browser project
+  webkit: exit 0; Test Files 76 passed | 1 skipped (77); Tests 2947 passed | 3 expected fail | 350 skipped (3300); Duration 168.18s (tests 95%, worker 2%, import 2%)
+## run 4, REVERT: the whole browser project
+  webkit: exit 1; Test Files 1 failed | 75 passed | 1 skipped (77); Tests 1 failed | 2946 passed | 3 expected fail | 350 skipped (3300); Duration 164.87s (tests 95%, worker 3%, import 2%)
+    × should give mx-text-field back the value that the user gave it
+    ❯ whenAt tests/form-state-restore.browser.test.ts:62:6
+    ❯ navigateAndBack tests/form-state-restore.browser.test.ts:100:9
+## run 5, unmutated: the whole browser project
+  webkit: exit 0; Test Files 76 passed | 1 skipped (77); Tests 2947 passed | 3 expected fail | 350 skipped (3300); Duration 155.37s (tests 96%, worker 2%, import 2%)
+## run 5, REVERT: the whole browser project
+  webkit: exit 1; Test Files 1 failed | 75 passed | 1 skipped (77); Tests 1 failed | 2946 passed | 3 expected fail | 350 skipped (3300); Duration 158.05s (tests 96%, worker 2%, import 2%)
+    × should give mx-text-field back the value that the user gave it
+    ❯ whenAt tests/form-state-restore.browser.test.ts:62:6
+    ❯ navigateAndBack tests/form-state-restore.browser.test.ts:100:9
+done 2026-12-08T20:44:41Z
+

@@ -1,0 +1,22 @@
+---
+// Fails: a grouping rule's insertRule.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>grouping-rule</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+
+      (
+        document.querySelector('x-odd')!.shadowRoot!.adoptedStyleSheets[0]!
+          .cssRules[2] as CSSMediaRule
+      ).insertRule('a{color:blue}');
+    </script>
+  </body>
+</html>

@@ -9,6 +9,7 @@ import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import '../core/styles/elevation/elevation.runtime.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/item/main.css.ts' with { type: 'css' };
 import {
@@ -60,13 +61,15 @@ export function useListItemCore(
 /**
  * Attaches a list item's behavior to the elements of its shadow tree that the
  * component finds and passes: `box`, the item's box, which is the host for a
- * static item, its `lead` and `trail` slots, and every slot of its tree.
+ * static item, its `lead`, `trail` and `actions` slots, and every slot of its
+ * tree.
  */
 export function useListItemBehavior(
   host: ListItemCore,
   box: HTMLElement,
   lead: HTMLSlotElement,
   trail: HTMLSlotElement,
+  actions: HTMLSlotElement,
   slots: Iterable<HTMLSlotElement>,
 ): void {
   useHasSlottedPolyfill(host, slots);
@@ -86,6 +89,7 @@ export function useListItemBehavior(
     item = writer?.(host, box);
   };
 
+  useConnectionAnnouncement(host);
   listItems.set(host, {
     sort(next) {
       writer = next;
@@ -110,4 +114,5 @@ export function useListItemBehavior(
   });
 
   useSlot(host, trail, () => item?.update());
+  useSlot(host, actions, () => item?.update());
 }

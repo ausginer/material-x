@@ -1,0 +1,87 @@
+# Feature proof of #642 at 457ed60e4: local runs in slot f, one engine at a time with nothing else running
+# Script: ../probes/mutate.py, from the repository's root. Each state builds the package first.
+# python3 -I packages/drag/.plan/reviews/landing-own-place-1/probes/mutate.py chromium unmutated
+# python3 -I packages/drag/.plan/reviews/landing-own-place-1/probes/mutate.py chromium,firefox,webkit BASE,OWNALL,DEST,NOLIST <the 12 files below>
+# The files: landing displacement commit destruction release sortable order requests activation drop-targets hot-path frameworks (.browser.test.ts),
+# each in the browser and consumer projects. A row's name is printed once for both projects.
+
+start 2026-12-08T20:48:06Z
+## unmutated: the whole suite
+  chromium: exit 0; Test Files 70 passed (70); Tests 1294 passed (1294)
+
+## BASE: the 12 files
+  chromium: exit 1; Test Files 2 failed | 21 passed (23); Tests 16 failed | 695 passed (711)
+    × should land r1 at its own place from where it was drawn, with xy()
+    × should land r1 at its own place from where it was drawn, with xy() and a displacement
+    × should land r1 at its own place from where it was drawn, with y()
+    × should land r1 at its own place from where it was drawn, with y() and a displacement
+    × should land r3 at its own place from where it was drawn, with xy()
+    × should land r3 at its own place from where it was drawn, with xy() and a displacement
+    × should land r3 at its own place from where it was drawn, with y()
+    × should land r3 at its own place from where it was drawn, with y() and a displacement
+  firefox: exit 1; Test Files 2 failed | 21 passed (23); Tests 16 failed | 689 passed | 6 skipped (711)
+    × should land r1 at its own place from where it was drawn, with xy()
+    × should land r1 at its own place from where it was drawn, with xy() and a displacement
+    × should land r1 at its own place from where it was drawn, with y()
+    × should land r1 at its own place from where it was drawn, with y() and a displacement
+    × should land r3 at its own place from where it was drawn, with xy()
+    × should land r3 at its own place from where it was drawn, with xy() and a displacement
+    × should land r3 at its own place from where it was drawn, with y()
+    × should land r3 at its own place from where it was drawn, with y() and a displacement
+  webkit: exit 1; Test Files 2 failed | 21 passed (23); Tests 16 failed | 689 passed | 6 skipped (711)
+    × should land r1 at its own place from where it was drawn, with xy()
+    × should land r1 at its own place from where it was drawn, with xy() and a displacement
+    × should land r1 at its own place from where it was drawn, with y()
+    × should land r1 at its own place from where it was drawn, with y() and a displacement
+    × should land r3 at its own place from where it was drawn, with xy()
+    × should land r3 at its own place from where it was drawn, with xy() and a displacement
+    × should land r3 at its own place from where it was drawn, with y()
+    × should land r3 at its own place from where it was drawn, with y() and a displacement
+
+## OWNALL: the 12 files
+  chromium: exit 1; Test Files 2 failed | 21 passed (23); Tests 2 failed | 709 passed (711)
+    × should report what a landing reports without displacement
+  firefox: exit 1; Test Files 2 failed | 21 passed (23); Tests 2 failed | 703 passed | 6 skipped (711)
+    × should report what a landing reports without displacement
+  webkit: exit 1; Test Files 2 failed | 21 passed (23); Tests 2 failed | 703 passed | 6 skipped (711)
+    × should report what a landing reports without displacement
+
+## DEST: the 12 files
+  chromium: exit 1; Test Files 4 failed | 19 passed (23); Tests 8 failed | 703 passed (711)
+    × should land a keyboard command from the old slot
+    × should land an accepted drop at its new slot
+    × should land on the final rect when a morphdom-style patch strands the placeholder at the tail
+    × should land on the final rect when an append loop leaves the placeholder at the head
+  firefox: exit 1; Test Files 4 failed | 19 passed (23); Tests 8 failed | 697 passed | 6 skipped (711)
+    × should land a keyboard command from the old slot
+    × should land an accepted drop at its new slot
+    × should land on the final rect when a morphdom-style patch strands the placeholder at the tail
+    × should land on the final rect when an append loop leaves the placeholder at the head
+  webkit: exit 1; Test Files 4 failed | 19 passed (23); Tests 8 failed | 697 passed | 6 skipped (711)
+    × should land a keyboard command from the old slot
+    × should land an accepted drop at its new slot
+    × should land on the final rect when a morphdom-style patch strands the placeholder at the tail
+    × should land on the final rect when an append loop leaves the placeholder at the head
+
+## NOLIST: the 12 files
+  chromium: exit 1; Test Files 2 failed | 21 passed (23); Tests 10 failed | 701 passed (711)
+    × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, accepted (#200)
+    × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, rejected (#200)
+    × should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+    × should skip the landing with no report when the commit removes the placeholder and the item stays, accepted (#200)
+    × should skip the landing with no report when the commit removes the placeholder and the item stays, rejected (#200)
+  firefox: exit 1; Test Files 2 failed | 21 passed (23); Tests 10 failed | 695 passed | 6 skipped (711)
+    × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, accepted (#200)
+    × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, rejected (#200)
+    × should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+    × should skip the landing with no report when the commit removes the placeholder and the item stays, accepted (#200)
+    × should skip the landing with no report when the commit removes the placeholder and the item stays, rejected (#200)
+  webkit: exit 1; Test Files 2 failed | 21 passed (23); Tests 10 failed | 695 passed | 6 skipped (711)
+    × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, accepted (#200)
+    × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, rejected (#200)
+    × should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+    × should skip the landing with no report when the commit removes the placeholder and the item stays, accepted (#200)
+    × should skip the landing with no report when the commit removes the placeholder and the item stays, rejected (#200)
+
+done 2026-12-08T21:19:38Z
+

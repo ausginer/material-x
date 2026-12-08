@@ -161,19 +161,33 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
     // member's `hidden` that changes while the group is out is heard.
     const observer = new MutationObserver(markEnds);
 
-    useButtonGroupMembers(this, root.querySelector('slot')!, (current) => {
-      members = current;
-      observer.disconnect();
+    useButtonGroupMembers(
+      this,
+      root.querySelector('slot')!,
+      (current) => {
+        members = current;
+        observer.disconnect();
 
-      for (const member of members) {
-        observer.observe(member, { attributeFilter: ['hidden'] });
-      }
+        for (const member of members) {
+          observer.observe(member, { attributeFilter: ['hidden'] });
+        }
 
-      markEnds();
-      // The tab stop follows the members at once: a member that joins after
-      // the controller's read of the same change gets its own.
-      updateTabStop();
-    });
+        markEnds();
+        // The tab stop follows the members at once: a member that joins after
+        // the controller's read of the same change gets its own.
+        updateTabStop();
+      },
+      // A member that joins after the last one gets its end in the task that
+      // inserts it, so its first frame has its final corners. The read that
+      // the join queues observes it and moves the tab stop.
+      (member) => {
+        if (!member.hidden) {
+          last = moveEnd(last, member, 'group-last');
+          // The first end, when the group has no other shown member.
+          first ??= moveEnd(first, member, 'group-first');
+        }
+      },
+    );
   }
 }
 

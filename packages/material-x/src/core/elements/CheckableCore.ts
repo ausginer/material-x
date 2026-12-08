@@ -3,7 +3,11 @@ import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
-import { internals, type ControlledElement } from '@ydinjs/core/element.js';
+import {
+  internals,
+  use,
+  type ControlledElement,
+} from '@ydinjs/core/element.js';
 import type {
   Checkable,
   CheckableProps,
@@ -119,17 +123,22 @@ export function useCheckableBehavior(
   const innards = internals(host);
   useValidatable(host, innards, anchor);
 
+  const writeFormValue = () => {
+    innards.setFormValue(host.checked ? (host.value ?? 'on') : null);
+  };
+
+  // A restore after a navigation may write another element's state into the
+  // form value, so the form value is written again from the state, which only
+  // the consumer changes (#214).
+  use(host, { formStateRestore: writeFormValue });
+
   useAttributes(host, {
     checked: via(Bool, (_, value) => {
       toggleState(innards, 'checked', value);
       innards.ariaChecked = String(value);
-      innards.setFormValue(value ? (host.value ?? 'on') : null);
+      writeFormValue();
     }),
-    value(_, newValue) {
-      if (host.checked) {
-        innards.setFormValue(newValue ?? 'on');
-      }
-    },
+    value: writeFormValue,
     error: via(Bool, (_, value) => {
       toggleState(innards, 'error', value);
     }),

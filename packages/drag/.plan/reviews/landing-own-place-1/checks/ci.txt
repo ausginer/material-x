@@ -1,0 +1,40 @@
+# verify on #642's head 457ed60e4, run 48143204133: success
+
+## The jobs
+scope success 147750123841
+system-deps (webkit) success 147750404327
+static success 147750404369
+system-deps (chromium) success 147750404507
+system-deps (firefox) success 147750404557
+records skipped 147750407817
+webkit success 147750646592
+measurements success 147750646623
+docs success 147750646628
+chromium success 147750646676
+firefox success 147750646773
+deploy skipped 147752108409
+verify success 147763980689
+
+## chromium: drag's landing file and the summary
+ ✓  browser/drag (chromium)  tests/landing.browser.test.ts (50 tests) 10232ms
+ ✓  consumer/drag (chromium)  tests/landing.browser.test.ts (50 tests) 10203ms
+ Test Files  312 passed (312)
+      Tests  10554 passed | 25 skipped (10579)
+### drag's files that failed: 0
+### drag's files that passed: 61
+
+## firefox: drag's landing file and the summary
+ ✓  browser/drag/firefox (firefox)  tests/landing.browser.test.ts (50 tests) 8862ms
+ ✓  consumer/drag/firefox (firefox)  tests/landing.browser.test.ts (50 tests) 8827ms
+ Test Files  217 passed | 1 skipped (218)
+      Tests  8197 passed | 1 expected fail | 367 skipped (8565)
+### drag's files that failed: 0
+### drag's files that passed: 61
+
+## webkit: drag's landing file and the summary
+ ✓  browser/drag/webkit (webkit)  tests/landing.browser.test.ts (50 tests) 4827ms
+ ✓  consumer/drag/webkit (webkit)  tests/landing.browser.test.ts (50 tests) 4827ms
+ Test Files  216 passed | 2 skipped (218)
+      Tests  7965 passed | 3 expected fail | 597 skipped (8565)
+### drag's files that failed: 0
+### drag's files that passed: 61

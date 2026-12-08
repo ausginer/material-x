@@ -1,0 +1,78 @@
+// Probe for #612's feature proof, in the project's engine: (1) PL-3 on the fixture's /contexts/: the boxes of the
+// page with scripts off against the upgraded page, read at once as the row reads them and again 1.5 s later; (2) on
+// the site's home page, a serialized navigation item's root's delegatesFocus before and after its upgrade.
+import { resolve } from 'node:path';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, launchBrowser } from '../support/site.ts';
+import { BUILDS, compareBoxes, FIXTURE_BASE, openState, type Boxes } from '../support/snapshot.ts';
+
+let browser: Browser;
+let fixture: SiteServer;
+let site: SiteServer;
+beforeAll(async () => {
+  [browser, fixture, site] = await Promise.all([
+    launchBrowser(),
+    serveSite(resolve(BUILDS, 'pass'), FIXTURE_BASE),
+    serveSite(DIST, '/material-x/'),
+  ]);
+});
+afterAll(async () => {
+  await Promise.all([browser.close(), fixture.close(), site.close()]);
+});
+
+it('probe', { timeout: 600_000 }, async () => {
+  const lines: string[] = [];
+  const viewport = { width: 1280, height: 900 };
+  for (let round = 0; round < 6; round += 1) {
+    // oxlint-disable-next-line no-await-in-loop
+    const [off, on] = await Promise.all([
+      openState(browser, `${fixture.url}contexts/`, 'off', viewport),
+      openState(browser, `${fixture.url}contexts/`, 'on', viewport),
+    ]);
+    const read = (page: typeof off) => page.evaluate(() => (window as unknown as { __readBoxes: () => Boxes }).__readBoxes());
+    // oxlint-disable-next-line no-await-in-loop
+    const [a1, b1] = await Promise.all([read(off), read(on)]);
+    // oxlint-disable-next-line no-await-in-loop
+    await new Promise((r) => setTimeout(r, 1500));
+    // oxlint-disable-next-line no-await-in-loop
+    const [a2, b2] = await Promise.all([read(off), read(on)]);
+    const now = compareBoxes(a1, b1);
+    lines.push(`contexts round ${round}: off vs on at once ${now.length} [${now.slice(0, 2).map((k) => `${k} ${JSON.stringify(a1[k])} vs ${JSON.stringify(b1[k])}`).join('; ')}]; off at once vs off 1.5 s later ${compareBoxes(a1, a2).length}; on vs on ${compareBoxes(b1, b2).length}; off vs on 1.5 s later ${compareBoxes(a2, b2).length}`);
+    // oxlint-disable-next-line no-await-in-loop
+    await Promise.all([off.context().close(), on.context().close()]);
+  }
+  for (const state of ['held', 'on'] as const) {
+    // oxlint-disable-next-line no-await-in-loop
+    const page = await openState(browser, site.url, state, viewport);
+    // oxlint-disable-next-line no-await-in-loop
+    const read = await page.evaluate(() => {
+      const item = document.querySelector('mx-navigation-rail mx-navigation-item')!;
+      return `delegatesFocus ${item.shadowRoot?.delegatesFocus}; defined ${item.matches(':defined')}`;
+    });
+    lines.push(`site home, ${state}: ${read}`);
+    if (state === 'held') {
+      // oxlint-disable-next-line no-await-in-loop
+      const after = await page.evaluate(async () => {
+        (window as unknown as { __release: (o: string) => void }).__release('containers');
+        await new Promise((r) => setTimeout(r, 500));
+        const item = document.querySelector<HTMLElement>('mx-navigation-rail mx-navigation-item')!;
+        item.focus();
+        return `after the definitions: delegatesFocus ${item.shadowRoot?.delegatesFocus}; host.focus() puts the focus on ${item.shadowRoot?.activeElement?.localName ?? 'nothing in the root'}`;
+      });
+      lines.push(`site home, held then defined: ${after}`);
+    } else {
+      // oxlint-disable-next-line no-await-in-loop
+      const after = await page.evaluate(() => {
+        const item = document.querySelector<HTMLElement>('mx-navigation-rail mx-navigation-item')!;
+        item.focus();
+        return `host.focus() puts the focus on ${item.shadowRoot?.activeElement?.localName ?? 'nothing in the root'}`;
+      });
+      lines.push(`site home, on: ${after}`);
+    }
+    // oxlint-disable-next-line no-await-in-loop
+    await page.context().close();
+  }
+  expect.soft(lines).toBe('the lines');
+});

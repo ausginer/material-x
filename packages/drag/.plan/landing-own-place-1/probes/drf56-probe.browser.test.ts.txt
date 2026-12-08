@@ -1,0 +1,38 @@
+// Architect's probe for drag:DRF-56 (#276) on origin/main; not committed.
+import { afterAll, describe, it } from 'vitest';
+import { landing } from '../src/sortable/landing.ts';
+import { layoutAnimation } from '../src/sortable/layout-animation.ts';
+import { xy } from '../src/sortable/xy.ts';
+import { y } from '../src/sortable/y.ts';
+import { basicSortable, commands, engine, faultMessages, frames, log, makeList, row, rowsOf } from './support/harness.ts';
+
+const OUT: string[] = [];
+afterAll(() => { throw new Error('\n' + OUT.join('\n')); });
+const tops = (): string => rowsOf(document.querySelector('#list')!).map((r) => `${r.id}:${Math.round(r.getBoundingClientRect().top)}`).join(' ');
+const finish = (): void => { for (const r of rowsOf(document.querySelector('#list')!)) for (const a of r.getAnimations()) if (a.effect!.getTiming().duration === 3_600_000) a.finish(); };
+async function drag(id: string, dy: number): Promise<void> {
+  const b = row(id).getBoundingClientRect();
+  await commands.pointerMove(b.left + 20, b.top + 10); await commands.pointerDown();
+  await commands.pointerMove(b.left + 20, b.top + 22, 2); await frames();
+  await commands.pointerMove(b.left + 20, b.top + dy, 2); await frames(3); finish();
+}
+for (const [axisName, axis] of [['y', y], ['xy', xy]] as const) for (const disp of [true, false]) describe(`${axisName} displacement ${disp}`, () => {
+  for (const id of ['r1', 'r3']) it(`absent ${id}`, async () => {
+    let has = true;
+    const list = makeList(5, document.body, 'position:absolute;top:0;left:0;');
+    for (const e of rowsOf(list)) { e.style.width = '100px'; e.style.height = '40px'; e.tabIndex = 0; e.textContent = ''; }
+    const c = basicSortable(list, {
+      axis: axis(),
+      ...(disp ? { displacement: layoutAnimation({ timing: () => ({ duration: 3_600_000, easing: 'linear' }) }) } : {}),
+      landing: landing({ duration: 100 }),
+      items: () => rowsOf(list).filter((e) => has || e.id !== id),
+    });
+    await drag(id, id === 'r1' ? 100 : -60);
+    const t = `${engine} ${axisName} disp=${disp} absent ${id}`;
+    OUT.push(`${t} before ${tops()}`);
+    has = false; c.invalidate();
+    for (let i = 0; i < 3; i++) { OUT.push(`${t} frame${i} ${tops()}`); await frames(1); }
+    await new Promise((r) => setTimeout(r, 200)); finish();
+    OUT.push(`${t} settled ${tops()} ${log.join(',')} faults ${faultMessages().join(',')}`);
+  });
+});

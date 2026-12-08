@@ -1,0 +1,18 @@
+---
+// Fails: an element that is never defined.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>never</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <x-never></x-never>
+    <script>
+      import '../../elements.ts';
+    </script>
+  </body>
+</html>

@@ -2,6 +2,17 @@
 import { forEachMaybePromise } from './utils/runtime.ts';
 
 /**
+ * The state that the browser hands back to a form-associated host: what the
+ * host gave `setFormValue`, or the browser's value for autofill.
+ */
+export type FormStateRestoreState = File | string | FormData | null;
+
+/**
+ * Why the browser restores a form-associated host's state.
+ */
+export type FormStateRestoreMode = 'restore' | 'autocomplete';
+
+/**
  * Controls a `ControlledElement` through optional lifecycle and attribute
  * hooks.
  */
@@ -55,10 +66,18 @@ export interface ElementController {
   formReset?(): void | Promise<void>;
 
   /**
-   * Invoked when the host's state is restored, such as on navigation or
-   * browser autofill.
+   * Invoked when the browser restores the host's state, after a navigation or
+   * by autofill.
+   *
+   * @param state - The state that the host gave `setFormValue`, its value
+   * when it gave none, or the browser's value for autofill.
+   * @param mode - `'restore'` after a navigation, `'autocomplete'` for
+   * autofill.
    */
-  formStateRestore?(): void | Promise<void>;
+  formStateRestore?(
+    state: FormStateRestoreState,
+    mode: FormStateRestoreMode,
+  ): void | Promise<void>;
 }
 
 /**
@@ -139,10 +158,18 @@ export interface CustomElement {
   formResetCallback(): void;
 
   /**
-   * Invoked when the host's state is restored, such as on navigation or
-   * browser autofill.
+   * Invoked when the browser restores the host's state, after a navigation or
+   * by autofill.
+   *
+   * @param state - The state that the host gave `setFormValue`, its value
+   * when it gave none, or the browser's value for autofill.
+   * @param mode - `'restore'` after a navigation, `'autocomplete'` for
+   * autofill.
    */
-  formStateRestoreCallback(): void;
+  formStateRestoreCallback(
+    state: FormStateRestoreState,
+    mode: FormStateRestoreMode,
+  ): void;
 }
 
 /**
@@ -229,9 +256,12 @@ export class ControlledElement extends HTMLElement implements CustomElement {
     );
   }
 
-  formStateRestoreCallback(): void {
+  formStateRestoreCallback(
+    state: FormStateRestoreState,
+    mode: FormStateRestoreMode,
+  ): void {
     forEachMaybePromise(this.#controllers, (controller) =>
-      controller.formStateRestore?.(),
+      controller.formStateRestore?.(state, mode),
     );
   }
 }

@@ -1,0 +1,106 @@
+# #612's reviewer-3, remediated as ruled: the roots' <style>s first and :not(:defined){transition:none} in each page's <head>.
+# Implementer, 2026-12-07, slot h, from 845478f3f. Chromium (Playwright's chromium-1254) and Firefox (firefox-1572).
+
+== Witness W1: each root's <style>s appended after its nodes (page.ts root.prepend -> root.append)
+# vitest --project rows --project rows/firefox, the three snapshot files, -t 'start each root|arrives in parts'
+ FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:253 > PL-3: no jump and no flash, on the fixture > should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+ FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:317 > PL-3: no jump and no flash > should run no transition on a host or in a root of / while it arrives in parts, scripts off
+ FAIL  |rows| tests/snapshot.node.test.ts:212 > PL-2: one tree, in the build > should start each root of the site with its style elements
+ FAIL  |rows| tests/snapshot.node.test.ts:212 > PL-2: one tree, in the build > should start each root of the fixture with its style elements
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:253 > PL-3: no jump and no flash, on the fixture > should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:317 > PL-3: no jump and no flash > should run no transition on a host or in a root of / while it arrives in parts, scripts off
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 218 skipped (224)
+# What the in-parts rows read on / (Firefox; Chromium read 30 entries, mx-link-button's and mx-link-fab's anchors):
++   "mx-link-fab > a: background-color",
++   "mx-link-fab > a: border-bottom-left-radius",
++   "mx-link-fab > a: border-bottom-right-radius",
++   "mx-link-fab > a: border-top-left-radius",
++   "mx-link-fab > a: border-top-right-radius",
++   "mx-link-fab > a: box-shadow",
++   "mx-link-fab > a: color",
++   "mx-link-fab > a: font-weight",
++   "mx-link-fab > a: letter-spacing",
++   "mx-link-fab > a: line-height",
++   "mx-link-fab > a: padding-bottom",
++   "mx-link-fab > a: padding-left",
++   "mx-link-fab > a: padding-right",
++   "mx-link-fab > a: padding-top",
++   "mx-link-fab > slot: opacity",
+
+== Witness W2: the rule left out of the head (splice writes <style>${properties}</style>)
+# -t 'arrives in parts|transition: none'
+ FAIL  |rows| tests/snapshot.node.test.ts:456 > PL-7: the serialization > should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element
+ FAIL  |rows| tests/snapshot.node.test.ts:456 > PL-7: the serialization > should hold, in the head of each page of the fixture, a rule that sets transition: none on every undefined element
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:253 > PL-3: no jump and no flash, on the fixture > should run no transition on a host or in a root of /contexts/ while it arrives in parts, scripts off
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 3 passed | 218 skipped (224)
+# What the Chromium /contexts/ in-parts row read:
++   "mx-link-fab > a: box-shadow",
++   "mx-link-fab > mx-link-fab: --mx-sm",
+# Firefox's in-parts rows and Chromium's on / pass without the rule, as the architect's probe read (checks/style-placement.txt).
+
+== Core: useShadowDOM's root-level style skip removed
+  x should find the place when style elements precede the tree; Tests 1 failed | 6 passed (7)
+
+== Six runs: tests/rows/snapshot.node.test.ts and tests/rows/snapshot-fixture.node.test.ts, --project rows --project rows/firefox,
+# MX_TEST_ENGINES=chromium,firefox, each run with its global setup's fresh builds, no wait for the roots' animations.
+run 1:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  260.99s (tests 99%, import 1%)
+run 2:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  239.20s (tests 99%, import 1%)
+run 3:
+  ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+   FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded
+        Tests  1 failed | 192 passed | 1 expected fail (194)
+     Duration  111.38s (tests 99%, import 1%)
+run 4:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  100.76s (tests 99%, import 1%)
+run 5:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  103.59s (tests 99%, import 1%)
+run 6:
+        Tests  193 passed | 1 expected fail (194)
+     Duration  101.45s (tests 99%, import 1%)
+# 194 = Chromium 97 + Firefox 97, Firefox's mx-navigation-item focus row an expected failure (#622).
+# Run 3's failure, both pairs of pages: images [mx-top-app-bar #0, mx-navigation-bar #0, mx-navigation-item #5 a #0, #6 a #0, #7 a #0]; animations []; boxes [].
+
+== Run 3's failure, probed: probes/upgraded-text-variant.ts.txt, Firefox, / at 412x900, scripts off against upgraded
+# Each round: root-wide animations on both pages, the images inside the boxes, and the same a second later.
+alone, 20 rounds: every round equal, no animation on either page
+four probes at once, 15 rounds each: 58 rounds equal; 2 differ, the same five keys as run 3:
+  {"round":0,"animOff":[],"animOn":[],"offVsOn":{"mx-top-app-bar #0":"4px<=2","mx-navigation-bar #0":"191px<=77","mx-navigation-item #5 a #0":"118px<=43","mx-navigation-item #6 a #0":"10px<=2","mx-navigation-item #7 a #0":"63px<=77"},"offVsOnLater":{"mx-top-app-bar #0":"4px<=2","mx-navigation-bar #0":"191px<=77","mx-navigation-item #5 a #0":"118px<=43","mx-navigation-item #6 a #0":"10px<=2","mx-navigation-item #7 a #0":"63px<=77"},"offVsOffLater":{},"onVsOnLater":{}}
+  {"round":13,"animOff":[],"animOn":[],"offVsOn":{"mx-top-app-bar #0":"4px<=2","mx-navigation-bar #0":"191px<=77","mx-navigation-item #5 a #0":"118px<=43","mx-navigation-item #6 a #0":"10px<=2","mx-navigation-item #7 a #0":"63px<=77"},"offVsOnLater":{"mx-top-app-bar #0":"4px<=2","mx-navigation-bar #0":"191px<=77","mx-navigation-item #5 a #0":"118px<=43","mx-navigation-item #6 a #0":"10px<=2","mx-navigation-item #7 a #0":"63px<=77"},"offVsOffLater":{},"onVsOnLater":{}}
+# The two differing rounds' images: the page before the upgrade identical in both, the upgraded page identical in both.
+# Against a pair taken alone (normal-off, normal-on, equal to each other, 0 pixels):
+  differing round's off vs normal off: 0 px;  differing round's on vs normal on: 466 px;  differing round's off vs normal on: 0 px
+# The 466 px lie in 33 rows: y 25-27, 121-125, 443-456 (text of the page and the top app bar) and 882-893 (the bar's labels),
+# a different rasterization of the same text, enlarged side by side indistinguishable by eye. The page before the upgrade
+# draws as a normal upgraded page; the upgraded page drew its text in a second variant, which stays for the page's life.
+
+== The site's rows in Chromium, --project rows, after the six runs
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 800px, held, as upgraded
+      Tests  1 failed | 229 passed (230)
+# The two engine row files again in Chromium, twice:
+  run 1:       Tests  97 passed (97)
+  run 2: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  run 2:  FAIL  |rows| tests/rows/snapshot.node.test.ts:305 > PL-3: no jump and no flash > should draw /components/ at 800px, held, as upgraded
+  run 2:       Tests  1 failed | 96 passed (97)
+# Each failure: images [mx-top-app-bar #0, mx-navigation-rail #0, mx-navigation-item #0 a #0, #2 a #0, #3 a #0]; animations []; boxes [].
+
+== That failure, probed: the same probe with the state as its fifth argument, Chromium, /components/ at 800x900, held against upgraded
+four probes at once, 15 rounds each: 56 rounds equal; 4 differ, the same five keys:
+  {"round":5,"animOff":[],"animOn":[],"offVsOn":{"mx-top-app-bar #0":"3px<=3","mx-navigation-rail #0":"41px<=16","mx-navig …
+  {"round":7,"animOff":[],"animOn":[],"offVsOn":{"mx-top-app-bar #0":"3px<=3","mx-navigation-rail #0":"41px<=16","mx-navig …
+  {"round":11,"animOff":[],"animOn":[],"offVsOn":{"mx-top-app-bar #0":"3px<=3","mx-navigation-rail #0":"41px<=16","mx-navi …
+  {"round":3,"animOff":[],"animOn":[],"offVsOn":{"mx-top-app-bar #0":"3px<=3","mx-navigation-rail #0":"41px<=16","mx-navig …
+# Against a pair taken alone (normal held vs normal on: 0 px):
+  round 5, 7 and 3 of their probes: held vs normal held 0 px; on vs normal on 352 px
+  round 11 of its probe:             held vs normal held 352 px; on vs normal on 0 px
+  the variant held page (round 11) vs a variant upgraded page (round 5): 0 px
+# The page draws its text in one of two variants, before the upgrade as after it, and the same variant in both states.
+# A row compares one page of each state, so it fails when the two pages drew different variants.

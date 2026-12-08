@@ -1,0 +1,6 @@
+# verify on #614's head d987e1a58, run 47830402324 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because d987e1a5851e33d8754feba1cfc20cee5095f89e's message carries no [noci]
+chromium  success   job 146667805127   button-group-first-frame.browser (2 tests) passes; the button-group, split-button, parent-child, navigation, select and list browser, spec and visual files pass
+firefox   success   job 146667805156   Test Files 216 passed | 1 skipped (217); button-group-first-frame.browser (2 tests) passes, and the same affected files pass
+webkit    success   job 146667805079   Test Files 215 passed | 2 skipped (217); button-group-first-frame.browser (2 tests) passes, and the same affected files pass
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
