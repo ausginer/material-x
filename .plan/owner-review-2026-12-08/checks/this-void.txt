@@ -102,3 +102,103 @@ zz-void-probe.ts:8:28: error typescript(no-invalid-void-type): Use `void` only a
 
 $ aube exec eslint ... --print-config src/lift.ts   (packages/drag)
 @typescript-eslint/no-invalid-void-type: [0]
+
+## 5. What a standard decorator can do to a method's type (tsc --ignoreConfig --noEmit --strict --target esnext [--lib esnext,dom])
+
+### 5a. A decorator's return doesn't change the member's type
+
+// A decorator can't change a member's type, but its parameter types can refuse one.
+declare function detached<Args extends unknown[], Return>(
+  method: (this: void, ...args: Args) => Return,
+  context: ClassMethodDecoratorContext & { static: false },
+): void;
+
+// A decorator that tries to change the type: its return must fit the method, and the member keeps its declared type.
+declare function widen<T>(
+  method: (this: T) => void,
+  context: ClassMethodDecoratorContext<T>,
+): (this: void) => number;
+
+class Lifter {
+  #n = 0;
+
+  cancelLanding(this: void): void;          // A: overload + decorator
+  @detached
+  cancelLanding(): void {
+    this.#n += 1;
+  }
+
+  @detached                                 // B: no overload
+  forgot(): void {
+    this.#n += 1;
+  }
+
+  #press(this: void, event: string): void;  // C: a private overload
+  @detached
+  #press(event: string): void {
+    this.#n += event.length;
+  }
+
+  @widen                                    // D: a replacement of another type
+  changed(): void {
+    this.#n += 1;
+  }
+
+  run(): void {
+    this.#press('x');
+  }
+}
+
+const l = new Lifter();
+const n: number = l.changed();              // E: does the member's type follow the decorator's return?
+
+$ tsc ... d.ts
+d.ts(44,7): error TS2322: Type 'void' is not assignable to type 'number'.
+(B, a method with no overload, passes `@detached`: a method with no `this` parameter is assignable to `(this: void) => R`.
+ D's replacement of another type compiles, and E shows that the member keeps its declared `void`.)
+
+### 5b. A decorator receives the implementation's type, not the overload's
+
+// The decorator's parameter refuses a method whose type has no `this: void`.
+type DeclaresThisVoid<M> = unknown extends ThisParameterType<M>
+  ? { 'add a `this: void` overload above the method': never }
+  : unknown;
+
+declare function bind<M extends (this: void, ...args: never[]) => unknown>(
+  method: M & DeclaresThisVoid<M>,
+  context: ClassMethodDecoratorContext & { static: false },
+): void;
+
+class Lifter {
+  #n = 0;
+
+  cancelLanding(this: void): void;   // A: overload + decorator
+  @bind
+  cancelLanding(): void {
+    this.#n += 1;
+  }
+
+  @bind                              // B: no overload
+  forgot(): void {
+    this.#n += 1;
+  }
+
+  #press(this: void, event: PointerEvent): void;   // C: a private overload
+  @bind
+  #press(event: PointerEvent): void {
+    this.#n += event.button;
+  }
+
+  run(target: EventTarget): void {
+    target.addEventListener('pointerdown', this.#press);
+  }
+}
+new Lifter();
+
+$ tsc ... check.ts
+check.ts(15,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type '() => void' is not assignable to parameter of type '(() => void) & { 'add a `this: void` overload above the method': never; }'.
+check.ts(20,4): error TS1241: (the same, for B)
+check.ts(26,4): error TS1241: (the same, for C, with '(event: PointerEvent) => void')
+check.ts(32,44): error TS2345: (the probe's own listener typing, unrelated)
+(A, which has the overload, is refused like B: the check can't tell them apart. C's private overload with `this: void` is accepted by tsc.)

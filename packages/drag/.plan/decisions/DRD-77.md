@@ -17,17 +17,17 @@
 4. **Disposers are unchanged from `DRD-35` property 4,** without the receiver. Every `use` call adds an entry, so a disposer registered twice runs twice. A walk runs last in first out, runs every disposer whatever another one throws, and reports each throw once through `raise` called on the controller. A late `use` runs its disposer at once. `DRI-9` step 5 and `DRI-10`'s order of `cancelLanding` depend on the last in first out order.
 5. **The lists are arrays.** `Gesture`'s steps, `Gesture`'s controller disposers and each `Session`'s operation disposers are each one private array of functions. `kernel/callbacks.ts`, its `List`, `queue()` and `stack()`, and `drag.ts`'s `runDragDisposer` and `runDisposers` go, with their tests.
 6. **Which functions the library passes detached.**
-   - **Its own methods,** bound by `@bind` from `@ydinjs/macros`: `Gesture`'s `#press`, `#command` and `raise`, the session's `#move`, `#up` and `#endPending`, `SortableBehavior.invalidate`, `Lifter.cancelLanding`, the drop-target tracker's release and resolve, and any other that a site passes to `enter`, `requestStep` or `use`.
+   - **Its own methods,** bound by `@bind` from `@ydinjs/macros`: `Gesture`'s `#press`, `#command` and `raise`, the session's `#move`, `#up` and `#endPending`, `SortableBehavior.invalidate`, the drop-target tracker's release and resolve, and any other that a site passes to `enter`, `requestStep` or `use`.
    - **Never a member of an interface that a third party implements.** `InsertionGeometry.invalidate` and `.retire`, `DisplacementSink.retire`, and the members of `DropTargetTracker` and `MotionConstraint` are called on their objects. A site that needs one as a step or a disposer wraps it in a function that it makes once for the lifetime it serves: once per operation for the axis, once per controller for the sink. A wrapper made per event would defeat property 3's coalescing.
    - _Why:_ a third party's implementation can be a class or an object literal, and no type can require it to be bound (`drag:DRD-78`). The library knows only its own classes.
 7. **Allocation.** Nothing is allocated per sample, and an idle request allocates nothing (`DRI-17`). The wrappers of property 6 are allocated once per operation or per controller.
-8. **The contract and the README.** The contract states properties 1 to 4 (this record's commit). The README's examples pass a bound method or an arrow, and `controller.use(lifter.cancelLanding)` takes no second argument.
+8. **The contract and the README.** The contract states properties 1 to 4 (this record's commit). The README's examples pass a bound method or an arrow, and its composition passes `() => lifter.cancelLanding()` to the controller's `use`.
 
 **What this supersedes:**
 
 - **`DRD-35`,** whole: the receiver argument, coalescing by pair, `CallbackList` and its built-in call sites. Its property 4 continues in property 4 above without the receiver. The amendments that `DRD-35` made to `DRD-16`, `DRD-34` properties 6 and 8, and the contract go with it: the list holds functions, and a step coalesces by identity.
 - **`DRD-36` and `DRD-53`,** whole: the list's representation and module.
-- **`DRD-69` property 5,** the public receiver argument, and **property 2's** receiver at the README's `use(lifter.cancelLanding, lifter)`. Its properties 1, 3, 4 and 6 to 8 stand, except where `drag:DRD-78` names `cancelLanding`.
+- **`DRD-69` property 5,** the public receiver argument, and **property 2's** receiver at the README's `use(lifter.cancelLanding, lifter)`. Its properties 1, 3, 4 and 6 to 8 stand: `Lifter.cancelLanding` is called on the lifter, and the composition passes an arrow that calls it.
 - **`DRD-63`'s receiver forms,** as `DRD-69` left them: `sortable`'s `invalidate` step and the tracker's release and resolve are bound methods passed alone.
 
 **Costs.**
@@ -40,3 +40,7 @@
 
 - **Keeping the receiver argument beside `@bind`.** It's two ways to pass one method, and the owner removes the one that he calls his own invention.
 - **Requiring `this: void` on the third-party interfaces' members,** so that a site may pass them detached. TypeScript doesn't check it against an implementation (`drag:DRD-78`), so it would move the failure to the implementer's runtime.
+
+**Dated 2026-12-08 by the architect: `cancelLanding` is called on the lifter** (`drag:DRD-78`'s second note of that date). The decision is amended in place, because it isn't on `main`.
+
+- **What this note changed:** property 6 listed `Lifter.cancelLanding` among the library's own bound methods. Property 8 said _"`controller.use(lifter.cancelLanding)` takes no second argument"_. The supersession of `DRD-69` ended _"except where `drag:DRD-78` names `cancelLanding`."_

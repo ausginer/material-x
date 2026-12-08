@@ -45,7 +45,7 @@ Each landing entry also exports the types `Landing`, `LandingOptions` and `Landi
 
 ### `draggable`
 
-Names may change only for clarity. The members may not grow without a decision. **The kernel reads each hook when it calls it, and calls it as a method: `admit`, `command` and `activate` of the behavior, and the others of the operation `activate` returned**, so either may be a class instance. **A member of a controller, of a `Lifter` or of a `Drag` is called on its object.** The contract makes no statement about calling a member detached (`DRD-69`), except `Lifter.cancelLanding`, which is bound and declares `this: void` (`DRD-78`). **A step or a disposer is a function, and is called with no receiver** (`DRD-77`). A method is passed bound, and a member of an interface that a third party implements is wrapped. **`Drag` and `Lift` are types of values the library creates and gives to a behavior.** A consumer uses them and doesn't implement or augment them (`DRD-38`).
+Names may change only for clarity. The members may not grow without a decision. **The kernel reads each hook when it calls it, and calls it as a method: `admit`, `command` and `activate` of the behavior, and the others of the operation `activate` returned**, so either may be a class instance. **A member of a controller, of a `Lifter` or of a `Drag` is called on its object.** The contract makes no statement about calling a member detached (`DRD-69`). **A step or a disposer is a function, and is called with no receiver** (`DRD-77`). A method is passed bound, and a member of an interface that a third party implements is wrapped. **`Drag` and `Lift` are types of values the library creates and gives to a behavior.** A consumer uses them and doesn't implement or augment them (`DRD-38`).
 
 ```ts
 type Outcome<Verdict> =
@@ -103,7 +103,7 @@ type DraggableController<Operation> = {
 class Lifter {
   constructor(window: Window); // One per controller.
   acquire(drag: Drag<unknown>, visual?: HTMLElement, box?: HTMLElement): Lift; // First in `activate`. `visual` defaults to `drag.item`, `box` to `visual`.
-  cancelLanding(this: void): void; // Bound to the lifter: pass it to the controller's `use`.
+  cancelLanding(): void; // Call it on the lifter: pass `() => lifter.cancelLanding()` to the controller's `use`.
 }
 
 type Lift = Readonly<{
@@ -141,7 +141,7 @@ interface Landing {
 
 **The behavior and its operation.** The kernel builds a `Drag` when the operation opens, and writes only its `x` and `y` afterwards. It carries the admission's `state` to `activate` and never reads or writes it. It keeps the operation `activate` returns until the operation ends, and reads only its hooks. A step receives that operation. No kernel module names the lift, the landing or a behavior's resources (`DRD-27`, `DRD-30`). Each resource of an operation is released by a `use` disposer registered when it is acquired, by `activate` or by the operation, so a declined or failed activation is restored at release.
 
-**Composing the lift.** A behavior that lifts creates one `Lifter` with its controller, and passes `cancelLanding` to the controller's `use`. In `activate` it calls `acquire` before any other `drag.use`, and the operation it returns keeps the `Lift`. `acquire` registers the lift's release with `drag.use` before it writes anything. So the release runs after every disposer that the behavior adds later, and it also restores a failed acquisition. `land` from the operation's `settle` names the landing with a `Landing`, and the lift calls its `start` right after its release. Without `land`, nothing lands, and a lift composed without a landing carries no animation code. The next `acquire` cancels a running landing after it has measured, and so does `cancelLanding`.
+**Composing the lift.** A behavior that lifts creates one `Lifter` with its controller, and passes `() => lifter.cancelLanding()` to the controller's `use`. In `activate` it calls `acquire` before any other `drag.use`, and the operation it returns keeps the `Lift`. `acquire` registers the lift's release with `drag.use` before it writes anything. So the release runs after every disposer that the behavior adds later, and it also restores a failed acquisition. `land` from the operation's `settle` names the landing with a `Landing`, and the lift calls its `start` right after its release. Without `land`, nothing lands, and a lift composed without a landing carries no animation code. The next `acquire` cancels a running landing after it has measured, and so does `cancelLanding`.
 
 **What a behavior does not receive:** the session, its slots, its state or its next step, in types or at runtime.
 
@@ -366,7 +366,7 @@ With `targets: dropTargets({ targets })`:
 
 | Date | Entry | Change |
 | --- | --- | --- |
-| 2026-12-08 | Public surface, `DRI-8`, `DRI-9`, `DRI-10` | **Changed:** `requestStep` and `use`, on the controller and on a `Drag`, take a function and nothing else, and call it with no receiver. A step coalesces with the same function. `Lifter.cancelLanding` is bound and declares `this: void`. They used to take an optional receiver, coalesce a step by step and receiver, and call each disposer on its receiver, and `cancelLanding` was passed with the lifter as its receiver. `DRD-77`, `DRD-78`, `DRO-22` |
+| 2026-12-08 | Public surface, `DRI-8`, `DRI-9`, `DRI-10` | **Changed:** `requestStep` and `use`, on the controller and on a `Drag`, take a function and nothing else, and call it with no receiver. A step coalesces with the same function. The composition passes `() => lifter.cancelLanding()` to the controller's `use`. They used to take an optional receiver, coalesce a step by step and receiver, and call each disposer on its receiver, and `cancelLanding` was passed with the lifter as its receiver. `DRD-77`, `DRO-22` |
 | 2026-12-01 | Vocabulary | **Changed:** the _Lift_ preserves the visual's rendering except a descendant's transition of a property that promotion changed. When the visual's own rules don't set `color`, a descendant's `color` transition that is running at the grab is replaced by one toward the same color, and may end later than it would have, by at most the time it had run and a frame. It used to say that the lift preserves the visual's rendering, with no exception. `DRD-73`, #373 |
 | 2026-11-30 | `DRI-9` | **Changed:** the lift writes padding, border, overflow, `color` and `background-color` only where promotion changed them, and keeps the visual's transitions of custom properties. It used to write all five from their values before promotion, and `transition: none`. `DRD-73`, #373 |
 | 2026-11-25 | Public surface, `DRI-14`, `DRI-17`, `DRI-22` | **Added:** `DRI-22`, that every row move that the library makes is reported with `displacement`, that `layoutAnimation` takes a `timing` and honors reduced motion, the rows that the operation keeps, and what a command and a return measure. **Changed:** `layoutAnimation`'s options are `timing` alone. They used to be `duration` and `easing`, and its animations didn't change with reduced motion. A command, a drop whose last resolution moved the gap, and a return used to report nothing. `DRD-72`, #265 |

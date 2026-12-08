@@ -10,4 +10,4 @@
 
 **Applied by `DRD-69`.** At `988643dc9`, typecheck reports an unused `@ts-expect-error` at `tests/callbacks.declaration.test.ts:197`, which `DRD-69` property 4 removes with its test.
 
-**Partly superseded 2026-12-08 by `DRO-22`,** the owner's direction to remove the receiver argument for `@bind`. With no receiver, `Lifter.cancelLanding` works detached, and `DRD-78` declares it. This direction still holds for every other member of a controller, of a `Lifter` and of a `Drag`. The text above is unchanged.
+**Read with `DRO-22` (2026-12-08),** the owner's direction to remove the receiver argument for `@bind`. This direction stands in full: `Lifter.cancelLanding` is called on the lifter, and a consumer passes an arrow that calls it to `use`. The text above is unchanged.
