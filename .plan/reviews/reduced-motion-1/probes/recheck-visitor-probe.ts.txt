@@ -1,0 +1,25 @@
+// Recheck of #646: the remediated visitor on nested forms and keyframe declarations, through transform.
+// Run as a .ts copy in packages/vite-custom-element-assets: node <copy>.ts
+import transform from './src/css/transform.ts';
+const cases: Record<string, string> = {
+  mediaNested: `:host { color: red; @media (width >= 1px) { transition: scale 1s } }`,
+  supportsNested: `:host { color: red; @supports (display: grid) { transition: scale 1s } }`,
+  containerNested: `:host { color: red; @container (width > 1px) { transition: scale 1s } }`,
+  nestedInNestedStyle: `:host { & .a { color: red; @media (width >= 1px) { transition: scale 1s } } }`,
+  nestedColour: `:host { color: red; @media (width >= 1px) { transition: color 1s } }`,
+  nestedAnimationFade: `@keyframes f { to { opacity: 0 } } :host { color: red; @media (width >= 1px) { animation: f 1s } }`,
+  nestedDurationParentNames: `:host { transition-property: scale; @media (width >= 1px) { transition-duration: 1s } }`,
+  nestedPropertyOnly: `:host { transition: opacity 1s; @media (width >= 1px) { transition-property: scale } }`,
+  topLevelPropertyOnly: `:host { transition: opacity 1s } :host(:hover) { transition-property: scale }`,
+  keyframesEasingOnly: `@keyframes e { from { animation-timing-function: ease-in } } :host { animation: e 1s }`,
+  keyframesFadeComposition: `@keyframes g { from { opacity: 0; animation-composition: add } } :host { animation: g 1s }`,
+  keyframesMotionEasing: `@keyframes h { from { scale: 0; animation-timing-function: ease-in } } :host { animation: h 1s }`,
+};
+for (const [name, css] of Object.entries(cases)) {
+  try {
+    const { code } = transform(css, 'probe.css', { motionMultiplier: '--_motion' });
+    console.log(`${name}: ${code.replace(/\s+/g, ' ').trim()}`);
+  } catch (e) {
+    console.log(`${name}: ERROR ${(e as Error).message.replace(/\s+/g, ' ')}`);
+  }
+}

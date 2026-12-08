@@ -1,0 +1,50 @@
+# Recheck of #646 at e772be5bc: verify run 48171776931, success
+
+## The jobs
+scope success 147851591226
+static success 147851768760
+system-deps (firefox) success 147851768977
+system-deps (webkit) success 147851769049
+system-deps (chromium) success 147851769056
+records skipped 147851772562
+chromium success 147852024512
+docs success 147852024527
+webkit success 147852024528
+firefox success 147852024556
+measurements success 147852024624
+deploy skipped 147853609816
+verify success 147865337061
+
+## static, job 147851768760: the root format check
+oxfmt --check . '!packages/**'
+Checking formatting...
+
+All matched files use the correct format.
+
+## chromium, job 147852024512: the sweep, the select's rows and the summary
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (64 tests) 11758ms
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (3 tests) 530ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 145ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 104ms
+ ✓  node/material-x  tests/reduced-motion.node.test.ts (4 tests) 110ms
+ Test Files  322 passed (322)
+      Tests  10835 passed | 25 skipped (10860)
+
+## firefox, job 147852024556: the sweep, the select's rows and the summary
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (64 tests) 8282ms
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (3 tests) 347ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 85ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 95ms
+ Test Files  224 passed | 1 skipped (225)
+      Tests  8414 passed | 1 expected fail | 373 skipped (8788)
+
+## webkit, job 147852024528: the sweep, the select's rows and the summary
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (64 tests) 10948ms
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (3 tests) 584ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 127ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 141ms
+ Test Files  223 passed | 2 skipped (225)
+      Tests  8182 passed | 3 expected fail | 603 skipped (8788)
+
+## chromium job: the plugin's motion rows
+ ✓  node/vite-custom-element-assets  tests/motion.node.test.ts (24 tests) 24ms
