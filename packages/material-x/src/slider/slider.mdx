@@ -107,6 +107,7 @@ Use the live example below to inspect interaction states:
 - **The value is the user's.** The handle follows the pointer and the keyboard by itself, and `value` reads the current number. Set `value` at any time, also in an `input` handler during a drag. Setting it fires no event.
 - **The `value` attribute** is the initial value. The slider follows it until the user moves the handle or a script sets `value`, and takes it again on a form reset.
 - **`value`, `min`, `max` and `step`** give the same result in any order.
+- **After a navigation** back that the browser doesn't serve from its back/forward cache, the slider has back the number that the user or a script gave it, and fires no event. It isn't restored when the browser hands the slider another element's saved state. Firefox does so when the elements are defined after the page is parsed, depending on the order in which they are defined. The slider then follows its `value` attribute.
 - **`input`** fires at each move and **`change`** when the user commits the value. Both are plain events: read `value` from the element.
 - If an `input` handler rewrites the value, take the final value from `input`. WebKit then fires no `change`.
 - **A touch or a pen** moves the handle at the lift or at the first step of a slide, and not at the touch. One that becomes a scroll changes nothing and fires nothing.

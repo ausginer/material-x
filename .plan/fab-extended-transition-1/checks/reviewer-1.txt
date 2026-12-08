@@ -1,0 +1,15 @@
+# reviewer-1 of #604's feature proof: the rows of property 3, after the repair of the test file.
+# Each run: MX_TEST_ENGINES=<engine> aube exec just test tests/fab/fab-extended-transition.browser.test.ts, in packages/material-x.
+
+## Which style computation Firefox needs, three runs each
+- only before the read (the review's reading): 4 failed | 4 passed (8), in each run
+- only before the attribute change: 8 passed (8), in each run
+- both, as committed: 8 passed (8)
+
+## The review's mutations, python3 -I .plan/reviews/fab-extended-transition-1/probes/mutate.py, rows that fail of 8
+state | chromium | firefox | webkit
+unmutated | 0 | 0 | 0
+F0: the order as at 42699a18c | 4: properties 1 and 2 | 4: properties 1 and 2 | 4: properties 1 and 2
+F1: transition-property without gap | 6: properties 1 and 3 | 6: properties 1 and 3 | 6: properties 1 and 3
+F2: the shorthand removed | 6: properties 1 and 3 | 6: properties 1 and 3 | 6: properties 1 and 3
+F3: transition-property: opacity | 6: properties 1 and 3 | 6: properties 1 and 3 | 6: properties 1 and 3

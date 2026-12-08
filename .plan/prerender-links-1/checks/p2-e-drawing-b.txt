@@ -1,0 +1,80 @@
+# P2-e, Q2 (b): P2_ONLY=e P2_PAGES=components/,index.html P2_WIDTHS=1280,800 node .plan/prerender-links-1/probes/p2-drawing.ts <dist built with MX_SNAPSHOT_RAIL=b>
+# Q2 (b): MX_SNAPSHOT_RAIL=b: /tmp/claude-1000/s/735538169261/scratchpad/dist-b
+
+## chromium, /components/, 1280px: 20 boxes
+- off against on: 10 boxes differ, pixels inside the boxes: 17459, in x 17–219, y 108–479, largest channel difference 233 of 255
+    mx-navigation-rail#0: 0,64 96×836 → 0,64 220×836
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.66×56
+    mx-navigation-item#0::part(impl): 0,204 96×64 → 0,204 220×56
+    mx-icon#5: 36,214 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,272 96×80 → 0,260 220×56
+    mx-icon#6: 36,282 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,356 96×64 → 0,316 220×56
+    mx-icon#7: 36,366 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,424 96×64 → 0,372 220×56
+    mx-icon#8: 36,434 24×24 → 36,388 24×24
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## chromium, /components/, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## chromium, /index.html, 1280px: 20 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## chromium, /index.html, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## firefox, /components/, 1280px: 20 boxes
+- off against on: 10 boxes differ, pixels inside the boxes: 17624, in x 17–219, y 108–481, largest channel difference 233 of 255
+    mx-navigation-rail#0: 0,64 96×836 → 0,64 220×836
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.6×56
+    mx-navigation-item#0::part(impl): 0,204 96×64 → 0,204 220×56
+    mx-icon#5: 36,214 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,272 96×80 → 0,260 220×56
+    mx-icon#6: 36,282 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,356 96×64 → 0,316 220×56
+    mx-icon#7: 36,366 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,424 96×64 → 0,372 220×56
+    mx-icon#8: 36,434 24×24 → 36,388 24×24
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## firefox, /components/, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## firefox, /index.html, 1280px: 20 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## firefox, /index.html, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## webkit, /components/, 1280px: 20 boxes
+- off against on: 10 boxes differ, pixels inside the boxes: 17494, in x 17–219, y 108–480, largest channel difference 233 of 255
+    mx-navigation-rail#0: 0,64 96×836 → 0,64 220×836
+    mx-link-fab#0::part(impl): 20,108 56×56 → 20,108 145.58×56
+    mx-navigation-item#0::part(impl): 0,204 96×64 → 0,204 220×56
+    mx-icon#5: 36,214 24×24 → 36,220 24×24
+    mx-navigation-item#1::part(impl): 0,272 96×80 → 0,260 220×56
+    mx-icon#6: 36,282 24×24 → 36,276 24×24
+    mx-navigation-item#2::part(impl): 0,356 96×64 → 0,316 220×56
+    mx-icon#7: 36,366 24×24 → 36,332 24×24
+    mx-navigation-item#3::part(impl): 0,424 96×64 → 0,372 220×56
+    mx-icon#8: 36,434 24×24 → 36,388 24×24
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## webkit, /components/, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## webkit, /index.html, 1280px: 20 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0
+
+## webkit, /index.html, 800px: 16 boxes
+- off against on: 0 boxes differ, pixels inside the boxes: 0
+- held against on: 0 boxes differ, pixels inside the boxes: 0

@@ -1,0 +1,67 @@
+# P2-a, P2-b, P2-d and PL-7's last row: node .plan/prerender-links-1/probes/p2-build.ts <dist with> <dist without>
+# On material-x/prerender-links-1 at 92e3d8bfe with P2's working tree, the site built with and without MX_SNAPSHOT=off.
+
+## P2-d: the weight, bytes raw, gzip and brotli
+page | without | with | added
+404.html (33 roots) | 7516 / 2395 / 1914 | 181221 / 12662 / 8965 | 173705 / 10267 / 7051
+components/index.html (33 roots) | 7727 / 2488 / 1992 | 181490 / 12784 / 9079 | 173763 / 10296 / 7087
+get-started/index.html (33 roots) | 7662 / 2456 / 1960 | 181367 / 12727 / 9012 | 173705 / 10271 / 7052
+index.html (33 roots) | 7666 / 2454 / 1953 | 181429 / 12744 / 9040 | 173763 / 10290 / 7087
+roadmap/index.html (33 roots) | 7642 / 2449 / 1962 | 181405 / 12730 / 9014 | 173763 / 10281 / 7052
+spec/index.html (33 roots) | 7633 / 2444 / 1961 | 181396 / 12731 / 9023 | 173763 / 10287 / 7062
+
+## PL-7: each page without the snapshot is the page that the build wrote
+404.html: same bytes
+components/index.html: same bytes
+get-started/index.html: same bytes
+index.html: same bytes
+roadmap/index.html: same bytes
+spec/index.html: same bytes
+
+## P2-b: markers, by element, over the pages
+mx-icon-button: "standard"
+mx-link-button: "text", "outlined"
+mx-link-fab: "extended"
+mx-navigation-item: "vertical", "selected vertical"
+mx-navigation-rail: "has-fab has-default"
+mx-search-bar: "has-icon has-default has-trail"
+mx-search-view: "has-lead has-default"
+mx-switch-icon-button: "standard"
+mx-top-app-bar: "has-default has-trail"
+
+## P2-b: rules of the site's own sheets that read a :state()
+404.html: none
+components/index.html: none
+get-started/index.html: none
+index.html: none
+roadmap/index.html: none
+spec/index.html: none
+
+## P2-a: declarations of the given text that Chromium's CSSOM lacks
+mx-search-bar, sheet 0 (1872 chars):
+  .host | all: unset
+mx-icon, sheet 0 (513 chars):
+  :host | word-wrap: normal
+  :host | -moz-osx-font-smoothing: grayscale
+mx-icon-button, sheet 1 (3573 chars):
+  .host | all: unset
+mx-link-fab, sheet 2 (1790 chars):
+  .host | all: unset
+mx-link-fab, sheet 6 (4213 chars):
+  :host(:state(extended)) & .host | transition-property: grid-template-columns,gap
+mx-navigation-item, sheet 0 (4168 chars):
+  .host | all: unset
+mx-search-view, sheet 0 (3285 chars):
+  .field | all: unset
+32 distinct sheets read
+
+## P2-d: astro build's time, three runs each, warm, in this container (pagefind not included)
+off run 1: 1711 ms
+off run 2: 1282 ms
+off run 3: 1315 ms
+on run 1: 4105 ms
+on run 2: 3863 ms
+on run 3: 3635 ms
+b run 1: 4121 ms
+b run 2: 3292 ms
+b run 3: 4023 ms

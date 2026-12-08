@@ -1,0 +1,130 @@
+== webkit (m1), 5 runs each
+-- run 1: the text-field row alone
+  × should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 1: the ripple row alone
+  ↓ should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 1: the file
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed (2)
+-- run 1: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed | 192 passed (194)
+-- run 2: the text-field row alone
+  × should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 2: the ripple row alone
+  ↓ should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 2: the file
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed (2)
+-- run 2: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed | 192 passed (194)
+-- run 3: the text-field row alone
+  × should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 3: the ripple row alone
+  ↓ should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 3: the file
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed (2)
+-- run 3: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed | 192 passed (194)
+-- run 4: the text-field row alone
+  × should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 4: the ripple row alone
+  ↓ should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 4: the file
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed (2)
+-- run 4: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed | 192 passed (194)
+-- run 5: the text-field row alone
+  × should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 5: the ripple row alone
+  ↓ should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  1 failed | 1 skipped (2)
+-- run 5: the file
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed (2)
+-- run 5: beside button-disabled-press
+  × should read a text field with a value as populated
+  × should start no ripple when a button disabled by its group is pressed
+      Tests  2 failed | 192 passed (194)
+== webkit, 3 runs each
+-- run 1: the text-field row alone
+  ✓ should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 passed | 1 skipped (2)
+-- run 1: the ripple row alone
+  ↓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 passed | 1 skipped (2)
+-- run 1: the file
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 1: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+-- run 2: the text-field row alone
+  ✓ should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 passed | 1 skipped (2)
+-- run 2: the ripple row alone
+  ↓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 passed | 1 skipped (2)
+-- run 2: the file
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 2: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)
+-- run 3: the text-field row alone
+  ✓ should read a text field with a value as populated
+  ↓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 passed | 1 skipped (2)
+-- run 3: the ripple row alone
+  ↓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  1 passed | 1 skipped (2)
+-- run 3: the file
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  2 passed (2)
+-- run 3: beside button-disabled-press
+  ✓ should read a text field with a value as populated
+  ✓ should start no ripple when a button disabled by its group is pressed
+      Tests  194 passed (194)

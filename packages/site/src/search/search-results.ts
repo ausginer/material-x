@@ -96,7 +96,10 @@ export async function connectResults(view: SearchView): Promise<void> {
   await pagefind.options({ baseUrl: BASE });
 
   const status = view.querySelector('[role="status"]')!;
-  const list = view.querySelector('mx-list')!;
+  // The list is created here, with its definition, so that no page holds an
+  // element whose definition it doesn't load (`repo:RD-143` property 2).
+  const list = document.createElement('mx-list');
+  view.append(list);
   let firstURL: string | undefined;
 
   const update = async (): Promise<void> => {

@@ -219,6 +219,43 @@ describe('mx-menu focus and keys', () => {
     expect(document.activeElement).toBe(items[1]);
   });
 
+  // RD-147 property 3 (#553): the menu reads no ancestor of the element that
+  // takes focus.
+  it('should stay open when focus moves from an item to a descendant of slotted content', async () => {
+    const { button, menu, items } = createMenu();
+    const wrapper = document.createElement('div');
+    const nested = document.createElement('button');
+    nested.textContent = 'Nested';
+    wrapper.append(nested);
+    menu.append(wrapper);
+    await open(button, menu);
+
+    nested.focus();
+    await afterDispatch();
+
+    expect([isOpen(menu), document.activeElement, items[0]]).toEqual([
+      true,
+      nested,
+      items[0],
+    ]);
+  });
+
+  // RD-147 property 3: focus that moves to no element, as when the window
+  // loses focus, leaves the menu open.
+  it('should stay open when focus moves from an item to no element', async () => {
+    const { button, menu, items } = createMenu();
+    await open(button, menu);
+    items[0]!.focus();
+
+    items[0]!.blur();
+    await afterDispatch();
+
+    expect([isOpen(menu), document.activeElement]).toEqual([
+      true,
+      document.body,
+    ]);
+  });
+
   it('should take no focus itself', () => {
     const { menu } = createMenu();
 
@@ -293,8 +330,9 @@ describe('mx-menu activation and closing', () => {
     expect(isOpen(menu)).toBe(true);
   });
 
-  // Stopping a `click` isn't cancelling it (#429 fp-2).
-  it('should close when a listener on the item stops the click', async () => {
+  // A `click` stopped before it reaches the menu closes nothing (RD-147,
+  // which inverts #429 fp-2).
+  it('should stay open when a listener on the item stops the click', async () => {
     const { button, menu, items } = createMenu();
     await open(button, menu);
     items[2]!.addEventListener('click', (event) => event.stopPropagation());
@@ -302,10 +340,10 @@ describe('mx-menu activation and closing', () => {
     await userEvent.click(items[2]!);
     await afterDispatch();
 
-    expect(isOpen(menu)).toBe(false);
+    expect(isOpen(menu)).toBe(true);
   });
 
-  it('should close when a capturing listener on the document stops the click', async () => {
+  it('should stay open when a capturing listener on the document stops the click', async () => {
     const { button, menu, items } = createMenu();
     await open(button, menu);
     const stop = (event: Event): void => event.stopPropagation();
@@ -317,7 +355,7 @@ describe('mx-menu activation and closing', () => {
     await userEvent.click(items[2]!);
     await afterDispatch();
 
-    expect(isOpen(menu)).toBe(false);
+    expect(isOpen(menu)).toBe(true);
   });
 
   it('should fire nothing at a pressed disabled item', async () => {
@@ -365,64 +403,38 @@ describe('mx-menu activation and closing', () => {
 });
 
 /**
- * Records each `click` listener that is added to the window during the test,
- * and reads whether each has ended: the menu ends its listener by its signal.
+ * Records the type of each listener that is added to the window or the
+ * document during the test.
  */
-function recordWindowListeners(): () => readonly boolean[] {
-  const spy = vi.spyOn(window, 'addEventListener');
+function recordGlobalListeners(): () => readonly string[] {
+  const spies = [window, document].map((target) =>
+    vi.spyOn(target, 'addEventListener'),
+  );
   onTestFinished(() => {
-    spy.mockRestore();
+    for (const spy of spies) {
+      spy.mockRestore();
+    }
   });
 
   return () =>
-    spy.mock.calls.flatMap(([type, , options]) =>
-      type === 'click' && typeof options === 'object' && options.signal
-        ? [options.signal.aborted]
-        : [],
+    spies.flatMap((spy, index) =>
+      spy.mock.calls.map(
+        ([type]) => `${index ? 'document' : 'window'}:${type}`,
+      ),
     );
 }
 
-// MN-D3: no listener on the window stays after the menu closes (#429
-// recheck-2 and recheck-3).
-describe('mx-menu listener on the window', () => {
-  it('should hold one while it is open', async () => {
-    const aborted = recordWindowListeners();
-    const { button, menu } = createMenu();
+// The menu listens to nothing outside its host (RD-147 property 1, #553).
+describe('mx-menu listeners outside its host', () => {
+  it('should add none to the window or the document while it opens and an item is pressed', async () => {
+    const added = recordGlobalListeners();
+    const { button, menu, items } = createMenu();
 
     await open(button, menu);
-
-    expect(aborted()).toEqual([false]);
-  });
-
-  it('should end it when it closes', async () => {
-    const aborted = recordWindowListeners();
-    const { button, menu } = createMenu();
-    await open(button, menu);
-
-    menu.hidePopover();
-
-    expect(aborted()).toEqual([true]);
-  });
-
-  it('should end it when it is removed while open', async () => {
-    const aborted = recordWindowListeners();
-    const { button, menu } = createMenu();
-    await open(button, menu);
-
-    menu.remove();
-
-    expect(aborted()).toEqual([true]);
-  });
-
-  it('should hold none when a listener cancels its opening', async () => {
-    const aborted = recordWindowListeners();
-    const { menu } = createMenu();
-    menu.addEventListener('beforetoggle', (event) => event.preventDefault());
-
-    menu.showPopover();
+    await userEvent.click(items[2]!);
     await afterDispatch();
 
-    expect([isOpen(menu), aborted()]).toEqual([false, [true]]);
+    expect([isOpen(menu), added()]).toEqual([false, []]);
   });
 });
 
@@ -532,6 +544,31 @@ describe('mx-menu composed by another element', () => {
     await userEvent.keyboard('{ArrowDown}');
 
     expect([document.activeElement, prevented]).toEqual([focusable, false]);
+  });
+
+  // A focusable descendant of slotted content that isn't an item is in the
+  // menu's flat tree, and the menu reads no ancestor to know it (RD-147
+  // property 3, #553).
+  it('should stay open when focus moves from an item to a descendant of foreign content', async () => {
+    const composing = createComposing(2);
+    const item = document.createElement('mx-menu-item');
+    item.textContent = 'Item';
+    const wrapper = document.createElement('div');
+    const nested = document.createElement('button');
+    nested.textContent = 'Nested';
+    wrapper.append(nested);
+    composing.prepend(item);
+    composing.append(wrapper);
+    await showMenu(composing.menu);
+    item.focus();
+
+    nested.focus();
+    await afterDispatch();
+
+    expect([isOpen(composing.menu), document.activeElement]).toEqual([
+      true,
+      nested,
+    ]);
   });
 
   // Content slotted through the composing element's slot is in the menu's

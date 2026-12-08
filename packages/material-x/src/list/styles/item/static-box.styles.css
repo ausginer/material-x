@@ -24,13 +24,26 @@
 }
 
 /*
+ * The primary area: `lead`, the content and `trail`, before `actions`. It
+ * gives `trail`'s percentage the part of the item before `actions`.
+ */
+.primary {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  align-self: stretch;
+  min-inline-size: 0;
+}
+
+/*
  * The item's spacing is margins of its shadow children rather than the host's
  * padding, because a page rule such as a universal reset beats `:host` and
  * none reaches the shadow tree.
  */
 .lead,
 .content,
-.trail {
+.trail,
+.actions {
   margin-block: var(--_top-space) var(--_bottom-space);
 }
 
@@ -52,5 +65,10 @@
 }
 
 .content:has(+ .trail:has-slotted) {
+  margin-inline-end: 0;
+}
+
+/* `actions` takes the trailing space, and the item's between-space before it. */
+:host:has(.actions:has-slotted) :is(.content, .trail) {
   margin-inline-end: 0;
 }

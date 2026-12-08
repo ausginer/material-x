@@ -1,0 +1,6 @@
+# verify on #614's merge 22d00cec4, run 48141232111 (pull_request), read 2026-12-08 with gh after it completed.
+scope     success   mode: full, because 22d00cec4's message carries no [noci]
+chromium  success   job 147743528544   Test Files 313 passed (313); parent-child.browser (27), parent-child-sequences.browser (4), button-group-first-frame.browser (4)
+firefox   success   job 147743528269   Test Files 218 passed | 1 skipped (219); the same three files, the same rows
+webkit    success   job 147743528739   Test Files 217 passed | 2 skipped (219); the same three files, the same rows
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

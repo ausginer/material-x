@@ -85,3 +85,22 @@
     border-inline-start: none;
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_notch-gap-inline-size: initial;
+    --_notched-outline-border: initial;
+    --_notched-outline-border-radius: initial;
+    --_notched-outline-end-width: initial;
+    --_notched-outline-notch-open: initial;
+    --_notched-outline-notch-padding: initial;
+    --_notched-outline-notch-scale: initial;
+    --_notched-outline-notch-width: initial;
+    --_notched-outline-start-width: initial;
+    --_notched-outline-transition-duration: initial;
+    --_notched-outline-transition-easing: initial;
+  }
+}

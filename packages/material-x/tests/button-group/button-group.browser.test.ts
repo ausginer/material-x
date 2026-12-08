@@ -387,6 +387,95 @@ describe('mx-connected-button-group roving tabindex', () => {
   });
 });
 
+/**
+ * Counts the reads of `activeElement` on a document or a shadow root other
+ * than `own` while `action` runs.
+ */
+function countForeignActiveElementReads(
+  own: ShadowRoot,
+  action: () => void,
+): number {
+  let reads = 0;
+  const restores = [Document.prototype, ShadowRoot.prototype].map(
+    (prototype) => {
+      const descriptor = Object.getOwnPropertyDescriptor(
+        prototype,
+        'activeElement',
+      )!;
+      Object.defineProperty(prototype, 'activeElement', {
+        ...descriptor,
+        get(this: DocumentOrShadowRoot) {
+          if (this !== own) {
+            reads += 1;
+          }
+
+          return descriptor.get!.call(this);
+        },
+      });
+
+      return () => {
+        Object.defineProperty(prototype, 'activeElement', descriptor);
+      };
+    },
+  );
+
+  try {
+    action();
+  } finally {
+    for (const restore of restores) {
+      restore();
+    }
+  }
+
+  return reads;
+}
+
+// The controller asks its items whether focus is in them, and reads the
+// focused element of no tree around the group (#554).
+describe.each(['document', 'shadow tree'] as const)(
+  'mx-connected-button-group value changed while a member has focus, in a %s (#554)',
+  (place) => {
+    async function mountGroup(): Promise<HTMLElement> {
+      const group = document.createElement('mx-connected-button-group');
+      group.append(...['one', 'two', 'three'].map(createSwitch));
+      group.setAttribute('value', 'one');
+
+      if (place === 'document') {
+        document.body.append(group);
+      } else {
+        const page = document.createElement('div');
+        page.attachShadow({ mode: 'open' }).append(group);
+        document.body.append(page);
+      }
+
+      await nextFrame();
+      (group.children[1] as HTMLElement).focus();
+
+      return group;
+    }
+
+    it('should read the focused element of no tree around the group', async () => {
+      const group = await mountGroup();
+
+      expect(
+        countForeignActiveElementReads(group.shadowRoot!, () => {
+          group.setAttribute('value', 'three');
+        }),
+      ).toBe(0);
+    });
+
+    it('should keep the tab stop on the focused member', async () => {
+      const group = await mountGroup();
+
+      group.setAttribute('value', 'three');
+
+      expect(
+        [...group.children].map((member) => getNativeButton(member).tabIndex),
+      ).toEqual([-1, 0, -1]);
+    });
+  },
+);
+
 // With more than one tab stop among the members, Tab from before the group
 // reaches the first of them and Shift+Tab from after it the last. Shift+Tab
 // reads first: focus entering a member gives it the tab stop and takes it from

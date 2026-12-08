@@ -194,6 +194,40 @@ export const Interactive = (): JSX.Element => (
   </mx-list>
 );
 
+export const MultiAction = (): JSX.Element => (
+  <mx-list>
+    <mx-list-button-item>
+      <mx-icon slot="lead">description</mx-icon>
+      Quarterly report
+      <span slot="support">Edited yesterday</span>
+      <mx-icon-button aria-label="Share" color="standard" slot="actions">
+        <mx-icon>share</mx-icon>
+      </mx-icon-button>
+      <mx-icon-button aria-label="More" color="standard" slot="actions">
+        <mx-icon>more_vert</mx-icon>
+      </mx-icon-button>
+    </mx-list-button-item>
+    <mx-list-link-item
+      href="https://m3.material.io/components/lists/overview"
+      selected
+    >
+      <mx-icon slot="lead">bookmark</mx-icon>
+      Current page item
+      <span slot="trail">12:30</span>
+      <mx-icon-button aria-label="Remove" color="standard" slot="actions">
+        <mx-icon>close</mx-icon>
+      </mx-icon-button>
+    </mx-list-link-item>
+    <mx-list-button-item disabled>
+      <mx-icon slot="lead">block</mx-icon>
+      Disabled item
+      <mx-icon-button aria-label="More" color="standard" slot="actions">
+        <mx-icon>more_vert</mx-icon>
+      </mx-icon-button>
+    </mx-list-button-item>
+  </mx-list>
+);
+
 export const Media = (): JSX.Element => (
   <mx-list>
     <mx-list-item>
@@ -282,6 +316,29 @@ export const DraggableButtons = (): JSX.Element => {
     <mx-sortable-list onreorder={onReorder}>
       {items.map((item) => (
         <mx-list-button-item key={item}>{item}</mx-list-button-item>
+      ))}
+    </mx-sortable-list>
+  );
+};
+
+export const DraggableButtonsWithHandles = (): JSX.Element => {
+  const [items, onReorder] = useOrder([
+    'Inbox',
+    'Starred',
+    'Sent',
+    'Drafts',
+    'Archive',
+  ]);
+
+  return (
+    <mx-sortable-list onreorder={onReorder}>
+      {items.map((item) => (
+        <mx-list-button-item key={item}>
+          {item}
+          <mx-icon data-handle slot="actions">
+            drag_handle
+          </mx-icon>
+        </mx-list-button-item>
       ))}
     </mx-sortable-list>
   );

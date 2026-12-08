@@ -2,7 +2,10 @@
  * The one build of the site per Vitest run, as the site projects' global
  * setup, so no row reads a stale build (`repo:RD-139` property 11). It waits
  * for material-x's build of the run, which the site imports, then runs what
- * `just build` runs: Astro's build, then Pagefind's index.
+ * `just build` runs: Astro's build, then Pagefind's index. The snapshot's rows
+ * also read the site's pages as Astro writes them without the snapshot, and
+ * the snapshot's fixture, built as the site is (`repo:RD-143`), under
+ * `tests/fixture/dist/`.
  *
  * Each engine's project evaluates this module in its own module runner, so the
  * first one starts the build and keeps it on the process's global object, and
@@ -19,18 +22,31 @@ declare module 'vitest' {
   export interface ProvidedContext {
     /** What the site's build reported if it failed, including its output. */
     siteBuildFailure: string | null;
+    /**
+     * The output of the build of the fixture's failing pages, or `null` if
+     * that build passed.
+     */
+    fixtureFailOutput: string | null;
   }
 }
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const BUILD = Symbol.for('@ydinjs/site: the build of this run');
 
+type Builds = Readonly<{
+  failure: string | null;
+  fixtureFailOutput: string | null;
+}>;
+
 /** Runs `command` in the site, and resolves with its failure, or `null`. */
-function run(command: readonly string[]): Promise<string | null> {
+function run(
+  command: readonly string[],
+  env: Readonly<Record<string, string>> = {},
+): Promise<string | null> {
   return new Promise((done) => {
     const child = spawn(command[0]!, command.slice(1), {
       cwd: ROOT,
-      env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
+      env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', ...env },
     });
     let output = '';
 
@@ -55,23 +71,72 @@ function run(command: readonly string[]): Promise<string | null> {
   });
 }
 
-async function build(): Promise<string | null> {
+/** Runs `astro build`, into `outDir` when it is given. */
+function astroBuild(
+  { root, outDir }: Readonly<{ root?: string; outDir?: string }>,
+  env: Readonly<Record<string, string>> = {},
+): Promise<string | null> {
+  return run(
+    [
+      'aube',
+      'exec',
+      '--',
+      'astro',
+      'build',
+      ...(root ? ['--root', root] : []),
+      ...(outDir ? ['--outDir', outDir] : []),
+    ],
+    env,
+  );
+}
+
+const FIXTURE = 'tests/fixture';
+const OFF = { MX_SNAPSHOT: 'off' };
+
+async function build(): Promise<Builds> {
   const materialXFailure = await buildMaterialX();
 
   if (materialXFailure) {
-    return `material-x's build failed\n${materialXFailure}`;
+    return {
+      failure: `material-x's build failed\n${materialXFailure}`,
+      fixtureFailOutput: null,
+    };
   }
 
-  return (
-    (await run(['aube', 'exec', '--', 'astro', 'build'])) ??
-    (await run(['aube', 'exec', '--', 'pagefind', '--site', 'dist']))
-  );
+  const failure =
+    (await astroBuild({})) ??
+    (await run(['aube', 'exec', '--', 'pagefind', '--site', 'dist'])) ??
+    (await astroBuild({ outDir: `${FIXTURE}/dist/site-astro` }, OFF)) ??
+    (await astroBuild(
+      { root: FIXTURE, outDir: 'dist/pass' },
+      { SNAPSHOT_FIXTURE: 'pass' },
+    )) ??
+    (await astroBuild(
+      { root: FIXTURE, outDir: 'dist/pass-astro' },
+      { SNAPSHOT_FIXTURE: 'pass', ...OFF },
+    )) ??
+    (await astroBuild(
+      { root: FIXTURE, outDir: 'dist/fail-astro' },
+      { SNAPSHOT_FIXTURE: 'fail', ...OFF },
+    ));
+
+  return {
+    failure,
+    fixtureFailOutput: failure
+      ? null
+      : await astroBuild(
+          { root: FIXTURE, outDir: 'dist/fail' },
+          { SNAPSHOT_FIXTURE: 'fail' },
+        ),
+  };
 }
 
 export async function setup(project: TestProject): Promise<void> {
   const shared = globalThis as typeof globalThis &
-    Partial<Record<typeof BUILD, Promise<string | null>>>;
+    Partial<Record<typeof BUILD, Promise<Builds>>>;
 
   shared[BUILD] ??= build();
-  project.provide('siteBuildFailure', await shared[BUILD]);
+  const { failure, fixtureFailOutput } = await shared[BUILD];
+  project.provide('siteBuildFailure', failure);
+  project.provide('fixtureFailOutput', fixtureFailOutput);
 }

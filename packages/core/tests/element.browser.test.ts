@@ -238,10 +238,24 @@ describe('ControlledElement', () => {
       use(h, { formStateRestore: secondFormStateRestore });
     }, FormHost);
 
-    h.formStateRestoreCallback();
+    h.formStateRestoreCallback('state', 'restore');
 
     expect(firstFormStateRestore).toHaveBeenCalledOnce();
     expect(secondFormStateRestore).toHaveBeenCalledOnce();
+  });
+
+  it('should pass the restored state and its mode to formStateRestore hooks (#214)', () => {
+    const formStateRestore = vi.fn();
+    const state = new FormData();
+    state.append('text', 'typed');
+
+    const h = host((h) => {
+      use(h, { formStateRestore });
+    }, FormHost);
+
+    h.formStateRestoreCallback(state, 'restore');
+
+    expect(formStateRestore).toHaveBeenCalledWith(state, 'restore');
   });
 
   it('should return the same ElementInternals instance for the same host', () => {

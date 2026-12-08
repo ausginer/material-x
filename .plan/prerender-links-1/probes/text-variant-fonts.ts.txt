@@ -1,0 +1,39 @@
+// Architect's probe for #612's text variant: PL-3's pair, held against upgraded,
+// counted per round, with the site's remote fonts let through or refused.
+// Usage: node probe.ts <rounds> <width> <path> <state> <block:0|1>
+import type { Browser, BrowserContextOptions } from 'playwright';
+import { serveSite } from '/workspaces/worktrees/h/packages/site/tests/support/serve.ts';
+import { DIST, launchBrowser } from '/workspaces/worktrees/h/packages/site/tests/support/site.ts';
+import { compareImages, openState, readBoxes } from '/workspaces/worktrees/h/packages/site/tests/support/snapshot.ts';
+
+const [rounds, width, path, state, block] = process.argv.slice(2);
+const browser: Browser = await launchBrowser();
+const newContext = browser.newContext.bind(browser);
+const requests = { font: 0, failed: 0 };
+browser.newContext = async (options?: BrowserContextOptions) => {
+  const context = await newContext(options);
+  await context.route(/fonts\.(googleapis|gstatic)\.com/u, async (route) => {
+    requests.font += 1;
+    if (block === '1') await route.abort();
+    else await route.continue();
+  });
+  context.on('requestfailed', (r) => { if (/fonts\./u.test(r.url())) requests.failed += 1; });
+  return context;
+};
+const server = await serveSite(DIST);
+const url = `${server.url}${path}`;
+let differ = 0;
+const keys = new Set<string>();
+for (let round = 0; round < Number(rounds); round += 1) {
+  const [before, after] = await Promise.all([
+    openState(browser, url, state as 'held' | 'off', { width: Number(width), height: 900 }),
+    openState(browser, url, 'on', { width: Number(width), height: 900 }),
+  ]);
+  const [boxes, a, b] = await Promise.all([after.evaluate(readBoxes), before.screenshot({ fullPage: true }), after.screenshot({ fullPage: true })]);
+  const images = compareImages(a, b, boxes);
+  if (images.length) { differ += 1; for (const k of images) keys.add(k); }
+  await Promise.all([before.context().close(), after.context().close()]);
+}
+console.log(JSON.stringify({ pid: process.pid, block, rounds: Number(rounds), differ, keys: [...keys], requests }));
+await browser.close();
+await server.close();

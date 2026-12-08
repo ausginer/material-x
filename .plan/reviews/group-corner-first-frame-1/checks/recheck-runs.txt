@@ -1,0 +1,173 @@
+# #614's recheck at a2bd71be1 (source at 49b8701f8), slot e, detached, 2026-12-07, after aube install and just _package-builds (core rebuilt).
+# probes/recheck.sh <engine> <label> [main|upgrade|silent|bubble], one engine at a time: the first-frame and parent-child files, the feature proof's probe, and the scale probe (median of 3 innerHTML insertions of N children into a connected parent).
+# Other slots' Vitest runs were live on the machine, so the timings are indicative; WebKit's vary most.
+# The first Chromium 'upgrade' run ran the scale probe and was stopped after 1193 s; with the loop back, each of N reads walks every child. The Chromium 'upgrade' and 'bubble' lines are from a rerun without the scale probe under 'upgrade'. WebKit's head run failed the scale probe's own row, past its time limit, after it printed.
+
+== chromium, head: 11 s
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+  PROBE innerHTML transitions []
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 6 ms, 500: 54 ms, 1000: 149 ms
+  mx-sortable-list 100: 3 ms, 500: 24 ms, 1000: 66 ms
+  mx-navigation-rail 100: 6 ms, 500: 34 ms, 1000: 95 ms
+  mx-connected-button-group 100: 12 ms, 500: 135 ms, 1000: 774 ms
+== chromium, mutated (main): 9 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 31 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 4 ms, 500: 8 ms, 1000: 11 ms
+  mx-sortable-list 100: 3 ms, 500: 7 ms, 1000: 15 ms
+  mx-navigation-rail 100: 6 ms, 500: 14 ms, 1000: 36 ms
+  mx-connected-button-group 100: 6 ms, 500: 15 ms, 1000: 29 ms
+== chromium, mutated (upgrade): stopped at 1193 s, see the rerun below
+== chromium, mutated (silent): 8 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 30 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 2 ms, 500: 5 ms, 1000: 12 ms
+  mx-sortable-list 100: 2 ms, 500: 10 ms, 1000: 12 ms
+  mx-navigation-rail 100: 5 ms, 500: 9 ms, 1000: 19 ms
+  mx-connected-button-group 100: 3 ms, 500: 13 ms, 1000: 25 ms
+.plan/reviews/group-corner-first-frame-1/probes/recheck.sh: line 44: syntax error near unexpected token `)'
+== firefox, head: 20 s
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+  PROBE innerHTML transitions []
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 11 ms, 500: 90 ms, 1000: 318 ms
+  mx-sortable-list 100: 13 ms, 500: 36 ms, 1000: 125 ms
+  mx-navigation-rail 100: 5 ms, 500: 34 ms, 1000: 116 ms
+  mx-connected-button-group 100: 8 ms, 500: 93 ms, 1000: 355 ms
+== firefox, mutated (main): 17 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 31 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 4 ms, 500: 23 ms, 1000: 22 ms
+  mx-sortable-list 100: 7 ms, 500: 16 ms, 1000: 28 ms
+  mx-navigation-rail 100: 11 ms, 500: 22 ms, 1000: 48 ms
+  mx-connected-button-group 100: 9 ms, 500: 37 ms, 1000: 34 ms
+== firefox, mutated (upgrade): 13 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 32 passed (33)
+  PROBE innerHTML transitions []
+  PROBE order ["in-undefined constructed inside useChildren","in-undefined connected inside useChildren","in-member constructed inside useChildren","in-member connected inside useChildren"]
+== firefox, mutated (silent): 19 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 30 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 6 ms, 500: 9 ms, 1000: 18 ms
+  mx-sortable-list 100: 3 ms, 500: 12 ms, 1000: 23 ms
+  mx-navigation-rail 100: 4 ms, 500: 14 ms, 1000: 26 ms
+  mx-connected-button-group 100: 4 ms, 500: 21 ms, 1000: 57 ms
+== firefox, mutated (bubble): 32 s
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 30 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 3 ms, 500: 11 ms, 1000: 21 ms
+  mx-sortable-list 100: 6 ms, 500: 33 ms, 1000: 33 ms
+  mx-navigation-rail 100: 5 ms, 500: 29 ms, 1000: 28 ms
+  mx-connected-button-group 100: 11 ms, 500: 25 ms, 1000: 47 ms
+== webkit, head: 52 s
+  × tests/reviewer-scale-probe.browser.test.ts:22 > times innerHTML of N children into a connected parent
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 33 passed (34)
+  PROBE innerHTML transitions []
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 31 ms, 500: 386 ms, 1000: 1171 ms
+  mx-sortable-list 100: 37 ms, 500: 344 ms, 1000: 1209 ms
+  mx-navigation-rail 100: 49 ms, 500: 356 ms, 1000: 1191 ms
+  mx-connected-button-group 100: 54 ms, 500: 642 ms, 1000: 604 ms
+== webkit, mutated (main): 63 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 31 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 24 ms, 500: 174 ms, 1000: 598 ms
+  mx-sortable-list 100: 12 ms, 500: 101 ms, 1000: 401 ms
+  mx-navigation-rail 100: 30 ms, 500: 160 ms, 1000: 586 ms
+  mx-connected-button-group 100: 29 ms, 500: 179 ms, 1000: 642 ms
+== webkit, mutated (upgrade): 33 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 32 passed (33)
+  PROBE innerHTML transitions []
+  PROBE order ["in-undefined constructed inside useChildren","in-undefined connected inside useChildren","in-member constructed inside useChildren","in-member connected inside useChildren"]
+== webkit, mutated (silent): 13 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 30 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 3 ms, 500: 34 ms, 1000: 107 ms
+  mx-sortable-list 100: 5 ms, 500: 32 ms, 1000: 100 ms
+  mx-navigation-rail 100: 8 ms, 500: 37 ms, 1000: 128 ms
+  mx-connected-button-group 100: 9 ms, 500: 34 ms, 1000: 115 ms
+== webkit, mutated (bubble): 23 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 30 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 7 ms, 500: 39 ms, 1000: 156 ms
+  mx-sortable-list 100: 8 ms, 500: 61 ms, 1000: 199 ms
+  mx-navigation-rail 100: 12 ms, 500: 81 ms, 1000: 257 ms
+  mx-connected-button-group 100: 13 ms, 500: 86 ms, 1000: 220 ms
+
+# Rerun:
+== chromium, mutated (upgrade): 12 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:137 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 32 passed (33)
+  PROBE innerHTML transitions []
+  PROBE order ["in-undefined constructed inside useChildren","in-undefined connected inside useChildren","in-member constructed inside useChildren","in-member connected inside useChildren"]
+== chromium, mutated (bubble): 11 s
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:84 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+  × tests/button-group/button-group-first-frame.browser.test.ts:95 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's style as it inserts the group through innerHTML
+  × tests/parent-child.browser.test.ts:270 > slotted content that is no child > should become a child of a button group once it is defined
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 30 passed (34)
+  PROBE innerHTML transitions ["mx-button border-bottom-left-radius","mx-button border-bottom-left-radius","mx-button border-bottom-right-radius","mx-button border-top-left-radius","mx-button border-top-left-radius","mx-button border-top-right-radius","mx-icon-button border-bottom-right-radius","mx-icon-button border-top-right-radius"]
+  PROBE order ["in-member constructed","in-member connected","in-undefined constructed","in-undefined connected"]
+  mx-select 100: 2 ms, 500: 13 ms, 1000: 21 ms
+  mx-sortable-list 100: 4 ms, 500: 10 ms, 1000: 19 ms
+  mx-navigation-rail 100: 4 ms, 500: 19 ms, 1000: 44 ms
+  mx-connected-button-group 100: 3 ms, 500: 12 ms, 1000: 58 ms
+
+== chromium, a2bd71be1, unmutated: --project 'browser*' --project 'spec*' tests/button tests/button-group tests/list tests/select tests/navigation tests/parent-child*.browser.test.ts
+ Test Files  48 passed (48)
+      Tests  2733 passed | 1 skipped (2734)

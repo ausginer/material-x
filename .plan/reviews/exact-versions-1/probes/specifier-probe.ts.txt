@@ -1,0 +1,38 @@
+// Feature proof of #649: how the check reads specifiers that its rows don't name.
+// Run as a .ts copy in .scripts/: node <copy>.ts
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkExactVersions } from './exact-versions.ts';
+
+const cases: Record<string, object> = {
+  namedCatalog: { devDependencies: { react: 'catalog:foo' } },
+  defaultCatalog: { devDependencies: { react: 'catalog:default' } },
+  aliasNoVersion: { devDependencies: { ts: 'npm:typescript' } },
+  scopedAliasExact: { devDependencies: { ts: 'npm:@typescript/native-preview@7.0.0-dev.1' } },
+  workspaceProtocol: { dependencies: { '@ydinjs/core': 'workspace:*' } },
+  fileProtocol: { dependencies: { x: 'file:../x' } },
+  equalsVersion: { dependencies: { x: '=1.2.3' } },
+  vPrefix: { dependencies: { x: 'v1.2.3' } },
+  buildMetadata: { dependencies: { x: '1.2.3+build.1' } },
+  gitUrl: { dependencies: { x: 'github:owner/repo#v1.2.3' } },
+};
+for (const [name, fields] of Object.entries(cases)) {
+  const root = await mkdtemp(join(tmpdir(), 'probe-'));
+  await mkdir(join(root, 'packages/a'), { recursive: true });
+  await writeFile(join(root, 'package.json'), JSON.stringify({ workspaces: ['packages/*'], aube: { catalog: { react: '19.3.1' } } }));
+  await writeFile(join(root, 'packages/a/package.json'), JSON.stringify({ name: 'a', ...fields }));
+  const refusals = await checkExactVersions(root);
+  console.log(`${name}: ${JSON.stringify(Object.values(fields)[0])} -> ${refusals.length ? 'refused' : 'passes'}`);
+  await rm(root, { recursive: true, force: true });
+}
+{
+  const root = await mkdtemp(join(tmpdir(), 'probe-'));
+  await writeFile(join(root, 'package.json'), JSON.stringify({ workspaces: [], overrides: { foo: { bar: '^1' } } }));
+  try {
+    console.log(`nestedOverride: {"foo":{"bar":"^1"}} -> ${JSON.stringify(await checkExactVersions(root))}`);
+  } catch (error) {
+    console.log(`nestedOverride: {"foo":{"bar":"^1"}} -> throws ${(error as Error).name}: ${(error as Error).message}`);
+  }
+  await rm(root, { recursive: true, force: true });
+}

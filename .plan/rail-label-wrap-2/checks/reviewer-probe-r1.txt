@@ -1,0 +1,25 @@
+# The reviewer's probes/reviewer-rail-probe.browser.test.ts, at d7a1afa7e, in each engine (implementer, 2026-12-07).
+== chromium
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== firefox
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P3 collapse from half an expansion: rail [97,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+== webkit
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]

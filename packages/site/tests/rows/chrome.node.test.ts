@@ -152,11 +152,16 @@ type Navigation = Readonly<{
   fabWidth: number | null;
 }>;
 
-/** The width of an element's box, or of its shadow root's first element's. */
+/**
+ * The width of an element's box, or of the first element of its shadow root
+ * after the root's style elements.
+ */
 function readDrawnWidth(element: Element): number {
   const drawn =
     getComputedStyle(element).display === 'contents'
-      ? element.shadowRoot!.firstElementChild!
+      ? [...element.shadowRoot!.children].find(
+          ({ localName }) => localName !== 'style',
+        )!
       : element;
 
   return Math.round(drawn.getBoundingClientRect().width);
@@ -332,8 +337,8 @@ type Edges = readonly [number, number, number, number] | null;
 
 /**
  * Each chrome part's edges, keyed by its selector and index. A host that is
- * `display: contents` is measured by its shadow root's first element, which
- * draws it.
+ * `display: contents` is measured by its shadow root's first element after the
+ * root's style elements, which draws it.
  */
 function readChromeBoxes(page: Page): Promise<Record<string, Edges>> {
   return page.evaluate((selectors) => {
@@ -346,7 +351,9 @@ function readChromeBoxes(page: Page): Promise<Record<string, Edges>> {
         const { display } = getComputedStyle(element);
         const drawn =
           display === 'contents'
-            ? element.shadowRoot!.firstElementChild!
+            ? [...element.shadowRoot!.children].find(
+                ({ localName }) => localName !== 'style',
+              )!
             : element;
         const { left, top, right, bottom } = drawn.getBoundingClientRect();
 

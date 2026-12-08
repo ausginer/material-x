@@ -90,10 +90,26 @@ export async function whenFontsReady(): Promise<void> {
   await document.fonts.ready;
 }
 
+/** The shadow roots in `node`'s subtree, its own and nested ones included. */
+function shadowRootsUnder(node: Node): ShadowRoot[] {
+  const roots: ShadowRoot[] = [];
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT);
+
+  for (let current: Node | null = node; current; current = walker.nextNode()) {
+    const root = (current as Element).shadowRoot;
+
+    if (root) {
+      roots.push(root, ...shadowRootsUnder(root));
+    }
+  }
+
+  return roots;
+}
+
 /**
- * Fast-forwards the finite animations inside `element`'s shadow root to their
- * end state, so a raster captures the settled rendering rather than a frame
- * mid-flight.
+ * Fast-forwards the finite animations of `element`, of its subtree and of
+ * every shadow tree under it, nested ones included, to their end state, so a
+ * raster captures the settled rendering rather than a frame mid-flight.
  *
  * Reveal animations (the checkbox `check-reveal`) declare their final frame in
  * `@keyframes` and hold it with `forwards`, so the end state does not exist
@@ -101,27 +117,56 @@ export async function whenFontsReady(): Promise<void> {
  * revealed glyph. Two details make this necessary rather than optional: the
  * shared fixture's `animation: none` rule cannot reach these, because
  * `.mx-test-fixture *` does not match through a shadow boundary; and
- * `Document.getAnimations()` does not report them, so the shadow root has to be
- * asked directly. Infinite animations are skipped — `finish()` throws on them,
- * and they have no end state to settle to.
+ * `Document.getAnimations()` does not report them, so each shadow root has to
+ * be asked directly. Infinite animations are skipped — `finish()` throws on
+ * them, and they have no end state to settle to — and so are finished ones
+ * that a `forwards` fill keeps in the list.
+ *
+ * It first lets the task that built the fixture end. A component that reads
+ * its slot in a microtask, as the connected button group gives its end
+ * members their outer corners, changes their style then, and a style read
+ * before it would start transitions toward that change.
+ *
+ * A shadow root lists only the animations whose target is in its own tree, and
+ * a host is in the tree that holds it. So the element's own read is what
+ * reaches the transitions of its host and of its light subtree, such as the
+ * `--_level` transition that a FAB's `:host` rule declares.
+ *
+ * It reads again until a read finds nothing. No material-x element starts an
+ * animation when another finishes. The re-read keeps the result settled when
+ * one does, and for that reason no row shows it.
  */
 export async function settleAnimations(element: HTMLElement): Promise<void> {
-  const root = element.shadowRoot;
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve);
+  });
 
-  if (!root) {
-    return;
-  }
+  for (;;) {
+    const running = [element, ...shadowRootsUnder(element)]
+      .flatMap((target) =>
+        target instanceof ShadowRoot
+          ? target.getAnimations()
+          : target.getAnimations({ subtree: true }),
+      )
+      .filter(
+        (animation) =>
+          animation.playState !== 'finished' &&
+          animation.effect?.getComputedTiming().iterations !== Infinity,
+      );
 
-  await Promise.all(
-    root.getAnimations().map(async (animation) => {
-      if (animation.effect?.getComputedTiming().iterations === Infinity) {
-        return;
-      }
+    if (running.length === 0) {
+      return;
+    }
 
+    for (const animation of running) {
       animation.finish();
-      await animation.finished;
-    }),
-  );
+    }
+
+    // oxlint-disable-next-line no-await-in-loop -- each read follows the last
+    await Promise.all(
+      running.map(async (animation) => await animation.finished),
+    );
+  }
 }
 
 /**

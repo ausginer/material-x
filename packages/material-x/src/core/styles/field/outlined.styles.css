@@ -141,3 +141,21 @@
     --_notched-outline-border: var(--_outline-width) solid GrayText;
   }
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_container-shape: initial;
+    --_label-populated-padding: initial;
+    --_leading-icon-gap: initial;
+    --_leading-icon-size-actual: initial;
+    --_outline-color: initial;
+    --_outline-opacity: initial;
+    --_outline-transition-duration: initial;
+    --_outline-transition-easing: initial;
+    --_outline-width: initial;
+    --_outline-width-max: initial;
+  }
+}

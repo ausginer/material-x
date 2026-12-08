@@ -81,19 +81,27 @@
 }
 
 /*
- * As `mx-card`'s slot: `RF-122`'s two resets, and the radius it passes on. It
- * is the grid's one item, a box of its own, so the content's margins stay
- * inside the card as in `mx-card`'s `flow-root` host.
+ * As `mx-card`'s slot, it passes the card's radius on. It is the grid's one
+ * item, a box of its own, so the content's margins stay inside the card as in
+ * `mx-card`'s `flow-root` host.
  */
 slot {
-  --_level: 0;
   display: flow-root;
-  --_container-color: initial;
-
   border-radius: inherit;
 }
 
 /* As on `mx-card`: a horizontal `mx-divider` reaches the card's edges. */
 ::slotted(mx-divider:not(:state(vertical))) {
   margin-inline: calc(-1 * var(--md-card-padding-inline, 16px));
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_focus-outline-color: initial;
+    --_outline-color: initial;
+    --_outline-width: initial;
+  }
 }

@@ -1,0 +1,29 @@
+# verify on #637's head 2283b0810, run 47929184551 (pull_request), read 2026-12-07 with gh after it completed.
+verify: success; mode: full, because the range changes paths that are neither records nor Markdown
+chromium: Test Files  312 passed (312)
+firefox: Test Files  217 passed | 1 skipped (218)
+webkit: Test Files  216 passed | 2 skipped (218)
+measurements, static, docs, system-deps (3): success; records, deploy: skipped
+
+# The size report comment on #637, drag rows, columns as the comment prints them:
+| Package | Row | Brotli | Base | Change | Limit | gzip |
+| drag | draggable alone | 2189 | 2189 | 0 | 2189 | 2422 |
+| drag | draggable + lift | 4054 | 4054 | 0 | 4054 | 4489 |
+| drag | example: resize handle | 3265 | 3265 | 0 | 3265 | 3607 |
+| drag | example: drop zone | 4694 | 4694 | 0 | 4694 | 5187 |
+| drag | example: canvas group | 3261 | 3261 | 0 | 3261 | 3573 |
+| drag | freeDrag | 5115 | 5115 | 0 | 5115 | 5656 |
+| drag | freeDrag + bounds + landing | 5583 | 5583 | 0 | 5583 | 6171 |
+| drag | sortable + y | 6782 | 6782 | 0 | 6782 | 7493 |
+| drag | sortable + xy | 6727 | 6727 | 0 | 6727 | 7451 |
+| drag | complete | 7647 | 7647 | 0 | 7647 | 8459 |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of draggable alone | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of draggable + lift | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of example: resize handle | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of example: drop zone | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of example: canvas group | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of freeDrag | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of freeDrag + bounds + landing | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of sortable + y | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of sortable + xy | passed |
+| drag:DRI-18 module graphs and size should satisfy the ceiling and control of complete | passed |

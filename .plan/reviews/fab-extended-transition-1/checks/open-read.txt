@@ -1,0 +1,25 @@
+# Feature proof of #604 at d18b9e790: probes/open-read.browser.test.ts.txt, copied to packages/material-x/tests/fab/,
+# run with MX_TEST_ENGINES=<engine> aube exec just test <file>, then deleted. An mx-fab goes from `closed` to `open`, or
+# back, one frame after it connects. The shadow root's running CSSTransitions are read right after the attribute
+# change (sync, as the rows do), after getComputedStyle on the anchor (flush), after document.getAnimations()
+# (document), and after a frame. The probe reports its lines through an assertion that fails on purpose.
+== chromium
+  opens, read sync: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  opens, read flush: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  opens, read document: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  opens, read frame: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read sync: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read flush: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read document: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read frame: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+== firefox
+  opens, read sync: []
+  opens, read flush: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  opens, read document: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  opens, read frame: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read sync: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read flush: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read document: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+  closes, read frame: [host:column-gap host:grid-template-columns host:row-gap label:opacity]
+== webkit
+  (each line as in chromium)

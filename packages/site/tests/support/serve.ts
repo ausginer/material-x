@@ -1,6 +1,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { extname, join, normalize } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 
 const BASE = '/material-x/';
 
@@ -11,6 +12,15 @@ const TYPES: Readonly<Record<string, string>> = {
   '.json': 'application/json',
   '.txt': 'text/plain',
 };
+
+export type ServeOptions = Readonly<{
+  /**
+   * Sends each HTML page in parts, cut at the offsets that this returns for
+   * the page's text, with a pause of `pause` ms after each part.
+   */
+  splitPage?: (html: string) => readonly number[];
+  pause?: number;
+}>;
 
 export type SiteServer = Readonly<{
   /** The site's address, ending in the base path. */
@@ -28,34 +38,58 @@ async function resolveFile(root: string, path: string): Promise<string> {
 
 /**
  * Serves the built site at its base path, as GitHub Pages does: a directory
- * serves its `index.html`, and a missing file serves `404.html` with 404.
+ * serves its `index.html`, and a missing file serves `404.html` with 404, or
+ * nothing when the build has none.
  */
-export async function serveSite(root: string): Promise<SiteServer> {
+export async function serveSite(
+  root: string,
+  base: string = BASE,
+  { splitPage, pause = 0 }: ServeOptions = {},
+): Promise<SiteServer> {
   const requests: string[] = [];
   const server: Server = createServer((request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost');
 
-    if (!pathname.startsWith(BASE)) {
+    if (!pathname.startsWith(base)) {
       response.writeHead(404).end();
       return;
     }
 
-    const path = decodeURIComponent(pathname.slice(BASE.length));
+    const path = decodeURIComponent(pathname.slice(base.length));
     requests.push(path);
 
     void resolveFile(root, path)
       .then(async (file) => {
         const body = await readFile(file);
-        response
-          .writeHead(200, {
-            'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
-          })
-          .end(body);
+        response.writeHead(200, {
+          'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+        });
+
+        if (!splitPage || extname(file) !== '.html') {
+          response.end(body);
+          return;
+        }
+
+        const html = body.toString('utf8');
+        let start = 0;
+
+        // Each part as soon as it is written, so that the engine parses and
+        // draws it before the next one arrives.
+        response.socket?.setNoDelay(true);
+
+        for (const end of [...splitPage(html), html.length]) {
+          response.write(html.slice(start, end));
+          start = end;
+          // oxlint-disable-next-line no-await-in-loop -- a pause after each part
+          await setTimeout(pause);
+        }
+
+        response.end();
       })
       .catch(async () => {
         response
           .writeHead(404, { 'content-type': 'text/html' })
-          .end(await readFile(join(root, '404.html')));
+          .end(await readFile(join(root, '404.html')).catch(() => ''));
       });
   });
 
@@ -67,7 +101,7 @@ export async function serveSite(root: string): Promise<SiteServer> {
   const port = typeof address === 'object' && address ? address.port : 0;
 
   return {
-    url: `http://127.0.0.1:${port}${BASE}`,
+    url: `http://127.0.0.1:${port}${base}`,
     requests,
     close: () =>
       new Promise((resolve, reject) => {

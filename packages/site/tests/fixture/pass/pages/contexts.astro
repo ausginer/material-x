@@ -1,0 +1,152 @@
+---
+// PL-3's contexts: each variant that the link elements' attributes choose,
+// and a navigation item in a collapsed rail, an expanded rail and a bar.
+const BUTTON_COLORS = [undefined, 'outlined', 'elevated', 'text', 'tonal'];
+const ICON_BUTTON_COLORS = [undefined, 'outlined', 'tonal', 'standard'];
+const SIZES = ['xsmall', undefined, 'medium', 'large', 'xlarge'];
+const FAB_SIZES = [undefined, 'medium', 'large'];
+const FAB_EXTENDED = [undefined, 'open', 'closed'];
+const CARD_VARIANTS = [undefined, 'elevated', 'outlined'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contexts</title>
+    <style>
+      body {
+        margin: 8px;
+        font-family: sans-serif;
+      }
+      section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 8px;
+        margin-block-end: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      {BUTTON_COLORS.map((color) =>
+        SIZES.map((size) => (
+          <mx-link-button href="/fixture/links/" color={color} size={size}>
+            Link
+          </mx-link-button>
+        )),
+      )}
+      <mx-link-button href="/fixture/links/" shape="square">
+        Square
+      </mx-link-button>
+    </section>
+    <section>
+      {ICON_BUTTON_COLORS.map((color) =>
+        SIZES.map((size) => (
+          <mx-link-icon-button
+            href="/fixture/links/"
+            color={color}
+            size={size}
+            aria-label="Links"
+          >
+            <mx-icon>star</mx-icon>
+          </mx-link-icon-button>
+        )),
+      )}
+      <mx-link-icon-button
+        href="/fixture/links/"
+        shape="square"
+        aria-label="Square"
+      >
+        <mx-icon>star</mx-icon>
+      </mx-link-icon-button>
+      <mx-link-icon-button
+        href="/fixture/links/"
+        width="wide"
+        aria-label="Wide"
+      >
+        <mx-icon>star</mx-icon>
+      </mx-link-icon-button>
+      <mx-link-icon-button
+        href="/fixture/links/"
+        width="narrow"
+        aria-label="Narrow"
+      >
+        <mx-icon>star</mx-icon>
+      </mx-link-icon-button>
+    </section>
+    <section>
+      {FAB_EXTENDED.map((extended) =>
+        FAB_SIZES.map((size) => (
+          <mx-link-fab
+            href="/fixture/links/"
+            extended={extended}
+            size={size}
+            aria-label="Links"
+          >
+            <mx-icon slot="icon">add</mx-icon>
+            Links
+          </mx-link-fab>
+        )),
+      )}
+    </section>
+    <section>
+      {CARD_VARIANTS.map((variant) => (
+        <mx-link-card href="/fixture/links/" variant={variant}>
+          A card
+        </mx-link-card>
+      ))}
+    </section>
+    <mx-list>
+      <mx-list-link-item href="/fixture/links/">Unselected</mx-list-link-item>
+      <mx-list-link-item href="/fixture/links/" selected>
+        Selected
+      </mx-list-link-item>
+    </mx-list>
+    <section>
+      <mx-navigation-rail aria-label="Collapsed">
+        <mx-navigation-item href="/fixture/links/">
+          <mx-icon slot="icon">home</mx-icon>
+          Unselected
+        </mx-navigation-item>
+        <mx-navigation-item href="/fixture/links/" selected>
+          <mx-icon slot="icon">star</mx-icon>
+          Selected
+        </mx-navigation-item>
+      </mx-navigation-rail>
+      <mx-navigation-rail aria-label="Expanded" expanded>
+        <mx-navigation-item href="/fixture/links/">
+          <mx-icon slot="icon">home</mx-icon>
+          Unselected
+        </mx-navigation-item>
+        <mx-navigation-item href="/fixture/links/" selected>
+          <mx-icon slot="icon">star</mx-icon>
+          Selected
+        </mx-navigation-item>
+      </mx-navigation-rail>
+    </section>
+    <mx-navigation-bar aria-label="Bar">
+      <mx-navigation-item href="/fixture/links/">
+        <mx-icon slot="icon">home</mx-icon>
+        Unselected
+      </mx-navigation-item>
+      <mx-navigation-item href="/fixture/links/" selected>
+        <mx-icon slot="icon">star</mx-icon>
+        Selected
+      </mx-navigation-item>
+    </mx-navigation-bar>
+    <script>
+      import '@ydinjs/material-x/button/link-button.js';
+      import '@ydinjs/material-x/button/link-icon-button.js';
+      import '@ydinjs/material-x/card/link-card.js';
+      import '@ydinjs/material-x/fab/link-fab.js';
+      import '@ydinjs/material-x/icon/icon.js';
+      import '@ydinjs/material-x/list/list.js';
+      import '@ydinjs/material-x/list/list-link-item.js';
+      import '@ydinjs/material-x/navigation/navigation-bar.js';
+      import '@ydinjs/material-x/navigation/navigation-item.js';
+      import '@ydinjs/material-x/navigation/navigation-rail.js';
+    </script>
+  </body>
+</html>

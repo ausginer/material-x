@@ -1,0 +1,35 @@
+# #612, PL-3's text variant: the architect's probe, probes/text-variant-fonts.ts.txt, 2026-12-07, at 2d65e0f82 in slot h,
+# run with node from packages/site against slot h's dist (built at 2d65e0f82: roots declare shadowrootdelegatesfocus).
+# Each round opens PL-3's pair, the page in its state and the upgraded page, and compares their images with compareImages, once.
+# Four probes run at once, 15 rounds each. block 0: requests to fonts.googleapis.com and fonts.gstatic.com go through
+# (the network answered, 0 failed); block 1: they are aborted (the pages draw with fallback fonts).
+# "font" counts the font requests routed, "failed" those that failed.
+== Chromium, /components/ at 800px, held, two batches each
+chromium {"block":"0","rounds":15,"differ":1,"requests":{"font":180,"failed":0}}
+chromium {"block":"0","rounds":15,"differ":2,"requests":{"font":180,"failed":0}}
+chromium {"block":"0","rounds":15,"differ":1,"requests":{"font":180,"failed":0}}
+chromium {"block":"0","rounds":15,"differ":0,"requests":{"font":180,"failed":0}}
+chromium {"block":"0","rounds":15,"differ":1,"requests":{"font":180,"failed":0}}
+chromium {"block":"0","rounds":15,"differ":3,"requests":{"font":180,"failed":0}}
+chromium {"block":"0","rounds":15,"differ":2,"requests":{"font":180,"failed":0}}
+chromium {"block":"0","rounds":15,"differ":1,"requests":{"font":180,"failed":0}}
+  -> fonts through: 11 of 120 rounds differ, each in mx-top-app-bar #0, mx-navigation-rail #0, mx-navigation-item #0, #2 and #3's anchors
+chromium {"block":"1", 8 probes x 15 rounds: "differ":0 each, "requests":{"font":60,"failed":60} each}
+  -> fonts refused: 0 of 120
+== Firefox, / at 412px, off
+firefox {"block":"0","rounds":15,"differ":1,"requests":{"font":210,"failed":0}}
+firefox {"block":"0","rounds":15,"differ":0,"requests":{"font":210,"failed":0}}
+firefox {"block":"0","rounds":15,"differ":1,"requests":{"font":210,"failed":0}}
+firefox {"block":"0","rounds":15,"differ":3,"requests":{"font":210,"failed":0}}
+  -> fonts through: 5 of 60, each in mx-top-app-bar #0, mx-navigation-bar #0, mx-navigation-item #5, #6 and #7's anchors (run 3's keys)
+firefox {"block":"1", 4 probes x 15 rounds: "differ":0 each, "requests":{"font":60,"failed":60} each}
+  -> fonts refused: 0 of 60
+== WebKit, /components/ at 1280px, held
+webkit {"block":"0","rounds":15,"differ":0,"requests":{"font":240,"failed":0}}
+webkit {"block":"0","rounds":15,"differ":1,"requests":{"font":240,"failed":0}}  keys: mx-top-app-bar #0, mx-link-button #0-#2 a, mx-navigation-rail #0, mx-navigation-item #0, #2, #3 a
+webkit {"block":"0","rounds":15,"differ":0,"requests":{"font":240,"failed":0}}
+webkit {"block":"0","rounds":15,"differ":0,"requests":{"font":240,"failed":0}}
+  -> fonts through: 1 of 60
+webkit {"block":"1", 4 probes x 15 rounds: "differ":0 each, "requests":{"font":60,"failed":60} each}
+  -> fonts refused: 0 of 60
+# Lines abridged: each printed line also had its pid and the keys that differed.
