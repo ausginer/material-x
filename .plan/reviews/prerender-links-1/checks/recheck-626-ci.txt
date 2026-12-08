@@ -1,0 +1,7 @@
+# verify on #612's head d00dd9bcd, run 48145670594 (pull_request), read 2026-12-08 with gh after it completed.
+# (Run 48145372249 on bece63536 was cancelled when d00dd9bcd was pushed.)
+scope     success   mode: full, because the range changes paths that are neither records nor Markdown
+chromium  success   job 147759837514   Test Files 315 passed (315); rows/site tests/rows/snapshot.node.test.ts (63), the mx-navigation-item focus row passed
+firefox   success   job 147759837617   Test Files 219 passed | 1 skipped (220); rows/site/firefox tests/rows/snapshot.node.test.ts (63), the mx-navigation-item focus row passed, plain
+webkit    success   job 147759837550   Test Files 218 passed | 2 skipped (220); rows/site/webkit tests/rows/snapshot.node.test.ts (63), the mx-navigation-item focus row passed
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

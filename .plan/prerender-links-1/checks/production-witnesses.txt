@@ -1,0 +1,98 @@
+# The production unit's witnesses (#570), in Chromium
+
+Each mutation is applied, the rows' global setup rebuilds material-x, the site and the fixture, the named rows run, and the mutation is reverted. `delegatesfocus-pl4` ran last, after PL-4's focus row gained its delegation check; before it, that mutation passed PL-4 (11 passed).
+
+## markers: packages/site/src/snapshot/snapshot.ts
+- `if (states) {
+      const end` became `if (states && false) {
+      const end`
+- exit 1
+     × should draw /links/, off, as upgraded 1018ms
+     × should draw /links/, held, as upgraded 961ms
+     × should draw /contexts/, off, as upgraded 1244ms
+     × should draw /contexts/, held, as upgraded 1379ms
+     × should draw /edge/, off, as upgraded 889ms
+     × should draw /edge/, held, as upgraded 931ms
+     × should draw the elevated link button's shadow before the upgrade 459ms
+     × should draw / at 412px, off, as upgraded 1612ms
+     × should draw / at 412px, held, as upgraded 1517ms
+     × should draw / at 800px, off, as upgraded 1679ms
+     × should draw / at 800px, held, as upgraded 2045ms
+     × should draw / at 1280px, off, as upgraded 2824ms
+     × should draw / at 1280px, held, as upgraded 1406ms
+     × should draw /components/ at 412px, off, as upgraded 1303ms
+     × should draw /components/ at 412px, held, as upgraded 1334ms
+     × should draw /components/ at 800px, off, as upgraded 1394ms
+     × should draw /components/ at 800px, held, as upgraded 1497ms
+     × should draw /components/ at 1280px, off, as upgraded 1421ms
+     × should draw /components/ at 1280px, held, as upgraded 1395ms
+ Test Files  2 failed (2)
+      Tests  19 failed | 76 skipped (95)
+
+## styles-first: packages/site/src/snapshot/page.ts
+- `root.append(...styles);` became `root.prepend(...styles);`
+- exit 1
+     × should end each root of the site with its style elements 60ms
+     × should end each root of the fixture with its style elements 49ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 24 skipped (28)
+
+## focus-restore: packages/core/src/controllers/useShadowDOM.ts
+- `const focused = host.shadowRoot && placeOf(host.shadowRoot);` became `const focused = undefined as number[] | undefined;`
+- exit 1
+     × should keep the focus on a serialized mx-link-button's anchor across its upgrade 1088ms
+     × should keep the focus on a serialized mx-link-fab's anchor across its upgrade 920ms
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 776ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed | 51 skipped (62)
+
+## rule-comparison: packages/site/src/snapshot/page.ts
+- `if (rulesOf(parsed) !== rulesOf(sheet)) {` became `if (rulesOf(parsed) !== rulesOf(sheet) && false) {`
+- exit 1
+       × should name css-text/index.html 11ms
+       × should name delete-rule/index.html 6ms
+       × should name grouping-rule/index.html 4ms
+       × should name insert-rule/index.html 4ms
+       × should name set-property/index.html 4ms
+ Test Files  1 failed (1)
+      Tests  5 failed | 16 passed | 7 skipped (28)
+
+## write-as-passed: packages/site/src/snapshot/snapshot.ts
+- `if (pageFailures.length > 0) {
+      failures.push(...pageFailures);
+    } else {
+      pages.set(page, splice(html, serialization));
+    }` became `if (pageFailures.length > 0) {
+      failures.push(...pageFailures);
+    } else {
+      pages.set(page, splice(html, serialization));
+      await writeFile(join(dir, page), splice(html, serialization));
+    }`
+- exit 1
+     × should serialize the site to the same bytes with the network available 1346ms
+       × should write no page, the passing one included 5ms
+       × should send the request when the refusal is removed 670ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 18 passed | 7 skipped (28)
+
+## refusal: packages/site/src/snapshot/snapshot.ts
+- `{ isNetworkAllowed = false }: SnapshotOptions = {},` became `{ isNetworkAllowed = true }: SnapshotOptions = {},`
+- exit 1
+       × should serialize it, and send no request out of the served build 633ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 26 skipped (28)
+
+## delegatesfocus: packages/site/src/snapshot/page.ts
+- `root.delegatesFocus ? ' shadowrootdelegatesfocus' : ''` became `''`
+- exit 1
+     × should declare shadowrootdelegatesfocus on each link element's root of the site 268ms
+     × should declare shadowrootdelegatesfocus on each link element's root of the fixture 128ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 4 passed | 84 skipped (90)
+
+## delegatesfocus-pl4: packages/site/src/snapshot/page.ts
+- `root.delegatesFocus ? ' shadowrootdelegatesfocus' : ''` became `''`
+- exit 1
+     × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade 659ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed | 51 skipped (62)

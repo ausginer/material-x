@@ -1,0 +1,58 @@
+// #612 reviewer-2's ruling: does a script-built mx-navigation-item take host.focus() in this engine, and what
+// does the PL-4 row's blur do to a declarative root with and without delegatesFocus? Prints one line a case.
+import { afterAll, it } from 'vitest';
+import { anchorOf, createBar, createRail } from './navigation.fixtures.ts';
+
+const OUT: string[] = [];
+afterAll(() => {
+  throw new Error(`\nPROBE\n${OUT.join('\n')}\nEND`);
+});
+const engine = navigator.userAgent.includes('Firefox')
+  ? 'firefox'
+  : navigator.userAgent.includes('Chrome')
+    ? 'chromium'
+    : 'webkit';
+
+function read(host: HTMLElement, anchor: Element): string {
+  return `active=${document.activeElement === host ? 'host' : document.activeElement?.localName} rootActive=${host.shadowRoot!.activeElement === anchor ? 'anchor' : String(host.shadowRoot!.activeElement)}`;
+}
+
+for (const [name, make] of [
+  ['rail', createRail],
+  ['bar', createBar],
+] as const) {
+  it(`script-built item in a ${name}: host.focus() from body`, async () => {
+    const { items } = await make();
+    const host = items[1]!;
+    const anchor = anchorOf(host);
+    (document.activeElement as HTMLElement | null)?.blur();
+    host.focus();
+    OUT.push(`${engine} script-built ${name} item, delegatesFocus=${String(host.shadowRoot!.delegatesFocus)}, display=${getComputedStyle(host).display}: host.focus() -> ${read(host, anchor)}`);
+    anchor.focus();
+    OUT.push(`${engine} script-built ${name} item: anchor.focus() -> ${read(host, anchor)}`);
+    (document.activeElement as HTMLElement).blur();
+    OUT.push(`${engine} script-built ${name} item: then host.blur() -> ${read(host, anchor)}`);
+    host.remove();
+  });
+}
+
+class ProbeHost extends HTMLElement {}
+customElements.define("probe-host", ProbeHost);
+for (const delegates of [true, false]) {
+  for (const display of ["contents", "inline"]) {
+    it(`plain host, delegatesFocus ${delegates}, display ${display}`, () => {
+      const host = document.createElement("probe-host");
+      host.style.display = display;
+      host.attachShadow({ mode: "open", delegatesFocus: delegates }).innerHTML = "<a href=\"#x\">link</a>";
+      document.body.append(host);
+      const anchor = host.shadowRoot!.querySelector("a")!;
+      anchor.focus();
+      const before = read(host, anchor);
+      (document.activeElement as HTMLElement).blur();
+      const afterBlur = read(host, anchor);
+      host.focus();
+      OUT.push(`${engine} plain delegatesFocus=${delegates} display=${display}: anchor.focus() -> ${before}; document.activeElement.blur() -> ${afterBlur}; host.focus() -> ${read(host, anchor)}`);
+      host.remove();
+    });
+  }
+}

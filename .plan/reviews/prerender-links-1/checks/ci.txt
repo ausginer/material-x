@@ -1,0 +1,47 @@
+# verify run 47825244001 on a0cea2de3 (pull_request): completed, failure.
+scope success; system-deps x3 success; static failure; records skipped; docs success; measurements success; chromium success; firefox failure; webkit failure; deploy skipped; verify failure
+
+## static (job 146650056308)
+##[error]tests/fixture/fail/pages/grouping-rule.astro:14:7: Expected 1 empty line after import statement not followed by another import.
+##[error]tests/fixture/fail/pages/delete-rule.astro:14:7: Expected 1 empty line after import statement not followed by another import.
+##[error]tests/fixture/fail/pages/insert-rule.astro:14:7: Expected 1 empty line after import statement not followed by another import.
+##[error]tests/fixture/fail/pages/css-text.astro:14:7: Expected 1 empty line after import statement not followed by another import.
+##[error]tests/fixture/fail/pages/set-property.astro:14:7: Expected 1 empty line after import statement not followed by another import.
+##[error]tests/fixture/fail/pages/writes.astro:14:7: Expected 1 empty line after import statement not followed by another import.
+Found 0 warnings and 6 errors.
+##[error]Process completed with exit code 1.
+
+## chromium
+Test Files  313 passed (313)
+Tests  10574 passed | 25 skipped (10599)
+✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (33 tests) 21503ms
+✓  rows/site  tests/rows/snapshot.node.test.ts (62 tests) 43162ms
+✓  rows/site  tests/snapshot.node.test.ts (28 tests) 11319ms
+
+## firefox
+Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell
+FAIL   rows/site/firefox  tests/rows/chrome.node.test.ts [ packages/site/tests/rows/chrome.node.test.ts ]
+FAIL   rows/site/firefox  tests/rows/output.node.test.ts [ packages/site/tests/rows/output.node.test.ts ]
+FAIL   rows/site/firefox  tests/rows/scheme.node.test.ts [ packages/site/tests/rows/scheme.node.test.ts ]
+FAIL   rows/site/firefox  tests/rows/search.node.test.ts [ packages/site/tests/rows/search.node.test.ts ]
+FAIL   rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts [ packages/site/tests/rows/snapshot-fixture.node.test.ts ]
+FAIL   rows/site/firefox  tests/rows/snapshot.node.test.ts [ packages/site/tests/rows/snapshot.node.test.ts ]
+Test Files  6 failed | 211 passed | 1 skipped (218)
+Tests  8002 passed | 1 expected fail | 366 skipped (8369)
+browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell
+❯  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (0 test)
+❯  rows/site/firefox  tests/rows/snapshot.node.test.ts (0 test)
+
+## webkit
+Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell
+FAIL   rows/site/webkit  tests/rows/chrome.node.test.ts [ packages/site/tests/rows/chrome.node.test.ts ]
+FAIL   rows/site/webkit  tests/rows/output.node.test.ts [ packages/site/tests/rows/output.node.test.ts ]
+FAIL   rows/site/webkit  tests/rows/scheme.node.test.ts [ packages/site/tests/rows/scheme.node.test.ts ]
+FAIL   rows/site/webkit  tests/rows/search.node.test.ts [ packages/site/tests/rows/search.node.test.ts ]
+FAIL   rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts [ packages/site/tests/rows/snapshot-fixture.node.test.ts ]
+FAIL   rows/site/webkit  tests/rows/snapshot.node.test.ts [ packages/site/tests/rows/snapshot.node.test.ts ]
+Test Files  6 failed | 210 passed | 2 skipped (218)
+Tests  7766 passed | 7 expected fail | 596 skipped (8369)
+browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell
+❯  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (0 test)
+❯  rows/site/webkit  tests/rows/snapshot.node.test.ts (0 test)

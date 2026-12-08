@@ -1,0 +1,27 @@
+---
+// PL-7's edge cases that serialize: a popover that an element opens on its
+// connection, a declaration that Chromium doesn't parse, a state written in a
+// later task, a stylesheet of another origin, and a registered property.
+// The rows replace the stylesheet's address with a server of their own.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Edge</title>
+    <link rel="stylesheet" href="http://127.0.0.1:1/remote.css" />
+  </head>
+  <body>
+    <x-pop></x-pop>
+    <x-odd></x-odd>
+    <x-late></x-late>
+    <mx-link-button href="/fixture/links/" color="elevated">
+      Elevated
+    </mx-link-button>
+    <script>
+      import '../../elements.ts';
+      import '@ydinjs/material-x/button/link-button.js';
+    </script>
+  </body>
+</html>
