@@ -34,8 +34,8 @@ export function createPlaceholder(
   context: PlaceholderContext,
   width: number,
   height: number,
-  margin: string,
   factory: PlaceholderFactory | null,
+  margin: string,
 ): HTMLElement {
   const placeholder = factory
     ? factory(context)

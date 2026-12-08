@@ -194,8 +194,8 @@ export class SortableBehavior implements Behavior<
       lift.visual.contains(lift.box)
         ? lift.boxHeight
         : lift.boxHeight - lift.box.offsetHeight,
-      margin,
       this.config.placeholder ?? null,
+      margin,
     );
 
     drag.use(() => {
