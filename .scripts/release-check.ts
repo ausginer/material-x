@@ -158,7 +158,7 @@ type Version = Readonly<{
 const SEMVER =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-z-][\da-z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-z-][\da-z-]*))*))?(?:\+[\da-z-]+(?:\.[\da-z-]+)*)?$/iu;
 
-function parseVersion(text: string): Version | null {
+export function parseVersion(text: string): Version | null {
   const match = SEMVER.exec(text);
 
   return (
