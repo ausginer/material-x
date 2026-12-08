@@ -83,3 +83,22 @@ export class Probe {
   cancel(this: void): void;
   cancel(): void { this.#n++; }
 }
+
+## 4. oxlint's typescript/no-invalid-void-type and this: void (oxlint 1.93.0)
+# Probe file, written to packages/drag/zz-void-probe.ts for the run and removed after it:
+#   export class P { #n = 0; cancel(this: void): void; cancel(): void { this.#n += 1; } }
+#   export type Bad = string | void;
+
+$ aube exec -- oxlint -c .oxlintrc.json zz-void-probe.ts            # the package's configuration as is
+zz-void-probe.ts:3:16: error typescript(no-invalid-void-type): Use `void` only as a return type or generic type argument.
+zz-void-probe.ts:8:28: error typescript(no-invalid-void-type): Remove `void` from this union type constituent.
+
+# A configuration that extends ../../.oxlintrc.json with a top-level
+#   "rules": { "typescript/no-invalid-void-type": ["error", { "allowAsThisParameter": true }] }
+# gives the same two reports: the shared .oxlintrc.migrated.json sets the rule in an overrides entry for TypeScript files.
+
+# The same setting in an overrides entry, "files": ["**/*.{ts,tsx,mts,cts}"]:
+zz-void-probe.ts:8:28: error typescript(no-invalid-void-type): Use `void` only as a return type, generic type argument, or the type of a `this` parameter.
+
+$ aube exec eslint ... --print-config src/lift.ts   (packages/drag)
+@typescript-eslint/no-invalid-void-type: [0]

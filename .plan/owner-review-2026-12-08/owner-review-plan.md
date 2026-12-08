@@ -78,7 +78,7 @@ Each item states the property and the row that shows it. "Existing" means a row 
 7. **No third party's member is passed detached** (`DRD-77` property 6). `behavior.ts` wraps the axis's `retire` and `invalidate` once per operation, and `sortable.ts` the sink's `retire` once per controller. Rows: existing, with `y()` and `xy()` as the axes. A new row uses an axis that is an object literal whose `retire` and `invalidate` read `this`.
 8. **No receiver at any signature.** `drag.ts`'s `Drag` type and the controller's types lose the overloads with a receiver, and their JSDoc says what `DRD-77` properties 1 to 4 say. Rows: `callbacks.declaration.test.ts` becomes a declaration test that a second argument is refused.
 9. **`kernel/callbacks.ts` goes,** with `callbacks.browser.test.ts`'s rows of the list itself. The rows of coalescing by identity, order, totality and a late `use` stay, without receivers.
-10. **Lint.** `packages/drag/eslint.config.ts` loses the block that turns `unbound-method` off. `Lifter.cancelLanding` has its `this: void` overload. Each remaining site in `tests` has a suppression with its reason. `just lint` passes. Row, new: `controller.use(lifter.cancelLanding)` cancels a running landing at destruction.
+10. **Lint.** `packages/drag/eslint.config.ts` loses the block that turns `unbound-method` off. `packages/drag/.oxlintrc.json` allows `void` as a `this` parameter (`DRD-78` property 6). `Lifter.cancelLanding` has its `this: void` overload. Each remaining site in `tests` has a suppression with its reason. `just lint` passes. Row, new: `controller.use(lifter.cancelLanding)` cancels a running landing at destruction.
 11. **The README** passes bound methods and arrows, and `controller.use(lifter.cancelLanding)` (`DRD-77` property 8).
 12. **Size:** `aube exec just size` in `packages/drag`. The ceilings move with the owner's approval (`DRO-20`).
 
@@ -86,7 +86,6 @@ Each item states the property and the row that shows it. "Existing" means a row 
 
 ## Open
 
-- **`drag:DRD-78` property 2,** the `this: void` overload, is the Explainer's proposal, recorded with the owner's other directions. The owner confirms it, or replaces it, before item 10.
 - **The exact-version check** waits for the architect's issue.
 
 ## Next
