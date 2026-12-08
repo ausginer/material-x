@@ -1,0 +1,40 @@
+# tests/select/select-motion.browser.test.ts in WebKit, slot h at 931f3e172, 2026-12-08
+# One engine at a time, nothing else running:
+#   MX_TEST_ENGINES=webkit aube exec vitest run --project 'browser*' <file>
+
+## The file as committed: 23 runs, 5 failed
+
+batch 1, 3 runs:
+  run 1: × should close with its fade and its presence, and no growth
+         AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+  runs 2, 3: 3 passed
+batch 2, 8 runs:
+  run 7: × the #401 row
+         AssertionError: expected { open: [ '0.138s', '0.348s' ], …(2) } to strictly equal { open: [ '0.138s', '0s' ], …(2) }
+  the other 7: 3 passed
+batch 3, 12 runs:
+  runs 1, 3, 4: × the #401 row, the same assertion as batch 2
+  the other 9: 3 passed
+
+## A copy with two frames after emulateReducedMotion(true): 24 runs, 0 failed
+
+../probes/zz-select-frames.browser.test.ts.txt, in tests/select/ while it ran.
+Its only change: reduceMotion() awaits nextFrame() twice after
+commands.emulateReducedMotion(true), as the sweep's setReducedMotion() does.
+  24 runs: 3 passed each time
+
+## The reviewer's probe of an animation run without the preference, then the preference on
+
+../probes/zz-reviewer-probe.browser.test.ts.txt, in tests/ while it ran. Each row
+waits two frames after each change of the preference.
+
+"off with an animation run, then on": mx-button pressed (same element, and a
+fresh element after one was pressed and removed), mx-checkbox clicked (same
+element), mx-select opened and closed (same element, and a fresh one), 5 runs each:
+  webkit:   25 passed
+  chromium: 25 passed
+  firefox:  25 passed
+
+"select-motion sequence", webkit only, 20 runs each: the plain control, the
+change with no frame after it, and the change with two frames after it:
+  60 passed

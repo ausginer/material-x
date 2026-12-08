@@ -1,0 +1,177 @@
+/**
+ * Reviewer probe for #183 property 3: an animation runs without the
+ * preference, then the preference starts to match, then the next press, check
+ * or opening is read.
+ */
+import '../src/button/button.ts';
+import '../src/checkbox/checkbox.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+
+async function setReducedMotion(reduced: boolean): Promise<void> {
+  await commands.emulateReducedMotion(reduced);
+  await nextFrame();
+  await nextFrame();
+}
+
+const wait = (ms: number) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+  await setReducedMotion(false);
+});
+
+function mount(html: string): HTMLElement {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const element = template.content.firstElementChild as HTMLElement;
+  document.body.append(template.content);
+  return element;
+}
+
+function center(element: HTMLElement): [number, number] {
+  const box = element.getBoundingClientRect();
+  return [box.left + box.width / 2, box.top + box.height / 2];
+}
+
+/** Each transition of the element's trees that takes time, but colours. */
+function motion(element: HTMLElement): string[] {
+  const roots = [document, element.shadowRoot!];
+  return roots
+    .flatMap((root) => root.getAnimations())
+    .filter((a) => a instanceof CSSTransition || a instanceof CSSAnimation)
+    .map((a) => {
+      const name =
+        a instanceof CSSTransition
+          ? a.transitionProperty
+          : `@${(a as CSSAnimation).animationName}`;
+      return `${name} ${Number(a.effect!.getComputedTiming().duration)}`;
+    })
+    .filter((s) => !/color|opacity|fade|display|overlay|\s0$/u.test(s));
+}
+
+const SELECT =
+  '<mx-select><mx-option>Apple</mx-option><mx-option>Banana</mx-option></mx-select>';
+const menuOf = (s: HTMLElement) =>
+  s.shadowRoot!.querySelector<HTMLElement>('[part=menu]')!;
+
+async function openClose(select: HTMLElement) {
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  const open = getComputedStyle(menuOf(select)).animationDuration;
+  await userEvent.keyboard('{Escape}');
+  const close = getComputedStyle(menuOf(select)).transitionDuration;
+  return { open, close };
+}
+
+const RUNS = [1, 2, 3, 4, 5];
+
+describe('reviewer probe: off with an animation run, then on', () => {
+  it.each(RUNS)('button, same element, run %i', async () => {
+    const button = mount('<mx-button>Label</mx-button>');
+    await nextFrame();
+    await commands.pointerPress(...center(button));
+    await wait(400);
+    await commands.pointerRelease();
+    await wait(600);
+    await setReducedMotion(true);
+    await commands.pointerPress(...center(button));
+    expect(motion(button)).toEqual([]);
+  });
+
+  it.each(RUNS)('button, fresh element, run %i', async () => {
+    const first = mount('<mx-button>Label</mx-button>');
+    await nextFrame();
+    await commands.pointerPress(...center(first));
+    await wait(400);
+    await commands.pointerRelease();
+    await wait(600);
+    first.remove();
+    await setReducedMotion(true);
+    const button = mount('<mx-button>Label</mx-button>');
+    await nextFrame();
+    await commands.pointerPress(...center(button));
+    expect(motion(button)).toEqual([]);
+  });
+
+  it.each(RUNS)('checkbox, same element, run %i', async () => {
+    const box = mount('<mx-checkbox></mx-checkbox>');
+    await nextFrame();
+    await userEvent.click(box);
+    await wait(600);
+    await userEvent.click(box);
+    await wait(600);
+    await setReducedMotion(true);
+    await userEvent.click(box);
+    expect(motion(box)).toEqual([]);
+  });
+
+  it.each(RUNS)('select, same element, run %i', async () => {
+    const select = mount(SELECT);
+    await nextFrame();
+    await openClose(select);
+    await wait(600);
+    await setReducedMotion(true);
+    const reduced = await openClose(select);
+    expect(reduced).toEqual({
+      open: '0.138s, 0s',
+      close: '0.138s, 0s, 0.348s, 0.348s',
+    });
+  });
+
+  it.each(RUNS)('select, fresh element, run %i', async () => {
+    const first = mount(SELECT);
+    await nextFrame();
+    await openClose(first);
+    await wait(600);
+    first.remove();
+    await setReducedMotion(true);
+    const select = mount(SELECT);
+    await nextFrame();
+    const reduced = await openClose(select);
+    expect(reduced).toEqual({
+      open: '0.138s, 0s',
+      close: '0.138s, 0s, 0.348s, 0.348s',
+    });
+  });
+});
+
+const RUNS20 = Array.from({ length: 20 }, (_, i) => i + 1);
+
+describe('reviewer probe: select-motion sequence', () => {
+  it.each(RUNS20)('control: no preference finds growth, run %i', async () => {
+    const select = mount(SELECT);
+    await nextFrame();
+    const plain = await openClose(select);
+    expect(plain.close).toBe('0.138s, 0.348s, 0.348s, 0.348s');
+  });
+
+  it.each(RUNS20)('no frames after the change, run %i', async () => {
+    const first = mount(SELECT);
+    await nextFrame();
+    await openClose(first);
+    first.remove();
+    await commands.emulateReducedMotion(true);
+    const select = mount(SELECT);
+    const reduced = await openClose(select);
+    expect(reduced.close).toBe('0.138s, 0s, 0.348s, 0.348s');
+  });
+
+  it.each(RUNS20)('two frames after the change, run %i', async () => {
+    const first = mount(SELECT);
+    await nextFrame();
+    await openClose(first);
+    first.remove();
+    await setReducedMotion(true);
+    const select = mount(SELECT);
+    const reduced = await openClose(select);
+    expect(reduced.close).toBe('0.138s, 0s, 0.348s, 0.348s');
+  });
+});

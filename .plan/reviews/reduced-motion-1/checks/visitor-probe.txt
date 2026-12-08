@@ -1,0 +1,25 @@
+# The visitor's edge cases, through packages/vite-custom-element-assets/src/css/transform.ts at 931f3e172
+# Probe: ../probes/visitor-probe.ts.txt, run with node from packages/vite-custom-element-assets
+keyframeEasingFade: @keyframes f { from { opacity: 0; animation-timing-function: ease-in; } to { opacity: 1; } } :host { animation: .2s f; animation-duration: calc(.2s * var(--_motion, 1)); } 
+keyframeEasingFade (min): @keyframes f{0%{opacity:0;animation-timing-function:ease-in}to{opacity:1}}:host{animation:.2s f;animation-duration:calc(.2s * var(--_motion,1))}
+nestedDecl: :host { color: red; @media (width >= 1px) { transition: transform .2s; } } 
+nestedDecl (min): :host{color:red;@media (width>=1px){transition:transform .2s}}
+nestedStyle: :host { & .a { transition: transform .2s; transition-duration: calc(.2s * var(--_motion, 1)); } } 
+nestedStyle (min): :host{& .a{transition:transform .2s;transition-duration:calc(.2s * var(--_motion,1))}}
+varDelay: :host { transition: transform calc(var(--d) * var(--_motion, 1)) var(--e) var(--delay); } 
+varDelay (min): :host{transition:transform calc(var(--d) * var(--_motion,1)) var(--e) var(--delay)}
+timeDelayAfterVarEasing: :host { transition: transform calc(var(--d) * var(--_motion, 1)) var(--e) calc(50ms * var(--_motion, 1)); } 
+timeDelayAfterVarEasing (min): :host{transition:transform calc(var(--d) * var(--_motion,1)) var(--e) calc(50ms * var(--_motion,1))}
+mixedParsed: :host { transition: transform .2s, color .2s; transition-duration: calc(.2s * var(--_motion, 1)),.2s; } 
+mixedParsed (min): :host{transition:transform .2s,color .2s;transition-duration:calc(.2s * var(--_motion,1)),.2s}
+mixedOneDuration: :host { transition-property: translate, color; transition-duration: calc(var(--d) * var(--_motion, 1)),var(--d); } 
+mixedOneDuration (min): :host{transition-property:translate,color;transition-duration:calc(var(--d) * var(--_motion,1)),var(--d)}
+startingStyle: :host { @starting-style { transition: transform .2s; } } 
+startingStyle (min): :host{@starting-style{transition:transform .2s}}
+propThenShorthandOtherRule: :host { transition: color .2s; } :host(:hover) { transition-property: transform; } 
+propThenShorthandOtherRule (min): :host{transition:color .2s}:host(:hover){transition-property:transform}
+
+# Every sheet under packages/material-x/src at 931f3e172, parsed by Lightning CSS
+# Probe: ../probes/sheet-scan.ts.txt. NESTED: transition or animation declarations in a nested-declarations rule. NAMES-ONLY: a style rule that names properties or animations and sets no time.
+NAMES-ONLY core/styles/elevation/elevation.styles.css: 1 sel, transition-property
+(end of scan: no NESTED line)

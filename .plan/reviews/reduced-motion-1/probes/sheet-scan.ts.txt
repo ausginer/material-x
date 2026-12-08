@@ -1,0 +1,22 @@
+import { readFileSync } from 'node:fs';
+import { globSync } from 'node:fs';
+import { transform } from '/workspaces/worktrees/h/node_modules/lightningcss/node/index.mjs';
+const root = '/workspaces/worktrees/h/packages/material-x/src';
+const files = globSync('**/*.css', { cwd: root });
+const prop = (d: any) => d.property === 'unparsed' ? d.value.propertyId.property : d.property === 'custom' ? d.value.name : d.property;
+const T = /^(transition|animation)/;
+for (const f of files) {
+  const code = readFileSync(`${root}/${f}`);
+  transform({ filename: f, code, visitor: { Rule: {
+    'nested-declarations'(rule: any) {
+      const ds = [...(rule.value.declarations.declarations ?? []), ...(rule.value.declarations.importantDeclarations ?? [])].map(prop).filter((p: string) => T.test(p));
+      if (ds.length) console.log(`NESTED ${f}: ${ds}`);
+    },
+    style(rule: any) {
+      const ds = [...(rule.value.declarations.declarations ?? []), ...(rule.value.declarations.importantDeclarations ?? [])].map(prop).filter((p: string) => T.test(p));
+      const hasNames = ds.some((p: string) => p === 'transition-property' || p === 'animation-name');
+      const hasTimes = ds.some((p: string) => p === 'transition' || p === 'animation' || /duration|delay/.test(p));
+      if (hasNames && !hasTimes) console.log(`NAMES-ONLY ${f}: ${rule.value.selectors.length} sel, ${ds}`);
+    },
+  } } } as any);
+}
