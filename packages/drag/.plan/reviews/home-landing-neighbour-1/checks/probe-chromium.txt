@@ -1,0 +1,6 @@
+# probes/reviewer-neighbour-probe.browser.test.ts at e9e51aafb, Chromium, browser project
+# MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' --reporter=verbose tests/probe-632-reviewer.browser.test.ts
+PROBE reject middle item, row before removed: {"outcomes":["rejected"],"faults":[],"animations":2,"placeholderNext":null,"order":["r1","r2","r3"]}
+PROBE reject middle item, row after removed: {"outcomes":["rejected"],"faults":[],"animations":0,"placeholderNext":null,"order":["r0","r1","r3"]}
+PROBE reject last item, row before removed: {"outcomes":["rejected"],"faults":[],"animations":0,"placeholderNext":null,"order":["r0","r1","r3"]}
+ Tests  3 passed (3)
