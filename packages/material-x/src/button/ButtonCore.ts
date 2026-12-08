@@ -24,6 +24,7 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import disabledStyles from './styles/default/disabled.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -266,6 +267,7 @@ export function useButtonBehavior(
     }
   };
 
+  useConnectionAnnouncement(host);
   groupMembers.set(host, {
     receive,
     setTabStop,

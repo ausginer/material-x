@@ -1,0 +1,72 @@
+import { afterAll, it } from 'vitest';
+
+// Architect's probe for #614 reviewer-1: a child that announces its connection by a
+// non-bubbling event on its own host, which the parent catches in the capture phase
+// on its slot, joins before the inserting call returns, without upgrade().
+const lines: string[] = [];
+const log = (s: string) => lines.push(s);
+let reads: string[] = [];
+
+class PGroup extends HTMLElement {
+  joined = 0;
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    const slot = document.createElement('slot');
+    root.append(slot);
+    const read = () => {
+      const assigned = slot.assignedElements();
+      this.joined = assigned.filter((e) => e instanceof PMember).length;
+      reads.push(`${this.id}:${this.joined}/${assigned.length}`);
+    };
+    slot.addEventListener('p-connect', read, { capture: true });
+    this.read = read;
+  }
+  read: () => void;
+  connectedCallback() {
+    this.read();
+  }
+}
+class PMember extends HTMLElement {
+  connectedCallback() {
+    this.dispatchEvent(new Event('p-connect'));
+  }
+}
+class PHost extends HTMLElement {
+  constructor() {
+    super();
+    const t = document.createElement('template');
+    t.innerHTML = '<p-group id="inner"><p-member></p-member><p-member></p-member></p-group>';
+    this.attachShadow({ mode: 'open' }).append(t.content.cloneNode(true));
+  }
+}
+customElements.define('p-group', PGroup);
+customElements.define('p-member', PMember);
+customElements.define('p-host', PHost);
+
+let windowSaw = 0;
+window.addEventListener('p-connect', () => windowSaw++, { capture: true });
+
+it('innerHTML', () => {
+  reads = [];
+  windowSaw = 0;
+  const c = document.createElement('div');
+  document.body.append(c);
+  c.innerHTML =
+    '<p-group id="outer"><p-member></p-member><x-wrap><p-member></p-member></x-wrap><p-member></p-member></p-group>';
+  const g = c.querySelector('p-group') as PGroup;
+  log(`innerHTML: joined after return=${g.joined} reads=[${reads.join(' ')}] windowSaw=${windowSaw}`);
+});
+
+it('template clone in a shadow root', () => {
+  reads = [];
+  windowSaw = 0;
+  const h = document.createElement('p-host');
+  document.body.append(h);
+  const g = h.shadowRoot!.querySelector('p-group') as PGroup;
+  log(`clone: joined after return=${g.joined} reads=[${reads.join(' ')}] windowSaw=${windowSaw}`);
+});
+
+afterAll(() => {
+  throw new Error(['PROBE', ...lines, 'END'].join('\n'));
+});

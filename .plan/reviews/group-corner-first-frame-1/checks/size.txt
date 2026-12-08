@@ -1,0 +1,10 @@
+# just size-reading at d987e1a58, slot e, 2026-12-07: the rows of the report's table (Brotli bytes). Each equals the report's After column.
+
+material-x	button/split-button	9019
+material-x	button-group/button-group	3869
+material-x	button-group/connected-button-group	5228
+material-x	navigation/navigation-bar	1567
+material-x	navigation/navigation-rail	2239
+material-x	list/sortable-list	10442
+material-x	select/select	9125
+material-x	complete	44445

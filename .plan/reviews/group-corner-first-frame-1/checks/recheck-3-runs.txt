@@ -1,0 +1,23 @@
+# #614's third recheck (recheck-2's row): ../probes/recheck2.sh <engine> <label> [mutation], from the repository's root at 0c7eced4d in slot d, one engine at a time, one run each, 2026-12-08.
+# Each run covers button-group-first-frame, parent-child and parent-child-sequences (36 rows with the new row).
+== chromium, plain: 16 s, loadavg 8.71
+         Tests  36 passed (36)
+    Test Files  3 passed (3)
+== chromium, noorder (noorder): 20 s, loadavg 10.05
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(8) ] to deeply equal []
+== firefox, noorder (noorder): 26 s, loadavg 9.52
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(8) ] to deeply equal []
+== webkit, noorder (noorder): 27 s, loadavg 11.70
+         Tests  1 failed | 35 passed (36)
+     × tests/button-group/button-group-first-frame.browser.test.ts:110 > mx-connected-button-group first frame > should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style
+    Test Files  1 failed | 2 passed (3)
+   AssertionError: expected [ …(8) ] to deeply equal []
+
+# The merge with origin/main at ecf24990b: git merge-tree --write-tree reports no conflict. Merged tree 879b603f3 (a probe commit, not pushed), built, Chromium, browser*:
+#   the same three files: Test Files 3 passed (3), Tests 36 passed (36)
