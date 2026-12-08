@@ -1,0 +1,101 @@
+# Feature proof of #643 at ffa7c5bed: local runs in slot e, one engine at a time with nothing else running
+# Script: ../probes/mutate.py, from the repository's root, on the unit's three test files in material-x's browser project:
+#   python3 -I $P chromium unmutated
+#   python3 -I $P chromium,firefox,webkit NOREPAIR
+#   python3 -I $P webkit NOREPAIR+ORDER
+#   python3 -I $P webkit NOREPAIR -t 'drawn and removed'
+#   python3 -I $P webkit NOREPAIR -t 'opened and closed'
+# NOREPAIR: useCore.ts without hostSheet.insertRule and deleteRule. ORDER: the select's two plain rows first, as on main.
+
+start 2026-12-08T21:31:47Z
+## unmutated
+  chromium: exit 0; Test Files 3 passed (3); Tests 6 passed (6)
+    ✓ navigation-item-reduced-motion: should show the full indicator at once with reduced motion
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    ✓ navigation-rail-reduced-motion: should change its width at once with reduced motion
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+    ✓ select-motion: should open with no duration
+    ✓ select-motion: should close with no duration
+
+## NOREPAIR
+  chromium: exit 0; Test Files 3 passed (3); Tests 6 passed (6)
+    ✓ navigation-item-reduced-motion: should show the full indicator at once with reduced motion
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    ✓ navigation-rail-reduced-motion: should change its width at once with reduced motion
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+    ✓ select-motion: should open with no duration
+    ✓ select-motion: should close with no duration
+  firefox: exit 0; Test Files 3 passed (3); Tests 6 passed (6)
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+    ✓ select-motion: should open with no duration
+    ✓ select-motion: should close with no duration
+    ✓ navigation-rail-reduced-motion: should change its width at once with reduced motion
+    ✓ navigation-item-reduced-motion: should show the full indicator at once with reduced motion
+  webkit: exit 1; Test Files 1 failed | 2 passed (3); Tests 4 failed | 2 passed (6)
+    ✓ navigation-rail-reduced-motion: should change its width at once with reduced motion
+    × select-motion: should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    ✓ navigation-item-reduced-motion: should show the full indicator at once with reduced motion
+    × select-motion: should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+    × select-motion: should open with no duration
+    × select-motion: should close with no duration
+      AssertionError: expected { …(3) } to strictly equal { menuAnimation: '0s', …(2) }
+      -   "arrowTransition": "0s",
+      -   "menuAnimation": "0s",
+      -   "menuTransition": "0s",
+      +   "arrowTransition": "0.348s",
+      +   "menuAnimation": "0.138s, 0.348s",
+      +   "menuTransition": "0.138s, 0.348s, 0.348s, 0.348s",
+      AssertionError: expected { …(3) } to strictly equal { menuAnimation: '0s', …(2) }
+      -   "arrowTransition": "0s",
+      -   "menuAnimation": "0s",
+      -   "menuTransition": "0s",
+      +   "arrowTransition": "0.348s",
+      +   "menuAnimation": "0.138s, 0.348s",
+      +   "menuTransition": "0.138s, 0.348s, 0.348s, 0.348s",
+      AssertionError: expected '0.138s, 0.348s' to be '0s' // Object.is equality
+      AssertionError: expected '0.138s, 0.348s, 0.348s, 0.348s' to be '0s' // Object.is equality
+
+## NOREPAIR+ORDER
+  webkit: exit 0; Test Files 3 passed (3); Tests 6 passed (6)
+    ✓ navigation-rail-reduced-motion: should change its width at once with reduced motion
+    ✓ select-motion: should open with no duration
+    ✓ select-motion: should close with no duration
+    ✓ navigation-item-reduced-motion: should show the full indicator at once with reduced motion
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    ✓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+
+## NOREPAIR -t drawn and removed
+  webkit: exit 1; Test Files 1 failed | 2 skipped (3); Tests 1 failed | 5 skipped (6)
+    ↓ navigation-rail-reduced-motion: should change its width at once with reduced motion
+    ↓ navigation-item-reduced-motion: should show the full indicator at once with reduced motion
+    × select-motion: should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    ↓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+    ↓ select-motion: should open with no duration
+    ↓ select-motion: should close with no duration
+      AssertionError: expected { …(3) } to strictly equal { menuAnimation: '0s', …(2) }
+      -   "arrowTransition": "0s",
+      -   "menuAnimation": "0s",
+      -   "menuTransition": "0s",
+      +   "arrowTransition": "0.348s",
+      +   "menuAnimation": "0.138s, 0.348s",
+      +   "menuTransition": "0.138s, 0.348s, 0.348s, 0.348s",
+
+## NOREPAIR -t opened and closed
+  webkit: exit 1; Test Files 1 failed | 2 skipped (3); Tests 1 failed | 5 skipped (6)
+    ↓ navigation-rail-reduced-motion: should change its width at once with reduced motion
+    ↓ select-motion: should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    ↓ navigation-item-reduced-motion: should show the full indicator at once with reduced motion
+    × select-motion: should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+    ↓ select-motion: should open with no duration
+    ↓ select-motion: should close with no duration
+      AssertionError: expected { …(3) } to strictly equal { menuAnimation: '0s', …(2) }
+      -   "arrowTransition": "0s",
+      -   "menuAnimation": "0s",
+      -   "menuTransition": "0s",
+      +   "arrowTransition": "0.348s",
+      +   "menuAnimation": "0.138s, 0.348s",
+      +   "menuTransition": "0.138s, 0.348s, 0.348s, 0.348s",
+
+done 2026-12-08T21:32:21Z
+
