@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 # #183's witnesses, from the repository's root after `aube install`, with the
-# repair committed: witnesses.sh <engine> [base|no-visitor|source-name]
+# repair committed:
+#   witnesses.sh <engine> [base|no-visitor|source-name|rd149-base|layer-out]
 #   base:        packages/material-x/src, and the plugin's transform.ts and
 #                css.ts, as at fd91f5e76, the unit's base (origin/main merged,
 #                no repair). The rows and motion.ts stay, so the rows run.
 #   no-visitor:  transform.ts composes no motion visitor.
 #   source-name: compileCSS writes the multiplier's source name in the
 #                production build.
+#   rd149-base:  the host sheet as at e772be5bc, before `repo:RD-149`: no
+#                declaration outside the media rule.
+#   layer-out:   the host sheet's `initial` declaration leaves its layer and
+#                follows the media rule.
 # Builds the plugin and material-x, runs the unit's rows and the reduced-motion
 # rows that the repair keeps, then restores the files from HEAD and builds
 # again. It refuses to run over uncommitted changes to the files it restores.
@@ -37,8 +42,15 @@ case "$mutation" in
   source-name)
     sed -i 's/      motionMultiplier,$/      motionMultiplier: MOTION_MULTIPLIER,/' \
       "${plugin:?}/src/css/css.ts" ;;
+  rd149-base)
+    git -C "${root:?}" checkout -q e772be5bc -- \
+      packages/material-x/src/core/styles/host/host.styles.css ;;
+  layer-out)
+    perl -0pi -e 's/\@layer \{\n  :host \{\n    --_motion: initial;\n  \}\n\}\n\n//s or die; $_ .= "\n:host {\n  --_motion: initial;\n}\n"' \
+      "${mx:?}/src/core/styles/host/host.styles.css" ;;
   *) echo "unknown mutation $mutation"; exit 2 ;;
 esac
+git -C "${root:?}" diff --stat HEAD -- "${paths[@]}"
 build
 summarize() {
   sed -E 's/\x1b\[[0-9;]*m//g' | grep -E '^ +(Test Files|Tests) |^ +× ' | sed -E 's/ [0-9]+ms$//' || true

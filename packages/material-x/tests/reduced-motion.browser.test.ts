@@ -667,6 +667,22 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
     );
   });
 
+  describe('repo:RD-149 property 1: an ancestor’s multiplier', () => {
+    it('should keep the time of mx-button’s border radius under a div that sets the multiplier to 0', async () => {
+      const reading = await durationsOf({
+        name: 'mx-button in a div',
+        mount: () =>
+          mount('<div style="--_motion: 0"><mx-button>Label</mx-button></div>')
+            .firstElementChild as HTMLElement,
+        expects: 'border-radius',
+      });
+      const radius = keysOf(reading, 'border-radius');
+
+      expect(radius).not.toEqual([]);
+      expect(radius.filter((key) => !(reading[key]! > 0))).toEqual([]);
+    });
+  });
+
   describe('property 1: the animations that a change starts', () => {
     it.each(INTERACTIONS)(
       'should start no motion that takes time when it $name',
