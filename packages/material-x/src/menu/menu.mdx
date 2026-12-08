@@ -69,7 +69,7 @@ A `position-area`, `position-anchor` or `position-try-fallbacks` rule of the pag
 
 ## Activation
 
-Pressing an item, or `Enter` or `Space` on it, fires `click` at the item, and the menu then closes. Cancel the `click` to keep the menu open. A disabled item fires nothing.
+Pressing an item, or `Enter` or `Space` on it, fires `click` at the item. When the `click` reaches the menu, the menu closes. Cancel the `click` to keep the menu open. A listener that stops the `click` before it reaches the menu keeps the menu open too, so close it with `hidePopover()` if the page needs that. A disabled item fires nothing.
 
 <Source code={clickSnippet} language="js" />
 

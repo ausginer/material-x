@@ -826,13 +826,34 @@ describe('mx-sortable-list keyboard', () => {
 });
 
 describe('mx-sortable-list drop zone', () => {
-  /** Commits each proposed move 100 ms after it. */
+  /** How long, in ms, a commit stays pending at least. */
+  const PENDING = 100;
+
+  /**
+   * Commits each proposed move in the first frame after a frame that came
+   * `PENDING` ms or more after it, inside the list's commit wait. A reader of
+   * each frame that starts in a later `reorder` listener reads in each frame
+   * after this callback, so it reads the frame before the commit, which came
+   * `PENDING` ms or more after the proposal, and the handler before it. So it
+   * reads at least two values however long a frame takes, and the last of them
+   * after `PENDING` ms (#306).
+   */
   function commitLater(list: HTMLElement): void {
     list.addEventListener('reorder', (event) => {
       const { item, next } = event as ReorderEvent;
-      setTimeout(() => {
-        list.insertBefore(item, next);
-      }, 100);
+      const start = performance.now();
+      let pendingLongEnough = false;
+
+      const frame = () => {
+        if (pendingLongEnough) {
+          list.insertBefore(item, next);
+        } else {
+          pendingLongEnough = performance.now() - start >= PENDING;
+          requestAnimationFrame(frame);
+        }
+      };
+
+      requestAnimationFrame(frame);
     });
   }
 
@@ -890,11 +911,18 @@ describe('mx-sortable-list drop zone', () => {
     await moveDown(a!);
     const read = await frames!;
 
-    expect([read.length > 1, read.includes(true), order(list)]).toEqual([
-      true,
-      false,
-      ['B', 'A', 'C'],
-    ]);
+    expect(
+      {
+        severalFrames: read.length > 1,
+        paintedFrames: read.flatMap((paints, index) => (paints ? [index] : [])),
+        order: order(list),
+      },
+      `frames read: ${JSON.stringify(read)}`,
+    ).toEqual({
+      severalFrames: true,
+      paintedFrames: [],
+      order: ['B', 'A', 'C'],
+    });
   });
 
   it('should paint nothing in the handler of a refused key move', async () => {
@@ -938,11 +966,20 @@ describe('mx-sortable-list drop zone', () => {
     await dragOnto(visualOf(a!), visualOf(b!));
     const read = await frames!;
 
-    expect([read.length > 1, read.includes(false), order(list)]).toEqual([
-      true,
-      false,
-      ['B', 'A', 'C'],
-    ]);
+    expect(
+      {
+        severalFrames: read.length > 1,
+        unpaintedFrames: read.flatMap((paints, index) =>
+          paints ? [] : [index],
+        ),
+        order: order(list),
+      },
+      `frames read: ${JSON.stringify(read)}`,
+    ).toEqual({
+      severalFrames: true,
+      unpaintedFrames: [],
+      order: ['B', 'A', 'C'],
+    });
   });
 
   it.each<

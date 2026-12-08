@@ -1,0 +1,105 @@
+# #623's recheck: probes/recheck.sh <engine> <label> [mutation] [slow] (../probes/recheck.sh, which calls ../probes/run.sh), from the repository's root at 3179430e6 in slot c, after aube install and just _package-builds, one engine at a time, one run each, 2026-12-08.
+# slow: a requestAnimationFrame callback registered before commitLater's busy-waits 150 ms, so the first frame after reorder lasts longer than PENDING.
+== chromium, plain: rows head, repeats 1: 7 s, loadavg 3.15
+         Tests  11 passed | 219 skipped (230)
+== chromium, hidden: rows head, hidden, repeats 1: 5 s, loadavg 3.38
+         Tests  7 failed | 4 passed | 219 skipped (230)
+     × should paint the drop zone in a pointer drag
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+     × should paint the drop zone in the handler of a pointer drop
+     × should paint the drop zone in the pointer drag after a disconnection during the commit of a key move
+     × should paint the drop zone in the pointer drag after a key move that timed out
+     × should paint the drop zone in the pointer drag after a refused key move
+     × should paint the drop zone in the pointer drag after an accepted key move
+   AssertionError: expected [ 1, false ] to deeply equal [ 1, true ]
+   AssertionError: expected [ false ] to deeply equal [ true ]
+   AssertionError: expected false to be true // Object.is equality
+   AssertionError: frames read: [false,false,false,false,false,false,false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== chromium, late: rows head, late, repeats 1: 6 s, loadavg 4.57
+         Tests  1 failed | 10 passed | 219 skipped (230)
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+   AssertionError: frames read: [true,true,true,true,false,false,false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== chromium, late, slow first frame: rows head, late, repeats 1: 6 s, loadavg 4.37
+         Tests  11 passed | 219 skipped (230)
+== firefox, hidden: rows head, hidden, repeats 1: 8 s, loadavg 4.58
+         Tests  7 failed | 4 passed | 219 skipped (230)
+     × should paint the drop zone in a pointer drag
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+     × should paint the drop zone in the handler of a pointer drop
+     × should paint the drop zone in the pointer drag after a disconnection during the commit of a key move
+     × should paint the drop zone in the pointer drag after a key move that timed out
+     × should paint the drop zone in the pointer drag after a refused key move
+     × should paint the drop zone in the pointer drag after an accepted key move
+   AssertionError: expected [ 1, false ] to deeply equal [ 1, true ]
+   AssertionError: expected [ false ] to deeply equal [ true ]
+   AssertionError: expected false to be true // Object.is equality
+   AssertionError: frames read: [false,false,false,false,false,false,false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== firefox, late: rows head, late, repeats 1: 9 s, loadavg 8.69
+         Tests  2 failed | 9 passed | 219 skipped (230)
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+     × should paint the drop zone in the pointer drag after an accepted key move
+   AssertionError: expected [ 1, false ] to deeply equal [ 1, true ]
+   AssertionError: frames read: [true,true,true,true,false,false,false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== firefox, late, slow first frame: rows head, late, repeats 1: 8 s, loadavg 8.37
+         Tests  11 passed | 219 skipped (230)
+== webkit, hidden: rows head, hidden, repeats 1: 6 s, loadavg 7.78
+         Tests  7 failed | 4 passed | 219 skipped (230)
+     × should paint the drop zone in a pointer drag
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+     × should paint the drop zone in the handler of a pointer drop
+     × should paint the drop zone in the pointer drag after a disconnection during the commit of a key move
+     × should paint the drop zone in the pointer drag after a key move that timed out
+     × should paint the drop zone in the pointer drag after a refused key move
+     × should paint the drop zone in the pointer drag after an accepted key move
+   AssertionError: expected [ 1, false ] to deeply equal [ 1, true ]
+   AssertionError: expected [ false ] to deeply equal [ true ]
+   AssertionError: expected false to be true // Object.is equality
+   AssertionError: frames read: [false,false,false,false,false,false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== webkit, late: rows head, late, repeats 1: 5 s, loadavg 7.23
+         Tests  1 failed | 10 passed | 219 skipped (230)
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+   AssertionError: frames read: [true,true,true,true,true,false,false,false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== webkit, late, slow first frame: rows head, late, repeats 1: 6 s, loadavg 8.01
+         Tests  11 passed | 219 skipped (230)
+== chromium, hidden, slow first frame: rows head, hidden, repeats 1: 8 s, loadavg 12.01
+         Tests  7 failed | 4 passed | 219 skipped (230)
+     × should paint the drop zone in a pointer drag
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+     × should paint the drop zone in the handler of a pointer drop
+     × should paint the drop zone in the pointer drag after a disconnection during the commit of a key move
+     × should paint the drop zone in the pointer drag after a key move that timed out
+     × should paint the drop zone in the pointer drag after a refused key move
+     × should paint the drop zone in the pointer drag after an accepted key move
+   AssertionError: expected [ 1, false ] to deeply equal [ 1, true ]
+   AssertionError: expected [ false ] to deeply equal [ true ]
+   AssertionError: expected false to be true // Object.is equality
+   AssertionError: frames read: [false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== firefox, hidden, slow first frame: rows head, hidden, repeats 1: 11 s, loadavg 11.74
+         Tests  7 failed | 4 passed | 219 skipped (230)
+     × should paint the drop zone in a pointer drag
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+     × should paint the drop zone in the handler of a pointer drop
+     × should paint the drop zone in the pointer drag after a disconnection during the commit of a key move
+     × should paint the drop zone in the pointer drag after a key move that timed out
+     × should paint the drop zone in the pointer drag after a refused key move
+     × should paint the drop zone in the pointer drag after an accepted key move
+   AssertionError: expected [ 1, false ] to deeply equal [ 1, true ]
+   AssertionError: expected [ false ] to deeply equal [ true ]
+   AssertionError: expected false to be true // Object.is equality
+   AssertionError: frames read: [false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+== webkit, hidden, slow first frame: rows head, hidden, repeats 1: 5 s, loadavg 10.09
+         Tests  7 failed | 4 passed | 219 skipped (230)
+     × should paint the drop zone in a pointer drag
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending
+     × should paint the drop zone in the handler of a pointer drop
+     × should paint the drop zone in the pointer drag after a disconnection during the commit of a key move
+     × should paint the drop zone in the pointer drag after a key move that timed out
+     × should paint the drop zone in the pointer drag after a refused key move
+     × should paint the drop zone in the pointer drag after an accepted key move
+   AssertionError: expected [ 1, false ] to deeply equal [ 1, true ]
+   AssertionError: expected [ false ] to deeply equal [ true ]
+   AssertionError: expected false to be true // Object.is equality
+   AssertionError: frames read: [false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+
+# The merge with origin/main at de4f4ed88: git merge-tree --write-tree reports no conflict. Merged tree 3bcf6196a (a probe commit, not pushed), built, Chromium:
+#   tests/list/sortable-list.browser.test.ts: Test Files 1 passed (1), Tests 230 passed (230)

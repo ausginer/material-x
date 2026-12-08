@@ -1,0 +1,17 @@
+# verify on #616's head ae5fc05f5, run 47834263347 (pull_request), read 2026-12-07 with gh. The run on 06f4fafa5 (47834219468) was cancelled.
+scope     success   mode: full, because the range changes paths that are neither records nor Markdown
+chromium  success   job 146681346481   Test Files 310 passed (310)
+          ✓ core tests/controllers/useRovingTabindex.browser (177); material-x tests/button-group/button-group.browser (41); search-bar.browser (16); search-view.browser (64); search spec and visual files
+firefox   success   job 146681346558   Test Files 215 passed | 1 skipped (216)
+          ✓ useRovingTabindex.browser (177); button-group.browser (41); search-bar.browser (16 | 3 skipped); search-view.browser (64 | 3 skipped); search spec files
+webkit    FAILURE   job 146681346567   Test Files 1 failed | 213 passed | 2 skipped (216); Tests 1 failed | 7864 passed | 7 expected fail | 596 skipped
+          × tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should start no ripple when pressed
+            AssertionError: expected 2 to be +0 (tests/support/disabled-press.ts:223, readRippleAnimations)
+          ✓ useRovingTabindex.browser (177); button-group.browser (41); search-bar.browser (16 | 3 skipped); search-view.browser (64 | 3 skipped); search spec files (118 | 1 skipped)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: failure
+
+# The same row, in another of its cases, failed in WebKit on main before this unit:
+# verify run 47810226213 on main at da853fbc0 (2026-12-07T11:27Z), webkit job:
+#   FAIL browser/material-x/webkit (webkit) tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should start no ripple when pressed
+#   Test Files 1 failed | 213 passed | 2 skipped (216)
+# The eight latest failed verify runs, read with gh run view --log-failed: only these two carry the row.

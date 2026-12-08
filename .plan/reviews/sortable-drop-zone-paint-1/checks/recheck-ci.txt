@@ -1,0 +1,7 @@
+# verify on #623's head 3179430e6, run 47936723348 (pull_request), read 2026-12-08 with gh after it completed.
+scope     success   mode: full, because the range changes paths that are neither records nor Markdown
+chromium  success   job 147039691857   Test Files 312 passed (312); sortable-list.browser (230)
+firefox   success   job 147039691830   Test Files 217 passed | 1 skipped (218); sortable-list.browser (230, 14 skipped)
+webkit    success   job 147039691963   Test Files 216 passed | 2 skipped (218); sortable-list.browser (230, 14 skipped)
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+# 3179430e6 changes records only; its test file is 9378d2c4b's.
