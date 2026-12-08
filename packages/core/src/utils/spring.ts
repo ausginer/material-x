@@ -51,7 +51,8 @@ const TOLERANCE = 0.001;
  * extremum, after which the displacement only shrinks.
  */
 function solve(
-  { stiffness, damping }: SpringParameters,
+  stiffness: number,
+  damping: number,
   x0: number,
   v0: number,
   threshold: number,
@@ -142,6 +143,8 @@ function solve(
   return { at, duration: Math.ceil(to * 1000), amplitude };
 }
 
+type Sample = readonly [offsets: readonly number[], values: readonly number[]];
+
 /**
  * The offsets in [0, 1] of the stops that draw `value` with lines. A segment
  * is split until its line is within `tolerance` of `value` at its quarter
@@ -150,27 +153,38 @@ function solve(
  * The caller draws the last stop at the target, a step within the settle
  * threshold of where the spring is then.
  */
-function sample(value: (offset: number) => number, tolerance: number) {
+function sample(value: (offset: number) => number, tolerance: number): Sample {
   const offsets = [0];
+  const values = [value(0)];
 
-  const split = (from: number, to: number): void => {
-    const off = [0.25, 0.5, 0.75].some((share) => {
-      const line = value(from) + (value(to) - value(from)) * share;
+  // A segment's ends and middle are known. Its quarter points are its
+  // halves' middles, so each point is evaluated once.
+  const split = (
+    from: number,
+    to: number,
+    start: number,
+    middle: number,
+    end: number,
+  ): void => {
+    const first = value(from + (to - from) * 0.25);
+    const third = value(from + (to - from) * 0.75);
+    const off = (x: number, share: number) =>
+      Math.abs(x - (start + (end - start) * share)) > tolerance;
 
-      return Math.abs(value(from + (to - from) * share) - line) > tolerance;
-    });
+    if (off(first, 0.25) || off(middle, 0.5) || off(third, 0.75)) {
+      const half = from + (to - from) * 0.5;
 
-    if (off) {
-      split(from, (from + to) / 2);
-      split((from + to) / 2, to);
+      split(from, half, start, first, middle);
+      split(half, to, middle, third, end);
     } else {
       offsets.push(to);
+      values.push(end);
     }
   };
 
-  split(0, 1);
+  split(0, 1, values[0]!, value(0.5), value(1));
 
-  return offsets;
+  return [offsets, values];
 }
 
 /**
@@ -188,10 +202,16 @@ export function springTransition(
   spring: SpringParameters,
   threshold: number = DEFAULT_THRESHOLD,
 ): SpringTransition {
-  const { at, duration } = solve(spring, -1, 0, threshold);
+  const { at, duration } = solve(
+    spring.stiffness,
+    spring.damping,
+    -1,
+    0,
+    threshold,
+  );
   const seconds = duration / 1000;
   const displacement = (offset: number) => at(offset * seconds)[0];
-  const offsets = sample(displacement, TOLERANCE);
+  const [offsets] = sample(displacement, TOLERANCE);
 
   const stops = offsets.map((offset, i) =>
     i === 0
@@ -232,7 +252,10 @@ export class Spring {
   readonly #keyframeProperty: string;
   readonly #stiffness: string;
   readonly #damping: string;
-  #animation: Animation | undefined;
+
+  readonly #effect: KeyframeEffect;
+
+  #animation: Animation;
   #target = 0;
   // The running spring's motion, absent while the value is held.
   #motion: SpringMotion | undefined;
@@ -261,6 +284,14 @@ export class Spring {
         );
     this.#stiffness = stiffness;
     this.#damping = damping;
+
+    this.#effect = new KeyframeEffect(element, null, { fill: 'forwards' });
+    this.#animation = new Animation(
+      this.#effect,
+      element.ownerDocument.timeline,
+    );
+
+    this.#animation.persist();
   }
 
   /**
@@ -276,16 +307,25 @@ export class Spring {
       return;
     }
 
-    const [position, current] = this.#state();
     const style = getComputedStyle(this.#element);
+    const time = this.#animation.currentTime as number;
+    let position = this.#target;
+    let current = 0;
+
+    if (this.#animation.playState === 'idle') {
+      position = parseFloat(style.getPropertyValue(this.#property));
+    } else if (this.#motion && time < this.#motion.duration) {
+      const [displacement, speed] = this.#motion.at(time / 1000);
+
+      position += displacement;
+      current = speed;
+    }
 
     this.#play(
       target,
       solve(
-        {
-          stiffness: parseFloat(style.getPropertyValue(this.#stiffness)),
-          damping: parseFloat(style.getPropertyValue(this.#damping)),
-        },
+        parseFloat(style.getPropertyValue(this.#stiffness)),
+        parseFloat(style.getPropertyValue(this.#damping)),
         position - target,
         velocity ?? current,
         DEFAULT_THRESHOLD,
@@ -302,50 +342,37 @@ export class Spring {
     this.#play(value, undefined);
   }
 
-  /** The value's position and velocity now. */
-  #state(): SpringState {
-    if (!this.#animation) {
-      return [
-        parseFloat(
-          getComputedStyle(this.#element).getPropertyValue(this.#property),
-        ),
-        0,
-      ];
-    }
-
-    const time = this.#animation.currentTime as number;
-
-    if (!this.#motion || time >= this.#motion.duration) {
-      return [this.#target, 0];
-    }
-
-    const [displacement, velocity] = this.#motion.at(time / 1000);
-
-    return [this.#target + displacement, velocity];
-  }
-
   #play(target: number, motion: SpringMotion | undefined): void {
-    const property = this.#keyframeProperty;
     const duration = motion?.duration ?? 0;
-    let keyframes: Keyframe[] = [{ [property]: target }];
+    let keyframes: Keyframe[] = [{ [this.#keyframeProperty]: target }];
 
     if (motion && duration) {
       const seconds = duration / 1000;
       const displacement = (offset: number) => motion.at(offset * seconds)[0];
 
-      keyframes = sample(displacement, TOLERANCE * motion.amplitude).map(
-        (offset) => ({
-          offset,
-          [property]: offset === 1 ? target : target + displacement(offset),
-        }),
+      const [offsets, values] = sample(
+        displacement,
+        TOLERANCE * motion.amplitude,
+      );
+
+      keyframes = offsets.map((offset, i) => ({
+        offset,
+        [this.#keyframeProperty]: offset === 1 ? target : target + values[i]!,
+      }));
+    }
+
+    if (this.#animation.replaceState === 'removed') {
+      this.#animation = new Animation(
+        this.#effect,
+        this.#element.ownerDocument.timeline,
       );
     }
 
-    this.#animation?.cancel();
-    this.#animation = this.#element.animate(keyframes, {
-      duration,
-      fill: 'forwards',
-    });
+    this.#effect.setKeyframes(keyframes);
+    this.#effect.updateTiming({ duration });
+    this.#animation.currentTime = 0;
+    this.#animation.play();
+
     this.#target = target;
     this.#motion = motion;
   }
