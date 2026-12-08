@@ -12,6 +12,7 @@
   5. connects a select, opens it, and reads the menu's animation and transition durations and the `::after`'s transition duration.
 
   The waits are on the menu's `toggle` event and on the `finished` promises of `getAnimations({ subtree: true })`. The row repeats them until none is left, because in WebKit a `scale` transition starts when the entry animation ends. There is no timer.
+
 - **The two #401 rows now come before the two plain rows.** The row whose earlier select doesn't open its menu stays.
 - **The three headers** (`select-motion`, `navigation-item-reduced-motion`, `navigation-rail-reduced-motion`) say what their rows read. They state no WebKit fault and give no reason for a file of their own.
 
