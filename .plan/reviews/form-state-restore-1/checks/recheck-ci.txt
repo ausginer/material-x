@@ -1,0 +1,62 @@
+# verify on #621's head 6ef386d91, run 47938556156 (success), and the run before the repair
+
+## run 47938556156, head 6ef386d91: the jobs
+scope: success (job 147045636561)
+static: success (job 147045878357)
+system-deps (webkit): success (job 147045878387)
+system-deps (firefox): success (job 147045878398)
+system-deps (chromium): success (job 147045878462)
+records: skipped (job 147045881531)
+webkit: success (job 147046019890)
+docs: success (job 147046019899)
+firefox: success (job 147046019902)
+chromium: success (job 147046019949)
+measurements: success (job 147046020014)
+deploy: skipped (job 147047374311)
+verify: success (job 147057268991)
+
+## chromium, job 147046019949: the witness file and the summary
+ ✓  browser/material-x (chromium)  tests/form-state-restore.browser.test.ts (12 tests) 4065ms
+ Test Files  313 passed (313)
+      Tests  10547 passed | 25 skipped (10572)
+
+## firefox, job 147046019902: the witness file and the summary
+ ✓  browser/material-x/firefox (firefox)  tests/form-state-restore.browser.test.ts (12 tests) 5281ms
+ Test Files  218 passed | 1 skipped (219)
+      Tests  8190 passed | 1 expected fail | 367 skipped (8558)
+
+## webkit, job 147046019890: the witness file and the summary
+ ✓  browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts (12 tests) 4246ms
+ Test Files  217 passed | 2 skipped (219)
+      Tests  7958 passed | 3 expected fail | 597 skipped (8558)
+
+## run 47929753822, head 8cef36057, before the repair: failure
+webkit: failure (job 147015566532)
+verify: failure (job 147028173724)
+
+### webkit, job 147015566532: the witness file
+      Tests  1 failed | 7955 passed | 3 expected fail | 597 skipped (8556)
+  keyboard  -               +178ms      11ms  packages/material-x/tests/form-state-restore.browser.test.ts:94:19
+  keyboard  -               +189ms       8ms  packages/material-x/tests/form-state-restore.browser.test.ts:181:23
+ FAIL   browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+ Test Files  1 failed | 216 passed | 2 skipped (219)
+ ❯  browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts (12 tests | 1 failed) 12876ms
+ ❯ async restoreValue tests/form-state-restore.browser.test.ts:172:26
+ ❯ navigateAndBack tests/form-state-restore.browser.test.ts:100:9
+ ❯ tests/form-state-restore.browser.test.ts:200:47
+ ❯ whenAt tests/form-state-restore.browser.test.ts:62:6
+
+## run 47918688618, head f54039503, before the repair: failure
+static: failure (job 146975712983)
+webkit: failure (job 146975941573)
+verify: failure (job 146988975925)
+
+### webkit, job 146975941573: the failed row and the summary
+ FAIL   browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts > a restore after a navigation (#214) > should give mx-text-field back the value that the user gave it
+ Test Files  1 failed | 216 passed | 2 skipped (219)
+      Tests  1 failed | 7936 passed | 3 expected fail | 596 skipped (8536)
+
+## Not read
+
+- run 47929102403, head 03fdfa327: cancelled.
+- run 47845019315, head 7e0da2ab7: the feature proof's checks/ci.txt reads it; the same row failed in webkit.
