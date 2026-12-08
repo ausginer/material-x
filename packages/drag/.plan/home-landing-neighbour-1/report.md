@@ -76,6 +76,8 @@ In Chromium: drag's whole suite, 1290 passed in 70 files; material-x's `sortable
 
 On the merged tree with the new ceilings, drag's whole suite passes in Chromium: 1290 passed in 70 files, the size rows included.
 
-## Open
+## #637 merged first
 
-- #637 (`drag:DRD-76`'s re-base) moves the same three ceilings to `main`'s readings, 6782, 6727 and 7647. Whichever merges second merges the other's ceilings and keeps this unit's readings, since the approval covers them.
+#637 (`drag:DRD-76`'s re-base) merged into `main` before this unit and moved the same three ceilings to `main`'s readings, 6782, 6727 and 7647. The merge of `origin/main` at `de4f4ed88` conflicts on those three lines of `bench/size/measure.ts` and takes `main`'s docblock, which now names `drag:DRD-76`. `main`'s drag sources, tests and bench didn't change since `a73c67d11` except for those ceilings.
+
+**The ceilings stay at this unit's readings, 6785, 6733 and 7651.** The merged tree reads them again ([`checks/size-main-637.txt`](checks/size-main-637.txt)), so `drag:DRD-76` moves nothing: no ceiling is above its reading. The owner's approval covers the +3, +6 and +4 B over `main`'s ceilings, and with `main`'s `operation.ts` the merged tree reads 6782, 6727 and 7647, the ceilings `main` has. `just size` exits 0, the control holds at 2189, and drag's whole suite passes in Chromium: 1290 passed in 70 files.

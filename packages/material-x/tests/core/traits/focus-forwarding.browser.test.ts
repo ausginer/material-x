@@ -7,6 +7,7 @@ import '../../../src/button/switch-button.ts';
 import '../../../src/button/switch-icon-button.ts';
 import '../../../src/fab/fab.ts';
 import '../../../src/fab/link-fab.ts';
+import '../../../src/navigation/navigation-item.ts';
 
 /** Every host that adopts the trait (`repo:RF-33`). */
 const FORWARDING_TAGS = [
@@ -18,6 +19,7 @@ const FORWARDING_TAGS = [
   'mx-switch-icon-button',
   'mx-fab',
   'mx-link-fab',
+  'mx-navigation-item',
 ] as const;
 
 let subclassFocusCalls = 0;
@@ -71,7 +73,7 @@ describe('FocusForwarding', () => {
   it.each(FORWARDING_TAGS)('should focus the .host of %s on focus()', (tag) => {
     const element = create(tag);
     // A link takes focus only when it has an `href`.
-    if (tag.includes('link')) {
+    if (tag.includes('link') || tag === 'mx-navigation-item') {
       element.setAttribute('href', '#');
     }
 

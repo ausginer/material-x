@@ -38,7 +38,9 @@ export type Composition = Readonly<{
   /**
    * The Brotli ceiling. Until the first release of `@ydinjs/drag`, each change the
    * owner approves moves every ceiling, and the control, to its reading
-   * (`drag:DRD-68`). After release, a reading over its ceiling is a decision again.
+   * (`drag:DRD-68`), and a change that grows no row moves each ceiling above its
+   * reading down to it (`drag:DRD-76`). After release, a reading over its ceiling
+   * is a decision again.
    */
   budget: number;
   /** The exact Brotli figure, for a row that no edit outside its graph may move. */
