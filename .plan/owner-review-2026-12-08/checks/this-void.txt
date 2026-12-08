@@ -1,0 +1,85 @@
+# What a type can say about a member that works detached. 2026-12-08, on owner-review-2026-12-08 (e2d372ee9 and the owner's edits).
+
+## 1. this: void in an interface doesn't constrain an implementation
+
+interface Retirable { retire(this: void): void }
+class Axis implements Retirable {
+  #n = 0;
+  retire(): void { this.#n++; }
+}
+const literal: Retirable = { retire() { console.log(this); } };
+const r: Retirable = new Axis();
+const detached = r.retire;
+detached();
+
+$ cd packages/drag && aube exec tsc --ignoreConfig --noEmit --strict --target esnext <scratch>/a.ts
+exit 0
+
+## 2. A this: void overload above an @bind implementation
+# The file was written to packages/drag/src/zz-unbound-probe.ts for the run and removed after it.
+
+import { bind } from '@ydinjs/macros/bind.js';
+
+export class Probe {
+  #n = 0;
+
+  cancel(this: void): void;
+  @bind
+  cancel(): void {
+    this.#n++;
+  }
+
+  plain(): void {
+    this.#n++;
+  }
+}
+
+export interface Contract {
+  retire(this: void): void;
+}
+
+export function use(dispose: () => void): void {
+  dispose();
+}
+
+const probe = new Probe();
+use(probe.cancel);        // line 26
+use(probe.plain);         // line 27
+const contract: Contract = { retire() {} };
+use(contract.retire);     // line 30
+
+$ aube exec tsc --noEmit -p tsconfig.json | grep zz-unbound
+(nothing)
+
+$ aube exec eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --rule '{"@typescript-eslint/unbound-method":"error"}' src/zz-unbound-probe.ts
+   4:3  error  Private class member '#n' is defined but never used  @typescript-eslint/no-unused-private-class-members
+  27:5  error  A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+(line 26, the overloaded @bind method, and line 30, the interface member, aren't reported)
+
+$ tsc --declaration --emitDeclarationOnly of the same file gives:
+export declare class Probe {
+    #private;
+    cancel(this: void): void;
+    plain(): void;
+}
+
+## 3. @bind's expansion of the overloaded method (expand() from the built @ydinjs/macros)
+
+import { expand } from '@ydinjs/macros';
+import * as bindMacros from '@ydinjs/macros/bind.macro.js';
+const r = await expand(`import { bind } from '@ydinjs/macros/bind.js';
+export class Probe {
+  #n = 0;
+  cancel(this: void): void;
+  @bind
+  cancel(): void { this.#n++; }
+}
+`, { '@ydinjs/macros/bind.js': bindMacros });
+console.log(r.code ?? r.diagnostics);
+
+export class Probe {
+  cancel = this.cancel.bind(this);
+  #n = 0;
+  cancel(this: void): void;
+  cancel(): void { this.#n++; }
+}

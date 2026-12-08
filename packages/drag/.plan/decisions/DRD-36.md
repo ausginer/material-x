@@ -1,6 +1,6 @@
 #### DRD-36 — A `CallbackList` inserts at its kind's end and runs from the array's end
 
-**Status:** active, decided on 2026-11-09 on the owner's direction, from the owner's uncommitted edit on `2bec0c431` ([`insertion-edit.diff.txt`](../probes/callback-list/insertion-edit.diff.txt)). Amends `DRD-35`, and `DRO-12`'s figures. Implemented at `50ed18a17` from [`callback-list-completion-handoff.md`](../callback-list-completion-handoff.md), reported at `36dbd55db` ([report](../callback-list-completion-report.md)). Read by the architect ([assessment](../callback-list-completion-assessment.md)): conforms. Its costs are accepted under `DRO-12`. **Amended on 2026-11-12 by `DRD-53`:** module factories in `kernel/callbacks.ts`, and insertion through the stored array method
+**Status:** active, decided on 2026-11-09 on the owner's direction, from the owner's uncommitted edit on `2bec0c431` ([`insertion-edit.diff.txt`](../probes/callback-list/insertion-edit.diff.txt)). Amends `DRD-35`, and `DRO-12`'s figures. Implemented at `50ed18a17` from [`callback-list-completion-handoff.md`](../callback-list-completion-handoff.md), reported at `36dbd55db` ([report](../callback-list-completion-report.md)). Read by the architect ([assessment](../callback-list-completion-assessment.md)): conforms. Its costs are accepted under `DRO-12`. **Amended on 2026-11-12 by `DRD-53`:** module factories in `kernel/callbacks.ts`, and insertion through the stored array method **Superseded on 2026-12-08 by `DRD-77`,** whole. `DRD-77` is unimplemented, so the code holds this decision until `DRD-77`'s pull request.
 
 **Each list holds the name of the array method it inserts with. `CallbackList.queue()` makes a list that adds with `unshift`, and `CallbackList.stack()` one that adds with `push`. `run` is the same for both: it removes the last entry with `pop` and calls it. No list holds a function of its own.**
 
@@ -33,3 +33,5 @@ Decided on 2026-11-09 on the owner's direction, from the owner's uncommitted edi
 **Cost.** `DRO-12`, as amended. By reading, a list loses its direction function. A queue's `add` now moves the waiting entries, where the previous version's `run` moved them. Timing stays deferred, so nothing measures that.
 
 **Amended 2026-11-12 by `DRD-53`:** properties 1, 3 and 4. A list holds the array method itself, the factories are module functions, and the class is exported only as a type. The text above is unchanged.
+
+**Superseded 2026-12-08 by `DRD-77`:** the lists are arrays of functions, and `CallbackList` goes. The text above is unchanged.

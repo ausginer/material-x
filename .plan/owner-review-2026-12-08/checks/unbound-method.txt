@@ -1,0 +1,95 @@
+# @typescript-eslint/unbound-method at error over packages/drag/{src,tests,bench}, on the owner's uncommitted edits of 2026-12-08 on e2d372ee9.
+# aube exec eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --rule '{"@typescript-eslint/unbound-method":"error"}' -f json src tests bench
+
+src/free-drag.ts (1)
+  65:14: kernel.use(lifter.cancelLanding);
+src/kernel/gesture.ts (1)
+  218:18: this.enter(this.raise, error);
+src/sortable.ts (3)
+  61:16: kernel.use(displacement.retire, displacement);
+  65:14: kernel.use(lifter.cancelLanding);
+  69:26: kernel.requestStep(behavior.invalidate, behavior);
+src/sortable/behavior.ts (2)
+  215:14: drag.use(this.axis.retire);
+  217:24: drag.requestStep(this.axis.invalidate);
+tests/activation.browser.test.ts (2)
+  69:12: }).use(lifter.cancelLanding);
+  234:13: const { requestAnimationFrame: schedule } = window;
+tests/authoring.browser.test.ts (1)
+  236:12: }).use(lifter.cancelLanding);
+tests/authoring.declaration.test.ts (1)
+  85:15: panel.use(lifter.cancelLanding);
+tests/callbacks.browser.test.ts (13)
+  357:23: panel.requestStep(thrower.step, thrower);
+  388:18: drag.use(a.dispose, a);
+  392:18: drag.use(b.dispose, b);
+  394:18: drag.use(a.dispose, a);
+  416:18: drag.use(a.dispose, a);
+  417:18: drag.use(thrower.dispose, thrower);
+  441:20: drag.use(late.dispose, late);
+  456:15: kept!.use(late.dispose, late);
+  468:15: panel.use(a.dispose, a);
+  471:17: panel.use(b.dispose, b);
+  474:15: panel.use(a.dispose, a);
+  484:15: panel.use(b.dispose, b);
+  499:25: panel.requestStep(stepper.step, stepper);
+tests/callbacks.declaration.test.ts (4)
+  63:23: panel.requestStep(holder.bump, holder);
+  65:23: panel.requestStep(holder.bump);
+  118:15: panel.use(sink.retire, sink);
+  120:15: panel.use(sink.retire);
+tests/commit.browser.test.ts (1)
+  106:12: }).use(lifter.cancelLanding);
+tests/coordinates.browser.test.ts (3)
+  212:12: }).use(lifter.cancelLanding);
+  244:12: }).use(lifter.cancelLanding);
+  271:12: }).use(lifter.cancelLanding);
+tests/destruction.browser.test.ts (4)
+  118:13: panel.use(lifter.cancelLanding);
+  247:15: panel.use(lifter.cancelLanding);
+  293:15: panel.use(lifter.cancelLanding);
+  369:17: panel.use(lifter.cancelLanding);
+tests/displacement-sink.browser.test.ts (1)
+  56:20: const readRect = Element.prototype.getBoundingClientRect;
+tests/displacement.browser.test.ts (1)
+  978:20: const native = Element.prototype.getBoundingClientRect;
+tests/faults.browser.test.ts (2)
+  259:12: }).use(lifter.cancelLanding);
+  305:12: }).use(lifter.cancelLanding);
+tests/fixtures/drop-zone.ts (1)
+  91:18: controller.use(lifter.cancelLanding);
+tests/focus.browser.test.ts (1)
+  155:12: }).use(lifter.cancelLanding);
+tests/hot-path.browser.test.ts (2)
+  144:24: const original = Element.prototype.getBoundingClientRect;
+  351:14: }).use(lifter.cancelLanding);
+tests/landing.browser.test.ts (7)
+  100:12: }).use(lifter.cancelLanding);
+  138:12: }).use(lifter.cancelLanding);
+  279:14: }).use(lifter.cancelLanding);
+  281:15: const { animate: nativeAnimate } = Element.prototype;
+  390:12: }).use(lifter.cancelLanding);
+  425:12: }).use(lifter.cancelLanding);
+  467:12: }).use(lifter.cancelLanding);
+tests/order.browser.test.ts (1)
+  61:13: const { focus: nativeFocus } = HTMLElement.prototype;
+tests/refusals.browser.test.ts (1)
+  62:17: panel.use(lifter.cancelLanding);
+tests/release.browser.test.ts (2)
+  65:12: }).use(lifter.cancelLanding);
+  285:12: }).use(lifter.cancelLanding);
+tests/requests.browser.test.ts (1)
+  104:17: panel.use(lifter.cancelLanding);
+tests/support/oracles.ts (7)
+  98:11: const { collect, measure, shift, measurePlaceholder, invalidate, retire } =
+  98:20: const { collect, measure, shift, measurePlaceholder, invalidate, retire } =
+  98:29: const { collect, measure, shift, measurePlaceholder, invalidate, retire } =
+  98:36: const { collect, measure, shift, measurePlaceholder, invalidate, retire } =
+  98:56: const { collect, measure, shift, measurePlaceholder, invalidate, retire } =
+  98:68: const { collect, measure, shift, measurePlaceholder, invalidate, retire } =
+  253:11: const { enter: originalEnter } = prototype;
+tests/y-geometry.browser.test.ts (2)
+  166:13: const { getBoundingClientRect: nativeRect, animate: nativeAnimate } =
+  166:48: const { getBoundingClientRect: nativeRect, animate: nativeAnimate } =
+
+total 65

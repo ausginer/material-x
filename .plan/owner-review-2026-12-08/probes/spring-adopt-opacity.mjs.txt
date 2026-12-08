@@ -1,0 +1,27 @@
+// The element moves into an iframe's document after its Spring is made: does a spring still run there?
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/material-x/packages/core/package.json')('playwright');
+const lib = readFileSync(new URL('./spring.gen.js', import.meta.url), 'utf8');
+const html = `<!doctype html><div id=a style="--k:200;--z:1"></div><iframe id=f></iframe>`;
+const fn = async (made) => {
+  const el = document.getElementById('a'), f = document.getElementById('f'), doc = f.contentDocument, win = doc.defaultView;
+  doc.head.innerHTML = `<style>@property --p{syntax:'<number>';inherits:false;initial-value:0}</style>`;
+  const s = made === 'before' ? new Spring(el, 'opacity', '--k', '--z') : null;
+  doc.body.append(el);
+  const spring = s ?? new Spring(el, 'opacity', '--k', '--z');
+  const frames = (n) => new Promise((r) => { const t = () => (n-- ? win.requestAnimationFrame(t) : r()); t(); });
+  const p = () => +win.getComputedStyle(el).opacity;
+  spring.set(0.2); await frames(3); const held = p();
+  spring.to(0.8); const trace = []; for (let i = 0; i < 8; i++) { await frames(2); trace.push(+p().toFixed(3)); }
+  const a = el.getAnimations()[0] ?? null;
+  return { held, trace: trace.join(' '), timelineIsOwners: a ? a.timeline === doc.timeline : 'not listed' };
+};
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(); const page = await b.newPage();
+  for (const made of ['before', 'after']) {
+    await page.setContent(html); await page.addScriptTag({ content: lib });
+    console.log(name.padEnd(8), `Spring made ${made} the move`.padEnd(26), JSON.stringify(await page.evaluate(fn, made)));
+  }
+  await b.close();
+}
