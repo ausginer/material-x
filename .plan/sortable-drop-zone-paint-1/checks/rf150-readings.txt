@@ -1,0 +1,21 @@
+# repo:RF-150 (#306) readings, 2026-12-07, slot g on 614c22266, Playwright's WebKit 27.2 and Chromium 158.
+# Load: 24 'yes > /dev/null' processes on 12 cores. Each row ran with { repeats: 200 }, added for the run and not committed:
+#   MX_TEST_ENGINES=webkit aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/list/sortable-list.browser.test.ts -t '<row>'
+
+## 1. The row with its failure message only (100 ms commit), pointer-drop row, under load (loadavg after: 30.57)
+AssertionError: frames read: [true]: expected { severalFrames: false, …(2) } to deeply equal { severalFrames: true, …(2) }
+
+## 2. Baseline at 614c22266 with a message, both rows (100 ms commit), under load (loadavg after: 31.70)
+     × should paint the drop zone in each frame while the commit of a pointer drop is pending 192803ms (repeat x200)
+AssertionError: frames read: [true]: expected [ false, false, [ 'B', 'A', 'C' ] ] to deeply equal [ true, false, [ 'B', 'A', 'C' ] ]
+      Tests  1 failed | 1 passed | 226 skipped (228)
+# The key-move row passed its 200 repeats.
+
+## 3. The repair (commit two frames after the proposal), both rows, under load (loadavg after: 33.56)
+      Tests  2 passed | 226 skipped (228)
+# 400 repeats, no failure. An earlier form of the repair (await nextFrame twice) also passed 400 at loadavg 35.66.
+
+## 4. Mutation: the drop zone hidden in every state (main.styles.css), Chromium, no load
+AssertionError: frames read: [false,false]: expected { severalFrames: true, …(2) } to deeply equal { severalFrames: true, …(2) }
+
+## 5. Without load, the whole file: Chromium 228 passed; WebKit 214 passed, 14 skipped.
