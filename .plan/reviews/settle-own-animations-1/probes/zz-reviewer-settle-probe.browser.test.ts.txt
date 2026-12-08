@@ -1,0 +1,53 @@
+import '../src/navigation/navigation-item.ts';
+import '../src/navigation/navigation-rail.ts';
+import '../src/fab/fab.ts';
+import { expect, it } from 'vitest';
+import { nextFrame } from './browser.ts';
+
+function roots(node: Node): ShadowRoot[] {
+  const children = [...node.childNodes].flatMap(roots);
+  const root = node instanceof Element ? node.shadowRoot : null;
+  return root ? [root, ...roots(root), ...children] : children;
+}
+const running = (el: HTMLElement) =>
+  [...el.getAnimations({ subtree: true }), ...roots(el).flatMap((r) => r.getAnimations())]
+    .filter((a) => a.playState !== 'finished' && a.effect?.getComputedTiming().iterations !== Infinity)
+    .map((a) => (a instanceof CSSTransition ? a.transitionProperty : a.id));
+
+/** settleAnimations' loop, counting the reads that found something. */
+async function settleCounting(el: HTMLElement, once: boolean) {
+  await new Promise((r) => setTimeout(r));
+  const found: string[][] = [];
+  for (;;) {
+    const list = [el.getAnimations({ subtree: true }), ...roots(el).map((r) => r.getAnimations())].flat()
+      .filter((a) => a.playState !== 'finished' && a.effect?.getComputedTiming().iterations !== Infinity);
+    if (list.length === 0) break;
+    found.push(list.map((a) => (a instanceof CSSTransition ? a.transitionProperty : a.id)));
+    list.forEach((a) => a.finish());
+    await Promise.all(list.map((a) => a.finished));
+    if (once) break;
+  }
+  return found;
+}
+
+const RAIL = '<mx-navigation-rail><mx-navigation-item href="#a">A</mx-navigation-item><mx-navigation-item href="#b">B</mx-navigation-item></mx-navigation-rail>';
+
+for (const once of [false, true]) {
+  for (const run of [1, 2, 3]) {
+    it(`rail expanded mid-transition, ${once ? 'one read' : 'loop'}, run ${run}`, async () => {
+      const t = document.createElement('template');
+      t.innerHTML = RAIL;
+      const rail = t.content.firstElementChild as HTMLElement;
+      document.body.append(rail);
+      getComputedStyle(rail).width;
+      await nextFrame();
+      rail.setAttribute('expanded', '');
+      getComputedStyle(rail).width;
+      const found = await settleCounting(rail, once);
+      await nextFrame();
+      const after = running(rail);
+      rail.remove();
+      expect({ reads: found.length, after }).toEqual({ reads: 1, after: [] });
+    });
+  }
+}
