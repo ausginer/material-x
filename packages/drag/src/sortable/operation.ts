@@ -326,11 +326,14 @@ export class SortableOperation implements BehaviorOperation<ReorderResolution> {
       return undefined;
     }
 
-    if (recovery !== RECOVERY_DESTINATION) {
-      movePlaceholder(placeholder, this.#home);
-    } else if (placeholder.nextElementSibling !== item) {
-      item.before(placeholder);
-    }
+    // An accepted item, and one that left the collection and has no home gap,
+    // land at their own place, where they stand.
+    movePlaceholder(
+      placeholder,
+      recovery === RECOVERY_DESTINATION || this.#home.index < 0
+        ? { index: 0, before: null, after: item }
+        : this.#home,
+    );
 
     return placeholder.getBoundingClientRect();
   }
