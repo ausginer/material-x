@@ -1,0 +1,87 @@
+# #183 r1: reduced motion, implemented
+
+Implements [`reduced-motion-plan.md`](reduced-motion-plan.md) and [`repo:RD-148`](../decisions/RD-148.md) on `material-x/reduced-motion-1`, on main at `fd91f5e76`.
+
+## What changed
+
+- **The visitor** (`packages/vite-custom-element-assets/src/css/motion.ts`). `transform.ts` composes it after the slotted-fallback visitor. It runs the rule's own cascade: the last declaration that sets a list wins, and an important one comes after every other. It classes each transition by its property and each animation by its `@keyframes`, wherever those stand in the sheet. Then it writes `calc(<time> * var(--_motion, 1))` into each duration and delay of motion, and leaves every other one as it was.
+  - An unparsed shorthand is rewritten in place. A parsed one, and one whose item covers both classes, is followed by the `-duration` and `-delay` longhands with one item for each target.
+  - An infinite animation keeps its time.
+  - The build fails, naming the file and the declaration, on `all`, a rule that names no property or animation, a segment that is one `var()`, a name list from a `var()`, and `@keyframes` that aren't in the sheet.
+  - `css.ts` passes the multiplier's production name from `css-private-props.json`, and fails if the name isn't collected. In the built package it is `--mx-wl`.
+- **The host rule.** `host.styles.css` sets the multiplier to 0 under `prefers-reduced-motion: reduce`. It is the only reduce rule outside the indicators' sheets.
+- **Removed reduce rules.** The menu's, the navigation item's and rail's, the switch's and the select's go entirely, and so do the progress indicators' `transition: none`. So the menu and the select's popup keep their fade. The indicators' own reduce rules, which change their infinite motion, stay (`repo:RD-84` property 4).
+- **The ripple** reads `matchMedia('(prefers-reduced-motion: reduce)')` at each press. Under reduce, its scale and drift take 0 ms and its fade keeps its 150 ms. Its 225 ms minimum now counts from the press's `performance.now()`, where it used to count from the scale animation's `currentTime`, which a zero-length animation doesn't keep.
+- **JSDoc.** Each `--md-*-duration` of the button family, the checkbox, the radio, the FAB, the text fields and the select says what reduce does, and so does the interactive list items' description (plan step 7).
+
+## Rows
+
+- `packages/vite-custom-element-assets/tests/motion.node.test.ts`: 20 rows. They cover the classification table, both shorthands and their longhands, parsed and unparsed, the cascade within a rule, a mixed list, nested `@keyframes`, infinite animations, the name option, the six build failures and a zero duration.
+- `packages/material-x/tests/reduced-motion.node.test.ts`: 4 rows over the built package and the sources. The setter appears in one rule, in the host sheet. Every multiplier names the setter's property. No source keeps a reduce rule but the host's and the indicators'. Only the host sheet names `--_motion`.
+- `packages/material-x/tests/reduced-motion.browser.test.ts`: 64 rows, grouped by the plan's properties.
+  - Property 1, every element's computed durations: each element at rest and in its states, and each public `--md-*-duration` set to 1s.
+  - Property 1, the animations that a press, a check, a hover, a focus and a sortable item's lift and key move start: with the preference, none of them takes time.
+  - Property 2: under reduce, each element rests at once where its animations end without it.
+  - Property 3: the preference applies at each interaction without a reconnect, and to an element connected after the change (#401).
+  - `RD-148` property 8, the ripple: its spread and its fade, and the fade that the release dispatches, with the preference and without it.
+  - Property 9: drag's and the ripple's durations are the same either way.
+
+  The sweep compares the two readings over the keys of either. A transition that one reading lacks counts as one that takes no time. The ripple's rows read the script's animations, and not the sheet's 15 ms opacity transition, which Firefox and WebKit list among the element's animations.
+
+- `tests/select/select-motion.browser.test.ts`: the select's rows now expect the popup's fade and no growth.
+
+All rows pass in Chromium, Firefox and WebKit: the sweep is 64 of 64 in each, and the select's rows are 3 of 3 in WebKit. material-x's whole suite passes in Chromium: 7110 passed and 13 skipped, in 127 files.
+
+## Witnesses
+
+[`witnesses.sh`](witnesses.sh), Chromium, transcript in [`checks/witnesses-chromium.txt`](checks/witnesses-chromium.txt). The browser set holds the sweep, the select's rows, the reduced-motion rows that the repair keeps (switch, navigation item and rail, loading and progress indicators) and the sortable list's rows: 465 rows.
+
+| Tree | Visitor rows | Package rows | Browser rows |
+| --- | --- | --- | --- |
+| Base: `fd91f5e76`'s sources, `transform.ts` and `css.ts` | 16 of 20 fail | 4 of 4 fail | 54 fail |
+| Head | 20 pass | 4 pass | 465 pass |
+| No visitor composed | 16 of 20 fail | 1 fails | 67 fail |
+| Source name in production | 20 pass | 1 fails (the multiplier's name) | 465 pass |
+
+At the base, the four visitor rows that pass are the ones that need no visitor: the classification table and the three that leave a sheet alone. The source-name mutation fails only the row that reads the built package. That row is property 5's witness, because a source run renames nothing.
+
+## Size
+
+`just size-reading` at the head, at `ac309bf46` as the plan names, and at `fd91f5e76`, which is main merged without the repair. Readings: [`checks/size-head.json`](checks/size-head.json), [`checks/size-base-ac309bf46.json`](checks/size-base-ac309bf46.json), [`checks/size-base-fd91f5e76.json`](checks/size-base-fd91f5e76.json). The report against `ac309bf46`: [`checks/size-report.md`](checks/size-report.md).
+
+- **Control rows:** `box-quad`, `core` and every `drag` row are unchanged to the byte against both bases.
+- **The budget holds.** Against `ac309bf46`, the largest growth is +48 B (`button/switch-icon-button`) and `complete` is −48 B. Against `fd91f5e76`, which leaves out #626's and #631's changes, the largest is +53 B (`button-group/connected-button-group`) and `complete` is +75 B. The plan's limits are 120 B a row and 400 B for `complete`.
+- **Main's share.** Between the two bases, main's #631 (the menu) and #626 (the navigation item) move `menu/menu` by −60 B, `select/select` by −109 B, `search/search-view` and `connected-button-group` by −39 B each, `navigation/navigation-item` by +47 B and `complete` by −123 B. Those are not the unit's.
+
+The unit's own deltas, head against `fd91f5e76`, each with its reason:
+
+| Row | Δ B | Reason |
+| --- | --: | --- |
+| badge/badge | +35 | host rule. The sheet's private names move one place, since `--_motion` takes `--mx-wl` |
+| divider/divider | +12 | host rule |
+| icon/icon | +14 | host rule |
+| button/* | +16 to +48 | host rule, the press transitions' multipliers, the ripple's script |
+| button-group/button-group | +21 | host rule, multipliers |
+| button-group/connected-button-group | +53 | host rule, multipliers of the buttons' and the group's sheets |
+| card/* | +2 to +9 | host rule, multipliers |
+| checkbox/checkbox, radio/radio | +20, +16 | host rule, multipliers, the ripple's script |
+| fab/fab, fab/link-fab | +16, +23 | host rule, multipliers, the ripple's script |
+| list/* | +4 to +34 | host rule, multipliers, and the ripple's script on the interactive items |
+| loading-indicator | +4 | host rule. Its infinite animations take no multiplier |
+| menu/menu | −14 | the removed reduce block, less the host rule |
+| menu/menu-item | +17 | host rule, the ripple's script |
+| navigation/* | −6 to +11 | host rule and multipliers, less the removed reduce blocks |
+| progress-indicator/* | +17, +23 | host rule, multipliers, less the removed `transition: none` |
+| search/* | +1, +14 | host rule |
+| select/select, select/option | +6, +12 | host rule and multipliers, less the removed reduce block |
+| slider/slider | −3 | host rule and multipliers, compressed against the rest |
+| switch/switch | +11 | host rule and multipliers, less the removed reduce block |
+| text-field/* | +23 | host rule, multipliers |
+| top-app-bar | +23 | host rule, multipliers |
+| complete | +75 | all of the above, once |
+
+The no-motion rows move by +12, +14 and +35 B. The badge's larger share comes from its renamed private properties, which [`checks/size-report.md`](checks/size-report.md)'s rows can't show; the diff of its built sheet against the base holds only those names. No multiplier was written into a sheet without motion. The package rows check that: the setter is in one sheet, and every multiplier names it.
+
+## Not in this pull request
+
+- **`accessibility.md`'s line** (plan step 7) is project documentation. [The workflow](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) gives it a pull request of its own. The proposed text is in [`checks/accessibility-rd148.diff`](checks/accessibility-rd148.diff), ready for that unit.
