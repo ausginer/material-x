@@ -6,6 +6,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
+// An undefined mx-icon shows its name as text, which takes `actions` to its
+// cap and leaves `trail`'s width to the flex row rather than to its own rule.
+import '../../src/icon/icon.ts';
 import '../../src/list/list.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list-button-item.ts';

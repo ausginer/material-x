@@ -98,3 +98,29 @@ No visual row changes. No visual row renders the list's stories, and the existin
 - Firefox's and WebKit's accessibility trees, and a screen reader.
 - Safari.
 - Focus after a press in the spaces around `actions`.
+
+## Review `reviewer-1` (feature proof at `dbc07dae4`)
+
+**Finding.** Property 6's `trail` row for `mx-list-item` passed with `.primary` as `display: contents` (m7), so `trail`'s percentage resolved against the whole item. The witness file didn't define `mx-icon`, so each icon button showed _more_vert_ as text, `actions` reached its 50% cap, and the flex row shrank `trail` whatever `trail`'s own rule says.
+
+**Fix.** `tests/list/list-item-actions.browser.test.ts` imports `src/icon/icon.ts`, so the icon buttons have their real size, `actions` stays under its cap, and `trail`'s own rule decides `trail`'s width. The row and its bound are unchanged. The bound is #279 r3's `(item − actions) / 2`, which the review notes is looser than half of the primary area by half of `actions`' margins. With the real icons, m7 exceeds it.
+
+**Mutations** ([`checks/reviewer-1-mutations.txt`](checks/reviewer-1-mutations.txt)). These come from the review's [`probes/run.sh`](../reviews/list-item-slot-control-1/probes/run.sh), over the same five files and 571 rows, one engine at a time.
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| none (the head) | 571 pass | 422 pass, 149 skipped | the same |
+| m1 | 11 fail | 6 fail | 6 fail |
+| m2 | 2 | 2 | 2 |
+| m3 | 2 | 2 | 2 |
+| m4 | 2 | 3 | 4 |
+| m5 | 2 | 2 | 2 |
+| m6 | 3 | 3 | 3 |
+| m7 | 3: the `mx-list-item` `trail` row and 2 sortable rows | 1: the `mx-list-item` `trail` row | the same 1 |
+| m8 | 1 | 1 | 1 |
+| m9 | 28 | 28 | 28 |
+| m10 | 14 | 14 | 14 |
+
+- **m7 now fails the `trail` row of `mx-list-item` in each engine.** That row is the one `reviewer-1` asked for.
+- **Every other count matches the review's table,** except m4 in Firefox, where 3 rows fail and the review recorded 4. m4's own witnesses are the two state-layer rows, and they fail in each engine. The ripple rows that the review counts as a side effect in Firefox and WebKit fail for the link item alone in this Firefox run.
+- **Typecheck and lint** pass for the changed file.
