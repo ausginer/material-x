@@ -1,6 +1,6 @@
 /**
- * The rail's reduced motion, in a file of its own, as the item's: a fresh
- * document reads the rail's own `prefers-reduced-motion` rule.
+ * The rail's reduced motion: with `prefers-reduced-motion: reduce`, the rail
+ * changes its width at once.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands } from 'vitest/browser';

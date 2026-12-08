@@ -1,0 +1,56 @@
+# verify on #643's head ffa7c5bed, run 48149896808: failure, in static
+
+## The jobs
+scope success 147773879605
+system-deps (firefox) success 147774090620
+static failure 147774090647
+system-deps (chromium) success 147774090678
+system-deps (webkit) success 147774090681
+records skipped 147774094557
+webkit success 147774242851
+measurements success 147774242888
+firefox success 147774242902
+docs success 147774242945
+chromium success 147774243074
+deploy skipped 147775714263
+verify failure 147787444482
+
+## static, job 147774090647: the failure
+  Critical path:     1.6s (1 task)
+  Recoverable time:  1.1s (41% of the run)
+oxfmt --check . '!packages/**'
+Checking formatting...
+
+.plan/reduced-motion-witness-1/report.md (0ms)
+
+Format issues found in above 1 files. Run without `--check` to fix.
+Finished in 242ms on 1717 files using 4 threads.
+error: recipe `fmt-check` failed on line 177 with exit code 1
+##[error]Process completed with exit code 1.
+
+## chromium: the unit's three files and the summary
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (4 tests) 1160ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 96ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 93ms
+ Test Files  313 passed (313)
+      Tests  10541 passed | 25 skipped (10566)
+
+## firefox: the unit's three files and the summary
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (4 tests) 766ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 94ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 93ms
+ Test Files  218 passed | 1 skipped (219)
+      Tests  8184 passed | 1 expected fail | 367 skipped (8552)
+
+## webkit: the unit's three files and the summary
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (4 tests) 1480ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 108ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 102ms
+ Test Files  217 passed | 2 skipped (219)
+      Tests  7952 passed | 3 expected fail | 597 skipped (8552)
+
+## Locally at ffa7c5bed: aube exec oxfmt --check .plan/reduced-motion-witness-1/report.md
+
+Format issues found in above 1 files. Run without `--check` to fix.
+Finished in 1ms on 1 files using 12 threads.
+# The formatter adds one blank line after line 14, between a list item's paragraph and the next item.
