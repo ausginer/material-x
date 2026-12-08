@@ -398,18 +398,23 @@ const keysOf = (reading: Record<string, number>, name: string): string[] =>
   Object.keys(reading).filter((key) => key.endsWith(` ${name}`));
 
 /**
- * The reduced reading that #183's property 1 asks for, from the reading
- * without the preference: motion at 0, and everything else as it was.
+ * The two readings over the keys of either, as #183's property 1 compares
+ * them: under the preference, motion at 0 and everything else as it was
+ * without it. A transition that isn't there, such as one that a component's
+ * `transition: none` removes, takes no time.
  */
-function expectedReduced(
+function compareReadings(
+  reduced: Record<string, number>,
   plain: Record<string, number>,
-): Record<string, number> {
-  return Object.fromEntries(
-    Object.entries(plain).map(([key, duration]) => [
-      key,
-      isMotion(key) ? 0 : duration,
-    ]),
-  );
+): readonly [actual: Record<string, number>, expected: Record<string, number>] {
+  const keys = [...new Set([...Object.keys(reduced), ...Object.keys(plain)])];
+
+  return [
+    Object.fromEntries(keys.map((key) => [key, reduced[key] ?? 0])),
+    Object.fromEntries(
+      keys.map((key) => [key, isMotion(key) ? 0 : (plain[key] ?? 0)]),
+    ),
+  ];
 }
 
 /** The properties that a script animation's keyframes set, sorted. */
@@ -622,7 +627,9 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         const expected = keysOf(plain, c.expects);
 
         expect(expected.map((key) => plain[key]! > 0)).toContain(true);
-        expect(reduced).toEqual(expectedReduced(plain));
+        const [actual, wanted] = compareReadings(reduced, plain);
+
+        expect(actual).toEqual(wanted);
       },
     );
 
@@ -644,7 +651,9 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         const plain = await durationsOf(c);
 
         expect(keysOf(plain, motion).map((key) => plain[key])).toContain(1000);
-        expect(reduced).toEqual(expectedReduced(plain));
+        const [actual, wanted] = compareReadings(reduced, plain);
+
+        expect(actual).toEqual(wanted);
       },
     );
   });
