@@ -1,0 +1,8 @@
+# drag's whole suite in Chromium at d0734da8d: MX_TEST_ENGINES=chromium aube exec just test, in packages/drag
+ Test Files  72 passed (72)
+      Tests  1330 passed (1330)
+Type Errors  no errors
+
+# material-x's sortable-list files in Chromium, against drag built at d0734da8d: MX_TEST_ENGINES=chromium aube exec just test tests/list/sortable-list-item-order.browser.test.ts tests/list/sortable-list.browser.test.ts tests/list/sortable-list.spec.browser.test.ts
+ Test Files  3 passed (3)
+      Tests  276 passed (276)
