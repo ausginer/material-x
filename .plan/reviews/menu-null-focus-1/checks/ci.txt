@@ -1,0 +1,34 @@
+# verify on #644's head d8f69a8d4, run 48152306463: success
+
+## The jobs
+scope success 147782363445
+system-deps (webkit) success 147782530482
+static success 147782530521
+system-deps (firefox) success 147782530577
+system-deps (chromium) success 147782530657
+records skipped 147782533992
+webkit success 147782692537
+measurements success 147782692594
+firefox success 147782692672
+chromium success 147782692676
+docs success 147782692682
+deploy skipped 147784276244
+verify success 147795833089
+
+## chromium, job 147782692676: menu.browser, select.browser and the summary
+ ✓  browser/material-x (chromium)  tests/select/select.browser.test.ts (112 tests | 1 skipped) 13143ms
+ ✓  browser/material-x (chromium)  tests/menu/menu.browser.test.ts (44 tests) 4933ms
+ Test Files  313 passed (313)
+      Tests  10541 passed | 25 skipped (10566)
+
+## firefox, job 147782692672: menu.browser, select.browser and the summary
+ ✓  browser/material-x/firefox (firefox)  tests/select/select.browser.test.ts (112 tests | 1 skipped) 10582ms
+ ✓  browser/material-x/firefox (firefox)  tests/menu/menu.browser.test.ts (44 tests) 4800ms
+ Test Files  218 passed | 1 skipped (219)
+      Tests  8184 passed | 1 expected fail | 367 skipped (8552)
+
+## webkit, job 147782692537: menu.browser, select.browser and the summary
+ ✓  browser/material-x/webkit (webkit)  tests/select/select.browser.test.ts (112 tests | 3 skipped) 12533ms
+ ✓  browser/material-x/webkit (webkit)  tests/menu/menu.browser.test.ts (44 tests) 4671ms
+ Test Files  217 passed | 2 skipped (219)
+      Tests  7952 passed | 3 expected fail | 597 skipped (8552)

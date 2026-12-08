@@ -1,0 +1,23 @@
+# Feature proof of #644 at d8f69a8d4: local runs in slot c, one engine at a time with nothing else running
+# python3 -I .plan/reviews/menu-null-focus-1/probes/mutate.py chromium unmutated
+# python3 -I .plan/reviews/menu-null-focus-1/probes/mutate.py chromium,firefox,webkit NULLREL
+# Files: tests/menu/menu.browser.test.ts and tests/select/select.browser.test.ts, in material-x's browser project.
+
+start 2026-12-08T21:52:14Z
+## unmutated
+  chromium: exit 0; Test Files 2 passed (2); Tests 155 passed | 1 skipped (156)
+    ✓ menu: mx-menu focus and keys > should stay open when focus moves from an item to no element
+
+## NULLREL
+  chromium: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 154 passed | 1 skipped (156)
+    × menu: mx-menu focus and keys > should stay open when focus moves from an item to no element
+      AssertionError: expected [ false, …(1) ] to deeply equal [ true, …(1) ]
+  firefox: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 154 passed | 1 skipped (156)
+    × menu: mx-menu focus and keys > should stay open when focus moves from an item to no element
+      AssertionError: expected [ false, …(1) ] to deeply equal [ true, …(1) ]
+  webkit: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 149 passed | 3 expected fail | 3 skipped (156)
+    × menu: mx-menu focus and keys > should stay open when focus moves from an item to no element
+      AssertionError: expected [ false, …(1) ] to deeply equal [ true, …(1) ]
+
+done 2026-12-08T21:53:26Z
+
