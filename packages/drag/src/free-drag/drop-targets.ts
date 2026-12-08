@@ -3,6 +3,7 @@
  * target, that target has the `data-drop-over` attribute, and the drop's request
  * names it. A composition without it carries none of this code.
  */
+import { bind } from '@ydinjs/macros/bind.js';
 import type { Drag } from '../draggable.ts';
 import { FrameTask } from '../shared/invalidation.ts';
 
@@ -65,12 +66,12 @@ class ElementTargetTracker implements DropTargetTracker {
     this.#drag = drag;
     this.#frame = new FrameTask(window, () => {
       // A frame is foreign code, so its write goes through a step.
-      drag.requestStep(this.#resolve, this);
+      drag.requestStep(this.#resolve);
     });
 
     // Registered before the consumer's `targets()` runs, so the release covers a
     // throw from it as well as a terminal, a cancel or destruction.
-    drag.use(this.#release, this);
+    drag.use(this.#release);
     this.#elements = options.targets();
   }
 
@@ -99,7 +100,12 @@ class ElementTargetTracker implements DropTargetTracker {
     }
   }
 
-  /** Reads layout only when stale, and allocates nothing otherwise. */
+  /**
+   * Reads layout only when stale, and allocates nothing otherwise. Bound, because
+   * a frame passes it to `requestStep` alone.
+   */
+  #resolve(this: void): void;
+  @bind
   #resolve(): void {
     if (this.#stale) {
       this.#stale = false;
@@ -128,6 +134,9 @@ class ElementTargetTracker implements DropTargetTracker {
     this.#mark(hit);
   }
 
+  /** Bound, because the constructor passes it to `use` alone. */
+  #release(this: void): void;
+  @bind
   #release(): void {
     this.#frame.cancel();
     this.#mark(null);

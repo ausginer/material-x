@@ -95,8 +95,20 @@ type Pending = {
  */
 function installEquivalence(Index: typeof RectIndex): void {
   const { prototype } = Index;
-  const { collect, measure, shift, measurePlaceholder, invalidate, retire } =
-    prototype;
+  const {
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    collect,
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    measure,
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    shift,
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    measurePlaceholder,
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    invalidate,
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    retire,
+  } = prototype;
   const states = new WeakMap<RectIndex, Pending>();
   const stateOf = (index: RectIndex): Pending => {
     let state = states.get(index);
@@ -242,7 +254,7 @@ function isEvent(value: unknown): value is Event {
 }
 
 /**
- * Wraps `enter`. Input reaches it as `enter(step, event, receiver)` through the
+ * Wraps `enter`. Input reaches it as `enter(step, event)` through the
  * prototype, from the gesture's own listener and from the session's, and a
  * running pass refuses it. So a call with a step and an `Event` while another
  * `enter` of the same gesture is on the stack is a refusal. One event refused by
@@ -250,6 +262,7 @@ function isEvent(value: unknown): value is Event {
  */
 function installRefusals(GestureClass: typeof Gesture): void {
   const { prototype } = GestureClass;
+  // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its gesture
   const { enter: originalEnter } = prototype;
   const depths = new WeakMap<AnyGesture, number>();
   const counted = new WeakSet<Event>();
@@ -258,7 +271,6 @@ function installRefusals(GestureClass: typeof Gesture): void {
     this: AnyGesture,
     step?: (argument: unknown) => void,
     argument?: unknown,
-    receiver?: object,
   ): void {
     const depth = depths.get(this) ?? 0;
 
@@ -275,7 +287,7 @@ function installRefusals(GestureClass: typeof Gesture): void {
     depths.set(this, depth + 1);
 
     try {
-      originalEnter.call(this, step!, argument, receiver);
+      originalEnter.call(this, step!, argument);
     } finally {
       depths.set(this, depth);
     }

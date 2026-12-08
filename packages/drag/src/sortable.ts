@@ -58,16 +58,16 @@ export function sortable(
   const kernel = draggable(root, behavior);
 
   if (displacement) {
-    kernel.use(() => displacement.retire(), displacement);
+    // The sink is a third party's, so its `retire` is called on it, through a
+    // function made once per controller.
+    kernel.use(() => displacement.retire());
   }
 
   // Registered last, so a running landing is cancelled first at destruction.
   kernel.use(() => lifter.cancelLanding());
-  const invalidate: SortableBehavior['invalidate'] = (operation) =>
-    behavior.invalidate(operation);
 
   return {
-    invalidate: () => kernel.requestStep(invalidate, behavior),
+    invalidate: () => kernel.requestStep(behavior.invalidate),
     requestCancel: (reason) => kernel.requestCancel(reason),
     requestDestroy: () => kernel.requestDestroy(),
   };

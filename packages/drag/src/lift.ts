@@ -5,7 +5,8 @@
  * custom properties.
  *
  * A behavior composes it in its own code: one `Lifter` per controller, whose
- * `cancelLanding` goes to the controller's `use`, and `acquire` as the first
+ * `cancelLanding` the controller's `use` calls on it, as in
+ * `controller.use(() => lifter.cancelLanding())`, and `acquire` as the first
  * statement of `activate`, with the `Lift` kept in the operation it returns.
  */
 import { ancestry, coordinates, type Box, type Space } from '@ydinjs/box-quad';
@@ -229,9 +230,9 @@ function captureTopLayer(visual: HTMLElement): () => void {
 type Displacement = { x: number; y: number };
 
 /**
- * The lift for one controller. Create it with the controller and pass
- * `cancelLanding` to the controller's `use`. It keeps the running landing, which
- * outlives its operation.
+ * The lift for one controller. Create it with the controller, and pass
+ * `() => lifter.cancelLanding()` to the controller's `use`. It keeps the running
+ * landing, which outlives its operation.
  */
 export class Lifter {
   readonly #window: Window;
@@ -410,7 +411,10 @@ export class Lifter {
     }
   }
 
-  /** Cancels the running landing, if any. */
+  /**
+   * Cancels the running landing, if any. Call it on the lifter: a composition
+   * passes `() => lifter.cancelLanding()` to the controller's `use`.
+   */
   cancelLanding(): void {
     // Taken before it runs, so a landing is cancelled once.
     const cancel = this.#runningAnimationCanceller;

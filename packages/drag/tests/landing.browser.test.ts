@@ -278,6 +278,7 @@ describe('drag:DRI-13 landing', () => {
         },
       }).use(() => lifter.cancelLanding());
 
+      // eslint-disable-next-line @typescript-eslint/unbound-method -- the native method, restored afterwards and called with `.call`
       const { animate: nativeAnimate } = Element.prototype;
 
       Element.prototype.animate = function animate(keyframes, options) {

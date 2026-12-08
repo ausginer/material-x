@@ -1,3 +1,4 @@
+import { bind } from '@ydinjs/macros/bind.js';
 import type { Admission, Behavior, Drag } from '../draggable.ts';
 import type { Lifter } from '../lift.ts';
 import { FrameTask, listenForInvalidation } from '../shared/invalidation.ts';
@@ -124,7 +125,12 @@ export class SortableBehavior implements Behavior<
     this.#measuredBox = config.box ?? config.visual ?? null;
   }
 
-  /** Step, on `invalidate()`: re-reads the collection and rebases the gap. */
+  /**
+   * Step, on `invalidate()`: re-reads the collection and rebases the gap. Bound,
+   * because the controller passes it to `requestStep` alone.
+   */
+  invalidate(this: void, operation: SortableOperation | null): void;
+  @bind
   invalidate(operation: SortableOperation | null): void {
     if (operation) {
       operation.rebase(this.#pull());
@@ -208,8 +214,11 @@ export class SortableBehavior implements Behavior<
     });
 
     drag.use(() => frame.cancel());
+    // The axis is a third party's, so its members are called on it, through
+    // functions made once per operation. One function per operation lets the
+    // invalidation steps it requests coalesce.
     drag.use(() => this.axis.retire());
-    const invalidate = () => this.axis.invalidate();
+    const invalidate = (): void => this.axis.invalidate();
     listenForInvalidation(this.#window, drag.signal, () => {
       drag.requestStep(invalidate);
     });

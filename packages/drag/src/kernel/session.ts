@@ -124,7 +124,7 @@ type Disposer = (outcome: Outcome | null) => void;
  * through the controller's interface, and the controller reaches it through
  * `advance`, `decide`, `stepTarget` and `terminate`. It is its own listener on
  * the window, through `handleEvent`, which enters the controller's pass with the
- * private method for the event and this session as its receiver.
+ * bound private method for the event.
  */
 export class Session<
   State,
@@ -144,7 +144,7 @@ export class Session<
   readonly #motion = new AbortController();
   /** Escape and `drag.signal`, closed when the presentation is released. */
   readonly #presentation = new AbortController();
-  /** Operation cleanup, each with its receiver, run at release. */
+  /** Operation cleanup, run at release, last in first out. */
   readonly #disposers: Disposer[] = [];
   #phase:
     | typeof PENDING
@@ -201,7 +201,7 @@ export class Session<
           } catch (error) {
             gesture.raise(error);
           }
-        } else if (!this.#disposers.includes(dispose)) {
+        } else {
           this.#disposers.push(dispose);
         }
       },
@@ -553,7 +553,12 @@ export class Session<
     this.#releasedWith = outcome;
     this.#presentation.abort();
 
-    for (const dispose of this.#disposers) {
+    // Last in first out. A `use` from a disposer runs at once, because the
+    // presentation is already aborted.
+    for (let i = this.#disposers.length - 1; i >= 0; i -= 1) {
+      // Read out first, so that the call has no receiver.
+      const dispose = this.#disposers[i]!;
+
       try {
         dispose(outcome);
       } catch (error) {

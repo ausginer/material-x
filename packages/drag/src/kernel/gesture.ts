@@ -25,36 +25,23 @@ export interface DraggableController<Operation> {
   /**
    * As `Drag.requestStep`, for whichever operation is current: the step receives
    * the operation `activate` returned, from the end of activation until the drop
-   * or the decision, and `null` otherwise. Called with no receiver.
+   * or the decision, and `null` otherwise. It is called as a function, with no
+   * receiver, so pass a bound method or an arrow. The same function requested
+   * again before it runs runs once.
    */
-  requestStep(
-    step: (this: undefined, operation: Operation | null) => void,
-  ): void;
-  /**
-   * As above, with `step` called on `receiver`. The same step requested again
-   * before it runs runs once only when it comes with the same receiver.
-   */
-  requestStep<Receiver extends object>(
-    step: (this: Receiver, operation: Operation | null) => void,
-    receiver: Receiver,
-  ): void;
+  requestStep(step: (operation: Operation | null) => void): void;
   /** The first decision wins. Nothing happens on an idle controller. */
   requestCancel(reason?: unknown): void;
   /** Every call returns one promise, settled after teardown. */
   requestDestroy(): Promise<void>;
   /**
-   * Controller-lifetime cleanup: runs on destruction, last in first out. Added
-   * after teardown, it runs at once. Called with no receiver.
+   * Controller-lifetime cleanup: runs on destruction, last in first out, and
+   * every disposer runs whatever another one throws. Added after teardown, it
+   * runs at once. It is called as a function, with no receiver, so pass a bound
+   * method or an arrow, as in `controller.use(() => lifter.cancelLanding())`.
+   * Every call is its own entry, so a disposer registered twice runs twice.
    */
-  use(dispose: (this: undefined) => void): void;
-  /**
-   * As above, with `dispose` called on `receiver`. Every call is its own
-   * registration, so the same disposer registered twice runs twice.
-   */
-  use<Receiver extends object>(
-    dispose: (this: Receiver) => void,
-    receiver: Receiver,
-  ): void;
+  use(dispose: () => void): void;
 }
 
 const DEFAULT_THRESHOLD = 8;
@@ -110,12 +97,12 @@ export class Gesture<
   readonly #window: Window & typeof globalThis;
   readonly #threshold: number;
   readonly #listeners = new AbortController();
-  /** Controller-lifetime cleanup, each with its receiver, run at teardown. */
+  /** Controller-lifetime cleanup, run at teardown, last in first out. */
   readonly #disposers: Disposer[] = [];
 
   /**
-   * Deferred steps with their receivers, in request order. Empty on the hot
-   * path.
+   * Deferred steps, the next one last: a request adds at the front and the
+   * reader takes from the back. Empty on the hot path.
    */
   readonly #steps: Array<Step<Operation>> = [];
 
@@ -148,16 +135,15 @@ export class Gesture<
   }
 
   /**
-   * The one pass: runs `step`, if any, as its first step, called on `receiver`,
-   * then the reader. A throw from `step` is a fault.
+   * The one pass: runs `step`, if any, as its first step, called with
+   * `argument` and no receiver, then the reader. A throw from `step` is a fault.
    *
-   * - **Input** passes the receiving object's private method, the event and that
-   *   object. A running pass refuses it, and it is lost.
+   * - **Input** passes the receiving object's bound private method and the
+   *   event. A running pass refuses it, and it is lost.
    * - **A request** that has filled its slot passes nothing. A running pass's
    *   reader applies it.
-   * - **A step requested while idle** passes the receiver it was requested with,
-   *   if any.
-   * - **A verdict's fault while idle** passes `raise` and the controller.
+   * - **A step requested while idle** passes the step and the operation.
+   * - **A verdict's fault while idle** passes the bound `raise` and the error.
    *
    * After teardown, everything is refused. Destruction requested while idle is
    * not refused, because its slot is still filled. Nothing is allocated here, so
@@ -226,15 +212,15 @@ export class Gesture<
     this.#session = null;
   }
 
-  /** The session's `Drag` forwards a step with its receiver, or with none. */
+  /** The session's `Drag` forwards its steps here. */
   requestStep(step: Step<Operation>): void {
     if (this.#destroyed) {
       return;
     }
 
     if (this.#running) {
-      // Steps coalesce by step and receiver. A running step is no longer
-      // waiting, so a request it makes for itself adds it again.
+      // Steps coalesce by identity. A running step is no longer waiting, so a
+      // request it makes for itself adds it again.
       if (!this.#steps.includes(step)) {
         this.#steps.unshift(step);
       }
@@ -270,8 +256,8 @@ export class Gesture<
       } catch (error) {
         this.raise(error);
       }
-    } else if (!this.#disposers.includes(dispose)) {
-      // Every registration is its own entry, so the same pair runs once per
+    } else {
+      // Every registration is its own entry, so the same disposer runs once per
       // call.
       this.#disposers.push(dispose);
     }
@@ -371,7 +357,12 @@ export class Gesture<
     this.#steps.length = 0;
     session?.terminate();
 
-    for (const dispose of this.#disposers) {
+    // Last in first out. A `use` from a disposer runs at once, because the
+    // destruction slot is already cleared.
+    for (let i = this.#disposers.length - 1; i >= 0; i -= 1) {
+      // Read out first, so that the call has no receiver.
+      const dispose = this.#disposers[i]!;
+
       try {
         dispose();
       } catch (error) {
@@ -379,6 +370,7 @@ export class Gesture<
       }
     }
 
+    this.#disposers.length = 0;
     this.#listeners.abort();
     resolveDestroyed();
   }

@@ -39,8 +39,6 @@ describe('drag:DRI-18 module graphs and size', () => {
     expect(modules.toSorted()).toEqual([
       'draggable.js',
       'fault.js',
-      'kernel/callbacks.js',
-      'kernel/drag.js',
       'kernel/gesture.js',
       'kernel/session.js',
       'shared/focus.js',

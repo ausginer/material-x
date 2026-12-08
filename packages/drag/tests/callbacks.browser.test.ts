@@ -1,10 +1,11 @@
 /**
- * `drag:DRD-35`, `drag:DRI-8`, `drag:DRI-9` and `drag:DRI-10`: the lists that
- * `queue()` and `stack()` make, and `requestStep` and `use` with a receiver.
+ * `drag:DRD-77`, `drag:DRI-8`, `drag:DRI-9` and `drag:DRI-10`: `requestStep` and
+ * `use` take a function and call it with no receiver. Steps coalesce by identity,
+ * and every `use` call is its own entry.
  */
 import { describe, expect, it, vi } from 'vitest';
 import type { BehaviorOperation, Drag, Outcome } from '../src/draggable.ts';
-import * as Callbacks from '../src/kernel/callbacks.ts';
+import type { InsertionGeometry } from '../src/sortable/axis.ts';
 import { layoutAnimation } from '../src/sortable/layout-animation.ts';
 import { y } from '../src/sortable/y.ts';
 import {
@@ -24,7 +25,7 @@ interface Named extends BehaviorOperation {
   readonly item: HTMLElement;
 }
 
-/** One object per name, whose private method is requested with it as receiver. */
+/** One object per name, whose step is one function for its lifetime. */
 class Recorder {
   readonly name: string;
   readonly seen: Array<string | null> = [];
@@ -34,145 +35,17 @@ class Recorder {
   }
 
   request(drag: Pick<Drag<Named>, 'requestStep'>): void {
-    drag.requestStep(this.#record, this);
+    drag.requestStep(this.#record);
   }
 
-  #record(operation: Named | null): void {
+  readonly #record = (operation: Named | null): void => {
     this.seen.push(operation ? operation.item.id : null);
     log.push(this.name);
-  }
-}
-
-/** A callback that records each call's receiver and argument in `calls`. */
-function recordInto(
-  calls: Array<[unknown, number]>,
-): (this: unknown, argument: number) => void {
-  return function record(this: unknown, argument: number): void {
-    calls.push([this, argument]);
   };
 }
 
-describe('drag:DRD-35 callback lists', () => {
-  it('should keep duplicate checking apart from insertion', () => {
-    const list = Callbacks.queue<number>();
-    const calls: Array<[unknown, number]> = [];
-    const callback = recordInto(calls);
-    const a = {};
-
-    expect(list.has(callback, a)).toBe(false);
-    list.add(callback, a);
-    expect(list.has(callback, a)).toBe(true);
-    expect(list.has(callback, undefined)).toBe(false);
-    expect(list.has(callback, {})).toBe(false);
-    // `add` never coalesces.
-    list.add(callback, a);
-    list.add(callback, undefined);
-
-    list.run(1);
-    list.run(2);
-    list.run(3);
-    expect(list.empty).toBe(true);
-    expect(calls).toEqual([
-      [a, 1],
-      [a, 2],
-      [undefined, 3],
-    ]);
-  });
-
-  it('should run a queue first in first out, each entry on its receiver', () => {
-    const list = Callbacks.queue<number>();
-    const calls: Array<[unknown, number]> = [];
-    const callback = recordInto(calls);
-    const a = {};
-    const b = {};
-
-    list.add(callback, a);
-    list.add(callback, undefined);
-    list.add(callback, b);
-    list.run(1);
-    list.run(2);
-    list.run(3);
-    expect(calls).toEqual([
-      [a, 1],
-      [undefined, 2],
-      [b, 3],
-    ]);
-  });
-
-  it('should run a stack last in first out, each entry on its receiver', () => {
-    const list = Callbacks.stack<number>();
-    const calls: Array<[unknown, number]> = [];
-    const callback = recordInto(calls);
-    const a = {};
-    const b = {};
-
-    list.add(callback, a);
-    list.add(callback, undefined);
-    list.add(callback, b);
-    list.run(1);
-    list.run(2);
-    list.run(3);
-    expect(calls).toEqual([
-      [b, 1],
-      [undefined, 2],
-      [a, 3],
-    ]);
-  });
-
-  it.each([
-    ['queue', () => Callbacks.queue<number>()],
-    ['stack', () => Callbacks.stack<number>()],
-  ])(
-    'should be empty before the first add and after the last run of a %s',
-    (_, create) => {
-      const list = create();
-      const callback = recordInto([]);
-      const emptiness = [list.empty];
-
-      list.add(callback, undefined);
-      emptiness.push(list.empty);
-      list.add(callback, {});
-      list.run(1);
-      emptiness.push(list.empty);
-      list.run(2);
-      emptiness.push(list.empty);
-      expect(emptiness).toEqual([true, false, false, true]);
-    },
-  );
-
-  it('should remove an entry before calling it, so a throw leaves the rest', () => {
-    const list = Callbacks.stack<null>();
-    const ran: string[] = [];
-
-    list.add(() => {
-      ran.push('first');
-    }, undefined);
-    list.add(() => {
-      throw new Error('last');
-    }, undefined);
-
-    expect(() => {
-      list.run(null);
-    }).toThrow('last');
-    expect(list.empty).toBe(false);
-    list.run(null);
-    expect(ran).toEqual(['first']);
-    expect(list.empty).toBe(true);
-  });
-
-  it('should drop every entry on clear', () => {
-    const list = Callbacks.queue<number>();
-
-    list.add(() => {
-      throw new Error('never');
-    }, undefined);
-    list.clear();
-    expect(list.empty).toBe(true);
-  });
-});
-
-describe('drag:DRI-8 steps with a receiver', () => {
-  it('should run one method once per receiver, in request order', async () => {
+describe('drag:DRI-8 steps', () => {
+  it('should run each step once, in request order', async () => {
     const list = makeList(2);
     const a = new Recorder('a');
     const b = new Recorder('b');
@@ -198,7 +71,7 @@ describe('drag:DRI-8 steps with a receiver', () => {
     await release();
   });
 
-  it('should call a step requested while idle on its receiver at once', () => {
+  it('should call a step requested while idle at once', () => {
     const list = makeList(1);
     const a = new Recorder('a');
     const panel = managed<undefined, unknown, Named>(list, {
@@ -210,32 +83,31 @@ describe('drag:DRI-8 steps with a receiver', () => {
     expect(a.seen).toEqual([null]);
   });
 
-  it('should keep a step requested with no receiver apart from the same step with one', async () => {
+  it('should call a step with no receiver, idle or from the list', async () => {
     const list = makeList(2);
     const receivers: unknown[] = [];
-    const holder = {};
 
     function record(this: unknown): void {
       receivers.push(this);
     }
 
-    managed(list, {
+    const panel = managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate: (drag) => ({
         start() {
           drag.requestStep(record);
-          drag.requestStep(record, holder);
           drag.requestStep(record);
         },
       }),
     });
 
+    panel.requestStep(record);
     await grab('#r0');
-    expect(receivers).toEqual([undefined, holder]);
+    expect(receivers).toEqual([undefined, undefined]);
     await release();
   });
 
-  it('should run a pair again when its running step requests it, and coalesce a waiting one', async () => {
+  it('should run a step again when it requests itself, and coalesce a waiting one', async () => {
     const list = makeList(2);
     const other = new Recorder('other');
 
@@ -249,10 +121,10 @@ describe('drag:DRI-8 steps with a receiver', () => {
       }
 
       request(): void {
-        this.drag.requestStep(this.#step, this);
+        this.drag.requestStep(this.#step);
       }
 
-      #step(): void {
+      readonly #step = (): void => {
         log.push(`loop:${this.left}`);
         this.left -= 1;
 
@@ -261,7 +133,7 @@ describe('drag:DRI-8 steps with a receiver', () => {
         }
 
         other.request(this.drag);
-      }
+      };
     }
 
     managed<undefined, unknown, Named>(list, {
@@ -275,7 +147,7 @@ describe('drag:DRI-8 steps with a receiver', () => {
     });
 
     await grab('#r0');
-    // The running pair is off the queue, so its own request queues it again,
+    // The running step is off the list, so its own request queues it again,
     // ahead of the `other` it requests next. The second run finds `other` still
     // waiting, so `other` runs once.
     expect(log).toEqual(['loop:2', 'loop:1', 'other']);
@@ -312,13 +184,13 @@ describe('drag:DRI-8 steps with a receiver', () => {
       b.request(panel);
       void panel.requestDestroy();
     });
-    // Destruction outranks the waiting pair, and teardown drops it.
+    // Destruction outranks the waiting step, and teardown drops it.
     expect(b.seen).toEqual([]);
     b.request(panel);
     expect(b.seen).toEqual([]);
   });
 
-  it('should scope a receiver step to its operation', async () => {
+  it('should scope a step to its operation', async () => {
     const list = makeList(3);
     const a = new Recorder('a');
     const kept: Array<Drag<Named>> = [];
@@ -342,24 +214,20 @@ describe('drag:DRI-8 steps with a receiver', () => {
     await release();
   });
 
-  it('should report a throw from a receiver step as a fault', () => {
+  it('should report a throw from a step as a fault', () => {
     const panel = managed(makeList(1), {
       admit: () => null,
       activate: () => null,
     });
-    const thrower = {
-      message: 'from a receiver step',
-      step(this: { message: string }): void {
-        throw new Error(this.message);
-      },
-    };
 
-    panel.requestStep(thrower.step, thrower);
-    expect(faultMessages()).toEqual(['from a receiver step']);
+    panel.requestStep(() => {
+      throw new Error('from a step');
+    });
+    expect(faultMessages()).toEqual(['from a step']);
   });
 });
 
-/** Records the receiver and argument of each call, under a name. */
+/** Records the argument of each call, under a name. */
 class Cleanup {
   readonly name: string;
 
@@ -367,17 +235,17 @@ class Cleanup {
     this.name = name;
   }
 
-  dispose(outcome?: Outcome | null): void {
+  readonly dispose = (outcome?: Outcome | null): void => {
     log.push(
       outcome === undefined
         ? this.name
         : `${this.name}:${outcome?.type ?? null}`,
     );
-  }
+  };
 }
 
-describe('drag:DRI-9 operation cleanup with a receiver', () => {
-  it('should run operation cleanup last in first out, on each receiver, once per call', async () => {
+describe('drag:DRI-9 operation cleanup', () => {
+  it('should run operation cleanup last in first out, once per call', async () => {
     const list = makeList(2);
     const a = new Cleanup('a');
     const b = new Cleanup('b');
@@ -385,13 +253,13 @@ describe('drag:DRI-9 operation cleanup with a receiver', () => {
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
-        drag.use(a.dispose, a);
+        drag.use(a.dispose);
         drag.use(() => {
           log.push('free');
         });
-        drag.use(b.dispose, b);
+        drag.use(b.dispose);
         // Not coalesced: every registration runs.
-        drag.use(a.dispose, a);
+        drag.use(a.dispose);
         return {};
       },
     });
@@ -400,21 +268,21 @@ describe('drag:DRI-9 operation cleanup with a receiver', () => {
     expect(log).toEqual(['a:skipped', 'b:skipped', 'free', 'a:skipped']);
   });
 
-  it('should continue the walk past a throwing receiver disposer', async () => {
+  it('should continue the walk past a throwing disposer', async () => {
     const list = makeList(2);
-    const thrower = {
-      message: 'from a disposer',
-      dispose(this: { message: string }): void {
-        throw new Error(this.message);
-      },
-    };
     const a = new Cleanup('a');
+    const receivers: unknown[] = [];
+
+    function thrower(this: unknown): void {
+      receivers.push(this);
+      throw new Error('from a disposer');
+    }
 
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
-        drag.use(a.dispose, a);
-        drag.use(thrower.dispose, thrower);
+        drag.use(a.dispose);
+        drag.use(thrower);
         return {};
       },
     });
@@ -422,9 +290,10 @@ describe('drag:DRI-9 operation cleanup with a receiver', () => {
     await dragAndDrop('#r0', 40);
     expect(faultMessages()).toEqual(['from a disposer']);
     expect(log).toEqual(['a:skipped']);
+    expect(receivers).toEqual([undefined]);
   });
 
-  it('should run a late disposer at once, on its receiver, inside the walk that adds it', async () => {
+  it('should run a late disposer at once, inside the walk that adds it', async () => {
     const list = makeList(2);
     const late = new Cleanup('late');
     let kept: Drag | null = null;
@@ -438,7 +307,7 @@ describe('drag:DRI-9 operation cleanup with a receiver', () => {
         });
         drag.use(() => {
           log.push('adder before');
-          drag.use(late.dispose, late);
+          drag.use(late.dispose);
           log.push('adder after');
         });
         return {};
@@ -453,57 +322,48 @@ describe('drag:DRI-9 operation cleanup with a receiver', () => {
       'first registered',
     ]);
     log.length = 0;
-    kept!.use(late.dispose, late);
+    kept!.use(late.dispose);
     expect(log).toEqual(['late:skipped']);
   });
 });
 
-describe('drag:DRI-10 controller cleanup with a receiver', () => {
-  it('should run controller cleanup on each receiver at teardown, and a late one at once', async () => {
+describe('drag:DRI-10 controller cleanup', () => {
+  it('should run controller cleanup last in first out at teardown, once per call, and a late one at once', async () => {
     const list = makeList(1);
     const a = new Cleanup('a');
     const b = new Cleanup('b');
     const panel = managed(list, { admit: () => null, activate: () => null });
 
-    panel.use(a.dispose, a);
+    panel.use(a.dispose);
     panel.use(() => {
       log.push('adder before');
-      panel.use(b.dispose, b);
+      panel.use(b.dispose);
       log.push('adder after');
     });
-    panel.use(a.dispose, a);
+    panel.use(a.dispose);
     await panel.requestDestroy();
-    expect(log).toEqual([
-      'a:null',
-      'adder before',
-      'b:null',
-      'adder after',
-      'a:null',
-    ]);
+    // A controller's disposer receives nothing.
+    expect(log).toEqual(['a', 'adder before', 'b', 'adder after', 'a']);
     log.length = 0;
-    panel.use(b.dispose, b);
-    expect(log).toEqual(['b:null']);
+    panel.use(b.dispose);
+    expect(log).toEqual(['b']);
   });
 
   it('should leave a step requested from a disposer during teardown unrun', async () => {
     const list = makeList(1);
-    const stepper = {
-      step(this: { name: string }): void {
-        log.push(this.name);
-      },
-      name: 'step',
-    };
     const panel = managed(list, { admit: () => null, activate: () => null });
 
     panel.use(() => {
-      panel.requestStep(stepper.step, stepper);
+      panel.requestStep(() => {
+        log.push('step');
+      });
     });
     await panel.requestDestroy();
     expect(log).toEqual([]);
   });
 });
 
-describe('drag:DRD-35 capabilities passed with their receivers', () => {
+describe('drag:DRD-77 property 6: members of a third party are called on their objects', () => {
   it('should call the axis and the sink on themselves', async () => {
     const list = makeList(4);
     const install = layoutAnimation();
@@ -532,5 +392,49 @@ describe('drag:DRD-35 capabilities passed with their receivers', () => {
     ).toBe(true);
     expect(retire.mock.contexts).toEqual([geometry]);
     expect(retireSink.mock.contexts).toEqual([sink]);
+  });
+
+  it('should call an axis that is an object literal on itself', async () => {
+    const list = makeList(4);
+    const inner = y()();
+    // Every member reads `this`, so a detached call would throw.
+    const axis: InsertionGeometry & { inner: InsertionGeometry } = {
+      inner,
+      get isLinear(): boolean {
+        return this.inner.isLinear;
+      },
+      resolve(...args: Parameters<InsertionGeometry['resolve']>) {
+        return this.inner.resolve(...args);
+      },
+      confirm(...args: Parameters<InsertionGeometry['confirm']>): void {
+        this.inner.confirm(...args);
+      },
+      moved(...args: Parameters<InsertionGeometry['moved']>): void {
+        this.inner.moved(...args);
+      },
+      invalidate(): void {
+        this.inner.invalidate();
+      },
+      retire(): void {
+        this.inner.retire();
+      },
+    };
+    const invalidate = vi.spyOn(axis, 'invalidate');
+    const retire = vi.spyOn(axis, 'retire');
+    const controller = basicSortable(list, { axis: () => axis });
+
+    await grab('#r0');
+    const before = invalidate.mock.calls.length;
+
+    window.dispatchEvent(new Event('resize'));
+    expect(invalidate.mock.calls.length).toBe(before + 1);
+    await release();
+    await controller.requestDestroy();
+
+    expect(faultMessages()).toEqual([]);
+    expect(invalidate.mock.contexts.every((context) => context === axis)).toBe(
+      true,
+    );
+    expect(retire.mock.contexts).toEqual([axis]);
   });
 });

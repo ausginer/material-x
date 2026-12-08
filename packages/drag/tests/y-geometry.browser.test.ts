@@ -163,6 +163,7 @@ describe('drag:DRI-14 y() proposes the gap a full measurement gives', () => {
     // rounded to app units, and every animation is held at 13 ms of a linear
     // 160 ms, where the exact offset of a 43 px row is 39.50625 px. The sweep
     // invalidates before each sample, so y() measures rows while they are displaced.
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- the native method, restored afterwards and called with `.call`
     const { getBoundingClientRect: nativeRect, animate: nativeAnimate } =
       Element.prototype;
     const appUnit = (value: number): number => Math.round(value * 60) / 60;

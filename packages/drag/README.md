@@ -172,13 +172,13 @@ A literal behavior names `draggable`'s type arguments, as here, when a step read
 
 The step runs at once when no pass is running, and otherwise between steps, in request order. It receives the operation `activate` returned, from the end of activation until the drop or the decision, and `null` otherwise, so a write behind a cancel changes nothing.
 
-A step passed alone is called with no receiver. Pass an object after it, as in `controller.requestStep(this.refresh, this)`, and the step is called on that object. The same step requested twice before it runs runs once only when it comes with the same receiver, or with none both times. So a stable function coalesces, and one method requested for two objects runs once for each.
+`requestStep` takes a function and nothing else, and calls it with no receiver. Pass an arrow, as in `controller.requestStep(() => this.refresh())`, or a method bound to its object. The same function requested twice before it runs runs once, so a function you keep, such as a bound method, coalesces, and an arrow made at each request doesn't.
 
 Hooks also have `drag.requestStep` and `drag.requestCancel`. **They are scoped to their operation:** they act only while it is the controller's current one, and afterwards do nothing, so a `drag` kept in a timer never reaches a later drag. Cleanup after an operation belongs in `use`. Call a controller's methods on the controller, as in `return () => controller.requestDestroy()`.
 
 ### Cleanup with `use`
 
-`drag.use(dispose)` runs when the operation releases its presentation, last in first out, and every disposer runs whatever another one throws. Like a step, a disposer passed with an object, as in `drag.use(this.release, this)`, is called on that object, and one passed alone is called with no receiver. Every `use` call is its own registration, so the same disposer registered twice runs twice. A disposer receives the outcome, or `null` when destruction released the operation, where neither `settle` nor `end` runs. A disposer added after release runs at once with the same value. So one disposer can state a rollback:
+`drag.use(dispose)` runs when the operation releases its presentation, last in first out, and every disposer runs whatever another one throws. Like a step, a disposer is called with no receiver, so pass an arrow, as in `drag.use(() => this.release())`, or a bound method. Every `use` call is its own registration, so the same disposer registered twice runs twice. A disposer receives the outcome, or `null` when destruction released the operation, where neither `settle` nor `end` runs. A disposer added after release runs at once with the same value. So one disposer can state a rollback:
 
 ```ts
 drag.use((outcome) => {
@@ -188,7 +188,7 @@ drag.use((outcome) => {
 });
 ```
 
-`controller.use(dispose)` is cleanup for the controller's lifetime, and takes a receiver in the same way. A disposer added too late runs at once, on its receiver.
+`controller.use(dispose)` is cleanup for the controller's lifetime, and is called with no receiver in the same way. A disposer added too late runs at once.
 
 ### Faults
 
@@ -240,12 +240,12 @@ const controller = draggable(root, {
   },
 });
 
-controller.use(lifter.cancelLanding, lifter);
+controller.use(() => lifter.cancelLanding());
 ```
 
 `acquire(drag, visual?, box?)` returns a `Lift` with `visual`, `box`, `rect`, `boxWidth`, `boxHeight`, `visualSpace` and `itemSpace`, all measured at the grab, and `translate(x, y)` and `land(x, y, landing)`. `visual` defaults to the item, and `box` to `visual`. `translate` takes a viewport delta and covers ancestor and own transforms and zoom. `land` takes the viewport position of the visual's top-left, and a `Landing` such as `landing()` from `lift/landing.js`. Its `timing` is called once, at the call, with the delta last translated to and the delta to the landing, and when it throws nothing is recorded. Its `start` starts the animation right after the lift is released, from where the visual is then, and the last call wins. **Without a landing, nothing animates:** the lift has no default animation or timing, so a behavior that never calls `land` carries no animation code, and one that does not import `lift.js` carries no lift code. `landing()` takes the same options as `landing` from `sortable/landing.js` and `free-drag/landing.js`, and a custom timing is `{ ...landing(), timing }`.
 
-**The lift's guarantees hold when you compose it this way:** one `Lifter` per controller, with its `cancelLanding` passed to the controller's `use`, and `acquire` as the first statement of `activate`, before any other `drag.use`. `acquire` registers the release with `drag.use` before it writes anything. So the release runs after every disposer you add later, a failed acquisition is restored at release, and the landing starts after the release and before `end`. Nothing checks a composition that differs.
+**The lift's guarantees hold when you compose it this way:** one `Lifter` per controller, whose `cancelLanding` the controller's `use` calls on the lifter, as above, and `acquire` as the first statement of `activate`, before any other `drag.use`. `acquire` registers the release with `drag.use` before it writes anything. So the release runs after every disposer you add later, a failed acquisition is restored at release, and the landing starts after the release and before `end`. Nothing checks a composition that differs.
 
 ## Focus and landing limits
 

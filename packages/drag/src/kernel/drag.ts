@@ -28,16 +28,20 @@ export type Drag<Operation = unknown> = Readonly<{
   signal: AbortSignal;
   /**
    * Runs `dispose` when the operation releases its presentation, last in first
-   * out. It receives the outcome, or `null` when destruction released the
-   * operation. Added after release, it runs at once. Called with no receiver.
+   * out, and every disposer runs whatever another one throws. It receives the
+   * outcome, or `null` when destruction released the operation. Added after
+   * release, it runs at once. It is called as a function, with no receiver, so
+   * pass a bound method or an arrow. Every call is its own entry, so a disposer
+   * registered twice runs twice.
    */
   use(dispose: (outcome: Outcome | null) => void): void;
   /**
    * Runs `step` in a pass: at once when no pass is running, otherwise between
    * steps, in request order. The same step requested again before it runs runs
-   * once. The step receives the operation `activate` returned, from the end of
-   * activation until the drop or the decision, and `null` otherwise. Called with
-   * no receiver.
+   * once: steps coalesce by identity. The step receives the operation `activate`
+   * returned, from the end of activation until the drop or the decision, and
+   * `null` otherwise. It is called as a function, with no receiver, so pass a
+   * bound method or an arrow.
    *
    * Acts only while this operation is the controller's current one, so a
    * retained `Drag` never reaches a later operation. Afterwards it does nothing:
