@@ -2,6 +2,10 @@
  * The repository's star count, read once per build. It is the only network
  * read of a build, and a build that can't read it draws the GitHub button
  * without a count (`repo:RD-139` property 8).
+ *
+ * The site's tests build the site more than once and compare the builds, so
+ * their setup reads the count once and gives it to each build as
+ * `MX_STAR_COUNT`, empty for no count (#652).
  */
 async function readStarCount(): Promise<number | null> {
   try {
@@ -27,4 +31,11 @@ async function readStarCount(): Promise<number | null> {
   }
 }
 
-export const starCount: number | null = await readStarCount();
+const givenCount = process.env['MX_STAR_COUNT'];
+
+export const starCount: number | null =
+  givenCount === undefined
+    ? await readStarCount()
+    : givenCount
+      ? Number(givenCount)
+      : null;
