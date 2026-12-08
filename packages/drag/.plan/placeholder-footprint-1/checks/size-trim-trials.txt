@@ -1,0 +1,63 @@
+# Trimming the growth that the merge of origin/main at ffaf4325a (#642, #276) brought, 2026-12-08.
+# Each trial is an edit of src/sortable/behavior.ts and src/sortable/placement.ts on the merged tree (037ec7bd4),
+# measured with `aube exec just build` and `node bench/size/measure.ts --json`, then reverted.
+# Figures are Brotli bytes over main's readings at ffaf4325a: sortable + y 6772, sortable + xy 6719, complete 7637.
+# The owner's approval is +13, +19 and +17. The merged tree as it was read +16, +33 and +18.
+#
+# R: how activate reads the margin.
+#   R0  const { margin } = this.#window.getComputedStyle(state.visual);   (the branch's spelling)
+#   R1  const margin = this.#window.getComputedStyle(state.visual).margin;  (prefer-destructuring's autofix turns it back into R0)
+# A: where createPlaceholder takes `margin`.
+#   A0  after height (the branch's spelling)    A1  before width    A2  last, after factory
+# W: where createPlaceholder writes placeholder.style.margin.
+#   W0  after height (the branch's spelling)    W1  first, before boxSizing    W2  after boxSizing
+#
+#           y   xy  complete
+R0 A0 W0   16   33   18
+R0 A0 W1   17   35   18
+R0 A0 W2   16   18   16
+R0 A1 W0   18   20   18
+R0 A1 W1   19   21   18
+R0 A1 W2   18   18   16
+R0 A2 W0   13   19   16
+R0 A2 W1   14   21   17
+R0 A2 W2   13   17   16
+R1 A0 W0   13   29   28
+R1 A0 W1   13   11   14
+R1 A0 W2   13   11   13
+R1 A1 W0   14   24   13
+R1 A1 W1   15   24   15
+R1 A1 W2   13   11   13
+R1 A2 W0   10   11   12
+R1 A2 W1   12   11   14
+R1 A2 W2   11   10   12
+#
+# R1 is refused: lint-fix turns it into R0. Also tried and refused: Object.assign(placeholder.style, {...}), +31 +32 +46.
+#
+# With R0 A2, every order of the four writes in createPlaceholder.
+# 0 boxSizing, 1 width, 2 height, 3 margin.
+#                y   xy  complete
+(0, 1, 2, 3)    13   19   16
+(0, 1, 3, 2)    15   21   16
+(0, 2, 1, 3)    16   20   16
+(0, 2, 3, 1)    15   21   16
+(0, 3, 1, 2)    13   17   16   <- chosen: boxSizing, margin, width, height
+(0, 3, 2, 1)    14   19   17
+(1, 0, 2, 3)    17   22   17
+(1, 0, 3, 2)    16   13   31
+(1, 2, 0, 3)    11   17   19
+(1, 2, 3, 0)    13   18   35
+(1, 3, 0, 2)    15   21   36
+(1, 3, 2, 0)    17   32   35
+(2, 0, 1, 3)    17   22   18
+(2, 0, 3, 1)    16   13   31
+(2, 1, 0, 3)    13   19   15
+(2, 1, 3, 0)    14   22   17
+(2, 3, 0, 1)    15   22   36
+(2, 3, 1, 0)    17   33   35
+(3, 0, 1, 2)    14   21   17
+(3, 0, 2, 1)    15   22   19
+(3, 1, 0, 2)    16   22   17
+(3, 1, 2, 0)    14   16   16
+(3, 2, 0, 1)    16   22   17
+(3, 2, 1, 0)    15   20   18

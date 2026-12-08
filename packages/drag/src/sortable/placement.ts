@@ -53,9 +53,9 @@ export function createPlaceholder(
   }
 
   placeholder.style.boxSizing = 'border-box';
+  placeholder.style.margin = margin;
   placeholder.style.width = `${width}px`;
   placeholder.style.height = `${height}px`;
-  placeholder.style.margin = margin;
   return placeholder;
 }
 

@@ -5,7 +5,7 @@
 ## The change
 
 - **`sortable/behavior.ts`, `activate`.** Before `Lifter.acquire` writes the visual's inline geometry, it reads `getComputedStyle(state.visual).margin`. Nothing is written between that read and the lift's own read of the same style.
-- **`sortable/placement.ts`, `createPlaceholder`.** It writes the margins inline on the placeholder, after the size and after the factory has returned. So the default placeholder and a factory's both have the visual's margins, over any margin the factory's element has inline (`DRD-74` property 1). No option changes them (property 3).
+- **`sortable/placement.ts`, `createPlaceholder`.** It writes the margins inline on the placeholder after the factory has returned, between `box-sizing` and the size, an order that compresses best ([below](#after-merging-main-at-ffaf4325a-and-1a39fad2c)). So the default placeholder and a factory's both have the visual's margins, over any margin the factory's element has inline (`DRD-74` property 1). No option changes them (property 3).
 - **The shorthand.** One read of the computed `margin` shorthand carries the four computed margins. Chromium, Firefox and WebKit serialize it: the factory row reads the four longhands back in each engine. Four longhand reads, the decision's trial form, cost 55, 52 and 53 B of Brotli on the three sortable rows. The shorthand costs 8, 19 and 18 B.
 
 ## Texts amended
@@ -85,9 +85,31 @@ The other seven rows and the control (2189) don't move. Every rise is under 60 B
 - **`xy` and `complete`** stay within the earlier approval.
 - **The ceilings move to these readings** under `DRD-68` property 3. The other seven rows and the control (2189) don't move.
 
+### After merging `main` at `ffaf4325a` and `1a39fad2c`
+
+`main` brought #642 (#276), which changes `#landingTarget` in `sortable/operation.ts` and moved the three ceilings to 6772, 6719 and 7637. The merge (`037ec7bd4`) keeps both #642's change and this unit's. On the merged tree as it was, the three rows read 6788, 6752 and 7655: +16, +33 and +18 B against `main`, over the owner's approval of +13, +19 and +17. Nothing was pushed, and the owner asked for a trimming attempt first.
+
+**The trim** changes only where the margin goes, not what is read or written ([`checks/size-trim-trials.txt`](checks/size-trim-trials.txt)):
+
+- `createPlaceholder` takes `margin` last, after the factory, and `activate` passes it last (`01a6d3260`);
+- `createPlaceholder` writes the margin right after `box-sizing`, before the width and the height.
+
+Reading the margin as `getComputedStyle(…).margin` instead of destructuring measures smaller still, but lint's `prefer-destructuring` autofix turns it back. `Object.assign` over the four writes measures larger.
+
+The branch then merges `main` at `1a39fad2c`, which changes nothing in drag's source. On the merged tree ([`checks/size-trim.txt`](checks/size-trim.txt)):
+
+| Row | `main` (`1a39fad2c`), its ceiling | Merged tree, the new ceiling | Change | Approved |
+| --- | --: | --: | --: | --: |
+| sortable + y | 6772 | 6785 | +13 | +13 |
+| sortable + xy | 6719 | 6736 | +17 | +19 |
+| complete | 7637 | 7653 | +16 | +17 |
+
+Each row is within the owner's approval, so the ceilings move to these readings under `DRD-68` property 3. The other seven rows and the control (2189) don't move.
+
 ## Verification
 
-- **Chromium:** drag's whole suite passes, 72 files and 1302 tests, the size rows included. After the merge of `main` at `ecf24990b`, it passes with 72 files and 1314 tests. material-x's list files pass too, 312 tests.
+- **Chromium:** drag's whole suite passes, 72 files and 1302 tests, the size rows included. After the merge of `main` at `ecf24990b`, it passes with 72 files and 1314 tests. material-x's list files pass too, 312 tests. After the trim and the merge of `main` at `1a39fad2c`, it passes with 72 files and 1330 tests, the size rows included.
+- **Firefox and WebKit, after the trim:** drag's browser and shipped projects pass, 68 files with 1276 tests passed and 22 skipped.
 - **Firefox and WebKit:** the three files above.
 - **Static checks:** fmt, lint and typecheck are clean in drag.
 
