@@ -106,3 +106,25 @@ On the merged tree with the new ceilings, drag's whole suite passes in Chromium:
 `just size` exits 0, and the control doesn't move.
 
 **Verification on the merged tree, in Chromium.** Drag's whole suite passes, 1306 in 70 files, the size rows included, with the empty `catch` before the trailing `return` was added. With it, `landing.browser.test.ts` passes again in drag's source and consumer projects, 112 tests. fmt and lint are clean on `operation.ts` and `bench/size/measure.ts`, and `just typecheck` in drag is clean. Firefox and WebKit run in CI on the head.
+
+## #632 r1: the middle item's row, and `DRD-75`'s status
+
+#632 r1, decisions at `2bd84177d`. `DRD-75` property 2 names the home gap's anchor neighbor, and #632 r1 adds a third witness. No source changes.
+
+**The new row,** in `landing.browser.test.ts`, is _"should run the home landing with no report when the consumer removes the row before a middle item and rejects (#632)"_. It drags `r1` by 60 px, removes `r0` in `onReorder` and rejects. Within the 1000 ms landing, it reads `rejected`, no report, and animations on `r1`. `r0` isn't the anchor of `r1`'s home gap: `r2` is.
+
+**The first witness's wording** now names the list's last item. The existing row _"removes the row before the last item and rejects"_ drags `r3` and removes `r2`, which is that witness. Its cancel twin is the second witness. Neither row changes.
+
+**Witnesses.** [`witnesses.sh`](witnesses.sh) gains `base`, which is `operation.ts` as at `1a39fad2c` without the `try`. It also gains `either`, the head with a home landing also skipped when either neighbor of its gap has left the placeholder's list. One run per engine, transcripts in [`checks/witnesses-r1.txt`](checks/witnesses-r1.txt). Each count covers the browser and consumer projects.
+
+| `operation.ts` | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| head | 16 passed | 16 passed | 16 passed |
+| `base` | 14 failed. The new row passes in both projects | the same | the same |
+| `either` | the new row fails in both projects, and 14 pass | the same | the same |
+
+So the new row passes before the repair, as #632 r1 says, and it catches a repair that skips for either neighbor.
+
+**`reviewer-2`.** `DRD-75`'s status keeps its sentence as written at `1a39fad2c`: _"Property 2 and property 4's last sentence are #632's, and are not implemented yet."_ It adds _"**Implemented** by #639: property 2 and property 4's last sentence, with the owner's approval of its size on 2026-12-08"_ and names no branch. The architect's dated note of `2bd84177d` is unchanged.
+
+**Checks** ([`checks/r1-checks.txt`](checks/r1-checks.txt)). `landing` and `displacement` pass 197 of 197 in Chromium, Firefox and WebKit, in the browser project. Drag's suite passes in Chromium, 1308 in 70 files. `just size` reads 6777, 6722 and 7641, and the control holds at 2189. fmt, lint-fix, fmt and lint are clean on `landing.browser.test.ts`, and `just typecheck` in drag is clean.
