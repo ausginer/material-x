@@ -7,11 +7,8 @@
  * The sweep reads the computed transitions and finite animations of the host,
  * of each node of its shadow tree, nested trees included, and of their
  * `::before` and `::after`. The reduced reading comes first in each row and the
- * one without the preference second: in WebKit, a sheet that has run an
- * animation may keep its duration when the preference starts to match, and the
- * order keeps each row to the change that #183's property 3 states. Each
- * change of the preference waits two frames, the time WebKit takes to deliver
- * it.
+ * one without the preference second. Each change of the preference waits until
+ * the page has delivered it.
  */
 import '../src/button/button.ts';
 import '../src/button/split-button.ts';
@@ -37,7 +34,8 @@ import '../src/text-field/text-field.ts';
 import '../src/top-app-bar/top-app-bar.ts';
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame } from './browser.ts';
+import type Checkbox from '../src/checkbox/checkbox.ts';
+import { nextFrame, setReducedMotion } from './browser.ts';
 
 /** The properties whose time is kept, by `repo:RD-148` property 3. */
 const KEEPS_TIME = new Set([
@@ -65,12 +63,6 @@ function isMotion(key: string): boolean {
   return (
     name.startsWith('--') || !(KEEPS_TIME.has(name) || name.endsWith('-color'))
   );
-}
-
-async function setReducedMotion(reduced: boolean): Promise<void> {
-  await commands.emulateReducedMotion(reduced);
-  await nextFrame();
-  await nextFrame();
 }
 
 afterEach(async () => {
@@ -494,6 +486,22 @@ type Interaction = Readonly<{
   properties: readonly string[];
 }>;
 
+/**
+ * Checks an unchecked box as its controller does: `mx-checkbox` is
+ * controlled, so the click's `change` sets `checked`.
+ */
+async function check(element: HTMLElement): Promise<void> {
+  const checkbox = element as Checkbox;
+  checkbox.addEventListener(
+    'change',
+    () => {
+      checkbox.checked = true;
+    },
+    { once: true },
+  );
+  await userEvent.click(checkbox);
+}
+
 const SORTABLE =
   '<mx-sortable-list><mx-list-button-item>A</mx-list-button-item><mx-list-button-item>B</mx-list-button-item></mx-sortable-list>';
 const firstItem = (list: HTMLElement): HTMLElement =>
@@ -509,7 +517,7 @@ const INTERACTIONS: readonly Interaction[] = [
   {
     name: 'checks a checkbox',
     mount: () => mount('<mx-checkbox></mx-checkbox>'),
-    act: (element) => userEvent.click(element),
+    act: check,
     properties: ['clip-path'],
   },
   {
@@ -601,16 +609,17 @@ const CHANGES: ReadonlyArray<Pick<Interaction, 'name' | 'mount' | 'act'>> = [
   {
     name: 'check of mx-checkbox',
     mount: () => mount('<mx-checkbox></mx-checkbox>'),
-    // Unchecks a checked box first, so that each call checks it.
+    // Unchecks a checked box first, and finishes what that starts, so that
+    // each call checks it and the reading is the check's.
     act: async (element) => {
-      if (
-        element.hasAttribute('checked') ||
-        (element as HTMLInputElement).checked
-      ) {
-        await userEvent.click(element);
+      const checkbox = element as Checkbox;
+
+      if (checkbox.checked) {
+        checkbox.checked = false;
+        finishAll(checkbox);
       }
 
-      await userEvent.click(element);
+      await check(checkbox);
     },
   },
 ];

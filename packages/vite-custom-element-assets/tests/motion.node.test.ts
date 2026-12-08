@@ -112,6 +112,22 @@ describe('repo:RD-148 the motion multiplier', () => {
       expect(compile(css)).not.toContain('--_motion');
     });
 
+    it('should multiply a transition in the declarations of a conditional rule nested in a style rule', () => {
+      expect(
+        compile(
+          ':host { color: red; @media (width >= 1px) { transition: scale var(--d); } }',
+        ),
+      ).toContain(`transition: scale ${m('var(--d)')};`);
+    });
+
+    it('should multiply a transition in @starting-style nested in a style rule', () => {
+      expect(
+        compile(
+          ':host { color: red; @starting-style { transition: scale var(--d); } }',
+        ),
+      ).toContain(`transition: scale ${m('var(--d)')};`);
+    });
+
     it('should write the name that it is given', () => {
       expect(
         compile(':host { transition: scale var(--d); }', '--_q'),
@@ -157,6 +173,14 @@ describe('repo:RD-148 the motion multiplier', () => {
       expect(code).not.toContain('--_motion');
     });
 
+    it('should class an animation by the properties that its keyframes animate, not by their easing', () => {
+      expect(
+        compile(
+          '@keyframes f { from { opacity: 0; animation-timing-function: ease-in; } to { opacity: 1; } } :host { animation: f var(--d); }',
+        ),
+      ).not.toContain('--_motion');
+    });
+
     it('should class an animation by @keyframes in a nested rule', () => {
       expect(
         compile(
@@ -187,6 +211,11 @@ describe('repo:RD-148 the motion multiplier', () => {
       [
         'a duration longhand in a rule that names no properties',
         ':host { transition-duration: 1s; }',
+        'transition-duration',
+      ],
+      [
+        'a duration longhand in nested declarations that name no properties',
+        ':host { transition-property: scale; @media (width >= 1px) { transition-duration: 1s; } }',
         'transition-duration',
       ],
       [

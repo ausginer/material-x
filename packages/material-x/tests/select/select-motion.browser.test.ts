@@ -1,14 +1,12 @@
 /**
- * The select's reduced motion, in a file of its own. In WebKit, once a
- * popover's animation has run in a document, an element that the same sheet
- * styles afterwards keeps the animation's duration when `prefers-reduced-motion`
- * starts to match. A fresh document reads the host sheet's multiplier.
+ * The select's reduced motion (`repo:RD-148` property 7), in a file of its own.
+ * Each change of the preference waits until the page has delivered it.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { userEvent } from 'vitest/browser';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, setReducedMotion } from '../browser.ts';
 
 function createSelect(): Select {
   const select = document.createElement('mx-select');
@@ -29,8 +27,10 @@ function menuOf(select: Select): HTMLElement {
 }
 
 async function reduceMotion(): Promise<void> {
-  await commands.emulateReducedMotion(true);
-  onTestFinished(() => commands.emulateReducedMotion(false));
+  await setReducedMotion(true);
+  onTestFinished(async () => {
+    await setReducedMotion(false);
+  });
 }
 
 afterEach(() => {
@@ -59,9 +59,7 @@ async function durations(): Promise<
 
 /** The durations without reduced motion, read after the rows' own. */
 async function withoutPreference(): ReturnType<typeof durations> {
-  await commands.emulateReducedMotion(false);
-  await nextFrame();
-  await nextFrame();
+  await setReducedMotion(false);
   return await durations();
 }
 
@@ -91,7 +89,7 @@ describe('mx-select reduced motion', () => {
   // #401's sequence: an earlier select is drawn without reduced motion and
   // removed, so no select is connected when the setting changes.
   it('should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)', async () => {
-    await commands.emulateReducedMotion(false);
+    await setReducedMotion(false);
     createSelect();
     await nextFrame();
     await nextFrame();

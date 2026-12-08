@@ -784,11 +784,15 @@ export function createMotionVisitor(
   const collect = (rules: readonly Rule[]): void => {
     for (const rule of rules) {
       if (rule.type === 'keyframes') {
+        // A keyframe's `animation-*` declarations, such as its easing, set no
+        // property that the animation animates.
         const properties = rule.value.keyframes.flatMap(({ declarations }) =>
           [
             ...(declarations.declarations ?? []),
             ...(declarations.importantDeclarations ?? []),
-          ].map(declaredProperty),
+          ]
+            .map(declaredProperty)
+            .filter((property) => !property.startsWith('animation-')),
         );
 
         keyframes.set(rule.value.name.value, properties.some(isMotion));
@@ -806,6 +810,14 @@ export function createMotionVisitor(
       style(rule) {
         // A rule returned unchanged would still go back through Lightning
         // CSS, which can't read the nulls of its own tokens.
+        return rewriteBlock(rule.value.declarations)
+          ? dropNulls(rule)
+          : undefined;
+      },
+      // The declarations of a conditional rule nested in a style rule, such as
+      // `@media` or `@starting-style`, form a rule of their own here, with its
+      // own cascade.
+      'nested-declarations'(rule) {
         return rewriteBlock(rule.value.declarations)
           ? dropNulls(rule)
           : undefined;

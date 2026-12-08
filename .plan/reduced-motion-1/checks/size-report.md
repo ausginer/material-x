@@ -1,10 +1,11 @@
 <!-- mx-size-report -->
+
 ## Sizes
 
 Brotli bytes at the head and at the merge base with the base branch. gzip at the head, where the instrument reports it.
 
 | Package | Row | Brotli | Base | Change | Limit | gzip |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| --- | --- | --: | --: | --: | --: | --: |
 | box-quad | index | 1182 | 1182 | 0 | 1182 | — |
 | core | element | 280 | 280 | 0 | 340 | — |
 | material-x | badge/badge | 1416 | 1381 | +35 | — | — |
