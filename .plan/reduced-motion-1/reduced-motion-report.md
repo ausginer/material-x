@@ -125,3 +125,22 @@ The skipped rows in Firefox and WebKit are those that the files skip in those en
 **Size.** [`checks/rd149-size.txt`](checks/rd149-size.txt): material-x's rows with the host sheet as at `e772be5bc` and as at `5f90ab761`. Among the built `.js` files, the two builds differ only in `core/styles/host/host.css.js`, and the renaming map is identical. The rows move from −44 B (`complete`) to +38 B (`list/list-item`, `search/search-view`), in Brotli bytes, and the budget holds. The spread, both up and down, for one 30-byte rule in one module is the compressor's, and no other module explains it. A second build of `5f90ab761` gives the same figures.
 
 **Checks.** fmt, lint-fix, fmt and lint are clean on the three changed files. ESLint's only warning is that no configuration matches the CSS file, as on the base. `just typecheck` in material-x is clean.
+
+## Merge of `main` at `b37b76aa1`, with #624
+
+`930e29b12` merges `origin/main` at `b37b76aa1` into `601115c68`. That is 13 commits, among them #624 (#217), #643 (#630) and #645 (#633). Readings are in [`checks/merge-b37b76aa1.txt`](checks/merge-b37b76aa1.txt).
+
+**The one conflict,** `packages/material-x/tests/select/select-motion.browser.test.ts`, takes both sides' intent:
+
+- **This branch's:** `RD-148` property 7's expectations, where the menu keeps its fade and its presence and its growth takes no time, and `setReducedMotion`.
+- **#643's:** the two #401 rows come before the two plain rows, with #643's comment on why. #643's new row is kept, in which an earlier select opens and closes its menu and is removed, along with its `settled` helper. Each #401 row reads with this branch's `durations()` and expects `RD-148` property 7's durations, not `0s` everywhere. The header names both.
+
+The file passes 4 of 4 in Chromium, Firefox and WebKit. In WebKit with `useCore.ts`'s `insertRule` and `deleteRule` (#401's repair) removed, all four rows fail, the two #401 rows included. Each reads the growth at `0.348s`, as #643's witness reads it.
+
+**On the merge:**
+
+- **#624's check,** `private-properties.browser.test.ts`, names no exception for `--_motion`. It passes 49 of 49 in each engine.
+- **[`witnesses.sh`](witnesses.sh), unmutated:** the visitor's 24 rows and the package's 4 pass in each engine. The browser set passes 471 in Chromium, 451 with 20 skipped in Firefox, and 450 with 21 skipped in WebKit.
+- **`aube install` ran after the merge,** because `package-lock.json` changed.
+
+**Size.** The merge changes measured sheets. [`checks/size-merge-b37b76aa1.txt`](checks/size-merge-b37b76aa1.txt) compares material-x's rows on the merge with the merge's own tree, with material-x's and the plugin's sources as at `b37b76aa1`. Against `main`, the rows move from −28 B to +74 B (`text-field/text-field`), and `complete` by +24 B. `aube exec just size` exits 0.
