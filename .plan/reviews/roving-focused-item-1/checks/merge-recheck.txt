@@ -1,0 +1,17 @@
+# #616's merge recheck at c15699f69 (parents 69afa94fc and ac309bf46), slot e, 2026-12-07.
+
+== git merge-tree --write-tree 69afa94fc ac309bf46: exit 1, conflict in .plan/decisions/RD-125.md only; its tree ccfe1c67f
+== git diff --stat ccfe1c67f c15699f69
+ .plan/decisions/RD-125.md | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+== files that both sides changed since the merge base e2d372ee9
+.plan/decisions/RD-125.md
+
+== files that main changed among useRovingTabindex's users (git grep -l useRovingTabindex at ac309bf46, packages/*/src): none
+
+== chromium at c15699f69: core's browser tests (packages/core, all 31 files) and material-x's button-group.browser
+ Test Files  31 passed (31)
+      Tests  514 passed (514)
+ Test Files  1 passed (1)
+      Tests  41 passed (41)

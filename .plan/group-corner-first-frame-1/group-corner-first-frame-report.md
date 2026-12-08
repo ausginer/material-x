@@ -2,6 +2,16 @@
 
 **Implemented 2026-12-07 by the implementer, on `material-x/group-corner-first-frame-1`,** on the coordinator's task for #611 r0, decisions at `e2d372ee9`, from `origin/main` at `e2d372ee9`.
 
+## The merge of `origin/main` at `de4f4ed88` (2026-12-08)
+
+On the coordinator's task, `05be6ab60` merges `origin/main` at `de4f4ed88`. One file conflicts: `src/navigation/navigation-item.ts`. Its `main` side comes from #626 (`f5c1d6de6`, `mx-navigation-item` forwards `focus()` to its anchor), not from #616.
+
+**The conflict is one hunk, in the imports.** This branch added `useConnectionAnnouncement` from `../core/utils/useConnectionAnnouncement.ts`, and `main` added `type FocusForwarding` and `useFocusForwarding` from `../core/traits/focus-forwarding.ts`, both after the `ripple.ts` import. The resolution keeps both, `main`'s first, so the imports stay in path order. Git merged #626's other two hunks with no conflict: `typeof FocusForwarding` in the `compose` type and `useFocusForwarding(this, anchor)` after `useLinkable`. The branch's `useConnectionAnnouncement(this)` after `navigationItems.set(this, {})` was also merged without a conflict. No line of either side changed.
+
+No other file was changed by both sides. #616 changes only `RovingItems.focused` in `@ydinjs/core`'s `useRovingTabindex.ts`, which reads `:focus-within` on each item. Neither the announcement nor `useChildren` reads it, so r2's behavior holds: the announcement joins its child in constant time, and the whole-list read runs in a microtask.
+
+**Checks on the merge.** `@ydinjs/core` and `@ydinjs/material-x` were built. The affected files were run in each engine: `parent-child`, `traits-baseline`, `core/traits/focus-forwarding`, and every non-visual browser file under `tests/navigation/` and `tests/button-group/`, `button-group-first-frame` included. That is 23 files. Chromium passed 693. Firefox and WebKit each passed 690 and skipped 3, the Chromium-only rows of `navigation-bar` and `navigation-rail`. `just fmt`, `just lint-fix` and `just lint` ran on `navigation-item.ts` with nothing to report, and `just typecheck` passed.
+
 ## #611 r2: an announced child joins alone (2026-12-07)
 
 **Implemented 2026-12-07 by the implementer,** on the coordinator's task for #611 r2, decisions at `9da8c4080`, under the architect's [second ruling](review-ruling.md) on `recheck-1` of the [recheck](../reviews/group-corner-first-frame-1/recheck-claude.md). The branch merges `origin/main` at `ac309bf46` (`f5d0bef8e`), and the repair is `68fcfa80f`. It changes no decision. The section after this one describes the announcement, which stands, and its `useChildren` read, which this one replaces.

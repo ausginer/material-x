@@ -173,11 +173,10 @@ class RovingItems<T extends HTMLElement> {
    * The item that focus is in, if any.
    */
   get focused(): T | undefined {
-    // A connected host's root is a document or a shadow root. Any other root
-    // has no `activeElement`, and nothing in it has focus.
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    const root = this.#host.getRootNode() as Partial<DocumentOrShadowRoot>;
-    return this.holding(root.activeElement);
+    // The items answer for themselves, so the tree around the host isn't
+    // read. An item matches while focus is on it, in its shadow tree or in its
+    // descendants, and the first in tree order is the outermost.
+    return this.#items.find((item) => item.matches(':focus-within'));
   }
 
   /**
