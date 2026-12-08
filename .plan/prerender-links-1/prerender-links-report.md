@@ -754,3 +754,28 @@ The two snapshot row files, six runs, each in Chromium and in Firefox, with the 
 - `just fmt` and `just lint` on the two changed files, and the site's `tsrs` typecheck, pass.
 - The site's rows in Chromium, `--project rows`: 230 passed, after core and material-x were rebuilt on the merged `main`.
 - WebKit is CI's.
+
+# After #626: the navigation item's focus row is plain
+
+**The implementer's work on the coordinator's task of 2026-12-08,** after the recheck accepted `5d3d6feb8`. The one item still owed was the navigation item's focus row, which became plain once #626 merged. `origin/main` at `de4f4ed88` is merged first. The merge had no conflict and changed no manifest. The evidence is in [checks/merge-626.txt](checks/merge-626.txt).
+
+## The change
+
+- **PL-4's focus row for `mx-navigation-item` is plain in every engine.** #626 (`f5c1d6de6`, for #622) makes the navigation item forward `focus()` to its anchor, which removed the cause of Firefox's failure. `tests/rows/snapshot.node.test.ts` drops the `it.fails` for Firefox and the title's "(#622)". The three link elements' rows are now one plain row each, and `ENGINE` is no longer imported there.
+- The sections above that call the row an expected failure describe it before this change. The plan's PL-4 text is the architect's, and this unit doesn't change it.
+
+## The runs
+
+The site's rows (`--project rows` and its engine projects) were run with core and material-x rebuilt on the merge:
+
+| Engine   | Files |       Rows | The navigation item's focus row |
+| -------- | ----: | ---------: | ------------------------------- |
+| Chromium |     8 | 230 passed | passes                          |
+| Firefox  |     6 | 195 passed | passes, now plain               |
+| WebKit   |     6 | 195 passed | passes                          |
+
+The first Chromium run failed one row, G13's typecheck gate: `tsrs` found no `@types/pngjs`. Slot c's `node_modules` had been installed for another branch. After `aube install --frozen-lockfile` and the rebuilds, every run above passed. Core's `useShadowDOM.browser.test.ts` passed 7 of 7 in each of the three engines.
+
+## Checks run
+
+- `just fmt`, `just lint-fix` and `just lint` on `tests/rows/snapshot.node.test.ts` report nothing, and the site's typecheck (`tsrs` and `astro check`) has 0 errors.

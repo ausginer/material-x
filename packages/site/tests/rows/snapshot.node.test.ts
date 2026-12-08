@@ -7,7 +7,7 @@ import type { Browser, Page, ViewportSize } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MARKER } from '../../src/snapshot/page.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, ENGINE, launchBrowser } from '../support/site.ts';
+import { DIST, launchBrowser } from '../support/site.ts';
 import {
   compareBoxes,
   compareWithUpgraded,
@@ -321,56 +321,49 @@ describe('PL-3: no jump and no flash', () => {
 
 describe('PL-4: the upgrade', () => {
   for (const { name, selector } of LINKS) {
-    // Firefox doesn't delegate `focus()` from the navigation item's
-    // `display: contents` host, which forwards no focus (#622).
-    const isFailing = name === 'mx-navigation-item' && ENGINE === 'firefox';
+    it(`should keep the focus on a serialized ${name}'s anchor across its upgrade`, async () => {
+      const page = await open('', 'held', WIDE);
 
-    (isFailing ? it.fails : it)(
-      `should keep the focus on a serialized ${name}'s anchor across its upgrade${isFailing ? ', and fails in Firefox (#622)' : ''}`,
-      async () => {
-        const page = await open('', 'held', WIDE);
+      try {
+        const host = page.locator(selector).last();
+        await host.evaluate((element) => {
+          element.shadowRoot!.querySelector('a')!.focus();
+        });
+        await page.evaluate(() => window.__release!('containers'));
+        await page.evaluate(() => Promise.resolve());
 
-        try {
-          const host = page.locator(selector).last();
-          await host.evaluate((element) => {
-            element.shadowRoot!.querySelector('a')!.focus();
-          });
-          await page.evaluate(() => window.__release!('containers'));
-          await page.evaluate(() => Promise.resolve());
+        await expect(
+          host.evaluate((element) => {
+            const anchor = element.shadowRoot!.querySelector('a');
+            const isKept =
+              document.activeElement === element &&
+              element.shadowRoot!.activeElement === anchor;
+            // The focus moves to an element outside the host, so that only
+            // the upgraded root's delegation can bring it back to the
+            // anchor.
+            const outside = document.createElement('button');
+            document.body.append(outside);
+            outside.focus();
+            const isCleared =
+              document.activeElement === outside &&
+              element.shadowRoot!.activeElement === null;
+            (element as HTMLElement).focus();
+            const isDelegated =
+              document.activeElement === element &&
+              element.shadowRoot!.activeElement === anchor;
+            outside.remove();
 
-          await expect(
-            host.evaluate((element) => {
-              const anchor = element.shadowRoot!.querySelector('a');
-              const isKept =
-                document.activeElement === element &&
-                element.shadowRoot!.activeElement === anchor;
-              // The focus moves to an element outside the host, so that only
-              // the upgraded root's delegation can bring it back to the
-              // anchor.
-              const outside = document.createElement('button');
-              document.body.append(outside);
-              outside.focus();
-              const isCleared =
-                document.activeElement === outside &&
-                element.shadowRoot!.activeElement === null;
-              (element as HTMLElement).focus();
-              const isDelegated =
-                document.activeElement === element &&
-                element.shadowRoot!.activeElement === anchor;
-              outside.remove();
-
-              return { isKept, isCleared, isDelegated };
-            }),
-          ).resolves.toEqual({
-            isKept: true,
-            isCleared: true,
-            isDelegated: true,
-          });
-        } finally {
-          await page.context().close();
-        }
-      },
-    );
+            return { isKept, isCleared, isDelegated };
+          }),
+        ).resolves.toEqual({
+          isKept: true,
+          isCleared: true,
+          isDelegated: true,
+        });
+      } finally {
+        await page.context().close();
+      }
+    });
   }
 
   for (const path of ['', 'components/']) {
