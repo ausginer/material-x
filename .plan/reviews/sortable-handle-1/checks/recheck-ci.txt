@@ -1,0 +1,9 @@
+# verify on #607's head 019433077, run 47827133241 (pull_request), read 2026-12-07 with gh. The run on 7199c795d (47816701441) also passed; the run on 733b54aa2 was cancelled.
+scope     success   mode: full, because 019433077a87bf38829e086399ca365797421876's message carries no [noci]
+chromium  success   job 146656611718   Test Files 310 passed (310)
+          ✓ tests/list/sortable-list.browser.test.ts (230 tests); list-item.browser (23); list-item-selected.browser (12); list-roles.browser (46); sortable-list-item-order.browser (1); sortable-list.spec.browser (41); list-item.spec.browser (134); list-item-overflow.spec.browser (504)
+firefox   success   job 146656611487   Test Files 215 passed | 1 skipped (216)
+          ✓ tests/list/sortable-list.browser.test.ts (230 tests | 14 skipped); list-item.browser (23); list-item-selected.browser (12); list-roles.browser (46 | 3 skipped); sortable-list-item-order.browser (1); the three list spec files as in chromium
+webkit    success   job 146656611417   Test Files 214 passed | 2 skipped (216)
+          ✓ tests/list/sortable-list.browser.test.ts (230 tests | 14 skipped); list-item.browser (23); list-item-selected.browser (12); list-roles.browser (46 | 3 skipped); sortable-list-item-order.browser (1); the three list spec files as in chromium
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success

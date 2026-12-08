@@ -19,6 +19,11 @@ export function useShadowDOM(
   styles: readonly CSSStyleSheet[],
   init?: Partial<ShadowRootInit>,
 ): ShadowRoot {
+  // Attaching over a declarative root removes its children, and the focus
+  // with them. The focused element's place in that tree is focused again in
+  // the template's tree, which a serialized root repeats after its leading
+  // style elements.
+  const focused = host.shadowRoot && placeOf(host.shadowRoot);
   const root = host.attachShadow({ mode: 'open', ...init });
   root.adoptedStyleSheets = styles as CSSStyleSheet[];
 
@@ -26,5 +31,41 @@ export function useShadowDOM(
     root.append(template.content.cloneNode(true));
   }
 
+  if (focused) {
+    let target: Element | ShadowRoot | undefined = root;
+
+    for (const index of focused) {
+      target = target?.children[index];
+    }
+
+    // After the constructor, whose hooks make the element focusable: an
+    // anchor takes the focus only once it has its `href`.
+    queueMicrotask(() =>
+      (target as HTMLElement | undefined)?.focus({ preventScroll: true }),
+    );
+  }
+
   return root;
+}
+
+/** The focused element's indices, from the root down, or `undefined`. */
+function placeOf(root: ShadowRoot): number[] | undefined {
+  const place: number[] = [];
+
+  // A child of the root has no parent element. The root's style elements
+  // aren't in the template's tree.
+  for (
+    let element = root.activeElement;
+    element;
+    element = element.parentElement
+  ) {
+    place.unshift(
+      (element.parentElement
+        ? [...element.parentElement.children]
+        : [...root.children].filter(({ localName }) => localName !== 'style')
+      ).indexOf(element),
+    );
+  }
+
+  return place.length > 0 ? place : undefined;
 }

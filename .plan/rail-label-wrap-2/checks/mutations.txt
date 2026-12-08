@@ -1,0 +1,12 @@
+== chromium, m1
+  Tests  4 failed | 26 passed (30)
+  × should lay out each item as it ends on every frame of a collapse
+  × should lay out each item as it ends on every frame of an expansion to a page's width
+  × should lay out each item as it ends on every frame of an expansion to its own width
+  × should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+== chromium, m2
+  Tests  1 failed | 29 passed (30)
+  × should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+== chromium, m3
+  Tests  1 failed | 29 passed (30)
+  × should lay out its items at a page's width set once an expansion has ended

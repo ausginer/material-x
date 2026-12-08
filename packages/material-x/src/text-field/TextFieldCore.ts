@@ -12,11 +12,13 @@ import {
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
+  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import {
@@ -29,10 +31,9 @@ import {
   trait,
   type Composed,
 } from '@ydinjs/core/traits/composition.js';
-import {
-  type Disableable,
-  useDisableable,
-  type DisableableProps,
+import type {
+  Disableable,
+  DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import { type Nameable, useNameable } from '@ydinjs/core/traits/nameable.js';
 import {
@@ -207,7 +208,10 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     this.#sync();
 
     useNameable(this, field);
-    useDisableable(this, field);
+    // Its own `disabled` and a disabled fieldset's both call back here.
+    useFormDisabled(this, (disabled) => {
+      field.disabled = disabled;
+    });
     useValidatable(this, field);
 
     useAttributes(this, {
@@ -225,6 +229,23 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       error: via(Bool, (_, newValue) => {
         toggleState(innards, 'error', newValue);
       }),
+    });
+
+    // Firefox can hand an element that upgrades after parsing another
+    // element's state, and set the form value to it, so only a state that
+    // names the element is its own, and the form value is written again either
+    // way. A field that the user didn't edit gives no state to restore.
+    use(this, {
+      formStateRestore: (state) => {
+        const prefix = `${this.localName}:`;
+
+        if (typeof state === 'string' && state.startsWith(prefix)) {
+          field.value = state.slice(prefix.length);
+          this.#isDirty = true;
+        }
+
+        this.#sync();
+      },
     });
 
     useFormReset(this, () => {
@@ -277,9 +298,17 @@ export class TextFieldCore extends TextFieldCoreConstructor {
     this.#sync();
   }
 
-  /** Shows the internal field's value in the populated state and the form value. */
+  /**
+   * Shows the internal field's value in the populated state and the form
+   * value. The user's or a script's value is also the state that the browser
+   * restores, after the element's tag name.
+   */
   #sync(): void {
-    toggleState(internals(this), 'populated', !!this.#input.value);
-    internals(this).setFormValue(this.#input.value);
+    const { value } = this.#input;
+    toggleState(internals(this), 'populated', !!value);
+    internals(this).setFormValue(
+      value,
+      this.#isDirty ? `${this.localName}:${value}` : null,
+    );
   }
 }

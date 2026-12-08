@@ -13,6 +13,7 @@ import type {
 } from '@ydinjs/core/traits/disableable.js';
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import itemStyles from '../menu/styles/item/main.css.ts' with { type: 'css' };
 import { readLabel } from '../menu/utils.ts';
@@ -101,6 +102,7 @@ export default class Option extends OptionConstructor {
       notify?.();
     });
 
+    useConnectionAnnouncement(this);
     optionReceivers.set(this, {
       label: () => readLabel(this.#slot),
       watch(callback) {

@@ -1,0 +1,78 @@
+## 1. Weight
+index.html
+  without the prototype: 4172 raw, 1538 gzip, 1192 brotli
+  inline <style>:        105089 raw, 6671 gzip, 4911 brotli
+  <link>:                19567 raw, 2614 gzip, 2046 brotli
+  roots: 11
+components/index.html
+  without the prototype: 4233 raw, 1566 gzip, 1222 brotli
+  inline <style>:        105150 raw, 6697 gzip, 4953 brotli
+  <link>:                19628 raw, 2652 gzip, 2097 brotli
+  roots: 11
+mx-styles/mx-link-button.css: 12878 raw, 2883 gzip, 2433 brotli
+mx-styles/mx-navigation-item.css: 5942 raw, 2026 gzip, 1667 brotli
+
+## chromium
+2. inline, scripts off, 1 s after the response with the linked sheets held: readyState complete, 11 link hosts and 43 body elements parsed
+  mx-link-button: box 995,12,96,40; display flex, text-decoration none, color rgb(76, 102, 43)
+    once loaded: box 995,12,96,40; display flex, text-decoration none, color rgb(76, 102, 43)
+  mx-navigation-item: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+    once loaded: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+  pixels that differ, held to loaded: 0
+2. link, scripts off, 1 s after the response with the linked sheets held: readyState loading, 1 link hosts and 9 body elements parsed
+  mx-link-button: box none; not parsed: a root with no anchor
+    once loaded: box 995,12,96,40; display flex, text-decoration none, color rgb(76, 102, 43)
+  mx-navigation-item: not parsed
+  pixels that differ, held to loaded: 24077, in x 16–1275, y 12–480, largest channel difference 223 of 255
+3. /, width 1280: 11 anchors, 0 differ with scripts on; pixels that differ: 12661, in x 16–1177, y 4–163, largest channel difference 233 of 255; in the anchors' boxes: 0
+3. /, width 412: 11 anchors, 0 differ with scripts on; pixels that differ: 327, in x 337–399, y 24–39, largest channel difference 181 of 255; in the anchors' boxes: 0
+3. /components/, width 1280: 11 anchors, 4 differ with scripts on; pixels that differ: 25990, in x 20–1177, y 4–452, largest channel difference 233 of 255; in the anchors' boxes: 8116, in x 20–170, y 227–407, largest channel difference 181 of 255
+  mx-navigation-item#3 0,204,220,64 -> 0,204,220,56
+  mx-navigation-item#4 0,268,220,64 -> 0,260,220,56
+  mx-navigation-item#5 0,332,220,64 -> 0,316,220,56
+  mx-navigation-item#6 0,396,220,64 -> 0,372,220,56
+3. /components/, width 800: 11 anchors, 0 differ with scripts on; pixels that differ: 12660, in x 16–787, y 4–163, largest channel difference 233 of 255; in the anchors' boxes: 0
+
+## firefox
+2. inline, scripts off, 1 s after the response with the linked sheets held: readyState complete, 11 link hosts and 43 body elements parsed
+  mx-link-button: box 995,12,96,40; display flex, text-decoration none, color rgb(76, 102, 43)
+    once loaded: box 995,12,96,40; display flex, text-decoration none, color rgb(76, 102, 43)
+  mx-navigation-item: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+    once loaded: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+  pixels that differ, held to loaded: 0
+2. link, scripts off, 1 s after the response with the linked sheets held: readyState interactive, 11 link hosts and 43 body elements parsed
+  mx-link-button: box 1065,23,77,19; display inline, text-decoration underline, color rgb(0, 0, 238)
+    once loaded: box 1091,12,64,40; display flex, text-decoration none, color rgb(0, 0, 238)
+  mx-navigation-item: box 0,207,45,19; display inline, text-decoration underline, color rgb(0, 0, 238)
+    once loaded: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+  pixels that differ, held to loaded: no frame while held (page.screenshot: Timeout 5000ms exceeded.)
+3. /, width 1280: 11 anchors, 0 differ with scripts on; pixels that differ: 12652, in x 16–1177, y 4–163, largest channel difference 233 of 255; in the anchors' boxes: 0
+3. /, width 412: 11 anchors, 0 differ with scripts on; pixels that differ: 418, in x 337–399, y 23–40, largest channel difference 181 of 255; in the anchors' boxes: 0
+3. /components/, width 1280: 11 anchors, 4 differ with scripts on; pixels that differ: 26012, in x 20–1177, y 4–452, largest channel difference 233 of 255; in the anchors' boxes: 8145, in x 20–170, y 227–407, largest channel difference 181 of 255
+  mx-navigation-item#3 0,204,220,64 -> 0,204,220,56
+  mx-navigation-item#4 0,268,220,64 -> 0,260,220,56
+  mx-navigation-item#5 0,332,220,64 -> 0,316,220,56
+  mx-navigation-item#6 0,396,220,64 -> 0,372,220,56
+3. /components/, width 800: 11 anchors, 0 differ with scripts on; pixels that differ: 12708, in x 16–787, y 4–163, largest channel difference 233 of 255; in the anchors' boxes: 0
+
+## webkit
+2. inline, scripts off, 1 s after the response with the linked sheets held: readyState complete, 11 link hosts and 43 body elements parsed
+  mx-link-button: box 995,12,96,40; display flex, text-decoration none, color rgb(76, 102, 43)
+    once loaded: box 995,12,96,40; display flex, text-decoration none, color rgb(76, 102, 43)
+  mx-navigation-item: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+    once loaded: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+  pixels that differ, held to loaded: 0
+2. link, scripts off, 1 s after the response with the linked sheets held: readyState interactive, 11 link hosts and 43 body elements parsed
+  mx-link-button: box 1065,24,77,21; display inline, text-decoration underline, color rgb(0, 0, 238)
+    once loaded: box 1091,12,64,40; display flex, text-decoration none, color rgb(0, 0, 238)
+  mx-navigation-item: box 0,204,45,21; display inline, text-decoration underline, color rgb(0, 0, 238)
+    once loaded: box 0,204,96,64; display grid, text-decoration none, color rgb(26, 28, 22)
+  pixels that differ, held to loaded: no frame while held (page.screenshot: Timeout 5000ms exceeded.)
+3. /, width 1280: 11 anchors, 0 differ with scripts on; pixels that differ: 12695, in x 16–1177, y 4–163, largest channel difference 233 of 255; in the anchors' boxes: 0
+3. /, width 412: 11 anchors, 0 differ with scripts on; pixels that differ: 412, in x 337–399, y 23–39, largest channel difference 181 of 255; in the anchors' boxes: 0
+3. /components/, width 1280: 11 anchors, 4 differ with scripts on; pixels that differ: 26043, in x 20–1177, y 4–452, largest channel difference 233 of 255; in the anchors' boxes: 8133, in x 20–170, y 227–407, largest channel difference 181 of 255
+  mx-navigation-item#3 0,204,220,64 -> 0,204,220,56
+  mx-navigation-item#4 0,268,220,64 -> 0,260,220,56
+  mx-navigation-item#5 0,332,220,64 -> 0,316,220,56
+  mx-navigation-item#6 0,396,220,64 -> 0,372,220,56
+3. /components/, width 800: 11 anchors, 0 differ with scripts on; pixels that differ: 12695, in x 16–787, y 4–163, largest channel difference 233 of 255; in the anchors' boxes: 0

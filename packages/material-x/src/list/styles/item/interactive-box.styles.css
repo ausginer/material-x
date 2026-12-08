@@ -48,6 +48,67 @@
   -webkit-user-drag: none;
 }
 
+/*
+ * With `actions`, the item has two areas, so the host draws the container, its
+ * shape and its elevation, and the native element keeps the state layer, the
+ * ripple and the focus indicator over its own area (`repo:RD-146`). Without
+ * `actions`, the native element is the whole item and draws them all.
+ */
+:host:has(.actions:has-slotted) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--_container-height);
+  border-radius: var(
+    --md-list-item-container-shape,
+    var(--_container-expressive-shape)
+  );
+  background: color-mix(
+    in srgb,
+    var(--md-list-item-container-color, var(--_container-color))
+      calc(var(--_container-opacity, 1) * 100%),
+    transparent
+  );
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  transition: border-radius
+    var(--md-list-item-press-duration, var(--_press-duration))
+    var(--md-list-item-press-easing, var(--_press-easing));
+  /*
+   * A multi-action item isn't one target, so a press in its spaces around
+   * `actions`' elements reaches the element under the item, and not the host.
+   */
+  pointer-events: none;
+
+  .actions::slotted(*) {
+    pointer-events: auto;
+  }
+
+  .host {
+    pointer-events: auto;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    align-self: stretch;
+    padding-inline-end: 0;
+    background: none;
+    box-shadow: none;
+
+    &::before,
+    &::after {
+      box-shadow: none;
+    }
+  }
+}
+
+/*
+ * The state layer follows the native element's own hover, and not the host's,
+ * which a pointer over `actions` hovers too.
+ */
+:host .host:not(:hover) > .ripple::before {
+  opacity: 0;
+}
+
 .host:focus-visible {
   outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
   outline-offset: var(--_focus-indicator-outline-offset);
@@ -71,6 +132,10 @@
     }
   }
 
+  :host(:state(selected)):has(.actions:has-slotted) {
+    background: Highlight;
+  }
+
   :host(:state(disabled)) {
     --_forced-content-color: GrayText;
 
@@ -85,6 +150,10 @@
     .host {
       background: GrayText;
     }
+  }
+
+  :host(:state(selected):state(disabled)):has(.actions:has-slotted) {
+    background: GrayText;
   }
 
   :host(:is(:state(selected), :state(disabled))) {

@@ -1,0 +1,90 @@
+Runs of probes/mutate.py in slot f at c25650d76, one engine at a time, nothing else running, 2026-12-07. Core was rebuilt at the head first.
+== head c25650d76, started 2026-12-07T21:43:28Z
+affected: tests/menu/menu-a11y.browser.test.ts tests/menu/menu.browser.test.ts tests/menu/menu.spec.browser.test.ts tests/select/option.browser.test.ts tests/select/select-a11y.browser.test.ts tests/select/select-motion.browser.test.ts tests/select/select-option-order.browser.test.ts tests/select/select.browser.test.ts tests/select/select.spec.browser.test.ts 
+## unmutated: 9 files
+chromium: exit 0; Test Files 9 passed (9); Tests 474 passed | 1 skipped (475)
+
+## MAIN: tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+chromium: exit 1; Test Files 1 failed | 1 passed (2); Tests 3 failed | 151 passed | 1 skipped (155)
+    × should add none to the window or the document while it opens and an item is pressed
+    × should stay open when a capturing listener on the document stops the click
+    × should stay open when a listener on the item stops the click
+firefox: exit 1; Test Files 1 failed | 1 passed (2); Tests 3 failed | 151 passed | 1 skipped (155)
+    × should add none to the window or the document while it opens and an item is pressed
+    × should stay open when a capturing listener on the document stops the click
+    × should stay open when a listener on the item stops the click
+webkit: exit 1; Test Files 1 failed | 1 passed (2); Tests 3 failed | 146 passed | 3 expected fail | 3 skipped (155)
+    × should add none to the window or the document while it opens and an item is pressed
+    × should stay open when a capturing listener on the document stops the click
+    × should stay open when a listener on the item stops the click
+
+## NOFOCUSIN: tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+chromium: exit 1; Test Files 1 failed | 1 passed (2); Tests 13 failed | 141 passed | 1 skipped (155)
+    × should fire nothing at a pressed disabled item
+    × should focus a disabled item
+    × should focus the last item on End and the first on Home
+    × should focus the next item on ArrowDown
+    × should focus the next item whose label starts with a typed character
+    × should stay open when a capturing listener on the document stops the click
+    × should stay open when a listener cancels the click
+    × should stay open when a listener on the item stops the click
+    × should stay open when focus moves between foreign content
+    × should stay open when focus moves from an item to a descendant of foreign content
+    × should stay open when focus moves from an item to a descendant of slotted content
+    × should wrap from the first item to the last on ArrowUp
+    × should wrap from the last item to the first on ArrowDown
+firefox: exit 1; Test Files 1 failed | 1 passed (2); Tests 14 failed | 140 passed | 1 skipped (155)
+    × should fire nothing at a pressed disabled item
+    × should fire one click at a pressed item
+    × should focus a disabled item
+    × should focus the last item on End and the first on Home
+    × should focus the next item on ArrowDown
+    × should focus the next item whose label starts with a typed character
+    × should stay open when a capturing listener on the document stops the click
+    × should stay open when a listener cancels the click
+    × should stay open when a listener on the item stops the click
+    × should stay open when focus moves between foreign content
+    × should stay open when focus moves from an item to a descendant of foreign content
+    × should stay open when focus moves from an item to a descendant of slotted content
+    × should wrap from the first item to the last on ArrowUp
+    × should wrap from the last item to the first on ArrowDown
+webkit: exit 1; Test Files 1 failed | 1 passed (2); Tests 14 failed | 135 passed | 3 expected fail | 3 skipped (155)
+    × should fire nothing at a pressed disabled item
+    × should fire one click at a pressed item
+    × should focus a disabled item
+    × should focus the last item on End and the first on Home
+    × should focus the next item on ArrowDown
+    × should focus the next item whose label starts with a typed character
+    × should stay open when a capturing listener on the document stops the click
+    × should stay open when a listener cancels the click
+    × should stay open when a listener on the item stops the click
+    × should stay open when focus moves between foreign content
+    × should stay open when focus moves from an item to a descendant of foreign content
+    × should stay open when focus moves from an item to a descendant of slotted content
+    × should wrap from the first item to the last on ArrowUp
+    × should wrap from the last item to the first on ArrowDown
+
+## NULLREL: tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+chromium: exit 0; Test Files 2 passed (2); Tests 154 passed | 1 skipped (155)
+firefox: exit 0; Test Files 2 passed (2); Tests 154 passed | 1 skipped (155)
+webkit: exit 0; Test Files 2 passed (2); Tests 149 passed | 3 expected fail | 3 skipped (155)
+
+## CAPTURE: tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+chromium: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 153 passed | 1 skipped (155)
+    × should stay open when a listener on the item stops the click
+firefox: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 153 passed | 1 skipped (155)
+    × should stay open when a listener on the item stops the click
+webkit: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 148 passed | 3 expected fail | 3 skipped (155)
+    × should stay open when a listener on the item stops the click
+
+## NODEFAULT: tests/menu/menu.browser.test.ts tests/select/select.browser.test.ts
+chromium: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 153 passed | 1 skipped (155)
+    × should stay open when a listener cancels the click
+firefox: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 153 passed | 1 skipped (155)
+    × should stay open when a listener cancels the click
+webkit: exit 1; Test Files 1 failed | 1 passed (2); Tests 1 failed | 148 passed | 3 expected fail | 3 skipped (155)
+    × should stay open when a listener cancels the click
+
+?? .plan/reviews/menu-encapsulation-1/
+?? packages/site/tests/fixture/
+2026-12-07T21:49:21Z

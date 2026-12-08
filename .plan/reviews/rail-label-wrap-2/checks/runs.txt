@@ -1,0 +1,105 @@
+# #615's feature proof at 22999f5d7, slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# probes/run.sh <engine> head, then m1 (navigation-rail.ts as at e2d372ee9) and m3 (no transitionend or transitioncancel listener),
+# one engine at a time, nothing else running. Each run: the reviewer's probe and tests/navigation/navigation-rail.browser.test.ts.
+# PROBE geometry is [item anchor width, icon inline offset from the rail, label block size], rounded, per item; labels Home, Saved articles, Inbox, More.
+# Then tests/navigation in Chromium, unmutated. git status after: only this review's untracked directory.
+
+== firefox, head: 15 s
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P3 collapse from half an expansion: rail [96,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+      Tests  35 passed | 1 skipped (36)
+== firefox, repair-removed (m1): 13 s
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to its own width
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's width
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:399 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of a collapse
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,17],[237,36,17],[237,36,17],[237,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]],[[300,36,17],[300,36,17],[300,36,17],[300,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P3 collapse from half an expansion: rail [97,96,96] -> 96; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[97,36,15],[97,36,15],[97,36,15],[97,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+      Tests  4 failed | 31 passed | 1 skipped (36)
+== firefox, no-listeners (m3): 12 s
+ × |browser/firefox (firefox)| tests/navigation/navigation-rail.browser.test.ts:410 > mx-navigation-rail width transition > should lay out its items at a page's width set once an expansion has ended
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,37],[139,36,57],[139,36,37],[139,36,17]],[[299,36,17],[299,36,17],[299,36,17],[299,36,17]],[[301,36,17],[301,36,17],[301,36,17],[301,36,17]]]; end [[300,36,17],[300,36,17],[300,36,17],[300,36,17]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[220,36,17],[220,36,17],[220,36,17],[220,36,17]],[[220,36,17],[220,36,17],[220,36,17],[220,36,17]],[[220,36,17],[220,36,17],[220,36,17],[220,36,17]]]; end [[220,36,17],[220,36,17],[220,36,17],[220,36,17]]
+PROBE P3 collapse from half an expansion: rail [97,96,96] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]],[[96,36,15],[96,36,15],[96,36,15],[96,36,15]]]; end [[96,36,15],[96,36,15],[96,36,15],[96,36,15]]
+PROBE P3 after the cancel's event: slot inline-size "min(96px, var(--_container-width-maximum))"
+PROBE P4 removed mid-expansion: slot inline-size "min(220px, var(--_container-width-maximum))", rail 300px, items [220,220,220,220]
+PROBE P5 hidden mid-expansion: slot inline-size "min(220px, var(--_container-width-maximum))", rail 300px, items [220,220,220,220]
+      Tests  1 failed | 34 passed | 1 skipped (36)
+== webkit, head: 8 s
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+      Tests  35 passed | 1 skipped (36)
+== webkit, repair-removed (m1): 8 s
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[193,85,14],[193,85,14],[193,85,14],[193,85,14]],[[97,36,14],[97,36,14],[97,36,14],[97,36,14]],[[95,36,14],[95,36,14],[95,36,14],[95,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to its own width
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's width
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:399 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of a collapse
+      Tests  4 failed | 31 passed | 1 skipped (36)
+== webkit, no-listeners (m3): 10 s
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[220,36,16],[220,36,16],[220,36,16],[220,36,16]],[[220,36,16],[220,36,16],[220,36,16],[220,36,16]],[[220,36,16],[220,36,16],[220,36,16],[220,36,16]]]; end [[220,36,16],[220,36,16],[220,36,16],[220,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size "min(96px, var(--_container-width-maximum))"
+PROBE P4 removed mid-expansion: slot inline-size "min(220px, var(--_container-width-maximum))", rail 300px, items [220,220,220,220]
+PROBE P5 hidden mid-expansion: slot inline-size "min(220px, var(--_container-width-maximum))", rail 300px, items [220,220,220,220]
+ × |browser/webkit (webkit)| tests/navigation/navigation-rail.browser.test.ts:410 > mx-navigation-rail width transition > should lay out its items at a page's width set once an expansion has ended
+      Tests  1 failed | 34 passed | 1 skipped (36)
+== chromium, head: 10 s
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+      Tests  36 passed (36)
+== chromium, repair-removed (m1): 8 s
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 1/3; frames [item width, icon x, label height] [[[237,36,16],[237,36,16],[237,36,16],[237,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]],[[300,36,16],[300,36,16],[300,36,16],[300,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[193,85,14],[193,85,14],[193,85,14],[193,85,14]],[[97,36,14],[97,36,14],[97,36,14],[97,36,14]],[[95,36,14],[95,36,14],[95,36,14],[95,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size ""
+PROBE P4 removed mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+PROBE P5 hidden mid-expansion: slot inline-size "", rail 300px, items [300,300,300,300]
+ × |browser (chromium)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to its own width
+ × |browser (chromium)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to a page's width
+ × |browser (chromium)| tests/navigation/navigation-rail.browser.test.ts:370 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+ × |browser (chromium)| tests/navigation/navigation-rail.browser.test.ts:399 > mx-navigation-rail width transition > should lay out each item as it ends on every frame of a collapse
+      Tests  4 failed | 32 passed (36)
+== chromium, no-listeners (m3): 9 s
+PROBE P1 percentage 25% of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P1b calc(20% + 60px) of 1200px: rail [139,299,301] -> 300; frames that differ from the end: 3/3; frames [item width, icon x, label height] [[[139,36,36],[139,36,76],[139,36,36],[139,36,16]],[[299,36,16],[299,36,16],[299,36,16],[299,36,16]],[[301,36,16],[301,36,16],[301,36,16],[301,36,16]]]; end [[300,36,16],[300,36,16],[300,36,16],[300,36,16]]
+PROBE P2 220px -> 300px, expanded stays: rail [237,300,300] -> 300; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[220,36,16],[220,36,16],[220,36,16],[220,36,16]],[[220,36,16],[220,36,16],[220,36,16],[220,36,16]],[[220,36,16],[220,36,16],[220,36,16],[220,36,16]]]; end [[220,36,16],[220,36,16],[220,36,16],[220,36,16]]
+PROBE P3 collapse from half an expansion: rail [193,97,95] -> 96; frames that differ from the end: 0/3; frames [item width, icon x, label height] [[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]],[[96,36,14],[96,36,14],[96,36,14],[96,36,14]]]; end [[96,36,14],[96,36,14],[96,36,14],[96,36,14]]
+PROBE P3 after the cancel's event: slot inline-size "min(96px, var(--_container-width-maximum))"
+PROBE P4 removed mid-expansion: slot inline-size "min(220px, var(--_container-width-maximum))", rail 300px, items [220,220,220,220]
+PROBE P5 hidden mid-expansion: slot inline-size "min(220px, var(--_container-width-maximum))", rail 300px, items [220,220,220,220]
+ × |browser (chromium)| tests/navigation/navigation-rail.browser.test.ts:410 > mx-navigation-rail width transition > should lay out its items at a page's width set once an expansion has ended
+      Tests  1 failed | 35 passed (36)
+== chromium, 22999f5d7, tests/navigation unmutated
+ Test Files  8 passed (8)
+      Tests  277 passed (277)

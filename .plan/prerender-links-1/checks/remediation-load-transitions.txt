@@ -1,0 +1,56 @@
+# #612's remediation, reviewer-3: the transitions that run in the serialized roots as a page loads, before any upgrade.
+# Implementer, 2026-12-07. probes/load-transitions.node.test.ts.txt, placed in tests/rows/ to run: each page loaded five times at once, three rounds, 1280x900,
+# with scripts off and on; each root's getAnimations() read eight times 25 ms apart from load; each distinct transition listed once, first keyframe -> last.
+# Loaded one page at a time, the same probe found none on any page in any engine.
+chromium site / scripts off: none
+chromium site / scripts on: none
+chromium site /components/ scripts off: none
+chromium site /components/ scripts on: none
+chromium astro / scripts off: none
+chromium astro / scripts on: 
+    doc>mx-top-app-bar background-color: rgba(0, 0, 0, 0) -> rgb(249, 250, 239)
+chromium fixture /contexts/ scripts off: 
+    mx-link-icon-button>a background-color: rgb(76, 102, 43) -> rgba(0, 0, 0, 0)
+    mx-link-icon-button>a border-bottom-left-radius: 20px -> 48px
+    mx-link-icon-button>a border-bottom-right-radius: 20px -> 48px
+    mx-link-icon-button>a border-top-left-radius: 20px -> 48px
+    mx-link-icon-button>a border-top-right-radius: 20px -> 48px
+    mx-link-icon-button>a color: rgb(255, 255, 255) -> rgb(68, 72, 61)
+    mx-link-icon-button>a padding-left: 16px -> 32px
+    mx-link-icon-button>a padding-right: 16px -> 32px
+    mx-link-icon-button>a padding-left: 48px -> 32px
+    mx-link-icon-button>a padding-right: 48px -> 32px
+    mx-link-icon-button>a padding-left: 64px -> 48px
+    mx-link-icon-button>a padding-right: 64px -> 48px
+    mx-link-icon-button>a padding-left: 12px -> 6px
+    mx-link-icon-button>a padding-right: 12px -> 6px
+chromium fixture /contexts/ scripts on: none
+      Tests  1 passed (1)
+firefox site / scripts off: none
+firefox site / scripts on: none
+firefox site /components/ scripts off: none
+firefox site /components/ scripts on: none
+firefox astro / scripts off: none
+firefox astro / scripts on: none
+firefox fixture /contexts/ scripts off: 
+    mx-link-button>a background-color: rgb(76, 102, 43) -> rgba(0, 0, 0, 0)
+    mx-link-button>a border-bottom-left-radius: 20px -> 68px
+    mx-link-button>a border-bottom-right-radius: 20px -> 68px
+    mx-link-button>a border-top-left-radius: 20px -> 68px
+    mx-link-button>a border-top-right-radius: 20px -> 68px
+    mx-link-button>a color: rgb(255, 255, 255) -> rgb(68, 72, 61)
+    mx-link-button>a padding-left: 16px -> 64px
+    mx-link-button>a padding-right: 16px -> 64px
+    mx-link-button>a background-color: rgb(76, 102, 43) -> rgb(220, 231, 200)
+    mx-link-button>a color: rgb(255, 255, 255) -> rgb(64, 74, 51)
+firefox fixture /contexts/ scripts on: none
+      Tests  1 passed (1)
+webkit site / scripts off: none
+webkit site / scripts on: none
+webkit site /components/ scripts off: none
+webkit site /components/ scripts on: none
+webkit astro / scripts off: none
+webkit astro / scripts on: none
+webkit fixture /contexts/ scripts off: none
+webkit fixture /contexts/ scripts on: none
+      Tests  1 passed (1)

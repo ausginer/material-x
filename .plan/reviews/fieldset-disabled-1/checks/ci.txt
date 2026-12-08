@@ -1,0 +1,17 @@
+# verify on #619's head 9c597a777, run 47837092482 (pull_request), read 2026-12-07 with gh.
+scope     success   mode: full, because 9c597a777's message carries no [noci]
+chromium  success   job 146691108425   Test Files 312 passed (312)
+          ✓ fieldset-disabled (40); split-button browser (61), spec (127), visual (1); fab-disabled-press (7); fab.spec (3); text-field browser (64), spec (390)
+firefox   success   job 146691108313   Test Files 217 passed | 1 skipped (218)
+          ✓ fieldset-disabled (40); split-button browser (61, 4 skipped), spec (127); fab-disabled-press (7); fab.spec (3); text-field browser (64), spec (390)
+webkit    success   job 146691108360   Test Files 216 passed | 2 skipped (218)
+          ✓ the same files and counts as firefox
+static, docs, measurements, system-deps (3): success; records, deploy: skipped; verify: success
+
+# The pull request has no record-baselines label and no baselines run; its description says no visual reference changes.
+# Sizes, from the pull request's mx-size-report comment (Brotli, head vs merge base), the rows that change:
+button/button 5519 vs 5485 (+34); button/icon-button 5797 vs 5765 (+32); button/link-button 5515 vs 5491 (+24);
+button/link-icon-button 5934 vs 5894 (+40); button/switch-button 6061 vs 6039 (+22); button/switch-icon-button 6490 vs 6459 (+31);
+button/split-button 9032 vs 9022 (+10); checkbox/checkbox 5149 vs 5138 (+11); fab/fab 4628 vs 4641 (-13);
+radio/radio 4592 vs 4600 (-8); select/select 9130 vs 9116 (+14); slider/slider 4166 vs 4184 (-18); switch/switch 5304 vs 5309 (-5);
+text-field/multiline-text-field 4968 vs 4981 (-13); text-field/text-field 9301 vs 9279 (+22); complete 44517 vs 44433 (+84).

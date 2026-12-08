@@ -1,4 +1,5 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { CHILD_CONNECTED } from './useConnectionAnnouncement.ts';
 
 /** What a parent does with its children, each with its receiver. */
 export type ChildrenCallbacks<
@@ -11,6 +12,11 @@ export type ChildrenCallbacks<
   leave?: (child: C, receiver: T) => void;
   /** Runs after each read, with the children in their slot's order. */
   update?: (children: readonly C[]) => void;
+  /**
+   * Runs after a child that announced its connection joins after the last
+   * child, with that child. `update` runs at the read that the join queues.
+   */
+  append?: (child: C) => void;
 }>;
 
 /**
@@ -29,18 +35,29 @@ export type Held = { release?: (() => void) | undefined };
  * registers at construction. Every other assigned element is slotted content,
  * and the parent gives it nothing.
  *
- * It reads the slot on each `slotchange` and each connection, and again once an
- * assigned element that isn't defined yet is defined, because an upgrade fires
- * no `slotchange`. Each read compares the children with the last read's, so an
- * element that leaves by removal, by a move or by a change of its `slot`
- * attribute is released, without a disconnection of its own. A parent holds
- * a child from its join to its release, and one parent holds it at a time: a
- * join first runs the release of the parent that holds the child, which takes
- * the child out of that parent's children, takes back its values and runs its
- * `update`. So a parent's children are always the elements it holds.
+ * It reads the slot on each `slotchange` and each connection of its own. Each
+ * read compares the children with the last read's, so an element that leaves
+ * by removal, by a move or by a change of its `slot` attribute is released,
+ * without a disconnection of its own.
+ *
+ * A child that upgrades or connects after the read fires no `slotchange`, so
+ * every child announces its connections with `useConnectionAnnouncement`. The
+ * parent reads only the announcing element and its position after the last
+ * child. When it is assigned to `slot`, isn't a child yet and follows the last
+ * child, as each child of an insertion in order does, it joins alone, without
+ * `update`, and the join queues one read in a microtask. When it isn't a child
+ * yet and doesn't follow the last child, the parent reads the slot. So a child
+ * joins before the call that inserts it returns, and an insertion in order
+ * costs a number of reads that doesn't depend on its children.
+ *
+ * A parent holds a child from its join to its release, and one parent holds it
+ * at a time: a join first runs the release of the parent that holds the
+ * child, which takes the child out of that parent's children, takes back its
+ * values and runs its `update`. So a parent's children are always the
+ * elements it holds.
  *
  * @internal
- * @returns The children of the last read.
+ * @returns The children, in their slot's order.
  */
 export function useChildren<
   T extends Held,
@@ -49,31 +66,48 @@ export function useChildren<
   host: ControlledElement,
   slot: HTMLSlotElement,
   receivers: WeakMap<Element, T>,
-  { join, leave, update }: ChildrenCallbacks<T, C>,
+  { join, leave, update, append }: ChildrenCallbacks<T, C>,
 ): () => readonly C[] {
-  let children: readonly C[] = [];
+  let children: C[] = [];
+  // The children as a set, so a join and a read find a child in constant time.
+  let held = new Set<C>();
+  // Whether `children` was given to a callback or a caller. A join by
+  // announcement then copies it before it appends, because a holder of the
+  // array may compare it with the next one.
+  let shared = false;
+  // Whether a join queued a read that no read has run since.
+  let queued = false;
 
   // The release that another parent's join runs.
   const release = (child: C): void => {
     const part = receivers.get(child)!;
     part.release = undefined;
+    held.delete(child);
     children = children.filter((element) => element !== child);
     leave?.(child, part);
+    shared = true;
     update?.(children);
   };
 
-  // The names waited for in this connection.
-  const waiting = new Set<string>();
+  const hold = (child: C, part: T): void => {
+    part.release?.();
+    part.release = () => {
+      release(child);
+    };
+    join?.(child, part);
+  };
 
   const read = (): void => {
-    const assigned = slot.assignedElements();
+    queued = false;
+
     // Only an element of class `C` registers in `receivers`.
-    const next = assigned.filter((element): element is C =>
-      receivers.has(element),
-    );
+    const next = slot
+      .assignedElements()
+      .filter((element): element is C => receivers.has(element));
+    const kept = new Set(next);
 
     for (const child of children) {
-      if (!next.includes(child)) {
+      if (!kept.has(child)) {
         const part = receivers.get(child)!;
         part.release = undefined;
         leave?.(child, part);
@@ -81,37 +115,70 @@ export function useChildren<
     }
 
     for (const child of next) {
-      if (!children.includes(child)) {
-        const part = receivers.get(child)!;
-        part.release?.();
-        part.release = () => {
-          release(child);
-        };
-        join?.(child, part);
+      if (!held.has(child)) {
+        hold(child, receivers.get(child)!);
       }
     }
 
     children = next;
+    held = kept;
+    shared = true;
     update?.(children);
-
-    for (const element of assigned) {
-      const { localName } = element;
-
-      if (!waiting.has(localName) && !element.matches(':defined')) {
-        waiting.add(localName);
-        void customElements.whenDefined(localName).then(read);
-      }
-    }
   };
 
-  slot.addEventListener('slotchange', read);
+  // The event doesn't bubble, so only the capture phase reaches the slot. Its
+  // target is the announcing element, which an element nested in an assigned
+  // one can also be.
+  slot.addEventListener(
+    CHILD_CONNECTED,
+    (event) => {
+      const child = event.target as C;
+      const part = receivers.get(child);
 
-  use(host, {
-    connected: read,
-    disconnected() {
-      waiting.clear();
+      if (!part || held.has(child) || child.assignedSlot !== slot) {
+        return;
+      }
+
+      const last = children.at(-1);
+
+      // A sibling that precedes the last child, or a last child that left
+      // the tree, doesn't give the exact `FOLLOWING`.
+      if (
+        last &&
+        last.compareDocumentPosition(child) !== Node.DOCUMENT_POSITION_FOLLOWING
+      ) {
+        read();
+        return;
+      }
+
+      hold(child, part);
+
+      if (shared) {
+        children = [...children];
+        shared = false;
+      }
+
+      children.push(child);
+      held.add(child);
+      append?.(child);
+
+      if (!queued) {
+        queued = true;
+        queueMicrotask(() => {
+          if (queued) {
+            read();
+          }
+        });
+      }
     },
-  });
+    { capture: true },
+  );
 
-  return () => children;
+  slot.addEventListener('slotchange', read);
+  use(host, { connected: read });
+
+  return () => {
+    shared = true;
+    return children;
+  };
 }

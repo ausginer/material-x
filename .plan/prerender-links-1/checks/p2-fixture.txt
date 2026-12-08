@@ -1,0 +1,44 @@
+# PL-7 over a fixture: node .plan/prerender-links-1/probes/p2-fixture.ts
+## The build
+The snapshot failed:
+inserted.html: x-odd: sheet 0 was changed after its text
+never.html: x-never is still undefined
+writes.html: html > body > x-odd: added data-late="1"
+
+## ok.html, as serialized
+<!doctype html><html><head><title>f</title></head><body><x-pop><template shadowrootmode="open"><style>[popover]{inset:auto;width:10px;height:10px}</style><div class="tip" popover="manual">tip</div></template></x-pop><x-odd data-snapshot-state="on"><template shadowrootmode="open" shadowrootdelegatesfocus><style>:host{display:block;-moz-osx-font-smoothing:grayscale}:host([data-snapshot-state~="on"]){color:red}</style><a part="impl" href="#x">odd</a></template></x-odd><script type="module">
+class Pop extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('[popover]{inset:auto;width:10px;height:10px}');
+    root.adoptedStyleSheets = [sheet];
+    root.innerHTML = '<div class="tip" popover="manual">tip</div>';
+  }
+  connectedCallback() { this.shadowRoot.querySelector('.tip').showPopover(); }
+}
+class Odd extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open', delegatesFocus: true });
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(':host{display:block;-moz-osx-font-smoothing:grayscale}:host(:state(on)){color:red}');
+    root.adoptedStyleSheets = [sheet];
+    root.innerHTML = '<a part="impl" href="#x">odd</a>';
+    this.attachInternals().states.add('on');
+  }
+}
+customElements.define('x-pop', Pop);
+customElements.define('x-odd', Odd);
+</script></body></html>
+
+the unparsed declaration in x-odd's root: yes
+
+## The popover of x-pop, before and after the upgrade
+chromium, scripts off: {"open":false,"box":0,"odd":"#x"}
+chromium, scripts on: {"open":true,"box":24,"odd":"#x"}
+firefox, scripts off: {"open":false,"box":0,"odd":"#x"}
+firefox, scripts on: {"open":true,"box":24,"odd":"#x"}
+webkit, scripts off: {"open":false,"box":0,"odd":"#x"}
+webkit, scripts on: {"open":true,"box":24,"odd":"#x"}

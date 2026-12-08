@@ -1,0 +1,36 @@
+# PL-5, the cost, read 2026-12-07 in this container, Chromium only
+
+## The bytes that the roots add, raw / gzip -9 / brotli (Node's zlib, default quality)
+Without: `MX_SNAPSHOT=off astro build`, the rows' tests/fixture/dist/site-astro. With: the site's dist.
+
+404.html               without 7500 / 2387 / 1909   with 180925 / 12655 / 8941   added 173425 / 10268 / 7032
+index.html             without 7666 / 2454 / 1953   with 181193 / 12745 / 9006   added 173527 / 10291 / 7053
+components/index.html  without 7711 / 2475 / 1983   with 181238 / 12770 / 9059   added 173527 / 10295 / 7076
+get-started/index.html without 7646 / 2447 / 1957   with 181071 / 12723 / 9001   added 173425 / 10276 / 7044
+roadmap/index.html     without 7626 / 2436 / 1954   with 181153 / 12718 / 9016   added 173527 / 10282 / 7062
+spec/index.html        without 7633 / 2445 / 1960   with 181160 / 12728 / 9033   added 173527 / 10283 / 7073
+
+The largest page is components/index.html.
+
+## The build's time, `aube exec -- astro build`, warm, wall clock, alternating
+off 4017 ms
+on  8202 ms (the snapshot logs 3647 ms for 6 pages)
+off 4126 ms
+on  7332 ms (2738 ms)
+off 4699 ms
+on  7506 ms (2742 ms)
+
+## The size bench, size-limit with size-limit-preset-rolldown, Brotli bytes
+Base: the merge base with main, 948d3d269. Head: the branch's working tree before the unit's commit.
+material-x's rows from its .size-limit.ts; core's useShadowDOM entry from a row added to
+core's .size-limit.json for this reading and then removed.
+
+row                          base    head   change
+button/link-button           5491    5615   +124
+button/link-icon-button      5894    6024   +130
+fab/link-fab                 4686    4802   +116
+card/link-card               3724    3857   +133
+list/list-link-item          5627    5748   +121
+navigation/navigation-item   4107    4234   +127
+complete                    44492   44540    +48
+core useShadowDOM.js          144     255   +111

@@ -1,0 +1,42 @@
+# verify on #628's head 2d7e313cb, run 47902760217 (pull_request), read 2026-12-07 with gh.
+scope: success, mode: full, because the range changes paths that are neither records nor Markdown
+job: system-deps (chromium) success
+job: system-deps (firefox) success
+job: system-deps (webkit) success
+job: static success
+job: records skipped
+job: chromium success
+job: firefox success
+job: docs success
+job: webkit success
+job: measurements success
+job: deploy skipped
+job: verify success
+
+== chromium
+ Test Files  312 passed (312)
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (131 tests)
+ ✓  browser/material-x (chromium)  tests/list/list-item-actions.browser.test.ts (22 tests)
+ ✓  browser/material-x (chromium)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x (chromium)  tests/list/list-roles.browser.test.ts (47 tests)
+ ✓  browser/material-x (chromium)  tests/list/sortable-list.browser.test.ts (234 tests)
+ ✓  spec/material-x (chromium)  tests/list/list-item.spec.browser.test.ts (137 tests)
+ ✓  spec/material-x (chromium)  tests/search/search-view.spec.browser.test.ts (118 tests)
+== firefox
+ Test Files  217 passed | 1 skipped (218)
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (131 tests | 131 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-actions.browser.test.ts (22 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item.spec.browser.test.ts (137 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/search/search-view.spec.browser.test.ts (118 tests)
+== webkit
+ Test Files  216 passed | 2 skipped (218)
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (131 tests | 131 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-actions.browser.test.ts (22 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item.spec.browser.test.ts (137 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/search/search-view.spec.browser.test.ts (118 tests | 1 skipped)

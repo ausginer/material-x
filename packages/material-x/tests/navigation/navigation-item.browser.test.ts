@@ -130,6 +130,32 @@ describe('mx-navigation-item layout', () => {
   });
 });
 
+describe('mx-navigation-item focus', () => {
+  // Firefox doesn't delegate focus from a host whose box is `display:
+  // contents` (`repo:RF-33`), so the item forwards `focus()` (#622).
+  it('should focus its anchor on the host’s focus(), in a rail and in a bar', async () => {
+    const { items: railItems } = await createRail();
+    const { items: barItems } = await createBar();
+    const focused = (item: HTMLElement) => {
+      item.focus();
+
+      return {
+        active: document.activeElement === item,
+        anchor: item.shadowRoot!.activeElement === anchorOf(item),
+      };
+    };
+
+    expect(document.activeElement).toBe(document.body);
+    expect({
+      rail: focused(railItems[1]!),
+      bar: focused(barItems[1]!),
+    }).toEqual({
+      rail: { active: true, anchor: true },
+      bar: { active: true, anchor: true },
+    });
+  });
+});
+
 describe('mx-navigation-item keyboard', () => {
   it('should visit the items in order with Tab, one stop each', async () => {
     const { items } = await createBar();

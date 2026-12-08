@@ -1,0 +1,442 @@
+# Feature proof of #612 at a0cea2de3: probes/mutate.py, run from the repository's root, local container, one engine at a time.
+# Each state runs packages/site's tests/rows/snapshot.node.test.ts and tests/rows/snapshot-fixture.node.test.ts (95 rows) with
+# MX_TEST_ENGINES=<engine> aube exec just test; their global setup rebuilds material-x, the site and the fixture. F3 rebuilds core
+# and also runs core's tests/controllers/useShadowDOM.browser.test.ts. The × lines are the run's, with repeats merged.
+
+## unmutated
+chromium site: exit 0; Tests 95 passed (95)
+firefox site: exit 1; Tests 3 failed | 92 passed (95)
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+webkit site: exit 0; Tests 95 passed (95)
+
+## R0: no declarative root is written (PL-1, PL-2, PL-3)
+chromium site: exit 1; Tests 85 failed | 10 passed (95)
+    × should be closed before the upgrade
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should follow the href of mx-link-card on Enter, held
+    × should follow the href of mx-link-card on Enter, off
+    × should follow the href of mx-link-card on click, held
+    × should follow the href of mx-link-card on click, off
+    × should follow the href of mx-list-link-item[target] on Enter, held
+    × should follow the href of mx-list-link-item[target] on Enter, off
+    × should follow the href of mx-list-link-item[target] on click, held
+    × should follow the href of mx-list-link-item[target] on click, off
+    × should follow the href of mx-navigation-bar > mx-navigation-item on Enter, held
+    × should follow the href of mx-navigation-bar > mx-navigation-item on Enter, off
+    × should follow the href of mx-navigation-bar > mx-navigation-item on click, held
+    × should follow the href of mx-navigation-bar > mx-navigation-item on click, off
+    × should follow the href of mx-navigation-rail > mx-link-fab on Enter, held
+    × should follow the href of mx-navigation-rail > mx-link-fab on Enter, off
+    × should follow the href of mx-navigation-rail > mx-link-fab on click, held
+    × should follow the href of mx-navigation-rail > mx-link-fab on click, off
+    × should follow the href of mx-navigation-rail > mx-navigation-item on Enter, held
+    × should follow the href of mx-navigation-rail > mx-navigation-item on Enter, off
+    × should follow the href of mx-navigation-rail > mx-navigation-item on click, held
+    × should follow the href of mx-navigation-rail > mx-navigation-item on click, off
+    × should follow the href of mx-top-app-bar > mx-link-button on Enter, held
+    × should follow the href of mx-top-app-bar > mx-link-button on Enter, off
+    × should follow the href of mx-top-app-bar > mx-link-button on click, held
+    × should follow the href of mx-top-app-bar > mx-link-button on click, off
+    × should give a selected navigation item's anchor aria-current, scripts off
+    × should give each mx-link-button the link and the anchor that it has once upgraded
+    × should give each mx-link-card the link and the anchor that it has once upgraded
+    × should give each mx-link-fab the link and the anchor that it has once upgraded
+    × should give each mx-link-icon-button the link and the anchor that it has once upgraded
+    × should give each mx-list-link-item the link and the anchor that it has once upgraded
+    × should give each mx-navigation-item the link and the anchor that it has once upgraded
+    × should give the anchors the host's download, target, aria-label and aria-current
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+    × should reach each link once with Tab, in the upgraded order
+firefox site: exit 1; Tests 85 failed | 10 passed (95)
+    × should be closed before the upgrade
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should follow the href of mx-link-card on Enter, held
+    × should follow the href of mx-link-card on Enter, off
+    × should follow the href of mx-link-card on click, held
+    × should follow the href of mx-link-card on click, off
+    × should follow the href of mx-list-link-item[target] on Enter, held
+    × should follow the href of mx-list-link-item[target] on Enter, off
+    × should follow the href of mx-list-link-item[target] on click, held
+    × should follow the href of mx-list-link-item[target] on click, off
+    × should follow the href of mx-navigation-bar > mx-navigation-item on Enter, held
+    × should follow the href of mx-navigation-bar > mx-navigation-item on Enter, off
+    × should follow the href of mx-navigation-bar > mx-navigation-item on click, held
+    × should follow the href of mx-navigation-bar > mx-navigation-item on click, off
+    × should follow the href of mx-navigation-rail > mx-link-fab on Enter, held
+    × should follow the href of mx-navigation-rail > mx-link-fab on Enter, off
+    × should follow the href of mx-navigation-rail > mx-link-fab on click, held
+    × should follow the href of mx-navigation-rail > mx-link-fab on click, off
+    × should follow the href of mx-navigation-rail > mx-navigation-item on Enter, held
+    × should follow the href of mx-navigation-rail > mx-navigation-item on Enter, off
+    × should follow the href of mx-navigation-rail > mx-navigation-item on click, held
+    × should follow the href of mx-navigation-rail > mx-navigation-item on click, off
+    × should follow the href of mx-top-app-bar > mx-link-button on Enter, held
+    × should follow the href of mx-top-app-bar > mx-link-button on Enter, off
+    × should follow the href of mx-top-app-bar > mx-link-button on click, held
+    × should follow the href of mx-top-app-bar > mx-link-button on click, off
+    × should give a selected navigation item's anchor aria-current, scripts off
+    × should give each mx-link-button the link and the anchor that it has once upgraded
+    × should give each mx-link-card the link and the anchor that it has once upgraded
+    × should give each mx-link-fab the link and the anchor that it has once upgraded
+    × should give each mx-link-icon-button the link and the anchor that it has once upgraded
+    × should give each mx-list-link-item the link and the anchor that it has once upgraded
+    × should give each mx-navigation-item the link and the anchor that it has once upgraded
+    × should give the anchors the host's download, target, aria-label and aria-current
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+    × should reach each link once with Tab, in the upgraded order
+webkit site: exit 1; Tests 85 failed | 10 passed (95)
+    × should be closed before the upgrade
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should follow the href of mx-link-card on Enter, held
+    × should follow the href of mx-link-card on Enter, off
+    × should follow the href of mx-link-card on click, held
+    × should follow the href of mx-link-card on click, off
+    × should follow the href of mx-list-link-item[target] on Enter, held
+    × should follow the href of mx-list-link-item[target] on Enter, off
+    × should follow the href of mx-list-link-item[target] on click, held
+    × should follow the href of mx-list-link-item[target] on click, off
+    × should follow the href of mx-navigation-bar > mx-navigation-item on Enter, held
+    × should follow the href of mx-navigation-bar > mx-navigation-item on Enter, off
+    × should follow the href of mx-navigation-bar > mx-navigation-item on click, held
+    × should follow the href of mx-navigation-bar > mx-navigation-item on click, off
+    × should follow the href of mx-navigation-rail > mx-link-fab on Enter, held
+    × should follow the href of mx-navigation-rail > mx-link-fab on Enter, off
+    × should follow the href of mx-navigation-rail > mx-link-fab on click, held
+    × should follow the href of mx-navigation-rail > mx-link-fab on click, off
+    × should follow the href of mx-navigation-rail > mx-navigation-item on Enter, held
+    × should follow the href of mx-navigation-rail > mx-navigation-item on Enter, off
+    × should follow the href of mx-navigation-rail > mx-navigation-item on click, held
+    × should follow the href of mx-navigation-rail > mx-navigation-item on click, off
+    × should follow the href of mx-top-app-bar > mx-link-button on Enter, held
+    × should follow the href of mx-top-app-bar > mx-link-button on Enter, off
+    × should follow the href of mx-top-app-bar > mx-link-button on click, held
+    × should follow the href of mx-top-app-bar > mx-link-button on click, off
+    × should give a selected navigation item's anchor aria-current, scripts off
+    × should give each mx-link-button the link and the anchor that it has once upgraded
+    × should give each mx-link-card the link and the anchor that it has once upgraded
+    × should give each mx-link-fab the link and the anchor that it has once upgraded
+    × should give each mx-link-icon-button the link and the anchor that it has once upgraded
+    × should give each mx-list-link-item the link and the anchor that it has once upgraded
+    × should give each mx-navigation-item the link and the anchor that it has once upgraded
+    × should give the anchors the host's download, target, aria-label and aria-current
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+    × should reach each link once with Tab, in the upgraded order
+
+## M1: no marker on the light-DOM hosts (the implementer's, PL-3)
+chromium site: exit 1; Tests 30 failed | 65 passed (95)
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+firefox site: exit 1; Tests 31 failed | 64 passed (95)
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+webkit site: exit 1; Tests 30 failed | 65 passed (95)
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+
+## M2: :state() kept as written in the serialized styles (PL-3)
+chromium site: exit 1; Tests 30 failed | 65 passed (95)
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+firefox site: exit 1; Tests 31 failed | 64 passed (95)
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+webkit site: exit 1; Tests 30 failed | 65 passed (95)
+    × should draw / at 1280px, held, as upgraded
+    × should draw / at 1280px, off, as upgraded
+    × should draw / at 412px, held, as upgraded
+    × should draw / at 412px, off, as upgraded
+    × should draw / at 800px, held, as upgraded
+    × should draw / at 800px, off, as upgraded
+    × should draw /components/ at 1280px, held, as upgraded
+    × should draw /components/ at 1280px, off, as upgraded
+    × should draw /components/ at 412px, held, as upgraded
+    × should draw /components/ at 412px, off, as upgraded
+    × should draw /components/ at 800px, held, as upgraded
+    × should draw /components/ at 800px, off, as upgraded
+    × should draw /contexts/, held, as upgraded
+    × should draw /contexts/, off, as upgraded
+    × should draw /edge/, held, as upgraded
+    × should draw /edge/, off, as upgraded
+    × should draw /links/, held, as upgraded
+    × should draw /links/, off, as upgraded
+    × should draw the elevated link button's shadow before the upgrade
+    × should find the element that writes its state in a later task, and only it
+    × should keep the layout of / at 1280px with the containers defined first
+    × should keep the layout of / at 1280px with the items defined first
+    × should keep the layout of / at 800px with the containers defined first
+    × should keep the layout of / at 800px with the items defined first
+    × should keep the layout of /components/ at 1280px with the containers defined first
+    × should keep the layout of /components/ at 1280px with the items defined first
+    × should keep the layout of /components/ at 800px with the containers defined first
+    × should keep the layout of /components/ at 800px with the items defined first
+    × should keep the layout of /contexts/ with the containers defined first
+    × should keep the layout of /contexts/ with the items defined first
+
+## D1: no shadowrootdelegatesfocus (PL-2, PL-4)
+chromium site: exit 1; Tests 1 failed | 94 passed (95)
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+firefox site: exit 1; Tests 1 failed | 94 passed (95)
+    × should draw /contexts/, held, as upgraded
+webkit site: exit 1; Tests 1 failed | 94 passed (95)
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+
+## F3: useShadowDOM's focus restore removed (PL-4)
+chromium site: exit 1; Tests 3 failed | 92 passed (95)
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+chromium core: exit 1; Tests 2 failed | 5 passed (7)
+    × should find the place when style elements follow the tree
+    × should focus the element at the focused place in the new tree
+firefox site: exit 1; Tests 3 failed | 92 passed (95)
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+firefox core: exit 1; Tests 2 failed | 5 passed (7)
+    × should find the place when style elements follow the tree
+    × should focus the element at the focused place in the new tree
+webkit site: exit 1; Tests 3 failed | 92 passed (95)
+    × should keep the focus on a serialized mx-link-button's anchor across its upgrade
+    × should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+    × should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+webkit core: exit 1; Tests 2 failed | 5 passed (7)
+    × should find the place when style elements follow the tree
+    × should focus the element at the focused place in the new tree
+

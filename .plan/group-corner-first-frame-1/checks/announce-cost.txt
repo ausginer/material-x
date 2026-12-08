@@ -1,0 +1,29 @@
+# #614's recheck-1: the architect's reading, 2026-12-07, in slot d at 33341b195 after `aube exec just _package-builds`.
+# The reviewer's scale probe, median of three innerHTML insertions of N children into a connected parent, ms, Chromium.
+# The variants are in probes/announce-cost-variants.md. This machine is slower than the reviewer's: head's mx-select at 1000 reads 320 here, 149 there.
+== head (33341b195)
+  mx-select 100: 10 ms, 500: 84 ms, 1000: 320 ms
+  mx-sortable-list 100: 14 ms, 500: 83 ms, 1000: 277 ms
+  mx-navigation-rail 100: 25 ms, 500: 133 ms, 1000: 265 ms
+  mx-connected-button-group 100: 30 ms, 500: 381 ms, 1000: 1402 ms
+== sets
+  mx-select 100: 12 ms, 500: 64 ms, 1000: 301 ms
+  mx-sortable-list 100: 8 ms, 500: 44 ms, 1000: 156 ms
+  mx-navigation-rail 100: 9 ms, 500: 57 ms, 1000: 152 ms
+  mx-connected-button-group 100: 12 ms, 500: 247 ms, 1000: 1135 ms
+== main (afa7232ef's useChildren.ts)
+  mx-select 100: 4 ms, 500: 10 ms, 1000: 36 ms
+  mx-sortable-list 100: 6 ms, 500: 20 ms, 1000: 40 ms
+  mx-navigation-rail 100: 10 ms, 500: 28 ms, 1000: 66 ms
+  mx-connected-button-group 100: 8 ms, 500: 43 ms, 1000: 82 ms
+== incremental, with update
+  mx-select 100: 8 ms, 500: 75 ms, 1000: 230 ms
+  mx-sortable-list 100: 5 ms, 500: 27 ms, 1000: 42 ms
+  mx-navigation-rail 100: 7 ms, 500: 35 ms, 1000: 48 ms
+  mx-connected-button-group 100: 23 ms, 500: 375 ms, 1000: 1178 ms
+== incremental, no update
+  mx-select 100: 3 ms, 500: 21 ms, 1000: 46 ms
+  mx-sortable-list 100: 4 ms, 500: 26 ms, 1000: 66 ms
+  mx-navigation-rail 100: 8 ms, 500: 37 ms, 1000: 53 ms
+  mx-connected-button-group 100: 8 ms, 500: 34 ms, 1000: 81 ms
+# Each run: Test Files 1 passed, Tests 1 passed. One run per variant; the probe takes the median of three insertions per cell.

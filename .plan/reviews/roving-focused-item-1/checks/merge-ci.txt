@@ -1,0 +1,12 @@
+# verify on c15699f69, run 47928881350 (pull_request), read 2026-12-07 with gh after it completed.
+verify: success; mode: full, because c15699f69's message carries no [noci]
+chromium: Test Files  312 passed (312)
+firefox: Test Files  217 passed | 1 skipped (218)
+webkit: Test Files  216 passed | 2 skipped (218)
+measurements, static, docs, system-deps (3): success; records, deploy: skipped
+ ✓  browser/core (chromium)  tests/controllers/useRovingTabindex.browser.test.ts (177 tests)
+ ✓  browser/material-x (chromium)  tests/button-group/button-group.browser.test.ts (41 tests)
+ ✓  browser/core/firefox (firefox)  tests/controllers/useRovingTabindex.browser.test.ts (177 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (41 tests)
+ ✓  browser/core/webkit (webkit)  tests/controllers/useRovingTabindex.browser.test.ts (177 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (41 tests)

@@ -1,0 +1,41 @@
+#552's probe, settle-probe.browser.test.ts.txt, run at cf5dba3fa on 2026-12-07,
+in a dev container's Playwright Chromium (chromium-1254), Vitest 5.1.0, from
+packages/material-x:
+
+  MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts \
+    --project 'browser*' tests/probe552/settle-probe.browser.test.ts
+
+The reading, one frame after each way of settling the split button's sizes
+fixture, counting the animations of every shadow root under it:
+
+A: 0 animations
+B: 46 animations
+   10 × mx-button in a split button .host CSSTransition border-bottom-left-radius 348ms
+   10 × mx-button in a split button .host CSSTransition border-top-left-radius 348ms
+   9 × mx-icon-button in a split button .host CSSTransition border-bottom-right-radius 348ms
+   9 × mx-icon-button in a split button .host CSSTransition border-top-right-radius 348ms
+   4 × mx-icon-button in a split button .host CSSTransition border-bottom-left-radius 348ms
+   4 × mx-icon-button in a split button .host CSSTransition border-top-left-radius 348ms
+C: 46 animations
+D: 0 animations
+
+An earlier probe at da853fbc0, which read the shadow roots' animations right
+after the fixture was built, found the same 46 transitions, running for 21
+frames, and none after.
+
+The matcher. @vitest/browser 5.1.0's getStableScreenshot, in
+node_modules/@vitest/browser/dist/index.js: when the first screenshot doesn't
+match the reference, it takes screenshots until two consecutive ones match by
+the comparator, and compares the last one with the reference. The visual
+project's comparator is pixelmatch with threshold 0.01 and includeAA
+(.scripts/vitest-config.ts).
+
+The failed runs' actual images against the reference
+split-button-sizes-chromium-linux.png at da853fbc0, every differing pixel
+(reference white, 255,255,255):
+
+run 47807599160: (15,69) 248,249,246; (15,126) 244,245,241;
+                 (15,203) 252,252,251; (611,214) 252,252,251
+run 47809630434: (15,69) 248,249,246; (15,126) 248,249,246;
+                 (15,203) 252,253,252; (611,214) 251,252,250;
+                 (813,328) 249,250,248

@@ -1,0 +1,200 @@
+# #620's feature proof at f276a8d57, slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# probes/run.sh <engine> <label> [m1|m2|m3], one engine at a time: drag's landing and frameworks files (browser and consumer projects) and the reviewer's probe, then material-x's sortable-list file.
+# The first count line is drag's, the second material-x's. Other slots' Vitest runs were live on the machine.
+# Probe lines: outcomes and fault messages for a landing (accept, or reject for home) after the change named in onReorder.
+
+== chromium, head: drag 114 passed (114), material-x 228 passed (228); its probe lines are those of the other engines' heads (run before this transcript, same lines).
+
+== chromium, mutated (m1): 78 s
+  × tests/landing.browser.test.ts:343 > drag:DRI-13 landing > should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+  × tests/frameworks.browser.test.ts:269 > a React consumer > should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+  × tests/landing.browser.test.ts:628 > drag:DRI-13 sortable landing after the commit > should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+  × tests/landing.browser.test.ts:685 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the item and rejects (#200)
+  × tests/landing.browser.test.ts:705 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+  × tests/landing.browser.test.ts:343 > drag:DRI-13 landing > should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+  × tests/frameworks.browser.test.ts:269 > a React consumer > should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+  × tests/landing.browser.test.ts:628 > drag:DRI-13 sortable landing after the commit > should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+  × tests/landing.browser.test.ts:685 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the item and rejects (#200)
+  × tests/landing.browser.test.ts:705 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+ Test Files  4 failed | 2 passed (6)
+      Tests  10 failed | 104 passed (114)
+ Test Files  1 passed (1)
+      Tests  228 passed (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+== chromium, mutated (m2): 78 s
+  × tests/landing.browser.test.ts:662 > drag:DRI-13 sortable landing after the commit > should report and skip a landing whose placeholder the commit removed while the item stays (#200)
+  × tests/landing.browser.test.ts:662 > drag:DRI-13 sortable landing after the commit > should report and skip a landing whose placeholder the commit removed while the item stays (#200)
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 112 passed (114)
+ Test Files  1 passed (1)
+      Tests  228 passed (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=[]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=[]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=[]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+== chromium, mutated (m3): 78 s
+ Test Files  6 passed (6)
+      Tests  114 passed (114)
+ Test Files  1 passed (1)
+      Tests  228 passed (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+== firefox, head: 78 s
+ Test Files  6 passed (6)
+      Tests  114 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+== firefox, mutated (m1): 77 s
+  × tests/landing.browser.test.ts:343 > drag:DRI-13 landing > should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+  × tests/landing.browser.test.ts:628 > drag:DRI-13 sortable landing after the commit > should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+  × tests/landing.browser.test.ts:685 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the item and rejects (#200)
+  × tests/landing.browser.test.ts:705 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+  × tests/frameworks.browser.test.ts:269 > a React consumer > should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+  × tests/landing.browser.test.ts:343 > drag:DRI-13 landing > should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+  × tests/landing.browser.test.ts:628 > drag:DRI-13 sortable landing after the commit > should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+  × tests/landing.browser.test.ts:685 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the item and rejects (#200)
+  × tests/landing.browser.test.ts:705 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+  × tests/frameworks.browser.test.ts:269 > a React consumer > should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+ Test Files  4 failed | 2 passed (6)
+      Tests  10 failed | 104 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+== firefox, mutated (m2): 78 s
+  × tests/landing.browser.test.ts:662 > drag:DRI-13 sortable landing after the commit > should report and skip a landing whose placeholder the commit removed while the item stays (#200)
+  × tests/landing.browser.test.ts:662 > drag:DRI-13 sortable landing after the commit > should report and skip a landing whose placeholder the commit removed while the item stays (#200)
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 112 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=[]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=[]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=[]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+== firefox, mutated (m3): 81 s
+ Test Files  6 passed (6)
+      Tests  114 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+== webkit, head: 51 s
+ Test Files  6 passed (6)
+      Tests  114 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+== webkit, mutated (m1): 53 s
+  × tests/landing.browser.test.ts:343 > drag:DRI-13 landing > should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+  × tests/frameworks.browser.test.ts:269 > a React consumer > should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+  × tests/landing.browser.test.ts:628 > drag:DRI-13 sortable landing after the commit > should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+  × tests/landing.browser.test.ts:685 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the item and rejects (#200)
+  × tests/landing.browser.test.ts:705 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+  × tests/landing.browser.test.ts:343 > drag:DRI-13 landing > should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+  × tests/landing.browser.test.ts:628 > drag:DRI-13 sortable landing after the commit > should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+  × tests/frameworks.browser.test.ts:269 > a React consumer > should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+  × tests/landing.browser.test.ts:685 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the item and rejects (#200)
+  × tests/landing.browser.test.ts:705 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+ Test Files  4 failed | 2 passed (6)
+      Tests  10 failed | 104 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/anchor-outside-container"]
+== webkit, mutated (m2): 53 s
+  × tests/landing.browser.test.ts:662 > drag:DRI-13 sortable landing after the commit > should report and skip a landing whose placeholder the commit removed while the item stays (#200)
+  × tests/landing.browser.test.ts:662 > drag:DRI-13 sortable landing after the commit > should report and skip a landing whose placeholder the commit removed while the item stays (#200)
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 112 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=[]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=[]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=[]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+== webkit, mutated (m3): 55 s
+ Test Files  6 passed (6)
+      Tests  114 passed (114)
+ Test Files  1 passed (1)
+      Tests  214 passed | 14 skipped (228)
+  PROBE moved+placeholder-lost accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved+placeholder-lost reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE moved-into-nested accept: outcomes=["accepted"] faults=[]
+  PROBE moved-into-nested reject: outcomes=["rejected"] faults=[]
+  PROBE placeholder-lost-item-stays accept: outcomes=["accepted"] faults=["sortable/landing-placeholder-lost"]
+  PROBE placeholder-lost-item-stays reject: outcomes=["rejected"] faults=["sortable/landing-placeholder-lost"]
+  PROBE removed+placeholder-lost accept: outcomes=["accepted"] faults=[]
+  PROBE removed+placeholder-lost reject: outcomes=["rejected"] faults=[]
+
+# The m3 probe, Chromium only: an item moved to another container, read one frame after the release, with a 1000 ms landing.
+== chromium head
+PROBE animations=0 placeholderInOther=false faults=[]
+Tests  1 passed (1)
+== chromium m3
+PROBE animations=2 placeholderInOther=false faults=[]
+Tests  1 passed (1)
+
+== chromium, merge of f276a8d57 and origin/main 17249c986 (tree efa5635f2757e2e8e393773ad0a1155fcf4979e8), unmutated
+ Test Files  5 passed (5)
+      Tests  312 passed (312)
+ Test Files  70 passed (70)
+      Tests  1272 passed (1272)

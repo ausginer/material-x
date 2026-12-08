@@ -1,0 +1,55 @@
+verify run 47923016161 on e67207a78 (pull_request, #612), read on 2026-12-07: success.
+scope	success	146991154849
+static	success	146991300413
+system-deps (chromium)	success	146991300503
+system-deps (webkit)	success	146991300633
+system-deps (firefox)	success	146991300646
+records	skipped	146991304723
+webkit	success	146991453426
+firefox	success	146991453436
+measurements	success	146991453464
+docs	success	146991453473
+chromium	success	146991453616
+deploy	skipped	146992938376
+verify	success	147004304572
+
+== static 146991300413, the site's lint
+✔  nx run @ydinjs/site:lint
+
+== job 146991453616
+ Test Files  315 passed (315)
+      Tests  10650 passed | 25 skipped (10675)
+ ✓  rows/site  tests/snapshot.node.test.ts (30 tests)
+ ✓  rows/site  tests/rows/chrome.node.test.ts (76 tests)
+ ✓  rows/site  tests/rows/snapshot.node.test.ts (63 tests)
+ ✓  rows/site  tests/rows/search.node.test.ts (13 tests)
+ ✓  rows/site  tests/rows/scheme.node.test.ts (7 tests)
+ ✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (34 tests)
+ ✓  rows/site  tests/rows/output.node.test.ts (2 tests)
+ ✓  rows/site  tests/gates.node.test.ts (5 tests)
+  engine: chromium
+
+== job 146991453436
+ Test Files  219 passed | 1 skipped (220)
+      Tests  8262 passed | 2 expected fail | 367 skipped (8631)
+ ✓  rows/site/firefox  tests/rows/chrome.node.test.ts (76 tests)
+ ✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests)
+ ✓  rows/site/firefox  tests/rows/search.node.test.ts (13 tests)
+ ✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (34 tests)
+ ✓  rows/site/firefox  tests/rows/output.node.test.ts (2 tests)
+ ✓  rows/site/firefox  tests/rows/scheme.node.test.ts (7 tests)
+  engine: chromium
+
+== job 146991453426
+ Test Files  218 passed | 2 skipped (220)
+      Tests  8031 passed | 3 expected fail | 597 skipped (8631)
+ ✓  rows/site/webkit  tests/rows/chrome.node.test.ts (76 tests)
+ ✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests)
+ ✓  rows/site/webkit  tests/rows/search.node.test.ts (13 tests)
+ ✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (34 tests)
+ ✓  rows/site/webkit  tests/rows/output.node.test.ts (2 tests)
+ ✓  rows/site/webkit  tests/rows/scheme.node.test.ts (7 tests)
+  engine: chromium
+
+== firefox: the #622 row
+     ✓ should keep the focus on a serialized mx-navigation-item's anchor across its upgrade, and fails in Firefox (#622) 426ms

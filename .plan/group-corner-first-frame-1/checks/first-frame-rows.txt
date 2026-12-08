@@ -1,0 +1,63 @@
+=== useChildren as at e2d372ee9
+
+ RUN  v5.1.0 packages/material-x
+
+ ❯ |browser (chromium)| tests/button-group/button-group-first-frame.browser.test.ts (2 tests | 2 failed) 365ms
+   ❯ mx-connected-button-group first frame (2)
+     × should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group 272ms
+     × should start no corner transition when the page reads a member's offsetWidth as it inserts the group 77ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's getComputedStyle() as it inserts the group
+ FAIL  |browser (chromium)| tests/button-group/button-group-first-frame.browser.test.ts:47 > mx-connected-button-group first frame > should start no corner transition when the page reads a member's offsetWidth as it inserts the group
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mx-button border-bottom-left-radius",
++   "mx-button border-top-left-radius",
++   "mx-icon-button border-bottom-right-radius",
++   "mx-icon-button border-top-right-radius",
++ ]
+
+ ❯ tests/button-group/button-group-first-frame.browser.test.ts:69:27
+     67|         });
+     68|
+     69|       expect(transitions).toEqual([]);
+       |                           ^
+     70|     },
+     71|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms     141ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      55ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  13:17:24
+   Duration  2.51s (import 45%, worker 32%, tests 18%, setup 6%)
+
+
+=== the repair
+
+ RUN  v5.1.0 packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:17:20
+   Duration  3.07s (import 55%, worker 28%, tests 11%, setup 6%)
+

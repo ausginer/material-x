@@ -69,7 +69,7 @@ export function useInteractiveListItemBehavior(
 ): void {
   useDisableable(host, target);
   useARIA(host, target);
-  useRipple(host, ripple, target);
+  useRipple(host, ripple, target, target);
   useAttributes(host, {
     selected: via(Bool, (_, newValue) => {
       toggleState(internals(host), 'selected', newValue);

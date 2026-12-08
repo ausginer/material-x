@@ -1,0 +1,20 @@
+# The site's rows at the merge 07509432d (5d3d6feb8 + origin/main de4f4ed88), with the navigation item's PL-4 row plain, from packages/site after aube install --frozen-lockfile and core and material-x rebuilt:
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --reporter=verbose. The PL-4 focus rows and the totals.
+== chromium
+ ✓ |rows| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+ ✓ |rows| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+ ✓ |rows| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+ Test Files  8 passed (8)
+      Tests  230 passed (230)
+== firefox
+ ✓ |rows/firefox| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+ ✓ |rows/firefox| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+ ✓ |rows/firefox| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+ Test Files  6 passed (6)
+      Tests  195 passed (195)
+== webkit
+ ✓ |rows/webkit| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-link-button's anchor across its upgrade
+ ✓ |rows/webkit| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-link-fab's anchor across its upgrade
+ ✓ |rows/webkit| tests/rows/snapshot.node.test.ts:324 > PL-4: the upgrade > should keep the focus on a serialized mx-navigation-item's anchor across its upgrade
+ Test Files  6 passed (6)
+      Tests  195 passed (195)

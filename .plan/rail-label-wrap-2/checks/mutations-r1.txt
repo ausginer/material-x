@@ -1,0 +1,63 @@
+# #610 r1: probes/mutations.sh, at d7a1afa7e, in each engine (implementer, 2026-12-07).
+== chromium, m1
+  Tests  7 failed | 26 passed (33)
+  × should lay out each item as it ends on every frame of a collapse
+  × should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's width
+  × should lay out each item as it ends on every frame of an expansion to its own width
+  × should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+  × should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+== chromium, r0
+  Tests  3 failed | 30 passed (33)
+  × should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+== chromium, m3
+  Tests  1 failed | 32 passed (33)
+  × should lay out its items at a page's width set once an expansion has ended
+== chromium, m4
+  Tests  33 passed (33)
+== chromium, m5
+  Tests  1 failed | 32 passed (33)
+  × should lay out each item as it ends on every frame of an expansion with a classic scrollbar
+== firefox, m1
+  Tests  6 failed | 25 passed | 2 skipped (33)
+  × should lay out each item as it ends on every frame of a collapse
+  × should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's width
+  × should lay out each item as it ends on every frame of an expansion to its own width
+  × should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+== firefox, r0
+  Tests  2 failed | 29 passed | 2 skipped (33)
+  × should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's percentage width
+== firefox, m3
+  Tests  1 failed | 30 passed | 2 skipped (33)
+  × should lay out its items at a page's width set once an expansion has ended
+== firefox, m4
+  Tests  31 passed | 2 skipped (33)
+== firefox, m5
+  Tests  31 passed | 2 skipped (33)
+== webkit, m1
+  Tests  6 failed | 25 passed | 2 skipped (33)
+  × should lay out each item as it ends on every frame of a collapse
+  × should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's width
+  × should lay out each item as it ends on every frame of an expansion to its own width
+  × should lay out each item as it ends on every frame of an expansion to the maximum from a wider page width
+== webkit, r0
+  Tests  2 failed | 29 passed | 2 skipped (33)
+  × should lay out each item as it ends on every frame of an expansion to a page's calc() with a percentage width
+  × should lay out each item as it ends on every frame of an expansion to a page's percentage width
+== webkit, m3
+  Tests  1 failed | 30 passed | 2 skipped (33)
+  × should lay out its items at a page's width set once an expansion has ended
+== webkit, m4
+  Tests  2 failed | 29 passed | 2 skipped (33)
+  × should be between the two widths at a tenth of the transition, with horizontal items
+  × should run the transition back when expanded is removed
+== webkit, m5
+  Tests  31 passed | 2 skipped (33)

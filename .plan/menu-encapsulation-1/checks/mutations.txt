@@ -1,0 +1,23 @@
+# #553 r2 mutations, 2026-12-07, slot c, Chromium 158: tests/menu and tests/select.
+
+### (a) src/menu/menu.ts from origin/main 17249c986
+      Tests  3 failed | 203 passed | 1 skipped (207)
+mx-menu activation and closing > should stay open when a capturing listener on the document stops the click
+mx-menu activation and closing > should stay open when a listener on the item stops the click
+mx-menu listeners outside its host > should add none to the window or the document while it opens and an item is pressed
+
+### (b) no focusin listener (every focusout with a relatedTarget closes)
+      Tests  13 failed | 193 passed | 1 skipped (207)
+mx-menu activation and closing > should fire nothing at a pressed disabled item
+mx-menu activation and closing > should stay open when a capturing listener on the document stops the click
+mx-menu activation and closing > should stay open when a listener cancels the click
+mx-menu activation and closing > should stay open when a listener on the item stops the click
+mx-menu composed by another element > should stay open when focus moves between foreign content
+mx-menu composed by another element > should stay open when focus moves from an item to a descendant of foreign content
+mx-menu focus and keys > should focus a disabled item
+mx-menu focus and keys > should focus the last item on End and the first on Home
+mx-menu focus and keys > should focus the next item on ArrowDown
+mx-menu focus and keys > should focus the next item whose label starts with a typed character
+mx-menu focus and keys > should stay open when focus moves from an item to a descendant of slotted content
+mx-menu focus and keys > should wrap from the first item to the last on ArrowUp
+mx-menu focus and keys > should wrap from the last item to the first on ArrowDown

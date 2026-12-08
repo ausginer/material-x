@@ -1,0 +1,167 @@
+# #634's feature proof at 5554ba3dd, slot e, detached, 2026-12-07, after aube install and just _package-builds (core rebuilt).
+# probes/run.sh <engine> <label> [mutation]: the witness file with button-disabled-press.browser (194 rows), one engine at a time. m1 rebuilds core without #states and checks element.js no longer has it; the restore rebuilds core.
+# A row name followed by its duration is a passing witness row.
+
+== chromium, head: 32 s
+         Tests  194 passed (194)
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 655ms
+tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed 571ms
+== chromium, mutated (m1): 33 s
+         Tests  194 passed (194)
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 643ms
+tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed 572ms
+== chromium, mutated (m2): 34 s
+         Tests  19 failed | 175 passed (194)
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should start no ripple when pressed
+      2  × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should start no ripple when pressed
+      2  × |browser (chromium)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should start no ripple when pressed
+    × |browser (chromium)| tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed
+   AssertionError: expected 2 to be +0 // Object.is equality
+   AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 675ms
+== firefox, head: 32 s
+         Tests  194 passed (194)
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 695ms
+tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed 663ms
+== firefox, mutated (m1): 32 s
+         Tests  194 passed (194)
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 691ms
+tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed 683ms
+== firefox, mutated (m2): 33 s
+         Tests  19 failed | 175 passed (194)
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should start no ripple when pressed
+      2  × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should start no ripple when pressed
+      2  × |browser/firefox (firefox)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should start no ripple when pressed
+    × |browser/firefox (firefox)| tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed
+   AssertionError: expected 2 to be +0 // Object.is equality
+   AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 672ms
+== webkit, head: 26 s
+         Tests  194 passed (194)
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 892ms
+tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed 863ms
+== webkit, mutated (m1): 25 s
+         Tests  1 failed | 193 passed (194)
+    × |browser/webkit (webkit)| tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed
+   AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 904ms
+== webkit, mutated (m2): 26 s
+         Tests  19 failed | 175 passed (194)
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, a consumer's … pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled first mx-button of three, the group's i… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, a consumer's… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled middle mx-button of three, the group's … pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-button-group pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-button in a disabled mx-connected-bu… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-button-… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-icon-button in a disabled mx-connect… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-button-… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-button in a disabled mx-connect… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-bu… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-link-icon-button in a disabled mx-co… pressed > should start no ripple when pressed
+      2  × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-split-button by its own disabled, at… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-butto… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-button in a disabled mx-conne… pressed > should start no ripple when pressed
+      2  × |browser/webkit (webkit)| tests/button/button-disabled-press.browser.test.ts > disabled mx-switch-icon-button in a disabled mx-… pressed > should start no ripple when pressed
+    × |browser/webkit (webkit)| tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed
+   AssertionError: expected 2 to be +0 // Object.is equality
+   AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 896ms
+== webkit, head-2: 36 s
+         Tests  194 passed (194)
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 1502ms
+tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed 1580ms
+== webkit, head-3: 26 s
+         Tests  194 passed (194)
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 942ms
+tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed 840ms
+== webkit, mutated-2 (m1): 28 s
+         Tests  1 failed | 193 passed (194)
+    × |browser/webkit (webkit)| tests/custom-states-collected.browser.test.ts:47 > custom states after the engine collects their set (#627) > should start no ripple when a button disabled by its group is pressed
+   AssertionError: expected [ Animation{}, Animation{} ] to have a length of +0 but got 2
+tests/custom-states-collected.browser.test.ts:36 > custom states after the engine collects their set (#627) > should read a text field with a value as populated 924ms
+
+# probes/probe.sh: reviewer-collect-probe.browser (copied in and removed). Rounds the loop took, whether the WeakRef emptied, and the reads after it.
+== webkit, head
+PROBE field run 0: rounds=100 collected=false isPopulated=true matches=true size=1
+PROBE field run 1: rounds=100 collected=false isPopulated=true matches=true size=1
+PROBE field run 2: rounds=100 collected=false isPopulated=true matches=true size=1
+PROBE button: rounds=100 collected=false has=true matches=true
+      Tests  2 passed (2)
+== webkit, mutated (m1)
+PROBE field run 0: rounds=23 collected=true isPopulated=false matches=true size=0
+PROBE field run 1: rounds=12 collected=true isPopulated=false matches=true size=0
+PROBE field run 2: rounds=12 collected=true isPopulated=false matches=true size=0
+PROBE button: rounds=100 collected=false has=true matches=true
+      Tests  2 passed (2)
+== chromium, head
+PROBE field run 0: rounds=100 collected=false isPopulated=true matches=true size=1
+PROBE field run 1: rounds=100 collected=false isPopulated=true matches=true size=1
+PROBE field run 2: rounds=100 collected=false isPopulated=true matches=true size=1
+PROBE button: rounds=100 collected=false has=true matches=true
+      Tests  2 passed (2)
+== webkit, mutated-2 (m1)
+PROBE field run 0: rounds=30 collected=true isPopulated=false matches=true size=0
+PROBE field run 1: rounds=11 collected=true isPopulated=false matches=true size=0
+PROBE field run 2: rounds=12 collected=true isPopulated=false matches=true size=0
+PROBE button: rounds=59 collected=true has=false matches=true
+
+# probes/repeat.sh webkit 8: the witness file alone under m1, 8 runs (a first attempt's run 1 read the same: field ×, ripple ✓).
+== webkit, m1, witness file alone, run 1
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+== webkit, m1, witness file alone, run 2
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+== webkit, m1, witness file alone, run 3
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+== webkit, m1, witness file alone, run 4
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+== webkit, m1, witness file alone, run 5
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+== webkit, m1, witness file alone, run 6
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+== webkit, m1, witness file alone, run 7
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+== webkit, m1, witness file alone, run 8
+   × should read a text field with a value as populated
+   ✓ should start no ripple when a button disabled by its group is pressed
+
+== chromium, merge of 5554ba3dd and origin/main ac309bf46 (tree c103d6896): the witness file and button-disabled-press, unmutated
+ Test Files  2 passed (2)
+      Tests  194 passed (194)
+
+== packages/core: aube exec size-limit at the head
+  Size limit: 340 B
+  Size:       289 B brotlied

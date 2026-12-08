@@ -1,0 +1,27 @@
+# verify on #634's head 5554ba3dd, run 47920085786 (pull_request), read 2026-12-07 with gh.
+scope: success, mode: full, because 5554ba3dd's message carries no [noci]
+job: system-deps (firefox) success 146980663029
+job: static success 146980663090
+job: system-deps (chromium) success 146980663178
+job: system-deps (webkit) success 146980663216
+job: records skipped 146980665504
+job: docs success 146980849888
+job: firefox success 146980849902
+job: webkit success 146980849905
+job: measurements success 146980849921
+job: chromium success 146980850005
+job: deploy skipped 146982542677
+job: verify success 146993748396
+
+== chromium
+ Test Files  313 passed (313)
+ ✓  browser/material-x (chromium)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x (chromium)  tests/custom-states-collected.browser.test.ts (2 tests)
+== firefox
+ Test Files  218 passed | 1 skipped (219)
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/custom-states-collected.browser.test.ts (2 tests)
+== webkit
+ Test Files  217 passed | 2 skipped (219)
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-disabled-press.browser.test.ts (192 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/custom-states-collected.browser.test.ts (2 tests)

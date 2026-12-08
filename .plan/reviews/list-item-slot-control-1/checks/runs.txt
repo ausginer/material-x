@@ -1,0 +1,430 @@
+# #628's feature proof at 2d7e313cb, slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# probes/run.sh <engine> <label> [mutation], one engine at a time: list-item-actions, axe, list-roles, sortable-list (browser) and list-item.spec (spec), 571 rows.
+# The first m6 attempt asserted on a string that occurs twice and ran nothing (its traceback is omitted); run.sh was corrected and m6 ran separately (below).
+
+== chromium, head: 89 s
+         Tests  571 passed (571)
+== chromium, mutated (m1): 83 s
+         Tests  11 failed | 560 passed (571)
+      × tests/axe.browser.test.ts:766 > axe-core > mx-list-button-item > should have exactly its listed violations: disabled with a handle in actions
+      × tests/axe.browser.test.ts:766 > axe-core > mx-list-button-item > should have exactly its listed violations: with a handle in actions
+      × tests/axe.browser.test.ts:766 > axe-core > mx-list-button-item > should have exactly its listed violations: with a native button in actions
+      × tests/axe.browser.test.ts:766 > axe-core > mx-list-button-item > should have exactly its listed violations: with an icon button in actions
+      × tests/list/list-item-actions.browser.test.ts:106 > mx-list-button-item with an action > should reach its native element and then the action with Tab
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-button-item with an action > should fire no click on a press in its trailing space
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:268 > mx-list-button-item actions layout > should keep trail within half of the primary area and the actions’ size
+      × tests/list/list-roles.browser.test.ts:135 > mx-list item roles > should hold only the native control and the actions slot in mx-list-button-item's shadow root
+      × tests/list/list-roles.browser.test.ts:479 > mx-list item roles > Chromium's accessibility tree > should name an interactive item by its label alone, with its actions beside it
+      2 AssertionError: Listed: none: expected [ Array(1) ] to deeply equal []
+   AssertionError: expected [ 'button' ] to deeply equal [ 'button', 'slot' ]
+   AssertionError: expected [ [ { role: 'button', …(1) } ], …(1) ] to deeply equal [ …(2) ]
+   AssertionError: expected [ …(1) ] to deeply equal []
+   AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+   AssertionError: expected { pressed: 2, entered: 2, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+   AssertionError: expected { reached: [ …(2) ], …(1) } to deeply equal { reached: [ …(2) ], …(1) }
+   AssertionError: expected { trailWithinHalf: true, …(2) } to deeply equal { trailWithinHalf: true, …(2) }
+== chromium, mutated (m2): 96 s
+         Tests  2 failed | 569 passed (571)
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-button-item with an action > should fire no click on a press in its trailing space
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-link-item with an action > should fire no click on a press in its trailing space
+      2 AssertionError: expected [ …(1) ] to deeply equal []
+== chromium, mutated (m3): 84 s
+         Tests  2 failed | 569 passed (571)
+      × tests/list/list-item-actions.browser.test.ts:177 > mx-list-button-item with an action > should draw a selected item’s container behind the action
+      × tests/list/list-item-actions.browser.test.ts:177 > mx-list-link-item with an action > should draw a selected item’s container behind the action
+   AssertionError: expected { …(3) } to deeply equal { …(3) }
+== chromium, mutated (m4): 84 s
+         Tests  2 failed | 569 passed (571)
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+   AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+== chromium, mutated (m5): 84 s
+         Tests  2 failed | 569 passed (571)
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+   AssertionError: expected { pressed: 2, entered: 2, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+== chromium, mutated (m7): 84 s
+         Tests  2 failed | 569 passed (571)
+      × tests/list/sortable-list.browser.test.ts:1443 > mx-sortable-list handle slot (#279) > should move an mx-list-item by its handle in actions
+      × tests/list/sortable-list.browser.test.ts:1502 > mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+   AssertionError: expected [ false, [ 'A', 'B', 'C' ] ] to deeply equal [ false, [ 'B', 'A', 'C' ] ]
+   AssertionError: expected { bySurface: false, byHandle: false } to deeply equal { bySurface: false, byHandle: true }
+== chromium, mutated (m8): 84 s
+         Tests  1 failed | 570 passed (571)
+      × tests/list/sortable-list.browser.test.ts:1427 > mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child
+   AssertionError: expected { dragged: false, written: [ …(5) ] } to deeply equal { dragged: true, written: [] }
+== chromium, mutated (m9): 88 s
+         Tests  28 failed | 543 passed (571)
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator colour
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator offset
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator thickness
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator colour
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator offset
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator thickness
+      × tests/list/list-item.spec.browser.test.ts:483 > handle focus indicator in mx-list-button-item > in the actions slot > should leave the outline to a page's own rule on the handle
+      × tests/list/sortable-list.browser.test.ts:1420 > mx-sortable-list handle slot (#279) > should start no move on a press on the surface of an mx-list-button-item with a handle in actions
+      × tests/list/sortable-list.browser.test.ts:1427 > mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child
+      × tests/list/sortable-list.browser.test.ts:1539 > mx-sortable-list handle semantics > should move the description from the button to a handle added later
+      × tests/list/sortable-list.browser.test.ts:1693 > mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on its focused handle
+      × tests/list/sortable-list.browser.test.ts:1693 > mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on its focused handle
+      × tests/list/sortable-list.browser.test.ts:1721 > mx-sortable-list disabled items > mx-list-button-item > should let an enabled item move past it
+      × tests/list/sortable-list.browser.test.ts:1721 > mx-sortable-list disabled items > mx-list-link-item > should let an enabled item move past it
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a mx-icon-button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a mx-icon-button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1762 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle from the start
+      × tests/list/sortable-list.browser.test.ts:1762 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle from the start
+      × tests/list/sortable-list.browser.test.ts:1773 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle after it is disabled
+      × tests/list/sortable-list.browser.test.ts:1773 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle after it is disabled
+      × tests/list/sortable-list.browser.test.ts:1782 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a handle again after it is enabled
+      × tests/list/sortable-list.browser.test.ts:1782 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a handle again after it is enabled
+      × tests/list/sortable-list.browser.test.ts:1880 > mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+      × tests/list/sortable-list.browser.test.ts:1933 > mx-sortable-list disabled items > disabled in its reorder handler > should be moved by an arrow key
+      2 AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-icon class="handle" …(2)></mx-icon> // Object.is equality
+   AssertionError: expected <body class="mx-test-body">…(1)</body> to be <span class="handle" …(2)></span> // Object.is equality
+   AssertionError: expected <mx-list-button-item>…(1)</mx-list-button-item> to be <span class="handle" …(2)></span> // Object.is equality
+      2 AssertionError: expected [ 'A', 'B', 'C' ] to deeply equal [ 'B', 'A', 'C' ]
+   AssertionError: expected [ true, null ] to deeply equal [ false, 'Use the arrow keys to move' ]
+   AssertionError: expected [ { tabindex: null, …(5) }, …(1) ] to deeply equal [ { tabindex: '0', …(5) }, …(1) ]
+      2 AssertionError: expected [ …(2) ] to deeply equal [ <span data-handle …(1)></span>, [] ]
+      6 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+   AssertionError: expected [ …(4) ] to deeply equal [ Array(4) ]
+   AssertionError: expected true to be false // Object.is equality
+   AssertionError: expected { dragged: false, written: [ …(5) ] } to deeply equal { dragged: true, written: [] }
+   AssertionError: expected { tabindex: null, role: null, …(4) } to deeply equal { Object (tabindex, role, ...) }
+   AssertionError: expected { tabindex: null, role: null, …(4) } to deeply equal { tabindex: '0', role: 'button', …(4) }
+== chromium, mutated (m10): 85 s
+         Tests  14 failed | 557 passed (571)
+      × tests/list/sortable-list.browser.test.ts:1279 > mx-sortable-list static item focus > should remove the tab stop once the item has a handle
+      × tests/list/sortable-list.browser.test.ts:1290 > mx-sortable-list static item focus > should restore the tab stop once the handle is removed
+      × tests/list/sortable-list.browser.test.ts:1420 > mx-sortable-list handle slot (#279) > should start no move on a press on the surface of an mx-list-button-item with a handle in actions
+      × tests/list/sortable-list.browser.test.ts:1443 > mx-sortable-list handle slot (#279) > should move an mx-list-item by its handle in actions
+      × tests/list/sortable-list.browser.test.ts:1490 > mx-sortable-list handle semantics > should cover a handle added after the item is slotted
+      × tests/list/sortable-list.browser.test.ts:1502 > mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+      × tests/list/sortable-list.browser.test.ts:1519 > mx-sortable-list handle semantics > should drag an item by the handle that replaced the one it joined with
+      × tests/list/sortable-list.browser.test.ts:1539 > mx-sortable-list handle semantics > should move the description from the button to a handle added later
+      × tests/list/sortable-list.browser.test.ts:1551 > mx-sortable-list handle semantics > should move the description back to the button once the handle is removed
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1880 > mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+      × tests/list/sortable-list.browser.test.ts:2029 > mx-sortable-list values a consumer writes after the claim > should keep a consumer's aria-label on a handle once the handle leaves
+      × tests/list/sortable-list.browser.test.ts:2057 > mx-sortable-list values a consumer writes after the claim > should keep a consumer's tabindex of the item's value on the host once it gains a handle
+   AssertionError: expected [ '0', true ] to deeply equal [ '0', false ]
+   AssertionError: expected [ 'A', 'B', 'C' ] to deeply equal [ 'B', 'A', 'C' ]
+   AssertionError: expected [ [ 'tabindex', 'role', …(3) ], …(1) ] to deeply equal [ [ 'aria-label' ], 'Drag A' ]
+   AssertionError: expected [ null, [ 'tabindex', 'role', …(3) ] ] to deeply equal [ 'Use the arrow keys to move', [] ]
+   AssertionError: expected [ null, null ] to deeply equal [ '0', 'Use the arrow keys to move' ]
+   AssertionError: expected [ null, null ] to deeply equal [ 'button', 'Reorder' ]
+   AssertionError: expected [ true, [ 'B', 'A', 'C' ] ] to deeply equal [ false, [ 'B', 'A', 'C' ] ]
+   AssertionError: expected [ true, null ] to deeply equal [ false, 'Use the arrow keys to move' ]
+   AssertionError: expected [ true, true ] to deeply equal [ false, false ]
+      2 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+   AssertionError: expected [ …(4) ] to deeply equal [ Array(4) ]
+   AssertionError: expected true to be false // Object.is equality
+   AssertionError: expected { bySurface: true, byHandle: true } to deeply equal { bySurface: false, byHandle: true }
+== firefox, mutated (m1): 81 s
+         Tests  6 failed | 416 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:106 > mx-list-button-item with an action > should reach its native element and then the action with Tab
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-button-item with an action > should fire no click on a press in its trailing space
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:268 > mx-list-button-item actions layout > should keep trail within half of the primary area and the actions’ size
+      × tests/list/list-roles.browser.test.ts:135 > mx-list item roles > should hold only the native control and the actions slot in mx-list-button-item's shadow root
+   AssertionError: expected [ 'button' ] to deeply equal [ 'button', 'slot' ]
+   AssertionError: expected [ …(1) ] to deeply equal []
+   AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+   AssertionError: expected { pressed: 3, entered: 2, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+   AssertionError: expected { reached: [ …(2) ], …(1) } to deeply equal { reached: [ …(2) ], …(1) }
+   AssertionError: expected { trailWithinHalf: true, …(2) } to deeply equal { trailWithinHalf: true, …(2) }
+== firefox, mutated (m2): 81 s
+         Tests  2 failed | 420 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-button-item with an action > should fire no click on a press in its trailing space
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-link-item with an action > should fire no click on a press in its trailing space
+      2 AssertionError: expected [ …(1) ] to deeply equal []
+== firefox, mutated (m3): 80 s
+         Tests  2 failed | 420 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:177 > mx-list-button-item with an action > should draw a selected item’s container behind the action
+      × tests/list/list-item-actions.browser.test.ts:177 > mx-list-link-item with an action > should draw a selected item’s container behind the action
+   AssertionError: expected { …(3) } to deeply equal { …(3) }
+== firefox, mutated (m4): 83 s
+         Tests  4 failed | 418 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+      2 AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+   AssertionError: expected { pressed: 1, entered: +0, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+   AssertionError: expected { pressed: 1, entered: 1, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+== firefox, mutated (m5): 80 s
+         Tests  2 failed | 420 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+   AssertionError: expected { pressed: 2, entered: 2, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+== firefox, mutated (m7): 81 s
+         Tests  422 passed | 149 skipped (571)
+== firefox, mutated (m8): 80 s
+         Tests  1 failed | 421 passed | 149 skipped (571)
+      × tests/list/sortable-list.browser.test.ts:1427 > mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child
+   AssertionError: expected { dragged: false, written: [ …(5) ] } to deeply equal { dragged: true, written: [] }
+== firefox, mutated (m9): 83 s
+         Tests  28 failed | 394 passed | 149 skipped (571)
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator colour
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator offset
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator thickness
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator colour
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator offset
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator thickness
+      × tests/list/list-item.spec.browser.test.ts:483 > handle focus indicator in mx-list-button-item > in the actions slot > should leave the outline to a page's own rule on the handle
+      × tests/list/sortable-list.browser.test.ts:1420 > mx-sortable-list handle slot (#279) > should start no move on a press on the surface of an mx-list-button-item with a handle in actions
+      × tests/list/sortable-list.browser.test.ts:1427 > mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child
+      × tests/list/sortable-list.browser.test.ts:1539 > mx-sortable-list handle semantics > should move the description from the button to a handle added later
+      × tests/list/sortable-list.browser.test.ts:1693 > mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on its focused handle
+      × tests/list/sortable-list.browser.test.ts:1693 > mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on its focused handle
+      × tests/list/sortable-list.browser.test.ts:1721 > mx-sortable-list disabled items > mx-list-button-item > should let an enabled item move past it
+      × tests/list/sortable-list.browser.test.ts:1721 > mx-sortable-list disabled items > mx-list-link-item > should let an enabled item move past it
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a mx-icon-button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a mx-icon-button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1762 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle from the start
+      × tests/list/sortable-list.browser.test.ts:1762 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle from the start
+      × tests/list/sortable-list.browser.test.ts:1773 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle after it is disabled
+      × tests/list/sortable-list.browser.test.ts:1773 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle after it is disabled
+      × tests/list/sortable-list.browser.test.ts:1782 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a handle again after it is enabled
+      × tests/list/sortable-list.browser.test.ts:1782 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a handle again after it is enabled
+      × tests/list/sortable-list.browser.test.ts:1880 > mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+      × tests/list/sortable-list.browser.test.ts:1933 > mx-sortable-list disabled items > disabled in its reorder handler > should be moved by an arrow key
+      2 AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-icon class="handle" …(2)></mx-icon> // Object.is equality
+   AssertionError: expected <body class="mx-test-body">…(1)</body> to be <span class="handle" …(2)></span> // Object.is equality
+   AssertionError: expected <mx-list-button-item>…(1)</mx-list-button-item> to be <mx-icon class="handle" …(2)></mx-icon> // Object.is equality
+   AssertionError: expected <mx-list-button-item>…(1)</mx-list-button-item> to be <span class="handle" …(2)></span> // Object.is equality
+      2 AssertionError: expected [ 'A', 'B', 'C' ] to deeply equal [ 'B', 'A', 'C' ]
+   AssertionError: expected [ true, null ] to deeply equal [ false, 'Use the arrow keys to move' ]
+   AssertionError: expected [ { tabindex: null, …(5) }, …(1) ] to deeply equal [ { tabindex: '0', …(5) }, …(1) ]
+      2 AssertionError: expected [ …(2) ] to deeply equal [ <span data-handle …(1)></span>, [] ]
+      6 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+   AssertionError: expected [ …(4) ] to deeply equal [ Array(4) ]
+   AssertionError: expected true to be false // Object.is equality
+   AssertionError: expected { dragged: false, written: [ …(5) ] } to deeply equal { dragged: true, written: [] }
+   AssertionError: expected { tabindex: null, role: null, …(4) } to deeply equal { Object (tabindex, role, ...) }
+   AssertionError: expected { tabindex: null, role: null, …(4) } to deeply equal { tabindex: '0', role: 'button', …(4) }
+== firefox, mutated (m10): 82 s
+         Tests  14 failed | 408 passed | 149 skipped (571)
+      × tests/list/sortable-list.browser.test.ts:1279 > mx-sortable-list static item focus > should remove the tab stop once the item has a handle
+      × tests/list/sortable-list.browser.test.ts:1290 > mx-sortable-list static item focus > should restore the tab stop once the handle is removed
+      × tests/list/sortable-list.browser.test.ts:1420 > mx-sortable-list handle slot (#279) > should start no move on a press on the surface of an mx-list-button-item with a handle in actions
+      × tests/list/sortable-list.browser.test.ts:1443 > mx-sortable-list handle slot (#279) > should move an mx-list-item by its handle in actions
+      × tests/list/sortable-list.browser.test.ts:1490 > mx-sortable-list handle semantics > should cover a handle added after the item is slotted
+      × tests/list/sortable-list.browser.test.ts:1502 > mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+      × tests/list/sortable-list.browser.test.ts:1519 > mx-sortable-list handle semantics > should drag an item by the handle that replaced the one it joined with
+      × tests/list/sortable-list.browser.test.ts:1539 > mx-sortable-list handle semantics > should move the description from the button to a handle added later
+      × tests/list/sortable-list.browser.test.ts:1551 > mx-sortable-list handle semantics > should move the description back to the button once the handle is removed
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1880 > mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+      × tests/list/sortable-list.browser.test.ts:2029 > mx-sortable-list values a consumer writes after the claim > should keep a consumer's aria-label on a handle once the handle leaves
+      × tests/list/sortable-list.browser.test.ts:2057 > mx-sortable-list values a consumer writes after the claim > should keep a consumer's tabindex of the item's value on the host once it gains a handle
+   AssertionError: expected [ '0', true ] to deeply equal [ '0', false ]
+   AssertionError: expected [ 'A', 'B', 'C' ] to deeply equal [ 'B', 'A', 'C' ]
+   AssertionError: expected [ [ 'tabindex', 'role', …(3) ], …(1) ] to deeply equal [ [ 'aria-label' ], 'Drag A' ]
+   AssertionError: expected [ null, [ 'tabindex', 'role', …(3) ] ] to deeply equal [ 'Use the arrow keys to move', [] ]
+   AssertionError: expected [ null, null ] to deeply equal [ '0', 'Use the arrow keys to move' ]
+   AssertionError: expected [ null, null ] to deeply equal [ 'button', 'Reorder' ]
+   AssertionError: expected [ true, [ 'B', 'A', 'C' ] ] to deeply equal [ false, [ 'B', 'A', 'C' ] ]
+   AssertionError: expected [ true, null ] to deeply equal [ false, 'Use the arrow keys to move' ]
+   AssertionError: expected [ true, true ] to deeply equal [ false, false ]
+      2 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+   AssertionError: expected [ …(4) ] to deeply equal [ Array(4) ]
+   AssertionError: expected true to be false // Object.is equality
+   AssertionError: expected { bySurface: true, byHandle: true } to deeply equal { bySurface: false, byHandle: true }
+== firefox, head: 81 s
+         Tests  422 passed | 149 skipped (571)
+== webkit, mutated (m1): 59 s
+         Tests  6 failed | 416 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:106 > mx-list-button-item with an action > should reach its native element and then the action with Tab
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-button-item with an action > should fire no click on a press in its trailing space
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:268 > mx-list-button-item actions layout > should keep trail within half of the primary area and the actions’ size
+      × tests/list/list-roles.browser.test.ts:135 > mx-list item roles > should hold only the native control and the actions slot in mx-list-button-item's shadow root
+   AssertionError: expected [ 'button' ] to deeply equal [ 'button', 'slot' ]
+   AssertionError: expected [ …(1) ] to deeply equal []
+   AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+   AssertionError: expected { pressed: 3, entered: 3, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+   AssertionError: expected { reached: [ …(2) ], …(1) } to deeply equal { reached: [ …(2) ], …(1) }
+   AssertionError: expected { trailWithinHalf: true, …(2) } to deeply equal { trailWithinHalf: true, …(2) }
+== webkit, mutated (m2): 62 s
+         Tests  2 failed | 420 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-button-item with an action > should fire no click on a press in its trailing space
+      × tests/list/list-item-actions.browser.test.ts:165 > mx-list-link-item with an action > should fire no click on a press in its trailing space
+      2 AssertionError: expected [ …(1) ] to deeply equal []
+== webkit, mutated (m3): 59 s
+         Tests  2 failed | 420 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:177 > mx-list-button-item with an action > should draw a selected item’s container behind the action
+      × tests/list/list-item-actions.browser.test.ts:177 > mx-list-link-item with an action > should draw a selected item’s container behind the action
+   AssertionError: expected { …(3) } to deeply equal { …(3) }
+== webkit, mutated (m4): 59 s
+         Tests  4 failed | 418 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-button-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:201 > mx-list-link-item with an action > should draw no state layer while the pointer is over the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+   AssertionError: expected { overAction: '0.1', …(1) } to deeply equal { overAction: '0', …(1) }
+   AssertionError: expected { pressed: 1, entered: +0, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+== webkit, mutated (m5): 59 s
+         Tests  2 failed | 420 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-button-item with an action > should start no ripple on a press and on Enter on the action
+      × tests/list/list-item-actions.browser.test.ts:223 > mx-list-link-item with an action > should start no ripple on a press and on Enter on the action
+   AssertionError: expected { pressed: 2, entered: 2, …(1) } to deeply equal { pressed: +0, entered: +0, …(1) }
+== webkit, mutated (m7): 58 s
+         Tests  422 passed | 149 skipped (571)
+== webkit, mutated (m8): 59 s
+         Tests  1 failed | 421 passed | 149 skipped (571)
+      × tests/list/sortable-list.browser.test.ts:1427 > mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child
+   AssertionError: expected { dragged: false, written: [ …(5) ] } to deeply equal { dragged: true, written: [] }
+== webkit, mutated (m9): 60 s
+         Tests  28 failed | 394 passed | 149 skipped (571)
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator colour
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator offset
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of mx-icon > should render the indicator thickness
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator colour
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator offset
+      × tests/list/list-item.spec.browser.test.ts:466 > handle focus indicator in mx-list-button-item > in the actions slot > of span > should render the indicator thickness
+      × tests/list/list-item.spec.browser.test.ts:483 > handle focus indicator in mx-list-button-item > in the actions slot > should leave the outline to a page's own rule on the handle
+      × tests/list/sortable-list.browser.test.ts:1420 > mx-sortable-list handle slot (#279) > should start no move on a press on the surface of an mx-list-button-item with a handle in actions
+      × tests/list/sortable-list.browser.test.ts:1427 > mx-sortable-list handle slot (#279) > should move an mx-list-button-item with a data-handle in lead by its surface, and write nothing on that child
+      × tests/list/sortable-list.browser.test.ts:1539 > mx-sortable-list handle semantics > should move the description from the button to a handle added later
+      × tests/list/sortable-list.browser.test.ts:1693 > mx-sortable-list disabled items > mx-list-button-item > should propose nothing for an arrow key on its focused handle
+      × tests/list/sortable-list.browser.test.ts:1693 > mx-sortable-list disabled items > mx-list-link-item > should propose nothing for an arrow key on its focused handle
+      × tests/list/sortable-list.browser.test.ts:1721 > mx-sortable-list disabled items > mx-list-button-item > should let an enabled item move past it
+      × tests/list/sortable-list.browser.test.ts:1721 > mx-sortable-list disabled items > mx-list-link-item > should let an enabled item move past it
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a mx-icon-button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a mx-icon-button handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1762 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle from the start
+      × tests/list/sortable-list.browser.test.ts:1762 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle from the start
+      × tests/list/sortable-list.browser.test.ts:1773 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a disabled handle after it is disabled
+      × tests/list/sortable-list.browser.test.ts:1773 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a disabled handle after it is disabled
+      × tests/list/sortable-list.browser.test.ts:1782 > mx-sortable-list disabled items > mx-list-button-item > should write the semantics of a handle again after it is enabled
+      × tests/list/sortable-list.browser.test.ts:1782 > mx-sortable-list disabled items > mx-list-link-item > should write the semantics of a handle again after it is enabled
+      × tests/list/sortable-list.browser.test.ts:1880 > mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+      × tests/list/sortable-list.browser.test.ts:1933 > mx-sortable-list disabled items > disabled in its reorder handler > should be moved by an arrow key
+      2 AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-icon class="handle" …(2)></mx-icon> // Object.is equality
+   AssertionError: expected <body class="mx-test-body">…(1)</body> to be <span class="handle" …(2)></span> // Object.is equality
+      2 AssertionError: expected [ 'A', 'B', 'C' ] to deeply equal [ 'B', 'A', 'C' ]
+   AssertionError: expected [ true, null ] to deeply equal [ false, 'Use the arrow keys to move' ]
+   AssertionError: expected [ { tabindex: null, …(5) }, …(1) ] to deeply equal [ { tabindex: '0', …(5) }, …(1) ]
+      2 AssertionError: expected [ …(2) ] to deeply equal [ <span data-handle …(1)></span>, [] ]
+      6 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+   AssertionError: expected [ …(4) ] to deeply equal [ Array(4) ]
+   AssertionError: expected true to be false // Object.is equality
+   AssertionError: expected { dragged: false, written: [ …(5) ] } to deeply equal { dragged: true, written: [] }
+   AssertionError: expected { tabindex: null, role: null, …(4) } to deeply equal { Object (tabindex, role, ...) }
+   AssertionError: expected { tabindex: null, role: null, …(4) } to deeply equal { tabindex: '0', role: 'button', …(4) }
+== webkit, mutated (m10): 59 s
+         Tests  14 failed | 408 passed | 149 skipped (571)
+      × tests/list/sortable-list.browser.test.ts:1279 > mx-sortable-list static item focus > should remove the tab stop once the item has a handle
+      × tests/list/sortable-list.browser.test.ts:1290 > mx-sortable-list static item focus > should restore the tab stop once the handle is removed
+      × tests/list/sortable-list.browser.test.ts:1420 > mx-sortable-list handle slot (#279) > should start no move on a press on the surface of an mx-list-button-item with a handle in actions
+      × tests/list/sortable-list.browser.test.ts:1443 > mx-sortable-list handle slot (#279) > should move an mx-list-item by its handle in actions
+      × tests/list/sortable-list.browser.test.ts:1490 > mx-sortable-list handle semantics > should cover a handle added after the item is slotted
+      × tests/list/sortable-list.browser.test.ts:1502 > mx-sortable-list handle semantics > should drag an item by a handle added after the item joined, and not by its surface
+      × tests/list/sortable-list.browser.test.ts:1519 > mx-sortable-list handle semantics > should drag an item by the handle that replaced the one it joined with
+      × tests/list/sortable-list.browser.test.ts:1539 > mx-sortable-list handle semantics > should move the description from the button to a handle added later
+      × tests/list/sortable-list.browser.test.ts:1551 > mx-sortable-list handle semantics > should move the description back to the button once the handle is removed
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-button-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1737 > mx-sortable-list disabled items > mx-list-link-item > should have a span handle that Tab skips
+      × tests/list/sortable-list.browser.test.ts:1880 > mx-sortable-list disabled items > should keep focus on a span handle that has it, and move with it again once enabled
+      × tests/list/sortable-list.browser.test.ts:2029 > mx-sortable-list values a consumer writes after the claim > should keep a consumer's aria-label on a handle once the handle leaves
+      × tests/list/sortable-list.browser.test.ts:2057 > mx-sortable-list values a consumer writes after the claim > should keep a consumer's tabindex of the item's value on the host once it gains a handle
+   AssertionError: expected [ '0', true ] to deeply equal [ '0', false ]
+   AssertionError: expected [ 'A', 'B', 'C' ] to deeply equal [ 'B', 'A', 'C' ]
+   AssertionError: expected [ [ 'tabindex', 'role', …(3) ], …(1) ] to deeply equal [ [ 'aria-label' ], 'Drag A' ]
+   AssertionError: expected [ null, [ 'tabindex', 'role', …(3) ] ] to deeply equal [ 'Use the arrow keys to move', [] ]
+   AssertionError: expected [ null, null ] to deeply equal [ '0', 'Use the arrow keys to move' ]
+   AssertionError: expected [ null, null ] to deeply equal [ 'button', 'Reorder' ]
+   AssertionError: expected [ true, [ 'B', 'A', 'C' ] ] to deeply equal [ false, [ 'B', 'A', 'C' ] ]
+   AssertionError: expected [ true, null ] to deeply equal [ false, 'Use the arrow keys to move' ]
+   AssertionError: expected [ true, true ] to deeply equal [ false, false ]
+      2 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+   AssertionError: expected [ …(4) ] to deeply equal [ Array(4) ]
+   AssertionError: expected true to be false // Object.is equality
+   AssertionError: expected { bySurface: true, byHandle: true } to deeply equal { bySurface: false, byHandle: true }
+== webkit, head: 60 s
+         Tests  422 passed | 149 skipped (571)
+
+== chromium, mutated (m6): 84 s
+         Tests  3 failed | 568 passed (571)
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-button-item actions layout > should keep actions within half of the item
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-item actions layout > should keep actions within half of the item
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-link-item actions layout > should keep actions within half of the item
+   AssertionError: expected 417.59375 to be less than or equal to 180
+== firefox, mutated (m6): 81 s
+         Tests  3 failed | 419 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-button-item actions layout > should keep actions within half of the item
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-item actions layout > should keep actions within half of the item
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-link-item actions layout > should keep actions within half of the item
+   AssertionError: expected 412.23333740234375 to be less than or equal to 180
+== webkit, mutated (m6): 59 s
+         Tests  3 failed | 419 passed | 149 skipped (571)
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-button-item actions layout > should keep actions within half of the item
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-item actions layout > should keep actions within half of the item
+      × tests/list/list-item-actions.browser.test.ts:298 > mx-list-link-item actions layout > should keep actions within half of the item
+      2 AssertionError: expected 496.5625 to be less than or equal to 180
+
+# probes/probe.sh: reviewer-layout-probe (copied in and removed), widths in px, 360 px list, two icon buttons in actions.
+# First with mx-icon defined:
+== chromium, head
+PROBE mx-list-item trail="A trailing t": item=360 primary=252 trail=126 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-button-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-button-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+      Tests  3 passed (3)
+== chromium, mutated (m7)
+PROBE mx-list-item trail="A trailing t": item=360 primary=0 trail=170 actions=80 bound=(item-actions)/2=140 primary/2=0 trailMaxWidth=50% primaryDisplay=contents
+PROBE mx-list-item trail="Short": item=360 primary=0 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=0 trailMaxWidth=50% primaryDisplay=contents
+PROBE mx-list-button-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-button-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+      Tests  3 passed (3)
+== firefox, head
+PROBE mx-list-item trail="A trailing t": item=360 primary=252 trail=126 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-button-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-button-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+      Tests  3 passed (3)
+== firefox, mutated (m7)
+PROBE mx-list-item trail="A trailing t": item=360 primary=0 trail=170 actions=80 bound=(item-actions)/2=140 primary/2=0 trailMaxWidth=50% primaryDisplay=contents
+PROBE mx-list-item trail="Short": item=360 primary=0 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=0 trailMaxWidth=50% primaryDisplay=contents
+PROBE mx-list-button-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-button-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="A trailing t": item=360 primary=252 trail=118 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-link-item trail="Short": item=360 primary=252 trail=29.3 actions=80 bound=(item-actions)/2=140 primary/2=126 trailMaxWidth=50% primaryDisplay=flex
+      Tests  3 passed (3)
+# Then with mx-icon undefined, as in list-item-actions.browser.test.ts (mx-list-item rows):
+== chromium, head-noicon
+PROBE mx-list-item trail="A trailing t": item=360 primary=152 trail=76 actions=180 bound=(item-actions)/2=90 primary/2=76 trailMaxWidth=50% primaryDisplay=flex
+PROBE mx-list-item trail="Short": item=360 primary=152 trail=29.3 actions=180 bound=(item-actions)/2=90 primary/2=76 trailMaxWidth=50% primaryDisplay=flex
+== chromium, mutated-noicon (m7)
+PROBE mx-list-item trail="A trailing t": item=360 primary=0 trail=70 actions=180 bound=(item-actions)/2=90 primary/2=0 trailMaxWidth=50% primaryDisplay=contents
+PROBE mx-list-item trail="Short": item=360 primary=0 trail=29.3 actions=180 bound=(item-actions)/2=90 primary/2=0 trailMaxWidth=50% primaryDisplay=contents
+
+== chromium, merge of 2d7e313cb and origin/main fc3c0fa91 (tree 4ab3a1b91): the five files, unmutated
+ 47 files changed, 1496 insertions(+), 347 deletions(-)
+ Test Files  5 passed (5)
+      Tests  571 passed (571)
