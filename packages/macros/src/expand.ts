@@ -49,6 +49,10 @@ export class MacroError extends Error {
  */
 export type MacroLookup = (use: MacroImport) => Promise<Macro | undefined>;
 
+/**
+ * The source map that `RolldownMagicString` generates. It is a native object:
+ * `toString()` gives its JSON, and `JSON.stringify` gives `{}`.
+ */
 export type SourceMap = ReturnType<RolldownMagicString['generateMap']>;
 
 /** The result of an expansion. `code` is `undefined` when nothing expanded. */
