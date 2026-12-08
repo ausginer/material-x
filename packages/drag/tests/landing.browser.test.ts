@@ -797,6 +797,33 @@ describe('drag:DRI-13 sortable landing after the commit', () => {
     },
   );
 
+  // The row before a middle item's home gap isn't the neighbor that the
+  // placeholder is moved against, so the gap keeps its place.
+  it('should run the home landing with no report when the consumer removes the row before a middle item and rejects (#632)', async () => {
+    const list = makeList(4);
+    const outcomes: string[] = [];
+
+    basicSortable(list, {
+      landing: landing({ duration: 1000 }),
+      onReorder() {
+        row('r0').remove();
+        return ReorderResolution.reject('no');
+      },
+      onEnd(result) {
+        outcomes.push(result.type);
+      },
+    });
+    await grab('#r1', 0, 60);
+    await release();
+
+    // Within the 1000 ms that the landing of the item runs.
+    expect({
+      outcomes,
+      faults: faultMessages(),
+      lands: row('r1').getAnimations().length > 0,
+    }).toEqual({ outcomes: ['rejected'], faults: [], lands: true });
+  });
+
   it.each(neighbors)(
     'should skip the home landing with no report when the consumer %s and the verdict is canceled (#632)',
     async (_name, dragged, dy, neighbor, moved) => {
