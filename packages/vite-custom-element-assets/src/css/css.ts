@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { RolldownMagicString, type SourceMapInput } from 'rolldown';
 import { escapeTemplateLiteral, loadPropList } from '../utils.ts';
 import format from './format.ts';
+import { MOTION_MULTIPLIER } from './motion.ts';
 import transform from './transform.ts';
 
 const CSS_VARIABLE_NAME_REGEXP = /(--_[\w-]+)/gu;
@@ -39,6 +40,14 @@ export async function compileCSS(
     : code;
 
   const fileName = basename(cssPath);
+  // The host sheet's rule sets the multiplier under its name in this build.
+  const motionMultiplier = propList
+    ? propList[MOTION_MULTIPLIER]
+    : MOTION_MULTIPLIER;
+
+  if (!motionMultiplier) {
+    throw new Error(`Property ${MOTION_MULTIPLIER} is not collected.`);
+  }
 
   const { code: processedCode } = transform(
     await format(css, fileName),
@@ -46,6 +55,7 @@ export async function compileCSS(
     {
       minify: options?.isProd,
       sourceMap: options?.isProd,
+      motionMultiplier,
     },
   );
 

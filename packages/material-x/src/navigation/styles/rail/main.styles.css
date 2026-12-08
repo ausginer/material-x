@@ -38,12 +38,6 @@
   inline-size: var(--_container-width-minimum);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :host {
-    transition: none;
-  }
-}
-
 /* The menu is centred in its row, in a column as wide as the collapsed rail. */
 .menu:has-slotted {
   display: grid;

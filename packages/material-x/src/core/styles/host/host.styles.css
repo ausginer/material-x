@@ -10,3 +10,17 @@
 :host([hidden]:not([hidden='until-found' i])) {
   display: none;
 }
+
+/*
+ * The package's one rule that sets the reduced-motion multiplier
+ * (`repo:RD-148`). The build writes it, with the fallback 1, into each duration
+ * and delay that animates motion, so under the preference motion takes no
+ * time while colour and opacity keep theirs. Nothing sets it otherwise.
+ * `useCore` changes this sheet at each change of the preference, so a root
+ * that connects afterwards reads the media rule again (#401).
+ */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --_motion: 0;
+  }
+}

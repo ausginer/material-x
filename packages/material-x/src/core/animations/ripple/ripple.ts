@@ -49,6 +49,11 @@ const EXIT_OPACITY_DURATION_MS = 150;
  */
 const TOUCH_DELAY_MS = 150;
 const FORCED_COLORS = matchMedia('(forced-colors: active)');
+/**
+ * Read at each press: the ripple animates in script, so the host sheet's
+ * multiplier can't reach it (`repo:RD-148` property 8).
+ */
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
 
 const CSS_PROPS = {
   easing: ['--_ripple-easing', identity<string>],
@@ -204,6 +209,9 @@ export function useRipple(
   let moveAnimation: Animation | undefined;
   let opacityAnimation: Animation | undefined;
   let animationGeneration = 0;
+  // When the last press started the ripple. Its minimum visible time counts
+  // from it, whatever the scale's duration.
+  let startedAt = -Infinity;
   let startEvent: PointerEvent | null = null;
   let checkBoundsAfterContextMenu = false;
   let touchDelayTimer: ReturnType<typeof setTimeout> | undefined;
@@ -228,6 +236,10 @@ export function useRipple(
     const pxSize = `${size}px`;
 
     const { easing, duration, driftEasing, driftDuration } = cssProps();
+    // Under reduced motion the scale and the drift take no time, and the exit
+    // fade keeps its own.
+    const isReduced = REDUCED_MOTION.matches;
+    startedAt = performance.now();
     const startTranslate = `${startPoint.x}px ${startPoint.y}px`;
     const endTranslate = `${endPoint.x}px ${endPoint.y}px`;
 
@@ -253,7 +265,7 @@ export function useRipple(
         pseudoElement: '::after',
         fill: 'forwards' as const,
         easing,
-        duration,
+        duration: isReduced ? 0 : duration,
       },
     );
 
@@ -272,7 +284,7 @@ export function useRipple(
         pseudoElement: '::after',
         fill: 'forwards' as const,
         easing: driftEasing,
-        duration: driftDuration,
+        duration: isReduced ? 0 : driftDuration,
       },
     );
   };
@@ -283,15 +295,9 @@ export function useRipple(
 
     animationGeneration += 1;
     const generation = animationGeneration;
-    // Ensure the ripple has been visible long enough before fading out
-    const { currentTime } = scaleAnimation ?? {};
-
-    const elapsed =
-      typeof currentTime === 'number'
-        ? currentTime
-        : (currentTime?.to('ms').value ?? Infinity);
-
-    const remaining = MINIMUM_PRESS_MS - elapsed;
+    // Ensure the ripple has been visible long enough before fading out. A
+    // press that has lasted it fades at once, in the release's own dispatch.
+    const remaining = MINIMUM_PRESS_MS - (performance.now() - startedAt);
 
     if (remaining > 0) {
       await new Promise<void>((resolve) => {
