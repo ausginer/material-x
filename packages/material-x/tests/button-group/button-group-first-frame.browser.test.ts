@@ -105,6 +105,26 @@ describe('mx-connected-button-group first frame', () => {
 
     expect(cornerTransitions([...container.children])).toEqual([]);
   });
+
+  // A member that precedes the last one makes the group read its slot.
+  it("should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style", async () => {
+    const group = document.createElement('mx-connected-button-group');
+    document.body.append(group);
+    inserted.push(group);
+    const [first, ...rest] = ['One', 'Two', 'Three'].map((label) => {
+      const button = document.createElement('mx-button');
+      button.textContent = label;
+
+      return button;
+    });
+    group.append(...rest);
+    group.prepend(first!);
+    getComputedStyle(first!).getPropertyValue('border-radius');
+
+    await nextFrame();
+
+    expect(cornerTransitions([group])).toEqual([]);
+  });
 });
 
 /** What a page's element nested in slotted content records of the stack. */

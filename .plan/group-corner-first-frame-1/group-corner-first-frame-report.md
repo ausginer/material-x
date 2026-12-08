@@ -183,3 +183,24 @@ None is expected to change. The split button's visual rows captured the end stat
 
 - Firefox and WebKit weren't run locally. CI's `verify` runs them.
 - Later changes of the ends, as the issue excludes.
+
+## Recheck 2 `recheck-2`: the slot read for a member that precedes the last one
+
+**Finding** ([recheck 2](../reviews/group-corner-first-frame-1/recheck-2-claude.md)). With the `noorder` mutation, a member that precedes the group's last member joins alone instead of making the group read its slot. That mutation passed every row in the three engines.
+
+**Row.** `button-group-first-frame.browser.test.ts` gets _"should start no corner transition when a member is prepended in the task that inserts the group and the page reads a member's style"_. It is the review's _order_ probe as a row. In one task, it inserts an empty `mx-connected-button-group`, appends two members, prepends a third and reads that member's `border-radius`. One frame later, it reads that no corner transition runs.
+
+**Runs** ([`checks/recheck-2-row.txt`](checks/recheck-2-row.txt)). These come from the review's [`probes/recheck2.sh`](../reviews/group-corner-first-frame-1/probes/recheck2.sh), over the three witness files and 36 rows, one engine at a time:
+
+| Mutation | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| none (the head) | 36 pass | 36 pass | 36 pass |
+| `noorder` | the new row fails | the same | the same |
+| `main` | property 1's 3 rows and the new row | the same 4 | the same 4 |
+| `r1` | property 3's 4 rows | the same 4 | the same 4 |
+| `upgrade` | property 2's row | the same | the same |
+| `silent` | property 1's 3, the new row, and _"…once it is defined"_ | the same 5 | the same 5 |
+| `noappend` | property 1's 3 | the same 3 | the same 3 |
+| `noqueue`, `nocopy` | none, as in the review | none | none |
+
+`main` was not merged, because this fix doesn't need it.
