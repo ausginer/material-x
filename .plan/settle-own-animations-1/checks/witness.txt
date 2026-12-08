@@ -1,0 +1,31 @@
+# #633: the new row and split-button.browser (#552's rows), one engine at a time, at the branch and under L (settleAnimations reads the element's shadow roots alone, without element.getAnimations({ subtree: true }))
+== chromium, head
+ ✓ |browser (chromium)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+      Tests  64 passed (64)
+== firefox, head
+ ✓ |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+      Tests  60 passed | 4 skipped (64)
+== webkit, head
+ ✓ |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+      Tests  60 passed | 4 skipped (64)
+== chromium, L
+ × |browser (chromium)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+ ❯ tests/settle-animations.browser.test.ts:45:19
+      Tests  1 failed | 63 passed (64)
+== firefox, L
+ × |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+ ❯ tests/settle-animations.browser.test.ts:45:19
+      Tests  1 failed | 59 passed | 4 skipped (64)
+== webkit, L
+ × |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+ ❯ tests/settle-animations.browser.test.ts:45:19
+      Tests  1 failed | 59 passed | 4 skipped (64)
