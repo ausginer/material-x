@@ -1,4 +1,4 @@
-# After the trim (01a6d3260, the reorder of the margin write) and merging origin/main at 1a39fad2c, with the ceilings set to the readings: aube exec just size in packages/drag
+# After the trim (01a6d3260 passes `margin` last, 689dbd720 writes it after box-sizing) and merging origin/main at 1a39fad2c, with the ceilings set to the readings: aube exec just size in packages/drag
 node ../../.scripts/package-files.ts clean --package .
 node bench/size/measure.ts 
 draggable alone                  6728 min   2422 gz   2189 br  7 modules
