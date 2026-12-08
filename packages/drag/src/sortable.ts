@@ -58,19 +58,17 @@ export function sortable(
   const kernel = draggable(root, behavior);
 
   if (displacement) {
-    kernel.use(displacement.retire, displacement);
+    kernel.use(() => displacement.retire(), displacement);
   }
 
   // Registered last, so a running landing is cancelled first at destruction.
-  kernel.use(lifter.cancelLanding);
+  kernel.use(() => lifter.cancelLanding());
+  const invalidate: SortableBehavior['invalidate'] = (operation) =>
+    behavior.invalidate(operation);
 
   return {
-    invalidate: () => {
-      kernel.requestStep(behavior.invalidate, behavior);
-    },
-    requestCancel: (reason) => {
-      kernel.requestCancel(reason);
-    },
+    invalidate: () => kernel.requestStep(invalidate, behavior),
+    requestCancel: (reason) => kernel.requestCancel(reason),
     requestDestroy: () => kernel.requestDestroy(),
   };
 }

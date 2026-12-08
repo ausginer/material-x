@@ -348,7 +348,7 @@ describe('drag:DRI-17 hot path', () => {
             },
           };
         },
-      }).use(lifter.cancelLanding);
+      }).use(() => lifter.cancelLanding());
 
       const start = await press('#r0');
 

@@ -209,7 +209,7 @@ describe('drag:DRI-16 lifted', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
 
     const start = centerOf(node);
 
@@ -241,7 +241,7 @@ describe('drag:DRI-16 lifted', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
 
     const start = centerOf(node);
 
@@ -268,7 +268,7 @@ describe('drag:DRI-16 lifted', () => {
         lifter.acquire(drag);
         return {};
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
 
     const before = node.getBoundingClientRect();
 

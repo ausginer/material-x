@@ -1,8 +1,8 @@
+import { bind } from '@ydinjs/macros/bind.js';
 import { deepActiveElement } from '../shared/focus.ts';
 import type { Admission } from './admission.ts';
 import type { Behavior, BehaviorOperation } from './behavior.ts';
-import * as Callbacks from './callbacks.ts';
-import { runDisposers, runDragDisposer, type KernelDrag } from './drag.ts';
+import type { KernelDrag } from './drag.ts';
 import type { Gesture } from './gesture.ts';
 import type { CancelOrigin, Outcome, SkippedOutcome } from './outcome.ts';
 
@@ -113,6 +113,8 @@ function armClickGuard(target: Window, pointerId: number): void {
   );
 }
 
+type Disposer = (outcome: Outcome | null) => void;
+
 /**
  * One operation, from admission to its release, and every transition it makes.
  * Its absence from the controller's slot means idle. It ends where it leaves the
@@ -143,7 +145,7 @@ export class Session<
   /** Escape and `drag.signal`, closed when the presentation is released. */
   readonly #presentation = new AbortController();
   /** Operation cleanup, each with its receiver, run at release. */
-  readonly #disposers = Callbacks.stack<Outcome | null>();
+  readonly #disposers: Disposer[] = [];
   #phase:
     | typeof PENDING
     | typeof ACTIVE
@@ -192,25 +194,23 @@ export class Session<
       originX: x,
       originY: y,
       signal: this.#presentation.signal,
-      use: (
-        dispose: (this: object | undefined, outcome: Outcome | null) => void,
-        receiver?: object,
-      ) => {
+      use: (dispose: Disposer) => {
         if (this.#presentation.signal.aborted) {
-          runDragDisposer(dispose, this.#releasedWith, gesture, receiver);
-        } else {
-          this.#disposers.add(dispose, receiver);
+          try {
+            dispose(this.#releasedWith);
+          } catch (error) {
+            gesture.raise(error);
+          }
+        } else if (!this.#disposers.includes(dispose)) {
+          this.#disposers.push(dispose);
         }
       },
       // Steps drain before the pass that requested them ends, and an operation
       // opens only as the first step of a pass, so a step requested before this
       // operation ends never runs under a later one.
-      requestStep: (
-        step: (this: object | undefined, operation: Operation | null) => void,
-        receiver?: object,
-      ) => {
+      requestStep: (step: (operation: Operation | null) => void) => {
         if (this.#phase !== ENDED) {
-          gesture.requestStep(step, receiver);
+          gesture.requestStep(step);
         }
       },
       requestCancel: (reason) => {
@@ -332,7 +332,7 @@ export class Session<
         pointer.isPrimary &&
         pointer.button === 0
       ) {
-        this.#gesture.enter(this.#endPending, pointer, this);
+        this.#gesture.enter(this.#endPending, pointer);
       }
 
       return;
@@ -343,9 +343,9 @@ export class Session<
     }
 
     if (pointer.type === 'pointermove') {
-      this.#gesture.enter(this.#move, pointer, this);
+      this.#gesture.enter(this.#move, pointer);
     } else if (pointer.type === 'pointerup') {
-      this.#gesture.enter(this.#up, pointer, this);
+      this.#gesture.enter(this.#up, pointer);
     } else if (
       pointer.type === 'pointercancel' ||
       // Taking a touch's implicit capture from the pressed element also fires
@@ -361,6 +361,8 @@ export class Session<
     this.#gesture.enter();
   }
 
+  #move(this: void, event: PointerEvent): void;
+  @bind
   #move(event: PointerEvent): void {
     // A press never activates without the button that admitted it. A release the
     // window never saw, such as one outside it, leaves samples with no button.
@@ -395,6 +397,8 @@ export class Session<
   }
 
   /** A press that never activated ends quietly: no hook, no report. */
+  #endPending(this: void): void;
+  @bind
   #endPending(): void {
     this.#motion.abort();
     this.#presentation.abort();
@@ -402,6 +406,8 @@ export class Session<
     this.#gesture.detach();
   }
 
+  #up(this: void, event: PointerEvent): void;
+  @bind
   #up(event: PointerEvent): void {
     // Motion is open only while pending or active, and the operation is held
     // exactly while active there.
@@ -547,7 +553,15 @@ export class Session<
     this.#releasedWith = outcome;
     this.#presentation.abort();
 
-    runDisposers(this.#disposers, outcome, this.#gesture);
+    for (const dispose of this.#disposers) {
+      try {
+        dispose(outcome);
+      } catch (error) {
+        this.#gesture.raise(error);
+      }
+    }
+
+    this.#disposers.length = 0;
   }
 
   /**

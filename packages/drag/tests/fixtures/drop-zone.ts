@@ -88,6 +88,6 @@ export function dropZone(
     },
   });
 
-  controller.use(lifter.cancelLanding);
+  controller.use(() => lifter.cancelLanding());
   return controller;
 }

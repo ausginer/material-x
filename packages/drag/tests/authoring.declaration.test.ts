@@ -82,7 +82,7 @@ describe('drag:DRI-18 the type requirement', () => {
       },
     });
 
-    panel.use(lifter.cancelLanding);
+    panel.use(() => lifter.cancelLanding());
     panel.requestStep((operation) => {
       operation?.lift.translate(0, 0);
     });

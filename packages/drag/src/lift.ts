@@ -411,11 +411,11 @@ export class Lifter {
   }
 
   /** Cancels the running landing, if any. */
-  readonly cancelLanding = (): void => {
+  cancelLanding(): void {
     // Taken before it runs, so a landing is cancelled once.
     const cancel = this.#runningAnimationCanceller;
 
     this.#runningAnimationCanceller = null;
     cancel?.();
-  };
+  }
 }

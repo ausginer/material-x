@@ -10,11 +10,11 @@
  * A behavior receives `Drag`, which has no path to the session, and a step
  * receives the behavior's operation.
  */
+import { bind } from '@ydinjs/macros/bind.js';
 import { DragFault } from '../fault.ts';
 import type { Admission } from './admission.ts';
 import type { Behavior, BehaviorOperation } from './behavior.ts';
-import * as Callbacks from './callbacks.ts';
-import { runDisposers, runDragDisposer, type Fallible } from './drag.ts';
+import type { Fallible } from './drag.ts';
 import { Session } from './session.ts';
 
 /**
@@ -85,6 +85,12 @@ function ownsInteraction(event: Event, subject: EventTarget): boolean {
   return false;
 }
 
+type Step<Operation extends BehaviorOperation> = (
+  operation: Operation | null,
+) => void;
+
+type Disposer = () => void;
+
 /**
  * What exists across operations or with no operation: the root's listeners,
  * admission, the pass, the deferred steps, destruction, the reader and the slot
@@ -105,13 +111,13 @@ export class Gesture<
   readonly #threshold: number;
   readonly #listeners = new AbortController();
   /** Controller-lifetime cleanup, each with its receiver, run at teardown. */
-  readonly #disposers = Callbacks.stack<null>();
+  readonly #disposers: Disposer[] = [];
 
   /**
    * Deferred steps with their receivers, in request order. Empty on the hot
    * path.
    */
-  readonly #steps = Callbacks.queue<Operation | null>();
+  readonly #steps: Array<Step<Operation>> = [];
 
   #session: Session<State, Verdict, Operation> | null = null;
   #running = false;
@@ -159,16 +165,7 @@ export class Gesture<
    */
   enter(): void;
   enter<A>(step: (argument: A) => void, argument: A): void;
-  enter<A, R extends object>(
-    step: (this: R, argument: A) => void,
-    argument: A,
-    receiver: R | undefined,
-  ): void;
-  enter(
-    step?: (this: object | undefined, argument: unknown) => void,
-    argument?: unknown,
-    receiver?: object,
-  ): void {
+  enter(step?: (argument: unknown) => void, argument?: unknown): void {
     if (this.#running || (this.#destroyed && !this.#resolveDestroyed)) {
       return;
     }
@@ -178,7 +175,7 @@ export class Gesture<
     try {
       if (step) {
         try {
-          step.call(receiver, argument);
+          step(argument);
         } catch (error) {
           this.raise(error);
         }
@@ -192,9 +189,9 @@ export class Gesture<
 
   handleEvent(event: KeyboardEvent | PointerEvent): void {
     if (event.type === 'pointerdown') {
-      this.enter(this.#press, event as PointerEvent, this);
+      this.enter(this.#press, event as PointerEvent);
     } else {
-      this.enter(this.#command, event as KeyboardEvent, this);
+      this.enter(this.#command, event as KeyboardEvent);
     }
   }
 
@@ -203,6 +200,8 @@ export class Gesture<
    * the report, because `reportError` dispatches synchronously and a listener's
    * cancel must find the outcome already decided.
    */
+  raise(this: void, error: unknown): void;
+  @bind
   raise(error: unknown): void {
     const fault = new DragFault(error);
 
@@ -218,7 +217,7 @@ export class Gesture<
     if (this.#running) {
       this.raise(error);
     } else {
-      this.enter(this.raise, error, this);
+      this.enter(this.raise, error);
     }
   }
 
@@ -227,22 +226,8 @@ export class Gesture<
     this.#session = null;
   }
 
-  requestStep(
-    step: (this: undefined, operation: Operation | null) => void,
-  ): void;
-  requestStep<Receiver extends object>(
-    step: (this: Receiver, operation: Operation | null) => void,
-    receiver: Receiver,
-  ): void;
   /** The session's `Drag` forwards a step with its receiver, or with none. */
-  requestStep(
-    step: (this: object | undefined, operation: Operation | null) => void,
-    receiver: object | undefined,
-  ): void;
-  requestStep(
-    step: (this: object | undefined, operation: Operation | null) => void,
-    receiver?: object,
-  ): void {
+  requestStep(step: Step<Operation>): void {
     if (this.#destroyed) {
       return;
     }
@@ -250,17 +235,13 @@ export class Gesture<
     if (this.#running) {
       // Steps coalesce by step and receiver. A running step is no longer
       // waiting, so a request it makes for itself adds it again.
-      if (!this.#steps.has(step, receiver)) {
-        this.#steps.add(step, receiver);
+      if (!this.#steps.includes(step)) {
+        this.#steps.unshift(step);
       }
     } else {
       // Requested while idle, the step is the first step of its own pass. The
       // list stays empty, so an idle request allocates nothing.
-      this.enter(
-        step,
-        this.#session ? this.#session.stepTarget() : null,
-        receiver,
-      );
+      this.enter(step, this.#session ? this.#session.stepTarget() : null);
     }
   }
 
@@ -282,18 +263,17 @@ export class Gesture<
     return this.#destroyed;
   }
 
-  use(dispose: (this: undefined) => void): void;
-  use<Receiver extends object>(
-    dispose: (this: Receiver) => void,
-    receiver: Receiver,
-  ): void;
-  use(dispose: (this: object | undefined) => void, receiver?: object): void {
+  use(dispose: () => void): void {
     if (this.#destroyed && !this.#resolveDestroyed) {
-      runDragDisposer(dispose, null, this, receiver);
-    } else {
+      try {
+        dispose();
+      } catch (error) {
+        this.raise(error);
+      }
+    } else if (!this.#disposers.includes(dispose)) {
       // Every registration is its own entry, so the same pair runs once per
       // call.
-      this.#disposers.add(dispose, receiver);
+      this.#disposers.push(dispose);
     }
   }
 
@@ -310,8 +290,8 @@ export class Gesture<
           return;
         }
 
-        if (!this.#steps.empty) {
-          this.#steps.run(this.#session ? this.#session.stepTarget() : null);
+        if (this.#steps.length > 0) {
+          this.#steps.pop()!(this.#session ? this.#session.stepTarget() : null);
         } else if (!this.#session?.advance()) {
           return;
         }
@@ -321,6 +301,8 @@ export class Gesture<
     }
   }
 
+  #press(this: void, event: PointerEvent): void;
+  @bind
   #press(event: PointerEvent): void {
     if (
       event.button === 0 &&
@@ -340,6 +322,8 @@ export class Gesture<
     }
   }
 
+  #command(this: void, event: KeyboardEvent): void;
+  @bind
   #command(event: KeyboardEvent): void {
     if (this.#session || admitted.has(event)) {
       return;
@@ -384,10 +368,16 @@ export class Gesture<
 
     this.#resolveDestroyed = null;
     this.#session = null;
-    this.#steps.clear();
+    this.#steps.length = 0;
     session?.terminate();
 
-    runDisposers(this.#disposers, null, this);
+    for (const dispose of this.#disposers) {
+      try {
+        dispose();
+      } catch (error) {
+        this.raise(error);
+      }
+    }
 
     this.#listeners.abort();
     resolveDestroyed();

@@ -103,7 +103,7 @@ describe('drag:DRI-9 commit ownership', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0');
     await release();
     expect(row.style.marginLeft).toBe('3px');

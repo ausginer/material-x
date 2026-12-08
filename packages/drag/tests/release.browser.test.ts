@@ -62,7 +62,7 @@ describe('drag:DRI-9 release order', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await dragAndDrop('#r0', 30);
     expect(log).toEqual([
       'settle:signal=false',
@@ -282,7 +282,7 @@ describe('drag:DRI-9 release order', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await dragAndDrop('#r0', 30);
     expect(list.querySelector('[data-drag-placeholder]')).toBeNull();
 

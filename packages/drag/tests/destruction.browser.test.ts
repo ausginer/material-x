@@ -115,7 +115,7 @@ async function destroyFrom(where: Hook) {
       };
     },
   });
-  panel.use(lifter.cancelLanding);
+  panel.use(() => lifter.cancelLanding());
 
   if (where === 'listener') {
     const listening = new AbortController();
@@ -244,7 +244,7 @@ describe('drag:DRI-10 destruction', () => {
       },
     });
 
-    panel.use(lifter.cancelLanding);
+    panel.use(() => lifter.cancelLanding());
 
     await grab('#r0');
     await panel.requestDestroy();
@@ -290,7 +290,7 @@ describe('drag:DRI-10 destruction', () => {
       },
     });
 
-    panel.use(lifter.cancelLanding);
+    panel.use(() => lifter.cancelLanding());
 
     await grab('#r0');
     await panel.requestDestroy();
@@ -366,7 +366,7 @@ describe('drag:DRI-10 destruction', () => {
         },
       });
 
-      panel.use(lifter.cancelLanding);
+      panel.use(() => lifter.cancelLanding());
 
       await dragAndDrop('#r0', 30);
       await panel.requestDestroy();

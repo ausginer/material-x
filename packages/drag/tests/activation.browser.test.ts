@@ -66,7 +66,7 @@ describe('drag:DRI-3 activation', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
 
     const { x, y } = await press('#r0');
 
@@ -231,6 +231,7 @@ describe('drag:DRI-15 placeholder faults', () => {
 describe('drag:DRI-17 coalescing', () => {
   it('should schedule one frame for several samples in one task', async () => {
     const list = makeList(4);
+    // oxlint-disable-next-line typescript/unbound-method
     const { requestAnimationFrame: schedule } = window;
     let scheduled = 0;
     let pointerId = 0;

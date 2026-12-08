@@ -97,7 +97,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 20);
     await commands.pointerUp();
     expect(row('r0').getAnimations()).toEqual([]);
@@ -135,7 +135,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await dragAndDrop('#r1', 30);
     expect(outcomes).toEqual([{ type: 'skipped' }]);
     expect(faultMessages()).toHaveLength(1);
@@ -276,7 +276,7 @@ describe('drag:DRI-13 landing', () => {
             },
           };
         },
-      }).use(lifter.cancelLanding);
+      }).use(() => lifter.cancelLanding());
 
       const { animate: nativeAnimate } = Element.prototype;
 
@@ -387,7 +387,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 45);
     await commands.pointerUp();
 
@@ -422,7 +422,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 45);
     await commands.pointerUp();
 
@@ -464,7 +464,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 45);
     await release();
     expect(faults.map((fault) => fault.cause)).toEqual([hidden]);

@@ -192,9 +192,7 @@ export class SortableBehavior implements Behavior<
       this.config.placeholder ?? null,
     );
 
-    drag.use(() => {
-      placeholder.remove();
-    });
+    drag.use(() => placeholder.remove());
 
     drag.item.after(placeholder);
 
@@ -209,12 +207,11 @@ export class SortableBehavior implements Behavior<
       drag.requestStep(updateInsertion);
     });
 
-    drag.use(() => {
-      frame.cancel();
-    });
-    drag.use(this.axis.retire, this.axis);
+    drag.use(() => frame.cancel());
+    drag.use(() => this.axis.retire());
+    const invalidate = () => this.axis.invalidate();
     listenForInvalidation(this.#window, drag.signal, () => {
-      drag.requestStep(this.axis.invalidate, this.axis);
+      drag.requestStep(invalidate);
     });
 
     const operation = new SortableOperation(

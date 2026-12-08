@@ -256,7 +256,7 @@ describe('drag:DRI-7 faults', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
 
     const row = document.querySelector<HTMLElement>('#r0')!;
     const { x, y } = row.getBoundingClientRect();
@@ -302,7 +302,7 @@ describe('drag:DRI-7 a failed acquisition', () => {
         lifter.acquire(drag);
         return {};
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await dragAndDrop(row, 30);
     return outcomes;
   }
