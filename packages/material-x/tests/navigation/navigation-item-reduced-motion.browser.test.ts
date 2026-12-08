@@ -1,8 +1,6 @@
 /**
- * The item's reduced motion, in a file of its own. In WebKit, once the fill's
- * transition has run in a document, the item's sheet doesn't apply its
- * `prefers-reduced-motion` rule when the query starts to match. A fresh
- * document reads the item's own rule.
+ * The item's reduced motion: with `prefers-reduced-motion: reduce`, a selected
+ * item shows its full indicator at once.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands } from 'vitest/browser';

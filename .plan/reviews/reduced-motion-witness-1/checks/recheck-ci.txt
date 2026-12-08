@@ -1,0 +1,50 @@
+# Recheck of #643 at 73a33e10b: verify run 48166684641
+
+## The jobs
+scope success 147833449715
+system-deps (chromium) success 147833605640
+system-deps (firefox) success 147833605661
+static success 147833605672
+system-deps (webkit) success 147833605746
+records skipped 147833608985
+firefox success 147833825779
+chromium success 147833825911
+measurements success 147833825938
+webkit success 147833825976
+docs success 147833826197
+deploy skipped 147835479665
+verify success 147847436841
+
+## static, job 147833605672: the root format check
+oxfmt --check . '!packages/**'
+Checking formatting...
+
+All matched files use the correct format.
+
+## chromium, job 147833825911: the unit's three files and the summary
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (4 tests) 1163ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 151ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 90ms
+ Test Files  319 passed (319)
+      Tests  10728 passed | 25 skipped (10753)
+
+## firefox, job 147833825779: the unit's three files and the summary
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (4 tests) 768ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 96ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 85ms
+ Test Files  223 passed | 1 skipped (224)
+      Tests  8335 passed | 1 expected fail | 373 skipped (8709)
+
+## webkit, job 147833825976: the unit's three files and the summary
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (4 tests) 1478ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 100ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 99ms
+ Test Files  222 passed | 2 skipped (224)
+      Tests  8103 passed | 3 expected fail | 603 skipped (8709)
+
+## Locally at 73a33e10b
+git diff 9e9d3b295 73a33e10b --stat:
+ .plan/reduced-motion-witness-1/report.md | 1 +
+ 1 file changed, 1 insertion(+)
+aube exec oxfmt --check .plan/reduced-motion-witness-1/report.md:
+Finished in 2ms on 1 files using 12 threads.
