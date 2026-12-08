@@ -1,0 +1,7 @@
+== head 07764a0a5: aube exec just lint
+exit 0
+== with packages/macros/package.json:  "magic-string": "^1.4.5",
+node .scripts/exact-versions.ts
+packages/macros/package.json: dependencies.magic-string is ^1.4.5, not an exact version
+error: recipe `lint` failed on line 188 with exit code 1
+exit 1
