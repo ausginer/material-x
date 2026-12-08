@@ -1,0 +1,69 @@
+# #626's feature proof at b0a60a240, slot e, detached, 2026-12-07, after aube install and just _package-builds (core rebuilt).
+# probes/run.sh <engine> <label> [mutation], one engine at a time: navigation-item.browser, focus-forwarding.browser and traits-baseline.browser (41 rows).
+# Each failing row and each distinct error message is listed once.
+
+== chromium, head
+      Tests  41 passed (41)
+== chromium, mutated (m1)
+      Tests  2 failed | 39 passed (41)
+ × |browser (chromium)| tests/core/traits/focus-forwarding.browser.test.ts:73 > FocusForwarding > should focus the .host of mx-navigation-item on focus()
+ × |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:136 > mx-navigation-item focus > should focus its anchor on the host’s focus(), in a rail and in a bar
+TypeError: Cannot read properties of undefined (reading 'focus')
+== chromium, mutated (m2)
+      Tests  2 failed | 39 passed (41)
+ × |browser (chromium)| tests/core/traits/focus-forwarding.browser.test.ts:60 > FocusForwarding > should resolve focus on mx-navigation-item to the trait method, not an own property
+ × |browser (chromium)| tests/traits-baseline.browser.test.ts:295 > should keep the runtime shape of every element
+AssertionError: expected false to be true // Object.is equality
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+== chromium, mutated (m3)
+      Tests  2 failed | 39 passed (41)
+ × |browser (chromium)| tests/core/traits/focus-forwarding.browser.test.ts:73 > FocusForwarding > should focus the .host of mx-navigation-item on focus()
+ × |browser (chromium)| tests/navigation/navigation-item.browser.test.ts:136 > mx-navigation-item focus > should focus its anchor on the host’s focus(), in a rail and in a bar
+AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-navigation-item href="#"></mx-navigation-item> // Object.is equality
+AssertionError: expected { rail: { active: false, …(1) }, …(1) } to deeply equal { rail: { active: true, …(1) }, …(1) }
+== firefox, head
+      Tests  41 passed (41)
+== firefox, mutated (m1)
+      Tests  2 failed | 39 passed (41)
+ × |browser/firefox (firefox)| tests/core/traits/focus-forwarding.browser.test.ts:73 > FocusForwarding > should focus the .host of mx-navigation-item on focus()
+ × |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:136 > mx-navigation-item focus > should focus its anchor on the host’s focus(), in a rail and in a bar
+TypeError: can't access property "focus", (intermediate value).get(...) is undefined
+== firefox, mutated (m2)
+      Tests  4 failed | 37 passed (41)
+ × |browser/firefox (firefox)| tests/core/traits/focus-forwarding.browser.test.ts:60 > FocusForwarding > should resolve focus on mx-navigation-item to the trait method, not an own property
+ × |browser/firefox (firefox)| tests/core/traits/focus-forwarding.browser.test.ts:73 > FocusForwarding > should focus the .host of mx-navigation-item on focus()
+ × |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:136 > mx-navigation-item focus > should focus its anchor on the host’s focus(), in a rail and in a bar
+ × |browser/firefox (firefox)| tests/traits-baseline.browser.test.ts:295 > should keep the runtime shape of every element
+AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-navigation-item href="#"></mx-navigation-item> // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { rail: { active: false, …(1) }, …(1) } to deeply equal { rail: { active: true, …(1) }, …(1) }
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+== firefox, mutated (m3)
+      Tests  2 failed | 39 passed (41)
+ × |browser/firefox (firefox)| tests/core/traits/focus-forwarding.browser.test.ts:73 > FocusForwarding > should focus the .host of mx-navigation-item on focus()
+ × |browser/firefox (firefox)| tests/navigation/navigation-item.browser.test.ts:136 > mx-navigation-item focus > should focus its anchor on the host’s focus(), in a rail and in a bar
+AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-navigation-item href="#"></mx-navigation-item> // Object.is equality
+AssertionError: expected { rail: { active: false, …(1) }, …(1) } to deeply equal { rail: { active: true, …(1) }, …(1) }
+== webkit, head
+      Tests  41 passed (41)
+== webkit, mutated (m1)
+      Tests  2 failed | 39 passed (41)
+ × |browser/webkit (webkit)| tests/core/traits/focus-forwarding.browser.test.ts:73 > FocusForwarding > should focus the .host of mx-navigation-item on focus()
+ × |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:136 > mx-navigation-item focus > should focus its anchor on the host’s focus(), in a rail and in a bar
+TypeError: undefined is not an object (evaluating '__mxflat_lnk_3295e61e.get(this).focus')
+== webkit, mutated (m2)
+      Tests  2 failed | 39 passed (41)
+ × |browser/webkit (webkit)| tests/core/traits/focus-forwarding.browser.test.ts:60 > FocusForwarding > should resolve focus on mx-navigation-item to the trait method, not an own property
+ × |browser/webkit (webkit)| tests/traits-baseline.browser.test.ts:295 > should keep the runtime shape of every element
+AssertionError: expected false to be true // Object.is equality
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+== webkit, mutated (m3)
+      Tests  2 failed | 39 passed (41)
+ × |browser/webkit (webkit)| tests/core/traits/focus-forwarding.browser.test.ts:73 > FocusForwarding > should focus the .host of mx-navigation-item on focus()
+ × |browser/webkit (webkit)| tests/navigation/navigation-item.browser.test.ts:136 > mx-navigation-item focus > should focus its anchor on the host’s focus(), in a rail and in a bar
+AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-navigation-item href="#"></mx-navigation-item> // Object.is equality
+AssertionError: expected { rail: { active: false, …(1) }, …(1) } to deeply equal { rail: { active: true, …(1) }, …(1) }
+
+== chromium, merge of b0a60a240 and origin/main ac309bf46 (tree 3ad9705a7), tests/navigation, focus-forwarding and traits baseline, unmutated
+ Test Files  8 passed (8)
+      Tests  84 passed (84)

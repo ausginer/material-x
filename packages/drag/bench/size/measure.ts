@@ -38,7 +38,9 @@ export type Composition = Readonly<{
   /**
    * The Brotli ceiling. Until the first release of `@ydinjs/drag`, each change the
    * owner approves moves every ceiling, and the control, to its reading
-   * (`drag:DRD-68`). After release, a reading over its ceiling is a decision again.
+   * (`drag:DRD-68`), and a change that grows no row moves each ceiling above its
+   * reading down to it (`drag:DRD-76`). After release, a reading over its ceiling
+   * is a decision again.
    */
   budget: number;
   /** The exact Brotli figure, for a row that no edit outside its graph may move. */
@@ -124,14 +126,14 @@ export const COMPOSITIONS: readonly Composition[] = [
   {
     name: 'sortable + y',
     imports: { 'src/sortable': ['sortable'], 'src/sortable/y': ['y'] },
-    budget: 6830,
+    budget: 6795,
     present: ['linear-shift'],
     absent: [...OPTIONAL, 'sortable/xy', ...FREE_DRAG_ONLY],
   },
   {
     name: 'sortable + xy',
     imports: { 'src/sortable': ['sortable'], 'src/sortable/xy': ['xy'] },
-    budget: 6787,
+    budget: 6746,
     absent: [...OPTIONAL, 'linear-shift', 'sortable/y', ...FREE_DRAG_ONLY],
   },
   {
@@ -142,7 +144,7 @@ export const COMPOSITIONS: readonly Composition[] = [
       'src/sortable/landing': ['landing'],
       'src/sortable/layout-animation': ['layoutAnimation'],
     },
-    budget: 7696,
+    budget: 7664,
     present: [...OPTIONAL, 'linear-shift'],
     absent: FREE_DRAG_ONLY,
   },

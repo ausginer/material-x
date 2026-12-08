@@ -71,9 +71,23 @@ Brotli bytes from `aube exec just size` in `packages/drag` ([`checks/size.txt`](
 
 The other seven rows and the control (2189) don't move. Every rise is under 60 B, and nothing rises outside `sortable`'s compositions, so the ceilings move to the readings.
 
+### After merging `main` at `ecf24990b`
+
+`main` brought #620 (`DRD-75`), which shrank the three rows, and #637 (`DRD-76`), which moved their ceilings down to 6782, 6727 and 7647. On the merged tree ([`checks/size-merge.txt`](checks/size-merge.txt)):
+
+| Row | `main` (`ecf24990b`), its ceiling | Merged tree, the new ceiling | Change |
+| --- | --: | --: | --: |
+| sortable + y | 6782 | 6795 | +13 |
+| sortable + xy | 6727 | 6746 | +19 |
+| complete | 7647 | 7664 | +17 |
+
+- **`sortable + y` grows 13 B against `main`,** more than the +8 approved against the old base. The merge stopped there, and the owner then approved +13 B (6795) on 2026-12-08.
+- **`xy` and `complete`** stay within the earlier approval.
+- **The ceilings move to these readings** under `DRD-68` property 3. The other seven rows and the control (2189) don't move.
+
 ## Verification
 
-- **Chromium:** drag's whole suite passes, 72 files and 1302 tests, the size rows included. material-x's list files pass too, 312 tests.
+- **Chromium:** drag's whole suite passes, 72 files and 1302 tests, the size rows included. After the merge of `main` at `ecf24990b`, it passes with 72 files and 1314 tests. material-x's list files pass too, 312 tests.
 - **Firefox and WebKit:** the three files above.
 - **Static checks:** fmt, lint and typecheck are clean in drag.
 
@@ -82,4 +96,4 @@ CI runs the rest in Firefox and WebKit.
 ## Not in this unit
 
 - `DRD-74` property 2's limit, a visual that isn't the item, has no row, as #289 says. The plan's readings are its evidence.
-- #620 also changes drag's sortable. Whichever lands second merges.
+- #620 also changes drag's sortable. It landed first, and this branch merged it with `main` at `ecf24990b`.

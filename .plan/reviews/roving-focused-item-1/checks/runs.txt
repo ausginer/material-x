@@ -1,0 +1,97 @@
+# #616's feature proof at ae5fc05f5, slot e, detached, 2026-12-07, after aube install and just _package-builds.
+# probes/run.sh <engine> head | m1 (core's useRovingTabindex.ts as at e2d372ee9) | m2 (the focused getter returns no item), core rebuilt for each
+# mutation and after it; one engine at a time, nothing else running. Each run: button-group.browser.test.ts -t '#554' and the reviewer's probe.
+# PROBE: focus moves to an input in a frame beside the test's frame, the group's value changes, then the test's window is focused again.
+
+== chromium, head: 5 s
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+      Tests  6 passed | 37 skipped (43)
+== chromium, core-at-base (m1): 7 s
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ × |browser (chromium)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ × |browser (chromium)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+AssertionError: expected 1 to be +0 // Object.is equality
+      Tests  2 failed | 4 passed | 37 skipped (43)
+== firefox, head: 7 s
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+      Tests  6 passed | 37 skipped (43)
+== firefox, core-at-base (m1): 7 s
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected 1 to be +0 // Object.is equality
+      Tests  2 failed | 4 passed | 37 skipped (43)
+== webkit, head: 6 s
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+      Tests  6 passed | 37 skipped (43)
+== webkit, core-at-base (m1): 6 s
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ × |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ × |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected 1 to be +0 // Object.is equality
+      Tests  2 failed | 4 passed | 37 skipped (43)
+== chromium, no-focused-item (m2): 5 s
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ × |browser (chromium)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ ✓ |browser (chromium)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ × |browser (chromium)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+AssertionError: expected [ -1, -1, +0 ] to deeply equal [ -1, +0, -1 ]
+      Tests  2 failed | 4 passed | 37 skipped (43)
+== firefox, no-focused-item (m2): 7 s
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+AssertionError: expected [ -1, -1, +0 ] to deeply equal [ -1, +0, -1 ]
+AssertionError: expected [ -1, -1, +0 ] to deeply equal [ -1, +0, -1 ]
+      Tests  2 failed | 4 passed | 37 skipped (43)
+== webkit, no-focused-item (m2): 5 s
+PROBE document: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should read the focused element of no tree around the group
+PROBE shadow tree: before {"hasFocus":true,"focusWithin":true,"tabIndexes":[-1,0,-1]}; away {"hasFocus":false,"rootActiveIsMember":false,"focusWithin":false}; tab indexes after the change [-1,-1,0]; back {"hasFocus":true,"rootActiveIsMember":false,"focusWithin":false,"tabIndexes":[-1,-1,0]}
+ × |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a document (#554) > should keep the tab stop on the focused member
+ ✓ |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:457 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should read the focused element of no tree around the group
+ × |browser/webkit (webkit)| tests/button-group/button-group.browser.test.ts:467 > mx-connected-button-group value changed while a member has focus, in a shadow tree (#554) > should keep the tab stop on the focused member
+AssertionError: expected [ -1, -1, +0 ] to deeply equal [ -1, +0, -1 ]
+AssertionError: expected [ -1, -1, +0 ] to deeply equal [ -1, +0, -1 ]
+      Tests  2 failed | 4 passed | 37 skipped (43)
+== chromium, ae5fc05f5, affected files unmutated
+ Test Files  1 passed (1)
+      Tests  177 passed (177)
+ Test Files  15 passed (15)
+      Tests  598 passed (598)
+
+== webkit, ae5fc05f5, tests/button/button-disabled-press.browser.test.ts, unmutated, three runs (CI's failure, reproduced)
+      Tests  192 passed (192)
+      Tests  192 passed (192)
+      Tests  192 passed (192)

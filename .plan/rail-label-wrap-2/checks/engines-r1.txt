@@ -1,0 +1,10 @@
+# #610 r1, at d7a1afa7e (implementer, 2026-12-07): material-x's tests/navigation in Firefox and WebKit (browser and spec), and the browser and spec projects in Chromium.
+== firefox, tests/navigation
+ Test Files  8 passed (8)
+      Tests  277 passed | 3 skipped (280)
+== webkit, tests/navigation
+ Test Files  8 passed (8)
+      Tests  277 passed | 3 skipped (280)
+== chromium, browser and spec projects
+ Test Files  113 passed (113)
+      Tests  6425 passed | 13 skipped (6438)
