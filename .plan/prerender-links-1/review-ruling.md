@@ -19,7 +19,7 @@
 **What the implementer owes on #612:**
 
 1. **PL-4's focus row clears the focus by focusing an element outside the host,** instead of calling `blur()` on the active element. Before the host's `focus()`, it reads that neither the host nor the anchor is focused. Then the row reads the same in each engine, and D1 fails it in Chromium, Firefox and WebKit.
-2. **The row for `mx-navigation-item` is expected to fail in Firefox,** and passes in Chromium and WebKit. Its title names `#622`, as #622's property 2 states. The rows for the other link elements stay plain.
+2. **The row for `mx-navigation-item` is expected to fail in Firefox,** and passes in Chromium and WebKit. Its title names `#622`, as #622's property 2 states. The rows for the other link elements stay plain. _(Superseded 2026-12-08 by the architect: #626 repaired #622, so the row for `mx-navigation-item` is plain in every engine and its title doesn't name `#622`, at `bece63536` ([report](prerender-links-report.md#after-626-the-navigation-items-focus-row-is-plain)). The plan's PL-4 says so.)_
 3. **The report** gives the row's change, D1 read again in the three engines with the new row, and the expected failure.
 
 ## `reviewer-1`: how it is met
