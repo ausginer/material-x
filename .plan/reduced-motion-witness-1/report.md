@@ -27,7 +27,7 @@
 #630 says the existing #401 row passes without the repair because its earlier select never opens its menu. In this run, the cause is the order of the rows:
 
 - **In main's order,** the two plain rows run first. They connect a select with reduced motion already on. All four select rows then pass in WebKit without the repair, the new row included (the last run in `checks/witness.txt`).
-- **With the #401 rows first,** both fail without the repair: the row whose earlier select is only drawn, and the new row whose earlier select opened and closed its menu. Run alone, each of them fails too.
+- **With the #401 rows first,** both fail without the repair: the row whose earlier select is only drawn, and the new row whose earlier select opened and closed its menu. The new row also fails alone (`-t`).
 
 So in WebKit without the repair, a select drawn with reduced motion earlier in the document keeps a later row from reading the fault, and opening the earlier menu isn't needed. The comment above the #401 rows says why they come first. The new row is the one that #630's required property 1 names, and it fails in WebKit without the repair in the file's order.
 
