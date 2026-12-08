@@ -12,7 +12,7 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 
 ### Missing requirements
 
-- Safari's driver can't emulate the preference, so the rows that set it run only in Playwright's engines (`repo:RD-12` property 5).
+- Reduced motion isn't verified in Safari, whose driver can't emulate the preference (`repo:RD-12` property 4).
 
 ## Button
 
