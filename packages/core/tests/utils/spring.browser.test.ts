@@ -137,6 +137,13 @@ function valueAt(element: Element, ms: number, property = PROPERTY): number {
   return parseFloat(getComputedStyle(element).getPropertyValue(property));
 }
 
+/** Resolves at the next animation frame. */
+async function frame(): Promise<void> {
+  await new Promise((resolve) => {
+    requestAnimationFrame(resolve);
+  });
+}
+
 function endOf(element: Element): number {
   return animationOf(element).effect!.getComputedTiming().endTime as number;
 }
@@ -315,6 +322,47 @@ describe('Spring', () => {
 
     expect(element.getAnimations()).toHaveLength(1);
     expect(records).toHaveLength(0);
+  });
+
+  it('should leave one animation of two springs on one property', async () => {
+    const element = createElement(FAST_SPATIAL);
+
+    createSpring(element).set(0.2);
+    createSpring(element).set(0.4);
+    await frame();
+    await frame();
+
+    expect(element.getAnimations()).toHaveLength(1);
+  });
+
+  it('should show and move its value after a later animation of the property', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.set(0.2);
+    await frame();
+    element.animate({ [PROPERTY]: 0.5 }, { duration: 0, fill: 'forwards' });
+    await frame();
+    await frame();
+    spring.set(0.9);
+
+    expect(
+      parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY)),
+    ).toBe(0.9);
+
+    spring.to(0.2);
+    const animation = element.getAnimations().at(-1)!;
+
+    animation.pause();
+    animation.currentTime = 50;
+    const [x] = oracle(FAST_SPATIAL, 0.7, 0, 0.05);
+
+    expect(
+      Math.abs(
+        parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY)) -
+          (0.2 + x),
+      ),
+    ).toBeLessThanOrEqual(TOLERANCE * 0.7 + PRECISION);
   });
 
   it('should hold a set value at rest', () => {
