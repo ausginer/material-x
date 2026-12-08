@@ -97,3 +97,29 @@ The [feature proof](../reviews/reduced-motion-1/feature-proof-claude.md) at `931
 - **`reviewer-5`.** A keyframe's `animation-*` declarations, such as its `animation-timing-function`, no longer count as properties that the animation animates, under `RD-148` property 3. One visitor row covers this, and it fails at `e86850278`.
 
 **Engines.** Each row's property shows in Chromium, and the select's flaky rows also show in WebKit, so those two engines ran locally. Firefox is left to CI.
+
+## `repo:RD-149`: the host's declaration outside any condition
+
+#183 r2 implements [`repo:RD-149`](../decisions/RD-149.md), decisions at `9f052023a`, on `5f90ab761`.
+
+- **The host sheet** declares `--_motion: initial` on `:host` in an anonymous `@layer` block, outside any condition. `RD-148` property 1's media rule follows it, as before and unlayered, so it wins under the preference by the order of layers. The built sheet reads `@layer{:host{--mx-wl:initial}}@media (prefers-reduced-motion:reduce){:host{--mx-wl:0}}`.
+- **The built package's node row** (`RD-148` properties 1 and 5, `RD-149` properties 1 and 3) reads each declaration of the multiplier in every built sheet, with the blocks around it. It finds exactly `@layer :host initial` and `@media (prefers-reduced-motion:reduce) :host 0`, both in the host sheet. The multiplier row compares each multiplier with that one name.
+- **A new row, `RD-149` property 1:** without the preference, an `mx-button` in a `div` whose inline style sets `--_motion: 0` finds each border-radius transition with a duration over `0s`.
+- **`RD-149`'s status** reads _**Implemented** by #646_.
+
+**Witnesses.** [`witnesses.sh`](witnesses.sh) gains two mutations: `rd149-base`, which is the host sheet as at `e772be5bc`, and `layer-out`. Each run is one run, transcripts in [`checks/rd149-witnesses.txt`](checks/rd149-witnesses.txt).
+
+| Tree | Visitor rows | Package rows | Browser rows |
+| --- | --- | --- | --- |
+| `5f90ab761`, Chromium | 24 passed | 4 passed | 466 passed |
+| `5f90ab761`, Firefox | 24 passed | 4 passed | 446 passed, 20 skipped |
+| `5f90ab761`, WebKit | 24 passed | 4 passed | 445 passed, 21 skipped |
+| `rd149-base`, Chromium | 24 passed | the two-rule row fails | the ancestor row fails, 465 pass |
+| `layer-out`, Chromium | 24 passed | the two-rule row fails | 71 fail: the 57 rows of #183's properties 1 to 3, the select's 3 and 11 of the kept reduced-motion rows |
+| `source-name`, Chromium | 24 passed | the multiplier row fails | 466 passed |
+
+The skipped rows in Firefox and WebKit are those that the files skip in those engines, as before. With the host sheet as at `e772be5bc`, the ancestor row also fails in Firefox and WebKit, reporting `mx-button>0:button border-radius` at `0s` in each of the three engines.
+
+**`RD-149` property 2, at a merge with #624.** [`checks/rd149-624-reading.txt`](checks/rd149-624-reading.txt), in Chromium, on a local merge of `5f90ab761` with #624's head `52b582170`, not pushed. #624 hadn't merged into `main`. #624's `private-properties.browser.test.ts` names no exception for `--_motion`, and passes for all 41 elements. With the host sheet's `@layer` block removed, it fails for 23 elements. Each failure names `--_motion` alone, and the 23 are the elements whose adopted sheets read `var(--_motion`, as a probe lists them ([`probes/motion-readers.browser.test.ts.txt`](probes/motion-readers.browser.test.ts.txt)).
+
+**Checks.** fmt, lint-fix, fmt and lint are clean on the three changed files. ESLint's only warning is that no configuration matches the CSS file, as on the base. `just typecheck` in material-x is clean.

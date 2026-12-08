@@ -1,0 +1,39 @@
+/**
+ * Probe for `repo:RD-149` property 2: the elements of the package whose
+ * adopted sheets read the reduced-motion multiplier, which the build writes
+ * into each multiplied duration. #624's check is expected to name `--_motion`
+ * for exactly these elements when the host sheet doesn't declare it.
+ */
+import { expect, it } from 'vitest';
+import files from '../files.json' with { type: 'json' };
+
+const names: string[] = [];
+const defineElement = customElements.define.bind(customElements);
+customElements.define = (name, ...rest) => {
+  names.push(name);
+  defineElement(name, ...rest);
+};
+
+const modules = import.meta.glob('../src/*/*.ts');
+
+await Promise.all(
+  files.runtime.map(async (entry) => await modules[`../src/${entry}.ts`]!()),
+);
+customElements.define = defineElement;
+
+it('should list the elements whose sheets read the multiplier', () => {
+  const readers = names
+    .filter((name) =>
+      (document.createElement(name).shadowRoot?.adoptedStyleSheets ?? []).some(
+        (sheet) =>
+          [...sheet.cssRules].some((rule) =>
+            /var\(\s*--_motion\b/u.test(rule.cssText),
+          ),
+      ),
+    )
+    .sort();
+
+  console.log(`READERS ${JSON.stringify(readers)}`);
+  console.log(`ALL ${names.length}`);
+  expect(readers.length).toBeGreaterThan(0);
+});
