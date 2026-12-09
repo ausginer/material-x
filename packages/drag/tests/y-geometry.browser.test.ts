@@ -265,19 +265,22 @@ describe('drag:DRI-14 the gap instrument', () => {
     expect(takeMismatches()).not.toEqual([]);
   });
 
-  it('should report a block column whose margins collapse on both sides of each row', async () => {
-    // The space between two neighbours is the larger of their two margins, so the
-    // margin-less placeholder changes the spacing of rows it does not cross.
-    expect(await sweepList('display:block', collapsingMargins)).not.toEqual([]);
+  it("should report a block column whose margins collapse on both sides of each row, when the dragged row's margins differ", async () => {
+    // The placeholder takes the dragged row's margins, none here, so the space
+    // between two neighbours changes with where it sits, for rows it does not
+    // cross.
+    const [, ...others] = collapsingMargins;
+
+    expect(
+      await sweepList('display:block', [
+        { height: '70px', width: '100px' },
+        ...others,
+      ]),
+    ).not.toEqual([]);
     expect(takeMismatches()).not.toEqual([]);
   });
 
-  it("should agree on a block column whose margins collapse when the placeholder has the rows' margins", async () => {
-    const style = document.createElement('style');
-
-    style.textContent = '[data-drag-placeholder] { margin: 6px 0 10px }';
-    document.head.append(style);
-    onCleanup(() => style.remove());
+  it("should agree on a block column whose margins collapse, with the library's placeholder and no rule (#289)", async () => {
     expect(await sweepList('display:block', collapsingMargins)).toEqual([]);
   });
 });

@@ -1,0 +1,72 @@
+== chromium
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+== chromium (before)
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at a key move committed at once
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at the first frames of a pointer lift
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin: 8px 0 > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin: 8px 0 > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at a key move committed at once
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at the first frames of a pointer lift
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose visual, a child with margin: 8px 0, is inside an item with no footprint > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose visual, a child with margin: 8px 0, is inside an item with no footprint > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:284 > drag:DRI-15 the placeholder margins (#289) > should write the visual's four computed margins inline on a factory's placeholder, over its own
+  × tests/placeholder-footprint.browser.test.ts:316 > drag:DRI-14 y() term in a block column whose margins collapse (#289) > should resolve a pointer drop as a fresh measurement does, with no placeholder rule
+  × tests/y-geometry.browser.test.ts:282 > drag:DRI-14 the gap instrument > should agree on a block column whose margins collapse, with the library's placeholder and no rule (#289)
+ Test Files  2 failed | 1 passed (3)
+      Tests  14 failed | 20 passed (34)
+== chromium (default-only)
+  × tests/placeholder-footprint.browser.test.ts:284 > drag:DRI-15 the placeholder margins (#289) > should write the visual's four computed margins inline on a factory's placeholder, over its own
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 33 passed (34)
+== firefox
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+== firefox (before)
+  × tests/y-geometry.browser.test.ts:282 > drag:DRI-14 the gap instrument > should agree on a block column whose margins collapse, with the library's placeholder and no rule (#289)
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at a key move committed at once
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at the first frames of a pointer lift
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin: 8px 0 > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin: 8px 0 > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at a key move committed at once
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at the first frames of a pointer lift
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose visual, a child with margin: 8px 0, is inside an item with no footprint > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose visual, a child with margin: 8px 0, is inside an item with no footprint > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:284 > drag:DRI-15 the placeholder margins (#289) > should write the visual's four computed margins inline on a factory's placeholder, over its own
+  × tests/placeholder-footprint.browser.test.ts:316 > drag:DRI-14 y() term in a block column whose margins collapse (#289) > should resolve a pointer drop as a fresh measurement does, with no placeholder rule
+ Test Files  2 failed | 1 passed (3)
+      Tests  14 failed | 20 passed (34)
+== firefox (default-only)
+  × tests/placeholder-footprint.browser.test.ts:284 > drag:DRI-15 the placeholder margins (#289) > should write the visual's four computed margins inline on a factory's placeholder, over its own
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 33 passed (34)
+== webkit
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+== webkit (before)
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at a key move committed at once
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at the first frames of a pointer lift
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin-bottom: 8px > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin: 8px 0 > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose rows have margin: 8px 0 > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at a key move committed at once
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at the first frames of a pointer lift
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a wrapping xy() list whose rows have margin: 4px > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose visual, a child with margin: 8px 0, is inside an item with no footprint > should move no row by 1 px or more between two frames at a committed pointer drop
+  × tests/placeholder-footprint.browser.test.ts:275 > drag:DRI-22 the placeholder takes the visual margins (#289) > in a block column whose visual, a child with margin: 8px 0, is inside an item with no footprint > should move no row by 1 px or more between two frames at Escape at rest
+  × tests/placeholder-footprint.browser.test.ts:284 > drag:DRI-15 the placeholder margins (#289) > should write the visual's four computed margins inline on a factory's placeholder, over its own
+  × tests/placeholder-footprint.browser.test.ts:316 > drag:DRI-14 y() term in a block column whose margins collapse (#289) > should resolve a pointer drop as a fresh measurement does, with no placeholder rule
+  × tests/y-geometry.browser.test.ts:282 > drag:DRI-14 the gap instrument > should agree on a block column whose margins collapse, with the library's placeholder and no rule (#289)
+ Test Files  2 failed | 1 passed (3)
+      Tests  14 failed | 20 passed (34)
+== webkit (default-only)
+  × tests/placeholder-footprint.browser.test.ts:284 > drag:DRI-15 the placeholder margins (#289) > should write the visual's four computed margins inline on a factory's placeholder, over its own
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 33 passed (34)

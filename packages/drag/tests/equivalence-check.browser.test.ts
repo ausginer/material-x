@@ -49,9 +49,11 @@ describe('drag:DRD-52 equivalence oracle', () => {
   it('should report a placeholder that a committed move displaces along x', async () => {
     const style = document.createElement('style');
 
-    // Only the placeholder moves along x, and only at an even position.
+    // Only the placeholder moves along x, and only at an even position. The
+    // library writes the placeholder's margins inline, so the rule needs
+    // `!important`.
     style.textContent =
-      '[data-drag-placeholder]:nth-child(even) { margin-left: 9px; }';
+      '[data-drag-placeholder]:nth-child(even) { margin-left: 9px !important; }';
     document.head.append(style);
     onCleanup(() => style.remove());
 
@@ -63,16 +65,18 @@ describe('drag:DRD-52 equivalence oracle', () => {
     expect(takeMismatches()).toContain('the placeholder');
   });
 
-  it('should report a slot in a block column whose margins collapse on both sides of each row', async () => {
+  it("should report a slot in a block column whose margins collapse on both sides of each row but the dragged one's", async () => {
     const list = makeList(4, document.body, 'display:block');
     const rows = rowsOf(list);
 
+    // The placeholder takes the dragged row's margins, none here, so the space
+    // between two neighbours changes with where it sits.
     for (const [i, height] of [70, 55, 30, 90].entries()) {
-      Object.assign(rows[i]!.style, {
-        height: `${height}px`,
-        marginTop: '6px',
-        marginBottom: '10px',
-      });
+      Object.assign(
+        rows[i]!.style,
+        { height: `${height}px` },
+        i > 0 && { marginTop: '6px', marginBottom: '10px' },
+      );
     }
 
     basicSortable(list);

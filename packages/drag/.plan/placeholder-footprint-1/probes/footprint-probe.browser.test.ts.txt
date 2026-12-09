@@ -1,0 +1,230 @@
+// DRF-57's decision unit: what DRF-57 marks as not read. Rows animate for an hour, so a change of a row's
+// drawn center of 1 px or more between two frames is a jump. Each list runs with the placeholder as the
+// library makes it (`bare`) and with a rule that gives it the lifted visual's margins (`mirror`), which is
+// what a placeholder with mirrored margins would draw. Prints one line a case, from a failing afterAll.
+import { afterAll, describe, it } from 'vitest';
+import { layoutAnimation } from '../src/sortable/layout-animation.ts';
+import { xy } from '../src/sortable/xy.ts';
+import { y } from '../src/sortable/y.ts';
+import { ReorderResolution, sortable, type SortableController } from '../src/sortable.ts';
+import { commands, engine, faultMessages, frames, onCleanup, wait } from './support/harness.ts';
+
+const OUT: string[] = [];
+afterAll(() => {
+  throw new Error(`\nPROBE\n${OUT.join('\n')}\nEND`);
+});
+const HOUR = 3_600_000;
+type List = {
+  name: string;
+  axis: 'y' | 'xy';
+  child?: boolean;
+  list?: string;
+  row?: string;
+  kid?: string;
+  mirror?: string;
+};
+const LISTS: List[] = [
+  { name: 'y block, rows margin-bottom 8', axis: 'y', row: 'margin-bottom:8px;', mirror: 'margin-bottom:8px;' },
+  { name: 'y block, rows margin 8 0 (collapsing)', axis: 'y', row: 'margin:8px 0;', mirror: 'margin:8px 0;' },
+  { name: 'y flex column, rows margin 8 0', axis: 'y', list: 'display:flex;flex-direction:column;', row: 'margin:8px 0;', mirror: 'margin:8px 0;' },
+  { name: 'y grid, rows margin-bottom 8', axis: 'y', list: 'display:grid;', row: 'margin-bottom:8px;', mirror: 'margin-bottom:8px;' },
+  { name: 'xy wrap, rows margin 4', axis: 'xy', row: 'margin:4px;', mirror: 'margin:4px;' },
+  { name: 'xy grid gap 8, rows margin 4', axis: 'xy', list: 'display:grid;grid-template-columns:repeat(3,98px);gap:8px;', row: 'margin:4px;', mirror: 'margin:4px;' },
+  { name: 'y child visual, item padding 6', axis: 'y', child: true, row: 'padding:6px;' },
+  { name: 'xy wrap gap 8, child visual, item padding 6', axis: 'xy', child: true, list: 'gap:8px;', row: 'padding:6px;' },
+  { name: 'xy grid gap 8, child visual, item padding 6', axis: 'xy', child: true, list: 'display:grid;grid-template-columns:repeat(3,110px);gap:8px;', row: 'padding:6px;' },
+  { name: 'y child visual margin-bottom 8, item no footprint', axis: 'y', child: true, kid: 'margin-bottom:8px;', mirror: 'margin-bottom:8px;' },
+  { name: "xy wrap gap 8, child visual, item no footprint", axis: "xy", child: true, list: "gap:8px;" },
+  { name: "xy grid gap 8, child visual, item no footprint", axis: "xy", child: true, list: "display:grid;grid-template-columns:repeat(3,110px);gap:8px;" },
+  { name: "y flex column gap 8, child visual, item no footprint", axis: "y", child: true, list: "display:flex;flex-direction:column;gap:8px;" },
+];
+
+let list: HTMLElement;
+let controller: SortableController;
+const R = (): HTMLElement[] =>
+  [...list.children].filter((e) => !e.hasAttribute('data-drag-placeholder')) as HTMLElement[];
+const $ = (id: string): HTMLElement => document.querySelector<HTMLElement>(`#${id}`)!;
+const c = (e: Element): [number, number] => {
+  const r = e.getBoundingClientRect();
+  return [r.left + r.width / 2, r.top + r.height / 2];
+};
+const rowAnims = (): Animation[] =>
+  [...list.children].flatMap((e) => e.getAnimations()).filter((a) => a.effect!.getTiming().duration === HOUR);
+const finish = (): void => {
+  for (const a of rowAnims()) a.finish();
+};
+const order = (): string => R().map((r) => r.id).join(' ');
+const PH = document.createElement('style');
+document.head.append(PH);
+const before = ({ item, next }: any): any => {
+  list.insertBefore(item, next);
+  return ReorderResolution.accept();
+};
+
+function build(o: List, mirror: boolean, config: any = {}): void {
+  PH.textContent = mirror && o.mirror ? `[data-drag-placeholder]{${o.mirror}}` : '';
+  list = document.createElement('div');
+  list.style.cssText = `position:absolute;top:30px;left:60px;${o.axis === 'xy' ? 'display:flex;flex-wrap:wrap;width:330px;align-content:flex-start;' : 'width:120px;'}${o.list ?? ''}`;
+  for (let i = 0; i < 6; i += 1) {
+    const r = document.createElement('div');
+    r.id = `r${i}`;
+    r.tabIndex = 0;
+    r.style.cssText = `touch-action:none;user-select:none;box-sizing:border-box;${o.row ?? ''}`;
+    const w = o.axis === 'xy' ? [60, 90, 70, 60, 80, 50][i] : 100;
+    const h = o.axis === 'xy' ? 40 : [40, 60, 30, 50, 40, 36][i];
+    if (o.child) {
+      const k = document.createElement('div');
+      k.style.cssText = `width:${w}px;height:${h}px;${o.kid ?? ''}`;
+      r.append(k);
+    } else {
+      r.style.width = `${w}px`;
+      r.style.height = `${h}px`;
+    }
+    list.append(r);
+  }
+  document.body.append(list);
+  controller = sortable(list, {
+    items: () => R(),
+    axis: o.axis === 'xy' ? xy() : y(),
+    displacement: layoutAnimation({ timing: () => ({ duration: HOUR, easing: 'linear' }) }),
+    ...(o.child ? { visual: (i: HTMLElement) => i.firstElementChild as HTMLElement } : {}),
+    onReorder: before,
+    ...config,
+  } as any);
+  onCleanup(() => {
+    controller.requestDestroy();
+    list.remove();
+  });
+}
+
+function trace(item: HTMLElement) {
+  const rows = R().filter((r) => r !== item);
+  const start = new Map(rows.map((r) => [r, c(r)]));
+  let last = new Map(start);
+  let jump = 0;
+  let at = '';
+  let n = 0;
+  let live = true;
+  const sample = (): void => {
+    n += 1;
+    for (const r of rows) {
+      if (!r.isConnected) continue;
+      const p = c(r);
+      const q = last.get(r)!;
+      const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+      if (d > jump) {
+        jump = d;
+        at = `${r.id}@${n}`;
+      }
+      last.set(r, p);
+    }
+  };
+  const step = (): void => {
+    if (live) {
+      sample();
+      requestAnimationFrame(step);
+    }
+  };
+  requestAnimationFrame(step);
+  return (tag: string): void => {
+    sample();
+    live = false;
+    finish();
+    const moved = Math.max(
+      ...rows.filter((r) => r.isConnected).map((r) => {
+        const a = start.get(r)!;
+        const b = c(r);
+        return Math.hypot(a[0] - b[0], a[1] - b[1]);
+      }),
+    );
+    OUT.push(
+      `${jump < 1 ? 'ok  ' : 'JUMP'} ${engine} ${tag} | jump ${jump.toFixed(2)} ${jump < 1 ? '' : at} | moved ${moved.toFixed(1)} | ${order()} | ${faultMessages().join(';')}`,
+    );
+  };
+}
+
+async function hold(id: string, to: string): Promise<void> {
+  const [sx, sy] = c($(id));
+  const [tx, ty] = c($(to));
+  await commands.pointerMove(sx, sy);
+  await commands.pointerDown();
+  await commands.pointerMove(sx + 6, sy + 6, 2);
+  await frames();
+  await commands.pointerMove(tx + 3, ty + 3, 3);
+  await frames(3);
+  finish();
+}
+
+type Case = [string, (o: List, mirror: boolean, tag: string) => Promise<void>];
+const CASES: Case[] = [
+  ['key down, committed at once', async (o, m, tag) => {
+    build(o, m);
+    const stop = trace($('r1'));
+    $('r1').focus();
+    await commands.keyPress('ArrowDown');
+    await wait(60);
+    await frames(3);
+    stop(tag);
+  }],
+  ['key up, committed at once', async (o, m, tag) => {
+    build(o, m);
+    const stop = trace($('r3'));
+    $('r3').focus();
+    await commands.keyPress('ArrowUp');
+    await wait(60);
+    await frames(3);
+    stop(tag);
+  }],
+  ['key down, rejected', async (o, m, tag) => {
+    build(o, m, { onReorder: () => ReorderResolution.reject() });
+    const stop = trace($('r1'));
+    $('r1').focus();
+    await commands.keyPress('ArrowDown');
+    await wait(60);
+    await frames(3);
+    stop(tag);
+  }],
+  ['pointer lift, first frames', async (o, m, tag) => {
+    build(o, m);
+    const [sx, sy] = c($('r1'));
+    await commands.pointerMove(sx, sy);
+    await frames(2);
+    const stop = trace($('r1'));
+    await frames(2);
+    await commands.pointerDown();
+    await commands.pointerMove(sx + 6, sy + 6, 2);
+    await frames(4);
+    stop(tag);
+    await commands.keyPress('Escape');
+    await commands.pointerUp();
+    await frames(2);
+  }],
+  ['pointer drop, committed', async (o, m, tag) => {
+    build(o, m);
+    await hold('r0', 'r3');
+    const stop = trace($('r0'));
+    await commands.pointerUp();
+    await wait(60);
+    await frames(3);
+    stop(tag);
+  }],
+  ['pointer Escape at rest', async (o, m, tag) => {
+    build(o, m);
+    await hold('r0', 'r3');
+    const stop = trace($('r0'));
+    await commands.keyPress('Escape');
+    await wait(60);
+    await frames(3);
+    stop(tag);
+    await commands.pointerUp();
+  }],
+];
+
+for (const o of LISTS) {
+  for (const mirror of o.mirror ? [false, true] : [false]) {
+    const name = `${o.name}${mirror ? ', mirror' : ', bare'}`;
+    describe(name, () => {
+      for (const [n, f] of CASES) it(n, () => f(o, mirror, `${name} :: ${n}`));
+    });
+  }
+}

@@ -1,0 +1,126 @@
+# DRF-57's decision unit. Read by the architect on 2026-12-07 at 614c22266, in Playwright's chromium, from ../probes/footprint-probe.browser.test.ts.txt
+# copied to packages/drag/tests and run with: MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts --project 'browser*' tests/footprint-probe.browser.test.ts
+# Rows animate for an hour, so 'jump' is the greatest change of a row's center between two frames; 'bare' is the library's placeholder,
+# 'mirror' adds [data-drag-placeholder] { <the visual's margins> }. No landing. 'moved' is the greatest distance from the first sample.
+# The bare collapsing list's 'pointer drop' row also fails the suite's geometry oracle, which DRI-14 puts outside y()'s term.
+JUMP chromium y block, rows margin-bottom 8, bare :: key down, committed at once | jump 8.00 r2@3 | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+JUMP chromium y block, rows margin-bottom 8, bare :: key up, committed at once | jump 8.00 r2@1 | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y block, rows margin-bottom 8, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y block, rows margin-bottom 8, bare :: pointer lift, first frames | jump 8.00 r2@5 | moved 8.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y block, rows margin-bottom 8, bare :: pointer drop, committed | jump 8.00 r4@1 | moved 8.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium y block, rows margin-bottom 8, bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin-bottom 8, mirror :: key down, committed at once | jump 0.00  | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium y block, rows margin-bottom 8, mirror :: key up, committed at once | jump 0.00  | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y block, rows margin-bottom 8, mirror :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin-bottom 8, mirror :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin-bottom 8, mirror :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium y block, rows margin-bottom 8, mirror :: pointer Escape at rest | jump 0.00  | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), bare :: key down, committed at once | jump 0.00  | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), bare :: key up, committed at once | jump 0.00  | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), bare :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), bare :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium y block, rows margin 8 0 (collapsing), bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), mirror :: key down, committed at once | jump 0.00  | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), mirror :: key up, committed at once | jump 0.00  | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), mirror :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), mirror :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), mirror :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium y block, rows margin 8 0 (collapsing), mirror :: pointer Escape at rest | jump 0.00  | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y flex column, rows margin 8 0, bare :: key down, committed at once | jump 16.00 r2@1 | moved 76.0 | r0 r2 r1 r3 r4 r5 | 
+JUMP chromium y flex column, rows margin 8 0, bare :: key up, committed at once | jump 16.00 r2@1 | moved 66.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y flex column, rows margin 8 0, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y flex column, rows margin 8 0, bare :: pointer lift, first frames | jump 16.00 r2@5 | moved 16.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y flex column, rows margin 8 0, bare :: pointer drop, committed | jump 16.00 r4@1 | moved 16.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium y flex column, rows margin 8 0, bare :: pointer Escape at rest | jump 16.00 r1@1 | moved 56.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y flex column, rows margin 8 0, mirror :: key down, committed at once | jump 0.00  | moved 76.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium y flex column, rows margin 8 0, mirror :: key up, committed at once | jump 0.00  | moved 66.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y flex column, rows margin 8 0, mirror :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y flex column, rows margin 8 0, mirror :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y flex column, rows margin 8 0, mirror :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium y flex column, rows margin 8 0, mirror :: pointer Escape at rest | jump 0.00  | moved 56.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y grid, rows margin-bottom 8, bare :: key down, committed at once | jump 8.00 r2@1 | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+JUMP chromium y grid, rows margin-bottom 8, bare :: key up, committed at once | jump 8.00 r2@1 | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y grid, rows margin-bottom 8, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y grid, rows margin-bottom 8, bare :: pointer lift, first frames | jump 8.00 r2@5 | moved 8.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y grid, rows margin-bottom 8, bare :: pointer drop, committed | jump 8.00 r4@1 | moved 8.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium y grid, rows margin-bottom 8, bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y grid, rows margin-bottom 8, mirror :: key down, committed at once | jump 0.00  | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium y grid, rows margin-bottom 8, mirror :: key up, committed at once | jump 0.00  | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y grid, rows margin-bottom 8, mirror :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y grid, rows margin-bottom 8, mirror :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y grid, rows margin-bottom 8, mirror :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium y grid, rows margin-bottom 8, mirror :: pointer Escape at rest | jump 0.00  | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy wrap, rows margin 4, bare :: key down, committed at once | jump 8.00 r2@1 | moved 98.0 | r0 r2 r1 r3 r4 r5 | 
+JUMP chromium xy wrap, rows margin 4, bare :: key up, committed at once | jump 8.00 r2@1 | moved 68.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy wrap, rows margin 4, bare :: pointer lift, first frames | jump 8.00 r2@5 | moved 8.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, bare :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium xy wrap, rows margin 4, bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 68.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, mirror :: key down, committed at once | jump 0.00  | moved 98.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, mirror :: key up, committed at once | jump 0.00  | moved 68.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, mirror :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, mirror :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, mirror :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium xy wrap, rows margin 4, mirror :: pointer Escape at rest | jump 0.00  | moved 68.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, bare :: key down, committed at once | jump 0.00  | moved 106.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, bare :: key up, committed at once | jump 0.00  | moved 219.3 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, bare :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, bare :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, bare :: pointer Escape at rest | jump 0.00  | moved 219.3 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, mirror :: key down, committed at once | jump 0.00  | moved 106.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, mirror :: key up, committed at once | jump 0.00  | moved 219.3 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, mirror :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, mirror :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, mirror :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium xy grid gap 8, rows margin 4, mirror :: pointer Escape at rest | jump 0.00  | moved 219.3 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y child visual, item padding 6, bare :: key down, committed at once | jump 12.00 r2@1 | moved 72.0 | r0 r2 r1 r3 r4 r5 | 
+JUMP chromium y child visual, item padding 6, bare :: key up, committed at once | jump 12.00 r2@1 | moved 62.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y child visual, item padding 6, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y child visual, item padding 6, bare :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y child visual, item padding 6, bare :: pointer drop, committed | jump 12.00 r1@1 | moved 12.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium y child visual, item padding 6, bare :: pointer Escape at rest | jump 0.00  | moved 40.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item padding 6, bare :: key down, committed at once | jump 12.00 r2@1 | moved 110.0 | r0 r2 r1 r3 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item padding 6, bare :: key up, committed at once | jump 32.00 r4@1 | moved 199.2 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy wrap gap 8, child visual, item padding 6, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item padding 6, bare :: pointer lift, first frames | jump 8.00 r2@5 | moved 8.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item padding 6, bare :: pointer drop, committed | jump 20.00 r1@1 | moved 20.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item padding 6, bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 228.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item padding 6, bare :: key down, committed at once | jump 359.05 r2@1 | moved 118.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium xy grid gap 8, child visual, item padding 6, bare :: key up, committed at once | jump 0.00  | moved 243.5 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy grid gap 8, child visual, item padding 6, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item padding 6, bare :: pointer lift, first frames | jump 243.51 r2@5 | moved 243.5 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item padding 6, bare :: pointer drop, committed | jump 243.51 r5@1 | moved 243.5 | r1 r2 r0 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item padding 6, bare :: pointer Escape at rest | jump 243.51 r2@1 | moved 243.5 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y child visual margin-bottom 8, item no footprint, bare :: key down, committed at once | jump 8.00 r2@1 | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+JUMP chromium y child visual margin-bottom 8, item no footprint, bare :: key up, committed at once | jump 8.00 r2@1 | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y child visual margin-bottom 8, item no footprint, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y child visual margin-bottom 8, item no footprint, bare :: pointer lift, first frames | jump 8.00 r2@5 | moved 8.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y child visual margin-bottom 8, item no footprint, bare :: pointer drop, committed | jump 8.00 r4@1 | moved 8.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium y child visual margin-bottom 8, item no footprint, bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y child visual margin-bottom 8, item no footprint, mirror :: key down, committed at once | jump 0.00  | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium y child visual margin-bottom 8, item no footprint, mirror :: key up, committed at once | jump 0.00  | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y child visual margin-bottom 8, item no footprint, mirror :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y child visual margin-bottom 8, item no footprint, mirror :: pointer lift, first frames | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y child visual margin-bottom 8, item no footprint, mirror :: pointer drop, committed | jump 0.00  | moved 0.0 | r1 r2 r3 r0 r4 r5 | 
+ok   chromium y child visual margin-bottom 8, item no footprint, mirror :: pointer Escape at rest | jump 0.00  | moved 48.0 | r0 r1 r2 r3 r4 r5 | 
+# The three lists of a visual that isn't the item, in an item with no footprint, in a gap or a grid, run afterwards with -t 'gap 8, child visual, item no footprint':
+ok   chromium xy wrap gap 8, child visual, item no footprint, bare :: key down, committed at once | jump 0.00  | moved 98.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium xy wrap gap 8, child visual, item no footprint, bare :: key up, committed at once | jump 0.00  | moved 68.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy wrap gap 8, child visual, item no footprint, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item no footprint, bare :: pointer lift, first frames | jump 8.00 r2@5 | moved 8.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item no footprint, bare :: pointer drop, committed | jump 8.00 r1@1 | moved 8.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium xy wrap gap 8, child visual, item no footprint, bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 60.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item no footprint, bare :: key down, committed at once | jump 357.24 r2@1 | moved 118.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium xy grid gap 8, child visual, item no footprint, bare :: key up, committed at once | jump 0.00  | moved 240.8 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium xy grid gap 8, child visual, item no footprint, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item no footprint, bare :: pointer lift, first frames | jump 240.83 r2@5 | moved 240.8 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item no footprint, bare :: pointer drop, committed | jump 240.83 r5@1 | moved 240.8 | r1 r2 r0 r3 r4 r5 | 
+JUMP chromium xy grid gap 8, child visual, item no footprint, bare :: pointer Escape at rest | jump 240.83 r2@1 | moved 240.8 | r0 r1 r2 r3 r4 r5 | 
+ok   chromium y flex column gap 8, child visual, item no footprint, bare :: key down, committed at once | jump 0.00  | moved 68.0 | r0 r2 r1 r3 r4 r5 | 
+ok   chromium y flex column gap 8, child visual, item no footprint, bare :: key up, committed at once | jump 0.00  | moved 58.0 | r0 r1 r3 r2 r4 r5 | 
+ok   chromium y flex column gap 8, child visual, item no footprint, bare :: key down, rejected | jump 0.00  | moved 0.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y flex column gap 8, child visual, item no footprint, bare :: pointer lift, first frames | jump 8.00 r2@5 | moved 8.0 | r0 r1 r2 r3 r4 r5 | 
+JUMP chromium y flex column gap 8, child visual, item no footprint, bare :: pointer drop, committed | jump 8.00 r1@1 | moved 8.0 | r1 r2 r3 r0 r4 r5 | 
+JUMP chromium y flex column gap 8, child visual, item no footprint, bare :: pointer Escape at rest | jump 8.00 r1@1 | moved 40.0 | r0 r1 r2 r3 r4 r5 | 

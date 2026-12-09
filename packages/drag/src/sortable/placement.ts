@@ -1,6 +1,6 @@
 /**
- * The placeholder is the dragged item's layout footprint for the whole operation:
- * created at activation, removed when presentation is released.
+ * The placeholder stands for the lifted visual, never the item, for the whole
+ * operation: created at activation, removed when presentation is released.
  */
 import type { Insertion } from './domain.ts';
 
@@ -14,14 +14,20 @@ export type PlaceholderContext = Readonly<{
   rect: DOMRectReadOnly;
 }>;
 
-/** Must return a detached element, which the library then owns. */
+/**
+ * Must return a detached element, which the library then owns. The library
+ * writes the visual's size and its four computed margins inline on it,
+ * replacing a size or a margin that the element has inline. A
+ * `[data-drag-placeholder]` rule changes them only with `!important`.
+ */
 export type PlaceholderFactory = (context: PlaceholderContext) => HTMLElement;
 
 /**
  * Creates the operation's placeholder, detached. The mechanics here cannot be
  * configured away: one insertion position, hidden from assistive technology, in
- * the item's slot, sized from the footprint the visual removed. Beyond this the
- * library writes no styling.
+ * the item's slot, sized from the footprint the visual removed, and with the
+ * visual's four computed margins, `margin`, written inline over any margin the
+ * factory's element has inline. Beyond this the library writes no styling.
  */
 export function createPlaceholder(
   document: Document,
@@ -29,6 +35,7 @@ export function createPlaceholder(
   width: number,
   height: number,
   factory: PlaceholderFactory | null,
+  margin: string,
 ): HTMLElement {
   const placeholder = factory
     ? factory(context)
@@ -46,6 +53,7 @@ export function createPlaceholder(
   }
 
   placeholder.style.boxSizing = 'border-box';
+  placeholder.style.margin = margin;
   placeholder.style.width = `${width}px`;
   placeholder.style.height = `${height}px`;
   return placeholder;

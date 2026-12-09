@@ -151,6 +151,11 @@ export class SortableBehavior implements Behavior<
     drag: Drag<SortableOperation>,
     state: PressState,
   ): SortableOperation | null {
+    // The placeholder stands for the visual, so it takes the visual's four
+    // computed margins, as the `margin` shorthand, with its size. They are read
+    // before the lift writes the visual's inline geometry, and no write comes
+    // between this read and the lift's own.
+    const { margin } = this.#window.getComputedStyle(state.visual);
     // First, so that its release is the operation's first disposer and runs last.
     const lift = this.#lifter.acquire(drag, state.visual, state.box);
 
@@ -196,6 +201,7 @@ export class SortableBehavior implements Behavior<
         ? lift.boxHeight
         : lift.boxHeight - lift.box.offsetHeight,
       this.config.placeholder ?? null,
+      margin,
     );
 
     drag.use(() => placeholder.remove());
