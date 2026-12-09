@@ -10,10 +10,15 @@
  * one without the preference second. Each change of the preference waits until
  * the page has delivered it.
  *
- * Seven rows are skipped in WebKit, and their titles name #655. There, an
- * element connected after a change of the preference can keep the host sheet's
- * `@media` result from before the change, so it runs its motion under
- * `reduce`. They run in Chromium and Firefox.
+ * In WebKit, a row can skip itself for #655. There, an element connected after a
+ * change of the preference can keep the host sheet's `@media` result from
+ * before the change, so it runs its motion under `reduce`. Before each reading
+ * under `reduce`, a row reads the multiplier on each material-x host of the
+ * element's trees. When one isn't `0`, the row skips itself only if the query
+ * matches, the host's root adopts the sheet that holds the media rule, and the
+ * host reads `0` once a rule has been inserted into that sheet and deleted. It
+ * doesn't read the element again after that change. Otherwise the row goes on
+ * and fails on its own expectations. No row skips in Chromium or Firefox.
  */
 import '../src/button/button.ts';
 import '../src/button/split-button.ts';
@@ -37,7 +42,7 @@ import '../src/slider/slider.ts';
 import '../src/switch/switch.ts';
 import '../src/text-field/text-field.ts';
 import '../src/top-app-bar/top-app-bar.ts';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, type TestContext } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type Checkbox from '../src/checkbox/checkbox.ts';
 import { nextFrame, setReducedMotion } from './browser.ts';
@@ -68,6 +73,76 @@ function isMotion(key: string): boolean {
   return (
     name.startsWith('--') || !(KEEPS_TIME.has(name) || name.endsWith('-color'))
   );
+}
+
+const REDUCE = '(prefers-reduced-motion: reduce)';
+
+/**
+ * The material-x hosts of the trees under `root`: the element itself, its
+ * descendants, and those of each shadow tree among them.
+ */
+function* hostsOf(root: Element | ShadowRoot): Generator<Element> {
+  const nodes =
+    root instanceof Element
+      ? [root, ...root.querySelectorAll('*')]
+      : root.querySelectorAll('*');
+
+  for (const node of nodes) {
+    if (node.localName.startsWith('mx-')) {
+      yield node;
+    }
+
+    if (node.shadowRoot) {
+      yield* hostsOf(node.shadowRoot);
+    }
+  }
+}
+
+const readsNoMotion = (host: Element): boolean =>
+  getComputedStyle(host).getPropertyValue('--_motion').trim() === '0';
+
+/**
+ * Skips the row in WebKit when a host of the element's trees has #655's state:
+ * the query matches, the host's root adopts the sheet that holds the
+ * reduced-motion media rule, and the host doesn't read its multiplier as `0`
+ * until that sheet changes. The change is the one that `useCore` makes at each
+ * change of the preference. A host that fails a condition leaves the row to
+ * fail on its own expectations.
+ */
+function skipOnStaleMediaResult(element: Element, context: TestContext): void {
+  if (server.browser !== 'webkit') {
+    return;
+  }
+
+  const media = matchMedia(REDUCE);
+
+  for (const host of hostsOf(element)) {
+    if (readsNoMotion(host)) {
+      continue;
+    }
+
+    const sheet = host.shadowRoot?.adoptedStyleSheets.find((candidate) =>
+      [...candidate.cssRules].some(
+        (rule) =>
+          rule instanceof CSSMediaRule && rule.media.mediaText === media.media,
+      ),
+    );
+
+    if (!media.matches || !sheet) {
+      return;
+    }
+
+    sheet.insertRule(':host{}');
+    sheet.deleteRule(0);
+
+    if (readsNoMotion(host)) {
+      context.skip(
+        `#655: ${host.localName}'s root kept the host sheet's @media result from before reduced motion`,
+      );
+    }
+
+    return;
+  }
 }
 
 afterEach(async () => {
@@ -180,11 +255,22 @@ async function focus(element: HTMLElement): Promise<void> {
   await userEvent.click(element);
 }
 
-/** The case's element in its state, and its durations. */
-async function durationsOf(c: Case): Promise<Record<string, number>> {
+/**
+ * The case's element in its state, and its durations. With `context`, under
+ * `reduce`, the row first skips itself on #655's state.
+ */
+async function durationsOf(
+  c: Case,
+  context?: TestContext,
+): Promise<Record<string, number>> {
   const element = c.mount();
   await nextFrame();
   await c.act?.(element);
+
+  if (context) {
+    skipOnStaleMediaResult(element, context);
+  }
+
   const reading = readDurations(element);
   await commands.pointerRelease().catch(() => {});
   document.body.replaceChildren();
@@ -560,12 +646,24 @@ const INTERACTIONS: readonly Interaction[] = [
   },
 ];
 
-/** The motion that the interaction starts, in a fresh element. */
-async function motionAfter(interaction: Interaction): Promise<string[]> {
+/**
+ * The motion that the interaction starts, in a fresh element. With `context`,
+ * under `reduce`, the row first skips itself on #655's state.
+ */
+async function motionAfter(
+  interaction: Interaction,
+  context?: TestContext,
+): Promise<string[]> {
   const element = interaction.mount();
   await nextFrame();
   await interaction.act(element);
-  const motion = motionIn(interaction.target?.(element) ?? element);
+  const target = interaction.target?.(element) ?? element;
+
+  if (context) {
+    skipOnStaleMediaResult(target, context);
+  }
+
+  const motion = motionIn(target);
   await commands.pointerRelease().catch(() => {});
   document.body.replaceChildren();
 
@@ -574,16 +672,22 @@ async function motionAfter(interaction: Interaction): Promise<string[]> {
 
 /**
  * The values of the interaction's properties on each node of the element's
- * trees after the change: at once, or once its animations have finished.
+ * trees after the change: at once, or once its animations have finished. With
+ * `context`, under `reduce`, the row first skips itself on #655's state.
  */
 async function valuesAfter(
   interaction: Interaction,
   isSettled: boolean,
+  context?: TestContext,
 ): Promise<Record<string, string>> {
   const element = interaction.mount();
   await nextFrame();
   await interaction.act(element);
   const target = interaction.target?.(element) ?? element;
+
+  if (context) {
+    skipOnStaleMediaResult(target, context);
+  }
 
   if (isSettled) {
     finishAll(target);
@@ -629,56 +733,24 @@ const CHANGES: ReadonlyArray<Pick<Interaction, 'name' | 'mount' | 'act'>> = [
   },
 ];
 
-/**
- * The rows that #655 skips in WebKit, by the name in their titles: one name
- * list for each group of rows, in which every other row runs in every engine.
- */
-const SKIPPED_IN_WEBKIT = {
-  computed: [
-    'mx-fab extended, closed',
-    'mx-fab extended, open',
-    'mx-radio, checked',
-    'mx-text-field, focused',
-  ],
-  durations: ['--md-fab-unfold-duration'],
-  started: ['focuses a text field'],
-  resting: ['hovers a FAB'],
-} as const satisfies Record<string, readonly string[]>;
-
-/**
- * Declares one row for each of `rows`, in their order, titled by `title`. A row
- * whose name is in `skipped` is skipped in WebKit, and its title names #655.
- */
+/** Declares one row for each of `rows`, in their order, titled by `title`. */
 function eachRow<T>(
   rows: readonly T[],
-  name: (row: T) => string,
-  skipped: readonly string[],
-  title: (name: string) => string,
-  body: (row: T) => Promise<void>,
+  title: (row: T) => string,
+  body: (row: T, context: TestContext) => Promise<void>,
 ): void {
   for (const row of rows) {
-    const rowName = name(row);
-
-    if (skipped.includes(rowName)) {
-      it.skipIf(server.browser === 'webkit')(
-        `${title(rowName)} (#655)`,
-        async () => {
-          await body(row);
-        },
-      );
-    } else {
-      it(title(rowName), async () => {
-        await body(row);
-      });
-    }
+    it(title(row), async (context) => {
+      await body(row, context);
+    });
   }
 }
 
 describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
   describe('property 1: the computed durations', () => {
-    const computed = async (c: Case): Promise<void> => {
+    const computed = async (c: Case, context: TestContext): Promise<void> => {
       await setReducedMotion(true);
-      const reduced = await durationsOf(c);
+      const reduced = await durationsOf(c, context);
       await setReducedMotion(false);
       const plain = await durationsOf(c);
       const expected = keysOf(plain, c.expects);
@@ -691,9 +763,7 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
 
     eachRow(
       CASES,
-      ({ name }) => name,
-      SKIPPED_IN_WEBKIT.computed,
-      (name) =>
+      ({ name }) =>
         `should take no time for ${name}’s motion, and keep its colour’s`,
       computed,
     );
@@ -702,6 +772,7 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       property: string,
       html: string,
       motion: string,
+      context: TestContext,
     ): Promise<void> => {
       const c: Case = {
         name: property,
@@ -713,7 +784,7 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         expects: motion,
       };
       await setReducedMotion(true);
-      const reduced = await durationsOf(c);
+      const reduced = await durationsOf(c, context);
       await setReducedMotion(false);
       const plain = await durationsOf(c);
 
@@ -725,12 +796,10 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
 
     eachRow(
       PUBLIC_DURATIONS,
-      ([property]) => property,
-      SKIPPED_IN_WEBKIT.durations,
-      (property) =>
+      ([property]) =>
         `should take no time for the motion of ${property} set to 1s, and 1s for the colour`,
-      async (row) => {
-        await publicDuration(...row);
+      async (row, context) => {
+        await publicDuration(...row, context);
       },
     );
   });
@@ -752,9 +821,12 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
   });
 
   describe('property 1: the animations that a change starts', () => {
-    const started = async (interaction: Interaction): Promise<void> => {
+    const started = async (
+      interaction: Interaction,
+      context: TestContext,
+    ): Promise<void> => {
       await setReducedMotion(true);
-      const reduced = await motionAfter(interaction);
+      const reduced = await motionAfter(interaction, context);
       await setReducedMotion(false);
       const plain = await motionAfter(interaction);
 
@@ -764,17 +836,18 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
 
     eachRow(
       INTERACTIONS,
-      ({ name }) => name,
-      SKIPPED_IN_WEBKIT.started,
-      (name) => `should start no motion that takes time when it ${name}`,
+      ({ name }) => `should start no motion that takes time when it ${name}`,
       started,
     );
   });
 
   describe('property 2: the resting appearance', () => {
-    const resting = async (interaction: Interaction): Promise<void> => {
+    const resting = async (
+      interaction: Interaction,
+      context: TestContext,
+    ): Promise<void> => {
       await setReducedMotion(true);
-      const reduced = await valuesAfter(interaction, false);
+      const reduced = await valuesAfter(interaction, false, context);
       await setReducedMotion(false);
       const plain = await valuesAfter(interaction, true);
 
@@ -784,22 +857,22 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
 
     eachRow(
       INTERACTIONS,
-      ({ name }) => name,
-      SKIPPED_IN_WEBKIT.resting,
-      (name) => `should rest at once where its animations end when it ${name}`,
+      ({ name }) =>
+        `should rest at once where its animations end when it ${name}`,
       resting,
     );
   });
 
   describe('property 3: a change of the preference', () => {
-    it.each(CHANGES)(
+    it.for(CHANGES)(
       'should follow the preference at each $name, without a reconnect',
-      async ({ mount: create, act }) => {
+      async ({ mount: create, act }, context) => {
         const element = create();
         await nextFrame();
 
         await setReducedMotion(true);
         await act(element);
+        skipOnStaleMediaResult(element, context);
         const reduced = motionIn(element);
         await settle(element);
 
@@ -814,9 +887,9 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
 
     // #401's sequence: an element drawn without the preference and removed,
     // so none is connected when the setting changes.
-    it.each(CHANGES)(
+    it.for(CHANGES)(
       'should follow the preference at a $name of an element connected after the change (#401)',
-      async ({ mount: create, act }) => {
+      async ({ mount: create, act }, context) => {
         create();
         await nextFrame();
         await nextFrame();
@@ -826,6 +899,7 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         const element = create();
         await nextFrame();
         await act(element);
+        skipOnStaleMediaResult(element, context);
 
         expect(motionIn(element)).toEqual([]);
       },
@@ -846,12 +920,13 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
     const durationOf = (animation: Animation): number =>
       Number(animation.effect!.getComputedTiming().duration);
 
-    it('should scale and drift in no time, and fade in 150 ms, under reduced motion', async () => {
+    it('should scale and drift in no time, and fade in 150 ms, under reduced motion', async (context) => {
       await setReducedMotion(true);
       const button = mount('<mx-button>Label</mx-button>');
       await nextFrame();
 
       await press(button);
+      skipOnStaleMediaResult(button, context);
       const pressed = rippleAnimations(button).map((animation) => [
         animatedProperties(animation),
         durationOf(animation),
@@ -874,9 +949,9 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         .toEqual([150]);
     });
 
-    it.each([true, false])(
+    it.for([true, false])(
       'should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion %s',
-      async (reduced) => {
+      async (reduced, context) => {
         await setReducedMotion(reduced);
         const button = mount('<mx-button>Label</mx-button>');
         let fades: number | undefined;
@@ -887,6 +962,10 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
           ).length;
         });
         await nextFrame();
+
+        if (reduced) {
+          skipOnStaleMediaResult(button, context);
+        }
 
         await press(button);
         await new Promise((resolve) => {
@@ -900,12 +979,16 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
   });
 
   describe('repo:RD-148 property 9: the variables that a script reads', () => {
-    it('should leave --_drag-duration and --_ripple-duration as they are', async () => {
-      const read = (): readonly string[] => {
+    it('should leave --_drag-duration and --_ripple-duration as they are', async (context) => {
+      const read = (isReduced: boolean): readonly string[] => {
         const list = mount(
           '<mx-sortable-list><mx-list-button-item>A</mx-list-button-item></mx-sortable-list>',
         );
         const item = list.firstElementChild!;
+
+        if (isReduced) {
+          skipOnStaleMediaResult(list, context);
+        }
         const values = [
           getComputedStyle(item).getPropertyValue('--_drag-duration'),
           getComputedStyle(item).getPropertyValue('--_ripple-duration'),
@@ -915,9 +998,9 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       };
 
       await setReducedMotion(true);
-      const reduced = read();
+      const reduced = read(true);
       await setReducedMotion(false);
-      const plain = read();
+      const plain = read(false);
 
       expect(plain.every(Boolean)).toBe(true);
       expect(reduced).toEqual(plain);
