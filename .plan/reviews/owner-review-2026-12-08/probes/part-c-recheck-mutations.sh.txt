@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Part C recheck: each mutation of recheck-part-c-mutations.py against the stack
+# file and the release file, one engine at a time. Run from packages/drag, on a
+# clean `src` and `tests`. $1 is the mutation file.
+set -uo pipefail
+M="${1:?}"
+names=(none outcome-after-abort polyfill-fifo polyfill-dispose-nothing
+  polyfill-no-empty session-defer-runs-now gesture-defer-runs-now
+  session-unwrapped gesture-unwrapped release-no-dispose teardown-no-dispose
+  session-late-defers gesture-late-defers stack-always-polyfill
+  stack-always-native substitute-ignored)
+for engine in chromium firefox webkit; do
+  for name in "${names[@]}"; do
+    python3 "$M" "$name" || exit 1
+    echo "== $engine $name"
+    MX_TEST_ENGINES=$engine aube exec vitest run -c vitest.config.ts --project 'browser*' \
+      tests/disposable-drag-stack.browser.test.ts tests/release.browser.test.ts 2>&1 \
+      | grep -E '^ FAIL .*>|^      Tests ' | sed -E 's/ [0-9]+ms$//'
+    git checkout -q -- src tests
+  done
+done

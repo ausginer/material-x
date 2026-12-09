@@ -1,0 +1,38 @@
+# Part C recheck, local readings at 0c334019c, slot d, after nx run-many -t build
+
+== drag: MX_TEST_ENGINES=chromium aube exec just test (exit 0)
+ Test Files  74 passed (74)
+      Tests  1375 passed | 1 skipped (1376)
+Type Errors  no errors
+
+== drag just lint
+oxlint .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .
+exit 0
+== drag just typecheck
+tsrs -p tsconfig.json --noEmit
+exit 0
+== drag just size
+✔ Build complete in 455ms
+node bench/size/measure.ts 
+draggable alone                  6528 min   2386 gz   2142 br  7 modules
+draggable + lift                11813 min   4458 gz   3997 br  9 modules
+example: resize handle           9296 min   3572 gz   3213 br  9 modules
+example: drop zone              13429 min   5153 gz   4636 br  11 modules
+example: canvas group            9296 min   3543 gz   3211 br  9 modules
+freeDrag                        15412 min   5631 gz   5068 br  15 modules
+freeDrag + bounds + landing     16770 min   6152 gz   5543 br  17 modules
+sortable + y                    21484 min   7476 gz   6758 br  20 modules
+sortable + xy                   21175 min   7434 gz   6707 br  19 modules
+complete                        23999 min   8447 gz   7644 br  22 modules
+exit 0
+== root just lint
+  Recoverable time:  <1ms
+oxlint --ignore-pattern 'packages/**' .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' .
+exit 0
+== root just fmt-check
+
+All matched files use the correct format.
+Finished in 304ms on 1797 files using 12 threads.
+exit 0

@@ -1,0 +1,25 @@
+# verify 48290607651 on 0c334019c1297f4ba2a56f2198a57159c9ba80fe: every job success (records and deploy skipped)
+
+== chromium job
+ ✓  browser/drag (chromium)  tests/callbacks.browser.test.ts (18 tests) 2096ms
+ ✓  browser/drag (chromium)  tests/release.browser.test.ts (16 tests) 2753ms
+ ✓  browser/drag (chromium)  tests/disposable-drag-stack.browser.test.ts (11 tests | 1 skipped) 671ms
+ ✓  consumer/drag (chromium)  tests/callbacks.browser.test.ts (18 tests) 2091ms
+ ✓  consumer/drag (chromium)  tests/release.browser.test.ts (16 tests) 2752ms
+ Test Files  329 passed (329)
+
+== firefox job
+ ✓  browser/drag/firefox (firefox)  tests/callbacks.browser.test.ts (18 tests) 1925ms
+ ✓  browser/drag/firefox (firefox)  tests/release.browser.test.ts (16 tests) 2510ms
+ ✓  browser/drag/firefox (firefox)  tests/disposable-drag-stack.browser.test.ts (11 tests | 1 skipped) 623ms
+ ✓  consumer/drag/firefox (firefox)  tests/callbacks.browser.test.ts (18 tests) 1933ms
+ ✓  consumer/drag/firefox (firefox)  tests/release.browser.test.ts (16 tests) 2539ms
+ Test Files  230 passed | 1 skipped (231)
+
+== webkit job
+ ✓  browser/drag/webkit (webkit)  tests/callbacks.browser.test.ts (18 tests) 1017ms
+ ✓  browser/drag/webkit (webkit)  tests/release.browser.test.ts (16 tests) 1402ms
+ ✓  browser/drag/webkit (webkit)  tests/disposable-drag-stack.browser.test.ts (11 tests | 1 skipped) 325ms
+ ✓  consumer/drag/webkit (webkit)  tests/callbacks.browser.test.ts (18 tests) 1004ms
+ ✓  consumer/drag/webkit (webkit)  tests/release.browser.test.ts (16 tests) 1393ms
+ Test Files  229 passed | 2 skipped (231)
