@@ -1,0 +1,7 @@
+# probes/edges.browser.test.ts.txt, run as tests/dialog/zz-review-edges.browser.test.ts with --silent=false, then removed; slot e at c7d31535c
+PROBE chromium second-showModal {"mx":{"before":1,"after":0,"returnValue":"","error":null},"native":{"after":"B","returnValue":"kept"}}
+PROBE chromium reopen {"sizes":[3000,664],"scrollTop":200,"scrolledBeforeClose":true,"scrollTopAfterReopen":200,"stateAfterReopen":false,"headerColor":"rgb(249, 250, 239)"}
+PROBE firefox second-showModal {"mx":{"before":1,"after":0,"returnValue":"","error":null},"native":{"after":"B","returnValue":"kept"}}
+PROBE firefox reopen {"sizes":[3000,664],"scrollTop":200,"scrolledBeforeClose":true,"scrollTopAfterReopen":200,"stateAfterReopen":false,"headerColor":"rgb(249, 250, 239)"}
+PROBE webkit second-showModal {"mx":{"before":1,"after":0,"returnValue":"","error":null},"native":{"after":"B","returnValue":"kept"}}
+PROBE webkit reopen {"sizes":[3000,664],"scrollTop":200,"scrolledBeforeClose":true,"scrollTopAfterReopen":200,"stateAfterReopen":false,"headerColor":"rgb(249, 250, 239)"}

@@ -1,0 +1,77 @@
+// #664's feature proof probe: a second showModal() on an open dialog, and the
+// header's scrolled state when a scrolled dialog opens again.
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import {
+  createDialog,
+  focusedHost,
+  open,
+  part,
+} from './dialog.fixtures.ts';
+
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
+
+it('second showModal()', async () => {
+  const d = await createDialog({ actions: ['Cancel', 'OK'] });
+  await open(d);
+  d.actions[1]!.focus();
+  const before = d.actions.indexOf(focusedHost() as HTMLElement);
+  d.host.returnValue = 'kept';
+  let error = null;
+  try {
+    d.host.showModal();
+  } catch (e) {
+    error = String(e);
+  }
+  const after = d.actions.indexOf(focusedHost() as HTMLElement);
+  // The same on a plain native dialog.
+  const n = document.createElement('dialog');
+  n.innerHTML = '<button>A</button><button>B</button>';
+  document.body.append(n);
+  n.showModal();
+  (n.lastElementChild as HTMLElement).focus();
+  n.returnValue = 'kept';
+  n.showModal();
+  console.log(
+    `PROBE ${server.browser} second-showModal ${JSON.stringify({
+      mx: { before, after, returnValue: d.host.returnValue, error },
+      native: { after: document.activeElement?.textContent, returnValue: n.returnValue },
+    })}`,
+  );
+  n.close();
+  expect(true).toBe(true);
+});
+
+it('scrolled state on reopening', async () => {
+  const d = await createDialog({
+    layout: 'full-screen',
+    headline: 'New event',
+    content: Object.assign(document.createElement('div'), { style: 'block-size: 3000px' }),
+    actions: ['Save'],
+  });
+  await open(d);
+  const content = part(d.host, '.content');
+  const sizes = [content.scrollHeight, content.clientHeight];
+  content.scrollTop = 200;
+  content.dispatchEvent(new Event('scroll'));
+  await new Promise((r) => setTimeout(r, 100));
+  const scrollTop = content.scrollTop;
+  const scrolled = d.host.matches(':state(scrolled)');
+  d.host.close();
+  await new Promise((r) => setTimeout(r, 300));
+  d.host.showModal();
+  await nextFrame();
+  await nextFrame();
+  const header = getComputedStyle(d.dialog, '::before').backgroundColor;
+  console.log(
+    `PROBE ${server.browser} reopen ${JSON.stringify({
+      sizes,
+      scrollTop,
+      scrolledBeforeClose: scrolled,
+      scrollTopAfterReopen: content.scrollTop,
+      stateAfterReopen: d.host.matches(':state(scrolled)'),
+      headerColor: header,
+    })}`,
+  );
+  expect(true).toBe(true);
+});
