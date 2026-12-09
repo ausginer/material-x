@@ -1,0 +1,62 @@
+# #655 r3: the reading of WebKit's stale reduced-motion result, and the repair's options
+
+The implementer's reading for [#655](https://github.com/ausginer/material-x/issues/655) revision 3, on `material-x/webkit-reduced-motion-1` from `origin/main` at `833250ec8`, on the coordinator's task. Governing records: [`repo:RD-148`](../decisions/RD-148.md), [`repo:RD-149`](../decisions/RD-149.md) and [`repo:RD-8`](../decisions/RD-8.md).
+
+**Outcome.** Property 1 holds: a sequence reproduces the state in each run in WebKit, with material-x and without it, and the cause is in WebKit's style code. Property 2's check is in place as r3 states it. The repair needs a decision, because each option found is a workaround for WebKit's internals. So this unit stops after the reading, as the task says, and lists the options below without choosing one. Nothing in `packages/` changes.
+
+## Property 1: the sequence
+
+**What WebKit does.** These lines were read in WebKit's source, at the upstream revision `aa697ddd0312` that Playwright's WebKit patches name as their base, and the current `main`, which is the same in each point below.
+
+- **Shadow roots with the same sheets share one style resolver.** `Style::Scope::createOrFindSharedShadowTreeResolver` (`Source/WebCore/style/StyleScope.cpp`) keeps the resolvers in a map of the document's scope. `makeResolverSharingKey` builds the key from the `StyleSheetContents` of the root's active sheets. A new root whose sheets have the same contents takes the resolver from the map, with the media results that the resolver holds.
+- **A change of the setting evaluates only the resolvers of connected roots.** Playwright's `emulateMedia({ reducedMotion })` sends `Page.overrideUserPreference`, and `InspectorPageAgent::overridePrefersReducedMotion` calls `Page::accessibilitySettingsDidChange`. That calls `DocumentScope::evaluateMediaQueriesForAccessibilitySettingsChange`, whose `collectResolverScopes` reads the resolvers of `inDocumentShadowRoots()` only. It doesn't clear the map, unlike `appearanceDidChange`.
+- **#401's repair reaches only the roots that are alive.** A rule inserted into a constructed sheet and deleted calls `didChangeStyleSheetContents` on the scope of each tree scope that adopts the sheet (`CSSStyleSheet::didMutateRules`, `forEachStyleScope`). `Scope::scheduleUpdate` then removes from the map the entry under that root's current set of sheets (`unshareShadowTreeResolverBeforeMutation`). The set of adopting tree scopes is weak, and nothing removes the entry when a root is destroyed.
+- **So the entry keeps its resolver from before the change** when, at the change, no connected root uses it and no live root that adopts the sheet still has that set of sheets. A root connected after the change takes it and doesn't apply the media rule. That is #655's signature: the query matches, the root's sheet holds the rule, and an inserted and deleted rule repairs the root.
+- **The first mutation of a sheet hides it.** `replaceSync` on a sheet that no tree scope adopts takes its contents from `StyleSheetContentsCache`. The first `insertRule` then copies them (`CSSStyleSheet::willMutateRules`), so the key changes and no root finds the old entry. Each later mutation changes the contents in place. material-x's host sheet has been mutated at each change of the setting since the first.
+
+**Why the sweep hits it only sometimes.** In `reduced-motion.browser.test.ts`, each row removes its elements, and the garbage collector destroys them at a time that the rows don't control. When every earlier element with an element's set of sheets has been destroyed before a change, and the last of them was drawn under the other setting, the next element with that set is stale. That depends on the rows before, which is why each failing row passed alone. The same model explains #401: with no repair, a live, disconnected root's entry stays too.
+
+**The probe,** [`probes/shared-resolver-probe.browser.test.ts.txt`](probes/shared-resolver-probe.browser.test.ts.txt). Each of 20 iterations per case draws an element without the preference, removes it, and then keeps it alive, collects it, or changes its set of sheets. It then turns the preference on, connects a new element and reads its custom property. The previous iteration's elements are alive at the change back, so each iteration starts with no entry from before. `commands.requestGC()` is Playwright's `page.requestGC()`. Readings: [`checks/shared-resolver-readings.txt`](checks/shared-resolver-readings.txt), once per engine, one engine at a time, no other suite running.
+
+| Case | Sequence after the removal | WebKit, stale | Chromium, stale |
+| --- | --- | --- | --- |
+| `x-probe`, kept | the earlier element kept alive | 0 of 20 | 0 of 20 |
+| `x-probe`, collected | a garbage collection | **20 of 20** | 0 of 20 |
+| `x-probe`, sheet disabled | its second sheet disabled, so its set changes; enabled again after the change | **20 of 20** | 0 of 20 |
+| `mx-fab`, kept | the earlier FAB kept alive | 0 of 20 | 0 of 20 |
+| `mx-fab`, collected | a garbage collection | **19 of 20** | 0 of 20 |
+
+`x-probe` is a page without material-x: an element whose shadow root adopts two constructed sheets, one with `@media (prefers-reduced-motion: reduce) { :host { --m: 0; } }`, and #401's repair on that sheet. The FAB's one iteration that wasn't stale is the one where an earlier FAB survived the collection (_"1 elements alive"_). So the sequence with a collection needs only the collection, and the sequence with a disabled sheet needs neither material-x nor a collection.
+
+**Iterations that found nothing,** on the way to the sequence, all in WebKit: 40 iterations of one FAB collected only by allocation, with no wait after its wrapper died, and 40 of one FAB kept, found no stale reading. 40 iterations of a page without material-x, with a fresh sheet in each iteration and the earlier element collected by `requestGC`, found none either, because of the first mutation's copy. With allocation and a wait after the wrapper died, 6 of 10 FAB iterations were stale. Those probes aren't kept. The table's probe replaces them.
+
+**The page for the owner's report to WebKit,** [`webkit-bug-page.html`](webkit-bug-page.html), has no material-x and uses the sequence with a disabled sheet, so it needs no collection. Its steps use the system's setting. [`probes/page-check.mjs.txt`](probes/page-check.mjs.txt) loads it in Playwright's engines with the setting emulated. In 10 loads, WebKit's new element reads `--m` as `""` each time, and the control, a fresh sheet with the same rule, reads `"0"`. Chromium reads `"0"` both times in each of its 10 loads ([`checks/page-readings.txt`](checks/page-readings.txt)).
+
+## Property 2: the check
+
+At `833250ec8`, `packages/material-x/tests/reduced-motion.browser.test.ts` matches r3's property 2:
+
+- `skipOnStaleMediaResult` returns at once outside WebKit. In WebKit, before each reading under `reduce`, it reads `--_motion` on each material-x host of the element's trees (`hostsOf`: the element, its descendants and those of each shadow tree among them). At the first host that doesn't read `0`, it tests the three conditions in r3's order: the query matches, the host's root adopts the sheet with the `@media (prefers-reduced-motion: reduce)` rule, and the host reads `0` once a rule has been inserted into that sheet and deleted. When all three hold, `context.skip` skips the row at run time, with a note that names `#655` and the host. Otherwise the row goes on to its own expectations. No row is skipped before it runs.
+- Every row that reads under `reduce` calls it: the computed and public durations, the started animations, the resting values, property 3's four rows, the two `(#401)` rows among them, the ripple's reduced rows and property 9's row.
+- **The `(#401)` paragraph:** the two rows titled `(#401)` call the check, so in WebKit they skip themselves on a regression of #401's repair too. No file outside it calls the check or names #655 (`grep -rn '#655\|skipOnStale' packages/material-x/tests packages/material-x/src`). The select's two `(#401)` rows in `tests/select/select-motion.browser.test.ts` call no check.
+- **The header** says that in WebKit a row can skip itself for #655, and why.
+
+The reading adds a fact: the third condition is the same operation as #401's repair. That fits the amendment's ruling, and nothing in the check changes.
+
+## The repair: options, not chosen
+
+`RD-148` property 1 can't hold in WebKit for any sequence while new roots can take a shared resolver from before the change. Each way found to stop that works around WebKit's internals. Under the task, this needs a decision:
+
+1. **A sheet that each change of the setting replaces.** `useCore` adopts, after the host sheet, a small sheet that its listener replaces at each change, built by `insertRule` so that WebKit's cache doesn't share its contents. A root connected after a change then has a set of sheets that no root had before it, so no entry matches. Read in the probe without material-x, in WebKit, with #401's repair kept: 0 of 20 stale after a collection and 0 of 20 with a disabled sheet. Costs: a second adopted sheet for every element, a new sheet and a new shared resolver for each set of sheets after each change, and some bytes in `useCore`. It runs in every engine. Not read: whether #401's insertion and deletion can then go, its size, and the sweep with it.
+2. **New contents for the host sheet at each change.** Make WebKit copy the host sheet's contents at the change, for instance by giving the contents a second client so that `willMutateRules` copies them. This depends on WebKit's copy-on-write and its contents cache, which aren't specified. Not read.
+3. **No product repair.** Report the fault to WebKit with the page, keep property 2's check, and leave `RD-148` property 1 unmet in WebKit until WebKit repairs it. That is a decision about the finding's required property.
+
+**Ruled out by the probe:** a rule that script writes into the sheet at each change, in place of the media rule. WebKit's shared resolver keeps the rules from before the change too, so it is stale in 20 of 20 iterations after a collection, in WebKit only.
+
+**For the repair unit:** r3's row that runs the sequence can call `commands.requestGC()`, which exists. It isn't added here, because it fails in WebKit until the repair. The witness, 30 of 30 runs of the file in WebKit with the check removed, wasn't run.
+
+## Not read
+
+- Safari on macOS and iOS, and a change of the system's setting. The page is for that.
+- Whether a change of the system's setting takes the same path as the inspector's override. `Page::accessibilitySettingsDidChange` is the function both would reach, but this reading didn't follow the system's path.
+- Firefox, which the task leaves to CI. The fault is WebKit's code.
