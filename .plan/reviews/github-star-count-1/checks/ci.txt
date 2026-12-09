@@ -1,0 +1,21 @@
+# verify run 48192437645 on a34aeb4d2, event pull_request, concluded success; every job success (records and deploy skipped)
+mode: full, because a34aeb4d2's message carries no [noci]
+
+## chromium (job 147923819567)
+ ✓  rows/site  tests/snapshot.node.test.ts (30 tests)
+     ✓ should declare shadowrootdelegatesfocus on each link element's root of the site
+     ✓ should start each root of the site with its style elements
+     ✓ should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element
+     ✓ should leave each page of the site, without what it adds, as Astro wrote it
+     ✓ should serialize the site to the same bytes a second time
+     ✓ should serialize the site to the same bytes with the network available
+ ✓  rows/site  tests/rows/chrome.node.test.ts (76 tests)
+ ✓  rows/site  tests/rows/snapshot.node.test.ts (63 tests)
+ ✓  rows/site  tests/rows/search.node.test.ts (13 tests)
+ ✓  rows/site  tests/rows/scheme.node.test.ts (7 tests)
+ ✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (34 tests)
+ ✓  rows/site  tests/rows/output.node.test.ts (2 tests)
+ ✓  rows/site  tests/gates.node.test.ts (5 tests)
+   ✓ G13: the gates reach the site (5)
+ Test Files  322 passed (322)
+      Tests  10804 passed | 25 skipped (10829)
