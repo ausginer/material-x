@@ -1,0 +1,5 @@
+# safari.yml at fdb271b1d, parsed with the root's yaml package, 2026-12-09
+safari.timeout-minutes: 60
+Failed projects if: failure() || cancelled()
+issue.if: always() && (needs.safari.result == 'failure' || needs.safari.result == 'cancelled') && github.event_name == 'schedule'
+issue RESULT env: ${{ needs.safari.result }}

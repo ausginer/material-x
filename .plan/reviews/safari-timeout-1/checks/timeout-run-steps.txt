@@ -1,0 +1,43 @@
+# Safari run 48280057286 (dispatched, checked out 37f8af522), job safari, read with gh run view --json jobs on 2026-12-09.
+# The job reached timeout-minutes: 30 during 'Safari projects'. Workflow at that run: db64448d8's safari.yml (Failed projects: if: failure()).
+event workflow_dispatch, conclusion cancelled
+JOB safari cancelled 2026-12-09T10:20:19Z 2026-12-09T10:50:43Z
+  1 Set up job: completed/success
+  2 Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: completed/success
+  3 Run echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT": completed/success
+  4 Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1: completed/success
+  5 Install aube: completed/success
+  6 Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9: completed/success
+  7 Run aube ci: completed/success
+  8 Enable Safari's remote automation: completed/success
+  9 Turn off Reduce Motion: completed/success
+  10 macOS and Safari versions: completed/success
+  11 Safari projects: completed/cancelled
+  12 Failed projects: completed/skipped
+  22 Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9: completed/skipped
+  23 Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1: completed/skipped
+  24 Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: completed/success
+  25 Complete job: completed/success
+JOB issue skipped 2026-12-09T10:50:44Z 2026-12-09T10:50:43Z
+
+# The post conditions of the three post steps, read at the SHAs that safari.yml pins:
+actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: post: dist/index.js
+actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1: post: dist/cache-save/index.js post-if: success()
+actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9: post: dist/save/index.js post-if: success()
+A post step with no post-if runs under always(): actions/runner at 34c96b712, src/Runner.Worker/ActionManifestManager.cs lines 460 and 482, `CleanupCondition = postIfToken?.Value ?? "always()"`.
+
+# The run's project lines: gh run view 48280057286 --log | grep -E 'exited with|##[group].*safari (safari)|operation was canceled'
+##[group]shipped/drag/safari (safari)
+shipped/drag/safari (safari) exited with 0
+##[group]browser/core/safari (safari)
+browser/core/safari (safari) exited with 0
+##[group]browser/box-quad/safari (safari)
+browser/box-quad/safari (safari) exited with 0
+##[group]browser/drag/safari (safari)
+browser/drag/safari (safari) exited with 0
+##[group]consumer/drag/safari (safari)
+consumer/drag/safari (safari) exited with 0
+##[group]browser/material-x/safari (safari)
+browser/material-x/safari (safari) exited with 1
+##[group]spec/material-x/safari (safari)
+##[error]The operation was canceled.
