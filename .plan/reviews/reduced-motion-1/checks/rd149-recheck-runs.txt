@@ -1,0 +1,405 @@
+# probes/rd149-recheck.sh at afce1b57b, slot c, one engine at a time. Counts are of the three browser files together (118 rows), and the node file (4 rows) in Chromium.
+# The first pass stopped after a failing node row, and cut its summary at 40 lines; the Chromium rd149-base and layer-out browser rows are from the corrected script's runs, appended below.
+
+== chromium
+-- the built package's and the sources' node rows
+      1  Test Files  1 passed (1)
+      1       Tests  4 passed (4)
+-- tests/reduced-motion.browser.test.ts tests/private-properties.browser.test.ts tests/select/select-motion.browser.test.ts
+      1  Test Files  3 passed (3)
+      1       Tests  118 passed (118)
+- * The reduced-motion multiplier (`repo:RD-148`, `repo:RD-149`). The build
+- * writes it, with the fallback 1, into each duration and delay that animates
+- * motion, so under the preference motion takes no time while colour and
+- * opacity keep theirs.
+- *
+- * Each host declares it `initial`, so without the preference a multiplier reads
+- * its fallback whatever an ancestor sets. The declaration is in an anonymous
+- * layer, so the unlayered media rule wins over it under the preference,
+- * whatever the order of the two rules. The media rule is the package's one rule
+- * that gives the multiplier a value. `useCore` changes this sheet at each
+- * change of the preference, so a root that connects afterwards reads the media
+- * rule again (#401).
++ * The package's one rule that sets the reduced-motion multiplier
++ * (`repo:RD-148`). The build writes it, with the fallback 1, into each duration
++ * and delay that animates motion, so under the preference motion takes no
++ * time while colour and opacity keep theirs. Nothing sets it otherwise.
++ * `useCore` changes this sheet at each change of the preference, so a root
++ * that connects afterwards reads the media rule again (#401).
+-@layer {
+-  :host {
+-    --_motion: initial;
+-  }
+-}
+== chromium (rd149-base)
+-- the built package's and the sources' node rows
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+      1  Test Files  1 failed (1)
+      1      × should set the multiplier in two rules, the host sheet’s: initial in an anonymous layer, and 0 under reduced motion
+      1       Tests  1 failed | 3 passed (4)
+- * The reduced-motion multiplier (`repo:RD-148`, `repo:RD-149`). The build
+- * writes it, with the fallback 1, into each duration and delay that animates
+- * motion, so under the preference motion takes no time while colour and
+- * opacity keep theirs.
+- *
+- * Each host declares it `initial`, so without the preference a multiplier reads
+- * its fallback whatever an ancestor sets. The declaration is in an anonymous
+- * layer, so the unlayered media rule wins over it under the preference,
+- * whatever the order of the two rules. The media rule is the package's one rule
+- * that gives the multiplier a value. `useCore` changes this sheet at each
+- * change of the preference, so a root that connects afterwards reads the media
+- * rule again (#401).
++ * The package's one rule that sets the reduced-motion multiplier
++ * (`repo:RD-148`). The build writes it, with the fallback 1, into each duration
++ * and delay that animates motion, so under the preference motion takes no
++ * time while colour and opacity keep theirs. Nothing sets it otherwise.
++ * `useCore` changes this sheet at each change of the preference, so a root
++ * that connects afterwards reads the media rule again (#401).
+-@layer {
+-  :host {
+-    --_motion: initial;
+-  }
+-}
+== firefox (rd149-base)
+-- tests/reduced-motion.browser.test.ts tests/private-properties.browser.test.ts tests/select/select-motion.browser.test.ts
+      1 AssertionError: mx-menu reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: expected [ 'mx-button>0:button border-radius' ] to deeply equal []
+      1  Test Files  2 failed | 1 passed (3)
+      1      × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+      1       Tests  24 failed | 94 passed (118)
+      1        × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0
+- * The reduced-motion multiplier (`repo:RD-148`, `repo:RD-149`). The build
+- * writes it, with the fallback 1, into each duration and delay that animates
+- * motion, so under the preference motion takes no time while colour and
+- * opacity keep theirs.
+- *
+- * Each host declares it `initial`, so without the preference a multiplier reads
+- * its fallback whatever an ancestor sets. The declaration is in an anonymous
+- * layer, so the unlayered media rule wins over it under the preference,
+- * whatever the order of the two rules. The media rule is the package's one rule
+- * that gives the multiplier a value. `useCore` changes this sheet at each
+- * change of the preference, so a root that connects afterwards reads the media
+- * rule again (#401).
++ * The package's one rule that sets the reduced-motion multiplier
++ * (`repo:RD-148`). The build writes it, with the fallback 1, into each duration
++ * and delay that animates motion, so under the preference motion takes no
++ * time while colour and opacity keep theirs. Nothing sets it otherwise.
++ * `useCore` changes this sheet at each change of the preference, so a root
++ * that connects afterwards reads the media rule again (#401).
+-@layer {
+-  :host {
+-    --_motion: initial;
+-  }
+-}
+== webkit (rd149-base)
+-- tests/reduced-motion.browser.test.ts tests/private-properties.browser.test.ts tests/select/select-motion.browser.test.ts
+      1 AssertionError: mx-menu reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: expected { 'mx-fab --_level': '6', …(14) } to deeply equal { 'mx-fab --_level': '8', …(14) }
+      1 AssertionError: expected [ 'mx-button>0:button border-radius' ] to deeply equal []
+      1  Test Files  2 failed | 1 passed (3)
+      1      × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+      1       Tests  25 failed | 93 passed (118)
+      1        × should rest at once where its animations end when it hovers a FAB
+      1        × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0
+-@layer {
+-  :host {
+-    --_motion: initial;
+-  }
+-}
++:host {
++  --_motion: initial;
++}
+== chromium (layer-out)
+-- the built package's and the sources' node rows
+      1 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+      1  Test Files  1 failed (1)
+      1      × should set the multiplier in two rules, the host sheet’s: initial in an anonymous layer, and 0 under reduced motion
+      1       Tests  1 failed | 3 passed (4)
+-@layer {
+-  :host {
+-    --_motion: initial;
+-  }
+-}
++:host {
++  --_motion: initial;
++}
+== firefox (layer-out)
+-- tests/reduced-motion.browser.test.ts tests/private-properties.browser.test.ts tests/select/select-motion.browser.test.ts
+      4 AssertionError: expected { …(5) } to deeply equal { …(5) }
+      3 AssertionError: expected { …(8) } to deeply equal { …(8) }
+      3 AssertionError: expected { …(3) } to deeply equal { …(3) }
+      3 AssertionError: expected { 'mx-button --_level': +0, …(6) } to deeply equal { 'mx-button --_level': +0, …(6) }
+      3 AssertionError: expected [ …(4) ] to deeply equal []
+      3 AssertionError: expected [ '@check-reveal 212' ] to deeply equal []
+      2 AssertionError: expected { …(4) } to deeply equal { …(4) }
+      2 AssertionError: expected { …(30) } to deeply equal { …(30) }
+      2 AssertionError: expected { …(1) } to deeply equal { …(1) }
+      2 AssertionError: expected { open: [ '0.138s', '0.348s' ], …(2) } to strictly equal { open: [ '0.138s', '0s' ], …(2) }
+      2 AssertionError: expected [ '--_level 568', …(4) ] to deeply equal []
+      1 AssertionError: expected { …(36) } to deeply equal { …(36) }
+      1 AssertionError: expected { …(21) } to deeply equal { …(21) }
+      1 AssertionError: expected { …(2) } to deeply equal { …(2) }
+      1 AssertionError: expected { …(192) } to deeply equal { …(192) }
+      1 AssertionError: expected { …(15) } to deeply equal { …(15) }
+      1 AssertionError: expected { Object (mx-select::after rotate, mx-select>2:div::before transform, ...) } to deeply equal { 'mx-select::after rotate': +0, …(6) }
+      1 AssertionError: expected { Object (mx-navigation-rail inline-size) } to deeply equal { Object (mx-navigation-rail inline-size) }
+      1 AssertionError: expected { 'mx-menu opacity': 138, …(3) } to deeply equal { 'mx-menu opacity': 138, …(3) }
+      1 AssertionError: expected { 'mx-list-item --_level': 568 } to deeply equal { 'mx-list-item --_level': +0 }
+      1 AssertionError: expected { 'mx-fab --_level': 348, …(5) } to deeply equal { 'mx-fab --_level': +0, …(5) }
+      1 AssertionError: expected { 'mx-fab --_level': 348, …(2) } to deeply equal { 'mx-fab --_level': +0, …(2) }
+      1 AssertionError: expected { 'mx-fab --_level': 1000, …(5) } to deeply equal { 'mx-fab --_level': +0, …(5) }
+      1 AssertionError: expected { 'mx-fab --_level': '6', …(14) } to deeply equal { 'mx-fab --_level': '8', …(14) }
+      1 AssertionError: expected [ 'transform 348', 'scale 348', …(2) ] to deeply equal []
+      1 AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+      1 AssertionError: expected [ '0.138s', '0.348s' ] to deeply equal [ '0.138s', '0s' ]
+      1 AssertionError: expected [ '--_level 348' ] to deeply equal []
+      1  Test Files  2 failed | 1 passed (3)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+      1      × should open with its fade and no growth
+      1      × should close with its fade and its presence, and no growth
+      1       Tests  61 failed | 57 passed (118)
+      1        × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+-@layer {
+-  :host {
+-    --_motion: initial;
+-  }
+-}
++:host {
++  --_motion: initial;
++}
+== webkit (layer-out)
+-- tests/reduced-motion.browser.test.ts tests/private-properties.browser.test.ts tests/select/select-motion.browser.test.ts
+      4 AssertionError: expected { …(5) } to deeply equal { …(5) }
+      3 AssertionError: expected { …(8) } to deeply equal { …(8) }
+      3 AssertionError: expected { …(3) } to deeply equal { …(3) }
+      3 AssertionError: expected { 'mx-button --_level': +0, …(6) } to deeply equal { 'mx-button --_level': +0, …(6) }
+      3 AssertionError: expected [ …(4) ] to deeply equal []
+      3 AssertionError: expected [ '@check-reveal 212' ] to deeply equal []
+      2 AssertionError: expected { …(4) } to deeply equal { …(4) }
+      2 AssertionError: expected { …(1) } to deeply equal { …(1) }
+      2 AssertionError: expected { open: [ '0.138s', '0.348s' ], …(2) } to strictly equal { open: [ '0.138s', '0s' ], …(2) }
+      1 AssertionError: expected { …(36) } to deeply equal { …(36) }
+      1 AssertionError: expected { …(30) } to deeply equal { …(30) }
+      1 AssertionError: expected { …(21) } to deeply equal { …(21) }
+      1 AssertionError: expected { …(2) } to deeply equal { …(2) }
+      1 AssertionError: expected { …(192) } to deeply equal { …(192) }
+      1 AssertionError: expected { …(15) } to deeply equal { …(15) }
+      1 AssertionError: expected { Object (mx-select::after rotate, mx-select>2:div::before transform, ...) } to deeply equal { 'mx-select::after rotate': +0, …(6) }
+      1 AssertionError: expected { Object (mx-navigation-rail inline-size) } to deeply equal { Object (mx-navigation-rail inline-size) }
+      1 AssertionError: expected { 'mx-menu opacity': 138, …(3) } to deeply equal { 'mx-menu opacity': 138, …(3) }
+      1 AssertionError: expected { 'mx-list-item --_level': 568 } to deeply equal { 'mx-list-item --_level': +0 }
+      1 AssertionError: expected { 'mx-fab --_level': 348, …(5) } to deeply equal { 'mx-fab --_level': +0, …(5) }
+      1 AssertionError: expected { 'mx-fab --_level': 348, …(2) } to deeply equal { 'mx-fab --_level': +0, …(2) }
+      1 AssertionError: expected { 'mx-fab --_level': 1000, …(5) } to deeply equal { 'mx-fab --_level': +0, …(5) }
+      1 AssertionError: expected { 'mx-fab --_level': '6', …(14) } to deeply equal { 'mx-fab --_level': '8', …(14) }
+      1 AssertionError: expected [ 'transform 348', 'scale 348', …(2) ] to deeply equal []
+      1 AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+      1 AssertionError: expected [ '0.138s', '0.348s' ] to deeply equal [ '0.138s', '0s' ]
+      1 AssertionError: expected [ '--_level 568', …(4) ] to deeply equal []
+      1 AssertionError: expected [ '--_level 568' ] to deeply equal []
+      1 AssertionError: expected [ '--_level 348' ] to deeply equal []
+      1  Test Files  2 failed | 1 passed (3)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+      1      × should open with its fade and no growth
+      1      × should close with its fade and its presence, and no growth
+      1       Tests  61 failed | 57 passed (118)
+      1        × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+-    hostSheet.insertRule(':host{}');
+-    hostSheet.deleteRule(0);
+== webkit (no-401)
+-- tests/select/select-motion.browser.test.ts
+      2 AssertionError: expected { open: [ '0.138s', '0.348s' ], …(2) } to strictly equal { open: [ '0.138s', '0s' ], …(2) }
+      1 AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+      1 AssertionError: expected [ '0.138s', '0.348s' ] to deeply equal [ '0.138s', '0s' ]
+      1  Test Files  1 failed (1)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+      1      × should open with its fade and no growth
+      1      × should close with its fade and its presence, and no growth
+      1       Tests  4 failed (4)
+
+#### corrected script: chromium layer-out
+== chromium (layer-out)
+-- the built package's and the sources' node rows
+      1 AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+      1  Test Files  1 failed (1)
+      1      × should set the multiplier in two rules, the host sheet’s: initial in an anonymous layer, and 0 under reduced motion
+      1       Tests  1 failed | 3 passed (4)
+-- tests/reduced-motion.browser.test.ts tests/private-properties.browser.test.ts tests/select/select-motion.browser.test.ts
+      4 AssertionError: expected { …(5) } to deeply equal { …(5) }
+      3 AssertionError: expected { …(8) } to deeply equal { …(8) }
+      3 AssertionError: expected { …(3) } to deeply equal { …(3) }
+      3 AssertionError: expected [ …(4) ] to deeply equal []
+      3 AssertionError: expected [ '@check-reveal 212' ] to deeply equal []
+      2 AssertionError: expected { …(4) } to deeply equal { …(4) }
+      2 AssertionError: expected { …(30) } to deeply equal { …(30) }
+      2 AssertionError: expected { …(1) } to deeply equal { …(1) }
+      2 AssertionError: expected { open: [ '0.138s', '0.348s' ], …(2) } to strictly equal { open: [ '0.138s', '0s' ], …(2) }
+      2 AssertionError: expected { 'mx-button --_level': +0, …(6) } to deeply equal { 'mx-button --_level': +0, …(6) }
+      1 AssertionError: expected { …(36) } to deeply equal { …(36) }
+      1 AssertionError: expected { …(21) } to deeply equal { …(21) }
+      1 AssertionError: expected { …(2) } to deeply equal { …(2) }
+      1 AssertionError: expected { …(192) } to deeply equal { …(192) }
+      1 AssertionError: expected { …(15) } to deeply equal { …(15) }
+      1 AssertionError: expected { Object (mx-select::after rotate, mx-select>2:div::before transform, ...) } to deeply equal { 'mx-select::after rotate': +0, …(6) }
+      1 AssertionError: expected { Object (mx-navigation-rail inline-size) } to deeply equal { Object (mx-navigation-rail inline-size) }
+      1 AssertionError: expected { 'mx-menu opacity': 138, …(3) } to deeply equal { 'mx-menu opacity': 138, …(3) }
+      1 AssertionError: expected { 'mx-list-item --_level': 568 } to deeply equal { 'mx-list-item --_level': +0 }
+      1 AssertionError: expected { 'mx-fab --_level': 348, …(5) } to deeply equal { 'mx-fab --_level': +0, …(5) }
+      1 AssertionError: expected { 'mx-fab --_level': 348, …(2) } to deeply equal { 'mx-fab --_level': +0, …(2) }
+      1 AssertionError: expected { 'mx-fab --_level': 1000, …(5) } to deeply equal { 'mx-fab --_level': +0, …(5) }
+      1 AssertionError: expected { 'mx-fab --_level': '6', …(14) } to deeply equal { 'mx-fab --_level': '8', …(14) }
+      1 AssertionError: expected [ 'transform 348', 'scale 348', …(2) ] to deeply equal []
+      1 AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+      1 AssertionError: expected [ '0.138s', '0.348s' ] to deeply equal [ '0.138s', '0s' ]
+      1 AssertionError: expected [ '--_level 568', …(4) ] to deeply equal []
+      1 AssertionError: expected [ '--_level 348' ] to deeply equal []
+      1  Test Files  2 failed | 1 passed (3)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+      1      × should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+      1      × should open with its fade and no growth
+      1      × should close with its fade and its presence, and no growth
+      1       Tests  61 failed | 57 passed (118)
+      1        × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+      1        × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+
+#### corrected script: chromium rd149-base
+- * The reduced-motion multiplier (`repo:RD-148`, `repo:RD-149`). The build
+- * writes it, with the fallback 1, into each duration and delay that animates
+- * motion, so under the preference motion takes no time while colour and
+- * opacity keep theirs.
+- *
+- * Each host declares it `initial`, so without the preference a multiplier reads
+- * its fallback whatever an ancestor sets. The declaration is in an anonymous
+- * layer, so the unlayered media rule wins over it under the preference,
+- * whatever the order of the two rules. The media rule is the package's one rule
+- * that gives the multiplier a value. `useCore` changes this sheet at each
+- * change of the preference, so a root that connects afterwards reads the media
+- * rule again (#401).
++ * The package's one rule that sets the reduced-motion multiplier
++ * (`repo:RD-148`). The build writes it, with the fallback 1, into each duration
++ * and delay that animates motion, so under the preference motion takes no
++ * time while colour and opacity keep theirs. Nothing sets it otherwise.
++ * `useCore` changes this sheet at each change of the preference, so a root
++ * that connects afterwards reads the media rule again (#401).
+-@layer {
+-  :host {
+-    --_motion: initial;
+-  }
+-}
+== chromium (rd149-base)
+-- the built package's and the sources' node rows
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+      1  Test Files  1 failed (1)
+      1      × should set the multiplier in two rules, the host sheet’s: initial in an anonymous layer, and 0 under reduced motion
+      1       Tests  1 failed | 3 passed (4)
+-- tests/reduced-motion.browser.test.ts tests/private-properties.browser.test.ts tests/select/select-motion.browser.test.ts
+      1 AssertionError: mx-text-field reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-switch-icon-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-switch-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-switch reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-split-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-select reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-radio reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-navigation-rail reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-navigation-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-multiline-text-field reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-menu reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-list-link-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-list-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-list-button-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-link-icon-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-link-fab reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-link-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-linear-progress-indicator reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-icon-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-fab reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-circular-progress-indicator reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-checkbox reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: mx-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+      1 AssertionError: expected [ 'mx-button>0:button border-radius' ] to deeply equal []
+      1  Test Files  2 failed | 1 passed (3)
+      1      × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+      1      × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+      1       Tests  24 failed | 94 passed (118)
+      1        × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0

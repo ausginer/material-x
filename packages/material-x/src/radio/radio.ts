@@ -72,6 +72,8 @@ const RadioConstructor: Composed<
  *   Defaults to `"on"`.
  *
  * @cssprop --md-radio-check-duration - Overrides selection animation duration.
+ *   Under `prefers-reduced-motion: reduce`, the dot appears at once, and its
+ *   colour keeps this duration.
  * @cssprop --md-radio-check-easing - Overrides selection animation easing.
  *
  * @state checked - The radio button is selected.

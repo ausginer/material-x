@@ -1,0 +1,25 @@
+import '../src/checkbox/checkbox.ts';
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+
+it('lists the animations of a check', async () => {
+  const box = document.createElement('mx-checkbox');
+  document.body.append(box);
+  await nextFrame();
+  await userEvent.click(box);
+  const list = () => [document, box.shadowRoot!].flatMap((r) => r.getAnimations()).map((a) => {
+    const e = a.effect as KeyframeEffect;
+    const t = e.target as Element;
+    const name = a instanceof CSSTransition ? a.transitionProperty : a instanceof CSSAnimation ? '@' + a.animationName : 'script:' + e.getKeyframes().flatMap((k) => Object.keys(k)).filter((k) => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join('/');
+    return `${t.localName}.${t.className}${e.pseudoElement ?? ''} ${name} ${e.getComputedTiming().duration} ${a.playState}`;
+  });
+  const first = list();
+  const checked = [box.matches(':state(checked)'), (box as any).checked, box.getAttribute('checked')];
+  await nextFrame();
+  const icon = box.shadowRoot!.querySelectorAll('.icon').length;
+  await new Promise((r) => setTimeout(r, 100));
+  const later = [box.matches(':state(checked)'), (box as any).checked];
+  expect({ later, checked, icon, first, afterFrame: list() }).toEqual({});
+  expect(true).toBe(true);
+});

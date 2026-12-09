@@ -1,0 +1,23 @@
+// Rough per-file Brotli cost of a motion multiplier in material-x's built sheets.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { brotliCompressSync, constants } from 'node:zlib';
+const root = process.argv[2];
+const br = (s) => brotliCompressSync(Buffer.from(s), { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+const keep = /^(opacity|color|[a-z-]*-color|fill|stroke|display|overlay|visibility)$/;
+const M = 'var(--mx-zz,1)';
+function walk(d, out = []) { for (const n of readdirSync(d)) { if (n === 'node_modules' || n === 'src' || n === 'tests' || n.startsWith('.')) continue; const p = join(d, n); if (statSync(p).isDirectory()) walk(p, out); else if (p.endsWith('.js') && !p.endsWith('.map')) out.push(p); } return out; }
+// split top-level commas
+function splitTop(s) { const r = []; let depth = 0, cur = ''; for (const c of s) { if (c === '(') depth++; if (c === ')') depth--; if (c === ',' && depth === 0) { r.push(cur); cur = ''; } else cur += c; } r.push(cur); return r; }
+// first top-level duration token: var(...) or a time
+function mul(seg) { const t = seg.trim(); const m = t.match(/^(\S+)\s+(.*)$/s); if (!m) return seg; const [, prop, rest] = m; if (keep.test(prop)) return seg;
+  // find first top-level var(...) or time in rest
+  let i = rest.search(/var\(|calc\(|\d*\.?\d+m?s/); if (i < 0) return seg; let j = i; if (/^(var|calc)\(/.test(rest.slice(i))) { let d = 0; for (; j < rest.length; j++) { if (rest[j] === '(') d++; if (rest[j] === ')') { d--; if (d === 0) { j++; break; } } } } else { j = i + rest.slice(i).match(/^\d*\.?\d+m?s/)[0].length; }
+  return ` ${prop} ${rest.slice(0, i)}calc(${rest.slice(i, j)}*${M})${rest.slice(j)}`; }
+let tb = 0, ta = 0;
+for (const f of walk(root)) { const src = readFileSync(f, 'utf8'); if (!/(transition|animation):/.test(src)) continue;
+  const out = src.replace(/(transition|animation):([^;}]*)/g, (all, k, v) => k === 'animation' && /infinite/.test(v) ? all : `${k}:${splitTop(v).map(mul).join(',')}`);
+  if (out === src) continue; const b = br(src), a = br(out); tb += b; ta += a; console.log(`${a - b}\t${f.slice(root.length)}`); }
+console.log(`total\t${ta - tb}`);
+const rule = '@media (prefers-reduced-motion:reduce){:host{--mx-zz:0}}';
+console.log('host rule alone', br(rule));

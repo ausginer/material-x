@@ -785,13 +785,14 @@ describe('#265 a return that has no place to go', () => {
     expect(list.querySelector('[data-drag-placeholder]')).toBeNull();
   });
 
-  it('should report what a landing reports without displacement', async () => {
+  it("should skip a landing with no report when the home gap's neighbor left the container (#632)", async () => {
     const { verdict } = await keyPending('y', { landing: landing() });
 
     row('r1').remove();
     verdict.resolve(ReorderResolution.reject());
     await frames(3);
-    expect(faultMessages()).toEqual(['sortable/anchor-outside-container']);
+    expect(faultMessages()).toEqual([]);
+    expect(row('r0').getAnimations()).toEqual([]);
   });
 });
 

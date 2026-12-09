@@ -11,7 +11,7 @@
  * conversion.
  */
 
-import { page } from 'vitest/browser';
+import { commands, page } from 'vitest/browser';
 import preflightRestore from '../preflight-restore.css?raw';
 
 /** Resolves after the next animation frame, so slot/layout updates settle. */
@@ -19,6 +19,24 @@ export async function nextFrame(): Promise<void> {
   await new Promise<void>((resolve) => {
     requestAnimationFrame(() => resolve());
   });
+}
+
+/**
+ * Emulates `prefers-reduced-motion` and resolves once the page has delivered
+ * the change: the query's `change` event has run, so `useCore`'s listener,
+ * whose query was created first, has run before it. With the setting already
+ * in force, it resolves at once.
+ */
+export async function setReducedMotion(reduced: boolean): Promise<void> {
+  const query = matchMedia('(prefers-reduced-motion: reduce)');
+  const changed =
+    query.matches !== reduced &&
+    new Promise<void>((resolve) => {
+      query.addEventListener('change', () => resolve(), { once: true });
+    });
+
+  await commands.emulateReducedMotion(reduced);
+  await changed;
 }
 
 /**

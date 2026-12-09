@@ -1,0 +1,27 @@
+# .plan/github-star-count-1/witnesses.sh (head; varying; base varying) and probes/no-share.sh at a34aeb4d2, slot c, after rebuilding vite-custom-element-assets at the head
+== snapshot rows at a34aeb4d2
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+ packages/site/src/github.ts | 1 +
+ 1 file changed, 1 insertion(+)
+== snapshot rows (varying) at a34aeb4d2
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+ packages/site/src/github.ts                    | 14 ++------------
+ packages/site/tests/support/build-site.node.ts |  7 -------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+== snapshot rows (base varying) at a34aeb4d2
+     × should leave each page of the site, without what it adds, as Astro wrote it
+     × should serialize the site to the same bytes a second time
+     × should serialize the site to the same bytes with the network available
+ Test Files  1 failed (1)
+      Tests  3 failed | 27 passed (30)
+ packages/site/src/github.ts                    | 1 +
+ packages/site/tests/support/build-site.node.ts | 3 ---
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+== snapshot rows (no-share varying) at a34aeb4d2
+     × should leave each page of the site, without what it adds, as Astro wrote it
+     × should serialize the site to the same bytes a second time
+     × should serialize the site to the same bytes with the network available
+ Test Files  1 failed (1)
+      Tests  3 failed | 27 passed (30)

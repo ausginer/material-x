@@ -1,0 +1,225 @@
+# Recheck of #646 at e772be5bc: local runs in slot h, one engine at a time with nothing else running
+# Script: ../probes/recheck-mutate.py, from the repository's root.
+#   python3 -I $P node unmutated,OLDVISITOR
+#   python3 -I $P browser chromium unmutated
+#   python3 -I $P browser chromium,firefox,webkit NOVISITOR
+#   python3 -I $P select 20
+# NOVISITOR: transform.ts without createMotionVisitor. OLDVISITOR: motion.ts as at 931f3e172. Each state rebuilds the plugin.
+
+## unmutated: vite-custom-element-assets tests/motion.node.test.ts
+  node: exit 0; Test Files 1 passed (1); Tests 24 passed (24)
+
+## OLDVISITOR: vite-custom-element-assets tests/motion.node.test.ts
+  node: exit 1; Test Files 1 failed (1); Tests 4 failed | 20 passed (24)
+    × repo:RD-148 the motion multiplier > a transition > should multiply a transition in @starting-style nested in a style rule
+    × repo:RD-148 the motion multiplier > a transition > should multiply a transition in the declarations of a conditional rule nested in a style rule
+    × repo:RD-148 the motion multiplier > an animation > should class an animation by the properties that its keyframes animate, not by their easing
+    × repo:RD-148 the motion multiplier > what it fails the build on > should fail on a duration longhand in nested declarations that name no properties, naming the file and the declaration
+
+start 2026-12-08T22:24:50Z
+## unmutated: tests/reduced-motion.browser.test.ts tests/select/select-motion.browser.test.ts
+  chromium: exit 0; Test Files 2 passed (2); Tests 67 passed (67)
+
+## NOVISITOR: tests/reduced-motion.browser.test.ts tests/select/select-motion.browser.test.ts
+  chromium: exit 1; Test Files 2 failed (2); Tests 60 failed | 7 passed (67)
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it checks a checkbox
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it focuses a text field
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it hovers a FAB
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it lifts a sortable list item with a point…
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it moves a sortable list item with an arro…
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it presses a button
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button elevated’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button filled’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button outlined’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button text, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button text’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button tonal’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab extended, open’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab, hovered’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-menu’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-radio, checked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-select’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-sortable-list item’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-split-button, closed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-split-button, open’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-switch’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field, focused’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it checks a checkbox
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it focuses a text field
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it hovers a FAB
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it lifts a sortable list item with a point…
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it moves a sortable list item with an arro…
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it presses a button
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at a press of mx-button of an element connected after the change (#401)
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at each check of mx-checkbox, without a reconnect
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at each press of mx-button, without a reconnect
+    × mx-select reduced motion > should close with its fade and its presence, and no growth
+    × mx-select reduced motion > should open with its fade and no growth
+    × mx-select reduced motion > should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+  firefox: exit 1; Test Files 2 failed (2); Tests 60 failed | 7 passed (67)
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it checks a checkbox
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it focuses a text field
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it hovers a FAB
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it lifts a sortable list item with a point…
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it moves a sortable list item with an arro…
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it presses a button
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button elevated’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button filled’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button outlined’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button text, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button text’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button tonal’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab extended, open’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab, hovered’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-menu’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-radio, checked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-select’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-sortable-list item’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-split-button, closed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-split-button, open’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-switch’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field, focused’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it checks a checkbox
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it focuses a text field
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it hovers a FAB
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it lifts a sortable list item with a point…
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it moves a sortable list item with an arro…
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it presses a button
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at a press of mx-button of an element connected after the change (#401)
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at each check of mx-checkbox, without a reconnect
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at each press of mx-button, without a reconnect
+    × mx-select reduced motion > should close with its fade and its presence, and no growth
+    × mx-select reduced motion > should open with its fade and no growth
+    × mx-select reduced motion > should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+  webkit: exit 1; Test Files 2 failed (2); Tests 60 failed | 7 passed (67)
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it checks a checkbox
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it focuses a text field
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it hovers a FAB
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it lifts a sortable list item with a point…
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it moves a sortable list item with an arro…
+    × #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it presses a button
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button elevated’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button filled’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button outlined’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button text, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button text’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-button tonal’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab extended, open’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-fab, hovered’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-menu’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-radio, checked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-select’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-sortable-list item’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-split-button, closed’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-split-button, open’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-switch’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for mx-text-field, focused’s motion, and keep its colour’s
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 1: the computed durations > should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it checks a checkbox
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it focuses a text field
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it hovers a FAB
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it lifts a sortable list item with a point…
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it moves a sortable list item with an arro…
+    × #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it presses a button
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at a press of mx-button of an element connected after the change (#401)
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at each check of mx-checkbox, without a reconnect
+    × #183 reduced motion > property 3: a change of the preference > should follow the preference at each press of mx-button, without a reconnect
+    × mx-select reduced motion > should close with its fade and its presence, and no growth
+    × mx-select reduced motion > should open with its fade and no growth
+    × mx-select reduced motion > should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+
+## the select rows in WebKit, 20 runs
+  passed 20 of 20
+done 2026-12-08T22:27:11Z
+
+
+# The remediated visitor on nested and keyframe forms: ../probes/recheck-visitor-probe.ts.txt, through transform with --_motion
+mediaNested: :host { color: red; @media (width >= 1px) { transition: scale 1s; transition-duration: calc(1s * var(--_motion, 1)); } }
+supportsNested: :host { color: red; @supports (display: grid) { transition: scale 1s; transition-duration: calc(1s * var(--_motion, 1)); } }
+containerNested: :host { color: red; @container (width > 1px) { transition: scale 1s; transition-duration: calc(1s * var(--_motion, 1)); } }
+nestedInNestedStyle: :host { & .a { color: red; @media (width >= 1px) { transition: scale 1s; transition-duration: calc(1s * var(--_motion, 1)); } } }
+nestedColour: :host { color: red; @media (width >= 1px) { transition: color 1s; } }
+nestedAnimationFade: @keyframes f { to { opacity: 0; } } :host { color: red; @media (width >= 1px) { animation: 1s f; } }
+nestedDurationParentNames: ERROR probe.css: a rule that names no properties can't be classified, in "transition-duration: 1s"
+nestedPropertyOnly: :host { transition: opacity 1s; @media (width >= 1px) { transition-property: scale; } }
+topLevelPropertyOnly: :host { transition: opacity 1s; } :host(:hover) { transition-property: scale; }
+keyframesEasingOnly: @keyframes e { from { animation-timing-function: ease-in; } } :host { animation: 1s e; }
+keyframesFadeComposition: @keyframes g { from { opacity: 0; animation-composition: add; } } :host { animation: 1s g; }
+keyframesMotionEasing: @keyframes h { from { animation-timing-function: ease-in; scale: 0; } } :host { animation: 1s h; animation-duration: calc(1s * var(--_motion, 1)); }

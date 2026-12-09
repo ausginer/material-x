@@ -1,0 +1,97 @@
+diff --git a/packages/material-x/tests/reduced-motion.browser.test.ts b/packages/material-x/tests/reduced-motion.browser.test.ts
+index f0651adee..d7bc13ee7 100644
+--- a/packages/material-x/tests/reduced-motion.browser.test.ts
++++ b/packages/material-x/tests/reduced-motion.browser.test.ts
+@@ -175,12 +175,64 @@ async function focus(element: HTMLElement): Promise<void> {
+   await userEvent.click(element);
+ }
+ 
++const PROBE_SHEET = new CSSStyleSheet();
++PROBE_SHEET.replaceSync('@media (prefers-reduced-motion: reduce) { .rm-light { --d: 0; } }');
++document.adoptedStyleSheets = [...document.adoptedStyleSheets, PROBE_SHEET];
++const PROBE_SHADOW = new CSSStyleSheet();
++PROBE_SHADOW.replaceSync('@media (prefers-reduced-motion: reduce) { :host { --m: 0; } }');
++customElements.define('x-rm-probe', class extends HTMLElement {
++  constructor() { super(); this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [PROBE_SHADOW]; }
++});
++let lastDiag = '';
++function diag(element: Element, when: string): string {
++  const light = document.createElement('div');
++  light.className = 'rm-light';
++  const probe = document.createElement('x-rm-probe');
++  document.body.append(light, probe);
++  const out = {
++    when,
++    t: Math.round(performance.now()),
++    matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
++    host: getComputedStyle(element).getPropertyValue('--_motion').trim(),
++    light: getComputedStyle(light).getPropertyValue('--d').trim(),
++    probe: getComputedStyle(probe).getPropertyValue('--m').trim(),
++  };
++  light.remove();
++  probe.remove();
++  return JSON.stringify(out);
++}
++
+ /** The case's element in its state, and its durations. */
+ async function durationsOf(c: Case): Promise<Record<string, number>> {
+   const element = c.mount();
++  const atMount = diag(element, 'mount');
+   await nextFrame();
+   await c.act?.(element);
+   const reading = readDurations(element);
++  const atRead = diag(element, 'read');
++  await nextFrame();
++  lastDiag = `${atMount} ${atRead} ${diag(element, 'frame-later')}`;
++  if (matchMedia('(prefers-reduced-motion: reduce)').matches && getComputedStyle(element).getPropertyValue('--_motion').trim() !== '0') {
++    const other = document.createElement('mx-button');
++    other.textContent = 'x';
++    const twin = element.cloneNode(true) as HTMLElement;
++    document.body.append(other, twin);
++    const extra: Record<string, string> = {
++      button: getComputedStyle(other).getPropertyValue('--_motion').trim(),
++      twin: getComputedStyle(twin).getPropertyValue('--_motion').trim(),
++      sheets: String(element.shadowRoot?.adoptedStyleSheets.length),
++      hostSheetHasMedia: String(element.shadowRoot?.adoptedStyleSheets.some((sh) => [...sh.cssRules].some((r) => r.cssText.includes('prefers-reduced-motion')))),
++    };
++    await new Promise((r) => setTimeout(r, 300));
++    extra['after300ms'] = getComputedStyle(element).getPropertyValue('--_motion').trim();
++    const hs = element.shadowRoot!.adoptedStyleSheets.find((sh) => [...sh.cssRules].some((r) => r.cssText.includes('prefers-reduced-motion')))!;
++    hs.insertRule(':host{}');
++    hs.deleteRule(0);
++    extra['afterSheetTouch'] = getComputedStyle(element).getPropertyValue('--_motion').trim();
++    other.remove();
++    twin.remove();
++    lastDiag += ` STALE ${JSON.stringify(extra)}`;
++  }
+   await commands.pointerRelease().catch(() => {});
+   document.body.replaceChildren();
+ 
+@@ -559,8 +611,13 @@ const INTERACTIONS: readonly Interaction[] = [
+ async function motionAfter(interaction: Interaction): Promise<string[]> {
+   const element = interaction.mount();
+   await nextFrame();
++  const atMount = diag(element, 'mount');
+   await interaction.act(element);
+   const motion = motionIn(interaction.target?.(element) ?? element);
++  if (motion.length > 0 && matchMedia('(prefers-reduced-motion: reduce)').matches) {
++    const hosts = [element, ...element.querySelectorAll('*')].filter((e) => e.shadowRoot).map((e) => `${e.localName}=${getComputedStyle(e).getPropertyValue('--_motion').trim()}`);
++    console.log(`RMDIAG2 ${interaction.name} ${atMount} ${diag(element, 'after-act')} hosts=${hosts.join(',')} motion=${JSON.stringify(motion)}`);
++  }
+   await commands.pointerRelease().catch(() => {});
+   document.body.replaceChildren();
+ 
+@@ -631,9 +688,13 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
+       async (c) => {
+         await setReducedMotion(true);
+         const reduced = await durationsOf(c);
++        const reducedDiag = lastDiag;
+         await setReducedMotion(false);
+         const plain = await durationsOf(c);
+         const expected = keysOf(plain, c.expects);
++        if (JSON.stringify(compareReadings(reduced, plain)[0]) !== JSON.stringify(compareReadings(reduced, plain)[1])) {
++          console.log(`RMDIAG ${c.name} ${reducedDiag} DIFF ${JSON.stringify(compareReadings(reduced, plain))}`);
++        }
+ 
+         expect(expected.map((key) => plain[key]! > 0)).toContain(true);
+         const [actual, wanted] = compareReadings(reduced, plain);

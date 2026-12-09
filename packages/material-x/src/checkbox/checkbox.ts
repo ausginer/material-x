@@ -86,7 +86,8 @@ const CheckboxConstructor: Composed<
  *   Defaults to `"on"`.
  *
  * @cssprop --md-checkbox-check-duration - Overrides check/indeterminate animation
- *   duration.
+ *   duration. Under `prefers-reduced-motion: reduce`, the mark appears at once,
+ *   and the colours keep this duration.
  * @cssprop --md-checkbox-check-easing - Overrides check/indeterminate animation
  *   easing.
  *

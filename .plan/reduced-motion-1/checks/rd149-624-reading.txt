@@ -1,0 +1,122 @@
+# repo:RD-149 property 2, read in Chromium on 235fac8f3, a local merge of material-x/reduced-motion-1 at 5f90ab761 with #624's head 52b582170 (origin/material-x/private-props-declared-1), not pushed. core rebuilt on the merge.
+# #624's check: packages/material-x/tests/private-properties.browser.test.ts as at 52b582170; it names no --_motion exception (grep -c _motion: 0).
+# Probe: ../probes/motion-readers.browser.test.ts.txt, copied to packages/material-x/tests/ for the run, lists the elements whose adopted sheets read var(--_motion).
+
+## 1. The merge as it is: MX_TEST_ENGINES=chromium vitest run --project 'browser*' --reporter=verbose tests/private-properties.browser.test.ts tests/motion-readers.browser.test.ts
+READERS ["mx-button","mx-checkbox","mx-circular-progress-indicator","mx-fab","mx-icon-button","mx-linear-progress-indicator","mx-link-button","mx-link-fab","mx-link-icon-button","mx-list-button-item","mx-list-item","mx-list-link-item","mx-menu","mx-multiline-text-field","mx-navigation-item","mx-navigation-rail","mx-radio","mx-select","mx-split-button","mx-switch","mx-switch-button","mx-switch-icon-button","mx-text-field"]
+ALL 41
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-top-app-bar every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-divider every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-badge every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-sortable-list every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+ Test Files  2 passed (2)
+      Tests  50 passed (50)
+
+## 2. The same merge, the host sheet's @layer { :host { --_motion: initial } } block removed: tests/private-properties.browser.test.ts
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-card every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu-item every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-divider every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-loading-indicator every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-view every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-badge every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-option every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-slider every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-top-app-bar every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-bar every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-connected-button-group every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-card every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-group every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button-card every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-search-bar every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+ ✓ |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-sortable-list every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+ × |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+ Test Files  1 failed (1)
+      Tests  23 failed | 26 passed (49)
+
+# What each failure names (each AssertionError is printed twice):
+AssertionError: mx-button: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-checkbox: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-circular-progress-indicator: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-fab: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-icon-button: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-linear-progress-indicator: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-link-button: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-link-fab: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-link-icon-button: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-list-button-item: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-list-item: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-list-link-item: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-menu: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-multiline-text-field: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-navigation-item: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-navigation-rail: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-radio: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-select: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-split-button: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-switch-button: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-switch-icon-button: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-switch: expected [ '--_motion' ] to deeply equal []
+AssertionError: mx-text-field: expected [ '--_motion' ] to deeply equal []
+
+# The failing elements equal the probe's READERS list: True (23 of 41).

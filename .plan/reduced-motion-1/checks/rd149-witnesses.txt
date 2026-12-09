@@ -1,0 +1,171 @@
+# .plan/reduced-motion-1/witnesses.sh at 5f90ab761, slot h, from the worktree's root, one run each.
+
+$ witnesses.sh chromium
+== chromium
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  466 passed (466)
+
+$ witnesses.sh firefox
+== firefox
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  446 passed | 20 skipped (466)
+
+$ witnesses.sh webkit
+== webkit
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  445 passed | 21 skipped (466)
+
+$ witnesses.sh chromium rd149-base
+ .../src/core/styles/host/host.styles.css           | 24 ++++++----------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
+== chromium (rd149-base)
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+     × should set the multiplier in two rules, the host sheet’s: initial in an anonymous layer, and 0 under reduced motion
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+       × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 465 passed (466)
+
+$ witnesses.sh chromium layer-out
+ packages/material-x/src/core/styles/host/host.styles.css | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+== chromium (layer-out)
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+     × should set the multiplier in two rules, the host sheet’s: initial in an anonymous layer, and 0 under reduced motion
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should start no motion that takes time when it moves a sortable list item with an arro…
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it checks a checkbox
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a point…
+       × should rest at once where its animations end when it moves a sortable list item with an arro…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should change the value at once
+       × should change the wave at once
+       × should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should change the value and the amplitude at once
+       × should change a flat indicator's value at once
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should run no transition of the handle when checked changes
+       × should run no transition of the handle when pressed
+       × should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+     × should show the full indicator at once with reduced motion
+     × should change its width at once with reduced motion
+ Test Files  7 failed | 5 passed (12)
+      Tests  71 failed | 395 passed (466)
+
+$ witnesses.sh chromium source-name
+ packages/vite-custom-element-assets/src/css/css.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium (source-name)
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+     × should name, in each multiplier of each sheet, the property that the host sheet’s two rules set
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  466 passed (466)
+
+# The RD-149 ancestor row alone, with host.styles.css as at e772be5bc and nothing else changed, before the commit, in each engine:
+== chromium, host sheet at e772be5bc
+       × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0 177ms
+AssertionError: expected [ 'mx-button>0:button border-radius' ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 64 skipped (65)
+== firefox, host sheet at e772be5bc
+       × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0 207ms
+AssertionError: expected [ 'mx-button>0:button border-radius' ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 64 skipped (65)
+== webkit, host sheet at e772be5bc
+       × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0 208ms
+AssertionError: expected [ 'mx-button>0:button border-radius' ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 64 skipped (65)

@@ -123,13 +123,3 @@ slot {
     outline-offset: -1px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  :host {
-    transition-duration: 0s;
-  }
-
-  :host(:popover-open) {
-    animation-duration: 0s;
-  }
-}

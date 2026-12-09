@@ -1,0 +1,383 @@
+# The reviewer's mutations, slot h at 931f3e172, 2026-12-08: ../probes/mutations.sh <engine> <mutation>
+# One engine at a time, nothing else running. Each run's 'N file changed' line is printed before its '==' header.
+# 'none' runs the broader affected set; the mutations run the reduced-motion files and tests/core/animations.
+
+== chromium (none)
+ Test Files  47 passed (47)
+      Tests  1541 passed | 1 skipped (1542)
+ packages/vite-custom-element-assets/src/css/transform.ts | 1 -
+ 1 file changed, 1 deletion(-)
+== chromium (no-visitor)
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should start no motion that takes time when it moves a sortable list item with an arro…
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a point…
+       × should rest at once where its animations end when it moves a sortable list item with an arro…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should change the value and the amplitude at once
+       × should change a flat indicator's value at once
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should change the value at once
+       × should change the wave at once
+       × should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+       × should run no transition of the handle when checked changes
+       × should run no transition of the handle when pressed
+       × should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+     × should show the full indicator at once with reduced motion
+     × should change its width at once with reduced motion
+ Test Files  7 failed | 6 passed (13)
+      Tests  67 failed | 215 passed (282)
+ packages/material-x/src/core/animations/ripple/ripple.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium (ripple-reduce)
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should scale and drift in no time, and fade in 150 ms, under reduced motion
+ Test Files  1 failed | 12 passed (13)
+      Tests  8 failed | 274 passed (282)
+ packages/material-x/src/core/animations/ripple/ripple.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium (ripple-minimum)
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion true
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion false
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 280 passed (282)
+ packages/material-x/src/core/utils/useCore.ts | 7 -------
+ 1 file changed, 7 deletions(-)
+== chromium (no-401-listener)
+ Test Files  13 passed (13)
+      Tests  282 passed (282)
+ packages/material-x/src/menu/styles/default/main.styles.css | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+== chromium (menu-reduce-rule)
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ Test Files  2 failed | 11 passed (13)
+      Tests  5 failed | 277 passed (282)
+== firefox (none)
+ Test Files  47 passed (47)
+      Tests  1467 passed | 1 expected fail | 74 skipped (1542)
+ packages/vite-custom-element-assets/src/css/transform.ts | 1 -
+ 1 file changed, 1 deletion(-)
+== firefox (no-visitor)
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should start no motion that takes time when it moves a sortable list item with an arro…
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a point…
+       × should rest at once where its animations end when it moves a sortable list item with an arro…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should change the value at once
+       × should change the wave at once
+       × should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should change the value and the amplitude at once
+       × should change a flat indicator's value at once
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should run no transition of the handle when checked changes
+       × should run no transition of the handle when pressed
+       × should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+     × should change its width at once with reduced motion
+     × should show the full indicator at once with reduced motion
+ Test Files  7 failed | 6 passed (13)
+      Tests  67 failed | 209 passed | 6 skipped (282)
+ packages/material-x/src/core/animations/ripple/ripple.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== firefox (ripple-reduce)
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should scale and drift in no time, and fade in 150 ms, under reduced motion
+ Test Files  1 failed | 12 passed (13)
+      Tests  8 failed | 268 passed | 6 skipped (282)
+ packages/material-x/src/core/animations/ripple/ripple.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== firefox (ripple-minimum)
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion true
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion false
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 274 passed | 6 skipped (282)
+ packages/material-x/src/core/utils/useCore.ts | 7 -------
+ 1 file changed, 7 deletions(-)
+== firefox (no-401-listener)
+ Test Files  13 passed (13)
+      Tests  276 passed | 6 skipped (282)
+ packages/material-x/src/menu/styles/default/main.styles.css | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+== firefox (menu-reduce-rule)
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ Test Files  2 failed | 11 passed (13)
+      Tests  5 failed | 271 passed | 6 skipped (282)
+== webkit (none)
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ Test Files  1 failed | 46 passed (47)
+      Tests  1 failed | 1461 passed | 3 expected fail | 77 skipped (1542)
+ packages/vite-custom-element-assets/src/css/transform.ts | 1 -
+ 1 file changed, 1 deletion(-)
+== webkit (no-visitor)
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should start no motion that takes time when it moves a sortable list item with an arro…
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a point…
+       × should rest at once where its animations end when it moves a sortable list item with an arro…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should change the value at once
+       × should change the wave at once
+       × should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should change the value and the amplitude at once
+       × should change a flat indicator's value at once
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should run no transition of the handle when checked changes
+       × should run no transition of the handle when pressed
+       × should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+     × should change its width at once with reduced motion
+     × should show the full indicator at once with reduced motion
+ Test Files  7 failed | 6 passed (13)
+      Tests  67 failed | 208 passed | 7 skipped (282)
+ packages/material-x/src/core/animations/ripple/ripple.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit (ripple-reduce)
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should scale and drift in no time, and fade in 150 ms, under reduced motion
+ Test Files  1 failed | 12 passed (13)
+      Tests  8 failed | 267 passed | 7 skipped (282)
+ packages/material-x/src/core/animations/ripple/ripple.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit (ripple-minimum)
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion true
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion false
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 273 passed | 7 skipped (282)
+ packages/material-x/src/core/utils/useCore.ts | 7 -------
+ 1 file changed, 7 deletions(-)
+== webkit (no-401-listener)
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it moves a sortable list item with an arro…
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+       × should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ Test Files  5 failed | 8 passed (13)
+      Tests  48 failed | 227 passed | 7 skipped (282)
+ packages/material-x/src/menu/styles/default/main.styles.css | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+== webkit (menu-reduce-rule)
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ Test Files  2 failed | 11 passed (13)
+      Tests  5 failed | 270 passed | 7 skipped (282)

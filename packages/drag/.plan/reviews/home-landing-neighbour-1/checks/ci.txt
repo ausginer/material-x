@@ -1,0 +1,30 @@
+# verify run 48185948698 on e9e51aafb6f49e756aaefac3d87494ad4b377f76, event pull_request, concluded success
+mode: full, because e9e51aafb6f49e756aaefac3d87494ad4b377f76's message carries no [noci]
+
+## chromium (job 147901302102)
+ ✓  browser/material-x (chromium)  tests/list/sortable-list.browser.test.ts (234 tests)
+ ✓  browser/drag (chromium)  tests/landing.browser.test.ts (56 tests)
+ ✓  browser/drag (chromium)  tests/displacement.browser.test.ts (140 tests)
+ ✓  consumer/drag (chromium)  tests/landing.browser.test.ts (56 tests)
+ ✓  consumer/drag (chromium)  tests/displacement.browser.test.ts (140 tests)
+ ✓  node/drag  tests/size.node.test.ts (21 tests | 10 skipped)
+ Test Files  320 passed (320)
+      Tests  10758 passed | 25 skipped (10783)
+
+## firefox (job 147901302028)
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  browser/drag/firefox (firefox)  tests/landing.browser.test.ts (56 tests)
+ ✓  browser/drag/firefox (firefox)  tests/displacement.browser.test.ts (140 tests)
+ ✓  consumer/drag/firefox (firefox)  tests/landing.browser.test.ts (56 tests)
+ ✓  consumer/drag/firefox (firefox)  tests/displacement.browser.test.ts (140 tests)
+ Test Files  224 passed | 1 skipped (225)
+      Tests  8365 passed | 1 expected fail | 373 skipped (8739)
+
+## webkit (job 147901302002)
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  browser/drag/webkit (webkit)  tests/landing.browser.test.ts (56 tests)
+ ✓  browser/drag/webkit (webkit)  tests/displacement.browser.test.ts (140 tests)
+ ✓  consumer/drag/webkit (webkit)  tests/landing.browser.test.ts (56 tests)
+ ✓  consumer/drag/webkit (webkit)  tests/displacement.browser.test.ts (140 tests)
+ Test Files  223 passed | 2 skipped (225)
+      Tests  8133 passed | 3 expected fail | 603 skipped (8739)

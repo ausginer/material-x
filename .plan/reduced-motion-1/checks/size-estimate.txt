@@ -1,0 +1,25 @@
+# The probe ../probes/size-estimate.mjs.txt, run (as a .mjs copy) by the architect on 2026-12-07 in slot h, over material-x's built package
+# from material-x/prerender-links-1 at e67207a78, whose material-x sources equal origin/main's at ac309bf46 (git diff ac309bf46 e67207a78 -- packages/material-x/src is empty: yes).
+# An estimate, not a size reading: each built sheet module is compressed alone (Brotli 11), before and after a regex
+# writes calc(<first duration>*var(--mx-zz,1)) into each motion segment of a transition or animation shorthand.
+# It skips infinite animations, the longhands of the text field label and the switch's handle, the ripple's script, and the
+# hand-written reduce rules that the unit removes. Bytes, after minus before, per module:
+-10	progress-indicator/styles/linear/main.css.js
+host rule alone 60
+total	210
+1	list/styles/item/main.css.js
+5	radio/styles/default/main.css.js
+7	list/styles/item/interactive-box.css.js
+8	fab/styles/extended/main.css.js
+9	progress-indicator/styles/circular/main.css.js
+9	switch/styles/default/main.css.js
+14	navigation/styles/item/main.css.js
+16	fab/styles/default/main.css.js
+16	select/styles/default/main.css.js
+17	button/styles/split/main.css.js
+17	navigation/styles/rail/main.css.js
+17	text-field/styles/default/main.css.js
+19	core/animations/notched-outline/notched-outline.ctr.css.js
+20	button/styles/default/main.css.js
+22	checkbox/styles/default/main.css.js
+23	menu/styles/default/main.css.js

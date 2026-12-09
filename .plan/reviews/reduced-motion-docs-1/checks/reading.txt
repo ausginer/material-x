@@ -1,0 +1,39 @@
+# Read at #646's head 9f052023a (origin/material-x/reduced-motion-1), which #647 merges after
+
+## The draft in #646's checks/accessibility-rd148.diff against #647's added lines
+7c7
+< +- Safari runs no row that needs the preference, which it can't emulate (`repo:RD-12` property 5).
+---
+> +- Safari's driver can't emulate the preference, so the rows that set it run only in Playwright's engines (`repo:RD-12` property 5).
+
+## emulateReducedMotion, packages/material-x/tests/support/input-commands.node.ts
+126:  emulateReducedMotion: defineBrowserCommand<[boolean]>(
+127-    async (context, reduced): Promise<void> => {
+128-      const { provider, page } = context as unknown as Context;
+129-
+130-      if (provider.name !== 'playwright') {
+131-        throw new Error('emulateReducedMotion needs Playwright');
+132-      }
+
+## Each test file that sets the preference, directly or through setReducedMotion, and its engine conditions
+-- packages/material-x/tests/list/sortable-list.browser.test.ts
+542:  it.skipIf(server.provider !== 'playwright')(
+660:  it.skipIf(server.browser === 'webkit').each(PLACES)(
+682:  it.skipIf(server.browser === 'firefox').each(PLACES)(
+3101:  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
+3332:describe.runIf(server.browser === 'chromium')('mx-sortable-list touch', () => {
+-- packages/material-x/tests/loading-indicator/loading-indicator.browser.test.ts
+-- packages/material-x/tests/navigation/navigation-item-reduced-motion.browser.test.ts
+-- packages/material-x/tests/navigation/navigation-rail-reduced-motion.browser.test.ts
+-- packages/material-x/tests/progress-indicator/circular-progress-indicator.browser.test.ts
+686:    it.skipIf(server.browser === 'webkit')(
+-- packages/material-x/tests/progress-indicator/linear-progress-indicator.browser.test.ts
+-- packages/material-x/tests/reduced-motion.browser.test.ts
+627:describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
+-- packages/material-x/tests/select/select-motion.browser.test.ts
+-- packages/material-x/tests/slider/slider.browser.test.ts
+587:describe.runIf(server.browser === 'chromium')('mx-slider touch', () => {
+1572:describe.runIf(server.browser === 'chromium')(
+2150:describe.skipIf(server.provider !== 'playwright')(
+-- packages/material-x/tests/switch/switch-motion.browser.test.ts
+105:  describe.skipIf(server.browser === 'safari')('under reduced motion', () => {

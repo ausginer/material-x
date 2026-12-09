@@ -267,16 +267,12 @@ path {
 }
 
 /*
- * Only the indeterminate lines show activity: a change of the value or of the
- * amplitude takes no time, and the wave doesn't travel.
+ * Only the indeterminate lines show activity, and the wave doesn't travel
+ * (`repo:RD-84` property 4). A change of the value or of the amplitude takes no
+ * time through the host sheet's multiplier (`repo:RD-148`).
  */
 @media (prefers-reduced-motion: reduce) {
-  .indicator {
-    transition: none;
-  }
-
   :host(:state(wavy)) .indicator {
-    transition: none;
     animation: none;
   }
 

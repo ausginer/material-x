@@ -256,13 +256,6 @@ slot {
   color: var(--_icon-color);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .handle,
-  .handle::before {
-    transition-duration: 0s;
-  }
-}
-
 /*
  * The platform's colours would paint the track and the handle `Canvas`, so the
  * switch sets system colours itself, the focus ring's included: selection

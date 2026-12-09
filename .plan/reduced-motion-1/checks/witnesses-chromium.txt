@@ -1,0 +1,200 @@
+# .plan/reduced-motion-1/witnesses.sh from the repository's root, slot h, at 4aa767ab1. Chromium: the base, the head and the two mutations.
+== chromium (base)
+-- the visitor's node rows
+       × should multiply the duration and the delay of each motion segment of a shorthand, and no other
+       × should multiply the motion items of the longhands, and no other
+       × should follow a shorthand of parsed times with the longhands that carry the multiplier
+       × should class a shorthand by a transition-property after it in the same rule
+       × should write one duration over motion and a colour once for each property
+       × should write the name that it is given
+       × should multiply the duration and the delay of each motion segment of a shorthand, and no other
+       × should multiply the motion items of the longhands, and no other
+       × should follow a shorthand of parsed times with the longhands that carry the multiplier
+       × should class an animation by @keyframes in a nested rule
+       × should fail on a transition of all, naming the file and the declaration
+       × should fail on a transition whose rule names no property, naming the file and the declaration
+       × should fail on a segment that is one var(), naming the file and the declaration
+       × should fail on an animation whose @keyframes are not in the sheet, naming the file and the declaration
+       × should fail on a duration longhand in a rule that names no properties, naming the file and the declaration
+       × should fail on a delay longhand in a rule that names no animations, naming the file and the declaration
+ Test Files  1 failed (1)
+      Tests  16 failed | 4 passed (20)
+-- the built package's and the sources' node rows
+     × should set the multiplier in one rule, the host sheet’s, to 0 under reduced motion
+     × should name, in each multiplier of each sheet, the property that the host rule sets
+     × should keep a reduced-motion rule only in the host sheet and the indicators’ sheets
+     × should name the multiplier in no source sheet but the host sheet
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should start no motion that takes time when it moves a sortable list item with an arro…
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a point…
+       × should rest at once where its animations end when it moves a sortable list item with an arro…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should scale and drift in no time, and fade in 150 ms, under reduced motion
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion true
+       × should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion false
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+ Test Files  2 failed | 10 passed (12)
+      Tests  54 failed | 411 passed (465)
+== chromium
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  465 passed (465)
+== chromium (no-visitor)
+-- the visitor's node rows
+       × should multiply the duration and the delay of each motion segment of a shorthand, and no other
+       × should multiply the motion items of the longhands, and no other
+       × should follow a shorthand of parsed times with the longhands that carry the multiplier
+       × should class a shorthand by a transition-property after it in the same rule
+       × should write one duration over motion and a colour once for each property
+       × should write the name that it is given
+       × should multiply the duration and the delay of each motion segment of a shorthand, and no other
+       × should multiply the motion items of the longhands, and no other
+       × should follow a shorthand of parsed times with the longhands that carry the multiplier
+       × should class an animation by @keyframes in a nested rule
+       × should fail on a transition of all, naming the file and the declaration
+       × should fail on a transition whose rule names no property, naming the file and the declaration
+       × should fail on a segment that is one var(), naming the file and the declaration
+       × should fail on an animation whose @keyframes are not in the sheet, naming the file and the declaration
+       × should fail on a duration longhand in a rule that names no properties, naming the file and the declaration
+       × should fail on a delay longhand in a rule that names no animations, naming the file and the declaration
+ Test Files  1 failed (1)
+      Tests  16 failed | 4 passed (20)
+-- the built package's and the sources' node rows
+     × should name, in each multiplier of each sheet, the property that the host rule sets
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a va…’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a …’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a point…
+       × should start no motion that takes time when it moves a sortable list item with an arro…
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a point…
+       × should rest at once where its animations end when it moves a sortable list item with an arro…
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should change the value at once
+       × should change the wave at once
+       × should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       × should change the value and the amplitude at once
+       × should change a flat indicator's value at once
+       × should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+     × should open with its fade and no growth
+     × should close with its fade and its presence, and no growth
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+       × should run no transition of the handle when checked changes
+       × should run no transition of the handle when pressed
+       × should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+     × should change its width at once with reduced motion
+     × should show the full indicator at once with reduced motion
+ Test Files  7 failed | 5 passed (12)
+      Tests  67 failed | 398 passed (465)
+== chromium (source-name)
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+-- the built package's and the sources' node rows
+     × should name, in each multiplier of each sheet, the property that the host rule sets
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  465 passed (465)

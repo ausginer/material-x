@@ -327,14 +327,21 @@ export class SortableOperation implements BehaviorOperation<ReorderResolution> {
     }
 
     // An accepted item, and one that left the collection and has no home gap,
-    // land at their own place, where they stand.
-    movePlaceholder(
-      placeholder,
-      recovery === RECOVERY_DESTINATION || this.#home.index < 0
-        ? { index: 0, before: null, after: item }
-        : this.#home,
-    );
+    // land at their own place, where they stand. `movePlaceholder` throws only
+    // when a home gap's neighbor is outside the placeholder's list: the
+    // consumer removed or moved it, which leaves no place to land and is no
+    // failure either. The item's own place is in that list.
+    try {
+      movePlaceholder(
+        placeholder,
+        recovery === RECOVERY_DESTINATION || this.#home.index < 0
+          ? { index: 0, before: null, after: item }
+          : this.#home,
+      );
 
-    return placeholder.getBoundingClientRect();
+      return placeholder.getBoundingClientRect();
+    } catch {}
+
+    return undefined;
   }
 }

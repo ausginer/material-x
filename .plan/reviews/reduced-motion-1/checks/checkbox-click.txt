@@ -1,0 +1,29 @@
+# What the sweep's checkbox interaction does, Chromium, slot h at 931f3e172, 2026-12-08
+# Probe: ../probes/zz-reviewer-checkbox.browser.test.ts.txt, in tests/ while it ran.
+# It mounts <mx-checkbox>, waits a frame and runs userEvent.click(box), the act of
+# INTERACTIONS[1] and of CHANGES[1] in tests/reduced-motion.browser.test.ts. No
+# preference is emulated. It lists the animations of the document and of the
+# box's shadow root: target, pseudo-element, property or @keyframes, duration, state.
+
+checked, right after the click: [ :state(checked) false, .checked false, checked attribute null ]
+checked, 100 ms later:          [ :state(checked) false, .checked false ]
+.icon elements in the shadow root: 1
+
+animations right after the click:
+  mx-checkbox::after border-bottom-color 212 running
+  mx-checkbox::after border-left-color 212 running
+  mx-checkbox::after border-right-color 212 running
+  mx-checkbox::after border-top-color 212 running
+  div.ripple::before background-color 15 running
+  div.ripple::before opacity 15 running
+  div.ripple::after script:width/scale/height/width/scale/height 138 running
+  div.ripple::after script:translate/translate 412 running
+
+animations a frame later:
+  mx-checkbox::after border-*-color 212 running (four)
+  div.ripple::after script:width/scale/height 138 running
+  div.ripple::after script:translate 412 running
+
+No @check-reveal and no @indeterminate-reveal: the click doesn't check the box.
+src/checkbox/checkbox.ts's JSDoc: "Activation doesn't change `checked` or
+`indeterminate`."
