@@ -92,7 +92,48 @@ No row grows, so each ceiling moves down to its reading (`drag:DRD-76` property 
 - drag, Chromium: the whole suite passes, 70 files and 1290 tests.
 - `aube exec just size` in drag reads every row as in [`checks/size.txt`](checks/size.txt): the overloads are types.
 
+## Part A items 1 and 2: the Spring's order (2026-12-09)
+
+**Implemented 2026-12-09 by the implementer,** on the plan's Part A items 1 and 2 as rewritten on 2026-12-09, with decisions at `d7e8f1a22` (`repo:RD-106` with its note of 2026-12-09, the owner's choice (c+cancel)). The work is `a5c6b58d8`.
+
+| Item | Before this unit | Now | Rows |
+| --- | --- | --- | --- |
+| 1. One effect, and a new animation at each call | `6d1c62edd`'s form: one `Animation` made at construction, and a new one only when the browser had removed it | One `KeyframeEffect` with `fill: 'forwards'`, made at construction. `to` and `set` set its keyframes and duration, cancel the current `Animation`, and make a new one of the effect on `element.ownerDocument.timeline`. `#animation` is undefined before the first call, and `to` then starts from the computed value. No `persist()`, and no recreate on removal | Five new rows below. The three existing rows pass |
+| 2. The JSDoc | The precondition as `6d1c62edd` wrote it | The precondition stays. The class JSDoc adds the order: a call puts the value's animation above every animation of the property made before it, so the latest call wins, and an animation made after the call covers it until the next call. It says that each call replaces the `Animation`, so a caller reads it from `getAnimations()` after the call to pause or seek it | None, as the plan says |
+
+The new rows, in `packages/core/tests/utils/spring.browser.test.ts`, and the forms that fail them ([`spring-witnesses.sh`](spring-witnesses.sh), [`checks/spring-witnesses.txt`](checks/spring-witnesses.txt), Chromium):
+
+| Row | `6d1c62edd`'s form | With `persist()` | Without the cancel |
+| --- | :-: | :-: | :-: |
+| _should show its target and value above an animation of the property made after it_ | fails | passes | passes |
+| _should show and move its value above an infinite animation of the property_ | fails | passes | passes |
+| _should show the spring of one property that was called last_ | fails | passes | passes |
+| _should leave one animation of 200 springs on one property_ | passes | fails | passes |
+| _should leave the animation that to replaces idle with no effect_, and its `set` case | fails | passes | fails |
+
+Each fails where the plan says it must. `6d1c62edd`'s form also fails the last row, because its one `Animation` is never replaced. With `persist()`, the existing _"should leave one animation of two springs on one property"_ fails too. The existing _"should keep one animation and write no attribute"_ and _"should show and move its value after a later animation of the property"_ pass on every form.
+
+## The merge of 2026-12-09
+
+`7aa8a8088` merges `origin/main` at `f6f07551d`, which carries #635 (`DRD-74`). One file conflicted: `packages/drag/bench/size/measure.ts`, at the three sortable ceilings, which #635 raised to 6785, 6736 and 7653 and this branch had lowered to 6707, 6653 and 7572. `package.json` and `package-lock.json` don't change in the merge.
+
+`aube exec just size` in drag, after the merge ([`checks/size-merge-2.txt`](checks/size-merge-2.txt)):
+
+| Row | `main`'s ceiling | This branch's before the merge | Reading, the new ceiling |
+| --- | --: | --: | --: |
+| sortable + y | 6785 | 6707 | 6727 |
+| sortable + xy | 6736 | 6653 | 6674 |
+| complete | 7653 | 7572 | 7589 |
+
+Each reading is at or below `main`'s ceiling, so each ceiling moves to its reading. The other seven rows read their ceilings, the control 2111 among them: #635 changes only sortable's files.
+
+**Checks, on the merge:**
+
+- core, `spring.browser.test.ts` in Chromium, Firefox and WebKit: 141 tests pass, 47 in each, on `a5c6b58d8`. The merge changes no file of core.
+- drag, Chromium: the whole suite passes, 72 files and 1326 tests, the size rows included, after `aube exec nx run @ydinjs/macros:build`.
+- The root `just lint` exits 0, 20 of 20 tasks (`repo:RD-150`). Typecheck passes at the root. The root `just fmt-check` is clean.
+
 ## Open
 
-- **The Spring** is the owner's, with Architect B's measurements. #653 stays a draft for it.
+- _Resolved on 2026-12-09:_ the Spring's order, by `repo:RD-106`'s note of 2026-12-09, implemented in [Part A items 1 and 2](#part-a-items-1-and-2-the-springs-order-2026-12-09) above.
 - _Resolved on 2026-12-09:_ the root lint, the lint's place and the suppression form by `repo:RD-150`, implemented in Part B above. The probe's retirement and the module list by `DRD-77`'s note of 2026-12-09.

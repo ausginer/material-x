@@ -1,0 +1,29 @@
+# Part A item 1's witnesses, Chromium, 2026-12-09, on a5c6b58d8: bash .plan/owner-review-2026-12-08/spring-witnesses.sh
+## clean
+ Test Files  1 passed (1)
+      Tests  47 passed (47)
+
+## 6d1c62edd's form
+     × should show its target and value above an animation of the property made after it
+     × should show and move its value above an infinite animation of the property
+     × should show the spring of one property that was called last
+     × should leave the animation that to replaces idle with no effect
+     × should leave the animation that set replaces idle with no effect
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  5 failed | 42 passed (47)
+
+## with persist()
+     × should leave one animation of two springs on one property
+     × should leave one animation of 200 springs on one property
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 45 passed (47)
+
+## without the cancel
+     × should leave the animation that to replaces idle with no effect
+     × should leave the animation that set replaces idle with no effect
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 45 passed (47)
+
