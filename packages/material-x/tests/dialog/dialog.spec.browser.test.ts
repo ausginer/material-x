@@ -636,7 +636,7 @@ describe('mx-dialog full-screen content (D9)', () => {
     const { host, dialog } = await openFullScreen({ content: paragraph });
     const content = part(host, '.content');
     const headline = part(host, '.headline').getBoundingClientRect().toJSON();
-    const top = content.getBoundingClientRect().top;
+    const { top } = content.getBoundingClientRect();
     const box = span(paragraph.getBoundingClientRect(), dialog);
     await wheel(content, 300, 300);
 
