@@ -1,0 +1,265 @@
+import {
+  Bool,
+  setAttribute,
+  Str,
+  type ConverterOf,
+} from '@ydinjs/core/attribute.js';
+import { setOwnARIA, useARIA } from '@ydinjs/core/controllers/useARIA.js';
+import {
+  transfer,
+  useAttributes,
+} from '@ydinjs/core/controllers/useAttributes.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
+import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
+import {
+  ControlledElement,
+  internals,
+  type ControlledElementConstructor,
+} from '@ydinjs/core/element.js';
+import {
+  AnyElement,
+  attribute,
+  type Props,
+} from '@ydinjs/core/traits/attribute-traits.js';
+import {
+  compose,
+  trait,
+  type Composed,
+} from '@ydinjs/core/traits/composition.js';
+import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import type { EmptyObject } from 'type-fest';
+import '../core/styles/elevation/elevation.runtime.ts';
+import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import { useCore } from '../core/utils/useCore.ts';
+import template from './dialog.tpl.html' with { type: 'html' };
+import styles from './styles/main.css.ts' with { type: 'css' };
+
+export type DialogLayout = 'full-screen';
+export type DialogClosedBy = 'any';
+
+@trait
+export class DialogLike extends AnyElement {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<DialogLayout>)
+  accessor layout!: DialogLayout | null;
+  @attribute(Bool) accessor alert!: boolean;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<DialogClosedBy>)
+  accessor closedby!: DialogClosedBy | null;
+}
+
+export type DialogProperties = Props<typeof DialogLike> &
+  Readonly<{ returnValue?: string }>;
+export type DialogEvents = Readonly<{
+  cancel: Event;
+  close: Event;
+}>;
+export type DialogCSSProperties = EmptyObject;
+
+/** Focuses `element`, and tells whether it took focus. */
+function focuses(element: HTMLElement): boolean {
+  element.focus();
+
+  return element.matches(':focus');
+}
+
+const DialogConstructor: Composed<
+  ControlledElementConstructor,
+  [typeof DialogLike]
+> = compose(ControlledElement);
+
+/**
+ * @tag mx-dialog
+ *
+ * @summary Dialogs ask for a decision or show information that needs a
+ * response: a modal dialog over the page, basic or full-screen.
+ *
+ * @description
+ * The page opens the dialog with `showModal()`. Opening makes the page outside
+ * the dialog inert, and focuses the first slotted element with `autofocus`,
+ * else the first slotted element that takes focus, in the order close, icon,
+ * headline, content, actions, else the dialog. A field inside a slotted
+ * element, such as a form's, isn't found: the page focuses it after
+ * `showModal()`.
+ *
+ * Escape and `requestClose()` are close requests: the dialog fires `cancel`,
+ * which the page may prevent to keep the dialog open, and then closes.
+ * `close()` closes it at once. Each time it closes, focus returns to the
+ * element that had it when the dialog opened, and the dialog fires `close`.
+ * `returnValue` is the value that `close()` or `requestClose()` was given,
+ * and `""` after a close request or a `close()` without one. A
+ * `<form method="dialog">` in the dialog doesn't close it: its buttons call
+ * `close(value)`.
+ *
+ * The headline names the dialog. Give it a heading element of the page's
+ * level. Without a headline, name the dialog with `aria-label`.
+ *
+ * @attr {"full-screen"} layout - Fills the window, with the close button, the
+ * headline and the actions in a header. Omit for a basic dialog. The page
+ * chooses it by its window size class, and may change it while the dialog is
+ * open.
+ * @attr {boolean} alert - Gives the dialog the role `alertdialog`, described
+ * by its content, for an urgent message.
+ * @attr {"any"} closedby - Closes the dialog on a click outside it, as a close
+ * request. Omitted, a click outside doesn't close it.
+ *
+ * @slot - The content, which scrolls.
+ * @slot close - The full-screen dialog's close button, such as an
+ * `mx-icon-button`. Not drawn in a basic dialog.
+ * @slot icon - The basic dialog's icon, above the headline. Not drawn in a
+ * full-screen dialog.
+ * @slot headline - The headline.
+ * @slot actions - The buttons.
+ *
+ * @csspart impl - The native dialog element. A page places a basic dialog by
+ * its `inset` and `margin`.
+ *
+ * @event cancel - Fired before a close request closes the dialog. Prevent it
+ * to keep the dialog open.
+ * @event close - Fired each time the dialog closes.
+ */
+export default class Dialog extends DialogConstructor {
+  readonly #dialog: HTMLDialogElement;
+  readonly #slots: readonly HTMLSlotElement[];
+
+  constructor() {
+    super();
+    const root = useCore(this, [template], {}, [styles]);
+
+    const dialog = root.querySelector<HTMLDialogElement>('.host')!;
+    const content = root.querySelector<HTMLSlotElement>('.content')!;
+
+    this.#dialog = dialog;
+    this.#slots = [...root.querySelectorAll('slot')];
+
+    useHasSlottedPolyfill(this, this.#slots);
+
+    // The headline names the dialog, unless the host's `aria-label` does.
+    useARIA(this, dialog, (name, value) =>
+      name === 'aria-label' ? value : null,
+    );
+
+    const name = () => {
+      setOwnARIA(
+        dialog,
+        'aria-labelledby',
+        this.hasAttribute('aria-label') ? null : 'headline',
+      );
+    };
+
+    useConnected(this, name);
+    useMutationObserver(this, name, { attributeFilter: ['aria-label'] });
+
+    useAttributes(this, {
+      closedby: transfer(dialog, 'closedby', (value) =>
+        value === 'any' ? 'any' : 'closerequest',
+      ),
+      alert: (_, value) => {
+        setAttribute(dialog, 'role', value === null ? null : 'alertdialog');
+        setOwnARIA(
+          dialog,
+          'aria-describedby',
+          value === null ? null : 'content',
+        );
+      },
+    });
+
+    useEvents(
+      this,
+      {
+        // A dialog's `cancel` and `close` don't bubble and aren't composed,
+        // so the host fires its own. The page prevents the host's `cancel`.
+        cancel: (event) => {
+          if (
+            !this.dispatchEvent(
+              new Event('cancel', { cancelable: event.cancelable }),
+            )
+          ) {
+            event.preventDefault();
+          }
+        },
+        close: () => {
+          toggleState(internals(this), 'scrolled', false);
+          this.dispatchEvent(new Event('close'));
+        },
+      },
+      dialog,
+    );
+
+    // The full-screen header takes its on-scroll colour while the content is
+    // scrolled from its start.
+    useEvents(
+      this,
+      {
+        scroll: () => {
+          toggleState(internals(this), 'scrolled', content.scrollTop > 0);
+        },
+      },
+      content,
+    );
+  }
+
+  /** Whether the dialog is open. */
+  get open(): boolean {
+    return this.#dialog.open;
+  }
+
+  /**
+   * The value that the dialog was closed with: `""` after a close request or
+   * a `close()` without one.
+   */
+  get returnValue(): string {
+    return this.#dialog.returnValue;
+  }
+
+  set returnValue(value: string) {
+    this.#dialog.returnValue = value;
+  }
+
+  /** Opens the dialog as a modal dialog, and focuses its first element. */
+  showModal(): void {
+    const dialog = this.#dialog;
+
+    // Engines differ on the value that a reopened dialog keeps after a close
+    // request, so each opening starts from none.
+    dialog.returnValue = '';
+    dialog.showModal();
+
+    // Engines differ on what a dialog focuses when its content is slotted:
+    // Chromium a focusable element in the flat tree, Firefox and WebKit the
+    // dialog, ignoring a slotted `autofocus`.
+    const elements = this.#slots.flatMap(
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      (slot) => slot.assignedElements({ flatten: true }) as HTMLElement[],
+    );
+    const marked = elements.find((element) =>
+      element.hasAttribute('autofocus'),
+    );
+
+    if (!(marked && focuses(marked)) && !elements.some(focuses)) {
+      dialog.focus();
+    }
+  }
+
+  /** Closes the dialog, with `returnValue` as its return value. */
+  close(returnValue?: string): void {
+    this.#dialog.close(returnValue);
+  }
+
+  /**
+   * Requests that the dialog close, as Escape does: fires `cancel`, and closes
+   * the dialog unless `cancel` is prevented.
+   */
+  requestClose(returnValue?: string): void {
+    this.#dialog.requestClose(returnValue);
+  }
+}
+
+customElements.define('mx-dialog', Dialog);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'mx-dialog': Dialog;
+  }
+}

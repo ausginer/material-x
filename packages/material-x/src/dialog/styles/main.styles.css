@@ -1,0 +1,258 @@
+/*
+ * The dialog is the element's box. Basic, it is a column of the icon, the
+ * headline, the content and the actions, centred in the window, and the
+ * content scrolls between the headline and the actions. Full-screen, it fills
+ * the window: the close button, the headline and the actions share the
+ * header's row, above the content, which scrolls under the header. The close
+ * slot is drawn only full-screen, and the icon slot only basic.
+ *
+ * The elevation's layers are computed on the host, where the level is set.
+ */
+:host {
+  --_level: var(--_container-elevation);
+
+  display: contents;
+}
+
+.host {
+  box-sizing: border-box;
+  margin: auto;
+  border: 0;
+  padding: var(--_container-padding);
+  min-inline-size: var(--_container-min-width);
+  max-inline-size: max(
+    var(--_container-min-width),
+    min(var(--_container-max-width), 100% - 2 * var(--_window-margin))
+  );
+  max-block-size: calc(100% - 2 * var(--_window-margin));
+  overflow: hidden;
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  color: var(--_supporting-text-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  font-family: var(--_supporting-text-font);
+  font-size: var(--_supporting-text-size);
+  font-weight: var(--_supporting-text-weight);
+  line-height: var(--_supporting-text-line-height);
+  letter-spacing: var(--_supporting-text-tracking);
+  opacity: 0;
+  /* The exit: the closed dialog's transitions. */
+  transition:
+    opacity var(--_exit-duration) var(--_exit-easing),
+    display var(--_exit-duration) allow-discrete,
+    overlay var(--_exit-duration) allow-discrete;
+}
+
+.host[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transition: opacity var(--_enter-duration) var(--_enter-easing);
+}
+
+.host::backdrop {
+  background-color: color-mix(
+    in srgb,
+    var(--_scrim-color) calc(var(--_scrim-opacity) * 100%),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--_exit-duration) var(--_exit-easing);
+}
+
+.host[open]::backdrop {
+  opacity: 1;
+  transition: opacity var(--_enter-duration) var(--_enter-easing);
+}
+
+@starting-style {
+  .host[open],
+  .host[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.close,
+.icon {
+  display: none;
+}
+
+.icon.has-slotted {
+  display: block;
+  align-self: center;
+  margin-block-end: var(--_icon-headline-space);
+  color: var(--_with-icon-icon-color);
+  font-size: var(--_with-icon-icon-size);
+  line-height: 1;
+}
+
+.headline {
+  display: block;
+  color: var(--_headline-color);
+  font-family: var(--_headline-font);
+  font-size: var(--_headline-size);
+  font-weight: var(--_headline-weight);
+  line-height: var(--_headline-line-height);
+  letter-spacing: var(--_headline-tracking);
+}
+
+.headline.has-slotted {
+  margin-block-end: var(--_headline-content-space);
+}
+
+:host(:state(has-icon)) .headline {
+  text-align: center;
+}
+
+/* A slotted heading takes the headline's type, and keeps the page's level. */
+.headline::slotted(:is(h1, h2, h3, h4, h5, h6)) {
+  margin: 0;
+  font: inherit;
+}
+
+/* The content's scrolling doesn't reach the page. */
+.content {
+  display: block;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--_actions-space);
+}
+
+.actions.has-slotted {
+  margin-block-start: var(--_content-actions-space);
+}
+
+/* Full-screen */
+
+:host([layout='full-screen']) {
+  --_level: var(--_header-container-elevation);
+
+  .host {
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: none;
+    max-block-size: none;
+    border-radius: var(--_container-shape-top-left)
+      var(--_container-shape-top-right) var(--_container-shape-bottom-right)
+      var(--_container-shape-bottom-left);
+    box-shadow: none;
+  }
+
+  .host[open] {
+    display: grid;
+    grid-template:
+      'close headline actions' var(--_header-container-height)
+      'content content content' minmax(0, 1fr)
+      / var(--_header-headline-leading-space) minmax(0, 1fr) auto;
+  }
+
+  /* The header's box, under the header's slots and over the content. */
+  .host::before {
+    content: '';
+    grid-area: 1 / 1 / 2 / -1;
+    z-index: 1;
+    background-color: var(--_header-container-color);
+    box-shadow:
+      var(--_elevation-umbra), var(--_elevation-penumbra),
+      var(--_elevation-ambient);
+  }
+
+  .host::backdrop {
+    background-color: transparent;
+  }
+
+  .icon {
+    display: none;
+  }
+
+  .close,
+  .headline,
+  .actions {
+    z-index: 2;
+    align-self: center;
+  }
+
+  .close {
+    display: flex;
+    grid-area: close;
+    margin-inline-start: var(--_header-close-leading-space);
+    color: var(--_header-icon-color);
+    font-size: var(--_header-icon-size);
+  }
+
+  /* One line, which ends with an ellipsis when it doesn't fit. */
+  .headline {
+    display: -webkit-box;
+    grid-area: headline;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    margin: 0;
+    text-align: start;
+    color: var(--_header-headline-color);
+    font-family: var(--_header-headline-font);
+    font-size: var(--_header-headline-size);
+    font-weight: var(--_header-headline-weight);
+    line-height: var(--_header-headline-line-height);
+    letter-spacing: var(--_header-headline-tracking);
+  }
+
+  .actions {
+    grid-area: actions;
+    flex-wrap: nowrap;
+    margin: 0 var(--_header-actions-trailing-space) 0
+      var(--_header-headline-actions-space);
+  }
+
+  .content {
+    grid-area: content;
+    padding-inline: var(--_content-padding-inline);
+  }
+}
+
+:host([layout='full-screen']:state(has-close)) .host[open] {
+  grid-template-columns:
+    var(--_header-headline-leading-space-with-close)
+    minmax(0, 1fr) auto;
+}
+
+:host([layout='full-screen']:state(scrolled)) {
+  --_level: var(--_header-on-scroll-container-elevation);
+
+  .host::before {
+    background-color: var(--_header-on-scroll-container-color);
+  }
+}
+
+/* Forced colors replace the container's fill and its elevation, so the basic
+ * container keeps an edge, and the full-screen header one while the content
+ * is scrolled under it. */
+@media (forced-colors: active) {
+  .host {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  :host([layout='full-screen']) .host {
+    outline: none;
+  }
+
+  :host([layout='full-screen']:state(scrolled)) .host::before {
+    border-block-end: 1px solid CanvasText;
+  }
+}

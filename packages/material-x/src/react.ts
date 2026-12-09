@@ -82,6 +82,8 @@ import type {
   CheckboxEvents,
   CheckboxProperties,
 } from './checkbox/checkbox.ts';
+import type Dialog from './dialog/dialog.ts';
+import type { DialogEvents, DialogProperties } from './dialog/dialog.ts';
 import type Divider from './divider/divider.ts';
 import type {
   DividerCSSProperties,
@@ -327,6 +329,8 @@ type ButtonCardJSX = JSXWrapper<
 
 type CheckboxJSX = JSXWrapper<Checkbox, CheckboxProperties, CheckboxEvents>;
 
+type DialogJSX = JSXWrapper<Dialog, DialogProperties, DialogEvents>;
+
 type DividerJSX = JSXWrapper<Divider, DividerProperties, DividerEvents>;
 
 type RadioJSX = JSXWrapper<Radio, RadioProperties, RadioEvents>;
@@ -413,6 +417,7 @@ declare module 'react' {
       'mx-link-card': LinkCardJSX;
       'mx-button-card': ButtonCardJSX;
       'mx-checkbox': CheckboxJSX;
+      'mx-dialog': DialogJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;
       'mx-link-fab': LinkFABJSX;
