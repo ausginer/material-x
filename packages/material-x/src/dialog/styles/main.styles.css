@@ -19,6 +19,7 @@
   margin: auto;
   border: 0;
   padding: var(--_container-padding);
+  flex-direction: column;
   min-inline-size: var(--_container-min-width);
   max-inline-size: max(
     var(--_container-min-width),
@@ -38,7 +39,8 @@
   line-height: var(--_supporting-text-line-height);
   letter-spacing: var(--_supporting-text-tracking);
   opacity: 0;
-  /* The exit: the closed dialog's transitions. */
+  /* The exit: the closed dialog's transitions, through which it keeps its
+   * layout. */
   transition:
     opacity var(--_exit-duration) var(--_exit-easing),
     display var(--_exit-duration) allow-discrete,
@@ -47,7 +49,6 @@
 
 .host[open] {
   display: flex;
-  flex-direction: column;
   opacity: 1;
   transition: opacity var(--_enter-duration) var(--_enter-easing);
 }
@@ -151,14 +152,14 @@
       var(--_container-shape-top-right) var(--_container-shape-bottom-right)
       var(--_container-shape-bottom-left);
     box-shadow: none;
-  }
-
-  .host[open] {
-    display: grid;
     grid-template:
       'close headline actions' var(--_header-container-height)
       'content content content' minmax(0, 1fr)
       / var(--_header-headline-leading-space) minmax(0, 1fr) auto;
+  }
+
+  .host[open] {
+    display: grid;
   }
 
   /* The header's box, under the header's slots and over the content. */
@@ -187,9 +188,14 @@
     align-self: center;
   }
 
+  /* The close button's target, which centres a button drawn smaller. A
+   * slotted icon takes the header's icon colour and size; an icon button
+   * draws its own. */
   .close {
     display: flex;
     grid-area: close;
+    justify-content: center;
+    inline-size: var(--_header-close-target-size);
     margin-inline-start: var(--_header-close-leading-space);
     color: var(--_header-icon-color);
     font-size: var(--_header-icon-size);
@@ -215,8 +221,9 @@
   .actions {
     grid-area: actions;
     flex-wrap: nowrap;
-    margin: 0 var(--_header-actions-trailing-space) 0
-      var(--_header-headline-actions-space);
+    margin-block: 0;
+    margin-inline: var(--_header-headline-actions-space)
+      var(--_header-actions-trailing-space);
   }
 
   .content {
@@ -225,7 +232,7 @@
   }
 }
 
-:host([layout='full-screen']:state(has-close)) .host[open] {
+:host([layout='full-screen']:state(has-close)) .host {
   grid-template-columns:
     var(--_header-headline-leading-space-with-close)
     minmax(0, 1fr) auto;

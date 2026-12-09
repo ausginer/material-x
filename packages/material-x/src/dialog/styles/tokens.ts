@@ -94,6 +94,7 @@ const BASIC_NAMED_TOKENS: TokenSet = {
 const FULL_SCREEN_NAMED_TOKENS: TokenSet = {
   'content.padding-inline': '24px',
   'header.close.leading-space': '4px',
+  'header.close.target-size': '48px',
   'header.headline.leading-space': '24px',
   'header.headline.leading-space.with-close': '56px',
   'header.actions.trailing-space': '12px',

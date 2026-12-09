@@ -441,6 +441,21 @@ describe('mx-dialog over a dialog (D14)', () => {
     expect(basic.host.contains(hit) || hit === basic.host).toBe(true);
   });
 
+  it('should draw the basic dialog’s scrim over the full-screen one', async () => {
+    const [, basic] = await stack();
+    await Promise.all(
+      basic.host
+        .shadowRoot!.getAnimations()
+        .map(async (animation) => await animation.finished),
+    );
+
+    // The backdrop hit-tests as its dialog, retargeted to the host.
+    expect([
+      document.elementFromPoint(4, 4),
+      Number(getComputedStyle(basic.dialog, '::backdrop').opacity),
+    ]).toEqual([basic.host, 1]);
+  });
+
   it('should close only the basic dialog on Escape, and return focus to the action', async () => {
     const [fullScreen, basic] = await stack();
     await userEvent.keyboard('{Escape}');
