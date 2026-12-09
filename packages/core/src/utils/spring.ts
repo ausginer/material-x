@@ -235,7 +235,13 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  *
  * The value has one `Animation` at most, which holds it at rest. Its
  * `currentTime` is the state: pausing or seeking it moves where the next spring
- * starts. The class writes no attribute and no inline style.
+ * starts. Each call replaces the `Animation`, so read it from `getAnimations()`
+ * after the call to pause or seek it. The class writes no attribute and no
+ * inline style.
+ *
+ * A call to `to` or `set` puts the value's animation above every animation of
+ * the property made before the call, so the latest call wins. An animation of
+ * the property made after the call covers it until the next call.
  *
  * The property is named as in CSS. It accepts every value the spring passes
  * through, overshoot included, and its computed value is a `<number>`: a custom
@@ -258,7 +264,7 @@ export class Spring {
 
   readonly #effect: KeyframeEffect;
 
-  #animation: Animation;
+  #animation: Animation | undefined;
   #target = 0;
   // The running spring's motion, absent while the value is held.
   #motion: SpringMotion | undefined;
@@ -289,10 +295,6 @@ export class Spring {
     this.#damping = damping;
 
     this.#effect = new KeyframeEffect(element, null, { fill: 'forwards' });
-    this.#animation = new Animation(
-      this.#effect,
-      element.ownerDocument.timeline,
-    );
   }
 
   /**
@@ -309,11 +311,11 @@ export class Spring {
     }
 
     const style = getComputedStyle(this.#element);
-    const time = this.#animation.currentTime as number;
+    const time = this.#animation?.currentTime as number;
     let position = this.#target;
     let current = 0;
 
-    if (this.#animation.playState === 'idle') {
+    if (!this.#animation || this.#animation.playState === 'idle') {
       position = parseFloat(style.getPropertyValue(this.#property));
     } else if (this.#motion && time < this.#motion.duration) {
       const [displacement, speed] = this.#motion.at(time / 1000);
@@ -362,16 +364,16 @@ export class Spring {
       }));
     }
 
-    if (this.#animation.replaceState === 'removed') {
-      this.#animation = new Animation(
-        this.#effect,
-        this.#element.ownerDocument.timeline,
-      );
-    }
-
     this.#effect.setKeyframes(keyframes);
     this.#effect.updateTiming({ duration });
-    this.#animation.currentTime = 0;
+    // A new animation is above every animation of the property made before
+    // it. The cancel leaves the replaced one idle, and taking the effect
+    // leaves it with none.
+    this.#animation?.cancel();
+    this.#animation = new Animation(
+      this.#effect,
+      this.#element.ownerDocument.timeline,
+    );
     this.#animation.play();
 
     this.#target = target;

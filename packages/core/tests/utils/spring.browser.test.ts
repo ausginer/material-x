@@ -137,6 +137,11 @@ function valueAt(element: Element, ms: number, property = PROPERTY): number {
   return parseFloat(getComputedStyle(element).getPropertyValue(property));
 }
 
+/** The computed value of the spring's property. */
+function computedValue(element: Element): number {
+  return parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY));
+}
+
 /** Resolves at the next animation frame. */
 async function frame(): Promise<void> {
   await new Promise((resolve) => {
@@ -364,6 +369,97 @@ describe('Spring', () => {
       ),
     ).toBeLessThanOrEqual(TOLERANCE * 0.7 + PRECISION);
   });
+
+  it('should show its target and value above an animation of the property made after it', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+    const other = element.animate(
+      { [PROPERTY]: 0.5 },
+      { duration: 10_000, fill: 'forwards' },
+    );
+
+    spring.to(1);
+    const animation = element.getAnimations().find((a) => a !== other)!;
+
+    animation.pause();
+    animation.currentTime = 348;
+
+    expect(other.playState).toBe('running');
+    expect(computedValue(element)).toBe(1);
+
+    other.finish();
+    spring.set(0.3);
+
+    expect(computedValue(element)).toBe(0.3);
+  });
+
+  it('should show and move its value above an infinite animation of the property', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+    const other = element.animate([{ [PROPERTY]: 0.5 }, { [PROPERTY]: 0.6 }], {
+      duration: 1000,
+      iterations: Infinity,
+    });
+
+    spring.set(0.7);
+
+    expect(computedValue(element)).toBe(0.7);
+
+    spring.to(0.1);
+    const animation = element.getAnimations().find((a) => a !== other)!;
+
+    animation.pause();
+    animation.currentTime = 348;
+
+    expect(computedValue(element)).toBe(0.1);
+  });
+
+  it('should show the spring of one property that was called last', () => {
+    const element = createElement(FAST_SPATIAL);
+    const first = createSpring(element);
+    const second = createSpring(element);
+
+    second.set(0.4);
+    first.set(0.2);
+
+    expect(computedValue(element)).toBe(0.2);
+
+    second.set(0.6);
+
+    expect(computedValue(element)).toBe(0.6);
+  });
+
+  it('should leave one animation of 200 springs on one property', async () => {
+    const element = createElement(FAST_SPATIAL);
+
+    for (let i = 0; i < 200; i += 1) {
+      createSpring(element).set(i / 200);
+    }
+
+    await frame();
+    await frame();
+
+    expect(element.getAnimations()).toHaveLength(1);
+  });
+
+  it.each([
+    ['to', (spring: Spring) => spring.to(0)],
+    ['set', (spring: Spring) => spring.set(0.5)],
+  ] as const)(
+    'should leave the animation that %s replaces idle with no effect',
+    (_, call) => {
+      const element = createElement(FAST_SPATIAL);
+      const spring = createSpring(element);
+
+      spring.to(1);
+      const replaced = animationOf(element);
+
+      call(spring);
+
+      expect(replaced.playState).toBe('idle');
+      expect(replaced.effect).toBeNull();
+    },
+  );
 
   it('should hold a set value at rest', () => {
     const element = createElement(FAST_SPATIAL);
