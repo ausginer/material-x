@@ -1,0 +1,32 @@
+# At 162b72ab1, slot h, from packages/vite-custom-element-assets.
+# Unmutated: aube exec just test
+ Test Files  2 passed (2)
+      Tests  44 passed (44)
+# bash ../../.plan/reviews/motion-property-only-1/probes/visitor-mutations.sh
+== no refusal
+         × should fail on a rule that sets transition-property and no duration, naming the file and the declaration 2ms
+         × should fail on nested declarations that set transition-property and no duration, naming the file and the declaration 1ms
+         × should fail on a rule that sets animation-name and no duration, naming the file and the declaration 0ms
+         × should fail on a rule that sets animation-iteration-count and no duration, naming the file and the declaration 0ms
+         × should fail on a rule that sets transition-property and a delay and no duration, naming the file and the declaration 1ms
+         × should fail on a rule that sets animation-name and a delay and no duration, naming the file and the declaration 0ms
+        Tests  6 failed | 26 passed (32)
+== a delay counts as a duration
+         × should fail on a rule that sets transition-property and a delay and no duration, naming the file and the declaration 2ms
+         × should fail on a rule that sets animation-name and a delay and no duration, naming the file and the declaration 1ms
+        Tests  2 failed | 30 passed (32)
+== none names what it animates
+         × should leave transition-property: none in a rule that sets no duration as it is 1ms
+        Tests  1 failed | 31 passed (32)
+== iteration count is no borrower
+         × should fail on a rule that sets animation-iteration-count and no duration, naming the file and the declaration 2ms
+        Tests  1 failed | 31 passed (32)
+== the shorthand is no duration
+         × should class a shorthand by a transition-property after it in the same rule 1ms
+        Tests  1 failed | 31 passed (32)
+== nested declarations unchecked
+         × should multiply a transition in the declarations of a conditional rule nested in a style rule 4ms
+         × should multiply a transition in @starting-style nested in a style rule 1ms
+         × should fail on a duration longhand in nested declarations that name no properties, naming the file and the declaration 1ms
+         × should fail on nested declarations that set transition-property and no duration, naming the file and the declaration 0ms
+        Tests  4 failed | 28 passed (32)
