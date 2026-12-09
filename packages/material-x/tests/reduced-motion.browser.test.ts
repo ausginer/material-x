@@ -9,6 +9,11 @@
  * `::before` and `::after`. The reduced reading comes first in each row and the
  * one without the preference second. Each change of the preference waits until
  * the page has delivered it.
+ *
+ * Seven rows are skipped in WebKit, and their titles name #655. There, an
+ * element connected after a change of the preference can keep the host sheet's
+ * `@media` result from before the change, so it runs its motion under
+ * `reduce`. They run in Chromium and Firefox.
  */
 import '../src/button/button.ts';
 import '../src/button/split-button.ts';
@@ -624,45 +629,108 @@ const CHANGES: ReadonlyArray<Pick<Interaction, 'name' | 'mount' | 'act'>> = [
   },
 ];
 
+/**
+ * The rows that #655 skips in WebKit, by the name in their titles: one name
+ * list for each group of rows, in which every other row runs in every engine.
+ */
+const SKIPPED_IN_WEBKIT = {
+  computed: [
+    'mx-fab extended, closed',
+    'mx-fab extended, open',
+    'mx-radio, checked',
+    'mx-text-field, focused',
+  ],
+  durations: ['--md-fab-unfold-duration'],
+  started: ['focuses a text field'],
+  resting: ['hovers a FAB'],
+} as const satisfies Record<string, readonly string[]>;
+
+/**
+ * Declares one row for each of `rows`, in their order, titled by `title`. A row
+ * whose name is in `skipped` is skipped in WebKit, and its title names #655.
+ */
+function eachRow<T>(
+  rows: readonly T[],
+  name: (row: T) => string,
+  skipped: readonly string[],
+  title: (name: string) => string,
+  body: (row: T) => Promise<void>,
+): void {
+  for (const row of rows) {
+    const rowName = name(row);
+
+    if (skipped.includes(rowName)) {
+      it.skipIf(server.browser === 'webkit')(
+        `${title(rowName)} (#655)`,
+        async () => {
+          await body(row);
+        },
+      );
+    } else {
+      it(title(rowName), async () => {
+        await body(row);
+      });
+    }
+  }
+}
+
 describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
   describe('property 1: the computed durations', () => {
-    it.each(CASES)(
-      'should take no time for $name’s motion, and keep its colour’s',
-      async (c) => {
-        await setReducedMotion(true);
-        const reduced = await durationsOf(c);
-        await setReducedMotion(false);
-        const plain = await durationsOf(c);
-        const expected = keysOf(plain, c.expects);
+    const computed = async (c: Case): Promise<void> => {
+      await setReducedMotion(true);
+      const reduced = await durationsOf(c);
+      await setReducedMotion(false);
+      const plain = await durationsOf(c);
+      const expected = keysOf(plain, c.expects);
 
-        expect(expected.map((key) => plain[key]! > 0)).toContain(true);
-        const [actual, wanted] = compareReadings(reduced, plain);
+      expect(expected.map((key) => plain[key]! > 0)).toContain(true);
+      const [actual, wanted] = compareReadings(reduced, plain);
 
-        expect(actual).toEqual(wanted);
-      },
+      expect(actual).toEqual(wanted);
+    };
+
+    eachRow(
+      CASES,
+      ({ name }) => name,
+      SKIPPED_IN_WEBKIT.computed,
+      (name) =>
+        `should take no time for ${name}’s motion, and keep its colour’s`,
+      computed,
     );
 
-    it.each(PUBLIC_DURATIONS)(
-      'should take no time for the motion of %s set to 1s, and 1s for the colour',
-      async (property, html, motion) => {
-        const c: Case = {
-          name: property,
-          mount: () => {
-            const element = mount(html);
-            element.style.setProperty(property, '1s');
-            return element;
-          },
-          expects: motion,
-        };
-        await setReducedMotion(true);
-        const reduced = await durationsOf(c);
-        await setReducedMotion(false);
-        const plain = await durationsOf(c);
+    const publicDuration = async (
+      property: string,
+      html: string,
+      motion: string,
+    ): Promise<void> => {
+      const c: Case = {
+        name: property,
+        mount: () => {
+          const element = mount(html);
+          element.style.setProperty(property, '1s');
+          return element;
+        },
+        expects: motion,
+      };
+      await setReducedMotion(true);
+      const reduced = await durationsOf(c);
+      await setReducedMotion(false);
+      const plain = await durationsOf(c);
 
-        expect(keysOf(plain, motion).map((key) => plain[key])).toContain(1000);
-        const [actual, wanted] = compareReadings(reduced, plain);
+      expect(keysOf(plain, motion).map((key) => plain[key])).toContain(1000);
+      const [actual, wanted] = compareReadings(reduced, plain);
 
-        expect(actual).toEqual(wanted);
+      expect(actual).toEqual(wanted);
+    };
+
+    eachRow(
+      PUBLIC_DURATIONS,
+      ([property]) => property,
+      SKIPPED_IN_WEBKIT.durations,
+      (property) =>
+        `should take no time for the motion of ${property} set to 1s, and 1s for the colour`,
+      async (row) => {
+        await publicDuration(...row);
       },
     );
   });
@@ -684,32 +752,42 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
   });
 
   describe('property 1: the animations that a change starts', () => {
-    it.each(INTERACTIONS)(
-      'should start no motion that takes time when it $name',
-      async (interaction) => {
-        await setReducedMotion(true);
-        const reduced = await motionAfter(interaction);
-        await setReducedMotion(false);
-        const plain = await motionAfter(interaction);
+    const started = async (interaction: Interaction): Promise<void> => {
+      await setReducedMotion(true);
+      const reduced = await motionAfter(interaction);
+      await setReducedMotion(false);
+      const plain = await motionAfter(interaction);
 
-        expect(plain).not.toEqual([]);
-        expect(reduced).toEqual([]);
-      },
+      expect(plain).not.toEqual([]);
+      expect(reduced).toEqual([]);
+    };
+
+    eachRow(
+      INTERACTIONS,
+      ({ name }) => name,
+      SKIPPED_IN_WEBKIT.started,
+      (name) => `should start no motion that takes time when it ${name}`,
+      started,
     );
   });
 
   describe('property 2: the resting appearance', () => {
-    it.each(INTERACTIONS)(
-      'should rest at once where its animations end when it $name',
-      async (interaction) => {
-        await setReducedMotion(true);
-        const reduced = await valuesAfter(interaction, false);
-        await setReducedMotion(false);
-        const plain = await valuesAfter(interaction, true);
+    const resting = async (interaction: Interaction): Promise<void> => {
+      await setReducedMotion(true);
+      const reduced = await valuesAfter(interaction, false);
+      await setReducedMotion(false);
+      const plain = await valuesAfter(interaction, true);
 
-        expect(Object.keys(plain)).not.toEqual([]);
-        expect(reduced).toEqual(plain);
-      },
+      expect(Object.keys(plain)).not.toEqual([]);
+      expect(reduced).toEqual(plain);
+    };
+
+    eachRow(
+      INTERACTIONS,
+      ({ name }) => name,
+      SKIPPED_IN_WEBKIT.resting,
+      (name) => `should rest at once where its animations end when it ${name}`,
+      resting,
     );
   });
 

@@ -173,3 +173,15 @@ The stale root is the FAB's in the extended FAB's open and closed rows, the text
 - The rate in CI, where `verify` passed the file.
 
 With the host sheet as at `e772be5bc`, the recheck saw the same rows fail, so the fault is older than `RD-149`.
+
+## #655: seven rows skipped in WebKit
+
+On the architect's ruling of 2026-12-09 ([plan](reduced-motion-plan.md), _reviewer-6: the ruling_), `reviewer-6` is a WebKit fault that reaches the product, registered as #655 (tier A). #401's repair stays, and no row touches the host sheet.
+
+- **`tests/reduced-motion.browser.test.ts`** skips the seven rows of #655 property 2 in WebKit only, and their titles end in _(#655)_. `SKIPPED_IN_WEBKIT` names them by group, and `eachRow` declares each group's rows in their earlier order. A first form put the skipped rows after the others in each group. With that order, _"mx-radio, unchecked"_ failed in WebKit in the first run, so the order is kept. The file's header says which rows are skipped, and why.
+- **Readings** ([`checks/655-skips-webkit.txt`](checks/655-skips-webkit.txt)). The file passes 65 of 65 in Chromium and in Firefox. In WebKit, 15 runs gave 58 passed and 7 skipped in 13 of them.
+- **Rows that #655 doesn't list still fail in WebKit:**
+  - _"mx-text-field outlined, blurred"_ failed in one of the 15 runs, and _"mx-select"_ in another.
+  - In 30 more runs with the readings instrumented, one row failed: _"mx-text-field outlined, blurred"_. It has #655's signature: under `reduce`, its host's `--_motion` is empty, while an `mx-button` connected at that moment reads `0`.
+  - The `mx-select` failure wasn't read under instrumentation.
+  - With the seven skipped, the stale state reaches other rows. Under #655 property 2, such a row is added to the list by an amendment, which is the architect's.
