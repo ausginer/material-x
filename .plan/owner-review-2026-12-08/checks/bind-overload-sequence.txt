@@ -1,0 +1,4 @@
+# RD-150 property 4's selector, 2026-12-09, at b5d9a553f, by the architect: each selector alone on probes/bind-overload-sequence.ts.txt.
+# Each entry names the method and the line of the node reported. Expected: s1 s2 s3 s4 s5 s6 #s8 m13 reported (s5, s6: the name isn't bind); s7 m11 m12 clean. Its lines are the .txt's less two.
+current: s1@12 s2@16 s3@21 s5@30 s6@34 #s8@42
+proposed: s1@12 s2@16 s3@21 s4@25 s5@30 s6@34 #s8@42 m13@69

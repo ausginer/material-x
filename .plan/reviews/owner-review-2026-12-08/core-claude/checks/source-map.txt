@@ -1,0 +1,14 @@
+# packages/macros at b9e5f62d1, 2026-12-09: probes/source-map.ts.txt, RolldownMagicString (rolldown 1.3.2) against magic-string 1.4.3 on the same edits
+ascii: sameCode=true mappingsEqual=false tokens=30 differ=0 rolldownWrongWhereMagicRight=0
+  rolldown keys: version,sources,sourcesContent,names,mappings sources=["module.ts"] content=true
+  magic keys: version,sources,sourcesContent,names,mappings sources=["module.ts"]
+unicode: sameCode=true mappingsEqual=false tokens=42 differ=0 rolldownWrongWhereMagicRight=0
+  rolldown keys: version,sources,sourcesContent,names,mappings sources=["module.ts"] content=true
+  magic keys: version,sources,sourcesContent,names,mappings sources=["module.ts"]
+shared: sameCode=true mappingsEqual=false tokens=14 differ=0 rolldownWrongWhereMagicRight=0
+  rolldown keys: version,sources,sourcesContent,names,mappings sources=["module.ts"] content=true
+  magic keys: version,sources,sourcesContent,names,mappings sources=["module.ts"]
+twoClasses: sameCode=true mappingsEqual=false tokens=23 differ=0 rolldownWrongWhereMagicRight=0
+  rolldown keys: version,sources,sourcesContent,names,mappings sources=["module.ts"] content=true
+  magic keys: version,sources,sourcesContent,names,mappings sources=["module.ts"]
+typeof map: object JSON.stringify: {} toUrl: function proto keys: file,mappings,names,sources,sourcesContent,toString,toUrl,version,x_google_ignoreList,constructor

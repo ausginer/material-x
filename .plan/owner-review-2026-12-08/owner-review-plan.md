@@ -110,9 +110,16 @@ Added by the architect at `53b916a7b`, on the owner's answer (a) to OR-lint, whi
 
 **Checks.** The root `just lint` exits 0. `RD-150`'s witnesses: `@bind` removed from `Gesture`'s `raise`, and replaced with another decorator, each fail `just lint` in drag on its line; `eslint --print-config` for a file in `packages/material-x/src` lists the entry; `just lint-fix` at the root removes no suppression, and `just lint` then exits 0. Typecheck passes in core, macros, drag and the root. `packages/core/tests/bind.browser.test.ts`, the macros suite after `aube exec just build` with the example's library build and run, and `.scripts/macros.node.test.ts` pass. `aube exec just size` in `packages/drag` reads every row unchanged, because an overload is a type.
 
+## Rulings on the feature proof (2026-12-09)
+
+The architect ruled on the core [feature proof](../reviews/owner-review-2026-12-08/feature-proof-core-claude.md) at `b9e5f62d1`, on the coordinator's task. `reviewer-3`, `RD-150`'s status sentence, and `reviewer-5`, `to()`'s branch for an idle `Animation`, are the implementer's. Each item states what #653's implementer owes.
+
+18. **A replaced `Spring` animation is cancelled, and it doesn't finish** (`reviewer-1`, `RD-106`'s note of 2026-12-09 on the feature proof). `#play` cancels the current `Animation` before it changes the shared effect's keyframes and timing. Rows, new: `to` then `set` in the next frame, and a `to` replaced by a `to` with a shorter spring after the replaced one's `currentTime` has passed the new duration. In each, the replaced `Animation`'s `finished` rejects with an `AbortError`, and the animation fires `cancel` and no `finish`. Both rows fail in WebKit with the effect changed before the cancel, and pass in the three engines with the cancel first. The class JSDoc's sentence on reading the `Animation` from `getAnimations()` adds that a later call cancels it, and its `finished` then rejects.
+19. **The overload check reports a `this: void` overload that isn't directly above `@bind`** (`reviewer-2`, `RD-150`'s note of 2026-12-09). `bindOverloadRestriction`'s selector reports a `this: void` overload that is followed by anything other than another `this: void` overload or an implementation with `@bind`, as the [reading](checks/bind-overload-sequence.txt)'s _proposed_ selector does. Its message says that the `this: void` overloads sit directly above the `@bind` implementation. Witnesses: the reading's cases S1 to S13 linted with the root configuration report S1 to S6, S8 and S13, and nothing else. `@bind` removed from `Gesture`'s `raise` still fails drag's `just lint` on its line. The root `just lint` exits 0. `reviewer-4` needs nothing: the check reads the name `bind`.
+
 ## Open
 
-- **The exact-version check** waits for the architect's issue.
+- _Resolved:_ the exact-version check. #648 registered it, and #649, which merged on 2026-12-08, makes the root lint check that workspace dependencies are exact versions.
 
 ## Next
 

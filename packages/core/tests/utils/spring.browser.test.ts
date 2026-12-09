@@ -149,6 +149,36 @@ async function frame(): Promise<void> {
   });
 }
 
+/**
+ * How `animation` ends when `replace` replaces it: the name of the error that
+ * its `finished` rejects with, or `resolved`, and the `cancel` and `finish`
+ * events that it fires, in their order, within two frames.
+ */
+async function endingOf(
+  animation: Animation,
+  replace: () => void,
+): Promise<readonly [string, readonly string[]]> {
+  const events: string[] = [];
+
+  for (const type of ['cancel', 'finish']) {
+    animation.addEventListener(type, () => {
+      events.push(type);
+    });
+  }
+
+  const ending = animation.finished.then(
+    () => 'resolved',
+    (error: unknown) => (error instanceof DOMException ? error.name : 'other'),
+  );
+
+  replace();
+  const result = await ending;
+  await frame();
+  await frame();
+
+  return [result, events];
+}
+
 function endOf(element: Element): number {
   return animationOf(element).effect!.getComputedTiming().endTime as number;
 }
@@ -460,6 +490,40 @@ describe('Spring', () => {
       expect(replaced.effect).toBeNull();
     },
   );
+
+  it('should cancel the animation that a set replaces in the next frame', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.to(1);
+    await frame();
+
+    expect(
+      await endingOf(animationOf(element), () => {
+        spring.set(0.5);
+      }),
+    ).toEqual(['AbortError', ['cancel']]);
+  });
+
+  it('should cancel the animation that a shorter spring replaces after its end', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.to(1);
+    const replaced = animationOf(element);
+    // Past the 138 ms that the fast effects spring takes, and before the
+    // fast spatial spring's 348 ms.
+    replaced.currentTime = 300;
+    element.style.setProperty('--k', String(FAST_EFFECTS.stiffness));
+    element.style.setProperty('--z', String(FAST_EFFECTS.damping));
+
+    expect(
+      await endingOf(replaced, () => {
+        spring.to(0);
+        expect(endOf(element)).toBeLessThan(300);
+      }),
+    ).toEqual(['AbortError', ['cancel']]);
+  });
 
   it('should hold a set value at rest', () => {
     const element = createElement(FAST_SPATIAL);
