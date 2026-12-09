@@ -176,6 +176,8 @@ With the host sheet as at `e772be5bc`, the recheck saw the same rows fail, so th
 
 ## #655: seven rows skipped in WebKit
 
+_Replaced by [the run-time check](#655-r1-a-row-skips-itself-in-webkit-only-on-655s-state) below: the seven static skips are gone._
+
 On the architect's ruling of 2026-12-09 ([plan](reduced-motion-plan.md), _reviewer-6: the ruling_), `reviewer-6` is a WebKit fault that reaches the product, registered as #655 (tier A). #401's repair stays, and no row touches the host sheet.
 
 - **`tests/reduced-motion.browser.test.ts`** skips the seven rows of #655 property 2 in WebKit only, and their titles end in _(#655)_. `SKIPPED_IN_WEBKIT` names them by group, and `eachRow` declares each group's rows in their earlier order. A first form put the skipped rows after the others in each group. With that order, _"mx-radio, unchecked"_ failed in WebKit in the first run, so the order is kept. The file's header says which rows are skipped, and why.
@@ -185,3 +187,21 @@ On the architect's ruling of 2026-12-09 ([plan](reduced-motion-plan.md), _review
   - In 30 more runs with the readings instrumented, one row failed: _"mx-text-field outlined, blurred"_. It has #655's signature: under `reduce`, its host's `--_motion` is empty, while an `mx-button` connected at that moment reads `0`.
   - The `mx-select` failure wasn't read under instrumentation.
   - With the seven skipped, the stale state reaches other rows. Under #655 property 2, such a row is added to the list by an amendment, which is the architect's.
+
+## #655 r1: a row skips itself in WebKit only on #655's state
+
+On the architect's ruling at `e105b22ea` ([plan](reduced-motion-plan.md), _reviewer-6: ruled again_), #655 r1 property 2 replaces the list of seven rows with a rule. The work is `e91a1f516`.
+
+- **The rule, in `tests/reduced-motion.browser.test.ts`.** The seven static skips and the _(#655)_ in their titles are gone, and every row runs in every engine. In WebKit, before each reading under `reduce`, a row calls `skipOnStaleMediaResult` on the element it reads. That function reads `--_motion` on each material-x host of the element's trees: the element, its descendants, and those of each shadow tree among them. At the first host that doesn't read `0`, it tests #655's three conditions:
+  - `matchMedia('(prefers-reduced-motion: reduce)').matches`;
+  - the host's shadow root adopts a sheet with a `@media` rule of that query;
+  - once `:host{}` has been inserted into that sheet and deleted again, the host reads `0`.
+
+  When all three hold, the row is skipped at run time with Vitest's `context.skip`, and its note names #655 and the host. When one doesn't, the row goes on and fails on its own expectations. A skipped row doesn't read the element again after the touch. The rows that read under `reduce` and call it are property 1's computed and public durations, property 1's started animations, property 2's resting values, property 3's four rows, the ripple's reduced rows and property 9's row. In Chromium and Firefox the function returns at once. The file's header says so.
+
+- **The rows keep their titles,** less the _(#655)_. `eachRow` declares each group's rows in their earlier order and passes each its test context. Property 3's and the ripple's rows use `it.for`, which passes the context too.
+- **Readings** ([`655-witnesses.sh`](655-witnesses.sh), [`checks/655-runtime-check-webkit.txt`](checks/655-runtime-check-webkit.txt)):
+  - Chromium and Firefox: 65 of 65 pass, none skipped.
+  - **With the host sheet's media rule removed,** in WebKit: 57 rows fail and none skips. The 8 that pass don't depend on the multiplier: three cases with no motion (_mx-checkbox, unchecked_, _mx-slider, value indicator_, _mx-top-app-bar_), `RD-149`'s ancestor row, which reads without the preference, the ripple's three rows, whose durations the script sets, and property 9's row.
+  - **With `--_motion: initial !important` on `:host` in the FAB's sheet,** in WebKit: the FAB's 6 rows fail and none skips.
+  - **30 runs of the file in WebKit,** unchanged: no failure. 23 runs skipped no row. 7 skipped one row each, every time with the note _"#655: mx-text-field's root kept the host sheet's @media result from before reduced motion"_. By row: _"mx-text-field, focused"_ in 5 runs, _"mx-text-field outlined, blurred"_ in 1, _"mx-text-field outlined, focused"_ in 1, all from property 1's computed durations.
