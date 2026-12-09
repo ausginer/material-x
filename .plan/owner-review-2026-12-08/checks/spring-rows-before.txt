@@ -1,0 +1,9 @@
+# Item 1 witness: the two new rows with persist() still in Spring's constructor (e71459ebf's spring.ts), Chromium, 2026-12-08
+     × should leave one animation of two springs on one property 104ms
+     × should show and move its value after a later animation of the property 53ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/utils/spring.browser.test.ts:327 > Spring > should leave one animation of two springs on one property
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of 1 but got 2
+ FAIL  |browser (chromium)| tests/utils/spring.browser.test.ts:338 > Spring > should show and move its value after a later animation of the property
+AssertionError: expected 0.5 to be 0.9 // Object.is equality
+      Tests  2 failed | 39 passed (41)

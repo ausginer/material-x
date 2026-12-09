@@ -1,0 +1,39 @@
+## clean
+ Test Files  9 passed (9)
+      Tests  216 passed (216)
+
+## item 4: both walks first in first out
+     × should release in the fixed order
+     × should run disposers last in first out, past a throw
+     × should remove the sortable placeholder before the lift is released
+     × should run operation cleanup last in first out, once per call
+     × should run a late disposer at once, inside the walk that adds it
+     × should release in the fixed order
+     × should run disposers last in first out, past a throw
+     × should remove the sortable placeholder before the lift is released
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  3 failed | 6 passed (9)
+      Tests  8 failed | 208 passed (216)
+
+## item 5: use skips a waiting disposer
+     × should run operation cleanup last in first out, once per call
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 8 passed (9)
+      Tests  2 failed | 214 passed (216)
+
+## item 6: raise without @bind
+     × should deliver a thrown and a rejected verdict as the reported fault
+     × should report a verdict's fault raised while idle as a DragFault of the error thrown
+     × should deliver a thrown and a rejected verdict as the reported fault
+     × should report a verdict's fault raised while idle as a DragFault of the error thrown
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed | 7 passed (9)
+      Tests  4 failed | 212 passed (216)
+
+## DRD-77 property 2: each disposer called on the array
+     × should continue the walk past a throwing disposer
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 215 passed (216)
+
