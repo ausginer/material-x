@@ -1,0 +1,21 @@
+#!/bin/bash
+# Runs part-c-mutations.py's mutations, one at a time on a clean src, over the
+# disposer files, in the engine MX_TEST_ENGINES names (chromium by default).
+# Usage: part-c-mutations.sh <out-file> [name...]   from packages/drag.
+set -u
+OUT="${1:?}"; shift
+HERE="$(dirname "$0")"
+ENGINE="${MX_TEST_ENGINES:-chromium}"
+PROJECT=browser; [ "$ENGINE" = chromium ] || PROJECT="browser/$ENGINE"
+FILES="tests/callbacks.browser.test.ts tests/release.browser.test.ts tests/destruction.browser.test.ts tests/operation-lifecycle.browser.test.ts tests/faults.browser.test.ts tests/scoped-requests.browser.test.ts tests/disposable-drag-stack.browser.test.ts"
+names="$*"; [ -n "$names" ] || names="$(python3 "$HERE/part-c-mutations.py.txt" --list)"
+for name in $names; do
+  git checkout -q -- src
+  if ! python3 "$HERE/part-c-mutations.py.txt" "$name" >> "$OUT" 2>&1; then echo "## $name: NOT APPLIED" >> "$OUT"; continue; fi
+  echo "## $name (engine $ENGINE)" >> "$OUT"
+  # shellcheck disable=SC2086
+  MX_TEST_ENGINES="$ENGINE" aube exec vitest run -c vitest.config.ts --project "$PROJECT" $FILES 2>&1 \
+    | grep -E '^\s+(×|✗)|FAIL .*>|Test Files|Tests  ' | sed 's/\x1b\[[0-9;]*m//g' | head -25 >> "$OUT"
+done
+git checkout -q -- src
+echo "## done" >> "$OUT"

@@ -1,0 +1,33 @@
+# Part C feature proof at 90ef06878, slot d, after nx run-many -t build.
+## aube exec just test (Chromium, whole suite)
+ Test Files  73 passed (73)
+      Tests  1348 passed | 1 skipped (1349)
+Type Errors  no errors
+
+## aube exec just size, clean src
+draggable alone                  6550 min   2393 gz   2156 br  7 modules
+draggable + lift                11835 min   4467 gz   4016 br  9 modules
+example: resize handle           9318 min   3579 gz   3224 br  9 modules
+example: drop zone              13451 min   5160 gz   4656 br  11 modules
+example: canvas group            9318 min   3551 gz   3220 br  9 modules
+freeDrag                        15434 min   5637 gz   5080 br  15 modules
+freeDrag + bounds + landing     16792 min   6157 gz   5553 br  17 modules
+sortable + y                    21506 min   7484 gz   6774 br  20 modules
+sortable + xy                   21197 min   7443 gz   6718 br  19 modules
+complete                        24023 min   8454 gz   7643 br  22 modules
+(exit 0)
+
+## DragDisposer mutated to (this: void, outcome: Outcome | null) => void; declaration project, callbacks.declaration.test.ts
+     × should refuse a disposer that declares a parameter at a Drag
+TypeCheckError: Unused '@ts-expect-error' directive.
+      Tests  1 failed | 5 passed (6)
+
+## aube exec just lint (drag), unmutated
+/workspaces/worktrees/d/packages/drag/tests/release.browser.test.ts
+  6:1  error  `../src/draggable.ts` type import should occur before import of `../src/lift.ts`  import-x/order
+✖ 1 problem (1 error, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+error: recipe `lint` failed on line 52 with exit code 1
+
+## aube exec just typecheck (drag)
+exit 0

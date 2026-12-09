@@ -1,0 +1,60 @@
+"""Part C feature proof's mutations of #653 at 90ef06878 (drag:DRD-79, DRD-80).
+
+Usage: python3 part-c-mutations.py <name>   applies one mutation to the clean tree.
+       python3 part-c-mutations.py --list   lists the names.
+Run from packages/drag. The caller restores with `git checkout -- src`.
+"""
+import sys
+
+G = 'src/kernel/gesture.ts'
+S = 'src/kernel/session.ts'
+P = 'src/kernel/disposable-stack-polyfill.ts'
+F = 'src/kernel/disposable-drag-stack.ts'
+ST = 'src/sortable.ts'
+
+WRITE = '    this.#drag.outcome = outcome;\n'
+ABORT = '    this.#presentation.abort();\n'
+DISPOSE_S = '    this.#disposers.dispose();\n  }'
+
+MUTATIONS = {
+    'none': [],
+    'outcome-after-abort': [(S, WRITE + ABORT, ABORT + WRITE)],
+    'outcome-after-dispose': [(S, WRITE, ''), (S, DISPOSE_S, '    this.#disposers.dispose();\n    this.#drag.outcome = outcome;\n  }')],
+    'outcome-none': [(S, WRITE, '')],
+    'use-skip-controller': [(G, '      this.#disposers.defer(run);', '      void run;')],
+    'use-skip-operation': [(S, '          this.#disposers.defer(run);', '          void run;')],
+    'unwrapped-controller': [(G, '      this.#disposers.defer(run);', '      this.#disposers.defer(dispose);')],
+    'unwrapped-operation': [(S, '          this.#disposers.defer(run);', '          this.#disposers.defer(dispose);')],
+    'receiver-controller': [(G, '        dispose();\n      } catch (error) {\n        this.raise(error);', '        dispose.call(this as never);\n      } catch (error) {\n        this.raise(error);')],
+    'receiver-operation': [(S, '            dispose();\n', '            dispose.call(this as never);\n')],
+    'late-defers-controller': [(G, '    if (this.#destroyed && !this.#resolveDestroyed) {\n      run();', '    if (false) {\n      run();')],
+    'late-defers-operation': [(S, '        if (this.#presentation.signal.aborted) {\n          run();', '        if (false as boolean) {\n          run();')],
+    'teardown-no-dispose': [(G, '    this.#disposers.dispose();\n', '')],
+    'release-no-dispose': [(S, '    this.#disposers.dispose();\n', '')],
+    'polyfill-fifo': [(P, 'this.#callbacks.pop()', 'this.#callbacks.shift()'), (P, 'this.#callbacks.pop()', 'this.#callbacks.shift()')],
+    'polyfill-no-empty': [(P, '''    for (
+      let onDispose = this.#callbacks.pop();
+      onDispose;
+      onDispose = this.#callbacks.pop()
+    ) {
+      onDispose();
+    }''', '''    for (let i = this.#callbacks.length - 1; i >= 0; i -= 1) {
+      this.#callbacks[i]!();
+    }''')],
+    'factory-always-polyfill': [(F, "'DisposableStack' in globalThis ?", 'false ?')],
+    'factory-always-native': [(F, "'DisposableStack' in globalThis ? DisposableStack : DisposableStackPolyfill", 'DisposableStack')],
+    'cancelLanding-first': [
+        (ST, '  if (displacement) {\n', '  kernel.use(() => lifter.cancelLanding());\n\n  if (displacement) {\n'),
+        (ST, '  // Registered last, so a running landing is cancelled first at destruction.\n  kernel.use(() => lifter.cancelLanding());\n', ''),
+    ],
+}
+
+if sys.argv[1] == '--list':
+    print('\n'.join(MUTATIONS))
+    sys.exit(0)
+
+for path, old, new in MUTATIONS[sys.argv[1]]:
+    text = open(path).read()
+    if old not in text:
+        sys.exit(f'NOT APPLIED: {sys.argv[1]}: {path}: {old[:60]!r}')
+    open(path, 'w').write(text.replace(old, new, 1))

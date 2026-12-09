@@ -1,0 +1,693 @@
+# Part C feature proof: part-c-mutations.py.txt's mutations at 90ef06878, slot d, over callbacks, release, destruction, operation-lifecycle, faults, scoped-requests and disposable-drag-stack, one engine at a time (part-c-mutations.sh.txt). Each block lists at most 25 lines of failures.
+
+### chromium
+## none (engine chromium)
+ Test Files  7 passed (7)
+      Tests  84 passed | 1 skipped (85)
+## outcome-after-abort (engine chromium)
+ Test Files  7 passed (7)
+      Tests  84 passed | 1 skipped (85)
+## outcome-after-dispose (engine chromium)
+     × should release in the fixed order 275ms
+     × should pass each outcome to a disposer 459ms
+     × should restore the visual and let the acquisition fault decide 154ms
+     × should report a failed restoration after the acquisition fault, which decides 167ms
+     × should give disposers null and deliver no settle or end 163ms
+     × should release a partial acquisition with the outcome when activate declines 180ms
+     × should release with the fault when the operation constructor throws after a use 151ms
+     × should keep a cancel recorded in activate when activate then declines 151ms
+     × should keep a cancel recorded in activate when activate then throws 155ms
+     × should run operation cleanup last in first out, once per call 154ms
+     × should continue the walk past a throwing disposer 150ms
+     × should run a late disposer at once, inside the walk that adds it 155ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:252 > drag:DRI-9 operation cleanup > should run operation cleanup last in first out, once per call
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:227 > drag:DRI-10 destruction > should give disposers null and deliver no settle or end
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:310 > drag:DRI-7 a failed acquisition > should restore the visual and let the acquisition fault decide
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:328 > drag:DRI-7 a failed acquisition > should report a failed restoration after the acquisition fault, which decides
+ FAIL  |browser (chromium)| tests/operation-lifecycle.browser.test.ts:38 > drag:DRD-30 operation lifecycle > should release a partial acquisition with the outcome when activate declines
+ FAIL  |browser (chromium)| tests/operation-lifecycle.browser.test.ts:56 > drag:DRD-30 operation lifecycle > should release with the fault when the operation constructor throws after a use
+ FAIL  |browser (chromium)| tests/operation-lifecycle.browser.test.ts:75 > drag:DRD-30 operation lifecycle > should keep a cancel recorded in activate when activate then declines
+ FAIL  |browser (chromium)| tests/operation-lifecycle.browser.test.ts:75 > drag:DRD-30 operation lifecycle > should keep a cancel recorded in activate when activate then throws
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ Test Files  5 failed | 2 passed (7)
+## outcome-none (engine chromium)
+     × should release in the fixed order 250ms
+     × should pass each outcome to a disposer 456ms
+     × should run a late use at once with the outcome 153ms
+     × should restore the visual and let the acquisition fault decide 162ms
+     × should report a failed restoration after the acquisition fault, which decides 174ms
+     × should give disposers null and deliver no settle or end 166ms
+     × should run a later use at once on the operation scope, with null 136ms
+     × should release a partial acquisition with the outcome when activate declines 183ms
+     × should release with the fault when the operation constructor throws after a use 156ms
+     × should keep a cancel recorded in activate when activate then declines 150ms
+     × should keep a cancel recorded in activate when activate then throws 149ms
+     × should run operation cleanup last in first out, once per call 153ms
+     × should continue the walk past a throwing disposer 155ms
+     × should run a late disposer at once, inside the walk that adds it 152ms
+     × should give a late disposer the outcome after destruction of a concluded operation 155ms
+     × should give a late disposer null when destruction released its operation 165ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:252 > drag:DRI-9 operation cleanup > should run operation cleanup last in first out, once per call
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:227 > drag:DRI-10 destruction > should give disposers null and deliver no settle or end
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:278 > drag:DRI-10 destruction > should run a later use at once on the operation scope, with null
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:310 > drag:DRI-7 a failed acquisition > should restore the visual and let the acquisition fault decide
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:328 > drag:DRI-7 a failed acquisition > should report a failed restoration after the acquisition fault, which decides
+ FAIL  |browser (chromium)| tests/operation-lifecycle.browser.test.ts:38 > drag:DRD-30 operation lifecycle > should release a partial acquisition with the outcome when activate declines
+ FAIL  |browser (chromium)| tests/operation-lifecycle.browser.test.ts:56 > drag:DRD-30 operation lifecycle > should release with the fault when the operation constructor throws after a use
+## use-skip-controller (engine chromium)
+     × should report disposer throws during destruction once each 160ms
+     × should settle the promise after teardown 73ms
+     × should cancel a running landing and the row animations 332ms
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 20ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 17ms
+     × should cancel the landing before it retires the sink at destruction 19ms
+     × should call the axis and the sink on themselves 191ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:457 > drag:DRD-77 property 6: members of a third party are called on their objects > should call the axis and the sink on themselves
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:213 > drag:DRI-10 destruction > should settle the promise after teardown
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:326 > drag:DRI-10 destruction > should cancel a running landing and the row animations
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  3 failed | 4 passed (7)
+      Tests  7 failed | 77 passed | 1 skipped (85)
+## use-skip-operation (engine chromium)
+     × should report two faults in one pass once each, and let the first decide 206ms
+     × should report disposer throws during destruction once each 142ms
+     × should restore the visual and let the acquisition fault decide 176ms
+     × should report a failed restoration after the acquisition fault, which decides 161ms
+     × should leave the item and the list as they were 149ms
+     × should run operation cleanup last in first out, once per call 224ms
+     × should continue the walk past a throwing disposer 155ms
+     × should run a late disposer at once, inside the walk that adds it 142ms
+     × should call the axis and the sink on themselves 171ms
+     × should call an axis that is an object literal on itself 173ms
+     × should tear down totally when requested from activate 198ms
+     × should tear down totally when requested from start 170ms
+     × should tear down totally when requested from move 161ms
+     × should tear down totally when requested from drop 170ms
+     × should tear down totally when requested from verdict 164ms
+     × should tear down totally when requested from settle 173ms
+     × should tear down totally when requested from dispose 151ms
+     × should tear down totally when requested from end 166ms
+     × should tear down totally when requested from reaction 169ms
+     × should tear down totally when requested from listener 166ms
+     × should give disposers null and deliver no settle or end 138ms
+     × should release a partial acquisition with the outcome when activate declines 169ms
+     × should release with the fault when the operation constructor throws after a use 149ms
+     × should keep a cancel recorded in activate when activate then declines 149ms
+     × should keep a cancel recorded in activate when activate then throws 150ms
+## unwrapped-controller (engine chromium)
+     × should report disposer throws during destruction once each 45068ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 45040ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 82 passed | 1 skipped (85)
+## unwrapped-operation (engine chromium)
+     × should report two faults in one pass once each, and let the first decide 207ms
+     × should report disposer throws during destruction once each 45023ms
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:46 > drag:DRI-7 faults > should report two faults in one pass once each, and let the first decide
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 82 passed | 1 skipped (85)
+## receiver-controller (engine chromium)
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 81ms
+     × should call a late controller disposer with no receiver 6ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:404 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 82 passed | 1 skipped (85)
+## receiver-operation (engine chromium)
+     × should continue the walk past a throwing disposer 205ms
+     × should call a late disposer with no receiver 147ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:337 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 82 passed | 1 skipped (85)
+## late-defers-controller (engine chromium)
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 72ms
+     × should call a late controller disposer with no receiver 20ms
+     × should run a late use on a destroyed controller at once 18ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:404 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:256 > drag:DRI-9 release order > should run a late use on a destroyed controller at once
+ Test Files  2 failed | 5 passed (7)
+      Tests  3 failed | 81 passed | 1 skipped (85)
+## late-defers-operation (engine chromium)
+     × should run a late disposer at once, inside the walk that adds it 199ms
+     × should call a late disposer with no receiver 162ms
+     × should run a late use at once with the outcome 181ms
+     × should report a throw from a late use 154ms
+     × should give a late disposer the outcome after destruction of a concluded operation 160ms
+     × should give a late disposer null when destruction released its operation 192ms
+     × should run a later use at once on the operation scope, with null 134ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:337 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:278 > drag:DRI-10 destruction > should run a later use at once on the operation scope, with null
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:217 > drag:DRI-9 release order > should run a late use at once with the outcome
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:237 > drag:DRI-9 release order > should report a throw from a late use
+ FAIL  |browser (chromium)| tests/scoped-requests.browser.test.ts:72 > drag:DRI-8 scoped requests > should give a late disposer the outcome after destruction of a concluded operation
+ FAIL  |browser (chromium)| tests/scoped-requests.browser.test.ts:97 > drag:DRI-8 scoped requests > should give a late disposer null when destruction released its operation
+ Test Files  4 failed | 3 passed (7)
+      Tests  7 failed | 77 passed | 1 skipped (85)
+## teardown-no-dispose (engine chromium)
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 50ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 18ms
+     × should cancel the landing before it retires the sink at destruction 19ms
+     × should call the axis and the sink on themselves 186ms
+     × should settle the promise after teardown 71ms
+     × should cancel a running landing and the row animations 319ms
+     × should report disposer throws during destruction once each 136ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:457 > drag:DRD-77 property 6: members of a third party are called on their objects > should call the axis and the sink on themselves
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:213 > drag:DRI-10 destruction > should settle the promise after teardown
+ FAIL  |browser (chromium)| tests/destruction.browser.test.ts:326 > drag:DRI-10 destruction > should cancel a running landing and the row animations
+ FAIL  |browser (chromium)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  3 failed | 4 passed (7)
+      Tests  7 failed | 77 passed | 1 skipped (85)
+## release-no-dispose (engine chromium)
+     × should run operation cleanup last in first out, once per call 191ms
+     × should continue the walk past a throwing disposer 152ms
+     × should run a late disposer at once, inside the walk that adds it 145ms
+     × should call the axis and the sink on themselves 175ms
+     × should call an axis that is an object literal on itself 162ms
+     × should report two faults in one pass once each, and let the first decide 151ms
+     × should report disposer throws during destruction once each 131ms
+     × should restore the visual and let the acquisition fault decide 235ms
+     × should report a failed restoration after the acquisition fault, which decides 166ms
+     × should leave the item and the list as they were 153ms
+     × should tear down totally when requested from activate 212ms
+     × should tear down totally when requested from start 178ms
+     × should tear down totally when requested from move 160ms
+     × should tear down totally when requested from drop 165ms
+     × should tear down totally when requested from verdict 167ms
+     × should tear down totally when requested from settle 167ms
+     × should tear down totally when requested from dispose 149ms
+     × should tear down totally when requested from end 167ms
+     × should tear down totally when requested from reaction 167ms
+     × should tear down totally when requested from listener 150ms
+     × should give disposers null and deliver no settle or end 135ms
+     × should release a partial acquisition with the outcome when activate declines 187ms
+     × should release with the fault when the operation constructor throws after a use 148ms
+     × should keep a cancel recorded in activate when activate then declines 160ms
+     × should keep a cancel recorded in activate when activate then throws 158ms
+## polyfill-fifo (engine chromium)
+     × should run its callbacks last in first out 67ms
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:7 > DisposableStackPolyfill > should run its callbacks last in first out
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 83 passed | 1 skipped (85)
+## polyfill-no-empty (engine chromium)
+     × should do nothing on a second dispose 45ms
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:25 > DisposableStackPolyfill > should do nothing on a second dispose
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 83 passed | 1 skipped (85)
+## factory-always-polyfill (engine chromium)
+     × should return the native stack where the engine has one 72ms
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:41 > createDisposableDragStack > should return the native stack where the engine has one
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 83 passed | 1 skipped (85)
+## factory-always-native (engine chromium)
+ Test Files  7 passed (7)
+      Tests  84 passed | 1 skipped (85)
+## cancelLanding-first (engine chromium)
+     × should cancel the landing before it retires the sink at destruction 71ms
+ FAIL  |browser (chromium)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 83 passed | 1 skipped (85)
+## done
+
+### firefox
+## none (engine firefox)
+ Test Files  7 passed (7)
+      Tests  82 passed | 3 skipped (85)
+## outcome-after-abort (engine firefox)
+ Test Files  7 passed (7)
+      Tests  82 passed | 3 skipped (85)
+## outcome-after-dispose (engine firefox)
+     × should give disposers null and deliver no settle or end 187ms
+     × should release in the fixed order 163ms
+     × should pass each outcome to a disposer 518ms
+     × should restore the visual and let the acquisition fault decide 164ms
+     × should report a failed restoration after the acquisition fault, which decides 181ms
+     × should run operation cleanup last in first out, once per call 159ms
+     × should continue the walk past a throwing disposer 161ms
+     × should run a late disposer at once, inside the walk that adds it 178ms
+     × should release a partial acquisition with the outcome when activate declines 151ms
+     × should release with the fault when the operation constructor throws after a use 249ms
+     × should keep a cancel recorded in activate when activate then declines 187ms
+     × should keep a cancel recorded in activate when activate then throws 184ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:252 > drag:DRI-9 operation cleanup > should run operation cleanup last in first out, once per call
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:227 > drag:DRI-10 destruction > should give disposers null and deliver no settle or end
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:310 > drag:DRI-7 a failed acquisition > should restore the visual and let the acquisition fault decide
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:328 > drag:DRI-7 a failed acquisition > should report a failed restoration after the acquisition fault, which decides
+ FAIL  |browser/firefox (firefox)| tests/operation-lifecycle.browser.test.ts:38 > drag:DRD-30 operation lifecycle > should release a partial acquisition with the outcome when activate declines
+ FAIL  |browser/firefox (firefox)| tests/operation-lifecycle.browser.test.ts:56 > drag:DRD-30 operation lifecycle > should release with the fault when the operation constructor throws after a use
+ FAIL  |browser/firefox (firefox)| tests/operation-lifecycle.browser.test.ts:75 > drag:DRD-30 operation lifecycle > should keep a cancel recorded in activate when activate then declines
+ FAIL  |browser/firefox (firefox)| tests/operation-lifecycle.browser.test.ts:75 > drag:DRD-30 operation lifecycle > should keep a cancel recorded in activate when activate then throws
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ Test Files  5 failed | 2 passed (7)
+## outcome-none (engine firefox)
+     × should give disposers null and deliver no settle or end 195ms
+     × should run a later use at once on the operation scope, with null 125ms
+     × should release in the fixed order 156ms
+     × should pass each outcome to a disposer 499ms
+     × should run a late use at once with the outcome 155ms
+     × should restore the visual and let the acquisition fault decide 155ms
+     × should report a failed restoration after the acquisition fault, which decides 182ms
+     × should run operation cleanup last in first out, once per call 160ms
+     × should continue the walk past a throwing disposer 172ms
+     × should run a late disposer at once, inside the walk that adds it 188ms
+     × should release a partial acquisition with the outcome when activate declines 155ms
+     × should release with the fault when the operation constructor throws after a use 174ms
+     × should keep a cancel recorded in activate when activate then declines 170ms
+     × should keep a cancel recorded in activate when activate then throws 183ms
+     × should give a late disposer the outcome after destruction of a concluded operation 151ms
+     × should give a late disposer null when destruction released its operation 177ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:252 > drag:DRI-9 operation cleanup > should run operation cleanup last in first out, once per call
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:227 > drag:DRI-10 destruction > should give disposers null and deliver no settle or end
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:278 > drag:DRI-10 destruction > should run a later use at once on the operation scope, with null
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:310 > drag:DRI-7 a failed acquisition > should restore the visual and let the acquisition fault decide
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:328 > drag:DRI-7 a failed acquisition > should report a failed restoration after the acquisition fault, which decides
+ FAIL  |browser/firefox (firefox)| tests/operation-lifecycle.browser.test.ts:38 > drag:DRD-30 operation lifecycle > should release a partial acquisition with the outcome when activate declines
+ FAIL  |browser/firefox (firefox)| tests/operation-lifecycle.browser.test.ts:56 > drag:DRD-30 operation lifecycle > should release with the fault when the operation constructor throws after a use
+## use-skip-controller (engine firefox)
+     × should settle the promise after teardown 62ms
+     × should cancel a running landing and the row animations 347ms
+     × should report disposer throws during destruction once each 122ms
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 17ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 12ms
+     × should cancel the landing before it retires the sink at destruction 9ms
+     × should call the axis and the sink on themselves 324ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:457 > drag:DRD-77 property 6: members of a third party are called on their objects > should call the axis and the sink on themselves
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:213 > drag:DRI-10 destruction > should settle the promise after teardown
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:326 > drag:DRI-10 destruction > should cancel a running landing and the row animations
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  3 failed | 4 passed (7)
+      Tests  7 failed | 75 passed | 3 skipped (85)
+## use-skip-operation (engine firefox)
+     × should tear down totally when requested from activate 235ms
+     × should tear down totally when requested from start 245ms
+     × should tear down totally when requested from move 190ms
+     × should tear down totally when requested from drop 177ms
+     × should tear down totally when requested from verdict 166ms
+     × should tear down totally when requested from settle 170ms
+     × should tear down totally when requested from dispose 179ms
+     × should tear down totally when requested from end 194ms
+     × should tear down totally when requested from reaction 250ms
+     × should tear down totally when requested from listener 173ms
+     × should give disposers null and deliver no settle or end 146ms
+     × should run operation cleanup last in first out, once per call 173ms
+     × should continue the walk past a throwing disposer 271ms
+     × should run a late disposer at once, inside the walk that adds it 167ms
+     × should call the axis and the sink on themselves 164ms
+     × should call an axis that is an object literal on itself 182ms
+     × should report two faults in one pass once each, and let the first decide 162ms
+     × should report disposer throws during destruction once each 139ms
+     × should restore the visual and let the acquisition fault decide 157ms
+     × should report a failed restoration after the acquisition fault, which decides 175ms
+     × should leave the item and the list as they were 154ms
+     × should release in the fixed order 195ms
+     × should run the terminal in the task of the decision, before the landing ends 157ms
+     × should leave no style attribute when there was none 159ms
+     × should pass each outcome to a disposer 496ms
+## unwrapped-controller (engine firefox)
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 45090ms
+     × should report disposer throws during destruction once each 45023ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## unwrapped-operation (engine firefox)
+     × should report two faults in one pass once each, and let the first decide 215ms
+     × should report disposer throws during destruction once each 45026ms
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:46 > drag:DRI-7 faults > should report two faults in one pass once each, and let the first decide
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## receiver-controller (engine firefox)
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 71ms
+     × should call a late controller disposer with no receiver 90ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:404 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## receiver-operation (engine firefox)
+     × should continue the walk past a throwing disposer 217ms
+     × should call a late disposer with no receiver 166ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:337 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## late-defers-controller (engine firefox)
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 63ms
+     × should call a late controller disposer with no receiver 8ms
+     × should run a late use on a destroyed controller at once 18ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:404 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:256 > drag:DRI-9 release order > should run a late use on a destroyed controller at once
+ Test Files  2 failed | 5 passed (7)
+      Tests  3 failed | 79 passed | 3 skipped (85)
+## late-defers-operation (engine firefox)
+     × should run a late use at once with the outcome 229ms
+     × should report a throw from a late use 300ms
+     × should run a late disposer at once, inside the walk that adds it 161ms
+     × should call a late disposer with no receiver 172ms
+     × should run a later use at once on the operation scope, with null 133ms
+     × should give a late disposer the outcome after destruction of a concluded operation 154ms
+     × should give a late disposer null when destruction released its operation 159ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:337 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:278 > drag:DRI-10 destruction > should run a later use at once on the operation scope, with null
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:217 > drag:DRI-9 release order > should run a late use at once with the outcome
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:237 > drag:DRI-9 release order > should report a throw from a late use
+ FAIL  |browser/firefox (firefox)| tests/scoped-requests.browser.test.ts:72 > drag:DRI-8 scoped requests > should give a late disposer the outcome after destruction of a concluded operation
+ FAIL  |browser/firefox (firefox)| tests/scoped-requests.browser.test.ts:97 > drag:DRI-8 scoped requests > should give a late disposer null when destruction released its operation
+ Test Files  4 failed | 3 passed (7)
+      Tests  7 failed | 75 passed | 3 skipped (85)
+## teardown-no-dispose (engine firefox)
+     × should settle the promise after teardown 69ms
+     × should cancel a running landing and the row animations 354ms
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 9ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 8ms
+     × should cancel the landing before it retires the sink at destruction 8ms
+     × should call the axis and the sink on themselves 321ms
+     × should report disposer throws during destruction once each 152ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:457 > drag:DRD-77 property 6: members of a third party are called on their objects > should call the axis and the sink on themselves
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:213 > drag:DRI-10 destruction > should settle the promise after teardown
+ FAIL  |browser/firefox (firefox)| tests/destruction.browser.test.ts:326 > drag:DRI-10 destruction > should cancel a running landing and the row animations
+ FAIL  |browser/firefox (firefox)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  3 failed | 4 passed (7)
+      Tests  7 failed | 75 passed | 3 skipped (85)
+## release-no-dispose (engine firefox)
+     × should tear down totally when requested from activate 211ms
+     × should tear down totally when requested from start 251ms
+     × should tear down totally when requested from move 192ms
+     × should tear down totally when requested from drop 227ms
+     × should tear down totally when requested from verdict 192ms
+     × should tear down totally when requested from settle 178ms
+     × should tear down totally when requested from dispose 177ms
+     × should tear down totally when requested from end 168ms
+     × should tear down totally when requested from reaction 182ms
+     × should tear down totally when requested from listener 188ms
+     × should give disposers null and deliver no settle or end 118ms
+     × should run operation cleanup last in first out, once per call 160ms
+     × should continue the walk past a throwing disposer 292ms
+     × should run a late disposer at once, inside the walk that adds it 185ms
+     × should call the axis and the sink on themselves 152ms
+     × should call an axis that is an object literal on itself 184ms
+     × should report two faults in one pass once each, and let the first decide 161ms
+     × should report disposer throws during destruction once each 150ms
+     × should restore the visual and let the acquisition fault decide 158ms
+     × should report a failed restoration after the acquisition fault, which decides 173ms
+     × should leave the item and the list as they were 157ms
+     × should release in the fixed order 211ms
+     × should run the terminal in the task of the decision, before the landing ends 158ms
+     × should leave no style attribute when there was none 161ms
+     × should pass each outcome to a disposer 492ms
+## polyfill-fifo (engine firefox)
+     × should run its callbacks last in first out 78ms
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:7 > DisposableStackPolyfill > should run its callbacks last in first out
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## polyfill-no-empty (engine firefox)
+     × should do nothing on a second dispose 66ms
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:25 > DisposableStackPolyfill > should do nothing on a second dispose
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## factory-always-polyfill (engine firefox)
+     × should return the native stack where the engine has one 75ms
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:41 > createDisposableDragStack > should return the native stack where the engine has one
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## factory-always-native (engine firefox)
+ Test Files  7 passed (7)
+      Tests  82 passed | 3 skipped (85)
+## cancelLanding-first (engine firefox)
+     × should cancel the landing before it retires the sink at destruction 75ms
+ FAIL  |browser/firefox (firefox)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## done
+
+### webkit
+## none (engine webkit)
+ Test Files  7 passed (7)
+      Tests  82 passed | 3 skipped (85)
+## outcome-after-abort (engine webkit)
+ Test Files  7 passed (7)
+      Tests  82 passed | 3 skipped (85)
+## outcome-after-dispose (engine webkit)
+     × should release in the fixed order 150ms
+     × should pass each outcome to a disposer 238ms
+     × should give disposers null and deliver no settle or end 86ms
+     × should restore the visual and let the acquisition fault decide 93ms
+     × should report a failed restoration after the acquisition fault, which decides 89ms
+     × should run operation cleanup last in first out, once per call 83ms
+     × should continue the walk past a throwing disposer 84ms
+     × should run a late disposer at once, inside the walk that adds it 100ms
+     × should release a partial acquisition with the outcome when activate declines 88ms
+     × should release with the fault when the operation constructor throws after a use 90ms
+     × should keep a cancel recorded in activate when activate then declines 84ms
+     × should keep a cancel recorded in activate when activate then throws 84ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:252 > drag:DRI-9 operation cleanup > should run operation cleanup last in first out, once per call
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:227 > drag:DRI-10 destruction > should give disposers null and deliver no settle or end
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:310 > drag:DRI-7 a failed acquisition > should restore the visual and let the acquisition fault decide
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:328 > drag:DRI-7 a failed acquisition > should report a failed restoration after the acquisition fault, which decides
+ FAIL  |browser/webkit (webkit)| tests/operation-lifecycle.browser.test.ts:38 > drag:DRD-30 operation lifecycle > should release a partial acquisition with the outcome when activate declines
+ FAIL  |browser/webkit (webkit)| tests/operation-lifecycle.browser.test.ts:56 > drag:DRD-30 operation lifecycle > should release with the fault when the operation constructor throws after a use
+ FAIL  |browser/webkit (webkit)| tests/operation-lifecycle.browser.test.ts:75 > drag:DRD-30 operation lifecycle > should keep a cancel recorded in activate when activate then declines
+ FAIL  |browser/webkit (webkit)| tests/operation-lifecycle.browser.test.ts:75 > drag:DRD-30 operation lifecycle > should keep a cancel recorded in activate when activate then throws
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ Test Files  5 failed | 2 passed (7)
+## outcome-none (engine webkit)
+     × should release in the fixed order 151ms
+     × should pass each outcome to a disposer 260ms
+     × should run a late use at once with the outcome 105ms
+     × should give disposers null and deliver no settle or end 87ms
+     × should run a later use at once on the operation scope, with null 52ms
+     × should restore the visual and let the acquisition fault decide 106ms
+     × should report a failed restoration after the acquisition fault, which decides 96ms
+     × should run operation cleanup last in first out, once per call 99ms
+     × should continue the walk past a throwing disposer 83ms
+     × should run a late disposer at once, inside the walk that adds it 90ms
+     × should give a late disposer the outcome after destruction of a concluded operation 89ms
+     × should give a late disposer null when destruction released its operation 92ms
+     × should release a partial acquisition with the outcome when activate declines 75ms
+     × should release with the fault when the operation constructor throws after a use 87ms
+     × should keep a cancel recorded in activate when activate then declines 94ms
+     × should keep a cancel recorded in activate when activate then throws 95ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:252 > drag:DRI-9 operation cleanup > should run operation cleanup last in first out, once per call
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:227 > drag:DRI-10 destruction > should give disposers null and deliver no settle or end
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:278 > drag:DRI-10 destruction > should run a later use at once on the operation scope, with null
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:310 > drag:DRI-7 a failed acquisition > should restore the visual and let the acquisition fault decide
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:328 > drag:DRI-7 a failed acquisition > should report a failed restoration after the acquisition fault, which decides
+ FAIL  |browser/webkit (webkit)| tests/operation-lifecycle.browser.test.ts:38 > drag:DRD-30 operation lifecycle > should release a partial acquisition with the outcome when activate declines
+ FAIL  |browser/webkit (webkit)| tests/operation-lifecycle.browser.test.ts:56 > drag:DRD-30 operation lifecycle > should release with the fault when the operation constructor throws after a use
+## use-skip-controller (engine webkit)
+     × should settle the promise after teardown 68ms
+     × should cancel a running landing and the row animations 133ms
+     × should report disposer throws during destruction once each 86ms
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 11ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 9ms
+     × should cancel the landing before it retires the sink at destruction 8ms
+     × should call the axis and the sink on themselves 79ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:457 > drag:DRD-77 property 6: members of a third party are called on their objects > should call the axis and the sink on themselves
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:213 > drag:DRI-10 destruction > should settle the promise after teardown
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:326 > drag:DRI-10 destruction > should cancel a running landing and the row animations
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  3 failed | 4 passed (7)
+      Tests  7 failed | 75 passed | 3 skipped (85)
+## use-skip-operation (engine webkit)
+     × should report two faults in one pass once each, and let the first decide 149ms
+     × should report disposer throws during destruction once each 47ms
+     × should restore the visual and let the acquisition fault decide 84ms
+     × should report a failed restoration after the acquisition fault, which decides 78ms
+     × should leave the item and the list as they were 86ms
+     × should tear down totally when requested from activate 172ms
+     × should tear down totally when requested from start 91ms
+     × should tear down totally when requested from move 103ms
+     × should tear down totally when requested from drop 80ms
+     × should tear down totally when requested from verdict 81ms
+     × should tear down totally when requested from settle 81ms
+     × should tear down totally when requested from dispose 82ms
+     × should tear down totally when requested from end 92ms
+     × should tear down totally when requested from reaction 87ms
+     × should tear down totally when requested from listener 84ms
+     × should give disposers null and deliver no settle or end 47ms
+     × should run operation cleanup last in first out, once per call 94ms
+     × should continue the walk past a throwing disposer 84ms
+     × should run a late disposer at once, inside the walk that adds it 95ms
+     × should call the axis and the sink on themselves 90ms
+     × should call an axis that is an object literal on itself 92ms
+     × should release a partial acquisition with the outcome when activate declines 83ms
+     × should release with the fault when the operation constructor throws after a use 91ms
+     × should keep a cancel recorded in activate when activate then declines 78ms
+     × should keep a cancel recorded in activate when activate then throws 77ms
+## unwrapped-controller (engine webkit)
+     × should report disposer throws during destruction once each 45071ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 45062ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## unwrapped-operation (engine webkit)
+     × should report two faults in one pass once each, and let the first decide 133ms
+     × should report disposer throws during destruction once each 45023ms
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:46 > drag:DRI-7 faults > should report two faults in one pass once each, and let the first decide
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## receiver-controller (engine webkit)
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 66ms
+     × should call a late controller disposer with no receiver 8ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:404 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## receiver-operation (engine webkit)
+     × should continue the walk past a throwing disposer 150ms
+     × should call a late disposer with no receiver 90ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:277 > drag:DRI-9 operation cleanup > should continue the walk past a throwing disposer
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:337 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 80 passed | 3 skipped (85)
+## late-defers-controller (engine webkit)
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 84ms
+     × should call a late controller disposer with no receiver 5ms
+     × should run a late use on a destroyed controller at once 11ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:404 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:256 > drag:DRI-9 release order > should run a late use on a destroyed controller at once
+ Test Files  2 failed | 5 passed (7)
+      Tests  3 failed | 79 passed | 3 skipped (85)
+## late-defers-operation (engine webkit)
+     × should run a late disposer at once, inside the walk that adds it 150ms
+     × should call a late disposer with no receiver 87ms
+     × should run a late use at once with the outcome 112ms
+     × should report a throw from a late use 90ms
+     × should run a later use at once on the operation scope, with null 50ms
+     × should give a late disposer the outcome after destruction of a concluded operation 88ms
+     × should give a late disposer null when destruction released its operation 63ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:303 > drag:DRI-9 operation cleanup > should run a late disposer at once, inside the walk that adds it
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:337 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:278 > drag:DRI-10 destruction > should run a later use at once on the operation scope, with null
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:217 > drag:DRI-9 release order > should run a late use at once with the outcome
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:237 > drag:DRI-9 release order > should report a throw from a late use
+ FAIL  |browser/webkit (webkit)| tests/scoped-requests.browser.test.ts:72 > drag:DRI-8 scoped requests > should give a late disposer the outcome after destruction of a concluded operation
+ FAIL  |browser/webkit (webkit)| tests/scoped-requests.browser.test.ts:97 > drag:DRI-8 scoped requests > should give a late disposer null when destruction released its operation
+ Test Files  4 failed | 3 passed (7)
+      Tests  7 failed | 75 passed | 3 skipped (85)
+## teardown-no-dispose (engine webkit)
+     × should settle the promise after teardown 64ms
+     × should cancel a running landing and the row animations 152ms
+     × should run controller cleanup last in first out at teardown, once per call, and a late one at once 65ms
+     × should continue the teardown walk past a throwing disposer, and call each with no receiver 6ms
+     × should cancel the landing before it retires the sink at destruction 9ms
+     × should call the axis and the sink on themselves 85ms
+     × should report disposer throws during destruction once each 60ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:361 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:384 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:457 > drag:DRD-77 property 6: members of a third party are called on their objects > should call the axis and the sink on themselves
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:213 > drag:DRI-10 destruction > should settle the promise after teardown
+ FAIL  |browser/webkit (webkit)| tests/destruction.browser.test.ts:326 > drag:DRI-10 destruction > should cancel a running landing and the row animations
+ FAIL  |browser/webkit (webkit)| tests/faults.browser.test.ts:77 > drag:DRI-7 faults > should report disposer throws during destruction once each
+ Test Files  3 failed | 4 passed (7)
+      Tests  7 failed | 75 passed | 3 skipped (85)
+## release-no-dispose (engine webkit)
+     × should report two faults in one pass once each, and let the first decide 176ms
+     × should report disposer throws during destruction once each 62ms
+     × should restore the visual and let the acquisition fault decide 90ms
+     × should report a failed restoration after the acquisition fault, which decides 91ms
+     × should leave the item and the list as they were 98ms
+     × should tear down totally when requested from activate 166ms
+     × should tear down totally when requested from start 77ms
+     × should tear down totally when requested from move 80ms
+     × should tear down totally when requested from drop 80ms
+     × should tear down totally when requested from verdict 81ms
+     × should tear down totally when requested from settle 84ms
+     × should tear down totally when requested from dispose 97ms
+     × should tear down totally when requested from end 97ms
+     × should tear down totally when requested from reaction 102ms
+     × should tear down totally when requested from listener 88ms
+     × should give disposers null and deliver no settle or end 43ms
+     × should run operation cleanup last in first out, once per call 86ms
+     × should continue the walk past a throwing disposer 95ms
+     × should run a late disposer at once, inside the walk that adds it 104ms
+     × should call the axis and the sink on themselves 86ms
+     × should call an axis that is an object literal on itself 87ms
+     × should release a partial acquisition with the outcome when activate declines 99ms
+     × should release with the fault when the operation constructor throws after a use 81ms
+     × should keep a cancel recorded in activate when activate then declines 82ms
+     × should keep a cancel recorded in activate when activate then throws 80ms
+## polyfill-fifo (engine webkit)
+     × should run its callbacks last in first out 59ms
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:7 > DisposableStackPolyfill > should run its callbacks last in first out
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## polyfill-no-empty (engine webkit)
+     × should do nothing on a second dispose 61ms
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:25 > DisposableStackPolyfill > should do nothing on a second dispose
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## factory-always-polyfill (engine webkit)
+     × should return the native stack where the engine has one 72ms
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:41 > createDisposableDragStack > should return the native stack where the engine has one
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## factory-always-native (engine webkit)
+ Test Files  7 passed (7)
+      Tests  82 passed | 3 skipped (85)
+## cancelLanding-first (engine webkit)
+     × should cancel the landing before it retires the sink at destruction 78ms
+ FAIL  |browser/webkit (webkit)| tests/callbacks.browser.test.ts:419 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 81 passed | 3 skipped (85)
+## done
+
+### outcome-after-abort, the whole drag suite, Chromium
+     × should satisfy the ceiling and control of example: resize handle 5ms
+     × should satisfy the ceiling and control of example: canvas group 1ms
+     × should satisfy the ceiling and control of freeDrag 1ms
+     × should satisfy the ceiling and control of sortable + y 1ms
+     × should satisfy the ceiling and control of sortable + xy 1ms
+     × should satisfy the ceiling and control of complete 1ms
+ Test Files  1 failed | 72 passed (73)
+      Tests  6 failed | 1342 passed | 1 skipped (1349)
+Type Errors  no errors
