@@ -31,3 +31,14 @@
 - **The free functions `runDragDisposer` and `runDisposers`.** `DRD-77` property 5 removed them, and the owner rejects their shape (`DRO-23`).
 - **Native `dispose()` with the `SuppressedError` chain unwrapped into reports.** Safari has no `SuppressedError`, a disposer that throws a `SuppressedError` of its own would be unwrapped wrongly, and the reports would come last first.
 - **A `DisposableStack` polyfill package.** The owner wants none, and drag uses two members.
+
+**Dated 2026-12-09 by the architect, on the owner's directions of the same day: an exported constant, not a factory, and a witness for the polyfill path.** Relayed by the coordinator, on `owner-review-2026-12-08` at `90ef06878`, which implements property 2 as `createDisposableDragStack()` over a module-level `Stack`. The decision is amended in place, because it isn't on `main`.
+
+- **The owner's words, translated:** _"We can just do `export const Stack`."_ (Russian: «Можем же просто сделать `export const Stack`».) He sees no reason for a separate function when the class already exists.
+- **Property 2, as it now reads.** `disposable-drag-stack.ts` exports a constant, `Stack`, typed `new () => DisposableDragStack`. It is the engine's `DisposableStack` when `globalThis.DisposableStack` is defined, and the polyfill class otherwise, chosen once, at the module's evaluation. `Gesture` and `Session` construct their stacks with `new Stack()`. No factory function remains. Native first stands: where the engine has `DisposableStack`, drag uses it.
+- **The witness for the polyfill path.** An engine that the suite runs may have a native `DisposableStack` while the engine shipped to users doesn't: Safari has it only behind a flag on 2026-12-09, and the suite's WebKit reports a native one. So no engine run is guaranteed to reach the polyfill through `Stack`. Two kinds of row cover it in every engine:
+  - **the polyfill as a unit,** constructed directly: last in first out, and a second `dispose()` does nothing;
+  - **the owners over the polyfill:** rows that replace `Stack` with the polyfill class through a module mock, so that `Gesture`'s and the session's wrap, defer and `dispose()` run through it. They assert `DRI-9` step 4 and `DRI-10`'s order, every disposer running when one throws with each throw reported once, and a late `use` running at once.
+  - The row on `Stack` itself reads which class it is in the engine at hand, and isn't the polyfill's witness.
+- **What this note changed:** property 2 said _"A factory returns `new DisposableStack()` … The test is made once, at the module's evaluation or at the first call"_. Property 3's `TODO` named _"the factory's test"_: it now names the test in `Stack`'s definition.
+- **What it doesn't change:** properties 1 and 3 to 8, and `DRD-79`.
