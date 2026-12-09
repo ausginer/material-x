@@ -94,3 +94,14 @@ On the coordinator's task for #655 r5, from `9ecdefbe5` in slot c. Readings: [`c
 - **The reading with the same text at each change**, ``replaceSync(`:host{}`)``: the row fails in 10 runs of 10 in WebKit. WebKit's cache of parsed sheets gives each new sheet the contents of the first, so the new sheet repairs nothing.
 - **Size.** `complete` is 45,733 B Brotli. Without the repair it is 45,658 B, the reading at `833250ec8`, so the merge of `db64448d8` adds nothing, and the repair adds 75 B, over r5's 60 B. Two other spellings of the text measure 45,747 B (the comment first) and 45,735 B (a declaration of the count). r4's `insertRule` sheet measured 45,648 B, so the cost is in the counted text given through `replaceSync`, and not in the extra sheet.
 - **The owner's approval.** The repair stopped on the 60 B limit, and on 2026-12-09 the owner accepted the repair's +75 B Brotli on `complete` over `833250ec8`, 45,658 B to 45,733 B, relayed by the coordinator. The branch was then pushed, and PR #660 fixes #655.
+
+## #655 r7: the row that connects an element again
+
+On the coordinator's task for #655 r7, from `3a4aceb06` in slot c. Readings: [`checks/r7-readings.txt`](checks/r7-readings.txt).
+
+- **`reduced-motion.browser.test.ts`** has a new row, _"should take no time for an mx-fab removed without reduced motion and connected again under it (#401)"_. It draws an `mx-fab` without the setting, removes it and keeps it, turns the setting on, connects the same element again, and reads `--_motion` on its host. It calls no check. It starts from the feature proof's reconnect probe.
+- **`useCore.ts`**'s comment on #401's insertion and deletion now says that they reach a root that is alive and disconnected at the change, which still adopts the change sheet from before it when it is connected again, and names WebKit and Firefox as the engines that keep the stale result. No other source changed, so the size is unchanged: the edit is a comment.
+- **Readings, the row alone, 3 runs in each engine:**
+  - as committed: passes in WebKit, Firefox and Chromium;
+  - with the listener's `insertRule` and `deleteRule` removed and its replacement of the change sheet kept: fails in WebKit and in Firefox, 3 of 3 each, reading `--_motion` as `''`, and passes in Chromium, 3 of 3.
+- **Other readings:** the reduced-motion file and the select's motion file pass in Chromium, 71 rows. Lint and typecheck are clean. CI runs the whole files in Firefox and WebKit.
