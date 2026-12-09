@@ -15,13 +15,32 @@ const hostSheet = hostStyles as unknown as CSSStyleSheet;
  * the change (#401). A change to a sheet that a root adopts makes WebKit
  * evaluate the root's `@media` rules again, those of its other sheets too.
  * Every element adopts `hostSheet`, so a rule inserted into it and deleted
- * at each change of the setting covers every component.
+ * at each change of the setting covers every live root.
+ *
+ * WebKit also shares one style resolver between shadow roots with the same
+ * sheets, and keeps it when no live root has those sheets at the change, so
+ * a root connected afterwards takes the result from before (#655). Every root
+ * adopts `changeSheet` last, and each change replaces it, so a root attached
+ * after a change has a set of sheets that no root had before it. The sheet
+ * declares nothing, and its rule keeps WebKit from leaving an empty sheet out
+ * of the set. `insertRule` gives it contents of its own, which WebKit's cache
+ * of parsed sheets can't share. The sheet goes once WebKit no longer gives a
+ * root connected after a change a resolver from before it (#661).
  */
+function createChangeSheet(): CSSStyleSheet {
+  const sheet = new CSSStyleSheet();
+  sheet.insertRule(':host{}');
+  return sheet;
+}
+
+let changeSheet = createChangeSheet();
+
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener(
   'change',
   () => {
     hostSheet.insertRule(':host{}');
     hostSheet.deleteRule(0);
+    changeSheet = createChangeSheet();
   },
 );
 
@@ -38,7 +57,7 @@ export function useCore(
     host,
     templates,
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    [...styles, hostSheet] as readonly CSSStyleSheet[],
+    [...styles, hostSheet, changeSheet] as readonly CSSStyleSheet[],
     init,
   );
 }
