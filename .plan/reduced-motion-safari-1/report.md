@@ -64,3 +64,34 @@ At the base, two more rows of `forced-colors.spec.browser.test.ts` fail an asser
 fmt, lint-fix, fmt and lint are clean on the 17 test files changed, and `just typecheck` in `packages/material-x` is clean. `nx run-many -t build` ran first.
 
 **An overwritten file, repaired.** A `vitest list --json <files>` probe took the first file as its output path and wrote its listing over `badge.spec.browser.test.ts`, and `f2f036f18` committed that file. `95a9945d8` restores it from `bb27707ac` with this unit's two edits. It passes in Chromium (23 rows), Firefox (23) and WebKit (21, and 2 skipped), and the runs in _Witnesses_ were taken after it.
+
+## #650 r3: RD-149's row runs in Safari
+
+r3 adds one check to property 5's witness. In `browser/material-x/safari`, `reduced-motion.browser.test.ts`'s `repo:RD-149` property 1 row, _"should keep the time of mx-button’s border radius under a div that sets the multiplier to 0"_, has to run and not be skipped. No row of that file may fail on its reset.
+
+The change, at `bcd4812d5`, in `packages/material-x/tests/reduced-motion.browser.test.ts`:
+
+- RD-149's `describe` moves out of the Playwright-only `#183 reduced motion` block to the top level, unchanged. It emulates no preference.
+- The top-level `afterEach` calls `setReducedMotion(false)` only when `server.provider === 'playwright'`, in the form the other files use. Every other row of the file is still inside the limited block.
+
+After `nx run-many -t build`, the file passes in each Playwright engine, and the RD-149 row runs in each ([`checks/r3-engines.txt`](checks/r3-engines.txt)):
+
+| Engine   | Rows      | RD-149's row |
+| -------- | --------- | ------------ |
+| Chromium | 65 passed | passed       |
+| Firefox  | 65 passed | passed       |
+| WebKit   | 65 passed | passed       |
+
+The Safari stand-in is the reviewer's [`stand-in.sh`](../reviews/reduced-motion-safari-1/probes/stand-in.sh), run in Chromium over the 17 files of [`witnesses.sh`](witnesses.sh):
+
+| Case | All files | `reduced-motion.browser.test.ts` | Errors naming a command | Check |
+| --- | --- | --- | --- | --- |
+| head | 570 passed, 0 failed, 335 skipped | 1 passed, 0 failed, 64 skipped | none | [`r3-stand-in-head.txt`](checks/r3-stand-in-head.txt) |
+| base, the files as at `bb27707ac` | 190 passed, 650 failed, 65 skipped | 0 passed, 0 failed, 65 skipped | 54 `emulateForcedColors`, 32 `emulateReducedMotion` | [`r3-stand-in-base.txt`](checks/r3-stand-in-base.txt) |
+| reset: each top-level reset's guard reads as true | 190 passed, 380 failed, 335 skipped | 0 passed, 1 failed, 64 skipped | 6 `emulateForcedColors`, 5 `emulateReducedMotion` | [`r3-stand-in-reset.txt`](checks/r3-stand-in-reset.txt) |
+
+At the head, the RD-149 row is the one row of the file that runs, and the 64 rows that emulate are skipped. At the base, the row is skipped. Under the reset mutation, it fails on the reset. Before this change, head counted 569 passed and 336 skipped; the difference is this row.
+
+fmt, lint-fix, fmt and lint are clean on the file, and `just typecheck` in `packages/material-x` is clean.
+
+**Still owed:** the owner-dispatched Safari run on the head, which r3's witness reads.
