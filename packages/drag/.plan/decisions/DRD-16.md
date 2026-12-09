@@ -11,3 +11,5 @@ Decides `drag/production:reviewer-1`. The report's choice 4 let a step requested
 The disposer rule decides the challenge's unprobed hypothesis that a concluded operation's late disposer receives `null` once its controller is destroyed. `Outcome | null` documents `null` as destruction, so any other `null` is a wrong published value.
 
 **Amended 2026-12-08 by `DRD-77`:** `DRD-35`'s wording goes, and the list holds functions, untagged by operation. Its reasoning is unchanged. The text above is unchanged.
+
+**Amended 2026-12-09 by `DRD-79`:** the late disposer reads the operation's outcome from `drag.outcome` instead of receiving it, and the value is the same: `null` only when destruction released that operation. The text above is unchanged.

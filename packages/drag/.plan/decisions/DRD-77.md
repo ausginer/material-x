@@ -53,3 +53,8 @@
 - **The module list and the probe (the implementer's open items).** Both follow from property 5's removal of `kernel/callbacks.ts`. `DRD-68` property 2 keeps the module list from changing under a re-base of the ceilings. A list that loses a module that a decision removes brings in no code, so property 5 now names the two modules and amends `DRD-68` property 2 for them. The probe keeps the readings of `DRO-12`'s figures, as the record keeps other retired probes under `.txt`.
 - **What this note changed:** the status had no _Implemented_ sentence, and named no amendment of `DRD-68`. Property 1 said _"with no `this` parameter"_, and its internal signatures declared nothing about `this`. Property 5 ended at _"go, with their tests."_
 - **What the implementer owes, in #653:** property 1's `this: void` on `Drag.requestStep`, `Drag.use`, `DraggableController.requestStep` and `.use`, and `Gesture`'s and the session's step and disposer types, and rows in `callbacks.declaration.test.ts`: a method declared `(this: Axis, …)` is refused at each of the four public signatures, and an arrow and a method with a `this: void` overload are accepted. `aube exec just size` reads every row unchanged. Then the status sentence's exception goes.
+
+**Amended 2026-12-09 by `drag:DRD-79` and `drag:DRD-80`,** on the owner's direction `DRO-23`. The text above is unchanged.
+
+- **Property 1:** `Drag.use`'s `dispose` receives nothing, as the controller's does. The released outcome is `drag.outcome` (`DRD-79`).
+- **Property 5:** the two disposer lists are a `DisposableDragStack` each, not arrays (`DRD-80`). `Gesture`'s steps stay an array. Property 4's order and totality hold.
